@@ -1,147 +1,57 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.graphics.RectF;
+import android.app.Activity;
 import android.view.View;
-import android.view.ViewOutlineProvider;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class ol0 extends ViewOutlineProvider {
-    public final byte a;
-    public final Object b;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class ol0 implements View.OnClickListener {
+    public final byte a = 0;
+    public final pl0 b;
 
-    public ol0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ol0(pl0 pl0Var) {
+        this.b = pl0Var;
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
-        float f;
-        a aVar;
+    public final void onClick(View view) {
         byte b = this.a;
-        float f2 = 0.0f;
-        Object obj = this.b;
+        pl0 pl0Var = this.b;
         switch (b) {
             case 0:
-                ((ul0) obj).getOutline(outline);
-                return;
-            case 1:
-                rt rtVar = (rt) obj;
-                cs0 cs0Var = (cs0) rtVar.c;
-                RectF rectF = (RectF) rtVar.b;
-                q53 q53Var = cs0.F;
-                cs0Var.i0(rectF);
-                dp dpVar = cs0Var.s;
-                if (dpVar != null) {
-                    float height = ((RectF) dpVar.a).height() / 2.0f;
-                    float m0 = cs0Var.m0();
-                    f2 = Math.min(gl.S1(height, m0, cs0Var.x), Math.max(height, m0));
-                }
-                outline.setRoundRect((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom, f2);
-                return;
-            case 2:
-                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), ((ca1) obj).d);
-                return;
-            case 3:
-                ov1 ov1Var = (ov1) obj;
-                ImageReceiver imageReceiver = (ImageReceiver) view.getTag(2131296593);
-                if (imageReceiver != null) {
-                    int[] iArr = imageReceiver.X0;
-                    int i = 0;
-                    for (int i2 = 0; i2 < 4; i2++) {
-                        i = Math.max(i, iArr[i2]);
-                    }
-                    outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), i);
+                int i = pl0Var.w + 1;
+                pl0Var.w = i;
+                if (i >= 10) {
+                    pl0Var.setVisibility(8);
+                    mka.e1 = null;
+                    mka.x();
                     return;
                 }
-                outline.setOval(0, 0, gl.c3(ov1Var.e8(), ov1Var.T7()), gl.c3(ov1Var.e8(), ov1Var.T7()));
                 return;
-            case 4:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
-                j22 j22Var = chatAttachAlertPhotoLayout.d;
-                float f3 = j22Var.P1[1];
-                zb1 zb1Var = j22Var.G4;
-                if (zb1Var != null) {
-                    f = zb1Var.d() + gl.M(16.0f);
-                } else {
-                    f = 0.0f;
-                }
-                int min = (int) Math.min((j22Var.d.getTranslationY() + (f3 - f)) - view.getTranslationY(), view.getMeasuredHeight());
-                if (chatAttachAlertPhotoLayout.n0) {
-                    min = view.getMeasuredHeight();
-                } else if (chatAttachAlertPhotoLayout.p0) {
-                    min = gl.V1(chatAttachAlertPhotoLayout.q0, min, view.getMeasuredHeight());
-                }
-                boolean z = chatAttachAlertPhotoLayout.p0;
-                if (z) {
-                    RectF rectF2 = gl.P;
-                    rectF2.set(nf4.A(1.0f, chatAttachAlertPhotoLayout.q0, 0.0f, chatAttachAlertPhotoLayout.G1), Math.max(chatAttachAlertPhotoLayout.D1, chatAttachAlertPhotoLayout.r0(view)), chatAttachAlertPhotoLayout.F1, Math.min(chatAttachAlertPhotoLayout.E1, chatAttachAlertPhotoLayout.q0(view)));
-                    outline.setRect((int) rectF2.left, (int) rectF2.top, (int) rectF2.right, Math.min(min, (int) rectF2.bottom));
-                    return;
-                } else if (!z && !chatAttachAlertPhotoLayout.n0) {
-                    int M = gl.M(16.0f);
-                    outline.setRoundRect(0, (int) chatAttachAlertPhotoLayout.l0, view.getMeasuredWidth() + M, Math.min(min, view.getMeasuredHeight()) + M, M);
-                    return;
-                } else {
-                    outline.setRect(0, 0, view.getMeasuredWidth(), Math.min(min, view.getMeasuredHeight()));
-                    return;
-                }
-            case 5:
-                int M2 = gl.M(16.0f);
-                u62 u62Var = (u62) obj;
-                if ((view.getTag() instanceof Integer) && u62Var.N(((Integer) view.getTag()).intValue()) == 0) {
-                    outline.setRoundRect(0, 0, view.getMeasuredWidth() + M2, view.getMeasuredHeight() + M2, M2);
-                    return;
-                } else {
-                    outline.setRoundRect(-M2, 0, view.getMeasuredWidth(), view.getMeasuredHeight() + M2, M2);
-                    return;
-                }
-            case 6:
-                outline.setRoundRect(0, ((v87) obj).U + 1, view.getMeasuredWidth(), view.getMeasuredHeight(), gl.M(8.0f));
-                return;
-            case 7:
-                int M3 = gl.M(12.0f);
-                aVar = ((e) ((PremiumPreviewFragment) obj)).actionBar;
-                outline.setRoundRect(M3, gl.M(12.0f) + aVar.getBottom(), view.getWidth() - gl.M(12.0f), gl.M(16.0f) + view.getMeasuredHeight(), gl.M(16.0f));
-                return;
-            case 8:
-                cpc cpcVar = (cpc) obj;
-                float f4 = cpcVar.R;
-                if (f4 >= 0.0f) {
-                    if (f4 < 1.0f) {
-                        outline.setRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+            default:
+                a.t();
+                boolean z = d21.a;
+                if (a.a.b(pl0Var.getContext())) {
+                    TLRPC.TL_help_appUpdate tL_help_appUpdate = pl0Var.n;
+                    if (tL_help_appUpdate.document instanceof TLRPC.TL_document) {
+                        if (!a.a.u((Activity) pl0Var.getContext(), pl0Var.n.document)) {
+                            qe4.H(pl0Var.s).Z(pl0Var.n.document, "update", 3, 1);
+                            pl0Var.a(true);
+                            return;
+                        }
+                        return;
+                    } else if (tL_help_appUpdate.url != null) {
+                        k11.u(pl0Var.getContext(), pl0Var.n.url);
                         return;
                     } else {
-                        outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), cpcVar.R);
                         return;
                     }
-                } else if (!cpcVar.N) {
-                    outline.setRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-                    return;
-                } else {
-                    int measuredWidth = view.getMeasuredWidth();
-                    int measuredHeight = view.getMeasuredHeight();
-                    if (cpcVar.N) {
-                        f2 = gl.M(4.0f);
-                    }
-                    outline.setRoundRect(0, 0, measuredWidth, measuredHeight, f2);
-                    return;
                 }
-            default:
-                prc prcVar = (prc) obj;
-                int i3 = (prcVar.b > 1.0f ? 1 : (prcVar.b == 1.0f ? 0 : -1));
-                float f5 = prcVar.P;
-                if (i3 < 0) {
-                    outline.setRect((int) f5, (int) prcVar.O, (int) (view.getMeasuredWidth() - prcVar.P), (int) (view.getMeasuredHeight() - prcVar.O));
-                    return;
-                } else {
-                    outline.setRoundRect((int) f5, (int) prcVar.O, (int) (view.getMeasuredWidth() - prcVar.P), (int) (view.getMeasuredHeight() - prcVar.O), prcVar.b);
-                    return;
-                }
+                return;
         }
+    }
+
+    public ol0(pl0 pl0Var, LaunchActivity launchActivity) {
+        this.b = pl0Var;
     }
 }

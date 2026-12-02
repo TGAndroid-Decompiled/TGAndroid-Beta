@@ -1,18 +1,17 @@
 package defpackage;
+public final class z1e implements xv7 {
+    public static final z1e a = new Object();
 
-import java.io.Closeable;
-public abstract class z1e {
-    public static final void a(Closeable closeable, Throwable th) {
-        if (closeable != null) {
-            if (th == null) {
-                closeable.close();
-                return;
-            }
-            try {
-                closeable.close();
-            } catch (Throwable th2) {
-                iqe.a(th, th2);
-            }
+    static {
+        utb.y(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, new mid(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

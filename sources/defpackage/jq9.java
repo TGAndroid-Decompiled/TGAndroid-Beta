@@ -1,106 +1,212 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.text.Layout;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.tl.TL_iv;
-public final class jq9 extends uj9 implements xsb, frb {
-    public final atb n;
-    public final xk9 r;
-    public hq9 s;
-    public final ArrayList w;
-    public boolean x;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.style.CharacterStyle;
+import android.view.MotionEvent;
+public abstract class jq9 extends np9 {
+    public final qq9 Z;
+    public final qq9 a0;
+    public final qq9[] b0;
+    public final boolean c0;
 
-    public jq9(Context context, atb atbVar) {
-        super(context);
-        this.w = new ArrayList();
-        this.n = atbVar;
-        f(gl.M(16.0f), gl.M(1.0f), gl.M(16.0f), gl.M(8.0f));
-        xk9 xk9Var = new xk9(context, atbVar);
-        this.r = xk9Var;
-        xk9Var.setPadding(gl.M(2.0f), gl.M(1.0f), gl.M(2.0f), gl.M(1.0f));
-        xk9Var.setAllowNewlines(false);
-        xk9Var.setInputType(147457);
-        xk9Var.setGravity(8388659);
-        xk9Var.setTextSize(1, Math.max(8, wja.S0 - 2));
-        xk9Var.setTypeface(gl.o1("fonts/rmedium.ttf"));
-        xk9Var.setTextColorKey(etb.Fi);
-        xk9Var.setAccentHint(true);
-        xk9Var.setHint(ue6.M0(2131754005, null));
-        xk9Var.setListener(new jc9(this, (byte) 5));
-        xk9Var.setDelegate(new tj9(this, (byte) 7));
-        addView(xk9Var, vxe.e(-1, -2, 51));
-        updateColors();
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(etb.Fi));
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        grb grbVar;
-        hq9 hq9Var = this.s;
-        if (hq9Var != null) {
-            grbVar = ((pm9) hq9Var).a.getTextSelectionHelper();
+    public jq9(rq9 rq9Var, Rect rect, int i, SpannableStringBuilder spannableStringBuilder, SpannableStringBuilder spannableStringBuilder2, Layout.Alignment alignment) {
+        super(rq9Var, rect, i);
+        boolean z;
+        qq9 qq9Var;
+        if (alignment == Layout.Alignment.ALIGN_CENTER) {
+            z = true;
         } else {
-            grbVar = null;
+            z = false;
         }
-        if (grbVar != null) {
-            ArrayList arrayList = this.w;
-            arrayList.clear();
-            k(arrayList);
-            for (int i = 0; i < arrayList.size(); i++) {
-                qrb qrbVar = (qrb) arrayList.get(i);
-                canvas.save();
-                canvas.translate(qrbVar.getX(), qrbVar.getY());
-                grbVar.Y(canvas, this, i);
-                canvas.restore();
-            }
+        this.c0 = z;
+        qq9 qq9Var2 = new qq9(rq9Var, spannableStringBuilder, this.c, alignment);
+        this.Z = qq9Var2;
+        if (!TextUtils.isEmpty(spannableStringBuilder2)) {
+            qq9Var = new qq9(rq9Var, spannableStringBuilder2, this.c, alignment);
+        } else {
+            qq9Var = null;
         }
-        super.dispatchDraw(canvas);
-    }
-
-    public final void g() {
-        xk0 xk0Var;
-        hq9 hq9Var = this.s;
-        if (hq9Var != null && (xk0Var = this.a) != null) {
-            long j = xk0Var.t;
-            TL_iv.RichText f = gr9.f(this.r.getText());
-            HashMap hashMap = ((pm9) hq9Var).a.u3;
-            if (f != null && !(f instanceof TL_iv.textEmpty)) {
-                hashMap.put(Long.valueOf(j), f);
-            } else {
-                hashMap.remove(Long.valueOf(j));
-            }
-        }
-    }
-
-    public xk0 getRow() {
-        return this.a;
+        this.a0 = qq9Var;
+        this.b0 = qq9Var == null ? new qq9[]{qq9Var2} : new qq9[]{qq9Var2, qq9Var};
     }
 
     @Override
-    public final void k(ArrayList arrayList) {
-        xk9 xk9Var = this.r;
-        Layout layout = xk9Var.getLayout();
-        if (layout == null) {
-            return;
+    public final int J() {
+        int i;
+        Rect rect = this.b;
+        int j0 = j0() + this.Z.b.getHeight() + rect.top;
+        qq9 qq9Var = this.a0;
+        if (qq9Var != null) {
+            i = qq9Var.b.getHeight();
+        } else {
+            i = 0;
         }
-        arrayList.add(new gq9(layout, xk9Var.getPaddingLeft() + xk9Var.getLeft(), xk9Var.getPaddingTop() + xk9Var.getTop(), (byte) 0));
+        return j0 + i + rect.bottom;
     }
 
     @Override
-    public final void updateColors() {
-        xk9 xk9Var = this.r;
-        xk9Var.updateColors();
-        int i = etb.Fi;
-        atb atbVar = this.n;
-        xk9Var.setTextColor(etb.v0(i, atbVar));
-        xk9Var.setHintTextColor(etb.p1(0.5f, etb.v0(i, atbVar)));
+    public final int K() {
+        qq9 qq9Var = this.a0;
+        if (qq9Var == null) {
+            qq9Var = this.Z;
+        }
+        Rect rect = this.b;
+        return qq9Var.q() + rect.left + rect.right;
+    }
+
+    @Override
+    public final int L() {
+        int i;
+        Rect rect = this.b;
+        int i2 = rect.left;
+        int r = this.Z.r();
+        qq9 qq9Var = this.a0;
+        if (qq9Var != null) {
+            i = qq9Var.r();
+        } else {
+            i = 0;
+        }
+        return Math.max(r, i) + i2 + rect.right;
+    }
+
+    @Override
+    public final jsb[] M() {
+        return this.b0;
+    }
+
+    @Override
+    public final void U() {
+        this.Z.k(this.Y);
+        qq9 qq9Var = this.a0;
+        if (qq9Var != null) {
+            qq9Var.k(this.Y);
+        }
+    }
+
+    @Override
+    public final void W() {
+        this.Z.h(this.Y);
+        qq9 qq9Var = this.a0;
+        if (qq9Var != null) {
+            qq9Var.h(this.Y);
+        }
+    }
+
+    @Override
+    public final void X(Canvas canvas) {
+        canvas.save();
+        qq9 qq9Var = this.Z;
+        canvas.translate(k0(qq9Var), 0.0f);
+        qq9Var.d(canvas, qq9Var.T);
+        canvas.restore();
+        qq9 qq9Var2 = this.a0;
+        if (qq9Var2 != null) {
+            canvas.save();
+            canvas.translate(k0(qq9Var2), j0() + qq9Var.b.getHeight());
+            qq9Var2.d(canvas, qq9Var2.T);
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final boolean Z(MotionEvent motionEvent) {
+        int i;
+        qq9 qq9Var = this.Z;
+        int height = qq9Var.b.getHeight();
+        float y = motionEvent.getY();
+        int i2 = 0;
+        if (y >= 0.0f && y < height) {
+            i = k0(qq9Var);
+        } else {
+            qq9Var = this.a0;
+            if (qq9Var == null || y < j0() + height) {
+                return false;
+            }
+            int k0 = k0(qq9Var);
+            i2 = j0() + height;
+            i = k0;
+        }
+        motionEvent.offsetLocation(-i, -i2);
+        boolean t = qq9Var.t(motionEvent);
+        motionEvent.offsetLocation(i, i2);
+        return t;
+    }
+
+    @Override
+    public final Layout a() {
+        return this.Z.b;
+    }
+
+    @Override
+    public final void a0(int i, int i2, int i3) {
+        qq9 qq9Var = this.Z;
+        qq9Var.c = (k0(qq9Var) + i) - qq9Var.f;
+        qq9Var.d = i2;
+        qq9Var.e = i3;
+        qq9 qq9Var2 = this.a0;
+        if (qq9Var2 != null) {
+            qq9Var2.c = (k0(qq9Var2) + i) - qq9Var2.f;
+            qq9Var2.d = j0() + qq9Var.b.getHeight() + i2;
+            qq9Var2.e = i3;
+        }
+    }
+
+    public final int j0() {
+        if (this.a0 != null) {
+            return ol.M(2.0f);
+        }
+        return 0;
+    }
+
+    public final int k0(qq9 qq9Var) {
+        int M;
+        int r;
+        Rect rect = this.b;
+        boolean z = this.c0;
+        rq9 rq9Var = this.a;
+        if (z) {
+            M = (((rq9Var.C + rq9Var.T) - rq9Var.S) - qq9Var.r()) / 2;
+            r = rect.left;
+        } else if (!rq9Var.H()) {
+            return 0;
+        } else {
+            M = (((rq9Var.C + rq9Var.T) - ol.M(14.0f)) - rect.right) - rect.left;
+            r = qq9Var.r();
+        }
+        return M - r;
+    }
+
+    @Override
+    public final void l(SpannableStringBuilder spannableStringBuilder) {
+        np9.n(spannableStringBuilder, null, this.b0);
+    }
+
+    @Override
+    public final boolean v(CharacterStyle characterStyle, int i, fp9 fp9Var) {
+        qq9 qq9Var = this.Z;
+        boolean o = qq9Var.o(characterStyle, fp9Var);
+        Rect rect = this.b;
+        if (o) {
+            fp9Var.e = (k0(qq9Var) + rect.left) - qq9Var.f;
+            fp9Var.f = i + rect.top;
+            return true;
+        }
+        qq9 qq9Var2 = this.a0;
+        if (qq9Var2 != null && qq9Var2.o(characterStyle, fp9Var)) {
+            fp9Var.e = (k0(qq9Var2) + rect.left) - qq9Var2.f;
+            int i2 = i + rect.top;
+            fp9Var.f = j0() + qq9Var.b.getHeight() + i2;
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean w() {
+        return this.c0;
     }
 }

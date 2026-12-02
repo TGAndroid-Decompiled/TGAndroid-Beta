@@ -1,20 +1,28 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Bundle;
-public final class mma extends wv1 {
-    public final foa f;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
+public final class mma extends FragmentContextView {
+    public final uoa X0;
 
-    public mma(foa foaVar, Context context, wn5 wn5Var, Bundle bundle) {
-        super(context, wn5Var, bundle);
-        this.f = foaVar;
+    public mma(uoa uoaVar, Context context, e eVar, uoa uoaVar2, stb stbVar) {
+        super(context, eVar, uoaVar2, false, stbVar);
+        this.X0 = uoaVar;
     }
 
     @Override
-    public final void b(boolean z) {
-        r7 r7Var = this.f.q0;
-        if (r7Var != null) {
-            r7Var.setShowSearchProgress(z);
+    public final void setVisibility(int i) {
+        boolean z;
+        uoa uoaVar = this.X0;
+        ul3 ul3Var = uoaVar.S0;
+        FrameLayout frameLayout = uoaVar.T0;
+        if (i == 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        ul3Var.j(frameLayout, z, true);
     }
 }

@@ -1,72 +1,34 @@
 package defpackage;
+public final class gv5 {
+    public final int a;
+    public final int b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class gv5 extends FrameLayout {
-    public final ul0 a;
-    private final Path b;
-    public final RectF c;
-    public float d;
-    public final iv5 e;
-
-    public gv5(iv5 iv5Var, Context context) {
-        super(context);
-        this.e = iv5Var;
-        this.b = new Path();
-        this.c = new RectF();
-        this.d = -1.0f;
-        ul0 c = iv5Var.getBaseSimpleGlass().c.c(this, null, false);
-        c.q(izd.l(iv5Var.getResourceProvider()));
-        c.r(gl.M(6.0f));
-        this.a = c;
-        setWillNotDraw(false);
-        addView(iv5Var.e, vxe.c(-1.0f, -1));
+    public gv5(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f = this.e.a.f;
-        if (f < 1.0f) {
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        float min = Math.min(1.0f, f / gl.M(44.0f));
-        float M = (1.0f - min) * gl.M(24.0f);
-        RectF rectF = this.c;
-        rectF.set(M, 0.0f, getWidth() - M, f);
-        float min2 = Math.min(f / 2.0f, gl.M(22.0f));
-        int i = (Math.abs(min2 - this.d) > 0.5f ? 1 : (Math.abs(min2 - this.d) == 0.5f ? 0 : -1));
-        ul0 ul0Var = this.a;
-        if (i > 0) {
-            this.d = min2;
-            ul0Var.s(min2);
+        if (obj != null && gv5.class == obj.getClass()) {
+            gv5 gv5Var = (gv5) obj;
+            if (this.a == gv5Var.a && this.b == gv5Var.b) {
+                return true;
+            }
         }
-        int M2 = gl.M(6.0f);
-        ul0Var.setBounds(((int) rectF.left) - M2, ((int) rectF.top) - M2, ((int) rectF.right) + M2, ((int) rectF.bottom) + M2);
-        ul0Var.setAlpha((int) (min * 255.0f));
-        ul0Var.draw(canvas);
-        canvas.save();
-        this.b.rewind();
-        this.b.addRoundRect(rectF, min2, min2, Path.Direction.CW);
-        canvas.clipPath(this.b);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+        return false;
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && motionEvent.getY() > this.e.a.f) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    public final int hashCode() {
+        return (this.a * 31) + this.b;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.e.x, 1073741824));
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("IntSize(");
+        sb.append(this.a);
+        sb.append(", ");
+        return dn9.l(sb, this.b, ")");
     }
 }

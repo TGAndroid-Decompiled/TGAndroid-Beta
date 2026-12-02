@@ -1,16 +1,27 @@
 package defpackage;
-public final class r72 extends fd3 {
-    public final b82 F;
+public final class r72 implements qic {
+    public final byte a;
+    public final o82 b;
+    public final int c;
 
-    public r72(b82 b82Var) {
-        this.F = b82Var;
+    public r72(o82 o82Var, int i, byte b) {
+        this.a = b;
+        this.b = o82Var;
+        this.c = i;
     }
 
     @Override
-    public final void P(zc9 zc9Var) {
-        if (zc9Var.b() == 0) {
-            b82 b82Var = this.F;
-            b82Var.d.q1(b82Var, 0);
+    public final void a(Object obj) {
+        byte b = this.a;
+        int i = this.c;
+        o82 o82Var = this.b;
+        switch (b) {
+            case 0:
+                o82Var.v0(i, (fm8) obj);
+                return;
+            default:
+                o82Var.v0(i, new km8((String) obj));
+                return;
         }
     }
 }

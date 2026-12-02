@@ -1,31 +1,13 @@
 package defpackage;
-public final class v44 {
-    public final String a;
 
-    public v44(String str) {
-        if (str != null) {
-            this.a = str;
-        } else {
-            u5d.j("name is null");
-            throw null;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof v44)) {
-            return false;
-        }
-        return this.a.equals(((v44) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() ^ 1000003;
-    }
-
-    public final String toString() {
-        return m00.k(new StringBuilder("Encoding{name=\""), this.a, "\"}");
+import android.content.Context;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+public abstract class v44 extends e {
+    @Override
+    public final View createView(Context context) {
+        psa psaVar = new psa(context, null);
+        this.fragmentView = psaVar;
+        return psaVar;
     }
 }

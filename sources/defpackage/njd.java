@@ -1,20 +1,15 @@
 package defpackage;
-
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class njd {
-    public static final int a = 0;
+public final class njd {
+    public static final njd a;
+    public static final njd[] b;
 
     static {
-        njd.class.getClassLoader();
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new njd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    public static Parcelable a(Parcel parcel) {
-        Parcelable.Creator creator = Bundle.CREATOR;
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    public static njd[] values() {
+        return (njd[]) b.clone();
     }
 }

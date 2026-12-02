@@ -1,75 +1,325 @@
 package defpackage;
 
-import org.telegram.ui.Wallet.c;
-public final class v45 implements Runnable {
-    public final byte a;
-    public final ohc b;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.style.ClickableSpan;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class v45 extends gp7 {
+    public final Paint A0;
+    public Boolean B0;
+    public final w45 C0;
+    public boolean w0;
+    public boolean x0;
+    public boolean y0;
+    public boolean z0;
 
-    public v45(c cVar, ohc ohcVar) {
-        this.a = (byte) 0;
-        this.b = ohcVar;
+    public v45(w45 w45Var, Activity activity) {
+        super(activity);
+        this.C0 = w45Var;
+        new Paint(1);
+        this.A0 = new Paint(1);
+    }
+
+    private void setLightStatusBar(int i) {
+        boolean z;
+        if (ol.B(i) >= 0.721f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        Boolean bool = this.B0;
+        if (bool != null && bool.booleanValue() == z) {
+            return;
+        }
+        View view = this.C0.fragmentView;
+        this.B0 = Boolean.valueOf(z);
+        ol.n3(view, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ohc ohcVar = this.b;
-        switch (b) {
-            case 0:
-                c.m("getSecretPhrase: password request closed without a result");
-                ohcVar.a(null, "WALLET_SEND_CANCELLED");
-                return;
-            case 1:
-                ohcVar.a(null, "CANCELLED");
-                return;
-            case 2:
-                ohcVar.a(null, "EMPTY");
-                return;
-            case 3:
-                ohcVar.a(Boolean.FALSE, null);
-                return;
-            case 4:
-                ohcVar.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
-                return;
-            case 5:
-                ohcVar.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
-                return;
-            case 6:
-                zd4.b("StarsController.buy onCanceled");
-                gl.d3(new v45(ohcVar, (byte) 3));
-                return;
-            case 7:
-                ohcVar.a(null, Boolean.FALSE);
-                return;
-            case 8:
-                ohcVar.a(null, "Wallet engine is closed");
-                return;
-            case 9:
-                ohcVar.a(null, "NO_WALLET_ENGINE");
-                return;
-            case 10:
-                ohcVar.a(null, "NO_WALLET_ENGINE");
-                return;
-            case 11:
-                ohcVar.a(null, "Recovery phrase is required");
-                return;
-            case 12:
-                ohcVar.a(null, "Transaction hash is required");
-                return;
-            case 13:
-                ohcVar.a(null, "NO_WALLET_ENGINE");
-                return;
-            case 14:
-                ohcVar.a(null, "NO_WALLET_ENGINE");
-                return;
-            default:
-                ohcVar.a(null, "NO_WALLET_ENGINE");
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        View view;
+        int round;
+        float f;
+        float f2;
+        int i;
+        a aVar;
+        boolean z;
+        stb stbVar;
+        ro5 ro5Var;
+        a aVar2;
+        int i2;
+        w45 w45Var = this.C0;
+        Paint paint = w45Var.L;
+        as0 as0Var = w45Var.E;
+        if (!w45Var.f) {
+            boolean z2 = w45Var.h;
+            float f3 = w45Var.n;
+            if (z2) {
+                float f4 = f3 + 0.016f;
+                w45Var.n = f4;
+                if (f4 > 3.0f) {
+                    w45Var.h = false;
+                }
+            } else {
+                float f5 = f3 - 0.016f;
+                w45Var.n = f5;
+                if (f5 < 1.0f) {
+                    w45Var.h = true;
+                }
+            }
+        }
+        if (w45Var.c.getLayoutManager() != null) {
+            view = w45Var.c.getLayoutManager().m(0);
+        } else {
+            view = null;
+        }
+        if (view == null) {
+            round = 0;
+        } else {
+            round = Math.round(w45Var.q0() + view.getBottom());
+        }
+        w45Var.r = round;
+        FrameLayout p0 = w45Var.p0();
+        int M = ol.M(16.0f) + p0.getBottom();
+        float f6 = 1.0f - ((w45Var.r - M) / (w45Var.K - M));
+        w45Var.w = f6;
+        float f7 = 0.0f;
+        w45Var.w = Utilities.i(f6, 1.0f, 0.0f);
+        int M2 = ol.M(16.0f) + p0.getBottom();
+        int i3 = w45Var.r;
+        if (i3 < M2) {
+            w45Var.r = M2;
+            i3 = M2;
+        }
+        float f8 = w45Var.y;
+        w45Var.y = 0.0f;
+        if (i3 < ol.M(30.0f) + M2) {
+            w45Var.y = ((ol.M(30.0f) + M2) - w45Var.r) / ol.M(30.0f);
+        }
+        if (w45Var.I) {
+            w45Var.y = 1.0f;
+            w45Var.w = 1.0f;
+        }
+        if (f8 != w45Var.y) {
+            w45Var.c.invalidate();
+        }
+        w45Var.t0(w45Var.w);
+        int measuredHeight = p0.getMeasuredHeight();
+        int i4 = w45Var.r;
+        int measuredHeight2 = as0Var.getMeasuredHeight();
+        na6 na6Var = (na6) as0Var.c;
+        FrameLayout frameLayout = (FrameLayout) as0Var.e;
+        TextView textView = (TextView) as0Var.b;
+        FrameLayout frameLayout2 = (FrameLayout) as0Var.d;
+        int M3 = ol.M(16.0f);
+        float max = Math.max((((((measuredHeight - w45Var.J) - textView.getMeasuredHeight()) / 2.0f) + w45Var.J) - as0Var.getTop()) - textView.getTop(), M3 + (i4 - ((measuredHeight2 + measuredHeight) - w45Var.J)));
+        as0Var.setTranslationY(max);
+        frameLayout2.setTranslationY(((-max) / 4.0f) + ol.M(16.0f) + ol.M(16.0f));
+        float f9 = w45Var.w;
+        float A = jg4.A(1.0f, f9, 0.4f, 0.6f);
+        if (f9 > 0.5f) {
+            f = (f9 - 0.5f) / 0.5f;
+        } else {
+            f = 0.0f;
+        }
+        float f10 = 1.0f - f;
+        frameLayout2.setScaleX(A);
+        frameLayout2.setScaleY(A);
+        frameLayout2.setAlpha(f10);
+        frameLayout.setAlpha(f10);
+        na6Var.setAlpha(f10);
+        if (w45Var.z0()) {
+            if (f10 > 0.0f) {
+                i2 = 0;
+            } else {
+                i2 = 4;
+            }
+            frameLayout2.setVisibility(i2);
+            frameLayout.setVisibility(i2);
+            na6Var.setVisibility(i2);
+        }
+        w45Var.e.setAlpha(1.0f - w45Var.w);
+        w45Var.e.setTranslationY((frameLayout2.getY() + as0Var.getY()) - ol.M(30.0f));
+        float M4 = ol.M(72.0f) - textView.getLeft();
+        float f11 = w45Var.w;
+        if (f11 > 0.3f) {
+            f2 = (f11 - 0.3f) / 0.7f;
+        } else {
+            f2 = 0.0f;
+        }
+        if (!w45Var.z0()) {
+            f7 = (1.0f - j63.h.getInterpolation(1.0f - f2)) * M4;
+        }
+        textView.setTranslationX(f7);
+        if (!w45Var.f) {
+            invalidate();
+        }
+        w45Var.a.d(0, (-getMeasuredWidth()) * 0.1f * w45Var.n, 0, getMeasuredWidth(), 0.0f, getMeasuredHeight());
+        if (w45Var.N) {
+            int themedColor = w45Var.getThemedColor(xtb.a7);
+            Paint paint2 = this.A0;
+            paint2.setColor(themedColor);
+            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint2);
+        } else {
+            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), w45Var.a.f);
+        }
+        int themedColor2 = w45Var.getThemedColor(xtb.j5);
+        if (w45Var.N) {
+            i = xtb.G6;
+        } else {
+            i = xtb.Kk;
+        }
+        int f12 = lo2.f(f10, themedColor2, w45Var.getThemedColor(i));
+        aVar = ((e) w45Var).actionBar;
+        if (aVar != null) {
+            aVar2 = ((e) w45Var).actionBar;
+            aVar2.getBackButton().setColorFilter(f12);
+        }
+        textView.setTextColor(f12);
+        paint.setAlpha((int) ((1.0f - f10) * 255.0f));
+        if (paint.getAlpha() > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        w45Var.s0(z);
+        int i5 = xtb.Jk;
+        stbVar = ((e) w45Var).resourceProvider;
+        setLightStatusBar(xtb.v(xtb.v0(i5, stbVar), paint.getColor()));
+        if (!w45Var.z0()) {
+            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), p0.getMeasuredHeight(), paint);
+        }
+        super.dispatchDraw(canvas);
+        if (f10 <= 0.01f && w45Var.n0()) {
+            ro5Var = ((e) w45Var).parentLayout;
+            ((ActionBarLayout) ro5Var).n(canvas, 255, p0.getMeasuredHeight());
         }
     }
 
-    public v45(ohc ohcVar, byte b) {
-        this.a = b;
-        this.b = ohcVar;
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        Layout layout;
+        float f;
+        a aVar2;
+        w45 w45Var = this.C0;
+        if (!w45Var.z0()) {
+            aVar = ((e) w45Var).actionBar;
+            if (aVar != null) {
+                aVar2 = ((e) w45Var).actionBar;
+                ImageView backButton = aVar2.getBackButton();
+                if (backButton != null && backButton.getVisibility() == 0) {
+                    if (motionEvent.getAction() == 0) {
+                        RectF rectF = ol.P;
+                        if (zoc.c(backButton, this, rectF) && rectF.contains(motionEvent.getX(), motionEvent.getY())) {
+                            this.z0 = true;
+                        }
+                    }
+                    if (this.z0) {
+                        boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
+                        if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
+                            return dispatchTouchEvent;
+                        }
+                        this.z0 = false;
+                        return dispatchTouchEvent;
+                    }
+                }
+            }
+            as0 as0Var = w45Var.E;
+            float x = as0Var.getX();
+            FrameLayout frameLayout = (FrameLayout) as0Var.e;
+            FrameLayout frameLayout2 = (FrameLayout) as0Var.d;
+            na6 na6Var = (na6) as0Var.c;
+            float x2 = na6Var.getX() + x;
+            float y = na6Var.getY() + as0Var.getY();
+            RectF rectF2 = ol.P;
+            rectF2.set(x2, y, na6Var.getMeasuredWidth() + x2, na6Var.getMeasuredHeight() + y);
+            if ((rectF2.contains(motionEvent.getX(), motionEvent.getY()) || this.x0) && !w45Var.c.J1 && (layout = na6Var.getLayout()) != null) {
+                CharSequence text = layout.getText();
+                f = 1.0f;
+                if (text instanceof Spanned) {
+                    Spanned spanned = (Spanned) text;
+                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) spanned.getSpans(0, spanned.length(), ClickableSpan.class);
+                    if (clickableSpanArr != null && clickableSpanArr.length > 0 && w45Var.y < 1.0f) {
+                        motionEvent.offsetLocation(-x2, -y);
+                        if (motionEvent.getAction() != 0 && motionEvent.getAction() != 2) {
+                            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                                this.x0 = false;
+                            }
+                        } else {
+                            this.x0 = true;
+                        }
+                        na6Var.dispatchTouchEvent(motionEvent);
+                        return true;
+                    }
+                }
+            } else {
+                f = 1.0f;
+            }
+            float x3 = frameLayout2.getX() + as0Var.getX();
+            float y2 = frameLayout2.getY() + as0Var.getY();
+            boolean isClickable = frameLayout2.isClickable();
+            rectF2.set(x3, y2, frameLayout2.getMeasuredWidth() + x3, frameLayout2.getMeasuredHeight() + y2);
+            if ((rectF2.contains(motionEvent.getX(), motionEvent.getY()) || this.w0) && !w45Var.c.J1 && isClickable && w45Var.y < f) {
+                motionEvent.offsetLocation(-x3, -y2);
+                if (motionEvent.getAction() != 0 && motionEvent.getAction() != 2) {
+                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        this.w0 = false;
+                    }
+                } else {
+                    this.w0 = true;
+                }
+                frameLayout2.dispatchTouchEvent(motionEvent);
+                return true;
+            }
+            float x4 = frameLayout.getX() + as0Var.getX();
+            float y3 = frameLayout.getY() + as0Var.getY();
+            rectF2.set(x4, y3, frameLayout.getMeasuredWidth() + x4, frameLayout.getMeasuredHeight() + y3);
+            if ((rectF2.contains(motionEvent.getX(), motionEvent.getY()) || this.y0) && !w45Var.c.J1 && w45Var.y < f) {
+                motionEvent.offsetLocation(-x4, -y3);
+                if (motionEvent.getAction() == 0) {
+                    this.y0 = true;
+                } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                    this.y0 = false;
+                }
+                frameLayout.dispatchTouchEvent(motionEvent);
+                if (this.y0) {
+                    return true;
+                }
+            }
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        w45 w45Var = this.C0;
+        if (view == w45Var.r0() && !w45Var.z0()) {
+            canvas.save();
+            canvas.clipRect(0, w45Var.p0().getBottom(), getMeasuredWidth(), getMeasuredHeight());
+            super.drawChild(canvas, view, j);
+            canvas.restore();
+            return true;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void onMeasure(int r6, int r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v45.onMeasure(int, int):void");
     }
 }

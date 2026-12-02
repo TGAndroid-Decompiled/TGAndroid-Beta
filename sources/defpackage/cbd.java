@@ -1,36 +1,30 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public abstract class cbd implements Runnable {
-    private final TaskCompletionSource a;
-
-    public cbd() {
-        this.a = null;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public abstract class cbd extends Binder implements IInterface {
+    public cbd(String str) {
+        attachInterface(this, str);
     }
 
-    public void a(Exception exc) {
-        TaskCompletionSource taskCompletionSource = this.a;
-        if (taskCompletionSource != null) {
-            taskCompletionSource.trySetException(exc);
+    public abstract boolean a(int i, Parcel parcel, Parcel parcel2, int i2);
+
+    @Override
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i > 16777215) {
+            if (super.onTransact(i, parcel, parcel2, i2)) {
+                return true;
+            }
+        } else {
+            parcel.enforceInterface(getInterfaceDescriptor());
         }
-    }
-
-    public abstract void b();
-
-    public final TaskCompletionSource c() {
-        return this.a;
+        return a(i, parcel, parcel2, i2);
     }
 
     @Override
-    public final void run() {
-        try {
-            b();
-        } catch (Exception e) {
-            a(e);
-        }
-    }
-
-    public cbd(TaskCompletionSource taskCompletionSource) {
-        this.a = taskCompletionSource;
+    public final IBinder asBinder() {
+        return this;
     }
 }

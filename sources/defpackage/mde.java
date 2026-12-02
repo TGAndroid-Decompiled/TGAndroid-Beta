@@ -1,15 +1,15 @@
 package defpackage;
-public final class mde implements hv7 {
+public final class mde implements xv7 {
     public static final mde a = new Object();
 
     static {
-        psb.z(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, new nhd(1)), 2)), 3)));
+        utb.y(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, new mid(1)), 2)), 3)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
+            yv7 yv7Var = (yv7) obj2;
             throw null;
         }
         throw new ClassCastException();

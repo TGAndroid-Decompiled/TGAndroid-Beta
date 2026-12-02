@@ -1,19 +1,25 @@
 package defpackage;
-public final class yo4 extends ey2 {
-    public Object a;
-    public int b;
-    public final zo4 c;
-    public vo4 d;
 
-    public yo4(zo4 zo4Var, dy2 dy2Var) {
-        super(dy2Var);
-        this.c = zo4Var;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class yo4 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final cp4 b;
+
+    public yo4(cp4 cp4Var, byte b) {
+        this.a = b;
+        this.b = cp4Var;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= Integer.MIN_VALUE;
-        return this.c.k(null, this);
+    public final void onAnimationEnd(Animator animator) {
+        switch (this.a) {
+            case 0:
+                es7.f(ygc.t0).d(new vl4(this, (byte) 6));
+                return;
+            default:
+                es7.f(ygc.t0).d(new vl4(this, (byte) 7));
+                return;
+        }
     }
 }

@@ -1,29 +1,18 @@
 package defpackage;
 
-import java.util.AbstractMap;
-public final class iod extends mkd {
-    public final nod h;
+import com.google.android.gms.common.api.Status;
+public final class iod implements tj9 {
+    public final byte a;
+    public final Status b;
 
-    public iod(nod nodVar) {
-        super((byte) 0);
-        this.h = nodVar;
+    public iod(Status status, byte b) {
+        this.a = b;
+        this.b = status;
     }
 
     @Override
-    public final Object get(int i) {
-        nod nodVar = this.h;
-        adf.a(i, nodVar.r ? 1 : 0);
-        Object[] objArr = nodVar.n;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    public final Status a() {
+        byte b = this.a;
+        return this.b;
     }
 }

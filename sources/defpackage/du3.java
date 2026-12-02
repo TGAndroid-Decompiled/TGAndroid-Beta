@@ -1,169 +1,264 @@
 package defpackage;
+public final class du3 implements Comparable {
+    public static final long b;
+    public static final long c;
+    public static final int d = 0;
+    public final long a;
 
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ProviderInfo;
-import android.os.Build;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.util.Log;
-import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
-public final class du3 {
-    public static Boolean d = null;
-    public static String e = null;
-    public static boolean f = false;
-    public static int g = -1;
-    public static Boolean h;
-    public static vhf l;
-    public static tjf m;
-    public final Context a;
-    public static final ThreadLocal i = new ThreadLocal();
-    public static final ba4 j = new ba4((byte) 4);
-    public static final bfd k = new Object();
-    public static final djd b = new Object();
-    public static final xld c = new xld((byte) 3);
-
-    public du3(Context context) {
-        this.a = context;
+    static {
+        int i = fu3.a;
+        b = mqe.a(4611686018427387903L);
+        c = mqe.a(-4611686018427387903L);
     }
 
-    public static int a(Context context, String str) {
-        try {
-            ClassLoader classLoader = context.getApplicationContext().getClassLoader();
-            StringBuilder sb = new StringBuilder(str.length() + 61);
-            sb.append("com.google.android.gms.dynamite.descriptors.");
-            sb.append(str);
-            sb.append(".ModuleDescriptor");
-            Class<?> loadClass = classLoader.loadClass(sb.toString());
-            Field declaredField = loadClass.getDeclaredField("MODULE_ID");
-            Field declaredField2 = loadClass.getDeclaredField("MODULE_VERSION");
-            if (!s0f.a(declaredField.get(null), str)) {
-                String valueOf = String.valueOf(declaredField.get(null));
-                StringBuilder sb2 = new StringBuilder(valueOf.length() + 50 + str.length() + 1);
-                sb2.append("Module descriptor id '");
-                sb2.append(valueOf);
-                sb2.append("' didn't match expected id '");
-                sb2.append(str);
-                sb2.append("'");
-                Log.e("DynamiteModule", sb2.toString());
-                return 0;
-            }
-            return declaredField2.getInt(null);
-        } catch (ClassNotFoundException unused) {
-            StringBuilder sb3 = new StringBuilder(str.length() + 45);
-            sb3.append("Local module descriptor class for ");
-            sb3.append(str);
-            sb3.append(" not found.");
-            Log.w("DynamiteModule", sb3.toString());
-            return 0;
-        } catch (Exception e2) {
-            Log.e("DynamiteModule", "Failed to load module descriptor class: ".concat(String.valueOf(e2.getMessage())));
-            return 0;
-        }
-    }
-
-    public static defpackage.du3 c(android.content.Context r29, defpackage.cu3 r30, java.lang.String r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.du3.c(android.content.Context, cu3, java.lang.String):du3");
-    }
-
-    public static int d(android.content.Context r13, java.lang.String r14, boolean r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.du3.d(android.content.Context, java.lang.String, boolean):int");
-    }
-
-    public static boolean e(Context context) {
-        int i2;
-        ApplicationInfo applicationInfo;
-        Boolean bool = Boolean.TRUE;
-        if (bool.equals(null) || bool.equals(h)) {
-            return true;
-        }
-        boolean z = false;
-        if (h == null) {
-            PackageManager packageManager = context.getPackageManager();
-            if (Build.VERSION.SDK_INT >= 29) {
-                i2 = 268435456;
-            } else {
-                i2 = 0;
-            }
-            ProviderInfo resolveContentProvider = packageManager.resolveContentProvider("com.google.android.gms.chimera", i2);
-            if (y25.b.c(context, 10000000) == 0 && resolveContentProvider != null && "com.google.android.gms".equals(resolveContentProvider.packageName)) {
-                z = true;
-            }
-            h = Boolean.valueOf(z);
-            if (z && (applicationInfo = resolveContentProvider.applicationInfo) != null && (applicationInfo.flags & 129) == 0) {
-                Log.i("DynamiteModule", "Non-system-image GmsCore APK, forcing V1");
-                f = true;
-            }
-        }
-        if (!z) {
-            Log.e("DynamiteModule", "Invalid GmsCore APK, remote loading disabled.");
-        }
-        return z;
-    }
-
-    public static int f(android.content.Context r14, java.lang.String r15, boolean r16, boolean r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.du3.f(android.content.Context, java.lang.String, boolean, boolean):int");
-    }
-
-    public static void g(ClassLoader classLoader) {
-        try {
-            tjf tjfVar = null;
-            IBinder iBinder = (IBinder) classLoader.loadClass("com.google.android.gms.dynamiteloader.DynamiteLoaderV2").getConstructor(null).newInstance(null);
-            if (iBinder != null) {
-                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamite.IDynamiteLoaderV2");
-                if (queryLocalInterface instanceof tjf) {
-                    tjfVar = (tjf) queryLocalInterface;
+    public static final void a(StringBuilder sb, int i, int i2, int i3, String str, boolean z) {
+        CharSequence charSequence;
+        sb.append(i);
+        if (i2 != 0) {
+            sb.append('.');
+            String valueOf = String.valueOf(i2);
+            valueOf.getClass();
+            if (i3 >= 0) {
+                if (i3 <= valueOf.length()) {
+                    charSequence = valueOf.subSequence(0, valueOf.length());
                 } else {
-                    tjfVar = new o9d(iBinder, "com.google.android.gms.dynamite.IDynamiteLoaderV2", (byte) 4);
+                    StringBuilder sb2 = new StringBuilder(i3);
+                    int length = i3 - valueOf.length();
+                    int i4 = 1;
+                    if (1 <= length) {
+                        while (true) {
+                            sb2.append('0');
+                            if (i4 == length) {
+                                break;
+                            }
+                            i4++;
+                        }
+                    }
+                    sb2.append((CharSequence) valueOf);
+                    charSequence = sb2;
                 }
-            }
-            m = tjfVar;
-        } catch (ClassNotFoundException | IllegalAccessException | InstantiationException | NoSuchMethodException | InvocationTargetException e2) {
-            throw new Exception("Failed to instantiate dynamite loader", e2);
-        }
-    }
-
-    public static vhf h(Context context) {
-        vhf vhfVar;
-        synchronized (du3.class) {
-            vhf vhfVar2 = l;
-            if (vhfVar2 != null) {
-                return vhfVar2;
-            }
-            try {
-                IBinder iBinder = (IBinder) context.createPackageContext("com.google.android.gms", 3).getClassLoader().loadClass("com.google.android.gms.chimera.container.DynamiteLoaderImpl").newInstance();
-                if (iBinder == null) {
-                    vhfVar = 0;
-                } else {
-                    IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamite.IDynamiteLoader");
-                    if (queryLocalInterface instanceof vhf) {
-                        vhfVar = (vhf) queryLocalInterface;
-                    } else {
-                        vhfVar = new o9d(iBinder, "com.google.android.gms.dynamite.IDynamiteLoader", (byte) 4);
+                String obj = charSequence.toString();
+                int i5 = -1;
+                int length2 = obj.length() - 1;
+                if (length2 >= 0) {
+                    while (true) {
+                        int i6 = length2 - 1;
+                        if (obj.charAt(length2) != '0') {
+                            i5 = length2;
+                            break;
+                        } else if (i6 < 0) {
+                            break;
+                        } else {
+                            length2 = i6;
+                        }
                     }
                 }
-                if (vhfVar != 0) {
-                    l = vhfVar;
-                    return vhfVar;
+                int i7 = i5 + 1;
+                if (!z && i7 < 3) {
+                    sb.append((CharSequence) obj, 0, i7);
+                } else {
+                    sb.append((CharSequence) obj, 0, ((i5 + 3) / 3) * 3);
                 }
-            } catch (Exception e2) {
-                String message = e2.getMessage();
-                StringBuilder sb = new StringBuilder(String.valueOf(message).length() + 45);
-                sb.append("Failed to load IDynamiteLoader from GmsCore: ");
-                sb.append(message);
-                Log.e("DynamiteModule", sb.toString());
+            } else {
+                of6.i(jg4.n(i3, "Desired length ", " is less than zero."));
+                return;
             }
-            return null;
         }
+        sb.append(str);
     }
 
-    public final IBinder b(String str) {
-        try {
-            return (IBinder) this.a.getClassLoader().loadClass(str).newInstance();
-        } catch (ClassNotFoundException | IllegalAccessException | InstantiationException e2) {
-            throw new Exception("Failed to instantiate module class: ".concat(str), e2);
+    public static int b(long j, long j2) {
+        long j3 = j ^ j2;
+        if (j3 >= 0 && (((int) j3) & 1) != 0) {
+            int i = (((int) j) & 1) - (((int) j2) & 1);
+            if (j < 0) {
+                return -i;
+            }
+            return i;
         }
+        int i2 = (j > j2 ? 1 : (j == j2 ? 0 : -1));
+        if (i2 < 0) {
+            return -1;
+        }
+        if (i2 != 0) {
+            return 1;
+        }
+        return 0;
+    }
+
+    public static final boolean c(long j) {
+        if (j != b && j != c) {
+            return false;
+        }
+        return true;
+    }
+
+    public static final long d(long j, hu3 hu3Var) {
+        hu3 hu3Var2;
+        if (j == b) {
+            return Long.MAX_VALUE;
+        }
+        if (j == c) {
+            return Long.MIN_VALUE;
+        }
+        long j2 = j >> 1;
+        if ((((int) j) & 1) == 0) {
+            hu3Var2 = hu3.NANOSECONDS;
+        } else {
+            hu3Var2 = hu3.MILLISECONDS;
+        }
+        return hu3Var.a.convert(j2, hu3Var2.a);
+    }
+
+    @Override
+    public final int compareTo(Object obj) {
+        return b(this.a, ((du3) obj).a);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof du3) {
+            if (this.a != ((du3) obj).a) {
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        long j = this.a;
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public final String toString() {
+        boolean z;
+        int d2;
+        int d3;
+        int d4;
+        long j;
+        int i;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        long j2 = this.a;
+        int i2 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
+        if (i2 == 0) {
+            return "0s";
+        }
+        if (j2 == b) {
+            return "Infinity";
+        }
+        if (j2 == c) {
+            return "-Infinity";
+        }
+        int i3 = 0;
+        if (i2 < 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        StringBuilder sb = new StringBuilder();
+        if (z) {
+            sb.append('-');
+        }
+        if (i2 < 0) {
+            j2 = (((int) j2) & 1) + ((-(j2 >> 1)) << 1);
+            int i4 = fu3.a;
+        }
+        long d5 = d(j2, hu3.DAYS);
+        if (c(j2)) {
+            d2 = 0;
+        } else {
+            d2 = (int) (d(j2, hu3.HOURS) % 24);
+        }
+        if (c(j2)) {
+            d3 = 0;
+        } else {
+            d3 = (int) (d(j2, hu3.MINUTES) % 60);
+        }
+        if (c(j2)) {
+            d4 = 0;
+        } else {
+            d4 = (int) (d(j2, hu3.SECONDS) % 60);
+        }
+        if (c(j2)) {
+            i = 0;
+        } else {
+            int i5 = ((int) j2) & 1;
+            long j3 = j2 >> 1;
+            if (i5 == 1) {
+                j = (j3 % 1000) * 1000000;
+            } else {
+                j = j3 % 1000000000;
+            }
+            i = (int) j;
+        }
+        if (d5 != 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (d2 != 0) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        if (d3 != 0) {
+            z4 = true;
+        } else {
+            z4 = false;
+        }
+        if (d4 == 0 && i == 0) {
+            z5 = false;
+        } else {
+            z5 = true;
+        }
+        if (z2) {
+            sb.append(d5);
+            sb.append('d');
+            i3 = 1;
+        }
+        if (z3 || (z2 && (z4 || z5))) {
+            int i6 = i3 + 1;
+            if (i3 > 0) {
+                sb.append(' ');
+            }
+            sb.append(d2);
+            sb.append('h');
+            i3 = i6;
+        }
+        if (z4 || (z5 && (z3 || z2))) {
+            int i7 = i3 + 1;
+            if (i3 > 0) {
+                sb.append(' ');
+            }
+            sb.append(d3);
+            sb.append('m');
+            i3 = i7;
+        }
+        if (z5) {
+            int i8 = i3 + 1;
+            if (i3 > 0) {
+                sb.append(' ');
+            }
+            if (d4 == 0 && !z2 && !z3 && !z4) {
+                if (i >= 1000000) {
+                    a(sb, i / 1000000, i % 1000000, 6, "ms", false);
+                } else if (i >= 1000) {
+                    a(sb, i / 1000, i % 1000, 3, "us", false);
+                } else {
+                    sb.append(i);
+                    sb.append("ns");
+                }
+            } else {
+                a(sb, d4, i, 9, "s", false);
+            }
+            i3 = i8;
+        }
+        if (z && i3 > 1) {
+            sb.insert(1, '(').append(')');
+        }
+        return sb.toString();
     }
 }

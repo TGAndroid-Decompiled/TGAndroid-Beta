@@ -1,29 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class sr9 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+import android.content.Context;
+import android.view.View;
+public final class sr9 extends bec {
+    public static final int b = 0;
 
-    public sr9(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    static {
+        bec.h(new bec());
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sr9.run():void");
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        ((ur9) view).d((jl0) cecVar.H, (rr9) cecVar.I, cecVar.s);
     }
 
-    public sr9(Object obj, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = tL_error;
-        this.c = tLObject;
+    @Override
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        ur9 ur9Var = new ur9(context, stbVar);
+        ur9Var.setBackground(new em9(xtb.v0(xtb.d6, stbVar)));
+        return ur9Var;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

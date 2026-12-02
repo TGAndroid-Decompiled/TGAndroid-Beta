@@ -1,22 +1,19 @@
 package defpackage;
-
-import java.util.concurrent.CancellationException;
-public final class q3e {
-    public static final q3e b;
-    public static final q3e c;
-    public final CancellationException a;
-
-    static {
-        if (hff.d) {
-            c = null;
-            b = null;
-            return;
+public abstract class q3e {
+    public static int a(int i) {
+        if (i != 0) {
+            if (i != 90) {
+                if (i != 180) {
+                    if (i == 270) {
+                        return 3;
+                    }
+                    of6.i(dn9.k(i, "Invalid rotation: "));
+                    return 0;
+                }
+                return 2;
+            }
+            return 1;
         }
-        c = new q3e(null);
-        b = new q3e(null);
-    }
-
-    public q3e(CancellationException cancellationException) {
-        this.a = cancellationException;
+        return 0;
     }
 }

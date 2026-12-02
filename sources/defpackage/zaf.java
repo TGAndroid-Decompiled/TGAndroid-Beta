@@ -1,93 +1,184 @@
 package defpackage;
-public abstract class zaf {
-    public static final kbf a;
 
-    static {
-        kbf kbfVar;
-        if (saf.e && saf.d && !soe.a()) {
-            kbfVar = new kbf((byte) 1);
-        } else {
-            kbfVar = new kbf((byte) 0);
-        }
-        a = kbfVar;
+import java.io.IOException;
+import java.util.Arrays;
+public final class zaf {
+    public static final zaf f = new zaf(0, new int[0], new Object[0], false);
+    public int a;
+    public int[] b;
+    public Object[] c;
+    public int d = -1;
+    public boolean e;
+
+    public zaf(int i, int[] iArr, Object[] objArr, boolean z) {
+        this.a = i;
+        this.b = iArr;
+        this.c = objArr;
+        this.e = z;
     }
 
-    public static int a(String str) {
-        int length = str.length();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < length && str.charAt(i2) < 128) {
-            i2++;
-        }
-        int i3 = length;
-        while (true) {
-            if (i2 >= length) {
-                break;
+    public static zaf b() {
+        return new zaf(0, new int[8], new Object[8], true);
+    }
+
+    public final void a(int i, Object obj) {
+        int i2;
+        if (this.e) {
+            int i3 = this.a;
+            int[] iArr = this.b;
+            if (i3 == iArr.length) {
+                if (i3 < 4) {
+                    i2 = 8;
+                } else {
+                    i2 = i3 >> 1;
+                }
+                int i4 = i3 + i2;
+                this.b = Arrays.copyOf(iArr, i4);
+                this.c = Arrays.copyOf(this.c, i4);
             }
-            char charAt = str.charAt(i2);
-            if (charAt < 2048) {
-                i3 += (127 - charAt) >>> 31;
-                i2++;
-            } else {
-                int length2 = str.length();
-                while (i2 < length2) {
-                    char charAt2 = str.charAt(i2);
-                    if (charAt2 < 2048) {
-                        i += (127 - charAt2) >>> 31;
-                    } else {
-                        i += 2;
-                        if (55296 <= charAt2 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i2) >= 65536) {
-                                i2++;
+            int[] iArr2 = this.b;
+            int i5 = this.a;
+            iArr2[i5] = i;
+            this.c[i5] = obj;
+            this.a = i5 + 1;
+            return;
+        }
+        h7d.b();
+    }
+
+    public final void c(yc9 yc9Var) {
+        if (this.a != 0) {
+            yc9Var.getClass();
+            tue tueVar = (tue) yc9Var.b;
+            for (int i = 0; i < this.a; i++) {
+                int i2 = this.b[i];
+                Object obj = this.c[i];
+                int i3 = i2 >>> 3;
+                int i4 = i2 & 7;
+                if (i4 != 0) {
+                    if (i4 != 1) {
+                        if (i4 != 2) {
+                            if (i4 != 3) {
+                                if (i4 == 5) {
+                                    int intValue = ((Integer) obj).intValue();
+                                    tueVar.c(i3, 5);
+                                    tueVar.l(intValue);
+                                } else {
+                                    knb.h(new IOException("Protocol message tag had invalid wire type."));
+                                    return;
+                                }
                             } else {
-                                throw new ibf(i2, length2);
+                                tueVar.c(i3, 3);
+                                ((zaf) obj).c(yc9Var);
+                                tueVar.c(i3, 4);
                             }
+                        } else {
+                            yc9Var.s(i3, (aue) obj);
                         }
+                    } else {
+                        long longValue = ((Long) obj).longValue();
+                        tueVar.c(i3, 1);
+                        tueVar.j(longValue);
+                    }
+                } else {
+                    long longValue2 = ((Long) obj).longValue();
+                    tueVar.c(i3, 0);
+                    tueVar.d(longValue2);
+                }
+            }
+        }
+    }
+
+    public final int d() {
+        int n;
+        int i = this.d;
+        if (i != -1) {
+            return i;
+        }
+        int i2 = 0;
+        for (int i3 = 0; i3 < this.a; i3++) {
+            int i4 = this.b[i3];
+            int i5 = i4 >>> 3;
+            int i6 = i4 & 7;
+            if (i6 != 0) {
+                if (i6 != 1) {
+                    if (i6 != 2) {
+                        if (i6 != 3) {
+                            if (i6 == 5) {
+                                ((Integer) this.c[i3]).getClass();
+                                n = tue.v(i5);
+                            } else {
+                                cqa.k(new IOException("Protocol message tag had invalid wire type."));
+                                return 0;
+                            }
+                        } else {
+                            i2 = ((zaf) this.c[i3]).d() + (tue.m(i5) << 1) + i2;
+                        }
+                    } else {
+                        n = tue.i(i5, (aue) this.c[i3]);
+                    }
+                } else {
+                    ((Long) this.c[i3]).getClass();
+                    n = tue.r(i5);
+                }
+            } else {
+                n = tue.n(i5, ((Long) this.c[i3]).longValue());
+            }
+            i2 = n + i2;
+        }
+        this.d = i2;
+        return i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || !(obj instanceof zaf)) {
+            return false;
+        }
+        zaf zafVar = (zaf) obj;
+        int i = this.a;
+        if (i == zafVar.a) {
+            int[] iArr = this.b;
+            int[] iArr2 = zafVar.b;
+            int i2 = 0;
+            while (true) {
+                if (i2 < i) {
+                    if (iArr[i2] != iArr2[i2]) {
+                        break;
                     }
                     i2++;
+                } else {
+                    Object[] objArr = this.c;
+                    Object[] objArr2 = zafVar.c;
+                    int i3 = this.a;
+                    for (int i4 = 0; i4 < i3; i4++) {
+                        if (objArr[i4].equals(objArr2[i4])) {
+                        }
+                    }
+                    return true;
                 }
-                i3 += i;
             }
         }
-        if (i3 >= length) {
-            return i3;
-        }
-        StringBuilder sb = new StringBuilder(54);
-        sb.append("UTF-8 length does not fit in int: ");
-        sb.append(i3 + 4294967296L);
-        throw new IllegalArgumentException(sb.toString());
+        return false;
     }
 
-    public static int b(int i, int i2, byte[] bArr) {
-        int i3;
-        int i4 = bArr[i - 1];
-        int i5 = i2 - i;
-        if (i5 != 0) {
-            if (i5 != 1) {
-                if (i5 == 2) {
-                    int i6 = bArr[i];
-                    int i7 = bArr[i + 1];
-                    if (i4 > -12 || i6 > -65 || i7 > -65) {
-                        return -1;
-                    }
-                    i4 ^= i6 << 8;
-                    i3 = i7 << 16;
-                } else {
-                    a95.g();
-                    return 0;
-                }
-            } else {
-                int i8 = bArr[i];
-                if (i4 > -12 || i8 > -65) {
-                    return -1;
-                }
-                i3 = i8 << 8;
-            }
-            return i4 ^ i3;
-        } else if (i4 > -12) {
-            return -1;
-        } else {
-            return i4;
+    public final int hashCode() {
+        int i = this.a;
+        int i2 = (i + 527) * 31;
+        int[] iArr = this.b;
+        int i3 = 17;
+        int i4 = 17;
+        for (int i5 = 0; i5 < i; i5++) {
+            i4 = (i4 * 31) + iArr[i5];
         }
+        int i6 = (i2 + i4) * 31;
+        Object[] objArr = this.c;
+        int i7 = this.a;
+        for (int i8 = 0; i8 < i7; i8++) {
+            i3 = (i3 * 31) + objArr[i8].hashCode();
+        }
+        return i6 + i3;
     }
 }

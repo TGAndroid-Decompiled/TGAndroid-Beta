@@ -1,35 +1,37 @@
 package defpackage;
-public final class je6 implements Runnable {
-    public final byte a;
-    public final ue6 b;
-    public final int c;
 
-    public je6(ue6 ue6Var, int i, byte b) {
-        this.a = b;
-        this.b = ue6Var;
-        this.c = i;
+import android.net.Uri;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
+public final class je6 {
+    public static final AtomicLong h = new AtomicLong();
+    public final long a;
+    public final m93 b;
+    public final Uri c;
+    public final Map d;
+    public final long e;
+    public final long f;
+    public final long g;
+
+    public je6(ie6 ie6Var) {
+        this.a = ie6Var.a;
+        this.b = ie6Var.b;
+        this.c = ie6Var.d;
+        this.d = ie6Var.e;
+        this.e = ie6Var.c;
+        this.f = ie6Var.f;
+        this.g = ie6Var.g;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ue6 ue6Var = this.b;
-        switch (b) {
-            case 0:
-                ue6Var.P = false;
-                ue6Var.j(i);
-                return;
-            case 1:
-                ue6Var.P = false;
-                ue6Var.j(i);
-                return;
-            case 2:
-                ue6Var.Z0(i, null, true, null);
-                return;
-            default:
-                ue6Var.Z0(i, null, true, null);
-                return;
-        }
+    public final ie6 a() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.b = this.b;
+        obj.d = this.c;
+        obj.e = this.d;
+        obj.c = this.e;
+        obj.f = this.f;
+        obj.g = this.g;
+        return obj;
     }
 }

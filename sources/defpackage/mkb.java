@@ -1,13 +1,10 @@
 package defpackage;
-public final class mkb {
-    public final float a;
-    public final float b;
-    public final float c;
-    public float d;
+public interface mkb {
+    public static final kqf B = new kqf((byte) 26);
 
-    public mkb(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
-    }
+    int B(dr4 dr4Var);
+
+    boolean k(dr4 dr4Var);
+
+    okb w(dr4 dr4Var);
 }

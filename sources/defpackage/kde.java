@@ -1,7 +1,17 @@
 package defpackage;
+public final class kde implements xv7 {
+    public static final kde a = new Object();
 
-import java.util.List;
-import java.util.RandomAccess;
-public interface kde extends List, RandomAccess {
-    kde zzd(int i);
+    static {
+        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

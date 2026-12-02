@@ -1,52 +1,109 @@
 package defpackage;
-
-import java.util.Arrays;
 public abstract class ikd {
-    public static kv4[] a(kv4[] kv4VarArr, kv4[] kv4VarArr2, long[] jArr) {
-        kv4[] kv4VarArr3 = (kv4[]) kv4VarArr2.clone();
-        Arrays.sort(kv4VarArr3, new i13((byte) 22));
-        long[] jArr2 = new long[kv4VarArr3.length];
-        for (int i = 0; i < kv4VarArr3.length; i++) {
-            jArr2[i] = kv4VarArr3[i].b();
-        }
-        kv4[] kv4VarArr4 = new kv4[kv4VarArr.length];
-        int i2 = 0;
-        boolean z = false;
-        for (kv4 kv4Var : kv4VarArr) {
-            long b = kv4Var.b();
-            int binarySearch = Arrays.binarySearch(jArr2, b);
-            if (binarySearch >= 0) {
-                if (kv4Var.c(kv4VarArr3[binarySearch])) {
-                    kv4VarArr3[binarySearch] = kv4Var;
+    public static final int[] a = {4, 6, 6, 8, 8, 8, 8, 8, 8, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12};
+
+    public static void a(pk0 pk0Var, int i, int i2) {
+        for (int i3 = 0; i3 < i2; i3 += 2) {
+            int i4 = i - i3;
+            int i5 = i4;
+            while (true) {
+                int i6 = i + i3;
+                if (i5 <= i6) {
+                    pk0Var.c(i5, i4);
+                    pk0Var.c(i5, i6);
+                    pk0Var.c(i4, i5);
+                    pk0Var.c(i6, i5);
+                    i5++;
                 }
-                z = true;
+            }
+        }
+        int i7 = i - i2;
+        pk0Var.c(i7, i7);
+        int i8 = i7 + 1;
+        pk0Var.c(i8, i7);
+        pk0Var.c(i7, i8);
+        int i9 = i + i2;
+        pk0Var.c(i9, i7);
+        pk0Var.c(i9, i8);
+        pk0Var.c(i9, i9 - 1);
+    }
+
+    public static ok0 b(ok0 ok0Var, int i, int i2) {
+        ux4 ux4Var;
+        int i3;
+        int i4 = ok0Var.b / i2;
+        if (i2 != 4) {
+            if (i2 != 6) {
+                if (i2 != 8) {
+                    if (i2 != 10) {
+                        if (i2 == 12) {
+                            ux4Var = ux4.h;
+                        } else {
+                            of6.i(dn9.k(i2, "Unsupported word size "));
+                            return null;
+                        }
+                    } else {
+                        ux4Var = ux4.i;
+                    }
+                } else {
+                    ux4Var = ux4.m;
+                }
             } else {
-                if (Arrays.binarySearch(jArr, b) >= 0) {
-                    kv4VarArr4[i2] = kv4Var;
-                    i2++;
+                ux4Var = ux4.j;
+            }
+        } else {
+            ux4Var = ux4.k;
+        }
+        tp4 tp4Var = new tp4(ux4Var);
+        int i5 = i / i2;
+        int[] iArr = new int[i5];
+        int i6 = ok0Var.b / i2;
+        for (int i7 = 0; i7 < i6; i7++) {
+            int i8 = 0;
+            for (int i9 = 0; i9 < i2; i9++) {
+                if (ok0Var.d((i7 * i2) + i9)) {
+                    i3 = 1 << ((i2 - i9) - 1);
+                } else {
+                    i3 = 0;
                 }
-                z = true;
+                i8 |= i3;
             }
+            iArr[i7] = i8;
         }
-        kv4[] kv4VarArr5 = new kv4[kv4VarArr3.length];
-        int i3 = 0;
-        for (kv4 kv4Var2 : kv4VarArr3) {
-            if (Arrays.binarySearch(jArr, kv4Var2.b()) >= 0) {
-                kv4VarArr5[i3] = kv4Var2;
-                i3++;
-            }
+        tp4Var.W(iArr, i5 - i4);
+        ok0 ok0Var2 = new ok0();
+        ok0Var2.b(0, i % i2);
+        for (int i10 = 0; i10 < i5; i10++) {
+            ok0Var2.b(iArr[i10], i2);
         }
-        i13 i13Var = kv4.k;
-        Arrays.sort(kv4VarArr5, 0, i3, i13Var);
-        if (!z) {
-            for (int i4 = 0; i4 < i3; i4++) {
-                kv4 kv4Var3 = kv4VarArr5[i4];
-                int binarySearch2 = Arrays.binarySearch(kv4VarArr, kv4Var3, i13Var);
-                if (binarySearch2 >= 0 && kv4VarArr[binarySearch2] == kv4Var3) {
+        return ok0Var2;
+    }
+
+    public static ok0 c(ok0 ok0Var, int i) {
+        ok0 ok0Var2 = new ok0();
+        int i2 = ok0Var.b;
+        int i3 = (1 << i) - 2;
+        int i4 = 0;
+        while (i4 < i2) {
+            int i5 = 0;
+            for (int i6 = 0; i6 < i; i6++) {
+                int i7 = i4 + i6;
+                if (i7 >= i2 || ok0Var.d(i7)) {
+                    i5 |= 1 << ((i - 1) - i6);
                 }
             }
-            return kv4VarArr;
+            int i8 = i5 & i3;
+            if (i8 == i3) {
+                ok0Var2.b(i8, i);
+            } else if (i8 == 0) {
+                ok0Var2.b(i5 | 1, i);
+            } else {
+                ok0Var2.b(i5, i);
+                i4 += i;
+            }
+            i4--;
+            i4 += i;
         }
-        return jw4.e(kv4VarArr4, i2, kv4VarArr5, 0, i3);
+        return ok0Var2;
     }
 }

@@ -1,12 +1,31 @@
 package defpackage;
-public abstract class caf {
-    public static int a(Object obj) {
-        int hashCode;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
+
+import android.content.Context;
+public final class caf implements y8f {
+    public final f66 a;
+    public final p7f b;
+
+    public caf(Context context, p7f p7fVar) {
+        this.b = p7fVar;
+        o61 o61Var = o61.e;
+        gbc.b(context);
+        ebc c = gbc.a().c(o61Var);
+        if (o61.d.contains(new q54("json"))) {
+            new f66(new s9f(c, (byte) 0));
         }
-        return (int) (Integer.rotateLeft((int) (hashCode * (-862048943)), 15) * 461845907);
+        this.a = new f66(new s9f(c, (byte) 1));
+    }
+
+    @Override
+    public final void a(dy dyVar) {
+        ma0 ma0Var;
+        this.b.getClass();
+        fbc fbcVar = (fbc) this.a.get();
+        if (dyVar.b) {
+            ma0Var = ma0.a(dyVar.k());
+        } else {
+            ma0Var = new ma0(null, dyVar.k(), wr8.b, null);
+        }
+        fbcVar.a(ma0Var, new knb((byte) 20));
     }
 }

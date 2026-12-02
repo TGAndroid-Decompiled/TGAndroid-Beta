@@ -1,10 +1,9 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class gd9 implements Serializable {
-    public boolean a;
-
-    public final String toString() {
-        return String.valueOf(this.a);
-    }
+import java.util.ArrayList;
+public final class gd9 {
+    public final ArrayList a = new ArrayList();
+    public byte b = 20;
+    public long c = 0;
+    public long d = 0;
 }

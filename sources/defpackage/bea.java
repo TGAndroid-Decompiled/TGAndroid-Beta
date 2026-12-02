@@ -1,24 +1,24 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.Switch;
-public final class bea implements View.OnClickListener {
-    public final qz1 a;
-    public final TLRPC.TL_authorization b;
-    public final dea c;
+import java.util.List;
+public interface bea {
+    String a();
 
-    public bea(dea deaVar, qz1 qz1Var, TLRPC.TL_authorization tL_authorization) {
-        this.c = deaVar;
-        this.a = qz1Var;
-        this.b = tL_authorization;
-    }
+    boolean c();
 
-    @Override
-    public final void onClick(View view) {
-        Switch r3 = (Switch) this.a.f;
-        r3.c(!r3.h, true);
-        this.b.call_requests_disabled = !r3.h;
-        this.c.z0();
-    }
+    int d(String str);
+
+    i5f e();
+
+    int f();
+
+    String g(int i);
+
+    List getAnnotations();
+
+    List h(int i);
+
+    bea i(int i);
+
+    boolean isInline();
 }

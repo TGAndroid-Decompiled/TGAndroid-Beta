@@ -1,32 +1,35 @@
 package defpackage;
 
-import org.webrtc.SurfaceTextureHelper;
-public final class alb implements Runnable {
-    public final byte a;
-    public final SurfaceTextureHelper b;
+import android.text.StaticLayout;
+import java.util.ArrayList;
+public final class alb {
+    public final stb a;
+    public StaticLayout b;
+    public final ArrayList c = new ArrayList(2);
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
 
-    public alb(SurfaceTextureHelper surfaceTextureHelper, byte b) {
-        this.a = b;
-        this.b = surfaceTextureHelper;
+    public alb(stb stbVar) {
+        this.a = stbVar;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        SurfaceTextureHelper surfaceTextureHelper = this.b;
-        switch (b) {
-            case 0:
-                SurfaceTextureHelper.c(surfaceTextureHelper);
-                return;
-            case 1:
-                SurfaceTextureHelper.b(surfaceTextureHelper);
-                return;
-            case 2:
-                SurfaceTextureHelper.a(surfaceTextureHelper);
-                return;
-            default:
-                SurfaceTextureHelper.g(surfaceTextureHelper);
-                return;
+    public static void b(StringBuilder sb, int i, boolean z) {
+        if (sb.length() > 0) {
+            if (z) {
+                sb.append(' ');
+                sb.append(pf6.M0(2131743984, null));
+                sb.append(' ');
+            } else {
+                sb.append(", ");
+            }
         }
+        sb.append(pf6.M0(i, null));
+    }
+
+    public final void a(defpackage.t87 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.alb.a(t87):void");
     }
 }

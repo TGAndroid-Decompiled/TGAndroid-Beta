@@ -1,29 +1,41 @@
 package defpackage;
-public final class ra0 {
-    public String a;
-    public int b;
-    public String c;
-    public String d;
-    public long e;
-    public long f;
-    public String g;
-    public byte h;
+public final class ra0 extends da4 {
+    public final Integer a;
 
-    public final sa0 a() {
-        if (this.h == 3 && this.b != 0) {
-            return new sa0(this.a, this.b, this.c, this.d, this.e, this.f, this.g);
+    public ra0(Integer num) {
+        this.a = num;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.b == 0) {
-            sb.append(" registrationStatus");
+        if (!(obj instanceof da4)) {
+            return false;
         }
-        if ((this.h & 1) == 0) {
-            sb.append(" expiresInSecs");
+        Integer num = this.a;
+        ra0 ra0Var = (ra0) ((da4) obj);
+        if (num == null) {
+            if (ra0Var.a == null) {
+                return true;
+            }
+            return false;
         }
-        if ((this.h & 2) == 0) {
-            sb.append(" tokenCreationEpochInSecs");
+        return num.equals(ra0Var.a);
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        Integer num = this.a;
+        if (num == null) {
+            hashCode = 0;
+        } else {
+            hashCode = num.hashCode();
         }
-        rmb.g(et2.n("Missing required properties:", sb));
-        return null;
+        return 1000003 ^ hashCode;
+    }
+
+    public final String toString() {
+        return "ExternalPRequestContext{originAssociatedProductId=" + this.a + "}";
     }
 }

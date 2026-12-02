@@ -1,48 +1,34 @@
 package defpackage;
+public final class w80 extends wk2 {
+    public final t80 a;
 
-import java.util.List;
-public final class w80 {
-    public String a;
-    public String b;
-    public String c;
-    public long d;
-    public Long e;
-    public boolean f;
-    public y80 g;
-    public x90 h;
-    public w90 i;
-    public b90 j;
-    public List k;
-    public int l;
-    public byte m;
+    public w80(t80 t80Var) {
+        this.a = t80Var;
+    }
 
-    public final x80 a() {
-        String str;
-        String str2;
-        y80 y80Var;
-        if (this.m == 7 && (str = this.a) != null && (str2 = this.b) != null && (y80Var = this.g) != null) {
-            return new x80(str, str2, this.c, this.d, this.e, this.f, y80Var, this.h, this.i, this.j, this.k, this.l);
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof wk2) {
+                wk2 wk2Var = (wk2) obj;
+                Object obj2 = vk2.a;
+                if (obj2.equals(obj2)) {
+                    if (this.a.equals(((w80) wk2Var).a)) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" generator");
-        }
-        if (this.b == null) {
-            sb.append(" identifier");
-        }
-        if ((this.m & 1) == 0) {
-            sb.append(" startedAt");
-        }
-        if ((this.m & 2) == 0) {
-            sb.append(" crashed");
-        }
-        if (this.g == null) {
-            sb.append(" app");
-        }
-        if ((this.m & 4) == 0) {
-            sb.append(" generatorType");
-        }
-        rmb.g(et2.n("Missing required properties:", sb));
-        return null;
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((vk2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "ClientInfo{clientType=" + vk2.a + ", androidClientInfo=" + this.a + "}";
     }
 }

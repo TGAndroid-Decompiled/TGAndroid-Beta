@@ -1,76 +1,88 @@
 package defpackage;
 
-import android.content.ContentResolver;
-import android.net.Uri;
-import java.util.HashMap;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.regex.Pattern;
-public abstract class yrf {
-    public static HashMap f;
-    public static Object k;
-    public static boolean l;
-    public static final Uri a = Uri.parse("content://com.google.android.gsf.gservices");
-    public static final Uri b = Uri.parse("content://com.google.android.gsf.gservices/prefix");
-    public static final Pattern c = Pattern.compile("^(1|true|t|on|yes|y)$", 2);
-    public static final Pattern d = Pattern.compile("^(0|false|f|off|no|n)$", 2);
-    public static final AtomicBoolean e = new AtomicBoolean();
-    public static final HashMap g = new HashMap();
-    public static final HashMap h = new HashMap();
-    public static final HashMap i = new HashMap();
-    public static final HashMap j = new HashMap();
-    public static final String[] m = new String[0];
+import j$.util.concurrent.ConcurrentHashMap;
+import java.nio.charset.Charset;
+public final class yrf {
+    public static final yrf c = new yrf();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final sfd a = new sfd((byte) 2);
 
-    public static Object a(HashMap hashMap, String str, Object obj) {
-        synchronized (yrf.class) {
-            if (hashMap.containsKey(str)) {
-                Object obj2 = hashMap.get(str);
-                if (obj2 != null) {
-                    obj = obj2;
+    public final bsf a(Class cls) {
+        boolean z;
+        bsf j;
+        Class cls2;
+        Charset charset = mqf.a;
+        if (cls != null) {
+            ConcurrentHashMap concurrentHashMap = this.b;
+            bsf bsfVar = (bsf) concurrentHashMap.get(cls);
+            if (bsfVar == null) {
+                Class cls3 = csf.a;
+                if (!dqf.class.isAssignableFrom(cls) && (cls2 = csf.a) != null && !cls2.isAssignableFrom(cls)) {
+                    of6.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+                    return null;
                 }
-                return obj;
+                asf zzb = ((irf) this.a.a).zzb(cls);
+                if ((zzb.d & 2) == 2) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (z) {
+                    if (dqf.class.isAssignableFrom(cls)) {
+                        j = new urf(csf.c, xpf.a, zzb.a);
+                    } else {
+                        lsf lsfVar = csf.b;
+                        wpf wpfVar = xpf.b;
+                        if (wpfVar != null) {
+                            j = new urf(lsfVar, wpfVar, zzb.a);
+                        } else {
+                            knb.g("Protobuf runtime is not correctly loaded.");
+                            return null;
+                        }
+                    }
+                } else if (dqf.class.isAssignableFrom(cls)) {
+                    if (zzb.a() - 1 != 1) {
+                        int i = wrf.a;
+                        erf erfVar = grf.b;
+                        lsf lsfVar2 = csf.c;
+                        wpf wpfVar2 = xpf.a;
+                        int i2 = krf.a;
+                        j = trf.j(zzb, erfVar, lsfVar2, wpfVar2);
+                    } else {
+                        int i3 = wrf.a;
+                        erf erfVar2 = grf.b;
+                        lsf lsfVar3 = csf.c;
+                        int i4 = krf.a;
+                        j = trf.j(zzb, erfVar2, lsfVar3, null);
+                    }
+                } else if (zzb.a() - 1 != 1) {
+                    int i5 = wrf.a;
+                    crf crfVar = grf.a;
+                    lsf lsfVar4 = csf.b;
+                    wpf wpfVar3 = xpf.b;
+                    if (wpfVar3 != null) {
+                        int i6 = krf.a;
+                        j = trf.j(zzb, crfVar, lsfVar4, wpfVar3);
+                    } else {
+                        knb.g("Protobuf runtime is not correctly loaded.");
+                        return null;
+                    }
+                } else {
+                    int i7 = wrf.a;
+                    crf crfVar2 = grf.a;
+                    lsf lsfVar5 = csf.b;
+                    int i8 = krf.a;
+                    j = trf.j(zzb, crfVar2, lsfVar5, null);
+                }
+                bsf bsfVar2 = (bsf) concurrentHashMap.putIfAbsent(cls, j);
+                if (bsfVar2 == null) {
+                    return j;
+                }
+                return bsfVar2;
             }
-            return null;
+            return bsfVar;
         }
-    }
-
-    public static java.lang.String b(android.content.ContentResolver r14, java.lang.String r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yrf.b(android.content.ContentResolver, java.lang.String):java.lang.String");
-    }
-
-    public static void c(ContentResolver contentResolver) {
-        HashMap hashMap = f;
-        AtomicBoolean atomicBoolean = e;
-        if (hashMap == null) {
-            atomicBoolean.set(false);
-            f = new HashMap();
-            k = new Object();
-            l = false;
-            contentResolver.registerContentObserver(a, true, new de1(null, (byte) 1));
-        } else if (atomicBoolean.getAndSet(false)) {
-            f.clear();
-            g.clear();
-            h.clear();
-            i.clear();
-            j.clear();
-            k = new Object();
-            l = false;
-        }
-    }
-
-    public static void d(Object obj, String str, String str2) {
-        synchronized (yrf.class) {
-            if (obj == k) {
-                f.put(str, str2);
-            }
-        }
-    }
-
-    public static void e(Object obj, HashMap hashMap, String str, Object obj2) {
-        synchronized (yrf.class) {
-            if (obj == k) {
-                hashMap.put(str, obj2);
-                f.remove(str);
-            }
-        }
+        h7d.j("messageType");
+        return null;
     }
 }

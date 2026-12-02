@@ -1,16 +1,16 @@
 package defpackage;
+public final class tr2 implements js2 {
+    public final byte a;
+    public final Object b;
 
-import java.util.Set;
-public interface tr2 {
-    Object a(Class cls);
+    public tr2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
 
-    Set b(c59 c59Var);
-
-    o19 c(Class cls);
-
-    iy7 d(c59 c59Var);
-
-    o19 e(c59 c59Var);
-
-    Object f(c59 c59Var);
+    @Override
+    public final Object X(rn2 rn2Var) {
+        byte b = this.a;
+        return this.b;
+    }
 }

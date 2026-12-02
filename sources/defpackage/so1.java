@@ -1,37 +1,46 @@
 package defpackage;
 
-import android.text.style.URLSpan;
 import android.view.View;
-public final class so1 implements whc {
+public final class so1 implements View.OnLongClickListener {
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public final bw1 b;
 
-    public so1(Object obj, Object obj2, byte b) {
+    public so1(bw1 bw1Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = bw1Var;
     }
 
     @Override
-    public final Object a(Object obj) {
+    public final boolean onLongClick(View view) {
+        t87 t87Var;
+        t87 t87Var2;
         byte b = this.a;
-        yc2 yc2Var = null;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
+        bw1 bw1Var = this.b;
         switch (b) {
             case 0:
-                ov1 ov1Var = (ov1) obj3;
-                View view = (View) obj2;
-                URLSpan uRLSpan = (URLSpan) obj;
-                z77 z77Var = ov1Var.v5;
-                if (view instanceof yc2) {
-                    yc2Var = (yc2) view;
+                return bw1Var.M9();
+            case 1:
+                bw1 bw1Var2 = this.b;
+                byte b2 = bw1Var2.hc;
+                if (b2 == 1 && (t87Var2 = bw1Var2.H5) != null) {
+                    bw1Var2.k(t87Var2.e1(), 0, true, 0, true, 0);
+                    return true;
+                } else if (bw1Var2.x5 == null || b2 != 2 || (t87Var = bw1Var2.F5) == null) {
+                    return false;
+                } else {
+                    bw1Var2.k(t87Var.e1(), 0, true, 0, true, 0);
+                    return true;
                 }
-                ov1Var.m6(uRLSpan, false, z77Var, yc2Var);
-                return Boolean.TRUE;
             default:
-                return sl8.d((View) obj, (String) obj3, (String) obj2, null, null);
+                t87 t87Var3 = bw1Var.v5;
+                if (t87Var3 == null) {
+                    return false;
+                }
+                if (!ol.g(t87Var3.T0)) {
+                    return true;
+                }
+                new b41(m21.a(bw1Var.getParentActivity()), bw1Var.Da).k(false).j();
+                return true;
         }
     }
 }

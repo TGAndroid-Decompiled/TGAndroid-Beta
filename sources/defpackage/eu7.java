@@ -1,63 +1,30 @@
 package defpackage;
 
-import android.content.SharedPreferences;
+import android.util.Pair;
+import java.util.HashMap;
 public final class eu7 {
-    public final int a;
+    public final long a;
+    public String b;
+    public final HashMap c;
+    public boolean d;
+    public long e;
 
-    public eu7(int i) {
-        this.a = i;
+    public eu7(String str, long j, int i, long j2, long j3) {
+        HashMap hashMap = new HashMap();
+        this.c = hashMap;
+        this.a = j;
+        this.b = str;
+        hashMap.put(Integer.valueOf(i), new Pair(Long.valueOf(j2), Long.valueOf(j3)));
+        this.e = j2;
     }
 
-    public final void a(org.telegram.tgnet.TLRPC.NotificationSound r17, android.content.SharedPreferences.Editor r18, long r19, long r21, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eu7.a(org.telegram.tgnet.TLRPC$NotificationSound, android.content.SharedPreferences$Editor, long, long, int):void");
-    }
-
-    public final SharedPreferences b() {
-        return fg7.s1(this.a).X3;
-    }
-
-    public final int c(int i, long j, long j2, String str) {
-        String p = pt7.p(j, j2, true);
-        SharedPreferences b = b();
-        if (b.contains(str + p)) {
-            return rw6.g(str, p, b(), i);
+    public final long a() {
+        long j = -1;
+        for (Pair pair : this.c.values()) {
+            if (j == -1 || j > ((Long) pair.first).longValue()) {
+                j = ((Long) pair.first).longValue();
+            }
         }
-        return rw6.g(str, pt7.p(j, 0L, true), b(), i);
-    }
-
-    public final long d(long j, long j2) {
-        String p = pt7.p(j, j2, true);
-        SharedPreferences b = b();
-        if (b.contains("sound_document_id_" + p)) {
-            SharedPreferences b2 = b();
-            return b2.getLong("sound_document_id_" + p, 0L);
-        }
-        String p2 = pt7.p(j, 0L, true);
-        SharedPreferences b3 = b();
-        return b3.getLong("sound_document_id_" + p2, 0L);
-    }
-
-    public final boolean e(long j, long j2) {
-        String p = pt7.p(j, j2, false);
-        SharedPreferences b = b();
-        if (b.contains("custom_" + p)) {
-            SharedPreferences b2 = b();
-            return b2.getBoolean("custom_" + p, false);
-        }
-        String p2 = pt7.p(j, 0L, false);
-        SharedPreferences b3 = b();
-        return b3.getBoolean("custom_" + p2, false);
-    }
-
-    public final String f(long j, long j2) {
-        String p = pt7.p(j, j2, false);
-        SharedPreferences b = b();
-        if (b.contains("sound_path_" + p)) {
-            SharedPreferences b2 = b();
-            return b2.getString("sound_path_" + p, null);
-        }
-        String p2 = pt7.p(j, 0L, false);
-        SharedPreferences b3 = b();
-        return b3.getString("sound_path_" + p2, null);
+        return j;
     }
 }

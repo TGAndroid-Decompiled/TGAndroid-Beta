@@ -1,164 +1,45 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class us4 implements Parcelable {
-    public static final Parcelable.Creator<us4> CREATOR = new s31((byte) 20);
-    public final int E;
-    public final boolean F;
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public final boolean d;
-    public final int e;
-    public final int f;
-    public final String h;
-    public final boolean n;
-    public final boolean r;
-    public final boolean s;
-    public final boolean w;
-    public final int x;
-    public final String y;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.concurrent.CopyOnWriteArrayList;
+public final class us4 {
+    public boolean a = false;
+    public final CopyOnWriteArrayList b = new CopyOnWriteArrayList();
+    public ku4 c;
+    public final ct4 d;
 
-    public us4(Parcel parcel) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        this.a = parcel.readString();
-        this.b = parcel.readString();
-        if (parcel.readInt() != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.c = z;
-        if (parcel.readInt() != 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.d = z2;
-        this.e = parcel.readInt();
-        this.f = parcel.readInt();
-        this.h = parcel.readString();
-        if (parcel.readInt() != 0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        this.n = z3;
-        if (parcel.readInt() != 0) {
-            z4 = true;
-        } else {
-            z4 = false;
-        }
-        this.r = z4;
-        if (parcel.readInt() != 0) {
-            z5 = true;
-        } else {
-            z5 = false;
-        }
-        this.s = z5;
-        if (parcel.readInt() != 0) {
-            z6 = true;
-        } else {
-            z6 = false;
-        }
-        this.w = z6;
-        this.x = parcel.readInt();
-        this.y = parcel.readString();
-        this.E = parcel.readInt();
-        this.F = parcel.readInt() != 0;
+    public us4(ct4 ct4Var) {
+        this.d = ct4Var;
     }
 
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(128);
-        sb.append("FragmentState{");
-        sb.append(this.a);
-        sb.append(" (");
-        sb.append(this.b);
-        sb.append(")}:");
-        if (this.c) {
-            sb.append(" fromLayout");
+    public final void a() {
+        boolean K = ct4.K(3);
+        ct4 ct4Var = this.d;
+        if (K) {
+            Log.d("FragmentManager", "handleOnBackCancelled. PREDICTIVE_BACK = true fragment manager " + ct4Var);
         }
-        if (this.d) {
-            sb.append(" dynamicContainer");
+        if (ct4.K(3)) {
+            Log.d("FragmentManager", "cancelBackStackTransition for transition " + ct4Var.h);
         }
-        int i = this.f;
-        if (i != 0) {
-            sb.append(" id=0x");
-            sb.append(Integer.toHexString(i));
+        he0 he0Var = ct4Var.h;
+        if (he0Var != null) {
+            he0Var.r = false;
+            he0Var.d();
+            he0 he0Var2 = ct4Var.h;
+            vl4 vl4Var = new vl4(ct4Var, (byte) 9);
+            ArrayList arrayList = he0Var2.p;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                he0Var2.p = arrayList;
+            }
+            arrayList.add(vl4Var);
+            ct4Var.h.e(false, true);
+            ct4Var.i = true;
+            ct4Var.A(true);
+            ct4Var.E();
+            ct4Var.i = false;
+            ct4Var.h = null;
         }
-        String str = this.h;
-        if (str != null && !str.isEmpty()) {
-            sb.append(" tag=");
-            sb.append(str);
-        }
-        if (this.n) {
-            sb.append(" retainInstance");
-        }
-        if (this.r) {
-            sb.append(" removing");
-        }
-        if (this.s) {
-            sb.append(" detached");
-        }
-        if (this.w) {
-            sb.append(" hidden");
-        }
-        String str2 = this.y;
-        if (str2 != null) {
-            zo8.z(" targetWho=", str2, " targetRequestCode=", sb);
-            sb.append(this.E);
-        }
-        if (this.F) {
-            sb.append(" userVisibleHint");
-        }
-        return sb.toString();
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
-        parcel.writeString(this.b);
-        parcel.writeInt(this.c ? 1 : 0);
-        parcel.writeInt(this.d ? 1 : 0);
-        parcel.writeInt(this.e);
-        parcel.writeInt(this.f);
-        parcel.writeString(this.h);
-        parcel.writeInt(this.n ? 1 : 0);
-        parcel.writeInt(this.r ? 1 : 0);
-        parcel.writeInt(this.s ? 1 : 0);
-        parcel.writeInt(this.w ? 1 : 0);
-        parcel.writeInt(this.x);
-        parcel.writeString(this.y);
-        parcel.writeInt(this.E);
-        parcel.writeInt(this.F ? 1 : 0);
-    }
-
-    public us4(fr4 fr4Var) {
-        this.a = fr4Var.getClass().getName();
-        this.b = fr4Var.e;
-        this.c = fr4Var.E;
-        this.d = fr4Var.G;
-        this.e = fr4Var.O;
-        this.f = fr4Var.P;
-        this.h = fr4Var.Q;
-        this.n = fr4Var.T;
-        this.r = fr4Var.x;
-        this.s = fr4Var.S;
-        this.w = fr4Var.R;
-        this.x = fr4Var.d0.ordinal();
-        this.y = fr4Var.n;
-        this.E = fr4Var.r;
-        this.F = fr4Var.Y;
     }
 }

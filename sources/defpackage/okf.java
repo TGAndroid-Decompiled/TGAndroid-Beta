@@ -1,33 +1,22 @@
 package defpackage;
-public final class okf extends dpf {
-    private static final okf zzb;
-    private int zzd;
-    private kdf zze;
 
-    static {
-        ?? dpfVar = new dpf();
-        zzb = dpfVar;
-        dpf.e(okf.class, dpfVar);
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.widget.RemoteViews;
+public final class okf extends c4 {
+    public static final Parcelable.Creator<okf> CREATOR = new lbf((byte) 17);
+    public String[] a;
+    public int[] b;
+    public RemoteViews c;
+    public byte[] d;
 
     @Override
-    public final Object h(int i, dpf dpfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new cpf(zzb);
-                }
-                return new dpf();
-            }
-            return new arf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဉ\u0000", new Object[]{"zzd", "zze"});
-        }
-        return (byte) 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.m(parcel, 1, this.a);
+        w4f.g(parcel, 2, this.b);
+        w4f.k(parcel, 3, this.c, i);
+        w4f.c(parcel, 4, this.d);
+        w4f.s(parcel, r);
     }
 }

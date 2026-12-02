@@ -1,36 +1,54 @@
 package defpackage;
-public final class u30 implements Runnable {
-    public final byte a;
-    public final ni2 b;
-    public final va3 c;
 
-    public u30(ni2 ni2Var, va3 va3Var, byte b) {
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.ThreadFactory;
+import org.telegram.ui.Dictation.DictationLid;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.utils.twidget.WidgetEngineService;
+public final class u30 implements ThreadFactory {
+    public final byte a;
+
+    public u30(byte b) {
         this.a = b;
-        this.b = ni2Var;
-        this.c = va3Var;
     }
 
     @Override
-    public final void run() {
+    public final Thread newThread(Runnable runnable) {
         switch (this.a) {
             case 0:
-                ni2 ni2Var = this.b;
-                va3 va3Var = this.c;
-                synchronized (va3Var) {
-                }
-                String str = mhc.a;
-                kb3 kb3Var = ((t74) ((y30) ni2Var.c)).a.s;
-                tj R = kb3Var.R((y27) kb3Var.d.e);
-                kb3Var.V(R, 1013, new gb3(R, va3Var, (byte) 15));
-                return;
+                return new Thread(runnable, "AudioRecorderFiles");
+            case 1:
+                return new Thread(runnable, "AudioRecorderOutput");
+            case 2:
+                ExecutorService executorService = DictationLid.a;
+                return new Thread(runnable, "DictationLid");
+            case 3:
+                return new Thread(runnable, "GramWalletStorage");
+            case 4:
+                Thread thread = new Thread(runnable, "PrismaHighlight");
+                thread.setDaemon(true);
+                return thread;
+            case 5:
+                return new Thread(runnable, "Lottie-" + l79.Q0.getAndIncrement());
+            case 6:
+                return new Thread(runnable, "LottieLow-" + l79.R0.getAndIncrement());
+            case 7:
+                return new Thread(runnable, "RoundVideoFiles");
+            case 8:
+                return new Thread(runnable, "RoundVideoOutput");
+            case 9:
+                return new Thread(runnable, "ExoPlayer:AudioTrackReleaseThread");
+            case 10:
+                return WalletEngine2.lambda$new$0(runnable);
+            case 11:
+                String str = WidgetEngineService.b;
+                Thread thread2 = new Thread(runnable, "widget-engine-destroy");
+                thread2.setDaemon(true);
+                return thread2;
             default:
-                ni2 ni2Var2 = this.b;
-                va3 va3Var2 = this.c;
-                String str2 = mhc.a;
-                kb3 kb3Var2 = ((t74) ((y30) ni2Var2.c)).a.s;
-                tj U = kb3Var2.U();
-                kb3Var2.V(U, 1007, new gb3(U, va3Var2, (byte) 10));
-                return;
+                Thread thread3 = new Thread(runnable, "widget-sandbox-io");
+                thread3.setDaemon(true);
+                return thread3;
         }
     }
 }

@@ -1,53 +1,43 @@
 package defpackage;
 
-import android.view.View;
-public final class im3 implements View.OnClickListener {
-    public final byte a;
-    public final Runnable b;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_bots;
+public final class im3 {
+    public final int a;
+    public final em3 b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public long f;
+    public String g;
+    public final ArrayList h = new ArrayList();
+    public boolean i = false;
 
-    public im3(Runnable runnable, byte b) {
-        this.a = b;
-        this.b = runnable;
+    public im3(int i, em3 em3Var) {
+        this.a = i;
+        this.b = em3Var;
     }
 
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 0:
-                runnable.run();
+    public final void a() {
+        if (!this.c && !this.e) {
+            this.c = true;
+            boolean z = this.d;
+            int i = this.a;
+            if (!z) {
+                hm3 hm3Var = new hm3(this, (byte) 0);
+                pj7 a0 = pj7.a0(i);
+                a0.a.c(new dx2(this, a0, hm3Var, (byte) 6));
                 return;
-            case 1:
-                runnable.run();
-                return;
-            case 2:
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            case 3:
-                runnable.run();
-                return;
-            case 4:
-                runnable.run();
-                return;
-            case 5:
-                runnable.run();
-                return;
-            case 6:
-                runnable.run();
-                return;
-            case 7:
-                runnable.run();
-                return;
-            case 8:
-                runnable.run();
-                return;
-            default:
-                runnable.run();
-                return;
+            }
+            TL_bots.getPopularAppBots getpopularappbots = new TL_bots.getPopularAppBots();
+            getpopularappbots.limit = 20;
+            String str = this.g;
+            if (str == null) {
+                str = "";
+            }
+            getpopularappbots.offset = str;
+            ConnectionsManager.getInstance(i).sendRequest(getpopularappbots, new ff(this, (byte) 18));
         }
     }
 }

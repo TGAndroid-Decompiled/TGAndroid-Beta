@@ -1,645 +1,413 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.util.Property;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.view.animation.DecelerateInterpolator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
+import android.content.ContentValues;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.os.Parcelable;
 import java.util.ArrayList;
-import org.telegram.ui.PhotoViewer;
-public final class nc8 extends FrameLayout {
-    public static final Rect f0 = new Rect();
-    public boolean E;
-    public int F;
-    public boolean G;
-    public final boolean H;
-    public rr6 I;
-    public vr6 J;
-    public final Paint K;
-    public AnimatorSet L;
-    public final atb M;
-    public mua N;
-    public lua O;
-    public boolean P;
-    public boolean Q;
-    public long R;
-    public boolean S;
-    private Path T;
-    public Bitmap U;
-    public Float V;
-    public float W;
-    public final jc8 a;
-    public lc8 a0;
-    public final f56 b;
-    public SpannableString b0;
-    public final FrameLayout c;
-    public SpannableString c0;
-    public final qh2 d;
-    public int d0;
-    public final ImageView e;
-    public boolean e0;
-    public final TextView f;
-    public final kc8 h;
-    public AnimatorSet n;
-    public boolean r;
-    public boolean s;
-    public final f58 w;
-    public boolean x;
-    public mc8 y;
+import org.telegram.tgnet.TLRPC;
+public final class nc8 implements DialogInterface.OnClickListener {
+    public final rc8 a;
 
-    public nc8(Context context, atb atbVar) {
-        super(context);
-        this.w = new f58(this, (byte) 10);
-        this.H = true;
-        this.K = new Paint();
-        this.T = new Path();
-        this.W = 1.0f;
-        this.d0 = -1;
-        this.M = atbVar;
-        setWillNotDraw(false);
-        f56 f56Var = new f56((byte) 8, context, this);
-        this.b = f56Var;
-        addView(f56Var, vxe.c(80.0f, 80));
-        jc8 jc8Var = new jc8(this, context);
-        this.a = jc8Var;
-        jc8Var.setBlurAllowed(true);
-        f56Var.addView(jc8Var, vxe.c(-1.0f, -1));
-        kc8 kc8Var = new kc8(context, (byte) 0);
-        kc8Var.b = new RectF();
-        this.h = kc8Var;
-        kc8Var.setWillNotDraw(false);
-        kc8Var.setPadding(gl.M(5.0f), 0, gl.M(5.0f), 0);
-        f56Var.addView(kc8Var, vxe.d(-2, 17.0f, 83, 4.0f, 0.0f, 0.0f, 4.0f));
-        ImageView imageView = new ImageView(context);
-        this.e = imageView;
-        imageView.setImageResource(2131232569);
-        kc8Var.addView(imageView, vxe.e(-2, -2, 19));
-        TextView textView = new TextView(context);
-        this.f = textView;
-        textView.setTextColor(-1);
-        textView.setTypeface(gl.o());
-        textView.setTextSize(1, 12.0f);
-        textView.setImportantForAccessibility(2);
-        kc8Var.addView(textView, vxe.d(-2, -2.0f, 19, 13.0f, -0.7f, 0.0f, 0.0f));
-        qh2 qh2Var = new qh2(24, atbVar, context);
-        this.d = qh2Var;
-        qh2Var.setDrawBackgroundAsArc(7);
-        qh2Var.b(etb.W9, etb.X9, etb.V9);
-        addView(qh2Var, vxe.d(26, 26.0f, 51, 52.0f, 4.0f, 0.0f, 0.0f));
-        qh2Var.setVisibility(0);
-        setFocusable(true);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        addView(frameLayout, vxe.d(42, 42.0f, 51, 38.0f, 0.0f, 0.0f, 0.0f));
-        this.F = gl.M(80.0f);
+    public nc8(rc8 rc8Var) {
+        this.a = rc8Var;
     }
 
-    public final void a() {
-        if (getParent() instanceof View) {
-            ((View) getParent()).invalidate();
-        }
-    }
-
-    public final boolean b() {
-        return this.d.a.q;
-    }
-
-    public final void c(int i, boolean z, boolean z2) {
-        float f;
-        float f2;
-        this.d.a.f(i, z, z2);
-        boolean z3 = false;
-        if (this.E) {
-            AnimatorSet animatorSet = this.L;
-            if (animatorSet != null) {
-                animatorSet.cancel();
-                this.L = null;
-            }
-            float f3 = 1.0f;
-            f56 f56Var = this.b;
-            if (z2) {
-                this.L = new AnimatorSet();
-                if (z) {
-                    f2 = 0.787f;
+    public static void a(String str, ContentValues contentValues) {
+        if (str.startsWith("X-")) {
+            contentValues.put("data2", (Integer) 0);
+            contentValues.put("data3", str.substring(2));
+        } else if ("PREF".equalsIgnoreCase(str)) {
+            contentValues.put("data2", (Integer) 12);
+        } else if ("HOME".equalsIgnoreCase(str)) {
+            contentValues.put("data2", (Integer) 1);
+        } else if (!"MOBILE".equalsIgnoreCase(str) && !"CELL".equalsIgnoreCase(str)) {
+            if ("OTHER".equalsIgnoreCase(str)) {
+                contentValues.put("data2", (Integer) 7);
+            } else if ("WORK".equalsIgnoreCase(str)) {
+                contentValues.put("data2", (Integer) 3);
+            } else if (!"RADIO".equalsIgnoreCase(str) && !"VOICE".equalsIgnoreCase(str)) {
+                if ("PAGER".equalsIgnoreCase(str)) {
+                    contentValues.put("data2", (Integer) 6);
+                } else if ("CALLBACK".equalsIgnoreCase(str)) {
+                    contentValues.put("data2", (Integer) 8);
+                } else if ("CAR".equalsIgnoreCase(str)) {
+                    contentValues.put("data2", (Integer) 9);
+                } else if ("ASSISTANT".equalsIgnoreCase(str)) {
+                    contentValues.put("data2", (Integer) 19);
+                } else if ("MMS".equalsIgnoreCase(str)) {
+                    contentValues.put("data2", (Integer) 20);
+                } else if (str.startsWith("FAX")) {
+                    contentValues.put("data2", (Integer) 4);
                 } else {
-                    f2 = 1.0f;
+                    contentValues.put("data2", (Integer) 0);
+                    contentValues.put("data3", str);
                 }
-                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(f56Var, View.SCALE_X, f2);
-                ofFloat.addUpdateListener(new ws7(this, (byte) 6));
-                AnimatorSet animatorSet2 = this.L;
-                if (z) {
-                    f3 = 0.787f;
-                }
-                animatorSet2.playTogether(ofFloat, ObjectAnimator.ofFloat(f56Var, View.SCALE_Y, f3));
-                this.L.setDuration(200L);
-                this.L.addListener(new eh4((byte) 20, this, z));
-                this.L.start();
             } else {
-                if (z) {
-                    f = 0.787f;
+                contentValues.put("data2", (Integer) 14);
+            }
+        } else {
+            contentValues.put("data2", (Integer) 2);
+        }
+    }
+
+    @Override
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        Intent intent;
+        String str;
+        rc8 rc8Var;
+        String str2;
+        Intent intent2;
+        Integer num;
+        ArrayList<? extends Parcelable> arrayList;
+        Integer num2;
+        Integer num3;
+        Integer num4;
+        Integer num5;
+        String str3;
+        String str4;
+        ArrayList arrayList2;
+        boolean z;
+        Integer num6;
+        String str5;
+        Integer num7;
+        Integer num8;
+        Integer num9 = 7;
+        Integer num10 = 5;
+        Integer num11 = 4;
+        Integer num12 = 6;
+        rc8 rc8Var2 = this.a;
+        ArrayList arrayList3 = rc8Var2.C1;
+        ArrayList arrayList4 = rc8Var2.B1;
+        Integer num13 = 0;
+        if (i == 0) {
+            intent = new Intent("android.intent.action.INSERT");
+            intent.setType("vnd.android.cursor.dir/raw_contact");
+        } else if (i == 1) {
+            intent = new Intent("android.intent.action.INSERT_OR_EDIT");
+            intent.setType("vnd.android.cursor.item/contact");
+        } else {
+            intent = null;
+        }
+        TLRPC.TL_userContact_old2 tL_userContact_old2 = rc8Var2.D1;
+        intent.putExtra("name", ix2.m(0, tL_userContact_old2.first_name, tL_userContact_old2.last_name));
+        ArrayList<? extends Parcelable> arrayList5 = new ArrayList<>();
+        int i2 = 0;
+        while (true) {
+            str = "data1";
+            rc8Var = rc8Var2;
+            str2 = "mimetype";
+            if (i2 >= arrayList3.size()) {
+                break;
+            }
+            nl nlVar = (nl) arrayList3.get(i2);
+            int i3 = i2;
+            ContentValues contentValues = new ContentValues();
+            contentValues.put("mimetype", "vnd.android.cursor.item/phone_v2");
+            contentValues.put("data1", nlVar.c(false));
+            a(nlVar.a(false), contentValues);
+            arrayList5.add(contentValues);
+            i2 = i3 + 1;
+            rc8Var2 = rc8Var;
+            arrayList3 = arrayList3;
+        }
+        boolean z2 = false;
+        int i4 = 0;
+        while (i4 < arrayList4.size()) {
+            nl nlVar2 = (nl) arrayList4.get(i4);
+            boolean z3 = z2;
+            int i5 = nlVar2.c;
+            int i6 = i4;
+            if (i5 == 1) {
+                ContentValues contentValues2 = new ContentValues();
+                contentValues2.put(str2, "vnd.android.cursor.item/email_v2");
+                intent2 = intent;
+                contentValues2.put(str, nlVar2.c(false));
+                a(nlVar2.a(false), contentValues2);
+                arrayList5.add(contentValues2);
+                num = num9;
+                num3 = num10;
+                num4 = num11;
+                num5 = num13;
+                num2 = num12;
+                str3 = str2;
+                arrayList2 = arrayList4;
+                str4 = str;
+                arrayList = arrayList5;
+            } else {
+                intent2 = intent;
+                ArrayList arrayList6 = arrayList4;
+                ArrayList<? extends Parcelable> arrayList7 = arrayList5;
+                num = num9;
+                if (i5 == 3) {
+                    ContentValues contentValues3 = new ContentValues();
+                    contentValues3.put(str2, "vnd.android.cursor.item/website");
+                    String str6 = str2;
+                    contentValues3.put(str, nlVar2.c(false));
+                    String a = nlVar2.a(false);
+                    if (a.startsWith("X-")) {
+                        contentValues3.put("data2", num13);
+                        contentValues3.put("data3", a.substring(2));
+                    } else if ("HOMEPAGE".equalsIgnoreCase(a)) {
+                        contentValues3.put("data2", (Integer) 1);
+                    } else if ("BLOG".equalsIgnoreCase(a)) {
+                        contentValues3.put("data2", (Integer) 2);
+                    } else if ("PROFILE".equalsIgnoreCase(a)) {
+                        contentValues3.put("data2", (Integer) 3);
+                    } else if ("HOME".equalsIgnoreCase(a)) {
+                        contentValues3.put("data2", num11);
+                    } else if ("WORK".equalsIgnoreCase(a)) {
+                        contentValues3.put("data2", num10);
+                    } else if ("FTP".equalsIgnoreCase(a)) {
+                        contentValues3.put("data2", num12);
+                    } else {
+                        if ("OTHER".equalsIgnoreCase(a)) {
+                            num8 = num;
+                            contentValues3.put("data2", num8);
+                        } else {
+                            num8 = num;
+                            contentValues3.put("data2", num13);
+                            contentValues3.put("data3", a);
+                        }
+                        arrayList = arrayList7;
+                        arrayList.add(contentValues3);
+                        num = num8;
+                        num4 = num11;
+                        num5 = num13;
+                        num2 = num12;
+                        str4 = str;
+                        arrayList2 = arrayList6;
+                        str3 = str6;
+                        num3 = num10;
+                    }
+                    arrayList = arrayList7;
+                    num8 = num;
+                    arrayList.add(contentValues3);
+                    num = num8;
+                    num4 = num11;
+                    num5 = num13;
+                    num2 = num12;
+                    str4 = str;
+                    arrayList2 = arrayList6;
+                    str3 = str6;
+                    num3 = num10;
                 } else {
-                    f = 1.0f;
-                }
-                f56Var.setScaleX(f);
-                if (z) {
-                    f3 = 0.787f;
-                }
-                f56Var.setScaleY(f3);
-                a();
-            }
-        }
-        rr6 rr6Var = this.I;
-        if (rr6Var != null && rr6Var.c() && b()) {
-            z3 = true;
-        }
-        setHighQuality(z3);
-    }
-
-    @Override
-    public final void clearAnimation() {
-        float f;
-        super.clearAnimation();
-        AnimatorSet animatorSet = this.L;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.L = null;
-            qh2 qh2Var = this.d;
-            float f2 = 1.0f;
-            if (qh2Var.a.q) {
-                f = 0.787f;
-            } else {
-                f = 1.0f;
-            }
-            f56 f56Var = this.b;
-            f56Var.setScaleX(f);
-            if (qh2Var.a.q) {
-                f2 = 0.787f;
-            }
-            f56Var.setScaleY(f2);
-            a();
-        }
-    }
-
-    public final void d(boolean z, Float f) {
-        if (this.P != z) {
-            boolean isLaidOut = isLaidOut();
-            Bitmap bitmap = this.U;
-            jc8 jc8Var = this.a;
-            if (isLaidOut) {
-                this.U = gl.I3(jc8Var);
-                if (bitmap != null) {
-                    bitmap.recycle();
-                }
-                this.W = 0.0f;
-            } else {
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    this.U = null;
-                }
-                this.W = 1.0f;
-            }
-            this.P = z;
-            this.V = f;
-            jc8Var.setHasBlur(z);
-            jc8Var.invalidate();
-            if (z) {
-                i(z);
-            }
-        }
-    }
-
-    public final void e(rr6 rr6Var, boolean z, boolean z2, boolean z3, boolean z4) {
-        boolean z5;
-        float f;
-        lc8 lc8Var;
-        ArrayList arrayList;
-        boolean z6 = false;
-        this.x = false;
-        rr6 rr6Var2 = this.I;
-        f58 f58Var = this.w;
-        if (rr6Var2 != null && rr6Var2 != rr6Var) {
-            ArrayList arrayList2 = rr6Var2.a0;
-            if (arrayList2 != null) {
-                arrayList2.remove(f58Var);
-            }
-            if (rr6Var2.Z != null && ((arrayList = rr6Var2.a0) == null || arrayList.isEmpty())) {
-                rr6.b0.cancelRunnable(rr6Var2.Z);
-                rr6Var2.Z = null;
-                rr6Var2.X = false;
-            }
-        }
-        this.I = rr6Var;
-        this.r = z3;
-        this.s = z4;
-        if (z4 && ((lc8Var = this.a0) == null || !((u62) ((fe1) lc8Var).b).s)) {
-            rr6Var.j(f58Var, false);
-        }
-        rr6 rr6Var3 = this.I;
-        boolean z7 = rr6Var3.b;
-        float f2 = 0.0f;
-        ImageView imageView = this.e;
-        TextView textView = this.f;
-        kc8 kc8Var = this.h;
-        jc8 jc8Var = this.a;
-        if (z7 && !rr6Var3.d()) {
-            jc8Var.r();
-            kc8Var.setVisibility(0);
-            imageView.setVisibility(0);
-            ((FrameLayout.LayoutParams) textView.getLayoutParams()).leftMargin = gl.M(13.0f);
-            textView.setText(gl.h0(this.I.E, false, false));
-        } else if (this.I.c() && b()) {
-            kc8Var.setVisibility(0);
-            imageView.setVisibility(8);
-            ((FrameLayout.LayoutParams) textView.getLayoutParams()).leftMargin = gl.M(0.0f);
-            textView.setText(ue6.M0(2131745080, null));
-        } else {
-            imageView.setVisibility(8);
-            kc8Var.setVisibility(4);
-        }
-        rr6 rr6Var4 = this.I;
-        String str = rr6Var4.g;
-        if (str != null) {
-            jc8Var.p(str, null, etb.R4);
-        } else {
-            String str2 = rr6Var4.c;
-            if (str2 != null) {
-                jc8Var.p(str2, null, etb.R4);
-            } else if (rr6Var4.I != null) {
-                if (rr6Var4.b && !rr6Var4.d()) {
-                    jc8Var.p("vthumb://" + this.I.C + ":" + this.I.I, null, etb.R4);
-                } else {
-                    rr6 rr6Var5 = this.I;
-                    jc8Var.s(rr6Var5.J, rr6Var5.K, true);
-                    jc8Var.p("thumb://" + this.I.C + ":" + this.I.I, null, etb.R4);
-                }
-            } else {
-                jc8Var.setImageDrawable(etb.R4);
-            }
-        }
-        if (z2 && PhotoViewer.Q0(this.I.I)) {
-            z5 = true;
-        } else {
-            z5 = false;
-        }
-        jc8Var.getImageReceiver().v0(!z5, true);
-        if (z5) {
-            f = 0.0f;
-        } else {
-            f = 1.0f;
-        }
-        this.d.setAlpha(f);
-        if (!z5) {
-            f2 = 1.0f;
-        }
-        kc8Var.setAlpha(f2);
-        requestLayout();
-        setHasSpoiler(rr6Var.M);
-        if (rr6Var.c() && b()) {
-            z6 = true;
-        }
-        setHighQuality(z6);
-        g(rr6Var.N, z);
-    }
-
-    public final void f(defpackage.vr6 r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nc8.f(vr6):void");
-    }
-
-    public final void g(long j, boolean z) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (z == this.S && j == this.R) {
-            return;
-        }
-        this.R = j;
-        this.S = z;
-        if (j > 0) {
-            spannableStringBuilder = new SpannableStringBuilder();
-            if (this.b0 == null) {
-                this.b0 = new SpannableString("⭐");
-                zn2 zn2Var = new zn2(2131232779, 0);
-                zn2Var.I = 0.7f;
-                zn2Var.J = 0.7f;
-                SpannableString spannableString = this.b0;
-                spannableString.setSpan(zn2Var, 0, spannableString.length(), 33);
-            }
-            spannableStringBuilder.append((CharSequence) this.b0);
-            spannableStringBuilder.append((CharSequence) "\u2009");
-            if (z) {
-                if (this.c0 == null) {
-                    this.c0 = new SpannableString("l");
-                    zn2 zn2Var2 = new zn2(2131232250, 0);
-                    SpannableString spannableString2 = this.c0;
-                    spannableString2.setSpan(zn2Var2, 0, spannableString2.length(), 33);
-                }
-                spannableStringBuilder.append((CharSequence) this.c0);
-            } else {
-                spannableStringBuilder.append((CharSequence) Long.toString(j));
-            }
-        } else {
-            spannableStringBuilder = null;
-        }
-        jc8 jc8Var = this.a;
-        jc8Var.setBlurredText(spannableStringBuilder);
-        jc8Var.invalidate();
-        this.b.invalidate();
-    }
-
-    public qh2 getCheckBox() {
-        return this.d;
-    }
-
-    public FrameLayout getCheckFrame() {
-        return this.c;
-    }
-
-    public int getGridSquareColor() {
-        if (this.E && getVisibility() == 0 && getAlpha() == 1.0f && getScaleX() == 1.0f && getScaleY() == 1.0f && !getClipToOutline()) {
-            f56 f56Var = this.b;
-            if (f56Var.getScaleX() != 1.0f || f56Var.getScaleY() != 1.0f) {
-                return yn2.k(etb.v0(etb.X9, this.M), this.d0);
-            }
-            return 0;
-        }
-        return 0;
-    }
-
-    public ne0 getImageView() {
-        return this.a;
-    }
-
-    public rr6 getPhotoEntry() {
-        return this.I;
-    }
-
-    public float getScale() {
-        return this.b.getScaleX();
-    }
-
-    public View getVideoInfoContainer() {
-        return this.h;
-    }
-
-    public final void h(boolean z) {
-        float f;
-        float f2 = 0.0f;
-        qh2 qh2Var = this.d;
-        float alpha = qh2Var.getAlpha();
-        if (z) {
-            if (alpha == 1.0f) {
-                return;
-            }
-        } else if (alpha == 0.0f) {
-            return;
-        }
-        AnimatorSet animatorSet = this.n;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.n = null;
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.n = animatorSet2;
-        animatorSet2.setInterpolator(new DecelerateInterpolator());
-        this.n.setDuration(180L);
-        AnimatorSet animatorSet3 = this.n;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        float[] fArr = {f};
-        kc8 kc8Var = this.h;
-        Property property = View.ALPHA;
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(kc8Var, property, fArr);
-        if (z) {
-            f2 = 1.0f;
-        }
-        animatorSet3.playTogether(ofFloat, ObjectAnimator.ofFloat(qh2Var, property, f2));
-        this.n.addListener(new ua8(this, (byte) 1));
-        this.n.start();
-    }
-
-    public final void i(boolean z) {
-        jc8 jc8Var;
-        f56 f56Var = this.b;
-        if (f56Var != null && (jc8Var = this.a) != null && jc8Var.getMeasuredHeight() > 0 && jc8Var.getMeasuredWidth() > 0) {
-            lua luaVar = this.O;
-            if (z) {
-                if (luaVar == null) {
-                    this.O = lua.e(f56Var);
-                }
-            } else if (luaVar != null) {
-                luaVar.b(this);
-                this.O = null;
-            }
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        lua luaVar = this.O;
-        if (luaVar != null) {
-            if (luaVar.i) {
-                this.O = lua.e(this);
-            } else {
-                luaVar.a(this);
-            }
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        lua luaVar = this.O;
-        if (luaVar != null) {
-            luaVar.b(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        rr6 rr6Var;
-        vr6 vr6Var;
-        if (!this.e0) {
-            if (this.d.a.q || this.b.getScaleX() != 1.0f || (((rr6Var = this.I) != null && PhotoViewer.Q0(rr6Var.I)) || ((vr6Var = this.J) != null && PhotoViewer.Q0(vr6Var.g())))) {
-                int v0 = etb.v0(etb.X9, this.M);
-                Paint paint = this.K;
-                paint.setColor(v0);
-                jc8 jc8Var = this.a;
-                canvas.drawRect(0.0f, 0.0f, jc8Var.getMeasuredWidth(), jc8Var.getMeasuredHeight(), paint);
-            }
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder();
-        rr6 rr6Var = this.I;
-        if (rr6Var != null && rr6Var.h() && this.I.d()) {
-            sb.append(ue6.M0(2131753947, null));
-        } else {
-            rr6 rr6Var2 = this.I;
-            if (rr6Var2 != null && rr6Var2.b) {
-                sb.append(ue6.M0(2131753918, null) + ", " + ue6.z(this.I.E));
-            } else {
-                sb.append(ue6.M0(2131753933, null));
-            }
-        }
-        if (this.I != null) {
-            sb.append(". ");
-            sb.append(ue6.D0().y0().format(this.I.D * 1000));
-        }
-        accessibilityNodeInfo.setText(sb);
-        if (this.d.a.q) {
-            accessibilityNodeInfo.setSelected(true);
-        }
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(2131296266, ue6.M0(2131747531, null)));
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        if (this.E) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.F, 1073741824), zo8.E(2.0f, this.F, 1073741824));
-            return;
-        }
-        int i3 = 6;
-        if (this.G) {
-            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(gl.M(80.0f), 1073741824);
-            if (this.r) {
-                i3 = 0;
-            }
-            super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(gl.M(i3 + 80), 1073741824));
-            return;
-        }
-        if (this.r) {
-            i3 = 0;
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(i3 + 80), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(80.0f), 1073741824));
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nc8.onTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    @Override
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        if (i == 2131296266) {
-            View view = (View) getParent();
-            view.dispatchTouchEvent(MotionEvent.obtain(SystemClock.uptimeMillis(), SystemClock.uptimeMillis(), 0, getLeft(), (getHeight() + getTop()) - 1, 0));
-            view.dispatchTouchEvent(MotionEvent.obtain(SystemClock.uptimeMillis(), SystemClock.uptimeMillis(), 1, getLeft(), (getHeight() + getTop()) - 1, 0));
-        }
-        return super.performAccessibilityAction(i, bundle);
-    }
-
-    public void setDelegate(mc8 mc8Var) {
-        this.y = mc8Var;
-    }
-
-    public void setFastScrollDelegate(lc8 lc8Var) {
-        this.a0 = lc8Var;
-    }
-
-    public void setHasSpoiler(boolean z) {
-        d(z, null);
-    }
-
-    public void setHighQuality(boolean z) {
-        boolean z2;
-        if (z && b()) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (this.Q != z2) {
-            this.Q = z2;
-            rr6 rr6Var = this.I;
-            if (rr6Var != null) {
-                boolean z3 = rr6Var.b;
-                ImageView imageView = this.e;
-                kc8 kc8Var = this.h;
-                TextView textView = this.f;
-                if (z3 && !rr6Var.d()) {
-                    this.a.r();
-                    kc8Var.setVisibility(0);
-                    imageView.setVisibility(0);
-                    ((FrameLayout.LayoutParams) textView.getLayoutParams()).leftMargin = gl.M(13.0f);
-                    textView.setText(gl.h0(this.I.E, false, false));
-                } else if (this.I.c()) {
-                    kc8Var.setVisibility(0);
-                    imageView.setVisibility(8);
-                    ((FrameLayout.LayoutParams) textView.getLayoutParams()).leftMargin = gl.M(0.0f);
-                    textView.setText(ue6.M0(2131745080, null));
-                } else {
-                    imageView.setVisibility(8);
-                    kc8Var.setVisibility(4);
+                    String str7 = str2;
+                    arrayList = arrayList7;
+                    if (i5 == 4) {
+                        ContentValues contentValues4 = new ContentValues();
+                        contentValues4.put(str7, "vnd.android.cursor.item/note");
+                        contentValues4.put(str, nlVar2.c(false));
+                        arrayList.add(contentValues4);
+                        str3 = str7;
+                        num3 = num10;
+                        num4 = num11;
+                        num5 = num13;
+                        num2 = num12;
+                        arrayList2 = arrayList6;
+                        str4 = str;
+                    } else {
+                        num2 = num12;
+                        if (i5 == 5) {
+                            ContentValues contentValues5 = new ContentValues();
+                            contentValues5.put(str7, "vnd.android.cursor.item/contact_event");
+                            contentValues5.put(str, nlVar2.c(false));
+                            contentValues5.put("data2", (Integer) 3);
+                            arrayList.add(contentValues5);
+                            num3 = num10;
+                            num4 = num11;
+                            num5 = num13;
+                            str3 = str7;
+                            str4 = str;
+                        } else {
+                            num3 = num10;
+                            num4 = num11;
+                            num5 = num13;
+                            if (i5 == 2) {
+                                ContentValues contentValues6 = new ContentValues();
+                                contentValues6.put(str7, "vnd.android.cursor.item/postal-address_v2");
+                                String[] b = nlVar2.b();
+                                str5 = str;
+                                if (b.length > 0) {
+                                    contentValues6.put("data5", b[0]);
+                                }
+                                if (b.length > 1) {
+                                    contentValues6.put("data6", b[1]);
+                                }
+                                if (b.length > 2) {
+                                    contentValues6.put("data4", b[2]);
+                                }
+                                if (b.length > 3) {
+                                    contentValues6.put("data7", b[3]);
+                                }
+                                if (b.length > 4) {
+                                    contentValues6.put("data8", b[4]);
+                                }
+                                if (b.length > 5) {
+                                    contentValues6.put("data9", b[5]);
+                                }
+                                if (b.length > 6) {
+                                    contentValues6.put("data10", b[6]);
+                                }
+                                String a2 = nlVar2.a(false);
+                                if ("HOME".equalsIgnoreCase(a2)) {
+                                    contentValues6.put("data2", (Integer) 1);
+                                } else if ("WORK".equalsIgnoreCase(a2)) {
+                                    contentValues6.put("data2", (Integer) 2);
+                                } else if ("OTHER".equalsIgnoreCase(a2)) {
+                                    contentValues6.put("data2", (Integer) 3);
+                                }
+                                arrayList.add(contentValues6);
+                                str3 = str7;
+                            } else {
+                                String str8 = str;
+                                if (i5 == 20) {
+                                    ContentValues contentValues7 = new ContentValues();
+                                    contentValues7.put(str7, "vnd.android.cursor.item/im");
+                                    String a3 = nlVar2.a(true);
+                                    String a4 = nlVar2.a(false);
+                                    str3 = str7;
+                                    contentValues7.put(str8, nlVar2.c(false));
+                                    if ("AIM".equalsIgnoreCase(a3)) {
+                                        num7 = num5;
+                                        contentValues7.put("data5", num7);
+                                        str5 = str8;
+                                    } else {
+                                        str5 = str8;
+                                        num7 = num5;
+                                        if ("MSN".equalsIgnoreCase(a3)) {
+                                            contentValues7.put("data5", (Integer) 1);
+                                        } else if ("YAHOO".equalsIgnoreCase(a3)) {
+                                            contentValues7.put("data5", (Integer) 2);
+                                        } else if ("SKYPE".equalsIgnoreCase(a3)) {
+                                            contentValues7.put("data5", (Integer) 3);
+                                        } else if ("QQ".equalsIgnoreCase(a3)) {
+                                            contentValues7.put("data5", num4);
+                                        } else if ("GOOGLE-TALK".equalsIgnoreCase(a3)) {
+                                            contentValues7.put("data5", num3);
+                                        } else if ("ICQ".equalsIgnoreCase(a3)) {
+                                            contentValues7.put("data5", num2);
+                                        } else if ("JABBER".equalsIgnoreCase(a3)) {
+                                            contentValues7.put("data5", num);
+                                        } else if ("NETMEETING".equalsIgnoreCase(a3)) {
+                                            contentValues7.put("data5", (Integer) 8);
+                                        } else {
+                                            contentValues7.put("data5", (Integer) (-1));
+                                            contentValues7.put("data6", nlVar2.a(true));
+                                        }
+                                    }
+                                    if ("HOME".equalsIgnoreCase(a4)) {
+                                        contentValues7.put("data2", (Integer) 1);
+                                    } else if ("WORK".equalsIgnoreCase(a4)) {
+                                        contentValues7.put("data2", (Integer) 2);
+                                    } else if ("OTHER".equalsIgnoreCase(a4)) {
+                                        contentValues7.put("data2", (Integer) 3);
+                                    }
+                                    arrayList.add(contentValues7);
+                                    num5 = num7;
+                                } else {
+                                    str3 = str7;
+                                    Integer num14 = num5;
+                                    str4 = str8;
+                                    if (i5 == 6 && !z3) {
+                                        ContentValues contentValues8 = new ContentValues();
+                                        String str9 = str3;
+                                        contentValues8.put(str9, "vnd.android.cursor.item/organization");
+                                        int i7 = i6;
+                                        while (i7 < arrayList6.size()) {
+                                            ArrayList arrayList8 = arrayList6;
+                                            nl nlVar3 = (nl) arrayList8.get(i7);
+                                            int i8 = i7;
+                                            String str10 = str9;
+                                            if (nlVar3.c == 6) {
+                                                String a5 = nlVar3.a(true);
+                                                if ("ORG".equalsIgnoreCase(a5)) {
+                                                    String[] b2 = nlVar3.b();
+                                                    if (b2.length != 0) {
+                                                        num6 = num14;
+                                                        if (b2.length >= 1) {
+                                                            contentValues8.put(str4, b2[0]);
+                                                        }
+                                                        if (b2.length >= 2) {
+                                                            contentValues8.put("data5", b2[1]);
+                                                        }
+                                                    }
+                                                } else {
+                                                    num6 = num14;
+                                                    if ("TITLE".equalsIgnoreCase(a5)) {
+                                                        contentValues8.put("data4", nlVar3.c(false));
+                                                    } else if ("ROLE".equalsIgnoreCase(a5)) {
+                                                        contentValues8.put("data4", nlVar3.c(false));
+                                                    }
+                                                }
+                                                String a6 = nlVar3.a(true);
+                                                if ("WORK".equalsIgnoreCase(a6)) {
+                                                    contentValues8.put("data2", (Integer) 1);
+                                                } else if ("OTHER".equalsIgnoreCase(a6)) {
+                                                    contentValues8.put("data2", (Integer) 2);
+                                                }
+                                                i7 = i8 + 1;
+                                                arrayList6 = arrayList8;
+                                                num14 = num6;
+                                                str9 = str10;
+                                            }
+                                            num6 = num14;
+                                            i7 = i8 + 1;
+                                            arrayList6 = arrayList8;
+                                            num14 = num6;
+                                            str9 = str10;
+                                        }
+                                        str3 = str9;
+                                        num5 = num14;
+                                        arrayList2 = arrayList6;
+                                        arrayList.add(contentValues8);
+                                        z = true;
+                                        i4 = i6 + 1;
+                                        z2 = z;
+                                        str = str4;
+                                        arrayList5 = arrayList;
+                                        arrayList4 = arrayList2;
+                                        intent = intent2;
+                                        num12 = num2;
+                                        num9 = num;
+                                        num10 = num3;
+                                        num11 = num4;
+                                        num13 = num5;
+                                        str2 = str3;
+                                    } else {
+                                        num5 = num14;
+                                    }
+                                }
+                            }
+                            arrayList2 = arrayList6;
+                            str4 = str5;
+                        }
+                        arrayList2 = arrayList6;
+                    }
                 }
             }
+            z = z3;
+            i4 = i6 + 1;
+            z2 = z;
+            str = str4;
+            arrayList5 = arrayList;
+            arrayList4 = arrayList2;
+            intent = intent2;
+            num12 = num2;
+            num9 = num;
+            num10 = num3;
+            num11 = num4;
+            num13 = num5;
+            str2 = str3;
         }
-    }
-
-    public void setIsVertical(boolean z) {
-        this.G = z;
-    }
-
-    public void setItemSize(int i) {
-        this.F = i;
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.b.getLayoutParams();
-        int i2 = this.F;
-        layoutParams.height = i2;
-        layoutParams.width = i2;
-        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) this.c.getLayoutParams();
-        layoutParams2.gravity = 53;
-        layoutParams2.leftMargin = 0;
-        qh2 qh2Var = this.d;
-        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) qh2Var.getLayoutParams();
-        layoutParams3.gravity = 53;
-        layoutParams3.leftMargin = 0;
-        int M = gl.M(5.0f);
-        layoutParams3.topMargin = M;
-        layoutParams3.rightMargin = M;
-        qh2Var.setDrawBackgroundAsArc(6);
-        this.E = true;
-    }
-
-    public void setNum(int i) {
-        this.d.setNum(i);
-    }
-
-    public void setOnCheckClickListener(View.OnClickListener onClickListener) {
-        this.c.setOnClickListener(onClickListener);
-    }
-
-    public void setSquareFilledByGrid(boolean z) {
-        if (this.e0 != z) {
-            this.e0 = z;
-            invalidate();
-            this.a.invalidate();
-        }
-    }
-
-    public void setUnderColor(int i) {
-        if (this.d0 != i) {
-            this.d0 = i;
-            this.a.invalidate();
+        Intent intent3 = intent;
+        intent3.putExtra("finishActivityOnSaveCompleted", true);
+        intent3.putParcelableArrayListExtra("data", arrayList5);
+        try {
+            rc8Var.o1.getParentActivity().startActivity(intent3);
+            rc8Var.dismiss();
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
     }
 }

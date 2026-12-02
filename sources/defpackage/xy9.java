@@ -1,225 +1,613 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-import android.os.Build;
-import android.text.SpannableStringBuilder;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class xy9 extends View {
-    public boolean E;
-    public wy9 F;
-    public jgb G;
-    public Object H;
-    public ogc I;
-    public String J;
-    public final int[] K;
-    public final int[] L;
-    public boolean M;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_update;
+public final class xy9 {
     public final int a;
-    public final efb b;
-    public gfb c;
-    public final lm d;
-    public final RectF e;
-    public final RectF f;
-    public final ImageReceiver h;
-    public boolean n;
-    public upb r;
-    public upb s;
-    private final Path w;
-    public final Paint x;
-    public final h51 y;
+    public boolean b;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public int g;
+    public int h;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean o;
+    public final ArrayList c = new ArrayList();
+    public final ArrayList i = new ArrayList();
+    public final ArrayList j = new ArrayList();
+    public final vy9 n = new vy9(this, (byte) 4);
+    public final am6 p = new am6();
 
-    public xy9(Activity activity, int i, efb efbVar) {
-        super(activity);
-        this.d = new lm(this, 0L, 320L, q53.h);
-        this.e = new RectF();
-        this.f = new RectF();
-        this.h = new ImageReceiver(this);
-        this.w = new Path();
-        this.x = new Paint(1);
-        this.y = new h51(this);
-        this.K = new int[2];
-        this.L = new int[2];
+    public xy9(int i) {
         this.a = i;
-        this.b = efbVar;
+        this.b = zg7.s1(i).Y3.getBoolean("savedMessagesUnsupported", true);
     }
 
-    public final void a() {
-        wy9 wy9Var = this.F;
-        if (wy9Var == null) {
-            return;
+    public static ArrayList d(ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList();
+        for (int i = 0; i < arrayList.size(); i++) {
+            wy9 wy9Var = (wy9) arrayList.get(i);
+            if (wy9Var.b) {
+                arrayList2.add(Long.valueOf(wy9Var.a));
+            }
         }
-        this.r = new upb(wy9Var.b(), 16.0f, gl.o());
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.F.a());
-        if (spannableStringBuilder.toString().contains(">")) {
-            spannableStringBuilder.clear();
-            spannableStringBuilder.append((CharSequence) gl.E2(this.F.a(), false));
-        } else {
-            spannableStringBuilder.append((CharSequence) " ");
-            spannableStringBuilder.append((CharSequence) ">");
-            zn2 zn2Var = new zn2(2131232717, 0);
-            zn2Var.I = 1.25f;
-            zn2Var.J = 1.25f;
-            spannableStringBuilder.setSpan(zn2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
-        }
-        this.s = new upb(spannableStringBuilder, 14.0f, null);
-        this.F.d(this.h);
-        this.n = true;
+        return arrayList2;
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        Object obj;
-        int[] iArr;
-        int[] iArr2;
-        float d = this.d.d(this.E);
-        upb upbVar = this.r;
-        if (upbVar != null && this.s != null && d > 0.0f) {
-            upbVar.p = getWidth() * 0.7f;
-            this.s.p = getWidth() * 0.7f;
-            float M = gl.M(5.0f);
-            float M2 = gl.M(10.0f);
-            float M3 = gl.M(32.0f);
-            float M4 = gl.M(2.0f);
-            float M5 = gl.M(11.0f);
-            float min = Math.min(gl.M(200.0f), getWidth() * 0.8f);
-            if (this.n) {
-                f = M5 + M3 + M5;
-            } else {
-                f = 0.0f;
-            }
-            float max = Math.max(min, Math.max(this.r.c, this.s.c) + f + M + gl.M(15.0f) + M);
-            if (this.n) {
-                f2 = M3;
-            } else {
-                f2 = 0.0f;
-            }
-            float max2 = Math.max(f2, this.s.h() + this.r.h() + M4) + M2 + M2;
-            float S1 = gl.S1(0.6f, 1.0f, d) * this.y.a(0.05f);
-            float M6 = (1.0f - d) * gl.M(15.0f);
-            RectF rectF = this.e;
-            rectF.set((getWidth() - max) / 2.0f, (getHeight() - max2) / 2.0f, (getWidth() + max) / 2.0f, (getHeight() + max2) / 2.0f);
-            RectF rectF2 = this.f;
-            rectF2.set(rectF);
-            gl.f3(rectF2, S1, rectF2.centerX(), rectF2.centerY());
-            rectF2.offset(0.0f, M6);
-            int i = Build.VERSION.SDK_INT;
-            Paint paint = this.x;
-            if (i >= 29 && (obj = this.H) != null && this.G != null) {
-                RenderNode g = cn0.g(obj);
-                this.w.rewind();
-                f4 = 2.0f;
-                f3 = M;
-                this.w.addRoundRect(rectF2, gl.M(12.0f), gl.M(12.0f), Path.Direction.CW);
-                getLocationOnScreen(this.K);
-                this.G.getLocationOnScreen(this.L);
-                canvas.saveLayerAlpha(rectF2, (int) (255.0f * d), 31);
-                canvas.clipPath(this.w);
-                canvas.translate(iArr2[0] - iArr[0], iArr2[1] - iArr[1]);
-                float max3 = Math.max(this.G.getWidth() / g.getWidth(), this.G.getHeight() / g.getHeight());
-                canvas.scale(max3, max3);
-                canvas.drawRenderNode(g);
-                canvas.restore();
-                paint.setColor(etb.p1(d, 1879048192));
-                canvas.drawRoundRect(rectF2, gl.M(12.0f), gl.M(12.0f), paint);
-            } else {
-                f3 = M;
-                f4 = 2.0f;
-                paint.setColor(etb.p1(d, -587202560));
-                canvas.drawRoundRect(rectF2, gl.M(12.0f), gl.M(12.0f), paint);
-            }
-            canvas.save();
-            float f6 = 0.0f;
-            canvas.translate(0.0f, M6);
-            canvas.scale(S1, S1, rectF.centerX(), rectF.centerY());
-            if (this.n) {
-                float f7 = M3 / f4;
-                ImageReceiver imageReceiver = this.h;
-                imageReceiver.q0((int) f7);
-                imageReceiver.i0(rectF.left + f3 + M5, rectF.centerY() - f7, M3, M3);
-                imageReceiver.setAlpha(d);
-                imageReceiver.h(canvas, null);
-            }
-            float centerY = rectF.centerY() - ((this.s.h() + (this.r.h() + M4)) / f4);
-            upb upbVar2 = this.r;
-            float f8 = rectF.left;
-            if (this.n) {
-                f5 = M5 + M3 + M5;
-            } else {
-                f5 = 0.0f;
-            }
-            upbVar2.c(f8 + f5 + f3, (upbVar2.h() / f4) + centerY, d, -1, canvas);
-            upb upbVar3 = this.s;
-            float f9 = rectF.left;
-            if (this.n) {
-                f6 = M3 + M5 + M5;
-            }
-            upbVar3.c(f9 + f6 + f3, (this.s.h() / f4) + this.r.h() + centerY + M4, d, etb.v(-16777216, -1610612737), canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        gfb gfbVar;
-        boolean z = this.E;
-        h51 h51Var = this.y;
-        if (z && this.F != null) {
-            int action = motionEvent.getAction();
-            RectF rectF = this.e;
-            if (action == 0) {
-                if (rectF.contains(motionEvent.getX(), motionEvent.getY())) {
-                    this.M = true;
-                    h51Var.c(true);
+    public static boolean j(ArrayList arrayList, ArrayList arrayList2) {
+        if (arrayList.size() == arrayList2.size()) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                if (Objects.equals(arrayList.get(i), arrayList2.get(i))) {
                 }
-            } else if (motionEvent.getAction() == 2) {
-                if (h51Var.i && !rectF.contains(motionEvent.getX(), motionEvent.getY())) {
-                    h51Var.c(false);
-                }
-            } else if (motionEvent.getAction() == 1) {
-                if (h51Var.i && (gfbVar = this.c) != null && this.F != null) {
-                    gfbVar.a(new ty9(this, (byte) 1));
-                }
-                h51Var.c(false);
-                this.M = false;
-            } else if (motionEvent.getAction() == 3) {
-                h51Var.c(false);
-                this.M = false;
-            }
-            if (!this.M && !h51Var.i) {
-                return false;
             }
             return true;
         }
-        this.M = false;
-        h51Var.c(false);
         return false;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.h.I();
+    public static boolean n(ArrayList arrayList, ArrayList arrayList2) {
+        if (j(arrayList2, d(arrayList))) {
+            return false;
+        }
+        ArrayList arrayList3 = new ArrayList();
+        int i = 0;
+        while (i < arrayList.size()) {
+            wy9 wy9Var = (wy9) arrayList.get(i);
+            if (wy9Var.b) {
+                wy9Var.b = false;
+                arrayList3.add(wy9Var);
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
+        }
+        arrayList.addAll(arrayList3);
+        ArrayList arrayList4 = new ArrayList();
+        int i2 = 0;
+        while (i2 < arrayList.size()) {
+            wy9 wy9Var2 = (wy9) arrayList.get(i2);
+            int indexOf = arrayList2.indexOf(Long.valueOf(wy9Var2.a));
+            if (indexOf >= 0) {
+                wy9Var2.k = indexOf;
+                wy9Var2.b = true;
+                arrayList4.add(wy9Var2);
+                arrayList.remove(i2);
+                i2--;
+            }
+            i2++;
+        }
+        Collections.sort(arrayList, new pq7((byte) 17));
+        Collections.sort(arrayList4, new pq7((byte) 18));
+        arrayList.addAll(0, arrayList4);
+        return true;
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.h.K();
+    public final void a() {
+        this.c.clear();
+        this.i.clear();
+        this.e = false;
+        this.g = 0;
+        this.h = 0;
+        this.f = false;
+        this.l = true;
+        boolean z = this.o;
+        int i = this.a;
+        if (!z) {
+            this.o = true;
+            pj7 a0 = pj7.a0(i);
+            a0.a.c(new ap9(this, a0, (byte) 16));
+        }
+        this.b = true;
+        zg7.s1(i).Y3.edit().remove("savedMessagesUnsupported").apply();
     }
 
-    public void setLink(java.lang.String r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xy9.setLink(java.lang.String):void");
+    public final void b() {
+        this.g = 0;
+        this.j.clear();
+        this.i.clear();
+        this.c.clear();
+        k();
+    }
+
+    public final int c() {
+        if (this.f) {
+            return this.j.size();
+        }
+        if (this.e) {
+            return this.g - this.h;
+        }
+        return this.c.size();
+    }
+
+    public final boolean e() {
+        if (c() <= 0) {
+            return false;
+        }
+        long e = ygc.h(this.a).e();
+        ArrayList arrayList = this.j;
+        if (arrayList.size() == 1 && ((wy9) arrayList.get(0)).a == e) {
+            return false;
+        }
+        return true;
+    }
+
+    public final void f(long j, qic qicVar) {
+        wy9 wy9Var;
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.j;
+            if (i < arrayList.size()) {
+                wy9Var = (wy9) arrayList.get(i);
+                if (wy9Var.a == j) {
+                    break;
+                }
+                i++;
+            } else {
+                wy9Var = null;
+                break;
+            }
+        }
+        if (wy9Var != null && wy9Var.e > 0 && wy9Var.i) {
+            if (qicVar != null) {
+                qicVar.a(Boolean.TRUE);
+                return;
+            }
+            return;
+        }
+        am6 am6Var = this.p;
+        ArrayList arrayList2 = (ArrayList) am6Var.f(j);
+        if (arrayList2 != null) {
+            if (qicVar != null) {
+                arrayList2.add(qicVar);
+                return;
+            }
+            return;
+        }
+        ArrayList arrayList3 = new ArrayList();
+        if (qicVar != null) {
+            arrayList3.add(qicVar);
+        }
+        am6Var.k(j, arrayList3);
+        TLRPC.TL_messages_getSavedHistory tL_messages_getSavedHistory = new TLRPC.TL_messages_getSavedHistory();
+        int i2 = this.a;
+        tL_messages_getSavedHistory.peer = zg7.s1(i2).j1(j);
+        tL_messages_getSavedHistory.limit = 1;
+        tL_messages_getSavedHistory.hash = 0L;
+        tL_messages_getSavedHistory.offset_id = Integer.MAX_VALUE;
+        tL_messages_getSavedHistory.offset_date = Integer.MAX_VALUE;
+        tL_messages_getSavedHistory.add_offset = -1;
+        ConnectionsManager.getInstance(i2).sendRequest(tL_messages_getSavedHistory, new vw2(this, j, (byte) 3));
+    }
+
+    public final void g(boolean z) {
+        boolean z2;
+        wy9 wy9Var;
+        long j;
+        this.m = z;
+        if (!this.d && !this.f && !(z2 = this.k)) {
+            boolean z3 = this.l;
+            int i = this.a;
+            if (!z3) {
+                vy9 vy9Var = new vy9(this, (byte) 3);
+                if (!z2) {
+                    this.k = true;
+                    long e = ygc.h(i).e();
+                    pj7 a0 = pj7.a0(i);
+                    a0.a.c(new j69(this, a0, e, vy9Var, (byte) 2));
+                }
+            } else if (!z) {
+                this.d = true;
+                TLRPC.TL_messages_getSavedDialogs tL_messages_getSavedDialogs = new TLRPC.TL_messages_getSavedDialogs();
+                ArrayList arrayList = this.i;
+                if (arrayList.isEmpty()) {
+                    wy9Var = null;
+                } else {
+                    wy9Var = (wy9) z00.g(1, arrayList);
+                }
+                if (wy9Var != null) {
+                    tL_messages_getSavedDialogs.offset_id = wy9Var.c;
+                    tL_messages_getSavedDialogs.offset_date = wy9Var.c();
+                    tL_messages_getSavedDialogs.offset_peer = zg7.s1(i).j1(wy9Var.a);
+                } else {
+                    tL_messages_getSavedDialogs.offset_id = Integer.MAX_VALUE;
+                    tL_messages_getSavedDialogs.offset_date = 0;
+                    tL_messages_getSavedDialogs.offset_peer = new TLRPC.TL_inputPeerEmpty();
+                }
+                tL_messages_getSavedDialogs.limit = 20;
+                ArrayList arrayList2 = new ArrayList();
+                int size = arrayList.size();
+                ArrayList arrayList3 = this.j;
+                arrayList2.addAll(arrayList3.subList(Math.min(size, arrayList3.size()), Math.min(arrayList.size() + tL_messages_getSavedDialogs.limit, arrayList3.size())));
+                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                    wy9 wy9Var2 = (wy9) arrayList2.get(i2);
+                    long j2 = tL_messages_getSavedDialogs.hash;
+                    if (wy9Var2.b) {
+                        j = 1;
+                    } else {
+                        j = 0;
+                    }
+                    long r = hw6.r(j2, j);
+                    tL_messages_getSavedDialogs.hash = r;
+                    long r2 = hw6.r(r, Math.abs(wy9Var2.a));
+                    tL_messages_getSavedDialogs.hash = r2;
+                    long r3 = hw6.r(r2, wy9Var2.c);
+                    tL_messages_getSavedDialogs.hash = r3;
+                    tL_messages_getSavedDialogs.hash = hw6.r(r3, wy9Var2.c());
+                }
+                ConnectionsManager.getInstance(i).sendRequest(tL_messages_getSavedDialogs, new rp7(this, arrayList2, (byte) 20));
+            }
+        }
+    }
+
+    public final void h(TLRPC.Update update) {
+        boolean z = false;
+        if (update instanceof TL_update.TL_updateSavedDialogPinned) {
+            TL_update.TL_updateSavedDialogPinned tL_updateSavedDialogPinned = (TL_update.TL_updateSavedDialogPinned) update;
+            TLRPC.DialogPeer dialogPeer = tL_updateSavedDialogPinned.peer;
+            if (dialogPeer instanceof TLRPC.TL_dialogPeer) {
+                long n = uh3.n(((TLRPC.TL_dialogPeer) dialogPeer).peer);
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(Long.valueOf(n));
+                z = m(arrayList, tL_updateSavedDialogPinned.pinned, false);
+            }
+        } else if (update instanceof TL_update.TL_updatePinnedSavedDialogs) {
+            TL_update.TL_updatePinnedSavedDialogs tL_updatePinnedSavedDialogs = (TL_update.TL_updatePinnedSavedDialogs) update;
+            ArrayList arrayList2 = new ArrayList(tL_updatePinnedSavedDialogs.order.size());
+            for (int i = 0; i < tL_updatePinnedSavedDialogs.order.size(); i++) {
+                TLRPC.DialogPeer dialogPeer2 = tL_updatePinnedSavedDialogs.order.get(i);
+                if (dialogPeer2 instanceof TLRPC.TL_dialogPeer) {
+                    arrayList2.add(Long.valueOf(uh3.n(((TLRPC.TL_dialogPeer) dialogPeer2).peer)));
+                }
+            }
+            boolean n2 = n(this.i, arrayList2);
+            boolean n3 = n(this.c, arrayList2);
+            if (n2 || n3) {
+                z = true;
+            }
+        }
+        if (z) {
+            k();
+        }
+    }
+
+    public final int i(long j) {
+        int i = 0;
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList = this.j;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            if (((wy9) arrayList.get(i2)).a == j) {
+                arrayList.remove(i2);
+                i3++;
+                i2--;
+            }
+            i2++;
+        }
+        int i4 = 0;
+        int i5 = 0;
+        while (true) {
+            ArrayList arrayList2 = this.i;
+            if (i4 >= arrayList2.size()) {
+                break;
+            }
+            if (((wy9) arrayList2.get(i4)).a == j) {
+                arrayList2.remove(i4);
+                i5++;
+                i4--;
+            }
+            i4++;
+        }
+        while (true) {
+            ArrayList arrayList3 = this.c;
+            if (i < arrayList3.size()) {
+                if (((wy9) arrayList3.get(i)).a == j) {
+                    arrayList3.remove(i);
+                    i--;
+                }
+                i++;
+            } else {
+                return Math.max(i3, i5);
+            }
+        }
+    }
+
+    public final void k() {
+        l();
+        vy9 vy9Var = this.n;
+        ol.r(vy9Var);
+        ol.e3(vy9Var, 450L);
+    }
+
+    public final void l() {
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        ArrayList arrayList3 = this.j;
+        arrayList3.clear();
+        HashSet hashSet = new HashSet();
+        int i = 0;
+        while (true) {
+            arrayList = this.c;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            wy9 wy9Var = (wy9) arrayList.get(i);
+            if (wy9Var.b && !hashSet.contains(Long.valueOf(wy9Var.a)) && !wy9Var.d()) {
+                arrayList3.add(wy9Var);
+                hashSet.add(Long.valueOf(wy9Var.a));
+            }
+            i++;
+        }
+        int i2 = 0;
+        while (true) {
+            arrayList2 = this.i;
+            if (i2 >= arrayList2.size()) {
+                break;
+            }
+            wy9 wy9Var2 = (wy9) arrayList2.get(i2);
+            if (wy9Var2.b && !hashSet.contains(Long.valueOf(wy9Var2.a)) && !wy9Var2.d()) {
+                arrayList3.add(wy9Var2);
+                hashSet.add(Long.valueOf(wy9Var2.a));
+            }
+            i2++;
+        }
+        ArrayList arrayList4 = new ArrayList();
+        for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+            wy9 wy9Var3 = (wy9) arrayList2.get(i3);
+            if (!hashSet.contains(Long.valueOf(wy9Var3.a)) && !wy9Var3.d()) {
+                arrayList4.add(wy9Var3);
+                hashSet.add(Long.valueOf(wy9Var3.a));
+            }
+        }
+        if (!this.f) {
+            for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                wy9 wy9Var4 = (wy9) arrayList.get(i4);
+                if (!hashSet.contains(Long.valueOf(wy9Var4.a)) && !wy9Var4.d()) {
+                    arrayList4.add(wy9Var4);
+                    hashSet.add(Long.valueOf(wy9Var4.a));
+                }
+            }
+        }
+        Collections.sort(arrayList4, new pq7((byte) 19));
+        arrayList3.addAll(arrayList4);
+        int i5 = this.a;
+        es7.f(i5).k(es7.h3, new Object[0]);
+        if (!e() && zg7.s1(i5).Q3) {
+            zg7.s1(i5).a5(false);
+        }
+    }
+
+    public final boolean m(ArrayList arrayList, boolean z, boolean z2) {
+        int f;
+        ArrayList d = d(this.j);
+        ArrayList arrayList2 = new ArrayList(d);
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            Long l = (Long) arrayList.get(size);
+            l.getClass();
+            if (z) {
+                if (!arrayList2.contains(l)) {
+                    arrayList2.add(0, l);
+                }
+            } else {
+                arrayList2.remove(l);
+            }
+        }
+        int i = this.a;
+        if (ygc.h(i).p()) {
+            f = zg7.s1(i).l4.r2.f();
+        } else {
+            f = zg7.s1(i).l4.q2.f();
+        }
+        if (arrayList2.size() <= f && !j(d, arrayList2)) {
+            if (z2) {
+                o(arrayList2);
+                return true;
+            }
+            boolean n = n(this.i, arrayList2);
+            boolean n2 = n(this.c, arrayList2);
+            if (n || n2) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final void o(ArrayList arrayList) {
+        boolean n = n(this.i, arrayList);
+        boolean n2 = n(this.c, arrayList);
+        if (!n && !n2) {
+            return;
+        }
+        TLRPC.TL_messages_reorderPinnedSavedDialogs tL_messages_reorderPinnedSavedDialogs = new TLRPC.TL_messages_reorderPinnedSavedDialogs();
+        tL_messages_reorderPinnedSavedDialogs.force = true;
+        int i = 0;
+        while (true) {
+            int size = arrayList.size();
+            int i2 = this.a;
+            if (i < size) {
+                long longValue = ((Long) arrayList.get(i)).longValue();
+                TLRPC.TL_inputDialogPeer tL_inputDialogPeer = new TLRPC.TL_inputDialogPeer();
+                tL_inputDialogPeer.peer = zg7.s1(i2).j1(longValue);
+                tL_messages_reorderPinnedSavedDialogs.order.add(tL_inputDialogPeer);
+                i++;
+            } else {
+                ConnectionsManager.getInstance(i2).sendRequest(tL_messages_reorderPinnedSavedDialogs, null);
+                k();
+                return;
+            }
+        }
+    }
+
+    public final boolean p(ArrayList arrayList) {
+        ArrayList arrayList2;
+        am6 am6Var;
+        boolean z;
+        ArrayList arrayList3;
+        int i;
+        boolean z2;
+        int intValue;
+        int i2 = 0;
+        if (arrayList == null) {
+            return false;
+        }
+        am6 am6Var2 = new am6();
+        am6 am6Var3 = new am6();
+        int i3 = this.a;
+        long e = ygc.h(i3).e();
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            TLRPC.Message message = (TLRPC.Message) arrayList.get(i4);
+            long Q1 = t87.Q1(e, message);
+            if (Q1 == e || (message.id >= 0 && (message.send_state == 0 || message.fwd_from == null))) {
+                TLRPC.Message message2 = (TLRPC.Message) am6Var2.f(Q1);
+                if (message2 == null || message2.id < message.id) {
+                    am6Var2.k(Q1, message);
+                }
+                Integer num = (Integer) am6Var3.f(Q1);
+                if (num == null) {
+                    intValue = 0;
+                } else {
+                    intValue = num.intValue();
+                }
+                am6Var3.k(Q1, Integer.valueOf(intValue + 1));
+            }
+        }
+        int i5 = 0;
+        boolean z3 = false;
+        while (i5 < am6Var2.m()) {
+            long j = am6Var2.j(i5);
+            TLRPC.Message message3 = (TLRPC.Message) am6Var2.n(i5);
+            Integer num2 = (Integer) am6Var3.f(j);
+            int i6 = i2;
+            while (true) {
+                arrayList2 = this.c;
+                if (i6 < arrayList2.size()) {
+                    wy9 wy9Var = (wy9) arrayList2.get(i6);
+                    am6Var = am6Var2;
+                    if (wy9Var.a == j) {
+                        int i7 = wy9Var.c;
+                        int i8 = message3.id;
+                        if (i7 < i8 || (i8 < 0 && message3.date > wy9Var.c())) {
+                            if (wy9Var.c < message3.id) {
+                                int i9 = 0;
+                                for (int i10 = 0; i10 < arrayList.size(); i10++) {
+                                    if (((TLRPC.Message) arrayList.get(i10)).id > wy9Var.c) {
+                                        i9++;
+                                    }
+                                }
+                                wy9Var.e += i9;
+                            }
+                            t87 t87Var = new t87(i3, message3, false, false);
+                            wy9Var.d = t87Var;
+                            wy9Var.c = t87Var.e1();
+                            z3 = true;
+                        }
+                        int i11 = wy9Var.e;
+                        if (num2 != null) {
+                            i11 = Math.max(num2.intValue(), i11);
+                        }
+                        num2 = Integer.valueOf(i11);
+                        z = true;
+                    } else {
+                        i6++;
+                        am6Var2 = am6Var;
+                    }
+                } else {
+                    am6Var = am6Var2;
+                    z = false;
+                    break;
+                }
+            }
+            if (!z) {
+                wy9 a = wy9.a(i3, message3);
+                if (num2 != null) {
+                    a.e = num2.intValue();
+                }
+                arrayList2.add(a);
+                z3 = true;
+            }
+            int i12 = 0;
+            while (true) {
+                arrayList3 = this.i;
+                if (i12 < arrayList3.size()) {
+                    wy9 wy9Var2 = (wy9) arrayList3.get(i12);
+                    if (wy9Var2.a == j) {
+                        int i13 = wy9Var2.c;
+                        int i14 = message3.id;
+                        if (i13 >= i14 && (i14 >= 0 || message3.date <= wy9Var2.c())) {
+                            i = 0;
+                        } else {
+                            if (wy9Var2.c < message3.id) {
+                                int i15 = 0;
+                                for (int i16 = 0; i16 < arrayList.size(); i16++) {
+                                    if (((TLRPC.Message) arrayList.get(i16)).id > wy9Var2.c) {
+                                        i15++;
+                                    }
+                                }
+                                wy9Var2.e += i15;
+                            }
+                            i = 0;
+                            t87 t87Var2 = new t87(i3, message3, false, false);
+                            wy9Var2.d = t87Var2;
+                            wy9Var2.c = t87Var2.e1();
+                            z3 = true;
+                        }
+                        int i17 = wy9Var2.e;
+                        if (num2 != null) {
+                            i17 = Math.max(num2.intValue(), i17);
+                        }
+                        num2 = Integer.valueOf(i17);
+                        z2 = true;
+                    } else {
+                        i12++;
+                    }
+                } else {
+                    i = 0;
+                    z2 = false;
+                    break;
+                }
+            }
+            if (!z2) {
+                wy9 a2 = wy9.a(i3, message3);
+                if (num2 != null) {
+                    a2.e = num2.intValue();
+                }
+                arrayList3.add(a2);
+                z3 = true;
+            }
+            i5++;
+            i2 = i;
+            am6Var2 = am6Var;
+        }
+        return z3;
+    }
+
+    public final boolean q(int i, long j, boolean z) {
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.j;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            wy9 wy9Var = (wy9) arrayList.get(i2);
+            if (wy9Var.a == j) {
+                if (wy9Var.e != i || (!wy9Var.i && z)) {
+                    wy9Var.e = i;
+                    wy9Var.i = true;
+                    return true;
+                }
+            } else {
+                i2++;
+            }
+        }
+        return false;
     }
 }

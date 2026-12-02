@@ -1,18 +1,18 @@
 package defpackage;
-public final class uga extends ey2 {
-    public Object a;
-    public final vga b;
-    public int c;
+public final class uga {
+    public final d40 a;
+    public final h10 b;
+    public final long c;
+    public final double d;
+    public final double e;
+    public final int f;
 
-    public uga(vga vgaVar, ey2 ey2Var) {
-        super(ey2Var);
-        this.b = vgaVar;
-    }
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= Integer.MIN_VALUE;
-        return this.b.c(null, this);
+    public uga(long j, d40 d40Var, h10 h10Var, double d, double d2, int i) {
+        this.c = j;
+        this.a = d40Var;
+        this.b = h10Var;
+        this.d = d;
+        this.e = d2;
+        this.f = i;
     }
 }

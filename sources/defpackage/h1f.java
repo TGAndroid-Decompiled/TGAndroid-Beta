@@ -1,58 +1,48 @@
 package defpackage;
+public final class h1f extends lde {
+    private static final h1f zzb;
+    private int zzd;
+    private nue zze;
+    private long zzf;
 
-import android.app.AppOpsManager;
-import android.content.Context;
-import android.os.Binder;
-import android.os.Build;
-import android.os.Process;
-import j$.util.Objects;
-public abstract class h1f {
-    public static int a(Context context, String str, int i, int i2, String str2) {
-        int noteProxyOpNoThrow;
-        if (context.checkPermission(str, i, i2) != -1) {
-            String permissionToOp = AppOpsManager.permissionToOp(str);
-            if (permissionToOp != null) {
-                if (str2 == null) {
-                    String[] packagesForUid = context.getPackageManager().getPackagesForUid(i2);
-                    if (packagesForUid != null && packagesForUid.length > 0) {
-                        str2 = packagesForUid[0];
-                    }
-                }
-                int myUid = Process.myUid();
-                String packageName = context.getPackageName();
-                if (myUid == i2 && Objects.equals(packageName, str2)) {
-                    if (Build.VERSION.SDK_INT >= 29) {
-                        AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService(AppOpsManager.class);
-                        int callingUid = Binder.getCallingUid();
-                        int i3 = 1;
-                        if (appOpsManager == null) {
-                            noteProxyOpNoThrow = 1;
-                        } else {
-                            noteProxyOpNoThrow = appOpsManager.checkOpNoThrow(permissionToOp, callingUid, str2);
-                        }
-                        if (noteProxyOpNoThrow == 0) {
-                            String i4 = qr.i(context);
-                            if (appOpsManager != null) {
-                                i3 = appOpsManager.checkOpNoThrow(permissionToOp, i2, i4);
-                            }
-                            noteProxyOpNoThrow = i3;
-                        }
-                    } else {
-                        noteProxyOpNoThrow = ((AppOpsManager) context.getSystemService(AppOpsManager.class)).noteProxyOpNoThrow(permissionToOp, str2);
-                    }
-                } else {
-                    noteProxyOpNoThrow = ((AppOpsManager) context.getSystemService(AppOpsManager.class)).noteProxyOpNoThrow(permissionToOp, str2);
-                }
-                if (noteProxyOpNoThrow != 0) {
-                    return -2;
-                }
-            }
-            return 0;
-        }
-        return -1;
+    static {
+        ?? ldeVar = new lde();
+        zzb = ldeVar;
+        lde.k(h1f.class, ldeVar);
     }
 
-    public static int b(Context context, String str) {
-        return a(context, str, Process.myPid(), Process.myUid(), context.getPackageName());
+    public static void n(h1f h1fVar, nue nueVar) {
+        h1fVar.zze = nueVar;
+        h1fVar.zzd |= 1;
+    }
+
+    public static void o(h1f h1fVar, long j) {
+        h1fVar.zzd |= 2;
+        h1fVar.zzf = j;
+    }
+
+    public static w0f p() {
+        return (w0f) zzb.f();
+    }
+
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new nbe(zzb);
+                }
+                return new lde();
+            }
+            return new dme(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
+        }
+        return (byte) 1;
     }
 }

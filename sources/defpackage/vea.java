@@ -1,18 +1,32 @@
 package defpackage;
-public final class vea extends ey2 {
-    public Object a;
-    public final wea b;
-    public int c;
 
-    public vea(wea weaVar, ey2 ey2Var) {
-        super(ey2Var);
-        this.b = weaVar;
+import j$.util.Objects;
+import java.util.HashSet;
+public final class vea {
+    public static final vea b = new vea(new HashSet());
+    public static final String c;
+    public final vs5 a;
+
+    static {
+        String str = hic.a;
+        c = "0";
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= Integer.MIN_VALUE;
-        return this.b.a(this);
+    public vea(HashSet hashSet) {
+        this.a = vs5.q(hashSet);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof vea)) {
+            return false;
+        }
+        return this.a.equals(((vea) obj).a);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a);
     }
 }

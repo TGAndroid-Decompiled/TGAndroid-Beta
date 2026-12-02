@@ -1,164 +1,123 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Dialog;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
+import android.app.Application;
 import android.os.Bundle;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.WeakHashMap;
-public final class gz9 extends Dialog {
-    public static final int P = 0;
-    public ViewGroup E;
-    public Drawable F;
-    public ul0 G;
-    public float H;
-    public float I;
-    public float J;
-    public float K;
-    public float L;
-    public boolean M;
-    public boolean N;
-    public ValueAnimator O;
-    public final Context a;
-    public final atb b;
-    public Bitmap c;
-    public BitmapShader d;
-    public Paint e;
-    public Matrix f;
-    public final c25 h;
-    public final wl0 n;
-    public float r;
-    public final f56 s;
-    public final wra w;
-    public hx5 x;
-    public FrameLayout y;
+import java.lang.reflect.Constructor;
+public final class gz9 implements snc {
+    public final Application a;
+    public final rnc b;
+    public final Bundle c;
+    public final x66 d;
+    public final ap e;
 
-    public gz9(Context context, atb atbVar) {
-        super(context, 2131755352);
-        this.K = 1.0f;
-        this.L = 1.0f;
-        this.N = false;
-        this.a = context;
-        this.b = atbVar;
-        f56 f56Var = new f56((byte) 18, context, this);
-        this.s = f56Var;
-        f56Var.setOnClickListener(new is8(this, (byte) 12));
-        wra wraVar = new wra(context, null);
-        this.w = wraVar;
-        wraVar.setClipToPadding(false);
-        f56Var.addView(wraVar, vxe.e(-1, -1, 119));
-        c25 c25Var = new c25();
-        this.h = c25Var;
-        wl0 wl0Var = new wl0(c25Var, c25Var, c25Var);
-        this.n = wl0Var;
-        wl0Var.h = new eoc(f56Var);
-        wl0Var.i = f56Var;
-        jc9 jc9Var = new jc9(this, (byte) 7);
-        WeakHashMap weakHashMap = pmc.a;
-        hmc.i(f56Var, jc9Var);
-    }
-
-    public static void d(ohc ohcVar) {
-        gl.k2(new lm9(ohcVar, (byte) 2), 15.0f);
-    }
-
-    public final void a(Runnable runnable, boolean z) {
-        float f;
-        ValueAnimator valueAnimator = this.O;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        float f2 = this.r;
-        if (z) {
-            f = 1.0f;
+    public gz9(Application application, fz9 fz9Var, Bundle bundle) {
+        rnc rncVar;
+        this.e = fz9Var.g();
+        this.d = fz9Var.m();
+        this.c = bundle;
+        this.a = application;
+        if (application != null) {
+            rncVar = rnc.H;
+            if (rncVar == null) {
+                rncVar = new rnc(application);
+                rnc.H = rncVar;
+            }
         } else {
-            f = 0.0f;
+            rncVar = new rnc(null);
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-        this.O = ofFloat;
-        ofFloat.addUpdateListener(new x79(this, (byte) 12));
-        this.O.addListener(new pw(this, z, runnable, (byte) 11));
-        this.O.setInterpolator(q53.h);
-        this.O.setDuration(350L);
-        this.O.start();
-    }
-
-    public final void b() {
-        super.dismiss();
-    }
-
-    public final void c() {
-        super.dismiss();
+        this.b = rncVar;
     }
 
     @Override
-    public final void dismiss() {
-        if (this.N) {
-            return;
+    public final pnc c(Class cls, b43 b43Var) {
+        Constructor a;
+        pnc b;
+        AutoCloseable autoCloseable;
+        Application application;
+        Constructor a2;
+        b43Var.getClass();
+        String str = (String) b43Var.b(raf.e);
+        if (str != null) {
+            if (b43Var.b(fod.a) != null && b43Var.b(fod.b) != null) {
+                Application application2 = (Application) b43Var.b(rnc.I);
+                boolean isAssignableFrom = pl.class.isAssignableFrom(cls);
+                if (isAssignableFrom && application2 != null) {
+                    a2 = hz9.a(cls, hz9.a);
+                } else {
+                    a2 = hz9.a(cls, hz9.b);
+                }
+                if (a2 == null) {
+                    return this.b.c(cls, b43Var);
+                }
+                if (isAssignableFrom && application2 != null) {
+                    return hz9.b(cls, a2, application2, fod.a(b43Var));
+                }
+                return hz9.b(cls, a2, fod.a(b43Var));
+            } else if (this.d != null) {
+                x66 x66Var = this.d;
+                if (x66Var != null) {
+                    boolean isAssignableFrom2 = pl.class.isAssignableFrom(cls);
+                    if (isAssignableFrom2 && this.a != null) {
+                        a = hz9.a(cls, hz9.a);
+                    } else {
+                        a = hz9.a(cls, hz9.b);
+                    }
+                    if (a == null) {
+                        if (this.a != null) {
+                            return this.b.j(cls);
+                        }
+                        kj5 kj5Var = kj5.F;
+                        if (kj5Var == null) {
+                            kj5Var = new kj5((byte) 29);
+                            kj5.F = kj5Var;
+                        }
+                        return kj5Var.j(cls);
+                    }
+                    ap apVar = this.e;
+                    apVar.getClass();
+                    Bundle bundle = this.c;
+                    Bundle c = apVar.c(str);
+                    Class[] clsArr = yy9.f;
+                    yy9 a3 = d5f.a(c, bundle);
+                    zy9 zy9Var = new zy9(str, a3);
+                    zy9Var.a(apVar, x66Var);
+                    w66 w66Var = ((h76) x66Var).b;
+                    if (w66Var != w66.b && w66Var.compareTo(w66.d) < 0) {
+                        x66Var.a(new ae3(x66Var, apVar, (byte) 1));
+                    } else {
+                        apVar.g();
+                    }
+                    if (isAssignableFrom2 && (application = this.a) != null) {
+                        b = hz9.b(cls, a, application, a3);
+                    } else {
+                        b = hz9.b(cls, a, a3);
+                    }
+                    pnc pncVar = b;
+                    pncVar.getClass();
+                    qnc qncVar = pncVar.a;
+                    if (qncVar.d) {
+                        qnc.a(zy9Var);
+                        return pncVar;
+                    }
+                    synchronized (qncVar.a) {
+                        autoCloseable = (AutoCloseable) qncVar.b.put("androidx.lifecycle.savedstate.vm.tag", zy9Var);
+                    }
+                    qnc.a(autoCloseable);
+                    return pncVar;
+                }
+                rkc.e("SavedStateViewModelFactory constructed with empty constructor supports only calls to create(modelClass: Class<T>, extras: CreationExtras).");
+                return null;
+            } else {
+                knb.g("SAVED_STATE_REGISTRY_OWNER_KEY andVIEW_MODEL_STORE_OWNER_KEY must be provided in the creation extras tosuccessfully create a ViewModel.");
+                return null;
+            }
         }
-        this.N = true;
-        a(new rm1(this, (byte) 3), false);
-        this.s.invalidate();
-    }
-
-    public final void e(hx5 hx5Var) {
-        int i = etb.E8;
-        atb atbVar = this.b;
-        hx5Var.W(etb.p1(0.06f, etb.v0(i, atbVar)));
-        hx5Var.T(this.n, izd.k(atbVar), false);
-        this.x = hx5Var;
-        this.E = hx5Var.F;
-        FrameLayout frameLayout = new FrameLayout(this.a);
-        this.y = frameLayout;
-        frameLayout.addView(this.E, vxe.c(-2.0f, -2));
-        this.w.addView(this.y, vxe.c(-2.0f, -2));
-    }
-
-    public final void f(defpackage.yc2 r29, android.text.style.CharacterStyle r30, android.text.SpannableString r31, boolean r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gz9.f(yc2, android.text.style.CharacterStyle, android.text.SpannableString, boolean):void");
+        knb.g("VIEW_MODEL_KEY must always be provided by ViewModelProvider");
+        return null;
     }
 
     @Override
-    public final boolean isShowing() {
-        return !this.N;
-    }
-
-    @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Window window = getWindow();
-        window.setWindowAnimations(2131755178);
-        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
-        f56 f56Var = this.s;
-        setContentView(f56Var, layoutParams);
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = -1;
-        attributes.height = -1;
-        attributes.gravity = 119;
-        attributes.dimAmount = 0.0f;
-        attributes.softInputMode = 16;
-        attributes.flags = (attributes.flags & (-3)) | (-1945959040);
-        gl.m(attributes);
-        window.setAttributes(attributes);
-        f56Var.setSystemUiVisibility(256);
-        gl.k3(f56Var, !etb.I.o());
-    }
-
-    @Override
-    public final void show() {
-        if (!gl.L1(getContext())) {
-            return;
-        }
-        super.show();
-        d(new cn8(this, (byte) 15));
-        a(null, true);
+    public final pnc f(zj2 zj2Var, b43 b43Var) {
+        return utb.a(this, zj2Var, b43Var);
     }
 }

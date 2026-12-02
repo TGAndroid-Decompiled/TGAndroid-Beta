@@ -1,21 +1,10 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-public final class u9a extends FrameLayout {
-    public final float a;
-
-    public u9a(Context context, float f) {
-        super(context);
-        this.a = f;
-    }
+public final class u9a extends mv4 implements av4 {
+    public static final u9a a = new mv4(2, w9a.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(0.0f, 0.0f, getWidth() * this.a, getHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public final Object invoke(Object obj, Object obj2) {
+        int i = w9a.a;
+        return new x9a(((Number) obj).longValue(), (x9a) obj2, 0);
     }
 }

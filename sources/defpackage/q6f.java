@@ -1,26 +1,21 @@
 package defpackage;
-public final class q6f {
-    public final String a;
 
-    public q6f(String str) {
-        this.a = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public abstract class q6f {
+    public static void a(Status status, Object obj, TaskCompletionSource taskCompletionSource) {
+        if (status.b()) {
+            taskCompletionSource.setResult(obj);
+        } else {
+            taskCompletionSource.setException(rxd.a(status));
         }
-        if ((obj instanceof q6f) && this.a.equals(((q6f) obj).a)) {
-            return true;
+    }
+
+    public static void b(Status status, Object obj, TaskCompletionSource taskCompletionSource) {
+        if (status.b()) {
+            taskCompletionSource.trySetResult(obj);
+        } else {
+            taskCompletionSource.trySetException(rxd.a(status));
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ 1231) * 1000003) ^ 1;
-    }
-
-    public final String toString() {
-        return rw6.o("MLKitLoggingOptions{libraryName=", this.a, ", enableFirelog=true, firelogEventType=1}");
     }
 }

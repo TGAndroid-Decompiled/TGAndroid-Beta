@@ -1,55 +1,47 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.Layout;
-import org.telegram.tgnet.tl.TL_iv;
-public final class nq9 implements qrb {
-    public final Layout a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final TL_iv.pageTableCell e;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Region;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+public final class nq9 {
+    public float a;
+    public boolean b;
+    public float c;
+    public float d;
+    public float e;
+    public ValueAnimator f;
+    private final Path g = new Path();
 
-    public nq9(Layout layout, int i, int i2, int i3, TL_iv.pageTableCell pagetablecell) {
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = pagetablecell;
+    public final void a(Canvas canvas) {
+        if (this.a > 0.0f) {
+            this.g.rewind();
+            this.g.addCircle(this.c, this.d, this.e * this.a, Path.Direction.CW);
+            canvas.clipPath(this.g, Region.Op.DIFFERENCE);
+        }
     }
 
-    @Override
-    public final Layout a() {
-        return this.a;
+    public final boolean b() {
+        if (this.b && this.a >= 1.0f) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final Rect c() {
-        return null;
-    }
-
-    @Override
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override
-    public final int getRow() {
-        return this.d;
-    }
-
-    @Override
-    public final CharSequence getText() {
-        return eob.h(this.e);
-    }
-
-    @Override
-    public final int getX() {
-        return this.b;
-    }
-
-    @Override
-    public final int getY() {
-        return this.c;
+    public final void c(View view, float f, float f2, float f3, float f4) {
+        if (!this.b && this.f == null) {
+            this.c = f;
+            this.d = f2;
+            this.e = (float) Math.sqrt((f4 * f4) + (f3 * f3));
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            this.f = ofFloat;
+            ofFloat.setDuration(Utilities.i(this.e * 0.3f, 550.0f, 250.0f));
+            this.f.setInterpolator(j63.j);
+            this.f.addUpdateListener(new sk(this, view, (byte) 27));
+            this.f.addListener(new aj8((Object) this, (Object) view, (byte) 10));
+            this.f.start();
+        }
     }
 }

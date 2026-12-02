@@ -1,22 +1,34 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.view.View;
-public final class lo7 extends View.BaseSavedState {
-    public static final Parcelable.Creator<lo7> CREATOR = new p07((byte) 4);
-    public int a;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+public final class lo7 implements Iterable {
+    public final HashMap a = new HashMap();
+    public final ArrayList b = new ArrayList();
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("HorizontalScrollView.SavedState{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append(" scrollPosition=");
-        return nm9.k(sb, this.a, "}");
+    public lo7(HashMap hashMap) {
+        String str = (String) hashMap.get("cookie");
+        if (str != null) {
+            for (String str2 : str.split(";")) {
+                String[] split = str2.trim().split("=");
+                if (split.length == 2) {
+                    this.a.put(split[0], split[1]);
+                }
+            }
+        }
+    }
+
+    public final void h() {
+        Iterator it = this.b.iterator();
+        if (!it.hasNext()) {
+            return;
+        }
+        throw ny6.l(it);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeInt(this.a);
+    public final Iterator iterator() {
+        return this.a.keySet().iterator();
     }
 }

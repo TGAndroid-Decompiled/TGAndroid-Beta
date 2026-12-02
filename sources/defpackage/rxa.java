@@ -3,29 +3,43 @@ package defpackage;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
 public final class rxa implements RequestDelegate {
-    public final byte a;
-    public final xza b;
-    public final TwoStepVerificationActivity c;
-    public final boolean d;
+    public final byte a = 1;
+    public final q0b b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final Object f;
 
-    public rxa(xza xzaVar, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, byte b) {
-        this.a = b;
-        this.b = xzaVar;
-        this.c = twoStepVerificationActivity;
-        this.d = z;
+    public rxa(q0b q0bVar, long j, long j2, qic qicVar, long j3) {
+        this.b = q0bVar;
+        this.c = j;
+        this.d = j2;
+        this.f = qicVar;
+        this.e = j3;
     }
 
     @Override
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+        byte b = this.a;
+        Object obj = this.f;
+        switch (b) {
             case 0:
-                gl.d3(new xxa(this.b, tLObject, this.c, this.d, tL_error));
+                q0b q0bVar = this.b;
+                q0bVar.getClass();
+                ol.d3(new xxa(q0bVar, (pd) obj, tLObject, this.c, this.d, this.e, tL_error));
                 return;
             default:
-                gl.d3(new xxa(this.b, tL_error, this.c, tLObject, this.d));
+                ol.d3(new xxa(this.b, tLObject, this.c, this.d, (qic) obj, tL_error, this.e));
                 return;
         }
+    }
+
+    public rxa(q0b q0bVar, pd pdVar, long j, long j2, long j3) {
+        this.b = q0bVar;
+        this.f = pdVar;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
     }
 }

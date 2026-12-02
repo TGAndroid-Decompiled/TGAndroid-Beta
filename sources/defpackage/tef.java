@@ -1,64 +1,60 @@
 package defpackage;
+
+import java.util.logging.Level;
+import java.util.logging.Logger;
 public abstract class tef {
-    public xlf a(dmf dmfVar) {
-        xlf xlfVar;
-        xlf xlfVar2 = xlf.d;
-        synchronized (dmfVar) {
-            xlfVar = dmfVar.b;
-            if (xlfVar != xlfVar2) {
-                dmfVar.b = xlfVar2;
+    public static String a(String str, Object... objArr) {
+        int length;
+        int length2;
+        int indexOf;
+        String sb;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            length = objArr.length;
+            if (i2 >= length) {
+                break;
             }
-        }
-        return xlfVar;
-    }
-
-    public bmf b(dmf dmfVar) {
-        bmf bmfVar;
-        bmf bmfVar2 = bmf.c;
-        synchronized (dmfVar) {
-            bmfVar = dmfVar.c;
-            if (bmfVar != bmfVar2) {
-                dmfVar.c = bmfVar2;
+            Object obj = objArr[i2];
+            if (obj == null) {
+                sb = "null";
+            } else {
+                try {
+                    sb = obj.toString();
+                } catch (Exception e) {
+                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
+                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(str2), (Throwable) e);
+                    StringBuilder p = op8.p("<", str2, " threw ");
+                    p.append(e.getClass().getName());
+                    p.append(">");
+                    sb = p.toString();
+                }
             }
+            objArr[i2] = sb;
+            i2++;
         }
-        return bmfVar;
-    }
-
-    public void c(bmf bmfVar, bmf bmfVar2) {
-        bmfVar.b = bmfVar2;
-    }
-
-    public void d(bmf bmfVar, Thread thread) {
-        bmfVar.a = thread;
-    }
-
-    public boolean e(dmf dmfVar, xlf xlfVar, xlf xlfVar2) {
-        synchronized (dmfVar) {
-            if (dmfVar.b == xlfVar) {
-                dmfVar.b = xlfVar2;
-                return true;
+        StringBuilder sb2 = new StringBuilder(str.length() + (length << 4));
+        int i3 = 0;
+        while (true) {
+            length2 = objArr.length;
+            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
+                break;
             }
-            return false;
+            sb2.append((CharSequence) str, i3, indexOf);
+            sb2.append(objArr[i]);
+            i++;
+            i3 = indexOf + 2;
         }
-    }
-
-    public boolean f(dmf dmfVar, Object obj, Object obj2) {
-        synchronized (dmfVar) {
-            if (dmfVar.a == obj) {
-                dmfVar.a = obj2;
-                return true;
+        sb2.append((CharSequence) str, i3, str.length());
+        if (i < length2) {
+            sb2.append(" [");
+            sb2.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb2.append(", ");
+                sb2.append(objArr[i4]);
             }
-            return false;
+            sb2.append(']');
         }
-    }
-
-    public boolean g(dmf dmfVar, bmf bmfVar, bmf bmfVar2) {
-        synchronized (dmfVar) {
-            if (dmfVar.c == bmfVar) {
-                dmfVar.c = bmfVar2;
-                return true;
-            }
-            return false;
-        }
+        return sb2.toString();
     }
 }

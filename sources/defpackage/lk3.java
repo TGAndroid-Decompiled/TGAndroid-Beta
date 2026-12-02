@@ -1,28 +1,15 @@
 package defpackage;
+public final class lk3 extends o6a {
+    public final rl3 e;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class lk3 extends ps4 {
-    public final byte L;
-
-    public lk3(Context context, atb atbVar, byte b) {
-        super(context, atbVar);
-        this.L = b;
+    public lk3(rl3 rl3Var, kk3 kk3Var) {
+        super(kk3Var);
+        this.e = rl3Var;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.L) {
-            case 0:
-                if (motionEvent.getAction() == 0 && getAlpha() < 0.25f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                if (motionEvent.getAction() == 0 && getAlpha() < 0.25f) {
-                    return false;
-                }
-                return super.dispatchTouchEvent(motionEvent);
-        }
+    public final void dismiss() {
+        super.dismiss();
+        this.e.N0 = null;
     }
 }

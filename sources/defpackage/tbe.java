@@ -1,18 +1,28 @@
 package defpackage;
-public enum tbe implements lye {
-    LANDMARK_UNKNOWN(0),
-    LANDMARK_NONE(1),
-    LANDMARK_ALL(2),
-    LANDMARK_CONTOUR(3);
-    
-    public final byte a;
 
-    tbe(int i) {
-        this.a = i;
+import java.lang.ref.WeakReference;
+public final class tbe extends WeakReference {
+    public final int a;
+
+    public tbe(Exception exc) {
+        super(exc, null);
+        this.a = System.identityHashCode(exc);
     }
 
-    @Override
-    public final String toString() {
-        return "<" + tbe.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final boolean equals(Object obj) {
+        if (obj != null && obj.getClass() == tbe.class) {
+            if (this == obj) {
+                return true;
+            }
+            tbe tbeVar = (tbe) obj;
+            if (this.a == tbeVar.a && get() == tbeVar.get()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
     }
 }

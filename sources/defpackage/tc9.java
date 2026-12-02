@@ -1,19 +1,38 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class tc9 extends x1 {
-    public static final Parcelable.Creator<tc9> CREATOR = new w1((byte) 1);
-    public Parcelable c;
-
-    public tc9(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        this.c = parcel.readParcelable(classLoader == null ? kc9.class.getClassLoader() : classLoader);
+import android.database.Observable;
+public final class tc9 extends Observable {
+    public final boolean a() {
+        return !((Observable) this).mObservers.isEmpty();
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeParcelable(this.c, 0);
+    public final void b() {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((uc9) ((Observable) this).mObservers.get(size)).a();
+        }
+    }
+
+    public final void c(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((uc9) ((Observable) this).mObservers.get(size)).e(i, i2);
+        }
+    }
+
+    public final void d(int i, int i2, Object obj) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((uc9) ((Observable) this).mObservers.get(size)).c(i, i2, obj);
+        }
+    }
+
+    public final void e(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((uc9) ((Observable) this).mObservers.get(size)).d(i, i2);
+        }
+    }
+
+    public final void f(int i, int i2) {
+        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
+            ((uc9) ((Observable) this).mObservers.get(size)).f(i, i2);
+        }
     }
 }

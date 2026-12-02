@@ -1,38 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
-public final class yqc implements Runnable {
+import android.app.Activity;
+import android.content.Intent;
+public final class yqc implements md {
     public final byte a;
-    public final VoIPService b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final ArrayList e;
-    public final String f;
+    public final Activity b;
+    public final Intent c;
 
-    public yqc(VoIPService voIPService, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, String str, byte b) {
+    public yqc(Activity activity, Intent intent, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = arrayList;
-        this.d = arrayList2;
-        this.e = arrayList3;
-        this.f = str;
+        this.b = activity;
+        this.c = intent;
     }
 
     @Override
-    public final void run() {
+    public final void n(pd pdVar, int i) {
         byte b = this.a;
-        String str = this.f;
-        ArrayList arrayList = this.e;
-        ArrayList arrayList2 = this.d;
-        ArrayList arrayList3 = this.c;
-        VoIPService voIPService = this.b;
+        Intent intent = this.c;
+        Activity activity = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startConferenceGroupCall$50(arrayList3, arrayList2, arrayList, str);
+                activity.startActivity(intent);
                 return;
             default:
-                voIPService.lambda$startConferenceGroupCall$42(arrayList3, arrayList2, arrayList, str);
+                activity.startActivity(intent);
                 return;
         }
     }

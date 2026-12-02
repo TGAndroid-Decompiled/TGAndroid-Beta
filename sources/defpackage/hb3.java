@@ -1,35 +1,36 @@
 package defpackage;
 
-import android.view.View;
-public final class hb3 implements fb6, kb9 {
+import android.content.DialogInterface;
+public final class hb3 implements DialogInterface.OnClickListener {
     public final byte a;
-    public final Object b;
+    public final int b;
 
-    public hb3(tj tjVar, int i, sk8 sk8Var, sk8 sk8Var2) {
-        this.b = tjVar;
-        this.a = i;
+    public hb3(int i, byte b) {
+        this.a = b;
+        this.b = i;
     }
 
     @Override
-    public final boolean c(int i, View view) {
-        z89 z89Var;
-        a99 a99Var = (a99) this.b;
-        if (this.a == 5 || (z89Var = a99Var.h0) == null || !(view instanceof y89)) {
-            return false;
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        switch (this.a) {
+            case 0:
+                int i2 = 2 - i;
+                if (i2 == this.b) {
+                    mka.v(-1);
+                    return;
+                } else {
+                    mka.v(i2);
+                    return;
+                }
+            default:
+                int i3 = 2 - i;
+                if (i3 == this.b) {
+                    mka.v(-1);
+                    return;
+                } else {
+                    mka.v(i3);
+                    return;
+                }
         }
-        z89Var.j(a99Var, ((y89) view).e, true, false);
-        return true;
-    }
-
-    @Override
-    public final void invoke(Object obj) {
-        uj ujVar = (uj) obj;
-        ujVar.getClass();
-        ujVar.y((tj) this.b, this.a);
-    }
-
-    public hb3(a99 a99Var, int i) {
-        this.b = a99Var;
-        this.a = i;
     }
 }

@@ -1,61 +1,52 @@
 package defpackage;
 
-import android.text.style.CharacterStyle;
-import android.view.View;
-public final class pt1 extends x01 {
-    public final byte d = 0;
-    public final View e;
-    public final Object f;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class pt1 extends af0 {
+    public final fva H;
+    private Path I;
+    public final float[] J;
 
-    public pt1(st1 st1Var, rl1 rl1Var) {
-        this.f = st1Var;
-        this.e = rl1Var;
+    public pt1(Activity activity) {
+        super(activity);
+        this.H = new fva();
+        this.I = new Path();
+        this.J = new float[8];
     }
 
     @Override
-    public final void c(boolean z) {
-        byte b = this.d;
-        View view = this.e;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    gl.e3(new xj1(this, (rl1) view, (byte) 21), 250L);
-                    return;
-                }
-                return;
-            default:
-                if (!z) {
-                    gl.e3(new ja7((t96) view, (byte) 14), 240L);
-                    return;
-                }
-                return;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.r) {
+            canvas.save();
+            RectF rectF = ol.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            int[] iArr = this.a.X0;
+            float f = iArr[0];
+            float[] fArr = this.J;
+            fArr[1] = f;
+            fArr[0] = f;
+            float f2 = iArr[1];
+            fArr[3] = f2;
+            fArr[2] = f2;
+            float f3 = iArr[2];
+            fArr[5] = f3;
+            fArr[4] = f3;
+            float f4 = iArr[3];
+            fArr[7] = f4;
+            fArr[6] = f4;
+            this.I.rewind();
+            this.I.addRoundRect(rectF, fArr, Path.Direction.CW);
+            canvas.clipPath(this.I);
+            int o = lo2.o(-1, 82);
+            fva fvaVar = this.H;
+            fvaVar.i(o);
+            fvaVar.setBounds(0, 0, getWidth(), getHeight());
+            fvaVar.draw(canvas);
+            canvas.restore();
+            invalidate();
         }
-    }
-
-    @Override
-    public final void d() {
-        byte b = this.d;
-        Object obj = this.f;
-        View view = this.e;
-        switch (b) {
-            case 0:
-                xt1 xt1Var = ((st1) obj).a;
-                rl1 rl1Var = (rl1) view;
-                xt1Var.R.pc = rl1Var.getMessageObject().e1();
-                ov1 ov1Var = xt1Var.R;
-                ov1Var.qc = 4;
-                ov1Var.rc = null;
-                rl1Var.getMessageObject().r = true;
-                rl1Var.invalidate();
-                return;
-            default:
-                ((t96) view).setLoading((CharacterStyle) obj);
-                return;
-        }
-    }
-
-    public pt1(t96 t96Var, CharacterStyle characterStyle) {
-        this.e = t96Var;
-        this.f = characterStyle;
     }
 }

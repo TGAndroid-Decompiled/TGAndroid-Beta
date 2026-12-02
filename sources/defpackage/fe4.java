@@ -1,116 +1,77 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
 import java.io.File;
-import java.io.IOException;
-import org.telegram.SQLite.SQLiteDatabase;
+import java.util.ArrayList;
 import org.telegram.messenger.a;
-public final class fe4 {
-    public zp3 a;
+public final class fe4 implements Runnable {
+    public final byte a = 1;
     public final int b;
-    public SQLiteDatabase c;
-    public File d;
-    public File e;
-    public final ConcurrentHashMap f = new ConcurrentHashMap();
-    public final ee4 g = new Object();
-    public boolean h;
+    public final ArrayList c;
 
-    public fe4(int i) {
+    public fe4(int i, ArrayList arrayList) {
         this.b = i;
+        this.c = arrayList;
     }
 
-    public final void a() {
-        File h = a.h();
-        int i = this.b;
-        if (i != 0) {
-            File file = new File(h, nf4.o(i, "account", "/"));
-            file.mkdirs();
-            h = file;
-        }
-        File file2 = new File(h, "file_to_path_backup.db");
-        try {
-            gl.E(this.d, file2);
-            zd4.b("file db backup created " + file2.getAbsolutePath());
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    public final void b(int r10, boolean r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fe4.b(int, boolean):void");
-    }
-
-    public final void c() {
-        if (!this.h) {
-            if (!bo7.a) {
-                int i = 0;
-                while (!bo7.a) {
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ArrayList arrayList = this.c;
+                int i = this.b;
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    File file = (File) arrayList.get(i2);
+                    File file2 = new File(file.getAbsolutePath() + ".enc");
+                    if (file2.exists()) {
+                        try {
+                            if (!file2.delete()) {
+                                file2.deleteOnExit();
+                            }
+                        } catch (Exception e) {
+                            ve4.g(e, true);
+                        }
+                        try {
+                            File cacheDir = a.b.getCacheDir();
+                            File file3 = new File(cacheDir, file.getName() + ".enc.key");
+                            if (!file3.delete()) {
+                                file3.deleteOnExit();
+                            }
+                        } catch (Exception e2) {
+                            ve4.g(e2, true);
+                        }
+                    } else if (file.exists()) {
+                        try {
+                            if (!file.delete()) {
+                                file.deleteOnExit();
+                            }
+                        } catch (Exception e3) {
+                            ve4.g(e3, true);
+                        }
+                    }
                     try {
-                        Thread.sleep(1000L);
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
-                    }
-                    i++;
-                    if (i > 5) {
-                        break;
+                        File parentFile = file.getParentFile();
+                        File file4 = new File(parentFile, "q_" + file.getName());
+                        if (file4.exists() && !file4.delete()) {
+                            file4.deleteOnExit();
+                        }
+                    } catch (Exception e4) {
+                        ve4.g(e4, true);
                     }
                 }
-            }
-            b(0, false);
-            this.h = true;
-        }
-    }
-
-    public final void d() {
-        if (this.a == null) {
-            synchronized (this) {
-                if (this.a == null) {
-                    zp3 zp3Var = new zp3("files_database_queue_" + this.b);
-                    this.a = zp3Var;
-                    zp3Var.setPriority(10);
+                if (i == 2) {
+                    cr5.z().f();
+                    return;
                 }
-            }
+                return;
+            default:
+                int i3 = this.b;
+                zg7.s1(i3).i4(this.c, true);
+                return;
         }
     }
 
-    public final defpackage.ee4 e(java.io.File r10, defpackage.ee4 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fe4.e(java.io.File, ee4):ee4");
-    }
-
-    public final java.lang.String f(final int r22, final int r23, final long r24, boolean r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fe4.f(int, int, long, boolean):java.lang.String");
-    }
-
-    public final void g(int i) {
-        if (i == 1) {
-            et2.x(this.c, "CREATE INDEX IF NOT EXISTS path_in_paths ON paths(path);");
-            et2.x(this.c, "PRAGMA user_version = 2");
-            i = 2;
-        }
-        if (i == 2) {
-            et2.x(this.c, "CREATE TABLE paths_by_dialog_id(path TEXT PRIMARY KEY, dialog_id INTEGER);");
-            et2.x(this.c, "PRAGMA user_version = 3");
-            i = 3;
-        }
-        if (i == 3) {
-            et2.x(this.c, "ALTER TABLE paths_by_dialog_id ADD COLUMN message_id INTEGER default 0");
-            et2.x(this.c, "ALTER TABLE paths_by_dialog_id ADD COLUMN message_type INTEGER default 0");
-            et2.x(this.c, "PRAGMA user_version = 4");
-            i = 4;
-        }
-        if (i != 4 && i != 5 && i != 6) {
-            return;
-        }
-        try {
-            this.c.executeFast("ALTER TABLE paths ADD COLUMN flags INTEGER default 0").stepThis().dispose();
-        } catch (Throwable th) {
-            zd4.g(th, true);
-        }
-        et2.x(this.c, "PRAGMA user_version = 7");
-    }
-
-    public final void h(Runnable runnable) {
-        d();
-        this.a.c(runnable);
+    public fe4(ArrayList arrayList, int i) {
+        this.c = arrayList;
+        this.b = i;
     }
 }

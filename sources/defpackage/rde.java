@@ -1,17 +1,17 @@
 package defpackage;
-
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-public abstract class rde {
-    public static final Charset a;
-    public static final byte[] b;
+public final class rde implements xv7 {
+    public static final rde a = new Object();
 
     static {
-        Charset.forName("US-ASCII");
-        a = Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
+        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

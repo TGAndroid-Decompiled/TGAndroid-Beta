@@ -1,60 +1,29 @@
 package defpackage;
 
-import android.text.Selection;
-import android.text.Spannable;
-import android.text.method.LinkMovementMethod;
-import android.view.MotionEvent;
-import android.widget.TextView;
-public final class cl extends LinkMovementMethod {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+public final class cl extends AnimatorListenerAdapter {
     public final byte a;
+    public final View b;
 
-    public cl(byte b) {
+    public cl(View view, byte b) {
         this.a = b;
+        this.b = view;
     }
 
     @Override
-    public final boolean onTouchEvent(TextView textView, Spannable spannable, MotionEvent motionEvent) {
+    public final void onAnimationEnd(Animator animator) {
         switch (this.a) {
             case 0:
-                try {
-                    boolean onTouchEvent = super.onTouchEvent(textView, spannable, motionEvent);
-                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                        Selection.removeSelection(spannable);
-                    }
-                    return onTouchEvent;
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                    return false;
-                }
+                this.b.setTranslationX(0.0f);
+                return;
             case 1:
-                try {
-                    boolean onTouchEvent2 = super.onTouchEvent(textView, spannable, motionEvent);
-                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                        Selection.removeSelection(spannable);
-                    }
-                    return onTouchEvent2;
-                } catch (Exception e2) {
-                    zd4.g(e2, true);
-                    return false;
-                }
-            case 2:
-                try {
-                    return super.onTouchEvent(textView, spannable, motionEvent);
-                } catch (Exception e3) {
-                    zd4.g(e3, true);
-                    return false;
-                }
+                ol.C2(this.b);
+                return;
             default:
-                try {
-                    boolean onTouchEvent3 = super.onTouchEvent(textView, spannable, motionEvent);
-                    if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                        Selection.removeSelection(spannable);
-                    }
-                    return onTouchEvent3;
-                } catch (Exception e4) {
-                    zd4.g(e4, true);
-                    return false;
-                }
+                ol.C2(this.b);
+                return;
         }
     }
 }

@@ -1,29 +1,20 @@
 package defpackage;
 
-import android.content.Context;
-public final class r92 extends s63 {
-    public final u92 j2;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class r92 extends m8 {
+    public final t92 o;
 
-    public r92(u92 u92Var, Context context, atb atbVar, int i) {
-        super(i, atbVar, context);
-        this.j2 = u92Var;
+    public r92(t92 t92Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.o = t92Var;
     }
 
     @Override
-    public final void G(int i, int i2) {
-        if (i2 > i) {
-            this.j2.F.A0(0, gl.M(30.0f), null);
+    public final void dismiss() {
+        d(true);
+        bw1 bw1Var = this.o.H;
+        if (bw1Var != null) {
+            bw1Var.y6(false, true, 0.0f);
         }
-    }
-
-    @Override
-    public final boolean onTextContextMenuItem(int i) {
-        if (i != 2131296496 && i != 16908320) {
-            if (i != 16908322 && i != 16908321) {
-                return super.onTextContextMenuItem(i);
-            }
-            return false;
-        }
-        return this.j2.g0();
     }
 }

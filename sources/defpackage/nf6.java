@@ -1,53 +1,202 @@
 package defpackage;
-
-import androidx.recyclerview.widget.RecyclerView;
-public final class nf6 extends pc9 {
+public final class nf6 {
     public final byte a;
-    public final ag6 b;
 
-    public nf6(ag6 ag6Var, byte b) {
-        this.a = b;
-        this.b = ag6Var;
-    }
-
-    @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        byte b = this.a;
-        boolean z = true;
-        ag6 ag6Var = this.b;
-        switch (b) {
-            case 0:
-                if (i == 1 && ag6Var.u0 && ag6Var.v0) {
-                    gl.u1(ag6Var.getParentActivity().getCurrentFocus());
-                    return;
-                }
-                return;
-            default:
-                if (i == 0) {
-                    z = false;
-                }
-                ag6Var.N = z;
-                if (!z && ag6Var.I != null) {
-                    ag6Var.I = null;
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
+    public final int a(int i) {
         switch (this.a) {
-            case 1:
-                ag6 ag6Var = this.b;
-                ag6Var.N0(false);
-                if (ag6Var.I != null) {
-                    ag6Var.K += i2;
-                    return;
+            case 0:
+                int i2 = i % 100;
+                if (i == 0) {
+                    return 1;
                 }
-                return;
+                if (i == 1) {
+                    return 2;
+                }
+                if (i == 2) {
+                    return 4;
+                }
+                if (i2 >= 3 && i2 <= 10) {
+                    return 8;
+                }
+                if (i2 >= 11 && i2 <= 99) {
+                    return 16;
+                }
+                return 0;
+            case 1:
+                int i3 = i % 100;
+                int i4 = i % 10;
+                if (i4 == 1 && i3 != 11) {
+                    return 2;
+                }
+                if (i4 >= 2 && i4 <= 4 && (i3 < 12 || i3 > 14)) {
+                    return 8;
+                }
+                if (i4 != 0 && ((i4 < 5 || i4 > 9) && (i3 < 11 || i3 > 14))) {
+                    return 0;
+                }
+                return 16;
+            case 2:
+                if (i == 0) {
+                    return 1;
+                }
+                if (i == 1) {
+                    return 2;
+                }
+                if (i == 2) {
+                    return 4;
+                }
+                if (i == 3) {
+                    return 8;
+                }
+                if (i == 6) {
+                    return 16;
+                }
+                return 0;
+            case 3:
+                if (i == 1) {
+                    return 2;
+                }
+                if (i >= 2 && i <= 4) {
+                    return 8;
+                }
+                return 0;
+            case 4:
+                if (i >= 0 && i < 2) {
+                    return 2;
+                }
+                return 0;
+            case 5:
+                if (i == 0) {
+                    return 1;
+                }
+                if (i == 1) {
+                    return 2;
+                }
+                return 0;
+            case 6:
+                if (i == 0) {
+                    return 1;
+                }
+                if (i % 10 == 1 && i % 100 != 11) {
+                    return 2;
+                }
+                return 0;
+            case 7:
+                int i5 = i % 100;
+                int i6 = i % 10;
+                if (i6 == 1 && (i5 < 11 || i5 > 19)) {
+                    return 2;
+                }
+                if (i6 >= 2 && i6 <= 9 && (i5 < 11 || i5 > 19)) {
+                    return 8;
+                }
+                return 0;
+            case 8:
+                if (i % 10 == 1 && i != 11) {
+                    return 2;
+                }
+                return 0;
+            case 9:
+                int i7 = i % 100;
+                if (i == 1) {
+                    return 2;
+                }
+                if (i != 0 && (i7 < 2 || i7 > 10)) {
+                    if (i7 >= 11 && i7 <= 19) {
+                        return 16;
+                    }
+                    return 0;
+                }
+                return 8;
+            case 10:
+                return 0;
+            case 11:
+                if (i == 1) {
+                    return 2;
+                }
+                return 0;
+            case 12:
+                int i8 = i % 100;
+                int i9 = i % 10;
+                if (i == 1) {
+                    return 2;
+                }
+                if (i9 >= 2 && i9 <= 4 && (i8 < 12 || i8 > 14)) {
+                    return 8;
+                }
+                if ((i9 >= 0 && i9 <= 1) || ((i9 >= 5 && i9 <= 9) || (i8 >= 12 && i8 <= 14))) {
+                    return 16;
+                }
+                return 0;
+            case 13:
+                int i10 = i % 100;
+                if (i == 1) {
+                    return 2;
+                }
+                if (i != 0 && (i10 < 1 || i10 > 19)) {
+                    return 0;
+                }
+                return 8;
+            case 14:
+                int i11 = i % 100;
+                int i12 = i % 10;
+                if (i12 == 1 && i11 != 11) {
+                    return 2;
+                }
+                if (i12 >= 2 && i12 <= 4 && (i11 < 12 || i11 > 14)) {
+                    return 8;
+                }
+                return 0;
+            case 15:
+                int i13 = i % 100;
+                if (i13 == 1) {
+                    return 2;
+                }
+                if (i13 == 2) {
+                    return 4;
+                }
+                if (i13 >= 3 && i13 <= 4) {
+                    return 8;
+                }
+                return 0;
+            case 16:
+                if (i >= 0 && i <= 1) {
+                    return 2;
+                }
+                if (i >= 2 && i <= 10) {
+                    return 8;
+                }
+                return 0;
+            case 17:
+                if (i == 1) {
+                    return 2;
+                }
+                if (i == 2) {
+                    return 4;
+                }
+                return 0;
+            case 18:
+                if (i == 0) {
+                    return 1;
+                }
+                if (i == 1) {
+                    return 2;
+                }
+                if (i == 2) {
+                    return 4;
+                }
+                if (i == 3) {
+                    return 8;
+                }
+                if (i == 6) {
+                    return 16;
+                }
+                return 0;
             default:
-                return;
+                if (i != 0 && i != 1) {
+                    return 0;
+                }
+                return 2;
         }
     }
 }

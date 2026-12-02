@@ -1,40 +1,43 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class aza {
-    public final oj a;
-    public final TLRPC.TL_payments_paymentFormStarGift b;
-    public final nj c;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
+public final class aza extends LinearLayout {
+    public final byte a;
+    public final q0b b;
 
-    public aza(oj ojVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift) {
-        long j;
-        this.a = ojVar;
-        this.b = tL_payments_paymentFormStarGift;
-        j2b[][] j2bVarArr = j2b.S;
-        if (tL_payments_paymentFormStarGift != null) {
-            ArrayList<TLRPC.TL_labeledPrice> arrayList = tL_payments_paymentFormStarGift.invoice.prices;
-            int size = arrayList.size();
-            int i = 0;
-            j = 0;
-            while (i < size) {
-                TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
-                i++;
-                j += tL_labeledPrice.amount;
-            }
-        } else {
-            j = 0;
-        }
-        oj ojVar2 = oj.a;
-        if (ojVar == ojVar2) {
-            this.c = nj.h(j, ojVar2);
-            return;
-        }
-        oj ojVar3 = oj.b;
-        if (ojVar == ojVar3) {
-            this.c = nj.j(j, ojVar3);
-        } else {
-            this.c = nj.j(0L, ojVar2);
+    public aza(q0b q0bVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = q0bVar;
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        byte b = this.a;
+        q0b q0bVar = this.b;
+        switch (b) {
+            case 0:
+                if (!q0bVar.S2.c(0)) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            case 1:
+                if (!q0bVar.S2.c(1)) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            case 2:
+                if (!q0bVar.S2.c(2)) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                if (!q0bVar.S2.c(3)) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
         }
     }
 }

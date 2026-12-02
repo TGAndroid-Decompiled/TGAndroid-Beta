@@ -1,50 +1,56 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class wma implements Runnable {
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import androidx.recyclerview.widget.RecyclerView;
+public final class wma implements ViewTreeObserver.OnPreDrawListener {
     public final byte a;
-    public final xma b;
-    public final String c;
+    public final int b;
+    public final KeyEvent.Callback c;
 
-    public wma(xma xmaVar, String str, byte b) {
+    public wma(KeyEvent.Callback callback, int i, byte b) {
         this.a = b;
-        this.b = xmaVar;
-        this.c = str;
+        this.c = callback;
+        this.b = i;
     }
 
     @Override
-    public final void run() {
-        long j;
-        switch (this.a) {
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        int i = this.b;
+        KeyEvent.Callback callback = this.c;
+        switch (b) {
             case 0:
-                xma xmaVar = this.b;
-                String str = this.c;
-                xmaVar.getClass();
-                gl.d3(new wma(xmaVar, str, (byte) 1));
-                return;
+                uoa uoaVar = (uoa) callback;
+                uoaVar.n0[i].getViewTreeObserver().removeOnPreDrawListener(this);
+                uoaVar.N(i);
+                return true;
             default:
-                xma xmaVar2 = this.b;
-                String str2 = this.c;
-                ArrayList arrayList = null;
-                xmaVar2.f = null;
-                if (!ae2.T(xmaVar2.n) && xmaVar2.s.g1 != null) {
-                    arrayList = new ArrayList(xmaVar2.s.g1.participants.participants);
+                yhc yhcVar = (yhc) callback;
+                s1a s1aVar = yhcVar.j1;
+                s1aVar.getViewTreeObserver().removeOnPreDrawListener(this);
+                int childCount = s1aVar.getChildCount();
+                AnimatorSet animatorSet = new AnimatorSet();
+                for (int i2 = 0; i2 < childCount; i2++) {
+                    View childAt = s1aVar.getChildAt(i2);
+                    s1aVar.getClass();
+                    int S = RecyclerView.S(childAt);
+                    if (S >= i) {
+                        if (S == 1 && s1aVar.getAdapter() == yhcVar.k1 && (childAt instanceof h95)) {
+                            childAt = ((h95) childAt).getTextView();
+                        }
+                        childAt.setAlpha(0.0f);
+                        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, View.ALPHA, 0.0f, 1.0f);
+                        ofFloat.setStartDelay((int) ((Math.min(s1aVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / s1aVar.getMeasuredHeight()) * 100.0f));
+                        ofFloat.setDuration(200L);
+                        animatorSet.playTogether(ofFloat);
+                    }
                 }
-                xmaVar2.r = 2;
-                if (arrayList != null) {
-                    Utilities.g.c(new sr9(xmaVar2, str2, arrayList, (byte) 22));
-                } else {
-                    xmaVar2.r = 1;
-                }
-                m0a m0aVar = xmaVar2.e;
-                if (ae2.T(xmaVar2.n)) {
-                    j = xmaVar2.n.id;
-                } else {
-                    j = 0;
-                }
-                m0aVar.g(str2, false, false, true, false, j, false, 2, 1);
-                return;
+                animatorSet.start();
+                return true;
         }
     }
 }

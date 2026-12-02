@@ -1,12 +1,20 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
 public final class lb4 {
-    public final iq5 a;
-    public final TLRPC.PhotoSize b;
+    public final byte a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final byte e;
 
-    public lb4(iq5 iq5Var, TLRPC.PhotoSize photoSize) {
-        this.a = iq5Var;
-        this.b = photoSize;
+    public lb4(int i, int i2, String str, String str2) {
+        this.a = (byte) 1;
+        this.b = i;
+        this.c = str;
+        this.d = str2;
+        this.e = i2;
+    }
+
+    public lb4(int i) {
+        this.a = i;
     }
 }

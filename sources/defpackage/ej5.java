@@ -1,214 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class ej5 extends FrameLayout implements xsb {
-    public final lm E;
-    public boolean F;
-    public final lm G;
-    public long H;
-    public int I;
-    public rp8 J;
-    public Drawable K;
-    public final ne0 a;
-    public final wb b;
-    public final bc0 c;
-    public int d;
-    public TLRPC.User e;
-    public long f;
-    public final int h;
-    public float n;
-    public boolean r;
-    public final iz2 s;
-    public final qh2 w;
-    public final boolean x;
-    public boolean y;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ej5 extends AnimatorListenerAdapter {
+    public final float[] a;
+    public final float b;
+    public final float c;
+    public final boolean d;
+    public final fj5 e;
 
-    public ej5(atb atbVar, Context context, boolean z) {
-        super(context);
-        this.c = new bc0((atb) null);
-        this.h = dgc.t0;
-        q53 q53Var = q53.h;
-        this.E = new lm(this, 0L, 350L, q53Var);
-        this.G = new lm(this, 0L, 350L, q53Var);
-        this.I = etb.d6;
-        this.x = z;
-        ne0 ne0Var = new ne0(context);
-        this.a = ne0Var;
-        ne0Var.setRoundRadius(gl.M(27.0f));
-        addView(ne0Var, vxe.d(54, 54.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
-        wb wbVar = new wb(context, (byte) 21);
-        this.b = wbVar;
-        or7.i(wbVar);
-        cub.X(wbVar, etb.G6, atbVar);
-        wbVar.setTextSize(1, 12.0f);
-        wbVar.setMaxLines(1);
-        wbVar.setGravity(49);
-        wbVar.setLines(1);
-        wbVar.setEllipsize(TextUtils.TruncateAt.END);
-        addView(wbVar, vxe.d(-1, -2.0f, 51, 6.0f, 64.0f, 6.0f, 0.0f));
-        iz2 iz2Var = new iz2(context, atbVar);
-        this.s = iz2Var;
-        addView(iz2Var, vxe.d(-1, 28.0f, 48, 0.0f, 4.0f, 0.0f, 0.0f));
-        int i = etb.W8;
-        int i2 = etb.U8;
-        hz2 hz2Var = iz2Var.a;
-        hz2Var.v = i;
-        hz2Var.w = i2;
-        iz2Var.setGravity(5);
-        if (z) {
-            qh2 qh2Var = new qh2(21, atbVar, context);
-            this.w = qh2Var;
-            qh2Var.b(etb.B5, etb.h5, etb.C5);
-            qh2Var.setDrawUnchecked(false);
-            qh2Var.setDrawBackgroundAsArc(4);
-            qh2Var.setProgressDelegate(new t25(this, (byte) 10));
-            addView(qh2Var, vxe.d(24, 24.0f, 49, 19.0f, 42.0f, 0.0f, 0.0f));
-            qh2Var.a(false, false);
-            setWillNotDraw(false);
-        }
+    public ej5(fj5 fj5Var, float[] fArr, float f, float f2, boolean z) {
+        this.e = fj5Var;
+        this.a = fArr;
+        this.b = f;
+        this.c = f2;
+        this.d = z;
     }
 
-    public final void a(long j, boolean z, CharSequence charSequence) {
-        if (this.f != j) {
-            this.r = false;
-            invalidate();
-        }
-        this.f = j;
-        boolean D = bh3.D(j);
-        ne0 ne0Var = this.a;
-        int i = this.h;
-        bc0 bc0Var = this.c;
-        wb wbVar = this.b;
-        if (D) {
-            TLRPC.User X1 = fg7.s1(i).X1(Long.valueOf(j));
-            this.e = X1;
-            if (charSequence != null) {
-                wbVar.setText(charSequence);
-            } else if (X1 != null) {
-                wbVar.setText(rgc.k(X1, true));
-            } else {
-                wbVar.setText("");
-            }
-            bc0Var.q(this.e);
-            ne0Var.g(this.e, bc0Var);
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        float[] fArr = this.a;
+        fArr[0] = 1.0f;
+        this.e.a.b.l = ol.S1(this.b, this.c, 1.0f);
+        qv4 qv4Var = this.e.a.b;
+        float f = qv4Var.f;
+        float f2 = (1.0f - fArr[0]) * 360.0f;
+        if (this.d) {
+            i = 1;
         } else {
-            TLRPC.Chat M0 = fg7.s1(i).M0(Long.valueOf(-j));
-            if (charSequence != null) {
-                wbVar.setText(charSequence);
-            } else if (M0 != null) {
-                wbVar.setText(M0.title);
-            } else {
-                wbVar.setText("");
-            }
-            bc0Var.p(M0);
-            this.e = null;
-            ne0Var.g(M0, bc0Var);
+            i = -1;
         }
-        c(false);
-        b(0);
-    }
-
-    public final void b(int i) {
-        int i2;
-        int i3 = fg7.s5;
-        int i4 = i & 4;
-        int i5 = this.h;
-        if (i4 != 0 && this.e != null) {
-            this.e = fg7.s1(i5).X1(Long.valueOf(this.e.id));
-            this.a.invalidate();
-            invalidate();
-        }
-        if (i == 0 || (i & 256) != 0 || (i & 2048) != 0) {
-            TLRPC.Dialog dialog = (TLRPC.Dialog) fg7.s1(i5).R.f(this.f);
-            iz2 iz2Var = this.s;
-            if (dialog != null && (i2 = dialog.unread_count) != 0) {
-                if (this.d != i2) {
-                    this.d = i2;
-                    iz2Var.a.c(i2, this.r);
-                    return;
-                }
-                return;
-            }
-            this.d = 0;
-            iz2Var.a.c(0, this.r);
-        }
-    }
-
-    public final void c(boolean z) {
-        TL_account.RequirementToContact requirementToContact;
-        boolean z2;
-        if (this.y && this.e != null) {
-            requirementToContact = fg7.s1(this.h).P2(this.e.id);
-        } else {
-            requirementToContact = null;
-        }
-        boolean z3 = requirementToContact instanceof TL_account.requirementToContactPremium;
-        if (this.F == z3 && this.H == bh3.j(requirementToContact)) {
-            return;
-        }
-        this.F = z3;
-        this.H = bh3.j(requirementToContact);
-        if (!z) {
-            this.E.f(this.F, true);
-            if (this.H > 0) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            this.G.f(z2, true);
-        }
-        invalidate();
-    }
-
-    @Override
-    public final boolean drawChild(android.graphics.Canvas r20, android.view.View r21, long r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ej5.drawChild(android.graphics.Canvas, android.view.View, long):boolean");
-    }
-
-    public long getDialogId() {
-        return this.f;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.x) {
-            ne0 ne0Var = this.a;
-            int measuredWidth = (ne0Var.getMeasuredWidth() / 2) + ne0Var.getLeft();
-            int measuredHeight = (ne0Var.getMeasuredHeight() / 2) + ne0Var.getTop();
-            etb.n0.setColor(etb.w0(null, etb.B5, false));
-            etb.n0.setAlpha((int) (this.w.getProgress() * 255.0f));
-            canvas.drawCircle(measuredWidth, measuredHeight, gl.M(28.0f), etb.n0);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(86.0f), 1073741824));
-        this.s.a.D = gl.M(13.0f);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            iz2 iz2Var = this.s;
-            if (iz2Var != null) {
-                iz2Var.invalidate();
-            }
-            invalidate();
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        qv4Var.f = (f2 * i) + f;
+        this.e.a.b.b();
+        fj5 fj5Var = this.e;
+        fj5Var.a(fj5Var.a.b.l);
+        this.e.a.j(750L);
     }
 }

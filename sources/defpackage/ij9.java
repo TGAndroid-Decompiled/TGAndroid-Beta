@@ -1,25 +1,30 @@
 package defpackage;
-public final class ij9 extends ky5 {
-    public final ly5 e;
 
-    public ij9(ly5 ly5Var) {
-        this.e = ly5Var;
+import android.content.res.Resources;
+import j$.util.Objects;
+public final class ij9 {
+    public final Resources a;
+    public final Resources.Theme b;
+
+    public ij9(Resources resources, Resources.Theme theme) {
+        this.a = resources;
+        this.b = theme;
     }
 
-    @Override
-    public final boolean k() {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ij9.class == obj.getClass()) {
+            ij9 ij9Var = (ij9) obj;
+            if (this.a.equals(ij9Var.a) && Objects.equals(this.b, ij9Var.b)) {
+                return true;
+            }
+        }
         return false;
     }
 
-    @Override
-    public final void l(Throwable th) {
-        Object v = j().v();
-        boolean z = v instanceof br2;
-        ly5 ly5Var = this.e;
-        if (z) {
-            ly5Var.resumeWith(m3f.a(((br2) v).a));
-        } else {
-            ly5Var.resumeWith(wkd.a(v));
-        }
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b);
     }
 }

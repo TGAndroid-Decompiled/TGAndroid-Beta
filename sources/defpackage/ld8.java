@@ -1,64 +1,88 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-public final class ld8 extends ub9 {
-    public final Paint f3;
-    public final Paint g3;
-    public boolean h3;
-    public boolean i3;
-    public final lm j3;
-    public final lm k3;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.RadioButton;
+public final class ld8 extends FrameLayout {
+    public final TextView a;
+    public final LinearLayout b;
+    public View.OnClickListener c;
+    public int d;
+    public final int[] e;
 
     public ld8(Context context) {
-        super(context, null);
-        Paint paint = new Paint(1);
-        this.f3 = paint;
-        Paint paint2 = new Paint(1);
-        this.g3 = paint2;
-        this.j3 = new lm(this);
-        this.k3 = new lm(this);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, gl.M(8.0f), new int[]{-16777216, 0}, new float[]{0.0f, 1.0f}, tileMode));
-        paint2.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, gl.M(8.0f), new int[]{0, -16777216}, new float[]{0.0f, 1.0f}, tileMode));
+        super(context);
+        this.e = new int[]{0, -45747, -753630, -13056, -8269183, -9321002, -16747844, -10080879};
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setGravity(5);
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 12.0f);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, tye.d(80, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.b = linearLayout;
+        linearLayout.setOrientation(0);
+        for (int i = 0; i < this.e.length; i++) {
+            RadioButton radioButton = new RadioButton(context);
+            radioButton.setSize(ol.M(20.0f));
+            radioButton.setTag(Integer.valueOf(i));
+            this.b.addView(radioButton, tye.l(1.0f / this.e.length, 0, -1));
+            radioButton.setOnClickListener(new ov7(this, (byte) 11));
+        }
+        addView(this.b, tye.d(-1, 40.0f, 51, 96.0f, 0.0f, 24.0f, 0.0f));
+    }
+
+    public final void a(int i, String str) {
+        this.d = i;
+        this.a.setText(str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase());
+        b(false);
+    }
+
+    public final void b(boolean z) {
+        boolean z2;
+        int i;
+        LinearLayout linearLayout = this.b;
+        int childCount = linearLayout.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            View childAt = linearLayout.getChildAt(i2);
+            if (childAt instanceof RadioButton) {
+                RadioButton radioButton = (RadioButton) childAt;
+                int intValue = ((Integer) radioButton.getTag()).intValue();
+                int[] iArr = this.e;
+                if (this.d == iArr[intValue]) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                radioButton.a(z2, z);
+                if (intValue == 0) {
+                    i = -1;
+                } else {
+                    i = iArr[intValue];
+                }
+                radioButton.b(i, i);
+            }
+        }
+    }
+
+    public int getCurrentColor() {
+        return this.d;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        super.dispatchDraw(canvas);
-        float f2 = 1.0f;
-        if (this.h3) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        Paint paint = this.f3;
-        paint.setAlpha((int) (this.j3.e(false, f) * 255.0f));
-        canvas.drawRect(0.0f, 0.0f, getWidth(), gl.M(8.0f), paint);
-        if (!this.i3) {
-            f2 = 0.0f;
-        }
-        Paint paint2 = this.g3;
-        paint2.setAlpha((int) (this.k3.e(false, f2) * 255.0f));
-        canvas.save();
-        canvas.translate(0.0f, getHeight() - gl.M(8.0f));
-        canvas.drawRect(0.0f, 0.0f, getWidth(), gl.M(8.0f), paint2);
-        canvas.restore();
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(40.0f), 1073741824));
     }
 
     @Override
-    public final void o0(int i) {
-        boolean canScrollVertically = canScrollVertically(-1);
-        boolean canScrollVertically2 = canScrollVertically(1);
-        if (canScrollVertically == this.h3 && canScrollVertically2 == this.i3) {
-            return;
-        }
-        this.h3 = canScrollVertically;
-        this.i3 = canScrollVertically2;
-        invalidate();
+    public void setOnClickListener(View.OnClickListener onClickListener) {
+        this.c = onClickListener;
     }
 }

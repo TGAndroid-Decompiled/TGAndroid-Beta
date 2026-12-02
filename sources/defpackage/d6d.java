@@ -1,15 +1,11 @@
 package defpackage;
 public final class d6d {
-    public final int a;
+    public final l63 a;
     public final long b;
     public final long c;
-    public long d;
-    public int f;
-    public int e = 30;
-    public final g4d g = new g4d(this, (byte) 2);
 
-    public d6d(long j, int i, long j2) {
-        this.a = i;
+    public d6d(l63 l63Var, long j, long j2) {
+        this.a = l63Var;
         this.b = j;
         this.c = j2;
     }

@@ -1,164 +1,280 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.text.TextUtils;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.view.TextureView;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class ei2 extends sec {
-    public final hgc e;
-    public final long f;
-    public final fgc h;
-    public String n;
-    public sqa r;
-    public boolean s = false;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.CheckBoxBase;
+import org.telegram.ui.Components.Crop.CropAreaView;
+public final class ei2 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final Object b;
 
-    public ei2(hgc hgcVar, long j, fgc fgcVar) {
-        this.e = hgcVar;
-        this.f = j;
-        this.h = fgcVar;
-        di2 di2Var = new di2(this, (byte) 0);
-        if (hgcVar.b) {
-            di2Var.run();
-        } else {
-            hgcVar.e.add(di2Var);
-        }
+    public ei2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void Z(ArrayList arrayList, qec qecVar) {
-        int i;
+    public final void onAnimationEnd(Animator animator) {
         boolean z;
-        boolean isEmpty = TextUtils.isEmpty(this.n);
-        long j = this.f;
-        if (isEmpty && j != 0) {
-            hdc c = hdc.c(1, 2131232061, ue6.M0(2131751192, null));
-            c.s = true;
-            arrayList.add(c);
-            arrayList.add(hdc.D(null));
-        }
-        if (TextUtils.isEmpty(this.n)) {
-            pp1.o(2131751191, null, arrayList);
-        }
-        ArrayList arrayList2 = this.e.d;
-        int size = arrayList2.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList2.get(i3);
-            i3++;
-            TLRPC.Chat chat = (TLRPC.Chat) obj;
-            if (chat != null && !ae2.n0(chat)) {
-                i2++;
-                if (!TextUtils.isEmpty(this.n)) {
-                    String lowerCase = this.n.toLowerCase();
-                    String J3 = gl.J3(lowerCase);
-                    String lowerCase2 = chat.title.toLowerCase();
-                    String J32 = gl.J3(lowerCase2);
-                    if (!lowerCase2.startsWith(lowerCase) && !nm9.s(" ", lowerCase, lowerCase2) && !J32.startsWith(J3) && !J32.contains(" ".concat(J3))) {
+        tu1 tu1Var;
+        byte b = this.a;
+        float f = 0.0f;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                CheckBoxBase checkBoxBase = (CheckBoxBase) obj;
+                if (animator.equals(checkBoxBase.p)) {
+                    checkBoxBase.p = null;
+                }
+                if (!checkBoxBase.q) {
+                    checkBoxBase.C = null;
+                    return;
+                }
+                return;
+            case 1:
+                an2 an2Var = (an2) obj;
+                an2Var.l = 1.0f;
+                bn2 bn2Var = an2Var.p;
+                if (bn2Var.n.contains(an2Var)) {
+                    an2Var.c.K();
+                    zm2 zm2Var = an2Var.d;
+                    if (zm2Var != null) {
+                        zm2Var.pause();
+                        an2Var.d.release(null);
+                        an2Var.d = null;
                     }
+                    TextureView textureView = an2Var.e;
+                    if (textureView != null) {
+                        ol.C2(textureView);
+                        an2Var.e = null;
+                    }
+                    an2Var.f = false;
+                    bn2Var.n.remove(an2Var);
                 }
-                long j2 = chat.id;
-                hdc hdcVar = new hdc(11);
-                hdcVar.x = true;
-                hdcVar.y = -j2;
-                if (j == j2) {
-                    z = true;
+                bn2Var.invalidate();
+                return;
+            case 2:
+                so2 so2Var = (so2) obj;
+                so2Var.h = 1.0f;
+                so2Var.invalidate();
+                return;
+            case 3:
+                a03 a03Var = (a03) obj;
+                a03Var.l = 1.0f;
+                a03Var.o = null;
+                a03Var.p = null;
+                a03Var.q = null;
+                View view = a03Var.G;
+                if (view != null) {
+                    if (a03Var.h == 0 && a03Var.F) {
+                        view.setVisibility(8);
+                    }
+                    a03Var.G.invalidate();
+                }
+                a03Var.c = -1;
+                return;
+            case 4:
+                ((CropAreaView) obj).d0 = null;
+                return;
+            case 5:
+                AnimatorSet[] animatorSetArr = (AnimatorSet[]) obj;
+                if (animator.equals(animatorSetArr[0])) {
+                    animatorSetArr[0] = null;
+                    return;
+                }
+                return;
+            case 6:
+                AnimatorSet[] animatorSetArr2 = ((m83) obj).n;
+                if (animator.equals(animatorSetArr2[0])) {
+                    animatorSetArr2[0] = null;
+                    return;
+                }
+                return;
+            case 7:
+                xh3 xh3Var = (xh3) obj;
+                zh3 zh3Var = xh3Var.n;
+                zh3Var.h = null;
+                boolean z2 = zh3Var.s;
+                yh3[] yh3VarArr = zh3Var.f;
+                if (z2) {
+                    yh3VarArr[1].setVisibility(8);
                 } else {
-                    z = false;
+                    yh3 yh3Var = yh3VarArr[0];
+                    yh3VarArr[0] = yh3VarArr[1];
+                    yh3VarArr[1] = yh3Var;
+                    yh3Var.setVisibility(8);
+                    if (zh3Var.f[0].f == zh3Var.e.getFirstTabId()) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    zh3Var.x = z;
+                    zh3Var.e.i(1.0f, zh3Var.f[0].f);
                 }
-                hdcVar.M(z);
-                arrayList.add(hdcVar);
-            }
+                zh3Var.n = false;
+                xh3Var.c = false;
+                xh3Var.b = false;
+                zh3.c0(zh3Var).setEnabled(true);
+                zh3Var.e.setEnabled(true);
+                return;
+            case 8:
+                super.onAnimationEnd(animator);
+                ((mi3) obj).P.p = false;
+                return;
+            case 9:
+                sj3 sj3Var = (sj3) obj;
+                sj3Var.M.a5(sj3Var.L, 0.0f);
+                return;
+            case 10:
+                rl3 rl3Var = (rl3) obj;
+                boolean z3 = rl3Var.H0;
+                if (z3) {
+                    f = 1.0f;
+                }
+                rl3Var.I0 = f;
+                if (!z3) {
+                    rl3Var.F0.setVisibility(8);
+                }
+                View view2 = rl3Var.fragmentView;
+                if (view2 != null) {
+                    view2.invalidate();
+                    return;
+                }
+                return;
+            case 11:
+                rl3 rl3Var2 = ((kl3) obj).y0;
+                rl3Var2.i3 = null;
+                if (!rl3Var2.m3) {
+                    ql3[] ql3VarArr = rl3Var2.f0;
+                    ql3 ql3Var = ql3VarArr[0];
+                    ql3 ql3Var2 = ql3VarArr[1];
+                    ql3VarArr[0] = ql3Var2;
+                    ql3VarArr[1] = ql3Var;
+                    rl3Var2.A0.j(1.0f, ql3Var2.h);
+                    rl3Var2.p5(false);
+                    rl3Var2.F5(-1, true);
+                    rl3Var2.f0[0].d.getClass();
+                    rl3Var2.f0[1].d.getClass();
+                }
+                rl3Var2.f0[1].setVisibility(8);
+                rl3Var2.j5(true);
+                rl3Var2.j3 = false;
+                rl3Var2.p3 = false;
+                rl3.i1(rl3Var2).setEnabled(true);
+                rl3Var2.A0.setEnabled(true);
+                rl3Var2.M2(rl3Var2.f0[0]);
+                return;
+            case 12:
+                super.onAnimationEnd(animator);
+                ((nl3) obj).setScrollEnabled(true);
+                return;
+            case 13:
+                int i = wn3.L;
+                ((wn3) ((vn3) obj).b).c();
+                return;
+            case 14:
+                wn3 wn3Var = (wn3) obj;
+                wn3Var.d = null;
+                wn3Var.e();
+                return;
+            case 15:
+                cp3 cp3Var = (cp3) obj;
+                if (cp3Var.G0 <= 0.0f && (tu1Var = cp3Var.F0) != null && cp3Var.H0 == animator) {
+                    tu1Var.t0(cp3Var.I0);
+                    cp3Var.F0 = null;
+                    return;
+                }
+                return;
+            case 16:
+                nw3 nw3Var = (nw3) obj;
+                nw3Var.O = false;
+                nw3Var.d.setTranslationY(0.0f);
+                nw3Var.d.setAlpha(0.0f);
+                nw3Var.c();
+                nw3Var.V = 0.0f;
+                nw3Var.k();
+                return;
+            case 17:
+                ((ix3) obj).a.E1 = false;
+                return;
+            case 18:
+                super.onAnimationEnd(animator);
+                ((h04) obj).d = null;
+                return;
+            case 19:
+                ((r44) obj).a0 = null;
+                return;
+            case 20:
+                super.onAnimationEnd(animator);
+                ((a44) obj).n = null;
+                return;
+            case 21:
+                j54 j54Var = (j54) obj;
+                if (j54Var.w == animator) {
+                    j54Var.w = null;
+                    return;
+                }
+                return;
+            case 22:
+                tg4 tg4Var = (tg4) obj;
+                FrameLayout frameLayout = tg4Var.b;
+                y81 y81Var = (y81) tg4Var.c;
+                if (y81Var.getParent() != null) {
+                    frameLayout.removeView(y81Var);
+                }
+                frameLayout.getViewTreeObserver().removeOnPreDrawListener((gb) tg4Var.d);
+                return;
+            case 23:
+                ((yi4) obj).a();
+                return;
+            case 24:
+                eq4 eq4Var = (eq4) obj;
+                eq4Var.w = 1.0f;
+                eq4Var.invalidate();
+                return;
+            case 25:
+                super.onAnimationEnd(animator);
+                aw4 aw4Var = ((vv4) obj).b;
+                aw4Var.b.d = 0.0f;
+                aw4Var.e0 = null;
+                aw4Var.j(aw4Var.M);
+                return;
+            case 26:
+                sw4 sw4Var = (sw4) ((zm0) obj).c;
+                sw4Var.G.setVisibility(8);
+                sw4Var.d.setVisibility(8);
+                return;
+            case 27:
+                ((nz4) obj).b.r1.setVisibility(8);
+                return;
+            case 28:
+                ed5 ed5Var = ((hc5) obj).o;
+                ed5 ed5Var2 = ed5.o5;
+                ed5Var.M0();
+                ed5Var.b.invalidate();
+                ed5Var.F1.invalidate();
+                if (ed5Var.h2) {
+                    ed5Var.h2 = false;
+                    ed5Var.y0(true);
+                    return;
+                }
+                return;
+            default:
+                super.onAnimationEnd(animator);
+                uc5 uc5Var = (uc5) obj;
+                uc5Var.G = null;
+                ed5 ed5Var3 = uc5Var.L;
+                ed5Var3.F1.invalidate();
+                ed5Var3.P3.invalidate();
+                ed5Var3.b.invalidate();
+                ed5Var3.A1();
+                uc5Var.H.clear();
+                uc5Var.I.clear();
+                return;
         }
-        if (TextUtils.isEmpty(this.n) && i2 == 0) {
-            hdc c2 = hdc.c(2, 2131232097, ue6.M0(2131751189, null));
-            c2.r = true;
-            arrayList.add(c2);
-        }
-        arrayList.add(hdc.D(null));
-        sqa sqaVar = this.r;
-        if (sqaVar != null) {
-            if (i2 > 5) {
-                i = 0;
-            } else {
-                i = 8;
-            }
-            sqaVar.setVisibility(i);
-        }
-    }
-
-    @Override
-    public final CharSequence a0() {
-        return ue6.M0(2131751188, null);
-    }
-
-    @Override
-    public final void b0(hdc hdcVar, View view) {
-        int i = hdcVar.d;
-        fgc fgcVar = this.h;
-        if (i == 1) {
-            fgcVar.a(null);
-            finishFragment();
-        } else if (i == 2) {
-            this.s = true;
-            SharedPreferences e1 = fg7.e1();
-            boolean z = r11.a;
-            presentFragment(new u8(0));
-            e1.edit().putBoolean("channel_intro", true).apply();
-        } else if (hdcVar.a == 12) {
-            finishFragment();
-            fgcVar.a(getMessagesController().M0(Long.valueOf(-hdcVar.y)));
-        }
-    }
-
-    @Override
-    public final boolean c0(hdc hdcVar, View view) {
-        return false;
-    }
-
-    @Override
-    public final View createView(Context context) {
-        rqa F = this.simpleActionBar.F();
-        getResourceProvider();
-        sqa a = F.a(0, 2131232506);
-        a.N();
-        a.E0 = new b20(this, (byte) 6);
-        this.r = a;
-        a.setSearchFieldHint(ue6.M0(2131745551, null));
-        this.r.setContentDescription(ue6.M0(2131745551, null));
-        this.r.setVisibility(8);
-        setHasOwnBackground(true);
-        super.createView(context);
-        this.a.x1();
-        this.a.setSectionsDrawBackground(true);
-        return this.fragmentView;
-    }
-
-    @Override
-    public final ub9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        if (this.s) {
-            hgc hgcVar = this.e;
-            hgcVar.b = false;
-            hgcVar.e.add(new di2(this, (byte) 1));
-            this.s = false;
-        }
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
     }
 }

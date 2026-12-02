@@ -1,31 +1,44 @@
 package defpackage;
+public final class et8 extends uua {
+    public final byte a;
+    public final long b;
+    public final long c;
 
-import android.content.Context;
-public final class et8 implements m19 {
-    public final byte a = 0;
-    public final m19 b;
-    public final eo3 c;
-
-    public et8(eo3 eo3Var, m19 m19Var) {
-        this.c = eo3Var;
-        this.b = m19Var;
-    }
-
-    @Override
-    public final Object mo14get() {
-        byte b = this.a;
-        eo3 eo3Var = this.c;
-        m19 m19Var = this.b;
+    public et8(long j, long j2, byte b) {
+        this.a = b;
         switch (b) {
-            case 0:
-                return new dt8((Context) eo3Var.b, (bic) m19Var.mo14get());
+            case 1:
+                this.b = j;
+                this.c = j2;
+                return;
             default:
-                return new we9((rr) m19Var.mo14get(), (qy2) eo3Var.b);
+                this.b = j2;
+                this.c = j;
+                return;
         }
     }
 
-    public et8(m19 m19Var, eo3 eo3Var) {
-        this.b = m19Var;
-        this.c = eo3Var;
+    public static long d(long j, d38 d38Var) {
+        long A = d38Var.A();
+        if ((128 & A) != 0) {
+            return ((((A & 1) << 32) | d38Var.C()) + j) & 8589934591L;
+        }
+        return -9223372036854775807L;
+    }
+
+    @Override
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                StringBuilder sb = new StringBuilder("SCTE-35 PrivateCommand { ptsAdjustment=");
+                sb.append(this.b);
+                sb.append(", identifier= ");
+                return ny6.p(sb, this.c, " }");
+            default:
+                StringBuilder sb2 = new StringBuilder("SCTE-35 TimeSignalCommand { ptsTime=");
+                sb2.append(this.b);
+                sb2.append(", playbackPositionUs= ");
+                return ny6.p(sb2, this.c, " }");
+        }
     }
 }

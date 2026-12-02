@@ -1,40 +1,49 @@
 package defpackage;
-public abstract class ql6 {
-    public final int a;
-    public final int b;
 
-    public ql6(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+import org.telegram.ui.Components.RadialProgressView;
+public final class ql6 implements Runnable {
+    public final byte a;
+    public final nz3 b;
+    public final fl6 c;
+
+    public ql6(byte b, nz3 nz3Var, fl6 fl6Var) {
+        this.a = b;
+        this.b = nz3Var;
+        this.c = fl6Var;
     }
 
-    public abstract byte[] a();
-
-    public abstract byte[] b(int i, byte[] bArr);
-
-    public final String toString() {
-        char c;
-        int i = this.a;
-        byte[] bArr = new byte[i];
-        int i2 = this.b;
-        StringBuilder sb = new StringBuilder((i + 1) * i2);
-        for (int i3 = 0; i3 < i2; i3++) {
-            bArr = b(i3, bArr);
-            for (int i4 = 0; i4 < i; i4++) {
-                int i5 = bArr[i4] & 255;
-                if (i5 < 64) {
-                    c = '#';
-                } else if (i5 < 128) {
-                    c = '+';
-                } else if (i5 < 192) {
-                    c = '.';
-                } else {
-                    c = ' ';
-                }
-                sb.append(c);
-            }
-            sb.append('\n');
+    @Override
+    public final void run() {
+        byte b = this.a;
+        fl6 fl6Var = this.c;
+        nz3 nz3Var = this.b;
+        switch (b) {
+            case 0:
+                int i = fl6.G;
+                fl6Var.a();
+                ol.e3(new ql6((byte) 1, nz3Var, fl6Var), 150L);
+                return;
+            default:
+                rl6 rl6Var = (rl6) nz3Var.b;
+                rl6Var.h(null);
+                RadialProgressView radialProgressView = rl6Var.h0.O.d;
+                RadialProgressView radialProgressView2 = fl6Var.h.d;
+                radialProgressView.getClass();
+                radialProgressView.a = radialProgressView2.a;
+                radialProgressView.b = radialProgressView2.b;
+                radialProgressView.I = radialProgressView2.I;
+                radialProgressView.J = radialProgressView2.J;
+                radialProgressView.K = radialProgressView2.K;
+                radialProgressView.c = radialProgressView2.c;
+                radialProgressView.n = radialProgressView2.n;
+                radialProgressView.e = radialProgressView2.e;
+                radialProgressView.E = radialProgressView2.E;
+                radialProgressView.G = radialProgressView2.G;
+                radialProgressView.H = radialProgressView2.H;
+                radialProgressView.d = radialProgressView2.d;
+                radialProgressView.F = radialProgressView2.F;
+                radialProgressView.b(85L);
+                return;
         }
-        return sb.toString();
     }
 }

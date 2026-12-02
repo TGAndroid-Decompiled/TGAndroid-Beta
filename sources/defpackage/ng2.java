@@ -1,92 +1,65 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.graphics.RectF;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class ng2 implements qe2 {
-    public final int a;
-    public final long b;
-    public final int c;
-    public final boolean d;
-    public final boolean[] e;
-    public final eh2 f;
+import org.telegram.ui.ProfileActivity;
+public final class ng2 implements RequestDelegate {
+    public final byte a;
 
-    public ng2(eh2 eh2Var, int i, long j, int i2, boolean z, boolean[] zArr) {
-        this.f = eh2Var;
-        this.a = i;
-        this.b = j;
-        this.c = i2;
-        this.d = z;
-        this.e = zArr;
+    public ng2(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void a(TLRPC.User user) {
-        this.f.w0(user);
-    }
-
-    @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.ChatParticipant tL_chatParticipant;
-        TLRPC.ChannelParticipant tL_channelParticipant;
-        eh2 eh2Var = this.f;
-        ArrayList arrayList = eh2Var.F;
-        long j = this.b;
-        int i2 = this.a;
-        if (i2 == 0) {
-            int i3 = 0;
-            while (true) {
-                if (i3 >= arrayList.size()) {
-                    break;
-                }
-                TLObject tLObject = (TLObject) arrayList.get(i3);
-                if (tLObject instanceof TLRPC.ChannelParticipant) {
-                    if (z77.B1(((TLRPC.ChannelParticipant) tLObject).peer) == j) {
-                        if (i == 1) {
-                            tL_channelParticipant = new TLRPC.TL_channelParticipantAdmin();
-                        } else {
-                            tL_channelParticipant = new TLRPC.TL_channelParticipant();
-                        }
-                        tL_channelParticipant.admin_rights = tL_chatAdminRights;
-                        tL_channelParticipant.banned_rights = tL_chatBannedRights;
-                        tL_channelParticipant.inviter_id = eh2Var.getUserConfig().e();
-                        if (j > 0) {
-                            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                            tL_channelParticipant.peer = tL_peerUser;
-                            tL_peerUser.user_id = j;
-                        } else {
-                            TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
-                            tL_channelParticipant.peer = tL_peerChannel;
-                            tL_peerChannel.channel_id = -j;
-                        }
-                        tL_channelParticipant.date = this.c;
-                        tL_channelParticipant.flags |= 4;
-                        tL_channelParticipant.rank = str;
-                        arrayList.set(i3, tL_channelParticipant);
-                    }
-                } else if (tLObject instanceof TLRPC.ChatParticipant) {
-                    TLRPC.ChatParticipant chatParticipant = (TLRPC.ChatParticipant) tLObject;
-                    if (i == 1) {
-                        tL_chatParticipant = new TLRPC.TL_chatParticipantAdmin();
-                    } else {
-                        tL_chatParticipant = new TLRPC.TL_chatParticipant();
-                    }
-                    tL_chatParticipant.user_id = chatParticipant.user_id;
-                    tL_chatParticipant.date = chatParticipant.date;
-                    tL_chatParticipant.inviter_id = chatParticipant.inviter_id;
-                    int indexOf = eh2Var.r.participants.participants.indexOf(chatParticipant);
-                    if (indexOf >= 0) {
-                        eh2Var.r.participants.participants.set(indexOf, tL_chatParticipant);
-                    }
-                    eh2Var.u0();
-                }
-                i3++;
-            }
-            if (i == 1 && !this.d) {
-                this.e[0] = true;
-            }
-        } else if (i2 == 1 && i == 0) {
-            eh2Var.z0(j);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                return;
+            case 1:
+                ol.d3(new rc((byte) 10));
+                return;
+            case 2:
+                ol.d3(new uj1(tL_error, (byte) 1));
+                return;
+            case 3:
+                ol.d3(new gc7(tLObject, (byte) 1));
+                return;
+            case 4:
+                RectF rectF = ProfileActivity.Z6;
+                return;
+            case 5:
+                ol.d3(new rc((byte) 10));
+                return;
+            case 6:
+                ol.d3(new rc((byte) 10));
+                return;
+            case 7:
+                ol.d3(new rc((byte) 10));
+                return;
+            case 8:
+                ol.d3(new rc((byte) 10));
+                return;
+            case 9:
+                ol.d3(new rc((byte) 10));
+                return;
+            case 10:
+                ol.d3(new rc((byte) 10));
+                return;
+            case 11:
+                ol.d3(new rc((byte) 10));
+                return;
+            case 12:
+                VoIPService.lambda$createGroupInstance$71(tLObject, tL_error);
+                return;
+            default:
+                VoIPService.lambda$callFailed$111(tLObject, tL_error);
+                return;
         }
+    }
+
+    private final void a(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 }

@@ -1,5 +1,4 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface fbd extends IInterface {
+public abstract class fbd {
+    public static final mo a = new mo("Fpnv.API", new mv5((byte) 1), new Object());
 }

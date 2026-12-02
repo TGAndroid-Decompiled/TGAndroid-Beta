@@ -1,28 +1,22 @@
 package defpackage;
+public final class erb {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final int b;
+    public final int c;
 
-import android.view.Menu;
-public final class erb implements g26, f26 {
-    public final cv3 a;
-    public final Menu b;
-
-    public erb(cv3 cv3Var, Menu menu) {
-        this.a = cv3Var;
-        this.b = menu;
+    static {
+        String str = hic.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    @Override
-    public final void a(String str) {
-        cv3 cv3Var = this.a;
-        cv3Var.b = str;
-        cv3Var.b(this.b);
-    }
-
-    @Override
-    public final void l(Exception exc) {
-        zd4.d("mlkit: failed to detect language in selection");
-        zd4.g(exc, true);
-        cv3 cv3Var = this.a;
-        cv3Var.b = null;
-        cv3Var.b(this.b);
+    public erb(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

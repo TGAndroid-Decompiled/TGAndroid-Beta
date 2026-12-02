@@ -1,28 +1,34 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 public final class pxa implements Runnable {
     public final byte a;
-    public final xza b;
-    public final TLRPC.TL_payments_paymentResult c;
+    public final u2b b;
+    public final TL_stars.TL_starGiftUnique c;
 
-    public pxa(xza xzaVar, TLRPC.TL_payments_paymentResult tL_payments_paymentResult, byte b) {
+    public pxa(u2b u2bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
         this.a = b;
-        this.b = xzaVar;
-        this.c = tL_payments_paymentResult;
+        this.b = u2bVar;
+        this.c = tL_starGiftUnique;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = this.c;
-        xza xzaVar = this.b;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+        u2b u2bVar = this.b;
         switch (b) {
             case 0:
-                fg7.s1(xzaVar.a).Y3(tL_payments_paymentResult.updates, false);
+                if (u2bVar instanceof pi9) {
+                    ((pi9) u2bVar).q(tL_starGiftUnique);
+                    return;
+                }
                 return;
             default:
-                fg7.s1(xzaVar.a).Y3(tL_payments_paymentResult.updates, false);
+                if (u2bVar instanceof pi9) {
+                    ((pi9) u2bVar).q(tL_starGiftUnique);
+                    return;
+                }
                 return;
         }
     }

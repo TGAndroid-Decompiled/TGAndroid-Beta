@@ -1,93 +1,91 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class ls implements Iterator {
-    public int a;
-    public int b;
-    public boolean c;
-    public final byte d;
-    public final Object e;
+import androidx.recyclerview.widget.RecyclerView;
+public final class ls extends v86 {
+    public final byte I;
 
-    public ls(os osVar, byte b) {
-        this(osVar.c);
-        this.d = b;
-        switch (b) {
-            case 1:
-                this.e = osVar;
-                this(osVar.c);
+    public ls(xg1 xg1Var) {
+        this.I = (byte) 2;
+    }
+
+    @Override
+    public final int V0(md9 md9Var) {
+        switch (this.I) {
+            case 4:
+                return 5000;
+            case 12:
+                return ol.M(4000.0f);
+            default:
+                return super.V0(md9Var);
+        }
+    }
+
+    @Override
+    public final boolean e() {
+        switch (this.I) {
+            case 7:
+                return false;
+            default:
+                return super.e();
+        }
+    }
+
+    @Override
+    public final void u0(RecyclerView recyclerView, md9 md9Var, int i) {
+        switch (this.I) {
+            case 2:
+                x86 x86Var = new x86(recyclerView.getContext(), 0);
+                x86Var.a = i;
+                v0(x86Var);
+                return;
+            case 11:
+                ug8 ug8Var = new ug8(recyclerView.getContext());
+                ug8Var.a = i;
+                v0(ug8Var);
                 return;
             default:
-                this.e = osVar;
+                super.u0(recyclerView, md9Var, i);
                 return;
         }
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.b < this.a) {
-            return true;
+    public final boolean x0() {
+        switch (this.I) {
+            case 0:
+            case 3:
+            case 5:
+            case 6:
+            case 8:
+            case 9:
+            case 10:
+            case 13:
+            case 14:
+            case 17:
+            case 18:
+            case 19:
+            case 20:
+                return false;
+            case 1:
+            case 4:
+            case 7:
+            case 11:
+            case 12:
+            default:
+                return super.x0();
+            case 2:
+            case 15:
+            case 16:
+                return true;
         }
-        return false;
     }
 
-    @Override
-    public final Object next() {
-        Object f;
-        if (hasNext()) {
-            int i = this.b;
-            byte b = this.d;
-            Object obj = this.e;
-            switch (b) {
-                case 0:
-                    f = ((os) obj).f(i);
-                    break;
-                case 1:
-                    f = ((os) obj).i(i);
-                    break;
-                default:
-                    f = ((qs) obj).b[i];
-                    break;
-            }
-            this.b++;
-            this.c = true;
-            return f;
-        }
-        a95.m();
-        return null;
+    public ls(byte b, int i, boolean z) {
+        super(i, z);
+        this.I = b;
     }
 
-    @Override
-    public final void remove() {
-        if (this.c) {
-            int i = this.b - 1;
-            this.b = i;
-            byte b = this.d;
-            Object obj = this.e;
-            switch (b) {
-                case 0:
-                    ((os) obj).g(i);
-                    break;
-                case 1:
-                    ((os) obj).g(i);
-                    break;
-                default:
-                    ((qs) obj).h(i);
-                    break;
-            }
-            this.a--;
-            this.c = false;
-            return;
-        }
-        rmb.g("Call next() before removing an element.");
-    }
-
-    public ls(qs qsVar) {
-        this(qsVar.c);
-        this.d = (byte) 2;
-        this.e = qsVar;
-    }
-
-    public ls(int i) {
-        this.a = i;
+    public ls(byte b) {
+        this.I = b;
     }
 }

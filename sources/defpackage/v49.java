@@ -1,16 +1,24 @@
 package defpackage;
-public final class v49 {
-    public final long[] a = new long[4096];
-    public final boolean[] b = new boolean[4096];
-    public final float[] c = new float[4096];
-    public final float[] d = new float[4096];
-    public final float[] e = new float[4096];
-    public final float[] f = new float[4096];
-    public final float[] g = new float[4096];
-    public final float[] h = new float[4096];
-    public final float[] i = new float[4096];
-    public final float[] j = new float[4096];
-    public final int[] k = new int[4096];
-    public final int[] l = new int[4096];
-    public int m;
+
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+public final class v49 implements md {
+    public final c59 a;
+
+    public v49(c59 c59Var) {
+        this.a = c59Var;
+    }
+
+    @Override
+    public final void n(pd pdVar, int i) {
+        c59 c59Var = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            c59Var.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
 }

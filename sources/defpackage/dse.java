@@ -1,10 +1,18 @@
 package defpackage;
-public final class dse extends n9d {
-    public final kme b;
+public enum dse implements ijd {
+    TYPE_UNKNOWN(0),
+    TYPE_THIN(1),
+    TYPE_THICK(2),
+    TYPE_GMV(3);
+    
+    public final byte a;
 
-    public dse(kme kmeVar) {
-        super((byte) 5, false);
-        this.b = kmeVar;
-        attachInterface(this, "com.google.android.gms.clearcut.internal.IClearcutLoggerCallbacks");
+    dse(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
     }
 }

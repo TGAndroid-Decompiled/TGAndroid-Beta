@@ -1,45 +1,154 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class d3a extends FrameLayout {
-    private final Path a;
-    public final f3a b;
+import android.util.SparseArray;
+import java.math.BigInteger;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class d3a implements RequestDelegate {
+    public final byte a;
+    public final h3a b;
+    public final TLRPC.EncryptedChat c;
 
-    public d3a(f3a f3aVar, Activity activity) {
-        super(activity);
-        this.b = f3aVar;
-        this.a = new Path();
+    public d3a(h3a h3aVar, TLRPC.EncryptedChat encryptedChat, byte b) {
+        this.a = b;
+        this.b = h3aVar;
+        this.c = encryptedChat;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        f3a f3aVar = this.b;
-        RectF rectF = f3aVar.S;
-        if (view != f3aVar.O && view != f3aVar.y) {
-            if (view == f3aVar.Q) {
-                canvas.save();
-                this.a.rewind();
-                this.a.addCircle(rectF.centerX() + f3aVar.O.getX(), rectF.centerY() + f3aVar.O.getY(), rectF.width() / 2.0f, Path.Direction.CW);
-                canvas.clipPath(this.a);
-                canvas.clipRect(0.0f, gl.S1(f3aVar.U, 0.0f, f3aVar.s), getWidth(), gl.S1(f3aVar.V, getHeight(), f3aVar.s));
-                canvas.translate(-f3aVar.Q.getX(), -f3aVar.Q.getY());
-                canvas.translate(f3aVar.O.getX() + rectF.left, f3aVar.O.getY() + rectF.top);
-                canvas.scale(rectF.width() / f3aVar.Q.getMeasuredWidth(), rectF.height() / f3aVar.Q.getMeasuredHeight(), f3aVar.Q.getX(), f3aVar.Q.getY());
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            }
-            return super.drawChild(canvas, view, j);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        pj7 messagesStorage;
+        byte[] bArr;
+        byte b = this.a;
+        TLRPC.EncryptedChat encryptedChat = this.c;
+        h3a h3aVar = this.b;
+        switch (b) {
+            case 0:
+                SparseArray sparseArray = h3aVar.e;
+                if (tL_error == null) {
+                    TLRPC.messages_DhConfig messages_dhconfig = (TLRPC.messages_DhConfig) tLObject;
+                    if (tLObject instanceof TLRPC.TL_messages_dhConfig) {
+                        byte[] bArr2 = messages_dhconfig.p;
+                        int i = messages_dhconfig.g;
+                        Pattern pattern = Utilities.a;
+                        if (!ConnectionsManager.native_isGoodPrime(bArr2, i)) {
+                            sparseArray.remove(encryptedChat.id);
+                            h3aVar.f(encryptedChat.id, false);
+                            return;
+                        }
+                        pj7 messagesStorage2 = h3aVar.getMessagesStorage();
+                        byte[] bArr3 = messages_dhconfig.p;
+                        messagesStorage2.I();
+                        messagesStorage2.y = bArr3;
+                        pj7 messagesStorage3 = h3aVar.getMessagesStorage();
+                        int i2 = messages_dhconfig.g;
+                        messagesStorage3.I();
+                        messagesStorage3.E = i2;
+                        pj7 messagesStorage4 = h3aVar.getMessagesStorage();
+                        int i3 = messages_dhconfig.version;
+                        messagesStorage4.I();
+                        messagesStorage4.x = i3;
+                        pj7 messagesStorage5 = h3aVar.getMessagesStorage();
+                        pj7 messagesStorage6 = h3aVar.getMessagesStorage();
+                        messagesStorage6.I();
+                        int i4 = messagesStorage6.x;
+                        pj7 messagesStorage7 = h3aVar.getMessagesStorage();
+                        messagesStorage7.I();
+                        int i5 = messagesStorage7.E;
+                        pj7 messagesStorage8 = h3aVar.getMessagesStorage();
+                        messagesStorage8.I();
+                        messagesStorage5.a.c(new br1(messagesStorage5, i4, i5, messagesStorage8.y, (byte) 10));
+                    }
+                    byte[] bArr4 = new byte[256];
+                    for (int i6 = 0; i6 < 256; i6++) {
+                        bArr4[i6] = (byte) (((byte) (Utilities.b.nextDouble() * 256.0d)) ^ messages_dhconfig.random[i6]);
+                    }
+                    encryptedChat.a_or_b = bArr4;
+                    encryptedChat.seq_in = -1;
+                    encryptedChat.seq_out = 0;
+                    pj7 messagesStorage9 = h3aVar.getMessagesStorage();
+                    messagesStorage9.I();
+                    BigInteger bigInteger = new BigInteger(1, messagesStorage9.y);
+                    h3aVar.getMessagesStorage().I();
+                    BigInteger modPow = BigInteger.valueOf(messagesStorage.E).modPow(new BigInteger(1, bArr4), bigInteger);
+                    BigInteger bigInteger2 = new BigInteger(1, encryptedChat.g_a);
+                    if (!Utilities.w(bigInteger2, bigInteger)) {
+                        sparseArray.remove(encryptedChat.id);
+                        h3aVar.f(encryptedChat.id, false);
+                        return;
+                    }
+                    byte[] byteArray = modPow.toByteArray();
+                    if (byteArray.length > 256) {
+                        byte[] bArr5 = new byte[256];
+                        System.arraycopy(byteArray, 1, bArr5, 0, 256);
+                        byteArray = bArr5;
+                    }
+                    byte[] byteArray2 = bigInteger2.modPow(new BigInteger(1, bArr4), bigInteger).toByteArray();
+                    if (byteArray2.length > 256) {
+                        bArr = new byte[256];
+                        System.arraycopy(byteArray2, byteArray2.length - 256, bArr, 0, 256);
+                    } else {
+                        if (byteArray2.length < 256) {
+                            bArr = new byte[256];
+                            System.arraycopy(byteArray2, 0, bArr, 256 - byteArray2.length, byteArray2.length);
+                            for (int i7 = 0; i7 < 256 - byteArray2.length; i7++) {
+                                bArr[i7] = 0;
+                            }
+                        }
+                        byte[] n = Utilities.n(byteArray2);
+                        byte[] bArr6 = new byte[8];
+                        System.arraycopy(n, n.length - 8, bArr6, 0, 8);
+                        encryptedChat.auth_key = byteArray2;
+                        encryptedChat.key_create_date = h3aVar.getConnectionsManager().getCurrentTime();
+                        TLRPC.TL_messages_acceptEncryption tL_messages_acceptEncryption = new TLRPC.TL_messages_acceptEncryption();
+                        tL_messages_acceptEncryption.g_b = byteArray;
+                        TLRPC.TL_inputEncryptedChat tL_inputEncryptedChat = new TLRPC.TL_inputEncryptedChat();
+                        tL_messages_acceptEncryption.peer = tL_inputEncryptedChat;
+                        tL_inputEncryptedChat.chat_id = encryptedChat.id;
+                        tL_inputEncryptedChat.access_hash = encryptedChat.access_hash;
+                        tL_messages_acceptEncryption.key_fingerprint = Utilities.g(bArr6);
+                        h3aVar.getConnectionsManager().sendRequest(tL_messages_acceptEncryption, new d3a(h3aVar, encryptedChat, (byte) 1), 64);
+                        return;
+                    }
+                    byteArray2 = bArr;
+                    byte[] n2 = Utilities.n(byteArray2);
+                    byte[] bArr62 = new byte[8];
+                    System.arraycopy(n2, n2.length - 8, bArr62, 0, 8);
+                    encryptedChat.auth_key = byteArray2;
+                    encryptedChat.key_create_date = h3aVar.getConnectionsManager().getCurrentTime();
+                    TLRPC.TL_messages_acceptEncryption tL_messages_acceptEncryption2 = new TLRPC.TL_messages_acceptEncryption();
+                    tL_messages_acceptEncryption2.g_b = byteArray;
+                    TLRPC.TL_inputEncryptedChat tL_inputEncryptedChat2 = new TLRPC.TL_inputEncryptedChat();
+                    tL_messages_acceptEncryption2.peer = tL_inputEncryptedChat2;
+                    tL_inputEncryptedChat2.chat_id = encryptedChat.id;
+                    tL_inputEncryptedChat2.access_hash = encryptedChat.access_hash;
+                    tL_messages_acceptEncryption2.key_fingerprint = Utilities.g(bArr62);
+                    h3aVar.getConnectionsManager().sendRequest(tL_messages_acceptEncryption2, new d3a(h3aVar, encryptedChat, (byte) 1), 64);
+                    return;
+                }
+                sparseArray.remove(encryptedChat.id);
+                return;
+            default:
+                h3aVar.e.remove(encryptedChat.id);
+                if (tL_error == null) {
+                    TLRPC.EncryptedChat encryptedChat2 = (TLRPC.EncryptedChat) tLObject;
+                    encryptedChat2.auth_key = encryptedChat.auth_key;
+                    encryptedChat2.user_id = encryptedChat.user_id;
+                    encryptedChat2.seq_in = encryptedChat.seq_in;
+                    encryptedChat2.seq_out = encryptedChat.seq_out;
+                    encryptedChat2.key_create_date = encryptedChat.key_create_date;
+                    encryptedChat2.key_use_count_in = encryptedChat.key_use_count_in;
+                    encryptedChat2.key_use_count_out = encryptedChat.key_use_count_out;
+                    h3aVar.getMessagesStorage().X1(encryptedChat2);
+                    h3aVar.getMessagesController().e4(encryptedChat2, false);
+                    ol.d3(new b3a(h3aVar, encryptedChat2, (byte) 1));
+                    return;
+                }
+                return;
         }
-        canvas.save();
-        canvas.clipRect(0.0f, gl.S1(f3aVar.U, 0.0f, f3aVar.s), getWidth(), gl.S1(f3aVar.V, getHeight(), f3aVar.s));
-        boolean drawChild2 = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild2;
     }
 }

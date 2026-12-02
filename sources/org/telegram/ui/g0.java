@@ -5,9 +5,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.ui.ThemeActivity;
-public final class g0 extends tb9 {
+public final class g0 extends lc9 {
     public final Context c;
-    public dtb d;
+    public wtb d;
     public ArrayList e;
     public final ThemeActivity f;
 
@@ -18,7 +18,7 @@ public final class g0 extends tb9 {
     }
 
     @Override
-    public final boolean D(zc9 zc9Var) {
+    public final boolean D(pd9 pd9Var) {
         return false;
     }
 
@@ -40,11 +40,11 @@ public final class g0 extends tb9 {
 
     @Override
     public final void f() {
-        dtb B0;
+        wtb B0;
         if (this.f.f == 1) {
-            B0 = etb.J;
+            B0 = xtb.J;
         } else {
-            B0 = etb.B0();
+            B0 = xtb.B0();
         }
         this.d = B0;
         this.e = new ArrayList(this.d.c0);
@@ -52,37 +52,37 @@ public final class g0 extends tb9 {
     }
 
     @Override
-    public final void t(zc9 zc9Var, int i) {
-        View view = zc9Var.a;
+    public final void t(pd9 pd9Var, int i) {
+        View view = pd9Var.a;
         int d = d(i);
         if (d != 0) {
             if (d != 1) {
                 return;
             }
-            qtb qtbVar = (qtb) view;
-            dtb dtbVar = this.d;
-            int i2 = qtb.c;
-            qtbVar.getClass();
-            if (dtbVar.X >= 8) {
-                qtbVar.b = new int[]{dtbVar.j(6), dtbVar.j(4), dtbVar.j(7), dtbVar.j(2), dtbVar.j(0), dtbVar.j(5), dtbVar.j(3)};
+            jub jubVar = (jub) view;
+            wtb wtbVar = this.d;
+            int i2 = jub.c;
+            jubVar.getClass();
+            if (wtbVar.X >= 8) {
+                jubVar.b = new int[]{wtbVar.j(6), wtbVar.j(4), wtbVar.j(7), wtbVar.j(2), wtbVar.j(0), wtbVar.j(5), wtbVar.j(3)};
                 return;
             } else {
-                qtbVar.b = new int[7];
+                jubVar.b = new int[7];
                 return;
             }
         }
         ThemeActivity.InnerAccentView innerAccentView = (ThemeActivity.InnerAccentView) view;
         innerAccentView.d = this.d;
-        innerAccentView.e = (ctb) this.e.get(i);
+        innerAccentView.e = (vtb) this.e.get(i);
         innerAccentView.a(false);
     }
 
     @Override
-    public final zc9 x(ViewGroup viewGroup, int i) {
+    public final pd9 x(ViewGroup viewGroup, int i) {
         Context context = this.c;
         if (i != 0) {
-            return new zc9(new qtb(context));
+            return new pd9(new jub(context));
         }
-        return new zc9(new ThemeActivity.InnerAccentView(context));
+        return new pd9(new ThemeActivity.InnerAccentView(context));
     }
 }

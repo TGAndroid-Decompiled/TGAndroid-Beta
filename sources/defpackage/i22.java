@@ -1,70 +1,85 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import java.util.WeakHashMap;
-public final class i22 extends View {
-    public final int a;
-    public final d73 b;
-    public final c45 c;
-    public final c45 d;
-    public int e;
-    public int f;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+public final class i22 implements ie8 {
+    public boolean a;
+    public final HashMap b;
+    public final ArrayList c;
+    public final w22 d;
 
-    public i22(Context context, int i, d73 d73Var) {
-        super(context);
-        this.c = new c45(2);
-        this.d = new c45(2);
-        this.e = -1;
-        this.f = -1;
-        this.b = d73Var;
-        this.a = i;
-    }
-
-    private int getStatusBarInset() {
-        WeakHashMap weakHashMap = pmc.a;
-        f8d a = imc.a(this);
-        if (a != null) {
-            return gl.I0(a, false).b;
-        }
-        return gl.m;
-    }
-
-    public final void a() {
-        int width = getWidth();
-        int statusBarInset = getStatusBarInset();
-        if (width == this.e && statusBarInset == this.f) {
-            return;
-        }
-        this.e = width;
-        this.f = statusBarInset;
-        c45 c45Var = this.c;
-        c45Var.c(gl.M(12.0f) + statusBarInset, 0);
-        c45Var.setBounds(0, 0, width, gl.M(52.0f) + statusBarInset);
-        c45 c45Var2 = this.d;
-        c45Var2.c(statusBarInset / 3, 0);
-        c45Var2.setBounds(0, 0, width, statusBarInset);
+    public i22(w22 w22Var, HashMap hashMap, ArrayList arrayList) {
+        this.d = w22Var;
+        this.b = hashMap;
+        this.c = arrayList;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        a();
-        int i = this.a;
-        d73 d73Var = this.b;
-        int p1 = etb.p1(0.5f, etb.v0(i, d73Var));
-        c45 c45Var = this.c;
-        c45Var.b(p1);
-        c45Var.draw(canvas);
-        int p12 = etb.p1(0.95f, etb.v0(i, d73Var));
-        c45 c45Var2 = this.d;
-        c45Var2.b(p12);
-        c45Var2.draw(canvas);
+    public final boolean d() {
+        return true;
     }
 
     @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        a();
+    public final void s(int i, boolean z, boolean z2) {
+        String str;
+        if (!z) {
+            HashMap hashMap = this.b;
+            if (!hashMap.isEmpty() && !this.a) {
+                this.a = true;
+                ArrayList arrayList = new ArrayList();
+                int i2 = 0;
+                while (true) {
+                    ArrayList arrayList2 = this.c;
+                    if (i2 < arrayList2.size()) {
+                        Object obj = hashMap.get(arrayList2.get(i2));
+                        ?? obj2 = new Object();
+                        arrayList.add(obj2);
+                        ps6 ps6Var = (ps6) obj;
+                        String str2 = ps6Var.h;
+                        if (str2 != null) {
+                            obj2.c = str2;
+                        } else {
+                            obj2.l = ps6Var;
+                        }
+                        obj2.e = ps6Var.c;
+                        obj2.k = ps6Var.s;
+                        CharSequence charSequence = ps6Var.I;
+                        if (charSequence != null) {
+                            str = charSequence.toString();
+                        } else {
+                            str = null;
+                        }
+                        obj2.d = str;
+                        obj2.i = ps6Var.n;
+                        obj2.j = ps6Var.r;
+                        obj2.h = ps6Var.x;
+                        TLRPC.BotInlineResult botInlineResult = ps6Var.N;
+                        if (botInlineResult != null && ps6Var.H) {
+                            obj2.m = botInlineResult;
+                            obj2.n = ps6Var.O;
+                        }
+                        System.currentTimeMillis();
+                        i2++;
+                    } else {
+                        ((bw1) this.d.k1).v6(i, arrayList, z2);
+                        return;
+                    }
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void b() {
+    }
+
+    @Override
+    public final void j(Editable editable) {
+    }
+
+    @Override
+    public final void q() {
     }
 }

@@ -1,52 +1,51 @@
 package defpackage;
 
-import java.util.ListIterator;
-import java.util.NoSuchElementException;
-public final class e44 implements ListIterator {
-    public static final e44 a = new Object();
+import android.content.Context;
+public final class e44 extends n8b {
+    public final byte H3;
+    public final f44 I3;
 
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public e44(f44 f44Var, Context context, int i, stb stbVar, int i2) {
+        super(i, stbVar, context);
+        this.I3 = f44Var;
+        this.H3 = i2;
     }
 
     @Override
-    public final boolean hasNext() {
-        return false;
+    public final boolean I1() {
+        return gc6.e(8200);
     }
 
     @Override
-    public final boolean hasPrevious() {
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        throw new NoSuchElementException();
-    }
-
-    @Override
-    public final int nextIndex() {
-        return 0;
-    }
-
-    @Override
-    public final Object previous() {
-        throw new NoSuchElementException();
-    }
-
-    @Override
-    public final int previousIndex() {
-        return -1;
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public final void O1(int i) {
+        boolean z;
+        e24 e24Var;
+        w24 w24Var;
+        super.O1(i);
+        f44 f44Var = this.I3;
+        r44 r44Var = f44Var.H;
+        e44 e44Var = f44Var.r;
+        boolean z2 = true;
+        if (e44Var.getSelectedCategory() == null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        int i2 = r44.U2;
+        r44Var.M(z);
+        byte b = this.H3;
+        if (b == 1 && (w24Var = r44Var.J) != null) {
+            if (e44Var.getSelectedCategory() != null) {
+                z2 = false;
+            }
+            w24Var.n(z2);
+        } else if (b == 0 && (e24Var = r44Var.C0) != null) {
+            if (e44Var.getSelectedCategory() != null) {
+                z2 = false;
+            }
+            e24Var.p0 = z2;
+            e24Var.invalidate();
+        }
+        f44Var.g(false);
     }
 }

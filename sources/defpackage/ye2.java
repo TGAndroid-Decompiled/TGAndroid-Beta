@@ -1,46 +1,29 @@
 package defpackage;
+public final class ye2 implements Runnable {
+    public final byte a;
+    public final gf2 b;
+    public final long c;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public final class ye2 extends a99 {
-    public float n1;
-    public long o1;
-
-    @Override
-    public final void draw(Canvas canvas) {
-        long min = Math.min(16L, System.currentTimeMillis() - this.o1);
-        this.o1 = System.currentTimeMillis();
-        RectF rectF = gl.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.saveLayerAlpha(rectF, (int) (this.n1 * 255.0f), 31);
-        super.draw(canvas);
-        canvas.restore();
-        if (!isEnabled()) {
-            float f = this.n1;
-            if (f != 0.0f) {
-                this.n1 = pp1.x((float) min, 150.0f, f, 0.0f);
-                invalidate();
-                if (this.n1 == 0.0f) {
-                    setVisibility(8);
-                    return;
-                }
-                return;
-            }
-        }
-        if (isEnabled()) {
-            float f2 = this.n1;
-            if (f2 != 1.0f) {
-                this.n1 = rw6.A((float) min, 150.0f, f2, 1.0f);
-                invalidate();
-            }
-        }
+    public ye2(gf2 gf2Var, long j, byte b) {
+        this.a = b;
+        this.b = gf2Var;
+        this.c = j;
     }
 
     @Override
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i == 8 && this.n1 != 0.0f) {
-            this.n1 = 0.0f;
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        gf2 gf2Var = this.b;
+        switch (b) {
+            case 0:
+                gf2Var.n = j;
+                gf2Var.r = true;
+                gf2Var.d0();
+                return;
+            default:
+                gf2Var.i0(j);
+                return;
         }
     }
 }

@@ -1,7 +1,10 @@
 package defpackage;
+public interface r37 {
+    r37 a();
 
-import android.content.BroadcastReceiver;
-public abstract class r37 extends BroadcastReceiver {
-    public static final int a = 0;
-    public static final int b = 0;
+    r37 b();
+
+    r37 c(mpf mpfVar);
+
+    ph0 d(cx6 cx6Var);
 }

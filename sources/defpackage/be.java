@@ -1,23 +1,41 @@
 package defpackage;
-public final class be implements Runnable {
-    public final byte a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final vhc e;
-    public final long f;
 
-    public be(int i, long j, long j2, vhc vhcVar, long j3, byte b) {
+import android.content.DialogInterface;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
+public final class be implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final Runnable b;
+
+    public be(Runnable runnable, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = j;
-        this.d = j2;
-        this.e = vhcVar;
-        this.f = j3;
+        this.b = runnable;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.be.run():void");
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        Runnable runnable = this.b;
+        switch (b) {
+            case 0:
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                Drawable[] drawableArr = PhotoViewer.e9;
+                runnable.run();
+                return;
+            default:
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+        }
     }
 }

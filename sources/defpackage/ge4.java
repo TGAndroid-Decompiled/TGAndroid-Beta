@@ -1,42 +1,37 @@
 package defpackage;
 
-import android.net.Uri;
-import androidx.core.content.FileProvider;
-import java.io.File;
-import java.io.IOException;
-import java.util.HashMap;
-public final class ge4 {
-    public final String a;
-    public final HashMap b = new HashMap();
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class ge4 implements Runnable {
+    public final byte a;
+    public final qe4 b;
+    public final String c;
 
-    public ge4(String str) {
-        this.a = str;
+    public ge4(qe4 qe4Var, String str, byte b) {
+        this.a = b;
+        this.b = qe4Var;
+        this.c = str;
     }
 
-    public final File a(Uri uri) {
-        String encodedPath = uri.getEncodedPath();
-        int indexOf = encodedPath.indexOf(47, 1);
-        if (indexOf != -1) {
-            String decode = Uri.decode(encodedPath.substring(1, indexOf));
-            String decode2 = Uri.decode(encodedPath.substring(indexOf + 1));
-            File file = (File) this.b.get(decode);
-            if (file != null) {
-                File file2 = new File(file, decode2);
-                try {
-                    File canonicalFile = file2.getCanonicalFile();
-                    if (FileProvider.e(canonicalFile.getPath()).startsWith(FileProvider.e(file.getPath()).concat("/"))) {
-                        return canonicalFile;
-                    }
-                    throw new SecurityException("Resolved path jumped beyond configured root");
-                } catch (IOException unused) {
-                    te6.h(file2, "Failed to resolve canonical path for ");
-                    return null;
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                qe4 qe4Var = this.b;
+                ae4 ae4Var = (ae4) qe4Var.w.remove(this.c);
+                if (ae4Var != null && ((ArrayList) ae4Var.e1.d).remove(ae4Var)) {
+                    Utilities.d.c(new qd4(ae4Var, (byte) 7));
+                    return;
                 }
-            }
-            te6.h(uri, "Unable to find configured root for ");
-            return null;
+                return;
+            default:
+                qe4 qe4Var2 = this.b;
+                ae4 ae4Var2 = (ae4) qe4Var2.w.remove(this.c);
+                if (ae4Var2 != null && ((ArrayList) ae4Var2.e1.d).remove(ae4Var2)) {
+                    Utilities.d.c(new qd4(ae4Var2, (byte) 7));
+                    return;
+                }
+                return;
         }
-        te6.h(uri, "Unable to find path from root: ");
-        return null;
     }
 }

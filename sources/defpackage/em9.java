@@ -1,85 +1,52 @@
 package defpackage;
 
-import android.view.View;
-public final class em9 implements Runnable {
-    public final byte a;
-    public final in9 b;
-    public final xk0 c;
-    public final int d;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class em9 extends Drawable {
+    public boolean c;
+    public final Paint a = new Paint(1);
+    public final tm b = new tm(new ua9(this, (byte) 11), 420, j63.h, 0);
+    public int d = 255;
 
-    public em9(in9 in9Var, xk0 xk0Var, int i, byte b) {
-        this.a = b;
-        this.b = in9Var;
-        this.c = xk0Var;
+    public em9(int i) {
+        a(i);
+    }
+
+    public final void a(int i) {
+        this.a.setColor(i);
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        float d = this.b.d(this.c);
+        if (d <= 0.0f) {
+            return;
+        }
+        Paint paint = this.a;
+        paint.setAlpha((int) (this.d * d));
+        paint.setShadowLayer(ol.M(12.0f) * d, 0.0f, ol.M(3.0f), xtb.p1(d, 805306368));
+        Rect bounds = getBounds();
+        float M = ol.M(8.0f) * d;
+        float M2 = ol.M(0.0f) * d;
+        float M3 = ol.M(12.0f) * d;
+        canvas.drawRoundRect(bounds.left + M, bounds.top + M2, bounds.right - M, (ol.M(6.0f) * d) + (bounds.bottom - M2), M3, M3, paint);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
         this.d = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        View view = null;
-        int i = this.d;
-        xk0 xk0Var = this.c;
-        in9 in9Var = this.b;
-        switch (b) {
-            case 0:
-                if (xk0Var != null) {
-                    view = in9Var.I1(xk0Var);
-                }
-                if (view instanceof er9) {
-                    er9 er9Var = (er9) view;
-                    er9Var.A();
-                    er9Var.getEditText().setSelection(Math.min(i, er9Var.getEditText().length()));
-                    return;
-                }
-                return;
-            case 1:
-                if (xk0Var != null) {
-                    view = in9Var.I1(xk0Var);
-                }
-                if (view instanceof er9) {
-                    er9 er9Var2 = (er9) view;
-                    er9Var2.A();
-                    er9Var2.getEditText().setSelection(Math.min(i, er9Var2.getEditText().length()));
-                    return;
-                }
-                return;
-            case 2:
-                View I1 = in9Var.I1(xk0Var);
-                if (I1 instanceof er9) {
-                    er9 er9Var3 = (er9) I1;
-                    er9Var3.A();
-                    er9Var3.getEditText().setSelection(Math.max(0, Math.min(i, er9Var3.getEditText().length())));
-                    return;
-                }
-                return;
-            case 3:
-                View I12 = in9Var.I1(xk0Var);
-                if (I12 instanceof er9) {
-                    er9 er9Var4 = (er9) I12;
-                    er9Var4.A();
-                    er9Var4.getEditText().setSelection(Math.max(0, Math.min(i, er9Var4.getEditText().length())));
-                    return;
-                }
-                return;
-            case 4:
-                View I13 = in9Var.I1(xk0Var);
-                if (I13 instanceof er9) {
-                    er9 er9Var5 = (er9) I13;
-                    er9Var5.A();
-                    er9Var5.getEditText().setSelection(Math.max(0, Math.min(i, er9Var5.getEditText().length())));
-                    return;
-                }
-                return;
-            default:
-                View I14 = in9Var.I1(xk0Var);
-                if (I14 instanceof er9) {
-                    er9 er9Var6 = (er9) I14;
-                    er9Var6.A();
-                    er9Var6.getEditText().setSelection(Math.max(0, Math.min(i, er9Var6.getEditText().length())));
-                    return;
-                }
-                return;
-        }
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

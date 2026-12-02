@@ -1,120 +1,362 @@
 package defpackage;
 
-import java.util.HashMap;
-import org.telegram.utils.recorder.audio.c;
-public final class g30 implements Runnable {
-    public final byte a;
-    public final long b;
-    public final long c;
-    public final Object d;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.Components.RadialProgress2;
+public final class g30 extends FrameLayout implements ks3, ptb {
+    public final int E;
+    public final int F;
+    public byte G;
+    public int H;
+    public final RadialProgress2 I;
+    public final int J;
+    public final SpannableStringBuilder K;
+    public final stb L;
+    public boolean a;
+    public byte b;
+    public int c;
+    public int d;
+    public final int e;
+    public km f;
+    public StaticLayout h;
+    public final int n;
+    public km r;
+    public StaticLayout s;
+    public final ImageView w;
+    public t87 x;
+    public boolean y;
 
-    public g30(Object obj, long j, long j2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.c = j2;
+    public g30(int i, stb stbVar, Activity activity) {
+        super(activity);
+        int i2;
+        this.e = ol.M(9.0f);
+        this.n = ol.M(29.0f);
+        int i3 = ygc.t0;
+        this.E = i3;
+        setWillNotDraw(false);
+        this.L = stbVar;
+        this.J = i;
+        ImageView imageView = new ImageView(activity);
+        this.w = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131231250);
+        vub.s(imageView, xtb.m6, stbVar, PorterDuff.Mode.SRC_IN);
+        int i4 = xtb.i6;
+        eg0 f0 = xtb.f0(xtb.v0(i4, stbVar), 1, -1);
+        rub M = vub.M(i4);
+        imageView.setBackground(f0);
+        vub.j(imageView, f0, null, M, stbVar);
+        if (pf6.a0) {
+            i2 = 3;
+        } else {
+            i2 = 5;
+        }
+        addView(imageView, tye.d(42, 42.0f, i2 | 16, 5.0f, 0.0f, 5.0f, 0.0f));
+        imageView.setOnClickListener(new v10((byte) 1));
+        RadialProgress2 radialProgress2 = new RadialProgress2(this, stbVar);
+        this.I = radialProgress2;
+        radialProgress2.g(xtb.Ze, xtb.af, xtb.ld, xtb.md);
+        this.F = ms3.q(i3).k();
+        setFocusable(true);
+        if (i == 1) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(".");
+            this.K = spannableStringBuilder;
+            spannableStringBuilder.setSpan(new or3(), 0, 1, 0);
+        }
+    }
+
+    private int getIconForCurrentState() {
+        byte b = this.G;
+        if (b == 1) {
+            return 1;
+        }
+        if (b == 2) {
+            return 2;
+        }
+        if (b == 4) {
+            return 3;
+        }
+        return 0;
+    }
+
+    private int getMiniIconForCurrentState() {
+        int i = this.H;
+        if (i < 0) {
+            return 4;
+        }
+        if (i == 0) {
+            return 2;
+        }
+        return 3;
     }
 
     @Override
-    public final void run() {
-        qec qecVar;
-        switch (this.a) {
-            case 0:
-                r30 r30Var = (r30) this.d;
-                long j = this.b;
-                long j2 = this.c;
-                if (r30Var.G == 7) {
-                    long j3 = ((j - j2) * 48000) / 1000;
-                    r30Var.p = j3;
-                    r30Var.r = 0L;
-                    r30Var.s = r30.r(j3);
-                    r30Var.i();
-                    return;
+    public final void B(boolean z) {
+        b(true, z);
+    }
+
+    @Override
+    public final void O(String str) {
+        this.I.o(true, 1.0f);
+        b(false, true);
+    }
+
+    public final void a() {
+        boolean z;
+        byte b = this.G;
+        int i = this.E;
+        RadialProgress2 radialProgress2 = this.I;
+        if (b == 0) {
+            if (this.H == 0) {
+                qe4.H(i).Z(this.x.F0(), this.x, 1, 0);
+            }
+            MediaController y = MediaController.y();
+            t87 t87Var = this.x;
+            int indexOf = y.S0.indexOf(t87Var);
+            if (indexOf == -1) {
+                z = y.U(t87Var);
+            } else {
+                y.V(indexOf);
+                z = true;
+            }
+            if (z) {
+                if (this.b == 2 && this.H != 1) {
+                    this.H = 1;
+                    radialProgress2.o(false, 0.0f);
+                    radialProgress2.k(getMiniIconForCurrentState(), false, true);
                 }
-                return;
-            case 1:
-                long j4 = this.b;
-                long j5 = this.c;
-                r30 r30Var2 = (r30) ((w20) this.d).c;
-                if (j4 == r30Var2.o) {
-                    r30Var2.n = null;
-                    r30Var2.p += j5;
-                    r30Var2.q = 0L;
-                    r30Var2.i.removeCallbacks(r30Var2.D);
-                    int i = r30Var2.G;
-                    if (i == 10) {
-                        r30Var2.c();
-                        r30Var2.t();
-                        r30Var2.l("cancelled");
-                        return;
-                    } else if (i == 9) {
-                        r30Var2.c();
-                        r30Var2.t();
-                        return;
-                    } else if (r30Var2.v) {
-                        r30Var2.v = false;
-                        r30Var2.i();
-                        return;
-                    } else if (i == 4) {
-                        p30 p30Var = r30Var2.z;
-                        if (p30Var == null) {
-                            r30Var2.g(new IllegalStateException("Output generation is missing"));
-                            return;
-                        }
-                        long j6 = r30Var2.j();
-                        r30Var2.r = 0L;
-                        r30Var2.s = j6;
-                        r30Var2.j.execute(new c(r30Var2, p30Var, (byte) 1));
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
-            case 2:
-                ((ha2) this.d).j0(this.b, this.c);
-                return;
-            case 3:
-                long j7 = this.b;
-                ((ho3) this.d).l(j7, Math.max(120L, this.c - j7));
-                return;
-            case 4:
-                fg7 fg7Var = (fg7) this.d;
-                long j8 = this.b;
-                long j9 = this.c;
-                fl6 fl6Var = fg7Var.J1;
-                HashMap hashMap = fg7Var.L1;
-                if (j8 != 0) {
-                    String str = j9 + "_" + j8;
-                    yf7 yf7Var = (yf7) hashMap.get(str);
-                    if (yf7Var != null) {
-                        fg7Var.P(yf7Var);
-                        fg7Var.K1.remove(yf7Var);
-                        hashMap.remove(str);
-                        return;
-                    }
-                    return;
-                }
-                yf7 yf7Var2 = (yf7) fl6Var.f(j9);
-                if (yf7Var2 != null) {
-                    fg7Var.P(yf7Var2);
-                    fg7Var.I1.remove(yf7Var2);
-                    fl6Var.l(j9);
-                    return;
-                }
-                return;
-            default:
-                b3d b3dVar = (b3d) this.d;
-                long j10 = this.b;
-                long j11 = this.c;
-                b3dVar.h = j10;
-                b3dVar.n = j11;
-                va vaVar = b3dVar.a;
-                if (vaVar != null && (qecVar = vaVar.g3) != null && vaVar.H) {
-                    qecVar.O(true);
-                    return;
-                }
-                return;
+                this.G = (byte) 1;
+                radialProgress2.setIcon(getIconForCurrentState(), false, true);
+                invalidate();
+            }
+        } else if (b == 1) {
+            if (MediaController.y().T(this.x, true)) {
+                this.G = (byte) 0;
+                radialProgress2.setIcon(getIconForCurrentState(), false, true);
+                invalidate();
+            }
+        } else if (b == 2) {
+            radialProgress2.o(false, 0.0f);
+            qe4.H(i).Z(this.x.F0(), this.x, 1, 0);
+            this.G = (byte) 4;
+            radialProgress2.setIcon(getIconForCurrentState(), false, true);
+            invalidate();
+        } else if (b == 4) {
+            qe4.H(i).g(this.x.F0());
+            this.G = (byte) 2;
+            radialProgress2.setIcon(getIconForCurrentState(), false, true);
+            invalidate();
         }
+    }
+
+    public final void b(boolean r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g30.b(boolean, boolean):void");
+    }
+
+    public t87 getMessageObject() {
+        return this.x;
+    }
+
+    @Override
+    public int getObserverTag() {
+        return this.F;
+    }
+
+    @Override
+    public final void h(long j, long j2) {
+        this.I.o(true, Math.min(1.0f, ((float) j) / ((float) j2)));
+        if (this.b != 0) {
+            if (this.H != 1) {
+                b(false, true);
+            }
+        } else if (this.G != 4) {
+            b(false, true);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.I.e();
+        this.f = om.update(0, this, this.f, this.h);
+        this.r = om.update(0, this, this.r, this.s);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.I.f();
+        ms3.q(this.E).v(this);
+        om.release(this, this.f);
+        om.release(this, this.r);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Paint U0;
+        float f;
+        int i;
+        StaticLayout staticLayout = this.h;
+        int i2 = 0;
+        ImageView imageView = this.w;
+        float f2 = 16.0f;
+        if (staticLayout != null) {
+            canvas.save();
+            if (pf6.a0) {
+                f = 16.0f;
+            } else {
+                f = ol.C;
+            }
+            int M = ol.M(f);
+            if (pf6.a0 && imageView.getVisibility() == 0) {
+                i = ol.M(32.0f);
+            } else {
+                i = 0;
+            }
+            canvas.translate(M + i, this.e);
+            this.h.draw(canvas);
+            om.drawAnimatedEmojis(canvas, this.h, this.f, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f);
+            canvas.restore();
+        }
+        StaticLayout staticLayout2 = this.s;
+        stb stbVar = this.L;
+        if (staticLayout2 != null) {
+            xtb.g3.setColor(xtb.v0(xtb.z6, stbVar));
+            canvas.save();
+            if (!pf6.a0) {
+                f2 = ol.C;
+            }
+            int M2 = ol.M(f2);
+            if (pf6.a0 && imageView.getVisibility() == 0) {
+                i2 = ol.M(32.0f);
+            }
+            canvas.translate(M2 + i2, this.n);
+            this.s.draw(canvas);
+            om.drawAnimatedEmojis(canvas, this.s, this.r, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f);
+            canvas.restore();
+        }
+        int v0 = xtb.v0(xtb.Zd, stbVar);
+        RadialProgress2 radialProgress2 = this.I;
+        radialProgress2.d = v0;
+        radialProgress2.draw(canvas);
+        super.onDraw(canvas);
+        if (this.y && (U0 = xtb.U0("paintDivider", stbVar)) != null) {
+            if (pf6.a0) {
+                canvas.drawRect(0.0f, getHeight() - 1, getWidth() - ol.M(ol.C), getHeight(), U0);
+            } else {
+                canvas.drawRect(ol.M(ol.C), getHeight() - 1, getWidth(), getHeight(), U0);
+            }
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (this.x.I3()) {
+            accessibilityNodeInfo.setText(pf6.a0("AccDescrMusicInfo", null, 2131754827, this.x.w1(true), this.x.y1(true)));
+            return;
+        }
+        accessibilityNodeInfo.setText(((Object) this.h.getText()) + ", " + ((Object) this.s.getText()));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int M;
+        CharSequence charSequence;
+        CharSequence charSequence2;
+        stb stbVar = this.L;
+        this.s = null;
+        this.h = null;
+        int size = (View.MeasureSpec.getSize(i) - ol.M(ol.C)) - ol.M(48.0f);
+        try {
+            String y1 = this.x.y1(true);
+            CharSequence ellipsize = TextUtils.ellipsize(y1.replace('\n', ' '), xtb.f3, Math.min((int) Math.ceil(xtb.f3.measureText(y1)), size), TextUtils.TruncateAt.END);
+            CharSequence w1 = ol.w1(ellipsize, this.x.a2, stbVar);
+            if (w1 == null) {
+                charSequence2 = ellipsize;
+            } else {
+                charSequence2 = w1;
+            }
+            StaticLayout staticLayout = new StaticLayout(charSequence2, xtb.f3, size + ol.M(4.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            this.h = staticLayout;
+            this.f = om.update(0, this, this.f, staticLayout);
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+        try {
+            CharSequence replace = this.x.w1(true).replace('\n', ' ');
+            if (this.J == 1) {
+                replace = new SpannableStringBuilder(replace).append(' ').append((CharSequence) this.K).append(' ').append(uj4.c(this.x, true, 2, null));
+            }
+            CharSequence ellipsize2 = TextUtils.ellipsize(replace, xtb.g3, size, TextUtils.TruncateAt.END);
+            CharSequence w12 = ol.w1(ellipsize2, this.x.a2, stbVar);
+            if (w12 == null) {
+                charSequence = ellipsize2;
+            } else {
+                charSequence = w12;
+            }
+            StaticLayout staticLayout2 = new StaticLayout(charSequence, xtb.g3, size + ol.M(4.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            this.s = staticLayout2;
+            this.r = om.update(0, this, this.r, staticLayout2);
+        } catch (Exception e2) {
+            ve4.g(e2, true);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(56.0f), 1073741824));
+        int M2 = ol.M(52.0f);
+        if (pf6.a0) {
+            M = ny6.x(8.0f, View.MeasureSpec.getSize(i), M2);
+        } else {
+            M = ol.M(8.0f);
+        }
+        int M3 = ol.M(4.0f) + M;
+        this.c = M3;
+        int M4 = ol.M(6.0f);
+        this.d = M4;
+        this.I.p(M3, M4, ol.M(48.0f) + M, ol.M(50.0f));
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g30.onTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    @Override
+    public final void updateColors() {
+        t87 t87Var;
+        int i;
+        try {
+            RadialProgress2 radialProgress2 = this.I;
+            if (radialProgress2 != null && (t87Var = this.x) != null && this.b != 0) {
+                if (t87Var.O3()) {
+                    i = xtb.Ec;
+                } else {
+                    i = xtb.Ze;
+                }
+                radialProgress2.l(xtb.v0(i, this.L));
+                invalidate();
+            }
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    @Override
+    public final void m(long j, long j2) {
     }
 }

@@ -1,42 +1,18 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class s05 implements Runnable {
-    public final byte a;
-    public final t05 b;
-    public final z77 c;
-    public final TLRPC.TL_messageMediaGiveawayResults d;
+import android.content.Context;
+import org.telegram.tgnet.tl.TL_stars;
+public final class s05 extends laa {
+    public final h15 q2;
 
-    public s05(t05 t05Var, z77 z77Var, TLRPC.TL_messageMediaGiveawayResults tL_messageMediaGiveawayResults, byte b) {
-        this.a = b;
-        this.b = t05Var;
-        this.c = z77Var;
-        this.d = tL_messageMediaGiveawayResults;
+    public s05(h15 h15Var, Context context, int i, TL_stars.StarGift starGift, long j, n05 n05Var, boolean z, boolean z2) {
+        super(context, i, starGift, null, j, n05Var, z, z2);
+        this.q2 = h15Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_messageMediaGiveawayResults tL_messageMediaGiveawayResults = this.d;
-        z77 z77Var = this.c;
-        t05 t05Var = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new s05(t05Var, z77Var, tL_messageMediaGiveawayResults, (byte) 1));
-                return;
-            default:
-                yc2 yc2Var = t05Var.c;
-                if (z77.B0(z77Var.k) == (-tL_messageMediaGiveawayResults.channel_id)) {
-                    yc2Var.getDelegate().H(yc2Var, tL_messageMediaGiveawayResults.launch_msg_id, 0.0f, 0.0f, false);
-                    return;
-                }
-                Bundle bundle = new Bundle();
-                bundle.putLong("chat_id", tL_messageMediaGiveawayResults.channel_id);
-                bundle.putInt("message_id", tL_messageMediaGiveawayResults.launch_msg_id);
-                LaunchActivity.Q().presentFragment(new ov1(bundle));
-                return;
-        }
+    public final b41 U0() {
+        h15 h15Var = this.q2;
+        return new b41(h15Var.c, h15Var.H0);
     }
 }

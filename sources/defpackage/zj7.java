@@ -1,75 +1,115 @@
 package defpackage;
 
-import android.util.Pair;
-public final class zj7 implements z3a {
-    public final long[] a;
-    public final long[] b;
-    public final long c;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.util.Log;
+import java.util.List;
+public final class zj7 {
+    public byte a;
+    public int b;
+    public String c;
+    public Object d;
+    public Object e;
 
-    public zj7(long j, long[] jArr, long[] jArr2) {
-        this.a = jArr;
-        this.b = jArr2;
-        this.c = j == -9223372036854775807L ? mhc.T(jArr2[jArr2.length - 1]) : j;
-    }
-
-    public static Pair i(long j, long[] jArr, long[] jArr2) {
-        double d;
-        int f = mhc.f(jArr, j, true);
-        long j2 = jArr[f];
-        long j3 = jArr2[f];
-        int i = f + 1;
-        if (i == jArr.length) {
-            return Pair.create(Long.valueOf(j2), Long.valueOf(j3));
+    public static String b(cl4 cl4Var) {
+        cl4Var.a();
+        rl4 rl4Var = cl4Var.c;
+        String str = rl4Var.e;
+        if (str != null) {
+            return str;
         }
-        long j4 = jArr[i];
-        long j5 = jArr2[i];
-        if (j4 == j2) {
-            d = 0.0d;
-        } else {
-            d = (j - j2) / (j4 - j2);
+        cl4Var.a();
+        String str2 = rl4Var.b;
+        if (!str2.startsWith("1:")) {
+            return str2;
         }
-        return Pair.create(Long.valueOf(j), Long.valueOf(((long) (d * (j5 - j3))) + j3));
+        String[] split = str2.split(":");
+        if (split.length < 2) {
+            return null;
+        }
+        String str3 = split[1];
+        if (str3.isEmpty()) {
+            return null;
+        }
+        return str3;
     }
 
-    @Override
-    public final long a() {
-        return -1L;
+    public final synchronized String a() {
+        if (this.c == null) {
+            f();
+        }
+        return this.c;
     }
 
-    @Override
-    public final long b() {
-        return 0L;
+    public final synchronized int c() {
+        PackageInfo d;
+        if (this.b == 0 && (d = d("com.google.android.gms")) != null) {
+            this.b = d.versionCode;
+        }
+        return this.b;
     }
 
-    @Override
-    public final boolean c() {
-        return true;
+    public final PackageInfo d(String str) {
+        try {
+            return ((Context) this.d).getPackageManager().getPackageInfo(str, 0);
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.w("FirebaseMessaging", "Failed to find package " + e);
+            return null;
+        }
     }
 
-    @Override
-    public final boolean d() {
+    public final boolean e() {
+        byte b;
+        synchronized (this) {
+            b = this.a;
+            if (b == 0) {
+                PackageManager packageManager = ((Context) this.d).getPackageManager();
+                if (packageManager.checkPermission("com.google.android.c2dm.permission.SEND", "com.google.android.gms") == -1) {
+                    Log.e("FirebaseMessaging", "Google Play services missing or without correct permission.");
+                    b = 0;
+                } else {
+                    if (!o2f.a()) {
+                        Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
+                        intent.setPackage("com.google.android.gms");
+                        List<ResolveInfo> queryIntentServices = packageManager.queryIntentServices(intent, 0);
+                        if (queryIntentServices != null && queryIntentServices.size() > 0) {
+                            this.a = (byte) 1;
+                            b = 1;
+                        }
+                    }
+                    Intent intent2 = new Intent("com.google.iid.TOKEN_REQUEST");
+                    intent2.setPackage("com.google.android.gms");
+                    List<ResolveInfo> queryBroadcastReceivers = packageManager.queryBroadcastReceivers(intent2, 0);
+                    if (queryBroadcastReceivers != null && queryBroadcastReceivers.size() > 0) {
+                        this.a = (byte) 2;
+                        b = 2;
+                    } else {
+                        Log.w("FirebaseMessaging", "Failed to resolve IID implementation package, falling back");
+                        if (o2f.a()) {
+                            this.a = (byte) 2;
+                            b = 2;
+                        } else {
+                            this.a = (byte) 1;
+                            b = 1;
+                        }
+                    }
+                }
+            }
+        }
+        if (b != 0) {
+            return true;
+        }
         return false;
     }
 
-    @Override
-    public final t3a e(long j) {
-        Pair i = i(mhc.i0(mhc.j(j, 0L, this.c)), this.b, this.a);
-        w3a w3aVar = new w3a(mhc.T(((Long) i.first).longValue()), ((Long) i.second).longValue());
-        return new t3a(w3aVar, w3aVar);
-    }
-
-    @Override
-    public final long f(long j) {
-        return mhc.T(((Long) i(j, this.a, this.b).second).longValue());
-    }
-
-    @Override
-    public final int g() {
-        return -2147483647;
-    }
-
-    @Override
-    public final long h() {
-        return this.c;
+    public final synchronized void f() {
+        PackageInfo d = d(((Context) this.d).getPackageName());
+        if (d != null) {
+            this.c = Integer.toString(d.versionCode);
+            this.e = d.versionName;
+        }
     }
 }

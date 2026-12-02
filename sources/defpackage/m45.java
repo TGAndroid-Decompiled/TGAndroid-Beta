@@ -1,76 +1,71 @@
 package defpackage;
 
-import org.telegram.SQLite.SQLitePreparedStatement;
-public final class m45 implements Runnable {
-    public final byte a;
-    public final long b;
-    public final long c;
-    public final int d;
-    public final int e;
-    public final Object f;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageInstaller;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.util.Log;
+import java.util.concurrent.atomic.AtomicBoolean;
+public abstract class m45 {
+    public static boolean b = false;
+    public static boolean c = false;
+    public static final int e = 0;
+    public static final AtomicBoolean a = new AtomicBoolean();
+    public static final AtomicBoolean d = new AtomicBoolean();
 
-    public m45(int i, long j, long j2, int i2, cq2 cq2Var) {
-        this.a = (byte) 0;
-        this.d = i;
-        this.b = j;
-        this.c = j2;
-        this.e = i2;
-        this.f = cq2Var;
-    }
-
-    @Override
-    public final void run() {
-        SQLitePreparedStatement executeFast;
-        int i;
-        byte b = this.a;
-        int i2 = this.e;
-        long j = this.b;
-        Object obj = this.f;
-        switch (b) {
-            case 0:
-                o45.a(this.d, this.b, this.c, i2 + 1, (cq2) obj);
-                return;
-            case 1:
-                nv6 nv6Var = (nv6) obj;
-                long j2 = this.c;
-                int i3 = this.d;
-                int i4 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                try {
-                    if (i4 != 0) {
-                        executeFast = nv6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_counts_topics VALUES(?, ?, ?, ?, ?)");
-                    } else {
-                        executeFast = nv6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_counts_v2 VALUES(?, ?, ?, ?)");
-                    }
-                    executeFast.requery();
-                    executeFast.bindLong(1, j2);
-                    if (i4 != 0) {
-                        executeFast.bindLong(2, j);
-                        i = 3;
-                    } else {
-                        i = 2;
-                    }
-                    executeFast.bindInteger(i, i3);
-                    executeFast.bindInteger(i + 1, i2);
-                    executeFast.bindInteger(i + 2, 0);
-                    executeFast.step();
-                    executeFast.dispose();
-                    return;
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                    return;
-                }
-            default:
-                ((vi7) obj).g2(this.d, this.e, -j, this.c);
-                return;
+    public static int a(Context context) {
+        try {
+            return context.getPackageManager().getPackageInfo("com.google.android.gms", 0).versionCode;
+        } catch (PackageManager.NameNotFoundException unused) {
+            Log.w("GooglePlayServicesUtil", "Google Play services is missing.");
+            return 0;
         }
     }
 
-    public m45(bg0 bg0Var, long j, long j2, int i, int i2, byte b) {
-        this.a = b;
-        this.f = bg0Var;
-        this.b = j;
-        this.c = j2;
-        this.d = i;
-        this.e = i2;
+    public static boolean b(Context context) {
+        int i;
+        try {
+            if (!c) {
+                u43 a2 = aad.a(context);
+                if (Build.VERSION.SDK_INT >= 28) {
+                    i = 134217792;
+                } else {
+                    i = 64;
+                }
+                PackageInfo c2 = a2.c(i, "com.google.android.gms");
+                q45.a(context);
+                if (c2 != null && !q45.b(c2, false) && q45.b(c2, true)) {
+                    b = true;
+                } else {
+                    b = false;
+                }
+            }
+        } catch (PackageManager.NameNotFoundException e2) {
+            Log.w("GooglePlayServicesUtil", "Cannot find Google Play services package name.", e2);
+        } finally {
+            c = true;
+        }
+        if (!b && "user".equals(Build.TYPE)) {
+            return false;
+        }
+        return true;
+    }
+
+    public static int c(android.content.Context r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m45.c(android.content.Context, int):int");
+    }
+
+    public static boolean d(Context context) {
+        try {
+            for (PackageInstaller.SessionInfo sessionInfo : context.getPackageManager().getPackageInstaller().getAllSessions()) {
+                if ("com.google.android.gms".equals(sessionInfo.getAppPackageName())) {
+                    return true;
+                }
+            }
+            return context.getPackageManager().getApplicationInfo("com.google.android.gms", 8192).enabled;
+        } catch (PackageManager.NameNotFoundException | Exception unused) {
+            return false;
+        }
     }
 }

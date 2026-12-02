@@ -1,279 +1,240 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.ui.ProxyListActivity;
-public final class a29 extends FrameLayout implements xsb {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public vja d;
-    public Drawable e;
-    public final qh2 f;
-    public boolean h;
-    public boolean n;
-    public int r;
-    public final ProxyListActivity s;
+import java.io.ByteArrayOutputStream;
+import java.io.OutputStream;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.charset.Charset;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
+public final class a29 implements yv7 {
+    public static final Charset e = Charset.forName("UTF-8");
+    public static final ld4 f = new ld4("key", z00.n(z00.m(x19.class, new iy(1))));
+    public static final ld4 g = new ld4("value", z00.n(z00.m(x19.class, new iy(2))));
+    public static final o06 h = new o06((byte) 1);
+    public OutputStream a;
+    public final HashMap b;
+    public final HashMap c;
+    public final c29 d = new c29(this, (byte) 0);
 
-    public a29(ProxyListActivity proxyListActivity, Context context) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        this.s = proxyListActivity;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        cub.X(textView, etb.G6, null);
-        zo8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        if (ue6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        textView.setGravity(i | 16);
-        boolean z = ue6.a0;
-        if (z) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        int i9 = i2 | 48;
-        if (z) {
-            i3 = 56;
-        } else {
-            i3 = 21;
-        }
-        float f = i3;
-        if (z) {
-            i4 = 21;
-        } else {
-            i4 = 56;
-        }
-        addView(textView, vxe.d(-2, -2.0f, i9, f, 10.0f, i4, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextSize(1, 13.0f);
-        if (ue6.a0) {
-            i5 = 5;
-        } else {
-            i5 = 3;
-        }
-        textView2.setGravity(i5);
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setCompoundDrawablePadding(gl.M(6.0f));
-        textView2.setEllipsize(truncateAt);
-        textView2.setPadding(0, 0, 0, 0);
-        boolean z2 = ue6.a0;
-        if (z2) {
-            i6 = 5;
-        } else {
-            i6 = 3;
-        }
-        int i10 = i6 | 48;
-        if (z2) {
-            i7 = 56;
-        } else {
-            i7 = 21;
-        }
-        addView(textView2, vxe.d(-2, -2.0f, i10, i7, 35.0f, z2 ? 21 : 56, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setImageResource(2131232193);
-        cub.s(imageView, etb.A6, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setContentDescription(ue6.M0(2131751292, null));
-        if (ue6.a0) {
-            i8 = 3;
-        } else {
-            i8 = 5;
-        }
-        addView(imageView, vxe.d(48, 48.0f, i8 | 48, 8.0f, 8.0f, 8.0f, 0.0f));
-        imageView.setOnClickListener(new is8(this, (byte) 4));
-        qh2 qh2Var = new qh2(21, null, context);
-        this.f = qh2Var;
-        qh2Var.b(etb.i7, etb.g7, etb.k7);
-        qh2Var.setDrawBackgroundAsArc(14);
-        qh2Var.setVisibility(8);
-        addView(qh2Var, vxe.d(24, 24.0f, (ue6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 8.0f, 0.0f));
-        setWillNotDraw(false);
+    public a29(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
+        this.a = byteArrayOutputStream;
+        this.b = hashMap;
+        this.c = hashMap2;
     }
 
-    public final void a(boolean z, boolean z2) {
-        int M;
-        int i;
-        if (this.n == z && z2) {
+    public static int k(ld4 ld4Var) {
+        x19 x19Var = (x19) ld4Var.b(x19.class);
+        if (x19Var != null) {
+            return x19Var.tag();
+        }
+        throw new RuntimeException("Field has no @Protobuf config");
+    }
+
+    @Override
+    public final yv7 a(ld4 ld4Var, Object obj) {
+        i(ld4Var, obj, true);
+        return this;
+    }
+
+    public final void b(ld4 ld4Var, double d, boolean z) {
+        if (z && d == 0.0d) {
             return;
         }
-        this.n = z;
-        if (ue6.a0) {
-            M = -gl.M(32.0f);
-        } else {
-            M = gl.M(32.0f);
-        }
-        float f = M;
-        int i2 = 0;
-        float f2 = 0.0f;
-        float f3 = 1.0f;
-        if (!z2) {
-            if (!z) {
-                f = 0.0f;
-            }
-            this.a.setTranslationX(f);
-            this.b.setTranslationX(f);
-            ImageView imageView = this.c;
-            imageView.setTranslationX(f);
-            boolean z3 = ue6.a0;
-            int M2 = gl.M(32.0f);
-            if (!z3) {
-                M2 = -M2;
-            }
-            qh2 qh2Var = this.f;
-            qh2Var.setTranslationX(M2 + f);
-            if (z) {
-                i = 8;
-            } else {
-                i = 0;
-            }
-            imageView.setVisibility(i);
-            imageView.setAlpha(1.0f);
-            imageView.setScaleX(1.0f);
-            imageView.setScaleY(1.0f);
-            if (!z) {
-                i2 = 8;
-            }
-            qh2Var.setVisibility(i2);
-            qh2Var.setAlpha(1.0f);
-            qh2Var.setScaleX(1.0f);
-            qh2Var.setScaleY(1.0f);
-            return;
-        }
-        if (z) {
-            f3 = 0.0f;
-            f2 = 1.0f;
-        }
-        ValueAnimator duration = ValueAnimator.ofFloat(f3, f2).setDuration(200L);
-        duration.setInterpolator(q53.f);
-        duration.addUpdateListener(new en1(this, f, (byte) 7));
-        duration.addListener(new eh4((byte) 26, this, z));
-        duration.start();
+        l((k(ld4Var) << 3) | 1);
+        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
     }
 
-    public final void b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a29.b():void");
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        b();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (ue6.a0) {
-            M = 0.0f;
-        } else {
-            M = gl.M(20.0f);
-        }
-        float f = M;
-        float measuredHeight = getMeasuredHeight() - 1;
-        int measuredWidth = getMeasuredWidth();
-        if (ue6.a0) {
-            i = gl.M(20.0f);
-        } else {
-            i = 0;
-        }
-        canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, etb.j0);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), zo8.E(64.0f, 1, 1073741824));
-    }
-
-    public void setChecked(boolean z) {
-        TextView textView = this.b;
-        if (z) {
-            Drawable drawable = this.e;
-            if (drawable == null) {
-                drawable = getResources().getDrawable(2131232645).mutate();
-                this.e = drawable;
-            }
-            if (drawable != null) {
-                drawable.setColorFilter(new PorterDuffColorFilter(this.r, PorterDuff.Mode.MULTIPLY));
-            }
-            boolean z2 = ue6.a0;
-            Drawable drawable2 = this.e;
-            if (z2) {
-                textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, drawable2, (Drawable) null);
-                return;
-            } else {
-                textView.setCompoundDrawablesWithIntrinsicBounds(drawable2, (Drawable) null, (Drawable) null, (Drawable) null);
-                return;
-            }
-        }
-        textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, (Drawable) null, (Drawable) null);
-    }
-
-    public void setProxy(vja vjaVar) {
-        String str;
-        c29 c29Var = vjaVar.a;
-        if (c29Var.a == 3) {
-            str = m00.k(new StringBuilder(), c29Var.b, " (WEB)");
-        } else {
-            str = c29Var.b + ":" + vjaVar.a.c;
-        }
-        this.a.setText(str);
-        this.d = vjaVar;
-    }
-
-    public void setValue(CharSequence charSequence) {
-        this.b.setText(charSequence);
-    }
-
-    @Override
-    public final void updateColors() {
-        int w0;
-        TextView textView = this.b;
-        if (textView != null) {
-            try {
-                if ((textView.getTag() instanceof Integer) && (w0 = etb.w0(null, ((Integer) textView.getTag()).intValue(), false)) != this.r) {
-                    this.r = w0;
-                    textView.setTextColor(w0);
-                    Drawable drawable = this.e;
-                    if (drawable != null) {
-                        drawable.setColorFilter(new PorterDuffColorFilter(this.r, PorterDuff.Mode.MULTIPLY));
+    public final void c(ld4 ld4Var, int i, boolean z) {
+        if (!z || i != 0) {
+            x19 x19Var = (x19) ld4Var.b(x19.class);
+            if (x19Var != null) {
+                int ordinal = x19Var.intEncoding().ordinal();
+                if (ordinal != 0) {
+                    if (ordinal != 1) {
+                        if (ordinal != 2) {
+                            return;
+                        }
+                        l((x19Var.tag() << 3) | 5);
+                        this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
+                        return;
                     }
+                    l(x19Var.tag() << 3);
+                    l((i << 1) ^ (i >> 31));
+                    return;
                 }
-            } catch (Exception e) {
-                zd4.g(e, true);
+                l(x19Var.tag() << 3);
+                l(i);
+                return;
             }
+            throw new RuntimeException("Field has no @Protobuf config");
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final yv7 d(ld4 ld4Var, boolean z) {
+        c(ld4Var, z ? 1 : 0, true);
+        return this;
+    }
+
+    @Override
+    public final yv7 e(ld4 ld4Var, int i) {
+        c(ld4Var, i, true);
+        return this;
+    }
+
+    @Override
+    public final yv7 f(ld4 ld4Var, double d) {
+        b(ld4Var, d, true);
+        return this;
+    }
+
+    @Override
+    public final yv7 g(ld4 ld4Var, long j) {
+        h(ld4Var, j, true);
+        return this;
+    }
+
+    public final void h(ld4 ld4Var, long j, boolean z) {
+        if (!z || j != 0) {
+            x19 x19Var = (x19) ld4Var.b(x19.class);
+            if (x19Var != null) {
+                int ordinal = x19Var.intEncoding().ordinal();
+                if (ordinal != 0) {
+                    if (ordinal != 1) {
+                        if (ordinal != 2) {
+                            return;
+                        }
+                        l((x19Var.tag() << 3) | 1);
+                        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
+                        return;
+                    }
+                    l(x19Var.tag() << 3);
+                    m((j << 1) ^ (j >> 63));
+                    return;
+                }
+                l(x19Var.tag() << 3);
+                m(j);
+                return;
+            }
+            throw new RuntimeException("Field has no @Protobuf config");
+        }
+    }
+
+    public final void i(ld4 ld4Var, Object obj, boolean z) {
+        if (obj != null) {
+            if (obj instanceof CharSequence) {
+                CharSequence charSequence = (CharSequence) obj;
+                if (!z || charSequence.length() != 0) {
+                    l((k(ld4Var) << 3) | 2);
+                    byte[] bytes = charSequence.toString().getBytes(e);
+                    l(bytes.length);
+                    this.a.write(bytes);
+                }
+            } else if (obj instanceof Collection) {
+                for (Object obj2 : (Collection) obj) {
+                    i(ld4Var, obj2, false);
+                }
+            } else if (obj instanceof Map) {
+                for (Map.Entry entry : ((Map) obj).entrySet()) {
+                    j(h, ld4Var, entry, false);
+                }
+            } else if (obj instanceof Double) {
+                b(ld4Var, ((Double) obj).doubleValue(), z);
+            } else if (obj instanceof Float) {
+                float floatValue = ((Float) obj).floatValue();
+                if (!z || floatValue != 0.0f) {
+                    l((k(ld4Var) << 3) | 5);
+                    this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
+                }
+            } else if (obj instanceof Number) {
+                h(ld4Var, ((Number) obj).longValue(), z);
+            } else if (obj instanceof Boolean) {
+                c(ld4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
+            } else if (obj instanceof byte[]) {
+                byte[] bArr = (byte[]) obj;
+                if (z && bArr.length == 0) {
+                    return;
+                }
+                l((k(ld4Var) << 3) | 2);
+                l(bArr.length);
+                this.a.write(bArr);
+            } else {
+                xv7 xv7Var = (xv7) this.b.get(obj.getClass());
+                if (xv7Var != null) {
+                    j(xv7Var, ld4Var, obj, z);
+                    return;
+                }
+                zic zicVar = (zic) this.c.get(obj.getClass());
+                if (zicVar != null) {
+                    c29 c29Var = this.d;
+                    c29Var.b = false;
+                    c29Var.d = ld4Var;
+                    c29Var.c = z;
+                    zicVar.a(obj, c29Var);
+                } else if (obj instanceof v19) {
+                    c(ld4Var, ((v19) obj).a(), true);
+                } else if (obj instanceof Enum) {
+                    c(ld4Var, ((Enum) obj).ordinal(), true);
+                } else {
+                    j(ynd.a, ld4Var, obj, z);
+                }
+            }
+        }
+    }
+
+    public final void j(xv7 xv7Var, ld4 ld4Var, Object obj, boolean z) {
+        o66 o66Var = new o66((byte) 0);
+        o66Var.b = 0L;
+        try {
+            OutputStream outputStream = this.a;
+            this.a = o66Var;
+            xv7Var.a(obj, this);
+            this.a = outputStream;
+            long j = o66Var.b;
+            o66Var.close();
+            if (z && j == 0) {
+                return;
+            }
+            l((k(ld4Var) << 3) | 2);
+            m(j);
+            xv7Var.a(obj, this);
+        } catch (Throwable th) {
+            try {
+                o66Var.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
+        }
+    }
+
+    public final void l(int i) {
+        while (true) {
+            int i2 = ((i & (-128)) > 0L ? 1 : ((i & (-128)) == 0L ? 0 : -1));
+            OutputStream outputStream = this.a;
+            if (i2 != 0) {
+                outputStream.write((i & 127) | 128);
+                i >>>= 7;
+            } else {
+                outputStream.write(i & 127);
+                return;
+            }
+        }
+    }
+
+    public final void m(long j) {
+        while (true) {
+            int i = (((-128) & j) > 0L ? 1 : (((-128) & j) == 0L ? 0 : -1));
+            OutputStream outputStream = this.a;
+            if (i != 0) {
+                outputStream.write((((int) j) & 127) | 128);
+                j >>>= 7;
+            } else {
+                outputStream.write(((int) j) & 127);
+                return;
+            }
+        }
     }
 }

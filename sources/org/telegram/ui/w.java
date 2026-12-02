@@ -22,9 +22,9 @@ public final class w extends AnimatorListenerAdapter {
         if (photoViewer.s4) {
             photoViewer.G0(xVar.b.intValue());
         }
-        rh8 rh8Var = xVar.a;
-        if (rh8Var != null) {
-            rh8Var.e();
+        hi8 hi8Var = xVar.a;
+        if (hi8Var != null) {
+            hi8Var.e();
         }
     }
 }

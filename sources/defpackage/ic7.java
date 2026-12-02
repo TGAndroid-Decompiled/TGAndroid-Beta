@@ -2,29 +2,81 @@ package defpackage;
 
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class ic7 implements Runnable {
+import org.telegram.tgnet.tl.TL_account;
+public final class ic7 implements jic {
     public final byte a;
-    public final fg7 b;
-    public final int c;
-    public final ArrayList d;
-    public final boolean e;
-    public final TLRPC.TL_messages_peerDialogs f;
-    public final fl6 h;
-    public final TLRPC.TL_messages_dialogs n;
+    public final zg7 b;
 
-    public ic7(fg7 fg7Var, int i, ArrayList arrayList, boolean z, TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs, fl6 fl6Var, TLRPC.TL_messages_dialogs tL_messages_dialogs, byte b) {
+    public ic7(zg7 zg7Var, byte b) {
         this.a = b;
-        this.b = fg7Var;
-        this.c = i;
-        this.d = arrayList;
-        this.e = z;
-        this.f = tL_messages_peerDialogs;
-        this.h = fl6Var;
-        this.n = tL_messages_dialogs;
+        this.b = zg7Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ic7.run():void");
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        int i = 0;
+        zg7 zg7Var = this.b;
+        switch (b) {
+            case 0:
+                Long l = (Long) obj;
+                ol.d3(new rc7(zg7Var, (TL_account.TL_webBrowserSettings) obj2, (byte) 1));
+                return;
+            case 1:
+                TL_account.WebBrowserSettings webBrowserSettings = (TL_account.WebBrowserSettings) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (webBrowserSettings instanceof TL_account.TL_webBrowserSettings) {
+                    zg7Var.d5((TL_account.TL_webBrowserSettings) webBrowserSettings);
+                    return;
+                }
+                return;
+            case 2:
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (updates != null) {
+                    zg7Var.X3(updates, false);
+                }
+                ol.d3(new te7(zg7Var, (byte) 1));
+                return;
+            case 3:
+                TLRPC.Updates updates2 = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                if (updates2 != null) {
+                    zg7Var.X3(updates2, false);
+                }
+                ol.d3(new te7(zg7Var, (byte) 0));
+                return;
+            case 4:
+                TL_account.WebBrowserSettings webBrowserSettings2 = (TL_account.WebBrowserSettings) obj;
+                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
+                if (webBrowserSettings2 instanceof TL_account.TL_webBrowserSettings) {
+                    zg7Var.d5((TL_account.TL_webBrowserSettings) webBrowserSettings2);
+                    return;
+                }
+                return;
+            case 5:
+                TLRPC.EmojiGameInfo emojiGameInfo = (TLRPC.EmojiGameInfo) obj;
+                TLRPC.TL_error tL_error5 = (TLRPC.TL_error) obj2;
+                if (emojiGameInfo != null) {
+                    zg7Var.m5 = emojiGameInfo;
+                }
+                ArrayList arrayList = zg7Var.l5;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj3 = arrayList.get(i);
+                    i++;
+                    ((qic) obj3).a(Boolean.valueOf(zg7Var.m5 instanceof TLRPC.TL_emojiGameDiceInfo));
+                }
+                zg7Var.l5 = null;
+                return;
+            default:
+                TLRPC.Updates updates3 = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error6 = (TLRPC.TL_error) obj2;
+                if (updates3 != null) {
+                    zg7Var.X3(updates3, false);
+                    return;
+                }
+                return;
+        }
     }
 }

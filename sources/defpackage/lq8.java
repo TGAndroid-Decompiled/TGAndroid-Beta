@@ -1,150 +1,83 @@
 package defpackage;
 
+import android.view.View;
 import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
-public final class lq8 {
-    public final TLRPC.TL_premiumSubscriptionOption a;
-    public int b;
-    public long c;
-    public long d;
-    public long e;
-    public pt8 f;
-    public ot8 g;
-    public int h;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class lq8 implements ac9 {
+    public final byte a;
+    public final int b;
+    public final e c;
+    public final Object d;
 
-    public lq8(TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption) {
-        this.a = tL_premiumSubscriptionOption;
+    public lq8(Object obj, int i, e eVar, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = i;
+        this.c = eVar;
     }
 
-    public final void a() {
-        pt8 pt8Var = this.f;
-        if (pt8Var != null && this.g == null) {
-            ArrayList arrayList = pt8Var.h;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ot8 ot8Var = (ot8) obj;
-                String str = ((nt8) ot8Var.b.a.get(0)).d;
-                int i2 = this.a.months;
-                if (i2 == 12) {
-                    if (str.equals("P1Y")) {
-                        this.g = ot8Var;
+    @Override
+    public final void c(int i, View view) {
+        fa9 fa9Var;
+        byte b = this.a;
+        e eVar = this.c;
+        int i2 = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                qq8 qq8Var = (qq8) obj;
+                if (view instanceof eq8) {
+                    eq8 eq8Var = (eq8) view;
+                    PremiumPreviewFragment.v0(i2, eq8Var.f.a);
+                    qq8Var.t(new dq8(eVar, (int) eq8Var.f.a, false));
+                    return;
+                }
+                return;
+            default:
+                a2a a2aVar = (a2a) obj;
+                ArrayList arrayList = a2aVar.r;
+                s1a s1aVar = a2aVar.d;
+                if (i >= 0 && i < arrayList.size()) {
+                    if (!ygc.h(i2).p()) {
+                        new dq8(eVar, 24, true).show();
                         return;
                     }
-                } else {
-                    Locale locale = Locale.ROOT;
-                    if (str.equals("P" + i2 + "M")) {
-                        this.g = ot8Var;
+                    long j = ((x1a) arrayList.get(i)).a.h;
+                    if (a2aVar.h == j) {
+                        fa9Var = null;
+                    } else {
+                        fa9Var = ((x1a) arrayList.get(i)).a;
+                    }
+                    if (a2aVar.f(fa9Var)) {
+                        for (int i3 = 0; i3 < s1aVar.getChildCount(); i3++) {
+                            if (s1aVar.getChildAt(i3) == view) {
+                                float f = 50.0f;
+                                if (i3 <= 1) {
+                                    if (i3 == 0) {
+                                        f = 90.0f;
+                                    }
+                                    s1aVar.A0(-ol.M(f), 0, null);
+                                } else if (i3 >= s1aVar.getChildCount() - 2) {
+                                    if (i3 == s1aVar.getChildCount() - 1) {
+                                        f = 80.0f;
+                                    }
+                                    s1aVar.A0(ol.M(f), 0, null);
+                                }
+                            }
+                        }
+                        s1aVar.N(new d62((byte) 3));
+                        if (a2aVar.h == j) {
+                            a2aVar.h = 0L;
+                            return;
+                        }
+                        a2aVar.h = j;
+                        ((z1a) view).a(true, true);
                         return;
                     }
+                    return;
                 }
-            }
+                return;
         }
-    }
-
-    public final String b() {
-        boolean b = r11.b();
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
-        if (!b && tL_premiumSubscriptionOption.store_product != null) {
-            if (this.f != null) {
-                a();
-                ot8 ot8Var = this.g;
-                if (ot8Var == null) {
-                    return "";
-                }
-                return ((nt8) ot8Var.b.a.get(0)).c;
-            }
-            return "";
-        }
-        return tL_premiumSubscriptionOption.currency;
-    }
-
-    public final int c() {
-        if (this.b == 0) {
-            if (h() == 0) {
-                return 0;
-            }
-            if (this.e != 0) {
-                int i = (int) ((1.0d - (i() / this.e)) * 100.0d);
-                this.b = i;
-                if (i == 0) {
-                    this.b = -1;
-                }
-            }
-        }
-        return this.b;
-    }
-
-    public final String d() {
-        if (!r11.b() && this.a.store_product != null) {
-            if (this.f == null) {
-                return "";
-            }
-            ni0.h();
-            return ni0.f(b(), 6, g(), false);
-        }
-        return ni0.h().e(g(), b());
-    }
-
-    public final String e() {
-        if (!r11.b() && this.a.store_product != null) {
-            if (this.f == null) {
-                return "";
-            }
-            ni0.h();
-            return ni0.f(b(), 6, h(), false);
-        }
-        return ni0.h().e(h(), b());
-    }
-
-    public final String f() {
-        if (!r11.b() && this.a.store_product != null) {
-            if (this.f == null) {
-                return "";
-            }
-            ni0.h();
-            return ni0.f(b(), 6, i(), false);
-        }
-        return ni0.h().e(i(), b());
-    }
-
-    public final long g() {
-        boolean b = r11.b();
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
-        if (!b && tL_premiumSubscriptionOption.store_product != null) {
-            if (this.f != null) {
-                a();
-                ot8 ot8Var = this.g;
-                if (ot8Var == null) {
-                    return 0L;
-                }
-                return ((nt8) ot8Var.b.a.get(0)).b;
-            }
-            return 0L;
-        }
-        return tL_premiumSubscriptionOption.amount;
-    }
-
-    public final long h() {
-        if (this.c == 0) {
-            long g = g();
-            if (g != 0) {
-                this.c = g / this.a.months;
-            }
-        }
-        return this.c;
-    }
-
-    public final long i() {
-        if (this.d == 0) {
-            long g = g();
-            if (g != 0) {
-                this.d = (long) ((g / this.a.months) * 12.0d);
-            }
-        }
-        return this.d;
     }
 }

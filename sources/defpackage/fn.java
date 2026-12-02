@@ -1,121 +1,53 @@
 package defpackage;
 
-import android.os.Build;
-import android.text.TextUtils;
-import j$.util.stream.IntStream;
-import java.util.Arrays;
-public final class fn implements CharSequence {
-    public final CharSequence[] a;
-    public final int b;
+import java.util.ArrayList;
+import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
+public final class fn extends nn4 {
+    public final byte a;
+    public final Object b;
 
-    public fn(CharSequence charSequence) {
-        int i;
-        if (charSequence == null) {
-            this.a = new CharSequence[0];
-            this.b = 0;
-            return;
-        }
-        this.b = charSequence.length();
-        int i2 = 0;
-        for (int i3 = 0; i3 < this.b; i3++) {
-            if (charSequence.charAt(i3) == ' ') {
-                i2++;
-            }
-        }
-        this.a = new CharSequence[i2 + 1];
-        int i4 = 0;
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            int i7 = this.b;
-            if (i4 <= i7) {
-                if (i4 == i7 || charSequence.charAt(i4) == ' ') {
-                    CharSequence[] charSequenceArr = this.a;
-                    int i8 = i5 + 1;
-                    if (i4 < this.b) {
-                        i = 1;
-                    } else {
-                        i = 0;
-                    }
-                    charSequenceArr[i5] = charSequence.subSequence(i6, i + i4);
-                    i6 = i4 + 1;
-                    i5 = i8;
+    public fn(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final float a(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                Integer num = (Integer) obj;
+                int intValue = num.intValue();
+                ArrayList arrayList = ((AnimatedPhoneNumberEditText) obj2).X1;
+                if (intValue < arrayList.size()) {
+                    return ((Float) arrayList.get(num.intValue())).floatValue() * 100.0f;
                 }
-                i4++;
-            } else {
+                return 0.0f;
+            default:
+                return ((pn4) obj2).a;
+        }
+    }
+
+    @Override
+    public final void b(Object obj, float f) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                Integer num = (Integer) obj;
+                int intValue = num.intValue();
+                AnimatedPhoneNumberEditText animatedPhoneNumberEditText = (AnimatedPhoneNumberEditText) obj2;
+                ArrayList arrayList = animatedPhoneNumberEditText.X1;
+                if (intValue < arrayList.size()) {
+                    arrayList.set(num.intValue(), Float.valueOf(f / 100.0f));
+                    animatedPhoneNumberEditText.invalidate();
+                    return;
+                }
                 return;
-            }
+            default:
+                ((pn4) obj2).a = f;
+                return;
         }
-    }
-
-    @Override
-    public final char charAt(int i) {
-        int i2 = 0;
-        while (true) {
-            CharSequence[] charSequenceArr = this.a;
-            if (i2 >= charSequenceArr.length) {
-                return (char) 0;
-            }
-            if (i < charSequenceArr[i2].length()) {
-                return charSequenceArr[i2].charAt(i);
-            }
-            i -= charSequenceArr[i2].length();
-            i2++;
-        }
-    }
-
-    @Override
-    public final IntStream chars() {
-        IntStream convert;
-        if (Build.VERSION.SDK_INT >= 24) {
-            convert = IntStream.VivifiedWrapper.convert(TextUtils.concat(this.a).chars());
-            return convert;
-        }
-        return null;
-    }
-
-    @Override
-    public final IntStream codePoints() {
-        IntStream convert;
-        if (Build.VERSION.SDK_INT >= 24) {
-            convert = IntStream.VivifiedWrapper.convert(TextUtils.concat(this.a).codePoints());
-            return convert;
-        }
-        return null;
-    }
-
-    @Override
-    public final int length() {
-        return this.a.length;
-    }
-
-    @Override
-    public final CharSequence subSequence(int i, int i2) {
-        return TextUtils.concat((CharSequence[]) Arrays.copyOfRange(this.a, i, i2));
-    }
-
-    @Override
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        int i = 0;
-        while (true) {
-            CharSequence[] charSequenceArr = this.a;
-            if (i < charSequenceArr.length) {
-                sb.append(charSequenceArr[i]);
-                i++;
-            } else {
-                return sb.toString();
-            }
-        }
-    }
-
-    @Override
-    public final java.util.stream.IntStream chars() {
-        return IntStream.Wrapper.convert(chars());
-    }
-
-    @Override
-    public final java.util.stream.IntStream codePoints() {
-        return IntStream.Wrapper.convert(codePoints());
     }
 }

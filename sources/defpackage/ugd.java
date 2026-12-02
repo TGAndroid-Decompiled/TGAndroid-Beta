@@ -1,37 +1,35 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class ugd extends s25 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+import android.os.Parcel;
+import android.os.RemoteException;
+public final class ugd {
+    public final me1 a;
+
+    public ugd(me1 me1Var) {
+        this.a = me1Var;
+    }
+
+    public final void a() {
+        me1 me1Var = this.a;
+        qjd qjdVar = me1Var.e;
+        if (qjdVar != null) {
+            try {
+                ff9 ff9Var = me1Var.j;
+                if (ff9Var != null) {
+                    ff9Var.u();
+                }
+                fjd fjdVar = (fjd) qjdVar;
+                Parcel R = fjdVar.R();
+                int i = trd.a;
+                R.writeInt(0);
+                fjdVar.V(R, 1);
+            } catch (RemoteException e) {
+                me1.m.a(e, "Unable to call %s on %s.", "onConnected", qjd.class.getSimpleName());
+            }
+            nhe nheVar = me1Var.l;
+            if (nheVar != null) {
+                rn2.L((rn2) nheVar.b, new ftf(new vj8(3)));
+            }
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        if (queryLocalInterface instanceof tfd) {
-            return (tfd) queryLocalInterface;
-        }
-        return new tfd(iBinder);
-    }
-
-    @Override
-    public final int i() {
-        return 12600000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
     }
 }

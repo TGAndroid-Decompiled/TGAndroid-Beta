@@ -1,24 +1,43 @@
 package defpackage;
-public final class y38 implements dy2 {
-    public final do1 a;
 
-    public y38(do1 do1Var) {
-        this.a = do1Var;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+public final class y38 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final z38 b;
+
+    public y38(z38 z38Var, byte b) {
+        this.a = b;
+        this.b = z38Var;
     }
 
     @Override
-    public final qy2 getContext() {
-        return c44.a;
-    }
-
-    @Override
-    public final void resumeWith(Object obj) {
-        boolean z = obj instanceof bj9;
-        do1 do1Var = this.a;
-        if (z) {
-            do1Var.a(null, ((bj9) obj).a);
-        } else {
-            do1Var.a(obj, null);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        z38 z38Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = (AnimatorSet) z38Var.e;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    z38Var.e = null;
+                    return;
+                }
+                return;
+            case 1:
+                AnimatorSet animatorSet2 = (AnimatorSet) z38Var.e;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    z38Var.e = null;
+                    return;
+                }
+                return;
+            default:
+                AnimatorSet animatorSet3 = (AnimatorSet) z38Var.e;
+                if (animatorSet3 != null && animatorSet3.equals(animator)) {
+                    z38Var.e = null;
+                    return;
+                }
+                return;
         }
     }
 }

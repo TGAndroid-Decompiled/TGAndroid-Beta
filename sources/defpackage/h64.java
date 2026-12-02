@@ -1,19 +1,30 @@
 package defpackage;
-public final class h64 extends i64 {
-    public final sxb c;
+public interface h64 {
+    void A(j64 j64Var);
 
-    public h64(long j, sxb sxbVar) {
-        super(j);
-        this.c = sxbVar;
-    }
+    void B(boolean z);
 
-    @Override
-    public final void run() {
-        this.c.run();
-    }
+    void C();
 
-    @Override
-    public final String toString() {
-        return super.toString() + this.c;
-    }
+    void d(boolean z);
+
+    void e(boolean z);
+
+    void f();
+
+    void g();
+
+    boolean i(j64 j64Var);
+
+    void j(boolean z);
+
+    boolean o();
+
+    boolean p();
+
+    void u(float f, float f2, float[] fArr);
+
+    int[] v(j64 j64Var);
+
+    void x();
 }

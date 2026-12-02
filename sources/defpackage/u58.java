@@ -1,33 +1,57 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.regex.Pattern;
-public abstract class u58 {
-    static {
-        Pattern.compile("(....|\\.\\.)(\\[(.*)\\])?");
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class u58 implements TextWatcher {
+    public final int a;
+    public final x58 b;
+
+    public u58(x58 x58Var, int i) {
+        this.b = x58Var;
+        this.a = i;
     }
 
-    public static String a(cz0 cz0Var, String str) {
-        uw2 parent = cz0Var.getParent();
-        ArrayList arrayList = ((jh0) parent).b;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            cz0 cz0Var2 = (cz0) obj;
-            if (cz0Var2.getType().equals(cz0Var.getType())) {
-                if (cz0Var2 == cz0Var) {
-                    break;
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        int length;
+        String code;
+        x58 x58Var = this.b;
+        if (!x58Var.I && (length = editable.length()) >= 1) {
+            int i = this.a;
+            if (length > 1) {
+                String obj = editable.toString();
+                x58Var.I = true;
+                for (int i2 = 0; i2 < Math.min(x58Var.P - i, length); i2++) {
+                    if (i2 == 0) {
+                        editable.replace(0, length, obj.substring(i2, i2 + 1));
+                    } else {
+                        x58Var.d[i + i2].setText(obj.substring(i2, i2 + 1));
+                    }
                 }
-                i++;
+                x58Var.I = false;
+            }
+            if (i != x58Var.P - 1) {
+                int i3 = i + 1;
+                EditTextBoldCursor editTextBoldCursor = x58Var.d[i3];
+                editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                x58Var.d[i3].requestFocus();
+            }
+            int i4 = x58Var.P;
+            if (i == i4 - 1 || (i == i4 - 2 && length >= 2)) {
+                code = x58Var.getCode();
+                if (code.length() == x58Var.P) {
+                    x58Var.h(null);
+                }
             }
         }
-        String concat = String.format("/%s[%d]", cz0Var.getType(), Integer.valueOf(i)).concat(str);
-        if (parent instanceof cz0) {
-            return a((cz0) parent, concat);
-        }
-        return concat;
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,60 +1,67 @@
 package defpackage;
-public final class al9 implements Runnable {
-    public final byte a;
-    public final rl9 b;
 
-    public al9(rl9 rl9Var, byte b) {
-        this.a = b;
-        this.b = rl9Var;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.Components.AnimatedArrowDrawable;
+public final class al9 extends bec {
+    public static final int b = 0;
+
+    static {
+        bec.h(new bec());
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        rl9 rl9Var = this.b;
-        switch (b) {
-            case 0:
-                rl9Var.G0();
-                return;
-            case 1:
-                if (rl9Var.L0 != 0) {
-                    rl9Var.b0.setVisibility(8);
-                    return;
-                }
-                return;
-            case 2:
-                if (rl9Var.L0 != 1) {
-                    rl9Var.i0.setVisibility(8);
-                    return;
-                }
-                return;
-            case 3:
-                if (rl9Var.L0 != 2) {
-                    rl9Var.w0.setVisibility(8);
-                    return;
-                }
-                return;
-            case 4:
-                rl9Var.n0();
-                return;
-            case 5:
-                rl9Var.w0(2147483646, 0, true);
-                z97 z97Var = rl9Var.P0;
-                if (z97Var != null) {
-                    z97Var.f(false);
-                    rl9Var.P0 = null;
-                    return;
-                }
-                return;
-            default:
-                rl9Var.w0(0, 0, false);
-                z97 z97Var2 = rl9Var.P0;
-                if (z97Var2 != null) {
-                    z97Var2.f(true);
-                    rl9Var.P0 = null;
-                    return;
-                }
-                return;
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        boolean z2;
+        float f;
+        bl9 bl9Var = (bl9) view;
+        jl0 jl0Var = (jl0) cecVar.H;
+        hn9 hn9Var = (hn9) cecVar.I;
+        nl9 nl9Var = bl9Var.d;
+        boolean z3 = false;
+        if (bl9Var.f != jl0Var) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
+        bl9Var.f = jl0Var;
+        bl9Var.h = hn9Var;
+        TL_iv.PageBlock pageBlock = jl0Var.b;
+        if (pageBlock instanceof TL_iv.pageBlockDetails) {
+            TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) pageBlock;
+            AnimatedArrowDrawable animatedArrowDrawable = bl9Var.c;
+            if (pageblockdetails.open) {
+                f = 0.0f;
+            } else {
+                f = 1.0f;
+            }
+            animatedArrowDrawable.a(f);
+            SpannableStringBuilder r = wr9.r(pageblockdetails.title, null, true);
+            if (!jl0Var.s) {
+                jl0Var.s = true;
+                if (r.length() == 0 || (wr9.q(0, r.length(), r) & 1) != 0) {
+                    z3 = true;
+                }
+                jl0Var.r = z3;
+            }
+            nl9Var.setAutoBold(jl0Var.r);
+            if (!z2 && String.valueOf(nl9Var.getText()).equals(wr9.l(pageblockdetails.title))) {
+                return;
+            }
+            nl9Var.setTextSilently(r);
+            nl9Var.f();
+        }
+    }
+
+    @Override
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new bl9(context, stbVar);
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

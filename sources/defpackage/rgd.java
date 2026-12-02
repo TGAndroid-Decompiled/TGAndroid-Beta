@@ -1,53 +1,53 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import java.io.IOException;
-public final class rgd implements Continuation, db6, wr2, xre {
-    public static final rgd b = new rgd((byte) 0);
-    public final byte a;
+import android.os.Build;
+import android.os.UserManager;
+public abstract class rgd {
+    public static volatile UserManager a;
+    public static volatile boolean b;
 
-    public rgd(byte b2) {
-        this.a = b2;
+    static {
+        boolean z;
+        if (Build.VERSION.SDK_INT >= 24) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = !z;
     }
 
-    @Override
-    public final Object X(dn2 dn2Var) {
-        switch (this.a) {
-            case 2:
-                vj7 vj7Var = (vj7) dn2Var.a(vj7.class);
-                synchronized (hof.class) {
-                    hof.a(new Object());
+    public static boolean a(Context context) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            boolean z = b;
+            if (!z) {
+                UserManager userManager = a;
+                if (userManager == null) {
+                    synchronized (rgd.class) {
+                        userManager = a;
+                        if (userManager == null) {
+                            UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
+                            a = userManager2;
+                            if (userManager2 == null) {
+                                b = true;
+                                z = true;
+                            } else {
+                                userManager = userManager2;
+                            }
+                        }
+                    }
                 }
-                return new Object();
-            default:
-                return new loa((Context) dn2Var.a(Context.class));
+                z = userManager.isUserUnlocked();
+                b = z;
+                if (z) {
+                    a = null;
+                }
+            }
+            if (!z) {
+                return true;
+            }
+            return false;
         }
-    }
-
-    @Override
-    public final void a(Object obj) {
-        ((g35) obj).getClass();
-    }
-
-    @Override
-    public final byte[] b(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
-    }
-
-    @Override
-    public final Object then(Task task) {
-        if (task.isSuccessful()) {
-            return (Bundle) task.getResult();
-        }
-        if (Log.isLoggable("Rpc", 3)) {
-            Log.d("Rpc", "Error making request: ".concat(String.valueOf(task.getException())));
-        }
-        throw new IOException("SERVICE_NOT_AVAILABLE", task.getException());
+        return false;
     }
 }

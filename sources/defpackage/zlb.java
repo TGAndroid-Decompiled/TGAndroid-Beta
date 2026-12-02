@@ -1,24 +1,12 @@
 package defpackage;
 
-import android.os.Message;
-import java.util.ArrayList;
+import android.graphics.RectF;
 public final class zlb {
-    public Message a;
+    public final RectF a;
+    public final float b;
 
-    public final void a() {
-        this.a = null;
-        ArrayList arrayList = amb.b;
-        synchronized (arrayList) {
-            if (arrayList.size() < 50) {
-                arrayList.add(this);
-            }
-        }
-    }
-
-    public final void b() {
-        Message message = this.a;
-        message.getClass();
-        message.sendToTarget();
-        a();
+    public zlb(RectF rectF, float f) {
+        this.a = rectF;
+        this.b = f;
     }
 }

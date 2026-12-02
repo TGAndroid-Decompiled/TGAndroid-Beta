@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class lh0 {
+public interface lh0 {
+    void b();
 }

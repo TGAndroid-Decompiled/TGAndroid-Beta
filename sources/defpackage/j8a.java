@@ -1,31 +1,38 @@
 package defpackage;
 
-import android.text.TextUtils;
-import j$.util.Objects;
-public final class j8a {
-    public boolean a = true;
-    public boolean b;
-    public String c;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
+public final class j8a implements View.OnKeyListener {
+    public boolean a;
+    public final HashSet b;
+    public final Runnable c;
+    public final m8a d;
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        if (this != obj) {
-            if (obj != null && j8a.class == obj.getClass()) {
-                j8a j8aVar = (j8a) obj;
-                if ((TextUtils.isEmpty(this.c) && TextUtils.isEmpty(j8aVar.c)) || Objects.equals(this.c, j8aVar.c)) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (this.a != j8aVar.a || this.b != j8aVar.b || !z) {
-                }
-            }
-            return false;
-        }
-        return true;
+    public j8a(m8a m8aVar, HashSet hashSet, Runnable runnable) {
+        this.d = m8aVar;
+        this.b = hashSet;
+        this.c = runnable;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b), this.c);
+    @Override
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        m8a m8aVar = this.d;
+        ArrayList arrayList = m8aVar.e;
+        if (i == 67) {
+            boolean z = true;
+            if (keyEvent.getAction() == 0) {
+                if (m8aVar.b.length() != 0) {
+                    z = false;
+                }
+                this.a = z;
+                return false;
+            } else if (keyEvent.getAction() == 1 && this.a && !arrayList.isEmpty()) {
+                m8aVar.a((ug5) z00.g(1, arrayList), this.b, this.c);
+                return true;
+            }
+        }
+        return false;
     }
 }

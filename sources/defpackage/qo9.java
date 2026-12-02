@@ -1,25 +1,26 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-public final class qo9 implements nq5 {
-    public final ro9 a;
+import android.content.Context;
+import android.view.View;
+public final class qo9 extends bec {
+    public static final int b = 0;
 
-    public qo9(ro9 ro9Var) {
-        this.a = ro9Var;
+    static {
+        bec.h(new bec());
     }
 
     @Override
-    public final void L(ImageReceiver imageReceiver) {
-        ro9 ro9Var = this.a;
-        ro9Var.n(ro9Var.T, true);
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        ((ro9) view).g((jl0) cecVar.H, (en9) cecVar.I);
     }
 
     @Override
-    public final void B0(int i, Drawable drawable) {
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new ro9(context, stbVar);
     }
 
     @Override
-    public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+    public final boolean f() {
+        return false;
     }
 }

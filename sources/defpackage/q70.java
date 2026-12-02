@@ -1,14 +1,31 @@
 package defpackage;
-public final class q70 implements hv7 {
-    public static final q70 a = new Object();
-    public static final pc4 b = new pc4("logSource", m00.n(m00.m(g19.class, new ux(1))));
-    public static final pc4 c = new pc4("logEventDropped", m00.n(m00.m(g19.class, new ux(2))));
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        lh6 lh6Var = (lh6) obj;
-        iv7 iv7Var = (iv7) obj2;
-        iv7Var.a(b, lh6Var.a);
-        iv7Var.a(c, lh6Var.b);
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Set;
+public abstract class q70 {
+    public static final Set a = Collections.newSetFromMap(new ConcurrentHashMap());
+
+    public static void a(File file, ArrayList arrayList) {
+        File[] listFiles;
+        if (file != null && (listFiles = file.listFiles()) != null) {
+            for (File file2 : listFiles) {
+                if (file2.isDirectory()) {
+                    a(file2, arrayList);
+                } else if (!file2.getName().equals(".nomedia") && !a.contains(file2.getAbsolutePath())) {
+                    arrayList.add(new p70(file2));
+                }
+            }
+        }
+    }
+
+    public static void b(File file) {
+        String absolutePath;
+        if (file == null || (absolutePath = file.getAbsolutePath()) == null) {
+            return;
+        }
+        a.remove(absolutePath);
     }
 }

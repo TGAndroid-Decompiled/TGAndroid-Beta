@@ -1,10 +1,20 @@
 package defpackage;
+public final class qm2 {
+    public final rm2 a;
+    public final int b;
+    public final int c;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class qm2 extends CharacterStyle {
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (textPaint.getAlpha() * 0.65f));
+    public qm2(rm2 rm2Var, int i, int i2) {
+        this.a = rm2Var;
+        this.b = i;
+        this.c = i2;
+    }
+
+    public final float a(float f) {
+        return (f / this.a.d[this.c]) * this.b;
+    }
+
+    public final float b(float f) {
+        return (f / this.a.d[this.c]) * (this.b + 1);
     }
 }

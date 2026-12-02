@@ -1,27 +1,31 @@
 package defpackage;
-public final class dy4 implements Runnable {
-    public final byte a;
-    public final fy4 b;
 
-    public dy4(fy4 fy4Var, byte b) {
-        this.a = b;
-        this.b = fy4Var;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class dy4 implements e6b {
+    public final uic a;
+    public final TaskCompletionSource b;
+
+    public dy4(uic uicVar, TaskCompletionSource taskCompletionSource) {
+        this.a = uicVar;
+        this.b = taskCompletionSource;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        fy4 fy4Var = this.b;
-        switch (b) {
-            case 0:
-                fy4Var.E();
-                return;
-            default:
-                yk3 yk3Var = new yk3(nf4.j(3, "onlySelect", "dialogsType", true));
-                yk3Var.E2 = new c54(fy4Var, "https://t.me/giftcode/" + fy4Var.h, (byte) 4);
-                fy4Var.e.presentFragment(yk3Var);
-                ((gy4) fy4Var).r.dismiss();
-                return;
+    public final boolean a(Exception exc) {
+        this.b.trySetException(exc);
+        return true;
+    }
+
+    @Override
+    public final boolean b(fb0 fb0Var) {
+        if (fb0Var.b == 4 && !this.a.a(fb0Var)) {
+            String str = fb0Var.c;
+            if (str != null) {
+                this.b.setResult(new wa0(fb0Var.e, fb0Var.f, str));
+                return true;
+            }
+            h7d.j("Null token");
         }
+        return false;
     }
 }

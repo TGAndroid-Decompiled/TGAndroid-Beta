@@ -1,83 +1,55 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class ixc extends AnimatorListenerAdapter {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.graphics.Canvas;
+import j$.util.Objects;
+public final class ixc extends un {
+    public final byte s;
+    public final lxc w;
 
-    public ixc(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ixc(lxc lxcVar, Context context, byte b) {
+        super(context, false, true, true, true, true);
+        this.s = b;
+        this.w = lxcVar;
+    }
+
+    public final void e(Canvas canvas) {
+        super.onDraw(canvas);
+    }
+
+    public final void f(Canvas canvas) {
+        super.onDraw(canvas);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        int i2;
-        byte b = this.a;
-        int i3 = 0;
-        Object obj = this.b;
+    public final void onDraw(Canvas canvas) {
+        float f;
+        byte b = this.s;
+        lxc lxcVar = this.w;
         switch (b) {
             case 0:
-                jxc jxcVar = (jxc) obj;
-                jxcVar.J = null;
-                jxcVar.j0 = 1.0f;
-                jxcVar.i0 = 0.0f;
-                jxcVar.h0 = 0.0f;
-                jxcVar.b();
-                return;
-            case 1:
-                yyc yycVar = (yyc) obj;
-                EditTextBoldCursor editTextBoldCursor = yycVar.b;
-                if (yycVar.s == animator) {
-                    yycVar.s = null;
-                    View view = yycVar.a;
-                    if (yycVar.E) {
-                        i = 4;
-                    } else {
-                        i = 0;
-                    }
-                    view.setVisibility(i);
-                    if (!yycVar.E) {
-                        i3 = 4;
-                    }
-                    editTextBoldCursor.setVisibility(i3);
-                    if (yycVar.E && !yycVar.F) {
-                        editTextBoldCursor.requestFocus();
-                        gl.F3(editTextBoldCursor);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 2:
-                ozc ozcVar = (ozc) obj;
-                ozcVar.n = null;
-                jxc jxcVar2 = ozcVar.d;
-                if (ozcVar.x) {
-                    i2 = 4;
+                float c = getDrawable().c();
+                float a = lxcVar.a();
+                if (c > 0.0f) {
+                    f = Math.min(1.0f, lxcVar.V / c);
                 } else {
-                    i2 = 0;
+                    f = 1.0f;
                 }
-                jxcVar2.setVisibility(i2);
-                TextView textView = ozcVar.f;
-                if (!ozcVar.y) {
-                    i3 = 4;
-                }
-                textView.setVisibility(i3);
-                return;
-            case 3:
-                ((a4d) obj).f0 = null;
-                return;
-            case 4:
-                ((c5d) ((ru) obj).b).c.setVisibility(4);
+                float f2 = ((f - a) * lxcVar.U) + a;
+                lxcVar.b = f2;
+                int save = canvas.save();
+                canvas.scale(f2, f2, 0.0f, getHeight() / 2.0f);
+                float e = (1.0f - lxcVar.U) * lxcVar.g0.e(false, lxcVar.e0);
+                tn drawable = getDrawable();
+                Objects.requireNonNull(drawable);
+                lxcVar.c(e, new ezb(drawable, (byte) 16), new jmc(this, canvas, (byte) 21));
+                canvas.restoreToCount(save);
                 return;
             default:
-                ((k9d) obj).L = null;
+                float e2 = (1.0f - lxcVar.U) * lxcVar.g0.e(false, lxcVar.e0);
+                tn drawable2 = getDrawable();
+                Objects.requireNonNull(drawable2);
+                lxcVar.c(e2, new ezb(drawable2, (byte) 16), new jmc(this, canvas, (byte) 22));
                 return;
         }
     }

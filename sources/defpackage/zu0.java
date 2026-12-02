@@ -1,40 +1,69 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Wallet.c;
-public final class zu0 implements ohc {
+import org.json.JSONObject;
+import org.telegram.ui.LaunchActivity;
+public final class zu0 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+    public final ow0 b;
 
-    public zu0(xzc xzcVar, c cVar, TLRPC.User user, String str) {
-        this.a = (byte) 18;
-        this.b = xzcVar;
-        this.c = cVar;
-        this.e = user;
-        this.d = str;
+    public zu0(ow0 ow0Var, byte b) {
+        this.a = b;
+        this.b = ow0Var;
     }
 
     @Override
-    public final void a(java.lang.Object r25, java.lang.Object r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zu0.a(java.lang.Object, java.lang.Object):void");
-    }
-
-    public zu0(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-    }
-
-    public zu0(Object obj, String str, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = str;
-        this.c = obj2;
-        this.e = obj3;
+    public final void run() {
+        byte b = this.a;
+        boolean z = false;
+        ow0 ow0Var = this.b;
+        switch (b) {
+            case 0:
+                sv0 sv0Var = ow0Var.c;
+                if (sv0Var != null) {
+                    sv0Var.b();
+                }
+                LaunchActivity.K();
+                return;
+            case 1:
+                if (ow0Var.T) {
+                    ow0Var.T = false;
+                    sv0 sv0Var2 = ow0Var.c;
+                    if (sv0Var2 != null) {
+                        sv0Var2.t(false);
+                    }
+                }
+                ow0Var.a();
+                ow0Var.O = false;
+                ow0Var.Q = 0L;
+                ow0Var.U = false;
+                kw0 kw0Var = ow0Var.a;
+                if (kw0Var != null) {
+                    kw0Var.onResume();
+                    ow0Var.a.reload();
+                    return;
+                }
+                return;
+            default:
+                mw0 mw0Var = ow0Var.K0;
+                qr0 qr0Var = ow0Var.l0;
+                qr0Var.getClass();
+                JSONObject jSONObject = new JSONObject();
+                try {
+                    jSONObject.put("available", qr0Var.c());
+                    if (qr0Var.c()) {
+                        jSONObject.put("access_requested", qr0Var.d);
+                        if (qr0Var.d) {
+                            if (qr0Var.e && qr0Var.a()) {
+                                z = true;
+                            }
+                            jSONObject.put("access_granted", z);
+                        }
+                    }
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                }
+                ow0Var.u(mw0Var, "location_checked", jSONObject);
+                return;
+        }
     }
 }

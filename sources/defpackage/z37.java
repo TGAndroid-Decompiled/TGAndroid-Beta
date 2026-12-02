@@ -1,26 +1,35 @@
 package defpackage;
+
+import android.util.Pair;
 public final class z37 implements Runnable {
     public final byte a;
-    public final i47 b;
+    public final c47 b;
+    public final Pair c;
+    public final gx6 d;
 
-    public z37(i47 i47Var, byte b) {
+    public z37(c47 c47Var, Pair pair, gx6 gx6Var, byte b) {
         this.a = b;
-        this.b = i47Var;
+        this.b = c47Var;
+        this.c = pair;
+        this.d = gx6Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        i47 i47Var = this.b;
+        gx6 gx6Var = this.d;
+        Pair pair = this.c;
+        c47 c47Var = this.b;
         switch (b) {
             case 0:
-                i47Var.e();
-                return;
-            case 1:
-                i47.k(i47Var.q, true, true);
+                dc3 dc3Var = c47Var.b.i;
+                int intValue = ((Integer) pair.first).intValue();
+                s37 s37Var = (s37) pair.second;
+                s37Var.getClass();
+                dc3Var.k(intValue, s37Var, gx6Var);
                 return;
             default:
-                i47Var.e();
+                c47Var.b.i.j(((Integer) pair.first).intValue(), (s37) pair.second, gx6Var);
                 return;
         }
     }

@@ -1,124 +1,282 @@
 package defpackage;
+public final class ze1 {
+    public final byte a;
+    public byte[] b;
+    public int c;
+    public int d;
+    public int e;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-public final class ze1 implements Runnable {
-    public final byte a = 0;
-    public final boolean b;
-    public final boolean c;
-    public final int d;
-    public final Object e;
-    public final Serializable f;
-    public final TLObject h;
-    public final Object n;
-    public final Object r;
-
-    public ze1(af1 af1Var, String str, TLObject tLObject, int i, boolean z, TLRPC.TL_error tL_error, TLRPC.TL_username tL_username, boolean z2) {
-        this.e = af1Var;
-        this.f = str;
-        this.h = tLObject;
-        this.d = i;
-        this.b = z;
-        this.n = tL_error;
-        this.r = tL_username;
-        this.c = z2;
+    public ze1(int i, int i2) {
+        this.a = (byte) 0;
+        this.c = i;
+        this.d = i2;
+        this.b = new byte[(i2 << 1) - 1];
+        this.e = 0;
     }
 
-    @Override
-    public final void run() {
+    public final void a() {
+        boolean z;
         int i;
-        byte b = this.a;
-        Object obj = this.r;
-        Object obj2 = this.n;
-        TLObject tLObject = this.h;
-        Serializable serializable = this.f;
-        Object obj3 = this.e;
-        switch (b) {
-            case 0:
-                af1 af1Var = (af1) obj3;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                TLRPC.TL_username tL_username = (TLRPC.TL_username) obj;
-                jf1 jf1Var = af1Var.a;
-                ArrayList arrayList = jf1Var.x;
-                ArrayList arrayList2 = jf1Var.w;
-                arrayList.remove((String) serializable);
-                boolean z = tLObject instanceof TLRPC.TL_boolTrue;
-                int i2 = this.d;
-                boolean z2 = this.b;
-                TLRPC.TL_username tL_username2 = null;
-                if (z) {
-                    jf1Var.n0(i2, z2, false);
+        int i2 = this.c;
+        if (i2 >= 0 && (i2 < (i = this.e) || (i2 == i && this.d == 0))) {
+            z = true;
+        } else {
+            z = false;
+        }
+        w2f.p(z);
+    }
+
+    public final int b() {
+        return ((this.e - this.c) << 3) - this.d;
+    }
+
+    public final void c() {
+        if (this.d == 0) {
+            return;
+        }
+        this.d = 0;
+        this.c++;
+        a();
+    }
+
+    public final int d() {
+        boolean z;
+        if (this.d == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        w2f.p(z);
+        return this.c;
+    }
+
+    public final boolean e() {
+        boolean z;
+        boolean z2;
+        switch (this.a) {
+            case 1:
+                if ((this.b[this.c] & (128 >> this.d)) != 0) {
+                    z = true;
                 } else {
-                    boolean z3 = this.c;
-                    if (tL_error != null && "USERNAMES_ACTIVE_TOO_MUCH".equals(tL_error.text)) {
-                        tL_username.active = z2;
-                        jf1Var.n0(i2, z2, false);
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, jf1Var.getResourceProvider(), jf1Var.getParentActivity());
-                        String M0 = ue6.M0(2131743314, null);
-                        hd hdVar = alertDialog$Builder.a;
-                        hdVar.S = M0;
-                        hdVar.U = ue6.M0(2131743315, null);
-                        alertDialog$Builder.j(ue6.M0(2131747545, null), new ah(af1Var, tL_username, z3, (byte) 4));
-                        alertDialog$Builder.o();
+                    z = false;
+                }
+                m();
+                return z;
+            default:
+                if ((((this.b[this.d] & 255) >> this.e) & 1) == 1) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                n(1);
+                return z2;
+        }
+    }
+
+    public final int f(int i) {
+        switch (this.a) {
+            case 1:
+                if (i == 0) {
+                    return 0;
+                }
+                this.d += i;
+                int i2 = 0;
+                while (true) {
+                    int i3 = this.d;
+                    if (i3 > 8) {
+                        int i4 = i3 - 8;
+                        this.d = i4;
+                        byte[] bArr = this.b;
+                        int i5 = this.c;
+                        this.c = i5 + 1;
+                        i2 |= (bArr[i5] & 255) << i4;
                     } else {
-                        jf1Var.o0(tL_username, z3, true);
+                        byte[] bArr2 = this.b;
+                        int i6 = this.c;
+                        int i7 = (i2 | ((bArr2[i6] & 255) >> (8 - i3))) & ((-1) >>> (32 - i));
+                        if (i3 == 8) {
+                            this.d = 0;
+                            this.c = i6 + 1;
+                        }
+                        a();
+                        return i7;
                     }
                 }
-                i = ((e) jf1Var).currentAccount;
-                TLRPC.User X1 = fg7.s1(i).X1(Long.valueOf(jf1Var.f0()));
-                jf1Var.getMessagesController().H5(X1, tL_username.username, tL_username.active);
-                if (jf1Var.y != 0 && arrayList2 != null) {
-                    int size = arrayList2.size();
-                    int i3 = 0;
-                    while (i3 < size) {
-                        Object obj4 = arrayList2.get(i3);
-                        i3++;
-                        if (((TLRPC.TL_username) obj4).active) {
-                            return;
-                        }
-                    }
-                    int size2 = arrayList2.size();
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 < size2) {
-                            Object obj5 = arrayList2.get(i4);
-                            i4++;
-                            TLRPC.TL_username tL_username3 = (TLRPC.TL_username) obj5;
-                            if (tL_username3.editable) {
-                                tL_username2 = tL_username3;
-                            }
-                        }
-                    }
-                    if (tL_username2 != null) {
-                        jf1Var.o0(tL_username2, true, false);
-                        jf1Var.getMessagesController().H5(X1, tL_username2.username, tL_username2.active);
-                        return;
-                    }
-                    return;
+            default:
+                int i8 = this.d;
+                int min = Math.min(i, 8 - this.e);
+                byte[] bArr3 = this.b;
+                int i9 = i8 + 1;
+                int i10 = ((bArr3[i8] & 255) >> this.e) & (255 >> (8 - min));
+                while (min < i) {
+                    i10 |= (bArr3[i9] & 255) << min;
+                    min += 8;
+                    i9++;
                 }
+                int i11 = i10 & ((-1) >>> (32 - i));
+                n(i);
+                return i11;
+        }
+    }
+
+    public final void g(int i, byte[] bArr) {
+        int i2 = i >> 3;
+        for (int i3 = 0; i3 < i2; i3++) {
+            byte[] bArr2 = this.b;
+            int i4 = this.c;
+            int i5 = i4 + 1;
+            this.c = i5;
+            byte b = bArr2[i4];
+            int i6 = this.d;
+            byte b2 = (byte) (b << i6);
+            bArr[i3] = b2;
+            bArr[i3] = (byte) (b2 | ((bArr2[i5] & 255) >> (8 - i6)));
+        }
+        int i7 = i & 7;
+        if (i7 == 0) {
+            return;
+        }
+        byte b3 = (byte) (bArr[i2] & (255 >> i7));
+        bArr[i2] = b3;
+        int i8 = this.d;
+        if (i8 + i7 > 8) {
+            byte[] bArr3 = this.b;
+            int i9 = this.c;
+            this.c = i9 + 1;
+            bArr[i2] = (byte) (b3 | ((bArr3[i9] & 255) << i8));
+            i8 -= 8;
+            this.d = i8;
+        }
+        int i10 = i8 + i7;
+        this.d = i10;
+        byte[] bArr4 = this.b;
+        int i11 = this.c;
+        bArr[i2] = (byte) (bArr[i2] | ((byte) (((bArr4[i11] & 255) >> (8 - i10)) << (8 - i7))));
+        if (i10 == 8) {
+            this.d = 0;
+            this.c = i11 + 1;
+        }
+        a();
+    }
+
+    public final long h(int i) {
+        if (i <= 32) {
+            int f = f(i);
+            String str = hic.a;
+            return f & 4294967295L;
+        }
+        int f2 = f(i - 32);
+        int f3 = f(32);
+        String str2 = hic.a;
+        return ((f2 & 4294967295L) << 32) | (f3 & 4294967295L);
+    }
+
+    public final void i(int i, byte[] bArr) {
+        boolean z;
+        if (this.d == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        w2f.p(z);
+        System.arraycopy(this.b, this.c, bArr, 0, i);
+        this.c += i;
+        a();
+    }
+
+    public final void j(int i, byte[] bArr) {
+        this.b = bArr;
+        this.c = 0;
+        this.d = 0;
+        this.e = i;
+    }
+
+    public final void k(d38 d38Var) {
+        j(d38Var.c, d38Var.a);
+        l(d38Var.b << 3);
+    }
+
+    public final void l(int i) {
+        int i2 = i / 8;
+        this.c = i2;
+        this.d = i - (i2 << 3);
+        a();
+    }
+
+    public final void m() {
+        int i = this.d + 1;
+        this.d = i;
+        if (i == 8) {
+            this.d = 0;
+            this.c++;
+        }
+        a();
+    }
+
+    public final void n(int i) {
+        boolean z;
+        int i2;
+        switch (this.a) {
+            case 1:
+                int i3 = i / 8;
+                int i4 = this.c + i3;
+                this.c = i4;
+                int i5 = (i - (i3 << 3)) + this.d;
+                this.d = i5;
+                if (i5 > 7) {
+                    this.c = i4 + 1;
+                    this.d = i5 - 8;
+                }
+                a();
                 return;
             default:
-                oca ocaVar = (oca) obj3;
-                vi7 messagesStorage = ocaVar.getMessagesStorage();
-                boolean z4 = this.b;
-                messagesStorage.k1((ArrayList) serializable, true, false, false, 0, false, !z4 ? 1 : 0, 0L);
-                gl.d3(new pt9(ocaVar, this.c, (TLRPC.Message) tLObject, (ArrayList) obj2, z4, (ArrayList) obj, this.d));
+                int i6 = i / 8;
+                int i7 = this.d + i6;
+                this.d = i7;
+                int i8 = (i - (i6 << 3)) + this.e;
+                this.e = i8;
+                if (i8 > 7) {
+                    i7++;
+                    this.d = i7;
+                    i8 -= 8;
+                    this.e = i8;
+                }
+                if (i7 >= 0 && (i7 < (i2 = this.c) || (i7 == i2 && i8 == 0))) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                w2f.p(z);
                 return;
         }
     }
 
-    public ze1(oca ocaVar, ArrayList arrayList, boolean z, boolean z2, TLRPC.Message message, ArrayList arrayList2, ArrayList arrayList3, int i) {
-        this.e = ocaVar;
-        this.f = arrayList;
-        this.b = z;
-        this.c = z2;
-        this.h = message;
-        this.n = arrayList2;
-        this.r = arrayList3;
-        this.d = i;
+    public final void o(int i) {
+        boolean z;
+        if (this.d == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        w2f.p(z);
+        this.c += i;
+        a();
+    }
+
+    public ze1(byte[] bArr) {
+        this.a = (byte) 2;
+        this.b = bArr;
+        this.c = bArr.length;
+    }
+
+    public ze1(int i, byte[] bArr) {
+        this.a = (byte) 1;
+        this.b = bArr;
+        this.e = i;
+    }
+
+    public ze1() {
+        this.a = (byte) 1;
+        this.b = hic.b;
     }
 }

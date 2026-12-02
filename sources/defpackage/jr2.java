@@ -1,33 +1,20 @@
 package defpackage;
 
-import java.util.UUID;
-public final class jr2 implements qt4 {
-    public final byte a;
-    public final Object b;
-
-    public jr2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import org.xmlpull.v1.XmlPullParser;
+public abstract class jr2 {
+    public static Drawable a(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
+        return Drawable.createFromXmlInner(resources, xmlPullParser, attributeSet, theme);
     }
 
-    @Override
-    public final Object invoke() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((sr2) obj).reportFullyDrawn();
-                return null;
-            case 1:
-                ((kl4) obj).a.await();
-                return lec.a;
-            default:
-                ((bic) obj).getClass();
-                UUID randomUUID = UUID.randomUUID();
-                randomUUID.getClass();
-                String uuid = randomUUID.toString();
-                uuid.getClass();
-                return uuid;
-        }
+    public static int b(TypedArray typedArray) {
+        return typedArray.getChangingConfigurations();
+    }
+
+    public static void c(Drawable drawable, Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
+        drawable.inflate(resources, xmlPullParser, attributeSet, theme);
     }
 }

@@ -11,7 +11,7 @@ import android.view.KeyEvent;
 import android.view.MenuItem;
 import android.view.SubMenu;
 import android.view.View;
-public final class v8 implements xkb {
+public final class v8 implements qlb {
     public CharSequence a;
     public CharSequence b;
     public Intent c;
@@ -30,12 +30,12 @@ public final class v8 implements xkb {
     public int p;
 
     @Override
-    public final xkb a(o57 o57Var) {
+    public final qlb a(i67 i67Var) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public final o57 b() {
+    public final i67 b() {
         return null;
     }
 
@@ -244,7 +244,7 @@ public final class v8 implements xkb {
     }
 
     @Override
-    public final xkb setContentDescription(CharSequence charSequence) {
+    public final qlb setContentDescription(CharSequence charSequence) {
         this.j = charSequence;
         return this;
     }
@@ -325,7 +325,7 @@ public final class v8 implements xkb {
     }
 
     @Override
-    public final xkb setTooltipText(CharSequence charSequence) {
+    public final qlb setTooltipText(CharSequence charSequence) {
         this.k = charSequence;
         return this;
     }

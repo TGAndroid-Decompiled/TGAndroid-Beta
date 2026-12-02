@@ -1,10 +1,33 @@
 package defpackage;
-public final class e9a extends su4 implements gu4 {
-    public static final e9a a = new su4(2, h9a.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
+
+import android.content.Context;
+import android.view.View;
+public final class e9a extends View {
+    public final byte a;
+    public final g9a b;
+
+    public e9a(g9a g9aVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = g9aVar;
+    }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        int i = h9a.a;
-        return new i9a(((Number) obj).longValue(), (i9a) obj2, 0);
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        g9a g9aVar = this.b;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(g9aVar.d.e), 1073741824));
+                return;
+            default:
+                k9a k9aVar = g9aVar.d;
+                int i3 = k9aVar.y.J;
+                if (i3 >= k9aVar.r.getPaddingTop() && !k9aVar.S) {
+                    i3 = 0;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3, 1073741824));
+                return;
+        }
     }
 }

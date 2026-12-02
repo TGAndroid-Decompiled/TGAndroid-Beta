@@ -1,9 +1,33 @@
 package defpackage;
 
-import android.widget.LinearLayout;
-public final class y42 extends LinearLayout {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class y42 extends AnimatorListenerAdapter {
+    public final byte a = 0;
+    public final z42 b;
+
+    public y42(z42 z42Var) {
+        this.b = z42Var;
+    }
+
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, 0);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        z42 z42Var = this.b;
+        switch (b) {
+            case 0:
+                ((b52) z42Var.d).V.e();
+                return;
+            default:
+                ln4 ln4Var = z42Var.b;
+                ln4Var.setAlpha(1.0f);
+                ad9.w0(ln4Var);
+                ((b52) z42Var.d).Y.K.removeView(ln4Var);
+                return;
+        }
+    }
+
+    public y42(z42 z42Var, ad9 ad9Var) {
+        this.b = z42Var;
     }
 }

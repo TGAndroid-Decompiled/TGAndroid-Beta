@@ -1,11 +1,26 @@
 package defpackage;
-public enum k1c extends x1c {
+public enum k1c extends q2c {
     public k1c() {
-        super("Rawtext", 4);
+        super("SelfClosingStartTag", 41);
     }
 
     @Override
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        x1c.d(hzbVar, wk1Var, this, x1c.y);
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        char d = jl1Var.d();
+        l0c l0cVar = q2c.a;
+        if (d != '>') {
+            if (d != 65535) {
+                a0cVar.m(this);
+                jl1Var.q();
+                a0cVar.c = q2c.X;
+                return;
+            }
+            a0cVar.l(this);
+            a0cVar.c = l0cVar;
+            return;
+        }
+        a0cVar.i.l = true;
+        a0cVar.k();
+        a0cVar.c = l0cVar;
     }
 }

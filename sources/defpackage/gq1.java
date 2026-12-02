@@ -1,19 +1,46 @@
 package defpackage;
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class gq1 extends tz3 {
-    public final ov1 M1;
+import android.view.View;
+public final class gq1 implements View.OnAttachStateChangeListener {
+    public final byte a;
+    public final bm b;
 
-    public gq1(ov1 ov1Var, e eVar, Activity activity, atb atbVar, ArrayList arrayList) {
-        super(eVar, activity, atbVar, arrayList);
-        this.M1 = ov1Var;
+    public gq1(bm bmVar, byte b) {
+        this.a = b;
+        this.b = bmVar;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.M1.y6(false, true, 0.0f);
+    public final void onViewAttachedToWindow(View view) {
+        byte b = this.a;
+        bm bmVar = this.b;
+        switch (b) {
+            case 0:
+                bmVar.a();
+                return;
+            case 1:
+                bmVar.a();
+                return;
+            default:
+                bmVar.a();
+                return;
+        }
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        byte b = this.a;
+        bm bmVar = this.b;
+        switch (b) {
+            case 0:
+                bmVar.b();
+                return;
+            case 1:
+                bmVar.b();
+                return;
+            default:
+                bmVar.b();
+                return;
+        }
     }
 }

@@ -1,32 +1,68 @@
 package defpackage;
 
-import android.content.Context;
-public final class vva extends zy0 {
-    public ql3 O1;
+import android.animation.TimeAnimator;
+import android.animation.ValueAnimator;
+public final class vva extends TimeAnimator {
+    public int a;
+    public int b;
+    public ValueAnimator.AnimatorUpdateListener c;
+    public Float d;
+    public float[] e;
 
-    public vva(Context context) {
-        super(context, null, true, false, null);
-        G();
-        this.u1 = true;
-        this.t1 = true;
-        O0();
-        ub9 ub9Var = this.j1;
-        int i = this.s0;
-        ub9Var.setPadding(i, 0, i, 0);
-        this.j1.j(new wt7(this, (byte) 25));
-        this.j1.setOnItemClickListener(new l89(this, (byte) 10));
+    @Override
+    public final void addUpdateListener(ValueAnimator.AnimatorUpdateListener animatorUpdateListener) {
+        this.c = animatorUpdateListener;
     }
 
     @Override
-    public final tb9 B0(ub9 ub9Var) {
-        ql3 ql3Var = new ql3(ub9Var, getContext(), this.a, 0, true, this.H0);
-        this.O1 = ql3Var;
-        ql3Var.r = false;
-        return ql3Var;
+    public final void end() {
+        this.c = null;
+        super.end();
     }
 
     @Override
-    public final CharSequence E0() {
-        return ue6.M0(2131745536, null);
+    public final Object getAnimatedValue() {
+        return this.d;
+    }
+
+    @Override
+    public final void setFloatValues(float[] fArr) {
+        super.setFloatValues(fArr);
+        this.e = fArr;
+    }
+
+    @Override
+    public final void start() {
+        setTimeListener(new TimeAnimator.TimeListener() {
+            @Override
+            public final void onTimeUpdate(TimeAnimator timeAnimator, long j, long j2) {
+                int i;
+                vva vvaVar = vva.this;
+                int i2 = vvaVar.a;
+                if (i2 > 0 && (i = vvaVar.b) > 0) {
+                    int i3 = i2 - 1;
+                    vvaVar.a = i3;
+                    if (vvaVar.c != null) {
+                        float[] fArr = vvaVar.e;
+                        if (fArr != null && fArr.length == 2) {
+                            float interpolation = vvaVar.getInterpolator().getInterpolation(1.0f - (i3 / i));
+                            float[] fArr2 = vvaVar.e;
+                            float f = fArr2[0];
+                            vvaVar.d = Float.valueOf(((fArr2[1] - f) * interpolation) + f);
+                            vvaVar.c.onAnimationUpdate(vvaVar);
+                            return;
+                        }
+                        vvaVar.end();
+                        return;
+                    }
+                    return;
+                }
+                vvaVar.end();
+            }
+        });
+        int duration = (int) (((float) getDuration()) / ol.t);
+        this.a = duration;
+        this.b = duration;
+        super.start();
     }
 }

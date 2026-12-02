@@ -1,103 +1,152 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.KeyEvent;
-import android.view.View;
-public final class f47 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final float c;
-    public final KeyEvent.Callback d;
+import android.os.Handler;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+public final class f47 {
+    public final ol8 a;
+    public final kc3 b;
+    public final d94 f;
+    public final dc3 i;
+    public final tmb j;
+    public boolean l;
+    public gqa k = new gqa();
+    public final IdentityHashMap d = new IdentityHashMap();
+    public final HashMap e = new HashMap();
+    public final ArrayList c = new ArrayList();
+    public final HashMap g = new HashMap();
+    public final HashSet h = new HashSet();
 
-    public f47(KeyEvent.Callback callback, boolean z, float f, byte b) {
-        this.a = b;
-        this.d = callback;
-        this.b = z;
-        this.c = f;
+    public f47(d94 d94Var, dc3 dc3Var, tmb tmbVar, ol8 ol8Var, kc3 kc3Var) {
+        this.a = ol8Var;
+        this.b = kc3Var;
+        this.f = d94Var;
+        this.i = dc3Var;
+        this.j = tmbVar;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        float f;
-        byte b = this.a;
-        boolean z = this.b;
-        KeyEvent.Callback callback = this.d;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                if (!z) {
-                    super/*android.app.Dialog*/.dismiss();
-                    return;
-                }
-                return;
-            default:
-                rz9 rz9Var = (rz9) callback;
-                stb stbVar = rz9Var.e;
-                rz9Var.i0 = null;
-                if (z) {
-                    f = 1.0f;
+    public final xxb a(int i, ArrayList arrayList, gqa gqaVar) {
+        if (!arrayList.isEmpty()) {
+            this.k = gqaVar;
+            for (int i2 = i; i2 < arrayList.size() + i; i2++) {
+                e47 e47Var = (e47) arrayList.get(i2 - i);
+                ArrayList arrayList2 = this.c;
+                if (i2 > 0) {
+                    e47 e47Var2 = (e47) arrayList2.get(i2 - 1);
+                    e47Var.d = e47Var2.a.o.e.o() + e47Var2.d;
+                    e47Var.e = false;
+                    e47Var.c.clear();
                 } else {
-                    f = 0.0f;
+                    e47Var.d = 0;
+                    e47Var.e = false;
+                    e47Var.c.clear();
                 }
-                rz9Var.j0 = f;
-                for (int i = 0; i < stbVar.getChildCount(); i++) {
-                    stbVar.getChildAt(i).invalidate();
+                int o = e47Var.a.o.e.o();
+                for (int i3 = i2; i3 < arrayList2.size(); i3++) {
+                    ((e47) arrayList2.get(i3)).d += o;
                 }
-                stbVar.invalidate();
-                rz9Var.p();
-                if (!z) {
-                    float childCount = rz9Var.l0 * stbVar.getChildCount();
-                    float f2 = this.c;
-                    float scrollX = (rz9Var.getScrollX() + f2) / (rz9Var.k0 * stbVar.getChildCount());
-                    float measuredWidth = (childCount - rz9Var.getMeasuredWidth()) / childCount;
-                    if (scrollX > measuredWidth) {
-                        f2 = 0.0f;
-                        scrollX = measuredWidth;
-                    }
-                    float f3 = childCount * scrollX;
-                    if (f3 - f2 < 0.0f) {
-                        f3 = f2;
-                    }
-                    rz9Var.m0 = (rz9Var.getScrollX() + f2) - f3;
-                    int i2 = (int) (f3 - f2);
-                    rz9Var.n0 = i2;
-                    if (i2 < 0) {
-                        rz9Var.n0 = 0;
-                    }
-                    for (int i3 = 0; i3 < stbVar.getChildCount(); i3++) {
-                        View childAt = stbVar.getChildAt(i3);
-                        if (childAt instanceof w8b) {
-                            ((w8b) childAt).setExpanded(false);
+                arrayList2.add(i2, e47Var);
+                this.e.put(e47Var.b, e47Var);
+                if (this.l) {
+                    e(e47Var);
+                    if (this.d.isEmpty()) {
+                        this.h.add(e47Var);
+                    } else {
+                        d47 d47Var = (d47) this.g.get(e47Var);
+                        if (d47Var != null) {
+                            d47Var.a.d(d47Var.b);
                         }
-                        childAt.getLayoutParams().width = gl.M(33.0f);
                     }
-                    rz9Var.h0 = false;
-                    rz9Var.getLayoutParams().height = gl.M(36.0f);
-                    stbVar.requestLayout();
-                    return;
                 }
-                return;
+            }
+        }
+        return b();
+    }
+
+    public final xxb b() {
+        ArrayList arrayList = this.c;
+        if (arrayList.isEmpty()) {
+            return xxb.a;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            e47 e47Var = (e47) arrayList.get(i2);
+            e47Var.d = i;
+            i += e47Var.a.o.e.o();
+        }
+        return new xl8(arrayList, this.k);
+    }
+
+    public final void c() {
+        Iterator it = this.h.iterator();
+        while (it.hasNext()) {
+            e47 e47Var = (e47) it.next();
+            if (e47Var.c.isEmpty()) {
+                d47 d47Var = (d47) this.g.get(e47Var);
+                if (d47Var != null) {
+                    d47Var.a.d(d47Var.b);
+                }
+                it.remove();
+            }
         }
     }
 
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                super.onAnimationStart(animator);
-                g47 g47Var = ((h47) this.d).E;
-                g47Var.setVisibility(0);
-                if (this.b) {
-                    float f = this.c;
-                    g47Var.setScaleX(f);
-                    g47Var.setScaleY(f);
-                    return;
-                }
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
+    public final void d(e47 e47Var) {
+        if (e47Var.e && e47Var.c.isEmpty()) {
+            d47 d47Var = (d47) this.g.remove(e47Var);
+            d47Var.getClass();
+            c47 c47Var = d47Var.c;
+            ph0 ph0Var = d47Var.a;
+            ph0Var.p(d47Var.b);
+            ph0Var.s(c47Var);
+            ph0Var.r(c47Var);
+            this.h.remove(e47Var);
+        }
+    }
+
+    public final void e(e47 e47Var) {
+        lp6 lp6Var = e47Var.a;
+        ?? r1 = new t37() {
+            @Override
+            public final void a(ph0 ph0Var, xxb xxbVar) {
+                tmb tmbVar = f47.this.f.h;
+                tmbVar.g(2);
+                tmbVar.h(22);
+            }
+        };
+        c47 c47Var = new c47(this, e47Var);
+        this.g.put(e47Var, new d47(lp6Var, r1, c47Var));
+        Handler handler = new Handler(hic.z(), null);
+        ?? obj = new Object();
+        obj.a = handler;
+        obj.b = c47Var;
+        ((CopyOnWriteArrayList) lp6Var.c.d).add(obj);
+        Handler handler2 = new Handler(hic.z(), null);
+        CopyOnWriteArrayList copyOnWriteArrayList = lp6Var.d.c;
+        ?? obj2 = new Object();
+        obj2.a = handler2;
+        obj2.b = c47Var;
+        copyOnWriteArrayList.add(obj2);
+        lp6Var.l(r1, this.a, this.b);
+    }
+
+    public final void f(int i, int i2) {
+        for (int i3 = i2 - 1; i3 >= i; i3--) {
+            ArrayList arrayList = this.c;
+            e47 e47Var = (e47) arrayList.remove(i3);
+            this.e.remove(e47Var.b);
+            int i4 = -e47Var.a.o.e.o();
+            for (int i5 = i3; i5 < arrayList.size(); i5++) {
+                ((e47) arrayList.get(i5)).d += i4;
+            }
+            e47Var.e = true;
+            if (this.l) {
+                d(e47Var);
+            }
         }
     }
 }

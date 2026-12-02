@@ -1,48 +1,231 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class w71 extends lh8 {
-    public ub9 a;
-    public final i81 b;
+import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class w71 extends FrameLayout implements as7 {
+    public r71 a;
+    public final stb b;
+    public final TextView c;
+    public final un d;
+    public final af0 e;
+    public boolean f;
+    public boolean h;
+    public di2 n;
 
-    public w71(i81 i81Var) {
-        this.b = i81Var;
+    public w71(Context context, stb stbVar) {
+        super(context);
+        int i;
+        int i2;
+        float f;
+        float f2;
+        int i3;
+        int i4;
+        float f3;
+        float f4;
+        this.b = stbVar;
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setSingleLine();
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setTextSize(1, 16.0f);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        if (pf6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i | 16);
+        vub.X(textView, xtb.G6, stbVar);
+        boolean z = pf6.a0;
+        if (z) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        int i5 = i2 | 48;
+        if (z) {
+            f = 21.0f;
+        } else {
+            f = 72.0f;
+        }
+        if (z) {
+            f2 = 72.0f;
+        } else {
+            f2 = 21.0f;
+        }
+        addView(textView, tye.d(-1, -1.0f, i5, f, 0.0f, f2, 0.0f));
+        un unVar = new un(context, true, true, !pf6.a0);
+        this.d = unVar;
+        unVar.b(0.55f, 320L, j63.h);
+        unVar.setTextSize(ol.M(16.0f));
+        if (pf6.a0) {
+            i3 = 3;
+        } else {
+            i3 = 5;
+        }
+        unVar.setGravity(i3 | 16);
+        vub.U(unVar, xtb.I6, stbVar);
+        boolean z2 = pf6.a0;
+        if (z2) {
+            i4 = 3;
+        } else {
+            i4 = 5;
+        }
+        int i6 = i4 | 48;
+        if (z2) {
+            f3 = 21.0f;
+        } else {
+            f3 = 72.0f;
+        }
+        if (z2) {
+            f4 = 72.0f;
+        } else {
+            f4 = 21.0f;
+        }
+        addView(unVar, tye.d(-2, -1.0f, i6, f3, 0.0f, f4, 0.0f));
+        af0 af0Var = new af0(context);
+        this.e = af0Var;
+        af0Var.getAvatarDrawable().p = 0.8f;
+        addView(af0Var, tye.d(38, 38.0f, (pf6.a0 ? 5 : 3) | 16, 17.0f, 0.0f, 17.0f, 0.0f));
     }
 
     @Override
-    public final sh8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        joa joaVar;
-        ub9 listView = this.b.getListView();
-        int i2 = 0;
-        while (true) {
-            if (i2 < listView.getChildCount()) {
-                View childAt = listView.getChildAt(i2);
-                if (RecyclerView.S(childAt) == i && (childAt instanceof joa)) {
-                    joaVar = (joa) childAt;
-                    break;
-                }
-                i2++;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TextView textView;
+        if (i == es7.l4 && (textView = this.c) != null) {
+            textView.invalidate();
+        }
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float M;
+        int i;
+        super.dispatchDraw(canvas);
+        if (this.f) {
+            if (pf6.a0) {
+                M = 0.0f;
             } else {
-                joaVar = null;
-                break;
+                M = ol.M(72.0f);
             }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (pf6.a0) {
+                i = ol.M(72.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, xtb.j0);
         }
-        if (joaVar == null) {
-            return null;
+    }
+
+    public af0 getImageView() {
+        return this.e;
+    }
+
+    public TextView getTextView() {
+        return this.c;
+    }
+
+    public un getValueTextView() {
+        return this.d;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        es7.e().b(this, es7.l4);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        es7.e().n(this, es7.l4);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        String str;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        StringBuilder sb = new StringBuilder();
+        sb.append((Object) this.c.getText());
+        un unVar = this.d;
+        if (unVar != null && unVar.getVisibility() == 0) {
+            str = "\n" + ((Object) unVar.getText());
+        } else {
+            str = "";
         }
-        int[] iArr = new int[2];
-        joaVar.getLocationInWindow(iArr);
-        sh8 sh8Var = new sh8();
-        sh8Var.b = iArr[0];
-        sh8Var.c = iArr[1];
-        sh8Var.d = this.a;
-        ImageReceiver imageReceiver = joaVar.c;
-        sh8Var.a = imageReceiver;
-        sh8Var.e = imageReceiver.p();
-        sh8Var.k = joaVar.getScaleX();
-        return sh8Var;
+        sb.append(str);
+        accessibilityNodeInfo.setText(sb.toString());
+        accessibilityNodeInfo.setEnabled(isEnabled());
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), ol.M(50.0f) + (this.f ? 1 : 0));
+        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - ol.M(34.0f);
+        int i3 = measuredWidth / 2;
+        af0 af0Var = this.e;
+        if (af0Var.getVisibility() == 0) {
+            af0Var.measure(View.MeasureSpec.makeMeasureSpec(ol.M(38.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(38.0f), 1073741824));
+        }
+        un unVar = this.d;
+        if (unVar.getVisibility() == 0) {
+            unVar.measure(View.MeasureSpec.makeMeasureSpec(i3, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+            measuredWidth = (measuredWidth - unVar.getMeasuredWidth()) - ol.M(8.0f);
+        }
+        int M = ol.M(12.0f) + unVar.getMeasuredWidth();
+        boolean z = pf6.a0;
+        TextView textView = this.c;
+        if (z) {
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).leftMargin = M;
+        } else {
+            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).rightMargin = M;
+        }
+        textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth - M, 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+        di2 di2Var = this.n;
+        if (di2Var != null) {
+            di2Var.measure(View.MeasureSpec.makeMeasureSpec(ol.M(24.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(24.0f), 1073741824));
+        }
+    }
+
+    public void setCanDisable(boolean z) {
+        this.h = z;
+    }
+
+    @Override
+    public void setEnabled(boolean z) {
+        float f;
+        super.setEnabled(z);
+        float f2 = 1.0f;
+        if (!z && this.h) {
+            f = 0.5f;
+        } else {
+            f = 1.0f;
+        }
+        this.c.setAlpha(f);
+        un unVar = this.d;
+        if (unVar.getVisibility() == 0) {
+            if (!z && this.h) {
+                f2 = 0.5f;
+            }
+            unVar.setAlpha(f2);
+        }
+    }
+
+    public void setTextColor(int i) {
+        this.c.setTextColor(i);
+    }
+
+    public void setTextValueColor(int i) {
+        this.d.setTextColor(i);
     }
 }

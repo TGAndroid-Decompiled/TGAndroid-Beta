@@ -1,69 +1,22 @@
 package defpackage;
-public final class zo6 {
-    public int A;
-    public int B;
-    public int C;
-    public int D;
-    public int E;
-    public float F;
-    public float G;
-    public float H;
-    public float I;
-    public float J;
-    public float K;
-    public float L;
-    public float M;
-    public float N;
-    public float O;
-    public byte[] P;
-    public int Q;
-    public int R;
-    public int S;
-    public int T;
-    public long U;
-    public long V;
-    public lbc W;
-    public boolean X;
-    public boolean Y;
-    public boolean Z;
-    public boolean a;
-    public boolean a0;
-    public String b;
-    public boolean b0;
-    public String c;
-    public String c0;
-    public int d;
-    public c7c d0;
-    public long e;
-    public jq4 e0;
-    public int f;
-    public int f0;
-    public int g;
-    public int h;
-    public int i;
-    public boolean j;
-    public byte[] k;
-    public b7c l;
-    public byte[] m;
-    public os3 n;
-    public int o;
-    public int p;
-    public int q;
-    public int r;
-    public int s;
-    public int t;
-    public int u;
-    public float v;
-    public float w;
-    public float x;
-    public byte[] y;
-    public int z;
 
-    public final byte[] a(String str) {
-        byte[] bArr = this.m;
-        if (bArr != null) {
-            return bArr;
+import java.util.regex.Pattern;
+public final class zo6 extends qt5 {
+    public static final Pattern e = Pattern.compile("\\$([^\\s\\$][^\\$]*?)(?<!\\s)\\$(?![0-9])");
+
+    @Override
+    public final ym6 b() {
+        String a = a(e);
+        if (a == null) {
+            return null;
         }
-        throw q28.a("Missing CodecPrivate for codec " + str, null);
+        ?? ym6Var = new ym6();
+        ym6Var.g = wt2.n(1, 1, a);
+        return ym6Var;
+    }
+
+    @Override
+    public final char c() {
+        return '$';
     }
 }

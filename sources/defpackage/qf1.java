@@ -1,67 +1,91 @@
 package defpackage;
 
-import j$.util.function.Function$CC;
-import java.util.List;
-import java.util.function.Function;
-import org.telegram.tgnet.TLRPC;
-public final class qf1 implements Function {
-    public final byte a;
-    public final Object b;
+import android.app.Activity;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class qf1 extends FrameLayout implements ptb {
+    public final EditTextBoldCursor a;
+    public final TextView b;
+    public final wf1 c;
 
-    public qf1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    public final Function andThen(Function function) {
-        byte b = this.a;
-        return Function$CC.$default$andThen(this, function);
-    }
-
-    @Override
-    public final Object apply(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                kg1 kg1Var = (kg1) obj2;
-                Long l = (Long) obj;
-                if (l.longValue() < 0) {
-                    TLRPC.Chat M0 = kg1Var.getMessagesController().M0(Long.valueOf(-l.longValue()));
-                    if (M0 == null) {
-                        return null;
-                    }
-                    return M0.title;
-                }
-                return rgc.l(kg1Var.getMessagesController().X1(l));
-            default:
-                d90 d90Var = (d90) obj2;
-                k03 k03Var = (k03) obj;
-                c90 a = d90Var.a();
-                f90 f90Var = d90Var.c;
-                e90 a2 = f90Var.a();
-                g90 g90Var = f90Var.a;
-                List list = g90Var.a;
-                i90 i90Var = g90Var.b;
-                f03 f03Var = g90Var.c;
-                j90 j90Var = g90Var.e;
-                List list2 = g90Var.f;
-                if (list2 == null) {
-                    StringBuilder sb = new StringBuilder();
-                    if (list2 == null) {
-                        sb.append(" binaries");
-                    }
-                    rmb.g(et2.n("Missing required properties:", sb));
-                    return null;
-                }
-                a2.a = new g90(list, i90Var, f03Var, k03Var, j90Var, list2);
-                a.c = a2.a();
-                return a.a();
+    public qf1(wf1 wf1Var, Activity activity) {
+        super(activity);
+        int i;
+        this.c = wf1Var;
+        LinearLayout linearLayout = new LinearLayout(getContext());
+        linearLayout.setOrientation(0);
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(getContext());
+        this.a = editTextBoldCursor;
+        editTextBoldCursor.setTextSize(1, 17.0f);
+        vub.D(editTextBoldCursor, xtb.H6, null);
+        int i2 = xtb.G6;
+        vub.X(editTextBoldCursor, i2, null);
+        editTextBoldCursor.setBackgroundDrawable(null);
+        editTextBoldCursor.setMaxLines(1);
+        editTextBoldCursor.setLines(1);
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setSingleLine(true);
+        if (pf6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        editTextBoldCursor.setGravity(i | 48);
+        editTextBoldCursor.setInputType(180224);
+        editTextBoldCursor.setImeOptions(6);
+        editTextBoldCursor.setHint(pf6.M0(2131743289, null));
+        vub.l(editTextBoldCursor, 30, i2, null);
+        editTextBoldCursor.setCursorSize(ol.M(19.0f));
+        editTextBoldCursor.setCursorWidth(1.5f);
+        editTextBoldCursor.setOnEditorActionListener(new j(this, (byte) 4));
+        String str = wf1Var.r;
+        long j = wf1Var.y;
+        editTextBoldCursor.setText(str);
+        editTextBoldCursor.addTextChangedListener(new b7(this, (byte) 5));
+        int i3 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        if (i3 != 0) {
+            editTextBoldCursor.setEnabled(false);
+        }
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        textView.setMaxLines(1);
+        textView.setLines(1);
+        textView.setPadding(0, 0, 0, 0);
+        textView.setSingleLine(true);
+        textView.setText(wf1Var.getMessagesController().N2 + "/");
+        textView.setTextSize(1, 17.0f);
+        vub.X(textView, i2, null);
+        textView.setGravity((pf6.a0 ? 5 : 3) | 48);
+        textView.setTranslationY(-ol.M(3.0f));
+        linearLayout.addView(textView, tye.q(-2, -2, 0.0f, 16, 21, 15, 0, 15));
+        linearLayout.addView(editTextBoldCursor, tye.q(-2, -2, 1.0f, 16, 0, 15, 21, 15));
+        addView(linearLayout, tye.e(-1, -1, 48));
+        if (i3 != 0) {
+            editTextBoldCursor.setAlpha(0.6f);
+            textView.setAlpha(0.6f);
         }
     }
 
-    public final Function compose(Function function) {
-        byte b = this.a;
-        return Function$CC.$default$compose(this, function);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(50.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.a.setCursorColor(xtb.w0(null, xtb.G6, false));
+            invalidate();
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

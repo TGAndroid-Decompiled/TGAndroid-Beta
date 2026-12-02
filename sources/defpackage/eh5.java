@@ -1,164 +1,71 @@
 package defpackage;
-public final class eh5 implements jw3 {
-    public final j4a a;
-    public final boolean b;
-    public final boolean c;
-    public long g;
-    public String i;
-    public c7c j;
-    public dh5 k;
-    public boolean l;
-    public boolean n;
-    public final boolean[] h = new boolean[3];
-    public final kn7 d = new kn7(7);
-    public final kn7 e = new kn7(8);
-    public final kn7 f = new kn7(6);
-    public long m = -9223372036854775807L;
-    public final n28 o = new n28();
 
-    public eh5(j4a j4aVar, boolean z, boolean z2) {
-        this.a = j4aVar;
-        this.b = z;
-        this.c = z2;
-    }
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class eh5 extends LinearLayout implements ptb {
+    public final zv3 a;
+    public boolean b;
+    public int c;
+    public ji4 d;
+    public String e;
+    public final dh5 f;
+    public final hh5 h;
 
-    public final void a(int r26, int r27, long r28, long r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eh5.a(int, int, long, long):void");
-    }
-
-    @Override
-    public final void b(n28 n28Var) {
-        int i;
-        int i2;
-        this.j.getClass();
-        String str = mhc.a;
-        int i3 = n28Var.b;
-        int i4 = n28Var.c;
-        byte[] bArr = n28Var.a;
-        this.g += n28Var.a();
-        this.j.e(n28Var.a(), n28Var);
-        while (true) {
-            int b = lld.b(bArr, i3, i4, this.h);
-            if (b == i4) {
-                c(i3, i4, bArr);
-                return;
-            }
-            int i5 = bArr[b + 3] & 31;
-            if (b > 0 && bArr[b - 1] == 0) {
-                b--;
-                i = 4;
-            } else {
-                i = 3;
-            }
-            int i6 = b;
-            int i7 = i;
-            int i8 = i6 - i3;
-            if (i8 > 0) {
-                c(i3, i6, bArr);
-            }
-            int i9 = i4 - i6;
-            long j = this.g - i9;
-            if (i8 < 0) {
-                i2 = -i8;
-            } else {
-                i2 = 0;
-            }
-            a(i9, i2, j, this.m);
-            i(j, i5, this.m);
-            i3 = i6 + i7;
-        }
-    }
-
-    public final void c(int r17, int r18, byte[] r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eh5.c(int, int, byte[]):void");
+    public eh5(hh5 hh5Var, Context context) {
+        super(context);
+        this.h = hh5Var;
+        this.f = new dh5(this);
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 16.0f);
+        vub.X(textView, xtb.j5, null);
+        textView.setText("t.me/addemoji/");
+        zv3 zv3Var = new zv3(context, null);
+        this.a = zv3Var;
+        zv3Var.setLines(1);
+        zv3Var.setSingleLine(true);
+        zv3Var.setInputType(16384);
+        zv3Var.setTextSize(1, 16.0f);
+        vub.X(zv3Var, xtb.Le, null);
+        vub.G(zv3Var, xtb.Yc, null);
+        vub.C(zv3Var, xtb.lg, null);
+        int i = xtb.Me;
+        vub.l(zv3Var, 34, i, null);
+        vub.D(zv3Var, i, null);
+        vub.l(zv3Var, 30, xtb.Ne, null);
+        vub.l(zv3Var, 36, xtb.mg, null);
+        zv3Var.setBackground(null);
+        zv3Var.setHint(pf6.M0(2131754426, null));
+        addView(textView, tye.t(-2, -2, 16, 20, 0, 0, 0));
+        addView(zv3Var, tye.t(-1, -2, 16, -4, 0, 0, 0));
+        vub.h(xtb.d6, null, this);
+        setPadding(0, ol.M(5.0f), 0, ol.M(5.0f));
+        setWillNotDraw(false);
     }
 
     @Override
-    public final void d() {
-        this.g = 0L;
-        this.n = false;
-        this.m = -9223372036854775807L;
-        lld.a(this.h);
-        this.d.c();
-        this.e.c();
-        this.f.c();
-        this.a.d.d(0);
-        dh5 dh5Var = this.k;
-        if (dh5Var != null) {
-            dh5Var.k = false;
-            dh5Var.o = false;
-            ch5 ch5Var = dh5Var.n;
-            ch5Var.b = false;
-            ch5Var.a = false;
+    public final void onDraw(Canvas canvas) {
+        if (this.b) {
+            canvas.drawLine(ol.M(20.0f), getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, xtb.j0);
         }
     }
 
     @Override
-    public final void f() {
-        this.j.getClass();
-        String str = mhc.a;
-        this.a.d.d(0);
-        a(0, 0, this.g, this.m);
-        i(this.g, 9, this.m);
-        a(0, 0, this.g, this.m);
+    public final void updateColors() {
+        zv3 zv3Var = this.a;
+        try {
+            zv3Var.setHintColor(xtb.w0(null, xtb.Me, false));
+            zv3Var.setCursorColor(xtb.w0(null, xtb.Ne, false));
+            zv3Var.setHandlesColor(xtb.w0(null, xtb.mg, false));
+            invalidate();
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
     }
 
     @Override
-    public final void g(int i, long j) {
-        boolean z;
-        this.m = j;
-        boolean z2 = this.n;
-        if ((i & 2) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.n = z2 | z;
-    }
-
-    @Override
-    public final void h(m94 m94Var, qbc qbcVar) {
-        qbcVar.a();
-        qbcVar.b();
-        this.i = qbcVar.e;
-        qbcVar.b();
-        c7c c0 = m94Var.c0(qbcVar.d, 2);
-        this.j = c0;
-        this.k = new dh5(c0, this.b, this.c);
-        this.a.b(m94Var, qbcVar);
-    }
-
-    public final void i(long j, int i, long j2) {
-        if (!this.l || this.k.c) {
-            this.d.d(i);
-            this.e.d(i);
-        }
-        this.f.d(i);
-        dh5 dh5Var = this.k;
-        boolean z = this.n;
-        dh5Var.i = i;
-        dh5Var.l = j2;
-        dh5Var.j = j;
-        dh5Var.s = z;
-        if (!dh5Var.b || i != 1) {
-            if (dh5Var.c) {
-                if (i != 5 && i != 1 && i != 2) {
-                    return;
-                }
-            } else {
-                return;
-            }
-        }
-        ch5 ch5Var = dh5Var.m;
-        dh5Var.m = dh5Var.n;
-        dh5Var.n = ch5Var;
-        ch5Var.b = false;
-        ch5Var.a = false;
-        dh5Var.h = 0;
-        dh5Var.k = true;
-    }
-
-    @Override
-    public final void e() {
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

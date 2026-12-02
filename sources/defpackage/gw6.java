@@ -1,12 +1,7 @@
 package defpackage;
 
-import android.net.Uri;
+import java.util.ArrayList;
 public final class gw6 {
-    public Uri a;
-    public String b;
-    public String c;
-    public int d;
-    public int e;
-    public String f;
-    public String g;
+    public final ArrayList a = new ArrayList();
+    public Integer b;
 }

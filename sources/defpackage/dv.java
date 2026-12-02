@@ -1,48 +1,99 @@
 package defpackage;
 
-import android.app.Activity;
+import android.view.KeyEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.HorizontalScrollView;
-import org.telegram.tgnet.tl.TL_iv;
-public final class dv extends HorizontalScrollView {
-    public final xl5 a;
-    public final fv b;
+import android.webkit.WebChromeClient;
+import android.widget.FrameLayout;
+import org.telegram.ui.j;
+import org.telegram.ui.o;
+public final class dv extends WebChromeClient {
+    public final byte a;
+    public final KeyEvent.Callback b;
 
-    public dv(fv fvVar, Activity activity, xl5 xl5Var) {
-        super(activity);
-        this.b = fvVar;
-        this.a = xl5Var;
+    public dv(KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.b = callback;
     }
 
     @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        fv fvVar;
-        TL_iv.pageBlockPreformatted pageblockpreformatted;
-        super.onScrollChanged(i, i2, i3, i4);
-        xl5 xl5Var = this.a;
-        if (xl5Var.d != null) {
-            xl5Var.d = null;
-            xl5Var.f = null;
-        }
-        fv fvVar2 = this.b;
-        TL_iv.pageBlockPreformatted pageblockpreformatted2 = fvVar2.f;
-        if (pageblockpreformatted2 != null && pageblockpreformatted2.diff && !fvVar2.n) {
-            cx cxVar = fvVar2.b;
-            if (cxVar != null) {
-                cxVar.I = i;
-            }
-            if (fvVar2.getParent() instanceof ViewGroup) {
-                ViewGroup viewGroup = (ViewGroup) fvVar2.getParent();
-                for (int i5 = 0; i5 < viewGroup.getChildCount(); i5++) {
-                    View childAt = viewGroup.getChildAt(i5);
-                    if (childAt != fvVar2 && (childAt instanceof fv) && (pageblockpreformatted = (fvVar = (fv) childAt).f) != null && pageblockpreformatted.diff) {
-                        fvVar.n = true;
-                        fvVar.d.scrollTo(i, 0);
-                        fvVar.n = false;
+    public final void onHideCustomView() {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                super.onHideCustomView();
+                o oVar = ((j) callback).y;
+                if (oVar.P != null) {
+                    oVar.Q.setVisibility(4);
+                    oVar.Q.removeView(oVar.P);
+                    WebChromeClient.CustomViewCallback customViewCallback = oVar.T;
+                    if (customViewCallback != null && !customViewCallback.getClass().getName().contains(".chromium.")) {
+                        oVar.T.onCustomViewHidden();
                     }
+                    oVar.P = null;
+                    return;
                 }
-            }
+                return;
+            default:
+                super.onHideCustomView();
+                lx3 lx3Var = (lx3) callback;
+                FrameLayout frameLayout = lx3Var.k1;
+                if (lx3Var.j1 != null) {
+                    lx3Var.b.setVisibility(0);
+                    frameLayout.setVisibility(4);
+                    frameLayout.removeView(lx3Var.j1);
+                    WebChromeClient.CustomViewCallback customViewCallback2 = lx3Var.l1;
+                    if (customViewCallback2 != null && !customViewCallback2.getClass().getName().contains(".chromium.")) {
+                        lx3Var.l1.onCustomViewHidden();
+                    }
+                    lx3Var.j1 = null;
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void onShowCustomView(View view, WebChromeClient.CustomViewCallback customViewCallback) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                o oVar = ((j) callback).y;
+                if (oVar.P != null) {
+                    customViewCallback.onCustomViewHidden();
+                    return;
+                }
+                oVar.P = view;
+                oVar.T = customViewCallback;
+                ol.e3(new c1(this, (byte) 21), 100L);
+                return;
+            default:
+                lx3 lx3Var = (lx3) callback;
+                FrameLayout frameLayout = lx3Var.k1;
+                if (lx3Var.j1 == null && !lx3Var.C0()) {
+                    lx3Var.A0();
+                    lx3Var.j1 = view;
+                    lx3Var.b.setVisibility(4);
+                    frameLayout.setVisibility(0);
+                    frameLayout.addView(view, tye.c(-1.0f, -1));
+                    lx3Var.l1 = customViewCallback;
+                    return;
+                }
+                customViewCallback.onCustomViewHidden();
+                return;
+        }
+    }
+
+    @Override
+    public final void onShowCustomView(View view, int i, WebChromeClient.CustomViewCallback customViewCallback) {
+        switch (this.a) {
+            case 0:
+                onShowCustomView(view, customViewCallback);
+                return;
+            default:
+                onShowCustomView(view, customViewCallback);
+                return;
         }
     }
 }

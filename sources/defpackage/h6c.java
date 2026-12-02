@@ -1,33 +1,28 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class h6c extends Drawable {
-    public Paint a;
-    public RectF b;
+import org.telegram.tgnet.TLRPC;
+public final class h6c {
+    public TLRPC.TL_forumTopic a;
+    public wy9 b;
+    public final l6c c;
 
-    @Override
-    public final void draw(Canvas canvas) {
-        RectF rectF = this.b;
-        rectF.set(getBounds());
-        rectF.inset(gl.M(1.0f), (rectF.height() - gl.M(28.0f)) / 2.0f);
-        canvas.drawRoundRect(rectF, gl.M(14.0f), gl.M(14.0f), this.a);
+    public h6c(l6c l6cVar) {
+        this.c = l6cVar;
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final long a() {
+        wy9 wy9Var = this.b;
+        if (wy9Var != null) {
+            return wy9Var.a;
+        }
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        if (tL_forumTopic == null) {
+            return 0L;
+        }
+        int i = l6c.r0;
+        if (this.c.c) {
+            return uh3.n(tL_forumTopic.from_id);
+        }
+        return tL_forumTopic.id;
     }
 }

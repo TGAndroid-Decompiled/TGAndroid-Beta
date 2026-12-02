@@ -1,58 +1,67 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class og5 implements Runnable {
-    public final byte a;
-    public final qg5 b;
-    public final String c;
-    public final int d;
+import android.location.Location;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class og5 implements bc9, rg6 {
+    public final sg5 a;
 
-    public og5(qg5 qg5Var, String str, int i, byte b) {
-        this.a = b;
-        this.b = qg5Var;
-        this.c = str;
-        this.d = i;
+    public og5(sg5 sg5Var) {
+        this.a = sg5Var;
     }
 
     @Override
-    public final void run() {
-        long j;
-        ArrayList arrayList = null;
-        switch (this.a) {
-            case 0:
-                qg5 qg5Var = this.b;
-                String str = this.c;
-                int i = this.d;
-                if (qg5Var.e != null) {
-                    qg5Var.e = null;
-                    gl.d3(new og5(qg5Var, str, i, (byte) 1));
-                    return;
-                }
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        sg5 sg5Var = this.a;
+        Location location = sg5Var.V;
+        location.setLatitude(messageMedia.geo.lat);
+        location.setLongitude(messageMedia.geo._long);
+        sg5Var.U = messageMedia.address;
+    }
+
+    @Override
+    public final boolean f0(View view) {
+        return false;
+    }
+
+    @Override
+    public final void h(float f, float f2, int i, View view) {
+        boolean z = view instanceof osb;
+        sg5 sg5Var = this.a;
+        if (z) {
+            if (ol.I1(sg5Var)) {
+                vg6 vg6Var = new vg6(4);
+                vg6Var.m0 = 0L;
+                vg6Var.M0 = new og5(sg5Var);
+                sg5Var.presentFragment(vg6Var);
+            } else {
                 return;
-            default:
-                qg5 qg5Var2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                qg5Var2.e = null;
-                if (!ae2.T(qg5Var2.x.L1) && qg5Var2.x.M1 != null) {
-                    arrayList = new ArrayList(qg5Var2.x.M1.participants.participants);
-                }
-                ArrayList arrayList2 = arrayList;
-                if (arrayList2 != null) {
-                    Utilities.g.c(new ks6(qg5Var2, str2, i2, arrayList2, (byte) 27));
-                } else {
-                    qg5Var2.h = false;
-                }
-                m0a m0aVar = qg5Var2.d;
-                boolean w = ae2.w(3, qg5Var2.x.L1);
-                if (ae2.T(qg5Var2.x.L1)) {
-                    j = qg5Var2.x.L1.id;
-                } else {
-                    j = 0;
-                }
-                m0aVar.g(str2, w, false, true, false, j, false, 2, i2);
-                return;
+            }
         }
+        if ((view instanceof qqb) && sg5Var.Q != 5) {
+            m8 m8Var = sg5Var.x;
+            if (m8Var == null || !m8Var.isShowing()) {
+                x70 x70Var = new x70(sg5Var.getParentActivity(), null, new gj4(sg5Var, (byte) 7), true, 1, null);
+                x70Var.u(sg5Var.X);
+                m8 m8Var2 = new m8((ActionBarPopupWindow$ActionBarPopupWindowLayout) x70Var.b, -2, -2);
+                sg5Var.x = m8Var2;
+                m8Var2.e = true;
+                m8Var2.c = (short) 220;
+                m8Var2.setOutsideTouchable(true);
+                sg5Var.x.setClippingEnabled(true);
+                sg5Var.x.setAnimationStyle(2131755192);
+                sg5Var.x.setFocusable(true);
+                ((ActionBarPopupWindow$ActionBarPopupWindowLayout) x70Var.b).measure(View.MeasureSpec.makeMeasureSpec(ol.M(1000.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(ol.M(1000.0f), Integer.MIN_VALUE));
+                sg5Var.x.setInputMethodMode(2);
+                sg5Var.x.getContentView().setFocusableInTouchMode(true);
+                sg5Var.x.showAtLocation(sg5Var.getFragmentView(), 0, (int) (view.getX() + f), (int) ((((ActionBarPopupWindow$ActionBarPopupWindowLayout) x70Var.b).getMeasuredHeight() / 2.0f) + view.getY() + f2));
+                sg5Var.x.b();
+            }
+        }
+    }
+
+    @Override
+    public final void J(View view, float f, float f2) {
     }
 }

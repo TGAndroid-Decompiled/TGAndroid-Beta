@@ -1,43 +1,27 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class u29 implements Parcelable {
-    u29 EF5;
-    public static final u29[] a = {new Enum("PUBLIC_KEY", 0)};
-    public static final Parcelable.Creator<u29> CREATOR = new vjd((byte) 1);
+import android.content.ClipboardManager;
+import org.telegram.ui.ActionBar.e;
+public final class u29 implements ClipboardManager.OnPrimaryClipChangedListener {
+    public final byte a;
+    public final e b;
 
-    public static u29 a(String str) {
-        u29[] values;
-        for (u29 u29Var : values()) {
-            u29Var.getClass();
-            if (str.equals("public-key")) {
-                return u29Var;
-            }
+    public u29(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
+    }
+
+    @Override
+    public final void onPrimaryClipChanged() {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                ((z29) eVar).c0();
+                return;
+            default:
+                ((s0d) eVar).k0(true);
+                return;
         }
-        throw new Exception(rw6.o("PublicKeyCredentialType ", str, " not supported"));
-    }
-
-    public static u29 valueOf(String str) {
-        return (u29) Enum.valueOf(u29.class, str);
-    }
-
-    public static u29[] values() {
-        return (u29[]) a.clone();
-    }
-
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final String toString() {
-        return "public-key";
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString("public-key");
     }
 }

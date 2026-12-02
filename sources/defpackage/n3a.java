@@ -1,86 +1,52 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.HashMap;
-import java.util.WeakHashMap;
-public abstract class n3a extends View.AccessibilityDelegate {
-    public static final String c = "android.widget.SeekBar";
-    public final HashMap a = new HashMap(4);
-    public final wc b = new wc(this, (byte) 18);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import org.telegram.ui.SecretMediaViewer;
+public final class n3a extends AnimatorListenerAdapter {
+    public final byte a;
+    public final SecretMediaViewer b;
 
-    public boolean a() {
-        return true;
+    public n3a(SecretMediaViewer secretMediaViewer, byte b) {
+        this.a = b;
+        this.b = secretMediaViewer;
     }
 
-    public boolean b() {
-        return true;
-    }
-
-    public abstract void c(boolean z);
-
-    public CharSequence d() {
-        return null;
-    }
-
-    public void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        accessibilityNodeInfo.setClassName(c);
-        CharSequence d = d();
-        if (!TextUtils.isEmpty(d)) {
-            accessibilityNodeInfo.setText(d);
-        }
-        if (a()) {
-            accessibilityNodeInfo.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD);
-        }
-        if (b()) {
-            accessibilityNodeInfo.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD);
-        }
-    }
-
-    public final void f(AccessibilityNodeInfo accessibilityNodeInfo) {
-        e(null, accessibilityNodeInfo);
-    }
-
-    public boolean g(View view, int i, Bundle bundle) {
-        boolean z = false;
-        if (i != 4096 && i != 8192) {
-            return false;
-        }
-        if (i == 8192) {
-            z = true;
-        }
-        c(z);
-        if (view != null) {
-            WeakHashMap weakHashMap = pmc.a;
-            if (view.isAttachedToWindow()) {
-                HashMap hashMap = this.a;
-                Runnable runnable = (Runnable) hashMap.get(view);
-                if (runnable == null) {
-                    runnable = new ko9(this, view, (byte) 24);
-                    hashMap.put(view, runnable);
-                    view.addOnAttachStateChangeListener(this.b);
-                } else {
-                    view.removeCallbacks(runnable);
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        SecretMediaViewer secretMediaViewer = this.b;
+        switch (b) {
+            case 0:
+                Runnable runnable = secretMediaViewer.n0;
+                if (runnable != null) {
+                    runnable.run();
+                    secretMediaViewer.n0 = null;
+                    return;
                 }
-                view.postDelayed(runnable, 400L);
-            }
+                return;
+            case 1:
+                AnimatorSet animatorSet = secretMediaViewer.H;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    secretMediaViewer.G.setVisibility(8);
+                    secretMediaViewer.H = null;
+                    secretMediaViewer.Z.scrollTo(0, 0);
+                    return;
+                }
+                return;
+            case 2:
+                Runnable runnable2 = secretMediaViewer.n0;
+                if (runnable2 != null) {
+                    runnable2.run();
+                    secretMediaViewer.n0 = null;
+                    return;
+                }
+                return;
+            default:
+                secretMediaViewer.J0 = null;
+                secretMediaViewer.e.invalidate();
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-        e(view, accessibilityNodeInfo);
-    }
-
-    @Override
-    public final boolean performAccessibilityAction(View view, int i, Bundle bundle) {
-        if (super.performAccessibilityAction(view, i, bundle)) {
-            return true;
-        }
-        return g(view, i, bundle);
     }
 }

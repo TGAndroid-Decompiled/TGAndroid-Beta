@@ -1,9 +1,13 @@
 package defpackage;
 
-import android.graphics.ImageDecoder;
-public final class gt7 implements ImageDecoder.OnHeaderDecodedListener {
-    @Override
-    public final void onHeaderDecoded(ImageDecoder imageDecoder, ImageDecoder.ImageInfo imageInfo, ImageDecoder.Source source) {
-        imageDecoder.setPostProcessor(new Object());
+import android.content.ComponentName;
+import android.os.IBinder;
+public final class gt7 {
+    public final ComponentName a;
+    public final IBinder b;
+
+    public gt7(ComponentName componentName, IBinder iBinder) {
+        this.a = componentName;
+        this.b = iBinder;
     }
 }

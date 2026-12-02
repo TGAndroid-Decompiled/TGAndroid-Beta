@@ -1,23 +1,20 @@
 package defpackage;
+public final class f6f implements xv7 {
+    public static final f6f a = new Object();
+    public static final ld4 b = new ld4("inferenceCommonLogEvent", z00.n(utb.p(qtd.class, new lrd(1))));
+    public static final ld4 c = new ld4("imageInfo", z00.n(utb.p(qtd.class, new lrd(2))));
+    public static final ld4 d = new ld4("subjectSegmenterOptions", z00.n(utb.p(qtd.class, new lrd(3))));
+    public static final ld4 e = new ld4("subjectInfos", z00.n(utb.p(qtd.class, new lrd(4))));
+    public static final ld4 f = new ld4("qualityScores", z00.n(utb.p(qtd.class, new lrd(5))));
 
-import java.util.Date;
-import org.json.JSONObject;
-public abstract class f6f {
-    public static is9 a(String str) {
-        String str2;
-        JSONObject jSONObject = new JSONObject(str);
-        String a = e5f.a(jSONObject.getString("id"));
-        long j = jSONObject.getLong("created");
-        jSONObject.getBoolean("livemode");
-        if ("card".equals(e5f.a(jSONObject.getString("type")))) {
-            str2 = "card";
-        } else {
-            str2 = null;
-        }
-        Boolean valueOf = Boolean.valueOf(jSONObject.getBoolean("used"));
-        JSONObject jSONObject2 = jSONObject.getJSONObject("card");
-        nd1 nd1Var = new nd1(null, Integer.valueOf(jSONObject2.getInt("exp_month")), Integer.valueOf(jSONObject2.getInt("exp_year")), null, e5f.a(jSONObject2.optString("name")), e5f.a(jSONObject2.optString("address_line1")), e5f.a(jSONObject2.optString("address_line2")), e5f.a(jSONObject2.optString("address_city")), e5f.a(jSONObject2.optString("address_state")), e5f.a(jSONObject2.optString("address_zip")), e5f.a(jSONObject2.optString("address_country")), i5f.a(e5f.a(jSONObject2.optString("brand"))), e5f.a(jSONObject2.optString("last4")), e5f.a(jSONObject2.optString("fingerprint")), i5f.b(e5f.a(jSONObject2.optString("funding"))), e5f.a(jSONObject2.optString("country")), e5f.a(jSONObject2.optString("currency")));
-        new Date(j * 1000);
-        return new is9(a, valueOf, nd1Var, str2);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        rmf rmfVar = (rmf) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, rmfVar.a);
+        yv7Var.a(c, rmfVar.b);
+        yv7Var.a(d, rmfVar.c);
+        yv7Var.a(e, rmfVar.d);
+        yv7Var.a(f, rmfVar.e);
     }
 }

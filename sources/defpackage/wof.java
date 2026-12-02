@@ -1,3 +1,3 @@
 package defpackage;
-public final class wof {
+public abstract class wof {
 }

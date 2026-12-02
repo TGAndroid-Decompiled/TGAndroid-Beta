@@ -1,73 +1,63 @@
 package defpackage;
-public class mu2 implements u3a {
-    public final long a;
-    public final long b;
-    public final int c;
-    public final long d;
-    public final int e;
-    public final long f;
-    public final boolean g;
-    public final boolean h;
+public final class mu2 implements Runnable {
+    public final byte a;
+    public final v17 b;
+    public final u07 c;
 
-    public mu2(long j, long j2, int i, int i2, boolean z, boolean z2) {
-        this.a = j;
-        this.b = j2;
-        this.c = i2 == -1 ? 1 : i2;
-        this.e = i;
-        this.g = z;
-        this.h = z2;
-        if (j == -1) {
-            this.d = -1L;
-            this.f = -9223372036854775807L;
-            return;
-        }
-        long j3 = j - j2;
-        this.d = j3;
-        this.f = ((Math.max(0L, j3) << 3) * 1000000) / i;
+    public mu2(v17 v17Var, u07 u07Var, byte b) {
+        this.a = b;
+        this.b = v17Var;
+        this.c = u07Var;
     }
 
     @Override
-    public final boolean c() {
-        if (this.d == -1 && !this.g) {
-            return false;
+    public final void run() {
+        byte b = this.a;
+        u07 u07Var = this.c;
+        v17 v17Var = this.b;
+        switch (b) {
+            case 0:
+                if (!v17Var.i()) {
+                    if (v17Var.x) {
+                        if (!v17.j(u07Var)) {
+                            if (v17Var.h(u07Var)) {
+                                v17Var.x = false;
+                            }
+                        } else {
+                            return;
+                        }
+                    }
+                    v17Var.e.getClass();
+                    return;
+                }
+                return;
+            case 1:
+                v17Var.g.S(u07Var, Integer.MIN_VALUE, 1, p37.X(new b37((byte) 7)));
+                return;
+            case 2:
+                v17Var.g.S(u07Var, Integer.MIN_VALUE, 9, p37.X(new b37((byte) 12)));
+                return;
+            case 3:
+                v17Var.g.S(u07Var, Integer.MIN_VALUE, 7, p37.X(new b37((byte) 9)));
+                return;
+            case 4:
+                v17Var.g.S(u07Var, Integer.MIN_VALUE, 12, p37.X(new b37((byte) 11)));
+                return;
+            case 5:
+                v17Var.g.S(u07Var, Integer.MIN_VALUE, 11, p37.X(new b37((byte) 8)));
+                return;
+            case 6:
+                v17Var.g.S(u07Var, Integer.MIN_VALUE, 3, p37.X(new b37((byte) 13)));
+                return;
+            case 7:
+                v17Var.g.S(u07Var, Integer.MIN_VALUE, 1, p37.X(new b37((byte) 7)));
+                return;
+            case 8:
+                v17Var.g.Q(u07Var, Integer.MIN_VALUE);
+                return;
+            default:
+                v17Var.g.Q(u07Var, Integer.MIN_VALUE);
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return this.h;
-    }
-
-    @Override
-    public t3a e(long j) {
-        long j2 = this.d;
-        int i = (j2 > (-1L) ? 1 : (j2 == (-1L) ? 0 : -1));
-        long j3 = this.b;
-        if (i == 0 && !this.g) {
-            w3a w3aVar = new w3a(0L, j3);
-            return new t3a(w3aVar, w3aVar);
-        }
-        int i2 = this.e;
-        long j4 = this.c;
-        long j5 = (((i2 * j) / 8000000) / j4) * j4;
-        if (i != 0) {
-            j5 = Math.min(j5, j2 - j4);
-        }
-        long max = Math.max(j5, 0L) + j3;
-        long max2 = ((Math.max(0L, max - j3) << 3) * 1000000) / i2;
-        w3a w3aVar2 = new w3a(max2, max);
-        if (i != 0 && max2 < j) {
-            long j6 = max + j4;
-            if (j6 < this.a) {
-                return new t3a(w3aVar2, new w3a(((Math.max(0L, j6 - j3) << 3) * 1000000) / i2, j6));
-            }
-        }
-        return new t3a(w3aVar2, w3aVar2);
-    }
-
-    @Override
-    public long h() {
-        return this.f;
     }
 }

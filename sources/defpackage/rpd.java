@@ -1,17 +1,37 @@
 package defpackage;
-public final class rpd implements hv7 {
-    public static final rpd a = new Object();
 
-    static {
-        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)));
+import java.util.Iterator;
+public final class rpd extends hmd {
+    public final transient xpd h;
+    public final transient upd n;
+
+    public rpd(xpd xpdVar, upd updVar) {
+        super((byte) 0);
+        this.h = xpdVar;
+        this.n = updVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
+    public final boolean contains(Object obj) {
+        if (this.h.get(obj) != null) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

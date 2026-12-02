@@ -1,18 +1,17 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
-public final class d04 extends c04 {
-    public final e04 P;
+import org.telegram.tgnet.TLRPC;
+public final class d04 extends zja {
+    public final o04 Q2;
 
-    public d04(e04 e04Var, Context context, int i) {
-        super(e04Var.s, context, i);
-        this.P = e04Var;
+    public d04(o04 o04Var, Context context, String str, String str2, stb stbVar) {
+        super(context, null, str, false, str2, false, stbVar);
+        this.Q2 = o04Var;
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        this.P.d(motionEvent);
-        return super.onTouchEvent(motionEvent);
+    public final void G0(am6 am6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        ol.e3(new fj7(this, am6Var, i, (byte) 23), 100L);
     }
 }

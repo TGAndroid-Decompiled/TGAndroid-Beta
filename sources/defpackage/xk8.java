@@ -1,20 +1,41 @@
 package defpackage;
 
-import android.media.metrics.LogSessionId;
-public final class xk8 {
-    public LogSessionId a;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
+public final class xk8 implements Parcelable {
+    public static final Parcelable.Creator<xk8> CREATOR = new j17((byte) 11);
+    public final String a;
+    public final CharSequence b;
+    public final int c;
+    public final Bundle d;
 
-    public xk8() {
-        LogSessionId logSessionId;
-        logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
-        this.a = logSessionId;
+    public xk8(Parcel parcel) {
+        String readString = parcel.readString();
+        readString.getClass();
+        this.a = readString;
+        CharSequence charSequence = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
+        charSequence.getClass();
+        this.b = charSequence;
+        this.c = parcel.readInt();
+        this.d = parcel.readBundle(n17.class.getClassLoader());
     }
 
-    public final void a(LogSessionId logSessionId) {
-        LogSessionId logSessionId2;
-        LogSessionId logSessionId3 = this.a;
-        logSessionId2 = LogSessionId.LOG_SESSION_ID_NONE;
-        y1f.p(logSessionId3.equals(logSessionId2));
-        this.a = logSessionId;
+    @Override
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final String toString() {
+        return "Action:mName='" + ((Object) this.b) + ", mIcon=" + this.c + ", mExtras=" + this.d;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
+        TextUtils.writeToParcel(this.b, parcel, i);
+        parcel.writeInt(this.c);
+        parcel.writeBundle(this.d);
     }
 }

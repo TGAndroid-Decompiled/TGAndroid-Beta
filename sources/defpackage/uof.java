@@ -1,4 +1,3 @@
 package defpackage;
-public interface uof {
-    void a(px pxVar);
+public abstract class uof {
 }

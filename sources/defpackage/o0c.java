@@ -1,31 +1,33 @@
 package defpackage;
-public enum o0c extends x1c {
+public enum o0c extends q2c {
     public o0c() {
-        super("Rcdata", 2);
+        super("ScriptDataEscaped", 21);
     }
 
     @Override
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        char i = wk1Var.i();
-        if (i != 0) {
-            if (i != '&') {
-                if (i != '<') {
-                    if (i != 65535) {
-                        hzbVar.h(wk1Var.g('&', '<', 0));
-                        return;
-                    } else {
-                        hzbVar.g(new zyb());
-                        return;
-                    }
-                }
-                hzbVar.a(x1c.s);
-                return;
-            }
-            hzbVar.a(x1c.d);
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        if (jl1Var.j()) {
+            a0cVar.l(this);
+            a0cVar.c = q2c.a;
             return;
         }
-        hzbVar.m(this);
-        wk1Var.a();
-        hzbVar.f((char) 65533);
+        char i = jl1Var.i();
+        if (i != 0) {
+            if (i != '-') {
+                if (i != '<') {
+                    a0cVar.h(jl1Var.g('-', '<', 0));
+                    return;
+                } else {
+                    a0cVar.a(q2c.O);
+                    return;
+                }
+            }
+            a0cVar.f('-');
+            a0cVar.a(q2c.M);
+            return;
+        }
+        a0cVar.m(this);
+        jl1Var.a();
+        a0cVar.f((char) 65533);
     }
 }

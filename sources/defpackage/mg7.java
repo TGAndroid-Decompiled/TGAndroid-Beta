@@ -1,35 +1,45 @@
 package defpackage;
-public final class mg7 implements Runnable {
-    public final byte a;
-    public final vi7 b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final long h;
 
-    public mg7(vi7 vi7Var, int i, int i2, int i3, int i4, long j) {
-        this.a = (byte) 1;
-        this.b = vi7Var;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
-        this.h = j;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+public final class mg7 {
+    public final String a;
+    public final String[] b;
+    public final String c;
+    public int d;
+
+    public mg7(String str, String[] strArr, String str2) {
+        this.a = str;
+        this.b = strArr;
+        this.c = str2;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mg7.run():void");
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof mg7)) {
+            return false;
+        }
+        return this.a.equals(((mg7) obj).a);
     }
 
-    public mg7(vi7 vi7Var, long j, int i, int i2, int i3, int i4, byte b) {
-        this.a = b;
-        this.b = vi7Var;
-        this.h = j;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
+    public final String toString() {
+        int i;
+        SerializedData serializedData = new SerializedData();
+        serializedData.writeInt32(this.d);
+        serializedData.writeInt32(0);
+        serializedData.writeString(this.a);
+        String[] strArr = this.b;
+        if (strArr != null) {
+            i = strArr.length;
+        } else {
+            i = 0;
+        }
+        serializedData.writeInt32(i);
+        if (strArr != null) {
+            for (String str : strArr) {
+                serializedData.writeString(str);
+            }
+        }
+        serializedData.writeString(this.c);
+        return Utilities.f(serializedData.toByteArray());
     }
 }

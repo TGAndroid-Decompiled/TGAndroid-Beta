@@ -1,119 +1,36 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import android.media.MediaFormat;
-import android.os.Handler;
-import android.os.HandlerThread;
-import java.util.ArrayDeque;
-public final class tx extends MediaCodec.Callback {
-    public final HandlerThread b;
-    public Handler c;
-    public MediaFormat h;
-    public MediaFormat i;
-    public MediaCodec.CodecException j;
-    public MediaCodec.CryptoException k;
-    public long l;
-    public boolean m;
-    public IllegalStateException n;
-    public eo3 o;
-    public final Object a = new Object();
-    public final on d = new on((byte) 1);
-    public final on e = new on((byte) 1);
-    public final ArrayDeque f = new ArrayDeque();
-    public final ArrayDeque g = new ArrayDeque();
+import org.telegram.ui.NotificationsSettingsActivity;
+public final class tx implements Runnable {
+    public final byte a;
+    public boolean b;
+    public final Object c;
 
-    public tx(HandlerThread handlerThread) {
-        this.b = handlerThread;
+    public tx(Object obj, byte b) {
+        this.a = b;
+        this.c = obj;
     }
 
-    public final void a() {
-        ArrayDeque arrayDeque = this.g;
-        if (!arrayDeque.isEmpty()) {
-            this.i = (MediaFormat) arrayDeque.getLast();
-        }
-        on onVar = this.d;
-        onVar.d = onVar.c;
-        on onVar2 = this.e;
-        onVar2.d = onVar2.c;
-        this.f.clear();
-        arrayDeque.clear();
-    }
-
-    public final void b() {
-        IllegalStateException illegalStateException = this.n;
-        if (illegalStateException == null) {
-            MediaCodec.CodecException codecException = this.j;
-            if (codecException == null) {
-                MediaCodec.CryptoException cryptoException = this.k;
-                if (cryptoException == null) {
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                this.b = false;
+                return;
+            case 1:
+                if (!this.b) {
+                    this.b = true;
+                    ((bw1) obj).presentFragment(new NotificationsSettingsActivity());
                     return;
                 }
-                this.k = null;
-                throw cryptoException;
-            }
-            this.j = null;
-            throw codecException;
-        }
-        this.n = null;
-        throw illegalStateException;
-    }
-
-    public final void c(IllegalStateException illegalStateException) {
-        synchronized (this.a) {
-            this.n = illegalStateException;
-        }
-    }
-
-    public final void onCryptoError(MediaCodec mediaCodec, MediaCodec.CryptoException cryptoException) {
-        synchronized (this.a) {
-            this.k = cryptoException;
-        }
-    }
-
-    @Override
-    public final void onError(MediaCodec mediaCodec, MediaCodec.CodecException codecException) {
-        synchronized (this.a) {
-            this.j = codecException;
-        }
-    }
-
-    @Override
-    public final void onInputBufferAvailable(MediaCodec mediaCodec, int i) {
-        c84 c84Var;
-        synchronized (this.a) {
-            this.d.a(i);
-            eo3 eo3Var = this.o;
-            if (eo3Var != null && (c84Var = ((vp6) eo3Var.b).Y) != null) {
-                c84Var.a();
-            }
-        }
-    }
-
-    @Override
-    public final void onOutputBufferAvailable(MediaCodec mediaCodec, int i, MediaCodec.BufferInfo bufferInfo) {
-        c84 c84Var;
-        synchronized (this.a) {
-            MediaFormat mediaFormat = this.i;
-            if (mediaFormat != null) {
-                this.e.a(-2);
-                this.g.add(mediaFormat);
-                this.i = null;
-            }
-            this.e.a(i);
-            this.f.add(bufferInfo);
-            eo3 eo3Var = this.o;
-            if (eo3Var != null && (c84Var = ((vp6) eo3Var.b).Y) != null) {
-                c84Var.a();
-            }
-        }
-    }
-
-    @Override
-    public final void onOutputFormatChanged(MediaCodec mediaCodec, MediaFormat mediaFormat) {
-        synchronized (this.a) {
-            this.e.a(-2);
-            this.g.add(mediaFormat);
-            this.i = null;
+                return;
+            default:
+                fv7 fv7Var = (fv7) obj;
+                fv7Var.a(this.b);
+                fv7Var.postDelayed(this, fv7Var.N);
+                return;
         }
     }
 }

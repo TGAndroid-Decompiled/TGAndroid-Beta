@@ -1,29 +1,36 @@
 package defpackage;
 
-import android.view.View;
-public final class jy4 implements View.OnClickListener {
-    public final byte a;
-    public final ny4 b;
-    public final Runnable c;
+import java.util.Collection;
+import java.util.List;
+public final class jy4 {
+    public final List a;
+    public final boolean b;
 
-    public jy4(ny4 ny4Var, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = ny4Var;
-        this.c = runnable;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        ny4 ny4Var = this.b;
-        switch (b) {
-            case 0:
-                ny4Var.c(runnable);
+    public jy4(List list, boolean z) {
+        this.a = list;
+        this.b = z;
+        if (!list.isEmpty()) {
+            if (list.size() > 1) {
+                List<h43> list2 = list;
+                int i = 0;
+                if (!(list2 instanceof Collection) || !list2.isEmpty()) {
+                    for (h43 h43Var : list2) {
+                        if ((h43Var instanceof ly4) && (i = i + 1) < 0) {
+                            throw new ArithmeticException("Count overflow has happened.");
+                        }
+                    }
+                }
+                if (i > 0 && i != this.a.size()) {
+                    of6.i("Digital Credential Option cannot be used with other credential option.");
+                    throw null;
+                }
+                for (h43 h43Var2 : this.a) {
+                }
                 return;
-            default:
-                ny4Var.c(runnable);
-                return;
+            }
+            return;
         }
+        of6.i("credentialOptions should not be empty");
+        throw null;
     }
 }

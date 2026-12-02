@@ -1,34 +1,17 @@
 package defpackage;
-public final class xv1 {
-    public jr1 a;
-    public int b;
-    public long c;
-    public int d;
-    public boolean e;
 
-    public final boolean a(z77 z77Var) {
-        if (z77Var != null) {
-            if (z77Var.e1() != this.b) {
-                if (this.c != 0 && z77Var.c1() == this.c) {
-                    return true;
-                }
-                return false;
-            }
-            return true;
-        }
-        return false;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class xv1 extends AnimatorListenerAdapter {
+    public final nl7 a;
+
+    public xv1(nl7 nl7Var) {
+        this.a = nl7Var;
     }
 
-    public final boolean b(int i, long j) {
-        if (this.b == i && this.c == j) {
-            return false;
-        }
-        this.b = i;
-        this.c = j;
-        if (i == 0) {
-            this.e = false;
-            return true;
-        }
-        return true;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        super.onAnimationEnd(animator);
+        this.a.t(1.0f);
     }
 }

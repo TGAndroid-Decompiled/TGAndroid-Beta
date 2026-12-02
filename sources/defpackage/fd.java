@@ -1,236 +1,140 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.util.SparseIntArray;
-import org.telegram.ui.ActionBar.e;
-public final class fd implements atb {
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.View;
+import android.widget.ScrollView;
+import org.telegram.ui.UsersSelectActivity;
+public final class fd extends ScrollView {
     public final byte a;
     public final Object b;
 
-    public fd(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public fd(Context context, gc5 gc5Var) {
+        super(context, null, 0, 2131755436);
+        this.a = (byte) 2;
+        this.b = gc5Var;
     }
 
     @Override
-    public final boolean b() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
             case 0:
-            case 1:
-            case 2:
+                boolean drawChild = super.drawChild(canvas, view, j);
+                BitmapDrawable[] bitmapDrawableArr = ((pd) this.b).E;
+                if (bitmapDrawableArr[0].getPaint().getAlpha() != 0) {
+                    bitmapDrawableArr[0].setBounds(0, getScrollY(), getMeasuredWidth(), ol.M(3.0f) + getScrollY());
+                    bitmapDrawableArr[0].draw(canvas);
+                }
+                if (bitmapDrawableArr[1].getPaint().getAlpha() != 0) {
+                    bitmapDrawableArr[1].setBounds(0, (getMeasuredHeight() + getScrollY()) - ol.M(3.0f), getMeasuredWidth(), getMeasuredHeight() + getScrollY());
+                    bitmapDrawableArr[1].draw(canvas);
+                }
+                return drawChild;
             default:
-                return etb.I.o();
-            case 3:
-                return ((r88) obj).T;
-            case 4:
-                return ((qvb) obj).f.a.b();
+                return super.drawChild(canvas, view, j);
         }
     }
 
     @Override
-    public final void c(float f, float f2, int i, int i2) {
-        switch (this.a) {
-            case 0:
-            case 1:
+    public final void onMeasure(int i, int i2) {
+        int M;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 2:
+                super.onMeasure(i, i2);
+                setMeasuredDimension(((gc5) obj).getMeasuredWidth(), getMeasuredHeight());
+                return;
             case 3:
-            default:
-                etb.q(f, f2, i, i2);
+                hx5 hx5Var = (hx5) obj;
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                if (!ol.P1() && size2 <= size) {
+                    M = ol.M(56.0f);
+                    hx5Var.i2 = M;
+                } else {
+                    M = ol.M(144.0f);
+                    hx5Var.i2 = M;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE));
                 return;
             case 4:
-                vub vubVar = ((qvb) this.b).f.a;
-                if (vubVar != null) {
-                    vubVar.c(f, f2, i, i2);
-                    return;
-                } else {
-                    etb.q(f, f2, i, i2);
-                    return;
-                }
+            default:
+                super.onMeasure(i, i2);
+                return;
+            case 5:
+                ((b68) obj).t0 = View.MeasureSpec.getSize(i2) - ol.M(30.0f);
+                super.onMeasure(i, i2);
+                return;
         }
     }
 
     @Override
-    public final ColorFilter d() {
-        byte b = this.a;
-        return etb.v3;
-    }
-
-    @Override
-    public final Paint e(String str) {
+    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
         switch (this.a) {
-            case 0:
-            case 1:
-            case 2:
+            case 5:
+                return false;
             default:
-                return etb.T0(str);
-            case 3:
-                return etb.T0(str);
-            case 4:
-                return ((qvb) this.b).f.a.e(str);
+                return super.onRequestFocusInDescendants(i, rect);
         }
     }
 
     @Override
-    public final boolean f() {
-        byte b = this.a;
-        return wja.D0;
-    }
-
-    @Override
-    public final int g(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return ((hd) obj).e(i);
-            case 1:
-                return ((e) obj).getThemedColor(i);
-            case 2:
-                return ((ov1) obj).getThemedColor(i);
-            case 3:
-                return i(i);
-            case 4:
-                return ((qvb) obj).f.a.i(i);
-            default:
-                return ((qec) obj).I(i);
-        }
-    }
-
-    @Override
-    public final Drawable getDrawable(String str) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-            case 1:
-            case 2:
-                return null;
-            case 3:
-                r88 r88Var = (r88) obj;
-                if (str.equals("drawableMsgIn")) {
-                    return r88Var.x;
-                }
-                if (str.equals("drawableMsgInSelected")) {
-                    return r88Var.y;
-                }
-                atb atbVar = r88Var.s;
-                if (atbVar != null) {
-                    return atbVar.getDrawable(str);
-                }
-                return etb.P0(str);
-            case 4:
-                uvb uvbVar = ((qvb) obj).f;
-                if (str.equals("drawableMsgOut")) {
-                    return uvbVar.T;
-                }
-                if (str.equals("drawableMsgOutSelected")) {
-                    return uvbVar.U;
-                }
-                if (str.equals("drawableMsgOutMedia")) {
-                    return uvbVar.V;
-                }
-                if (str.equals("drawableMsgOutMediaSelected")) {
-                    return uvbVar.W;
-                }
-                vub vubVar = uvbVar.a;
-                if (vubVar != null) {
-                    return vubVar.getDrawable(str);
-                }
-                return etb.P0(str);
-            default:
-                return null;
-        }
-    }
-
-    @Override
-    public final boolean h() {
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
         switch (this.a) {
-            case 0:
             case 1:
-            case 2:
-            case 3:
-                return false;
-            case 4:
-                return ((qvb) this.b).f.a.h();
+                super.onScrollChanged(i, i2, i3, i4);
+                ((ls0) this.b).a();
+                return;
             default:
-                return false;
+                super.onScrollChanged(i, i2, i3, i4);
+                return;
         }
     }
 
     @Override
-    public final int i(int i) {
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
-            case 0:
-                return ((hd) obj).e(i);
-            case 1:
-                return ((e) obj).getThemedColor(i);
-            case 2:
-                return ((ov1) obj).getThemedColor(i);
-            case 3:
-                r88 r88Var = (r88) obj;
-                SparseIntArray sparseIntArray = r88Var.w;
-                int indexOfKey = sparseIntArray.indexOfKey(i);
-                if (indexOfKey >= 0) {
-                    return sparseIntArray.valueAt(indexOfKey);
-                }
-                atb atbVar = r88Var.s;
-                if (atbVar != null) {
-                    return atbVar.i(i);
-                }
-                return etb.w0(null, i, false);
             case 4:
-                return ((qvb) obj).f.a.i(i);
+                int i = ((sl6) obj).a;
+                if (i == 1 || i == 2 || i == 4) {
+                    rect.bottom = ol.M(40.0f) + rect.bottom;
+                }
+                return super.requestChildRectangleOnScreen(view, rect, z);
+            case 5:
+                byte b2 = ((b68) obj).J1;
+                if (b2 == 1 || b2 == 2 || b2 == 4) {
+                    rect.bottom = ol.M(40.0f) + rect.bottom;
+                }
+                return super.requestChildRectangleOnScreen(view, rect, z);
+            case 6:
+                UsersSelectActivity usersSelectActivity = (UsersSelectActivity) obj;
+                if (usersSelectActivity.w) {
+                    usersSelectActivity.w = false;
+                    return false;
+                }
+                rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
+                rect.top = dn9.w(20.0f, usersSelectActivity.S, rect.top);
+                rect.bottom = dn9.w(50.0f, usersSelectActivity.S, rect.bottom);
+                return super.requestChildRectangleOnScreen(view, rect, z);
             default:
-                return ((qec) obj).I(i);
+                return super.requestChildRectangleOnScreen(view, rect, z);
         }
     }
 
-    @Override
-    public final void j(int i, int i2) {
-        byte b = this.a;
+    public fd(Context context, ls0 ls0Var) {
+        super(context);
+        this.a = (byte) 1;
+        this.b = ls0Var;
     }
 
-    @Override
-    public final int k(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return ((hd) obj).e(i);
-            case 1:
-                return ((e) obj).getThemedColor(i);
-            case 2:
-                return ((ov1) obj).getThemedColor(i);
-            case 3:
-                return i(i);
-            case 4:
-                return ((qvb) obj).f.a.k(i);
-            default:
-                return ((qec) obj).I(i);
-        }
-    }
-
-    private final void a(int i, int i2) {
-    }
-
-    private final void l(int i, int i2) {
-    }
-
-    private final void m(int i, int i2) {
-    }
-
-    private final void n(int i, int i2) {
-    }
-
-    private final void o(int i, int i2) {
-    }
-
-    private final void p(int i, int i2) {
+    public fd(as7 as7Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = as7Var;
     }
 }

@@ -1,20 +1,34 @@
 package defpackage;
 
-import android.widget.TextView;
-public abstract class mq {
-    public static int a(TextView textView) {
-        return textView.getAutoSizeStepGranularity();
+import android.view.View;
+import android.widget.AdapterView;
+import androidx.appcompat.widget.SearchView;
+public final class mq implements AdapterView.OnItemClickListener {
+    public final byte a;
+    public final Object b;
+
+    public mq(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static void b(TextView textView, int i, int i2, int i3, int i4) {
-        textView.setAutoSizeTextTypeUniformWithConfiguration(i, i2, i3, i4);
-    }
-
-    public static void c(TextView textView, int[] iArr, int i) {
-        textView.setAutoSizeTextTypeUniformWithPresetSizes(iArr, i);
-    }
-
-    public static boolean d(TextView textView, String str) {
-        return textView.setFontVariationSettings(str);
+    @Override
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                oq oqVar = (oq) obj;
+                rq rqVar = oqVar.X;
+                rqVar.setSelection(i);
+                if (rqVar.getOnItemClickListener() != null) {
+                    rqVar.performItemClick(view, i, oqVar.U.getItemId(i));
+                }
+                oqVar.dismiss();
+                return;
+            default:
+                ((SearchView) obj).m(i);
+                return;
+        }
     }
 }

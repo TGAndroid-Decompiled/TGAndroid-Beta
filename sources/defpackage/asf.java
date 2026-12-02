@@ -1,48 +1,44 @@
 package defpackage;
-public final class asf extends rpf {
-    public static final asf r = new asf(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+public final class asf {
+    public final rof a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
 
-    public asf(int i, Object[] objArr) {
-        super((byte) 3);
-        this.h = objArr;
-        this.n = i;
+    public asf(rof rofVar, String str, Object[] objArr) {
+        this.a = rofVar;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
+        }
+        int i = charAt & 8191;
+        int i2 = 1;
+        int i3 = 13;
+        while (true) {
+            int i4 = i2 + 1;
+            char charAt2 = str.charAt(i2);
+            if (charAt2 >= 55296) {
+                i |= (charAt2 & 8191) << i3;
+                i3 += 13;
+                i2 = i4;
+            } else {
+                this.d = i | (charAt2 << i3);
+                return;
+            }
+        }
     }
 
-    @Override
-    public final Object get(int i) {
-        odf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int i() {
-        return this.n;
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public final int a() {
+        int i = this.d;
+        if ((i & 1) != 0) {
+            return 1;
+        }
+        if ((i & 4) == 4) {
+            return 3;
+        }
+        return 2;
     }
 }

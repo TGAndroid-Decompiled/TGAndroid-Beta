@@ -1,301 +1,109 @@
 package defpackage;
+public class nd0 implements k4a {
+    public final byte a;
+    public final long b;
+    public final Object c;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-public final class nd0 extends e implements kr7 {
-    public int E;
-    public int F;
-    public int G;
-    public oqa a;
-    public vec b;
-    public g51 c;
-    public boolean d;
-    public boolean e;
-    public int f;
-    public TL_account.TL_businessAwayMessage h;
-    public byte n;
-    public boolean r;
-    public boolean s;
-    public boolean w;
-    public byte x;
-    public int y;
-
-    public final void Z(boolean z) {
-        if (this.a == null) {
-            return;
+    public nd0(long j, long j2) {
+        m4a m4aVar;
+        this.a = (byte) 2;
+        this.b = j;
+        if (j2 == 0) {
+            m4aVar = m4a.c;
+        } else {
+            m4aVar = new m4a(0L, j2);
         }
-        this.a.a(b0(), z);
+        this.c = new j4a(m4aVar, m4aVar);
     }
 
-    public final void a0(ArrayList arrayList, qec qecVar) {
-        boolean z;
-        boolean z2;
-        String M0 = ue6.M0(2131752811, null);
-        String M02 = ue6.M0(2131752808, null);
-        hdc hdcVar = new hdc(2);
-        hdcVar.m = M0;
-        hdcVar.p = M02;
-        hdcVar.n = "RestrictedEmoji";
-        hdcVar.o = "💤";
-        arrayList.add(hdcVar);
-        hdc i = hdc.i(1, ue6.M0(2131752794, null));
-        i.M(this.r);
-        arrayList.add(i);
-        arrayList.add(hdc.D(null));
-        if (this.r) {
-            s59 d = t59.f(this.currentAccount).d("away");
-            if (d != null) {
-                hdc hdcVar2 = new hdc(17);
-                hdcVar2.H = d;
-                arrayList.add(hdcVar2);
-            } else {
-                hdc c = hdc.c(2, 2131232029, ue6.M0(2131752810, null));
-                c.r = true;
-                arrayList.add(c);
-            }
-            arrayList.add(hdc.D(null));
-            arrayList.add(hdc.v(ue6.M0(2131752803, null)));
-            hdc y = hdc.y(3, ue6.M0(2131752802, null));
-            boolean z3 = false;
-            if (this.x == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            y.M(z);
-            arrayList.add(y);
-            if (this.d) {
-                hdc y2 = hdc.y(4, ue6.M0(2131752795, null));
-                if (this.x == 1) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                y2.M(z2);
-                arrayList.add(y2);
-            }
-            hdc y3 = hdc.y(5, ue6.M0(2131752801, null));
-            if (this.x == 2) {
-                z3 = true;
-            }
-            y3.M(z3);
-            arrayList.add(y3);
-            if (this.x == 2) {
-                arrayList.add(hdc.D(null));
-                arrayList.add(hdc.v(ue6.M0(2131752803, null)));
-                arrayList.add(hdc.f(ue6.M0(2131752797, null), ue6.Q(this.F), 8));
-                arrayList.add(hdc.f(ue6.M0(2131752800, null), ue6.Q(this.G), 9));
-            }
-            arrayList.add(hdc.D(null));
-            hdc i2 = hdc.i(10, ue6.M0(2131752805, null));
-            i2.M(this.w);
-            arrayList.add(i2);
-            arrayList.add(hdc.D(ue6.M0(2131752804, null)));
-            arrayList.add(hdc.v(ue6.M0(2131752661, null)));
-            hdc y4 = hdc.y(6, ue6.M0(2131752754, null));
-            y4.M(this.s);
-            arrayList.add(y4);
-            hdc y5 = hdc.y(7, ue6.M0(2131752749, null));
-            y5.M(!this.s);
-            arrayList.add(y5);
-            arrayList.add(hdc.D(null));
-            this.c.a(arrayList, qecVar, true);
-            arrayList.add(hdc.D(null));
+    @Override
+    public final boolean c() {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return true;
+            default:
+                return false;
         }
     }
 
-    public final boolean b0() {
-        boolean z;
-        g51 g51Var;
-        if (this.e) {
-            boolean z2 = this.r;
-            TL_account.TL_businessAwayMessage tL_businessAwayMessage = this.h;
-            if (tL_businessAwayMessage != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (z2 == z) {
-                if (z2 && tL_businessAwayMessage != null) {
-                    if (tL_businessAwayMessage.recipients.exclude_selected == this.s && ((g51Var = this.c) == null || !g51Var.g())) {
-                        byte b = this.n;
-                        byte b2 = this.x;
-                        if (b != b2 || this.h.offline_only != this.w || (b2 == 2 && (this.y != this.F || this.E != this.G))) {
-                        }
-                    }
-                }
-            }
-            return true;
-        }
+    @Override
+    public final boolean d() {
+        byte b = this.a;
         return false;
     }
 
-    public final void c0() {
-        if (!this.a.y.f) {
-            if (!b0()) {
-                finishFragment();
-                return;
-            }
-            s59 d = t59.f(this.currentAccount).d("away");
-            if (this.r) {
-                if (d == null) {
-                    jx0.APP_ERROR.a();
-                    View H1 = this.b.H1(2);
-                    int i = -this.f;
-                    this.f = i;
-                    gl.B3(i, H1, null);
-                    vec vecVar = this.b;
-                    vecVar.C0(vecVar.G1(2));
-                    return;
-                } else if (!this.c.k(this.b)) {
-                    return;
+    @Override
+    public final j4a e(long j) {
+        long j2;
+        long j3;
+        byte b = this.a;
+        int i = 1;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                pd0 pd0Var = (pd0) obj;
+                j4a b2 = pd0Var.i[0].b(j);
+                while (true) {
+                    jj2[] jj2VarArr = pd0Var.i;
+                    if (i < jj2VarArr.length) {
+                        j4a b3 = jj2VarArr[i].b(j);
+                        if (b3.a.b < b2.a.b) {
+                            b2 = b3;
+                        }
+                        i++;
+                    } else {
+                        return b2;
+                    }
                 }
-            }
-            this.a.b(true);
-            TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
-            TL_account.updateBusinessAwayMessage updatebusinessawaymessage = new TL_account.updateBusinessAwayMessage();
-            if (this.r) {
-                TL_account.TL_inputBusinessAwayMessage tL_inputBusinessAwayMessage = new TL_account.TL_inputBusinessAwayMessage();
-                updatebusinessawaymessage.message = tL_inputBusinessAwayMessage;
-                tL_inputBusinessAwayMessage.offline_only = this.w;
-                tL_inputBusinessAwayMessage.shortcut_id = d.a;
-                tL_inputBusinessAwayMessage.recipients = this.c.e();
-                byte b = this.x;
-                if (b == 0) {
-                    updatebusinessawaymessage.message.schedule = new TL_account.TL_businessAwayMessageScheduleAlways();
-                } else if (b == 1) {
-                    updatebusinessawaymessage.message.schedule = new TL_account.TL_businessAwayMessageScheduleOutsideWorkHours();
-                } else if (b == 2) {
-                    TL_account.TL_businessAwayMessageScheduleCustom tL_businessAwayMessageScheduleCustom = new TL_account.TL_businessAwayMessageScheduleCustom();
-                    tL_businessAwayMessageScheduleCustom.start_date = this.F;
-                    tL_businessAwayMessageScheduleCustom.end_date = this.G;
-                    updatebusinessawaymessage.message.schedule = tL_businessAwayMessageScheduleCustom;
+            case 1:
+                zm4 zm4Var = (zm4) obj;
+                zm4Var.k.getClass();
+                n17 n17Var = zm4Var.k;
+                long[] jArr = (long[]) n17Var.b;
+                long[] jArr2 = (long[]) n17Var.c;
+                int f = hic.f(jArr, hic.j((zm4Var.e * j) / 1000000, 0L, zm4Var.j - 1), false);
+                if (f == -1) {
+                    j3 = 0;
+                    j2 = 0;
+                } else {
+                    j2 = jArr[f];
+                    j3 = jArr2[f];
                 }
-                updatebusinessawaymessage.flags |= 1;
-                if (Y1 != null) {
-                    Y1.flags2 |= 8;
-                    TL_account.TL_businessAwayMessage tL_businessAwayMessage = new TL_account.TL_businessAwayMessage();
-                    Y1.business_away_message = tL_businessAwayMessage;
-                    tL_businessAwayMessage.offline_only = this.w;
-                    tL_businessAwayMessage.shortcut_id = d.a;
-                    tL_businessAwayMessage.recipients = this.c.f();
-                    Y1.business_away_message.schedule = updatebusinessawaymessage.message.schedule;
+                int i2 = zm4Var.e;
+                long j4 = (j2 * 1000000) / i2;
+                long j5 = this.b;
+                m4a m4aVar = new m4a(j4, j3 + j5);
+                if (j4 != j && f != jArr.length - 1) {
+                    int i3 = f + 1;
+                    return new j4a(m4aVar, new m4a((jArr[i3] * 1000000) / i2, j5 + jArr2[i3]));
                 }
-            } else if (Y1 != null) {
-                Y1.flags2 &= -9;
-                Y1.business_away_message = null;
-            }
-            getConnectionsManager().sendRequest(updatebusinessawaymessage, new xe(this, (byte) 2));
-            getMessagesStorage().l2(Y1, false);
+                return new j4a(m4aVar, m4aVar);
+            default:
+                return (j4a) obj;
         }
     }
 
     @Override
-    public final View createView(Context context) {
-        TL_account.TL_businessRecipients tL_businessRecipients;
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(ue6.M0(2131752811, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 6));
-        this.a = this.simpleActionBar.C(1, ue6.M0(2131745661, null), null, null);
-        Z(false);
-        FrameLayout frameLayout = new FrameLayout(context);
-        g51 g51Var = new g51(this, new rz(this, (byte) 8));
-        this.c = g51Var;
-        g51Var.h = this.s;
-        TL_account.TL_businessAwayMessage tL_businessAwayMessage = this.h;
-        if (tL_businessAwayMessage == null) {
-            tL_businessRecipients = null;
-        } else {
-            tL_businessRecipients = tL_businessAwayMessage.recipients;
-        }
-        g51Var.j(tL_businessRecipients);
-        vec vecVar = new vec(this, new c(this, (byte) 14), new ld0(this, (byte) 0), null);
-        this.b = vecVar;
-        vecVar.x1();
-        this.b.setSectionsDrawBackground(true);
-        vec vecVar2 = this.b;
-        vecVar2.g3.r = false;
-        frameLayout.addView(vecVar2, vxe.c(-1.0f, -1));
-        d0();
-        this.fragmentView = frameLayout;
-        return frameLayout;
-    }
-
-    public final void d0() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nd0.d0():void");
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        qec qecVar;
-        if (i == or7.F1) {
-            vec vecVar = this.b;
-            if (vecVar != null && (qecVar = vecVar.g3) != null) {
-                qecVar.O(true);
-            }
-            Z(true);
-        } else if (i == or7.E0) {
-            d0();
+    public final long h() {
+        switch (this.a) {
+            case 0:
+                return this.b;
+            case 1:
+                return ((zm4) this.c).b();
+            default:
+                return this.b;
         }
     }
 
-    @Override
-    public final ub9 getListViewForSimpleGlass() {
-        return this.b;
+    public nd0(long j) {
+        this(j, 0L);
+        this.a = (byte) 2;
     }
 
-    @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override
-    public final boolean onBackPressed(boolean z) {
-        if (b0()) {
-            if (z) {
-                if (!this.r) {
-                    c0();
-                    return false;
-                }
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = ue6.M0(2131743477, null);
-                hd hdVar = alertDialog$Builder.a;
-                hdVar.S = M0;
-                hdVar.U = ue6.M0(2131752793, null);
-                alertDialog$Builder.j(ue6.M0(2131754201, null), new ld0(this, (byte) 1));
-                alertDialog$Builder.g(ue6.M0(2131747294, null), new ld0(this, (byte) 2));
-                showDialog(hdVar);
-            }
-            return false;
-        }
-        return super.onBackPressed(z);
-    }
-
-    @Override
-    public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, or7.F1);
-        getNotificationCenter().b(this, or7.E0);
-        t59.f(this.currentAccount).h();
-        d0();
-        return super.onFragmentCreate();
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, or7.F1);
-        getNotificationCenter().n(this, or7.E0);
-        super.onFragmentDestroy();
-    }
-
-    @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public nd0(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
     }
 }

@@ -1,60 +1,84 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import android.widget.LinearLayout;
-public final class k3b extends LinearLayout {
-    private final Path a;
-    public final Matrix b;
-    public final RadialGradient c;
-    public final Paint d;
-    public final tl e;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
+public final class k3b implements Runnable {
+    public final byte a;
+    public final ky0[] b;
+    public final long c;
 
-    public k3b(Context context, Matrix matrix, RadialGradient radialGradient, Paint paint, tl tlVar) {
-        super(context);
-        this.b = matrix;
-        this.c = radialGradient;
-        this.d = paint;
-        this.e = tlVar;
-        this.a = new Path();
+    public k3b(ky0[] ky0VarArr, long j, byte b) {
+        this.a = b;
+        this.b = ky0VarArr;
+        this.c = j;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float M = gl.M(10.0f);
-        RectF rectF = gl.P;
-        rectF.set(0.0f, gl.M(2.0f) + 1, getWidth(), getHeight() + M);
-        this.a.rewind();
-        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.a);
-        Matrix matrix = this.b;
-        matrix.reset();
-        matrix.postTranslate(getWidth() / 2.0f, gl.M(100.0f));
-        this.c.setLocalMatrix(matrix);
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.d);
-        canvas.save();
-        canvas.translate(getWidth() / 2.0f, gl.M(100.0f));
-        wva.a(canvas, 0, this.e, getWidth(), gl.M(180.0f), 1.0f, 1.0f);
-        canvas.restore();
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e.a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e.b();
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        ky0[] ky0VarArr = this.b;
+        switch (b) {
+            case 0:
+                ky0VarArr[0].dismiss();
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    S.presentFragment(bw1.ga(j));
+                    return;
+                }
+                return;
+            case 1:
+                ky0VarArr[0].dismiss();
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    S2.presentFragment(new cc(j));
+                    return;
+                }
+                return;
+            case 2:
+                ky0VarArr[0].dismiss();
+                e S3 = LaunchActivity.S();
+                if (S3 != null) {
+                    S3.presentFragment(ProfileActivity.Q2(j));
+                    return;
+                }
+                return;
+            case 3:
+                ky0VarArr[0].dismiss();
+                e S4 = LaunchActivity.S();
+                if (S4 != null) {
+                    S4.presentFragment(ProfileActivity.Q2(j));
+                    return;
+                }
+                return;
+            case 4:
+                ky0VarArr[0].dismiss();
+                e S5 = LaunchActivity.S();
+                if (S5 != null) {
+                    S5.presentFragment(ProfileActivity.Q2(j));
+                    return;
+                }
+                return;
+            case 5:
+                ky0VarArr[0].dismiss();
+                e S6 = LaunchActivity.S();
+                if (S6 != null) {
+                    S6.presentFragment(bw1.ga(j));
+                    return;
+                }
+                return;
+            default:
+                ky0 ky0Var = ky0VarArr[0];
+                if (ky0Var != null) {
+                    ky0Var.dismiss();
+                }
+                e S7 = LaunchActivity.S();
+                if (S7 != null) {
+                    S7.presentFragment(bw1.ga(j));
+                    return;
+                }
+                return;
+        }
     }
 }

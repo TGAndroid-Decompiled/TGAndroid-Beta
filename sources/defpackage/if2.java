@@ -1,115 +1,92 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.text.Editable;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class if2 implements d22 {
-    public final j22 a;
-    public final TL_stories.TL_premium_boostsStatus b;
-    public final atb c;
-    public final l25 d;
-    public final long e;
-    public final oh1 f;
-    public final ki1 h;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public abstract class if2 extends LinearLayout {
+    public r99 a;
+    public ActionBarPopupWindow$ActionBarPopupWindowLayout b;
+    public FrameLayout c;
+    public int d;
+    public float e;
+    public float f;
+    public float h;
+    public float n;
+    public float r;
 
-    public if2(j22 j22Var, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus, atb atbVar, l25 l25Var, long j, oh1 oh1Var, ki1 ki1Var) {
-        this.a = j22Var;
-        this.b = tL_premium_boostsStatus;
-        this.c = atbVar;
-        this.d = l25Var;
-        this.e = j;
-        this.f = oh1Var;
-        this.h = ki1Var;
+    public final void a() {
+        FrameLayout frameLayout = this.c;
+        if (frameLayout != null) {
+            frameLayout.setTranslationY(this.h + this.n + this.r);
+        }
     }
 
-    @Override
-    public final boolean B0() {
-        System.currentTimeMillis();
-        return true;
-    }
-
-    @Override
-    public final void f0(Object obj) {
-        hf2 hf2Var = new hf2(obj, null, true, (byte) 1);
-        hf2Var.X1 = this.b;
-        hf2Var.a.a = this.c;
-        hf2Var.r1 = this.d;
-        hf2Var.h1(this.e);
-        hf2Var.K1 = new gf2(this.a, this.f, (byte) 1);
-        ?? obj2 = new Object();
-        obj2.a = true;
-        obj2.e = true;
-        this.h.showAsSheet(hf2Var, obj2);
-    }
-
-    @Override
-    public final void p(p1 p1Var) {
-        p1Var.run();
-    }
-
-    @Override
-    public final boolean x() {
-        return false;
-    }
-
-    @Override
-    public final void z0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        j22 j22Var = this.a;
-        try {
-            HashMap<Object, Object> selectedPhotos = j22Var.p1.getSelectedPhotos();
-            if (!selectedPhotos.isEmpty()) {
-                rr6 rr6Var = (rr6) selectedPhotos.values().iterator().next();
-                String str = rr6Var.h;
-                if (str == null) {
-                    str = rr6Var.I;
-                }
-                if (str != null) {
-                    File A = ud4.A(4);
-                    File file = new File(A, Utilities.b.nextInt() + ".jpg");
-                    Point c1 = gl.c1();
-                    Bitmap G = hq5.G(str, null, (float) c1.x, (float) c1.y, true);
-                    G.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
-                    hf2 hf2Var = new hf2(new q1d(file, file, ""), G, false, (byte) 0);
-                    hf2Var.X1 = this.b;
-                    hf2Var.a.a = this.c;
-                    hf2Var.r1 = this.d;
-                    hf2Var.H1 = false;
-                    hf2Var.G1 = false;
-                    hf2Var.p1 = 0.2f;
-                    hf2Var.h1(this.e);
-                    hf2Var.K1 = new gf2(j22Var, this.f, (byte) 0);
-                    ?? obj = new Object();
-                    obj.a = true;
-                    obj.e = true;
-                    this.h.showAsSheet(hf2Var, obj);
-                    j22Var.dismiss();
-                }
-            }
-        } catch (Throwable th) {
-            zd4.g(th, true);
+    public final void b() {
+        float f = (1.0f - this.f) * this.e;
+        this.b.setTranslationX(f);
+        FrameLayout frameLayout = this.c;
+        if (frameLayout != null) {
+            frameLayout.setTranslationX(f);
         }
     }
 
     @Override
-    public final void L() {
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
     }
 
     @Override
-    public final void b0() {
+    public final void onMeasure(int r23, int r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.if2.onMeasure(int, int):void");
     }
 
-    @Override
-    public final void q0(TLRPC.User user) {
+    public void setExpandSize(float f) {
+        this.b.setTranslationY(f);
+        this.n = f;
+        a();
     }
 
-    @Override
-    public final void n0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+    public void setMaxHeight(int i) {
+        this.d = i;
+    }
+
+    public void setPopupAlpha(float f) {
+        this.b.setAlpha(f);
+        FrameLayout frameLayout = this.c;
+        if (frameLayout != null) {
+            frameLayout.setAlpha(f);
+        }
+    }
+
+    public void setPopupWindowLayout(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setOnSizeChangedListener(new e92(this, actionBarPopupWindow$ActionBarPopupWindowLayout, (byte) 6));
+        if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
+            mo8 swipeBack = actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack();
+            swipeBack.y.add(new hf2(this, (byte) 0));
+        }
+    }
+
+    public void setReactionsLayout(r99 r99Var) {
+        this.a = r99Var;
+        if (r99Var != null) {
+            r99Var.setChatScrimView(this);
+        }
+    }
+
+    public void setReactionsTransitionProgress(float f) {
+        this.b.setReactionsTransitionProgress(f);
+        FrameLayout frameLayout = this.c;
+        if (frameLayout != null) {
+            frameLayout.setAlpha(f);
+            float f2 = (f * 0.5f) + 0.5f;
+            FrameLayout frameLayout2 = this.c;
+            frameLayout2.setPivotX(frameLayout2.getMeasuredWidth());
+            this.c.setPivotY(0.0f);
+            this.r = (1.0f - f) * (-this.b.getMeasuredHeight());
+            a();
+            this.c.setScaleX(f2);
+            this.c.setScaleY(f2);
+        }
     }
 }

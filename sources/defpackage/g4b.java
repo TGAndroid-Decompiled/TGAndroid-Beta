@@ -1,21 +1,22 @@
 package defpackage;
 
-import android.content.Context;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
 import android.view.View;
-public final class g4b extends gdc {
-    public static final int b = 0;
+public final class g4b extends ClickableSpan {
+    public final j3b a;
 
-    static {
-        gdc.h(new gdc());
+    public g4b(j3b j3bVar) {
+        this.a = j3bVar;
     }
 
     @Override
-    public final void b(android.view.View r32, defpackage.hdc r33, boolean r34, defpackage.qec r35, defpackage.vec r36) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g4b.b(android.view.View, hdc, boolean, qec, vec):void");
+    public final void onClick(View view) {
+        this.a.run();
     }
 
     @Override
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        return new h4b(i, atbVar, context);
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

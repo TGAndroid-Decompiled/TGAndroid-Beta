@@ -1,72 +1,81 @@
 package defpackage;
 
 import java.io.File;
-import java.util.ArrayList;
-public final class ds3 implements vhc {
-    public final byte a;
-    public final hs3 b;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.VideoEncodingService;
+import org.telegram.tgnet.TLRPC;
+public final class ds3 implements as7 {
+    public final int a;
+    public final File b;
+    public t87 c;
+    public final bs3 d;
+    public final cs3 e;
+    public final as3 f;
 
-    public ds3(hs3 hs3Var, byte b) {
-        this.a = b;
-        this.b = hs3Var;
+    public ds3(int i, wdb wdbVar, File file, bs3 bs3Var, cs3 cs3Var, as3 as3Var) {
+        this.a = i;
+        this.b = file;
+        this.d = bs3Var;
+        this.e = cs3Var;
+        this.f = as3Var;
+        if (this.c != null) {
+            return;
+        }
+        es7.f(i).a(this, es7.a2);
+        es7.f(i).a(this, es7.b2);
+        es7.f(i).a(this, es7.c2);
+        TLRPC.TL_message tL_message = new TLRPC.TL_message();
+        tL_message.id = 1;
+        tL_message.attachPath = file.getAbsolutePath();
+        this.c = new t87(i, tL_message, null, false, false);
+        wdbVar.s(new wl3(this, (byte) 4));
+    }
+
+    public final void a(boolean z) {
+        if (this.c == null) {
+            return;
+        }
+        int i = this.a;
+        es7.f(i).n(this, es7.a2);
+        es7.f(i).n(this, es7.b2);
+        es7.f(i).n(this, es7.c2);
+        if (z) {
+            MediaController.y().d(this.c);
+        }
+        this.c = null;
     }
 
     @Override
-    public final void a(Object obj) {
-        File file;
-        File file2;
-        byte b = this.a;
-        hs3 hs3Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                long currentTimeMillis = System.currentTimeMillis();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                for (int i = 0; i < arrayList.size(); i++) {
-                    ddb a = ((gs3) arrayList.get(i)).a();
-                    if ((!a.v() && ((file = a.L) == null || !file.exists())) || currentTimeMillis - a.d > 604800000) {
-                        arrayList3.add(a);
-                    } else {
-                        arrayList4.add(a);
-                        arrayList2.add(Long.valueOf(a.b));
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == es7.a2) {
+            t87 t87Var = (t87) objArr[0];
+        } else if (i == es7.b2) {
+            if (((t87) objArr[0]) == this.c) {
+                String str = (String) objArr[1];
+                ((Long) objArr[2]).getClass();
+                long longValue = ((Long) objArr[3]).longValue();
+                Float f = (Float) objArr[4];
+                f.getClass();
+                this.e.a(f);
+                if (longValue > 0) {
+                    this.d.run();
+                    VideoEncodingService videoEncodingService = VideoEncodingService.e;
+                    if (videoEncodingService != null) {
+                        videoEncodingService.stopSelf();
                     }
+                    a(false);
                 }
-                hs3Var.c(arrayList3);
-                hs3Var.f = false;
-                hs3Var.e = true;
-                ebb O1 = fg7.s1(hs3Var.a).O1();
-                int size = arrayList4.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj2 = arrayList4.get(i2);
-                    i2++;
-                    dbb dbbVar = new dbb(O1, (ddb) obj2);
-                    O1.c(dbbVar.K, dbbVar, O1.b, false);
+            }
+        } else if (i == es7.c2 && ((t87) objArr[0]) == this.c) {
+            a(false);
+            try {
+                File file = this.b;
+                if (file != null) {
+                    file.delete();
                 }
-                or7.f(O1.a).k(328, new Object[0]);
-                return;
-            default:
-                ArrayList arrayList5 = (ArrayList) obj;
-                hs3Var.getClass();
-                long currentTimeMillis2 = System.currentTimeMillis();
-                ArrayList arrayList6 = new ArrayList();
-                ArrayList arrayList7 = new ArrayList();
-                for (int i3 = 0; i3 < arrayList5.size(); i3++) {
-                    ddb a2 = ((gs3) arrayList5.get(i3)).a();
-                    if ((!a2.v() && ((file2 = a2.L) == null || !file2.exists())) || (!a2.g ? currentTimeMillis2 - a2.d > 604800000 : currentTimeMillis2 > a2.J)) {
-                        arrayList7.add(a2);
-                    } else {
-                        hs3Var.b.add(a2);
-                        arrayList6.add(Long.valueOf(a2.b));
-                    }
-                }
-                hs3Var.c(arrayList7);
-                hs3Var.d = false;
-                hs3Var.c = true;
-                or7.f(hs3Var.a).k(331, new Object[0]);
-                return;
+            } catch (Exception unused) {
+            }
+            this.f.run();
         }
     }
 }

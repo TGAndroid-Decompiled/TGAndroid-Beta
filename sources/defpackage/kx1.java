@@ -1,138 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.os.SystemClock;
-import android.view.MotionEvent;
-import android.widget.ImageView;
+import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.a;
-public final class kx1 extends ImageView {
+public final class kx1 implements View.OnLongClickListener {
     public final byte a;
     public final ChatActivityEnterView b;
 
-    public kx1(ChatActivityEnterView chatActivityEnterView, Context context, byte b) {
-        super(context);
+    public kx1(ChatActivityEnterView chatActivityEnterView, byte b) {
         this.a = b;
         this.b = chatActivityEnterView;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                if (getAlpha() >= 0.5f && this.b.y1 <= 0.0f) {
-                    return super.dispatchTouchEvent(motionEvent);
-                }
-                return false;
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = this.b;
-                if (chatActivityEnterView.y1 < 1.0f) {
-                    long uptimeMillis = SystemClock.uptimeMillis();
-                    long j = chatActivityEnterView.B7;
-                    if (uptimeMillis < j) {
-                        postInvalidateDelayed(Math.max(1L, j - SystemClock.uptimeMillis()));
-                        return;
-                    } else if (chatActivityEnterView.y1 > 0.0f) {
-                        int saveLayerAlpha = canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - chatActivityEnterView.y1) * 255.0f));
-                        super.draw(canvas);
-                        canvas.restoreToCount(saveLayerAlpha);
-                        return;
-                    } else {
-                        super.draw(canvas);
-                        return;
-                    }
-                }
-                return;
-            default:
-                super.draw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 1:
-                super.onLayout(z, i, i2, i3, i4);
-                post(new uw1(this.b, (byte) 25));
-                return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 3:
-                if (getAlpha() <= 0.0f) {
-                    return false;
-                }
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    @Override
-    public final void setAlpha(float f) {
+    public final boolean onLongClick(View view) {
         byte b = this.a;
         ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
-            case 1:
-                super.setAlpha(f);
-                rx1 rx1Var = chatActivityEnterView.y2;
-                if (rx1Var != null) {
-                    rx1Var.setTranslationX(rx1Var.a);
-                    return;
-                }
-                return;
-            case 2:
-                super.setAlpha(f);
-                rx1 rx1Var2 = chatActivityEnterView.y2;
-                if (rx1Var2 != null) {
-                    rx1Var2.setTranslationX(rx1Var2.a);
-                    return;
-                }
-                return;
-            case 3:
-                super.setAlpha(f);
-                a aVar = chatActivityEnterView.a1;
-                if (aVar != null) {
-                    aVar.invalidate();
-                    return;
-                }
-                return;
+            case 0:
+                int i = ChatActivityEnterView.Y7;
+                return chatActivityEnterView.k1(view);
             default:
-                super.setAlpha(f);
-                return;
-        }
-    }
-
-    @Override
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 3:
-                super.setVisibility(i);
-                a aVar = this.b.a1;
-                if (aVar != null) {
-                    aVar.invalidate();
-                    return;
+                int i2 = ChatActivityEnterView.Y7;
+                vy1 vy1Var = chatActivityEnterView.F0;
+                if (vy1Var != null && vy1Var.length() > 0) {
+                    return chatActivityEnterView.k1(view);
                 }
-                return;
-            default:
-                super.setVisibility(i);
-                return;
+                return false;
         }
     }
 }

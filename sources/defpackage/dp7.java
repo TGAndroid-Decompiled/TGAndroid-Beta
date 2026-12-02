@@ -1,74 +1,14 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.KeyEvent;
-import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
-public final class dp7 extends AnimatedPhoneNumberEditText {
-    public final byte d2;
-    public final ep7 e2;
+import android.view.View;
+public interface dp7 {
+    void k(int i, View view);
 
-    public dp7(ep7 ep7Var, Context context, byte b) {
-        super(context);
-        this.d2 = b;
-        this.e2 = ep7Var;
-    }
+    void m(View view, int i, int i2, int i3, int i4, int i5);
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.d2) {
-            case 1:
-                this.N1.setColor(etb.w0(null, etb.H6, false));
-                super.onDraw(canvas);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
-    }
+    boolean n(View view, View view2, int i, int i2);
 
-    @Override
-    public final void onFocusChanged(boolean z, int i, Rect rect) {
-        byte b = this.d2;
-        float f = 1.0f;
-        ep7 ep7Var = this.e2;
-        switch (b) {
-            case 0:
-                super.onFocusChanged(z, i, rect);
-                sy7 sy7Var = ep7Var.o1;
-                if (!z && !ep7Var.F1.isFocused()) {
-                    f = 0.0f;
-                }
-                sy7Var.b(f, f, true);
-                return;
-            default:
-                super.onFocusChanged(z, i, rect);
-                sy7 sy7Var2 = ep7Var.o1;
-                if (!z && !ep7Var.D1.isFocused()) {
-                    f = 0.0f;
-                }
-                sy7Var2.b(f, f, true);
-                return;
-        }
-    }
+    void q(View view, View view2, int i, int i2);
 
-    @Override
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        switch (this.d2) {
-            case 1:
-                if (i == 67) {
-                    ep7 ep7Var = this.e2;
-                    if (ep7Var.F1.length() == 0) {
-                        ep7Var.D1.requestFocus();
-                        dp7 dp7Var = ep7Var.D1;
-                        dp7Var.setSelection(dp7Var.length());
-                        ep7Var.D1.dispatchKeyEvent(keyEvent);
-                    }
-                }
-                return super.onKeyDown(i, keyEvent);
-            default:
-                return super.onKeyDown(i, keyEvent);
-        }
-    }
+    void r(View view, int i, int i2, int[] iArr, int i3);
 }

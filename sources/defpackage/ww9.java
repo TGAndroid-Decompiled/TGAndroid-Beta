@@ -1,10 +1,11 @@
 package defpackage;
-public final class ww9 {
-    public final String a;
-    public final String b;
-
-    public ww9(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+public final class ww9 extends rr4 {
+    @Override
+    public final void g(dr4 dr4Var) {
+        cr4 a = dr4Var.a();
+        a.Q = 0;
+        a.R = 0;
+        a.t = 8192;
+        super.g(new dr4(a));
     }
 }

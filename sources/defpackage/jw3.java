@@ -1,14 +1,19 @@
 package defpackage;
-public interface jw3 {
-    void b(n28 n28Var);
 
-    void d();
+import android.app.Dialog;
+import android.content.Context;
+public final class jw3 extends Dialog {
+    public final ov0 a;
 
-    void e();
+    public jw3(ov0 ov0Var, Context context) {
+        super(context);
+        this.a = ov0Var;
+    }
 
-    void f();
-
-    void g(int i, long j);
-
-    void h(m94 m94Var, qbc qbcVar);
+    @Override
+    public final void dismiss() {
+        kw3 kw3Var = (kw3) this.a.b;
+        kw3Var.a.m(false);
+        kw3Var.a.f();
+    }
 }

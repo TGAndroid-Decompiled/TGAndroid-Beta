@@ -1,10 +1,19 @@
 package defpackage;
-public final class qrd {
-    public final u3e a;
-    public final w64 b;
+public final class qrd extends qid {
+    public final transient Object[] e;
 
-    public qrd(u3e u3eVar, w64 w64Var) {
-        this.a = u3eVar;
-        this.b = w64Var;
+    public qrd(Object[] objArr) {
+        super((byte) 2);
+        this.e = objArr;
+    }
+
+    @Override
+    public final java.lang.Object get(java.lang.Object r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qrd.get(java.lang.Object):java.lang.Object");
+    }
+
+    @Override
+    public final int size() {
+        return 1;
     }
 }

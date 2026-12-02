@@ -1,83 +1,89 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class anf extends afc implements ListIterator {
-    public final int b;
-    public int c;
-    public final rpf d;
+import java.security.AccessController;
+import java.security.PrivilegedActionException;
+import sun.misc.Unsafe;
+public final class anf extends tff {
+    public static final Unsafe a;
+    public static final long b;
+    public static final long c;
+    public static final long d;
+    public static final long e;
+    public static final long f;
 
-    public anf(rpf rpfVar, int i) {
-        super((byte) 4);
-        int size = rpfVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = rpfVar;
-            return;
+    static {
+        Unsafe unsafe;
+        try {
+            try {
+                unsafe = Unsafe.getUnsafe();
+            } catch (SecurityException unused) {
+                unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 6));
+            }
+            try {
+                c = unsafe.objectFieldOffset(dnf.class.getDeclaredField("c"));
+                b = unsafe.objectFieldOffset(dnf.class.getDeclaredField("b"));
+                d = unsafe.objectFieldOffset(dnf.class.getDeclaredField("a"));
+                e = unsafe.objectFieldOffset(bnf.class.getDeclaredField("a"));
+                f = unsafe.objectFieldOffset(bnf.class.getDeclaredField("b"));
+                a = unsafe;
+            } catch (NoSuchFieldException e2) {
+                knb.h(e2);
+            } catch (RuntimeException e3) {
+                throw e3;
+            }
+        } catch (PrivilegedActionException e4) {
+            rkc.f("Could not initialize intrinsics", e4.getCause());
         }
-        dt3.g(odf.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    public final xmf a(dnf dnfVar) {
+        xmf xmfVar;
+        xmf xmfVar2 = xmf.d;
+        do {
+            xmfVar = dnfVar.b;
+            if (xmfVar2 == xmfVar) {
+                break;
+            }
+        } while (!e(dnfVar, xmfVar, xmfVar2));
+        return xmfVar;
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
+    public final bnf b(dnf dnfVar) {
+        bnf bnfVar;
+        bnf bnfVar2 = bnf.c;
+        do {
+            bnfVar = dnfVar.c;
+            if (bnfVar2 == bnfVar) {
+                break;
+            }
+        } while (!g(dnfVar, bnfVar, bnfVar2));
+        return bnfVar;
     }
 
     @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
+    public final void c(bnf bnfVar, bnf bnfVar2) {
+        a.putObject(bnfVar, f, bnfVar2);
     }
 
     @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        a95.m();
-        return null;
+    public final void d(bnf bnfVar, Thread thread) {
+        a.putObject(bnfVar, e, thread);
     }
 
     @Override
-    public final int nextIndex() {
-        return this.c;
+    public final boolean e(dnf dnfVar, xmf xmfVar, xmf xmfVar2) {
+        return xff.a(a, dnfVar, b, xmfVar, xmfVar2);
     }
 
     @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        a95.m();
-        return null;
+    public final boolean f(dnf dnfVar, Object obj, Object obj2) {
+        return xff.a(a, dnfVar, d, obj, obj2);
     }
 
     @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final boolean g(dnf dnfVar, bnf bnfVar, bnf bnfVar2) {
+        return xff.a(a, dnfVar, c, bnfVar, bnfVar2);
     }
 }

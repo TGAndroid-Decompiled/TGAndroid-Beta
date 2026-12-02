@@ -1,97 +1,126 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class hk1 implements fk1 {
-    public final long a;
-    public final long b;
-    public final boolean c;
-    public final z16 d;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.style.RelativeSizeSpan;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
+public final class hk1 extends LinearLayout {
+    public final LinearLayout a;
+    public final LinearLayout[] b;
+    public final nm[] c;
+    public final TextView[] d;
+    public final TextView e;
+    public final DecimalFormat f;
 
-    public hk1(long j, long j2, boolean z, z16 z16Var) {
-        boolean z2;
-        if (j != -9223372036854775807L && j2 != -9223372036854775807L && j > j2) {
-            z2 = false;
-        } else {
-            z2 = true;
+    public hk1(Context context, stb stbVar) {
+        super(context);
+        this.b = new LinearLayout[2];
+        this.c = new nm[2];
+        this.d = new TextView[2];
+        setOrientation(1);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.a = linearLayout;
+        linearLayout.setOrientation(1);
+        addView(linearLayout, tye.k(22.0f, 9.0f, 22.0f, 0.0f, -1, -2));
+        for (int i = 0; i < 2; i++) {
+            this.b[i] = new LinearLayout(context);
+            this.b[i].setOrientation(0);
+            this.a.addView(this.b[i], tye.p(-1, -2, 1.0f, 119));
+            this.c[i] = new nm(context);
+            this.c[i].setTypeface(ol.o());
+            this.c[i].setTextSize(1, 16.0f);
+            vub.X(this.c[i], xtb.G6, stbVar);
+            this.b[i].addView(this.c[i], tye.t(-2, -2, 80, 0, 0, 5, 0));
+            this.d[i] = new nm(context);
+            this.d[i].setTextSize(1, 11.5f);
+            vub.X(this.d[i], xtb.y6, stbVar);
+            this.b[i].addView(this.d[i], tye.r(-2, -2, 80));
         }
-        y1f.f(z2);
-        this.a = j;
-        this.b = j2;
-        this.c = z;
-        this.d = z16Var;
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 13.0f);
+        vub.X(textView, xtb.y6, stbVar);
+        addView(textView, tye.t(-1, -2, 55, 22, 5, 22, 9));
+        DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
+        decimalFormatSymbols.setDecimalSeparator('.');
+        DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
+        this.f = decimalFormat;
+        decimalFormat.setMinimumFractionDigits(2);
+        decimalFormat.setMaximumFractionDigits(12);
+        decimalFormat.setGroupingUsed(false);
     }
 
     @Override
-    public final jq4 a() {
-        return null;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && hk1.class == obj.getClass()) {
-                hk1 hk1Var = (hk1) obj;
-                if (this.a == hk1Var.a && this.b == hk1Var.b && this.c == hk1Var.c && Objects.equals(this.d, hk1Var.d)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        int b = (((tye.b(this.b) + ((tye.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
-        z16 z16Var = this.d;
-        if (z16Var != null) {
-            i = z16Var.hashCode();
-        } else {
-            i = 0;
-        }
-        return b + i;
-    }
-
-    public final String toString() {
-        Object valueOf;
-        String n;
+    public void set(gk1 gk1Var) {
         String str;
-        StringBuilder sb = new StringBuilder("Chapter: startTimeMs=");
-        long j = this.a;
-        if (j == -9223372036854775807L) {
-            valueOf = "UNSET";
-        } else {
-            valueOf = Long.valueOf(j);
+        long j;
+        int i;
+        int indexOf;
+        this.e.setText(gk1Var.c);
+        int i2 = 0;
+        while (i2 < 2) {
+            if (i2 == 0) {
+                str = gk1Var.b;
+                j = gk1Var.e;
+            } else {
+                str = gk1Var.h;
+                j = gk1Var.j;
+            }
+            LinearLayout[] linearLayoutArr = this.b;
+            if (i2 == 0 && !gk1Var.a) {
+                linearLayoutArr[i2].setVisibility(8);
+            } else if (i2 == 1 && !gk1Var.g) {
+                linearLayoutArr[i2].setVisibility(8);
+            } else {
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(jg4.o(str, " "));
+                boolean equalsIgnoreCase = "TON".equalsIgnoreCase(str);
+                TextView[] textViewArr = this.c;
+                if (equalsIgnoreCase) {
+                    String format = this.f.format(gk1Var.d / 1.0E9d);
+                    int indexOf2 = format.indexOf(46);
+                    i = i2;
+                    if (indexOf2 >= 0) {
+                        spannableStringBuilder.append((CharSequence) pf6.E((long) Math.floor(gk1Var.d / 1.0E9d), ' '));
+                        spannableStringBuilder.append((CharSequence) format.substring(indexOf2));
+                    } else {
+                        spannableStringBuilder.append((CharSequence) format);
+                    }
+                    spannableStringBuilder = jk1.L(spannableStringBuilder, textViewArr[i].getPaint(), 1.05f, 0.0f, true);
+                } else {
+                    i = i2;
+                    if ("XTR".equalsIgnoreCase(str)) {
+                        if (i == 0) {
+                            spannableStringBuilder.append((CharSequence) pf6.E(gk1Var.d, ' '));
+                        } else {
+                            spannableStringBuilder.append((CharSequence) f5b.H0(gk1Var.i, 0.8f, ' '));
+                        }
+                        spannableStringBuilder = f5b.b1(false, spannableStringBuilder, 0.7f, null);
+                    } else {
+                        spannableStringBuilder.append((CharSequence) Long.toString(gk1Var.d));
+                    }
+                }
+                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
+                if ("TON".equalsIgnoreCase(str) && (indexOf = TextUtils.indexOf(spannableStringBuilder2, ".")) >= 0) {
+                    spannableStringBuilder2.setSpan(new RelativeSizeSpan(0.8125f), indexOf, spannableStringBuilder2.length(), 33);
+                }
+                linearLayoutArr[i].setVisibility(0);
+                textViewArr[i].setText(spannableStringBuilder2);
+                TextView textView = this.d[i];
+                textView.setText("≈" + aj0.h().e(j, gk1Var.f));
+                i2 = i + 1;
+            }
+            i = i2;
+            i2 = i + 1;
         }
-        sb.append(valueOf);
-        long j2 = this.b;
-        String str2 = "";
-        if (j2 == -9223372036854775807L) {
-            n = "";
-        } else {
-            n = rw6.n(j2, ", endTimeMs=");
-        }
-        sb.append(n);
-        if (!this.c) {
-            str = "";
-        } else {
-            str = ", hidden";
-        }
-        sb.append(str);
-        z16 z16Var = this.d;
-        if (z16Var != null) {
-            str2 = ", title=" + z16Var;
-        }
-        sb.append(str2);
-        return sb.toString();
-    }
-
-    @Override
-    public final void b(ow6 ow6Var) {
     }
 }

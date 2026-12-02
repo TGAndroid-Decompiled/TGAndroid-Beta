@@ -1,30 +1,40 @@
 package defpackage;
-public final class bs3 implements qy2 {
-    public final qy2 a;
-    public final Throwable b;
 
-    public bs3(qy2 qy2Var, Throwable th) {
-        this.a = qy2Var;
-        this.b = th;
+import java.io.File;
+import org.telegram.messenger.MediaController;
+public final class bs3 implements Runnable {
+    public final byte a;
+    public final gs3 b;
+    public final File c;
+
+    public bs3(gs3 gs3Var, File file, byte b) {
+        this.a = b;
+        this.b = gs3Var;
+        this.c = file;
     }
 
     @Override
-    public final Object fold(Object obj, gu4 gu4Var) {
-        return this.a.fold(obj, gu4Var);
-    }
-
-    @Override
-    public final oy2 get(py2 py2Var) {
-        return this.a.get(py2Var);
-    }
-
-    @Override
-    public final qy2 minusKey(py2 py2Var) {
-        return this.a.minusKey(py2Var);
-    }
-
-    @Override
-    public final qy2 plus(qy2 qy2Var) {
-        return this.a.plus(qy2Var);
+    public final void run() {
+        byte b = this.a;
+        File file = this.c;
+        gs3 gs3Var = this.b;
+        switch (b) {
+            case 0:
+                if (gs3Var.c && gs3Var.r != null) {
+                    MediaController.f0(file.getAbsolutePath(), gs3Var.getContext(), 1, null, null, new cs3(gs3Var, (byte) 1));
+                    return;
+                }
+                return;
+            case 1:
+                gs3Var.r.c(file);
+                if (gs3Var.c && gs3Var.r != null) {
+                    ol.d3(new bs3(gs3Var, file, (byte) 2));
+                    return;
+                }
+                return;
+            default:
+                MediaController.f0(file.getAbsolutePath(), gs3Var.getContext(), 0, null, null, new cs3(gs3Var, (byte) 2));
+                return;
+        }
     }
 }

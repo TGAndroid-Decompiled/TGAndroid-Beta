@@ -1,14 +1,12 @@
 package defpackage;
-public final class og3 {
-    public String a;
-    public String b;
-    public byte c;
-    public byte d;
-    public boolean e;
-    public boolean f;
-    public byte g;
-    public int h;
-    public boolean i;
-    public boolean j;
-    public int k = -1;
+public interface og3 {
+    void a(oqb oqbVar, oqb oqbVar2, int i);
+
+    char b();
+
+    int c();
+
+    int d(ng3 ng3Var, ng3 ng3Var2);
+
+    char e();
 }

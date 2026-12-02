@@ -1,43 +1,31 @@
 package defpackage;
-public final class ia8 implements Runnable {
-    public final byte a;
-    public final sa8 b;
 
-    public ia8(sa8 sa8Var, byte b) {
-        this.a = b;
-        this.b = sa8Var;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import org.telegram.ui.ActionBar.e;
+public final class ia8 extends z57 {
+    public final ob8 W;
+
+    public ia8(ob8 ob8Var, Context context, long j, e eVar, w73 w73Var) {
+        super(context, j, 0L, eVar, w73Var);
+        this.W = ob8Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        sa8 sa8Var = this.b;
-        switch (b) {
-            case 0:
-                ya8 ya8Var = sa8Var.x;
-                ta8 ta8Var = ya8Var.G1;
-                if (ta8Var != null) {
-                    ohb ohbVar = ((fhb) ta8Var).d;
-                    ohbVar.Z0 = false;
-                    ohbVar.U();
-                }
-                ya8Var.c1(false);
-                ya8Var.X2 = true;
-                ya8Var.A0.E(true);
-                return;
-            case 1:
-                ya8 ya8Var2 = sa8Var.x;
-                ya8Var2.J3 = true;
-                ya8Var2.setActive(false);
-                return;
-            case 2:
-                ya8 ya8Var3 = sa8Var.x;
-                ya8Var3.J3 = true;
-                ya8Var3.setActive(false);
-                return;
-            default:
-                ((fhb) sa8Var.x.G1).g(false);
-                return;
+    public final void f(Canvas canvas, Rect rect, float f) {
+        ob8 ob8Var = this.W;
+        qp qpVar = ob8Var.J1;
+        qpVar.j(getX(), -getY(), getX() + getMeasuredWidth(), (-getY()) + getMeasuredHeight());
+        RectF rectF = ol.P;
+        rectF.set(rect);
+        rectF.offset(0.0f, 0.0f);
+        canvas.drawRoundRect(rectF, f, f, (Paint) qpVar.a);
+        canvas.drawRoundRect(rectF, f, f, ob8Var.h2);
+        if (rectF.top < getMeasuredHeight() - 1) {
+            canvas.drawRect(0.0f, getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight() - 1, ob8Var.v0.e("paintDivider"));
         }
     }
 }

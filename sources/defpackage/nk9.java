@@ -2,42 +2,69 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.text.SpannableStringBuilder;
 import android.view.View;
-import java.util.HashSet;
-public final class nk9 extends View implements xsb {
-    public final atb a;
-    public final Paint b;
-    public xk0 c;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class nk9 extends View {
+    public final op9 a;
+    public final int b;
+    public boolean c;
+    public boolean d;
+    public final ni7 e;
+    public final qk9 f;
 
-    public nk9(Context context, atb atbVar) {
+    public nk9(qk9 qk9Var, Context context, TL_keyboard.PageButton pageButton, int i) {
         super(context);
-        this.b = new Paint();
-        this.a = atbVar;
-        updateColors();
+        this.f = qk9Var;
+        this.b = i;
+        int i2 = qk9Var.n;
+        int d = z00.d(32.0f, ol.q.x, ol.M(240.0f));
+        stb stbVar = qk9Var.r;
+        ua9 ua9Var = new ua9(this, (byte) 9);
+        rq9 rq9Var = new rq9(i2, d, stbVar);
+        SpannableStringBuilder l = rq9Var.l(pageButton.text, rq9.Q(16, 13));
+        TL_keyboard.InlineButtonType inlineButtonType = pageButton.type;
+        op9 op9Var = new op9(rq9Var, d, l, pageButton, inlineButtonType, pageButton.style, inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeDisabled, false, false, false, false, Boolean.FALSE, ua9Var);
+        this.a = op9Var;
+        this.e = new ni7(this, i, (byte) 15);
+        op9Var.e = op9Var.h();
+        setContentDescription(wr9.l(pageButton.text));
+        setClickable(true);
+        setLongClickable(true);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(etb.wl));
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.a.k(this);
     }
 
-    public xk0 getRow() {
-        return this.c;
+    @Override
+    public final void onDetachedFromWindow() {
+        ol.r(this.e);
+        this.a.a.h(this);
+        super.onDetachedFromWindow();
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, gl.M(6.0f), getMeasuredWidth(), gl.M(6.0f) + 1, this.b);
+        super.onDraw(canvas);
+        canvas.save();
+        int height = getHeight();
+        op9 op9Var = this.a;
+        canvas.translate(0.0f, (height - op9Var.c()) / 2.0f);
+        op9Var.a(canvas);
+        canvas.restore();
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(6.0f) + 1);
+        op9 op9Var = this.a;
+        setMeasuredDimension(op9Var.e, ol.M(8.0f) + op9Var.c());
     }
 
     @Override
-    public final void updateColors() {
-        this.b.setColor(etb.v0(etb.wl, this.a));
+    public final boolean onTouchEvent(android.view.MotionEvent r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nk9.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

@@ -1,108 +1,48 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
-public final class zqf extends tnf implements RandomAccess {
-    public static final zqf d = new zqf(new Object[0], 0, false);
-    public Object[] b;
-    public int c;
+import android.graphics.Bitmap;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class zqf extends c4 {
+    public static final Parcelable.Creator<zqf> CREATOR = new lbf((byte) 28);
+    public final float[] a;
+    public final Bitmap b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int h;
 
-    public zqf(Object[] objArr, int i, boolean z) {
-        super(z);
-        this.b = objArr;
+    public zqf(float[] fArr, Bitmap bitmap, int i, int i2, int i3, int i4, int i5) {
+        this.a = fArr;
+        this.b = bitmap;
         this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
+        this.h = i5;
     }
 
     @Override
-    public final void add(int i, Object obj) {
-        int i2;
-        h();
-        if (i >= 0 && i <= (i2 = this.c)) {
-            int i3 = i + 1;
-            Object[] objArr = this.b;
-            if (i2 < objArr.length) {
-                System.arraycopy(objArr, i, objArr, i3, i2 - i);
-            } else {
-                Object[] objArr2 = new Object[rw6.z(i2, 3, 2, 1)];
-                System.arraycopy(objArr, 0, objArr2, 0, i);
-                System.arraycopy(this.b, i, objArr2, i3, this.c - i);
-                this.b = objArr2;
-            }
-            this.b[i] = obj;
-            this.c++;
-            ((AbstractList) this).modCount++;
-            return;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        float[] fArr = this.a;
+        if (fArr != null) {
+            int r2 = w4f.r(parcel, 1);
+            parcel.writeFloatArray(fArr);
+            w4f.s(parcel, r2);
         }
-        dt3.g(m00.h(i, this.c, "Index:", ", Size:"));
-    }
-
-    @Override
-    public final Object get(int i) {
-        i(i);
-        return this.b[i];
-    }
-
-    public final void i(int i) {
-        if (i >= 0 && i < this.c) {
-            return;
-        }
-        dt3.g(m00.h(i, this.c, "Index:", ", Size:"));
-    }
-
-    @Override
-    public final Object remove(int i) {
-        int i2;
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj = objArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(objArr, i + 1, objArr, i, (i2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return obj;
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj2 = objArr[i];
-        objArr[i] = obj;
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override
-    public final int size() {
-        return this.c;
-    }
-
-    @Override
-    public final lpf zzg(int i) {
-        if (i >= this.c) {
-            return new zqf(Arrays.copyOf(this.b, i), this.c, true);
-        }
-        af8.d();
-        return null;
-    }
-
-    @Override
-    public final boolean add(Object obj) {
-        h();
-        int i = this.c;
-        Object[] objArr = this.b;
-        if (i == objArr.length) {
-            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
-            this.b = objArr;
-        }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        objArr[i2] = obj;
-        ((AbstractList) this).modCount++;
-        return true;
+        w4f.k(parcel, 2, this.b, i);
+        w4f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        w4f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        w4f.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        w4f.q(parcel, 6, 4);
+        parcel.writeInt(this.f);
+        w4f.q(parcel, 7, 4);
+        parcel.writeInt(this.h);
+        w4f.s(parcel, r);
     }
 }

@@ -1,28 +1,17 @@
 package defpackage;
-public final class ffe extends afc {
-    public boolean b;
-    public final Object c;
+public final class ffe implements xv7 {
+    public static final ffe a = new Object();
 
-    public ffe(Object obj) {
-        super((byte) 12);
-        this.c = obj;
+    static {
+        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)));
     }
 
     @Override
-    public final boolean hasNext() {
-        if (!this.b) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (!this.b) {
-            this.b = true;
-            return this.c;
-        }
-        a95.m();
-        return null;
+        throw new ClassCastException();
     }
 }

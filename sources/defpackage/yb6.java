@@ -1,23 +1,18 @@
 package defpackage;
 
-import java.util.concurrent.ConcurrentLinkedQueue;
-import org.telegram.ui.Dictation.DictationAsr;
+import android.os.Looper;
 public final class yb6 {
-    public final na5 a;
-    public boolean c;
-    public volatile boolean d;
-    public Thread e;
-    public final ConcurrentLinkedQueue b = new ConcurrentLinkedQueue();
-    public long f = 1;
+    public final hi5 a;
+    public volatile wb6 b;
 
-    public yb6(na5 na5Var) {
-        this.a = na5Var;
+    public yb6(Looper looper, Object obj, String str) {
+        this.a = new hi5(looper);
+        v2f.i(obj, "Listener must not be null");
+        v2f.f(str);
+        this.b = new wb6(obj, str);
     }
 
-    public static boolean a() {
-        if (!DictationAsr.G() || !fg7.e1().getBoolean("asr_live_captions", false)) {
-            return false;
-        }
-        return true;
+    public final void a(xb6 xb6Var) {
+        this.a.execute(new pv4(this, xb6Var, (byte) 15));
     }
 }

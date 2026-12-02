@@ -1,36 +1,73 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
-public final class pq8 extends View implements xsb {
-    public TextPaint a;
-    public int b;
+import android.graphics.RectF;
+import android.widget.ImageView;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.b0;
+public final class pq8 extends eq8 {
+    public final byte r = 0;
+    public final lc9 s;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        TextPaint textPaint = this.a;
-        canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, textPaint);
-        sp8.d().f(-gl.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - gl.M(1.5f), sp8.d().e());
-        float descent = textPaint.descent();
-        canvas.drawText("+" + this.b, measuredWidth, (int) (measuredHeight - ((textPaint.ascent() + descent) / 2.0f)), textPaint);
+    public pq8(b0 b0Var, Context context) {
+        super(context, null);
+        this.s = b0Var;
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            this.a.setColor(etb.w0(null, etb.a7, false));
-            invalidate();
-        } catch (Exception e) {
-            zd4.g(e, true);
+    public final void dispatchDraw(Canvas canvas) {
+        stb stbVar;
+        boolean o;
+        stb stbVar2;
+        byte b = this.r;
+        lc9 lc9Var = this.s;
+        ImageView imageView = this.c;
+        switch (b) {
+            case 0:
+                RectF rectF = ol.P;
+                rectF.set(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
+                qq8 qq8Var = (qq8) ((ly0) lc9Var).d;
+                qq8Var.g2.d(0, 0.0f, 0, getMeasuredWidth(), -this.f.e, qq8Var.V1);
+                canvas.drawRoundRect(rectF, ol.M(8.0f), ol.M(8.0f), qq8Var.g2.f);
+                super.dispatchDraw(canvas);
+                return;
+            default:
+                float M = ol.M(10.0f);
+                RectF rectF2 = ol.P;
+                rectF2.set(imageView.getLeft(), imageView.getTop(), imageView.getRight(), imageView.getBottom());
+                PremiumPreviewFragment premiumPreviewFragment = ((b0) lc9Var).c;
+                premiumPreviewFragment.T.reset();
+                premiumPreviewFragment.T.postScale(1.0f, premiumPreviewFragment.O / 100.0f, 0.0f, 0.0f);
+                premiumPreviewFragment.T.postTranslate(0.0f, -this.f.e);
+                premiumPreviewFragment.S.setLocalMatrix(premiumPreviewFragment.T);
+                canvas.drawRoundRect(rectF2, M, M, premiumPreviewFragment.U);
+                stbVar = ((e) premiumPreviewFragment).resourceProvider;
+                if (stbVar != null) {
+                    stbVar2 = ((e) premiumPreviewFragment).resourceProvider;
+                    o = stbVar2.b();
+                } else {
+                    o = xtb.I.o();
+                }
+                if (o) {
+                    float M2 = ol.M(1.0f);
+                    premiumPreviewFragment.R.setStrokeWidth(M2);
+                    canvas.save();
+                    canvas.translate(rectF2.left, rectF2.top);
+                    rectF2.offset(-rectF2.left, -rectF2.top);
+                    float f = M2 / 2.0f;
+                    rectF2.inset(f, f);
+                    canvas.drawRoundRect(rectF2, M, M, premiumPreviewFragment.R);
+                    canvas.restore();
+                }
+                super.dispatchDraw(canvas);
+                return;
         }
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public pq8(ly0 ly0Var, Context context, stb stbVar) {
+        super(context, stbVar);
+        this.s = ly0Var;
     }
 }

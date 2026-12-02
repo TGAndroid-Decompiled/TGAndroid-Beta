@@ -1,149 +1,74 @@
 package defpackage;
 
-import android.os.Looper;
-import java.util.Map;
-public class cn7 {
-    public static final Object k = new Object();
-    public final Object a = new Object();
-    public final ix9 b = new ix9();
-    public int c = 0;
-    public boolean d;
-    public volatile Object e;
-    public volatile Object f;
-    public int g;
-    public boolean h;
-    public boolean i;
-    public final lv3 j;
+import java.io.File;
+public final class cn7 implements iv5 {
+    public static final lhe j = new Object();
+    public final jz2 a;
+    public final File b;
+    public final kj1 c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final zn7 g;
+    public final pmb h;
+    public final pmb i;
 
-    public cn7() {
-        Object obj = k;
-        this.f = obj;
-        this.j = new lv3(this, (byte) 23);
-        this.e = obj;
-        this.g = -1;
+    public cn7(jz2 jz2Var, File file) {
+        jz2Var.getClass();
+        this.a = jz2Var;
+        this.b = file;
+        Object obj = fn7.b;
+        this.c = new kj1(new z93(file, null, (byte) 1), x44.a, -2, v11.a, (byte) 0);
+        this.d = ".lock";
+        this.e = ".version";
+        this.f = "fcntl failed: EAGAIN";
+        this.g = new zn7();
+        this.h = new pmb(new zm7(this, (byte) 1));
+        this.i = new pmb(new zm7(this, (byte) 0));
     }
 
-    public static void a(String str) {
-        wr.a().getClass();
-        if (Looper.getMainLooper().getThread() == Thread.currentThread()) {
-            return;
-        }
-        rmb.g(rw6.o("Cannot invoke ", str, " on a background thread"));
-    }
-
-    public final void b(xc6 xc6Var) {
-        if (xc6Var.b) {
-            if (!xc6Var.e()) {
-                xc6Var.a(false);
+    public static void f(File file) {
+        File parentFile = file.getCanonicalFile().getParentFile();
+        if (parentFile != null) {
+            parentFile.mkdirs();
+            if (!parentFile.isDirectory()) {
+                ig.f(file, "Unable to create parent directories of ");
                 return;
             }
-            int i = xc6Var.c;
-            int i2 = this.g;
-            if (i >= i2) {
-                return;
-            }
-            xc6Var.c = i2;
-            xc6Var.a.C0(this.e);
+        }
+        if (!file.exists()) {
+            file.createNewFile();
         }
     }
 
-    public final void c(xc6 xc6Var) {
-        if (this.h) {
-            this.i = true;
-            return;
+    @Override
+    public final Object a(ma3 ma3Var) {
+        if (this.i.b != kj5.d) {
+            return new Integer(nka.b.nativeIncrementAndGetCounterValue(((nka) this.i.getValue()).a));
         }
-        this.h = true;
-        do {
-            this.i = false;
-            if (xc6Var != null) {
-                b(xc6Var);
-                xc6Var = null;
-            } else {
-                ix9 ix9Var = this.b;
-                gx9 gx9Var = new gx9(ix9Var);
-                ix9Var.c.put(gx9Var, Boolean.FALSE);
-                while (gx9Var.hasNext()) {
-                    b((xc6) ((Map.Entry) gx9Var.next()).getValue());
-                    if (this.i) {
-                        break;
-                    }
-                }
-            }
-        } while (this.i);
-        this.h = false;
+        return k1e.c(this.a, new ym7(this, null, (byte) 1), ma3Var);
     }
 
-    public final void d(k66 k66Var, kv7 kv7Var) {
-        Object obj;
-        a("observe");
-        if (k66Var.m().b != b66.a) {
-            wc6 wc6Var = new wc6(this, k66Var, kv7Var);
-            ix9 ix9Var = this.b;
-            fx9 h = ix9Var.h(kv7Var);
-            if (h != null) {
-                obj = h.b;
-            } else {
-                fx9 fx9Var = new fx9(kv7Var, wc6Var);
-                ix9Var.d++;
-                fx9 fx9Var2 = ix9Var.b;
-                if (fx9Var2 == null) {
-                    ix9Var.a = fx9Var;
-                    ix9Var.b = fx9Var;
-                } else {
-                    fx9Var2.c = fx9Var;
-                    fx9Var.d = fx9Var2;
-                    ix9Var.b = fx9Var;
-                }
-                obj = null;
-            }
-            xc6 xc6Var = (xc6) obj;
-            if (xc6Var != null) {
-                if (xc6Var.d(k66Var)) {
-                    return;
-                }
-                te6.i("Cannot add the same observer with different lifecycles");
-                return;
-            }
-            k66Var.m().a(wc6Var);
+    @Override
+    public final Object b(wy2 wy2Var) {
+        if (this.i.b != kj5.d) {
+            return new Integer(nka.b.nativeGetCounterValue(((nka) this.i.getValue()).a));
         }
+        return k1e.c(this.a, new ym7(this, null, (byte) 0), wy2Var);
     }
 
-    public final void g(Object obj) {
-        boolean z;
-        synchronized (this.a) {
-            if (this.f == k) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.f = obj;
-        }
-        if (!z) {
-            return;
-        }
-        wr.a().b(this.j);
+    @Override
+    public final java.lang.Object c(defpackage.mu4 r9, defpackage.wy2 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cn7.c(mu4, wy2):java.lang.Object");
     }
 
-    public void h(kv7 kv7Var) {
-        a("removeObserver");
-        xc6 xc6Var = (xc6) this.b.i(kv7Var);
-        if (xc6Var == null) {
-            return;
-        }
-        xc6Var.c();
-        xc6Var.a(false);
+    @Override
+    public final fp4 d() {
+        return this.c;
     }
 
-    public final void i(Object obj) {
-        a("setValue");
-        this.g++;
-        this.e = obj;
-        c(null);
-    }
-
-    public void e() {
-    }
-
-    public void f() {
+    @Override
+    public final java.lang.Object e(defpackage.av4 r18, defpackage.wy2 r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cn7.e(av4, wy2):java.lang.Object");
     }
 }

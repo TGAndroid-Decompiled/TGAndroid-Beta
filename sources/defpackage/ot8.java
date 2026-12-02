@@ -1,57 +1,70 @@
 package defpackage;
+public final class ot8 implements tx4 {
+    public static final ot8 a;
+    private static final bea descriptor;
 
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
-public final class ot8 {
-    public final String a;
-    public final fz6 b;
-
-    public ot8(JSONObject jSONObject) {
-        jSONObject.optString("basePlanId");
-        jSONObject.optString("offerId").getClass();
-        this.a = jSONObject.getString("offerIdToken");
-        JSONArray jSONArray = jSONObject.getJSONArray("pricingPhases");
+    static {
         ?? obj = new Object();
-        ArrayList arrayList = new ArrayList();
-        if (jSONArray != null) {
-            for (int i = 0; i < jSONArray.length(); i++) {
-                JSONObject optJSONObject = jSONArray.optJSONObject(i);
-                if (optJSONObject != null) {
-                    arrayList.add(new nt8(optJSONObject));
+        a = obj;
+        am8 am8Var = new am8("com.google.firebase.sessions.ProcessData", obj, 2);
+        am8Var.j("pid", false);
+        am8Var.j("uuid", false);
+        descriptor = am8Var;
+    }
+
+    @Override
+    public final d16[] a() {
+        return new d16[]{ev5.a, xib.a};
+    }
+
+    @Override
+    public final void b(z30 z30Var, Object obj) {
+        qt8 qt8Var = (qt8) obj;
+        qt8Var.getClass();
+        bea beaVar = descriptor;
+        z30 a2 = z30Var.a(beaVar);
+        int i = qt8Var.a;
+        a2.c(beaVar, 0);
+        a2.d(i);
+        String str = qt8Var.b;
+        str.getClass();
+        a2.c(beaVar, 1);
+        a2.k(str);
+        a2.l(beaVar);
+    }
+
+    @Override
+    public final Object c(qrf qrfVar) {
+        bea beaVar = descriptor;
+        qrf a2 = qrfVar.a(beaVar);
+        String str = null;
+        boolean z = true;
+        int i = 0;
+        int i2 = 0;
+        while (z) {
+            int b = a2.b(beaVar);
+            if (b != -1) {
+                if (b != 0) {
+                    if (b == 1) {
+                        str = a2.n(beaVar, 1);
+                        i |= 2;
+                    } else {
+                        throw new u06(b);
+                    }
+                } else {
+                    i2 = a2.f(beaVar, 0);
+                    i |= 1;
                 }
+            } else {
+                z = false;
             }
         }
-        obj.a = arrayList;
-        this.b = obj;
-        JSONObject optJSONObject2 = jSONObject.optJSONObject("installmentPlanDetails");
-        if (optJSONObject2 != null) {
-            optJSONObject2.getInt("commitmentPaymentsCount");
-            optJSONObject2.optInt("subsequentCommitmentPaymentsCount");
-        }
-        JSONObject optJSONObject3 = jSONObject.optJSONObject("transitionPlanDetails");
-        if (optJSONObject3 != null) {
-            optJSONObject3.getString("productId");
-            optJSONObject3.optString("title");
-            optJSONObject3.optString("name");
-            optJSONObject3.optString("description");
-            optJSONObject3.optString("basePlanId");
-            JSONObject optJSONObject4 = optJSONObject3.optJSONObject("pricingPhase");
-            if (optJSONObject4 != null) {
-                optJSONObject4.optString("billingPeriod");
-                optJSONObject4.optString("priceCurrencyCode");
-                optJSONObject4.optString("formattedPrice");
-                optJSONObject4.optLong("priceAmountMicros");
-                optJSONObject4.optInt("recurrenceMode");
-                optJSONObject4.optInt("billingCycleCount");
-            }
-        }
-        ArrayList arrayList2 = new ArrayList();
-        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
-        if (optJSONArray != null) {
-            for (int i2 = 0; i2 < optJSONArray.length(); i2++) {
-                arrayList2.add(optJSONArray.getString(i2));
-            }
-        }
+        a2.o(beaVar);
+        return new qt8(i, i2, str);
+    }
+
+    @Override
+    public final bea d() {
+        return descriptor;
     }
 }

@@ -1,34 +1,18 @@
 package defpackage;
+public final class j74 {
+    public final g74[] a;
+    public final long[] b;
+    public final String c;
+    public final String d;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-public interface j74 {
-    Map b(byte[] bArr);
+    public j74(String str, String str2, long[] jArr, g74[] g74VarArr) {
+        this.c = str;
+        this.d = str2;
+        this.b = jArr;
+        this.a = g74VarArr;
+    }
 
-    i74 d();
-
-    mt4 g(byte[] bArr);
-
-    byte[] h();
-
-    void j(byte[] bArr, byte[] bArr2);
-
-    void l(byte[] bArr);
-
-    void m(sed sedVar);
-
-    byte[] n(byte[] bArr, byte[] bArr2);
-
-    void r(byte[] bArr);
-
-    void release();
-
-    h74 u(byte[] bArr, List list, int i, HashMap hashMap);
-
-    int w();
-
-    void y(byte[] bArr, yk8 yk8Var);
-
-    boolean z(String str, byte[] bArr);
+    public final String a() {
+        return this.c + "/" + this.d;
+    }
 }

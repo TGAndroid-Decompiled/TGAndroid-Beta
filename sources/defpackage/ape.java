@@ -1,40 +1,35 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Color;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
 public abstract class ape {
-    public static float[] a;
+    public static Boolean a;
+    public static Boolean b;
+    public static Boolean c;
+    public static Boolean d;
 
-    public static int a(int i, boolean z) {
-        float f;
-        float[] fArr = a;
-        if (fArr == null) {
-            fArr = new float[3];
-            a = fArr;
+    public static boolean a(Context context) {
+        PackageManager packageManager = context.getPackageManager();
+        Boolean bool = a;
+        if (bool == null) {
+            bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
+            a = bool;
         }
-        Color.colorToHSV(i, fArr);
-        float[] fArr2 = a;
-        float f2 = fArr2[2];
-        if (z) {
-            f = -0.05f;
-        } else {
-            f = 0.07f;
-        }
-        fArr2[2] = Utilities.i(f2 + f, 0.85f, 0.15f);
-        float[] fArr3 = a;
-        float f3 = fArr3[1];
-        if (f3 > 0.1f && f3 <= 0.95f) {
-            if (f3 <= 0.5f) {
-                fArr3[1] = Utilities.i(f3 + 0.2f, 1.0f, 0.0f);
-            } else if (f3 > 0.8f) {
-                fArr3[1] = Utilities.i(f3 - 0.4f, 1.0f, 0.0f);
+        if (!bool.booleanValue() || Build.VERSION.SDK_INT >= 24) {
+            Boolean bool2 = b;
+            if (bool2 == null) {
+                bool2 = Boolean.valueOf(context.getPackageManager().hasSystemFeature("cn.google"));
+                b = bool2;
             }
+            if (bool2.booleanValue()) {
+                if (!o2f.a() || Build.VERSION.SDK_INT >= 30) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        return Color.HSVToColor(a);
-    }
-
-    public static int[] b(Bitmap bitmap, boolean z) {
-        return new int[]{a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.1f)), z), a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.9f)), z)};
+        return true;
     }
 }

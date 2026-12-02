@@ -1,16 +1,6 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-public final class oic extends ImageReceiver {
-    public final pic K1;
-
-    public oic(pic picVar) {
-        super(null);
-        this.K1 = picVar;
-    }
-
-    @Override
-    public final void invalidate() {
-        this.K1.invalidate();
-    }
+import java.io.Serializable;
+public interface oic {
+    void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2);
 }

@@ -1,112 +1,83 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Typeface;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class ag1 extends ig1 {
-    public final s0d n0;
-    public final kg1 o0;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+public final class ag1 implements ij7 {
+    public final byte a;
+    public final Object b;
 
-    public ag1(kg1 kg1Var, Context context) {
-        super(kg1Var, context);
-        this.o0 = kg1Var;
-        this.n0 = new s0d();
+    public ag1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void T(Drawable drawable) {
-        if (drawable instanceof tk7) {
-            ((tk7) drawable).o();
-        }
-        s0d s0dVar = this.n0;
-        b25 c = s0dVar.c(drawable);
-        s0dVar.a(c);
-        Typeface typeface = gl.a;
-        kg1 kg1Var = this.o0;
-        kg1Var.a.a = c;
-        xz1 xz1Var = kg1Var.X;
-        if (xz1Var != null) {
-            xz1Var.invalidate();
-        }
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        wj4 wj4Var = wj4.f;
-        if (wj4Var != null && wj4Var.a) {
-            dc0 dc0Var = (dc0) wj4.t().d;
-            if (dc0Var != null) {
-                dc0Var.onTouchEvent(motionEvent);
-                return true;
-            }
-            return true;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        z77 z77Var = MediaController.z().v0;
-        if (z77Var != null && z77Var.g4() && z77Var.T != 0) {
-            long B0 = z77.B0(z77Var.k);
-            kg1 kg1Var = this.o0;
-            if (B0 == (-kg1Var.f.id)) {
-                MediaController.z().s0(kg1Var.N0(false), kg1Var.f0, kg1Var.e0, true);
-            }
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ag1.onLayout(boolean, int, int, int, int):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        a aVar;
-        a aVar2;
-        a aVar3;
-        a aVar4;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        kg1 kg1Var = this.o0;
-        b25 b25Var = kg1Var.a.a;
-        if (b25Var instanceof c25) {
-            ((c25) b25Var).b(size, size2);
-        }
-        setMeasuredDimension(size, size2);
-        int paddingTop = size2 - getPaddingTop();
-        aVar = ((e) kg1Var).actionBar;
-        measureChildWithMargins(aVar, i, 0, i2, 0);
-        aVar2 = ((e) kg1Var).actionBar;
-        int measuredHeight = aVar2.getMeasuredHeight();
-        aVar3 = ((e) kg1Var).actionBar;
-        if (aVar3.getVisibility() == 0) {
-            paddingTop -= measuredHeight;
-        }
-        int childCount = getChildCount();
-        for (int i3 = 0; i3 < childCount; i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt != null && childAt.getVisibility() != 8) {
-                aVar4 = ((e) kg1Var).actionBar;
-                if (childAt != aVar4) {
-                    if (childAt != kg1Var.w && childAt != kg1Var.n) {
-                        if (childAt == kg1Var.I) {
-                            childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(paddingTop, 1073741824));
-                        } else {
-                            measureChildWithMargins(childAt, i, 0, i2, 0);
-                        }
-                    } else {
-                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(Math.max(gl.M(10.0f), View.MeasureSpec.getSize(i2)) + (kg1Var.e << 1), 1073741824));
-                    }
+    public final void a(int i) {
+        di8 di8Var;
+        byte b = this.a;
+        wj wjVar = wj.b;
+        wj wjVar2 = wj.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((xg1) obj).X0(true);
+                return;
+            case 1:
+                c62 c62Var = (c62) obj;
+                w22 w22Var = c62Var.d;
+                qj.X(w22Var.N2, w22Var.k0(), w22Var.f0() + 1, new gr0(c62Var, i, (byte) 1));
+                return;
+            case 2:
+                xz4 xz4Var = (xz4) obj;
+                if (i == 0) {
+                    wjVar = wjVar2;
                 }
-            }
+                xz4Var.z0(vj.j(0L, wjVar), true, false, true);
+                xz4Var.n1.setText("");
+                return;
+            case 3:
+                ((NotificationsCustomSettingsActivity) obj).q0(true);
+                return;
+            case 4:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                Drawable[] drawableArr = PhotoViewer.e9;
+                if (photoViewer.E != null && (di8Var = photoViewer.f0) != null && i > 0) {
+                    b41.F(di8Var, true).j();
+                    return;
+                }
+                return;
+            case 5:
+                ProfileActivity profileActivity = (ProfileActivity) obj;
+                RectF rectF = ProfileActivity.Z6;
+                if (i == 1) {
+                    profileActivity.getNotificationCenter().n(profileActivity, 4);
+                    profileActivity.getNotificationCenter().k(4, new Object[0]);
+                    profileActivity.J1 = (byte) 0;
+                    profileActivity.finishFragment();
+                    return;
+                }
+                profileActivity.getNotificationCenter().k(80, Long.valueOf(profileActivity.e1));
+                return;
+            case 6:
+                vza vzaVar = (vza) obj;
+                if (i == 0) {
+                    wjVar = wjVar2;
+                }
+                vzaVar.t = wjVar;
+                vzaVar.a(true);
+                return;
+            default:
+                r5c r5cVar = ((x4c) obj).a;
+                if (i == 0) {
+                    r5cVar.S0(false);
+                    return;
+                } else {
+                    r5cVar.finishFragment();
+                    return;
+                }
         }
     }
 }

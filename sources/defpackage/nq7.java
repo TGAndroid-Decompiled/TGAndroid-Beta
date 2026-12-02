@@ -1,45 +1,34 @@
 package defpackage;
-public final class nq7 implements Runnable {
-    public final byte a;
-    public final qq7 b;
-    public final gz9 c;
-    public final String d;
 
-    public nq7(qq7 qq7Var, gz9 gz9Var, String str, byte b) {
-        this.a = b;
-        this.b = qq7Var;
-        this.c = gz9Var;
-        this.d = str;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.view.View;
+public final class nq7 extends View implements ay5 {
+    public final Paint a;
+    public int b;
+    public int c;
+    public final xq7 d;
+
+    public nq7(xq7 xq7Var, Context context) {
+        super(context);
+        this.d = xq7Var;
+        this.a = new Paint();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        gz9 gz9Var = this.c;
-        qq7 qq7Var = this.b;
-        switch (b) {
-            case 0:
-                gz9Var.dismiss();
-                gl.g(str);
-                p31.b0(qq7Var.a).i(ue6.M0(2131742839, null)).j();
-                return;
-            case 1:
-                qq7Var.getClass();
-                gz9Var.dismiss();
-                gl.g("@".concat(str));
-                p31.b0(qq7Var.a).i(ue6.M0(2131743307, null)).j();
-                return;
-            case 2:
-                gz9Var.dismiss();
-                gl.g(str);
-                p31.b0(qq7Var.a).i(ue6.M0(2131752526, null)).j();
-                return;
-            default:
-                gz9Var.dismiss();
-                gl.g(str);
-                p31.b0(qq7Var.a).i(ue6.M0(2131746049, null)).j();
-                return;
+    public final void onDraw(Canvas canvas) {
+        int themedColor = this.d.getThemedColor(xtb.d6);
+        Paint paint = this.a;
+        if (paint.getShader() == null || this.b != themedColor || this.c != getHeight()) {
+            this.b = themedColor;
+            this.c = getHeight();
+            int alpha = Color.alpha(themedColor);
+            paint.setShader(new LinearGradient(0.0f, z00.d(60.0f, getHeight(), 0), 0.0f, getHeight(), new int[]{lo2.o(themedColor, (alpha * 232) / 285), lo2.o(themedColor, (alpha * 176) / 285), lo2.o(themedColor, (alpha * 96) / 285), lo2.o(themedColor, 0)}, (float[]) null, Shader.TileMode.CLAMP));
         }
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
     }
 }

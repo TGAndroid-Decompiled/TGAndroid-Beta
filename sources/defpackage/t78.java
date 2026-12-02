@@ -1,39 +1,72 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.ImageView;
-public final class t78 extends v78 {
-    public int H;
-    public final r88 I;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import org.telegram.ui.p;
+public final class t78 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final p c;
 
-    public t78(r88 r88Var, Context context, atb atbVar) {
-        super(context, atbVar);
-        this.I = r88Var;
-        this.H = 0;
+    public t78(p pVar, boolean z, byte b) {
+        this.a = b;
+        this.c = pVar;
+        this.b = z;
     }
 
     @Override
-    public final void a() {
-        r88 r88Var = this.I;
-        if (r88Var.getParentActivity() != null) {
-            gl.l3(r88Var.getParentActivity(), r88Var.isLightStatusBar());
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = pVar.w;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    pVar.w = null;
+                    return;
+                }
+                return;
+            default:
+                AnimatorSet animatorSet2 = pVar.w;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    pVar.w = null;
+                    return;
+                }
+                return;
         }
-        int actionBarButtonColor = getActionBarButtonColor();
-        if (this.H != actionBarButtonColor) {
-            ImageView imageView = r88Var.K;
-            if (imageView != null) {
-                this.H = actionBarButtonColor;
-                imageView.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
-            }
-            ImageView imageView2 = r88Var.L;
-            if (imageView2 != null) {
-                this.H = actionBarButtonColor;
-                imageView2.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
-            }
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = pVar.w;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        pVar.r.setVisibility(4);
+                        return;
+                    } else {
+                        pVar.n.getContentView().setVisibility(4);
+                        return;
+                    }
+                }
+                return;
+            default:
+                AnimatorSet animatorSet2 = pVar.w;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    if (!z) {
+                        pVar.s.setVisibility(4);
+                        return;
+                    } else {
+                        pVar.V.setVisibility(4);
+                        return;
+                    }
+                }
+                return;
         }
-        r88Var.K0();
-        r88Var.D0();
     }
 }

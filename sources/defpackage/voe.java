@@ -1,17 +1,6 @@
 package defpackage;
-public final class voe implements hv7 {
-    public static final voe a = new Object();
-
-    static {
-        psb.z(psb.r(vud.class, psb.v(psb.r(vud.class, psb.v(psb.r(vud.class, psb.v(psb.r(vud.class, new ntd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class voe {
+    public static defpackage.pq4 a(android.content.Context r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.voe.a(android.content.Context):pq4");
     }
 }

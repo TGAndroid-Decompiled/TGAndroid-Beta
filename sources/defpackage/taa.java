@@ -1,33 +1,28 @@
 package defpackage;
 
-import java.util.List;
+import org.telegram.tgnet.tl.TL_update;
 public final class taa implements Runnable {
     public final byte a;
-    public final oca b;
-    public final String c;
-    public final List d;
+    public final dda b;
+    public final TL_update.TL_updateNewChannelMessage c;
 
-    public taa(oca ocaVar, String str, List list, byte b) {
+    public taa(dda ddaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, byte b) {
         this.a = b;
-        this.b = ocaVar;
-        this.c = str;
-        this.d = list;
+        this.b = ddaVar;
+        this.c = tL_updateNewChannelMessage;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        List list = this.d;
-        String str = this.c;
-        oca ocaVar = this.b;
+        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
+        dda ddaVar = this.b;
         switch (b) {
             case 0:
-                ocaVar.r.remove(str);
-                list.remove(str);
+                ddaVar.getMessagesController().U3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
                 return;
             default:
-                ocaVar.r.remove(str);
-                list.remove(str);
+                ddaVar.getMessagesController().U3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
                 return;
         }
     }

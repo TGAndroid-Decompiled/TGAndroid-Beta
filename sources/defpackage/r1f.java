@@ -1,17 +1,24 @@
 package defpackage;
+public enum r1f implements ivd {
+    UNKNOWN_FORMAT(0),
+    NV16(1),
+    NV21(2),
+    YV12(3),
+    YUV_420_888(7),
+    JPEG(8),
+    BITMAP(4),
+    CM_SAMPLE_BUFFER_REF(5),
+    UI_IMAGE(6),
+    CV_PIXEL_BUFFER_REF(9);
+    
+    public final byte a;
 
-import java.util.ArrayList;
-public abstract class r1f {
-    public static final void a(int i, int i2, mda mdaVar) {
-        mdaVar.getClass();
-        ArrayList arrayList = new ArrayList();
-        int i3 = i2 & (~i);
-        for (int i4 = 0; i4 < 32; i4++) {
-            if ((i3 & 1) != 0) {
-                arrayList.add(mdaVar.g(i4));
-            }
-            i3 >>>= 1;
-        }
-        throw new uj7(mdaVar.a(), arrayList);
+    r1f(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
     }
 }

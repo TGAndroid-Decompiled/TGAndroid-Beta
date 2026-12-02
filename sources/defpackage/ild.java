@@ -1,54 +1,52 @@
 package defpackage;
-public abstract class ild {
-    public static final String[] a = {"audio/mpeg-L1", "audio/mpeg-L2", "audio/mpeg"};
-    public static final int[] b = {44100, 48000, 32000};
-    public static final int[] c = {32000, 64000, 96000, 128000, 160000, 192000, 224000, 256000, 288000, 320000, 352000, 384000, 416000, 448000};
-    public static final int[] d = {32000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 144000, 160000, 176000, 192000, 224000, 256000};
-    public static final int[] e = {32000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 320000, 384000};
-    public static final int[] f = {32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 320000};
-    public static final int[] g = {8000, 16000, 24000, 32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 144000, 160000};
 
-    public static int a(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        if ((i & (-2097152)) != -2097152 || (i2 = (i >>> 19) & 3) == 1 || (i3 = (i >>> 17) & 3) == 0 || (i4 = (i >>> 12) & 15) == 0 || i4 == 15 || (i5 = (i >>> 10) & 3) == 3) {
-            return -1;
+import java.util.Arrays;
+public abstract class ild {
+    public static ew4[] a(ew4[] ew4VarArr, ew4[] ew4VarArr2, long[] jArr) {
+        ew4[] ew4VarArr3 = (ew4[]) ew4VarArr2.clone();
+        Arrays.sort(ew4VarArr3, new b23((byte) 22));
+        long[] jArr2 = new long[ew4VarArr3.length];
+        for (int i = 0; i < ew4VarArr3.length; i++) {
+            jArr2[i] = ew4VarArr3[i].b();
         }
-        int i8 = b[i5];
-        if (i2 == 2) {
-            i8 /= 2;
-        } else if (i2 == 0) {
-            i8 /= 4;
-        }
-        int i9 = (i >>> 9) & 1;
-        if (i3 == 3) {
-            if (i2 == 3) {
-                i7 = c[i4 - 1];
+        ew4[] ew4VarArr4 = new ew4[ew4VarArr.length];
+        int i2 = 0;
+        boolean z = false;
+        for (ew4 ew4Var : ew4VarArr) {
+            long b = ew4Var.b();
+            int binarySearch = Arrays.binarySearch(jArr2, b);
+            if (binarySearch >= 0) {
+                if (ew4Var.c(ew4VarArr3[binarySearch])) {
+                    ew4VarArr3[binarySearch] = ew4Var;
+                }
+                z = true;
             } else {
-                i7 = d[i4 - 1];
+                if (Arrays.binarySearch(jArr, b) >= 0) {
+                    ew4VarArr4[i2] = ew4Var;
+                    i2++;
+                }
+                z = true;
             }
-            return rw6.z(i7, 12, i8, i9) << 2;
         }
-        if (i2 == 3) {
-            if (i3 == 2) {
-                i6 = e[i4 - 1];
-            } else {
-                i6 = f[i4 - 1];
+        ew4[] ew4VarArr5 = new ew4[ew4VarArr3.length];
+        int i3 = 0;
+        for (ew4 ew4Var2 : ew4VarArr3) {
+            if (Arrays.binarySearch(jArr, ew4Var2.b()) >= 0) {
+                ew4VarArr5[i3] = ew4Var2;
+                i3++;
             }
-        } else {
-            i6 = g[i4 - 1];
         }
-        int i10 = 144;
-        if (i2 == 3) {
-            return rw6.z(i6, 144, i8, i9);
+        b23 b23Var = ew4.k;
+        Arrays.sort(ew4VarArr5, 0, i3, b23Var);
+        if (!z) {
+            for (int i4 = 0; i4 < i3; i4++) {
+                ew4 ew4Var3 = ew4VarArr5[i4];
+                int binarySearch2 = Arrays.binarySearch(ew4VarArr, ew4Var3, b23Var);
+                if (binarySearch2 >= 0 && ew4VarArr[binarySearch2] == ew4Var3) {
+                }
+            }
+            return ew4VarArr;
         }
-        if (i3 == 1) {
-            i10 = 72;
-        }
-        return rw6.z(i10, i6, i8, i9);
+        return ex4.e(ew4VarArr4, i2, ew4VarArr5, 0, i3);
     }
 }

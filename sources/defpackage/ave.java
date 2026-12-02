@@ -1,17 +1,6 @@
 package defpackage;
-public final class ave implements hv7 {
-    public static final ave a = new Object();
-
-    static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class ave {
+    public static boolean a(defpackage.bd3 r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ave.a(bd3, boolean):boolean");
     }
 }

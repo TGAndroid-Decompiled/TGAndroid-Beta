@@ -1,37 +1,41 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
-public final class i8a extends x0a {
-    public ko9 f;
-    public final v8a h;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class i8a extends FrameLayout {
+    public final stb a;
+    public final TextView b;
 
-    public i8a(v8a v8aVar, Context context, d73 d73Var) {
-        super(context, 13.0f, d73Var);
-        this.h = v8aVar;
+    public i8a(Context context, stb stbVar) {
+        super(context);
+        int i;
+        this.a = stbVar;
+        vub.h(xtb.e7, stbVar, this);
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        wt2.t(textView, 1, 14.0f);
+        vub.X(textView, xtb.f7, stbVar);
+        if (pf6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i | 16);
+        addView(textView, tye.d(-1, -1.0f, (pf6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
     }
 
     @Override
-    public final void a(String str) {
-        ko9 ko9Var = this.f;
-        if (ko9Var != null) {
-            gl.r(ko9Var);
-        }
-        this.f = new ko9(this, str, (byte) 28);
-        boolean isEmpty = TextUtils.isEmpty(str);
-        ko9 ko9Var2 = this.f;
-        if (!isEmpty) {
-            gl.e3(ko9Var2, 300L);
-        } else {
-            ko9Var2.run();
-        }
-        if (this.f != null) {
-            v8a v8aVar = this.h;
-            if (!v8aVar.R) {
-                v8aVar.R = true;
-                v8aVar.x.E();
-                v8aVar.y.g1(0, -v8aVar.r.getPaddingTop());
-            }
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(32.0f), 1073741824));
+    }
+
+    public void setLetter(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        vub.X(this.b, i, this.a);
     }
 }

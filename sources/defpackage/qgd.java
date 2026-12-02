@@ -1,32 +1,33 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.SuccessContinuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.Arrays;
-public final class qgd implements SuccessContinuation, xre, OnFailureListener {
-    public static final qgd a = new Object();
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public final class qgd implements IInterface {
+    public final IBinder a;
 
-    @Override
-    public final byte[] b(int i, int i2, byte[] bArr) {
-        return Arrays.copyOfRange(bArr, i, i2 + i);
+    public qgd(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    @Override
-    public final void onFailure(Exception exc) {
-        Log.e("OptionalModuleUtils", "Failed to check feature availability", exc);
-    }
-
-    @Override
-    public final Task then(Object obj) {
-        Bundle bundle = (Bundle) obj;
-        int i = ou9.h;
-        if (bundle != null && bundle.containsKey("google.messenger")) {
-            return Tasks.forResult(null);
+    public final void a(yyd yydVar, py4 py4Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
+            obtain.writeStrongBinder(yydVar);
+            obtain.writeInt(1);
+            lbf.a(py4Var, obtain, 0);
+            this.a.transact(46, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
         }
-        return Tasks.forResult(bundle);
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

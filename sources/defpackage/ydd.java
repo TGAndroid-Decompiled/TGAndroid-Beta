@@ -1,110 +1,185 @@
 package defpackage;
 
 import android.content.Context;
-import android.os.Binder;
-import android.os.Parcel;
+import android.content.pm.PackageManager;
+import android.content.res.Resources;
 import android.text.TextUtils;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.auth.api.signin.RevocationBoundService;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import org.json.JSONException;
-public final class ydd extends n9d {
-    public final byte b = 1;
-    public final Object c;
+import android.util.Log;
+import java.util.Locale;
+public abstract class ydd {
+    public static final lra a = new lra(0);
+    public static Locale b;
 
-    public ydd(RevocationBoundService revocationBoundService) {
-        super("com.google.android.gms.auth.api.signin.internal.IRevocationService", (byte) 2);
-        this.c = revocationBoundService;
-    }
-
-    public final void T() {
-        if (v7f.a((RevocationBoundService) this.c, Binder.getCallingUid())) {
-            return;
-        }
-        throw new SecurityException(nf4.o(Binder.getCallingUid(), "Calling UID ", " is not Google Play services."));
-    }
-
-    @Override
-    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
-        boolean z;
-        BasePendingResult basePendingResult;
-        String e;
-        byte b = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                if (i != 1) {
-                    return false;
-                }
-                ged.b(parcel);
-                r5f.a((Status) ged.a(parcel, Status.CREATOR), (th0) ged.a(parcel, th0.CREATOR), (TaskCompletionSource) obj);
-                return true;
+    public static String a(Context context, int i) {
+        Resources resources = context.getResources();
+        switch (i) {
+            case 1:
+                return resources.getString(2131689564);
+            case 2:
+                return resources.getString(2131689571);
+            case 3:
+                return resources.getString(2131689561);
+            case 4:
+            case 6:
+            case 18:
+                return null;
+            case 5:
+                Log.e("GoogleApiAvailability", "An invalid account was specified when connecting. Please provide a valid account.");
+                return f(context, "common_google_play_services_invalid_account_title");
+            case 7:
+                Log.e("GoogleApiAvailability", "Network error occurred. Please retry request later.");
+                return f(context, "common_google_play_services_network_error_title");
+            case 8:
+                Log.e("GoogleApiAvailability", "Internal error occurred. Please see logs for detailed information");
+                return null;
+            case 9:
+                Log.e("GoogleApiAvailability", "Google Play services is invalid. Cannot recover.");
+                return null;
+            case 10:
+                Log.e("GoogleApiAvailability", "Developer error occurred. Please see logs for detailed information");
+                return null;
+            case 11:
+                Log.e("GoogleApiAvailability", "The application is not licensed to the user.");
+                return null;
+            case 12:
+            case 13:
+            case 14:
+            case 15:
+            case 19:
             default:
-                RevocationBoundService revocationBoundService = (RevocationBoundService) obj;
-                if (i != 1) {
-                    if (i != 2) {
-                        return false;
-                    }
-                    T();
-                    sed.c1(revocationBoundService).d1();
-                } else {
-                    T();
-                    cab a = cab.a(revocationBoundService);
-                    GoogleSignInAccount b2 = a.b();
-                    GoogleSignInOptions googleSignInOptions = GoogleSignInOptions.w;
-                    if (b2 != null) {
-                        String e2 = a.e("defaultGoogleSignInAccount");
-                        if (!TextUtils.isEmpty(e2) && (e = a.e(cab.f("googleSignInOptions", e2))) != null) {
-                            try {
-                                googleSignInOptions = GoogleSignInOptions.b(e);
-                            } catch (JSONException unused) {
-                            }
-                        }
-                        googleSignInOptions = null;
-                    }
-                    nc4 a2 = tte.a(revocationBoundService, googleSignInOptions);
-                    if (b2 != null) {
-                        hcd hcdVar = a2.i;
-                        Context context = a2.a;
-                        if (a2.l() == 3) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        red.a.a("Revoking access", new Object[0]);
-                        String e3 = cab.a(context).e("refreshToken");
-                        red.b(context);
-                        if (z) {
-                            if (e3 == null) {
-                                wh0 wh0Var = ded.c;
-                                Status status = new Status(4, null, null, null);
-                                x1f.a("Status code must not be SUCCESS", !status.b());
-                                basePendingResult = new wcd(status);
-                                basePendingResult.a(status);
-                            } else {
-                                ded dedVar = new ded(e3);
-                                new Thread(dedVar).start();
-                                basePendingResult = dedVar.b;
-                            }
-                        } else {
-                            ped pedVar = new ped(hcdVar, (byte) 1);
-                            hcdVar.b.d(1, pedVar);
-                            basePendingResult = pedVar;
-                        }
-                        mmd.a(basePendingResult, new mof((byte) 29));
-                    } else {
-                        a2.k();
-                    }
-                }
-                return true;
+                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 22);
+                sb.append("Unexpected error code ");
+                sb.append(i);
+                Log.e("GoogleApiAvailability", sb.toString());
+                return null;
+            case 16:
+                Log.e("GoogleApiAvailability", "One of the API components you attempted to connect to is not available.");
+                return null;
+            case 17:
+                Log.e("GoogleApiAvailability", "The specified account could not be signed in.");
+                return f(context, "common_google_play_services_sign_in_failed_title");
+            case 20:
+                Log.e("GoogleApiAvailability", "The current user profile is restricted and could not use authenticated features.");
+                return f(context, "common_google_play_services_restricted_profile_title");
         }
     }
 
-    public ydd(TaskCompletionSource taskCompletionSource) {
-        super("com.google.android.gms.auth.api.identity.internal.IBeginSignInCallback", (byte) 2);
-        this.c = taskCompletionSource;
+    public static String b(Context context, int i) {
+        Resources resources = context.getResources();
+        String d = d(context);
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 5) {
+                        if (i != 7) {
+                            if (i != 9) {
+                                if (i != 20) {
+                                    switch (i) {
+                                        case 16:
+                                            return e(context, "common_google_play_services_api_unavailable_text", d);
+                                        case 17:
+                                            return e(context, "common_google_play_services_sign_in_failed_text", d);
+                                        case 18:
+                                            return resources.getString(2131689572, d);
+                                        default:
+                                            return resources.getString(2131689567, d);
+                                    }
+                                }
+                                return e(context, "common_google_play_services_restricted_profile_text", d);
+                            }
+                            return resources.getString(2131689568, d);
+                        }
+                        return e(context, "common_google_play_services_network_error_text", d);
+                    }
+                    return e(context, "common_google_play_services_invalid_account_text", d);
+                }
+                return resources.getString(2131689560, d);
+            } else if (ape.a(context)) {
+                return resources.getString(2131689573);
+            } else {
+                return resources.getString(2131689570, d);
+            }
+        }
+        return resources.getString(2131689563, d);
+    }
+
+    public static String c(Context context, int i) {
+        Resources resources = context.getResources();
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    return resources.getString(17039370);
+                }
+                return resources.getString(2131689559);
+            }
+            return resources.getString(2131689569);
+        }
+        return resources.getString(2131689562);
+    }
+
+    public static String d(Context context) {
+        String packageName = context.getPackageName();
+        try {
+            Context context2 = aad.a(context).a;
+            return context2.getPackageManager().getApplicationLabel(context2.getPackageManager().getApplicationInfo(packageName, 0)).toString();
+        } catch (PackageManager.NameNotFoundException | NullPointerException unused) {
+            String str = context.getApplicationInfo().name;
+            if (TextUtils.isEmpty(str)) {
+                return packageName;
+            }
+            return str;
+        }
+    }
+
+    public static String e(Context context, String str, String str2) {
+        Resources resources = context.getResources();
+        String f = f(context, str);
+        if (f == null) {
+            f = resources.getString(2131689567);
+        }
+        return String.format(resources.getConfiguration().locale, f, str2);
+    }
+
+    public static String f(Context context, String str) {
+        Resources resources;
+        lra lraVar = a;
+        synchronized (lraVar) {
+            Locale locale = t5e.a(context.getResources().getConfiguration()).a.get(0);
+            if (!locale.equals(b)) {
+                lraVar.clear();
+                b = locale;
+            }
+            String str2 = (String) lraVar.get(str);
+            if (str2 != null) {
+                return str2;
+            }
+            int i = m45.e;
+            try {
+                resources = context.getPackageManager().getResourcesForApplication("com.google.android.gms");
+            } catch (PackageManager.NameNotFoundException unused) {
+                resources = null;
+            }
+            if (resources != null) {
+                int identifier = resources.getIdentifier(str, "string", "com.google.android.gms");
+                if (identifier == 0) {
+                    StringBuilder sb = new StringBuilder(str.length() + 18);
+                    sb.append("Missing resource: ");
+                    sb.append(str);
+                    Log.w("GoogleApiAvailability", sb.toString());
+                } else {
+                    String string = resources.getString(identifier);
+                    if (TextUtils.isEmpty(string)) {
+                        StringBuilder sb2 = new StringBuilder(str.length() + 20);
+                        sb2.append("Got empty resource: ");
+                        sb2.append(str);
+                        Log.w("GoogleApiAvailability", sb2.toString());
+                    } else {
+                        lraVar.put(str, string);
+                        return string;
+                    }
+                }
+            }
+            return null;
+        }
     }
 }

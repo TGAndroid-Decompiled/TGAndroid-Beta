@@ -1,19 +1,43 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public final class kqb {
-    public static final Pattern d = Pattern.compile("\\s+");
-    public static final as5 e = as5.p(2, "auto", "none");
-    public static final as5 f = as5.p(3, "dot", "sesame", "circle");
-    public static final as5 g = as5.p(2, "filled", "open");
-    public static final as5 h = as5.p(3, "after", "before", "outside");
-    public final int a;
-    public final byte b;
-    public final int c;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class kqb implements md {
+    public final byte a;
+    public final mqb b;
 
-    public kqb(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public kqb(mqb mqbVar, byte b) {
+        this.a = b;
+        this.b = mqbVar;
+    }
+
+    @Override
+    public final void n(pd pdVar, int i) {
+        byte b = this.a;
+        mqb mqbVar = this.b;
+        switch (b) {
+            case 0:
+                mqbVar.a();
+                return;
+            case 1:
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(mqbVar.getContext());
+                String M0 = pf6.M0(2131743617, null);
+                pd pdVar2 = alertDialog$Builder.a;
+                pdVar2.U = M0;
+                pdVar2.S = pf6.M0(2131689472, null);
+                alertDialog$Builder.j(pf6.M0(2131751609, null), new kqb(mqbVar, (byte) 2));
+                alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+                alertDialog$Builder.o();
+                return;
+            default:
+                pd pdVar3 = new pd(3, null, mqbVar.getContext());
+                pdVar3.j0 = false;
+                TL_account.deleteAccount deleteaccount = new TL_account.deleteAccount();
+                deleteaccount.reason = "Decline ToS update";
+                ConnectionsManager.getInstance(mqbVar.d).sendRequest(deleteaccount, new zxa(mqbVar, pdVar3, (byte) 12));
+                pdVar3.show();
+                return;
+        }
     }
 }

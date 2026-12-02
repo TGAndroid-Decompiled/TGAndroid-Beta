@@ -1,77 +1,30 @@
 package defpackage;
+public final class i99 extends ka {
+    public final fa9 c;
 
-import android.content.Context;
-import android.graphics.Canvas;
-public final class i99 extends ne0 {
-    public boolean H;
-    public vl I;
-    public xl J;
-    public boolean K;
-    public final k99 L;
-
-    public i99(k99 k99Var, Context context) {
-        super(context);
-        this.L = k99Var;
-        getImageReceiver().T(3);
+    public i99(int i, fa9 fa9Var) {
+        super(i, false);
+        this.c = fa9Var;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.K = true;
-        vl vlVar = this.I;
-        if (vlVar != null) {
-            vlVar.b(this);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        xl xlVar = this.J;
-        if (xlVar != null) {
-            xlVar.f(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.K = false;
-        vl vlVar = this.I;
-        if (vlVar != null) {
-            vlVar.o(this);
-        }
-        xl xlVar = this.J;
-        if (xlVar != null) {
-            xlVar.d(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        vl vlVar = this.I;
-        if (vlVar != null) {
-            vlVar.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            this.I.setAlpha(255);
-            this.I.draw(canvas);
-            this.H = true;
-            return;
-        }
-        xl xlVar = this.J;
-        if (xlVar != null) {
-            xlVar.e(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            this.J.b(canvas);
-            this.H = true;
-            return;
-        }
-        if (getImageReceiver().y() != null && getImageReceiver().y().l0) {
-            this.H = true;
-        }
-        if (!this.H && getImageReceiver().y() != null && !getImageReceiver().y().l0) {
-            k99 k99Var = this.L;
-            if (k99Var.a == 2 && !k99Var.z) {
-                getImageReceiver().y().I(getImageReceiver().y().e[0] - 1, false, false);
-            } else {
-                getImageReceiver().y().I(0, false, false);
-                getImageReceiver().y().start();
+        if (obj != null && i99.class == obj.getClass()) {
+            i99 i99Var = (i99) obj;
+            int i = this.a;
+            int i2 = i99Var.a;
+            if (i == i2 && (i == 0 || i == 3)) {
+                fa9 fa9Var = this.c;
+                if (fa9Var != null && fa9Var.equals(i99Var.c)) {
+                    return true;
+                }
+                return false;
+            } else if (i == i2) {
+                return true;
             }
         }
-        super.onDraw(canvas);
+        return false;
     }
 }

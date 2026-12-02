@@ -1,80 +1,54 @@
 package defpackage;
-public final class ql7 implements jw3 {
-    public String e;
-    public c7c f;
-    public boolean i;
-    public int k;
-    public int l;
-    public int n;
-    public int o;
-    public int s;
-    public boolean u;
-    public byte d = 0;
-    public final n28 a = new n28(2, new byte[15]);
-    public final ne1 b = new ne1();
-    public final n28 c = new n28();
-    public final c01 p = new c01();
-    public int q = -2147483647;
-    public int r = -1;
-    public long t = -1;
-    public boolean j = true;
-    public boolean m = true;
-    public double g = -9.223372036854776E18d;
-    public double h = -9.223372036854776E18d;
+public final class ql7 implements yj7 {
+    public final long a;
+    public final long b;
+    public final long c;
+    public final long d;
+    public final long e;
 
-    @Override
-    public final void b(defpackage.n28 r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ql7.b(n28):void");
+    public ql7(long j, long j2, long j3, long j4, long j5) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+        this.d = j4;
+        this.e = j5;
     }
 
     @Override
-    public final void d() {
-        this.d = (byte) 0;
-        this.l = 0;
-        this.a.K(2);
-        this.n = 0;
-        this.o = 0;
-        this.q = -2147483647;
-        this.r = -1;
-        this.s = 0;
-        this.t = -1L;
-        this.u = false;
-        this.i = false;
-        this.m = true;
-        this.j = true;
-        this.g = -9.223372036854776E18d;
-        this.h = -9.223372036854776E18d;
+    public final dr4 a() {
+        return null;
     }
 
     @Override
-    public final void g(int i, long j) {
-        this.k = i;
-        if (!this.j && (this.o != 0 || !this.m)) {
-            this.i = true;
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (j != -9223372036854775807L) {
-            if (this.i) {
-                this.h = j;
-            } else {
-                this.g = j;
+        if (obj != null && ql7.class == obj.getClass()) {
+            ql7 ql7Var = (ql7) obj;
+            if (this.a == ql7Var.a && this.b == ql7Var.b && this.c == ql7Var.c && this.d == ql7Var.d && this.e == ql7Var.e) {
+                return true;
             }
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        int b = rze.b(this.b);
+        int b2 = rze.b(this.c);
+        int b3 = rze.b(this.d);
+        return rze.b(this.e) + ((b3 + ((b2 + ((b + ((rze.b(this.a) + 527) * 31)) * 31)) * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "Motion photo metadata: photoStartPosition=" + this.a + ", photoSize=" + this.b + ", photoPresentationTimestampUs=" + this.c + ", videoStartPosition=" + this.d + ", videoSize=" + this.e;
     }
 
     @Override
-    public final void h(m94 m94Var, qbc qbcVar) {
-        qbcVar.a();
-        qbcVar.b();
-        this.e = qbcVar.e;
-        qbcVar.b();
-        this.f = m94Var.c0(qbcVar.d, 1);
-    }
-
-    @Override
-    public final void e() {
-    }
-
-    @Override
-    public final void f() {
+    public final void b(ix6 ix6Var) {
     }
 }

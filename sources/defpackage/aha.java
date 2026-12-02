@@ -2,26 +2,36 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class aha extends gdc {
+public final class aha extends bec {
     public static final int b = 0;
 
     static {
-        gdc.h(new gdc());
+        bec.h(new bec());
     }
 
     @Override
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        Object obj = hdcVar.H;
-        if (obj instanceof xw8) {
-            xw8 xw8Var = (xw8) obj;
-            ((cha) view).b(hdcVar.m, xw8Var.d, xw8Var.e, z);
-        } else if (obj instanceof sf7) {
-            ((cha) view).a(hdcVar.m, ((sf7) obj).b, true, z);
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        ((bha) view).set(cecVar.A);
+    }
+
+    @Override
+    public final boolean c(cec cecVar, cec cecVar2) {
+        if (cecVar.A == cecVar2.A) {
+            return true;
         }
+        return false;
     }
 
     @Override
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        return new cha(context);
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new bha(context, stbVar);
+    }
+
+    @Override
+    public final boolean e(cec cecVar, cec cecVar2) {
+        if (cecVar.d == cecVar2.d) {
+            return true;
+        }
+        return false;
     }
 }

@@ -1,9 +1,51 @@
 package defpackage;
 
-import android.widget.TextView;
-public final class sh extends TextView {
+import android.net.Uri;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class sh implements RequestDelegate {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+
+    public sh(int i, ax1 ax1Var, e eVar, TLRPC.TL_payments_assignPlayMarketTransaction tL_payments_assignPlayMarketTransaction) {
+        this.a = (byte) 7;
+        this.b = i;
+        this.c = ax1Var;
+        this.e = eVar;
+        this.d = tL_payments_assignPlayMarketTransaction;
+    }
+
     @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(yw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+    public final void run(org.telegram.tgnet.TLObject r20, org.telegram.tgnet.TLRPC.TL_error r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sh.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
+    }
+
+    public sh(Object obj, int i, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+        this.e = obj3;
+    }
+
+    public sh(Object obj, Object obj2, int i, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
+        this.e = obj3;
+    }
+
+    public sh(LaunchActivity launchActivity, Uri uri, int i, pd pdVar) {
+        this.a = (byte) 4;
+        this.c = launchActivity;
+        this.e = uri;
+        this.b = i;
+        this.d = pdVar;
     }
 }

@@ -1,16 +1,8 @@
 package defpackage;
+public abstract class mnc {
+    public static final int a = 0;
 
-import org.telegram.ui.ActionBar.e;
-public final class mnc {
-    public final e a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public float f;
-    public float g;
-
-    public mnc(e eVar) {
-        this.a = eVar;
+    static {
+        e9d.b.g();
     }
 }

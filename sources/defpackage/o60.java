@@ -1,23 +1,29 @@
 package defpackage;
-public final class o60 implements hv7 {
+public final class o60 implements xv7 {
     public static final o60 a = new Object();
-    public static final pc4 b = pc4.c("threads");
-    public static final pc4 c = pc4.c("exception");
-    public static final pc4 d = pc4.c("appExitInfo");
-    public static final pc4 e = pc4.c("profilingManagerInfo");
-    public static final pc4 f = pc4.c("signal");
-    public static final pc4 g = pc4.c("binaries");
+    public static final ld4 b = ld4.c("pid");
+    public static final ld4 c = ld4.c("processName");
+    public static final ld4 d = ld4.c("reasonCode");
+    public static final ld4 e = ld4.c("importance");
+    public static final ld4 f = ld4.c("pss");
+    public static final ld4 g = ld4.c("rss");
+    public static final ld4 h = ld4.c("timestamp");
+    public static final ld4 i = ld4.c("traceFile");
+    public static final ld4 j = ld4.c("buildIdMappingForArch");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        t03 t03Var = (t03) obj;
-        iv7 iv7Var = (iv7) obj2;
-        iv7Var.a(b, ((g90) t03Var).a);
-        g90 g90Var = (g90) t03Var;
-        iv7Var.a(c, g90Var.b);
-        iv7Var.a(d, g90Var.c);
-        iv7Var.a(e, g90Var.d);
-        iv7Var.a(f, g90Var.e);
-        iv7Var.a(g, g90Var.f);
+        y03 y03Var = (y03) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.e(b, ((c90) y03Var).a);
+        c90 c90Var = (c90) y03Var;
+        yv7Var.a(c, c90Var.b);
+        yv7Var.e(d, c90Var.c);
+        yv7Var.e(e, c90Var.d);
+        yv7Var.g(f, c90Var.e);
+        yv7Var.g(g, c90Var.f);
+        yv7Var.g(h, c90Var.g);
+        yv7Var.a(i, c90Var.h);
+        yv7Var.a(j, c90Var.i);
     }
 }

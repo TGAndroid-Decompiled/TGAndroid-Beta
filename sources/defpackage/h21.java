@@ -1,40 +1,31 @@
 package defpackage;
+public final class h21 implements Runnable {
+    public final byte a;
+    public final x21 b;
 
-import android.animation.ObjectAnimator;
-public final class h21 implements k21 {
-    public long a;
-
-    public h21(z77 z77Var) {
-        this.a = z77.B0(z77Var.k);
-        z77Var.e1();
+    public h21(x21 x21Var, byte b) {
+        this.a = b;
+        this.b = x21Var;
     }
 
-    public final boolean a(cm6 cm6Var) {
-        if (cm6Var.b == this.a && cm5.c(cm6Var)) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        x21 x21Var = this.b;
+        switch (b) {
+            case 0:
+                x21Var.onExitTransitionStart();
+                return;
+            case 1:
+                x21Var.onEnterTransitionStart();
+                return;
+            default:
+                try {
+                    x21Var.performHapticFeedback(3, 2);
+                    return;
+                } catch (Exception unused) {
+                    return;
+                }
         }
-        return false;
-    }
-
-    @Override
-    public final void c(l21 l21Var, v11 v11Var, gs0 gs0Var, w52 w52Var) {
-        l21Var.setInOutOffset(l21Var.getMeasuredHeight());
-        w52Var.accept(Float.valueOf(l21Var.getTranslationY()));
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(l21Var, l21.IN_OUT_OFFSET_Y2, 0.0f);
-        ofFloat.setDuration(this.a);
-        ofFloat.setInterpolator(lu3.d);
-        ofFloat.addListener(new v5(v11Var, gs0Var, false, (byte) 5));
-        ofFloat.addUpdateListener(new kk(w52Var, l21Var, (byte) 5));
-        ofFloat.start();
-    }
-
-    @Override
-    public final void v(l21 l21Var, v11 v11Var, w11 w11Var, fw fwVar) {
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(l21Var, l21.IN_OUT_OFFSET_Y2, l21Var.getHeight());
-        ofFloat.setDuration(175L);
-        ofFloat.setInterpolator(lu3.c);
-        ofFloat.addListener(new v5(v11Var, w11Var, false, (byte) 6));
-        ofFloat.addUpdateListener(new kk(fwVar, l21Var, (byte) 4));
-        ofFloat.start();
     }
 }

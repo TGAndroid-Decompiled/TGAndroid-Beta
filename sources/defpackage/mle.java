@@ -1,3 +1,8 @@
 package defpackage;
-public final class mle extends etd {
+public abstract class mle {
+    public static final int a = 0;
+
+    static {
+        rle rleVar = rle.c;
+    }
 }

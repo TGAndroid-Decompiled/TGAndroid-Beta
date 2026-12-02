@@ -1,109 +1,42 @@
 package defpackage;
 
-import java.io.InputStream;
-public final class b61 {
-    public static int f;
-    public InputStream a;
-    public int b;
-    public int c;
-    public int d;
-    public kk1 e;
+import java.io.Serializable;
+import java.util.Arrays;
+public final class b61 extends cz7 implements Serializable {
+    public final wu4 a;
+    public final cz7 b;
 
-    public final int a() {
-        char c;
-        int i = this.d;
-        if (i == 8) {
-            this.b = this.c;
-            this.c = this.a.read();
-            i = 0;
-            this.d = 0;
-            if (this.b == -1) {
-                return -1;
+    public b61(wu4 wu4Var, cz7 cz7Var) {
+        this.a = wu4Var;
+        this.b = cz7Var;
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        wu4 wu4Var = this.a;
+        return this.b.compare(wu4Var.apply(obj), wu4Var.apply(obj2));
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof b61) {
+                b61 b61Var = (b61) obj;
+                if (this.a.equals(b61Var.a) && this.b.equals(b61Var.b)) {
+                    return true;
+                }
+                return false;
             }
+            return false;
         }
-        int i2 = (this.b >> (7 - i)) & 1;
-        this.d = i + 1;
-        kk1 kk1Var = this.e;
-        if (i2 == 0) {
-            c = '0';
-        } else {
-            c = '1';
-        }
-        int i3 = kk1Var.c;
-        char[] cArr = kk1Var.b;
-        if (i3 < cArr.length - 1) {
-            cArr[i3] = c;
-            kk1Var.c = i3 + 1;
-        }
-        f++;
-        return i2;
+        return true;
     }
 
-    public final boolean b(String str) {
-        boolean z;
-        String str2;
-        if (a() == 0) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (z) {
-            str2 = "1";
-        } else {
-            str2 = "0";
-        }
-        f(str, str2);
-        return z;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
-    public final long c(int i) {
-        if (i <= 64) {
-            long j = 0;
-            for (int i2 = 0; i2 < i; i2++) {
-                j = (j << 1) | a();
-            }
-            return j;
-        }
-        te6.i("Can not readByte more then 64 bit");
-        return 0L;
-    }
-
-    public final long d(int i, String str) {
-        long c = c(i);
-        f(str, String.valueOf(c));
-        return c;
-    }
-
-    public final int e(String str) {
-        int i = 0;
-        int i2 = 0;
-        while (a() == 0) {
-            i2++;
-        }
-        if (i2 > 0) {
-            i = (int) (((1 << i2) - 1) + c(i2));
-        }
-        f(str, String.valueOf(i));
-        return i;
-    }
-
-    public final void f(String str, String str2) {
-        StringBuilder sb = new StringBuilder();
-        int i = f;
-        kk1 kk1Var = this.e;
-        String valueOf = String.valueOf(i - kk1Var.c);
-        int length = 8 - valueOf.length();
-        sb.append("@".concat(valueOf));
-        for (int i2 = 0; i2 < length; i2++) {
-            sb.append(' ');
-        }
-        sb.append(str);
-        int length2 = (100 - sb.length()) - kk1Var.c;
-        for (int i3 = 0; i3 < length2; i3++) {
-            sb.append(' ');
-        }
-        sb.append(kk1Var);
-        sb.append(" (" + str2 + ")");
-        kk1Var.c = 0;
+    public final String toString() {
+        return this.b + ".onResultOf(" + this.a + ")";
     }
 }

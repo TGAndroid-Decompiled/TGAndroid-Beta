@@ -1,46 +1,70 @@
 package defpackage;
-public class u8d {
-    public static final q8d c;
-    public static final r8d d;
-    public static final s8d e;
-    public static final u8d[] f;
-    public final v8d a;
-    public final byte b;
-    u8d EF0;
-    u8d EF1;
-    u8d EF2;
+public abstract class u8d {
+    public final e9d a;
+    public fu5[] b;
 
-    static {
-        u8d u8dVar = new u8d("DOUBLE", 0, v8d.d, 1);
-        u8d u8dVar2 = new u8d("FLOAT", 1, v8d.c, 5);
-        v8d v8dVar = v8d.b;
-        u8d u8dVar3 = new u8d("INT64", 2, v8dVar, 0);
-        u8d u8dVar4 = new u8d("UINT64", 3, v8dVar, 0);
-        v8d v8dVar2 = v8d.a;
-        u8d u8dVar5 = new u8d("INT32", 4, v8dVar2, 0);
-        u8d u8dVar6 = new u8d("FIXED64", 5, v8dVar, 1);
-        u8d u8dVar7 = new u8d("FIXED32", 6, v8dVar2, 5);
-        u8d u8dVar8 = new u8d("BOOL", 7, v8d.e, 0);
-        ?? u8dVar9 = new u8d("STRING", 8, v8d.f, 2);
-        c = u8dVar9;
-        v8d v8dVar3 = v8d.r;
-        ?? u8dVar10 = new u8d("GROUP", 9, v8dVar3, 3);
-        d = u8dVar10;
-        ?? u8dVar11 = new u8d("MESSAGE", 10, v8dVar3, 2);
-        e = u8dVar11;
-        f = new u8d[]{u8dVar, u8dVar2, u8dVar3, u8dVar4, u8dVar5, u8dVar6, u8dVar7, u8dVar8, u8dVar9, u8dVar10, u8dVar11, new u8d("BYTES", 11, v8d.h, 2), new u8d("UINT32", 12, v8dVar2, 0), new u8d("ENUM", 13, v8d.n, 0), new u8d("SFIXED32", 14, v8dVar2, 5), new u8d("SFIXED64", 15, v8dVar, 1), new u8d("SINT32", 16, v8dVar2, 0), new u8d("SINT64", 17, v8dVar, 0)};
+    public u8d() {
+        this(new e9d());
     }
 
-    public u8d(String str, int i, v8d v8dVar, int i2) {
-        this.a = v8dVar;
-        this.b = i2;
+    public final void a() {
+        fu5[] fu5VarArr = this.b;
+        if (fu5VarArr != null) {
+            fu5 fu5Var = fu5VarArr[0];
+            fu5 fu5Var2 = fu5VarArr[1];
+            e9d e9dVar = this.a;
+            if (fu5Var2 == null) {
+                fu5Var2 = e9dVar.a.f(2);
+            }
+            if (fu5Var == null) {
+                fu5Var = e9dVar.a.f(1);
+            }
+            g(fu5.a(fu5Var, fu5Var2));
+            fu5 fu5Var3 = this.b[x9f.a(16)];
+            if (fu5Var3 != null) {
+                f(fu5Var3);
+            }
+            fu5 fu5Var4 = this.b[x9f.a(32)];
+            if (fu5Var4 != null) {
+                d(fu5Var4);
+            }
+            fu5 fu5Var5 = this.b[x9f.a(64)];
+            if (fu5Var5 != null) {
+                h(fu5Var5);
+            }
+        }
     }
 
-    public static u8d valueOf(String str) {
-        return (u8d) Enum.valueOf(u8d.class, str);
+    public abstract e9d b();
+
+    public void c(int i, fu5 fu5Var) {
+        if (this.b == null) {
+            this.b = new fu5[10];
+        }
+        for (int i2 = 1; i2 <= 512; i2 <<= 1) {
+            if ((i & i2) != 0) {
+                this.b[x9f.a(i2)] = fu5Var;
+            }
+        }
     }
 
-    public static u8d[] values() {
-        return (u8d[]) f.clone();
+    public abstract void e(fu5 fu5Var);
+
+    public abstract void g(fu5 fu5Var);
+
+    public u8d(e9d e9dVar) {
+        this.a = e9dVar;
+    }
+
+    public void d(fu5 fu5Var) {
+    }
+
+    public void f(fu5 fu5Var) {
+    }
+
+    public void h(fu5 fu5Var) {
+    }
+
+    public void i(int i, boolean z) {
     }
 }

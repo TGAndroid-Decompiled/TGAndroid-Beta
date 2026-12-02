@@ -1,135 +1,190 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Point;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class g47 extends ViewGroup {
-    public final GestureDetector a;
-    private final Path b;
-    public final RectF c;
-    public boolean d;
-    public final h47 e;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.SparseArray;
+import com.google.android.gms.cast.MediaInfo;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class g47 extends c4 {
+    public static final Parcelable.Creator<g47> CREATOR;
+    public String E;
+    public JSONObject F;
+    public int G;
+    public boolean I;
+    public ba J;
+    public dlc K;
+    public fx6 L;
+    public ay6 M;
+    public boolean N;
+    public MediaInfo a;
+    public long b;
+    public int c;
+    public double d;
+    public int e;
+    public int f;
+    public long h;
+    public long n;
+    public double r;
+    public boolean s;
+    public long[] w;
+    public int x;
+    public int y;
+    public final ArrayList H = new ArrayList();
+    public final SparseArray O = new SparseArray();
 
-    public g47(h47 h47Var, Context context) {
-        super(context);
-        this.e = h47Var;
-        this.a = new GestureDetector(getContext(), new cn3(this, (byte) 1));
-        this.b = new Path();
-        this.c = new RectF();
-        this.d = true;
+    static {
+        v2f.g("MediaStatus", "The log tag cannot be null or empty.");
+        CREATOR = new srd((byte) 16);
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.b);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        this.e.c.draw(canvas);
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int height = getHeight();
-        h47 h47Var = this.e;
-        int i5 = h47Var.a;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = h47Var.f;
-        int i6 = h47Var.b;
-        int c = (height - h47Var.c()) / 2;
-        int width = getWidth();
-        xx8 xx8Var = h47Var.h;
-        int measuredWidth = (width - xx8Var.getMeasuredWidth()) / 2;
-        xx8Var.layout(measuredWidth, c, xx8Var.getMeasuredWidth() + measuredWidth, xx8Var.getMeasuredHeight() + c);
-        e47 e47Var = h47Var.n;
-        e47Var.layout(xx8Var.getLeft(), xx8Var.getTop(), xx8Var.getRight(), e47Var.getMeasuredHeight() + xx8Var.getTop());
-        int v = nm9.v(12.0f, xx8Var.getMeasuredHeight(), c);
-        TextView textView = h47Var.d;
-        textView.layout(gl.M(16.0f) + xx8Var.getLeft(), v, xx8Var.getRight() - gl.M(16.0f), textView.getMeasuredHeight() + v);
-        int measuredHeight = textView.getMeasuredHeight() + v;
-        TextView textView2 = h47Var.e;
-        int i7 = 8;
-        if (textView2.getVisibility() != 8) {
-            int M = gl.M(4.0f) + measuredHeight;
-            textView2.layout(textView.getLeft(), M, textView.getRight(), textView2.getMeasuredHeight() + M);
-            measuredHeight = textView2.getMeasuredHeight() + M;
-        }
-        int M2 = gl.M(12.0f) + measuredHeight;
-        h47Var.c.setBounds(xx8Var.getLeft() - i6, xx8Var.getTop() - i5, xx8Var.getRight() + i6, i5 + M2);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.layout((xx8Var.getRight() - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth()) + i6, M2, xx8Var.getRight() + i6, actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight() + M2);
-        if (actionBarPopupWindow$ActionBarPopupWindowLayout.getBottom() < i4) {
-            i7 = 0;
-        }
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setVisibility(i7);
-        int M3 = gl.M(6.0f);
-        RectF rectF = this.c;
-        rectF.set(xx8Var.getLeft(), xx8Var.getTop(), xx8Var.getRight(), xx8Var.getTop() + (M3 << 1));
-        this.b.reset();
-        Path path = this.b;
-        float f = M3;
-        Path.Direction direction = Path.Direction.CW;
-        path.addRoundRect(rectF, f, f, direction);
-        rectF.set(i, xx8Var.getTop() + M3, i3, i4);
-        this.b.addRect(rectF, direction);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setWillNotDraw(false);
-        super.onMeasure(i, i2);
-        int min = Math.min(Math.min(getMeasuredWidth(), getMeasuredHeight()), (int) (getMeasuredHeight() * 0.66d)) - (gl.M(12.0f) << 1);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(min, Integer.MIN_VALUE);
-        h47 h47Var = this.e;
-        xx8 xx8Var = h47Var.h;
-        xx8Var.measure(makeMeasureSpec, makeMeasureSpec);
-        h47Var.n.measure(makeMeasureSpec, makeMeasureSpec);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(min - (gl.M(16.0f) << 1), 1073741824);
-        h47Var.d.measure(makeMeasureSpec2, 0);
-        h47Var.e.measure(makeMeasureSpec2, 0);
-        h47Var.f.measure(View.MeasureSpec.makeMeasureSpec(xx8Var.getMeasuredWidth() + (h47Var.b << 1), Integer.MIN_VALUE), 0);
-    }
-
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        Point point = gl.q;
-        int i5 = point.x;
-        int i6 = point.y;
-        h47 h47Var = this.e;
-        if (i5 > i6) {
-            super/*android.app.Dialog*/.dismiss();
-        }
-        if (i != i3 && i2 != i4) {
-            if (!this.d) {
-                h47Var.f();
+    public g47(MediaInfo mediaInfo, long j, int i, double d, int i2, int i3, long j2, long j3, double d2, boolean z, long[] jArr, int i4, int i5, String str, int i6, ArrayList arrayList, boolean z2, ba baVar, dlc dlcVar, fx6 fx6Var, ay6 ay6Var) {
+        this.a = mediaInfo;
+        this.b = j;
+        this.c = i;
+        this.d = d;
+        this.e = i2;
+        this.f = i3;
+        this.h = j2;
+        this.n = j3;
+        this.r = d2;
+        this.s = z;
+        this.w = jArr;
+        this.x = i4;
+        this.y = i5;
+        this.E = str;
+        if (str != null) {
+            try {
+                this.F = new JSONObject(this.E);
+            } catch (JSONException unused) {
+                this.F = null;
+                this.E = null;
             }
-            this.d = false;
+        } else {
+            this.F = null;
+        }
+        this.G = i6;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            c(arrayList);
+        }
+        this.I = z2;
+        this.J = baVar;
+        this.K = dlcVar;
+        this.L = fx6Var;
+        this.M = ay6Var;
+        boolean z3 = false;
+        if (ay6Var != null && ay6Var.s) {
+            z3 = true;
+        }
+        this.N = z3;
+    }
+
+    public final int b(org.json.JSONObject r34, int r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g47.b(org.json.JSONObject, int):int");
+    }
+
+    public final void c(ArrayList arrayList) {
+        ArrayList arrayList2 = this.H;
+        arrayList2.clear();
+        SparseArray sparseArray = this.O;
+        sparseArray.clear();
+        for (int i = 0; i < arrayList.size(); i++) {
+            by6 by6Var = (by6) arrayList.get(i);
+            arrayList2.add(by6Var);
+            sparseArray.put(by6Var.b, Integer.valueOf(i));
         }
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.a.onTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.e.c && !super.verifyDrawable(drawable)) {
+    public final boolean equals(Object obj) {
+        boolean z;
+        boolean z2;
+        JSONObject jSONObject;
+        JSONObject jSONObject2;
+        if (this != obj) {
+            if (obj instanceof g47) {
+                g47 g47Var = (g47) obj;
+                if (this.F != null) {
+                    z = false;
+                } else {
+                    z = true;
+                }
+                if (g47Var.F != null) {
+                    z2 = false;
+                } else {
+                    z2 = true;
+                }
+                if (z != z2 || this.b != g47Var.b || this.c != g47Var.c || this.d != g47Var.d || this.e != g47Var.e || this.f != g47Var.f || this.h != g47Var.h || this.r != g47Var.r || this.s != g47Var.s || this.x != g47Var.x || this.y != g47Var.y || this.G != g47Var.G || !Arrays.equals(this.w, g47Var.w) || !qe1.d(Long.valueOf(this.n), Long.valueOf(g47Var.n)) || !qe1.d(this.H, g47Var.H) || !qe1.d(this.a, g47Var.a) || (((jSONObject = this.F) != null && (jSONObject2 = g47Var.F) != null && !w06.a(jSONObject, jSONObject2)) || this.I != g47Var.I || !qe1.d(this.J, g47Var.J) || !qe1.d(this.K, g47Var.K) || !qe1.d(this.L, g47Var.L) || !q1f.a(this.M, g47Var.M) || this.N != g47Var.N)) {
+                }
+            }
             return false;
         }
         return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Long.valueOf(this.b), Integer.valueOf(this.c), Double.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f), Long.valueOf(this.h), Long.valueOf(this.n), Double.valueOf(this.r), Boolean.valueOf(this.s), Integer.valueOf(Arrays.hashCode(this.w)), Integer.valueOf(this.x), Integer.valueOf(this.y), String.valueOf(this.F), Integer.valueOf(this.G), this.H, Boolean.valueOf(this.I), this.J, this.K, this.L, this.M});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        String jSONObject;
+        JSONObject jSONObject2 = this.F;
+        if (jSONObject2 == null) {
+            jSONObject = null;
+        } else {
+            jSONObject = jSONObject2.toString();
+        }
+        this.E = jSONObject;
+        int r = w4f.r(parcel, 20293);
+        w4f.k(parcel, 2, this.a, i);
+        long j = this.b;
+        w4f.q(parcel, 3, 8);
+        parcel.writeLong(j);
+        int i2 = this.c;
+        w4f.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        double d = this.d;
+        w4f.q(parcel, 5, 8);
+        parcel.writeDouble(d);
+        int i3 = this.e;
+        w4f.q(parcel, 6, 4);
+        parcel.writeInt(i3);
+        int i4 = this.f;
+        w4f.q(parcel, 7, 4);
+        parcel.writeInt(i4);
+        long j2 = this.h;
+        w4f.q(parcel, 8, 8);
+        parcel.writeLong(j2);
+        long j3 = this.n;
+        w4f.q(parcel, 9, 8);
+        parcel.writeLong(j3);
+        double d2 = this.r;
+        w4f.q(parcel, 10, 8);
+        parcel.writeDouble(d2);
+        boolean z = this.s;
+        w4f.q(parcel, 11, 4);
+        parcel.writeInt(z ? 1 : 0);
+        w4f.j(parcel, 12, this.w);
+        int i5 = this.x;
+        w4f.q(parcel, 13, 4);
+        parcel.writeInt(i5);
+        int i6 = this.y;
+        w4f.q(parcel, 14, 4);
+        parcel.writeInt(i6);
+        w4f.l(parcel, 15, this.E);
+        int i7 = this.G;
+        w4f.q(parcel, 16, 4);
+        parcel.writeInt(i7);
+        w4f.p(parcel, 17, this.H);
+        boolean z2 = this.I;
+        w4f.q(parcel, 18, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        w4f.k(parcel, 19, this.J, i);
+        w4f.k(parcel, 20, this.K, i);
+        w4f.k(parcel, 21, this.L, i);
+        w4f.k(parcel, 22, this.M, i);
+        w4f.s(parcel, r);
     }
 }

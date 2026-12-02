@@ -1,18 +1,18 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.a;
-public final class vb8 extends a {
-    public final bc8 I1;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+public final class vb8 {
+    public final String a;
+    public final long b;
+    public final List c;
+    public final List d;
 
-    public vb8(bc8 bc8Var, Activity activity) {
-        super(activity, null);
-        this.I1 = bc8Var;
-    }
-
-    @Override
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        this.I1.b.invalidate();
+    public vb8(String str, long j, ArrayList arrayList, List list) {
+        this.a = str;
+        this.b = j;
+        this.c = DesugarCollections.unmodifiableList(arrayList);
+        this.d = DesugarCollections.unmodifiableList(list);
     }
 }

@@ -1,68 +1,24 @@
 package defpackage;
 public abstract class i5f {
-    public static String a(String str) {
-        if (d(str)) {
-            return null;
+    public final byte a = 1;
+
+    public final int hashCode() {
+        switch (this.a) {
+            case 1:
+                return toString().hashCode();
+            default:
+                return super.hashCode();
         }
-        if ("American Express".equalsIgnoreCase(str)) {
-            return "American Express";
-        }
-        if ("MasterCard".equalsIgnoreCase(str)) {
-            return "MasterCard";
-        }
-        if ("Diners Club".equalsIgnoreCase(str)) {
-            return "Diners Club";
-        }
-        if ("Discover".equalsIgnoreCase(str)) {
-            return "Discover";
-        }
-        if ("JCB".equalsIgnoreCase(str)) {
-            return "JCB";
-        }
-        if ("Visa".equalsIgnoreCase(str)) {
-            return "Visa";
-        }
-        return "Unknown";
     }
 
-    public static String b(String str) {
-        if (d(str)) {
-            return null;
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                String b = ce9.a(getClass()).b();
+                b.getClass();
+                return b;
+            default:
+                return super.toString();
         }
-        if ("credit".equalsIgnoreCase(str)) {
-            return "credit";
-        }
-        if ("debit".equalsIgnoreCase(str)) {
-            return "debit";
-        }
-        if ("prepaid".equalsIgnoreCase(str)) {
-            return "prepaid";
-        }
-        return "unknown";
-    }
-
-    public static boolean c(String str, String... strArr) {
-        if (str != null) {
-            for (String str2 : strArr) {
-                if (str.startsWith(str2)) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public static boolean d(String str) {
-        if (str != null && str.trim().length() != 0) {
-            return false;
-        }
-        return true;
-    }
-
-    public static String e(String str) {
-        if (d(str)) {
-            return null;
-        }
-        return str;
     }
 }

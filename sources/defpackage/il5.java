@@ -1,6 +1,6 @@
 package defpackage;
-public final class il5 extends jl5 {
-    public final String toString() {
-        return "InlineImpl{name='" + this.a + "', start=" + this.b + ", end=" + this.d + ", attributes=" + this.c + '}';
-    }
+public interface il5 {
+    h38 e(el5 el5Var, al5 al5Var);
+
+    h38 q();
 }

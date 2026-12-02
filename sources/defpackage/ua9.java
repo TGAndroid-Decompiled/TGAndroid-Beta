@@ -1,14 +1,15 @@
 package defpackage;
-public final class ua9 {
-    public final kz6 a;
-    public final int b;
-    public final int c;
-    public final boolean d;
+public final class ua9 implements Runnable {
+    public final byte a;
+    public final Object b;
 
-    public ua9(kz6 kz6Var, int i, int i2, boolean z) {
-        this.a = kz6Var;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+    public ua9(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ua9.run():void");
     }
 }

@@ -1,25 +1,18 @@
 package defpackage;
 
-import android.content.Context;
-public final class xjb extends li5 {
-    public final hn r;
+import android.graphics.Bitmap;
+public final class xjb {
+    public final Bitmap a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
 
-    public xjb(Context context, atb atbVar) {
-        super(context, atbVar);
-        int i;
-        hn hnVar = new hn(context, true, true, true);
-        this.r = hnVar;
-        hnVar.b(0.45f, 240L, q53.h);
-        if (ue6.a0) {
-            i = 3;
-        } else {
-            i = 5;
-        }
-        hnVar.setGravity(i);
-        hnVar.setTextSize(gl.M(15.0f));
-        hnVar.setTypeface(gl.o());
-        cub.U(hnVar, etb.L6, atbVar);
-        addView(hnVar, vxe.d(-2, 24.0f, (ue6.a0 ? 3 : 5) | 80, 24.0f, 0.0f, 24.0f, 0.0f));
-        cub.h(etb.h5, atbVar, this);
+    public xjb(Bitmap bitmap, int i, int i2, int i3, int i4) {
+        this.a = bitmap;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 }

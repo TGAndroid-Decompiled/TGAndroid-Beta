@@ -1,33 +1,35 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class rfd implements IInterface {
-    public final IBinder a;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Set;
+public abstract class rfd {
+    public static final ji0 a = new ji0("GoogleSignInCommon", new String[0]);
 
-    public rfd(IBinder iBinder) {
-        this.a = iBinder;
+    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
+        a.a("getSignInIntent()", new Object[0]);
+        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
+        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
+        intent.setPackage(context.getPackageName());
+        intent.setClass(context, SignInHubActivity.class);
+        Bundle bundle = new Bundle();
+        bundle.putParcelable("config", signInConfiguration);
+        intent.putExtra("config", bundle);
+        return intent;
     }
 
-    public final void a(yxd yxdVar, ux4 ux4Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
-            obtain.writeStrongBinder(yxdVar);
-            obtain.writeInt(1);
-            laf.a(ux4Var, obtain, 0);
-            this.a.transact(46, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
+    public static void b(Context context) {
+        sfd.c1(context).d1();
+        Set<w35> set = w35.a;
+        synchronized (set) {
         }
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
+        for (w35 w35Var : set) {
+            w35Var.b();
+        }
+        x35.a();
     }
 }

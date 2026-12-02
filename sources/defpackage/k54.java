@@ -1,58 +1,53 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import org.telegram.messenger.Utilities;
-public final class k54 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final o54 b;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class k54 extends e {
+    public long a;
+    public TLRPC.Chat b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public g54 f;
+    public np0 h;
 
-    public k54(o54 o54Var, byte b) {
-        this.a = b;
-        this.b = o54Var;
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231246);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new ep2(this, (byte) 14));
+        this.simpleActionBar.setTitle(pf6.M0(2131743622, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        g54 g54Var = new g54(this, new ba2(this, (byte) 27), new iw3(this, (byte) 7), null, (byte) 0);
+        this.f = g54Var;
+        g54Var.y1();
+        this.f.setSectionsDrawBackground(true);
+        frameLayout.addView(this.f, tye.e(-1, -1, 119));
+        this.fragmentView = frameLayout;
+        return frameLayout;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        o54 o54Var = this.b;
-        switch (b) {
-            case 0:
-                o54Var.g(gl.a2(o54Var.N, o54Var.k0, o54Var.S.getAnimatedFraction()));
-                return;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                o54Var.p0 = floatValue;
-                o54Var.setAlpha(floatValue);
-                n54 n54Var = o54Var.J;
-                if (n54Var != null) {
-                    n54Var.setScaleX(Utilities.i(o54Var.p0 * 1.25f, 1.0f, 0.0f) * gl.S1(0.9f, 1.0f, o54Var.l0));
-                    o54Var.J.setScaleY(Utilities.i(o54Var.p0 * 1.25f, 1.0f, 0.0f) * gl.S1(0.9f, 1.0f, o54Var.l0));
-                    o54Var.J.setAlpha(Math.max(0.0f, o54Var.p0 - 0.8f) * o54Var.l0 * 5.0f);
-                }
-                o54Var.invalidate();
-                return;
-            case 2:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                o54Var.l0 = floatValue2;
-                n54 n54Var2 = o54Var.J;
-                if (n54Var2 != null) {
-                    n54Var2.setScaleX(Utilities.i(o54Var.p0 * 1.25f, 1.0f, 0.0f) * gl.S1(0.9f, 1.0f, floatValue2));
-                    o54Var.J.setScaleY(Utilities.i(o54Var.p0 * 1.25f, 1.0f, 0.0f) * gl.S1(0.9f, 1.0f, o54Var.l0));
-                    o54Var.J.setAlpha(Math.max(0.0f, o54Var.p0 - 0.8f) * o54Var.l0 * 5.0f);
-                    return;
-                }
-                return;
-            case 3:
-                o54Var.k();
-                return;
-            case 4:
-                o54Var.k();
-                return;
-            default:
-                float a2 = gl.a2(o54Var.k0, o54Var.N, valueAnimator.getAnimatedFraction());
-                o54Var.Q = a2;
-                o54Var.g(a2);
-                return;
-        }
+    public final mc9 getListViewForSimpleGlass() {
+        return this.f;
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        this.b = getMessagesController().M0(Long.valueOf(-this.a));
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

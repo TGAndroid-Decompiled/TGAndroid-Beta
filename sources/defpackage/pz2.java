@@ -1,66 +1,31 @@
 package defpackage;
+public final class pz2 {
+    public static final pz2 a;
+    public static final pz2 b;
+    public static final pz2 c;
+    public static final pz2 d;
+    public static final pz2 e;
+    public static final pz2[] f;
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class pz2 implements View.OnClickListener {
-    public final byte a;
-    public final vz2 b;
-
-    public pz2(vz2 vz2Var, byte b) {
-        this.a = b;
-        this.b = vz2Var;
+    static {
+        ?? r0 = new Enum("CPU_ACQUIRED", 0);
+        a = r0;
+        ?? r1 = new Enum("BLOCKING", 1);
+        b = r1;
+        ?? r3 = new Enum("PARKING", 2);
+        c = r3;
+        ?? r5 = new Enum("DORMANT", 3);
+        d = r5;
+        ?? r7 = new Enum("TERMINATED", 4);
+        e = r7;
+        f = new pz2[]{r0, r1, r3, r5, r7};
     }
 
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        vz2 vz2Var = this.b;
-        switch (b) {
-            case 0:
-                sed sedVar = vz2Var.b2;
-                if (sedVar != null) {
-                    ArrayList arrayList = new ArrayList(vz2Var.a2.keySet());
-                    b82 b82Var = (b82) sedVar.a;
-                    ArrayList arrayList2 = b82Var.b1;
-                    arrayList2.clear();
-                    arrayList2.addAll(arrayList);
-                    int i = b82Var.X0;
-                    if (i >= 0) {
-                        b82Var.K.g(i);
-                    }
-                }
-                vz2Var.dismiss();
-                return;
-            case 1:
-                sed sedVar2 = vz2Var.b2;
-                if (sedVar2 != null) {
-                    ArrayList arrayList3 = new ArrayList(vz2Var.a2.keySet());
-                    b82 b82Var2 = (b82) sedVar2.a;
-                    ArrayList arrayList4 = b82Var2.b1;
-                    arrayList4.clear();
-                    arrayList4.addAll(arrayList3);
-                    int i2 = b82Var2.X0;
-                    if (i2 >= 0) {
-                        b82Var2.K.g(i2);
-                    }
-                }
-                vz2Var.dismiss();
-                return;
-            case 2:
-                HashMap hashMap = vz2Var.a2;
-                hashMap.clear();
-                vz2Var.Y1.b();
-                vz2Var.U1.O(true);
-                vz2Var.V1.c(hashMap.size(), true);
-                return;
-            case 3:
-                vz2Var.W0(view);
-                return;
-            default:
-                int i3 = vz2.i2;
-                vz2Var.W0(view);
-                return;
-        }
+    public static pz2 valueOf(String str) {
+        return (pz2) Enum.valueOf(pz2.class, str);
+    }
+
+    public static pz2[] values() {
+        return (pz2[]) f.clone();
     }
 }

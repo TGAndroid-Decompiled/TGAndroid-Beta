@@ -1,56 +1,34 @@
 package defpackage;
 
 import android.content.Context;
-import android.hardware.Sensor;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import android.view.WindowManager;
-public final class g1d implements SensorEventListener {
-    public final float[] a = new float[3];
-    public final float[] b = new float[3];
-    public int c;
-    public final WindowManager d;
-    public final SensorManager e;
-    public final Sensor f;
-    public boolean h;
-    public f1d n;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class g1d extends bec {
+    public static final int b = 0;
 
-    public g1d(Context context) {
-        this.d = (WindowManager) context.getSystemService("window");
-        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
-        this.e = sensorManager;
-        this.f = sensorManager.getDefaultSensor(1);
+    static {
+        bec.h(new bec());
     }
 
-    public static float a(int i, int i2) {
-        float f = i;
-        float M = gl.M(16.0f) << 1;
-        float f2 = (f + M) / f;
-        float f3 = i2;
-        return Math.max(f2, (M + f3) / f3);
-    }
-
-    public final void b(boolean z) {
-        if (this.h != z) {
-            this.h = z;
-            Sensor sensor = this.f;
-            if (sensor != null) {
-                SensorManager sensorManager = this.e;
-                if (z) {
-                    sensorManager.registerListener(this, sensor, 1);
-                } else {
-                    sensorManager.unregisterListener(this);
-                }
+    @Override
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        h1d h1dVar = (h1d) view;
+        TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) cecVar.H;
+        h1dVar.getClass();
+        TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession.manifest;
+        if (tonconnectmanifest != null) {
+            TLRPC.WebDocument webDocument = tonconnectmanifest.icon;
+            if (webDocument != null) {
+                h1dVar.b.q(dr5.p(b4d.c(webDocument)), "28_28", null, tonconnectsession.manifest);
             }
+            h1dVar.c.setText(tonconnectsession.manifest.name);
+            h1dVar.d.setText(ol.K0(tonconnectsession.manifest.url, false));
         }
     }
 
     @Override
-    public final void onSensorChanged(android.hardware.SensorEvent r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g1d.onSensorChanged(android.hardware.SensorEvent):void");
-    }
-
-    @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new h1d(context, stbVar);
     }
 }

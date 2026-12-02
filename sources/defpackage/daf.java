@@ -1,59 +1,24 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-public final class daf extends AbstractList implements o1f, RandomAccess {
-    public final z0f a;
-
-    public daf(z0f z0fVar) {
-        this.a = z0fVar;
+import android.app.AppOpsManager;
+import android.os.Process;
+import android.text.TextUtils;
+import org.telegram.messenger.a;
+public abstract class daf {
+    public static boolean a() {
+        try {
+            Class cls = Integer.TYPE;
+            if (((Integer) AppOpsManager.class.getMethod("checkOpNoThrow", cls, cls, String.class).invoke((AppOpsManager) a.b.getSystemService("appops"), 10020, Integer.valueOf(Process.myUid()), a.b.getPackageName())).intValue() == 0) {
+                return true;
+            }
+            return false;
+        } catch (Exception e) {
+            ve4.g(e, true);
+            return true;
+        }
     }
 
-    @Override
-    public final Object d(int i) {
-        return this.a.b.get(i);
-    }
-
-    @Override
-    public final void e(bte bteVar) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Object get(int i) {
-        return (String) this.a.get(i);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        pmd pmdVar = new pmd((byte) 3);
-        pmdVar.b = this.a.iterator();
-        return pmdVar;
-    }
-
-    @Override
-    public final ListIterator listIterator(int i) {
-        p9e p9eVar = new p9e((byte) 1);
-        p9eVar.b = this.a.listIterator(i);
-        return p9eVar;
-    }
-
-    @Override
-    public final int size() {
-        return this.a.size();
-    }
-
-    @Override
-    public final List zzd() {
-        return DesugarCollections.unmodifiableList(this.a.b);
-    }
-
-    @Override
-    public final o1f zze() {
-        return this;
+    public static boolean b() {
+        return !TextUtils.isEmpty(ol.k1("ro.miui.ui.version.name"));
     }
 }

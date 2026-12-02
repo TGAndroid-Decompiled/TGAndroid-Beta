@@ -1,22 +1,24 @@
 package defpackage;
+
+import java.util.List;
 public abstract class bze {
-    public static float a(float f, float f2, float f3) {
-        if (f < f2) {
-            return f2;
+    public static void a(ekb ekbVar, int i, kv2 kv2Var) {
+        long d = ekbVar.d(i);
+        List f = ekbVar.f(d);
+        if (!f.isEmpty()) {
+            if (i != ekbVar.g() - 1) {
+                long d2 = ekbVar.d(i + 1) - ekbVar.d(i);
+                if (d2 > 0) {
+                    kv2Var.accept(new o63(d, d2, f));
+                    return;
+                }
+                return;
+            }
+            knb.c();
         }
-        if (f > f3) {
-            return f3;
-        }
-        return f;
     }
 
-    public static int b(int i, int i2, int i3) {
-        if (i < i2) {
-            return i2;
-        }
-        if (i > i3) {
-            return i3;
-        }
-        return i;
+    public static void b(defpackage.ekb r12, defpackage.nkb r13, defpackage.kv2 r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bze.b(ekb, nkb, kv2):void");
     }
 }

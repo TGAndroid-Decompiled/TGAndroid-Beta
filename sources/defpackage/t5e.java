@@ -1,17 +1,12 @@
 package defpackage;
-public final class t5e implements hv7 {
-    public static final t5e a = new Object();
 
-    static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
+import android.content.res.Configuration;
+import android.os.Build;
+public abstract class t5e {
+    public static rf6 a(Configuration configuration) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            return new rf6(new uf6(ii0.j(configuration)));
         }
-        throw new ClassCastException();
+        return rf6.a(configuration.locale);
     }
 }

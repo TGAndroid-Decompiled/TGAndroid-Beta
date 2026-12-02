@@ -1,69 +1,181 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Point;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
-public final class h82 implements Runnable {
+public final class h82 extends View {
     public final byte a;
-    public final w82 b;
-    public final xk0 c;
 
-    public h82(w82 w82Var, xk0 xk0Var, byte b) {
+    public h82(Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = w82Var;
-        this.c = xk0Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        xk0 xk0Var = this.c;
-        w82 w82Var = this.b;
-        switch (b) {
-            case 0:
-                in9 in9Var = w82Var.K;
-                View I1 = in9Var.I1(xk0Var);
-                if (I1 instanceof zn9) {
-                    ((zn9) I1).g(xk0Var, in9Var.getMapDelegate());
-                    return;
-                } else {
-                    in9Var.g3.O(false);
-                    return;
+    public final void onDraw(Canvas canvas) {
+        int i = 0;
+        float f = 0.0f;
+        switch (this.a) {
+            case 14:
+                if (!pf6.a0) {
+                    f = ol.M(20.0f);
                 }
-            case 1:
-                w82Var.K.f5(xk0Var, 0);
+                float f2 = f;
+                float measuredHeight = getMeasuredHeight() - 1;
+                int measuredWidth = getMeasuredWidth();
+                if (pf6.a0) {
+                    i = ol.M(20.0f);
+                }
+                canvas.drawLine(f2, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, xtb.j0);
                 return;
-            case 2:
-                w82Var.K.f5(xk0Var, 1);
+            case 15:
+                if (!pf6.a0) {
+                    f = ol.M(20.0f);
+                }
+                float f3 = f;
+                float measuredHeight2 = getMeasuredHeight() - 1;
+                int measuredWidth2 = getMeasuredWidth();
+                if (pf6.a0) {
+                    i = ol.M(20.0f);
+                }
+                canvas.drawLine(f3, measuredHeight2, measuredWidth2 - i, getMeasuredHeight() - 1, xtb.j0);
                 return;
-            case 3:
-                w82Var.K.f5(xk0Var, 2);
+            case 16:
+                if (!pf6.a0) {
+                    f = ol.M(20.0f);
+                }
+                float f4 = f;
+                float measuredHeight3 = getMeasuredHeight() - 1;
+                int measuredWidth3 = getMeasuredWidth();
+                if (pf6.a0) {
+                    i = ol.M(20.0f);
+                }
+                canvas.drawLine(f4, measuredHeight3, measuredWidth3 - i, getMeasuredHeight() - 1, xtb.j0);
                 return;
-            case 4:
-                w82Var.K.f5(xk0Var, 3);
+            case 17:
+                if (!pf6.a0) {
+                    f = ol.M(20.0f);
+                }
+                float f5 = f;
+                float measuredHeight4 = getMeasuredHeight() - 1;
+                int measuredWidth4 = getMeasuredWidth();
+                if (pf6.a0) {
+                    i = ol.M(20.0f);
+                }
+                canvas.drawLine(f5, measuredHeight4, measuredWidth4 - i, getMeasuredHeight() - 1, xtb.j0);
                 return;
-            case 5:
-                w82Var.K.e5(xk0Var, new TL_iv.pageBlockParagraph());
-                return;
-            case 6:
-                in9 in9Var2 = w82Var.K;
-                ArrayList arrayList = in9.A4;
-                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
-                pageblockblockquote.caption = new TL_iv.textEmpty();
-                in9Var2.d5(this.c, pageblockblockquote, 0, 0, false, false);
-                return;
-            case 7:
-                in9 in9Var3 = w82Var.K;
-                ArrayList arrayList2 = in9.A4;
-                TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
-                pageblockpullquote.caption = new TL_iv.textEmpty();
-                in9Var3.d5(this.c, pageblockpullquote, 0, 0, false, false);
-                return;
-            case 8:
-                w82Var.K.e5(xk0Var, new TL_iv.pageBlockPreformatted());
+            case 27:
+                super.onDraw(canvas);
+                canvas.drawLine(0.0f, ol.M(14.0f), 2.0f, getMeasuredHeight() - ol.M(14.0f), xtb.j0);
                 return;
             default:
-                w82Var.K.e5(xk0Var, new TL_iv.pageBlockFooter());
+                super.onDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        boolean z;
+        float f;
+        float f2 = 8.0f;
+        switch (this.a) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(6.0f), 1073741824));
+                return;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (ol.q.y * 0.4f), 1073741824));
+                return;
+            case 3:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(300.0f), 1073741824));
+                return;
+            case 4:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(60.0f), 1073741824));
+                return;
+            case 5:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(52.0f), 1073741824));
+                return;
+            case 6:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(4.0f), 1073741824));
+                return;
+            case 7:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(81.0f), 1073741824));
+                return;
+            case 8:
+                Point point = ol.q;
+                int i3 = point.x;
+                int i4 = point.y;
+                if (i3 < i4) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                float f3 = i4;
+                if (z) {
+                    f = 0.56f;
+                } else {
+                    f = 0.3f;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (f3 * f), 1073741824));
+                return;
+            case 9:
+                if (ed5.q5) {
+                    f2 = 0.0f;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(f2), 1073741824));
+                return;
+            case 10:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(5.0f), 1073741824));
+                return;
+            case 11:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(16.0f), 1073741824));
+                return;
+            case 12:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(52.0f), 1073741824));
+                return;
+            case 13:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(8.0f), 1073741824));
+                return;
+            case 14:
+            case 15:
+            case 16:
+            case 17:
+            case 27:
+            default:
+                super.onMeasure(i, i2);
+                return;
+            case 18:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(12.0f), 1073741824));
+                return;
+            case 19:
+                setMeasuredDimension(View.MeasureSpec.getSize(i), ol.M(36.0f));
+                return;
+            case 20:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(68.0f), 1073741824));
+                return;
+            case 21:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(7.33f), 1073741824));
+                return;
+            case 22:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(16.0f), 1073741824));
+                return;
+            case 23:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(52.0f), 1073741824));
+                return;
+            case 24:
+                super.onMeasure(i, i2);
+                setPivotX(getMeasuredWidth() / 2);
+                setPivotY(getMeasuredHeight());
+                return;
+            case 25:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(52.0f), 1073741824));
+                return;
+            case 26:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(32.0f), 1073741824));
+                return;
+            case 28:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(4.0f), 1073741824));
                 return;
         }
     }

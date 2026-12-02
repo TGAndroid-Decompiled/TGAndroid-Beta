@@ -1,40 +1,21 @@
 package defpackage;
 
-import android.view.View;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
-public final class dw8 implements View.OnClickListener {
-    public final byte a;
-    public final pw8 b;
+public final class dw8 extends zja {
+    public final ProfileActivity Q2;
 
-    public dw8(pw8 pw8Var, byte b) {
-        this.a = b;
-        this.b = pw8Var;
+    public dw8(ProfileActivity profileActivity, Activity activity, String str, String str2) {
+        super(activity, null, str, false, str2, false, null);
+        this.Q2 = profileActivity;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        pw8 pw8Var = this.b;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = pw8Var.e;
-                profileActivity.getMessagesController().G3(profileActivity, profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1)), null, profileActivity.getClassGuid(), null, false, false);
-                return;
-            default:
-                ProfileActivity profileActivity2 = pw8Var.e;
-                profileActivity2.S4 = !profileActivity2.S4;
-                if (!profileActivity2.R4) {
-                    profileActivity2.R4 = true;
-                }
-                profileActivity2.j3();
-                view.requestLayout();
-                profileActivity2.d.g(profileActivity2.P3);
-                int i = profileActivity2.r6;
-                if (i >= 0) {
-                    profileActivity2.c.g1(i, profileActivity2.s6 - profileActivity2.a.getPaddingTop());
-                    return;
-                }
-                return;
+    public final void G0(am6 am6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (!z) {
+            return;
         }
+        ol.e3(new ns8(this, am6Var, i, (byte) 16), 250L);
     }
 }

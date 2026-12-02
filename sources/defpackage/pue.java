@@ -1,14 +1,19 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
 public abstract class pue {
-    public static void a(Parcel parcel, Parcelable parcelable) {
-        if (parcelable != null) {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
-            return;
-        }
-        parcel.writeInt(0);
+    public abstract void b();
+
+    public abstract void c(Canvas canvas);
+
+    public boolean d() {
+        return false;
+    }
+
+    public abstract void e(float f);
+
+    public void a(Rect rect, RectF rectF) {
     }
 }

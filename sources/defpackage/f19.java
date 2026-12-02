@@ -1,19 +1,20 @@
 package defpackage;
+
+import android.graphics.Paint;
 public final class f19 {
-    public static final f19 a;
-    public static final f19[] b;
+    public Paint a;
+    public Paint b;
+    public float c;
+    public int d;
+    public int e;
+    public float f;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new f19[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
-    }
-
-    public static f19 valueOf(String str) {
-        return (f19) Enum.valueOf(f19.class, str);
-    }
-
-    public static f19[] values() {
-        return (f19[]) b.clone();
+    public final void a(float f) {
+        this.c = f;
+        if (f < 0.0f) {
+            this.c = 0.0f;
+        } else if (f > 1.0f) {
+            this.c = 1.0f;
+        }
     }
 }

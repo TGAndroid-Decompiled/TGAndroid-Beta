@@ -1,18 +1,12 @@
 package defpackage;
+public interface fmc {
+    public static final kqf C = new kqf((byte) 28);
 
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class fmc {
-    public static WindowInsets a(View view, WindowInsets windowInsets) {
-        int i = rmc.a;
-        return view.dispatchApplyWindowInsets(windowInsets);
-    }
+    void a(imc imcVar);
 
-    public static WindowInsets b(View view, WindowInsets windowInsets) {
-        return view.onApplyWindowInsets(windowInsets);
-    }
+    void onFirstFrameRendered();
 
-    public static void c(View view) {
-        view.requestApplyInsets();
-    }
+    void p();
+
+    void y();
 }

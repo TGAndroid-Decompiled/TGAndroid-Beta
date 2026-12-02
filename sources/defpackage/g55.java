@@ -1,21 +1,17 @@
 package defpackage;
 
-import org.telegram.ui.PasscodeActivity;
-public final class g55 extends PasscodeActivity {
-    public final boolean[] X;
-    public final vhc Y;
+import org.telegram.tgnet.RequestDelegate;
+public final class g55 implements RequestDelegate {
+    public final byte a;
+    public final Object b;
 
-    public g55(boolean[] zArr, vhc vhcVar) {
-        super(3);
-        this.X = zArr;
-        this.Y = vhcVar;
+    public g55(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (!this.X[0]) {
-            this.Y.a("PASSCODE_FAILED");
-        }
+    public final void run(org.telegram.tgnet.TLObject r19, org.telegram.tgnet.TLRPC.TL_error r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g55.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 }

@@ -1,18 +1,11 @@
 package defpackage;
-
-import android.view.ViewGroup;
-public final class m2c extends ViewGroup.MarginLayoutParams {
-    public int a;
-    public byte b;
-
-    public m2c(m2c m2cVar) {
-        super((ViewGroup.MarginLayoutParams) m2cVar);
-        this.a = 0;
-        this.a = m2cVar.a;
+public enum m2c extends q2c {
+    public m2c() {
+        super("ScriptData", 5);
     }
 
-    public m2c(ViewGroup.LayoutParams layoutParams) {
-        super(layoutParams);
-        this.a = 0;
+    @Override
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        q2c.d(a0cVar, jl1Var, this, q2c.G);
     }
 }

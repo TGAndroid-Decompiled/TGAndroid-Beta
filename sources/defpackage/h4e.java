@@ -1,8 +1,17 @@
 package defpackage;
-public abstract class h4e {
-    public static yq2 a() {
-        ?? uy5Var = new uy5(true);
-        uy5Var.y(null);
-        return uy5Var;
+public final class h4e implements xv7 {
+    public static final h4e a = new Object();
+
+    static {
+        utb.y(utb.q(uvd.class, utb.u(utb.q(uvd.class, utb.u(utb.q(uvd.class, utb.u(utb.q(uvd.class, new mud(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

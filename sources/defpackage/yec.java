@@ -1,64 +1,56 @@
 package defpackage;
+public final class yec extends tz9 {
+    public final ThreadLocal f;
+    private volatile boolean threadLocalIsSet;
 
-import java.io.IOException;
-public final class yec {
-    public static xec a(Object obj) {
-        xw4 xw4Var = (xw4) obj;
-        xec xecVar = xw4Var.unknownFields;
-        if (xecVar == xec.f) {
-            xec xecVar2 = new xec(0, new int[8], new Object[8], true);
-            xw4Var.unknownFields = xecVar2;
-            return xecVar2;
-        }
-        return xecVar;
+    public yec(defpackage.wy2 r3, defpackage.jz2 r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yec.<init>(wy2, jz2):void");
     }
 
-    public static boolean b(int i, mf0 mf0Var, Object obj) {
-        yl2 yl2Var = (yl2) mf0Var.d;
-        int i2 = mf0Var.a;
-        int i3 = i2 >>> 3;
-        int i4 = i2 & 7;
-        if (i4 != 0) {
-            if (i4 != 1) {
-                if (i4 != 2) {
-                    if (i4 != 3) {
-                        if (i4 == 4) {
-                            return false;
-                        }
-                        if (i4 == 5) {
-                            mf0Var.B(5);
-                            ((xec) obj).c((i3 << 3) | 5, Integer.valueOf(yl2Var.j()));
-                            return true;
-                        }
-                        throw bv5.b();
-                    }
-                    xec xecVar = new xec(0, new int[8], new Object[8], true);
-                    int i5 = i3 << 3;
-                    int i6 = i5 | 4;
-                    int i7 = i + 1;
-                    if (i7 < 100) {
-                        while (mf0Var.c() != Integer.MAX_VALUE && b(i7, mf0Var, xecVar)) {
-                        }
-                        if (i6 == mf0Var.a) {
-                            if (xecVar.e) {
-                                xecVar.e = false;
-                            }
-                            ((xec) obj).c(i5 | 3, xecVar);
-                            return true;
-                        }
-                        throw new IOException("Protocol message end-group tag did not match expected tag.");
-                    }
-                    throw new IOException("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
-                }
-                ((xec) obj).c((i3 << 3) | 2, mf0Var.h());
-                return true;
-            }
-            mf0Var.B(1);
-            ((xec) obj).c((i3 << 3) | 1, Long.valueOf(yl2Var.k()));
-            return true;
+    public final boolean S() {
+        boolean z;
+        if (this.threadLocalIsSet && this.f.get() == null) {
+            z = true;
+        } else {
+            z = false;
         }
-        mf0Var.B(0);
-        ((xec) obj).c(i3 << 3, Long.valueOf(yl2Var.n()));
-        return true;
+        this.f.remove();
+        return !z;
+    }
+
+    public final void T(jz2 jz2Var, Object obj) {
+        this.threadLocalIsSet = true;
+        this.f.set(new q28(jz2Var, obj));
+    }
+
+    @Override
+    public final void g(Object obj) {
+        if (this.threadLocalIsSet) {
+            q28 q28Var = (q28) this.f.get();
+            if (q28Var != null) {
+                xod.a((jz2) q28Var.a, q28Var.b);
+            }
+            this.f.remove();
+        }
+        Object a = m5e.a(obj);
+        wy2 wy2Var = this.e;
+        jz2 context = wy2Var.getContext();
+        yec yecVar = null;
+        Object c = xod.c(context, null);
+        if (c != xod.a) {
+            yecVar = pke.c(wy2Var, context, c);
+        }
+        try {
+            this.e.resumeWith(a);
+            if (yecVar != null && !yecVar.S()) {
+                return;
+            }
+            xod.a(context, c);
+        } catch (Throwable th) {
+            if (yecVar == null || yecVar.S()) {
+                xod.a(context, c);
+            }
+            throw th;
+        }
     }
 }

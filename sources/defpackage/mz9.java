@@ -1,26 +1,21 @@
 package defpackage;
 
-import android.view.View;
-public final class mz9 implements View.OnClickListener {
-    public final byte a;
-    public final rz9 b;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.e;
+public abstract class mz9 {
+    public final String a;
 
-    public mz9(rz9 rz9Var, byte b) {
-        this.a = b;
-        this.b = rz9Var;
+    public mz9(String str) {
+        this.a = str;
     }
 
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        rz9 rz9Var = this.b;
-        switch (b) {
-            case 0:
-                rz9Var.f.a(((Integer) view.getTag(2131296463)).intValue());
-                return;
-            default:
-                rz9Var.f.a(((Integer) view.getTag(2131296463)).intValue());
-                return;
-        }
+    public String a() {
+        return pf6.M0(2131743184, null);
     }
+
+    public abstract String b();
+
+    public abstract void c(e eVar);
+
+    public abstract void d(ImageReceiver imageReceiver);
 }

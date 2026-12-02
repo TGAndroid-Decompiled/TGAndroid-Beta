@@ -1,112 +1,60 @@
 package defpackage;
+public final class ql9 implements Runnable {
+    public final byte a;
+    public final hm9 b;
 
-import android.graphics.ColorFilter;
-import android.graphics.Outline;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class ql9 extends Drawable implements Drawable.Callback {
-    public final Drawable a;
-    public final Paint b;
-    private final Path c;
-    public final RectF d;
-    public final Outline e;
-    public boolean f;
-    public final boolean h;
-    public boolean n;
-
-    public ql9(Drawable drawable) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Path();
-        this.d = new RectF();
-        this.e = new Outline();
-        this.f = true;
-        this.a = drawable;
-        drawable.setCallback(this);
-        paint.setColor(0);
-        this.h = true;
-        a(etb.I.o());
+    public ql9(hm9 hm9Var, byte b) {
+        this.a = b;
+        this.b = hm9Var;
     }
 
-    public final void a(boolean z) {
-        float f;
-        this.n = z;
-        float M = gl.M(12.0f);
-        float M2 = gl.M(4.0f);
-        if (z) {
-            f = 0.3f;
-        } else {
-            f = 0.1f;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        hm9 hm9Var = this.b;
+        switch (b) {
+            case 0:
+                hm9Var.G0();
+                return;
+            case 1:
+                if (hm9Var.L0 != 0) {
+                    hm9Var.b0.setVisibility(8);
+                    return;
+                }
+                return;
+            case 2:
+                if (hm9Var.L0 != 1) {
+                    hm9Var.i0.setVisibility(8);
+                    return;
+                }
+                return;
+            case 3:
+                if (hm9Var.L0 != 2) {
+                    hm9Var.w0.setVisibility(8);
+                    return;
+                }
+                return;
+            case 4:
+                hm9Var.n0();
+                return;
+            case 5:
+                hm9Var.w0(2147483646, 0, true);
+                ta7 ta7Var = hm9Var.P0;
+                if (ta7Var != null) {
+                    ta7Var.f(false);
+                    hm9Var.P0 = null;
+                    return;
+                }
+                return;
+            default:
+                hm9Var.w0(0, 0, false);
+                ta7 ta7Var2 = hm9Var.P0;
+                if (ta7Var2 != null) {
+                    ta7Var2.f(true);
+                    hm9Var.P0 = null;
+                    return;
+                }
+                return;
         }
-        this.b.setShadowLayer(M, 0.0f, M2, etb.p1(f, -16777216));
-    }
-
-    @Override
-    public final void draw(android.graphics.Canvas r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ql9.draw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override
-    public final boolean isStateful() {
-        return this.a.isStateful();
-    }
-
-    @Override
-    public final void jumpToCurrentState() {
-        this.a.jumpToCurrentState();
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        this.a.setBounds(rect);
-        this.f = true;
-    }
-
-    @Override
-    public final boolean onStateChange(int[] iArr) {
-        return this.a.setState(iArr);
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-    }
-
-    @Override
-    public final void setHotspot(float f, float f2) {
-        this.a.setHotspot(f, f2);
-    }
-
-    @Override
-    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
-        this.a.setHotspotBounds(i, i2, i3, i4);
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
     }
 }

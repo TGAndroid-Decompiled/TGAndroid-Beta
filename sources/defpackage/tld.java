@@ -1,3 +1,31 @@
 package defpackage;
-public final class tld extends o9d {
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class tld extends c4 {
+    public static final Parcelable.Creator<tld> CREATOR = new vkd((byte) 7);
+    public final String a;
+
+    public tld(String str) {
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof tld)) {
+            return false;
+        }
+        return q1f.a(this.a, ((tld) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.l(parcel, 1, this.a);
+        w4f.s(parcel, r);
+    }
 }

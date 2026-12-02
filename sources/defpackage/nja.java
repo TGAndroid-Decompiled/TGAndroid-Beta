@@ -1,91 +1,152 @@
 package defpackage;
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-public final class nja extends Drawable {
-    public long a = 0;
-    public final float[] b = {0.0f, -0.5f};
-    public final Drawable c;
-    public final Drawable d;
-    public final Drawable e;
-    public final byte f;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class nja extends FrameLayout {
+    public final View a;
+    public final ura b;
+    public final ura c;
+    public final yv8 d;
+    public boolean e;
+    public AnimatorSet f;
+    public final Paint h;
+    public final RectF n;
+    public final zja r;
 
-    public nja(Context context, int i) {
-        this.f = i;
-        if (i == 4) {
-            this.c = m00.e(context, 2131231111);
-            this.d = m00.e(context, 2131232754);
-            this.e = m00.e(context, 2131232755);
-        } else if (i == 5) {
-            this.c = m00.e(context, 2131231178);
-            this.d = m00.e(context, 2131232754);
-            this.e = m00.e(context, 2131232755);
-        } else if (i == 1) {
-            this.c = m00.e(context, 2131232753);
-            this.d = m00.e(context, 2131232754);
-            this.e = m00.e(context, 2131232755);
+    public nja(zja zjaVar, Context context) {
+        super(context);
+        this.r = zjaVar;
+        this.h = new Paint(1);
+        this.n = new RectF();
+        View view = new View(context);
+        this.a = view;
+        int M = ol.M(18.0f);
+        int i = xtb.O5;
+        int i2 = zja.P2;
+        Drawable b0 = xtb.b0(M, xtb.v0(i, zjaVar.H0));
+        rub M2 = vub.M(i);
+        stb stbVar = zjaVar.H0;
+        view.setBackground(b0);
+        vub.j(view, b0, M2, null, stbVar);
+        addView(view, tye.d(-1, 36.0f, 51, 14.0f, 0.0f, 14.0f, 0.0f));
+        yv8 yv8Var = new yv8((byte) 7, context, this);
+        this.d = yv8Var;
+        addView(yv8Var, tye.d(-1, 36.0f, 51, 14.0f, 0.0f, 14.0f, 0.0f));
+        ura uraVar = new ura(context);
+        this.c = uraVar;
+        int i3 = xtb.eh;
+        vub.W(uraVar, i3, zjaVar.H0);
+        uraVar.setTextSize(13);
+        uraVar.setLeftDrawable(2131232404);
+        uraVar.l(pf6.M0(2131743013, null), false);
+        uraVar.setGravity(17);
+        addView(uraVar, tye.d(-1, -1.0f, 51, 14.0f, 0.0f, 0.0f, 0.0f));
+        uraVar.setOnClickListener(new View.OnClickListener(this) {
+            public final nja b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view2) {
+                byte b = r2;
+                nja njaVar = this.b;
+                switch (b) {
+                    case 0:
+                        njaVar.a(0);
+                        return;
+                    default:
+                        njaVar.a(1);
+                        return;
+                }
+            }
+        });
+        ura uraVar2 = new ura(context);
+        this.b = uraVar2;
+        vub.W(uraVar2, i3, zjaVar.H0);
+        uraVar2.setTextSize(13);
+        uraVar2.setLeftDrawable(2131232405);
+        uraVar2.l(pf6.M0(2131743012, null), false);
+        uraVar2.setGravity(17);
+        addView(uraVar2, tye.d(-1, -1.0f, 51, 0.0f, 0.0f, 14.0f, 0.0f));
+        uraVar2.setOnClickListener(new View.OnClickListener(this) {
+            public final nja b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view2) {
+                byte b = r2;
+                nja njaVar = this.b;
+                switch (b) {
+                    case 0:
+                        njaVar.a(0);
+                        return;
+                    default:
+                        njaVar.a(1);
+                        return;
+                }
+            }
+        });
+    }
+
+    public final void a(int i) {
+        float measuredWidth;
+        if (this.e == i) {
+            return;
+        }
+        this.e = i;
+        AnimatorSet animatorSet = this.f;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.f = animatorSet2;
+        boolean z = this.e;
+        yv8 yv8Var = this.d;
+        if (!z) {
+            measuredWidth = 0.0f;
         } else {
-            this.c = m00.e(context, 2131230871);
-            this.d = m00.e(context, 2131230872);
-            this.e = m00.e(context, 2131230873);
+            measuredWidth = yv8Var.getMeasuredWidth();
         }
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(yv8Var, View.TRANSLATION_X, measuredWidth));
+        this.f.setDuration(180L);
+        this.f.setInterpolator(j63.g);
+        this.f.addListener(new rb9(this, (byte) 13));
+        this.f.start();
+        this.r.Q0();
     }
 
     @Override
-    public final void draw(android.graphics.Canvas r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nja.draw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        byte b = this.f;
-        if (b != 4 && b != 5) {
-            if (b == 3) {
-                return gl.M(100.0f);
-            }
-            if (b == 2) {
-                return gl.M(74.0f);
-            }
-            if (b == 1) {
-                return gl.M(40.0f);
-            }
-            return gl.M(180.0f);
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int size = (View.MeasureSpec.getSize(i) - ol.M(28.0f)) / 2;
+        ((FrameLayout.LayoutParams) this.c.getLayoutParams()).width = size;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.b.getLayoutParams();
+        layoutParams.width = size;
+        layoutParams.leftMargin = ol.M(14.0f) + size;
+        yv8 yv8Var = this.d;
+        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) yv8Var.getLayoutParams();
+        layoutParams2.width = size;
+        AnimatorSet animatorSet = this.f;
+        if (animatorSet != null) {
+            animatorSet.cancel();
         }
-        return gl.M(42.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        byte b = this.f;
-        if (b != 4 && b != 5) {
-            if (b == 3) {
-                return gl.M(100.0f);
-            }
-            if (b == 2) {
-                return gl.M(74.0f);
-            }
-            if (b == 1) {
-                return gl.M(40.0f);
-            }
-            return gl.M(120.0f);
+        if (!this.e) {
+            f = 0.0f;
+        } else {
+            f = layoutParams2.width;
         }
-        return gl.M(42.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.d.setColorFilter(colorFilter);
-        this.e.setColorFilter(colorFilter);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
+        yv8Var.setTranslationX(f);
+        super.onMeasure(i, i2);
     }
 }

@@ -2,62 +2,36 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.view.View;
-import android.widget.Button;
-public final class ri extends hn {
-    public final byte s;
+import android.graphics.Point;
+import android.text.TextPaint;
+import android.widget.LinearLayout;
+public final class ri extends LinearLayout {
+    public final byte a = 0;
+    public boolean b;
+    public final fv7 c;
+    public final Object d;
+    public final fv7 e;
+    public final fv7 f;
 
-    public ri(Context context, boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
-        super(context, z, z2, z3, z4, z5);
-        this.s = (byte) 5;
-    }
-
-    @Override
-    public final CharSequence getAccessibilityClassName() {
-        switch (this.s) {
-            case 0:
-                return Button.class.getName();
-            case 1:
-            default:
-                return super.getAccessibilityClassName();
-            case 2:
-                return Button.class.getName();
-        }
-    }
-
-    @Override
-    public final int getBaseline() {
-        switch (this.s) {
-            case 5:
-                return Math.round((getHeight() - getDrawable().e) / 2.0f) - getPaint().getFontMetricsInt().ascent;
-            default:
-                return super.getBaseline();
-        }
-    }
-
-    @Override
-    public final void invalidate() {
-        switch (this.s) {
-            case 3:
-                if (!rl5.b(this)) {
-                    super.invalidate();
-                    return;
-                }
-                return;
-            default:
-                super.invalidate();
-                return;
-        }
+    public ri(Context context, nj njVar, fv7 fv7Var, tn0 tn0Var, un0 un0Var) {
+        super(context);
+        this.c = fv7Var;
+        this.e = tn0Var;
+        this.f = un0Var;
+        this.b = false;
+        TextPaint textPaint = new TextPaint(1);
+        this.d = textPaint;
+        setWillNotDraw(false);
+        dn9.p(textPaint, ol.M(20.0f));
+        textPaint.setColor(njVar.a);
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        switch (this.s) {
-            case 4:
-                canvas.save();
-                canvas.translate(gl.M(17.0f), 0.0f);
+        switch (this.a) {
+            case 1:
                 super.onDraw(canvas);
-                canvas.restore();
+                canvas.drawText(":", ((tn0) this.e).getRight() - ol.M(12.0f), (getHeight() / 2.0f) - ol.M(11.0f), (TextPaint) this.d);
                 return;
             default:
                 super.onDraw(canvas);
@@ -67,38 +41,74 @@ public final class ri extends hn {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        switch (this.s) {
-            case 1:
+        byte b = this.a;
+        int i3 = 5;
+        fv7 fv7Var = this.c;
+        fv7 fv7Var2 = this.e;
+        fv7 fv7Var3 = this.f;
+        switch (b) {
+            case 0:
+                fv7 fv7Var4 = (fv7) this.d;
+                this.b = true;
+                Point point = ol.q;
+                if (point.x > point.y) {
+                    i3 = 3;
+                }
+                fv7Var.setItemCount(i3);
+                fv7Var4.setItemCount(i3);
+                fv7Var2.setItemCount(i3);
+                fv7Var3.setItemCount(i3);
+                fv7Var.getLayoutParams().height = ol.M(42.0f) * i3;
+                fv7Var4.getLayoutParams().height = ol.M(42.0f) * i3;
+                fv7Var2.getLayoutParams().height = ol.M(42.0f) * i3;
+                fv7Var3.getLayoutParams().height = ol.M(42.0f) * i3;
+                this.b = false;
                 super.onMeasure(i, i2);
-                setPivotX(getMeasuredWidth());
-                return;
-            case 5:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.q.x, Integer.MIN_VALUE), i2);
-                setMeasuredDimension(View.resolveSize((int) Math.ceil(getDrawable().c()), i), getMeasuredHeight());
                 return;
             default:
+                un0 un0Var = (un0) fv7Var3;
+                tn0 tn0Var = (tn0) fv7Var2;
+                this.b = true;
+                Point point2 = ol.q;
+                if (point2.x > point2.y) {
+                    i3 = 3;
+                }
+                fv7Var.setItemCount(i3);
+                tn0Var.setItemCount(i3);
+                un0Var.setItemCount(i3);
+                fv7Var.getLayoutParams().height = ol.M(42.0f) * i3;
+                tn0Var.getLayoutParams().height = ol.M(42.0f) * i3;
+                un0Var.getLayoutParams().height = ol.M(42.0f) * i3;
+                this.b = false;
                 super.onMeasure(i, i2);
                 return;
         }
-    }
-
-    public ri(Context context, boolean z, boolean z2, boolean z3, byte b) {
-        super(context, z, z2, z3);
-        this.s = b;
     }
 
     @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        switch (this.s) {
-            case 3:
-                if (rl5.b(this)) {
+    public final void requestLayout() {
+        switch (this.a) {
+            case 0:
+                if (!this.b) {
+                    super.requestLayout();
                     return;
                 }
-                super.invalidate(i, i2, i3, i4);
                 return;
             default:
-                super.invalidate(i, i2, i3, i4);
+                if (!this.b) {
+                    super.requestLayout();
+                    return;
+                }
                 return;
         }
+    }
+
+    public ri(Context context, fv7 fv7Var, fv7 fv7Var2, fv7 fv7Var3, fv7 fv7Var4) {
+        super(context);
+        this.c = fv7Var;
+        this.d = fv7Var2;
+        this.e = fv7Var3;
+        this.f = fv7Var4;
+        this.b = false;
     }
 }

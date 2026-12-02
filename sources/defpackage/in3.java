@@ -1,38 +1,62 @@
 package defpackage;
 
-import org.telegram.ui.Dictation.DictationAsr;
-public final class in3 implements Runnable {
-    public final byte a;
-    public final boolean[] b;
-    public final x7c c;
+import android.view.View;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class in3 implements on3, cc9 {
+    public final qn3 a;
 
-    public in3(boolean[] zArr, x7c x7cVar, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = x7cVar;
+    public in3(qn3 qn3Var) {
+        this.a = qn3Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                boolean[] zArr = this.b;
-                x7c x7cVar = this.c;
-                sn3[] sn3VarArr = DictationAsr.a;
-                if (!zArr[0]) {
-                    x7cVar.a(null, null, true);
-                    return;
-                }
-                return;
-            default:
-                boolean[] zArr2 = this.b;
-                x7c x7cVar2 = this.c;
-                sn3[] sn3VarArr2 = DictationAsr.a;
-                if (!zArr2[0]) {
-                    x7cVar2.a(null, null, true);
-                    return;
-                }
-                return;
+    public final void a(am6 am6Var, ArrayList arrayList) {
+        qn3 qn3Var = this.a;
+        int i = qn3Var.t0;
+        qn3Var.u0 = arrayList;
+        qn3Var.y0 = am6Var;
+        for (int i2 = 0; i2 < qn3Var.u0.size(); i2++) {
+            pn3 pn3Var = (pn3) qn3Var.u0.get(i2);
+            TLObject tLObject = pn3Var.a;
+            if (tLObject instanceof TLRPC.User) {
+                zg7.s1(i).h4((TLRPC.User) pn3Var.a, true, false);
+            } else if (tLObject instanceof TLRPC.Chat) {
+                zg7.s1(i).Z3((TLRPC.Chat) pn3Var.a, true);
+            } else if (tLObject instanceof TLRPC.EncryptedChat) {
+                zg7.s1(i).e4((TLRPC.EncryptedChat) pn3Var.a, true);
+            }
         }
+        qn3Var.G(null);
+        qn3Var.f();
+    }
+
+    @Override
+    public final boolean c(int i, View view) {
+        TLRPC.User X1;
+        al3 al3Var = this.a.V;
+        if (al3Var != null) {
+            Long l = (Long) view.getTag();
+            long longValue = l.longValue();
+            rl3 rl3Var = al3Var.a;
+            if (rl3Var.getParentActivity() != null && (X1 = rl3Var.getMessagesController().X1(l)) != null) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(rl3Var.getParentActivity());
+                String M0 = pf6.M0(2131752191, null);
+                pd pdVar = alertDialog$Builder.a;
+                pdVar.S = M0;
+                pdVar.U = ol.T2(pf6.a0("ChatHintsDeleteAlert", null, 2131752192, ix2.m(0, X1.first_name, X1.last_name)));
+                alertDialog$Builder.j(pf6.M0(2131744498, null), new h12(al3Var, longValue, (byte) 2));
+                alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+                rl3Var.showDialog(pdVar);
+                TextView textView = (TextView) pdVar.c(-1);
+                if (textView != null) {
+                    vub.X(textView, xtb.q7, rl3Var.getResourceProvider());
+                }
+            }
+        }
+        return true;
     }
 }

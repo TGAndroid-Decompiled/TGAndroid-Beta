@@ -1,24 +1,136 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-public final class c82 extends b86 {
-    public final l32 r;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class c82 implements s34 {
+    public final qic a;
+    public final d51 b;
 
-    public c82(l32 l32Var, Context context) {
-        super(context);
-        this.r = l32Var;
+    public c82(qic qicVar, d51 d51Var) {
+        this.a = qicVar;
+        this.b = d51Var;
     }
 
     @Override
-    public final int k(int i, View view) {
-        int k = super.k(i, view);
-        g82 g82Var = (g82) this.r.V;
-        return nm9.f(8.0f, g82Var.L.getPaddingTop() - g82Var.d.T.c, k);
+    public final boolean A() {
+        return false;
     }
 
     @Override
-    public final int m(int i) {
-        return super.m(i) << 1;
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean c() {
+        return false;
+    }
+
+    @Override
+    public final int f() {
+        return 0;
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final boolean l() {
+        return false;
+    }
+
+    @Override
+    public final float o() {
+        return 0.0f;
+    }
+
+    @Override
+    public final void w(long j, TLRPC.Document document, String str, boolean z) {
+        this.a.a(new pm8(null, document));
+        this.b.W(true);
+    }
+
+    @Override
+    public final void x(View view, TLRPC.Document document, String str, Object obj, p87 p87Var, boolean z, int i) {
+        this.a.a(new pm8(obj, document));
+        this.b.W(true);
+    }
+
+    @Override
+    public final boolean z() {
+        return false;
+    }
+
+    @Override
+    public final void g(bcc bccVar) {
+    }
+
+    @Override
+    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void j(int i) {
+    }
+
+    @Override
+    public final void m(String str) {
+    }
+
+    @Override
+    public final void n() {
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void r(int i) {
+    }
+
+    @Override
+    public final void s(ArrayList arrayList) {
+    }
+
+    @Override
+    public final void t() {
+    }
+
+    @Override
+    public final void v() {
+    }
+
+    @Override
+    public final void y(long j) {
+    }
+
+    @Override
+    public final void e(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override
+    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
     }
 }

@@ -1,16 +1,16 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class zx4 {
-    public final long a;
-    public yx4 b;
-    public ArrayList c;
-    public xf2 d;
-    public boolean e;
-    public boolean f;
-    public ArrayList g;
+import android.view.MotionEvent;
+public interface zx4 {
+    void C();
 
-    public zx4(long j) {
-        this.a = j;
-    }
+    boolean onDown(MotionEvent motionEvent);
+
+    boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2);
+
+    void onLongPress(MotionEvent motionEvent);
+
+    boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2);
+
+    boolean onSingleTapUp(MotionEvent motionEvent);
 }

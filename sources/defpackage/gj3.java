@@ -1,69 +1,62 @@
 package defpackage;
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import java.util.ArrayList;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class gj3 extends ChatActivityEnterView {
-    public final yk3 Y7;
+import android.text.SpannableStringBuilder;
+import java.util.Collections;
+import org.telegram.tgnet.TLRPC;
+public final class gj3 implements Runnable {
+    public final byte a;
+    public final rl3 b;
+    public final long c;
+    public final boolean d;
 
-    public gj3(yk3 yk3Var, Activity activity, rk3 rk3Var) {
-        super(activity, rk3Var, null, false, null);
-        this.Y7 = yk3Var;
+    public gj3(rl3 rl3Var, long j, boolean z, byte b) {
+        this.a = b;
+        this.b = rl3Var;
+        this.c = j;
+        this.d = z;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            yk3 yk3Var = this.Y7;
-            gl.W2(yk3Var.getParentActivity(), yk3.i2(yk3Var));
+    public final void run() {
+        String str;
+        TLRPC.Chat chat;
+        SpannableStringBuilder T2;
+        byte b = this.a;
+        boolean z = this.d;
+        long j = this.c;
+        rl3 rl3Var = this.b;
+        switch (b) {
+            case 0:
+                rl3 rl3Var2 = this.b;
+                xbb O1 = rl3Var2.getMessagesController().O1();
+                long j2 = this.c;
+                boolean z2 = this.d;
+                O1.l0(j2, z2, false);
+                n17 n17Var = new n17((byte) 10, false);
+                n17Var.b = new gj3(rl3Var2, j2, z2, (byte) 1);
+                n17Var.c = new gj3(rl3Var2, j2, z2, (byte) 2);
+                if (j2 >= 0) {
+                    TLRPC.User X1 = rl3Var2.getMessagesController().X1(Long.valueOf(j2));
+                    str = ix2.m(15, X1.first_name, null);
+                    chat = X1;
+                } else {
+                    TLRPC.Chat M0 = rl3Var2.getMessagesController().M0(Long.valueOf(-j2));
+                    str = M0.title;
+                    chat = M0;
+                }
+                if (rl3Var2.F3()) {
+                    T2 = ol.T2(pf6.a0("StoriesMovedToDialogs", null, 2131744401, str));
+                } else {
+                    T2 = ol.T2(pf6.a0("StoriesMovedToContacts", null, 2131744402, ix2.m(15, str, null)));
+                }
+                rl3Var2.T = b41.Y().V(Collections.singletonList(chat), T2, null, n17Var).j();
+                return;
+            case 1:
+                rl3Var.getMessagesController().O1().l0(j, !z, false);
+                return;
+            default:
+                rl3Var.getMessagesController().O1().l0(j, z, true);
+                return;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void f1(float f) {
-        yk3 yk3Var = this.Y7;
-        yk3Var.A1.setInputBubbleHeight(f);
-        yk3Var.O2();
-        yk3Var.P2();
-    }
-
-    @Override
-    public final int getMessagesCount() {
-        CharSequence fieldText;
-        yk3 yk3Var = this.Y7;
-        int i = yk3Var.U0;
-        gj3 gj3Var = yk3Var.D1;
-        if (gj3Var == null) {
-            fieldText = "";
-        } else {
-            fieldText = gj3Var.getFieldText();
-        }
-        return Math.max(1, i + (!TextUtils.isEmpty(fieldText) ? 1 : 0));
-    }
-
-    @Override
-    public final long getStarsPrice() {
-        yk3 yk3Var = this.Y7;
-        ArrayList arrayList = yk3Var.K2;
-        if (arrayList == null) {
-            return 0L;
-        }
-        int size = arrayList.size();
-        int i = 0;
-        long j = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            long longValue = ((Long) obj).longValue();
-            long M1 = yk3Var.getMessagesController().M1(longValue);
-            if (M1 <= 0 && longValue > 0) {
-                M1 = bh3.j(yk3Var.getMessagesController().P2(longValue));
-            }
-            j += M1;
-        }
-        return j;
     }
 }

@@ -1,73 +1,131 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
-public final class oo2 implements ohc {
-    public final byte a;
-    public final to2 b;
+import java.io.Serializable;
+public final class oo2 implements jz2, Serializable {
+    public final jz2 a;
+    public final hz2 b;
 
-    public oo2(to2 to2Var, byte b) {
-        this.a = b;
-        this.b = to2Var;
+    public oo2(hz2 hz2Var, jz2 jz2Var) {
+        jz2Var.getClass();
+        this.a = jz2Var;
+        this.b = hz2Var;
+    }
+
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (this != obj) {
+            if (obj instanceof oo2) {
+                oo2 oo2Var = (oo2) obj;
+                int i = 2;
+                oo2 oo2Var2 = oo2Var;
+                int i2 = 2;
+                while (true) {
+                    jz2 jz2Var = oo2Var2.a;
+                    if (jz2Var instanceof oo2) {
+                        oo2Var2 = (oo2) jz2Var;
+                    } else {
+                        oo2Var2 = null;
+                    }
+                    if (oo2Var2 == null) {
+                        break;
+                    }
+                    i2++;
+                }
+                oo2 oo2Var3 = this;
+                while (true) {
+                    jz2 jz2Var2 = oo2Var3.a;
+                    if (jz2Var2 instanceof oo2) {
+                        oo2Var3 = (oo2) jz2Var2;
+                    } else {
+                        oo2Var3 = null;
+                    }
+                    if (oo2Var3 == null) {
+                        break;
+                    }
+                    i++;
+                }
+                if (i2 == i) {
+                    while (true) {
+                        hz2 hz2Var = this.b;
+                        if (!pv5.a(oo2Var.get(hz2Var.getKey()), hz2Var)) {
+                            z = false;
+                            break;
+                        }
+                        jz2 jz2Var3 = this.a;
+                        if (jz2Var3 instanceof oo2) {
+                            this = (oo2) jz2Var3;
+                        } else {
+                            jz2Var3.getClass();
+                            hz2 hz2Var2 = (hz2) jz2Var3;
+                            z = pv5.a(oo2Var.get(hz2Var2.getKey()), hz2Var2);
+                            break;
+                        }
+                    }
+                    if (z) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        String M0;
-        int i;
-        byte b = this.a;
-        to2 to2Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                qec qecVar = (qec) obj2;
-                arrayList.add(hdc.l(0, to2Var.h));
-                hdc c = hdc.c(1, 2131232184, ue6.M0(2131751896, null));
-                c.r = true;
-                arrayList.add(c);
-                arrayList.add(hdc.F(2, gl.M(14.0f)));
-                ArrayList arrayList2 = to2Var.n;
-                if (arrayList2 != null && !arrayList2.isEmpty()) {
-                    arrayList.add(hdc.u(3, ue6.M0(2131751926, null)));
-                    ArrayList arrayList3 = to2Var.n;
-                    int size = arrayList3.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        Object obj3 = arrayList3.get(i2);
-                        i2++;
-                        TLRPC.Chat chat = (TLRPC.Chat) obj3;
-                        TLRPC.ChatFull N0 = to2Var.getMessagesController().N0(chat.id);
-                        hdc x = hdc.x(chat);
-                        long j = chat.id;
-                        x.d = (int) (j ^ (j >>> 32));
-                        if (N0 != null) {
-                            ArrayList<TL_communities.CommunityPeer> arrayList4 = N0.linked_peers;
-                            if (arrayList4 != null) {
-                                i = arrayList4.size();
-                            } else {
-                                i = 0;
-                            }
-                            M0 = ue6.G(i, "Chats", new Object[0]);
-                        } else {
-                            M0 = ue6.M0(2131748522, null);
-                        }
-                        x.n = M0;
-                        arrayList.add(x);
-                    }
-                    return;
-                }
-                return;
-            default:
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error != null) {
-                    p31.b0(to2Var).g0(tL_error, false);
-                    return;
-                } else {
-                    jq2.d(0, to2Var.b, to2Var);
-                    return;
-                }
+    public final Object fold(Object obj, av4 av4Var) {
+        return av4Var.invoke(this.a.fold(obj, av4Var), this.b);
+    }
+
+    @Override
+    public final hz2 get(iz2 iz2Var) {
+        iz2Var.getClass();
+        while (true) {
+            hz2 hz2Var = this.b.get(iz2Var);
+            if (hz2Var != null) {
+                return hz2Var;
+            }
+            jz2 jz2Var = this.a;
+            if (jz2Var instanceof oo2) {
+                this = (oo2) jz2Var;
+            } else {
+                return jz2Var.get(iz2Var);
+            }
         }
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + this.a.hashCode();
+    }
+
+    @Override
+    public final jz2 minusKey(iz2 iz2Var) {
+        iz2Var.getClass();
+        hz2 hz2Var = this.b;
+        hz2 hz2Var2 = hz2Var.get(iz2Var);
+        jz2 jz2Var = this.a;
+        if (hz2Var2 != null) {
+            return jz2Var;
+        }
+        jz2 minusKey = jz2Var.minusKey(iz2Var);
+        if (minusKey == jz2Var) {
+            return this;
+        }
+        if (minusKey == x44.a) {
+            return hz2Var;
+        }
+        return new oo2(hz2Var, minusKey);
+    }
+
+    @Override
+    public final jz2 plus(jz2 jz2Var) {
+        jz2Var.getClass();
+        if (jz2Var == x44.a) {
+            return this;
+        }
+        return (jz2) jz2Var.fold(this, new no2((byte) 1));
+    }
+
+    public final String toString() {
+        return "[" + ((String) fold("", new no2((byte) 0))) + ']';
     }
 }

@@ -1,15 +1,27 @@
 package defpackage;
-public final class wdc implements Runnable {
-    public final byte a;
-    public final aec b;
 
-    public wdc(aec aecVar, byte b) {
-        this.a = b;
-        this.b = aecVar;
+import android.graphics.Typeface;
+import java.lang.reflect.Array;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+public final class wdc extends vdc {
+    @Override
+    public final Typeface i(Object obj) {
+        try {
+            Object newInstance = Array.newInstance(this.f, 1);
+            Array.set(newInstance, 0, obj);
+            return (Typeface) this.l.invoke(null, newInstance, "sans-serif", -1, -1);
+        } catch (IllegalAccessException | InvocationTargetException e) {
+            knb.h(e);
+            return null;
+        }
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wdc.run():void");
+    public final Method l(Class cls) {
+        Class cls2 = Integer.TYPE;
+        Method declaredMethod = Typeface.class.getDeclaredMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass(), String.class, cls2, cls2);
+        declaredMethod.setAccessible(true);
+        return declaredMethod;
     }
 }

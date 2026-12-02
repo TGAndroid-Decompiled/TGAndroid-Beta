@@ -1,41 +1,15 @@
 package defpackage;
-public final class lp7 implements Runnable {
-    public final byte a;
-    public final hq7 b;
-    public final int c;
 
-    public lp7(hq7 hq7Var, int i, byte b) {
-        this.a = b;
-        this.b = hq7Var;
-        this.c = i;
-    }
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Executor;
+public final class lp7 {
+    public final WeakReference a;
+    public final Executor b;
+    public final vx2 c;
 
-    @Override
-    public final void run() {
-        dq7 dq7Var;
-        byte b = this.a;
-        int i = this.c;
-        hq7 hq7Var = this.b;
-        switch (b) {
-            case 0:
-                if (!hq7Var.h && (dq7Var = hq7Var.b[i].g) != null) {
-                    dq7Var.post(new lp7(hq7Var, i, (byte) 2));
-                    return;
-                }
-                return;
-            case 1:
-                hq7Var.a1(i);
-                hq7Var.Y0(i);
-                return;
-            case 2:
-                hq7Var.Y0(i);
-                return;
-            default:
-                hq7Var.a1(i);
-                hq7Var.Y0(i);
-                hq7Var.w1();
-                hq7Var.t1(i, false);
-                return;
-        }
+    public lp7(vx2 vx2Var, jc3 jc3Var, Executor executor) {
+        this.c = vx2Var;
+        this.a = new WeakReference(jc3Var);
+        this.b = executor;
     }
 }

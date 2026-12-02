@@ -1,199 +1,46 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class eu1 implements oh8 {
-    public final TL_iv.RichMessage a;
-    public final ArrayList b;
-    public final z77 c;
+public final class eu1 extends bi8 {
+    public final t87 a;
+    public final ls6 b;
+    public final fu1 c;
 
-    public eu1(TL_iv.RichMessage richMessage, ArrayList arrayList, z77 z77Var) {
-        this.a = richMessage;
-        this.b = arrayList;
-        this.c = z77Var;
+    public eu1(fu1 fu1Var, t87 t87Var, ls6 ls6Var) {
+        this.c = fu1Var;
+        this.a = t87Var;
+        this.b = ls6Var;
     }
 
     @Override
-    public final boolean a(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                TL_iv.PageBlock pageBlock = (TL_iv.PageBlock) arrayList.get(i);
-                if (pageBlock instanceof TL_iv.pageBlockVideo) {
-                    TLRPC.Document b = bx.b(this.a, ((TL_iv.pageBlockVideo) pageBlock).video_id);
-                    if (b != null) {
-                        return z77.J4(b);
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
+    public final void L(int i, pkc pkcVar, boolean z, int i2, int i3, boolean z2) {
+        ku1 ku1Var = this.c.a;
+        t87 t87Var = this.a;
+        t87Var.q = true;
+        ls6 ls6Var = this.b;
+        if (ls6Var.h == null && !ls6Var.b) {
+            TLRPC.TL_photos_updateProfilePhoto tL_photos_updateProfilePhoto = new TLRPC.TL_photos_updateProfilePhoto();
+            TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
+            tL_photos_updateProfilePhoto.id = tL_inputPhoto;
+            TLRPC.Photo photo = t87Var.k.action.photo;
+            tL_inputPhoto.id = photo.id;
+            tL_inputPhoto.access_hash = photo.access_hash;
+            tL_inputPhoto.file_reference = photo.file_reference;
+            ku1Var.R.getConnectionsManager().sendRequest(tL_photos_updateProfilePhoto, new xl(this, t87Var, (byte) 17));
+            return;
         }
-        return false;
+        bw1 bw1Var = ku1Var.R;
+        du1 du1Var = new du1(t87Var, (byte) 0);
+        ro5 parentLayout = bw1Var.getParentLayout();
+        int currentAccount = bw1Var.getCurrentAccount();
+        tr5 tr5Var = new tr5(0, true, true);
+        tr5Var.a = bw1Var;
+        tr5Var.s(ls6Var);
+        tr5Var.b = new mn(currentAccount, du1Var, parentLayout, tr5Var);
     }
 
     @Override
-    public final File b(int i) {
-        TLRPC.Document b;
-        TLRPC.PhotoSize x;
-        if (i >= 0) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                TL_iv.PageBlock pageBlock = (TL_iv.PageBlock) arrayList.get(i);
-                boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
-                TL_iv.RichMessage richMessage = this.a;
-                if (z) {
-                    TLRPC.Photo f = bx.f(richMessage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
-                    if (f != null && (x = ud4.x(f.sizes, gl.Z0(false), false, null, false)) != null) {
-                        return bx.c(x);
-                    }
-                } else if ((pageBlock instanceof TL_iv.pageBlockVideo) && (b = bx.b(richMessage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
-                    return bx.c(b);
-                }
-            }
-        }
-        return null;
-    }
-
-    @Override
-    public final String c(int i) {
-        TLObject d = d(i);
-        if (d instanceof TLRPC.Photo) {
-            d = ud4.x(((TLRPC.Photo) d).sizes, gl.Z0(false), false, null, false);
-        }
-        return ud4.s(null, d);
-    }
-
-    @Override
-    public final TLObject d(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                TL_iv.PageBlock pageBlock = (TL_iv.PageBlock) arrayList.get(i);
-                boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
-                TL_iv.RichMessage richMessage = this.a;
-                if (z) {
-                    return bx.f(richMessage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
-                }
-                if (pageBlock instanceof TL_iv.pageBlockVideo) {
-                    return bx.b(richMessage, ((TL_iv.pageBlockVideo) pageBlock).video_id);
-                }
-                return null;
-            }
-            return null;
-        }
-        return null;
-    }
-
-    @Override
-    public final boolean e(int i) {
-        return false;
-    }
-
-    @Override
-    public final TLRPC.PhotoSize f(TLObject tLObject, int[] iArr) {
-        if (tLObject instanceof TLRPC.Photo) {
-            TLRPC.PhotoSize x = ud4.x(((TLRPC.Photo) tLObject).sizes, gl.Z0(false), false, null, false);
-            if (x != null) {
-                int i = x.size;
-                iArr[0] = i;
-                if (i == 0) {
-                    iArr[0] = -1;
-                }
-                return x;
-            }
-            iArr[0] = -1;
-            return null;
-        }
-        if (tLObject instanceof TLRPC.Document) {
-            TLRPC.Document document = (TLRPC.Document) tLObject;
-            TLRPC.PhotoSize x2 = ud4.x(document.thumbs, 320, false, null, true);
-            if (x2 == null) {
-                x2 = ud4.x(document.thumbs, 90, false, null, false);
-            }
-            if (x2 != null) {
-                int i2 = x2.size;
-                iArr[0] = i2;
-                if (i2 == 0) {
-                    iArr[0] = -1;
-                }
-                return x2;
-            }
-            iArr[0] = -1;
-        }
-        return null;
-    }
-
-    @Override
-    public final Object g() {
-        return this.c;
-    }
-
-    @Override
-    public final TL_iv.PageBlock get(int i) {
-        return (TL_iv.PageBlock) this.b.get(i);
-    }
-
-    @Override
-    public final List getAll() {
-        return this.b;
-    }
-
-    @Override
-    public final void h(TL_iv.PageBlock pageBlock) {
-        bq9 bq9Var = this.c.y2;
-        if (bq9Var != null) {
-            ArrayList arrayList = bq9Var.g;
-            if (pageBlock != null) {
-                for (int i = 0; i < arrayList.size(); i++) {
-                    xo9 xo9Var = (xo9) arrayList.get(i);
-                    if (xo9Var instanceof op9) {
-                        op9 op9Var = (op9) xo9Var;
-                        ArrayList arrayList2 = op9Var.a0;
-                        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                            if (((ro9) arrayList2.get(i2)).b == pageBlock) {
-                                int max = Math.max(0, Math.min(i2, arrayList2.size() - 1));
-                                ValueAnimator valueAnimator = op9Var.n0;
-                                if (valueAnimator != null) {
-                                    valueAnimator.cancel();
-                                    op9Var.n0 = null;
-                                }
-                                if (op9Var.d0 != max || op9Var.e0 != 0.0f) {
-                                    op9Var.d0 = max;
-                                    op9Var.e0 = 0.0f;
-                                    op9Var.f0 = false;
-                                    op9Var.g0 = false;
-                                    View view = op9Var.Y;
-                                    if (view != null) {
-                                        view.invalidate();
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                            }
-                        }
-                        continue;
-                    }
-                }
-            }
-        }
-    }
-
-    @Override
-    public final CharSequence i(int i) {
-        return null;
-    }
-
-    @Override
-    public final int j() {
-        return this.b.size();
+    public final ii8 M(t87 t87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.c.a.R.fb.M(this.a, fileLocation, i, z, false);
     }
 }

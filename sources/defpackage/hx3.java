@@ -1,50 +1,88 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.view.View;
-public final class hx3 extends tnc {
-    public final boolean a;
+import android.graphics.Canvas;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.view.ViewParent;
+import android.webkit.WebView;
+public final class hx3 extends WebView {
+    public final byte a;
     public final Context b;
-    public final iy3 c;
+    public final KeyEvent.Callback c;
 
-    public hx3(iy3 iy3Var, boolean z, Context context) {
-        this.c = iy3Var;
-        this.a = z;
-        this.b = context;
+    public hx3(KeyEvent.Callback callback, Context context, Context context2, byte b) {
+        super(context);
+        this.a = b;
+        this.c = callback;
+        this.b = context2;
     }
 
     @Override
-    public final void b(View view, int i, int i2) {
-        sx3 sx3Var = (sx3) view;
-        if (this.a) {
-            i = 1;
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                super.draw(canvas);
+                ViewParent parent = getParent();
+                qh8 qh8Var = (qh8) this.c;
+                if (parent != qh8Var && qh8Var.h.getVisibility() == 0) {
+                    canvas.drawColor(-16777216);
+                    qh8Var.j(canvas, getWidth(), getHeight());
+                    return;
+                }
+                return;
+            default:
+                super.draw(canvas);
+                return;
         }
-        sx3Var.a(i);
     }
 
     @Override
-    public final View d(int i) {
-        Context context = this.b;
-        iy3 iy3Var = this.c;
-        if (i == 1) {
-            return new rx3(iy3Var, context);
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 0:
+                ol.u((Activity) this.b, true);
+                super.onAttachedToWindow();
+                return;
+            default:
+                ol.u(this.b, true);
+                super.onAttachedToWindow();
+                return;
         }
-        return new xx3(iy3Var, context);
     }
 
     @Override
-    public final int e() {
-        if (this.a) {
-            return 1;
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 0:
+                ol.u((Activity) this.b, false);
+                super.onDetachedFromWindow();
+                return;
+            default:
+                ol.u(this.b, false);
+                super.onDetachedFromWindow();
+                return;
         }
-        return 3;
     }
 
     @Override
-    public final int h(int i) {
-        if (i != 0 && i != 1) {
-            return 1;
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                boolean onTouchEvent = super.onTouchEvent(motionEvent);
+                if (onTouchEvent) {
+                    int action = motionEvent.getAction();
+                    lx3 lx3Var = (lx3) this.c;
+                    if (action == 1) {
+                        lx3Var.C0 = false;
+                    } else {
+                        lx3Var.C0 = true;
+                    }
+                }
+                return onTouchEvent;
+            default:
+                return super.onTouchEvent(motionEvent);
         }
-        return 0;
     }
 }

@@ -1,23 +1,49 @@
 package defpackage;
 
-import java.util.ArrayDeque;
-public final class xt2 {
-    public final Object a;
-    public final hz0 b;
-    public gea d;
-    public pk8 e;
-    public boolean f;
-    public exb h;
-    public k7c i;
-    public final ArrayDeque c = new ArrayDeque();
-    public pk8 g = pk8.b;
+import java.util.function.IntSupplier;
+public final class xt2 extends qt2 {
+    public int d;
+    public IntSupplier e;
+    public int f;
+    public int g;
+    public Integer h;
 
-    public xt2(Object obj, hz0 hz0Var, gea geaVar, pk8 pk8Var, exb exbVar, k7c k7cVar) {
-        this.a = obj;
-        this.b = hz0Var;
-        this.d = geaVar;
-        this.e = pk8Var;
-        this.h = exbVar;
-        this.i = k7cVar;
+    public final void u() {
+        this.h = 25;
+    }
+
+    public final yt2 v(eu2 eu2Var) {
+        boolean z;
+        yv9 yv9Var;
+        IntSupplier intSupplier = this.e;
+        if (intSupplier != null) {
+            yv9Var = intSupplier;
+        } else {
+            int i = this.d;
+            if (i >= this.f && i <= this.g) {
+                z = true;
+            } else {
+                z = false;
+            }
+            r(z, Integer.valueOf(i));
+            yv9Var = new yv9(this.d);
+        }
+        yt2 yt2Var = new yt2(s(), yv9Var, this.f, this.g, this.h, this.a);
+        q(eu2Var, yt2Var);
+        return yt2Var;
+    }
+
+    public final void w(int i) {
+        this.d = i;
+        this.e = null;
+    }
+
+    public final void x(int i, int i2) {
+        if (i <= i2) {
+            this.f = i;
+            this.g = i2;
+            return;
+        }
+        of6.i(z00.h(i, i2, "range ", ".."));
     }
 }

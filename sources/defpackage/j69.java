@@ -1,232 +1,106 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.text.Editable;
-import android.text.Layout;
-import android.text.Spannable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.style.LeadingMarginSpan;
-import android.text.style.MetricAffectingSpan;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.TreeSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-public final class j69 implements LeadingMarginSpan {
-    public final float[] E;
-    private final Path F;
-    public final Paint G;
-    public final float[] H;
-    private final Path I;
-    public int J;
-    public wd4 K;
-    public SpannableString L;
-    public final boolean a;
-    public boolean b = true;
-    public int c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public final i69 s;
-    public yk w;
-    public final Drawable x;
-    public final Paint y;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class j69 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final long c;
+    public final Object d;
+    public final Object e;
 
-    public j69(boolean z, boolean z2, i69 i69Var) {
-        Paint paint = new Paint(1);
-        this.y = paint;
-        this.E = new float[8];
-        this.F = new Path();
-        Paint paint2 = new Paint(1);
-        this.G = paint2;
-        this.H = new float[8];
-        this.I = new Path();
-        this.J = -1;
-        this.a = z;
-        this.s = i69Var;
-        this.e = z2;
-        this.x = m00.e(a.b, 2131231973);
-        paint2.setColor(this.J);
-        paint.setColor(yn2.o(this.J, 30));
+    public j69(nfb nfbVar, TLRPC.Chat chat, pj7 pj7Var, long j) {
+        this.a = (byte) 14;
+        this.d = nfbVar;
+        this.e = chat;
+        this.b = pj7Var;
+        this.c = j;
     }
 
-    public static void c(SpannableStringBuilder spannableStringBuilder) {
-        int i;
-        int i2;
-        int i3;
-        TreeSet treeSet = new TreeSet();
-        HashMap hashMap = new HashMap();
-        i69[] i69VarArr = (i69[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), i69.class);
-        int i4 = 0;
-        while (true) {
-            int i5 = 1;
-            if (i4 >= i69VarArr.length) {
-                break;
+    private final void a() {
+        q4c q4cVar = (q4c) this.d;
+        TLObject tLObject = (TLObject) this.b;
+        b6c b6cVar = (b6c) this.e;
+        q4cVar.getClass();
+        ArrayList arrayList = new ArrayList();
+        Object obj = null;
+        Object obj2 = null;
+        int i = 0;
+        if (tLObject instanceof TLRPC.TL_messages_forumTopics) {
+            TLRPC.TL_messages_forumTopics tL_messages_forumTopics = (TLRPC.TL_messages_forumTopics) tLObject;
+            am6 am6Var = new am6();
+            for (int i2 = 0; i2 < tL_messages_forumTopics.messages.size(); i2++) {
+                am6Var.k(tL_messages_forumTopics.messages.get(i2).id, tL_messages_forumTopics.messages.get(i2));
             }
-            i69 i69Var = i69VarArr[i4];
-            int spanStart = spannableStringBuilder.getSpanStart(i69Var);
-            int spanEnd = spannableStringBuilder.getSpanEnd(i69Var);
-            treeSet.add(Integer.valueOf(spanStart));
-            Integer valueOf = Integer.valueOf(spanStart);
-            if (hashMap.containsKey(Integer.valueOf(spanStart))) {
-                i2 = ((Integer) hashMap.get(Integer.valueOf(spanStart))).intValue();
-            } else {
-                i2 = 0;
-            }
-            if (i69Var.a.e) {
-                i5 = 16;
-            }
-            hashMap.put(valueOf, Integer.valueOf(i2 | i5));
-            treeSet.add(Integer.valueOf(spanEnd));
-            Integer valueOf2 = Integer.valueOf(spanEnd);
-            if (hashMap.containsKey(Integer.valueOf(spanEnd))) {
-                i3 = ((Integer) hashMap.get(Integer.valueOf(spanEnd))).intValue();
-            } else {
-                i3 = 0;
-            }
-            hashMap.put(valueOf2, Integer.valueOf(i3 | 2));
-            spannableStringBuilder.removeSpan(i69Var);
-            spannableStringBuilder.removeSpan(i69Var.a);
-            i4++;
-        }
-        Iterator it = treeSet.iterator();
-        int i6 = 0;
-        int i7 = 0;
-        boolean z = false;
-        while (it.hasNext()) {
-            Integer num = (Integer) it.next();
-            int intValue = num.intValue();
-            int intValue2 = ((Integer) hashMap.get(num)).intValue();
-            if (i6 != intValue) {
-                int i8 = intValue - 1;
-                if (i8 >= 0 && i8 < spannableStringBuilder.length() && spannableStringBuilder.charAt(i8) == '\n') {
-                    i = intValue - 1;
-                } else {
-                    i = intValue;
+            q4cVar.getMessagesController().i4(tL_messages_forumTopics.users, false);
+            q4cVar.getMessagesController().b4(tL_messages_forumTopics.chats, false);
+            ArrayList<TLRPC.TL_forumTopic> arrayList2 = tL_messages_forumTopics.topics;
+            long j = this.c;
+            q4cVar.u(j, arrayList2, am6Var, false, 2, -1);
+            q4cVar.getMessagesStorage().D1(q4cVar.getConnectionsManager().getCurrentTime(), -j, (List) q4cVar.a.f(j), true);
+            q4cVar.getMessagesStorage().k1(tL_messages_forumTopics.messages, false, true, false, 0, false, 0, 0L);
+            ArrayList<TLRPC.TL_forumTopic> arrayList3 = tL_messages_forumTopics.topics;
+            int size = arrayList3.size();
+            int i3 = 0;
+            while (i3 < size) {
+                TLRPC.TL_forumTopic tL_forumTopic = arrayList3.get(i3);
+                i3++;
+                TLRPC.TL_forumTopic tL_forumTopic2 = tL_forumTopic;
+                TLRPC.TL_forumTopic f = q4cVar.f(j, tL_forumTopic2.id);
+                if (f != null) {
+                    tL_forumTopic2 = f;
                 }
-                if (i7 > 0) {
-                    e(spannableStringBuilder, i6, i, z);
-                }
-                i6 = intValue + 1;
-                if (i6 >= spannableStringBuilder.length() || spannableStringBuilder.charAt(intValue) != '\n') {
-                    i6 = intValue;
-                }
+                arrayList.add(tL_forumTopic2);
             }
-            if ((intValue2 & 2) != 0) {
-                i7--;
-            }
-            if ((intValue2 & 1) != 0 || (intValue2 & 16) != 0) {
-                i7++;
-                if ((intValue2 & 16) != 0) {
-                    z = true;
-                } else {
-                    z = false;
+            int i4 = tL_messages_forumTopics.count;
+            if (!tL_messages_forumTopics.topics.isEmpty()) {
+                TLRPC.TL_forumTopic tL_forumTopic3 = (TLRPC.TL_forumTopic) z00.g(1, tL_messages_forumTopics.topics);
+                TLRPC.Message message = (TLRPC.Message) am6Var.f(tL_forumTopic3.top_message);
+                ?? obj3 = new Object();
+                if (tL_messages_forumTopics.order_by_create_date) {
+                    i = tL_forumTopic3.date;
+                } else if (message != null) {
+                    i = message.date;
                 }
+                obj3.a = i;
+                obj3.b = tL_forumTopic3.top_message;
+                obj3.c = tL_forumTopic3.id;
+                obj2 = obj3;
             }
+            i = i4;
+            obj = obj2;
         }
-        if (i6 < spannableStringBuilder.length() && i7 > 0) {
-            e(spannableStringBuilder, i6, spannableStringBuilder.length(), z);
-        }
-    }
-
-    public static void d(Spannable spannable, int i, int i2, boolean z) {
-        j69[] j69VarArr = (j69[]) spannable.getSpans(i, i2, j69.class);
-        if (j69VarArr != null && j69VarArr.length > 0) {
-            return;
-        }
-        int j = Utilities.j(i, spannable.length(), 0);
-        int j2 = Utilities.j(i2, spannable.length(), 0);
-        ?? metricAffectingSpan = new MetricAffectingSpan();
-        j69 j69Var = new j69(false, z, metricAffectingSpan);
-        metricAffectingSpan.a = j69Var;
-        j69Var.c = j;
-        j69Var.d = j2;
-        spannable.setSpan(metricAffectingSpan, j, j2, 33);
-        spannable.setSpan(j69Var, j, j2, 33);
-    }
-
-    public static int e(Editable editable, int i, int i2, boolean z) {
-        if (editable == 0) {
-            return -1;
-        }
-        int j = Utilities.j(i, editable.length(), 0);
-        int j2 = Utilities.j(i2, editable.length(), 0);
-        if (j > 0 && editable.charAt(j - 1) != '\n') {
-            editable.insert(j, "\n");
-            j++;
-            j2++;
-        }
-        int i3 = j2 + 1;
-        if (j2 >= editable.length() || editable.charAt(j2) != '\n') {
-            editable.insert(j2, "\n");
-        }
-        ?? metricAffectingSpan = new MetricAffectingSpan();
-        j69 j69Var = new j69(true, z, metricAffectingSpan);
-        metricAffectingSpan.a = j69Var;
-        j69Var.c = j;
-        j69Var.d = j2;
-        editable.setSpan(j69Var, Utilities.j(j, editable.length(), 0), Utilities.j(j2, editable.length(), 0), 33);
-        editable.setSpan(metricAffectingSpan, Utilities.j(j, editable.length(), 0), Utilities.j(j2, editable.length(), 0), 33);
-        editable.insert(Utilities.j(j2, editable.length(), 0), "\ufeff");
-        editable.delete(Utilities.j(j2, editable.length(), 0), Utilities.j(i3, editable.length(), 0));
-        return i3;
-    }
-
-    public static java.util.ArrayList f(defpackage.jv3 r20, android.text.Layout r21, java.util.ArrayList r22, boolean[] r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j69.f(jv3, android.text.Layout, java.util.ArrayList, boolean[]):java.util.ArrayList");
-    }
-
-    public static ArrayList g(Layout layout, ArrayList arrayList) {
-        j69[] j69VarArr;
-        if (layout == null) {
-            if (arrayList != null) {
-                arrayList.clear();
-                return arrayList;
-            }
-        } else {
-            CharSequence text = layout.getText();
-            if (text != null && (text instanceof Spanned)) {
-                Spanned spanned = (Spanned) text;
-                if (arrayList != null) {
-                    arrayList.clear();
-                }
-                for (j69 j69Var : (j69[]) spanned.getSpans(0, spanned.length(), j69.class)) {
-                    boolean z = j69Var.n;
-                    f69 f69Var = new f69(null, layout, spanned, j69Var);
-                    if (arrayList == null) {
-                        arrayList = new ArrayList();
-                    }
-                    arrayList.add(f69Var);
-                }
-                return arrayList;
-            } else if (arrayList != null) {
-                arrayList.clear();
-            }
-        }
-        return arrayList;
+        b6cVar.a(arrayList, obj, Integer.valueOf(i));
     }
 
     @Override
-    public final int getLeadingMargin(boolean z) {
-        float f;
-        if (this.b) {
-            f = 8.0f;
-        } else {
-            f = 10.0f;
-        }
-        return gl.M(f);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j69.run():void");
     }
 
-    @Override
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
+    public j69(Object obj, long j, TLObject tLObject, Object obj2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = j;
+        this.b = tLObject;
+        this.e = obj2;
+    }
+
+    public j69(Object obj, Object obj2, long j, Object obj3, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = obj2;
+        this.c = j;
+        this.e = obj3;
+    }
+
+    public j69(Object obj, Object obj2, Object obj3, long j, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = obj2;
+        this.e = obj3;
+        this.c = j;
     }
 }

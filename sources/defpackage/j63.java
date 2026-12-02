@@ -1,96 +1,91 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import java.util.HashMap;
-import java.util.HashSet;
-public final class j63 extends FrameLayout implements xsb {
-    public final Drawable a;
-    public final Rect b;
-    public final Paint c;
-    public final int[] d;
-    public final HashMap e;
-    public float f;
-    public float h;
-    public float n;
-    public float r;
-    public float s;
-    private final Path w;
-    public final k63 x;
+import android.graphics.PointF;
+import android.view.animation.Interpolator;
+import android.view.animation.PathInterpolator;
+public final class j63 implements Interpolator {
+    public static final j63 f = new j63(0.25d, 0.1d, 0.25d, 1.0d);
+    public static final j63 g = new j63(0.0d, 0.0d, 0.58d, 1.0d);
+    public static final j63 h = new j63(0.23d, 1.0d, 0.32d, 1.0d);
+    public static final j63 i = new j63(0.42d, 0.0d, 1.0d, 1.0d);
+    public static final j63 j = new j63(0.42d, 0.0d, 0.58d, 1.0d);
+    public static final j63 k = new j63(0.34d, 1.56d, 0.64d, 1.0d);
+    public static final PathInterpolator l;
+    public final PointF a;
+    public final PointF b;
+    public final PointF c;
+    public final PointF d;
+    public final PointF e;
 
-    public j63(k63 k63Var, Context context) {
-        super(context);
-        this.x = k63Var;
-        Rect rect = new Rect();
-        this.b = rect;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = new int[4];
-        this.e = new HashMap();
-        this.f = 0.0f;
-        this.h = 0.0f;
-        this.n = 1.0f;
-        this.r = 0.0f;
-        this.s = 0.0f;
-        this.w = new Path();
-        Drawable mutate = context.getDrawable(2131232693).mutate();
-        this.a = mutate;
-        int M = gl.M(7.0f);
-        rect.bottom = M;
-        rect.right = M;
-        rect.top = M;
-        rect.left = M;
-        int i = etb.Ke;
-        atb atbVar = k63Var.t;
-        cub.x(this, mutate, i, atbVar, PorterDuff.Mode.MULTIPLY);
-        if (k63Var.z == 2) {
-            paint.setColor(yn2.f(0.13f, -16777216, -1));
-        } else {
-            paint.setColor(etb.v0(etb.G8, atbVar));
-        }
+    static {
+        new PathInterpolator(e2f.d("M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1"));
+        new PathInterpolator(0.05f, 0.7f, 0.1f, 1.0f);
+        new PathInterpolator(0.3f, 0.0f, 0.8f, 0.15f);
+        l = new PathInterpolator(0.0f, 0.0f, 0.0f, 1.0f);
     }
 
-    @Override
-    public final void dispatchDraw(android.graphics.Canvas r38) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j63.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        k63 k63Var = this.x;
-        a99 a99Var = k63Var.n;
-        if (k63Var.z != 1 && (a99Var == null || a99Var.getDelegate() == null || !a99Var.getDelegate().t())) {
-            return;
-        }
-        k63Var.m.g0.invalidate();
-    }
-
-    @Override
-    public final void onMeasure(int r8, int r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j63.onMeasure(int, int):void");
-    }
-
-    @Override
-    public final void updateColors() {
-        Paint paint;
-        try {
-            k63 k63Var = this.x;
-            if (k63Var.z != 2 && (paint = this.c) != null) {
-                paint.setColor(etb.v0(etb.G8, k63Var.t));
-                invalidate();
+    public j63(float f2, float f3, float f4, float f5) {
+        PointF pointF = new PointF(f2, f3);
+        PointF pointF2 = new PointF(f4, f5);
+        this.c = new PointF();
+        this.d = new PointF();
+        this.e = new PointF();
+        float f6 = pointF.x;
+        if (f6 >= 0.0f && f6 <= 1.0f) {
+            float f7 = pointF2.x;
+            if (f7 >= 0.0f && f7 <= 1.0f) {
+                this.a = pointF;
+                this.b = pointF2;
+                return;
             }
-        } catch (Exception e) {
-            zd4.g(e, true);
+            of6.i("endX value must be in the range [0, 1]");
+            throw null;
         }
+        of6.i("startX value must be in the range [0, 1]");
+        throw null;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final float getInterpolation(float f2) {
+        PointF pointF;
+        PointF pointF2;
+        PointF pointF3;
+        PointF pointF4;
+        PointF pointF5;
+        int i2 = 1;
+        float f3 = f2;
+        while (true) {
+            pointF = this.b;
+            pointF2 = this.a;
+            pointF3 = this.c;
+            pointF4 = this.d;
+            pointF5 = this.e;
+            if (i2 >= 14) {
+                break;
+            }
+            float f4 = pointF2.x * 3.0f;
+            pointF5.x = f4;
+            float f5 = ((pointF.x - pointF2.x) * 3.0f) - f4;
+            pointF4.x = f5;
+            float f6 = (1.0f - pointF5.x) - f5;
+            pointF3.x = f6;
+            float f7 = (((((f6 * f3) + pointF4.x) * f3) + pointF5.x) * f3) - f2;
+            if (Math.abs(f7) < 0.001d) {
+                break;
+            }
+            f3 -= f7 / (((((pointF3.x * 3.0f) * f3) + (pointF4.x * 2.0f)) * f3) + pointF5.x);
+            i2++;
+        }
+        float f8 = pointF2.y * 3.0f;
+        pointF5.y = f8;
+        float f9 = ((pointF.y - pointF2.y) * 3.0f) - f8;
+        pointF4.y = f9;
+        float f10 = (1.0f - pointF5.y) - f9;
+        pointF3.y = f10;
+        return ((((f10 * f3) + pointF4.y) * f3) + pointF5.y) * f3;
+    }
+
+    public j63(double d, double d2, double d3, double d4) {
+        this((float) d, (float) d2, (float) d3, (float) d4);
     }
 }

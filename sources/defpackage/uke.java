@@ -1,56 +1,23 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.json.JSONObject;
-public abstract class uke {
-    public static h23 a(String str, Bundle bundle) {
-        str.getClass();
-        bundle.getClass();
-        try {
-            int hashCode = str.hashCode();
-            if (hashCode != -1678407252) {
-                if (hashCode != -543568185) {
-                    if (hashCode == -95037569 && str.equals("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL")) {
-                        try {
-                            String string = bundle.getString("androidx.credentials.BUNDLE_KEY_REGISTRATION_RESPONSE_JSON");
-                            string.getClass();
-                            return new y23(string, bundle);
-                        } catch (Exception unused) {
-                            throw new Exception();
-                        }
-                    }
-                } else if (str.equals("android.credentials.TYPE_PASSWORD_CREDENTIAL")) {
-                    return new h23("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
-                }
-                throw new Exception();
-            }
-            if (str.equals("androidx.credentials.TYPE_DIGITAL_CREDENTIAL")) {
-                try {
-                    String string2 = bundle.getString("androidx.credentials.BUNDLE_KEY_RESPONSE_JSON");
-                    string2.getClass();
-                    Bundle bundle2 = new Bundle();
-                    bundle2.putString("androidx.credentials.BUNDLE_KEY_RESPONSE_JSON", string2);
-                    h23 h23Var = new h23("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle2);
-                    if (string2.length() != 0) {
-                        try {
-                            new JSONObject(string2);
-                            return h23Var;
-                        } catch (Exception unused2) {
-                        }
-                    }
-                    throw new IllegalArgumentException("responseJson must not be empty, and must be a valid JSON");
-                } catch (Exception unused3) {
-                    throw new Exception();
-                }
-            }
-            throw new Exception();
-        } catch (lt4 unused4) {
-            h23 h23Var2 = new h23(str, bundle);
-            if (str.length() > 0) {
-                return h23Var2;
-            }
-            te6.i("type should not be empty");
-            return null;
-        }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class uke extends c4 {
+    public static final Parcelable.Creator<uke> CREATOR = new z9e((byte) 14);
+    public final int a;
+    public final zpd b;
+
+    public uke(int i, zpd zpdVar) {
+        this.a = i;
+        this.b = zpdVar;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        w4f.k(parcel, 3, this.b, i);
+        w4f.s(parcel, r);
     }
 }

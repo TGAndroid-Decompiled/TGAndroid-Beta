@@ -1,49 +1,11 @@
 package defpackage;
+public final class hu5 {
+    public static final kqf c = new kqf((byte) 20);
+    public final String a;
+    public final String b;
 
-import java.util.Iterator;
-public final class hu5 implements Iterator {
-    public final int a;
-    public final int b;
-    public boolean c;
-    public int d;
-
-    public hu5(int i, int i2, int i3) {
-        this.a = i3;
-        this.b = i2;
-        boolean z = false;
-        if (i3 <= 0 ? i >= i2 : i <= i2) {
-            z = true;
-        }
-        this.c = z;
-        this.d = z ? i : i2;
-    }
-
-    @Override
-    public final boolean hasNext() {
-        return this.c;
-    }
-
-    @Override
-    public final Object next() {
-        return Integer.valueOf(nextInt());
-    }
-
-    public final int nextInt() {
-        int i = this.d;
-        if (i == this.b) {
-            if (this.c) {
-                this.c = false;
-                return i;
-            }
-            a95.m();
-            return 0;
-        }
-        this.d = this.a + i;
-        return i;
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public hu5(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 }

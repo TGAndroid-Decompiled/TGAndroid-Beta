@@ -1,230 +1,181 @@
 package defpackage;
 
-import android.net.Uri;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
 import android.os.SystemClock;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.PlaybackStateCompat;
+import android.util.Pair;
+import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Map;
-public final class qc3 implements qd6 {
-    public final Uri a;
-    public final HashSet b;
-    public final u07 c;
-    public final n83 d;
-    public fk5 e;
-    public long f;
-    public long h;
-    public long n;
-    public long r;
-    public boolean s;
-    public IOException w;
-    public boolean x;
-    public final sc3 y;
+import java.util.List;
+public final class qc3 extends Handler {
+    public final byte a = 0;
+    public boolean b;
+    public final Object c;
 
-    public qc3(sc3 sc3Var, Uri uri, String str) {
-        this.y = sc3Var;
-        this.a = uri;
-        HashSet hashSet = new HashSet();
-        this.b = hashSet;
-        hashSet.add(str);
-        this.c = new u07("DefaultHlsPlaylistTracker:MediaPlaylist");
-        this.d = ((l83) sc3Var.a.a).createDataSource();
+    public qc3(vy6 vy6Var, Looper looper) {
+        super(looper);
+        this.c = vy6Var;
+        this.b = false;
     }
 
-    @Override
-    public final void W0(td6 td6Var, long j, long j2, int i) {
-        s28 s28Var = (s28) td6Var;
-        nd6 nd6Var = new nd6(s28Var.a, s28Var.b, j);
-        if (i != 0) {
-            b7b b7bVar = s28Var.d;
-            nd6Var.d = b7bVar.c;
-            nd6Var.e = b7bVar.d;
-            nd6Var.f = j2;
-            nd6Var.g = b7bVar.b;
-        }
-        this.y.f.u(new od6(nd6Var), s28Var.c, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L, i);
-    }
-
-    public final Uri a() {
-        String str;
-        fk5 fk5Var = this.e;
-        Uri uri = this.a;
-        if (fk5Var != null) {
-            ek5 ek5Var = fk5Var.v;
-            if (ek5Var.a != -9223372036854775807L || ek5Var.e) {
-                Uri.Builder buildUpon = uri.buildUpon();
-                fk5 fk5Var2 = this.e;
-                if (fk5Var2.v.e) {
-                    buildUpon.appendQueryParameter("_HLS_msn", String.valueOf(fk5Var2.k + fk5Var2.r.size()));
-                    fk5 fk5Var3 = this.e;
-                    if (fk5Var3.n != -9223372036854775807L) {
-                        or5 or5Var = fk5Var3.s;
-                        int size = or5Var.size();
-                        if (!or5Var.isEmpty() && ((ak5) awe.b(or5Var)).y) {
-                            size--;
-                        }
-                        buildUpon.appendQueryParameter("_HLS_part", String.valueOf(size));
-                    }
+    public final boolean a(Message message, mw6 mw6Var) {
+        Throwable iOException;
+        long min;
+        rc3 rc3Var = (rc3) message.obj;
+        if (rc3Var.b) {
+            int i = rc3Var.e + 1;
+            rc3Var.e = i;
+            ((sc3) this.c).i.getClass();
+            if (i <= 3) {
+                ie6 ie6Var = new ie6(rc3Var.a, mw6Var.a, SystemClock.elapsedRealtime());
+                ie6Var.d = mw6Var.b;
+                ie6Var.e = mw6Var.c;
+                ie6Var.f = SystemClock.elapsedRealtime() - rc3Var.c;
+                ie6Var.g = mw6Var.d;
+                je6 je6Var = new je6(ie6Var);
+                if (mw6Var.getCause() instanceof IOException) {
+                    iOException = (IOException) mw6Var.getCause();
+                } else {
+                    iOException = new IOException(mw6Var.getCause());
                 }
-                ek5 ek5Var2 = this.e.v;
-                if (ek5Var2.a != -9223372036854775807L) {
-                    if (ek5Var2.b) {
-                        str = "v2";
+                rdf rdfVar = ((sc3) this.c).i;
+                int i2 = rc3Var.e;
+                rdfVar.getClass();
+                while (iOException != null) {
+                    if (!(iOException instanceof g38) && !(iOException instanceof FileNotFoundException) && !(iOException instanceof fm5) && !(iOException instanceof qe6) && (!(iOException instanceof j93) || ((j93) iOException).a != 2008)) {
+                        iOException = iOException.getCause();
                     } else {
-                        str = "YES";
+                        min = -9223372036854775807L;
+                        break;
                     }
-                    buildUpon.appendQueryParameter("_HLS_skip", str);
                 }
-                return buildUpon.build();
-            }
-        }
-        return uri;
-    }
-
-    public final void b(Uri uri) {
-        sc3 sc3Var = this.y;
-        r28 a = sc3Var.b.a(sc3Var.w, this.e);
-        Map map = Collections.EMPTY_MAP;
-        y1f.l(uri, "The uri must be set.");
-        e4d e4dVar = new e4d(this.d, new t83(uri, 1, null, map, 0L, -1L, null, 1), a);
-        uj5 uj5Var = sc3Var.y;
-        String str = null;
-        if (uj5Var != null && uj5Var.k) {
-            rc3 rc3Var = (rc3) sc3Var.d.get(this.a);
-            HashSet hashSet = this.b;
-            if (rc3Var != null) {
-                String str2 = rc3Var.a.d;
-                if (hashSet.contains(str2)) {
-                    str = str2;
+                min = Math.min((i2 - 1) * 1000, 5000);
+                if (min != -9223372036854775807L) {
+                    synchronized (((sc3) this.c).o) {
+                        gj4 gj4Var = ((sc3) this.c).y;
+                        if (gj4Var != null) {
+                            ((gs5) gj4Var.b).c(je6Var);
+                        }
+                    }
+                    synchronized (this) {
+                        if (this.b) {
+                            return false;
+                        }
+                        sendMessageDelayed(Message.obtain(message), min);
+                        return true;
+                    }
                 }
             }
-            str = (String) awe.a(hashSet, null);
         }
-        e4dVar.e = str;
-        s28 s28Var = new s28(e4dVar);
-        this.c.x0(s28Var, this, sc3Var.c.v3(s28Var.c));
+        return false;
     }
 
-    public final void c(Uri uri) {
-        this.r = 0L;
-        if (!this.s) {
-            u07 u07Var = this.c;
-            if (!u07Var.Z() && !u07Var.V()) {
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                long j = this.n;
-                if (elapsedRealtime < j) {
-                    this.s = true;
-                    this.y.n.postDelayed(new fw2(this, uri, (byte) 26), j - elapsedRealtime);
-                    return;
-                }
-                b(uri);
-            }
-        }
-    }
-
-    public final void d(defpackage.fk5 r74, defpackage.od6 r75) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qc3.d(fk5, od6):void");
+    public final synchronized void b() {
+        removeCallbacksAndMessages(null);
+        this.b = true;
     }
 
     @Override
-    public final rd6 f2(td6 td6Var, long j, long j2, IOException iOException, int i) {
-        boolean z;
-        int i2;
-        rd6 rd6Var;
-        s28 s28Var = (s28) td6Var;
-        rd6 rd6Var2 = u07.y;
-        long j3 = s28Var.a;
-        byte b = s28Var.c;
-        nd6 nd6Var = new nd6(j3, s28Var.b, j);
-        b7b b7bVar = s28Var.d;
-        nd6Var.d = b7bVar.c;
-        nd6Var.e = b7bVar.d;
-        nd6Var.f = j2;
-        nd6Var.g = b7bVar.b;
-        od6 od6Var = new od6(nd6Var);
-        if (b7bVar.c.getQueryParameter("_HLS_msn") != null) {
-            z = true;
-        } else {
-            z = false;
+    public final void handleMessage(Message message) {
+        lw6 lw6Var;
+        je6 je6Var;
+        switch (this.a) {
+            case 0:
+                rc3 rc3Var = (rc3) message.obj;
+                try {
+                    int i = message.what;
+                    if (i != 1) {
+                        if (i == 2) {
+                            sc3 sc3Var = (sc3) this.c;
+                            lw6 o = sc3Var.k.o(sc3Var.l, (c84) rc3Var.d);
+                            synchronized (((sc3) this.c).o) {
+                                gj4 gj4Var = ((sc3) this.c).y;
+                                if (gj4Var != null && (je6Var = o.b) != null) {
+                                    ie6 a = je6Var.a();
+                                    a.a = rc3Var.a;
+                                    a.f = SystemClock.elapsedRealtime() - rc3Var.c;
+                                    ((gs5) gj4Var.b).c(new je6(a));
+                                }
+                            }
+                            lw6Var = o;
+                        } else {
+                            throw new RuntimeException();
+                        }
+                    } else {
+                        lw6Var = ((sc3) this.c).k.p((d84) rc3Var.d);
+                    }
+                } catch (mw6 e) {
+                    boolean a2 = a(message, e);
+                    lw6Var = e;
+                    if (a2) {
+                        return;
+                    }
+                } catch (Exception e2) {
+                    bmd.g("DefaultDrmSession", "Key/provisioning request produced an unexpected exception. Not retrying.", e2);
+                    lw6Var = e2;
+                }
+                rdf rdfVar = ((sc3) this.c).i;
+                long j = rc3Var.a;
+                rdfVar.getClass();
+                synchronized (this) {
+                    if (!this.b) {
+                        ((sc3) this.c).n.obtainMessage(message.what, Pair.create(rc3Var.d, lw6Var)).sendToTarget();
+                    }
+                }
+                return;
+            default:
+                vy6 vy6Var = (vy6) this.c;
+                if (this.b) {
+                    switch (message.what) {
+                        case 1:
+                            o17.E(message.getData());
+                            String str = (String) message.obj;
+                            return;
+                        case 2:
+                            vy6Var.b((PlaybackStateCompat) message.obj);
+                            return;
+                        case 3:
+                            vy6Var.a((MediaMetadataCompat) message.obj);
+                            return;
+                        case 4:
+                            ys6 ys6Var = (ys6) message.obj;
+                            return;
+                        case 5:
+                            List list = (List) message.obj;
+                            return;
+                        case 6:
+                            CharSequence charSequence = (CharSequence) message.obj;
+                            return;
+                        case 7:
+                            o17.E((Bundle) message.obj);
+                            return;
+                        case 8:
+                            vy6Var.d();
+                            return;
+                        case 9:
+                            ((Integer) message.obj).getClass();
+                            return;
+                        case 10:
+                        default:
+                            return;
+                        case 11:
+                            ((Boolean) message.obj).getClass();
+                            return;
+                        case 12:
+                            ((Integer) message.obj).getClass();
+                            return;
+                    }
+                }
+                return;
         }
-        boolean z2 = iOException instanceof lk5;
-        Uri uri = this.a;
-        sc3 sc3Var = this.y;
-        if (z || z2) {
-            if (iOException instanceof nl5) {
-                i2 = ((nl5) iOException).c;
-            } else {
-                i2 = Integer.MAX_VALUE;
-            }
-            if (z2 || i2 == 400 || i2 == 503) {
-                this.n = SystemClock.elapsedRealtime();
-                c(uri);
-                jp jpVar = sc3Var.f;
-                String str = mhc.a;
-                jpVar.s(od6Var, b, iOException, true);
-                return rd6Var2;
-            }
-        }
-        dd ddVar = new dd(iOException, i, (byte) 8);
-        Iterator it = sc3Var.e.iterator();
-        boolean z3 = false;
-        while (it.hasNext()) {
-            z3 |= !((ok5) it.next()).b(uri, ddVar, false);
-        }
-        rcf rcfVar = sc3Var.c;
-        if (z3) {
-            rcfVar.getClass();
-            long w3 = rcf.w3(ddVar);
-            if (w3 != -9223372036854775807L) {
-                rd6Var = new rd6(0, w3);
-            } else {
-                rd6Var = u07.E;
-            }
-            rd6Var2 = rd6Var;
-        }
-        boolean a = rd6Var2.a();
-        sc3Var.f.s(od6Var, b, iOException, !a);
-        if (!a) {
-            rcfVar.getClass();
-        }
-        return rd6Var2;
     }
 
-    @Override
-    public final void g0(td6 td6Var, long j, long j2) {
-        s28 s28Var = (s28) td6Var;
-        kk5 kk5Var = (kk5) s28Var.f;
-        nd6 nd6Var = new nd6(s28Var.a, s28Var.b, j);
-        b7b b7bVar = s28Var.d;
-        nd6Var.d = b7bVar.c;
-        nd6Var.e = b7bVar.d;
-        nd6Var.f = j2;
-        nd6Var.g = b7bVar.b;
-        od6 od6Var = new od6(nd6Var);
-        if (kk5Var instanceof fk5) {
-            d((fk5) kk5Var, od6Var);
-            this.y.f.p(od6Var, 4);
-        } else {
-            q28 b = q28.b("Loaded playlist has unexpected type.", null);
-            this.w = b;
-            this.y.f.s(od6Var, 4, b, true);
-        }
-        this.y.c.getClass();
-    }
-
-    @Override
-    public final void w(td6 td6Var, long j, long j2, boolean z) {
-        s28 s28Var = (s28) td6Var;
-        nd6 nd6Var = new nd6(s28Var.a, s28Var.b, j);
-        b7b b7bVar = s28Var.d;
-        nd6Var.d = b7bVar.c;
-        nd6Var.e = b7bVar.d;
-        nd6Var.f = j2;
-        nd6Var.g = b7bVar.b;
-        od6 od6Var = new od6(nd6Var);
-        sc3 sc3Var = this.y;
-        sc3Var.c.getClass();
-        sc3Var.f.o(od6Var, 4, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L);
+    public qc3(sc3 sc3Var, Looper looper) {
+        super(looper);
+        this.c = sc3Var;
     }
 }

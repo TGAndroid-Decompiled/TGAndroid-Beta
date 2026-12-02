@@ -1,4 +1,3 @@
 package defpackage;
-public interface im4 {
-    boolean run();
+public final class im4 {
 }

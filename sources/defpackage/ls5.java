@@ -1,59 +1,62 @@
 package defpackage;
-public final class ls5 implements z3a {
-    public final long a;
-    public final long b;
-    public final int c;
-    public final ks5 d;
 
-    public ls5(long j, long j2, long j3) {
-        this.d = new ks5(j, new long[]{j2}, new long[]{0});
-        this.a = j2;
-        this.b = j3;
-        this.c = b0f.a(j3 - j2, j);
+import java.io.Serializable;
+public final class ls5 implements Serializable {
+    public static final ls5 c = new ls5(0, new long[0]);
+    public final long[] a;
+    public final int b;
+
+    public ls5(int i, long[] jArr) {
+        this.a = jArr;
+        this.b = i;
     }
 
-    @Override
-    public final long a() {
-        return this.b;
+    public final long a(int i) {
+        w2f.j(i, this.b);
+        return this.a[i];
     }
 
-    @Override
-    public final long b() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean c() {
-        return this.d.c();
-    }
-
-    @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final t3a e(long j) {
-        return this.d.e(j);
-    }
-
-    @Override
-    public final long f(long j) {
-        ks5 ks5Var = this.d;
-        dd ddVar = ks5Var.b;
-        if (ddVar.b == 0) {
-            return -9223372036854775807L;
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof ls5) {
+                ls5 ls5Var = (ls5) obj;
+                int i = ls5Var.b;
+                int i2 = this.b;
+                if (i2 == i) {
+                    for (int i3 = 0; i3 < i2; i3++) {
+                        if (a(i3) == ls5Var.a(i3)) {
+                        }
+                    }
+                    return true;
+                }
+            }
+            return false;
         }
-        return ddVar.h0(mhc.c(ks5Var.a, j));
+        return true;
     }
 
-    @Override
-    public final int g() {
-        return this.c;
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = 0; i2 < this.b; i2++) {
+            i = (i * 31) + rze.b(this.a[i2]);
+        }
+        return i;
     }
 
-    @Override
-    public final long h() {
-        return this.d.c;
+    public final String toString() {
+        int i = this.b;
+        if (i == 0) {
+            return "[]";
+        }
+        StringBuilder sb = new StringBuilder(i * 5);
+        sb.append('[');
+        long[] jArr = this.a;
+        sb.append(jArr[0]);
+        for (int i2 = 1; i2 < i; i2++) {
+            sb.append(", ");
+            sb.append(jArr[i2]);
+        }
+        sb.append(']');
+        return sb.toString();
     }
 }

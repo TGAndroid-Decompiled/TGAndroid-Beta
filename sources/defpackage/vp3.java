@@ -1,46 +1,31 @@
 package defpackage;
+public final class vp3 implements Runnable {
+    public final byte a;
+    public final dq3 b;
 
-import java.io.EOFException;
-public final class vp3 implements c7c {
-    public final byte[] a = new byte[4096];
-
-    @Override
-    public final void b(n28 n28Var, int i, int i2) {
-        n28Var.O(i);
+    public vp3(dq3 dq3Var, byte b) {
+        this.a = b;
+        this.b = dq3Var;
     }
 
     @Override
-    public final int c(f83 f83Var, int i, boolean z) {
-        byte[] bArr = this.a;
-        int read = f83Var.read(bArr, 0, Math.min(bArr.length, i));
-        if (read == -1) {
-            if (z) {
-                return -1;
-            }
-            throw new EOFException();
+    public final void run() {
+        byte b = this.a;
+        dq3 dq3Var = this.b;
+        switch (b) {
+            case 0:
+                dq3Var.g = true;
+                dq3Var.d(null);
+                return;
+            case 1:
+                dq3Var.d(null);
+                return;
+            case 2:
+                dq3Var.d(null);
+                return;
+            default:
+                dq3Var.f(2, "I recorded it this morning on my way to the office.");
+                return;
         }
-        return read;
-    }
-
-    @Override
-    public final void e(int i, n28 n28Var) {
-        psb.b(this, n28Var, i);
-    }
-
-    @Override
-    public final int f(f83 f83Var, int i, boolean z) {
-        return c(f83Var, i, z);
-    }
-
-    @Override
-    public final void d(long j) {
-    }
-
-    @Override
-    public final void g(jq4 jq4Var) {
-    }
-
-    @Override
-    public final void a(long j, int i, int i2, int i3, b7c b7cVar) {
     }
 }

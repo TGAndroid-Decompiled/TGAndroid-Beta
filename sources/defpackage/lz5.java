@@ -1,69 +1,30 @@
 package defpackage;
+public final class lz5 extends qj9 implements av4 {
+    public lr7 b;
+    public ni2 c;
+    public byte d;
+    public Object e;
+    public final pz5 f;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.RadialProgressView;
-public final class lz5 extends yx0 {
-    public static final int p1 = 0;
-    public int h1;
-    public final String i1;
-    public final e j1;
-    public final TLRPC.ChatInvite k1;
-    public final TLRPC.Chat l1;
-    public final TextView m1;
-    public final RadialProgressView n1;
-    public p31 o1;
-
-    public lz5(android.content.Context r33, org.telegram.tgnet.TLObject r34, java.lang.String r35, org.telegram.ui.ActionBar.e r36, defpackage.atb r37) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lz5.<init>(android.content.Context, org.telegram.tgnet.TLObject, java.lang.String, org.telegram.ui.ActionBar.e, atb):void");
-    }
-
-    public static CharSequence y0(TextView textView, TLRPC.ChatInvite chatInvite, int i) {
-        String str = chatInvite.participants.get(i).first_name;
-        if (str == null) {
-            str = "";
-        }
-        return TextUtils.ellipsize(str.trim(), textView.getPaint(), gl.M(120.0f), TextUtils.TruncateAt.END);
-    }
-
-    public static void z0(Context context, e eVar, p31 p31Var, boolean z) {
-        String M0;
-        if (context == null) {
-            if (eVar != null) {
-                eVar.getContext();
-                return;
-            }
-            return;
-        }
-        if (p31Var == null) {
-            p31Var = p31.b0(eVar);
-        }
-        e31 e31Var = new e31(context, eVar.getResourceProvider());
-        e31Var.a.f(2131624289, 28, 28, null);
-        e31Var.b.setText(ue6.M0(2131745875, null));
-        if (z) {
-            M0 = ue6.M0(2131745885, null);
-        } else {
-            M0 = ue6.M0(2131745881, null);
-        }
-        e31Var.c.setText(M0);
-        p31Var.b(e31Var, 2750).j();
+    public lz5(wy2 wy2Var, pz5 pz5Var) {
+        super(2, wy2Var);
+        this.f = pz5Var;
     }
 
     @Override
-    public final void l0() {
-        int v0;
-        super.l0();
-        try {
-            if (this.F0 == this.h1 && (v0 = etb.v0(etb.d6, this.H0)) != this.F0) {
-                H(v0);
-                this.h1 = this.F0;
-            }
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        lz5 lz5Var = new lz5(wy2Var, this.f);
+        lz5Var.e = obj;
+        return lz5Var;
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        return ((lz5) create((tda) obj, (wy2) obj2)).invokeSuspend(gfc.a);
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lz5.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

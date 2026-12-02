@@ -1,17 +1,18 @@
 package defpackage;
-public final class sce implements hv7 {
-    public static final sce a = new Object();
+public enum sce implements jze {
+    LANDMARK_UNKNOWN(0),
+    LANDMARK_NONE(1),
+    LANDMARK_ALL(2),
+    LANDMARK_CONTOUR(3);
+    
+    public final byte a;
 
-    static {
-        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 4)), 5)), 6)));
+    sce(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final String toString() {
+        return "<" + sce.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

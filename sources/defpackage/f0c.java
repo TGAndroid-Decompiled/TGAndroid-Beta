@@ -1,39 +1,17 @@
 package defpackage;
-public enum f0c extends x1c {
+public enum f0c extends q2c {
     public f0c() {
-        super("ScriptDataDoubleEscapedDashDash", 30);
+        super("RawtextLessthanSign", 13);
     }
 
     @Override
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        char d = wk1Var.d();
-        c0c c0cVar = x1c.S;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != '<') {
-                    if (d != '>') {
-                        if (d != 65535) {
-                            hzbVar.f(d);
-                            hzbVar.c = c0cVar;
-                            return;
-                        }
-                        hzbVar.l(this);
-                        hzbVar.c = x1c.a;
-                        return;
-                    }
-                    hzbVar.f(d);
-                    hzbVar.c = x1c.f;
-                    return;
-                }
-                hzbVar.f(d);
-                hzbVar.c = x1c.V;
-                return;
-            }
-            hzbVar.f(d);
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        if (jl1Var.m('/')) {
+            a0cVar.e();
+            a0cVar.a(q2c.E);
             return;
         }
-        hzbVar.m(this);
-        hzbVar.f((char) 65533);
-        hzbVar.c = c0cVar;
+        a0cVar.f('<');
+        a0cVar.c = q2c.e;
     }
 }

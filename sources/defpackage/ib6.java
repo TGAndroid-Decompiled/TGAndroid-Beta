@@ -1,129 +1,48 @@
 package defpackage;
+public final class ib6 extends y1 {
+    public final hb6 a = new ym6();
+    public final int b;
+    public boolean c;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import java.util.ArrayDeque;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArraySet;
-public final class ib6 {
-    public final Thread a;
-    public final amb b;
-    public final gb6 c;
-    public final CopyOnWriteArraySet d;
-    public final ArrayDeque e;
-    public final ArrayDeque f;
-    public final Object g;
-    public boolean h;
-    public final boolean i;
-
-    public ib6(CopyOnWriteArraySet copyOnWriteArraySet, Looper looper, Thread thread, ylb ylbVar, gb6 gb6Var, boolean z) {
-        this.a = thread;
-        this.d = copyOnWriteArraySet;
-        this.c = gb6Var;
-        this.g = new Object();
-        this.e = new ArrayDeque();
-        this.f = new ArrayDeque();
-        if (looper != null && ylbVar != null && gb6Var != null) {
-            this.b = ylbVar.a(looper, new wp3(this, (byte) 1));
-        } else {
-            this.b = null;
-        }
-        this.i = z;
+    public ib6(int i) {
+        this.b = i;
     }
 
-    public final void a(Object obj) {
-        obj.getClass();
-        synchronized (this.g) {
-            if (this.h) {
-                return;
-            }
-            this.d.add(new hb6(obj));
+    @Override
+    public final boolean b(el0 el0Var) {
+        if (this.c) {
+            el0 el0Var2 = (el0) ((ym6) this.a.b);
+            return true;
         }
+        return true;
     }
 
-    public final void b() {
-        boolean z;
-        if (this.i) {
-            if (Thread.currentThread() == this.a) {
-                z = true;
-            } else {
-                z = false;
-            }
-            y1f.p(z);
-        }
-        ArrayDeque arrayDeque = this.f;
-        if (!arrayDeque.isEmpty()) {
-            if (this.c != null) {
-                amb ambVar = this.b;
-                ambVar.getClass();
-                Handler handler = ambVar.a;
-                if (!handler.hasMessages(1)) {
-                    zlb a = ambVar.a(1);
-                    Message message = a.a;
-                    message.getClass();
-                    handler.sendMessageAtFrontOfQueue(message);
-                    a.a();
-                }
-            }
-            ArrayDeque arrayDeque2 = this.e;
-            boolean isEmpty = arrayDeque2.isEmpty();
-            arrayDeque2.addAll(arrayDeque);
-            arrayDeque.clear();
-            if (isEmpty) {
-                while (!arrayDeque2.isEmpty()) {
-                    ((Runnable) arrayDeque2.peekFirst()).run();
-                    arrayDeque2.removeFirst();
-                }
-            }
-        }
+    @Override
+    public final el0 e() {
+        return this.a;
     }
 
-    public final void c(int i, fb6 fb6Var) {
-        boolean z;
-        if (this.i) {
-            if (Thread.currentThread() == this.a) {
-                z = true;
-            } else {
-                z = false;
-            }
-            y1f.p(z);
-        }
-        this.f.add(new j95(new CopyOnWriteArraySet(this.d), i, fb6Var, (byte) 5));
+    @Override
+    public final boolean f() {
+        return true;
     }
 
-    public final void d() {
-        boolean z;
-        if (this.i) {
-            if (Thread.currentThread() == this.a) {
-                z = true;
-            } else {
-                z = false;
+    @Override
+    public final hm2 h(nr3 nr3Var) {
+        boolean z = false;
+        if (nr3Var.h) {
+            if (((ym6) this.a.c) != null) {
+                el0 e = nr3Var.h().e();
+                this.c = ((e instanceof z28) || (e instanceof hb6)) ? true : true;
+                return hm2.a(nr3Var.e);
             }
-            y1f.p(z);
+            return null;
         }
-        synchronized (this.g) {
-            this.h = true;
+        int i = nr3Var.g;
+        int i2 = this.b;
+        if (i >= i2) {
+            return new hm2(-1, nr3Var.c + i2, false);
         }
-        Iterator it = this.d.iterator();
-        while (it.hasNext()) {
-            hb6 hb6Var = (hb6) it.next();
-            gb6 gb6Var = this.c;
-            hb6Var.d = true;
-            if (gb6Var != null && hb6Var.c) {
-                hb6Var.c = false;
-                gb6Var.b(hb6Var.a, hb6Var.b.f());
-            }
-        }
-        this.d.clear();
-    }
-
-    public final void e(int i, fb6 fb6Var) {
-        c(i, fb6Var);
-        b();
-    }
-
-    public ib6(Thread thread) {
-        this(new CopyOnWriteArraySet(), null, thread, null, null, true);
+        return null;
     }
 }

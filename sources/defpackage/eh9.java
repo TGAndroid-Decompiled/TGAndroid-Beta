@@ -1,44 +1,37 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-public final class eh9 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final ii9 b;
+import android.net.Uri;
+import java.util.ArrayList;
+public final class eh9 extends fh9 {
+    public final x79 f;
+    public final yt8 h;
 
-    public eh9(ii9 ii9Var, byte b) {
-        this.a = b;
-        this.b = ii9Var;
+    public eh9(dr4 dr4Var, js5 js5Var, x4a x4aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        super(dr4Var, js5Var, x4aVar, arrayList, arrayList2, arrayList3);
+        x79 x79Var;
+        Uri.parse(((uh0) js5Var.get(0)).a);
+        long j = x4aVar.e;
+        if (j <= 0) {
+            x79Var = null;
+        } else {
+            x79Var = new x79(x4aVar.d, j, null);
+        }
+        this.f = x79Var;
+        this.h = x79Var == null ? new yt8(new x79(0L, -1L, null), (byte) 17) : null;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int i;
-        byte b = this.a;
-        ii9 ii9Var = this.b;
-        switch (b) {
-            case 0:
-                ii9Var.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ii9Var.u0();
-                return;
-            default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ii9Var.U = floatValue;
-                ii9Var.S.setAlpha(floatValue);
-                ii9Var.S.setScaleX(gl.S1(0.6f, 1.0f, floatValue));
-                ii9Var.S.setScaleY(gl.S1(0.6f, 1.0f, floatValue));
-                FrameLayout frameLayout = ii9Var.S;
-                if (floatValue > 0.0f) {
-                    i = 0;
-                } else {
-                    i = 4;
-                }
-                frameLayout.setVisibility(i);
-                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) ii9Var.S.getLayoutParams();
-                layoutParams.rightMargin = gl.V1(floatValue, -ii9Var.S.getMeasuredWidth(), gl.M(-4.0f));
-                ii9Var.S.setLayoutParams(layoutParams);
-                return;
-        }
+    public final String a() {
+        return null;
+    }
+
+    @Override
+    public final i83 b() {
+        return this.h;
+    }
+
+    @Override
+    public final x79 c() {
+        return this.f;
     }
 }

@@ -1,66 +1,43 @@
 package defpackage;
+public abstract class rr4 implements v7c {
+    public final v7c a;
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.ui.Components.FragmentContextView;
-public final class rr4 extends m20 {
-    public final byte E;
-    public final Context F;
-    public final FragmentContextView G;
-
-    public rr4(FragmentContextView fragmentContextView, Context context, Context context2, byte b) {
-        super(context);
-        this.E = b;
-        this.G = fragmentContextView;
-        this.F = context2;
+    public rr4(v7c v7cVar) {
+        this.a = v7cVar;
     }
 
     @Override
-    public final TextView a() {
-        byte b = this.E;
-        FragmentContextView fragmentContextView = this.G;
-        Context context = this.F;
-        switch (b) {
-            case 0:
-                TextView textView = new TextView(context);
-                textView.setMaxLines(1);
-                textView.setLines(1);
-                textView.setSingleLine(true);
-                textView.setEllipsize(TextUtils.TruncateAt.END);
-                textView.setTextSize(1, 15.0f);
-                textView.setGravity(19);
-                atb atbVar = fragmentContextView.q0;
-                int i = fragmentContextView.U;
-                if (i != 0 && i != 2) {
-                    if (i == 4) {
-                        textView.setGravity(51);
-                        cub.X(textView, etb.t7, atbVar);
-                        textView.setTypeface(gl.o());
-                        textView.setTextSize(1, 15.0f);
-                    } else if (i == 1 || i == 3) {
-                        textView.setGravity(19);
-                        cub.X(textView, etb.A7, atbVar);
-                        textView.setTypeface(gl.o());
-                        textView.setTextSize(1, 14.0f);
-                    }
-                } else {
-                    textView.setGravity(19);
-                    textView.setTypeface(Typeface.DEFAULT);
-                    textView.setTextSize(1, 15.0f);
-                }
-                return textView;
-            default:
-                TextView textView2 = new TextView(context);
-                textView2.setMaxLines(1);
-                textView2.setLines(1);
-                textView2.setSingleLine(true);
-                textView2.setEllipsize(TextUtils.TruncateAt.END);
-                textView2.setGravity(3);
-                textView2.setTextSize(1, 13.0f);
-                cub.X(textView2, etb.x7, fragmentContextView.q0);
-                return textView2;
-        }
+    public void a(long j, int i, int i2, int i3, u7c u7cVar) {
+        this.a.a(j, i, i2, i3, u7cVar);
+    }
+
+    @Override
+    public void b(d38 d38Var, int i, int i2) {
+        this.a.b(d38Var, i, i2);
+    }
+
+    @Override
+    public int c(y83 y83Var, int i, boolean z) {
+        return this.a.c(y83Var, i, z);
+    }
+
+    @Override
+    public final void d(long j) {
+        this.a.d(j);
+    }
+
+    @Override
+    public void e(int i, d38 d38Var) {
+        this.a.e(i, d38Var);
+    }
+
+    @Override
+    public int f(y83 y83Var, int i, boolean z) {
+        return this.a.f(y83Var, i, z);
+    }
+
+    @Override
+    public void g(dr4 dr4Var) {
+        this.a.g(dr4Var);
     }
 }

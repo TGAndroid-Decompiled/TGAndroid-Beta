@@ -1,95 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-public final class t3b extends e0b {
-    public Paint[] r;
-    public final short s;
-    public final byte w;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class t3b implements Runnable {
+    public final byte a;
+    public final EditTextBoldCursor b;
+    public final ky0[] c;
 
-    public t3b(Context context, int i, int i2) {
-        super(context);
-        this.s = i;
-        this.w = i2;
-        c();
+    public t3b(ky0[] ky0VarArr, EditTextBoldCursor editTextBoldCursor) {
+        this.a = (byte) 0;
+        this.c = ky0VarArr;
+        this.b = editTextBoldCursor;
     }
 
     @Override
-    public final void a() {
-        int i;
-        int f;
-        float f2;
-        int i2;
-        int i3;
-        d0b d0bVar = new d0b(this.s);
-        this.a = d0bVar;
-        d0bVar.N = 105;
-        int i4 = 0;
-        d0bVar.L = false;
-        d0bVar.G = false;
-        d0bVar.J = true;
-        d0bVar.H = true;
-        d0bVar.I = false;
-        d0bVar.m = true;
-        d0bVar.h = true;
-        byte b = this.w;
-        if (b == 1) {
-            d0bVar.k = gl.M(24.0f);
+    public final void run() {
+        byte b = this.a;
+        ky0[] ky0VarArr = this.c;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        switch (b) {
+            case 0:
+                ky0VarArr[0].r0(true);
+                editTextBoldCursor.requestFocus();
+                ol.d3(new l(editTextBoldCursor, (byte) 6));
+                return;
+            case 1:
+                ol.u1(editTextBoldCursor);
+                ky0VarArr[0].dismiss();
+                return;
+            default:
+                ol.u1(editTextBoldCursor);
+                ky0VarArr[0].dismiss();
+                return;
         }
-        if (b == 2) {
-            i = 40;
-        } else {
-            i = 20;
-        }
-        this.r = new Paint[i];
-        while (true) {
-            Paint[] paintArr = this.r;
-            if (i4 >= paintArr.length) {
-                break;
-            }
-            paintArr[i4] = new Paint(1);
-            if (b == 2) {
-                if (i4 >= 20) {
-                    f2 = (i4 - 20) / 19.0f;
-                    i2 = -1005568;
-                    i3 = -2062336;
-                } else if (i4 % 5 == 0) {
-                    f = -2340;
-                } else {
-                    f2 = i4 / 19.0f;
-                    i2 = -10645;
-                    i3 = -20165;
-                }
-                f = yn2.f(f2, i2, i3);
-            } else {
-                f = yn2.f(i4 / (this.r.length - 1), -371690, -14281);
-            }
-            this.r[i4].setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN));
-            i4++;
-        }
-        d0b d0bVar2 = this.a;
-        d0bVar2.l = new l22(this, (byte) 9);
-        d0bVar2.r = (byte) 17;
-        d0bVar2.s = (byte) 18;
-        d0bVar2.t = (byte) 19;
-        if (b == 2) {
-            d0bVar2.M = true;
-            d0bVar2.r = (byte) 9;
-            d0bVar2.s = (byte) 11;
-            d0bVar2.t = (byte) 13;
-            d0bVar2.o = 1.6f;
-            d0bVar2.x = (short) 1400;
-            d0bVar2.y = (short) 1600;
-            d0bVar2.K = true;
-        }
-        d0bVar2.P = etb.G6;
-        d0bVar2.c();
     }
 
-    @Override
-    public final int getStarsRectWidth() {
-        return getMeasuredWidth();
+    public t3b(EditTextBoldCursor editTextBoldCursor, ky0[] ky0VarArr, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
+        this.c = ky0VarArr;
     }
 }

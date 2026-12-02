@@ -1,34 +1,24 @@
 package defpackage;
-public final class fye extends mce {
-    private static final fye zzb;
-    private int zzd;
-    private int zze;
-    private String zzf = "";
 
-    static {
-        fye fyeVar = new fye();
-        zzb = fyeVar;
-        mce.k(fye.class, fyeVar);
-    }
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class fye extends c4 {
+    public static final Parcelable.Creator<fye> CREATOR = new zse((byte) 17);
+    public Bundle a;
+    public bb4[] b;
+    public int c;
+    public tu2 d;
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new oae(zzb);
-                }
-                return new fye();
-            }
-            return new ele(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", h1e.h, "zzf"});
-        }
-        return (byte) 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.b(parcel, 1, this.a);
+        w4f.o(parcel, 2, this.b, i);
+        int i2 = this.c;
+        w4f.q(parcel, 3, 4);
+        parcel.writeInt(i2);
+        w4f.k(parcel, 4, this.d, i);
+        w4f.s(parcel, r);
     }
 }

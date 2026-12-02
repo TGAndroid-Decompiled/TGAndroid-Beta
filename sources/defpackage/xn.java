@@ -1,30 +1,48 @@
 package defpackage;
 
-import android.window.BackEvent;
-public final class xn {
-    public static final xn a = new Object();
+import android.content.res.Resources;
+import android.graphics.drawable.Drawable;
+public final class xn extends Drawable.ConstantState {
+    public final Drawable.ConstantState a;
 
-    public final BackEvent a(float f, float f2, float f3, int i) {
-        return new BackEvent(f, f2, f3, i);
+    public xn(Drawable.ConstantState constantState) {
+        this.a = constantState;
     }
 
-    public final float b(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getProgress();
+    @Override
+    public final boolean canApplyTheme() {
+        return this.a.canApplyTheme();
     }
 
-    public final int c(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getSwipeEdge();
+    @Override
+    public final int getChangingConfigurations() {
+        return this.a.getChangingConfigurations();
     }
 
-    public final float d(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getTouchX();
+    @Override
+    public final Drawable newDrawable() {
+        yn ynVar = new yn(null);
+        Drawable newDrawable = this.a.newDrawable();
+        ynVar.b = newDrawable;
+        newDrawable.setCallback(ynVar.e);
+        return ynVar;
     }
 
-    public final float e(BackEvent backEvent) {
-        backEvent.getClass();
-        return backEvent.getTouchY();
+    @Override
+    public final Drawable newDrawable(Resources resources) {
+        yn ynVar = new yn(null);
+        Drawable newDrawable = this.a.newDrawable(resources);
+        ynVar.b = newDrawable;
+        newDrawable.setCallback(ynVar.e);
+        return ynVar;
+    }
+
+    @Override
+    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
+        yn ynVar = new yn(null);
+        Drawable newDrawable = this.a.newDrawable(resources, theme);
+        ynVar.b = newDrawable;
+        newDrawable.setCallback(ynVar.e);
+        return ynVar;
     }
 }

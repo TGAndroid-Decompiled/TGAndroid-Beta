@@ -1,42 +1,55 @@
 package defpackage;
 
-import android.graphics.BlendMode;
-import android.graphics.Paint;
-public abstract class o5d {
-    public static final BlendMode[] a;
+import java.util.ArrayList;
+public abstract class o5d extends Thread {
+    public final i5d a;
 
-    static {
-        BlendMode blendMode;
-        BlendMode blendMode2;
-        BlendMode blendMode3;
-        BlendMode blendMode4;
-        BlendMode blendMode5;
-        BlendMode blendMode6;
-        BlendMode blendMode7;
-        BlendMode blendMode8;
-        BlendMode blendMode9;
-        blendMode = BlendMode.SRC_OVER;
-        blendMode2 = BlendMode.SRC_IN;
-        blendMode3 = BlendMode.DST_IN;
-        blendMode4 = BlendMode.PLUS;
-        blendMode5 = BlendMode.SCREEN;
-        blendMode6 = BlendMode.OVERLAY;
-        blendMode7 = BlendMode.COLOR_DODGE;
-        blendMode8 = BlendMode.COLOR_BURN;
-        blendMode9 = BlendMode.SOFT_LIGHT;
-        a = new BlendMode[]{blendMode, blendMode2, BlendMode.SRC_OUT, BlendMode.SRC_ATOP, BlendMode.DST_OVER, blendMode3, BlendMode.DST_OUT, BlendMode.DST_ATOP, blendMode4, BlendMode.SRC, BlendMode.XOR, BlendMode.MULTIPLY, blendMode5, blendMode6, BlendMode.DARKEN, BlendMode.LIGHTEN, blendMode7, blendMode8, BlendMode.HARD_LIGHT, blendMode9, BlendMode.DIFFERENCE, BlendMode.EXCLUSION, BlendMode.HUE, BlendMode.SATURATION, BlendMode.COLOR, BlendMode.LUMINOSITY};
+    public o5d(String str, i5d i5dVar, int i) {
+        super(str);
+        this.a = i5dVar;
     }
 
-    public static void a(int i, Paint paint) {
-        BlendMode blendMode;
-        if (i > 0) {
-            BlendMode[] blendModeArr = a;
-            if (i < blendModeArr.length) {
-                blendMode = blendModeArr[i];
-                paint.setBlendMode(blendMode);
+    public abstract void a();
+
+    @Override
+    public final void run() {
+        qk4 qk4Var = this.a.d;
+        int i = 0;
+        if (qk4Var != null) {
+            ArrayList arrayList = (ArrayList) qk4Var.u();
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                l75 l75Var = (l75) obj;
+                try {
+                    try {
+                        l75Var.getClass();
+                    } catch (Throwable unused) {
+                        l75Var.getClass();
+                    }
+                } catch (Throwable unused2) {
+                }
             }
         }
-        blendMode = null;
-        paint.setBlendMode(blendMode);
+        a();
+        if (qk4Var != null) {
+            ArrayList arrayList2 = (ArrayList) qk4Var.u();
+            int size2 = arrayList2.size();
+            while (i < size2) {
+                Object obj2 = arrayList2.get(i);
+                i++;
+                l75 l75Var2 = (l75) obj2;
+                try {
+                    try {
+                        l75Var2.getClass();
+                    } catch (Throwable unused3) {
+                        l75Var2.getClass();
+                    }
+                } catch (Throwable unused4) {
+                }
+            }
+        }
     }
 }

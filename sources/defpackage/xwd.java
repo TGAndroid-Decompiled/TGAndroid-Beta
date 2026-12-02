@@ -1,59 +1,40 @@
 package defpackage;
-
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
-public final class xwd implements ixd {
-    public static final l56 b = new l56(xwd.class, (byte) 3);
-    public final Object a;
-
-    public xwd(Object obj) {
-        this.a = obj;
-    }
-
-    @Override
-    public final void c(Runnable runnable, Executor executor) {
-        if (executor != null) {
-            try {
-                executor.execute(runnable);
-                return;
-            } catch (Exception e) {
-                b.c().logp(Level.SEVERE, "com.google.common.util.concurrent.ImmediateFuture", "addListener", nf4.r("RuntimeException while executing runnable ", runnable.toString(), " with executor ", String.valueOf(executor)), (Throwable) e);
-                return;
+public abstract class xwd {
+    public boolean a(b4 b4Var, w3 w3Var, w3 w3Var2) {
+        synchronized (b4Var) {
+            if (b4Var.b == w3Var) {
+                b4Var.b = w3Var2;
+                return true;
             }
+            return false;
         }
-        u5d.j("Executor was null.");
     }
 
-    @Override
-    public final boolean cancel(boolean z) {
-        return false;
+    public boolean b(b4 b4Var, Object obj, Object obj2) {
+        synchronized (b4Var) {
+            if (b4Var.a == obj) {
+                b4Var.a = obj2;
+                return true;
+            }
+            return false;
+        }
     }
 
-    @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        timeUnit.getClass();
-        return this.a;
+    public boolean c(b4 b4Var, a4 a4Var, a4 a4Var2) {
+        synchronized (b4Var) {
+            if (b4Var.c == a4Var) {
+                b4Var.c = a4Var2;
+                return true;
+            }
+            return false;
+        }
     }
 
-    @Override
-    public final boolean isCancelled() {
-        return false;
+    public void d(a4 a4Var, a4 a4Var2) {
+        a4Var.b = a4Var2;
     }
 
-    @Override
-    public final boolean isDone() {
-        return true;
-    }
-
-    public final String toString() {
-        String obj = super.toString();
-        String obj2 = this.a.toString();
-        return obj + "[status=SUCCESS, result=[" + obj2 + "]]";
-    }
-
-    @Override
-    public final Object get() {
-        return this.a;
+    public void e(a4 a4Var, Thread thread) {
+        a4Var.a = thread;
     }
 }

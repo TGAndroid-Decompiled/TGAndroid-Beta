@@ -1,113 +1,128 @@
 package defpackage;
 
+import android.graphics.SurfaceTexture;
+import java.nio.FloatBuffer;
 import java.util.ArrayList;
-public final class okc {
-    public final boolean a;
-    public final int b;
-    public final int c;
-    public final ArrayList d;
+import org.telegram.messenger.video.MediaCodecPlayer;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class okc extends TLObject {
+    public static final int C = 0;
+    public MediaCodecPlayer B;
+    public int a;
+    public boolean b;
+    public boolean c;
+    public String d;
+    public float e = 1.0f;
+    public long f = 0;
+    public boolean i = true;
+    public float j;
+    public float k;
+    public int l;
+    public int m;
+    public long o;
+    public qm2 r;
+    public FloatBuffer s;
+    public FloatBuffer t;
+    public sm u;
+    public float v;
+    public SurfaceTexture z;
 
-    public okc(qkc qkcVar) {
-        ArrayList arrayList = new ArrayList();
-        this.d = arrayList;
-        this.a = qkcVar.b;
-        this.b = qkcVar.i;
-        this.c = qkcVar.j;
-        arrayList.add(qkcVar);
-    }
-
-    public final qkc a() {
-        ArrayList arrayList = this.d;
-        qkc qkcVar = null;
-        if (arrayList.isEmpty()) {
-            return null;
-        }
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            qkc qkcVar2 = (qkc) obj;
-            if (qkcVar2.b()) {
-                return qkcVar2;
+    public static ArrayList a(wdb wdbVar) {
+        if (wdbVar != null && wdbVar.T != null) {
+            ArrayList arrayList = new ArrayList();
+            for (int i = 0; i < wdbVar.T.size(); i++) {
+                wdb wdbVar2 = (wdb) wdbVar.T.get(i);
+                ?? tLObject = new TLObject();
+                tLObject.e = 1.0f;
+                tLObject.f = 0L;
+                tLObject.i = true;
+                tLObject.b = wdbVar2.K;
+                tLObject.c = wdbVar2.Y;
+                tLObject.d = wdbVar2.L.getAbsolutePath();
+                tLObject.e = wdbVar2.P;
+                tLObject.i = wdbVar2.U;
+                tLObject.f = wdbVar2.X;
+                tLObject.j = wdbVar2.V;
+                tLObject.k = wdbVar2.W;
+                tLObject.l = wdbVar2.k0;
+                tLObject.m = wdbVar2.l0;
+                tLObject.o = wdbVar2.h0;
+                tLObject.r = (qm2) wdbVar.S.e.get(i);
+                arrayList.add(tLObject);
             }
+            return arrayList;
         }
-        long j = Long.MAX_VALUE;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            qkc qkcVar3 = (qkc) arrayList.get(i2);
-            if (qkcVar3.k < j && rkc.C0(qkcVar3.m)) {
-                j = qkcVar3.k;
-                qkcVar = qkcVar3;
-            }
-        }
-        if (qkcVar != null) {
-            return qkcVar;
-        }
-        return (qkc) arrayList.get(0);
+        return null;
     }
 
-    public final int b() {
-        int min = Math.min(this.b, this.c);
-        if (Math.abs(min - 2160) < 55) {
-            return 2160;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        boolean z2;
+        boolean z3;
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.a = readInt32;
+        boolean z4 = false;
+        if ((readInt32 & 1) != 0) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        if (Math.abs(min - 1440) < 55) {
-            return 1440;
+        this.b = z2;
+        if ((readInt32 & 2) != 0) {
+            z3 = true;
+        } else {
+            z3 = false;
         }
-        if (Math.abs(min - 1080) < 55) {
-            return 1080;
+        this.i = z3;
+        if ((readInt32 & 4) != 0) {
+            z4 = true;
         }
-        if (Math.abs(min - 720) < 55) {
-            return 720;
-        }
-        if (Math.abs(min - 480) < 55) {
-            return 480;
-        }
-        if (Math.abs(min - 360) < 55) {
-            return 360;
-        }
-        if (Math.abs(min - 240) < 55) {
-            return 240;
-        }
-        if (Math.abs(min - 144) < 55) {
-            return 144;
-        }
-        return min;
+        this.c = z4;
+        this.d = inputSerializedData.readString(z);
+        this.e = inputSerializedData.readFloat(z);
+        this.f = inputSerializedData.readInt64(z);
+        this.j = inputSerializedData.readFloat(z);
+        this.k = inputSerializedData.readFloat(z);
+        this.l = inputSerializedData.readInt32(z);
+        this.m = inputSerializedData.readInt32(z);
+        this.o = inputSerializedData.readInt64(z);
     }
 
-    public final String toString() {
-        String str;
-        boolean z = wja.N0;
-        boolean z2 = this.a;
-        String str2 = "";
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        int i;
+        int i2;
+        int i3;
+        boolean z = this.b;
+        int i4 = this.a;
         if (z) {
-            StringBuilder sb = new StringBuilder();
-            sb.append(this.b);
-            sb.append("x");
-            sb.append(this.c);
-            if (!z2) {
-                str = "";
-            } else {
-                str = " (" + ue6.M0(2131746164, null) + ")";
-            }
-            sb.append(str);
-            sb.append("\n");
-            ArrayList arrayList = this.d;
-            sb.append(gl.j0((long) ((qkc) arrayList.get(0)).l, false, false).replace(" ", ""));
-            sb.append("/s");
-            if (((qkc) arrayList.get(0)).m != null) {
-                str2 = ", " + ((qkc) arrayList.get(0)).m;
-            }
-            sb.append(str2);
-            return sb.toString();
+            i = i4 | 1;
+        } else {
+            i = i4 & (-2);
         }
-        StringBuilder sb2 = new StringBuilder();
-        sb2.append(b());
-        sb2.append("p");
-        if (z2) {
-            str2 = " (" + ue6.M0(2131746164, null) + ")";
+        this.a = i;
+        if (this.i) {
+            i2 = i | 2;
+        } else {
+            i2 = i & (-3);
         }
-        sb2.append(str2);
-        return sb2.toString();
+        this.a = i2;
+        if (this.c) {
+            i3 = i2 | 4;
+        } else {
+            i3 = i2 & (-5);
+        }
+        this.a = i3;
+        outputSerializedData.writeInt32(i3);
+        outputSerializedData.writeString(this.d);
+        outputSerializedData.writeFloat(this.e);
+        outputSerializedData.writeInt64(this.f);
+        outputSerializedData.writeFloat(this.j);
+        outputSerializedData.writeFloat(this.k);
+        outputSerializedData.writeInt32(this.l);
+        outputSerializedData.writeInt32(this.m);
+        outputSerializedData.writeInt64(this.o);
     }
 }

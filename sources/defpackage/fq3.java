@@ -1,35 +1,32 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class fq3 extends dz9 {
-    public static final long f = dx.a.objectFieldOffset(fq3.class.getDeclaredField("_decision$volatile"));
-    private volatile int _decision$volatile;
+import android.graphics.Color;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class fq3 extends CharacterStyle implements UpdateAppearance {
+    public final long a;
+    public long b;
+    public final int c;
+    public final int d;
+    public boolean e;
 
-    @Override
-    public final void f(Object obj) {
-        g(obj);
+    public fq3(long j, int i, int i2) {
+        this.a = j;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final void g(Object obj) {
-        while (true) {
-            Unsafe unsafe = dx.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile == 1) {
-                    wcc.c(tve.a(this.e), n4e.a(obj));
-                    return;
-                } else {
-                    rmb.g("Already resumed");
-                    return;
-                }
-            }
-            fq3 fq3Var = this;
-            if (unsafe.compareAndSwapInt(fq3Var, j, 0, 2)) {
-                return;
-            }
-            this = fq3Var;
+    public final void updateDrawState(TextPaint textPaint) {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        int f = lo2.f(iq3.b(Math.max(0.0f, Math.min(1.0f, ((float) (uptimeMillis - this.a)) / 750.0f))), this.c, this.d);
+        textPaint.setColor(f);
+        long j = this.b;
+        if (j > 0) {
+            float max = 1.0f - Math.max(0.0f, Math.min(1.0f, ((float) (uptimeMillis - j)) / 220.0f));
+            textPaint.setAlpha((int) (Color.alpha(f) * cq1.v(max, max, max, 1.0f)));
         }
     }
 }

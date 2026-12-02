@@ -1,38 +1,63 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class cm {
-    public ArrayList a;
-    public HashMap b;
-    public ArrayList c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+public class cm extends Drawable {
+    public final Drawable a;
+    public final int b;
+    public final int c;
+    public int d = 255;
 
-    public final void a() {
-        ArrayList arrayList = this.a;
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((bm) arrayList.get(i)).d.spanDrawn = false;
+    public cm(int i, int i2, Drawable drawable) {
+        this.a = drawable;
+        this.b = i;
+        this.c = i2;
+    }
+
+    @Override
+    public void draw(Canvas canvas) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setBounds(getBounds());
+            drawable.setAlpha(this.d);
+            drawable.draw(canvas);
         }
     }
 
-    public final void b(int i) {
-        bm bmVar = (bm) this.a.remove(i);
-        HashMap hashMap = this.b;
-        em emVar = (em) hashMap.get(bmVar.c);
-        if (emVar != null) {
-            ArrayList arrayList = emVar.b;
-            arrayList.remove(bmVar);
-            emVar.a();
-            if (arrayList.isEmpty()) {
-                hashMap.remove(bmVar.c);
-                this.c.remove(emVar);
-            }
-            vl vlVar = bmVar.f;
-            if (vlVar != null) {
-                vlVar.n(bmVar);
-                return;
-            }
-            return;
+    @Override
+    public final int getIntrinsicHeight() {
+        return this.c;
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.b;
+    }
+
+    @Override
+    public final int getOpacity() {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            return drawable.getOpacity();
         }
-        kk4.i("!!!");
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.d = i;
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setAlpha(i);
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            drawable.setColorFilter(colorFilter);
+        }
     }
 }

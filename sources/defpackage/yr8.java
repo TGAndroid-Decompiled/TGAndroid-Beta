@@ -1,23 +1,28 @@
 package defpackage;
 public final class yr8 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public final ds8 b;
 
-    public yr8(jja jjaVar, fl6 fl6Var, int i, byte b) {
+    public yr8(ds8 ds8Var, byte b) {
         this.a = b;
-        this.b = jjaVar;
-        this.c = fl6Var;
+        this.b = ds8Var;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yr8.run():void");
-    }
-
-    public yr8(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        byte b = this.a;
+        ds8 ds8Var = this.b;
+        switch (b) {
+            case 0:
+                tl2 tl2Var = ds8Var.h;
+                if (tl2Var != null) {
+                    tl2Var.close();
+                    return;
+                }
+                return;
+            default:
+                ds8Var.a();
+                return;
+        }
     }
 }

@@ -1,87 +1,126 @@
 package defpackage;
 
-import java.util.concurrent.CancellationException;
-import sun.misc.Unsafe;
-public final class lt8 extends c2 implements lf1, k9a {
-    public final l11 e;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class lt8 extends TextView {
+    public final byte a = 1;
+    public final Object b;
+    public final Object c;
+    public final FrameLayout d;
 
-    public lt8(qy2 qy2Var, l11 l11Var) {
-        super(qy2Var, true);
-        this.e = l11Var;
+    public lt8(kqc kqcVar, Context context) {
+        super(context);
+        this.d = kqcVar;
+        Paint paint = new Paint();
+        this.b = paint;
+        this.c = new Paint[kqcVar.e.length];
+        nl7 nl7Var = kqcVar.S;
+        nl7Var.setBounds(0, 0, 80, 80);
+        nl7 nl7Var2 = kqcVar.T;
+        nl7Var2.setBounds(0, 0, 80, 80);
+        qp qpVar = kqcVar.Q;
+        qpVar.j(0.0f, 0.0f, 80.0f, 80.0f);
+        qp qpVar2 = kqcVar.R;
+        qpVar2.j(0.0f, 0.0f, 80.0f, 80.0f);
+        nl7Var.t = 255;
+        nl7Var2.t = 255;
+        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
+        ((Canvas) qpVar.b).drawColor(0, mode);
+        ((Canvas) qpVar2.b).drawColor(0, mode);
+        nl7Var.draw((Canvas) qpVar.b);
+        nl7Var2.draw((Canvas) qpVar2.b);
+        paint.setColor(-1);
     }
 
     @Override
-    public final void P(Throwable th, boolean z) {
-        if (!this.e.c(th, false) && !z) {
-            bke.a(this.d, th);
+    public final void onDraw(Canvas canvas) {
+        int i;
+        byte b = this.a;
+        Object obj = this.c;
+        FrameLayout frameLayout = this.d;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                Paint paint = (Paint) obj2;
+                kqc kqcVar = (kqc) frameLayout;
+                lt8 lt8Var = kqcVar.c;
+                kqcVar.Q.j(-getX(), -getY(), kqcVar.getWidth() - getX(), kqcVar.getHeight() - getY());
+                kqcVar.R.j(-getX(), -getY(), kqcVar.getWidth() - getX(), kqcVar.getHeight() - getY());
+                RectF rectF = ol.P;
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                Paint[] paintArr = (Paint[]) obj;
+                paintArr[kqcVar.w].setAlpha(255);
+                float M = ol.M(8.0f) + ((int) ((1.0f - kqcVar.E) * (ol.M(26.0f) - ol.M(8.0f))));
+                canvas.drawRoundRect(rectF, M, M, paintArr[kqcVar.w]);
+                float f = kqcVar.s;
+                if (f > 0.0f && (i = kqcVar.w + 1) < paintArr.length) {
+                    paintArr[i].setAlpha((int) (f * 255.0f));
+                    canvas.drawRoundRect(rectF, M, M, paintArr[kqcVar.w + 1]);
+                }
+                float f2 = kqcVar.E;
+                if (f2 < 1.0f) {
+                    paint.setAlpha((int) ((1.0f - f2) * 255.0f));
+                    canvas.drawRoundRect(rectF, M, M, paint);
+                }
+                super.onDraw(canvas);
+                if (kqcVar.P) {
+                    canvas.drawText(pf6.M0(2131742878, null), getWidth() / 2, (int) ((getHeight() / 2) - ((lt8Var.getPaint().ascent() + lt8Var.getPaint().descent()) / 2.0f)), lt8Var.getPaint());
+                    return;
+                }
+                return;
+            default:
+                RectF rectF2 = (RectF) obj2;
+                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
+                hsc hscVar = (hsc) frameLayout;
+                mpc mpcVar = (mpc) obj;
+                mpcVar.d(((View) hscVar.getParent()).getX() + hscVar.getX() + ((View) getParent()).getX() + getX(), ((View) hscVar.getParent()).getY() + hscVar.getY() + ((View) getParent()).getY() + getY());
+                canvas.drawRoundRect(rectF2, ol.M(16.0f), ol.M(16.0f), mpcVar.b());
+                super.onDraw(canvas);
+                return;
         }
     }
 
     @Override
-    public final void Q(Object obj) {
-        lec lecVar = (lec) obj;
-        this.e.c(null, false);
-    }
-
-    public final void S(k33 k33Var) {
-        Unsafe unsafe;
-        Unsafe unsafe2;
-        l11 l11Var = this.e;
-        l11Var.getClass();
-        long j = l11.s;
-        do {
-            unsafe = dx.a;
-            if (unsafe.compareAndSwapObject(l11Var, l11.s, (Object) null, k33Var)) {
-                return;
-            }
-        } while (unsafe.getObjectVolatile(l11Var, j) == null);
-        while (true) {
-            Object objectVolatile = dx.a.getObjectVolatile(l11Var, j);
-            yd3 yd3Var = n11.q;
-            if (objectVolatile == yd3Var) {
-                yd3 yd3Var2 = n11.r;
-                do {
-                    unsafe2 = dx.a;
-                    if (unsafe2.compareAndSwapObject(l11Var, l11.s, yd3Var, yd3Var2)) {
-                        k33Var.invoke(l11Var.k());
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                kqc kqcVar = (kqc) this.d;
+                qp qpVar = kqcVar.Q;
+                super.onSizeChanged(i, i2, i3, i4);
+                int i5 = 0;
+                while (true) {
+                    Paint[] paintArr = (Paint[]) this.c;
+                    if (i5 < paintArr.length) {
+                        if (i5 == 0) {
+                            paintArr[i5] = (Paint) qpVar.a;
+                        } else if (i5 == 1) {
+                            paintArr[i5] = (Paint) kqcVar.R.a;
+                        } else {
+                            paintArr[i5] = (Paint) qpVar.a;
+                        }
+                        i5++;
+                    } else {
                         return;
                     }
-                } while (unsafe2.getObjectVolatile(l11Var, j) == yd3Var);
-            } else if (objectVolatile == n11.r) {
-                rmb.g("Another handler was already registered and successfully invoked");
+                }
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
                 return;
-            } else {
-                a95.h(objectVolatile, "Another handler is already registered: ");
-                return;
-            }
         }
     }
 
-    @Override
-    public final Object a(dy2 dy2Var, Object obj) {
-        return this.e.a(dy2Var, obj);
-    }
-
-    @Override
-    public final void cancel(CancellationException cancellationException) {
-        if (isCancelled()) {
-            return;
-        }
-        if (cancellationException == null) {
-            cancellationException = new hy5(l(), null, this);
-        }
-        j(cancellationException);
-    }
-
-    @Override
-    public final Object d(Object obj) {
-        return this.e.d(lec.a);
-    }
-
-    @Override
-    public final void j(CancellationException cancellationException) {
-        CancellationException M = uy5.M(this, cancellationException);
-        this.e.c(M, true);
-        i(M);
+    public lt8(hsc hscVar, Activity activity, mpc mpcVar) {
+        super(activity);
+        this.d = hscVar;
+        this.c = mpcVar;
+        this.b = new RectF();
+        mpcVar.a(this);
     }
 }

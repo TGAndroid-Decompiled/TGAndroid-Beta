@@ -1,10 +1,10 @@
 package defpackage;
-
-import android.app.PendingIntent;
-import androidx.core.graphics.drawable.IconCompat;
 public final class zr7 {
-    public PendingIntent a;
-    public IconCompat b;
-    public int c;
-    public int d;
+    public final int a;
+    public final Object[] b;
+
+    public zr7(int i, Object[] objArr) {
+        this.a = i;
+        this.b = objArr;
+    }
 }

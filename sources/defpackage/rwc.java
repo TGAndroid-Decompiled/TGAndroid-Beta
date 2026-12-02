@@ -1,114 +1,57 @@
 package defpackage;
 
 import android.content.Context;
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.hardware.SensorManager;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.View;
-import android.view.WindowManager;
-import java.util.WeakHashMap;
-public final class rwc implements SensorEventListener {
-    public static rwc H;
-    public float E;
-    public float F;
-    public final SensorManager a;
-    public final Sensor b;
-    public final WindowManager c;
-    public boolean r;
-    public boolean s;
-    public float w;
-    public float x;
-    public final Handler d = new Handler(Looper.getMainLooper());
-    public final WeakHashMap e = new WeakHashMap();
-    public final float[] f = new float[9];
-    public final float[] h = new float[9];
-    public final float[] n = new float[3];
-    public int y = -1;
-    public final qwc G = new qwc(this);
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class rwc extends FrameLayout implements ptb {
+    public final stb a;
+    public final ImageView b;
+    public final TextView c;
+    public final TextView d;
 
-    public rwc(Context context) {
-        Sensor defaultSensor;
-        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
-        this.a = sensorManager;
-        this.c = (WindowManager) context.getSystemService("window");
-        if (sensorManager == null) {
-            defaultSensor = null;
-        } else {
-            defaultSensor = sensorManager.getDefaultSensor(15);
-        }
-        if (defaultSensor == null && sensorManager != null) {
-            defaultSensor = sensorManager.getDefaultSensor(11);
-        }
-        this.b = defaultSensor;
+    public rwc(Context context, stb stbVar) {
+        super(context);
+        this.a = stbVar;
+        setPadding(ol.M(36.0f), ol.M(8.0f), ol.M(36.0f), ol.M(8.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, tye.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, tye.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        wt2.t(textView, 1, 14.0f);
+        TextView m = op8.m(linearLayout, textView, tye.t(-1, -2, 55, 0, 0, 0, 2), context);
+        this.d = m;
+        m.setTextSize(1, 14.0f);
+        linearLayout.addView(m, tye.t(-1, -2, 55, 0, 0, 0, 2));
+        updateColors();
     }
 
-    public final void a() {
-        if (this.r) {
-            this.a.unregisterListener(this);
-        }
-        this.s = false;
-        this.r = false;
-        this.d.removeCallbacks(this.G);
-        this.F = 0.0f;
-        this.E = 0.0f;
+    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
+        this.b.setImageResource(i);
+        this.c.setText(charSequence);
+        this.d.setText(charSequence2);
     }
 
     @Override
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        int i;
-        float[] fArr = sensorEvent.values;
-        float[] fArr2 = this.f;
-        SensorManager.getRotationMatrixFromVector(fArr2, fArr);
-        int rotation = this.c.getDefaultDisplay().getRotation();
-        int i2 = this.y;
-        if (i2 != rotation) {
-            this.s = false;
-            this.y = rotation;
-        } else {
-            rotation = i2;
-        }
-        int i3 = 129;
-        if (rotation == 1) {
-            i = 129;
-            i3 = 2;
-        } else {
-            i = 130;
-            if (rotation != 2) {
-                if (rotation == 3) {
-                    i3 = 130;
-                    i = 1;
-                } else {
-                    i = 2;
-                    i3 = 1;
-                }
-            }
-        }
-        float[] fArr3 = this.h;
-        SensorManager.remapCoordinateSystem(fArr2, i3, i, fArr3);
-        float[] fArr4 = this.n;
-        SensorManager.getOrientation(fArr3, fArr4);
-        if (!Float.isNaN(fArr4[1]) && !Float.isNaN(fArr4[2])) {
-            if (!this.s) {
-                this.w = fArr4[1];
-                this.x = fArr4[2];
-                this.s = true;
-            }
-            float x = rw6.x((float) Math.IEEEremainder(fArr4[2] - this.x, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
-            float x2 = rw6.x((float) Math.IEEEremainder(fArr4[1] - this.w, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
-            float f = this.E;
-            this.E = nf4.A(x, f, 0.12f, f);
-            float f2 = this.F;
-            this.F = nf4.A(x2, f2, 0.12f, f2);
-            for (View view : this.e.keySet()) {
-                view.invalidate();
-            }
-        }
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(xtb.G6));
+        hashSet.add(Integer.valueOf(xtb.z6));
     }
 
     @Override
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    public final void updateColors() {
+        int i = xtb.G6;
+        stb stbVar = this.a;
+        this.b.setColorFilter(new PorterDuffColorFilter(xtb.v0(i, stbVar), PorterDuff.Mode.SRC_IN));
+        this.c.setTextColor(xtb.v0(i, stbVar));
+        this.d.setTextColor(xtb.v0(xtb.z6, stbVar));
     }
 }

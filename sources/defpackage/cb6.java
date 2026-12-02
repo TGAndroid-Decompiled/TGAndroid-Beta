@@ -1,28 +1,42 @@
 package defpackage;
-public final class cb6 {
-    public final Object a;
-    public final String b;
+public final class cb6 extends y1 {
+    public final ab6 a;
+    public boolean b;
+    public int c;
 
-    public cb6(Object obj, String str) {
-        this.a = obj;
-        this.b = str;
+    public cb6(ab6 ab6Var) {
+        this.a = ab6Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof cb6) {
-                cb6 cb6Var = (cb6) obj;
-                if (this.a == cb6Var.a && this.b.equals(cb6Var.b)) {
-                    return true;
-                }
-                return false;
-            }
+    @Override
+    public final boolean b(el0 el0Var) {
+        if (!(el0Var instanceof hb6)) {
             return false;
+        }
+        if (this.b && this.c == 1) {
+            this.b = false;
         }
         return true;
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + (System.identityHashCode(this.a) * 31);
+    @Override
+    public final el0 e() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean f() {
+        return true;
+    }
+
+    @Override
+    public final hm2 h(nr3 nr3Var) {
+        if (nr3Var.h) {
+            this.b = true;
+            this.c = 0;
+        } else if (this.b) {
+            this.c++;
+        }
+        return hm2.a(nr3Var.b);
     }
 }

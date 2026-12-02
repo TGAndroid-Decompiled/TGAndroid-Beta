@@ -1,17 +1,10 @@
 package defpackage;
-public final class r9e implements hv7 {
-    public static final r9e a = new Object();
+
+import java.util.logging.Logger;
+public abstract class r9e {
+    public static final int a = 0;
 
     static {
-        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        Logger.getLogger(r9e.class.getName());
     }
 }

@@ -1,30 +1,62 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class pg2 implements qe2 {
-    public final TLObject a;
-    public final eh2 b;
+import android.os.SystemClock;
+public final class pg2 implements gq6 {
+    public long a;
+    public long b;
+    public boolean c;
+    public Object d;
+    public Object e;
 
-    public pg2(eh2 eh2Var, TLObject tLObject) {
-        this.b = eh2Var;
-        this.a = tLObject;
-    }
-
-    @Override
-    public final void a(TLRPC.User user) {
-        this.b.w0(user);
-    }
-
-    @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.ChannelParticipant) {
-            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
-            channelParticipant.admin_rights = tL_chatAdminRights;
-            channelParticipant.banned_rights = tL_chatBannedRights;
-            channelParticipant.rank = str;
-            this.b.E0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
+    public final void a(long j) {
+        this.a = j;
+        if (this.c) {
+            ((rmb) this.d).getClass();
+            this.b = SystemClock.elapsedRealtime();
         }
+    }
+
+    public final void b() {
+        if (!this.c) {
+            ((rmb) this.d).getClass();
+            this.b = SystemClock.elapsedRealtime();
+            this.c = true;
+        }
+    }
+
+    @Override
+    public final void c(uk8 uk8Var) {
+        if (this.c) {
+            a(j());
+        }
+        this.e = uk8Var;
+    }
+
+    @Override
+    public final uk8 i() {
+        return (uk8) this.e;
+    }
+
+    @Override
+    public final long j() {
+        long j;
+        long j2 = this.a;
+        if (this.c) {
+            ((rmb) this.d).getClass();
+            long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
+            uk8 uk8Var = (uk8) this.e;
+            if (uk8Var.a == 1.0f) {
+                j = hic.T(elapsedRealtime);
+            } else {
+                j = elapsedRealtime * uk8Var.c;
+            }
+            return j + j2;
+        }
+        return j2;
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
     }
 }

@@ -1,68 +1,51 @@
 package defpackage;
-public final class xl4 {
-    public boolean c;
-    public int e;
-    public long h;
-    public final vl4 i;
-    public wl4 a = new wl4();
-    public wl4 b = new wl4();
-    public long d = -9223372036854775807L;
-    public float f = -1.0f;
-    public float g = -1.0f;
 
-    public xl4(vl4 vl4Var) {
-        this.i = vl4Var;
+import android.content.Context;
+import android.os.Build;
+import android.telephony.SubscriptionInfo;
+import android.telephony.SubscriptionManager;
+public abstract class xl4 {
+    public static sl4 a;
+
+    public static defpackage.ji0 a(android.content.Context r8, defpackage.wjc r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xl4.a(android.content.Context, wjc):ji0");
     }
 
-    public final long a() {
-        if (this.a.a()) {
-            wl4 wl4Var = this.a;
-            long j = wl4Var.e;
-            if (j == 0) {
-                return 0L;
+    public static int b(Context context, int i) {
+        try {
+            int i2 = Build.VERSION.SDK_INT;
+            if (i2 >= 34) {
+                return SubscriptionManager.getSubscriptionId(i);
             }
-            return wl4Var.f / j;
-        }
-        return -9223372036854775807L;
-    }
-
-    public final void b(long r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xl4.b(long):void");
-    }
-
-    public final void c() {
-        float f;
-        float f2;
-        boolean a = this.a.a();
-        if (a) {
-            wl4 wl4Var = this.a;
-            long j = wl4Var.e;
-            long j2 = 0;
-            if (j != 0) {
-                j2 = wl4Var.f / j;
-            }
-            f = (float) (1.0E9d / j2);
-        } else {
-            f = this.f;
-        }
-        float f3 = this.g;
-        if (f != f3) {
-            if (f != -1.0f) {
-                if (f3 != -1.0f) {
-                    if (a && this.a.f >= 5000000000L) {
-                        f2 = 0.1f;
-                    } else {
-                        f2 = 1.0f;
+            boolean z = false;
+            SubscriptionInfo subscriptionInfo = null;
+            int[] iArr = null;
+            if (i2 >= 29) {
+                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService(SubscriptionManager.class);
+                if (subscriptionManager != null) {
+                    iArr = subscriptionManager.getSubscriptionIds(i);
+                }
+                if (iArr != null && iArr.length > 0) {
+                    return iArr[0];
+                }
+            } else {
+                if (context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
+                    z = true;
+                }
+                if (z) {
+                    SubscriptionManager subscriptionManager2 = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+                    if (subscriptionManager2 != null) {
+                        subscriptionInfo = subscriptionManager2.getActiveSubscriptionInfoForSimSlotIndex(i);
                     }
-                    if (Math.abs(f - f3) < f2) {
-                        return;
+                    if (subscriptionInfo != null) {
+                        return subscriptionInfo.getSubscriptionId();
                     }
                 }
-            } else if (this.e < 30) {
-                return;
             }
-            this.g = f;
-            this.i.g(f);
+            return -1;
+        } catch (Exception e) {
+            ve4.g(e, true);
+            return -1;
         }
     }
 }

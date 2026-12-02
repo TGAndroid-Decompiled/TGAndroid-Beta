@@ -1,118 +1,173 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class n86 extends FrameLayout {
-    public final sua a;
-    public final FrameLayout b;
-    public String c;
-    public String d;
-    public final ImageView e;
-
-    public n86(Context context, atb atbVar) {
-        super(context);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        sua suaVar = new sua(context);
-        this.a = suaVar;
-        suaVar.setPadding(gl.M(18.0f), gl.M(13.0f), gl.M(50.0f), gl.M(13.0f));
-        suaVar.setTextSize(1, 16.0f);
-        suaVar.setEllipsize(TextUtils.TruncateAt.MIDDLE);
-        suaVar.setSingleLine(true);
-        cub.X(suaVar, etb.G6, atbVar);
-        suaVar.r = false;
-        frameLayout.addView(suaVar, vxe.e(-2, -2, 17));
-        int M = gl.M(8.0f);
-        int i = etb.e7;
-        int v0 = etb.v0(i, atbVar);
-        int i2 = etb.i6;
-        int o = yn2.o(etb.v0(i2, atbVar), 76);
-        rf0 i0 = etb.i0(M, M, M, M, v0, o, o);
-        ytb M2 = cub.M(i);
-        ytb g = cub.g(i2, 76);
-        frameLayout.setBackground(i0);
-        cub.j(frameLayout, i0, M2, g, atbVar);
-        addView(frameLayout, vxe.d(-1, -2.0f, 0, 14.0f, 0.0f, 14.0f, 0.0f));
-        frameLayout.setOnClickListener(new View.OnClickListener(this) {
-            public final n86 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                n86 n86Var = this.b;
-                switch (b) {
-                    case 0:
-                        gl.g(n86Var.d);
-                        return;
-                    default:
-                        gl.g(n86Var.d);
-                        return;
-                }
-            }
-        });
-        ImageView imageView = new ImageView(getContext());
-        this.e = imageView;
-        imageView.setImageResource(2131231789);
-        cub.s(imageView, etb.j5, atbVar, PorterDuff.Mode.SRC_ATOP);
-        imageView.setPadding(gl.M(8.0f), gl.M(8.0f), gl.M(8.0f), gl.M(8.0f));
-        int M3 = gl.M(20.0f);
-        int o2 = yn2.o(etb.v0(i2, atbVar), 76);
-        imageView.setBackground(etb.i0(M3, M3, M3, M3, 0, o2, o2));
-        addView(imageView, vxe.d(40, 40.0f, 21, 15.0f, 0.0f, 17.0f, 0.0f));
-        imageView.setOnClickListener(new View.OnClickListener(this) {
-            public final n86 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                n86 n86Var = this.b;
-                switch (b) {
-                    case 0:
-                        gl.g(n86Var.d);
-                        return;
-                    default:
-                        gl.g(n86Var.d);
-                        return;
-                }
-            }
-        });
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import java.util.ArrayList;
+public final class n86 extends mg0 {
+    @Override
+    public final m86 h(ol1 ol1Var) {
+        return new m86(ol1Var, true, null);
     }
 
-    public final void a(Runnable runnable) {
-        this.e.setVisibility(4);
-        int M = gl.M(18.0f);
-        int M2 = gl.M(14.0f);
-        int M3 = gl.M(14.0f);
-        int M4 = gl.M(18.0f);
-        sua suaVar = this.a;
-        suaVar.setPadding(M, M2, M3, M4);
-        ?? obj = new Object();
-        obj.a |= 256;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("t.me/giftcode/" + this.c);
-        if (this.c == null) {
-            spannableStringBuilder.append((CharSequence) "1234567891011123654897566536223");
+    @Override
+    public final void k(android.graphics.Canvas r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n86.k(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void n(Canvas canvas) {
+        float f;
+        boolean z;
+        ArrayList arrayList;
+        int i;
+        int i2;
+        float f2;
+        ArrayList arrayList2;
+        int i3;
+        float f3;
+        float f4;
+        getMeasuredHeight();
+        getMeasuredHeight();
+        ArrayList arrayList3 = this.d;
+        int size = arrayList3.size();
+        pl1 pl1Var = this.i0;
+        if (pl1Var != null) {
+            float[] fArr = pl1Var.b;
+            if (fArr.length < 2) {
+                f = 1.0f;
+            } else {
+                f = fArr[1] * this.D0;
+            }
+            int i4 = 0;
+            while (i4 < size) {
+                m86 m86Var = (m86) arrayList3.get(i4);
+                boolean z2 = m86Var.n;
+                Paint paint = m86Var.b;
+                float[] fArr2 = m86Var.l;
+                float f5 = 0.0f;
+                if (!z2 && m86Var.o == 0.0f) {
+                    arrayList = arrayList3;
+                    i = size;
+                    i2 = i4;
+                } else {
+                    m86Var.e.reset();
+                    int length = this.i0.b.length;
+                    long[] jArr = m86Var.a.a;
+                    m86Var.f.reset();
+                    int i5 = 0;
+                    int i6 = 0;
+                    while (true) {
+                        z = mg0.B1;
+                        if (i5 >= length) {
+                            break;
+                        }
+                        int i7 = i4;
+                        long j = jArr[i5];
+                        if (j < 0) {
+                            arrayList2 = arrayList3;
+                            i3 = size;
+                            f2 = f5;
+                        } else {
+                            f2 = f5;
+                            pl1 pl1Var2 = this.i0;
+                            arrayList2 = arrayList3;
+                            float f6 = pl1Var2.b[i5] * this.D0;
+                            if (mg0.C1) {
+                                f4 = this.k0;
+                                f3 = this.l0;
+                                i3 = size;
+                            } else {
+                                i3 = size;
+                                float f7 = (float) pl1Var2.e;
+                                f3 = (float) pl1Var2.f;
+                                f4 = f7;
+                            }
+                            float f8 = (1.0f - ((((float) j) - f3) / (f4 - f3))) * this.C0;
+                            if (z) {
+                                if (i6 == 0) {
+                                    float f9 = f / 2.0f;
+                                    fArr2[i6] = f6 - f9;
+                                    fArr2[i6 + 1] = f8;
+                                    float f10 = f6 + f9;
+                                    fArr2[i6 + 2] = f10;
+                                    fArr2[i6 + 3] = f8;
+                                    int i8 = i6 + 5;
+                                    fArr2[i6 + 4] = f10;
+                                    i6 += 6;
+                                    fArr2[i8] = f8;
+                                } else if (i5 == length - 1) {
+                                    float f11 = f / 2.0f;
+                                    float f12 = f6 - f11;
+                                    fArr2[i6] = f12;
+                                    fArr2[i6 + 1] = f8;
+                                    fArr2[i6 + 2] = f12;
+                                    fArr2[i6 + 3] = f8;
+                                    float f13 = f6 + f11;
+                                    fArr2[i6 + 4] = f13;
+                                    fArr2[i6 + 5] = f8;
+                                    fArr2[i6 + 6] = f13;
+                                    fArr2[i6 + 7] = f8;
+                                    int i9 = i6 + 9;
+                                    fArr2[i6 + 8] = f13;
+                                    i6 += 10;
+                                    fArr2[i9] = f2;
+                                } else {
+                                    float f14 = f / 2.0f;
+                                    float f15 = f6 - f14;
+                                    fArr2[i6] = f15;
+                                    fArr2[i6 + 1] = f8;
+                                    fArr2[i6 + 2] = f15;
+                                    fArr2[i6 + 3] = f8;
+                                    float f16 = f6 + f14;
+                                    fArr2[i6 + 4] = f16;
+                                    fArr2[i6 + 5] = f8;
+                                    int i10 = i6 + 7;
+                                    fArr2[i6 + 6] = f16;
+                                    i6 += 8;
+                                    fArr2[i10] = f8;
+                                }
+                            } else {
+                                Path path = m86Var.e;
+                                float f17 = f6 - (f / 2.0f);
+                                if (i5 == 0) {
+                                    path.moveTo(f17, f8);
+                                } else {
+                                    path.lineTo(f17, f8);
+                                }
+                                m86Var.e.lineTo((f / 2.0f) + f6, f8);
+                            }
+                        }
+                        i5++;
+                        i4 = i7;
+                        f5 = f2;
+                        arrayList3 = arrayList2;
+                        size = i3;
+                    }
+                    arrayList = arrayList3;
+                    i = size;
+                    i2 = i4;
+                    float f18 = f5;
+                    m86Var.j = i6;
+                    if (m86Var.n || m86Var.o != f18) {
+                        paint.setAlpha((int) (m86Var.o * 255.0f));
+                        if (z) {
+                            canvas.drawLines(fArr2, 0, m86Var.j, paint);
+                        } else {
+                            canvas.drawPath(m86Var.e, paint);
+                        }
+                    }
+                }
+                i4 = i2 + 1;
+                arrayList3 = arrayList;
+                size = i;
+            }
         }
-        spannableStringBuilder.setSpan(new xrb(obj, 0), 0, spannableStringBuilder.length(), 33);
-        suaVar.setText(spannableStringBuilder);
-        this.b.setOnClickListener(new im3(runnable, (byte) 4));
     }
 
-    public void setSlug(String str) {
-        this.c = str;
-        this.d = m00.i("https://t.me/giftcode/", str);
-        this.a.setText("t.me/giftcode/" + str);
+    @Override
+    public final void t() {
+        this.Q0 = true;
+        super.t();
     }
 }

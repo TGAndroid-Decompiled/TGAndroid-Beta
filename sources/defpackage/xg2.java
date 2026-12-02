@@ -1,13 +1,19 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public interface xg2 {
-    void a(TLRPC.User user);
+import java.util.Comparator;
+public final class xg2 implements Comparator {
+    public final byte a;
+    public final int b;
+    public final Object c;
 
-    void b(long j);
+    public xg2(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+    }
 
-    void c(long j, TLObject tLObject);
-
-    void d(long j);
+    @Override
+    public final int compare(java.lang.Object r17, java.lang.Object r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xg2.compare(java.lang.Object, java.lang.Object):int");
+    }
 }

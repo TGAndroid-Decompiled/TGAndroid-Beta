@@ -1,36 +1,290 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-public final class nza extends k51 {
-    public final atb Q;
-    public String R;
-    public int S;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_stars;
+public final class nza extends FrameLayout {
+    public final y05 a;
+    public final FrameLayout b;
+    public final af0 c;
+    public final TextView d;
+    public final FrameLayout e;
+    public final ImageView f;
+    public TL_stars.StarGift h;
+    public boolean n;
 
-    public nza(Context context, atb atbVar) {
+    public nza(Context context) {
         super(context);
-        this.Q = atbVar;
-        cub.X(this, etb.G6, atbVar);
-        setTextSize(1, 14.0f);
-        setPadding(0, gl.M(4.0f), 0, gl.M(4.0f));
+        FrameLayout frameLayout = new FrameLayout(context);
+        addView(frameLayout, tye.d(-1, -1.0f, 119, 6.0f, 6.0f, 6.0f, 6.0f));
+        frameLayout.setBackground(xtb.b0(ol.M(18.0f), xtb.p1(0.12f, -4530177)));
+        frameLayout.setForeground(new d0b(ol.M(18.0f), 0));
+        ImageView imageView = new ImageView(context);
+        imageView.setImageResource(2131231083);
+        imageView.setScaleX(1.25f);
+        imageView.setScaleY(1.25f);
+        frameLayout.addView(imageView, tye.e(24, 24, 17));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        this.b = frameLayout2;
+        y05 y05Var = new y05(frameLayout2, null, false);
+        this.a = y05Var;
+        frameLayout2.setBackground(y05Var);
+        y05Var.t = ol.M(18.0f);
+        y05Var.w = false;
+        frameLayout.addView(frameLayout2, tye.e(-1, -1, 119));
+        frameLayout2.setAlpha(0.0f);
+        frameLayout2.setScaleX(0.6f);
+        frameLayout2.setScaleY(0.6f);
+        af0 af0Var = new af0(context);
+        this.c = af0Var;
+        frameLayout2.addView(af0Var, tye.e(52, 52, 17));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setPadding(ol.M(5.0f), 0, ol.M(5.0f), 0);
+        textView.setGravity(17);
+        textView.setTypeface(ol.o());
+        textView.setTextSize(1, 10.0f);
+        textView.setTextColor(-1);
+        textView.setAlpha(0.0f);
+        addView(textView, tye.d(-2, 15.33f, 51, 2.0f, 0.0f, 2.0f, 0.0f));
+        FrameLayout frameLayout3 = new FrameLayout(context);
+        this.e = frameLayout3;
+        frameLayout3.setAlpha(0.0f);
+        addView(frameLayout3, tye.d(20, 20.0f, 53, 2.0f, 0.0f, 2.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.f = imageView2;
+        imageView2.setImageResource(2131232104);
+        imageView2.setScaleType(ImageView.ScaleType.CENTER);
+        frameLayout3.addView(imageView2, tye.e(12, 12, 17));
+        b(false, false);
     }
 
-    public final void e(String str, int i, nwa nwaVar) {
-        z39 z39Var;
-        if (str == this.R && this.S == i) {
+    public final void a(TL_stars.StarGift starGift, boolean z) {
+        boolean z2;
+        this.h = starGift;
+        if (starGift != null) {
+            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) c3b.i(starGift.attributes, TL_stars.starGiftAttributeBackdrop.class);
+            y05 y05Var = this.a;
+            y05Var.d(stargiftattributebackdrop);
+            y05Var.e((TL_stars.starGiftAttributePattern) c3b.i(starGift.attributes, TL_stars.starGiftAttributePattern.class));
+            f5b.e1(this.c.getImageReceiver(), ((TL_stars.starGiftAttributeModel) c3b.i(starGift.attributes, TL_stars.starGiftAttributeModel.class)).document, 52);
+            int a = xtb.a(-0.05f, -0.15f, xtb.p1(0.88f, stargiftattributebackdrop.edge_color | (-16777216)));
+            String J0 = cc.J0(starGift.craft_chance_permille);
+            TextView textView = this.d;
+            textView.setText(J0);
+            textView.setBackground(new d0b(ol.M(10.0f), a));
+            this.e.setBackground(new d0b(ol.M(10.0f), a));
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        b(z2, z);
+    }
+
+    public final void b(final boolean z, boolean z2) {
+        float f;
+        float f2;
+        float f3;
+        int i;
+        float f4;
+        float f5;
+        int i2;
+        float f6;
+        FrameLayout frameLayout = this.b;
+        frameLayout.animate().cancel();
+        TextView textView = this.d;
+        textView.animate().cancel();
+        FrameLayout frameLayout2 = this.e;
+        frameLayout2.animate().cancel();
+        float f7 = 0.6f;
+        float f8 = 0.0f;
+        int i3 = 0;
+        if (!z2) {
+            if (z) {
+                i = 0;
+            } else {
+                i = 8;
+            }
+            frameLayout.setVisibility(i);
+            if (z) {
+                f4 = 1.0f;
+            } else {
+                f4 = 0.6f;
+            }
+            frameLayout.setScaleX(f4);
+            if (z) {
+                f7 = 1.0f;
+            }
+            frameLayout.setScaleY(f7);
+            if (z) {
+                f5 = 1.0f;
+            } else {
+                f5 = 0.0f;
+            }
+            frameLayout.setAlpha(f5);
+            if (z) {
+                i2 = 0;
+            } else {
+                i2 = 8;
+            }
+            textView.setVisibility(i2);
+            if (z) {
+                f6 = 1.0f;
+            } else {
+                f6 = 0.0f;
+            }
+            textView.setAlpha(f6);
+            if (!z) {
+                i3 = 8;
+            }
+            frameLayout2.setVisibility(i3);
+            if (z) {
+                f8 = 1.0f;
+            }
+            frameLayout2.setAlpha(f8);
             return;
         }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(yw3.m(str, getPaint().getFontMetricsInt(), false, null, 0));
-        SpannableStringBuilder append = spannableStringBuilder.append((CharSequence) " ");
-        String J0 = bc.J0(i);
-        if (nwaVar != null) {
-            z39Var = new z39(this, nwaVar, i, (byte) 14);
+        frameLayout.setVisibility(0);
+        ViewPropertyAnimator animate = frameLayout.animate();
+        if (z) {
+            f = 1.0f;
         } else {
-            z39Var = null;
+            f = 0.6f;
         }
-        append.append((CharSequence) l51.b(J0, z39Var, this.Q, null));
-        setText(spannableStringBuilder);
-        this.R = str;
-        this.S = i;
+        ViewPropertyAnimator scaleX = animate.scaleX(f);
+        if (z) {
+            f7 = 1.0f;
+        }
+        ViewPropertyAnimator scaleY = scaleX.scaleY(f7);
+        if (z) {
+            f2 = 1.0f;
+        } else {
+            f2 = 0.0f;
+        }
+        ViewPropertyAnimator alpha = scaleY.alpha(f2);
+        j63 j63Var = j63.h;
+        alpha.setInterpolator(j63Var).setDuration(420L).withEndAction(new Runnable(this) {
+            public final nza b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b = r3;
+                boolean z3 = z;
+                nza nzaVar = this.b;
+                switch (b) {
+                    case 0:
+                        if (!z3) {
+                            nzaVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                    case 1:
+                        if (!z3) {
+                            nzaVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                    default:
+                        if (!z3) {
+                            nzaVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                }
+            }
+        }).start();
+        textView.setVisibility(0);
+        ViewPropertyAnimator animate2 = textView.animate();
+        if (z) {
+            f3 = 1.0f;
+        } else {
+            f3 = 0.0f;
+        }
+        animate2.alpha(f3).setInterpolator(j63Var).setDuration(420L).withEndAction(new Runnable(this) {
+            public final nza b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b = r3;
+                boolean z3 = z;
+                nza nzaVar = this.b;
+                switch (b) {
+                    case 0:
+                        if (!z3) {
+                            nzaVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                    case 1:
+                        if (!z3) {
+                            nzaVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                    default:
+                        if (!z3) {
+                            nzaVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                }
+            }
+        }).start();
+        frameLayout2.setVisibility(0);
+        ViewPropertyAnimator animate3 = frameLayout2.animate();
+        if (z) {
+            f8 = 1.0f;
+        }
+        animate3.alpha(f8).setInterpolator(j63Var).setDuration(420L).withEndAction(new Runnable(this) {
+            public final nza b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void run() {
+                byte b = r3;
+                boolean z3 = z;
+                nza nzaVar = this.b;
+                switch (b) {
+                    case 0:
+                        if (!z3) {
+                            nzaVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                    case 1:
+                        if (!z3) {
+                            nzaVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                    default:
+                        if (!z3) {
+                            nzaVar.e.setVisibility(8);
+                            return;
+                        }
+                        return;
+                }
+            }
+        }).start();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(ol.M(76.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(76.0f), 1073741824));
     }
 }

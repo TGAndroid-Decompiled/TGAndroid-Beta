@@ -1,46 +1,26 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.concurrent.atomic.AtomicReference;
+import j$.util.Objects;
 public final class d03 {
-    public static final nge c = new Object();
-    public final iy7 a;
-    public final AtomicReference b = new AtomicReference(null);
+    public String a;
+    public String b;
+    public String c;
+    public String d;
 
-    public d03(iy7 iy7Var) {
-        this.a = iy7Var;
-        iy7Var.a(new ku2(this, (byte) 3));
-    }
-
-    public final nge a() {
-        d03 d03Var = (d03) this.b.get();
-        if (d03Var == null) {
-            return c;
-        }
-        return d03Var.a();
-    }
-
-    public final boolean b() {
-        d03 d03Var = (d03) this.b.get();
-        if (d03Var != null && d03Var.b()) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
+        }
+        if (obj != null && d03.class == obj.getClass()) {
+            d03 d03Var = (d03) obj;
+            if (Objects.equals(this.a, d03Var.a) && Objects.equals(this.c, d03Var.c)) {
+                return true;
+            }
         }
         return false;
     }
 
-    public final boolean c() {
-        d03 d03Var = (d03) this.b.get();
-        if (d03Var != null && d03Var.c()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void d(String str, long j, ya0 ya0Var) {
-        String i = m00.i("Deferring native open session: ", str);
-        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-            Log.v("FirebaseCrashlytics", i, null);
-        }
-        this.a.a(new bt0(str, j, ya0Var, (byte) 1));
+    public final int hashCode() {
+        return Objects.hash(this.a, this.c);
     }
 }

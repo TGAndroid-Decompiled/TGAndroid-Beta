@@ -1,26 +1,100 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class uq3 extends ReplacementSpan {
-    public int b;
-    public final Paint a = new Paint(1);
-    public float c = 3.0f;
-    public float d = 3.0f;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Process;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+public final class uq3 extends Thread {
+    public volatile Handler a;
+    public final Object b = new Object();
+    public ArrayList c = new ArrayList();
+    public final CountDownLatch d = new CountDownLatch(1);
+    public final int e = -1000;
 
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int color = paint.getColor();
-        Paint paint2 = this.a;
-        if (color != 0) {
-            paint2.setColor(paint.getColor());
+    public uq3(String str) {
+        setName(str);
+        start();
+    }
+
+    public final void a(Runnable runnable) {
+        Handler handler = this.a;
+        if (handler != null) {
+            handler.removeCallbacks(runnable);
+            return;
         }
-        canvas.drawCircle(f + (gl.O(this.c) / 2.0f), ((i5 - i3) / 2) + this.b, gl.O(this.d) / 2.0f, paint2);
+        synchronized (this.b) {
+            ArrayList arrayList = this.c;
+            if (arrayList != null) {
+                for (int size = arrayList.size() - 1; size >= 0; size--) {
+                    if (((tq3) this.c.get(size)).b == runnable) {
+                        this.c.remove(size);
+                    }
+                }
+                return;
+            }
+            this.a.removeCallbacks(runnable);
+        }
+    }
+
+    public final Handler b() {
+        try {
+            this.d.await();
+        } catch (Exception e) {
+            ve4.g(e, false);
+        }
+        return this.a;
+    }
+
+    public final void c(Runnable runnable) {
+        SystemClock.elapsedRealtime();
+        d(runnable, 0L);
+    }
+
+    public final boolean d(Runnable runnable, long j) {
+        Handler handler = this.a;
+        if (handler != null) {
+            if (j <= 0) {
+                return handler.post(runnable);
+            }
+            return handler.postDelayed(runnable, j);
+        }
+        long max = Math.max(0L, j) + SystemClock.uptimeMillis();
+        synchronized (this.b) {
+            ArrayList arrayList = this.c;
+            if (arrayList != null) {
+                arrayList.add(new tq3(0, max, runnable));
+                return true;
+            }
+            return this.a.postAtTime(runnable, max);
+        }
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return gl.M(this.c);
+    public final void run() {
+        Looper.prepare();
+        Handler handler = new Handler(Looper.myLooper(), new Object());
+        synchronized (this.b) {
+            for (int i = 0; i < this.c.size(); i++) {
+                tq3 tq3Var = (tq3) this.c.get(i);
+                boolean z = tq3Var.a;
+                if (!z) {
+                    handler.postAtTime(tq3Var.b, tq3Var.c);
+                } else if (z) {
+                    handler.postAtFrontOfQueue(tq3Var.b);
+                } else {
+                    handler.sendMessageAtTime(null, tq3Var.c);
+                }
+            }
+            this.c = null;
+            this.a = handler;
+        }
+        this.d.countDown();
+        int i2 = this.e;
+        if (i2 != -1000) {
+            Process.setThreadPriority(i2);
+        }
+        Looper.loop();
     }
 }

@@ -1,53 +1,63 @@
 package defpackage;
+public final class l54 {
+    public static final l54 E;
+    public static final l54[] F;
+    public static final l54 a;
+    public static final l54 b;
+    public static final l54 c;
+    public static final l54 d;
+    public static final l54 e;
+    public static final l54 f;
+    public static final l54 h;
+    public static final l54 n;
+    public static final l54 r;
+    public static final l54 s;
+    public static final l54 w;
+    public static final l54 x;
+    public static final l54 y;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class l54 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final o54 b;
-
-    public l54(o54 o54Var, byte b) {
-        this.a = b;
-        this.b = o54Var;
+    static {
+        ?? r0 = new Enum("ERROR_CORRECTION", 0);
+        a = r0;
+        ?? r1 = new Enum("CHARACTER_SET", 1);
+        b = r1;
+        Enum r3 = new Enum("DATA_MATRIX_SHAPE", 2);
+        Enum r5 = new Enum("DATA_MATRIX_COMPACT", 3);
+        Enum r7 = new Enum("MIN_SIZE", 4);
+        Enum r9 = new Enum("MAX_SIZE", 5);
+        ?? r11 = new Enum("MARGIN", 6);
+        c = r11;
+        ?? r13 = new Enum("PDF417_COMPACT", 7);
+        d = r13;
+        ?? r15 = new Enum("PDF417_COMPACTION", 8);
+        e = r15;
+        ?? r2 = new Enum("PDF417_DIMENSIONS", 9);
+        f = r2;
+        ?? r4 = new Enum("PDF417_AUTO_ECI", 10);
+        h = r4;
+        ?? r6 = new Enum("AZTEC_LAYERS", 11);
+        n = r6;
+        ?? r8 = new Enum("QR_VERSION", 12);
+        r = r8;
+        ?? r10 = new Enum("QR_MASK_PATTERN", 13);
+        s = r10;
+        ?? r12 = new Enum("QR_COMPACT", 14);
+        w = r12;
+        ?? r14 = new Enum("GS1_FORMAT", 15);
+        x = r14;
+        ?? r02 = new Enum("FORCE_CODE_SET", 16);
+        y = r02;
+        Enum r16 = new Enum("FORCE_C40", 17);
+        ?? r22 = new Enum("CODE128_COMPACT", 18);
+        E = r22;
+        F = new l54[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r2, r4, r6, r8, r10, r12, r14, r02, r16, r22};
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        o54 o54Var = this.b;
-        switch (b) {
-            case 0:
-                if (animator == o54Var.c0) {
-                    o54Var.c0 = null;
-                    return;
-                }
-                return;
-            case 1:
-                if (animator == o54Var.d0) {
-                    o54Var.d0 = null;
-                    return;
-                }
-                return;
-            case 2:
-                if (animator == o54Var.R) {
-                    o54Var.R = null;
-                    o54Var.Q = 0.0f;
-                    return;
-                }
-                return;
-            case 3:
-                if (animator == o54Var.S) {
-                    o54Var.S = null;
-                    return;
-                }
-                return;
-            default:
-                if (!o54Var.n0) {
-                    gl.C2(o54Var.J);
-                    o54Var.J = null;
-                    return;
-                }
-                return;
-        }
+    public static l54 valueOf(String str) {
+        return (l54) Enum.valueOf(l54.class, str);
+    }
+
+    public static l54[] values() {
+        return (l54[]) F.clone();
     }
 }

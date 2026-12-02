@@ -1,75 +1,92 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-public final class dm2 {
-    public static ArrayList f;
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int[] d;
-    public final ArrayList e = new ArrayList();
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class dm2 implements ActionMode.Callback {
+    public final byte a;
+    public final EditTextBoldCursor b;
 
-    public dm2(String str) {
-        str = str == null ? "." : str;
-        this.a = str;
-        String[] split = str.split("/");
-        int length = split.length;
-        this.c = length;
-        this.d = new int[length];
-        int i = 0;
-        for (int i2 = 0; i2 < split.length; i2++) {
-            this.d[i2] = split[i2].length();
-            i = Math.max(i, split[i2].length());
-        }
-        this.b = i;
-        for (int i3 = 0; i3 < split.length; i3++) {
-            for (int i4 = 0; i4 < split[i3].length(); i4++) {
-                this.e.add(new cm2(this, i4, i3));
-            }
+    public dm2(EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
+    }
+
+    @Override
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        ql2 ql2Var;
+        ClipboardManager clipboardManager;
+        ClipData primaryClip;
+        int i;
+        switch (this.a) {
+            case 0:
+                em2 em2Var = (em2) this.b;
+                if (menuItem.getItemId() == 16908322) {
+                    if (em2Var.getParent() instanceof ql2) {
+                        ql2Var = (ql2) em2Var.getParent();
+                    } else {
+                        ql2Var = null;
+                    }
+                    if (ql2Var != null && (clipboardManager = (ClipboardManager) em2Var.getContext().getSystemService(ClipboardManager.class)) != null && (primaryClip = clipboardManager.getPrimaryClip()) != null) {
+                        String charSequence = primaryClip.getItemAt(0).getText().toString();
+                        try {
+                            i = Integer.parseInt(charSequence);
+                        } catch (Exception unused) {
+                            i = -1;
+                        }
+                        if (i > 0) {
+                            ql2Var.c(charSequence, true);
+                        }
+                    }
+                    em2Var.m();
+                }
+                return true;
+            default:
+                return false;
         }
     }
 
-    public static ArrayList a() {
-        if (f == null) {
-            ArrayList arrayList = new ArrayList();
-            f = arrayList;
-            arrayList.add(new dm2("./."));
-            f.add(new dm2(".."));
-            f.add(new dm2("../."));
-            f.add(new dm2("./.."));
-            f.add(new dm2("././."));
-            f.add(new dm2("..."));
-            f.add(new dm2("../.."));
-            f.add(new dm2("./../.."));
-            f.add(new dm2("../../."));
-            f.add(new dm2("../../.."));
-            boolean z = r11.a;
+    @Override
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        switch (this.a) {
+            case 0:
+                menu.add(0, 16908322, 0, 17039371);
+                return true;
+            default:
+                return true;
         }
-        return f;
     }
 
-    public static int b() {
-        ArrayList a = a();
-        int size = a.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = a.get(i2);
-            i2++;
-            i = Math.max(i, ((dm2) obj).e.size());
-        }
-        return i;
+    @Override
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof dm2) {
-            return TextUtils.equals(this.a, ((dm2) obj).a);
+    @Override
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                if (((nl9) this.b).length() != 0) {
+                    return false;
+                }
+                for (int size = menu.size() - 1; size >= 0; size--) {
+                    int itemId = menu.getItem(size).getItemId();
+                    if (itemId != 16908322 && itemId != 16908337) {
+                        menu.removeItem(itemId);
+                    }
+                }
+                return true;
         }
-        return false;
     }
 
-    public final String toString() {
-        return this.a;
+    private final void a(ActionMode actionMode) {
+    }
+
+    private final void b(ActionMode actionMode) {
     }
 }

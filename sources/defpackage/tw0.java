@@ -1,168 +1,138 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import java.util.Arrays;
-import java.util.Iterator;
-public final class tw0 implements xt3 {
+import android.app.Activity;
+import android.graphics.Paint;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class tw0 implements Runnable {
     public final byte a;
-    public final Object b;
+    public final ux0 b;
 
-    public tw0(Object obj, byte b) {
+    public tw0(ux0 ux0Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = ux0Var;
     }
 
     @Override
-    public final void a(uua uuaVar, boolean z, float f, float f2) {
-        AnimatorSet animatorSet;
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        int i = 0;
+        ux0 ux0Var = this.b;
         switch (b) {
             case 0:
-                ((on) obj).e();
+                ux0Var.q();
                 return;
             case 1:
-                h31 h31Var = (h31) obj;
-                if (h31Var.d == uuaVar) {
-                    h31Var.d = null;
+                if (!ux0Var.e0 && ux0Var.L != 0) {
+                    TLRPC.TL_messages_prolongWebView tL_messages_prolongWebView = new TLRPC.TL_messages_prolongWebView();
+                    tL_messages_prolongWebView.bot = zg7.s1(ux0Var.I).o1(ux0Var.J);
+                    tL_messages_prolongWebView.peer = zg7.s1(ux0Var.I).j1(ux0Var.K);
+                    tL_messages_prolongWebView.query_id = ux0Var.L;
+                    tL_messages_prolongWebView.silent = false;
+                    if (ux0Var.M != 0) {
+                        dda.B(ux0Var.I);
+                        int i2 = ux0Var.M;
+                        TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage = new TLRPC.TL_inputReplyToMessage();
+                        tL_inputReplyToMessage.reply_to_msg_id = i2;
+                        tL_messages_prolongWebView.reply_to = tL_inputReplyToMessage;
+                        if (ux0Var.N != 0) {
+                            tL_inputReplyToMessage.monoforum_peer_id = zg7.s1(ux0Var.I).j1(ux0Var.N);
+                            tL_messages_prolongWebView.reply_to.flags |= 32;
+                        }
+                        tL_messages_prolongWebView.flags |= 1;
+                    } else if (ux0Var.N != 0) {
+                        TLRPC.TL_inputReplyToMonoForum tL_inputReplyToMonoForum = new TLRPC.TL_inputReplyToMonoForum();
+                        tL_messages_prolongWebView.reply_to = tL_inputReplyToMonoForum;
+                        tL_inputReplyToMonoForum.monoforum_peer_id = zg7.s1(ux0Var.I).j1(ux0Var.N);
+                        tL_messages_prolongWebView.flags |= 1;
+                    }
+                    ConnectionsManager.getInstance(ux0Var.I).sendRequest(tL_messages_prolongWebView, new qw0(ux0Var, (byte) 1));
                     return;
                 }
                 return;
             case 2:
-                w11 w11Var = (w11) obj;
-                if (!z) {
-                    w11Var.run();
-                    return;
-                }
+                ux0Var.I();
                 return;
             case 3:
-                za1 za1Var = (za1) obj;
-                uua uuaVar2 = za1Var.F;
-                if (uuaVar2 != null) {
-                    uuaVar2.d();
-                    za1Var.F = null;
-                    return;
-                }
+                ux0Var.x.requestLayout();
                 return;
             case 4:
-                j22 j22Var = (j22) obj;
-                if (j22Var.R3 == uuaVar && (animatorSet = j22Var.y) != null && !animatorSet.isRunning()) {
-                    co1 co1Var = j22Var.T3;
-                    j22Var.T3 = null;
-                    if (co1Var != null) {
-                        co1Var.run();
-                        return;
-                    }
+                if (!ux0Var.E.A()) {
+                    ux0Var.v();
                     return;
                 }
                 return;
             case 5:
-                c52 c52Var = (c52) obj;
-                c52Var.x0 = null;
-                c52Var.y0 = 1.0f;
-                c52Var.A0();
+                ux0Var.z0 = true;
+                ux0Var.m(true);
                 return;
             case 6:
-                fq7 fq7Var = (fq7) obj;
-                if (fq7Var.e) {
-                    f = fq7Var.b;
-                }
-                fq7Var.a = f;
-                fq7Var.e = false;
-                hq7 hq7Var = fq7Var.f;
-                eq7[] eq7VarArr = hq7Var.b;
-                fq7 fq7Var2 = hq7Var.V;
-                if (!hq7Var.h) {
-                    hq7Var.U0();
-                    if (!fq7Var2.b()) {
-                        Iterator it = hq7Var.W.values().iterator();
-                        boolean z2 = false;
-                        while (it.hasNext()) {
-                            fq7 fq7Var3 = (fq7) it.next();
-                            if (fq7Var3.b()) {
-                                z2 = true;
-                            } else if (fq7Var3.b == fq7Var2.b) {
-                                it.remove();
-                            }
-                        }
-                        for (fq7 fq7Var4 : hq7Var.X.values()) {
-                            z2 |= fq7Var4.b();
-                        }
-                        if (!z2) {
-                            Arrays.fill(hq7Var.Y, (Object) null);
-                            for (eq7 eq7Var : eq7VarArr) {
-                                dq7 dq7Var = eq7Var.g;
-                                if (zo8.A(dq7Var)) {
-                                    int i = dq7.w3;
-                                    dq7Var.R1();
-                                }
-                            }
-                            for (int i2 = 0; i2 < eq7VarArr.length; i2++) {
-                                hq7Var.a1(i2);
-                                hq7Var.Y0(i2);
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
+                ux0Var.w();
                 return;
             case 7:
-                h78 h78Var = (h78) obj;
-                if (uuaVar == h78Var.c) {
-                    h78Var.c = null;
-                    return;
+                lx0 lx0Var = ux0Var.x;
+                int i3 = (lx0Var.getSwipeOffsetY() > 0.0f ? 1 : (lx0Var.getSwipeOffsetY() == 0.0f ? 0 : -1));
+                Paint paint = ux0Var.Q;
+                if (i3 > 0) {
+                    paint.setAlpha((int) ((1.0f - zze.a(lx0Var.getSwipeOffsetY() / lx0Var.getHeight(), 0.0f, 1.0f)) * 64.0f));
+                } else {
+                    paint.setAlpha(64);
                 }
+                ux0Var.f.invalidate();
+                ux0Var.E.l(false, false);
+                if (ux0Var.d != null) {
+                    if (1.0f - (Math.min(lx0Var.getTopActionBarOffsetY(), lx0Var.getTranslationY() - lx0Var.getTopActionBarOffsetY()) / lx0Var.getTopActionBarOffsetY()) > 0.5f) {
+                        i = 1;
+                    }
+                    float f = i * 100.0f;
+                    nva nvaVar = ux0Var.d;
+                    ova ovaVar = nvaVar.m;
+                    if (((float) ovaVar.i) != f) {
+                        ovaVar.i = f;
+                        nvaVar.h();
+                    }
+                }
+                if (ux0Var.f0) {
+                    int i4 = ux0Var.n.bottom;
+                } else {
+                    lx0Var.getSwipeOffsetY();
+                }
+                System.currentTimeMillis();
                 return;
             case 8:
-                ((gh8) obj).E();
+                ux0Var.E.l(true, false);
                 return;
             case 9:
-                yca ycaVar = (yca) obj;
-                ycaVar.q = false;
-                ycaVar.dismiss();
+                Activity activity = ux0Var.m0;
+                if (activity instanceof LaunchActivity) {
+                    ((LaunchActivity) activity).t0(bw1.ga(ux0Var.J));
+                }
+                ux0Var.m(true);
                 return;
             case 10:
-                ada adaVar = (ada) obj;
-                adaVar.s = false;
-                adaVar.r = false;
-                if (!z) {
-                    uuaVar.d();
-                }
-                if (uuaVar == adaVar.f) {
-                    adaVar.f = null;
-                    return;
-                }
+                mx0 mx0Var = ux0Var.E;
+                mx0Var.getClass();
+                mx0Var.Q = System.currentTimeMillis();
+                mx0Var.v("settings_button_pressed", null);
                 return;
             case 11:
-                jja jjaVar = (jja) obj;
-                jjaVar.v1.setVisibility(8);
-                jjaVar.q2.setVisibility(8);
-                hja hjaVar = jjaVar.C1;
-                hjaVar.f = null;
-                hjaVar.f();
-                jjaVar.s2 = null;
-                jjaVar.D2 = false;
+                hw6.d0(ux0Var.I).z0(ux0Var.J, hw6.f2 ? 1 : 0, null);
                 return;
             case 12:
-                jja jjaVar2 = ((ria) obj).d;
-                jjaVar2.w1.setVisibility(8);
-                jjaVar2.x1.setVisibility(8);
-                jjaVar2.p2.setVisibility(8);
-                jjaVar2.s2 = null;
+                k11.u(ux0Var.getContext(), pf6.M0(2131752866, null));
                 return;
             case 13:
-                ((mja) obj).c.setTag(2131296665, null);
+                yg9.z0(ux0Var.I, ux0Var.getContext(), new b41(m21.a(ux0Var.getContext()), ux0Var.G), ux0Var.J);
                 return;
             case 14:
-                ((jxc) obj).f(z, f);
+                ux0.l(ux0Var.I, ux0Var.J, new tw0(ux0Var, (byte) 15));
+                return;
+            case 15:
+                ux0Var.m(false);
                 return;
             default:
-                pzc pzcVar = (pzc) obj;
-                pzcVar.b0 = null;
-                pzcVar.c0 = 1.0f;
-                pzcVar.G0();
+                ux0Var.m(false);
                 return;
         }
     }

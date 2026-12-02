@@ -1,92 +1,43 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class epd extends xgd {
-    public final lpd c;
+import java.io.ByteArrayOutputStream;
+import java.util.zip.CRC32;
+public abstract class epd {
+    public static final byte[] a = {-119, 80, 78, 71, 13, 10, 26, 10};
 
-    public epd(lpd lpdVar) {
-        super((byte) 1);
-        this.c = lpdVar;
+    public static long a(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
     }
 
-    @Override
-    public final void T(vr vrVar, String str, String str2, boolean z) {
-        lpd lpdVar = this.c;
-        lpdVar.u = vrVar;
-        lpdVar.v = str;
-        rjf rjfVar = new rjf(new Status(0, null, null, null), vrVar, str, str2, z);
-        synchronized (lpdVar.s) {
-            TaskCompletionSource taskCompletionSource = lpdVar.p;
-            if (taskCompletionSource != null) {
-                taskCompletionSource.setResult(rjfVar);
+    public static void b(long j, byte[] bArr, int i) {
+        bArr[i] = (byte) (j >>> 24);
+        bArr[i + 1] = (byte) (j >>> 16);
+        bArr[i + 2] = (byte) (j >>> 8);
+        bArr[i + 3] = (byte) j;
+    }
+
+    public static boolean c(int i, String str, byte[] bArr) {
+        for (int i2 = 0; i2 < 4; i2++) {
+            if (bArr[i + i2] != str.charAt(i2)) {
+                return false;
             }
-            lpdVar.p = null;
         }
+        return true;
     }
 
-    @Override
-    public final void V(int i) {
-        this.c.i(i);
-    }
-
-    @Override
-    public final void W(int i) {
-        lpd lpdVar = this.c;
-        lpd.g(lpdVar, i);
-        if (lpdVar.E != null) {
-            lpd.k(lpdVar).post(new ood(this, i, (byte) 2));
+    public static void d(ByteArrayOutputStream byteArrayOutputStream, String str, byte[] bArr, CRC32 crc32) {
+        byte[] bArr2 = new byte[8];
+        b(bArr.length, bArr2, 0);
+        for (int i = 0; i < 4; i++) {
+            bArr2[i + 4] = (byte) str.charAt(i);
         }
-    }
-
-    @Override
-    public final void X(int i) {
-        lpd.g(this.c, i);
-    }
-
-    @Override
-    public final void Y(mfd mfdVar) {
-        lpd.k(this.c).post(new vu4(this, mfdVar, (byte) 20));
-    }
-
-    @Override
-    public final void Z(int i) {
-        lpd.g(this.c, i);
-    }
-
-    @Override
-    public final void b0(int i) {
-        lpd.k(this.c).post(new ood(this, i, (byte) 1));
-    }
-
-    @Override
-    public final void c0(yfd yfdVar) {
-        lpd.k(this.c).post(new ewd(this, yfdVar, (byte) 17));
-    }
-
-    @Override
-    public final void d0(int i) {
-        lpd.k(this.c).post(new ood(this, i, (byte) 0));
-    }
-
-    @Override
-    public final void e0(long j) {
-        lpd.f(this.c, j, 0);
-    }
-
-    @Override
-    public final void f0(int i, long j) {
-        lpd.f(this.c, j, i);
-    }
-
-    @Override
-    public final void h0(int i) {
-        lpd.k(this.c).post(new ood(this, i, (byte) 3));
-    }
-
-    @Override
-    public final void i0(String str, String str2) {
-        lpd.H.b("Receive (type=text, ns=%s) %s", str, str2);
-        lpd.k(this.c).post(new jz1(this, str, str2, false, (byte) 5));
+        byteArrayOutputStream.write(bArr2, 0, 8);
+        byteArrayOutputStream.write(bArr, 0, bArr.length);
+        crc32.reset();
+        crc32.update(bArr2, 4, 4);
+        crc32.update(bArr, 0, bArr.length);
+        byte[] bArr3 = new byte[4];
+        b(crc32.getValue(), bArr3, 0);
+        byteArrayOutputStream.write(bArr3, 0, 4);
     }
 }

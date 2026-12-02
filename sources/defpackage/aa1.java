@@ -1,25 +1,25 @@
 package defpackage;
-public final class aa1 implements Runnable {
-    public final byte a;
-    public final ca1 b;
 
-    public aa1(ca1 ca1Var, byte b) {
-        this.a = b;
-        this.b = ca1Var;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class aa1 extends AnimatorListenerAdapter {
+    public final AtomicBoolean a;
+    public final na6 b;
+    public final String c;
+
+    public aa1(AtomicBoolean atomicBoolean, na6 na6Var, String str) {
+        this.a = atomicBoolean;
+        this.b = na6Var;
+        this.c = str;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ca1 ca1Var = this.b;
-        switch (b) {
-            case 0:
-                ca1Var.x = false;
-                ca1Var.c();
-                return;
-            default:
-                ca1Var.a.setVisibility(4);
-                return;
+    public final void onAnimationEnd(Animator animator) {
+        AtomicBoolean atomicBoolean = this.a;
+        if (!atomicBoolean.get()) {
+            atomicBoolean.set(true);
+            this.b.setText(this.c);
         }
     }
 }

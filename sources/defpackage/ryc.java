@@ -1,61 +1,59 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class ryc extends LinearLayout implements xsb {
-    public final atb a;
-    public final TextView b;
-    public final TextView c;
-    public final ImageView d;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class ryc extends bec {
+    public static final int b = 0;
 
-    public ryc(Context context, atb atbVar) {
-        super(context);
-        setOrientation(0);
-        this.a = atbVar;
-        setPadding(gl.M(20.0f), 0, gl.M(13.0f), 0);
-        LinearLayout i = nm9.i(context, 1);
-        i.setPadding(0, gl.M(10.0f), 0, gl.M(10.0f));
-        addView(i, vxe.q(0, -2, 1.0f, 19, 0, 0, 0, 0));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(gl.o1("fonts/rmono.ttf"));
-        TextView m = zo8.m(i, textView, vxe.t(-1, -2, 55, 0, 0, 0, 2), context);
-        this.c = m;
-        m.setTextSize(1, 14.0f);
-        i.addView(m, vxe.t(-1, -2, 55, 0, 0, 0, 0));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131230878);
-        addView(imageView, vxe.t(21, 21, 21, 9, 0, 0, 0));
-        updateColors();
+    static {
+        bec.h(new bec());
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(etb.G6));
-        hashSet.add(Integer.valueOf(etb.z6));
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        syc sycVar = (syc) view;
+        ezc ezcVar = sycVar.y0;
+        if (ezcVar != null) {
+            ezcVar.h.remove(sycVar);
+        }
+        ValueAnimator valueAnimator = sycVar.B0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        sycVar.z0 = 1.0f;
+        sycVar.E.setAlpha(1.0f);
+        sycVar.x0 = (TL_wallet.nftItem) cecVar.H;
+        sycVar.y0 = (ezc) cecVar.I;
+        TL_stars.SavedStarGift savedStarGift = new TL_stars.SavedStarGift();
+        savedStarGift.gift = sycVar.x0.gift;
+        sycVar.k(false, true, 0.0f);
+        sycVar.i(savedStarGift, true, false);
+        ezc ezcVar2 = sycVar.y0;
+        if (ezcVar2 != null) {
+            ezcVar2.i(sycVar);
+        }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        ?? b15Var = new b15(i, stbVar, context);
+        b15Var.z0 = 1.0f;
+        b15Var.setStateListAnimator(null);
+        b15Var.setWillNotDraw(false);
+        return b15Var;
     }
 
     @Override
-    public final void updateColors() {
-        int i = etb.G6;
-        atb atbVar = this.a;
-        this.b.setTextColor(etb.v0(i, atbVar));
-        int i2 = etb.z6;
-        this.c.setTextColor(etb.v0(i2, atbVar));
-        this.d.setColorFilter(new PorterDuffColorFilter(etb.v0(i2, atbVar), PorterDuff.Mode.SRC_IN));
+    public final boolean e(cec cecVar, cec cecVar2) {
+        return TextUtils.equals(((TL_wallet.nftItem) cecVar.H).address, ((TL_wallet.nftItem) cecVar2.H).address);
+    }
+
+    @Override
+    public final boolean f() {
+        return true;
     }
 }

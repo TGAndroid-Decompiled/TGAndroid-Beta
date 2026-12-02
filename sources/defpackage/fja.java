@@ -1,72 +1,77 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-public final class fja extends sm3 {
-    public final gja n;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+public final class fja implements TextWatcher {
+    public final byte a;
+    public final zja b;
 
-    public fja(gja gjaVar, Context context, int i, atb atbVar) {
-        super(i, atbVar, context, true, true);
-        this.n = gjaVar;
+    public fja(zja zjaVar, byte b) {
+        this.a = b;
+        this.b = zjaVar;
     }
 
     @Override
-    public final void t(zc9 zc9Var, int i) {
-        TLRPC.Chat chat;
-        boolean z;
-        String str;
-        ej5 ej5Var = (ej5) zc9Var.a;
-        jja jjaVar = this.n.L;
-        TLRPC.User user = null;
-        if (jjaVar.Y1 || jjaVar.Z1) {
-            int i2 = etb.eh;
-            int i3 = etb.Wg;
-            cub.X(ej5Var.b, i2, null);
-            ej5Var.I = i3;
-            ej5Var.w.b(etb.B5, i3, etb.C5);
-        }
-        TLRPC.TL_topPeer tL_topPeer = (TLRPC.TL_topPeer) nv6.d0(jjaVar.a).j1.get(i);
-        TLRPC.Peer peer = tL_topPeer.peer;
-        long j = peer.user_id;
-        if (j != 0) {
-            user = fg7.s1(jjaVar.a).X1(Long.valueOf(tL_topPeer.peer.user_id));
-            chat = null;
-        } else {
-            long j2 = peer.channel_id;
-            if (j2 != 0) {
-                j = -j2;
-                chat = fg7.s1(jjaVar.a).M0(Long.valueOf(tL_topPeer.peer.channel_id));
-            } else {
-                long j3 = peer.chat_id;
-                if (j3 != 0) {
-                    j = -j3;
-                    chat = fg7.s1(jjaVar.a).M0(Long.valueOf(tL_topPeer.peer.chat_id));
-                } else {
-                    chat = null;
-                    j = 0;
+    public final void afterTextChanged(Editable editable) {
+        switch (this.a) {
+            case 0:
+                ol.d3(new f1a(this, (byte) 22));
+                return;
+            default:
+                zja zjaVar = this.b;
+                sja sjaVar = zjaVar.B1;
+                t8b t8bVar = zjaVar.H1;
+                jt4 jt4Var = zjaVar.p2;
+                if (!TextUtils.isEmpty(jt4Var.r.getText())) {
+                    zjaVar.y0(false);
                 }
-            }
+                if (zjaVar.r2) {
+                    String obj = jt4Var.r.getText().toString();
+                    if (obj.length() != 0) {
+                        if (t8bVar != null) {
+                            t8bVar.d.setText(pf6.M0(2131747885, null));
+                        }
+                    } else if (zjaVar.w1.getAdapter() != sjaVar) {
+                        int C0 = zjaVar.C0();
+                        t8bVar.d.setText(pf6.M0(2131747885, null));
+                        t8bVar.e(false, true);
+                        zjaVar.y0(false);
+                        sjaVar.f();
+                        if (C0 > 0) {
+                            zjaVar.y1.g1(0, -C0);
+                        }
+                    }
+                    wja wjaVar = zjaVar.D1;
+                    if (wjaVar != null) {
+                        wjaVar.E(obj);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        boolean z2 = false;
-        if (j == ej5Var.getDialogId()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        ej5Var.setTag(Long.valueOf(j));
-        if (user != null) {
-            str = rgc.k(user, true);
-        } else if (chat != null) {
-            str = chat.title;
-        } else {
-            str = "";
-        }
-        ej5Var.a(j, true, str);
-        if (jjaVar.L1.h(j) >= 0) {
-            z2 = true;
-        }
-        if (ej5Var.x) {
-            ej5Var.w.a(z2, z);
-        }
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

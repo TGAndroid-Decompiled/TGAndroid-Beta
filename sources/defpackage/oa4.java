@@ -1,91 +1,63 @@
 package defpackage;
 
-import android.content.Context;
-public final class oa4 extends gv4 {
-    public final byte j0;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class oa4 implements TextView.OnEditorActionListener {
+    public final na4 a;
+    public final int b;
+    public final t87 c;
+    public final boolean d;
+    public final pd[] e;
+    public final View f;
+    public final ra4 g;
 
-    public oa4(jq8 jq8Var, Context context, int i, int i2, Context context2) {
-        super(context, i, i2);
-        this.j0 = (byte) 4;
+    public oa4(ra4 ra4Var, na4 na4Var, int i, t87 t87Var, boolean z, pd[] pdVarArr, View view) {
+        this.g = ra4Var;
+        this.a = na4Var;
+        this.b = i;
+        this.c = t87Var;
+        this.d = z;
+        this.e = pdVarArr;
+        this.f = view;
     }
 
     @Override
-    public final void g() {
-        switch (this.j0) {
-            case 4:
-                boolean z = r11.a;
-                return;
-            default:
-                return;
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        String charSequence;
+        if (i != 6) {
+            return false;
         }
-    }
-
-    @Override
-    public final void n() {
-        switch (this.j0) {
-            case 5:
-                return;
-            default:
-                super.n();
-                return;
+        na4 na4Var = this.a;
+        if (na4Var.getText().toString().length() > this.b) {
+            ol.A3(na4Var);
+            return true;
         }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        switch (this.j0) {
-            case 0:
-                super.onAttachedToWindow();
-                setPaused(false);
-                return;
-            case 1:
-                super.onAttachedToWindow();
-                setPaused(false);
-                return;
-            case 2:
-                super.onAttachedToWindow();
-                setPaused(false);
-                return;
-            case 3:
-                super.onAttachedToWindow();
-                setPaused(false);
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        CharSequence[] charSequenceArr = {na4Var.getText()};
+        ra4 ra4Var = this.g;
+        tL_textWithEntities.entities = hw6.d0(ra4Var.a).Y(charSequenceArr, true, true);
+        CharSequence charSequence2 = charSequenceArr[0];
+        if (charSequence2 == null) {
+            charSequence = "";
+        } else {
+            charSequence = charSequence2.toString();
         }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        switch (this.j0) {
-            case 0:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                return;
-            case 1:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                return;
-            case 2:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                return;
-            case 3:
-                super.onDetachedFromWindow();
-                setPaused(true);
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
+        tL_textWithEntities.text = charSequence;
+        ra4Var.a(this.c, tL_textWithEntities, this.d);
+        pd[] pdVarArr = this.e;
+        pd pdVar = pdVarArr[0];
+        if (pdVar != null) {
+            pdVar.dismiss();
         }
-    }
-
-    public oa4(Context context, int i, int i2, byte b) {
-        super(context, i, i2);
-        this.j0 = b;
-    }
-
-    private final void p() {
+        if (pdVarArr[0] == ra4.i) {
+            ra4.i = null;
+        }
+        View view = this.f;
+        if (view != null) {
+            view.requestFocus();
+        }
+        return true;
     }
 }

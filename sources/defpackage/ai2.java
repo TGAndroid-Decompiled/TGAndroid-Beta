@@ -1,28 +1,32 @@
 package defpackage;
-public final class ai2 extends ky5 implements zh2 {
-    public final ci2 e;
+public final class ai2 extends sj2 {
+    public final byte i = 1;
 
-    public ai2(ci2 ci2Var) {
-        this.e = ci2Var;
+    public ai2(float f, float f2, int i) {
+        super(f, f2, i);
     }
 
     @Override
-    public final boolean a(Throwable th) {
-        return j().m(th);
+    public final int getIntrinsicHeight() {
+        switch (this.i) {
+            case 0:
+                return (int) ((this.b * 2.0f) + this.a);
+            default:
+                return ol.M(26.0f);
+        }
     }
 
     @Override
-    public final gy5 getParent() {
-        return j();
+    public final int getIntrinsicWidth() {
+        switch (this.i) {
+            case 0:
+                return (int) ((this.b * 2.0f) + this.a);
+            default:
+                return ol.M(26.0f);
+        }
     }
 
-    @Override
-    public final boolean k() {
-        return true;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        ((uy5) this.e).i(j());
+    public ai2(int i) {
+        super(i);
     }
 }

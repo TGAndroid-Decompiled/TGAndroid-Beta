@@ -1,22 +1,38 @@
 package defpackage;
+public final class ex0 extends d6 {
+    public final byte a;
+    public final ux0 b;
 
-import android.content.Context;
-import android.graphics.Point;
-import android.view.View;
-public final class ex0 extends kp0 {
-    public final ix0 s;
-
-    public ex0(ix0 ix0Var, Context context, atb atbVar) {
-        super(context, atbVar);
-        this.s = ix0Var;
+    public ex0(ux0 ux0Var, byte b) {
+        this.a = b;
+        this.b = ux0Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        if (!this.s.f0 && gl.P1() && !gl.E && !gl.O1()) {
-            Point point = gl.q;
-            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point.x, point.y) * 0.8f), 1073741824);
+    public final void b(int i) {
+        byte b = this.a;
+        ux0 ux0Var = this.b;
+        switch (b) {
+            case 0:
+                if (i == -1) {
+                    if (!ux0Var.E.A()) {
+                        ux0Var.v();
+                        return;
+                    }
+                    return;
+                } else if (i == 2131296494) {
+                    ux0Var.z0 = true;
+                    ux0Var.m(true);
+                    return;
+                } else {
+                    return;
+                }
+            default:
+                if (i == -1) {
+                    ux0Var.v();
+                    return;
+                }
+                return;
         }
-        super.onMeasure(i, i2);
     }
 }

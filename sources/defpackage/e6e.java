@@ -1,17 +1,16 @@
 package defpackage;
-public final class e6e implements hv7 {
-    public static final e6e a = new Object();
+public interface e6e {
+    Object a();
 
-    static {
-        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)));
-    }
+    void b(Object obj);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, emd emdVar);
+
+    void d(fud fudVar, fud fudVar2);
+
+    int e(fud fudVar);
+
+    boolean f(fud fudVar, fud fudVar2);
+
+    boolean g(Object obj);
 }

@@ -1,24 +1,10 @@
 package defpackage;
-public final class ll3 implements Runnable {
-    public final byte a;
-    public final ql3 b;
 
-    public ll3(ql3 ql3Var, byte b) {
-        this.a = b;
-        this.b = ql3Var;
-    }
+import java.util.ArrayList;
+public interface ll3 {
+    boolean F();
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ql3 ql3Var = this.b;
-        switch (b) {
-            case 0:
-                ql3Var.X(false);
-                return;
-            default:
-                ql3Var.O(true);
-                return;
-        }
-    }
+    boolean r(rl3 rl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, r5c r5cVar);
+
+    boolean t(rl3 rl3Var);
 }

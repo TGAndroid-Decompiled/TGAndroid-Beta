@@ -1,27 +1,19 @@
 package defpackage;
-
-import org.telegram.ui.ActionBar.e;
 public final class y2c implements Runnable {
     public final byte a;
-    public final d3c b;
+    public final z2c b;
+    public final String c;
+    public final int d;
 
-    public y2c(d3c d3cVar, byte b) {
+    public y2c(z2c z2cVar, String str, int i, byte b) {
         this.a = b;
-        this.b = d3cVar;
+        this.b = z2cVar;
+        this.c = str;
+        this.d = i;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        d3c d3cVar = this.b;
-        switch (b) {
-            case 0:
-                new op8((e) d3cVar, 11, false).show();
-                return;
-            default:
-                d3cVar.e.requestFocus();
-                gl.F3(d3cVar.e);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y2c.run():void");
     }
 }

@@ -1,13 +1,15 @@
 package defpackage;
-public final class dk extends d2 implements oy2 {
-    private volatile Object _preHandler;
 
-    public dk() {
-        super(pi5.b);
-        this._preHandler = this;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public final class dk extends MetricAffectingSpan {
+    public String a;
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
     }
 
-    public final void c(java.lang.Throwable r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dk.c(java.lang.Throwable):void");
+    @Override
+    public final void updateMeasureState(TextPaint textPaint) {
     }
 }

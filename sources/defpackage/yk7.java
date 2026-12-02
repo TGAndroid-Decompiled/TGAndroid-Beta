@@ -1,14 +1,17 @@
 package defpackage;
-public final class yk7 {
-    public final String a;
-    public final String b;
-    public final long c;
-    public final long d;
 
-    public yk7(String str, String str2, long j, long j2) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
-        this.d = j2;
+import java.util.concurrent.Callable;
+public final class yk7 implements Callable {
+    public final byte a;
+    public final Object b;
+
+    public yk7(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final java.lang.Object call() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yk7.call():java.lang.Object");
     }
 }

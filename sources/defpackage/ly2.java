@@ -1,127 +1,65 @@
 package defpackage;
 
-import android.os.Build;
-import android.text.Html;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.TextUtils;
-import android.text.style.StrikethroughSpan;
-import android.text.style.StyleSpan;
-import android.text.style.URLSpan;
-import android.text.style.UnderlineSpan;
+import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public abstract class ly2 {
-    public static SpannableStringBuilder a(String str) {
-        Spanned fromHtml;
-        boolean z;
-        try {
-            if (Build.VERSION.SDK_INT >= 24) {
-                fromHtml = Html.fromHtml("<inject>" + str + "</inject>", 63, null, new jy2(new tk2((byte) 16)));
-            } else {
-                fromHtml = Html.fromHtml("<inject>" + str + "</inject>", null, new jy2(new tk2((byte) 16)));
-            }
-            if (fromHtml == null) {
-                return null;
-            }
-            Object[] spans = fromHtml.getSpans(0, fromHtml.length(), Object.class);
-            ArrayList arrayList = new ArrayList(spans.length);
-            ArrayList arrayList2 = new ArrayList();
-            ArrayList arrayList3 = new ArrayList();
-            for (Object obj : spans) {
-                int spanStart = fromHtml.getSpanStart(obj);
-                int spanEnd = fromHtml.getSpanEnd(obj);
-                if (obj instanceof StyleSpan) {
-                    int style = ((StyleSpan) obj).getStyle();
-                    if ((style & 1) > 0) {
-                        TLRPC.TL_messageEntityBold tL_messageEntityBold = new TLRPC.TL_messageEntityBold();
-                        tL_messageEntityBold.offset = spanStart;
-                        tL_messageEntityBold.length = spanEnd - spanStart;
-                        arrayList.add(tL_messageEntityBold);
-                    }
-                    if ((style & 2) > 0) {
-                        TLRPC.TL_messageEntityItalic tL_messageEntityItalic = new TLRPC.TL_messageEntityItalic();
-                        tL_messageEntityItalic.offset = spanStart;
-                        tL_messageEntityItalic.length = spanEnd - spanStart;
-                        arrayList.add(tL_messageEntityItalic);
-                    }
-                } else if (obj instanceof UnderlineSpan) {
-                    TLRPC.TL_messageEntityUnderline tL_messageEntityUnderline = new TLRPC.TL_messageEntityUnderline();
-                    tL_messageEntityUnderline.offset = spanStart;
-                    tL_messageEntityUnderline.length = spanEnd - spanStart;
-                    arrayList.add(tL_messageEntityUnderline);
-                } else if (obj instanceof StrikethroughSpan) {
-                    TLRPC.TL_messageEntityStrike tL_messageEntityStrike = new TLRPC.TL_messageEntityStrike();
-                    tL_messageEntityStrike.offset = spanStart;
-                    tL_messageEntityStrike.length = spanEnd - spanStart;
-                    arrayList.add(tL_messageEntityStrike);
-                } else if (obj instanceof ky2) {
-                    ky2 ky2Var = (ky2) obj;
-                    byte b = ky2Var.a;
-                    if (b == 0) {
-                        TLRPC.TL_messageEntitySpoiler tL_messageEntitySpoiler = new TLRPC.TL_messageEntitySpoiler();
-                        tL_messageEntitySpoiler.offset = spanStart;
-                        tL_messageEntitySpoiler.length = spanEnd - spanStart;
-                        arrayList.add(tL_messageEntitySpoiler);
-                    } else if (b == 1) {
-                        if (!TextUtils.isEmpty(ky2Var.b)) {
-                            arrayList2.add(ky2Var);
-                        } else {
-                            TLRPC.TL_messageEntityPre tL_messageEntityPre = new TLRPC.TL_messageEntityPre();
-                            tL_messageEntityPre.offset = spanStart;
-                            tL_messageEntityPre.length = spanEnd - spanStart;
-                            arrayList.add(tL_messageEntityPre);
-                        }
-                    } else if (b == 2 || b == 3) {
-                        arrayList3.add(ky2Var);
-                    }
-                } else if (obj instanceof gm) {
-                    TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
-                    gm gmVar = (gm) obj;
-                    tL_messageEntityCustomEmoji.document_id = gmVar.documentId;
-                    tL_messageEntityCustomEmoji.document = gmVar.document;
-                    tL_messageEntityCustomEmoji.offset = spanStart;
-                    tL_messageEntityCustomEmoji.length = spanEnd - spanStart;
-                    arrayList.add(tL_messageEntityCustomEmoji);
-                }
-            }
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(fromHtml.toString());
-            nv6.h(arrayList, spannableStringBuilder, spannableStringBuilder, -1);
-            for (Object obj2 : spans) {
-                if (obj2 instanceof URLSpan) {
-                    int spanStart2 = fromHtml.getSpanStart(obj2);
-                    int spanEnd2 = fromHtml.getSpanEnd(obj2);
-                    String charSequence = fromHtml.subSequence(spanStart2, spanEnd2).toString();
-                    String url = ((URLSpan) obj2).getURL();
-                    if (charSequence.equals(url)) {
-                        spannableStringBuilder.setSpan(new URLSpan(url), spanStart2, spanEnd2, 33);
-                    } else {
-                        spannableStringBuilder.setSpan(new ndc(url, null), spanStart2, spanEnd2, 33);
-                    }
-                }
-            }
-            nv6.a(null, spannableStringBuilder, arrayList);
-            for (int i = 0; i < arrayList2.size(); i++) {
-                ky2 ky2Var2 = (ky2) arrayList2.get(i);
-                int spanStart3 = fromHtml.getSpanStart(ky2Var2);
-                int spanEnd3 = fromHtml.getSpanEnd(ky2Var2);
-                spannableStringBuilder.setSpan(new ml2(ky2Var2.b, spannableStringBuilder.subSequence(spanStart3, spanEnd3).toString(), true), spanStart3, spanEnd3, 33);
-            }
-            for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-                ky2 ky2Var3 = (ky2) arrayList3.get(i2);
-                int spanStart4 = fromHtml.getSpanStart(ky2Var3);
-                int spanEnd4 = fromHtml.getSpanEnd(ky2Var3);
-                if (ky2Var3.a == 3) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                j69.e(spannableStringBuilder, spanStart4, spanEnd4, z);
-            }
-            return spannableStringBuilder;
-        } catch (Exception e) {
-            zd4.e("Html.fromHtml", e);
-            return null;
+public final class ly2 extends lc9 {
+    public final ArrayList c;
+    public final oy2 d;
+
+    public ly2(oy2 oy2Var, ArrayList arrayList) {
+        this.d = oy2Var;
+        this.c = arrayList;
+    }
+
+    @Override
+    public final boolean D(pd9 pd9Var) {
+        return true;
+    }
+
+    @Override
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override
+    public final void t(pd9 pd9Var, int i) {
+        ny2 ny2Var = (ny2) pd9Var.a;
+        TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) this.c.get(i);
+        af0 af0Var = ny2Var.a;
+        ny2Var.d = stickerSetCovered;
+        boolean z = stickerSetCovered instanceof TLRPC.TL_stickerSetNoCovered;
+        ura uraVar = ny2Var.b;
+        if (z) {
+            uraVar.l(pf6.M0(2131748005, null), false);
+            af0Var.setImageResource(2131232052);
+            return;
         }
+        uraVar.l(stickerSetCovered.set.title, false);
+        TLRPC.Document document = stickerSetCovered.cover;
+        if (document != null) {
+            TLRPC.PhotoSize x = qe4.x(document.thumbs, 90, false, null, false);
+            cmb f = mr3.f(stickerSetCovered.cover, xtb.a7, 1.0f, ny2Var.c);
+            TLRPC.Document document2 = stickerSetCovered.cover;
+            if (f != null) {
+                if (x != null) {
+                    af0Var.o(dr5.c(x, document2), null, "webp", f, stickerSetCovered);
+                    return;
+                } else {
+                    af0Var.o(dr5.b(document2), null, "webp", f, stickerSetCovered);
+                    return;
+                }
+            }
+            af0Var.o(dr5.c(x, document2), null, "webp", null, stickerSetCovered);
+            return;
+        }
+        af0Var.k(null, null, null, null, null, 0);
+    }
+
+    @Override
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        ny2 ny2Var = new ny2(viewGroup.getContext(), this.d.c0);
+        ny2Var.setLayoutParams(new bd9(-2, ol.M(48.0f)));
+        return new pd9(ny2Var);
     }
 }

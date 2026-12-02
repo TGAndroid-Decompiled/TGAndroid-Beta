@@ -1,165 +1,175 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.content.DialogInterface;
-import android.graphics.Paint;
-import android.view.View;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.r;
-import org.telegram.ui.LaunchActivity;
-public final class cn extends AnimatorListenerAdapter {
-    public final byte a;
-    public final int b;
-    public final Object c;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.Components.ClippingImageView;
+import org.telegram.ui.Components.PollVotesAlert$UserCell;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.SecretMediaViewer;
+public final class cn extends eo {
+    public final byte b;
 
-    public cn(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    public cn(String str, byte b) {
+        super(str, (byte) 0);
+        this.b = b;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 2:
-                yx0 yx0Var = (yx0) this.c;
-                AnimatorSet animatorSet = yx0Var.y0;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    yx0Var.y0 = null;
-                    yx0Var.z0 = (byte) 0;
+    public final void b(Object obj, float f) {
+        switch (this.b) {
+            case 0:
+                dn dnVar = (dn) obj;
+                if (dnVar.e != f) {
+                    dnVar.e = f;
+                    dnVar.g.invalidate();
                     return;
                 }
                 return;
+            case 1:
+                ((ImageReceiver) obj).i1 = f;
+                return;
+            case 2:
+                ((ClippingImageView) obj).setAnimationProgress(f);
+                return;
+            case 3:
+                ((PhotoViewer) obj).setAnimationValue(f);
+                return;
+            case 4:
+                ((mh3) obj).setClipProgress(f);
+                return;
+            case 5:
+                ((x21) obj).setInOutOffset(f);
+                return;
+            case 6:
+                bw1.Ed = (int) f;
+                return;
+            case 7:
+                ((ld2) obj).setTimeAlpha(f);
+                return;
+            case 8:
+                ((p87) obj).d = f;
+                return;
+            case 9:
+                ((q52) obj).b(f);
+                return;
+            case 10:
+                ((PollVotesAlert$UserCell) obj).setPlaceholderAlpha(f);
+                return;
+            case 11:
+                ((rw8) obj).setCrossfadeProgress(f);
+                return;
+            case 12:
+                s69 s69Var = (s69) obj;
+                s69Var.H = f;
+                s69Var.c();
+                s69Var.invalidateSelf();
+                return;
+            case 13:
+                s69 s69Var2 = (s69) obj;
+                s69Var2.I = f;
+                s69Var2.invalidateSelf();
+                return;
+            case 14:
+                ((SecretMediaViewer) obj).setVideoCrossfadeAlpha(f);
+                return;
+            case 15:
+                ((SecretMediaViewer) obj).setAnimationValue(f);
+                return;
+            case 16:
+                p3a p3aVar = (p3a) obj;
+                if (p3aVar.a != f) {
+                    p3aVar.a = f;
+                    SecretMediaViewer secretMediaViewer = p3aVar.r;
+                    secretMediaViewer.R.setAlpha(f);
+                    if (p3aVar.b) {
+                        ura uraVar = secretMediaViewer.R;
+                        uraVar.setPivotX(uraVar.getWidth());
+                        ura uraVar2 = secretMediaViewer.R;
+                        uraVar2.setPivotY(uraVar2.getHeight());
+                        float f2 = 1.0f - f;
+                        float f3 = 1.0f - (0.1f * f2);
+                        secretMediaViewer.R.setScaleX(f3);
+                        secretMediaViewer.R.setScaleY(f3);
+                        ulc ulcVar = secretMediaViewer.P;
+                        if (ulcVar.y != f2) {
+                            ulcVar.y = f2;
+                            ulcVar.v.invalidate();
+                            return;
+                        }
+                        return;
+                    }
+                    if (p3aVar.c) {
+                        p3aVar.setTranslationY((1.0f - f) * ol.O(24.0f));
+                    }
+                    secretMediaViewer.Q.setAlpha(f);
+                    return;
+                }
+                return;
+            case 17:
+                uqb uqbVar = (uqb) obj;
+                uqbVar.setAnimationProgress(f);
+                uqbVar.invalidate();
+                return;
+            case 18:
+                vqb vqbVar = (vqb) obj;
+                vqb.a(vqbVar, f);
+                vqbVar.invalidate();
+                return;
+            case 19:
+                trb trbVar = (trb) obj;
+                trb.a(trbVar, f);
+                trbVar.invalidate();
+                return;
             default:
-                super.onAnimationCancel(animator);
+                ((yhc) obj).C0(f);
                 return;
         }
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = true;
-        int i = this.b;
-        Object obj = this.c;
-        switch (b) {
+    public final Object get(Object obj) {
+        switch (this.b) {
             case 0:
-                ((gn) obj).u(i);
-                return;
+                return Float.valueOf(((dn) obj).e);
             case 1:
-                ix0 ix0Var = (ix0) obj;
-                Paint paint = ix0Var.R;
-                paint.setColor(i);
-                ix0Var.F();
-                ix0Var.f.invalidate();
-                bw bwVar = ix0Var.Z0;
-                if (bwVar != null) {
-                    if (gl.B(paint.getColor()) > 0.721f) {
-                        z = false;
-                    }
-                    bwVar.b(z, false);
-                    ix0Var.Z0.setBackgroundColor(paint.getColor());
-                }
-                ix0Var.K();
-                return;
+                return Float.valueOf(((ImageReceiver) obj).i1);
             case 2:
-                yx0 yx0Var = (yx0) obj;
-                AnimatorSet animatorSet = yx0Var.y0;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    yx0Var.y0 = null;
-                    yx0Var.z0 = (byte) 0;
-                    DialogInterface.OnClickListener onClickListener = yx0Var.K;
-                    if (onClickListener != null) {
-                        onClickListener.onClick(yx0Var, i);
-                    }
-                    gl.d3(new gs0(this, (byte) 6));
-                }
-                or7.e().k(100, 512);
-                return;
+                return Float.valueOf(((ClippingImageView) obj).getAnimationProgress());
             case 3:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
-                wra wraVar = chatActivityEnterView.b2;
-                chatActivityEnterView.p4 = false;
-                chatActivityEnterView.q4 = null;
-                bz1 bz1Var = chatActivityEnterView.V0;
-                if (bz1Var != null) {
-                    if (chatActivityEnterView.I7 == null) {
-                        bz1Var.getLayoutParams().height = i;
-                    }
-                    chatActivityEnterView.V0.setLayerType(0, null);
-                }
-                if (wraVar != null) {
-                    wraVar.requestLayout();
-                    wraVar.setForeground(null);
-                    wraVar.setWillNotDraw(false);
-                }
-                if (chatActivityEnterView.o3 && chatActivityEnterView.U0()) {
-                    chatActivityEnterView.j2(0, chatActivityEnterView.U2, true, true);
-                }
-                bw1 bw1Var = chatActivityEnterView.s0;
-                if (bw1Var != null) {
-                    bw1Var.run();
-                    chatActivityEnterView.s0 = null;
-                }
-                chatActivityEnterView.z4.e();
-                return;
+                return Float.valueOf(((PhotoViewer) obj).getAnimationValue());
             case 4:
-                r rVar = (r) obj;
-                if (i == rVar.v0) {
-                    rVar.y.setRotationY(0.0f);
-                    rVar.t0 = true;
-                    rVar.e0 = null;
-                    zd4.b("RoundVideo camera flip visual animation completed: elapsedMs=" + r.b(rVar));
-                    rVar.q();
-                    return;
-                }
-                return;
+                return Float.valueOf(((mh3) obj).getClipProgress());
             case 5:
-                ((LaunchActivity) obj).D0(i);
-                return;
+                return Float.valueOf(((x21) obj).inOutOffset);
             case 6:
-                ys8 ys8Var = (ys8) obj;
-                ys8Var.y = -1;
-                ys8Var.w = i;
-                ys8Var.s = 0.0f;
-                ys8Var.V = null;
-                ys8Var.e();
-                return;
+                return Float.valueOf(bw1.Ed);
             case 7:
-                sx8 sx8Var = (sx8) obj;
-                sx8Var.I = null;
-                sx8Var.Q.e1.delete(i);
-                return;
+                return Float.valueOf(((ld2) obj).getTimeAlpha());
             case 8:
-                ya9 ya9Var = (ya9) ((m42) obj).d;
-                ya9Var.b.remove(i);
-                ya9Var.d = true;
-                ya9Var.a.invalidate();
-                return;
+                return Float.valueOf(((p87) obj).d);
             case 9:
-                fo9 fo9Var = (fo9) obj;
-                fo9Var.a0 = i;
-                fo9Var.b0 = 0.0f;
-                fo9Var.requestLayout();
-                fo9Var.invalidate();
-                return;
+                return Float.valueOf(((q52) obj).d);
             case 10:
-                op9 op9Var = (op9) obj;
-                op9Var.d0 = i;
-                op9Var.e0 = 0.0f;
-                View view = op9Var.Y;
-                if (view != null) {
-                    view.invalidate();
-                    return;
-                }
-                return;
+                return Float.valueOf(((PollVotesAlert$UserCell) obj).getPlaceholderAlpha());
+            case 11:
+                return Float.valueOf(((rw8) obj).T);
+            case 12:
+                return Float.valueOf(((s69) obj).H);
+            case 13:
+                return Float.valueOf(((s69) obj).I);
+            case 14:
+                return Float.valueOf(((SecretMediaViewer) obj).getVideoCrossfadeAlpha());
+            case 15:
+                return Float.valueOf(((SecretMediaViewer) obj).getAnimationValue());
+            case 16:
+                return Float.valueOf(((p3a) obj).a);
+            case 17:
+                return Float.valueOf(((uqb) obj).s);
+            case 18:
+                return Float.valueOf(((vqb) obj).h);
+            case 19:
+                return Float.valueOf(((trb) obj).f);
             default:
-                gma gmaVar = (gma) obj;
-                gmaVar.e.S1.remove(i);
-                gmaVar.a.invalidate();
-                return;
+                return Float.valueOf(((yhc) obj).u1);
         }
     }
 }

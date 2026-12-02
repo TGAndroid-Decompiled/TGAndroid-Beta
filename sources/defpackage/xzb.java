@@ -1,38 +1,41 @@
 package defpackage;
-public enum xzb extends x1c {
-    public xzb() {
-        super("ScriptDataEscapedDashDash", 23);
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public enum xzb implements Parcelable {
+    PRESENT("present"),
+    SUPPORTED("supported"),
+    NOT_SUPPORTED("not-supported");
+    
+    public static final Parcelable.Creator<xzb> CREATOR = new vkd((byte) 8);
+    public final String a;
+
+    xzb(String str) {
+        this.a = str;
+    }
+
+    public static xzb a(String str) {
+        xzb[] values;
+        for (xzb xzbVar : values()) {
+            if (str.equals(xzbVar.a)) {
+                return xzbVar;
+            }
+        }
+        throw new Exception(jg4.y("TokenBindingStatus ", str, " not supported"));
     }
 
     @Override
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        if (wk1Var.j()) {
-            hzbVar.l(this);
-            hzbVar.c = x1c.a;
-            return;
-        }
-        char d = wk1Var.d();
-        vzb vzbVar = x1c.L;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != '<') {
-                    if (d != '>') {
-                        hzbVar.f(d);
-                        hzbVar.c = vzbVar;
-                        return;
-                    }
-                    hzbVar.f(d);
-                    hzbVar.c = x1c.f;
-                    return;
-                }
-                hzbVar.c = x1c.O;
-                return;
-            }
-            hzbVar.f(d);
-            return;
-        }
-        hzbVar.m(this);
-        hzbVar.f((char) 65533);
-        hzbVar.c = vzbVar;
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

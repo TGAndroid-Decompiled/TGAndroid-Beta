@@ -1,37 +1,16 @@
 package defpackage;
 
-import java.util.List;
-public final class gs2 implements gda {
-    public final gda a;
-    public final or5 b;
+import java.util.Set;
+public interface gs2 {
+    Object b(Class cls);
 
-    public gs2(gda gdaVar, List list) {
-        this.a = gdaVar;
-        this.b = or5.q(list);
-    }
+    Set c(t59 t59Var);
 
-    @Override
-    public final long e() {
-        return this.a.e();
-    }
+    f29 e(Class cls);
 
-    @Override
-    public final boolean f() {
-        return this.a.f();
-    }
+    yy7 h(t59 t59Var);
 
-    @Override
-    public final boolean r(ce6 ce6Var) {
-        return this.a.r(ce6Var);
-    }
+    f29 i(t59 t59Var);
 
-    @Override
-    public final long s() {
-        return this.a.s();
-    }
-
-    @Override
-    public final void t(long j) {
-        this.a.t(j);
-    }
+    Object j(t59 t59Var);
 }

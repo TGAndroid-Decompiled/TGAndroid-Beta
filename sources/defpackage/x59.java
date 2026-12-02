@@ -1,129 +1,66 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class x59 implements ValueAnimator.AnimatorUpdateListener {
-    public final a69 a;
-    public final yc2 b;
-    public final ImageReceiver c;
-    public final long d;
-    public ll0 e;
-    public ll0 f;
-    public Paint g;
-    public final StaticLayout h;
-    public float i;
-    public float j;
-    public ValueAnimator k;
-    public float l;
-    public boolean m;
-    public ValueAnimator n;
-    public float o;
-    public boolean p;
+import java.io.InputStream;
+import java.io.RandomAccessFile;
+public final class x59 extends InputStream {
+    public int a;
+    public int b;
+    public final z59 c;
 
-    public x59(a69 a69Var, long j) {
-        ImageReceiver imageReceiver;
-        String str;
-        String str2;
-        bc0 bc0Var = new bc0((atb) null);
-        int i = dgc.t0;
-        this.l = 1.0f;
-        this.m = true;
-        this.o = 0.0f;
-        this.p = false;
-        ImageReceiver imageReceiver2 = new ImageReceiver(a69Var.a);
-        this.c = imageReceiver2;
-        this.a = a69Var;
-        yc2 yc2Var = a69Var.E;
-        this.b = yc2Var;
-        this.d = j;
-        bc0Var.p = 1.0f;
-        if (bh3.D(j)) {
-            TLRPC.User X1 = fg7.s1(i).X1(Long.valueOf(j));
-            bc0Var.q(X1);
-            if (rgc.D(X1)) {
-                str2 = ue6.M0(2131745616, null);
-                bc0Var.f(1);
-                bc0Var.p = 0.75f;
-                imageReceiver = imageReceiver2;
-                imageReceiver.Z(null, null, null, null, bc0Var, 0L, null, X1, 0);
-                imageReceiver.q0(gl.M(21.0f));
-                imageReceiver.i0(0.0f, 0.0f, gl.M(42.0f), gl.M(42.0f));
-                Paint c2 = yc2Var.c2("paintChatActionText");
-                if (str2 == null && c2 != null) {
-                    int M = gl.M(48.0f);
-                    TextPaint textPaint = new TextPaint(c2);
-                    CharSequence ellipsize = TextUtils.ellipsize(str2, textPaint, gl.q.x - M, TextUtils.TruncateAt.END);
-                    this.h = new StaticLayout(ellipsize, textPaint, (int) Math.ceil(textPaint.measureText(ellipsize, 0, ellipsize.length())), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                    return;
-                }
-            }
-            imageReceiver = imageReceiver2;
-            str = X1 != null ? pw2.m(0, X1.first_name, X1.last_name) : "";
-            imageReceiver.U(X1, bc0Var, null);
-        } else {
-            imageReceiver = imageReceiver2;
-            TLRPC.Chat M0 = fg7.s1(i).M0(Long.valueOf(-j));
-            str = M0 != null ? M0.title : "";
-            bc0Var.p(M0);
-            imageReceiver.U(M0, bc0Var, null);
-        }
-        str2 = str;
-        imageReceiver.q0(gl.M(21.0f));
-        imageReceiver.i0(0.0f, 0.0f, gl.M(42.0f), gl.M(42.0f));
-        Paint c22 = yc2Var.c2("paintChatActionText");
-        if (str2 == null) {
-        }
-    }
-
-    public static float b(float f, float f2, float f3, float f4) {
-        float f5 = f2 / 2.0f;
-        float f6 = f - f5;
-        float f7 = f + f5;
-        float f8 = f4 - f3;
-        if (f2 > f8) {
-            float f9 = (f3 + f4) / 2.0f;
-            float f10 = f2 - f8;
-            float max = Math.max(0.0f, f3 - f6);
-            float max2 = Math.max(0.0f, f7 - f4);
-            float f11 = max + max2;
-            if (f11 < 0.1f) {
-                return f9;
-            }
-            return m00.B(f10, 2.0f, (max - max2) / f11, f9);
-        } else if (f6 < f3) {
-            return f3 + f5;
-        } else {
-            if (f7 > f4) {
-                return f4 - f5;
-            }
-            return f;
-        }
-    }
-
-    public final void a(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.translate(f - f3, f2 - f3);
-        canvas.scale(f3 / gl.M(21.0f), f3 / gl.M(21.0f));
-        ImageReceiver imageReceiver = this.c;
-        imageReceiver.setAlpha(((this.l * 0.25f) + 0.75f) * f4);
-        imageReceiver.h(canvas, null);
-        canvas.restore();
+    public x59(z59 z59Var, w59 w59Var) {
+        this.c = z59Var;
+        this.a = z59Var.d(w59Var.b + 4);
+        this.b = w59Var.c;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        if (valueAnimator == this.n) {
-            this.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        } else if (valueAnimator == this.k) {
-            this.l = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+    public final int read(byte[] bArr, int i, int i2) {
+        if (bArr != null) {
+            if ((i | i2) >= 0 && i2 <= bArr.length - i) {
+                int i3 = this.b;
+                if (i3 > 0) {
+                    if (i2 > i3) {
+                        i2 = i3;
+                    }
+                    int i4 = this.a;
+                    z59 z59Var = this.c;
+                    int d = z59Var.d(i4);
+                    int i5 = d + i2;
+                    int i6 = z59Var.b;
+                    RandomAccessFile randomAccessFile = z59Var.a;
+                    if (i5 <= i6) {
+                        randomAccessFile.seek(d);
+                        randomAccessFile.readFully(bArr, i, i2);
+                    } else {
+                        int i7 = i6 - d;
+                        randomAccessFile.seek(d);
+                        randomAccessFile.readFully(bArr, i, i7);
+                        randomAccessFile.seek(16L);
+                        randomAccessFile.readFully(bArr, i + i7, i2 - i7);
+                    }
+                    this.a = z59Var.d(this.a + i2);
+                    this.b -= i2;
+                    return i2;
+                }
+                return -1;
+            }
+            throw new ArrayIndexOutOfBoundsException();
         }
-        this.a.invalidateSelf();
+        h7d.j("buffer");
+        return 0;
+    }
+
+    @Override
+    public final int read() {
+        z59 z59Var = this.c;
+        RandomAccessFile randomAccessFile = z59Var.a;
+        if (this.b == 0) {
+            return -1;
+        }
+        randomAccessFile.seek(this.a);
+        int read = randomAccessFile.read();
+        this.a = z59Var.d(this.a + 1);
+        this.b--;
+        return read;
     }
 }

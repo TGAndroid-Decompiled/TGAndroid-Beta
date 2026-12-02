@@ -1,20 +1,37 @@
 package defpackage;
-public final class yme implements hv7 {
-    public static final yme a = new Object();
-    public static final pc4 b = new pc4("inferenceCommonLogEvent", m00.n(psb.r(vud.class, new ntd(1))));
-    public static final pc4 c = new pc4("options", m00.n(psb.r(vud.class, new ntd(2))));
-    public static final pc4 d = new pc4("imageInfo", m00.n(psb.r(vud.class, new ntd(3))));
-    public static final pc4 e = new pc4("labelCount", m00.n(psb.r(vud.class, new ntd(4))));
-    public static final pc4 f = new pc4("highestConfidence", m00.n(psb.r(vud.class, new ntd(5))));
+public abstract class yme {
+    public static final int[] a;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        z6f z6fVar = (z6f) obj;
-        iv7 iv7Var = (iv7) obj2;
-        iv7Var.a(b, z6fVar.a);
-        iv7Var.a(c, z6fVar.b);
-        iv7Var.a(d, z6fVar.c);
-        iv7Var.a(e, null);
-        iv7Var.a(f, null);
+    static {
+        int[] iArr = new int[7];
+        a = iArr;
+        try {
+            iArr[3] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[4] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[2] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[5] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[6] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[0] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[1] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
     }
 }

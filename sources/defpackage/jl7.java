@@ -1,32 +1,35 @@
 package defpackage;
-public final class jl7 implements u3a {
-    public final long a;
-    public final kl7[] b;
-    public final int c;
+public final class jl7 {
+    public final float[] a;
+    public final float[] b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final boolean f;
+    public final float[] g;
+    public final float[] h;
+    public final float[] i;
+    public final float[] j = new float[3];
 
-    public jl7(long j, kl7[] kl7VarArr, int i) {
-        this.a = j;
-        this.b = kl7VarArr;
-        this.c = i;
+    public jl7(float[] fArr, float[] fArr2, float f, float f2, float f3) {
+        boolean z;
+        this.a = fArr;
+        this.b = fArr2;
+        this.c = f;
+        this.d = f2;
+        this.e = f3;
+        if (f2 > f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.f = z;
+        this.g = new float[fArr.length];
+        this.h = new float[fArr.length];
+        this.i = new float[fArr.length];
     }
 
-    @Override
-    public final boolean c() {
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final defpackage.t3a e(long r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jl7.e(long):t3a");
-    }
-
-    @Override
-    public final long h() {
-        return this.a;
+    public final void a(int[] r43, int[] r44, float r45, defpackage.kl7 r46, boolean r47) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jl7.a(int[], int[], float, kl7, boolean):void");
     }
 }

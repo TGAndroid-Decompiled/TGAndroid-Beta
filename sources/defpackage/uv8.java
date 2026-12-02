@@ -1,28 +1,44 @@
 package defpackage;
 
+import android.content.Context;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ProfileActivity;
-public final class uv8 implements qe2 {
-    public final yk3 a;
-    public final vv8 b;
+import org.telegram.ui.Stories.ProfileStoriesView;
+public final class uv8 extends ProfileStoriesView {
+    public final Context u0;
+    public final ProfileActivity v0;
 
-    public uv8(vv8 vv8Var, yk3 yk3Var) {
-        this.b = vv8Var;
-        this.a = yk3Var;
+    public uv8(ProfileActivity profileActivity, Context context, int i, long j, boolean z, a66 a66Var, rv8 rv8Var, stb stbVar, Context context2) {
+        super(context, i, j, z, a66Var, rv8Var, stbVar);
+        this.v0 = profileActivity;
+        this.u0 = context2;
     }
 
     @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        ProfileActivity profileActivity = this.b.b;
-        profileActivity.N1 = true;
-        this.a.removeSelfFromStack();
-        or7 notificationCenter = profileActivity.getNotificationCenter();
-        int i2 = or7.s;
-        notificationCenter.n(profileActivity, i2);
-        profileActivity.getNotificationCenter().k(i2, new Object[0]);
-    }
-
-    @Override
-    public final void a(TLRPC.User user) {
+    public final void e(yt8 yt8Var) {
+        TL_stories.PeerStories peerStories;
+        TL_stories.PeerStories peerStories2;
+        ProfileActivity profileActivity = this.v0;
+        long a = profileActivity.a();
+        xbb O1 = profileActivity.getMessagesController().O1();
+        boolean J = O1.J(a);
+        Context context = this.u0;
+        if (!J && !O1.L(a) && !O1.P(a)) {
+            TLRPC.UserFull userFull = profileActivity.w2;
+            if (userFull != null && (peerStories2 = userFull.stories) != null && !peerStories2.stories.isEmpty() && profileActivity.e1 != profileActivity.getUserConfig().n) {
+                profileActivity.getOrCreateStoryViewer().I(context, profileActivity.w2.stories, yt8Var);
+                return;
+            }
+            TLRPC.ChatFull chatFull = profileActivity.v2;
+            if (chatFull != null && (peerStories = chatFull.stories) != null && !peerStories.stories.isEmpty()) {
+                profileActivity.getOrCreateStoryViewer().I(context, profileActivity.v2.stories, yt8Var);
+                return;
+            } else {
+                profileActivity.T1();
+                return;
+            }
+        }
+        profileActivity.getOrCreateStoryViewer().H(context, a, yt8Var);
     }
 }

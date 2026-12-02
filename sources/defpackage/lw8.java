@@ -1,17 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class lw8 extends View {
-    public final int a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
+public final class lw8 implements df2 {
+    public final rl3 a;
+    public final mw8 b;
 
-    public lw8(Context context, int i) {
-        super(context);
-        this.a = i;
+    public lw8(mw8 mw8Var, rl3 rl3Var) {
+        this.b = mw8Var;
+        this.a = rl3Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        ProfileActivity profileActivity = this.b.b;
+        profileActivity.N1 = true;
+        this.a.removeSelfFromStack();
+        es7 notificationCenter = profileActivity.getNotificationCenter();
+        int i2 = es7.s;
+        notificationCenter.n(profileActivity, i2);
+        profileActivity.getNotificationCenter().k(i2, new Object[0]);
+    }
+
+    @Override
+    public final void a(TLRPC.User user) {
     }
 }

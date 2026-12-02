@@ -1,265 +1,207 @@
 package defpackage;
 
-import java.util.Collections;
-public final class gh5 implements jw3 {
-    public final j4a a;
-    public String b;
-    public c7c c;
-    public fh5 d;
-    public boolean e;
-    public long l;
-    public final boolean[] f = new boolean[3];
-    public final kn7 g = new kn7(32);
-    public final kn7 h = new kn7(33);
-    public final kn7 i = new kn7(34);
-    public final kn7 j = new kn7(39);
-    public final kn7 k = new kn7(40);
-    public long m = -9223372036854775807L;
-    public final n28 n = new n28();
+import android.content.Context;
+import android.text.SpannableString;
+import android.text.TextUtils;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
+public final class gh5 extends lc9 {
+    public final Context c;
+    public ArrayList d = new ArrayList();
+    public ArrayList e = new ArrayList();
+    public ji4 f;
+    public String h;
+    public int n;
+    public final hh5 r;
 
-    public gh5(j4a j4aVar) {
-        this.a = j4aVar;
-    }
-
-    public final void a(int i, int i2, long j, long j2) {
-        ow4 ow4Var = this.a.d;
-        fh5 fh5Var = this.d;
-        boolean z = this.e;
-        boolean z2 = false;
-        if (fh5Var.j && fh5Var.g) {
-            fh5Var.m = fh5Var.c;
-            fh5Var.j = false;
-        } else if (fh5Var.h || fh5Var.g) {
-            if (z && fh5Var.i) {
-                fh5Var.a(i + ((int) (j - fh5Var.b)));
-            }
-            fh5Var.k = fh5Var.b;
-            fh5Var.l = fh5Var.e;
-            fh5Var.m = fh5Var.c;
-            fh5Var.i = true;
-        }
-        if (!this.e) {
-            kn7 kn7Var = this.g;
-            kn7Var.b(i2);
-            kn7 kn7Var2 = this.h;
-            kn7Var2.b(i2);
-            kn7 kn7Var3 = this.i;
-            kn7Var3.b(i2);
-            if (kn7Var.c && kn7Var2.c && kn7Var3.c) {
-                String str = this.b;
-                int i3 = kn7Var.e;
-                byte[] bArr = new byte[kn7Var2.e + i3 + kn7Var3.e];
-                System.arraycopy(kn7Var.d, 0, bArr, 0, i3);
-                System.arraycopy(kn7Var2.d, 0, bArr, kn7Var.e, kn7Var2.e);
-                System.arraycopy(kn7Var3.d, 0, bArr, kn7Var.e + kn7Var2.e, kn7Var3.e);
-                String str2 = null;
-                pn7 i4 = lld.i(kn7Var2.d, 3, kn7Var2.e, null);
-                mn7 mn7Var = i4.b;
-                if (mn7Var != null) {
-                    str2 = ul2.a(mn7Var.a, mn7Var.c, mn7Var.d, mn7Var.f, mn7Var.b, mn7Var.e);
-                }
-                iq4 iq4Var = new iq4();
-                iq4Var.a = str;
-                iq4Var.r = pj7.n("video/mp2t");
-                iq4Var.s = pj7.n("video/hevc");
-                iq4Var.k = str2;
-                iq4Var.z = i4.e;
-                iq4Var.A = i4.f;
-                iq4Var.C = i4.g;
-                iq4Var.D = i4.h;
-                iq4Var.K = new en2(i4.k, i4.l, i4.m, null, i4.c + 8, i4.d + 8);
-                iq4Var.H = i4.i;
-                iq4Var.u = i4.j;
-                iq4Var.L = i4.a + 1;
-                iq4Var.v = Collections.singletonList(bArr);
-                jq4 jq4Var = new jq4(iq4Var);
-                this.c.g(jq4Var);
-                int i5 = jq4Var.v;
-                if (i5 != -1) {
-                    z2 = true;
-                }
-                y1f.p(z2);
-                ow4Var.o(i5);
-                this.e = true;
-            }
-        }
-        kn7 kn7Var4 = this.j;
-        boolean b = kn7Var4.b(i2);
-        n28 n28Var = this.n;
-        if (b) {
-            n28Var.L(lld.m(kn7Var4.e, kn7Var4.d), kn7Var4.d);
-            n28Var.O(5);
-            ow4Var.a(j2, n28Var);
-        }
-        kn7 kn7Var5 = this.k;
-        if (kn7Var5.b(i2)) {
-            n28Var.L(lld.m(kn7Var5.e, kn7Var5.d), kn7Var5.d);
-            n28Var.O(5);
-            ow4Var.a(j2, n28Var);
-        }
+    public gh5(hh5 hh5Var, Context context) {
+        this.r = hh5Var;
+        this.c = context;
+        C(true);
     }
 
     @Override
-    public final void b(n28 n28Var) {
-        int i;
-        int i2;
-        this.c.getClass();
-        String str = mhc.a;
-        while (n28Var.a() > 0) {
-            int i3 = n28Var.b;
-            int i4 = n28Var.c;
-            byte[] bArr = n28Var.a;
-            this.l += n28Var.a();
-            this.c.e(n28Var.a(), n28Var);
-            while (i3 < i4) {
-                int b = lld.b(bArr, i3, i4, this.f);
-                if (b == i4) {
-                    c(i3, i4, bArr);
-                    return;
-                }
-                int i5 = (bArr[b + 3] & 126) >> 1;
-                if (b > 0 && bArr[b - 1] == 0) {
-                    b--;
-                    i = 4;
-                } else {
-                    i = 3;
-                }
-                int i6 = b;
-                int i7 = i;
-                int i8 = i6 - i3;
-                if (i8 > 0) {
-                    c(i3, i6, bArr);
-                }
-                int i9 = i4 - i6;
-                long j = this.l - i9;
-                if (i8 < 0) {
-                    i2 = -i8;
-                } else {
-                    i2 = 0;
-                }
-                a(i9, i2, j, this.m);
-                i(i9, i5, j, this.m);
-                i3 = i6 + i7;
-            }
+    public final boolean D(pd9 pd9Var) {
+        if (d(pd9Var.b()) == 0) {
+            return true;
         }
+        return false;
     }
 
-    public final void c(int i, int i2, byte[] bArr) {
-        boolean z;
-        fh5 fh5Var = this.d;
-        if (fh5Var.f) {
-            int i3 = fh5Var.d;
-            int i4 = (i + 2) - i3;
-            if (i4 < i2) {
-                if ((bArr[i4] & 128) != 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                fh5Var.g = z;
-                fh5Var.f = false;
+    public final void E(String str) {
+        hh5 hh5Var = this.r;
+        if (hh5Var.O) {
+            boolean isEmpty = TextUtils.isEmpty(str);
+            mc9 mc9Var = hh5Var.d;
+            if (!isEmpty) {
+                vub.h(xtb.d6, hh5Var.getResourceProvider(), mc9Var);
             } else {
-                fh5Var.d = (i2 - i) + i3;
+                mc9Var.setBackground(null);
             }
         }
-        if (!this.e) {
-            this.g.a(i, i2, bArr);
-            this.h.a(i, i2, bArr);
-            this.i.a(i, i2, bArr);
+        if (this.n != 0) {
+            hh5Var.getConnectionsManager().cancelRequest(this.n, true);
+            this.n = 0;
         }
-        this.j.a(i, i2, bArr);
-        this.k.a(i, i2, bArr);
-    }
-
-    @Override
-    public final void d() {
-        this.l = 0L;
-        this.m = -9223372036854775807L;
-        lld.a(this.f);
-        this.g.c();
-        this.h.c();
-        this.i.c();
-        this.j.c();
-        this.k.c();
-        this.a.d.d(0);
-        fh5 fh5Var = this.d;
-        if (fh5Var != null) {
-            fh5Var.f = false;
-            fh5Var.g = false;
-            fh5Var.h = false;
-            fh5Var.i = false;
-            fh5Var.j = false;
+        ji4 ji4Var = this.f;
+        if (ji4Var != null) {
+            ol.r(ji4Var);
+            this.f = null;
         }
+        this.h = null;
+        int b = b();
+        if (b > 0) {
+            this.d.clear();
+            this.e.clear();
+            q(0, b);
+        }
+        boolean isEmpty2 = TextUtils.isEmpty(str);
+        t8b t8bVar = hh5Var.b;
+        if (isEmpty2) {
+            t8bVar.setVisibility(8);
+            hh5Var.b.e(false, true);
+            return;
+        }
+        int visibility = t8bVar.getVisibility();
+        t8b t8bVar2 = hh5Var.b;
+        if (visibility != 0) {
+            t8bVar2.setVisibility(0);
+            hh5Var.b.e(true, false);
+        } else {
+            t8bVar2.e(true, true);
+        }
+        ji4 ji4Var2 = new ji4(this, str, (byte) 28);
+        this.f = ji4Var2;
+        ol.e3(ji4Var2, 300L);
     }
 
     @Override
-    public final void f() {
-        this.c.getClass();
-        String str = mhc.a;
-        this.a.d.d(0);
-        a(0, 0, this.l, this.m);
-        i(0, 48, this.l, this.m);
+    public final int b() {
+        return this.e.size() + this.d.size() + (!this.e.isEmpty());
     }
 
     @Override
-    public final void g(int i, long j) {
-        this.m = j;
+    public final long c(int i) {
+        ArrayList arrayList;
+        if (d(i) == 0) {
+            if (i > this.d.size()) {
+                arrayList = this.e;
+            } else {
+                arrayList = this.d;
+            }
+            if (i > this.d.size()) {
+                i = (i - this.d.size()) - 1;
+            }
+            return ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set.id;
+        }
+        return -1L;
     }
 
     @Override
-    public final void h(m94 m94Var, qbc qbcVar) {
-        qbcVar.a();
-        qbcVar.b();
-        this.b = qbcVar.e;
-        qbcVar.b();
-        c7c c0 = m94Var.c0(qbcVar.d, 2);
-        this.c = c0;
-        this.d = new fh5(c0);
-        this.a.b(m94Var, qbcVar);
+    public final int d(int i) {
+        if (this.d.size() == i) {
+            return 1;
+        }
+        return 0;
     }
 
-    public final void i(int i, int i2, long j, long j2) {
+    @Override
+    public final void t(pd9 pd9Var, int i) {
         boolean z;
-        fh5 fh5Var = this.d;
-        boolean z2 = this.e;
-        boolean z3 = false;
-        fh5Var.g = false;
-        fh5Var.h = false;
-        fh5Var.e = j2;
-        fh5Var.d = 0;
-        fh5Var.b = j;
-        if (i2 >= 32 && i2 != 40) {
-            if (fh5Var.i && !fh5Var.j) {
-                if (z2) {
-                    fh5Var.a(i);
-                }
-                fh5Var.i = false;
-            }
-            if ((32 <= i2 && i2 <= 35) || i2 == 39) {
-                fh5Var.h = !fh5Var.j;
-                fh5Var.j = true;
-            }
+        ArrayList arrayList;
+        boolean z2;
+        String str;
+        long j;
+        String str2;
+        if (d(i) != 0) {
+            return;
         }
-        if (i2 >= 16 && i2 <= 21) {
+        boolean z3 = true;
+        if (i > this.d.size()) {
             z = true;
         } else {
             z = false;
         }
-        fh5Var.c = z;
-        if (z || i2 <= 9) {
-            z3 = true;
+        if (z) {
+            arrayList = this.e;
+            i = (i - this.d.size()) - 1;
+        } else {
+            arrayList = this.d;
         }
-        fh5Var.f = z3;
-        if (!this.e) {
-            this.g.d(i2);
-            this.h.d(i2);
-            this.i.d(i2);
+        k9b k9bVar = (k9b) pd9Var.a;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) arrayList.get(i);
+        if (i != arrayList.size() - 1) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        this.j.d(i2);
-        this.k.d(i2);
+        k9bVar.d(tL_messages_stickerSet, z2, !z);
+        String str3 = this.h;
+        if (str3 != null) {
+            str = str3.toLowerCase(Locale.ROOT);
+        } else {
+            str = "";
+        }
+        hh5 hh5Var = this.r;
+        stb resourceProvider = hh5Var.getResourceProvider();
+        TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+        String str4 = stickerSet.title;
+        Locale locale = Locale.ROOT;
+        int indexOf = str4.toLowerCase(locale).indexOf(str);
+        if (indexOf != -1) {
+            SpannableString spannableString = new SpannableString(stickerSet.title);
+            spannableString.setSpan(new ar4(xtb.q6, resourceProvider), indexOf, str.length() + indexOf, 0);
+            k9bVar.b.setText(spannableString);
+        }
+        int indexOf2 = stickerSet.short_name.toLowerCase(locale).indexOf(str);
+        if (indexOf2 != -1) {
+            if (stickerSet.emojis) {
+                str2 = "t.me/addemoji/";
+            } else {
+                str2 = "t.me/addstickers/";
+            }
+            int length = str2.length() + indexOf2;
+            SpannableString spannableString2 = new SpannableString(str2 + stickerSet.short_name);
+            spannableString2.setSpan(new ar4(xtb.q6, resourceProvider), length, str.length() + length, 0);
+            k9bVar.c.setText(spannableString2);
+        }
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = hh5Var.r;
+        if (tL_messages_stickerSet2 != null) {
+            j = tL_messages_stickerSet2.set.id;
+        } else if (hh5Var.d0(hh5Var.w) != null) {
+            j = hh5Var.d0(hh5Var.w).id;
+        } else {
+            j = 0;
+        }
+        if (tL_messages_stickerSet.set.id != j) {
+            z3 = false;
+        }
+        k9bVar.b(z3, false);
     }
 
     @Override
-    public final void e() {
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        k9b k9bVar;
+        int i2;
+        if (i != 0) {
+            int i3 = xtb.B6;
+            hh5 hh5Var = this.r;
+            gj5 gj5Var = new gj5(this.c, i3, 21, 0, 0, false, false, hh5Var.getResourceProvider());
+            if (hh5Var.O) {
+                i2 = 2131752076;
+            } else {
+                i2 = 2131752075;
+            }
+            gj5Var.setText(pf6.M0(i2, null));
+            k9bVar = gj5Var;
+        } else {
+            k9b k9bVar2 = new k9b(this.c, 3);
+            vub.h(xtb.d6, null, k9bVar2);
+            k9bVar = k9bVar2;
+        }
+        k9bVar.setLayoutParams(new bd9(-1, -2));
+        return new pd9(k9bVar);
     }
 }

@@ -1,5 +1,8 @@
 package defpackage;
+public final class amd {
+    public final dmd a;
 
-import android.os.Parcelable;
-public abstract class amd implements Parcelable.Creator {
+    public amd(dmd dmdVar) {
+        this.a = dmdVar;
+    }
 }

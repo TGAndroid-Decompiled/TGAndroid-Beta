@@ -1,56 +1,48 @@
 package defpackage;
-public final class hn1 implements su2 {
-    public final byte a;
-    public final ov1 b;
 
-    public hn1(ov1 ov1Var, byte b) {
-        this.a = b;
-        this.b = ov1Var;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class hn1 implements Runnable {
+    public final byte a = 0;
+    public final bw1 b;
+    public final zg7 c;
+    public final CharSequence d;
+    public final boolean e;
+
+    public hn1(bw1 bw1Var, zg7 zg7Var, CharSequence charSequence, boolean z) {
+        this.b = bw1Var;
+        this.c = zg7Var;
+        this.d = charSequence;
+        this.e = z;
     }
 
     @Override
-    public final void accept(Object obj) {
+    public final void run() {
         switch (this.a) {
             case 0:
-                Integer num = (Integer) obj;
-                int intValue = num.intValue();
-                ov1 ov1Var = this.b;
-                if (intValue == 0) {
-                    ov1Var.A1 = 0;
-                    ov1Var.id(true);
-                    ov1Var.getMessagesController().B3(ov1Var.l6, ov1Var.c());
-                    return;
-                }
-                ov1Var.id(true);
-                ov1Var.K(num.intValue(), 0, 0, 0, false, true);
-                return;
-            case 1:
-                Integer num2 = (Integer) obj;
-                int intValue2 = num2.intValue();
-                ov1 ov1Var2 = this.b;
-                if (intValue2 == 0) {
-                    ov1Var2.B1 = 0;
-                    ov1Var2.hd(true);
-                    ov1Var2.getMessagesController().A3(ov1Var2.l6, ov1Var2.c());
-                    return;
-                }
-                int i = ov1Var2.B1 - 1;
-                ov1Var2.B1 = i;
-                if (i <= 0) {
-                    ov1Var2.getMessagesController().A3(ov1Var2.l6, ov1Var2.c());
-                }
-                ov1Var2.hd(true);
-                ov1Var2.K(num2.intValue(), 0, 0, 0, false, true);
+                this.b.B9(this.d, this.c, this.e);
                 return;
             default:
-                boolean booleanValue = ((Boolean) obj).booleanValue();
-                ov1 ov1Var3 = this.b;
-                ov1Var3.x7 = booleanValue;
-                if (!booleanValue) {
-                    ov1Var3.N6();
-                    return;
-                }
+                bw1 bw1Var = this.b;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, bw1Var.Da, bw1Var.getParentActivity());
+                String M0 = pf6.M0(2131689472, null);
+                pd pdVar = alertDialog$Builder.a;
+                pdVar.S = M0;
+                String M02 = pf6.M0(2131747545, null);
+                zg7 zg7Var = this.c;
+                alertDialog$Builder.j(M02, new hg(bw1Var, zg7Var, this.d, this.e, (byte) 1));
+                alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+                pdVar.U = pf6.M0(2131745400, null);
+                bw1Var.showDialog(pdVar);
+                zg7Var.z2 = 0;
+                zg7.e1().edit().putInt("secretWebpage2", zg7Var.z2).commit();
                 return;
         }
+    }
+
+    public hn1(bw1 bw1Var, CharSequence charSequence, zg7 zg7Var, boolean z) {
+        this.b = bw1Var;
+        this.d = charSequence;
+        this.c = zg7Var;
+        this.e = z;
     }
 }

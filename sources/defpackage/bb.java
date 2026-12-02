@@ -1,115 +1,38 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class bb extends FrameLayout implements xsb {
-    public final atb a;
-    public final ne0 b;
-    public final LinearLayout c;
-    public final FrameLayout.LayoutParams d;
-    public final TextView e;
-    public final TextView f;
-    public final TextView h;
-    public final ImageView n;
-    public final ya r;
-    public int s;
-    public final Paint w;
-    public boolean x;
+public final class bb extends bec {
+    public static final int b = 0;
 
-    public bb(Context context, atb atbVar) {
-        super(context);
-        this.w = new Paint(1);
-        this.a = atbVar;
-        g4f.b(this, 0.03f, 1.25f);
-        ne0 ne0Var = new ne0(context);
-        this.b = ne0Var;
-        ne0Var.setRoundRadius(gl.M(6.0f));
-        addView(ne0Var, vxe.d(32, 32.0f, 19, 10.0f, 8.0f, 8.0f, 8.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.c = linearLayout;
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 16.0f);
-        textView.setMaxLines(1);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        linearLayout.addView(textView, vxe.r(-1, -2, 51));
-        TextView textView2 = new TextView(context);
-        this.f = textView2;
-        textView2.setTextSize(1, 13.0f);
-        textView2.setMaxLines(1);
-        textView2.setEllipsize(truncateAt);
-        linearLayout.addView(textView2, vxe.t(-1, -2, 51, 0, 3, 0, 0));
-        FrameLayout.LayoutParams d = vxe.d(-1, -2.0f, 19, 64.0f, 0.0f, 70.0f, 0.0f);
-        this.d = d;
-        addView(linearLayout, d);
-        TextView textView3 = new TextView(context);
-        this.h = textView3;
-        textView3.setTextSize(1, 13.0f);
-        textView3.setMaxLines(1);
-        textView3.setEllipsize(truncateAt);
-        textView3.setGravity(5);
-        textView3.setTextAlignment(6);
-        addView(textView3, vxe.d(-2, -2.0f, 21, 64.0f, -10.0f, 12.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.n = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131230878);
-        addView(imageView, vxe.d(32, 32.0f, 21, 8.0f, 8.0f, 8.0f, 8.0f));
-        ya yaVar = new ya(this, getContext(), atbVar, (byte) 0);
-        this.r = yaVar;
-        yaVar.b(-1, etb.d6, etb.k7);
-        yaVar.setDrawUnchecked(false);
-        yaVar.setDrawBackgroundAsArc(3);
-        addView(yaVar, vxe.d(24, 24.0f, 19, 26.0f, 12.0f, 0.0f, 0.0f));
+    static {
+        bec.h(new bec());
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(etb.d6));
-        hashSet.add(Integer.valueOf(etb.G6));
+    public final void b(android.view.View r27, defpackage.cec r28, boolean r29, defpackage.lfc r30, defpackage.qfc r31) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bb.b(android.view.View, cec, boolean, lfc, qfc):void");
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.x) {
-            canvas.drawRect(gl.M(59.0f), getHeight() - Math.max(gl.M(0.66f), 1), getWidth(), getHeight(), this.w);
+    public final boolean c(cec cecVar, cec cecVar2) {
+        if (cecVar.I == cecVar2.I && TextUtils.equals(cecVar.n, cecVar2.n)) {
+            return true;
         }
+        return false;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(56.0f), 1073741824));
-    }
-
-    public void setChecked(boolean z) {
-        this.r.a(z, true);
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new cb(context, stbVar);
     }
 
     @Override
-    public final void updateColors() {
-        int i = etb.d6;
-        atb atbVar = this.a;
-        int v0 = etb.v0(i, atbVar);
-        int v02 = etb.v0(etb.G6, atbVar);
-        this.s = v02;
-        this.e.setTextColor(v02);
-        this.f.setTextColor(etb.v(v0, etb.p1(0.55f, v02)));
-        this.h.setTextColor(etb.p1(0.55f, v02));
-        this.n.setColorFilter(new PorterDuffColorFilter(etb.p1(0.6f, v02), PorterDuff.Mode.SRC_IN));
-        this.w.setColor(etb.p1(0.1f, v02));
-        this.b.invalidate();
+    public final boolean e(cec cecVar, cec cecVar2) {
+        if (cecVar.I == cecVar2.I && TextUtils.isEmpty(cecVar.n) == TextUtils.isEmpty(cecVar2.n)) {
+            return true;
+        }
+        return false;
     }
 }

@@ -1,4 +1,9 @@
 package defpackage;
-public interface gj {
-    void y(int i, int i2, boolean z);
+
+import android.widget.TextView;
+public final class gj extends na6 {
+    @Override
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(sx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+    }
 }

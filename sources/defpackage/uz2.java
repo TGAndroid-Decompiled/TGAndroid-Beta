@@ -1,38 +1,23 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class uz2 extends gdc {
-    public static final int b = 0;
+public final class uz2 {
+    public static final uz2 a;
+    public static final uz2 b;
+    public static final uz2[] c;
 
     static {
-        gdc.h(new gdc());
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        Enum r1 = new Enum("LAZY", 1);
+        ?? r3 = new Enum("ATOMIC", 2);
+        b = r3;
+        c = new uz2[]{r0, r1, r3, new Enum("UNDISPATCHED", 3)};
     }
 
-    @Override
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        r7a r7aVar = (r7a) view;
-        r7aVar.w = (TLRPC.TL_help_country) hdcVar.H;
-        r7aVar.f();
-        r7aVar.setDivider(z);
-        r7aVar.c(hdcVar.e, false);
+    public static uz2 valueOf(String str) {
+        return (uz2) Enum.valueOf(uz2.class, str);
     }
 
-    @Override
-    public final boolean c(hdc hdcVar, hdc hdcVar2) {
-        return hdcVar.J(hdcVar2);
-    }
-
-    @Override
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        r7a r7aVar = new r7a(context, atbVar);
-        r7aVar.setBackground(null);
-        return r7aVar;
-    }
-
-    @Override
-    public final boolean e(hdc hdcVar, hdc hdcVar2) {
-        return hdcVar.K(hdcVar2);
+    public static uz2[] values() {
+        return (uz2[]) c.clone();
     }
 }

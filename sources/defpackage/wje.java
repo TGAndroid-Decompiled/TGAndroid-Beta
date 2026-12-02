@@ -1,26 +1,17 @@
 package defpackage;
-public abstract class wje {
-    public static final void a(qy2 qy2Var, Throwable th) {
-        Throwable runtimeException;
-        for (dk dkVar : uy2.a) {
-            try {
-                dkVar.c(th);
-            } catch (Throwable th2) {
-                if (th == th2) {
-                    runtimeException = th;
-                } else {
-                    runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                    iqe.a(runtimeException, th);
-                }
-                Thread currentThread = Thread.currentThread();
-                currentThread.getUncaughtExceptionHandler().uncaughtException(currentThread, runtimeException);
-            }
+public final class wje implements xv7 {
+    public static final wje a = new Object();
+
+    static {
+        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-        try {
-            iqe.a(th, new fg3(qy2Var));
-        } catch (Throwable unused) {
-        }
-        Thread currentThread2 = Thread.currentThread();
-        currentThread2.getUncaughtExceptionHandler().uncaughtException(currentThread2, th);
+        throw new ClassCastException();
     }
 }

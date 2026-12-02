@@ -1,235 +1,74 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.io.File;
-import java.io.RandomAccessFile;
-import java.lang.reflect.Array;
-import org.telegram.messenger.a;
-public final class a7b extends bg0 {
-    public final byte[] a;
-    public long b;
-    public final long[][] c;
-    public final long[][] d;
-    public final int[][] e;
-    public final int[][] f;
-    public final long[] h;
-    public final int[] n;
-    public final RandomAccessFile r;
-    public final fr5 s;
-    public final apa w;
-    public static final zp3 x = new zp3("statsSaveQueue");
-    public static final ba4 y = new ba4((byte) 2);
-    public static volatile a7b[] E = new a7b[4];
+import android.content.Context;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.ui.ActionBar.e;
+public abstract class a7b extends z6b {
+    public final int w;
+    public final p7b x;
 
-    public a7b(int i) {
-        super(i);
-        SharedPreferences sharedPreferences;
-        RandomAccessFile randomAccessFile;
-        byte[] bArr;
-        this.a = new byte[8];
-        Class cls = Long.TYPE;
-        this.c = (long[][]) Array.newInstance(cls, 3, 8);
-        this.d = (long[][]) Array.newInstance(cls, 3, 8);
-        Class cls2 = Integer.TYPE;
-        this.e = (int[][]) Array.newInstance(cls2, 3, 8);
-        this.f = (int[][]) Array.newInstance(cls2, 3, 8);
-        this.h = new long[3];
-        this.n = new int[3];
-        this.s = new fr5(32);
-        this.w = new apa(this, (byte) 5);
-        File h = a.h();
-        if (i != 0) {
-            h = new File(a.h(), nf4.o(i, "account", "/"));
-            h.mkdirs();
-        }
-        try {
-            RandomAccessFile randomAccessFile2 = new RandomAccessFile(new File(h, "stats2.dat"), "rw");
-            this.r = randomAccessFile2;
-            if (randomAccessFile2.length() > 0) {
-                boolean z = false;
-                for (int i2 = 0; i2 < 3; i2++) {
-                    int i3 = 0;
-                    while (true) {
-                        randomAccessFile = this.r;
-                        bArr = this.a;
-                        if (i3 >= 7) {
-                            break;
-                        }
-                        randomAccessFile.readFully(bArr, 0, 8);
-                        this.c[i2][i3] = b(this.a);
-                        this.r.readFully(this.a, 0, 8);
-                        this.d[i2][i3] = b(this.a);
-                        this.r.readFully(this.a, 0, 4);
-                        this.e[i2][i3] = a(this.a);
-                        this.r.readFully(this.a, 0, 4);
-                        this.f[i2][i3] = a(this.a);
-                        i3++;
+    public a7b(p7b p7bVar, Context context, int i, int i2, lg0 lg0Var) {
+        super(context, i2, lg0Var, null);
+        this.x = p7bVar;
+        this.w = i;
+    }
+
+    @Override
+    public final void b(b7b b7bVar) {
+        int i;
+        p7b p7bVar = this.x;
+        i = ((e) p7bVar).classGuid;
+        b7bVar.a(this.w, i, p7bVar.a.stats_dc, new wp1(p7bVar, this.r, (byte) 1));
+    }
+
+    @Override
+    public final void c() {
+        int i;
+        if (this.r.c <= 0) {
+            performClick();
+            mg0 mg0Var = this.b;
+            if (mg0Var.u0.H) {
+                long selectedDate = mg0Var.getSelectedDate();
+                b7b b7bVar = this.r;
+                if (this.s == 4) {
+                    b7bVar.e = new awa(b7bVar.d, selectedDate);
+                    g(false);
+                } else if (b7bVar.g == null) {
+                } else {
+                    p7b p7bVar = this.x;
+                    p7bVar.c0();
+                    String str = this.r.g + "_" + selectedDate;
+                    pl1 pl1Var = (pl1) p7bVar.V.i(str);
+                    if (pl1Var != null) {
+                        this.r.e = pl1Var;
+                        g(false);
+                        return;
                     }
-                    randomAccessFile.readFully(bArr, 0, 4);
-                    this.n[i2] = a(this.a);
-                    this.r.readFully(this.a, 0, 8);
-                    this.h[i2] = b(this.a);
-                    long[] jArr = this.h;
-                    if (jArr[i2] == 0) {
-                        jArr[i2] = System.currentTimeMillis();
-                        z = true;
+                    TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
+                    tL_loadAsyncGraph.token = this.r.g;
+                    if (selectedDate != 0) {
+                        tL_loadAsyncGraph.x = selectedDate;
+                        tL_loadAsyncGraph.flags |= 1;
                     }
-                }
-                for (int i4 = 0; i4 < 3; i4++) {
-                    this.r.readFully(this.a, 0, 8);
-                    this.c[i4][7] = b(this.a);
-                    this.r.readFully(this.a, 0, 8);
-                    this.d[i4][7] = b(this.a);
-                    this.r.readFully(this.a, 0, 4);
-                    this.e[i4][7] = a(this.a);
-                    this.r.readFully(this.a, 0, 4);
-                    this.f[i4][7] = a(this.a);
-                }
-                if (z) {
-                    m();
-                    return;
-                }
-                return;
-            }
-        } catch (Exception unused) {
-        }
-        if (i == 0) {
-            sharedPreferences = a.b.getSharedPreferences("stats", 0);
-        } else {
-            sharedPreferences = a.b.getSharedPreferences("stats" + i, 0);
-        }
-        boolean z2 = false;
-        for (int i5 = 0; i5 < 3; i5++) {
-            this.n[i5] = sharedPreferences.getInt("callsTotalTime" + i5, 0);
-            this.h[i5] = sharedPreferences.getLong("resetStatsDate" + i5, 0L);
-            for (int i6 = 0; i6 < 8; i6++) {
-                this.c[i5][i6] = sharedPreferences.getLong(m00.h(i5, i6, "sentBytes", "_"), 0L);
-                this.d[i5][i6] = sharedPreferences.getLong(m00.h(i5, i6, "receivedBytes", "_"), 0L);
-                this.e[i5][i6] = sharedPreferences.getInt(m00.h(i5, i6, "sentItems", "_"), 0);
-                this.f[i5][i6] = sharedPreferences.getInt(m00.h(i5, i6, "receivedItems", "_"), 0);
-            }
-            long[] jArr2 = this.h;
-            if (jArr2[i5] == 0) {
-                jArr2[i5] = System.currentTimeMillis();
-                z2 = true;
-            }
-        }
-        if (z2) {
-            m();
-        }
-    }
-
-    public static int a(byte[] bArr) {
-        return (bArr[0] << 24) | ((bArr[1] & 255) << 16) | ((bArr[2] & 255) << 8) | (bArr[3] & 255);
-    }
-
-    public static long b(byte[] bArr) {
-        return ((bArr[0] & 255) << 56) | ((bArr[1] & 255) << 48) | ((bArr[2] & 255) << 40) | ((bArr[3] & 255) << 32) | ((bArr[4] & 255) << 24) | ((bArr[5] & 255) << 16) | ((bArr[6] & 255) << 8) | (bArr[7] & 255);
-    }
-
-    public static a7b c(int i) {
-        a7b a7bVar;
-        a7b a7bVar2 = E[i];
-        if (a7bVar2 == null) {
-            synchronized (a7b.class) {
-                a7bVar = E[i];
-                if (a7bVar == null) {
-                    a7b[] a7bVarArr = E;
-                    a7b a7bVar3 = new a7b(i);
-                    a7bVarArr[i] = a7bVar3;
-                    a7bVar = a7bVar3;
+                    ?? obj = new Object();
+                    p7bVar.Z = obj;
+                    p7bVar.T.getClass();
+                    obj.a = RecyclerView.S(this);
+                    mg0Var.u0.d(true, false);
+                    int i2 = this.w;
+                    int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(tL_loadAsyncGraph, new ts8(this, str, obj, (byte) 21), null, null, 0, p7bVar.a.stats_dc, 1, true);
+                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
+                    i = ((e) p7bVar).classGuid;
+                    connectionsManager.bindRequestToGuid(sendRequest, i);
                 }
             }
-            return a7bVar;
         }
-        return a7bVar2;
     }
 
-    public final long d(int i, int i2) {
-        long[][] jArr = this.d;
-        if (i2 == 1) {
-            long[] jArr2 = jArr[i];
-            return ((((jArr2[6] - jArr2[5]) - jArr2[3]) - jArr2[2]) - jArr2[4]) - jArr2[7];
-        }
-        return jArr[i][i2];
-    }
-
-    public final long e(int i, int i2) {
-        long[][] jArr = this.c;
-        if (i2 == 1) {
-            long[] jArr2 = jArr[i];
-            return ((((jArr2[6] - jArr2[5]) - jArr2[3]) - jArr2[2]) - jArr2[4]) - jArr2[7];
-        }
-        return jArr[i][i2];
-    }
-
-    public final void f(int i, int i2, long j) {
-        long[] jArr = this.d[i];
-        jArr[i2] = jArr[i2] + j;
-        m();
-    }
-
-    public final void g(int i, int i2, int i3) {
-        int[] iArr = this.f[i];
-        iArr[i2] = iArr[i2] + i3;
-        m();
-    }
-
-    public final void h(int i, int i2, long j) {
-        long[] jArr = this.c[i];
-        jArr[i2] = jArr[i2] + j;
-        m();
-    }
-
-    public final void i(int i, int i2, int i3) {
-        int[] iArr = this.e[i];
-        iArr[i2] = iArr[i2] + i3;
-        m();
-    }
-
-    public final byte[] j(int i) {
-        byte[] bArr = this.a;
-        bArr[0] = (byte) (i >>> 24);
-        bArr[1] = (byte) (i >>> 16);
-        bArr[2] = (byte) (i >>> 8);
-        bArr[3] = (byte) i;
-        return bArr;
-    }
-
-    public final byte[] k(long j) {
-        byte[] bArr = this.a;
-        bArr[0] = (byte) (j >>> 56);
-        bArr[1] = (byte) (j >>> 48);
-        bArr[2] = (byte) (j >>> 40);
-        bArr[3] = (byte) (j >>> 32);
-        bArr[4] = (byte) (j >>> 24);
-        bArr[5] = (byte) (j >>> 16);
-        bArr[6] = (byte) (j >>> 8);
-        bArr[7] = (byte) j;
-        return bArr;
-    }
-
-    public final void l(int i) {
-        this.h[i] = System.currentTimeMillis();
-        for (int i2 = 0; i2 < 8; i2++) {
-            this.c[i][i2] = 0;
-            this.d[i][i2] = 0;
-            this.e[i][i2] = 0;
-            this.f[i][i2] = 0;
-        }
-        this.n[i] = 0;
-        m();
-    }
-
-    public final void m() {
-        long currentTimeMillis = System.currentTimeMillis();
-        ba4 ba4Var = y;
-        if (Math.abs(currentTimeMillis - ((Long) ba4Var.get()).longValue()) >= 2000) {
-            ba4Var.set(Long.valueOf(currentTimeMillis));
-            zp3 zp3Var = x;
-            apa apaVar = this.w;
-            zp3Var.a(apaVar);
-            zp3Var.c(apaVar);
-        }
+    @Override
+    public final void f() {
+        this.x.c0();
     }
 }

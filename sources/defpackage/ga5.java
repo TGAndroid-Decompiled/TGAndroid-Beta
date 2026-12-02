@@ -1,17 +1,41 @@
 package defpackage;
+public final class ga5 extends kp {
+    public final ed5 c;
 
-import org.telegram.ui.LaunchActivity;
-public final class ga5 extends xx8 {
-    public final jc5 t1;
-
-    public ga5(jc5 jc5Var, LaunchActivity launchActivity, cb5 cb5Var, rb5 rb5Var, fa5 fa5Var) {
-        super(launchActivity, cb5Var, rb5Var, fa5Var);
-        this.t1 = jc5Var;
+    public ga5(ed5 ed5Var) {
+        this.c = ed5Var;
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.t1.b.invalidate();
+    public final int i(int i) {
+        int i2;
+        zc5 zc5Var;
+        int i3;
+        int i4;
+        int i5;
+        if (ed5.q5) {
+            i2 = 6;
+        } else {
+            i2 = 2;
+        }
+        if (!ed5.r5 && i >= (i3 = (zc5Var = this.c.E1).H) && i < (i4 = zc5Var.I)) {
+            int i6 = i4 - i3;
+            if (i == i4 - 1 && (ed5.q5 || i6 % 2 != 0)) {
+                i5 = 2;
+            } else {
+                i5 = 1;
+            }
+            if (ed5.q5) {
+                if (i6 == 1) {
+                    return 6;
+                }
+                if (i6 != 2) {
+                    return 2;
+                }
+                return 3;
+            }
+            return i5;
+        }
+        return i2;
     }
 }

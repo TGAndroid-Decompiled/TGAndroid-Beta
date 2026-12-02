@@ -1,35 +1,152 @@
 package defpackage;
 
-import org.telegram.messenger.video.VideoPlayerHolderBase;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
-public final class vv extends VideoPlayerHolderBase {
-    public final wv a;
+import org.telegram.ui.o;
+public final class vv extends View implements yrb, pw {
+    public final sm5 a;
+    public final px b;
+    public nw c;
+    public final int d;
+    public int e;
+    public TL_iv.pageBlockRelatedArticles f;
 
-    public vv(wv wvVar) {
-        this.a = wvVar;
+    public vv(Activity activity, sm5 sm5Var, px pxVar) {
+        super(activity);
+        this.d = ol.M(18.0f);
+        this.a = sm5Var;
+        this.b = pxVar;
     }
 
     @Override
-    public final boolean needRepeat() {
+    public int getBoundLeft() {
+        nw nwVar = this.c;
+        if (nwVar == null) {
+            return -1;
+        }
+        int i = nwVar.s;
+        return op8.h(this.a, 18.0f, nwVar.m() + i);
+    }
+
+    @Override
+    public int getBoundRight() {
+        nw nwVar = this.c;
+        if (nwVar == null) {
+            return -1;
+        }
+        int i = nwVar.s;
+        return op8.C(this.a, 18.0f, nwVar.n() + i);
+    }
+
+    @Override
+    public int getLastLineBoundRight() {
+        nw nwVar = this.c;
+        if (nwVar == null) {
+            return -1;
+        }
+        int i = nwVar.s;
+        return op8.C(this.a, 18.0f, nwVar.o() + i);
+    }
+
+    public int getMinWidth() {
+        return op8.a(this);
+    }
+
+    @Override
+    public final void k(ArrayList arrayList) {
+        nw nwVar = this.c;
+        if (nwVar != null) {
+            arrayList.add(nwVar);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        nw nwVar = this.c;
+        if (nwVar != null) {
+            nwVar.k(this);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        nw nwVar = this.c;
+        if (nwVar != null) {
+            nwVar.h(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (this.f != null && this.c != null) {
+            canvas.save();
+            canvas.translate(this.d, this.e);
+            o.s(this.a, canvas, this, 0);
+            this.c.d(canvas, this);
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
+        accessibilityNodeInfo.setEnabled(true);
+        accessibilityNodeInfo.setClickable(false);
+        accessibilityNodeInfo.setLongClickable(false);
+        nw nwVar = this.c;
+        if (nwVar == null) {
+            return;
+        }
+        accessibilityNodeInfo.setText(o.f(2131754852, o.g(this.a, this.b, nwVar)));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        vv vvVar;
+        int size = View.MeasureSpec.getSize(i);
+        TL_iv.pageBlockRelatedArticles pageblockrelatedarticles = this.f;
+        if (pageblockrelatedarticles != null) {
+            TL_iv.pageBlockRelatedArticles pageblockrelatedarticles2 = this.f;
+            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+            px pxVar = this.b;
+            vvVar = this;
+            nw n = o.n(this.a, vvVar, null, pageblockrelatedarticles.title, size - ol.M(52.0f), 0, pageblockrelatedarticles2, alignment, 1, pxVar);
+            vvVar.c = n;
+            if (n != null) {
+                vvVar.e = ((ol.M(32.0f) - vvVar.c.d.getHeight()) / 2) + ol.M(6.0f);
+            }
+        } else {
+            vvVar = this;
+        }
+        if (vvVar.c != null) {
+            vvVar.setMeasuredDimension(size, ol.M(38.0f));
+            nw nwVar = vvVar.c;
+            nwVar.s = vvVar.d;
+            nwVar.w = vvVar.e;
+            return;
+        }
+        vvVar.setMeasuredDimension(size, 1);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) && !super.onTouchEvent(motionEvent)) {
+            return false;
+        }
         return true;
     }
 
-    @Override
-    public final void onRenderedFirstFrame() {
-        super.onRenderedFirstFrame();
-        if (!this.firstFrameRendered) {
-            this.firstFrameRendered = true;
-            wv wvVar = this.a;
-            wvVar.n.setAlpha(1.0f);
-            TL_iv.pageBlockVideo pageblockvideo = wvVar.M;
-            if (pageblockvideo != null) {
-                xl5 xl5Var = wvVar.a;
-                fl6 fl6Var = xl5Var.E;
-                long j = pageblockvideo.video_id;
-                xv a = xv.a(xl5Var.x, wvVar);
-                wvVar.c(a);
-                fl6Var.k(j, a);
-            }
-        }
+    public void setBlock(TL_iv.pageBlockRelatedArticles pageblockrelatedarticles) {
+        this.f = pageblockrelatedarticles;
+        requestLayout();
     }
 }

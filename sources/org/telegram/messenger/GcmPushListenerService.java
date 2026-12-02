@@ -8,24 +8,24 @@ public class GcmPushListenerService extends FirebaseMessagingService {
     public static final int n = 0;
 
     @Override
-    public final void c(qe9 qe9Var) {
+    public final void c(gf9 gf9Var) {
         long parseLong;
-        Bundle bundle = qe9Var.a;
+        Bundle bundle = gf9Var.a;
         String string = bundle.getString("from");
-        if (qe9Var.b == null) {
-            ?? vqaVar = new vqa(0);
+        if (gf9Var.b == null) {
+            ?? lraVar = new lra(0);
             for (String str : bundle.keySet()) {
                 Object obj = bundle.get(str);
                 if (obj instanceof String) {
                     String str2 = (String) obj;
                     if (!str.startsWith("google.") && !str.startsWith("gcm.") && !str.equals("from") && !str.equals("message_type") && !str.equals("collapse_key")) {
-                        vqaVar.put(str, str2);
+                        lraVar.put(str, str2);
                     }
                 }
             }
-            qe9Var.b = vqaVar;
+            gf9Var.b = lraVar;
         }
-        HashMap hashMap = new HashMap(qe9Var.b);
+        HashMap hashMap = new HashMap(gf9Var.b);
         Object obj2 = bundle.get("google.sent_time");
         if (obj2 instanceof Long) {
             parseLong = ((Long) obj2).longValue();
@@ -39,14 +39,14 @@ public class GcmPushListenerService extends FirebaseMessagingService {
             }
             parseLong = 0;
         }
-        if (r11.a) {
-            zd4.b("FCM received data: " + hashMap + " from: " + string);
+        if (d21.a) {
+            ve4.b("FCM received data: " + hashMap + " from: " + string);
         }
         PushListenerController.processRemoteMessage(2, (String) hashMap.get("p"), parseLong);
     }
 
     @Override
     public final void d(String str) {
-        gl.d3(new uv2(str, (byte) 5));
+        ol.d3(new nw2(str, (byte) 5));
     }
 }

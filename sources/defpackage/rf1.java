@@ -1,28 +1,34 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-public final class rf1 implements Runnable {
-    public final kg1 a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public final View e;
-    public final float f;
-    public final float h;
+import android.animation.ValueAnimator;
+public final class rf1 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final sf1 b;
 
-    public rf1(kg1 kg1Var, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, View view, float f, float f2) {
-        this.a = kg1Var;
-        this.b = arrayList;
-        this.c = arrayList2;
-        this.d = arrayList3;
-        this.e = view;
-        this.f = f;
-        this.h = f2;
+    public rf1(sf1 sf1Var, byte b) {
+        this.a = b;
+        this.b = sf1Var;
     }
 
     @Override
-    public final void run() {
-        this.a.T0(this.b, this.c, this.d, this.e, this.f, this.h);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        sf1 sf1Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sf1Var.n = floatValue;
+                sf1Var.f.setTranslationX(floatValue * ol.M(16.0f));
+                sf1Var.d.setAlpha(sf1Var.n);
+                return;
+            default:
+                sf1Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int i = xtb.z6;
+                stb stbVar = sf1Var.b;
+                int f = lo2.f(sf1Var.F, xtb.v0(i, stbVar), xtb.v0(xtb.n6, stbVar));
+                sf1Var.e.b(f);
+                sf1Var.f.setTextColor(f);
+                return;
+        }
     }
 }

@@ -1,27 +1,38 @@
 package defpackage;
 
-import android.content.DialogInterface;
+import android.view.KeyEvent;
+import android.view.View;
 import org.telegram.ui.o;
-public final class jt implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final o b;
+public final class jt implements gj8, cc9, k8 {
+    public final o a;
 
-    public jt(o oVar, byte b) {
-        this.a = b;
-        this.b = oVar;
+    public jt(o oVar) {
+        this.a = oVar;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        o oVar = this.b;
-        switch (b) {
-            case 0:
-                oVar.l0 = null;
-                return;
-            default:
-                oVar.c.e(true);
-                return;
+    public final void a(float[] fArr) {
+        o oVar = this.a;
+        fArr[0] = oVar.K0;
+        fArr[1] = oVar.v0[0].b.getMeasuredHeight();
+    }
+
+    @Override
+    public final boolean c(int i, View view) {
+        if (view instanceof uv) {
+            lx lxVar = ((uv) view).n;
+            this.a.X(lxVar.a.articles.get(lxVar.b).url);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void j(KeyEvent keyEvent) {
+        o oVar;
+        m8 m8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (oVar = this.a).I) != null && m8Var.isShowing()) {
+            oVar.I.d(true);
         }
     }
 }

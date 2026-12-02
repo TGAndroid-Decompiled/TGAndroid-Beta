@@ -1,48 +1,37 @@
 package defpackage;
 
-import java.util.Map;
-import java.util.Set;
-public abstract class thd implements cpd {
-    public transient pfd a;
-    public transient e3 b;
-
-    public final Map a() {
-        e3 e3Var = this.b;
-        if (e3Var == null) {
-            vhd vhdVar = (vhd) this;
-            e3 e3Var2 = new e3(vhdVar, vhdVar.c, (byte) 2);
-            this.b = e3Var2;
-            return e3Var2;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class thd extends n35 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        return e3Var;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        if (queryLocalInterface instanceof sgd) {
+            return (sgd) queryLocalInterface;
+        }
+        return new sgd(iBinder);
     }
 
-    public final Set b() {
-        pfd pfdVar = this.a;
-        if (pfdVar == null) {
-            vhd vhdVar = (vhd) this;
-            pfd pfdVar2 = new pfd(vhdVar, vhdVar.c);
-            this.a = pfdVar2;
-            return pfdVar2;
-        }
-        return pfdVar;
+    @Override
+    public final int i() {
+        return 12600000;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof cpd)) {
-            return false;
-        }
-        return a().equals(((thd) ((cpd) obj)).a());
+    @Override
+    public final String l() {
+        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
     }
 
-    public final int hashCode() {
-        return ((oq2) ((e3) a()).d).hashCode();
+    @Override
+    public final String n() {
+        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
     }
 
-    public final String toString() {
-        return ((oq2) ((e3) a()).d).toString();
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

@@ -1,22 +1,15 @@
 package defpackage;
 
-import java.util.concurrent.locks.AbstractOwnableSynchronizer;
-public final class tu5 extends AbstractOwnableSynchronizer implements Runnable {
-    public final mbc a;
+import android.app.Activity;
+import android.view.View;
+public interface tu5 {
+    void I(ls6 ls6Var, pkc pkcVar, boolean z, int i, boolean z2, long j);
 
-    public tu5(mbc mbcVar) {
-        this.a = mbcVar;
-    }
+    int getClassGuid();
 
-    public final void a(Thread thread) {
-        setExclusiveOwnerThread(thread);
-    }
+    View getFragmentView();
 
-    public final String toString() {
-        return this.a.toString();
-    }
+    Activity getParentActivity();
 
-    @Override
-    public final void run() {
-    }
+    boolean y();
 }

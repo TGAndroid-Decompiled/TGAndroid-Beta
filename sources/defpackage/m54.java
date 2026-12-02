@@ -1,30 +1,43 @@
 package defpackage;
-public interface m54 {
-    void A(o54 o54Var);
 
-    void B(boolean z);
+import java.util.Arrays;
+public final class m54 {
+    public final q54 a;
+    public final byte[] b;
 
-    void C();
+    public m54(q54 q54Var, byte[] bArr) {
+        if (q54Var != null) {
+            if (bArr != null) {
+                this.a = q54Var;
+                this.b = bArr;
+                return;
+            }
+            h7d.j("bytes is null");
+            throw null;
+        }
+        h7d.j("encoding is null");
+        throw null;
+    }
 
-    void d(boolean z);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof m54)) {
+            return false;
+        }
+        m54 m54Var = (m54) obj;
+        if (!this.a.equals(m54Var.a)) {
+            return false;
+        }
+        return Arrays.equals(this.b, m54Var.b);
+    }
 
-    void e(boolean z);
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
+    }
 
-    void f();
-
-    void g();
-
-    boolean i(o54 o54Var);
-
-    void j(boolean z);
-
-    boolean o();
-
-    boolean p();
-
-    void u(float f, float f2, float[] fArr);
-
-    int[] v(o54 o54Var);
-
-    void x();
+    public final String toString() {
+        return "EncodedPayload{encoding=" + this.a + ", bytes=[...]}";
+    }
 }

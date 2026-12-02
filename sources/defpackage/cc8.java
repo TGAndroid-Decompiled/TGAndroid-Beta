@@ -1,49 +1,40 @@
 package defpackage;
+public final class cc8 {
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final float f;
+    public final float g;
+    public final float h;
+    public final float i;
 
-import android.view.KeyEvent;
-public final class cc8 implements bw4, k8, gj {
-    public final byte a;
-    public final gc8 b;
-
-    public cc8(gc8 gc8Var, byte b) {
-        this.a = b;
-        this.b = gc8Var;
+    public cc8(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9) {
+        this.a = f;
+        this.b = f4;
+        this.c = f7;
+        this.d = f2;
+        this.e = f5;
+        this.f = f8;
+        this.g = f3;
+        this.h = f6;
+        this.i = f9;
     }
 
-    @Override
-    public final boolean c(rr6 rr6Var) {
-        byte b = this.a;
-        gc8 gc8Var = this.b;
-        switch (b) {
-            case 0:
-                return gc8Var.b.containsValue(rr6Var);
-            default:
-                return gc8Var.b.containsValue(rr6Var);
+    public static cc8 a(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
+        float f9 = ((f - f3) + f5) - f7;
+        float f10 = ((f2 - f4) + f6) - f8;
+        if (f9 == 0.0f && f10 == 0.0f) {
+            return new cc8(f3 - f, f5 - f3, f, f4 - f2, f6 - f4, f2, 0.0f, 0.0f, 1.0f);
         }
-    }
-
-    @Override
-    public final void m(KeyEvent keyEvent) {
-        gc8 gc8Var;
-        m8 m8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (gc8Var = this.b).L) != null && m8Var.isShowing()) {
-            gc8Var.L.d(true);
-        }
-    }
-
-    @Override
-    public final void y(int i, int i2, boolean z) {
-        byte b = this.a;
-        gc8 gc8Var = this.b;
-        switch (b) {
-            case 3:
-                gc8Var.a0(gc8Var.b, gc8Var.c, z, i);
-                gc8Var.finishFragment();
-                return;
-            default:
-                gc8Var.a0(gc8Var.b, gc8Var.c, z, i);
-                gc8Var.finishFragment();
-                return;
-        }
+        float f11 = f3 - f5;
+        float f12 = f7 - f5;
+        float f13 = f4 - f6;
+        float f14 = f8 - f6;
+        float f15 = (f11 * f14) - (f12 * f13);
+        float c = z00.c(f12, f10, f14 * f9, f15);
+        float c2 = z00.c(f9, f13, f11 * f10, f15);
+        return new cc8((c * f3) + (f3 - f), (c2 * f7) + (f7 - f), f, (c * f4) + (f4 - f2), (c2 * f8) + (f8 - f2), f2, c, c2, 1.0f);
     }
 }

@@ -1,168 +1,269 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.io.Closeable;
+import android.content.Context;
+import android.os.Build;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-import java.util.TreeMap;
-import org.telegram.ui.Dictation.DictationAsr;
-public final class scb {
-    public static un3 A;
-    public static final long[] y = {30000, 90000};
-    public static String z;
-    public final String b;
-    public final qcb c;
-    public final Runnable e;
-    public un3 f;
-    public int g;
-    public boolean h;
-    public long l;
-    public long m;
-    public ocb n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public boolean r;
-    public ncb t;
-    public rc1 u;
-    public float v;
-    public cn1 w;
-    public qxa x;
-    public final Set a = DesugarCollections.synchronizedSet(new HashSet());
-    public int d = -1;
-    public final TreeMap i = new TreeMap();
-    public final HashMap j = new HashMap();
-    public long k = Long.MAX_VALUE;
-    public final ArrayList s = new ArrayList();
+public abstract class scb extends goc {
+    public final qcb A0;
+    public ArrayList B0;
+    public jb8 C0;
+    public boolean D0;
+    public boolean E0;
+    public int F0;
+    public int G0;
+    public Runnable H0;
+    public final mb8 I0;
+    public int J0;
+    public int K0;
+    public float L0;
+    public boolean M0;
+    public final ppa N0;
+    public final hib O0;
+    public int P0;
+    public final ArrayList Q0;
+    public float R0;
+    public long x0;
+    public ArrayList y0;
+    public int z0;
 
-    public scb(qcb qcbVar, long j, long j2, Runnable runnable) {
-        this.c = qcbVar;
-        this.e = runnable;
-        this.l = j;
-        this.m = j2;
-        String str = qcbVar.o() + "|" + j;
-        this.b = str;
-        if (str.equals(z)) {
-            this.f = A;
+    public scb(int i, Context context, hib hibVar, w73 w73Var) {
+        super(context);
+        boolean z;
+        this.B0 = new ArrayList();
+        this.E0 = true;
+        xhb xhbVar = (xhb) this;
+        this.N0 = new ppa(xhbVar, (byte) 7);
+        this.P0 = -1;
+        this.Q0 = new ArrayList();
+        this.z0 = i;
+        this.I0 = new mb8(context);
+        this.O0 = hibVar;
+        qcb qcbVar = new qcb(xhbVar, context, hibVar, w73Var);
+        this.A0 = qcbVar;
+        setAdapter(qcbVar);
+        xoa xoaVar = new xoa(xhbVar, (byte) 18);
+        if (this.n0 != null) {
+            z = false;
         } else {
-            new Thread(new x30(this, j, j2, qcbVar, (byte) 16), "StoryCaptions").start();
+            z = true;
         }
+        this.n0 = xoaVar;
+        setChildrenDrawingOrderEnabled(true);
+        this.p0 = (byte) 1;
+        this.o0 = (byte) 2;
+        if (z) {
+            s();
+        }
+        setOffscreenPageLimit(0);
+        b(new aq8(xhbVar, hibVar, (byte) 1));
+        setOverScrollMode(2);
     }
 
-    public static int a(long j) {
-        return (int) (Math.max(0L, j) / 30000);
-    }
-
-    public static float[] b(defpackage.qcb r39, long r40, long r42, long[] r44, defpackage.scb r45) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.scb.b(qcb, long, long, long[], scb):float[]");
-    }
-
-    public static long d(int[] iArr, int i) {
-        return iArr[((i + 1) << 2) + 2] - iArr[(i << 2) + 3];
-    }
-
-    public static int g(int i, int i2, float[] fArr) {
-        int max = Math.max(0, i);
-        int min = Math.min(fArr.length, i2);
-        int max2 = Math.max(0, Math.min(fArr.length, (max + min) / 2));
-        double d = Double.MAX_VALUE;
-        while (true) {
-            int i3 = max + 1600;
-            if (i3 <= min) {
-                double d2 = 0.0d;
-                for (int i4 = max; i4 < i3; i4++) {
-                    float f = fArr[i4];
-                    d2 += f * f;
-                }
-                if (d2 < d) {
-                    max2 = max + 800;
-                    d = d2;
-                }
-                max += 800;
-            } else {
-                return max2;
+    public static boolean C(ArrayList arrayList, ArrayList arrayList2) {
+        if (arrayList == null) {
+            if (arrayList2 == null) {
+                return true;
             }
-        }
-    }
-
-    public static float k(float[] fArr, float[] fArr2, int i, int i2) {
-        return (fArr[i2 + 1] - fArr[i]) - fArr2[i];
-    }
-
-    public final void c() {
-        int i;
-        Closeable[] closeableArr;
-        this.h = true;
-        i();
-        synchronized (this.a) {
-            closeableArr = (Closeable[]) this.a.toArray(new Closeable[0]);
-        }
-        for (Closeable closeable : closeableArr) {
-            try {
-                closeable.close();
-            } catch (Throwable unused) {
+        } else if (arrayList2 == null || arrayList.size() != arrayList2.size()) {
+            return false;
+        } else {
+            for (int i = 0; i < arrayList.size(); i++) {
+                if (arrayList.get(i) != arrayList2.get(i)) {
+                    return false;
+                }
             }
-        }
-    }
-
-    public final boolean e(int i) {
-        mcb mcbVar = (mcb) this.i.get(Integer.valueOf(i));
-        if ((mcbVar != null && mcbVar.c) || i * 30000 >= this.k) {
             return true;
         }
         return false;
     }
 
-    public final void f() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.scb.f():void");
+    public final void A() {
+        boolean z = false;
+        int i = 0;
+        while (true) {
+            if (i < getChildCount()) {
+                rcb rcbVar = (rcb) getChildAt(i);
+                if (rcbVar.d && !rcbVar.a.I1.a()) {
+                    break;
+                }
+                i++;
+            } else {
+                z = true;
+                break;
+            }
+        }
+        this.O0.c(z);
     }
 
-    public final void h(long j, long j2, ncb ncbVar) {
-        this.t = ncbVar;
-        if (this.f != null) {
-            this.l = j;
-            this.m = j2;
-            this.o = true;
-            this.r = false;
-            ArrayList arrayList = this.s;
-            if (!arrayList.isEmpty()) {
-                ncbVar.a(arrayList);
+    public final void B() {
+        if (this.P0 >= 0) {
+            for (int i = 0; i < getChildCount(); i++) {
+                if (((Integer) getChildAt(i).getTag()).intValue() == getCurrentItem() && getCurrentItem() == this.P0) {
+                    rcb rcbVar = (rcb) getChildAt(i);
+                    if (!rcbVar.d) {
+                        this.P0 = -1;
+                        rcbVar.a(true);
+                        ArrayList arrayList = this.y0;
+                        ob8 ob8Var = rcbVar.a;
+                        long j = rcbVar.b;
+                        if (arrayList != null) {
+                            ArrayList arrayList2 = rcbVar.c;
+                            ob8Var.v1 = j;
+                            ob8Var.t1 = arrayList2;
+                            ob8Var.g0(0);
+                        } else {
+                            ob8Var.R0(0, j);
+                        }
+                    }
+                }
             }
-            f();
         }
     }
 
-    public final void i() {
-        this.g++;
-        cn1 cn1Var = this.w;
-        if (cn1Var != null) {
-            cn1Var.run();
-            this.w = null;
-        }
-        Iterator it = this.i.values().iterator();
-        while (it.hasNext()) {
-            if (!((mcb) it.next()).c) {
-                it.remove();
-            }
-        }
-        this.p = false;
-        this.o = false;
-        j();
-        this.t = null;
+    public final void D(int r7, long r8, java.util.ArrayList r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.scb.D(int, long, java.util.ArrayList):void");
     }
 
-    public final void j() {
-        qxa qxaVar = this.x;
-        if (qxaVar != null) {
-            DictationAsr.W(qxaVar);
-            this.x = null;
-            ncb ncbVar = this.t;
-            if (ncbVar != null) {
-                ncbVar.c(0L, 0L, false);
+    public final boolean E(boolean z) {
+        hib hibVar = this.O0;
+        boolean z2 = false;
+        if (z) {
+            int currentItem = getCurrentItem();
+            ArrayList arrayList = this.y0;
+            if (arrayList == null) {
+                arrayList = this.B0;
             }
+            if (currentItem < arrayList.size() - 1) {
+                int currentItem2 = getCurrentItem() + 1;
+                if (hibVar.a && Build.VERSION.SDK_INT < 33) {
+                    z2 = true;
+                }
+                x(currentItem2, !z2);
+                return true;
+            }
+        }
+        if (z || getCurrentItem() <= 0) {
+            return false;
+        }
+        int currentItem3 = getCurrentItem() - 1;
+        if (hibVar.a && Build.VERSION.SDK_INT < 33) {
+            z2 = true;
+        }
+        x(currentItem3, !z2);
+        return true;
+    }
+
+    public final void F() {
+        boolean z;
+        for (int i = 0; i < getChildCount(); i++) {
+            ob8 ob8Var = (ob8) ((FrameLayout) getChildAt(i)).getChildAt(0);
+            if (((Integer) getChildAt(i).getTag()).intValue() == getCurrentItem() && !ob8Var.N3) {
+                z = true;
+            } else {
+                z = false;
+            }
+            ob8Var.setActive(z);
+        }
+    }
+
+    public long getCurrentDialogId() {
+        if (this.y0 != null) {
+            return this.x0;
+        }
+        if (getCurrentItem() < this.B0.size()) {
+            return ((Long) this.B0.get(getCurrentItem())).longValue();
+        }
+        return 0L;
+    }
+
+    public ob8 getCurrentPeerView() {
+        for (int i = 0; i < getChildCount(); i++) {
+            if (((Integer) getChildAt(i).getTag()).intValue() == getCurrentItem()) {
+                return (ob8) ((FrameLayout) getChildAt(i)).getChildAt(0);
+            }
+        }
+        return null;
+    }
+
+    public ArrayList<Long> getDialogIds() {
+        return this.B0;
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.E0 && !this.M0) {
+            try {
+                return super.onInterceptTouchEvent(motionEvent);
+            } catch (Exception e) {
+                ve4.g(e, true);
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.D0) {
+            this.D0 = false;
+            ob8 currentPeerView = getCurrentPeerView();
+            if (currentPeerView != null) {
+                jb8 jb8Var = this.C0;
+                yhb yhbVar = (yhb) jb8Var;
+                yhbVar.a(currentPeerView.getSelectedPosition(), currentPeerView.getCurrentPeer());
+            }
+        }
+        B();
+        F();
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.E0 && !this.M0) {
+            return super.onTouchEvent(motionEvent);
+        }
+        if (this.M0) {
+            if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public void setDelegate(jb8 jb8Var) {
+        this.C0 = jb8Var;
+    }
+
+    public void setHorizontalProgressToDismiss(float f) {
+        if (Math.abs(f) <= 1.0f && this.R0 != f) {
+            this.R0 = f;
+            setCameraDistance(getWidth() * 15);
+            float f2 = 0.0f;
+            if (f < 0.0f) {
+                f2 = getWidth();
+            }
+            setPivotX(f2);
+            setPivotY(getHeight() * 0.5f);
+            setRotationY(f * 90.0f);
+        }
+    }
+
+    public void setKeyboardHeight(int i) {
+        if (this.F0 != i) {
+            this.F0 = i;
+            ob8 currentPeerView = getCurrentPeerView();
+            if (currentPeerView != null) {
+                currentPeerView.requestLayout();
+            }
+        }
+    }
+
+    public void setPaused(boolean z) {
+        for (int i = 0; i < getChildCount(); i++) {
+            ((ob8) ((FrameLayout) getChildAt(i)).getChildAt(0)).setPaused(z);
         }
     }
 }

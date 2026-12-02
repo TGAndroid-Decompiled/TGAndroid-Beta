@@ -1,105 +1,38 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
-public final class wo2 implements ohc {
-    public final byte a;
-    public final ap2 b;
+import java.util.HashMap;
+public final class wo2 {
+    public static final wo2 a;
+    public static final HashMap b;
+    public static final wo2[] c;
+    wo2 EF0;
 
-    public wo2(ap2 ap2Var, byte b) {
-        this.a = b;
-        this.b = ap2Var;
+    static {
+        Enum r0 = new Enum("X86_32", 0);
+        Enum r1 = new Enum("X86_64", 1);
+        Enum r3 = new Enum("ARM_UNKNOWN", 2);
+        Enum r5 = new Enum("PPC", 3);
+        Enum r7 = new Enum("PPC64", 4);
+        Enum r9 = new Enum("ARMV6", 5);
+        Enum r11 = new Enum("ARMV7", 6);
+        ?? r13 = new Enum("UNKNOWN", 7);
+        a = r13;
+        Enum r15 = new Enum("ARMV7S", 8);
+        Enum r2 = new Enum("ARM64", 9);
+        c = new wo2[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r2};
+        HashMap hashMap = new HashMap(4);
+        b = hashMap;
+        hashMap.put("armeabi-v7a", r11);
+        hashMap.put("armeabi", r9);
+        hashMap.put("arm64-v8a", r2);
+        hashMap.put("x86", r0);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        ArrayList<TL_communities.CommunityPeer> arrayList;
-        String str;
-        String str2;
-        int i;
-        TLRPC.ChatPhoto chatPhoto;
-        byte b = this.a;
-        int i2 = 0;
-        ap2 ap2Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error != null) {
-                    p31.b0(ap2Var).g0(tL_error, false);
-                    return;
-                }
-                return;
-            default:
-                ArrayList arrayList2 = (ArrayList) obj;
-                qec qecVar = (qec) obj2;
-                arrayList2.add(hdc.l(140, ap2Var.s));
-                if (ae2.y(1, ap2Var.J)) {
-                    TLRPC.Chat chat = ap2Var.J;
-                    if (chat != null && (chatPhoto = chat.photo) != null && !(chatPhoto instanceof TLRPC.TL_chatPhotoEmpty)) {
-                        i = 2131751809;
-                    } else {
-                        i = 2131751808;
-                    }
-                    hdc c = hdc.c(141, 2131232516, ue6.M0(i, null));
-                    c.r = true;
-                    arrayList2.add(c);
-                    arrayList2.add(hdc.F(2, gl.M(14.0f)));
-                    arrayList2.add(hdc.u(0, ue6.M0(2131751831, null)));
-                    arrayList2.add(hdc.j(7, ap2Var.r));
-                    arrayList2.add(hdc.F(1, gl.M(14.0f)));
-                }
-                if (ae2.w(2, ap2Var.J)) {
-                    arrayList2.add(hdc.u(3, ue6.M0(2131751829, null)));
-                    hdc z = hdc.z(150, ue6.M0(2131751800, null), ue6.M0(2131751799, null));
-                    z.M(ap2Var.n);
-                    arrayList2.add(z);
-                    hdc z2 = hdc.z(151, ue6.M0(2131751798, null), ue6.M0(2131751797, null));
-                    z2.M(!ap2Var.n);
-                    arrayList2.add(z2);
-                    arrayList2.add(hdc.F(4, gl.M(14.0f)));
-                }
-                if (ae2.N(ap2Var.J)) {
-                    String M0 = ue6.M0(2131751922, null);
-                    TLRPC.ChatFull chatFull = ap2Var.K;
-                    String str3 = "";
-                    if (chatFull == null) {
-                        str = "";
-                    } else {
-                        str = Integer.toString(chatFull.admins_count);
-                    }
-                    arrayList2.add(hdc.d(142, 2131232057, M0, str));
-                    String M02 = ue6.M0(2131751852, null);
-                    TLRPC.ChatFull chatFull2 = ap2Var.K;
-                    if (chatFull2 == null) {
-                        str2 = "";
-                    } else {
-                        str2 = Integer.toString(chatFull2.requests_pending);
-                    }
-                    arrayList2.add(hdc.d(143, 2131231034, M02, str2));
-                    String M03 = ue6.M0(2131751838, null);
-                    TLRPC.ChatFull chatFull3 = ap2Var.K;
-                    if (chatFull3 != null) {
-                        str3 = Integer.toString(chatFull3.kicked_count);
-                    }
-                    arrayList2.add(hdc.d(144, 2131232423, M03, str3));
-                }
-                arrayList2.add(hdc.F(5, gl.M(14.0f)));
-                hdc c2 = hdc.c(146, 2131232184, ue6.M0(2131751875, null));
-                c2.r = true;
-                arrayList2.add(c2);
-                TLRPC.ChatFull chatFull4 = ap2Var.K;
-                if (chatFull4 != null && (arrayList = chatFull4.linked_peers) != null) {
-                    int size = arrayList.size();
-                    while (i2 < size) {
-                        TL_communities.CommunityPeer communityPeer = arrayList.get(i2);
-                        i2++;
-                        arrayList2.add(hdc.x(ap2Var.getMessagesController().b2(bh3.n(communityPeer.peer))));
-                    }
-                    return;
-                }
-                return;
-        }
+    public static wo2 valueOf(String str) {
+        return (wo2) Enum.valueOf(wo2.class, str);
+    }
+
+    public static wo2[] values() {
+        return (wo2[]) c.clone();
     }
 }

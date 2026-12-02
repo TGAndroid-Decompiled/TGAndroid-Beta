@@ -1,25 +1,33 @@
 package defpackage;
-public final class j11 {
-    public static final j11 a;
-    public static final j11 b;
-    public static final j11 c;
-    public static final j11[] d;
+public class j11 {
+    public Runnable a;
+    public Runnable b;
+    public Runnable c;
 
-    static {
-        ?? r0 = new Enum("SUSPEND", 0);
-        a = r0;
-        ?? r1 = new Enum("DROP_OLDEST", 1);
-        b = r1;
-        ?? r3 = new Enum("DROP_LATEST", 2);
-        c = r3;
-        d = new j11[]{r0, r1, r3};
+    public final void a(boolean z) {
+        Runnable runnable = this.b;
+        if (runnable != null) {
+            runnable.run();
+        }
+        c(z);
     }
 
-    public static j11 valueOf(String str) {
-        return (j11) Enum.valueOf(j11.class, str);
+    public void b() {
+        c(false);
     }
 
-    public static j11[] values() {
-        return (j11[]) d.clone();
+    public void c(boolean z) {
+        Runnable runnable = this.c;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+    public void d() {
+        Runnable runnable = this.a;
+        if (runnable != null) {
+            runnable.run();
+            this.a = null;
+        }
     }
 }

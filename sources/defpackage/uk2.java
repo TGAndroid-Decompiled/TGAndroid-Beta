@@ -1,63 +1,52 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public abstract class uk2 extends Drawable {
-    public final Paint a;
-    public long b;
-    public final RectF c;
-    public float d;
-    public boolean e;
-    public int f;
-    public int g;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class uk2 extends c4 {
+    public static final Parcelable.Creator<uk2> CREATOR = new j17((byte) 28);
+    public final int a;
+    public final String b;
 
-    public uk2(float f) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.c = new RectF();
-        this.g = 255;
-        paint.setColor(-1);
-        paint.setStrokeWidth(gl.M(f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStyle(Paint.Style.STROKE);
-        this.f = gl.M(8.0f);
+    public uk2(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
-    public int a() {
-        return etb.w0(null, etb.fg, false);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof uk2)) {
+            return false;
+        }
+        uk2 uk2Var = (uk2) obj;
+        if (uk2Var.a == this.a && q1f.a(uk2Var.b, this.b)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void draw(android.graphics.Canvas r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uk2.draw(android.graphics.Canvas):void");
+    public final int hashCode() {
+        return this.a;
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return gl.M(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return gl.M(24.0f);
+    public final String toString() {
+        int i = this.a;
+        int length = String.valueOf(i).length();
+        String str = this.b;
+        StringBuilder sb = new StringBuilder(length + 1 + String.valueOf(str).length());
+        sb.append(i);
+        sb.append(":");
+        sb.append(str);
+        return sb.toString();
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public uk2() {
-        this(2.0f);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        w4f.l(parcel, 2, this.b);
+        w4f.s(parcel, r);
     }
 }

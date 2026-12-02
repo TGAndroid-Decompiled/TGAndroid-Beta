@@ -1,142 +1,105 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
 import java.util.HashSet;
-public class s7a extends FrameLayout implements xsb {
-    public int a;
-    public final atb b;
-    public final ImageView c;
-    public final TextView d;
-    public Runnable e;
-    public final qd0 f;
-    public final Paint h;
+public final class s7a extends lz0 implements as7 {
+    public final int O1;
+    public final t2b P1;
+    public final HashSet Q1;
+    public final r94 R1;
+    public final FrameLayout S1;
+    public final a61 T1;
+    public cy5 U1;
+    public final y25 V1;
+    public final y25 W1;
+    public lfc X1;
+    public fu5 Y1;
+    public boolean Z1;
+    public int a2;
 
-    public s7a(Context context, atb atbVar) {
-        super(context);
-        int i;
-        float f;
-        float f2;
-        this.h = new Paint(1);
-        this.b = atbVar;
-        TextView textView = new TextView(context);
-        this.d = textView;
-        zo8.v(textView, 1, 20.0f);
-        if (ue6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        textView.setGravity(i);
-        int i2 = etb.j5;
-        cub.X(textView, i2, atbVar);
-        boolean z = ue6.a0;
-        if (z) {
-            f = 16.0f;
-        } else {
-            f = 53.0f;
-        }
-        if (z) {
-            f2 = 53.0f;
-        } else {
-            f2 = 16.0f;
-        }
-        addView(textView, vxe.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        qd0 qd0Var = new qd0(false);
-        this.f = qd0Var;
-        imageView.setImageDrawable(qd0Var);
-        int v0 = etb.v0(i2, atbVar);
-        this.a = v0;
-        qd0Var.a(v0);
-        qd0Var.b(etb.v0(i2, atbVar));
-        qd0Var.k = 220.0f;
-        addView(imageView, vxe.d(24, 24.0f, (ue6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
-        imageView.setOnClickListener(new is8(this, (byte) 21));
+    public s7a(org.telegram.ui.ActionBar.e r20, long r21, int r23, defpackage.g71 r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s7a.<init>(org.telegram.ui.ActionBar.e, long, int, g71):void");
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int v0 = etb.v0(etb.d7, this.b);
-        Paint paint = this.h;
-        paint.setColor(v0);
-        canvas.drawRect(0.0f, getHeight() - gl.f1(), getWidth(), getHeight(), paint);
-    }
-
-    public int getHeaderHeight() {
-        return gl.M(56.0f);
+    public final lc9 B0(mc9 mc9Var) {
+        lfc lfcVar = new lfc(mc9Var, getContext(), this.a, 0, false, new rn8(this, (byte) 19), this.H0);
+        this.X1 = lfcVar;
+        lfcVar.r = false;
+        return lfcVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(getHeaderHeight(), 1073741824));
+    public final CharSequence E0() {
+        return pf6.M0(2131750200, null);
     }
 
-    public void setBackImage(int i) {
-        this.c.setImageResource(i);
+    public final void T0() {
+        this.j1.setPadding(ol.M(9.0f) + this.Y1.a + this.s0, 0, ol.M(9.0f) + this.Y1.c + this.s0, this.Y1.d);
+        fu5 fu5Var = this.Y1;
+        int i = fu5Var.a;
+        int i2 = this.s0;
+        int i3 = fu5Var.d;
+        this.S1.setPadding(i + i2, 0, fu5Var.c + i2, i3);
     }
 
-    public void setCloseImageVisible(boolean z) {
-        int i;
-        float f;
-        float f2;
-        if (z) {
-            i = 0;
-        } else {
-            i = 8;
-        }
-        this.c.setVisibility(i);
-        boolean z2 = ue6.a0;
-        if (!z2 && z) {
-            f = 53.0f;
-        } else {
-            f = 22.0f;
-        }
-        if (z2 && z) {
-            f2 = 53.0f;
-        } else {
-            f2 = 22.0f;
-        }
-        this.d.setLayoutParams(vxe.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
-    }
-
-    public void setOnCloseClickListener(Runnable runnable) {
-        this.e = runnable;
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.d.setText(charSequence);
-    }
-
-    @Override
-    public final void updateColors() {
-        qd0 qd0Var = this.f;
-        if (qd0Var != null) {
-            try {
-                int v0 = etb.v0(etb.j5, this.b);
-                if (v0 != this.a) {
-                    this.a = v0;
-                    qd0Var.a(v0);
-                    qd0Var.b(v0);
-                    ImageView imageView = this.c;
-                    if (imageView != null) {
-                        imageView.invalidate();
-                    }
+    public final boolean U0() {
+        mc9 mc9Var = this.j1;
+        if (mc9Var != null && mc9Var.H) {
+            for (int i = 0; i < mc9Var.getChildCount(); i++) {
+                if (mc9Var.getChildAt(i) instanceof ln4) {
+                    return true;
                 }
-            } catch (Exception e) {
-                zd4.g(e, true);
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final e9d V(e9d e9dVar) {
+        this.Y1 = ol.I0(e9dVar, false);
+        T0();
+        return e9d.b;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        lfc lfcVar;
+        if (i == es7.H3 && (lfcVar = this.X1) != null) {
+            lfcVar.O(true);
+            if (U0()) {
+                this.P1.a();
             }
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void dismiss() {
+        es7.f(this.a).n(this, es7.H3);
+        super.dismiss();
+    }
+
+    @Override
+    public final void l0() {
+        super.l0();
+        try {
+            y25 y25Var = this.V1;
+            if (y25Var != null) {
+                y25Var.a(xtb.v0(xtb.d6, this.H0));
+            }
+            y25 y25Var2 = this.W1;
+            if (y25Var2 != null) {
+                y25Var2.a(xtb.v0(xtb.a7, this.H0));
+            }
+            int v0 = xtb.v0(xtb.a7, this.H0);
+            if (this.Z1 && v0 == this.a2) {
+                return;
+            }
+            this.Z1 = true;
+            this.a2 = v0;
+            o0(v0);
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
     }
 }

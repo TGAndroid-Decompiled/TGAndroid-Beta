@@ -1,5 +1,3 @@
 package defpackage;
-
-import java.util.NoSuchElementException;
-public final class wk2 extends NoSuchElementException {
+public abstract class wk2 {
 }

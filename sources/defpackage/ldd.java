@@ -1,16 +1,8 @@
 package defpackage;
+public abstract class ldd extends ged {
+    public abstract bb4[] f(ddd dddVar);
 
-import android.os.Build;
-public abstract class ldd {
-    public static final int a;
+    public abstract boolean g(ddd dddVar);
 
-    static {
-        int i;
-        if (Build.VERSION.SDK_INT >= 31) {
-            i = 33554432;
-        } else {
-            i = 0;
-        }
-        a = i;
-    }
+    public abstract int h(ddd dddVar);
 }

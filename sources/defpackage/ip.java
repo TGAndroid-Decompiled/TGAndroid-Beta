@@ -1,207 +1,247 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.Bitmap;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.RippleDrawable;
-import android.net.Uri;
-import android.util.AttributeSet;
-import android.widget.ImageButton;
-import android.widget.ImageView;
-public class ip extends ImageButton {
-    public final ow4 a;
-    public final jp b;
+import android.view.ActionMode;
+import android.view.KeyEvent;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.MotionEvent;
+import android.view.SearchEvent;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
+import android.view.accessibility.AccessibilityEvent;
+import java.util.ArrayList;
+import java.util.List;
+public final class ip implements Window.Callback {
+    public final Window.Callback a;
+    public boolean b;
     public boolean c;
+    public boolean d;
+    public final np e;
 
-    public ip(Context context, AttributeSet attributeSet, int i) {
-        super(context, attributeSet, i);
-        dyb.a(context);
-        this.c = false;
-        gwb.a(getContext(), this);
-        ow4 ow4Var = new ow4(this);
-        this.a = ow4Var;
-        ow4Var.h(attributeSet, i);
-        jp jpVar = new jp(this);
-        this.b = jpVar;
-        jpVar.t(attributeSet, i);
+    public ip(np npVar, Window.Callback callback) {
+        this.e = npVar;
+        if (callback != null) {
+            this.a = callback;
+        } else {
+            of6.i("Window callback may not be null");
+            throw null;
+        }
+    }
+
+    public final void a(Window.Callback callback) {
+        try {
+            this.b = true;
+            callback.onContentChanged();
+        } finally {
+            this.b = false;
+        }
+    }
+
+    public final boolean b(int i, Menu menu) {
+        return this.a.onMenuOpened(i, menu);
+    }
+
+    public final void c(int i, Menu menu) {
+        this.a.onPanelClosed(i, menu);
+    }
+
+    public final void d(List list, Menu menu, int i) {
+        e8d.a(this.a, list, menu, i);
     }
 
     @Override
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        ow4 ow4Var = this.a;
-        if (ow4Var != null) {
-            ow4Var.b();
-        }
-        jp jpVar = this.b;
-        if (jpVar != null) {
-            jpVar.d();
-        }
-    }
-
-    public ColorStateList getSupportBackgroundTintList() {
-        ow4 ow4Var = this.a;
-        if (ow4Var != null) {
-            return ow4Var.f();
-        }
-        return null;
-    }
-
-    public PorterDuff.Mode getSupportBackgroundTintMode() {
-        ow4 ow4Var = this.a;
-        if (ow4Var != null) {
-            return ow4Var.g();
-        }
-        return null;
-    }
-
-    public ColorStateList getSupportImageTintList() {
-        k44 k44Var;
-        jp jpVar = this.b;
-        if (jpVar == null || (k44Var = (k44) jpVar.d) == null) {
-            return null;
-        }
-        return (ColorStateList) k44Var.c;
-    }
-
-    public PorterDuff.Mode getSupportImageTintMode() {
-        k44 k44Var;
-        jp jpVar = this.b;
-        if (jpVar == null || (k44Var = (k44) jpVar.d) == null) {
-            return null;
-        }
-        return (PorterDuff.Mode) k44Var.d;
+    public final boolean dispatchGenericMotionEvent(MotionEvent motionEvent) {
+        return this.a.dispatchGenericMotionEvent(motionEvent);
     }
 
     @Override
-    public final boolean hasOverlappingRendering() {
-        if (!(((ImageView) this.b.c).getBackground() instanceof RippleDrawable) && super.hasOverlappingRendering()) {
-            return true;
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        boolean z = this.c;
+        Window.Callback callback = this.a;
+        if (z) {
+            return callback.dispatchKeyEvent(keyEvent);
         }
-        return false;
+        if (!this.e.i(keyEvent) && !callback.dispatchKeyEvent(keyEvent)) {
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public void setBackgroundDrawable(Drawable drawable) {
-        super.setBackgroundDrawable(drawable);
-        ow4 ow4Var = this.a;
-        if (ow4Var != null) {
-            ow4Var.i();
-        }
+    public final boolean dispatchKeyShortcutEvent(android.view.KeyEvent r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ip.dispatchKeyShortcutEvent(android.view.KeyEvent):boolean");
     }
 
     @Override
-    public void setBackgroundResource(int i) {
-        super.setBackgroundResource(i);
-        ow4 ow4Var = this.a;
-        if (ow4Var != null) {
-            ow4Var.j(i);
-        }
+    public final boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
+        return this.a.dispatchPopulateAccessibilityEvent(accessibilityEvent);
     }
 
     @Override
-    public void setImageBitmap(Bitmap bitmap) {
-        super.setImageBitmap(bitmap);
-        jp jpVar = this.b;
-        if (jpVar != null) {
-            jpVar.d();
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return this.a.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean dispatchTrackballEvent(MotionEvent motionEvent) {
+        return this.a.dispatchTrackballEvent(motionEvent);
+    }
+
+    @Override
+    public final void onActionModeFinished(ActionMode actionMode) {
+        this.a.onActionModeFinished(actionMode);
+    }
+
+    @Override
+    public final void onActionModeStarted(ActionMode actionMode) {
+        this.a.onActionModeStarted(actionMode);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        this.a.onAttachedToWindow();
+    }
+
+    @Override
+    public final void onContentChanged() {
+        if (this.b) {
+            this.a.onContentChanged();
         }
     }
 
     @Override
-    public void setImageDrawable(Drawable drawable) {
-        jp jpVar = this.b;
-        if (jpVar != null && drawable != null && !this.c) {
-            jpVar.b = drawable.getLevel();
+    public final boolean onCreatePanelMenu(int i, Menu menu) {
+        if (i == 0 && !(menu instanceof d67)) {
+            return false;
         }
-        super.setImageDrawable(drawable);
-        if (jpVar != null) {
-            jpVar.d();
-            if (!this.c) {
-                ImageView imageView = (ImageView) jpVar.c;
-                if (imageView.getDrawable() != null) {
-                    imageView.getDrawable().setLevel(jpVar.b);
+        return this.a.onCreatePanelMenu(i, menu);
+    }
+
+    @Override
+    public final View onCreatePanelView(int i) {
+        return this.a.onCreatePanelView(i);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        this.a.onDetachedFromWindow();
+    }
+
+    @Override
+    public final boolean onMenuItemSelected(int i, MenuItem menuItem) {
+        return this.a.onMenuItemSelected(i, menuItem);
+    }
+
+    @Override
+    public final boolean onMenuOpened(int i, Menu menu) {
+        i8d p;
+        b(i, menu);
+        if (i == 108 && (p = this.e.p()) != null) {
+            ArrayList arrayList = p.m;
+            if (true != p.l) {
+                p.l = true;
+                if (arrayList.size() > 0) {
+                    arrayList.get(0).getClass();
+                    rkc.c();
+                    return false;
                 }
             }
         }
+        return true;
     }
 
     @Override
-    public void setImageLevel(int i) {
-        super.setImageLevel(i);
-        this.c = true;
-    }
-
-    @Override
-    public void setImageResource(int i) {
-        jp jpVar = this.b;
-        ImageView imageView = (ImageView) jpVar.c;
-        if (i != 0) {
-            Drawable a = wwd.a(imageView.getContext(), i);
-            if (a != null) {
-                js3.a(a);
+    public final void onPanelClosed(int i, Menu menu) {
+        if (this.d) {
+            this.a.onPanelClosed(i, menu);
+            return;
+        }
+        c(i, menu);
+        np npVar = this.e;
+        if (i == 108) {
+            i8d p = npVar.p();
+            if (p != null) {
+                ArrayList arrayList = p.m;
+                if (p.l) {
+                    p.l = false;
+                    if (arrayList.size() > 0) {
+                        arrayList.get(0).getClass();
+                        rkc.c();
+                    }
+                }
             }
-            imageView.setImageDrawable(a);
+        } else if (i == 0) {
+            mp o = npVar.o(i);
+            if (o.m) {
+                npVar.h(o, false);
+            }
+        }
+    }
+
+    @Override
+    public final void onPointerCaptureChanged(boolean z) {
+        f8d.a(this.a, z);
+    }
+
+    @Override
+    public final boolean onPreparePanel(int i, View view, Menu menu) {
+        d67 d67Var;
+        if (menu instanceof d67) {
+            d67Var = (d67) menu;
         } else {
-            imageView.setImageDrawable(null);
+            d67Var = null;
         }
-        jpVar.d();
+        if (i == 0 && d67Var == null) {
+            return false;
+        }
+        if (d67Var != null) {
+            d67Var.x = true;
+        }
+        boolean onPreparePanel = this.a.onPreparePanel(i, view, menu);
+        if (d67Var != null) {
+            d67Var.x = false;
+        }
+        return onPreparePanel;
     }
 
     @Override
-    public void setImageURI(Uri uri) {
-        super.setImageURI(uri);
-        jp jpVar = this.b;
-        if (jpVar != null) {
-            jpVar.d();
+    public final void onProvideKeyboardShortcuts(List list, Menu menu, int i) {
+        d67 d67Var = this.e.o(0).h;
+        if (d67Var != null) {
+            d(list, d67Var, i);
+        } else {
+            d(list, menu, i);
         }
     }
 
-    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        ow4 ow4Var = this.a;
-        if (ow4Var != null) {
-            ow4Var.p(colorStateList);
-        }
+    @Override
+    public final boolean onSearchRequested(SearchEvent searchEvent) {
+        return d8d.a(this.a, searchEvent);
     }
 
-    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        ow4 ow4Var = this.a;
-        if (ow4Var != null) {
-            ow4Var.q(mode);
-        }
+    @Override
+    public final void onWindowAttributesChanged(WindowManager.LayoutParams layoutParams) {
+        this.a.onWindowAttributesChanged(layoutParams);
     }
 
-    public void setSupportImageTintList(ColorStateList colorStateList) {
-        jp jpVar = this.b;
-        if (jpVar != null) {
-            k44 k44Var = (k44) jpVar.d;
-            k44 k44Var2 = k44Var;
-            if (k44Var == null) {
-                Object obj = new Object();
-                jpVar.d = obj;
-                k44Var2 = obj;
-            }
-            k44Var2.c = colorStateList;
-            k44Var2.b = true;
-            jpVar.d();
-        }
+    @Override
+    public final void onWindowFocusChanged(boolean z) {
+        this.a.onWindowFocusChanged(z);
     }
 
-    public void setSupportImageTintMode(PorterDuff.Mode mode) {
-        jp jpVar = this.b;
-        if (jpVar != null) {
-            k44 k44Var = (k44) jpVar.d;
-            k44 k44Var2 = k44Var;
-            if (k44Var == null) {
-                Object obj = new Object();
-                jpVar.d = obj;
-                k44Var2 = obj;
-            }
-            k44Var2.d = mode;
-            k44Var2.a = true;
-            jpVar.d();
-        }
+    @Override
+    public final android.view.ActionMode onWindowStartingActionMode(android.view.ActionMode.Callback r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ip.onWindowStartingActionMode(android.view.ActionMode$Callback, int):android.view.ActionMode");
+    }
+
+    @Override
+    public final boolean onSearchRequested() {
+        return this.a.onSearchRequested();
+    }
+
+    @Override
+    public final ActionMode onWindowStartingActionMode(ActionMode.Callback callback) {
+        return null;
     }
 }

@@ -1,80 +1,73 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class si4 extends tb9 {
-    public final zi4 c;
+import android.animation.ValueAnimator;
+import android.view.View;
+public final class si4 extends yd3 {
+    public final aj4 F;
 
-    public si4(zi4 zi4Var) {
-        this.c = zi4Var;
+    public si4(aj4 aj4Var) {
+        this.F = aj4Var;
     }
 
     @Override
-    public final boolean D(zc9 zc9Var) {
-        return true;
-    }
-
-    @Override
-    public final int b() {
-        zi4 zi4Var = this.c;
-        ArrayList arrayList = zi4Var.f;
-        if (arrayList.isEmpty()) {
-            return 0;
-        }
-        return arrayList.size() + (!zi4Var.O ? 1 : 0);
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i >= this.c.f.size()) {
-            return 3;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void t(zc9 zc9Var, int i) {
-        boolean z;
-        boolean z2;
-        if (zc9Var.f == 0) {
-            tg3 tg3Var = (tg3) zc9Var.a;
-            zi4 zi4Var = this.c;
-            z77 z77Var = (z77) zi4Var.f.get(i);
-            tg3Var.P = zi4Var.q0;
-            tg3Var.e0(z77.B0(z77Var.k), z77Var, z77Var.k.date, false, false);
-            if (i != b() - 1) {
-                z = true;
-            } else {
-                z = false;
+    public final void C(pd9 pd9Var, xd3 xd3Var) {
+        super.C(pd9Var, xd3Var);
+        View view = pd9Var.a;
+        if (view instanceof yi4) {
+            yi4 yi4Var = (yi4) view;
+            if (yi4Var.x) {
+                ValueAnimator valueAnimator = yi4Var.a;
+                if (valueAnimator != null) {
+                    valueAnimator.removeAllListeners();
+                    yi4Var.a.removeAllUpdateListeners();
+                    yi4Var.a.cancel();
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat.addUpdateListener(new ri4(yi4Var, (byte) 0));
+                ofFloat.addListener(new ei2(yi4Var, (byte) 23));
+                yi4Var.a = ofFloat;
+                ofFloat.setDuration(this.e);
+                ofFloat.start();
             }
-            tg3Var.t2 = z;
-            if (tg3Var.getMessage() != null && tg3Var.getMessage().e1() == z77Var.e1()) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            tg3Var.getViewTreeObserver().addOnPreDrawListener(new n42(this, tg3Var, z77Var, z2, (byte) 1));
         }
     }
 
     @Override
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        rm3 rm3Var;
-        ?? r2;
-        if (i != 0) {
-            if (i != 3) {
-                r2 = new m85(viewGroup.getContext(), null);
-                r2.setText(ue6.M0(2131745471, null));
-                return rw6.h(r2, r2, -1, -2);
-            }
-            ?? rm4Var = new rm4(viewGroup.getContext(), null);
-            rm4Var.setIsSingleCell(true);
-            rm4Var.setViewType(1);
-            rm3Var = rm4Var;
-        } else {
-            rm3Var = new rm3((byte) 1, viewGroup.getContext(), true);
+    public final void f(pd9 pd9Var) {
+        super.f(pd9Var);
+        View view = pd9Var.a;
+        view.setTranslationX(0.0f);
+        if (view instanceof yi4) {
+            ((yi4) view).a();
         }
-        r2 = rm3Var;
-        return rw6.h(r2, r2, -1, -2);
+    }
+
+    @Override
+    public final void m() {
+        boolean isEmpty = this.p.isEmpty();
+        boolean isEmpty2 = this.r.isEmpty();
+        boolean isEmpty3 = this.s.isEmpty();
+        boolean isEmpty4 = this.q.isEmpty();
+        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.1f);
+            ofFloat.addUpdateListener(new yh4(this, (byte) 2));
+            ofFloat.setDuration(this.e);
+            ofFloat.start();
+        }
+        super.m();
+    }
+
+    @Override
+    public final boolean r(defpackage.pd9 r23, defpackage.w59 r24, int r25, int r26, int r27, int r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.si4.r(pd9, w59, int, int, int, int):boolean");
+    }
+
+    @Override
+    public final void x(pd9 pd9Var) {
+        pd9Var.a.setTranslationX(0.0f);
+        View view = pd9Var.a;
+        if (view instanceof yi4) {
+            ((yi4) view).a();
+        }
     }
 }

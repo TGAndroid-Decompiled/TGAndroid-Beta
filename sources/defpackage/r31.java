@@ -1,84 +1,135 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.os.RemoteException;
-import java.util.List;
-public final class r31 extends Binder {
-    public final or5 a;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class r31 extends n21 implements ptb {
+    public final stb a;
+    public Runnable b;
+    public Runnable c;
+    public t31 d;
+    public final TextView e;
+    public boolean f;
+    public final Drawable h;
+    public final Drawable n;
 
-    public r31(List list) {
-        this.a = or5.q(list);
-    }
-
-    public static or5 a(IBinder iBinder) {
-        int readInt;
-        if (iBinder instanceof r31) {
-            return ((r31) iBinder).a;
+    public r31(stb stbVar, Context context, boolean z, boolean z2) {
+        super(context);
+        int w0;
+        float f;
+        float f2;
+        this.a = stbVar;
+        int i = xtb.xj;
+        if (stbVar != null) {
+            w0 = stbVar.i(i);
+        } else {
+            w0 = xtb.w0(null, i, false);
         }
-        lr5 p = or5.p();
-        int i = 0;
-        int i2 = 1;
-        while (i2 != 0) {
-            Parcel obtain = Parcel.obtain();
-            Parcel obtain2 = Parcel.obtain();
-            try {
-                obtain.writeInt(i);
-                try {
-                    iBinder.transact(1, obtain, obtain2, 0);
-                    while (true) {
-                        readInt = obtain2.readInt();
-                        if (readInt == 1) {
-                            Bundle readBundle = obtain2.readBundle();
-                            readBundle.getClass();
-                            p.c(readBundle);
-                            i++;
-                        }
-                    }
-                    obtain2.recycle();
-                    obtain.recycle();
-                    i2 = readInt;
-                } catch (RemoteException e) {
-                    throw new RuntimeException(e);
-                }
-            } catch (Throwable th) {
-                obtain2.recycle();
-                obtain.recycle();
-                throw th;
+        if (z) {
+            TextView textView = new TextView(context);
+            this.e = textView;
+            textView.setBackground(xtb.f0((w0 & 16777215) | 419430400, 7, -1));
+            this.h = textView.getBackground();
+            wt2.t(textView, 1, 14.0f);
+            op8.x(textView, i, stbVar, null, 2131743526);
+            textView.setGravity(16);
+            if (z2) {
+                f = 34.0f;
+            } else {
+                f = 12.0f;
             }
+            if (pf6.a0) {
+                f2 = 12.0f;
+            } else {
+                f2 = f;
+                f = 12.0f;
+            }
+            j9f.a(textView, f2, 8.0f, f, 8.0f);
+            addView(textView, tye.i(-2.0f, -2.0f, 16, 8.0f, 0.0f, 8.0f, 0.0f));
         }
-        return p.f();
+        if (z2) {
+            ImageView imageView = new ImageView(getContext());
+            imageView.setImageResource(2131231006);
+            vub.s(imageView, i, stbVar, PorterDuff.Mode.MULTIPLY);
+            if (!z) {
+                imageView.setBackground(xtb.f0((w0 & 16777215) | 419430400, 1, -1));
+                this.n = imageView.getBackground();
+            }
+            j9f.a(imageView, 0.0f, 12.0f, 0.0f, 12.0f);
+            addView(imageView, tye.h(56.0f, 48.0f, 16));
+        }
+        setOnClickListener(new k1(this, (byte) 24));
     }
 
     @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 1) {
-            return super.onTransact(i, parcel, parcel2, i2);
+    public final void c() {
+        this.d = null;
+        Runnable runnable = this.c;
+        if (runnable != null && !this.f) {
+            runnable.run();
         }
-        int i3 = 0;
-        if (parcel2 == null) {
-            return false;
+    }
+
+    @Override
+    public final void d(t31 t31Var) {
+        this.d = t31Var;
+    }
+
+    public final void e(String str) {
+        TextView textView = this.e;
+        if (textView != null) {
+            textView.setText(str);
         }
-        or5 or5Var = this.a;
-        int size = or5Var.size();
-        int readInt = parcel.readInt();
-        while (true) {
-            if (readInt < size) {
-                if (parcel2.dataSize() < a61.a) {
-                    parcel2.writeInt(1);
-                    parcel2.writeBundle((Bundle) or5Var.get(readInt));
-                    readInt++;
-                } else {
-                    i3 = 2;
-                    break;
-                }
-            } else {
-                break;
+    }
+
+    public final void f() {
+        if (this.d != null) {
+            this.f = true;
+            Runnable runnable = this.b;
+            if (runnable != null) {
+                runnable.run();
+            }
+            t31 t31Var = this.d;
+            if (t31Var != null) {
+                t31Var.b();
             }
         }
-        parcel2.writeInt(i3);
-        return true;
+    }
+
+    @Override
+    public final void updateColors() {
+        int w0;
+        Drawable drawable;
+        try {
+            int i = xtb.xj;
+            stb stbVar = this.a;
+            if (stbVar != null) {
+                w0 = stbVar.i(i);
+            } else {
+                w0 = xtb.w0(null, i, false);
+            }
+            int i2 = (w0 & 16777215) | 419430400;
+            TextView textView = this.e;
+            if (textView != null && (drawable = this.h) != null && textView.getBackground() == drawable) {
+                xtb.F1(drawable, i2, true);
+            }
+            Drawable drawable2 = this.n;
+            if (drawable2 != null) {
+                xtb.F1(drawable2, i2, true);
+            }
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public r31(stb stbVar, Context context, boolean z) {
+        this(stbVar, context, z, !z);
     }
 }

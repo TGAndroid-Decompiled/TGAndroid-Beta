@@ -1,52 +1,76 @@
 package defpackage;
 
+import android.accounts.Account;
 import android.content.Context;
+import android.os.Bundle;
 import android.os.IBinder;
 import android.os.IInterface;
-import android.os.Parcel;
-import java.util.HashMap;
-public abstract class fhd {
-    public static final oh6 a = new oh6("CastDynamiteModule", null);
+import android.os.Looper;
+import android.text.TextUtils;
+public final class fhd extends n35 {
+    public final Context F;
+    public final byte G;
+    public final String H;
+    public final boolean I;
+    public final boolean J;
 
-    public static yhd a(Context context, zd1 zd1Var, bnd bndVar, HashMap hashMap) {
-        yhd o9dVar;
-        aid b = b(context);
-        jv7 jv7Var = new jv7(context.getApplicationContext());
-        Parcel R = b.R();
-        tqd.d(R, jv7Var);
-        tqd.c(R, zd1Var);
-        tqd.d(R, bndVar);
-        R.writeMap(hashMap);
-        Parcel T = b.T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i = uhd.b;
-        if (readStrongBinder == null) {
-            o9dVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastContext");
-            if (queryLocalInterface instanceof yhd) {
-                o9dVar = (yhd) queryLocalInterface;
-            } else {
-                o9dVar = new o9d(readStrongBinder, "com.google.android.gms.cast.framework.ICastContext", (byte) 3);
-            }
-        }
-        T.recycle();
-        return o9dVar;
+    public fhd(int i, zf4 zf4Var, u35 u35Var, v35 v35Var, Context context, Looper looper) {
+        super(4, zf4Var, u35Var, v35Var, context, looper);
+        this.F = context;
+        this.G = i;
+        this.H = null;
+        this.I = true;
+        this.J = true;
     }
 
-    public static aid b(Context context) {
-        try {
-            IBinder b = du3.c(context, du3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
-            if (b == null) {
-                return null;
-            }
-            IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.cast.framework.internal.ICastDynamiteModule");
-            if (queryLocalInterface instanceof aid) {
-                return (aid) queryLocalInterface;
-            }
-            return new o9d(b, "com.google.android.gms.cast.framework.internal.ICastDynamiteModule", (byte) 3);
-        } catch (au3 e) {
-            throw new Exception(e);
+    public final Bundle B() {
+        String packageName = this.F.getPackageName();
+        Bundle bundle = new Bundle();
+        bundle.putInt("com.google.android.gms.wallet.EXTRA_ENVIRONMENT", this.G);
+        bundle.putBoolean("com.google.android.gms.wallet.EXTRA_USING_ANDROID_PAY_BRAND", this.J);
+        bundle.putString("androidPackageName", packageName);
+        String str = this.H;
+        if (!TextUtils.isEmpty(str)) {
+            bundle.putParcelable("com.google.android.gms.wallet.EXTRA_BUYER_ACCOUNT", new Account(str, "com.google"));
         }
+        bundle.putInt("com.google.android.gms.wallet.EXTRA_THEME", this.I ? 1 : 0);
+        return bundle;
+    }
+
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.wallet.internal.IOwService");
+        if (queryLocalInterface instanceof eof) {
+            return (eof) queryLocalInterface;
+        }
+        return new eof(iBinder);
+    }
+
+    @Override
+    public final bb4[] f() {
+        return vvd.b;
+    }
+
+    @Override
+    public final int i() {
+        return 12600000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.wallet.internal.IOwService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.wallet.service.BIND";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

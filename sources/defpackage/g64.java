@@ -1,21 +1,53 @@
 package defpackage;
-public final class g64 extends i64 {
-    public final jb1 c;
-    public final k64 d;
 
-    public g64(k64 k64Var, long j, jb1 jb1Var) {
-        super(j);
-        this.d = k64Var;
-        this.c = jb1Var;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class g64 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final j64 b;
+
+    public g64(j64 j64Var, byte b) {
+        this.a = b;
+        this.b = j64Var;
     }
 
     @Override
-    public final void run() {
-        this.c.C(this.d);
-    }
-
-    @Override
-    public final String toString() {
-        return super.toString() + this.c;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        j64 j64Var = this.b;
+        switch (b) {
+            case 0:
+                if (animator == j64Var.c0) {
+                    j64Var.c0 = null;
+                    return;
+                }
+                return;
+            case 1:
+                if (animator == j64Var.d0) {
+                    j64Var.d0 = null;
+                    return;
+                }
+                return;
+            case 2:
+                if (animator == j64Var.R) {
+                    j64Var.R = null;
+                    j64Var.Q = 0.0f;
+                    return;
+                }
+                return;
+            case 3:
+                if (animator == j64Var.S) {
+                    j64Var.S = null;
+                    return;
+                }
+                return;
+            default:
+                if (!j64Var.n0) {
+                    ol.C2(j64Var.J);
+                    j64Var.J = null;
+                    return;
+                }
+                return;
+        }
     }
 }

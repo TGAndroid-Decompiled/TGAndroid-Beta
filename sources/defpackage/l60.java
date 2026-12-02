@@ -1,35 +1,25 @@
 package defpackage;
-public final class l60 implements hv7 {
+public final class l60 implements xv7 {
     public static final l60 a = new Object();
-    public static final pc4 b = pc4.c("generator");
-    public static final pc4 c = pc4.c("identifier");
-    public static final pc4 d = pc4.c("appQualitySessionId");
-    public static final pc4 e = pc4.c("startedAt");
-    public static final pc4 f = pc4.c("endedAt");
-    public static final pc4 g = pc4.c("crashed");
-    public static final pc4 h = pc4.c("app");
-    public static final pc4 i = pc4.c("user");
-    public static final pc4 j = pc4.c("os");
-    public static final pc4 k = pc4.c("device");
-    public static final pc4 l = pc4.c("events");
-    public static final pc4 m = pc4.c("generatorType");
+    public static final ld4 b = ld4.c("requestTimeMs");
+    public static final ld4 c = ld4.c("requestUptimeMs");
+    public static final ld4 d = ld4.c("clientInfo");
+    public static final ld4 e = ld4.c("logSource");
+    public static final ld4 f = ld4.c("logSourceName");
+    public static final ld4 g = ld4.c("logEvent");
+    public static final ld4 h = ld4.c("qosTier");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        e13 e13Var = (e13) obj;
-        iv7 iv7Var = (iv7) obj2;
-        iv7Var.a(b, ((x80) e13Var).a);
-        x80 x80Var = (x80) e13Var;
-        iv7Var.a(c, x80Var.b.getBytes(f13.a));
-        iv7Var.a(d, x80Var.c);
-        iv7Var.g(e, x80Var.d);
-        iv7Var.a(f, x80Var.e);
-        iv7Var.d(g, x80Var.f);
-        iv7Var.a(h, x80Var.g);
-        iv7Var.a(i, x80Var.h);
-        iv7Var.a(j, x80Var.i);
-        iv7Var.a(k, x80Var.j);
-        iv7Var.a(l, x80Var.k);
-        iv7Var.e(m, x80Var.l);
+        fi6 fi6Var = (fi6) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.g(b, ((ab0) fi6Var).a);
+        ab0 ab0Var = (ab0) fi6Var;
+        yv7Var.g(c, ab0Var.b);
+        yv7Var.a(d, ab0Var.c);
+        yv7Var.a(e, ab0Var.d);
+        yv7Var.a(f, ab0Var.e);
+        yv7Var.a(g, ab0Var.f);
+        yv7Var.a(h, y39.a);
     }
 }

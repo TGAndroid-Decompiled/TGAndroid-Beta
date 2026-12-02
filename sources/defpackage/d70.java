@@ -1,31 +1,17 @@
 package defpackage;
+public final class d70 implements xv7 {
+    public static final d70 a = new Object();
+    public static final ld4 b = ld4.c("name");
+    public static final ld4 c = ld4.c("code");
+    public static final ld4 d = ld4.c("address");
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Set;
-public abstract class d70 {
-    public static final Set a = Collections.newSetFromMap(new ConcurrentHashMap());
-
-    public static void a(File file, ArrayList arrayList) {
-        File[] listFiles;
-        if (file != null && (listFiles = file.listFiles()) != null) {
-            for (File file2 : listFiles) {
-                if (file2.isDirectory()) {
-                    a(file2, arrayList);
-                } else if (!file2.getName().equals(".nomedia") && !a.contains(file2.getAbsolutePath())) {
-                    arrayList.add(new c70(file2));
-                }
-            }
-        }
-    }
-
-    public static void b(File file) {
-        String absolutePath;
-        if (file == null || (absolutePath = file.getAbsolutePath()) == null) {
-            return;
-        }
-        a.remove(absolutePath);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        j13 j13Var = (j13) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, ((w90) j13Var).a);
+        w90 w90Var = (w90) j13Var;
+        yv7Var.a(c, w90Var.b);
+        yv7Var.g(d, w90Var.c);
     }
 }

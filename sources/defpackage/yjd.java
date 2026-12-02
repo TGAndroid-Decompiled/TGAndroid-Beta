@@ -1,47 +1,36 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class yjd extends c4 {
-    public static final Parcelable.Creator<yjd> CREATOR = new vjd((byte) 3);
-    public final float a;
-    public final float b;
-    public final float c;
+import java.util.Iterator;
+public final class yjd extends cjd {
+    public final transient gkd r;
+    public final transient dkd s;
 
-    public yjd(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
+    public yjd(gkd gkdVar, dkd dkdVar) {
+        super((byte) 2);
+        this.r = gkdVar;
+        this.s = dkdVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof yjd)) {
-            return false;
-        }
-        yjd yjdVar = (yjd) obj;
-        if (this.a == yjdVar.a && this.b == yjdVar.b && this.c == yjdVar.c) {
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.r.get(obj) != null) {
             return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Float.valueOf(this.b), Float.valueOf(this.c)});
+    @Override
+    public final Iterator iterator() {
+        return this.s.listIterator(0);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.q(parcel, 2, 4);
-        parcel.writeFloat(this.a);
-        y3f.q(parcel, 3, 4);
-        parcel.writeFloat(this.b);
-        y3f.q(parcel, 4, 4);
-        parcel.writeFloat(this.c);
-        y3f.s(parcel, r);
+    public final int p(Object[] objArr) {
+        return this.s.p(objArr);
+    }
+
+    @Override
+    public final int size() {
+        return this.r.h;
     }
 }

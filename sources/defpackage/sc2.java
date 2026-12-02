@@ -1,204 +1,92 @@
 package defpackage;
 
+import android.graphics.Path;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.text.style.CharacterStyle;
+import android.text.Spannable;
+import android.text.style.ClickableSpan;
+import android.view.accessibility.AccessibilityNodeProvider;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-public interface sc2 {
-    void A(yc2 yc2Var);
-
-    boolean A0(long j);
-
-    void B1(yc2 yc2Var, tq0 tq0Var);
-
-    void C1();
-
-    void D0(yc2 yc2Var, boolean z);
-
-    boolean D1(gm gmVar);
-
-    boolean E(yc2 yc2Var, TLRPC.TodoItem todoItem);
-
-    void F(yc2 yc2Var, TLRPC.Document document, RectF rectF);
-
-    void F0(yc2 yc2Var);
-
-    void G(yc2 yc2Var);
-
-    void H(yc2 yc2Var, int i, float f, float f2, boolean z);
-
-    void I1(yc2 yc2Var, TLObject tLObject, boolean z);
-
-    boolean J0(yc2 yc2Var, TLRPC.TodoItem todoItem, boolean z);
-
-    void J1(yc2 yc2Var);
-
-    boolean K();
-
-    void L0(yc2 yc2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto);
-
-    void L1(yc2 yc2Var);
-
-    void M(yc2 yc2Var, CharacterStyle characterStyle, boolean z);
-
-    void M0(yc2 yc2Var);
-
-    si8 M1();
-
-    boolean N();
-
-    void N0(yc2 yc2Var, float f, float f2);
-
-    void N1(String str, String str2);
-
-    int O();
-
-    boolean O1(long j);
-
-    void P(yc2 yc2Var);
-
-    String P0(yc2 yc2Var);
-
-    void P1(yc2 yc2Var, b88 b88Var);
-
-    int Q(yc2 yc2Var);
-
-    void Q0(yc2 yc2Var);
-
-    void Q1(yc2 yc2Var);
-
-    void R(yc2 yc2Var);
-
-    xv1 S();
-
-    boolean S0(yc2 yc2Var, TL_iv.PageBlock pageBlock);
-
-    void T(z77 z77Var);
-
-    void T0();
-
-    void U(yc2 yc2Var, TLRPC.MessageExtendedMedia messageExtendedMedia);
-
-    void U0(yc2 yc2Var);
-
-    boolean U1(z77 z77Var);
-
-    void V0(yc2 yc2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
-
-    void W(yc2 yc2Var, TLRPC.User user, float f, float f2);
-
-    void W1(yc2 yc2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z);
-
-    void X0(yc2 yc2Var);
-
-    void X1(yc2 yc2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton);
-
-    void Y(int i);
-
-    boolean Y1(yc2 yc2Var, TLRPC.User user);
-
-    boolean Z();
-
-    void Z0(yc2 yc2Var);
-
-    boolean Z1(yc2 yc2Var);
-
-    CharacterStyle a0(yc2 yc2Var);
-
-    boolean b();
-
-    void b1(yc2 yc2Var, ArrayList arrayList, int i, int i2, int i3);
-
-    void d();
-
-    boolean d0();
-
-    void d2(yc2 yc2Var, float f, float f2);
-
-    void e0(z77 z77Var);
-
-    boolean g();
-
-    void g2();
-
-    void h();
-
-    void h0(String str);
-
-    void i0(yc2 yc2Var, int i);
-
-    void i1(yc2 yc2Var, float f, float f2);
-
-    void i2(yc2 yc2Var);
-
-    void k0(yc2 yc2Var);
-
-    void k1(yc2 yc2Var);
-
-    void l(yc2 yc2Var);
-
-    boolean l0(yc2 yc2Var, boolean z);
-
-    boolean l1();
-
-    void l2(yc2 yc2Var, boolean z, boolean z2);
-
-    void m(yc2 yc2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i);
-
-    void m0(yc2 yc2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto);
-
-    boolean m1(z77 z77Var);
-
-    boolean m2(int i);
-
-    boolean n1(yc2 yc2Var, int i);
-
-    boolean n2(yc2 yc2Var, z77 z77Var);
-
-    void o0(yc2 yc2Var, int i, int i2);
-
-    void o1(yc2 yc2Var, boolean z);
-
-    void o2();
-
-    boolean p0(yc2 yc2Var, TLRPC.Chat chat);
-
-    hrb p2();
-
-    void q();
-
-    void q1(w77 w77Var);
-
-    void q2(yc2 yc2Var);
-
-    void r0(yc2 yc2Var, float f, float f2, boolean z);
-
-    void s0();
-
-    String t(long j);
-
-    boolean t0(yc2 yc2Var, TLRPC.PollAnswer pollAnswer);
-
-    void t1(yc2 yc2Var, int i);
-
-    void u(yc2 yc2Var, float f, float f2);
-
-    void u1(yc2 yc2Var, boolean z, boolean z2);
-
-    void v0(yc2 yc2Var, long j);
-
-    void w1(z77 z77Var, String str, String str2, String str3, String str4, int i, int i2);
-
-    boolean x0(yc2 yc2Var);
-
-    void x1(yc2 yc2Var, TLRPC.WebPage webPage, String str, boolean z);
-
-    void y1(yc2 yc2Var);
-
-    void z(yc2 yc2Var, TLRPC.User user, TLRPC.Document document, String str);
-
-    boolean z1();
+public final class sc2 extends AccessibilityNodeProvider {
+    public final ld2 a;
+    private Path b = new Path();
+    public final RectF c = new RectF();
+    public final Rect d = new Rect();
+
+    public sc2(ld2 ld2Var) {
+        this.a = ld2Var;
+    }
+
+    public final ClickableSpan a(int i, boolean z) {
+        if (i != 5000) {
+            ld2 ld2Var = this.a;
+            if (z) {
+                int i2 = i - 3000;
+                CharSequence charSequence = ld2Var.T5.z;
+                if ((charSequence instanceof Spannable) && i2 >= 0) {
+                    Spannable spannable = (Spannable) charSequence;
+                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) spannable.getSpans(0, spannable.length(), ClickableSpan.class);
+                    if (clickableSpanArr.length > i2) {
+                        return clickableSpanArr[i2];
+                    }
+                    return null;
+                }
+                return null;
+            }
+            int i3 = i - 2000;
+            CharSequence charSequence2 = ld2Var.T5.v;
+            if ((charSequence2 instanceof Spannable) && i3 >= 0) {
+                Spannable spannable2 = (Spannable) charSequence2;
+                ClickableSpan[] clickableSpanArr2 = (ClickableSpan[]) spannable2.getSpans(0, spannable2.length(), ClickableSpan.class);
+                if (clickableSpanArr2.length > i3) {
+                    return clickableSpanArr2[i3];
+                }
+                return null;
+            }
+            return null;
+        }
+        return null;
+    }
+
+    public final np9 b(int[] iArr, int i) {
+        rq9 rq9Var;
+        int i2;
+        t87 t87Var = this.a.T5;
+        if (t87Var != null && (rq9Var = t87Var.y2) != null) {
+            ArrayList arrayList = rq9Var.g;
+            int i3 = i - 6000;
+            if (i3 >= 0) {
+                int i4 = 0;
+                for (int i5 = 0; i5 < arrayList.size(); i5++) {
+                    np9 np9Var = (np9) arrayList.get(i5);
+                    if (np9Var.T()) {
+                        if (np9Var.r == null) {
+                            i2 = 0;
+                        } else {
+                            i2 = 1;
+                        }
+                        int D = np9Var.D() + i2 + i4;
+                        if (i3 < D) {
+                            iArr[0] = i3 - i4;
+                            return np9Var;
+                        }
+                        i4 = D;
+                    }
+                }
+                return null;
+            }
+            return null;
+        }
+        return null;
+    }
+
+    @Override
+    public final android.view.accessibility.AccessibilityNodeInfo createAccessibilityNodeInfo(int r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sc2.createAccessibilityNodeInfo(int):android.view.accessibility.AccessibilityNodeInfo");
+    }
+
+    @Override
+    public final boolean performAction(int r10, int r11, android.os.Bundle r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sc2.performAction(int, int, android.os.Bundle):boolean");
+    }
 }

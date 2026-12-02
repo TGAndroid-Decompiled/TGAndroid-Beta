@@ -1,17 +1,19 @@
 package defpackage;
-public final class paf extends hfc {
-    @Override
-    public final void m(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
-    }
-
-    @Override
-    public final void n(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
-    }
-
-    @Override
-    public final void o(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
+public abstract class paf {
+    public static String a(int i) {
+        if (i != 100) {
+            if (i != 102) {
+                if (i != 104) {
+                    if (i == 105) {
+                        return "PASSIVE";
+                    }
+                    zf8.d();
+                    return null;
+                }
+                return "LOW_POWER";
+            }
+            return "BALANCED_POWER_ACCURACY";
+        }
+        return "HIGH_ACCURACY";
     }
 }

@@ -1,98 +1,65 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.ResolveInfo;
-import android.content.res.XmlResourceParser;
-import android.os.Bundle;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.List;
-public abstract class knd {
-    public static volatile ArrayList a;
-    public static final Object b = new Object();
+import android.os.Parcel;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class knd implements cf9 {
+    public final byte a = 0;
+    public final lqd b;
+    public final String c;
+    public final ff9 d;
 
-    public static String a(XmlResourceParser xmlResourceParser, String str) {
-        String attributeValue = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
-        if (attributeValue == null) {
-            return xmlResourceParser.getAttributeValue(null, str);
-        }
-        return attributeValue;
+    public knd(lqd lqdVar, ff9 ff9Var, String str) {
+        this.b = lqdVar;
+        this.d = ff9Var;
+        this.c = str;
     }
 
-    public static pja b(XmlResourceParser xmlResourceParser) {
-        String a2 = a(xmlResourceParser, "targetClass");
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        while (true) {
-            int next = xmlResourceParser.next();
-            if (next != 1) {
-                if (next == 2) {
-                    String name = xmlResourceParser.getName();
-                    name.getClass();
-                    if (!name.equals("data")) {
-                        if (name.equals("category")) {
-                            arrayList2.add(a(xmlResourceParser, "name"));
-                        }
-                    } else {
-                        a(xmlResourceParser, "scheme");
-                        a(xmlResourceParser, "host");
-                        a(xmlResourceParser, "port");
-                        a(xmlResourceParser, "path");
-                        a(xmlResourceParser, "pathPattern");
-                        a(xmlResourceParser, "pathPrefix");
-                        arrayList.add(new oja(a(xmlResourceParser, "mimeType")));
-                    }
-                } else if (next == 3 && xmlResourceParser.getName().equals("share-target")) {
-                    break;
+    @Override
+    public final void accept(Object obj, Object obj2) {
+        byte b = this.a;
+        boolean z = false;
+        ff9 ff9Var = this.d;
+        String str = this.c;
+        lqd lqdVar = this.b;
+        tsf tsfVar = (tsf) obj;
+        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
+        switch (b) {
+            case 0:
+                if (lqdVar.G != 1) {
+                    z = true;
                 }
-            } else {
-                break;
-            }
+                v2f.j("Not active connection", z);
+                if (ff9Var != null) {
+                    iid iidVar = (iid) tsfVar.k();
+                    Parcel R = iidVar.R();
+                    R.writeString(str);
+                    iidVar.W(R, 12);
+                }
+                taskCompletionSource.setResult(null);
+                return;
+            default:
+                if (lqdVar.G != 1) {
+                    z = true;
+                }
+                v2f.j("Not active connection", z);
+                iid iidVar2 = (iid) tsfVar.k();
+                Parcel R2 = iidVar2.R();
+                R2.writeString(str);
+                iidVar2.W(R2, 12);
+                if (ff9Var != null) {
+                    iid iidVar3 = (iid) tsfVar.k();
+                    Parcel R3 = iidVar3.R();
+                    R3.writeString(str);
+                    iidVar3.W(R3, 11);
+                }
+                taskCompletionSource.setResult(null);
+                return;
         }
-        if (!arrayList.isEmpty() && a2 != null && !arrayList2.isEmpty()) {
-            return new pja((oja[]) arrayList.toArray(new oja[arrayList.size()]), a2, (String[]) arrayList2.toArray(new String[arrayList2.size()]));
-        }
-        return null;
     }
 
-    public static ArrayList c(Context context) {
-        pja b2;
-        ArrayList arrayList = new ArrayList();
-        Intent intent = new Intent("android.intent.action.MAIN");
-        intent.addCategory("android.intent.category.LAUNCHER");
-        intent.setPackage(context.getPackageName());
-        List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 128);
-        if (queryIntentActivities != null) {
-            for (ResolveInfo resolveInfo : queryIntentActivities) {
-                ActivityInfo activityInfo = resolveInfo.activityInfo;
-                Bundle bundle = activityInfo.metaData;
-                if (bundle != null && bundle.containsKey("android.app.shortcuts")) {
-                    ArrayList arrayList2 = new ArrayList();
-                    XmlResourceParser loadXmlMetaData = activityInfo.loadXmlMetaData(context.getPackageManager(), "android.app.shortcuts");
-                    if (loadXmlMetaData != null) {
-                        while (true) {
-                            try {
-                                int next = loadXmlMetaData.next();
-                                if (next == 1) {
-                                    break;
-                                } else if (next == 2 && loadXmlMetaData.getName().equals("share-target") && (b2 = b(loadXmlMetaData)) != null) {
-                                    arrayList2.add(b2);
-                                }
-                            } catch (Exception e) {
-                                Log.e("ShareTargetXmlParser", "Failed to parse the Xml resource: ", e);
-                            }
-                        }
-                        loadXmlMetaData.close();
-                        arrayList.addAll(arrayList2);
-                    } else {
-                        x22.b(activityInfo.name, "Failed to open android.app.shortcuts meta-data resource of ");
-                        return null;
-                    }
-                }
-            }
-        }
-        return arrayList;
+    public knd(lqd lqdVar, String str, ff9 ff9Var) {
+        this.b = lqdVar;
+        this.c = str;
+        this.d = ff9Var;
     }
 }

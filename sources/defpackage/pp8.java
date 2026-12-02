@@ -1,140 +1,187 @@
 package defpackage;
+public final class pp8 extends sx4 {
+    public static final int BOOLEAN_FIELD_NUMBER = 1;
+    public static final int BYTES_FIELD_NUMBER = 8;
+    private static final pp8 DEFAULT_INSTANCE;
+    public static final int DOUBLE_FIELD_NUMBER = 7;
+    public static final int FLOAT_FIELD_NUMBER = 2;
+    public static final int INTEGER_FIELD_NUMBER = 3;
+    public static final int LONG_FIELD_NUMBER = 4;
+    private static volatile f38 PARSER = null;
+    public static final int STRING_FIELD_NUMBER = 5;
+    public static final int STRING_SET_FIELD_NUMBER = 6;
+    private int valueCase_ = 0;
+    private Object value_;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public class pp8 extends FrameLayout {
-    public final era a;
-    public final TextView b;
-    public final ImageView c;
-    public final ImageView d;
-    public boolean e;
-    public kq8 f;
-    public tl h;
-    public Drawable n;
-
-    public pp8(Context context, atb atbVar) {
-        super(context);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        setClipChildren(false);
-        linearLayout.setClipChildren(false);
-        era eraVar = new era(context);
-        this.a = eraVar;
-        eraVar.setTypeface(gl.o());
-        eraVar.setTextSize(15);
-        cub.W(eraVar, etb.G6, atbVar);
-        linearLayout.addView(eraVar, vxe.o(-1, -2));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 14.0f);
-        cub.X(textView, etb.y6, atbVar);
-        textView.setLineSpacing(gl.M(2.0f), 1.0f);
-        linearLayout.addView(textView, vxe.q(-1, -2, 0.0f, 0, 0, 1, 0, 0));
-        addView(linearLayout, vxe.d(-1, -2.0f, 0, 62.0f, 8.0f, 48.0f, 9.0f));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER_INSIDE;
-        imageView.setScaleType(scaleType);
-        addView(imageView, vxe.d(28, 28.0f, 0, 18.0f, 12.0f, 0.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.d = imageView2;
-        imageView2.setScaleType(scaleType);
-        imageView2.setImageResource(2131232067);
-        cub.s(imageView2, etb.M6, atbVar, PorterDuff.Mode.SRC_ATOP);
-        addView(imageView2, vxe.d(24, 24.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+    static {
+        pp8 pp8Var = new pp8();
+        DEFAULT_INSTANCE = pp8Var;
+        sx4.j(pp8.class, pp8Var);
     }
 
-    public final void a(kq8 kq8Var, boolean z) {
-        long longValue;
-        boolean p = dgc.h(dgc.t0).p();
-        ImageView imageView = this.d;
-        if (p && kq8Var.a == 12 && kq8Var.b == 2131231155) {
-            imageView.setVisibility(8);
-            if (this.h == null) {
-                this.h = new tl(gl.M(24.0f), 13, this, false);
-                if (isAttachedToWindow()) {
-                    this.h.a();
+    public static pp8 n() {
+        return DEFAULT_INSTANCE;
+    }
+
+    public static np8 v() {
+        return (np8) ((qx4) DEFAULT_INSTANCE.c(5));
+    }
+
+    public final void A(int i) {
+        this.valueCase_ = 3;
+        this.value_ = Integer.valueOf(i);
+    }
+
+    public final void B(long j) {
+        this.valueCase_ = 4;
+        this.value_ = Long.valueOf(j);
+    }
+
+    public final void C(String str) {
+        this.valueCase_ = 5;
+        this.value_ = str;
+    }
+
+    public final void D(mp8 mp8Var) {
+        this.value_ = mp8Var;
+        this.valueCase_ = 6;
+    }
+
+    @Override
+    public final Object c(int i) {
+        f38 f38Var;
+        switch (op8.F(i)) {
+            case 0:
+                return (byte) 1;
+            case 1:
+                return null;
+            case 2:
+                return new f89(DEFAULT_INSTANCE, "\u0001\b\u0001\u0000\u0001\b\b\u0000\u0000\u0000\u0001:\u0000\u00024\u0000\u00037\u0000\u00045\u0000\u0005;\u0000\u0006<\u0000\u00073\u0000\b=\u0000", new Object[]{"value_", "valueCase_", mp8.class});
+            case 3:
+                return new pp8();
+            case 4:
+                return new qx4(DEFAULT_INSTANCE);
+            case 5:
+                return DEFAULT_INSTANCE;
+            case 6:
+                f38 f38Var2 = PARSER;
+                if (f38Var2 == null) {
+                    synchronized (pp8.class) {
+                        f38 f38Var3 = PARSER;
+                        f38Var = f38Var3;
+                        if (f38Var3 == null) {
+                            ?? obj = new Object();
+                            PARSER = obj;
+                            f38Var = obj;
+                        }
+                    }
+                    return f38Var;
                 }
-            }
-            Long i = rgc.i(dgc.h(dgc.t0).f());
-            if (i == null) {
-                longValue = 0;
-            } else {
-                longValue = i.longValue();
-            }
-            b(longValue, false);
-        } else {
-            imageView.setVisibility(0);
-            tl tlVar = this.h;
-            if (tlVar != null) {
-                tlVar.b();
-                this.h = null;
-            }
-        }
-        this.f = kq8Var;
-        this.a.l(kq8Var.c, false);
-        this.b.setText(kq8Var.d);
-        this.c.setImageResource(kq8Var.b);
-        this.e = z;
-    }
-
-    public final void b(long j, boolean z) {
-        if (this.h == null) {
-            this.h = new tl(gl.M(24.0f), 13, this, false);
-            if (isAttachedToWindow()) {
-                this.h.a();
-            }
-        }
-        if (j == 0) {
-            if (this.n == null) {
-                Drawable mutate = getContext().getResources().getDrawable(2131232318).mutate();
-                this.n = mutate;
-                cub.x(this, mutate, etb.v6, null, PorterDuff.Mode.SRC_IN);
-            }
-            this.h.g(this.n, z);
-            return;
-        }
-        this.h.j(j, z);
-    }
-
-    public final void c() {
-        this.h.setBounds((getWidth() - this.h.s) - gl.M(21.0f), (getHeight() - this.h.s) / 2, getWidth() - gl.M(21.0f), (getHeight() + this.h.s) / 2);
-    }
-
-    @Override
-    public void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.h != null) {
-            c();
-            this.h.k(Integer.valueOf(etb.w0(null, etb.v6, false)));
-            this.h.draw(canvas);
-        }
-        if (this.e) {
-            canvas.drawRect(gl.M(62.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), etb.j0);
+                return f38Var2;
+            default:
+                h7d.b();
+                return null;
         }
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        tl tlVar = this.h;
-        if (tlVar != null) {
-            tlVar.a();
+    public final boolean l() {
+        if (this.valueCase_ == 1) {
+            return ((Boolean) this.value_).booleanValue();
         }
-        super.onAttachedToWindow();
+        return false;
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        tl tlVar = this.h;
-        if (tlVar != null) {
-            tlVar.b();
+    public final l61 m() {
+        if (this.valueCase_ == 8) {
+            return (l61) this.value_;
         }
-        super.onDetachedFromWindow();
+        return l61.c;
+    }
+
+    public final double o() {
+        if (this.valueCase_ == 7) {
+            return ((Double) this.value_).doubleValue();
+        }
+        return 0.0d;
+    }
+
+    public final float p() {
+        if (this.valueCase_ == 2) {
+            return ((Float) this.value_).floatValue();
+        }
+        return 0.0f;
+    }
+
+    public final int q() {
+        if (this.valueCase_ == 3) {
+            return ((Integer) this.value_).intValue();
+        }
+        return 0;
+    }
+
+    public final long r() {
+        if (this.valueCase_ == 4) {
+            return ((Long) this.value_).longValue();
+        }
+        return 0L;
+    }
+
+    public final String s() {
+        if (this.valueCase_ == 5) {
+            return (String) this.value_;
+        }
+        return "";
+    }
+
+    public final mp8 t() {
+        if (this.valueCase_ == 6) {
+            return (mp8) this.value_;
+        }
+        return mp8.m();
+    }
+
+    public final int u() {
+        switch (this.valueCase_) {
+            case 0:
+                return 9;
+            case 1:
+                return 1;
+            case 2:
+                return 2;
+            case 3:
+                return 3;
+            case 4:
+                return 4;
+            case 5:
+                return 5;
+            case 6:
+                return 6;
+            case 7:
+                return 7;
+            case 8:
+                return 8;
+            default:
+                return 0;
+        }
+    }
+
+    public final void w(boolean z) {
+        this.valueCase_ = 1;
+        this.value_ = Boolean.valueOf(z);
+    }
+
+    public final void x(l61 l61Var) {
+        this.valueCase_ = 8;
+        this.value_ = l61Var;
+    }
+
+    public final void y(double d) {
+        this.valueCase_ = 7;
+        this.value_ = Double.valueOf(d);
+    }
+
+    public final void z(float f) {
+        this.valueCase_ = 2;
+        this.value_ = Float.valueOf(f);
     }
 }

@@ -1,25 +1,19 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.LinearLayout;
-public final class sca extends LinearLayout {
-    public final int a;
-    public final int b;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class sca implements RequestDelegate {
+    public final String a;
+    public final uca b;
 
-    public sca(Context context, int i, int i2) {
-        super(context);
-        this.a = i;
-        this.b = i2;
+    public sca(uca ucaVar, String str) {
+        this.b = ucaVar;
+        this.a = str;
     }
 
     @Override
-    public final int getSuggestedMinimumWidth() {
-        return gl.M(260.0f);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), this.a), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), this.b), View.MeasureSpec.getMode(i2)));
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        ol.d3(new kca(this, this.a, (byte) 1));
     }
 }

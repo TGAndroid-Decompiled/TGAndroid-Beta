@@ -1,79 +1,137 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class zl implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final Object f;
+import android.os.Looper;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public final class zl {
+    public HashMap a;
+    public HashMap b;
+    public HashSet c;
+    public c1 d;
+    public final int e;
 
-    public zl(Object obj, float f, float f2, float f3, float f4, byte b) {
-        this.a = b;
-        this.f = obj;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
+    public zl(int i) {
+        this.e = i;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.e;
-        float f2 = this.d;
-        float f3 = this.c;
-        float f4 = this.b;
-        Object obj = this.f;
-        switch (b) {
-            case 0:
-                gm gmVar = (gm) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gmVar.lastDrawnCy = gl.S1(f4, f3, floatValue);
-                gmVar.lastDrawnCx = gl.S1(f2, f, floatValue);
-                return;
-            case 1:
-                il1 il1Var = (il1) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                il1Var.k = nf4.A(f3, f4, floatValue2, f4);
-                il1Var.l = nf4.A(f, f2, floatValue2, f2);
-                il1Var.a.a(f3, f, false);
-                return;
-            case 2:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
-                int i = ChatActivityEnterView.X7;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float A = nf4.A(f3, f4, floatValue3, f4);
-                ada adaVar = chatActivityEnterView.q0;
-                if (adaVar != null) {
-                    adaVar.setAlpha(((f - f2) * floatValue3) + f2);
-                    chatActivityEnterView.q0.setTranslationX(A);
+    public static boolean a() {
+        if (Thread.currentThread() != Looper.getMainLooper().getThread()) {
+            boolean z = d21.a;
+            ve4.e("EmojiDocumentFetcher", new IllegalStateException("Wrong thread"));
+            return false;
+        }
+        return true;
+    }
+
+    public final void b(long j, am amVar) {
+        TLRPC.Document document;
+        if (j != 0) {
+            synchronized (this) {
+                HashMap hashMap = this.a;
+                if (hashMap != null && (document = (TLRPC.Document) hashMap.get(Long.valueOf(j))) != null) {
+                    if (amVar != null) {
+                        amVar.a(document);
+                    }
+                } else if (a()) {
+                    HashMap hashMap2 = this.b;
+                    if (hashMap2 == null) {
+                        hashMap2 = new HashMap();
+                        this.b = hashMap2;
+                    }
+                    ArrayList arrayList = (ArrayList) hashMap2.get(Long.valueOf(j));
+                    if (arrayList != null) {
+                        arrayList.add(amVar);
+                        return;
+                    }
+                    ArrayList arrayList2 = new ArrayList(1);
+                    arrayList2.add(amVar);
+                    this.b.put(Long.valueOf(j), arrayList2);
+                    HashSet hashSet = this.c;
+                    if (hashSet == null) {
+                        hashSet = new HashSet();
+                        this.c = hashSet;
+                    }
+                    hashSet.add(Long.valueOf(j));
+                    if (this.d != null) {
+                        return;
+                    }
+                    c1 c1Var = new c1(this, (byte) 14);
+                    this.d = c1Var;
+                    ol.d3(c1Var);
                 }
-                chatActivityEnterView.R0.setTranslationX(A);
-                chatActivityEnterView.H = A;
-                chatActivityEnterView.C2();
-                return;
-            case 3:
-                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wu4 wu4Var = ((dn3) ((cn3) obj).b).a;
-                wu4Var.d = nf4.A(f3, f4, floatValue4, f4);
-                wu4Var.i = nf4.A(f, f2, floatValue4, f2);
-                return;
-            default:
-                kc1 kc1Var = (kc1) obj;
-                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jt9 jt9Var = kc1Var.a;
-                jt9Var.setScaleX(gl.S1(f4, f3, floatValue5));
-                jt9Var.setScaleY(gl.S1(f4, f3, floatValue5));
-                jt9Var.setTranslationX(f2 * floatValue5);
-                jt9Var.setTranslationY(f * floatValue5);
-                float f5 = 1.0f - floatValue5;
-                jt9Var.setAlpha(f5);
-                kc1Var.s = f5;
-                kc1Var.invalidate();
-                return;
+            }
+        }
+    }
+
+    public final TLRPC.InputStickerSet c(long j) {
+        synchronized (this) {
+            HashMap hashMap = this.a;
+            if (hashMap == null) {
+                return null;
+            }
+            TLRPC.Document document = (TLRPC.Document) hashMap.get(Long.valueOf(j));
+            if (document == null) {
+                return null;
+            }
+            return t87.i1(document);
+        }
+    }
+
+    public final void d(ArrayList arrayList) {
+        ArrayList arrayList2;
+        if (a()) {
+            dm.w();
+            for (int i = 0; i < arrayList.size(); i++) {
+                if (arrayList.get(i) instanceof TLRPC.Document) {
+                    TLRPC.Document document = (TLRPC.Document) arrayList.get(i);
+                    e(document);
+                    HashMap hashMap = this.b;
+                    if (hashMap != null && (arrayList2 = (ArrayList) hashMap.remove(Long.valueOf(document.id))) != null) {
+                        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                            am amVar = (am) arrayList2.get(i2);
+                            if (amVar != null) {
+                                amVar.a(document);
+                            }
+                        }
+                        arrayList2.clear();
+                    }
+                }
+            }
+        }
+    }
+
+    public final void e(TLRPC.Document document) {
+        if (document == null) {
+            return;
+        }
+        synchronized (this) {
+            HashMap hashMap = this.a;
+            if (hashMap == null) {
+                hashMap = new HashMap();
+                this.a = hashMap;
+            }
+            hashMap.put(Long.valueOf(document.id), document);
+        }
+    }
+
+    public final void f(ArrayList arrayList) {
+        if (arrayList == null) {
+            return;
+        }
+        synchronized (this) {
+            if (this.a == null) {
+                this.a = new HashMap();
+            }
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                TLRPC.Document document = (TLRPC.Document) obj;
+                this.a.put(Long.valueOf(document.id), document);
+            }
         }
     }
 }

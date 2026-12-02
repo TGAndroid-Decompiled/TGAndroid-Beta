@@ -1,10 +1,12 @@
 package defpackage;
-
-import android.text.InputFilter;
 public abstract class ype {
-    public abstract InputFilter[] a(InputFilter[] inputFilterArr);
-
-    public abstract void b(boolean z);
-
-    public abstract void c(boolean z);
+    public static Exception a(i1 i1Var, String str, Exception exc) {
+        if (exc instanceof p33) {
+            return new p33(i1Var, str);
+        }
+        if (exc instanceof ny4) {
+            return new ny4(i1Var, str);
+        }
+        throw new Exception();
+    }
 }

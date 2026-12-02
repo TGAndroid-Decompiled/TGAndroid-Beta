@@ -1,40 +1,43 @@
 package defpackage;
 
-import android.graphics.Point;
+import android.content.Context;
+import android.view.ViewPropertyAnimator;
+import android.widget.TextView;
 import org.telegram.ui.ActionBar.e;
-public final class rla implements lb9 {
-    public final gla a;
-    public final foa b;
+public final class rla extends oz8 {
+    public final uoa W;
 
-    public rla(foa foaVar, gla glaVar) {
-        this.b = foaVar;
-        this.a = glaVar;
+    public rla(uoa uoaVar, e eVar, Context context, int i, long j, stb stbVar, im0 im0Var) {
+        super(eVar, context, i, j, stbVar, im0Var);
+        this.W = uoaVar;
     }
 
     @Override
-    public final void g() {
-        e eVar = this.b.y1;
-        if (eVar != null) {
-            Point point = gl.q;
-            if (point.x > point.y) {
-                eVar.finishPreviewFragment();
-            }
+    public final void q(boolean z) {
+        float f;
+        float f2;
+        uoa uoaVar = this.W;
+        TextView textView = uoaVar.t0;
+        textView.setVisibility(0);
+        ViewPropertyAnimator animate = textView.animate();
+        float f3 = 1.0f;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
         }
-    }
-
-    @Override
-    public final boolean mo23h(float r17, float r18, int r19, android.view.View r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rla.mo23h(float, float, int, android.view.View):boolean");
-    }
-
-    @Override
-    public final void l(float f) {
-        e eVar = this.b.y1;
-        if (eVar != null) {
-            Point point = gl.q;
-            if (point.x > point.y) {
-                eVar.movePreviewFragment(f);
-            }
+        ViewPropertyAnimator alpha = animate.alpha(f);
+        if (z) {
+            f2 = 1.0f;
+        } else {
+            f2 = 0.4f;
         }
+        ViewPropertyAnimator scaleX = alpha.scaleX(f2);
+        if (!z) {
+            f3 = 0.4f;
+        }
+        scaleX.scaleY(f3).withEndAction(new r88((byte) 13, this, z)).start();
+        uoaVar.G1(true);
+        uoaVar.Q0();
     }
 }

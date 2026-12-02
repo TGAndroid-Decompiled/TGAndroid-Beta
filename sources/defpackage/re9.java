@@ -1,8 +1,13 @@
 package defpackage;
-public final class re9 {
-    public final o19 a;
 
-    public re9(o19 o19Var) {
-        this.a = o19Var;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class re9 extends c4 {
+    public static final Parcelable.Creator<re9> CREATOR = new j17((byte) 16);
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        w4f.s(parcel, w4f.r(parcel, 20293));
     }
 }

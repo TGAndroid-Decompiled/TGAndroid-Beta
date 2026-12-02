@@ -1,41 +1,175 @@
 package defpackage;
 
-import android.app.RemoteInput;
-import android.os.Build;
 import android.os.Bundle;
-import java.util.HashSet;
-import java.util.Iterator;
-public final class ne9 {
-    public final String a;
-    public final Bundle b;
-    public final HashSet c;
+import java.util.ArrayList;
+import java.util.List;
+public final class ne9 extends wz6 implements ke9 {
+    public final String f;
+    public String g;
+    public String h;
+    public boolean i;
+    public int k;
+    public je9 l;
+    public final pe9 n;
+    public int j = -1;
+    public int m = -1;
 
-    public ne9(String str, Bundle bundle, HashSet hashSet) {
-        this.a = str;
-        this.b = bundle;
-        this.c = hashSet;
+    public ne9(pe9 pe9Var, String str) {
+        this.n = pe9Var;
+        this.f = str;
     }
 
-    public static RemoteInput[] a(ne9[] ne9VarArr) {
-        if (ne9VarArr == null) {
-            return null;
-        }
-        RemoteInput[] remoteInputArr = new RemoteInput[ne9VarArr.length];
-        for (int i = 0; i < ne9VarArr.length; i++) {
-            ne9 ne9Var = ne9VarArr[i];
-            ne9Var.getClass();
-            RemoteInput.Builder addExtras = new RemoteInput.Builder("extra_voice_reply").setLabel(ne9Var.a).setChoices(null).setAllowFreeFormInput(true).addExtras(ne9Var.b);
-            if (Build.VERSION.SDK_INT >= 26) {
-                Iterator it = ne9Var.c.iterator();
-                while (it.hasNext()) {
-                    t00.j(addExtras, (String) it.next());
-                }
+    @Override
+    public final int a() {
+        return this.m;
+    }
+
+    @Override
+    public final void b(je9 je9Var) {
+        me9 me9Var = new me9(this);
+        this.l = je9Var;
+        int i = je9Var.e;
+        je9Var.e = i + 1;
+        int i2 = je9Var.d;
+        je9Var.d = i2 + 1;
+        Bundle bundle = new Bundle();
+        bundle.putString("memberRouteId", this.f);
+        je9Var.b(11, i2, i, null, bundle);
+        je9Var.n.put(i2, me9Var);
+        this.m = i;
+        if (this.i) {
+            je9Var.a(i);
+            int i3 = this.j;
+            if (i3 >= 0) {
+                je9Var.c(this.m, i3);
+                this.j = -1;
             }
-            if (Build.VERSION.SDK_INT >= 29) {
-                qr.s(addExtras);
+            int i4 = this.k;
+            if (i4 != 0) {
+                je9Var.d(this.m, i4);
+                this.k = 0;
             }
-            remoteInputArr[i] = addExtras.build();
         }
-        return remoteInputArr;
+    }
+
+    @Override
+    public final void c() {
+        je9 je9Var = this.l;
+        if (je9Var != null) {
+            int i = this.m;
+            int i2 = je9Var.d;
+            je9Var.d = i2 + 1;
+            je9Var.b(4, i2, i, null, null);
+            this.l = null;
+            this.m = 0;
+        }
+    }
+
+    @Override
+    public final void d() {
+        pe9 pe9Var = this.n;
+        pe9Var.w.remove(this);
+        c();
+        pe9Var.r();
+    }
+
+    @Override
+    public final void e() {
+        this.i = true;
+        je9 je9Var = this.l;
+        if (je9Var != null) {
+            je9Var.a(this.m);
+        }
+    }
+
+    @Override
+    public final void f(int i) {
+        je9 je9Var = this.l;
+        if (je9Var != null) {
+            je9Var.c(this.m, i);
+            return;
+        }
+        this.j = i;
+        this.k = 0;
+    }
+
+    @Override
+    public final void g() {
+        h(0);
+    }
+
+    @Override
+    public final void h(int i) {
+        this.i = false;
+        je9 je9Var = this.l;
+        if (je9Var != null) {
+            int i2 = this.m;
+            Bundle j = ny6.j(i, "unselectReason");
+            int i3 = je9Var.d;
+            je9Var.d = i3 + 1;
+            je9Var.b(6, i3, i2, null, j);
+        }
+    }
+
+    @Override
+    public final void i(int i) {
+        je9 je9Var = this.l;
+        if (je9Var != null) {
+            je9Var.d(this.m, i);
+        } else {
+            this.k += i;
+        }
+    }
+
+    @Override
+    public final String j() {
+        return this.g;
+    }
+
+    @Override
+    public final String k() {
+        return this.h;
+    }
+
+    @Override
+    public final void m(String str) {
+        je9 je9Var = this.l;
+        if (je9Var != null) {
+            int i = this.m;
+            je9Var.getClass();
+            Bundle bundle = new Bundle();
+            bundle.putString("memberRouteId", str);
+            int i2 = je9Var.d;
+            je9Var.d = i2 + 1;
+            je9Var.b(12, i2, i, null, bundle);
+        }
+    }
+
+    @Override
+    public final void n(String str) {
+        je9 je9Var = this.l;
+        if (je9Var != null) {
+            int i = this.m;
+            je9Var.getClass();
+            Bundle bundle = new Bundle();
+            bundle.putString("memberRouteId", str);
+            int i2 = je9Var.d;
+            je9Var.d = i2 + 1;
+            je9Var.b(13, i2, i, null, bundle);
+        }
+    }
+
+    @Override
+    public final void o(List list) {
+        je9 je9Var = this.l;
+        if (je9Var != null) {
+            int i = this.m;
+            je9Var.getClass();
+            Bundle bundle = new Bundle();
+            bundle.putStringArrayList("memberRouteIds", new ArrayList<>(list));
+            int i2 = je9Var.d;
+            je9Var.d = i2 + 1;
+            je9Var.b(14, i2, i, null, bundle);
+        }
     }
 }

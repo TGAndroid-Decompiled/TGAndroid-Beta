@@ -1,46 +1,38 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewTreeObserver;
-public final class yx7 implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
-    public final View a;
-    public ViewTreeObserver b;
-    public final Runnable c;
+import org.telegram.messenger.voip.OpusDred;
+public final class yx7 implements Runnable {
+    public final byte a = 1;
+    public final es7 b;
+    public final as7[] c;
 
-    public yx7(View view, Runnable runnable) {
-        this.a = view;
-        this.b = view.getViewTreeObserver();
-        this.c = runnable;
+    public yx7(es7 es7Var, as7[] as7VarArr) {
+        this.b = es7Var;
+        this.c = as7VarArr;
     }
 
     @Override
-    public final boolean onPreDraw() {
-        boolean isAlive = this.b.isAlive();
-        View view = this.a;
-        if (isAlive) {
-            this.b.removeOnPreDrawListener(this);
-        } else {
-            view.getViewTreeObserver().removeOnPreDrawListener(this);
+    public final void run() {
+        byte b = this.a;
+        as7[] as7VarArr = this.c;
+        es7 es7Var = this.b;
+        switch (b) {
+            case 0:
+                as7 as7Var = as7VarArr[0];
+                if (as7Var != null) {
+                    es7Var.n(as7Var, 1);
+                    as7VarArr[0] = null;
+                    return;
+                }
+                return;
+            default:
+                OpusDred.lambda$loadDocument$12(es7Var, as7VarArr);
+                return;
         }
-        view.removeOnAttachStateChangeListener(this);
-        this.c.run();
-        return true;
     }
 
-    @Override
-    public final void onViewAttachedToWindow(View view) {
-        this.b = view.getViewTreeObserver();
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        boolean isAlive = this.b.isAlive();
-        View view2 = this.a;
-        if (isAlive) {
-            this.b.removeOnPreDrawListener(this);
-        } else {
-            view2.getViewTreeObserver().removeOnPreDrawListener(this);
-        }
-        view2.removeOnAttachStateChangeListener(this);
+    public yx7(as7[] as7VarArr, es7 es7Var) {
+        this.c = as7VarArr;
+        this.b = es7Var;
     }
 }

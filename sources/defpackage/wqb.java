@@ -1,105 +1,128 @@
 package defpackage;
 
+import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-public final class wqb extends n54 {
-    public final Paint n;
-    private Path r;
+import android.util.Property;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+public final class wqb extends FrameLayout {
+    public static Paint d;
+    public static final int[] e = {-1031100, -29183, -12769, -8792480, -12521994, -12140801, -2984711, -45162, -4473925};
+    public static final int[] f = {-65536, -29183, -256, -16711936, -16711681, -16776961, -2984711, -65281, -1};
+    public final TextView a;
+    public boolean b;
+    public int c;
 
-    public wqb(xqb xqbVar, Context context) {
-        super(xqbVar, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public wqb(Context context, stb stbVar) {
+        super(context);
+        int i;
+        if (d == null) {
+            d = new Paint(1);
+        }
+        TextView textView = new TextView(context);
+        this.a = textView;
+        vub.X(textView, xtb.G6, stbVar);
+        op8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        if (pf6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i | 16);
+        addView(textView, tye.d(-1, -1.0f, (pf6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
-    @Override
-    public final int a(float f, float f2) {
-        float M = gl.M(19.5f);
-        float M2 = gl.M(1.0f) + M;
-        float f3 = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f3;
-        float z = pp1.z(getMeasuredHeight(), f3, 2.0f, M2);
-        if (f > M2 - M && f2 > z - M && f < M2 + M && f2 < z + M) {
-            return 1;
+    public final void a(ArrayList arrayList, boolean z) {
+        float f2;
+        float f3;
+        setEnabled(z);
+        float f4 = 0.5f;
+        TextView textView = this.a;
+        if (arrayList != null) {
+            if (z) {
+                f3 = 1.0f;
+            } else {
+                f3 = 0.5f;
+            }
+            float[] fArr = {f3};
+            Property property = View.ALPHA;
+            arrayList.add(ObjectAnimator.ofFloat(textView, property, fArr));
+            if (z) {
+                f4 = 1.0f;
+            }
+            arrayList.add(ObjectAnimator.ofFloat(this, property, f4));
+            return;
         }
-        float f4 = M2 + measuredWidth;
-        if (f > f4 - M && f2 > z - M && f < f4 + M && f2 < z + M) {
-            return 2;
+        if (z) {
+            f2 = 1.0f;
+        } else {
+            f2 = 0.5f;
         }
-        return 0;
+        textView.setAlpha(f2);
+        if (z) {
+            f4 = 1.0f;
+        }
+        setAlpha(f4);
+    }
+
+    public final void b(int i, String str, boolean z) {
+        boolean z2;
+        this.a.setText(str);
+        this.b = z;
+        this.c = i;
+        if (!z && i == 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        setWillNotDraw(z2);
+        invalidate();
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
         Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
-            return;
-        }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
+        int measuredWidth;
+        float M;
+        int i;
+        if (this.b) {
+            if (pf6.a0) {
+                M = 0.0f;
+            } else {
+                M = ol.M(20.0f);
+            }
+            float f2 = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth2 = getMeasuredWidth();
+            if (pf6.a0) {
+                i = ol.M(20.0f);
+            } else {
+                i = 0;
+            }
             canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
+            canvas2.drawLine(f2, measuredHeight, measuredWidth2 - i, getMeasuredHeight() - 1, xtb.j0);
         } else {
             canvas2 = canvas;
         }
-        float O = gl.O(5.66f);
-        float M = gl.M(2.0f) + O + gl.M(15.0f);
-        float f = M * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = gl.P;
-        float f2 = M + measuredWidth;
-        float f3 = M + measuredHeight;
-        rectF.set(M, M, f2, f3);
-        float M2 = gl.M(12.0f);
-        float min = Math.min(M2, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M2, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M + f7;
-        rectF.set(M, M, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M, f11, (O - gl.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - gl.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-        float f12 = M + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M, f12, M, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (gl.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M, f11, (O + gl.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
+        int i2 = this.c;
+        if (i2 != 0) {
+            d.setColor(i2);
+            if (pf6.a0) {
+                measuredWidth = ol.M(33.0f);
+            } else {
+                measuredWidth = getMeasuredWidth() - ol.M(33.0f);
+            }
+            canvas2.drawCircle(measuredWidth, getMeasuredHeight() / 2, ol.M(10.0f), d);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(50.0f) + (this.b ? 1 : 0), 1073741824));
     }
 }

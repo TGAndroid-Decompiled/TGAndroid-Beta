@@ -1,36 +1,29 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class xge extends afe {
-    public final transient jhe s;
-    public final transient dhe w;
+import java.util.AbstractMap;
+public final class xge extends dfe {
+    public final dhe r;
 
-    public xge(jhe jheVar, dhe dheVar) {
+    public xge(dhe dheVar) {
         super((byte) 5);
-        this.s = jheVar;
-        this.w = dheVar;
+        this.r = dheVar;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.s.get(obj) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.w.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        return this.w.p(objArr);
+    public final Object get(int i) {
+        dhe dheVar = this.r;
+        ddf.a(i, dheVar.x);
+        Object[] objArr = dheVar.w;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
     @Override
     public final int size() {
-        return this.s.h;
+        return this.r.x;
     }
 }

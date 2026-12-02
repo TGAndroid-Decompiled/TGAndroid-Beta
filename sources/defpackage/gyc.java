@@ -1,44 +1,39 @@
 package defpackage;
-public final class gyc {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
 
-    public gyc(float f, float f2, float f3) {
-        this.b = f;
-        this.a = f;
-        this.d = f2;
-        this.e = f3;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class gyc implements Runnable {
+    public final byte a;
+    public final WalletEngine2 b;
+    public final jic c;
+    public final TL_wallet.sendTransfer d;
+    public final String e;
+
+    public gyc(WalletEngine2 walletEngine2, jic jicVar, TL_wallet.sendTransfer sendtransfer, String str, byte b) {
+        this.a = b;
+        this.b = walletEngine2;
+        this.c = jicVar;
+        this.d = sendtransfer;
+        this.e = str;
     }
 
-    public final void a(float f) {
-        this.b = f;
-        this.a = f;
-        this.c = 0.0f;
-    }
-
-    public final boolean b(float f) {
-        boolean z;
-        float sqrt = this.e * 2.0f * ((float) Math.sqrt(this.d));
-        while (f > 0.0f) {
-            float min = Math.min(f, 0.0020833334f);
-            float f2 = this.c;
-            float f3 = this.a;
-            float f4 = ((((f3 - this.b) * (-this.d)) - (sqrt * f2)) * min) + f2;
-            this.c = f4;
-            this.a = (f4 * min) + f3;
-            f -= min;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        String str = this.e;
+        TL_wallet.sendTransfer sendtransfer = this.d;
+        jic jicVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
+        switch (b) {
+            case 0:
+                walletEngine2.lambda$prepareTonConnectTransfer$4(jicVar, sendtransfer, str);
+                return;
+            case 1:
+                walletEngine2.lambda$prepareTonConnectTransferPair$7(jicVar, sendtransfer, str);
+                return;
+            default:
+                walletEngine2.lambda$prepareSendNFT$28(jicVar, sendtransfer, str);
+                return;
         }
-        if (Math.abs(this.a - this.b) <= 0.002f && Math.abs(this.c) <= 0.02f) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (!z) {
-            a(this.b);
-        }
-        return z;
     }
 }

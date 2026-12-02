@@ -1,103 +1,136 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class qv7 {
-    public static final byte[] d = {79, 103, 103, 83, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 28, -43, -59, -9, 1, 19, 79, 112, 117, 115, 72, 101, 97, 100, 1, 2, 56, 1, Byte.MIN_VALUE, -69, 0, 0, 0, 0, 0};
-    public static final byte[] e = {79, 103, 103, 83, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 11, -103, 87, 83, 1, 16, 79, 112, 117, 115, 84, 97, 103, 115, 0, 0, 0, 0, 0, 0, 0, 0};
-    public ByteBuffer a;
-    public int b;
-    public int c;
+import android.text.TextUtils;
+import java.util.Arrays;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class qv7 implements Runnable {
+    public final stb E;
+    public final boolean F;
+    public final String G;
+    public final ow0 H;
+    public final a61 a;
+    public final a61 b;
+    public final TLRPC.TL_urlAuthResultRequest c;
+    public final TL_wallet.inputTonConnectOauthSession[] d;
+    public final TLRPC.TL_messages_requestUrlAuth e;
+    public final String[] f;
+    public final uqb h;
+    public final boolean[] n;
+    public final boolean[] r;
+    public final int[] s;
+    public final boolean[] w;
+    public final ky0 x;
+    public final String y;
 
-    public qv7(ByteBuffer byteBuffer, byte b) {
-        switch (b) {
-            case 2:
-                this.c = 0;
-                this.a = byteBuffer;
-                this.b = byteBuffer.position();
-                return;
-            default:
-                this.a = byteBuffer;
-                this.b = byteBuffer.position();
-                return;
-        }
+    public qv7(a61 a61Var, a61 a61Var2, TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, String[] strArr, uqb uqbVar, boolean[] zArr, boolean[] zArr2, int[] iArr, boolean[] zArr3, ky0 ky0Var, String str, stb stbVar, boolean z, String str2, ow0 ow0Var) {
+        this.a = a61Var;
+        this.b = a61Var2;
+        this.c = tL_urlAuthResultRequest;
+        this.d = inputtonconnectoauthsessionArr;
+        this.e = tL_messages_requestUrlAuth;
+        this.f = strArr;
+        this.h = uqbVar;
+        this.n = zArr;
+        this.r = zArr2;
+        this.s = iArr;
+        this.w = zArr3;
+        this.x = ky0Var;
+        this.y = str;
+        this.E = stbVar;
+        this.F = z;
+        this.G = str2;
+        this.H = ow0Var;
     }
 
-    public static void d(ByteBuffer byteBuffer, long j, int i, int i2, boolean z) {
-        byte b;
-        byteBuffer.put((byte) 79);
-        byteBuffer.put((byte) 103);
-        byteBuffer.put((byte) 103);
-        byteBuffer.put((byte) 83);
-        byteBuffer.put((byte) 0);
-        if (z) {
-            b = 2;
-        } else {
-            b = 0;
-        }
-        byteBuffer.put(b);
-        byteBuffer.putLong(j);
-        byteBuffer.putInt(0);
-        byteBuffer.putInt(i);
-        byteBuffer.putInt(0);
-        byteBuffer.put(z7f.a(i2));
-    }
-
-    public final int a(int i) {
-        int a;
-        ByteBuffer byteBuffer = this.a;
-        int i2 = this.b;
-        int i3 = byteBuffer.get((this.c / 8) + i2);
-        if (i3 < 0) {
-            i3 += 256;
-        }
-        int i4 = this.c;
-        int i5 = 8 - (i4 % 8);
-        if (i <= i5) {
-            a = ((i3 << (i4 % 8)) & 255) >> ((i5 - i) + (i4 % 8));
-            this.c = i4 + i;
-        } else {
-            int i6 = i - i5;
-            a = (a(i5) << i6) + a(i6);
-        }
-        byteBuffer.position(i2 + ((int) Math.ceil(this.c / 8.0d)));
-        return a;
-    }
-
-    public final boolean b() {
-        if (a(1) == 1) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void c(int i, int i2) {
-        int i3 = this.b;
-        ByteBuffer byteBuffer = this.a;
-        int i4 = this.c;
-        int i5 = 8 - (i4 % 8);
-        int i6 = 1;
-        if (i2 <= i5) {
-            int i7 = byteBuffer.get((i4 / 8) + i3);
-            if (i7 < 0) {
-                i7 += 256;
+    @Override
+    public final void run() {
+        final a61 a61Var = this.a;
+        if (!a61Var.R && !this.b.R) {
+            final TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest = this.c;
+            boolean z = tL_urlAuthResultRequest.request_wallet;
+            TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr = this.d;
+            if (!z || inputtonconnectoauthsessionArr[0] != null) {
+                boolean z2 = true;
+                a61Var.setLoading(true);
+                final TLRPC.TL_messages_acceptUrlAuth tL_messages_acceptUrlAuth = new TLRPC.TL_messages_acceptUrlAuth();
+                final TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth = this.e;
+                if (TLObject.hasFlag(tL_messages_requestUrlAuth.flags, 2)) {
+                    tL_messages_acceptUrlAuth.flags |= 2;
+                    tL_messages_acceptUrlAuth.peer = tL_messages_requestUrlAuth.peer;
+                    tL_messages_acceptUrlAuth.msg_id = tL_messages_requestUrlAuth.msg_id;
+                    tL_messages_acceptUrlAuth.button_id = tL_messages_requestUrlAuth.button_id;
+                }
+                if (TLObject.hasFlag(tL_messages_requestUrlAuth.flags, 4)) {
+                    tL_messages_acceptUrlAuth.flags |= 4;
+                    tL_messages_acceptUrlAuth.url = tL_messages_requestUrlAuth.url;
+                }
+                String str = this.f[0];
+                if (str != null) {
+                    tL_messages_acceptUrlAuth.match_code = str;
+                }
+                uqb uqbVar = this.h;
+                if (uqbVar == null || !uqbVar.e.h) {
+                    z2 = false;
+                }
+                tL_messages_acceptUrlAuth.write_allowed = z2;
+                tL_messages_acceptUrlAuth.share_phone_number = this.n[0];
+                TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession = inputtonconnectoauthsessionArr[0];
+                tL_messages_acceptUrlAuth.tonconnect_session = inputtonconnectoauthsession;
+                inputtonconnectoauthsessionArr[0] = null;
+                if (this.r[0]) {
+                    if (inputtonconnectoauthsession != null) {
+                        Arrays.fill(inputtonconnectoauthsession.challenge_answer, (byte) 0);
+                        return;
+                    }
+                    return;
+                }
+                final int[] iArr = this.s;
+                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(iArr[0]);
+                pc pcVar = new pc((byte) 0);
+                final boolean[] zArr = this.w;
+                final ky0 ky0Var = this.x;
+                final String str2 = this.y;
+                final stb stbVar = this.E;
+                final boolean z3 = this.F;
+                final String str3 = this.G;
+                final ow0 ow0Var = this.H;
+                connectionsManager.sendRequestTyped(tL_messages_acceptUrlAuth, pcVar, new jic() {
+                    @Override
+                    public final void a(Object obj, Object obj2) {
+                        CharSequence M2;
+                        TLRPC.UrlAuthResult urlAuthResult = (TLRPC.UrlAuthResult) obj;
+                        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                        a61.this.setLoading(false);
+                        TLRPC.TL_messages_acceptUrlAuth tL_messages_acceptUrlAuth2 = tL_messages_acceptUrlAuth;
+                        TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession2 = tL_messages_acceptUrlAuth2.tonconnect_session;
+                        if (inputtonconnectoauthsession2 != null) {
+                            Arrays.fill(inputtonconnectoauthsession2.challenge_answer, (byte) 0);
+                        }
+                        zArr[0] = true;
+                        ky0Var.dismiss();
+                        if (tL_error != null) {
+                            if ("URL_EXPIRED".equalsIgnoreCase(tL_error.text)) {
+                                b41 a = sv7.a();
+                                String M0 = pf6.M0(2131753113, null);
+                                String str4 = str2;
+                                if (TextUtils.isEmpty(str4)) {
+                                    M2 = pf6.M0(2131753114, null);
+                                } else {
+                                    M2 = ol.M2(xtb.v0(xtb.xj, stbVar), pf6.a0(null, null, 2131753115, str4));
+                                }
+                                a.I(2131624012, M0, M2).j();
+                                return;
+                            }
+                            sv7.a().g0(tL_error, false);
+                            return;
+                        }
+                        sv7.b(z3, iArr[0], tL_messages_requestUrlAuth, urlAuthResult, str3, tL_urlAuthResultRequest, null, tL_messages_acceptUrlAuth2.share_phone_number, ow0Var);
+                    }
+                });
             }
-            int i8 = i7 + (i << (i5 - i2));
-            int i9 = (this.c / 8) + i3;
-            if (i8 > 127) {
-                i8 -= 256;
-            }
-            byteBuffer.put(i9, (byte) i8);
-            this.c += i2;
-        } else {
-            int i10 = i2 - i5;
-            c(i >> i10, i5);
-            c(i & ((1 << i10) - 1), i10);
         }
-        int i11 = this.c;
-        int i12 = (i11 / 8) + i3;
-        if (i11 % 8 <= 0) {
-            i6 = 0;
-        }
-        byteBuffer.position(i12 + i6);
     }
 }

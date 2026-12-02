@@ -1,71 +1,27 @@
 package defpackage;
-
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class eg4 implements TextWatcher {
+public final class eg4 implements Runnable {
     public final byte a;
-    public boolean b;
-    public final EditTextBoldCursor c;
+    public final gg4 b;
+    public final int[] c;
 
-    public eg4(EditTextBoldCursor editTextBoldCursor, byte b) {
+    public eg4(gg4 gg4Var, int[] iArr, byte b) {
         this.a = b;
-        this.c = editTextBoldCursor;
+        this.b = gg4Var;
+        this.c = iArr;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
+    public final void run() {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
+        int[] iArr = this.c;
+        gg4 gg4Var = this.b;
         switch (b) {
             case 0:
-                if (!this.b && editable.length() > 32) {
-                    this.b = true;
-                    editable.delete(32, editable.length());
-                    gl.A3(editTextBoldCursor);
-                    try {
-                        editTextBoldCursor.performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
-                    }
-                    this.b = false;
-                    return;
-                }
+                gg4Var.q.add(Integer.valueOf(iArr[0]));
                 return;
             default:
-                if (!this.b && editable.length() > 40) {
-                    this.b = true;
-                    editable.delete(40, editable.length());
-                    gl.A3(editTextBoldCursor);
-                    try {
-                        editTextBoldCursor.performHapticFeedback(3, 2);
-                    } catch (Exception unused2) {
-                    }
-                    this.b = false;
-                    return;
-                }
+                gg4Var.q.remove(Integer.valueOf(iArr[0]));
                 return;
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

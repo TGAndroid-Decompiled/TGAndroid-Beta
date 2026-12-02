@@ -1,93 +1,59 @@
 package defpackage;
 
-import android.os.SystemClock;
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Random;
-import java.util.TimeZone;
-public final class qe0 {
-    public int a;
-    public boolean b;
-    public final Serializable c;
-    public final Serializable d;
-    public final Object e;
-    public Object f;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import android.graphics.drawable.GradientDrawable;
+import org.telegram.messenger.Utilities;
+public final class qe0 implements Runnable {
+    public final byte a = 0;
+    public final ve0 b;
+    public final Runnable[] c;
+    public final gv5 d;
+    public final int e;
+    public final kzd[] f;
 
-    public qe0(dk2 dk2Var, byte[] bArr) {
-        this.f = dk2Var;
-        this.a = dk2Var.e;
-        this.c = dk2Var.d;
-        this.d = dk2Var.f;
-        ?? obj = new Object();
-        obj.a = 0L;
-        obj.b = 0L;
-        obj.c = 0;
-        if (hne.a == null) {
-            synchronized (tfe.a) {
-                if (hne.a == null) {
-                    hne.a = new hne[0];
+    public qe0(ve0 ve0Var, gv5 gv5Var, Runnable[] runnableArr, int i, kzd[] kzdVarArr) {
+        this.b = ve0Var;
+        this.d = gv5Var;
+        this.c = runnableArr;
+        this.e = i;
+        this.f = kzdVarArr;
+    }
+
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ve0 ve0Var = this.b;
+                gv5 gv5Var = this.d;
+                Runnable[] runnableArr = this.c;
+                int i = this.e;
+                kzd[] kzdVarArr = this.f;
+                try {
+                    GradientDrawable.Orientation orientation = ve0Var.getOrientation();
+                    int[] iArr = ve0Var.a;
+                    int i2 = gv5Var.a;
+                    int i3 = gv5Var.b;
+                    Rect d = ve0.d(orientation, i2, i3);
+                    Bitmap createBitmap = Bitmap.createBitmap(i2, i3, Bitmap.Config.ARGB_8888);
+                    Utilities.drawDitheredGradient(createBitmap, iArr, d.left, d.top, d.right, d.bottom);
+                    ol.d3(new af(ve0Var, runnableArr, createBitmap, gv5Var, i, kzdVarArr, (byte) 2));
+                    return;
+                } catch (Throwable th) {
+                    ol.d3(new qe0(ve0Var, runnableArr, gv5Var, i, kzdVarArr));
+                    throw th;
                 }
-            }
+            default:
+                this.b.e(this.c, null, this.d, this.e, this.f);
+                return;
         }
-        obj.d = hne.a;
-        byte[] bArr2 = yrd.b;
-        obj.e = bArr2;
-        obj.f = bArr2;
-        obj.h = "";
-        obj.n = "";
-        obj.r = "";
-        obj.s = 180000L;
-        obj.w = bArr2;
-        obj.x = "";
-        obj.y = yrd.a;
-        obj.E = false;
-        this.e = obj;
-        this.b = false;
-        obj.E = sfd.a(dk2Var.a);
-        dk2Var.h.getClass();
-        obj.a = System.currentTimeMillis();
-        dk2Var.h.getClass();
-        obj.b = SystemClock.elapsedRealtime();
-        obj.s = TimeZone.getDefault().getOffset(obj.a) / 1000;
-        obj.f = bArr;
     }
 
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qe0.a():void");
-    }
-
-    public final Object b() {
-        ArrayList arrayList = (ArrayList) this.d;
-        if (((ArrayList) this.c).isEmpty()) {
-            return null;
-        }
-        Object obj = this.f;
-        if (this.a >= arrayList.size()) {
-            if (this.b) {
-                Collections.shuffle(arrayList, (Random) this.e);
-                this.a = 0;
-            } else {
-                this.a = 0;
-            }
-        }
-        int i = this.a;
-        this.a = i + 1;
-        this.f = arrayList.get(i);
-        return obj;
-    }
-
-    public qe0(ArrayList arrayList) {
-        this.b = true;
-        ArrayList arrayList2 = new ArrayList(arrayList == null ? new ArrayList() : arrayList);
-        this.c = arrayList2;
-        ArrayList arrayList3 = new ArrayList(arrayList2);
-        this.d = arrayList3;
-        this.a = 0;
-        Random random = new Random();
-        this.e = random;
-        Collections.shuffle(arrayList3, random);
-        this.a = 0;
-        b();
+    public qe0(ve0 ve0Var, Runnable[] runnableArr, gv5 gv5Var, int i, kzd[] kzdVarArr) {
+        this.b = ve0Var;
+        this.c = runnableArr;
+        this.d = gv5Var;
+        this.e = i;
+        this.f = kzdVarArr;
     }
 }

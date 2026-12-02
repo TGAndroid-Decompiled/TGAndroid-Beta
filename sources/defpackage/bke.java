@@ -1,20 +1,17 @@
 package defpackage;
-public abstract class bke {
-    public static final void a(qy2 qy2Var, Throwable th) {
-        try {
-            dk dkVar = (dk) qy2Var.get(pi5.b);
-            if (dkVar != null) {
-                dkVar.c(th);
-            } else {
-                wje.a(qy2Var, th);
-            }
-        } catch (Throwable th2) {
-            if (th != th2) {
-                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                iqe.a(runtimeException, th);
-                th = runtimeException;
-            }
-            wje.a(qy2Var, th);
+public final class bke implements xv7 {
+    public static final bke a = new Object();
+
+    static {
+        utb.y(utb.q(uvd.class, utb.u(utb.q(uvd.class, utb.u(utb.q(uvd.class, utb.u(utb.q(uvd.class, new mud(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

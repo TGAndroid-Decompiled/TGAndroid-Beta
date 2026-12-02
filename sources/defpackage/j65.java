@@ -1,13 +1,13 @@
 package defpackage;
 
-import android.app.Person;
-import android.media.session.MediaSessionManager;
-public abstract class j65 {
-    public static Person.Builder a() {
-        return new Person.Builder();
-    }
+import org.telegram.tgnet.tl.TL_wallet;
+public final class j65 implements AutoCloseable {
+    public TL_wallet.sendTransfer a;
+    public m65 b;
+    public byte[] c;
 
-    public static void b(int i, int i2, String str) {
-        new MediaSessionManager.RemoteUserInfo(str, i, i2);
+    @Override
+    public final void close() {
+        this.b.close();
     }
 }

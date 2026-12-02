@@ -1,56 +1,89 @@
 package defpackage;
 
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.ThreadFactory;
-import org.telegram.ui.Dictation.DictationLid;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.utils.twidget.WidgetEngineService;
-public final class h30 implements ThreadFactory {
-    public final byte a;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+public final class h30 {
+    public final te9 a;
+    public final ArrayList b = new ArrayList();
+    public ByteBuffer[] c = new ByteBuffer[0];
+    public boolean d;
 
-    public h30(byte b) {
-        this.a = b;
+    public h30(te9 te9Var) {
+        this.a = te9Var;
+        i30 i30Var = i30.e;
+        this.d = false;
     }
 
-    @Override
-    public final Thread newThread(Runnable runnable) {
-        Thread lambda$new$0;
-        switch (this.a) {
-            case 0:
-                return new Thread(runnable, "AudioRecorderFiles");
-            case 1:
-                return new Thread(runnable, "AudioRecorderOutput");
-            case 2:
-                ExecutorService executorService = DictationLid.a;
-                return new Thread(new gu2(runnable, (byte) 2), "DictationLid");
-            case 3:
-                return new Thread(runnable, "GramWalletStorage");
-            case 4:
-                Thread thread = new Thread(runnable, "PrismaHighlight");
-                thread.setDaemon(true);
-                return thread;
-            case 5:
-                return new Thread(runnable, "Lottie-" + t69.Q0.getAndIncrement());
-            case 6:
-                return new Thread(runnable, "LottieLow-" + t69.R0.getAndIncrement());
-            case 7:
-                return new Thread(runnable, "RoundVideoFiles");
-            case 8:
-                return new Thread(runnable, "RoundVideoOutput");
-            case 9:
-                return new Thread(runnable, "ExoPlayer:AudioTrackReleaseThread");
-            case 10:
-                lambda$new$0 = WalletEngine2.lambda$new$0(runnable);
-                return lambda$new$0;
-            case 11:
-                String str = WidgetEngineService.b;
-                Thread thread2 = new Thread(runnable, "widget-engine-destroy");
-                thread2.setDaemon(true);
-                return thread2;
-            default:
-                Thread thread3 = new Thread(runnable, "widget-sandbox-io");
-                thread3.setDaemon(true);
-                return thread3;
+    public final int a() {
+        return this.c.length - 1;
+    }
+
+    public final boolean b() {
+        if (this.d && ((m30) this.b.get(a())).a() && !this.c[a()].hasRemaining()) {
+            return true;
         }
+        return false;
+    }
+
+    public final boolean c() {
+        return !this.b.isEmpty();
+    }
+
+    public final void d(ByteBuffer byteBuffer) {
+        boolean z;
+        ByteBuffer byteBuffer2;
+        boolean z2;
+        for (boolean z3 = true; z3; z3 = z) {
+            z = false;
+            for (int i = 0; i <= a(); i++) {
+                if (!this.c[i].hasRemaining()) {
+                    ArrayList arrayList = this.b;
+                    m30 m30Var = (m30) arrayList.get(i);
+                    if (m30Var.a()) {
+                        if (!this.c[i].hasRemaining() && i < a()) {
+                            ((m30) arrayList.get(i + 1)).f();
+                        }
+                    } else {
+                        if (i > 0) {
+                            byteBuffer2 = this.c[i - 1];
+                        } else if (byteBuffer.hasRemaining()) {
+                            byteBuffer2 = byteBuffer;
+                        } else {
+                            byteBuffer2 = m30.a;
+                        }
+                        m30Var.d(byteBuffer2);
+                        this.c[i] = m30Var.b();
+                        if (byteBuffer2.remaining() - byteBuffer2.remaining() <= 0 && !this.c[i].hasRemaining()) {
+                            z2 = false;
+                        } else {
+                            z2 = true;
+                        }
+                        z |= z2;
+                    }
+                }
+            }
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof h30) {
+                te9 te9Var = ((h30) obj).a;
+                te9 te9Var2 = this.a;
+                if (te9Var2.d == te9Var.d) {
+                    for (int i = 0; i < te9Var2.d; i++) {
+                        if (te9Var2.get(i) == te9Var.get(i)) {
+                        }
+                    }
+                    return true;
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

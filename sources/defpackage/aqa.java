@@ -1,21 +1,22 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class aqa implements vn {
-    public static final aqa a = new Object();
+import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
+import java.util.ArrayList;
+public final class aqa implements Runnable {
+    public final byte a;
+    public final ArrayList b;
+    public final dj9 c;
+    public final ShortcutInfoCompatSaverImpl d;
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if ((obj instanceof aqa) && s0f.a(null, null) && s0f.a(null, null) && s0f.a(null, null) && s0f.a(null, null) && s0f.a(null, null)) {
-            return true;
-        }
-        return false;
+    public aqa(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, ArrayList arrayList, dj9 dj9Var, byte b) {
+        this.a = b;
+        this.d = shortcutInfoCompatSaverImpl;
+        this.b = arrayList;
+        this.c = dj9Var;
     }
 
-    public final int hashCode() {
-        Boolean bool = Boolean.FALSE;
-        return Arrays.hashCode(new Object[]{bool, bool, null, bool, bool, null, null, null, null});
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.aqa.run():void");
     }
 }

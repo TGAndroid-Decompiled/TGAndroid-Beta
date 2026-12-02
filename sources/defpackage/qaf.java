@@ -1,21 +1,17 @@
 package defpackage;
+public final class qaf implements xv7 {
+    public static final qaf a = new Object();
 
-import java.util.Iterator;
-import java.util.Map;
-public abstract class qaf {
-    public static final void a(StringBuilder sb, Iterator it, tmd tmdVar) {
-        if (it.hasNext()) {
-            Map.Entry entry = (Map.Entry) it.next();
-            sb.append(tmd.a(entry.getKey()));
-            sb.append(" : ");
-            sb.append(tmd.a(entry.getValue()));
-            while (it.hasNext()) {
-                sb.append(",\n  ");
-                Map.Entry entry2 = (Map.Entry) it.next();
-                sb.append(tmd.a(entry2.getKey()));
-                sb.append(" : ");
-                sb.append(tmd.a(entry2.getValue()));
-            }
+    static {
+        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

@@ -1,14 +1,14 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface k3e extends IInterface {
-    boolean getBooleanFlagValue(String str, boolean z, int i);
-
-    int getIntFlagValue(String str, int i, int i2);
-
-    long getLongFlagValue(String str, long j, int i);
-
-    String getStringFlagValue(String str, String str2, int i);
-
-    void init(ao5 ao5Var);
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+public abstract class k3e {
+    public static List a(List list) {
+        if (list == null) {
+            return Collections.EMPTY_LIST;
+        }
+        return DesugarCollections.unmodifiableList(new ArrayList(list));
+    }
 }

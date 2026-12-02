@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class imf {
+
+import java.util.RandomAccess;
+public final class imf extends m3 implements RandomAccess {
 }

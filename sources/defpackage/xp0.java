@@ -1,139 +1,191 @@
 package defpackage;
 
-import android.app.DownloadManager;
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.text.TextUtils;
-import android.util.Pair;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Set;
-import org.json.JSONObject;
-import org.telegram.messenger.a;
-public final class xp0 {
-    public static final HashMap g = new HashMap();
-    public static final HashMap h = new HashMap();
-    public final Context a;
-    public final int b;
-    public final long c;
-    public final DownloadManager d;
-    public final ArrayList e = new ArrayList();
-    public wp0 f;
+import android.animation.ObjectAnimator;
+import android.graphics.Paint;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
+import android.widget.FrameLayout;
+public abstract class xp0 extends FrameLayout {
+    public ObjectAnimator a;
+    public w59 b;
+    public ru c;
+    public Paint d;
+    public float e;
+    public boolean f;
+    public float h;
+    public boolean n;
+    public gm0 r;
 
-    public xp0(Context context, int i, long j) {
-        this.a = context;
-        this.b = i;
-        this.c = j;
-        this.d = (DownloadManager) context.getSystemService("download");
-        Set<String> stringSet = context.getSharedPreferences("botdownloads_" + i, 0).getStringSet(String.valueOf(j), null);
-        if (stringSet != null) {
-            for (String str : stringSet) {
-                try {
-                    wp0 wp0Var = new wp0(this, new JSONObject(str));
-                    File file = wp0Var.d;
-                    if (file != null && file.exists()) {
-                        this.e.add(wp0Var);
-                    }
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                }
+    public final void a() {
+        ObjectAnimator objectAnimator = this.a;
+        if (objectAnimator != null) {
+            objectAnimator.removeAllListeners();
+            this.a.cancel();
+            this.a = null;
+        }
+    }
+
+    public final void b() {
+        ru ruVar = this.c;
+        gm0 gm0Var = this.r;
+        if (gm0Var != null) {
+            gm0Var.setBounds(0, ((int) this.h) - ol.M(25.0f), getMeasuredWidth(), ol.M(5.0f) + getMeasuredHeight());
+            ruVar.invalidateOutline();
+            ruVar.invalidate();
+        }
+    }
+
+    public final void c() {
+        if (!this.f) {
+            this.f = true;
+            a();
+            ru ruVar = this.c;
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(ruVar, FrameLayout.TRANSLATION_Y, ruVar.getTranslationY(), (getMeasuredHeight() - this.h) + ol.M(40.0f));
+            this.a = ofFloat;
+            ofFloat.addListener(new h0(this, (byte) 25));
+            this.a.setDuration(150L);
+            this.a.setInterpolator(j63.f);
+            this.a.start();
+            bq0 bq0Var = ((sy1) this).w.m0;
+            if (bq0Var != null) {
+                bq0Var.setOpened(false);
             }
         }
     }
 
-    public static void a() {
-        Context context = a.b;
-        if (context == null) {
+    public final void d(boolean z) {
+        if (this.f) {
             return;
         }
-        for (int i = 0; i < 4; i++) {
-            context.getSharedPreferences("botdownloads_" + i, 0).edit().clear().apply();
+        ru ruVar = this.c;
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(ruVar, FrameLayout.TRANSLATION_Y, ruVar.getTranslationY(), 0.0f);
+        this.a = ofFloat;
+        if (z) {
+            ofFloat.setDuration(320L);
+            this.a.setInterpolator(new OvershootInterpolator(0.8f));
+        } else {
+            ofFloat.setDuration(150L);
+            this.a.setInterpolator(j63.f);
         }
-        g.clear();
+        this.a.start();
     }
 
-    public static xp0 c(Context context, int i, long j) {
-        Pair pair = new Pair(Integer.valueOf(i), Long.valueOf(j));
-        HashMap hashMap = g;
-        xp0 xp0Var = (xp0) hashMap.get(pair);
-        if (xp0Var == null) {
-            xp0 xp0Var2 = new xp0(context, i, j);
-            hashMap.put(pair, xp0Var2);
-            return xp0Var2;
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.h - ol.M(24.0f)) {
+            return false;
         }
-        return xp0Var;
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public final void b(String str, String str2) {
-        wp0 d = d(str);
-        if (d != null) {
-            this.f = d;
-            d.k = true;
-            e();
+    public mc9 getListView() {
+        return this.c;
+    }
+
+    @Override
+    public int getNestedScrollAxes() {
+        return this.b.b();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        ru ruVar = this.c;
+        super.onMeasure(i, i2);
+        if (this.n && !this.f) {
+            ruVar.setTranslationY(ol.M(16.0f) + (ruVar.getMeasuredHeight() - ruVar.getPaddingTop()));
+            d(true);
+            this.n = false;
+        }
+        b();
+    }
+
+    @Override
+    public final boolean onNestedFling(View view, float f, float f2, boolean z) {
+        return false;
+    }
+
+    @Override
+    public final boolean onNestedPreFling(View view, float f, float f2) {
+        return false;
+    }
+
+    @Override
+    public final void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
+        ru ruVar = this.c;
+        if (!this.f) {
+            a();
+            float translationY = ruVar.getTranslationY();
+            float f = 0.0f;
+            if (translationY > 0.0f && i2 > 0) {
+                float f2 = translationY - i2;
+                iArr[1] = i2;
+                if (f2 >= 0.0f) {
+                    f = f2;
+                }
+                ruVar.setTranslationY(f);
+                invalidate();
+            }
+        }
+    }
+
+    @Override
+    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
+        ru ruVar = this.c;
+        if (!this.f) {
+            a();
+            if (i4 != 0) {
+                float translationY = ruVar.getTranslationY() - i4;
+                if (translationY < 0.0f) {
+                    translationY = 0.0f;
+                }
+                ruVar.setTranslationY(translationY);
+                invalidate();
+            }
+        }
+    }
+
+    @Override
+    public final void onNestedScrollAccepted(View view, View view2, int i) {
+        this.b.b = i;
+        if (this.f) {
             return;
         }
-        wp0 wp0Var = new wp0(this, str, str2);
-        this.f = wp0Var;
-        wp0Var.l = false;
-        this.e.add(wp0Var);
-        f();
-        e();
+        a();
     }
 
-    public final wp0 d(String str) {
-        ArrayList arrayList = this.e;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            wp0 wp0Var = (wp0) obj;
-            if (TextUtils.equals(wp0Var.b, str) && wp0Var.h) {
-                return wp0Var;
-            }
+    @Override
+    public final boolean onStartNestedScroll(View view, View view2, int i) {
+        if (!this.f && i == 2) {
+            return true;
         }
-        return null;
+        return false;
     }
 
-    public final void e() {
-        or7.f(this.b).k(or7.L3, new Object[0]);
-    }
-
-    public final void f() {
-        String absolutePath;
-        int i = 0;
-        SharedPreferences.Editor edit = this.a.getSharedPreferences("botdownloads_" + this.b, 0).edit();
-        edit.clear();
-        HashSet hashSet = new HashSet();
-        ArrayList arrayList = this.e;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            wp0 wp0Var = (wp0) obj;
-            wp0Var.getClass();
-            JSONObject jSONObject = new JSONObject();
-            try {
-                jSONObject.put("url", wp0Var.b);
-                jSONObject.put("file_name", wp0Var.c);
-                jSONObject.put("size", wp0Var.g);
-                File file = wp0Var.d;
-                if (file == null) {
-                    absolutePath = null;
-                } else {
-                    absolutePath = file.getAbsolutePath();
-                }
-                jSONObject.put("path", absolutePath);
-                jSONObject.put("done", wp0Var.h);
-                jSONObject.put("mime", wp0Var.e);
-            } catch (Exception e) {
-                zd4.g(e, true);
-            }
-            hashSet.add(jSONObject.toString());
+    @Override
+    public final void onStopNestedScroll(View view) {
+        this.b.b = 0;
+        boolean z = this.f;
+        if (z || z) {
+            return;
         }
-        edit.putStringSet(String.valueOf(this.c), hashSet);
-        edit.apply();
+        if (this.c.getTranslationY() > ol.M(16.0f)) {
+            c();
+        } else {
+            d(false);
+        }
+    }
+
+    public void setBackgroundDrawable(gm0 gm0Var) {
+        this.r = gm0Var;
+        gm0Var.s(ol.M(22.0f));
+        this.r.r(ol.M(5.0f));
+        ru ruVar = this.c;
+        am0 am0Var = gm0Var.T;
+        if (am0Var == null) {
+            am0Var = new am0(gm0Var, (byte) 0);
+            gm0Var.T = am0Var;
+        }
+        ruVar.setOutlineProvider(am0Var);
     }
 }

@@ -1,106 +1,47 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
-public final class i19 extends t3 implements RandomAccess {
-    public static final i19 d = new i19(new Object[0], 0, false);
-    public Object[] b;
-    public int c;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class i19 extends rr4 {
+    public final iy9 b;
+    public final qq3 c;
+    public final AtomicBoolean d;
 
-    public i19(Object[] objArr, int i, boolean z) {
-        this.a = z;
-        this.b = objArr;
-        this.c = i;
+    public i19(iy9 iy9Var) {
+        super(iy9Var);
+        this.b = iy9Var;
+        this.c = new qq3();
+        this.d = new AtomicBoolean(false);
     }
 
     @Override
-    public final void add(int i, Object obj) {
-        int i2;
-        h();
-        if (i >= 0 && i <= (i2 = this.c)) {
-            Object[] objArr = this.b;
-            if (i2 < objArr.length) {
-                System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
-            } else {
-                Object[] objArr2 = new Object[rw6.z(i2, 3, 2, 1)];
-                System.arraycopy(objArr, 0, objArr2, 0, i);
-                System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
-                this.b = objArr2;
-            }
-            this.b[i] = obj;
-            this.c++;
-            ((AbstractList) this).modCount++;
-            return;
+    public final void a(long j, int i, int i2, int i3, u7c u7cVar) {
+        h().a(j, i, i2, i3, u7cVar);
+    }
+
+    @Override
+    public final void b(d38 d38Var, int i, int i2) {
+        h().b(d38Var, i, i2);
+    }
+
+    @Override
+    public final int c(y83 y83Var, int i, boolean z) {
+        return h().c(y83Var, i, z);
+    }
+
+    @Override
+    public final void e(int i, d38 d38Var) {
+        h().e(i, d38Var);
+    }
+
+    @Override
+    public final int f(y83 y83Var, int i, boolean z) {
+        return h().f(y83Var, i, z);
+    }
+
+    public final v7c h() {
+        if (this.d.get()) {
+            return this.c;
         }
-        te6.g(this.c, nm9.l(i, "Index:", ", Size:"));
-    }
-
-    @Override
-    public final Object get(int i) {
-        i(i);
-        return this.b[i];
-    }
-
-    public final void i(int i) {
-        if (i >= 0 && i < this.c) {
-            return;
-        }
-        te6.g(this.c, nm9.l(i, "Index:", ", Size:"));
-    }
-
-    public final i19 j(int i) {
-        if (i >= this.c) {
-            return new i19(Arrays.copyOf(this.b, i), this.c, true);
-        }
-        af8.d();
-        return null;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        int i2;
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj = objArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(objArr, i + 1, objArr, i, (i2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return obj;
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj2 = objArr[i];
-        objArr[i] = obj;
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override
-    public final int size() {
-        return this.c;
-    }
-
-    @Override
-    public final boolean add(Object obj) {
-        h();
-        int i = this.c;
-        Object[] objArr = this.b;
-        if (i == objArr.length) {
-            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
-            this.b = objArr;
-        }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        objArr[i2] = obj;
-        ((AbstractList) this).modCount++;
-        return true;
+        return this.b;
     }
 }

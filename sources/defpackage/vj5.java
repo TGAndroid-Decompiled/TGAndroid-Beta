@@ -1,182 +1,102 @@
 package defpackage;
 
-import android.net.Uri;
-import java.io.EOFException;
-import java.math.BigInteger;
-import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class vj5 extends kp6 {
-    public static final AtomicInteger d0 = new AtomicInteger();
-    public final boolean E;
-    public final int F;
-    public final n83 G;
-    public final t83 H;
-    public final c41 I;
-    public final boolean J;
-    public final boolean K;
-    public final zxb L;
-    public final oc3 M;
-    public final List N;
-    public final os3 O;
-    public final vo5 P;
-    public final n28 Q;
-    public final boolean R;
-    public final boolean S;
-    public c41 T;
-    public vk5 U;
-    public int V;
-    public boolean W;
-    public volatile boolean X;
-    public boolean Y;
-    public de9 Z;
-    public boolean a0;
-    public long b0;
-    public boolean c0;
-    public final int w;
-    public final int x;
-    public final Uri y;
+import java.lang.reflect.Array;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.LinkedList;
+public final class vj5 {
+    public static final String[] a = {"UPPER", "LOWER", "DIGIT", "MIXED", "PUNCT"};
+    public static final int[][] b = {new int[]{0, 327708, 327710, 327709, 656318}, new int[]{590318, 0, 327710, 327709, 656318}, new int[]{262158, 590300, 0, 590301, 932798}, new int[]{327709, 327708, 656318, 0, 327710}, new int[]{327711, 656380, 656382, 656381, 0}};
+    public static final int[][] c;
+    public static final int[][] d;
 
-    public vj5(oc3 oc3Var, n83 n83Var, t83 t83Var, jq4 jq4Var, boolean z, n83 n83Var2, t83 t83Var2, boolean z2, Uri uri, List list, int i, Object obj, long j, long j2, long j3, int i2, boolean z3, int i3, boolean z4, boolean z5, zxb zxbVar, os3 os3Var, c41 c41Var, vo5 vo5Var, n28 n28Var, boolean z6, boolean z7, yk8 yk8Var, String str) {
-        super(n83Var, t83Var, jq4Var, i, obj, j, j2, j3, str);
-        this.R = z;
-        this.F = i2;
-        this.b0 = z3 ? j2 - j : -9223372036854775807L;
-        this.x = i3;
-        this.H = t83Var2;
-        this.G = n83Var2;
-        this.W = t83Var2 != null;
-        this.S = z2;
-        this.y = uri;
-        this.J = z5;
-        this.L = zxbVar;
-        this.K = z4;
-        this.M = oc3Var;
-        this.N = list;
-        this.O = os3Var;
-        this.I = c41Var;
-        this.P = vo5Var;
-        this.Q = n28Var;
-        this.c0 = z6;
-        this.E = z7;
-        mr5 mr5Var = or5.b;
-        this.Z = de9.e;
-        this.w = d0.getAndIncrement();
+    static {
+        int[][] iArr;
+        int[][] iArr2;
+        int[][] iArr3;
+        Class cls = Integer.TYPE;
+        int[][] iArr4 = (int[][]) Array.newInstance(cls, 5, 256);
+        c = iArr4;
+        iArr4[0][32] = 1;
+        int i = 65;
+        while (true) {
+            iArr = c;
+            if (i > 90) {
+                break;
+            }
+            iArr[0][i] = i - 63;
+            i++;
+        }
+        iArr[1][32] = 1;
+        int i2 = 97;
+        while (true) {
+            iArr2 = c;
+            if (i2 > 122) {
+                break;
+            }
+            iArr2[1][i2] = i2 - 95;
+            i2++;
+        }
+        iArr2[2][32] = 1;
+        int i3 = 48;
+        while (true) {
+            iArr3 = c;
+            if (i3 > 57) {
+                break;
+            }
+            iArr3[2][i3] = i3 - 46;
+            i3++;
+        }
+        int[] iArr5 = iArr3[2];
+        iArr5[44] = 12;
+        iArr5[46] = 13;
+        int[] iArr6 = {0, 32, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 27, 28, 29, 30, 31, 64, 92, 94, 95, 96, 124, 126, 127};
+        for (int i4 = 0; i4 < 28; i4++) {
+            c[3][iArr6[i4]] = i4;
+        }
+        int[] iArr7 = {0, 13, 0, 0, 0, 0, 33, 39, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 58, 59, 60, 61, 62, 63, 91, 93, 123, 125};
+        for (int i5 = 0; i5 < 31; i5++) {
+            int i6 = iArr7[i5];
+            if (i6 > 0) {
+                c[4][i6] = i5;
+            }
+        }
+        int[][] iArr8 = (int[][]) Array.newInstance(cls, 6, 6);
+        d = iArr8;
+        for (int[] iArr9 : iArr8) {
+            Arrays.fill(iArr9, -1);
+        }
+        int[][] iArr10 = d;
+        iArr10[0][4] = 0;
+        int[] iArr11 = iArr10[1];
+        iArr11[4] = 0;
+        iArr11[0] = 28;
+        iArr10[3][4] = 0;
+        int[] iArr12 = iArr10[2];
+        iArr12[4] = 0;
+        iArr12[0] = 15;
     }
 
-    public static byte[] f(String str) {
-        int i;
-        if (hxd.c(str).startsWith("0x")) {
-            str = str.substring(2);
-        }
-        byte[] byteArray = new BigInteger(str, 16).toByteArray();
-        byte[] bArr = new byte[16];
-        if (byteArray.length > 16) {
-            i = byteArray.length - 16;
-        } else {
-            i = 0;
-        }
-        System.arraycopy(byteArray, i, bArr, (16 - byteArray.length) + i, byteArray.length - i);
-        return bArr;
-    }
-
-    @Override
-    public final void a() {
-        c41 c41Var;
-        this.U.getClass();
-        if (this.T == null && (c41Var = this.I) != null) {
-            k94 a = ((k94) c41Var.b).a();
-            if ((a instanceof obc) || (a instanceof ft4)) {
-                this.T = this.I;
-                this.W = false;
-            }
-        }
-        t83 t83Var = this.H;
-        n83 n83Var = this.G;
-        if (this.W) {
-            n83Var.getClass();
-            t83Var.getClass();
-            d(n83Var, t83Var, this.S);
-            this.V = 0;
-            this.W = false;
-        }
-        if (!this.X) {
-            if (!this.K) {
-                d(this.r, this.b, this.R);
-            }
-            this.Y = !this.X;
-        }
-    }
-
-    public final void d(n83 n83Var, t83 t83Var, boolean z) {
-        t83 b;
-        boolean z2;
-        boolean z3;
-        int i = this.V;
-        if (z) {
-            if (i != 0) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            z2 = z3;
-            b = t83Var;
-        } else {
-            b = t83Var.b(i);
-            z2 = false;
-        }
-        try {
-            ic3 i2 = i(n83Var, b);
-            if (z2) {
-                i2.l(this.V, false);
-            }
-            do {
-                try {
-                    if (this.X) {
-                        break;
-                    }
-                } catch (EOFException e) {
-                    if ((this.d.f & 16384) != 0) {
-                        ((k94) this.T.b).d(0L, 0L);
-                    } else {
-                        long j = t83Var.f;
-                        if (j != -1 && i2.d >= t83Var.e + j) {
-                            throw q28.a(null, e);
+    public static LinkedList a(LinkedList linkedList) {
+        LinkedList linkedList2 = new LinkedList();
+        Iterator it = linkedList.iterator();
+        while (it.hasNext()) {
+            z5b z5bVar = (z5b) it.next();
+            Iterator it2 = linkedList2.iterator();
+            while (true) {
+                if (it2.hasNext()) {
+                    z5b z5bVar2 = (z5b) it2.next();
+                    if (!z5bVar2.c(z5bVar)) {
+                        if (z5bVar.c(z5bVar2)) {
+                            it2.remove();
                         }
-                        throw e;
                     }
+                } else {
+                    linkedList2.addFirst(z5bVar);
+                    break;
                 }
-            } while (((k94) this.T.b).b(i2, c41.f) == 0);
-            this.V = (int) (i2.d - t83Var.e);
-        } catch (Exception unused) {
-        } catch (Throwable th) {
-            dne.a(n83Var);
-            throw th;
+            }
         }
-        dne.a(n83Var);
-    }
-
-    @Override
-    public final void e() {
-        this.X = true;
-    }
-
-    public final int g(int i) {
-        y1f.p(!this.c0);
-        de9 de9Var = this.Z;
-        if (i >= de9Var.d) {
-            return 0;
-        }
-        return ((Integer) de9Var.get(i)).intValue();
-    }
-
-    public final boolean h() {
-        if (this.b0 != -9223372036854775807L) {
-            return true;
-        }
-        return false;
-    }
-
-    public final defpackage.ic3 i(defpackage.n83 r33, defpackage.t83 r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vj5.i(n83, t83):ic3");
+        return linkedList2;
     }
 }

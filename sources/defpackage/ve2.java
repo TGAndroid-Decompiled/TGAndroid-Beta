@@ -1,92 +1,41 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public abstract class ve2 extends LinearLayout {
-    public a99 a;
-    public ActionBarPopupWindow$ActionBarPopupWindowLayout b;
-    public FrameLayout c;
-    public int d;
-    public float e;
-    public float f;
-    public float h;
-    public float n;
-    public float r;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import org.telegram.messenger.ImageReceiver;
+public final class ve2 extends af0 {
+    Path H;
+    public final fva I;
+    public final we2 J;
 
-    public final void a() {
-        FrameLayout frameLayout = this.c;
-        if (frameLayout != null) {
-            frameLayout.setTranslationY(this.h + this.n + this.r);
-        }
-    }
-
-    public final void b() {
-        float f = (1.0f - this.f) * this.e;
-        this.b.setTranslationX(f);
-        FrameLayout frameLayout = this.c;
-        if (frameLayout != null) {
-            frameLayout.setTranslationX(f);
-        }
+    public ve2(we2 we2Var, Context context, fva fvaVar) {
+        super(context);
+        this.J = we2Var;
+        this.I = fvaVar;
+        this.H = new Path();
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    @Override
-    public final void onMeasure(int r23, int r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ve2.onMeasure(int, int):void");
-    }
-
-    public void setExpandSize(float f) {
-        this.b.setTranslationY(f);
-        this.n = f;
-        a();
-    }
-
-    public void setMaxHeight(int i) {
-        this.d = i;
-    }
-
-    public void setPopupAlpha(float f) {
-        this.b.setAlpha(f);
-        FrameLayout frameLayout = this.c;
-        if (frameLayout != null) {
-            frameLayout.setAlpha(f);
-        }
-    }
-
-    public void setPopupWindowLayout(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setOnSizeChangedListener(new r82(this, actionBarPopupWindow$ActionBarPopupWindowLayout, (byte) 6));
-        if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-            xn8 swipeBack = actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack();
-            swipeBack.y.add(new ue2(this, (byte) 0));
-        }
-    }
-
-    public void setReactionsLayout(a99 a99Var) {
-        this.a = a99Var;
-        if (a99Var != null) {
-            a99Var.setChatScrimView(this);
-        }
-    }
-
-    public void setReactionsTransitionProgress(float f) {
-        this.b.setReactionsTransitionProgress(f);
-        FrameLayout frameLayout = this.c;
-        if (frameLayout != null) {
-            frameLayout.setAlpha(f);
-            float f2 = (f * 0.5f) + 0.5f;
-            FrameLayout frameLayout2 = this.c;
-            frameLayout2.setPivotX(frameLayout2.getMeasuredWidth());
-            this.c.setPivotY(0.0f);
-            this.r = (1.0f - f) * (-this.b.getMeasuredHeight());
-            a();
-            this.c.setScaleX(f2);
-            this.c.setScaleY(f2);
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        if (this.J.h) {
+            this.H.rewind();
+            RectF rectF = ol.P;
+            ImageReceiver imageReceiver = this.a;
+            rectF.set(imageReceiver.L0, imageReceiver.M0, imageReceiver.w(), this.a.x());
+            this.H.addRoundRect(rectF, ol.M(2.0f), ol.M(2.0f), Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.H);
+            int o = lo2.o(-1, 82);
+            fva fvaVar = this.I;
+            fvaVar.i(o);
+            ImageReceiver imageReceiver2 = this.a;
+            fvaVar.setBounds((int) imageReceiver2.L0, (int) imageReceiver2.M0, (int) imageReceiver2.w(), (int) this.a.x());
+            fvaVar.draw(canvas);
+            invalidate();
+            canvas.restore();
         }
     }
 }

@@ -1,44 +1,83 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
 import android.view.View;
-import java.util.List;
-import org.telegram.messenger.voip.GroupCallMessage;
-public final class bd5 extends fd3 {
-    public final dd5 F;
+public final class bd5 extends Drawable {
+    public long b;
+    public boolean d;
+    public final View e;
+    public final Paint a = new Paint(1);
+    public float c = 1.0f;
 
-    public bd5(dd5 dd5Var) {
-        this.F = dd5Var;
+    public bd5(View view) {
+        this.e = view;
     }
 
     @Override
-    public final float A(View view) {
-        return 0.6f;
-    }
-
-    @Override
-    public final void w(zc9 zc9Var) {
-        o99 o99Var;
-        cd5 cd5Var;
-        dd5 dd5Var = this.F;
-        ad5 ad5Var = dd5Var.T0;
-        int b = zc9Var.b();
-        List list = ad5Var.c;
-        GroupCallMessage groupCallMessage = null;
-        if (list != null && b >= 0 && b < list.size()) {
-            groupCallMessage = (GroupCallMessage) ad5Var.c.get(b);
+    public final void draw(Canvas canvas) {
+        int M;
+        int centerX = getBounds().centerX();
+        int centerY = getBounds().centerY();
+        View view = this.e;
+        if (view instanceof ura) {
+            M = ol.M(1.0f) + centerY;
+            centerX -= ol.M(3.0f);
+        } else {
+            M = ol.M(2.0f) + centerY;
         }
-        if (groupCallMessage != null && (o99Var = groupCallMessage.visibleReaction) != null) {
-            View view = zc9Var.a;
-            if ((view instanceof vc5) && (cd5Var = dd5Var.Y0) != null) {
-                jc5 jc5Var = ((la5) cd5Var).a;
-                k99 k99Var = new k99(jc5Var.getContext(), null, jc5Var.z1, (vc5) view, null, 0.0f, 0.0f, o99Var, jc5Var.a, 1, false);
-                k99.B = k99Var;
-                h99 h99Var = k99Var.i;
-                h99Var.setTag(2131296593, 1);
-                jc5Var.c.addView(h99Var);
-                k99Var.s = true;
-                k99Var.y = System.currentTimeMillis();
+        Paint paint = this.a;
+        paint.setColor(-1147527);
+        paint.setAlpha((int) (this.c * 255.0f));
+        canvas.drawCircle(centerX, M, ol.M(4.0f), paint);
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = elapsedRealtime - this.b;
+        if (j > 17) {
+            j = 17;
+        }
+        this.b = elapsedRealtime;
+        boolean z = this.d;
+        if (!z) {
+            float f = (((float) j) / 2000.0f) + this.c;
+            this.c = f;
+            if (f >= 1.0f) {
+                this.c = 1.0f;
+                this.d = true;
+            }
+        } else if (z) {
+            float f2 = this.c - (((float) j) / 2000.0f);
+            this.c = f2;
+            if (f2 < 0.5f) {
+                this.c = 0.5f;
+                this.d = false;
             }
         }
+        view.invalidate();
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return ol.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return ol.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

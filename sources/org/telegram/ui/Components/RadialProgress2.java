@@ -18,7 +18,7 @@ public class RadialProgress2 {
     public Bitmap C;
     public Canvas D;
     public float E;
-    public atb F;
+    public stb F;
     public int G;
     public float H;
     public float I;
@@ -28,8 +28,8 @@ public class RadialProgress2 {
     public final Paint f;
     public final Paint g;
     public final Paint h;
-    public final dp6 i;
-    public final dp6 j;
+    public final xp6 i;
+    public final xp6 j;
     public float k;
     public int l;
     public int m;
@@ -49,7 +49,7 @@ public class RadialProgress2 {
     public final RectF a = new RectF();
     public int d = -1;
 
-    public RadialProgress2(View view, atb atbVar) {
+    public RadialProgress2(View view, stb stbVar) {
         Paint paint = new Paint(1);
         this.f = paint;
         this.g = new Paint(1);
@@ -66,26 +66,26 @@ public class RadialProgress2 {
         this.E = 1.0f;
         this.H = 1.0f;
         this.I = 1.0f;
-        this.F = atbVar;
+        this.F = stbVar;
         this.e = new Paint(1);
         this.b = view;
         ImageReceiver imageReceiver = new ImageReceiver(view);
         this.w = imageReceiver;
         imageReceiver.K0 = true;
-        dp6 dp6Var = new dp6();
-        this.i = dp6Var;
-        dp6 dp6Var2 = new dp6();
-        this.j = dp6Var2;
-        dp6Var2.j = true;
-        dp6Var2.b.setStrokeWidth(gl.M(2.0f));
-        dp6Var2.d(4, false);
-        int M = gl.M(22.0f);
+        xp6 xp6Var = new xp6();
+        this.i = xp6Var;
+        xp6 xp6Var2 = new xp6();
+        this.j = xp6Var2;
+        xp6Var2.j = true;
+        xp6Var2.b.setStrokeWidth(ol.M(2.0f));
+        xp6Var2.d(4, false);
+        int M = ol.M(22.0f);
         this.x = M;
         imageReceiver.q0(M);
         paint.setColor(1677721600);
         if (view != null) {
-            dp6Var.A = new pm0(view);
-            dp6Var2.A = new pm0(view);
+            xp6Var.A = new bn0(view);
+            xp6Var2.A = new bn0(view);
         }
     }
 
@@ -94,22 +94,22 @@ public class RadialProgress2 {
     }
 
     public final float b() {
-        dp6 dp6Var = this.i;
-        int i = dp6Var.q;
-        int i2 = dp6Var.p;
+        xp6 xp6Var = this.i;
+        int i = xp6Var.q;
+        int i2 = xp6Var.p;
         if ((i == 3 || i == 6 || i == 10 || i == 8 || i == 0) && i2 == 4) {
-            return dp6Var.b();
+            return xp6Var.b();
         }
         if (i != 4) {
             return 1.0f;
         }
-        return 1.0f - dp6Var.b();
+        return 1.0f - xp6Var.b();
     }
 
     public final void c() {
         if (this.C == null) {
             try {
-                this.C = Bitmap.createBitmap(gl.M(48.0f), gl.M(48.0f), Bitmap.Config.ARGB_8888);
+                this.C = Bitmap.createBitmap(ol.M(48.0f), ol.M(48.0f), Bitmap.Config.ARGB_8888);
                 this.D = new Canvas(this.C);
             } catch (Throwable unused) {
             }
@@ -117,7 +117,7 @@ public class RadialProgress2 {
     }
 
     public final void d() {
-        int M = gl.M(2.0f);
+        int M = ol.M(2.0f);
         View view = this.b;
         RectF rectF = this.a;
         int i = ((int) rectF.left) - M;
@@ -147,45 +147,45 @@ public class RadialProgress2 {
         int argb;
         boolean z;
         int i6;
-        dp6 dp6Var = this.i;
-        int i7 = dp6Var.q;
-        Paint paint2 = dp6Var.c;
-        if (i7 != 4 || dp6Var.b() < 1.0f) {
+        xp6 xp6Var = this.i;
+        int i7 = xp6Var.q;
+        Paint paint2 = xp6Var.c;
+        if (i7 != 4 || xp6Var.b() < 1.0f) {
             RectF rectF = this.a;
             if (!rectF.isEmpty()) {
-                int i8 = dp6Var.q;
+                int i8 = xp6Var.q;
                 float b = b();
                 boolean z2 = this.z;
-                dp6 dp6Var2 = this.j;
+                xp6 xp6Var2 = this.j;
                 Paint paint3 = this.h;
                 if (z2 && this.q < 0) {
                     int i9 = this.v;
                     if (i9 >= 0) {
-                        dp6Var2.c(etb.v0(i9, this.F));
+                        xp6Var2.c(xtb.v0(i9, this.F));
                     } else {
-                        dp6Var2.c(this.o);
+                        xp6Var2.c(this.o);
                     }
                     int i10 = this.t;
                     if (i10 >= 0) {
-                        paint3.setColor(etb.v0(i10, this.F));
+                        paint3.setColor(xtb.v0(i10, this.F));
                     } else {
                         paint3.setColor(this.m);
                     }
                 } else {
                     int i11 = this.u;
                     if (i11 >= 0) {
-                        dp6Var2.c(etb.v0(i11, this.F));
+                        xp6Var2.c(xtb.v0(i11, this.F));
                     } else {
-                        dp6Var2.c(this.n);
+                        xp6Var2.c(this.n);
                     }
                     int i12 = this.p;
                     if (i12 >= 0) {
                         int i13 = this.q;
-                        atb atbVar = this.F;
+                        stb stbVar = this.F;
                         if (i13 >= 0) {
-                            paint3.setColor(gl.S0(this.r, this.s, etb.v0(i12, atbVar), etb.v0(this.q, this.F)));
+                            paint3.setColor(ol.S0(this.r, this.s, xtb.v0(i12, stbVar), xtb.v0(this.q, this.F)));
                         } else {
-                            paint3.setColor(etb.v0(i12, atbVar));
+                            paint3.setColor(xtb.v0(i12, stbVar));
                         }
                     } else {
                         paint3.setColor(this.l);
@@ -196,34 +196,34 @@ public class RadialProgress2 {
                 if (z3) {
                     int i14 = this.v;
                     if (i14 >= 0) {
-                        i = etb.v0(i14, this.F);
-                        dp6Var.c(i);
-                        paint2.setColor(etb.v0(this.t, this.F) | (-16777216));
+                        i = xtb.v0(i14, this.F);
+                        xp6Var.c(i);
+                        paint2.setColor(xtb.v0(this.t, this.F) | (-16777216));
                     } else {
                         i = this.o;
-                        dp6Var.c(i);
+                        xp6Var.c(i);
                         paint2.setColor(this.m | (-16777216));
                     }
                     int i15 = this.t;
                     if (i15 >= 0) {
-                        paint4.setColor(etb.v0(i15, this.F));
+                        paint4.setColor(xtb.v0(i15, this.F));
                     } else {
                         paint4.setColor(this.m);
                     }
                 } else {
                     int i16 = this.u;
                     if (i16 >= 0) {
-                        i = etb.v0(i16, this.F);
-                        dp6Var.c(i);
-                        paint2.setColor(etb.v0(this.p, this.F) | (-16777216));
+                        i = xtb.v0(i16, this.F);
+                        xp6Var.c(i);
+                        paint2.setColor(xtb.v0(this.p, this.F) | (-16777216));
                     } else {
                         i = this.n;
-                        dp6Var.c(i);
+                        xp6Var.c(i);
                         paint2.setColor(this.l | (-16777216));
                     }
                     int i17 = this.p;
                     if (i17 >= 0) {
-                        paint4.setColor(etb.v0(i17, this.F));
+                        paint4.setColor(xtb.v0(i17, this.F));
                     } else {
                         paint4.setColor(this.l);
                     }
@@ -262,7 +262,7 @@ public class RadialProgress2 {
                         argb = Color.argb(Color.alpha(i) + ((int) ((255 - alpha) * f4)), red + ((int) ((255 - red) * f4)), green + ((int) ((255 - green) * f4)), blue + ((int) ((255 - blue) * f4)));
                         z = true;
                     }
-                    dp6Var.c(argb);
+                    xp6Var.c(argb);
                     float f5 = this.x << 1;
                     imageReceiver.i0(ceil - i6, ceil2 - i6, f5, f5);
                     z4 = z;
@@ -275,7 +275,7 @@ public class RadialProgress2 {
                 if (canvas5 != null && this.q >= 0 && this.s != f) {
                     i2 = canvas5.save();
                     float f6 = f;
-                    float B2 = rw6.B(f6, this.s, 0.1f, f6);
+                    float B2 = ny6.B(f6, this.s, 0.1f, f6);
                     this.D.scale(B2, B2, ceil, ceil2);
                 } else {
                     i2 = Integer.MIN_VALUE;
@@ -307,40 +307,40 @@ public class RadialProgress2 {
                     float f7 = this.I;
                     canvas.scale(f7, f7, ceil, ceil2);
                 }
-                dp6Var.setBounds(ceil - i18, ceil2 - i18, ceil + i18, ceil2 + i18);
-                dp6Var.E = imageReceiver.B();
+                xp6Var.setBounds(ceil - i18, ceil2 - i18, ceil + i18, ceil2 + i18);
+                xp6Var.E = imageReceiver.B();
                 if (!this.c && this.q < 0) {
-                    dp6Var.o = this.E;
-                    dp6Var.draw(canvas);
+                    xp6Var.o = this.E;
+                    xp6Var.draw(canvas);
                 } else {
                     Canvas canvas6 = this.D;
                     if (canvas6 != null) {
-                        dp6Var.draw(canvas6);
+                        xp6Var.draw(canvas6);
                     } else {
-                        dp6Var.draw(canvas);
+                        xp6Var.draw(canvas);
                     }
                 }
                 if (i2 != Integer.MIN_VALUE && (canvas2 = this.D) != null) {
                     canvas2.restoreToCount(i2);
                 }
                 if (this.c || this.q >= 0) {
-                    if (Math.abs(rectF.width() - gl.M(44.0f)) < gl.p) {
-                        centerX = rectF.centerX() + gl.M(16.0f);
+                    if (Math.abs(rectF.width() - ol.M(44.0f)) < ol.p) {
+                        centerX = rectF.centerX() + ol.M(16.0f);
                         i4 = 20;
-                        centerY = rectF.centerY() + gl.M(16.0f);
+                        centerY = rectF.centerY() + ol.M(16.0f);
                         i3 = 0;
                     } else {
-                        centerX = rectF.centerX() + gl.M(18.0f);
+                        centerX = rectF.centerX() + ol.M(18.0f);
                         i3 = 2;
                         i4 = 22;
-                        centerY = rectF.centerY() + gl.M(18.0f);
+                        centerY = rectF.centerY() + ol.M(18.0f);
                     }
                     int i20 = i4 / 2;
                     if (this.c) {
-                        if (dp6Var2.q != 4) {
+                        if (xp6Var2.q != 4) {
                             f3 = 1.0f;
                         } else {
-                            f3 = 1.0f - dp6Var2.b();
+                            f3 = 1.0f - xp6Var2.b();
                         }
                         if (f3 == 0.0f) {
                             this.c = false;
@@ -351,12 +351,12 @@ public class RadialProgress2 {
                     Canvas canvas7 = this.D;
                     if (canvas7 != null) {
                         float f8 = i4 + 18 + i3;
-                        canvas7.drawCircle(gl.M(f8), gl.M(f8), gl.M(i20 + 1) * f3 * this.k, etb.m0);
+                        canvas7.drawCircle(ol.M(f8), ol.M(f8), ol.M(i20 + 1) * f3 * this.k, xtb.m0);
                     } else {
                         int i21 = this.d;
                         Paint paint6 = this.e;
                         paint6.setColor(i21);
-                        canvas.drawCircle(centerX, centerY, gl.M(12.0f), paint6);
+                        canvas.drawCircle(centerX, centerY, ol.M(12.0f), paint6);
                     }
                     if (this.D != null) {
                         canvas.drawBitmap(this.C, (int) rectF.left, (int) rectF.top, (Paint) null);
@@ -369,10 +369,10 @@ public class RadialProgress2 {
                         i5 = Integer.MIN_VALUE;
                     }
                     float f10 = i20;
-                    canvas.drawCircle(centerX, centerY, nf4.A(1.0f, this.s, gl.M(1.0f), gl.M(f10) * f3), paint);
+                    canvas.drawCircle(centerX, centerY, jg4.A(1.0f, this.s, ol.M(1.0f), ol.M(f10) * f3), paint);
                     if (this.c) {
-                        dp6Var2.setBounds((int) (centerX - (gl.M(f10) * f3)), (int) (centerY - (gl.M(f10) * f3)), (int) ((gl.M(f10) * f3) + centerX), (int) ((gl.M(f10) * f3) + centerY));
-                        dp6Var2.draw(canvas);
+                        xp6Var2.setBounds((int) (centerX - (ol.M(f10) * f3)), (int) (centerY - (ol.M(f10) * f3)), (int) ((ol.M(f10) * f3) + centerX), (int) ((ol.M(f10) * f3) + centerY));
+                        xp6Var2.draw(canvas);
                     }
                     if (i5 != Integer.MIN_VALUE) {
                         canvas.restoreToCount(i5);
@@ -404,45 +404,45 @@ public class RadialProgress2 {
         String str2;
         if (str != null) {
             Locale locale = Locale.US;
-            str2 = nf4.n(this.x << 1, this.x << 1, "_");
+            str2 = jg4.m(this.x << 1, this.x << 1, "_");
         } else {
             str2 = null;
         }
         this.w.e0(str, str2, null, null, -1L);
     }
 
-    public final void i(TLRPC.PhotoSize photoSize, TLRPC.Document document, z77 z77Var) {
+    public final void i(TLRPC.PhotoSize photoSize, TLRPC.Document document, t87 t87Var) {
         Locale locale = Locale.US;
-        iq5 c = iq5.c(photoSize, document);
+        dr5 c = dr5.c(photoSize, document);
         int i = this.x;
-        this.w.d0(c, nf4.n(i << 1, i << 1, "_"), null, null, z77Var, 1);
+        this.w.d0(c, jg4.m(i << 1, i << 1, "_"), null, null, t87Var, 1);
     }
 
     public final void j(TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, TLRPC.Document document, Object obj) {
-        iq5 c;
+        dr5 c;
         Locale locale = Locale.US;
-        String n = nf4.n(this.x << 1, this.x << 1, "_");
-        iq5 iq5Var = null;
+        String m = jg4.m(this.x << 1, this.x << 1, "_");
+        dr5 dr5Var = null;
         if (photoSize == null) {
             c = null;
         } else {
-            c = iq5.c(photoSize, document);
+            c = dr5.c(photoSize, document);
         }
         if (photoSize2 != null) {
-            iq5Var = iq5.c(photoSize2, document);
+            dr5Var = dr5.c(photoSize2, document);
         }
-        this.w.Z(c, n, iq5Var, n, null, 0L, null, obj, 1);
+        this.w.Z(c, m, dr5Var, m, null, 0L, null, obj, 1);
     }
 
     public final void k(int i, boolean z, boolean z2) {
         boolean z3;
         if (i == 2 || i == 3 || i == 4) {
-            dp6 dp6Var = this.j;
-            if (z && i == dp6Var.q) {
+            xp6 xp6Var = this.j;
+            if (z && i == xp6Var.q) {
                 return;
             }
-            dp6Var.d(i, z2);
-            if (i == 4 && dp6Var.b() >= 1.0f) {
+            xp6Var.d(i, z2);
+            if (i == 4 && xp6Var.b() >= 1.0f) {
                 z3 = false;
             } else {
                 z3 = true;
@@ -467,8 +467,8 @@ public class RadialProgress2 {
         this.b = view;
         this.w.p0(view);
         Objects.requireNonNull(view);
-        this.i.A = new pm0(view);
-        this.j.A = new pm0(view);
+        this.i.A = new bn0(view);
+        this.j.A = new bn0(view);
     }
 
     public final void n(boolean z, boolean z2) {
@@ -493,18 +493,18 @@ public class RadialProgress2 {
     }
 
     public void setAsMini() {
-        dp6 dp6Var = this.i;
-        dp6Var.j = true;
-        dp6Var.b.setStrokeWidth(gl.M(2.0f));
+        xp6 xp6Var = this.i;
+        xp6Var.j = true;
+        xp6Var.b.setStrokeWidth(ol.M(2.0f));
     }
 
     public void setBackgroundGradientDrawable(LinearGradient linearGradient) {
-        dp6 dp6Var = this.i;
-        dp6Var.C = linearGradient;
-        dp6Var.D = new Matrix();
-        dp6 dp6Var2 = this.j;
-        dp6Var2.C = linearGradient;
-        dp6Var2.D = new Matrix();
+        xp6 xp6Var = this.i;
+        xp6Var.C = linearGradient;
+        xp6Var.D = new Matrix();
+        xp6 xp6Var2 = this.j;
+        xp6Var2.C = linearGradient;
+        xp6Var2.D = new Matrix();
     }
 
     public void setCircleRadius(int i) {
@@ -524,9 +524,9 @@ public class RadialProgress2 {
     }
 
     public void setIcon(int i, boolean z, boolean z2) {
-        dp6 dp6Var = this.i;
-        if (!z || i != dp6Var.q) {
-            dp6Var.d(i, z2);
+        xp6 xp6Var = this.i;
+        if (!z || i != xp6Var.q) {
+            xp6Var.d(i, z2);
             View view = this.b;
             if (view != null) {
                 if (!z2) {

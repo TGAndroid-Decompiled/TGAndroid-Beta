@@ -1,109 +1,21 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
 import android.text.TextUtils;
-import android.view.MotionEvent;
-public class k51 extends t96 {
-    private final Path M;
-    public final RectF N;
-    public l51 O;
-    public l51 P;
+import org.telegram.tgnet.tl.TL_account;
+public final class k51 {
+    public TL_account.TL_businessChatLink a;
 
-    public k51(Context context) {
-        super(context, null);
-        this.M = new Path();
-        this.N = new RectF();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.P != null && getMeasuredWidth() > 0) {
-            SpannableString spannableString = new SpannableString(" btn");
-            spannableString.setSpan(this.P, 1, spannableString.length(), 33);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(TextUtils.ellipsize(getText(), getPaint(), (((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - this.P.a()) - gl.M(4.0f), TextUtils.TruncateAt.END));
-            spannableStringBuilder.append((CharSequence) spannableString);
-            setText(spannableStringBuilder);
-            this.P = null;
+    public final boolean equals(Object obj) {
+        TL_account.TL_businessChatLink tL_businessChatLink = this.a;
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        l51 l51Var;
-        Runnable runnable;
-        l51 l51Var2;
-        Layout layout;
-        int action = motionEvent.getAction();
-        float x = motionEvent.getX() - getPaddingLeft();
-        int y = ((int) motionEvent.getY()) - getPaddingTop();
-        if ((getText() instanceof Spanned) && (layout = getLayout()) != null && y >= 0 && y < layout.getHeight()) {
-            int lineForVertical = layout.getLineForVertical(y);
-            Spanned spanned = (Spanned) getText();
-            l51[] l51VarArr = (l51[]) spanned.getSpans(layout.getLineStart(lineForVertical), layout.getLineEnd(lineForVertical), l51.class);
-            for (int i = 0; i < l51VarArr.length; i++) {
-                l51Var = l51VarArr[i];
-                layout.getSelectionPath(spanned.getSpanStart(l51Var), spanned.getSpanEnd(l51Var), this.M);
-                Path path = this.M;
-                RectF rectF = this.N;
-                path.computeBounds(rectF, true);
-                if (rectF.contains(x, y)) {
-                    break;
-                }
-            }
-        }
-        l51Var = null;
-        if (action == 0) {
-            this.O = l51Var;
-            if (l51Var != null) {
-                h51 h51Var = l51Var.e;
-                if (h51Var == null) {
-                    h51Var = new h51(this);
-                    l51Var.e = h51Var;
-                }
-                h51Var.c(true);
+        if (obj != null && k51.class == obj.getClass()) {
+            TL_account.TL_businessChatLink tL_businessChatLink2 = ((k51) obj).a;
+            if (tL_businessChatLink.views == tL_businessChatLink2.views && TextUtils.equals(tL_businessChatLink.link, tL_businessChatLink2.link) && TextUtils.equals(tL_businessChatLink.title, tL_businessChatLink2.title) && TextUtils.equals(tL_businessChatLink.message, tL_businessChatLink2.message) && hw6.M(tL_businessChatLink.entities, tL_businessChatLink2.entities)) {
                 return true;
             }
-        } else if (action != 1 && action != 3) {
-            if (action == 2 && (l51Var2 = this.O) != null && l51Var2 != l51Var) {
-                h51 h51Var2 = l51Var2.e;
-                if (h51Var2 == null) {
-                    h51Var2 = new h51(this);
-                    l51Var2.e = h51Var2;
-                }
-                h51Var2.c(false);
-                this.O = null;
-            }
-        } else {
-            l51 l51Var3 = this.O;
-            if (l51Var3 != null) {
-                h51 h51Var3 = l51Var3.e;
-                if (h51Var3 == null) {
-                    h51Var3 = new h51(this);
-                    l51Var3.e = h51Var3;
-                }
-                h51Var3.c(false);
-                if (action == 1 && (runnable = this.O.d) != null) {
-                    runnable.run();
-                }
-            }
-            this.O = null;
         }
-        if (this.O == null && !super.onTouchEvent(motionEvent)) {
-            return false;
-        }
-        return true;
-    }
-
-    public k51(Context context, atb atbVar) {
-        super(context, atbVar);
-        this.M = new Path();
-        this.N = new RectF();
+        return false;
     }
 }

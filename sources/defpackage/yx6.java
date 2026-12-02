@@ -1,107 +1,173 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.view.animation.AlphaAnimation;
-import android.view.animation.AnimationSet;
-import android.view.animation.TranslateAnimation;
-import java.util.HashMap;
+import android.os.Looper;
+import android.util.SparseIntArray;
+import com.google.android.gms.cast.MediaInfo;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import j$.util.DesugarCollections;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.Map;
-public final class yx6 implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final HashMap a;
-    public final HashMap b;
-    public final ey6 c;
+import java.util.Iterator;
+import java.util.Set;
+public final class yx6 {
+    public long b;
+    public final ff9 c;
+    public final lmf f;
+    public BasePendingResult k;
+    public BasePendingResult l;
+    public final Set m = DesugarCollections.synchronizedSet(new HashSet());
+    public final ji6 a = new ji6("MediaQueue", null);
+    public ArrayList d = new ArrayList();
+    public final SparseIntArray e = new SparseIntArray();
+    public final ArrayList g = new ArrayList();
+    public final ArrayDeque h = new ArrayDeque(20);
+    public final le9 i = new le9(Looper.getMainLooper(), (byte) 3);
+    public final yy3 j = new yy3(this, (byte) 4);
 
-    public yx6(ey6 ey6Var, HashMap hashMap, HashMap hashMap2) {
-        this.c = ey6Var;
-        this.a = hashMap;
-        this.b = hashMap2;
+    public yx6(ff9 ff9Var) {
+        this.c = ff9Var;
+        ff9Var.p(new kmf(this, (byte) 1));
+        this.f = new lmf(this);
+        this.b = d();
+        c();
     }
 
-    @Override
-    public final void onGlobalLayout() {
-        HashMap hashMap;
-        HashMap hashMap2;
-        uy7 uy7Var;
-        int i;
-        mz6 mz6Var;
-        ey6 ey6Var = this.c;
-        ey6Var.V.getViewTreeObserver().removeGlobalOnLayoutListener(this);
-        HashSet hashSet = ey6Var.Y;
-        if (hashSet != null && ey6Var.Z != null) {
-            int size = hashSet.size() - ey6Var.Z.size();
-            boolean z = true;
-            ux6 ux6Var = new ux6(ey6Var, (byte) 1);
-            int firstVisiblePosition = ey6Var.V.getFirstVisiblePosition();
-            int i2 = 0;
-            boolean z2 = false;
-            while (true) {
-                int childCount = ey6Var.V.getChildCount();
-                hashMap = this.a;
-                hashMap2 = this.b;
-                if (i2 >= childCount) {
-                    break;
-                }
-                View childAt = ey6Var.V.getChildAt(i2);
-                mz6 mz6Var2 = (mz6) ey6Var.W.getItem(firstVisiblePosition + i2);
-                Rect rect = (Rect) hashMap.get(mz6Var2);
-                int top = childAt.getTop();
-                if (rect != null) {
-                    i = rect.top;
-                } else {
-                    i = (ey6Var.f0 * size) + top;
-                }
-                AnimationSet animationSet = new AnimationSet(z);
-                HashSet hashSet2 = ey6Var.Y;
-                if (hashSet2 != null && hashSet2.contains(mz6Var2)) {
-                    AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 0.0f);
-                    mz6Var = mz6Var2;
-                    alphaAnimation.setDuration(ey6Var.z0);
-                    animationSet.addAnimation(alphaAnimation);
-                    i = top;
-                } else {
-                    mz6Var = mz6Var2;
-                }
-                TranslateAnimation translateAnimation = new TranslateAnimation(0.0f, 0.0f, i - top, 0.0f);
-                translateAnimation.setDuration(ey6Var.y0);
-                animationSet.addAnimation(translateAnimation);
-                z = true;
-                animationSet.setFillAfter(true);
-                animationSet.setFillEnabled(true);
-                animationSet.setInterpolator(ey6Var.B0);
-                if (!z2) {
-                    animationSet.setAnimationListener(ux6Var);
-                    z2 = true;
-                }
-                childAt.clearAnimation();
-                childAt.startAnimation(animationSet);
-                mz6 mz6Var3 = mz6Var;
-                hashMap.remove(mz6Var3);
-                hashMap2.remove(mz6Var3);
-                i2++;
+    public static void a(yx6 yx6Var) {
+        SparseIntArray sparseIntArray = yx6Var.e;
+        sparseIntArray.clear();
+        for (int i = 0; i < yx6Var.d.size(); i++) {
+            sparseIntArray.put(((Integer) yx6Var.d.get(i)).intValue(), i);
+        }
+    }
+
+    public final void b() {
+        h();
+        this.d.clear();
+        this.e.clear();
+        this.f.evictAll();
+        this.g.clear();
+        this.i.removeCallbacks(this.j);
+        this.h.clear();
+        BasePendingResult basePendingResult = this.l;
+        if (basePendingResult != null) {
+            basePendingResult.c();
+            this.l = null;
+        }
+        BasePendingResult basePendingResult2 = this.k;
+        if (basePendingResult2 != null) {
+            basePendingResult2.c();
+            this.k = null;
+        }
+        f();
+        e();
+    }
+
+    public final void c() {
+        BasePendingResult basePendingResult;
+        BasePendingResult basePendingResult2;
+        v2f.e("Must be called from the main thread.");
+        if (this.b != 0 && (basePendingResult = this.l) == null) {
+            if (basePendingResult != null) {
+                basePendingResult.c();
+                this.l = null;
             }
-            for (Map.Entry entry : hashMap2.entrySet()) {
-                mz6 mz6Var4 = (mz6) entry.getKey();
-                BitmapDrawable bitmapDrawable = (BitmapDrawable) entry.getValue();
-                Rect rect2 = (Rect) hashMap.get(mz6Var4);
-                if (ey6Var.Z.contains(mz6Var4)) {
-                    uy7Var = new uy7(bitmapDrawable, rect2);
-                    uy7Var.h = 0.0f;
-                    uy7Var.e = ey6Var.A0;
-                    uy7Var.d = ey6Var.B0;
-                } else {
-                    uy7 uy7Var2 = new uy7(bitmapDrawable, rect2);
-                    uy7Var2.g = ey6Var.f0 * size;
-                    uy7Var2.e = ey6Var.y0;
-                    uy7Var2.d = ey6Var.B0;
-                    uy7Var2.l = new zo4(ey6Var, mz6Var4, false, (byte) 9);
-                    ey6Var.a0.add(mz6Var4);
-                    uy7Var = uy7Var2;
+            BasePendingResult basePendingResult3 = this.k;
+            if (basePendingResult3 != null) {
+                basePendingResult3.c();
+                this.k = null;
+            }
+            ff9 ff9Var = this.c;
+            ff9Var.getClass();
+            v2f.e("Must be called from the main thread.");
+            if (!ff9Var.w()) {
+                basePendingResult2 = ff9.t();
+            } else {
+                ihd ihdVar = new ihd(ff9Var);
+                ff9.x(ihdVar);
+                basePendingResult2 = ihdVar;
+            }
+            this.l = basePendingResult2;
+            basePendingResult2.i(new tgf(this, (byte) 0));
+        }
+    }
+
+    public final long d() {
+        int i;
+        g47 e = this.c.e();
+        if (e != null) {
+            MediaInfo mediaInfo = e.a;
+            if (mediaInfo == null) {
+                i = -1;
+            } else {
+                i = mediaInfo.b;
+            }
+            int i2 = e.e;
+            int i3 = e.f;
+            int i4 = e.x;
+            if (i2 == 1) {
+                if (i3 != 1) {
+                    if (i3 != 2) {
+                        if (i3 != 3) {
+                            return 0L;
+                        }
+                    } else if (i != 2) {
+                        return 0L;
+                    }
                 }
-                ey6Var.V.a.add(uy7Var);
+                if (i4 == 0) {
+                    return 0L;
+                }
+            }
+            return e.b;
+        }
+        return 0L;
+    }
+
+    public final void e() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
+            }
+        }
+    }
+
+    public final void f() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
+            }
+        }
+    }
+
+    public final void g() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
+            }
+        }
+    }
+
+    public final void h() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() == null) {
+                    throw null;
+                }
+                throw new ClassCastException();
             }
         }
     }

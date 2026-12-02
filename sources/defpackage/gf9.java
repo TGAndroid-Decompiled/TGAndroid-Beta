@@ -1,42 +1,21 @@
 package defpackage;
 
-import android.os.Looper;
-public final class gf9 implements Runnable {
-    public final byte a;
-    public final hf9 b;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class gf9 extends c4 {
+    public static final Parcelable.Creator<gf9> CREATOR = new j17((byte) 17);
+    public final Bundle a;
+    public bt b;
 
-    public gf9(hf9 hf9Var, byte b) {
-        this.a = b;
-        this.b = hf9Var;
+    public gf9(Bundle bundle) {
+        this.a = bundle;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        hf9 hf9Var = this.b;
-        switch (b) {
-            case 0:
-                f87 f87Var = hf9Var.x;
-                gf9 gf9Var = hf9Var.s;
-                if (gf9Var != null) {
-                    hf9Var.cancelRunnable(gf9Var);
-                    hf9Var.s = null;
-                }
-                hf9Var.cancelRunnable(f87Var);
-                hf9Var.postRunnable(f87Var);
-                return;
-            case 1:
-                hf9Var.finish();
-                Looper myLooper = Looper.myLooper();
-                if (myLooper != null) {
-                    myLooper.quit();
-                    return;
-                }
-                return;
-            default:
-                hf9Var.s = null;
-                hf9Var.x.run();
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.b(parcel, 2, this.a);
+        w4f.s(parcel, r);
     }
 }

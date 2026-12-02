@@ -1,206 +1,104 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.util.Property;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.io.File;
-import org.telegram.messenger.ApplicationLoaderImpl;
-import org.telegram.messenger.a;
-public final class ofc extends yx0 {
-    public final Drawable h1;
-    public final nfc i1;
-    public AnimatorSet j1;
-    public final View k1;
-    public final LinearLayout l1;
-    public int m1;
-    public final int[] n1;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class ofc extends r94 {
+    public final byte X;
+    public final Object Y;
 
-    public ofc(Context context, wh0 wh0Var) {
-        super(context, false);
-        this.n1 = new int[2];
-        setCanceledOnTouchOutside(false);
-        this.t0 = false;
-        this.u0 = false;
-        Drawable e = m00.e(context, 2131232748);
-        this.h1 = e;
-        e.setColorFilter(new PorterDuffColorFilter(etb.w0(null, etb.h5, false), PorterDuff.Mode.MULTIPLY));
-        idb idbVar = new idb((byte) 7, context, this);
-        idbVar.setWillNotDraw(false);
-        this.b = idbVar;
-        nfc nfcVar = new nfc(this, context);
-        this.i1 = nfcVar;
-        nfcVar.setFillViewport(true);
-        nfcVar.setWillNotDraw(false);
-        nfcVar.setClipToPadding(false);
-        nfcVar.setVerticalScrollBarEnabled(false);
-        idbVar.addView(nfcVar, vxe.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 130.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.l1 = linearLayout;
-        linearLayout.setOrientation(1);
-        nfcVar.addView(linearLayout, vxe.x(-1, -2, 51));
-        TextView textView = new TextView(context);
-        zo8.v(textView, 1, 20.0f);
-        int i = etb.j5;
-        textView.setTextColor(etb.w0(null, i, false));
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setText(ue6.M0(2131754214, null));
-        linearLayout.addView(textView, vxe.t(-2, -2, 49, 23, 16, 23, 0));
-        TextView textView2 = new TextView(getContext());
-        textView2.setTextColor(etb.w0(null, etb.r5, false));
-        textView2.setTextSize(1, 14.0f);
-        textView2.setMovementMethod(new cl((byte) 0));
-        int i2 = etb.k5;
-        textView2.setLinkTextColor(etb.w0(null, i2, false));
-        textView2.setText(ue6.a0(null, null, 2131754227, wh0Var.b, Integer.valueOf(wh0Var.a)));
-        textView2.setGravity(49);
-        linearLayout.addView(textView2, vxe.t(-2, -2, 49, 23, 0, 23, 5));
-        String str = wh0Var.c;
-        if (!TextUtils.isEmpty(str)) {
-            TextView textView3 = new TextView(getContext());
-            textView3.setTextColor(etb.w0(null, i, false));
-            textView3.setTextSize(1, 14.0f);
-            textView3.setMovementMethod(new cl((byte) 0));
-            textView3.setLinkTextColor(etb.w0(null, i2, false));
-            textView3.setText(yw3.m(str, textView3.getPaint().getFontMetricsInt(), false, null, 0));
-            or7.i(textView3);
-            textView3.setGravity(51);
-            linearLayout.addView(textView3, vxe.t(-2, -2, 51, 23, 15, 23, 0));
-        }
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, gl.f1(), 83);
-        layoutParams.bottomMargin = gl.M(130.0f);
-        View view = new View(context);
-        this.k1 = view;
-        view.setBackgroundColor(etb.w0(null, etb.V5, false));
-        view.setAlpha(0.0f);
-        view.setTag(1);
-        idbVar.addView(view, layoutParams);
-        o51 o51Var = new o51(null, context, true);
-        File g = a.a.g();
-        if (g != null) {
-            o51Var.i(ue6.a0(null, null, 2131754210, new Object[0]), false, true);
-            o51Var.setOnClickListener(new hnb(this, g, (byte) 10));
-        } else {
-            o51Var.i(ue6.a0(null, null, 2131754212, new Object[0]), false, true);
-            o51Var.setOnClickListener(new View.OnClickListener(this) {
-                public final ofc b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onClick(View view2) {
-                    byte b = r2;
-                    ofc ofcVar = this.b;
-                    switch (b) {
-                        case 0:
-                            ((ApplicationLoaderImpl) a.a).getClass();
-                            zh0.e().b(false);
-                            ofcVar.dismiss();
-                            return;
-                        default:
-                            ofcVar.dismiss();
-                            return;
-                    }
-                }
-            });
-        }
-        idbVar.addView(o51Var, vxe.d(-1, 48.0f, 87, 20.0f, 0.0f, 20.0f, 60.0f));
-        o51 o51Var2 = new o51(null, context, false);
-        o51Var2.i(ue6.M0(2131754209, null), false, true);
-        o51Var2.setOnClickListener(new View.OnClickListener(this) {
-            public final ofc b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view2) {
-                byte b = r2;
-                ofc ofcVar = this.b;
-                switch (b) {
-                    case 0:
-                        ((ApplicationLoaderImpl) a.a).getClass();
-                        zh0.e().b(false);
-                        ofcVar.dismiss();
-                        return;
-                    default:
-                        ofcVar.dismiss();
-                        return;
-                }
-            }
-        });
-        idbVar.addView(o51Var2, vxe.d(-1, 48.0f, 87, 20.0f, 4.0f, 20.0f, 8.0f));
+    public ofc() {
+        super(100, false);
+        this.X = (byte) 2;
+        this.Y = new Object();
     }
 
     @Override
-    public final boolean A() {
-        return false;
+    public final gsa B1(int i) {
+        switch (this.X) {
+            case 2:
+                gsa gsaVar = (gsa) this.Y;
+                gsaVar.b = 100.0f;
+                gsaVar.a = 100.0f;
+                return gsaVar;
+            default:
+                return super.B1(i);
+        }
     }
 
-    public final void y0(boolean z) {
-        Integer num;
-        float f;
-        View view = this.k1;
-        Object tag = view.getTag();
-        if (z) {
-            if (tag != null) {
-                num = null;
-            } else {
+    @Override
+    public final void S(dj2 dj2Var, md9 md9Var, View view, v4 v4Var) {
+        uu2 uu2Var;
+        switch (this.X) {
+            case 2:
+                super.S(dj2Var, md9Var, view, v4Var);
+                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
+                AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
+                if (collectionItemInfo != null) {
+                    uu2Var = new uu2(collectionItemInfo);
+                } else {
+                    uu2Var = null;
+                }
+                if (uu2Var != null) {
+                    AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo2 = (AccessibilityNodeInfo.CollectionItemInfo) uu2Var.a;
+                    if (collectionItemInfo2.isHeading()) {
+                        accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo2.getRowIndex(), collectionItemInfo2.getRowSpan(), collectionItemInfo2.getColumnIndex(), collectionItemInfo2.getColumnSpan(), false));
+                        return;
+                    }
+                    return;
+                }
                 return;
-            }
-        } else if (tag == null) {
-            num = 1;
-        } else {
-            return;
+            default:
+                super.S(dj2Var, md9Var, view, v4Var);
+                return;
         }
-        view.setTag(num);
-        if (z) {
-            view.setVisibility(0);
-        }
-        AnimatorSet animatorSet = this.j1;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.j1 = animatorSet2;
-        Property property = View.ALPHA;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(view, property, f));
-        this.j1.setDuration(150L);
-        this.j1.addListener(new d6a((byte) 13, this, z));
-        this.j1.start();
     }
 
-    public final void z0() {
-        LinearLayout linearLayout = this.l1;
-        View childAt = linearLayout.getChildAt(0);
-        int[] iArr = this.n1;
-        childAt.getLocationInWindow(iArr);
-        int max = Math.max(iArr[1] - gl.M(24.0f), 0);
-        if (linearLayout.getMeasuredHeight() + iArr[1] <= this.b.getTranslationY() + (this.c.getMeasuredHeight() - gl.M(113.0f))) {
-            y0(false);
-        } else {
-            y0(true);
+    @Override
+    public final int V0(md9 md9Var) {
+        byte b = this.X;
+        Object obj = this.Y;
+        switch (b) {
+            case 0:
+                if (((qfc) obj).i3) {
+                    return ol.q.y;
+                }
+                return super.V0(md9Var);
+            case 1:
+                if (((qfc) obj).i3) {
+                    return ol.q.y;
+                }
+                return super.V0(md9Var);
+            default:
+                return super.V0(md9Var);
         }
-        if (this.m1 != max) {
-            this.m1 = max;
-            this.i1.invalidate();
+    }
+
+    @Override
+    public final void y0(md9 md9Var, int[] iArr) {
+        switch (this.X) {
+            case 2:
+                super.y0(md9Var, iArr);
+                iArr[1] = Math.max(iArr[1], zoa.a(1) << 1);
+                return;
+            default:
+                super.y0(md9Var, iArr);
+                return;
         }
+    }
+
+    @Override
+    public final int z() {
+        switch (this.X) {
+            case 2:
+                return 0;
+            default:
+                return super.z();
+        }
+    }
+
+    public ofc(qfc qfcVar, int i, byte b) {
+        super(i, false);
+        this.X = b;
+        this.Y = qfcVar;
     }
 }

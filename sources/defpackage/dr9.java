@@ -1,22 +1,55 @@
 package defpackage;
 
+import android.graphics.Rect;
+import android.text.Layout;
 import org.telegram.tgnet.tl.TL_iv;
-public final class dr9 {
-    public final TL_iv.PageBlock a;
+public final class dr9 implements jsb {
+    public final Layout a;
     public final int b;
     public final int c;
-    public final boolean d;
-    public final boolean e;
+    public final int d;
+    public final TL_iv.pageTableCell e;
 
-    public dr9(TL_iv.PageBlock pageBlock, int i, int i2, boolean z, boolean z2) {
-        this.a = pageBlock;
+    public dr9(Layout layout, int i, int i2, int i3, TL_iv.pageTableCell pagetablecell) {
+        this.a = layout;
         this.b = i;
         this.c = i2;
-        this.d = z;
-        this.e = z2;
+        this.d = i3;
+        this.e = pagetablecell;
     }
 
-    public dr9(TL_iv.PageBlock pageBlock, int i, int i2) {
-        this(pageBlock, i, i2, false, false);
+    @Override
+    public final Layout a() {
+        return this.a;
+    }
+
+    @Override
+    public final Rect c() {
+        return null;
+    }
+
+    @Override
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override
+    public final int getRow() {
+        return this.d;
+    }
+
+    @Override
+    public final CharSequence getText() {
+        return xob.h(this.e);
+    }
+
+    @Override
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override
+    public final int getY() {
+        return this.c;
     }
 }

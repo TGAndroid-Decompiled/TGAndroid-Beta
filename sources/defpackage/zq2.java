@@ -1,96 +1,202 @@
 package defpackage;
 
-import java.util.concurrent.CancellationException;
-public final class zq2 {
-    public final Object a;
-    public final fb1 b;
-    public final iu4 c;
-    public final Object d;
-    public final Throwable e;
+import java.util.AbstractMap;
+import java.util.Iterator;
+public abstract class zq2 implements Iterator {
+    public final byte a = 0;
+    public int b;
+    public int c;
+    public int d;
+    public final AbstractMap e;
 
-    public zq2(java.lang.Object r3, defpackage.fb1 r4, defpackage.iu4 r5, java.util.concurrent.CancellationException r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zq2.<init>(java.lang.Object, fb1, iu4, java.util.concurrent.CancellationException, int):void");
-    }
-
-    public static zq2 a(zq2 zq2Var, fb1 fb1Var, CancellationException cancellationException, int i) {
-        Object obj = zq2Var.a;
-        if ((i & 2) != 0) {
-            fb1Var = zq2Var.b;
-        }
-        fb1 fb1Var2 = fb1Var;
-        iu4 iu4Var = zq2Var.c;
-        Object obj2 = zq2Var.d;
-        CancellationException cancellationException2 = cancellationException;
-        if ((i & 16) != 0) {
-            cancellationException2 = zq2Var.e;
-        }
-        return new zq2(obj, fb1Var2, iu4Var, obj2, cancellationException2);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof zq2)) {
-            return false;
-        }
-        zq2 zq2Var = (zq2) obj;
-        if (uu5.a(this.a, zq2Var.a) && uu5.a(this.b, zq2Var.b) && uu5.a(this.c, zq2Var.c) && uu5.a(this.d, zq2Var.d) && uu5.a(this.e, zq2Var.e)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int hashCode4;
-        int i = 0;
-        Object obj = this.a;
-        if (obj == null) {
-            hashCode = 0;
+    public zq2(br2 br2Var, byte b) {
+        int i;
+        this.e = br2Var;
+        this.b = br2Var.f;
+        if (br2Var.isEmpty()) {
+            i = -1;
         } else {
-            hashCode = obj.hashCode();
+            i = 0;
         }
-        int i2 = hashCode * 31;
-        fb1 fb1Var = this.b;
-        if (fb1Var == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = fb1Var.hashCode();
-        }
-        int i3 = (i2 + hashCode2) * 31;
-        iu4 iu4Var = this.c;
-        if (iu4Var == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = iu4Var.hashCode();
-        }
-        int i4 = (i3 + hashCode3) * 31;
-        Object obj2 = this.d;
-        if (obj2 == null) {
-            hashCode4 = 0;
-        } else {
-            hashCode4 = obj2.hashCode();
-        }
-        int i5 = (i4 + hashCode4) * 31;
-        Throwable th = this.e;
-        if (th != null) {
-            i = th.hashCode();
-        }
-        return i5 + i;
+        this.c = i;
+        this.d = -1;
     }
 
-    public final String toString() {
-        return "CompletedContinuation(result=" + this.a + ", cancelHandler=" + this.b + ", onCancellation=" + this.c + ", idempotentResume=" + this.d + ", cancelCause=" + this.e + ')';
+    public abstract Object a(int i);
+
+    public abstract Object b(int i);
+
+    @Override
+    public final boolean hasNext() {
+        switch (this.a) {
+            case 0:
+                if (this.c >= 0) {
+                    return true;
+                }
+                return false;
+            case 1:
+                if (this.c >= 0) {
+                    return true;
+                }
+                return false;
+            default:
+                if (this.c >= 0) {
+                    return true;
+                }
+                return false;
+        }
     }
 
-    public zq2(Object obj, fb1 fb1Var, iu4 iu4Var, Object obj2, Throwable th) {
-        this.a = obj;
-        this.b = fb1Var;
-        this.c = iu4Var;
-        this.d = obj2;
-        this.e = th;
+    @Override
+    public final Object next() {
+        byte b = this.a;
+        int i = -1;
+        AbstractMap abstractMap = this.e;
+        Object obj = null;
+        switch (b) {
+            case 0:
+                br2 br2Var = (br2) abstractMap;
+                if (br2Var.f == this.b) {
+                    if (hasNext()) {
+                        int i2 = this.c;
+                        this.d = i2;
+                        obj = a(i2);
+                        int i3 = this.c + 1;
+                        if (i3 < br2Var.h) {
+                            i = i3;
+                        }
+                        this.c = i;
+                    } else {
+                        v95.m();
+                    }
+                } else {
+                    ig.b();
+                }
+                return obj;
+            case 1:
+                br2 br2Var2 = (br2) abstractMap;
+                if (br2Var2.f == this.b) {
+                    if (hasNext()) {
+                        int i4 = this.c;
+                        this.d = i4;
+                        obj = b(i4);
+                        int i5 = this.c + 1;
+                        if (i5 < br2Var2.h) {
+                            i = i5;
+                        }
+                        this.c = i;
+                    } else {
+                        v95.m();
+                    }
+                } else {
+                    ig.b();
+                }
+                return obj;
+            default:
+                br2 br2Var3 = (br2) abstractMap;
+                if (br2Var3.f == this.b) {
+                    if (hasNext()) {
+                        int i6 = this.c;
+                        this.d = i6;
+                        obj = b(i6);
+                        int i7 = this.c + 1;
+                        if (i7 < br2Var3.h) {
+                            i = i7;
+                        }
+                        this.c = i;
+                    } else {
+                        v95.m();
+                    }
+                } else {
+                    ig.b();
+                }
+                return obj;
+        }
+    }
+
+    @Override
+    public final void remove() {
+        byte b = this.a;
+        boolean z = false;
+        AbstractMap abstractMap = this.e;
+        switch (b) {
+            case 0:
+                br2 br2Var = (br2) abstractMap;
+                if (br2Var.f == this.b) {
+                    if (this.d >= 0) {
+                        z = true;
+                    }
+                    w2f.o("no calls to next() since the last call to remove()", z);
+                    this.b += 32;
+                    int i = this.d;
+                    Object obj = br2.w;
+                    br2Var.remove(br2Var.g(i));
+                    this.c--;
+                    this.d = -1;
+                    return;
+                }
+                ig.b();
+                return;
+            case 1:
+                br2 br2Var2 = (br2) abstractMap;
+                int i2 = br2Var2.f;
+                int i3 = this.b;
+                if (i2 == i3) {
+                    int i4 = this.d;
+                    if (i4 >= 0) {
+                        z = true;
+                    }
+                    if (z) {
+                        this.b = i3 + 32;
+                        Object[] objArr = br2Var2.d;
+                        objArr.getClass();
+                        br2Var2.remove(objArr[i4]);
+                        this.c--;
+                        this.d = -1;
+                        return;
+                    }
+                    knb.g("no calls to next() since the last call to remove()");
+                    return;
+                }
+                ig.b();
+                return;
+            default:
+                br2 br2Var3 = (br2) abstractMap;
+                int i5 = br2Var3.f;
+                int i6 = this.b;
+                if (i5 == i6) {
+                    int i7 = this.d;
+                    if (i7 >= 0) {
+                        z = true;
+                    }
+                    if (z) {
+                        this.b = i6 + 32;
+                        Object[] objArr2 = br2Var3.d;
+                        objArr2.getClass();
+                        br2Var3.remove(objArr2[i7]);
+                        this.c--;
+                        this.d = -1;
+                        return;
+                    }
+                    knb.g("no calls to next() since the last call to remove()");
+                    return;
+                }
+                ig.b();
+                return;
+        }
+    }
+
+    public zq2(br2 br2Var, char c) {
+        this.e = br2Var;
+        this.b = br2Var.f;
+        this.c = br2Var.isEmpty() ? -1 : 0;
+        this.d = -1;
+    }
+
+    public zq2(br2 br2Var) {
+        this.e = br2Var;
+        this.b = br2Var.f;
+        this.c = br2Var.isEmpty() ? -1 : 0;
+        this.d = -1;
     }
 }

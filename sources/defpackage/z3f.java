@@ -1,18 +1,15 @@
 package defpackage;
-public final class z3f {
-    public final mbf a;
-    public final o3f b;
-    public final d3f c;
-    public final k7f d;
-    public final z6f e;
-    public final xzd f;
 
-    public z3f(dp dpVar) {
-        this.a = (mbf) dpVar.a;
-        this.b = (o3f) dpVar.b;
-        this.c = (d3f) dpVar.c;
-        this.d = (k7f) dpVar.d;
-        this.e = (z6f) dpVar.e;
-        this.f = (xzd) dpVar.f;
+import java.lang.ref.Reference;
+import java.util.ArrayList;
+public abstract class z3f {
+    public static void a(ArrayList arrayList, Object obj) {
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            Object obj2 = ((Reference) arrayList.get(size)).get();
+            if (obj2 == null || obj2 == obj) {
+                arrayList.remove(size);
+                return;
+            }
+        }
     }
 }

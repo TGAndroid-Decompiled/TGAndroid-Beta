@@ -1,6 +1,9 @@
 package defpackage;
-public final class bv1 {
-    public int a;
-    public int b;
-    public int c;
+
+import org.telegram.tgnet.TLRPC;
+public final class bv1 extends t87 {
+    @Override
+    public final boolean s(TLRPC.Chat chat, boolean z) {
+        return false;
+    }
 }

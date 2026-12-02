@@ -1,17 +1,28 @@
 package defpackage;
-public final class y9e implements hv7 {
-    public static final y9e a = new Object();
 
-    static {
-        psb.z(psb.r(vud.class, psb.v(psb.r(vud.class, psb.v(psb.r(vud.class, new ntd(1)), 2)), 3)));
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public final class y9e implements IInterface {
+    public final IBinder a;
+
+    public y9e(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    public final void a(Parcel parcel, int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            this.a.transact(i, parcel, obtain, 0);
+            obtain.readException();
+        } finally {
+            parcel.recycle();
+            obtain.recycle();
+        }
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

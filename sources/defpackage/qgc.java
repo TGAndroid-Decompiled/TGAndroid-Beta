@@ -1,73 +1,126 @@
 package defpackage;
 
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.util.LruCache;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class qgc {
-    public final int a;
-    public final LruCache b = new LruCache(100);
-    public final HashMap c = new HashMap();
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+import android.view.View;
+import android.widget.TextView;
+public final class qgc extends ReplacementSpan {
+    public View a;
+    public float d;
+    public boolean e;
+    public long f;
+    public boolean n;
+    public boolean r;
+    public int b = 1;
+    public int c = 2;
+    public final j63 h = new j63(0.0f, 0.5f, 0.5f, 1.0f);
 
-    public qgc(int i) {
-        this.a = i;
+    public static CharSequence a(TextView textView, String str) {
+        int i;
+        int i2;
+        SpannableStringBuilder spannableStringBuilder = null;
+        int i3 = 0;
+        while (i3 < str.length()) {
+            if (str.charAt(i3) == 8230) {
+                i2 = 1;
+            } else {
+                i2 = (str.charAt(i3) == '.' && (i = i3 + 2) < str.length() && str.charAt(i3 + 1) == '.' && str.charAt(i) == '.') ? 3 : 3;
+                i3++;
+            }
+            if (spannableStringBuilder == null) {
+                spannableStringBuilder = new SpannableStringBuilder(str);
+            }
+            qgc qgcVar = new qgc();
+            qgcVar.a = textView;
+            qgcVar.n = false;
+            spannableStringBuilder.setSpan(qgcVar, i3, i3 + i2, 33);
+            i3 += i2 - 1;
+            i3++;
+        }
+        if (spannableStringBuilder == null) {
+            return str;
+        }
+        return spannableStringBuilder;
     }
 
-    public final ogc a(String str, String str2, vhc vhcVar) {
-        TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername;
-        if (TextUtils.isEmpty(str2)) {
-            LruCache lruCache = this.b;
-            pgc pgcVar = (pgc) lruCache.get(str);
-            if (pgcVar != null) {
-                long j = pgcVar.a;
-                if (System.currentTimeMillis() - pgcVar.b < 3600000) {
-                    vhcVar.a(Long.valueOf(j));
-                    zd4.b("resolve username from cache " + str + " " + j);
-                    return null;
+    public final void b(em1 em1Var) {
+        this.a = em1Var;
+        this.n = false;
+    }
+
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2;
+        float f3;
+        float f4;
+        float x;
+        TextPaint textPaint = (TextPaint) paint;
+        float measureText = paint.measureText("…") / 3.0f;
+        if (this.r) {
+            f2 = textPaint.getFontMetrics().ascent;
+        } else {
+            f2 = textPaint.getFontMetrics().top;
+        }
+        float f5 = -f2;
+        float f6 = textPaint.getFontMetrics().bottom - textPaint.getFontMetrics().top;
+        if (this.n) {
+            f3 = 0.05f;
+        } else {
+            f3 = 0.0365f;
+        }
+        float f7 = f6 * f3;
+        float f8 = f5 - f7;
+        if (this.e) {
+            if (System.currentTimeMillis() - this.f > 1000) {
+                this.e = false;
+            }
+        } else {
+            float f9 = this.d + 0.053333335f;
+            this.d = f9;
+            if (f9 > 1.0f) {
+                this.d = 0.0f;
+                int i6 = this.b - 1;
+                this.b = i6;
+                this.c--;
+                if (i6 < 0) {
+                    this.b = 1;
+                    this.c = 2;
+                    this.e = true;
+                    this.f = System.currentTimeMillis();
                 }
-                lruCache.remove(str);
             }
         }
-        HashMap hashMap = this.c;
-        ArrayList arrayList = (ArrayList) hashMap.get(str);
-        if (arrayList != null) {
-            arrayList.add(vhcVar);
-            return null;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        arrayList2.add(vhcVar);
-        hashMap.put(str, arrayList2);
-        Typeface typeface = gl.a;
-        try {
-            Double.parseDouble(str);
-            TLRPC.TL_contacts_resolvePhone tL_contacts_resolvePhone = new TLRPC.TL_contacts_resolvePhone();
-            tL_contacts_resolvePhone.phone = str;
-            tL_contacts_resolveUsername = tL_contacts_resolvePhone;
-        } catch (NumberFormatException unused) {
-            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername2 = new TLRPC.TL_contacts_resolveUsername();
-            tL_contacts_resolveUsername2.username = str;
-            if (!TextUtils.isEmpty(str2)) {
-                tL_contacts_resolveUsername2.flags |= 1;
-                tL_contacts_resolveUsername2.referer = str2;
+        for (int i7 = 0; i7 < 3; i7++) {
+            float f10 = measureText / 2.0f;
+            float f11 = (i7 * measureText) + f + f10;
+            if (i7 == this.b) {
+                f11 = ol.S1(f11, wt2.i(measureText, i7 + 1, f, f10), this.d);
+                float f12 = this.d;
+                if (f12 < 0.5f) {
+                    x = f12 / 0.5f;
+                } else {
+                    x = jg4.x(f12, 0.5f, 0.5f, 1.0f);
+                }
+                f4 = ol.S1(f8, f8 - f10, this.h.getInterpolation(x));
+            } else {
+                if (i7 == this.c) {
+                    f11 = ol.S1(f11, wt2.i(measureText, i7 - 1, f, f10), this.d);
+                }
+                f4 = f8;
             }
-            tL_contacts_resolveUsername = tL_contacts_resolveUsername2;
+            canvas.drawCircle(f11, f4, f7, paint);
         }
-        return new ogc(this, str, ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_resolveUsername, new gxa(this, str, (byte) 21)));
+        View view = this.a;
+        if (view != null) {
+            view.invalidate();
+        }
     }
 
-    public final void b(TLRPC.User user, TLRPC.User user2) {
-        String str;
-        if (user != null && user2 != null && (str = user.username) != null && !TextUtils.equals(str, user2.username)) {
-            String str2 = user.username;
-            LruCache lruCache = this.b;
-            lruCache.remove(str2);
-            String str3 = user2.username;
-            if (str3 != null) {
-                lruCache.put(str3, new pgc(user2.id));
-            }
-        }
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) paint.measureText("…");
     }
 }

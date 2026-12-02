@@ -1,240 +1,148 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.io.OutputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.charset.Charset;
-import java.util.Collection;
-import java.util.HashMap;
+import android.net.Uri;
+import java.io.InterruptedIOException;
+import java.util.Collections;
+import java.util.List;
 import java.util.Map;
-public final class j19 implements iv7 {
-    public static final Charset e = Charset.forName("UTF-8");
-    public static final pc4 f = new pc4("key", m00.n(m00.m(g19.class, new ux(1))));
-    public static final pc4 g = new pc4("value", m00.n(m00.m(g19.class, new ux(2))));
-    public static final tz5 h = new tz5((byte) 1);
-    public OutputStream a;
-    public final HashMap b;
-    public final HashMap c;
-    public final l19 d = new l19(this, (byte) 0);
+public final class j19 implements oe6 {
+    public final m19 E;
+    public final Uri b;
+    public final u7b c;
+    public final o17 d;
+    public final m19 e;
+    public final jt2 f;
+    public volatile boolean n;
+    public long s;
+    public v7c x;
+    public boolean y;
+    public final t21 h = new Object();
+    public boolean r = true;
+    public final long a = je6.h.getAndIncrement();
+    public m93 w = b(0, null);
 
-    public j19(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
-        this.a = byteArrayOutputStream;
-        this.b = hashMap;
-        this.c = hashMap2;
-    }
-
-    public static int k(pc4 pc4Var) {
-        g19 g19Var = (g19) pc4Var.b(g19.class);
-        if (g19Var != null) {
-            return g19Var.tag();
-        }
-        throw new RuntimeException("Field has no @Protobuf config");
-    }
-
-    @Override
-    public final iv7 a(pc4 pc4Var, Object obj) {
-        i(pc4Var, obj, true);
-        return this;
-    }
-
-    public final void b(pc4 pc4Var, double d, boolean z) {
-        if (z && d == 0.0d) {
-            return;
-        }
-        l((k(pc4Var) << 3) | 1);
-        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
-    }
-
-    public final void c(pc4 pc4Var, int i, boolean z) {
-        if (!z || i != 0) {
-            g19 g19Var = (g19) pc4Var.b(g19.class);
-            if (g19Var != null) {
-                int ordinal = g19Var.intEncoding().ordinal();
-                if (ordinal != 0) {
-                    if (ordinal != 1) {
-                        if (ordinal != 2) {
-                            return;
-                        }
-                        l((g19Var.tag() << 3) | 5);
-                        this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
-                        return;
-                    }
-                    l(g19Var.tag() << 3);
-                    l((i << 1) ^ (i >> 31));
-                    return;
-                }
-                l(g19Var.tag() << 3);
-                l(i);
-                return;
-            }
-            throw new RuntimeException("Field has no @Protobuf config");
-        }
+    public j19(m19 m19Var, Uri uri, g93 g93Var, o17 o17Var, m19 m19Var2, jt2 jt2Var) {
+        this.E = m19Var;
+        this.b = uri;
+        this.c = new u7b(g93Var);
+        this.d = o17Var;
+        this.e = m19Var2;
+        this.f = jt2Var;
     }
 
     @Override
-    public final iv7 d(pc4 pc4Var, boolean z) {
-        c(pc4Var, z ? 1 : 0, true);
-        return this;
-    }
-
-    @Override
-    public final iv7 e(pc4 pc4Var, int i) {
-        c(pc4Var, i, true);
-        return this;
-    }
-
-    @Override
-    public final iv7 f(pc4 pc4Var, double d) {
-        b(pc4Var, d, true);
-        return this;
-    }
-
-    @Override
-    public final iv7 g(pc4 pc4Var, long j) {
-        h(pc4Var, j, true);
-        return this;
-    }
-
-    public final void h(pc4 pc4Var, long j, boolean z) {
-        if (!z || j != 0) {
-            g19 g19Var = (g19) pc4Var.b(g19.class);
-            if (g19Var != null) {
-                int ordinal = g19Var.intEncoding().ordinal();
-                if (ordinal != 0) {
-                    if (ordinal != 1) {
-                        if (ordinal != 2) {
-                            return;
-                        }
-                        l((g19Var.tag() << 3) | 1);
-                        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
-                        return;
-                    }
-                    l(g19Var.tag() << 3);
-                    m((j << 1) ^ (j >> 63));
-                    return;
-                }
-                l(g19Var.tag() << 3);
-                m(j);
-                return;
-            }
-            throw new RuntimeException("Field has no @Protobuf config");
-        }
-    }
-
-    public final void i(pc4 pc4Var, Object obj, boolean z) {
-        if (obj != null) {
-            if (obj instanceof CharSequence) {
-                CharSequence charSequence = (CharSequence) obj;
-                if (!z || charSequence.length() != 0) {
-                    l((k(pc4Var) << 3) | 2);
-                    byte[] bytes = charSequence.toString().getBytes(e);
-                    l(bytes.length);
-                    this.a.write(bytes);
-                }
-            } else if (obj instanceof Collection) {
-                for (Object obj2 : (Collection) obj) {
-                    i(pc4Var, obj2, false);
-                }
-            } else if (obj instanceof Map) {
-                for (Map.Entry entry : ((Map) obj).entrySet()) {
-                    j(h, pc4Var, entry, false);
-                }
-            } else if (obj instanceof Double) {
-                b(pc4Var, ((Double) obj).doubleValue(), z);
-            } else if (obj instanceof Float) {
-                float floatValue = ((Float) obj).floatValue();
-                if (!z || floatValue != 0.0f) {
-                    l((k(pc4Var) << 3) | 5);
-                    this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
-                }
-            } else if (obj instanceof Number) {
-                h(pc4Var, ((Number) obj).longValue(), z);
-            } else if (obj instanceof Boolean) {
-                c(pc4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
-            } else if (obj instanceof byte[]) {
-                byte[] bArr = (byte[]) obj;
-                if (z && bArr.length == 0) {
-                    return;
-                }
-                l((k(pc4Var) << 3) | 2);
-                l(bArr.length);
-                this.a.write(bArr);
-            } else {
-                hv7 hv7Var = (hv7) this.b.get(obj.getClass());
-                if (hv7Var != null) {
-                    j(hv7Var, pc4Var, obj, z);
-                    return;
-                }
-                eic eicVar = (eic) this.c.get(obj.getClass());
-                if (eicVar != null) {
-                    l19 l19Var = this.d;
-                    l19Var.b = false;
-                    l19Var.d = pc4Var;
-                    l19Var.c = z;
-                    eicVar.a(obj, l19Var);
-                } else if (obj instanceof e19) {
-                    c(pc4Var, ((e19) obj).a(), true);
-                } else if (obj instanceof Enum) {
-                    c(pc4Var, ((Enum) obj).ordinal(), true);
-                } else {
-                    j(ymd.a, pc4Var, obj, z);
-                }
-            }
-        }
-    }
-
-    public final void j(hv7 hv7Var, pc4 pc4Var, Object obj, boolean z) {
-        t56 t56Var = new t56((byte) 0);
-        t56Var.b = 0L;
-        try {
-            OutputStream outputStream = this.a;
-            this.a = t56Var;
-            hv7Var.a(obj, this);
-            this.a = outputStream;
-            long j = t56Var.b;
-            t56Var.close();
-            if (z && j == 0) {
-                return;
-            }
-            l((k(pc4Var) << 3) | 2);
-            m(j);
-            hv7Var.a(obj, this);
-        } catch (Throwable th) {
+    public final void a() {
+        y83 y83Var;
+        fa4 fa4Var;
+        int i;
+        int i2 = 0;
+        String str = null;
+        while (i2 == 0 && !this.n) {
             try {
-                t56Var.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
+                long j = this.h.a;
+                m93 b = b(j, str);
+                this.w = b;
+                long open = this.c.open(b);
+                if (this.n) {
+                    return;
+                }
+                List list = (List) this.c.a.getResponseHeaders().get("ETag");
+                if (list != null && !list.isEmpty()) {
+                    str = (String) list.get(0);
+                } else {
+                    str = null;
+                }
+                if (open != -1) {
+                    open += j;
+                    m19 m19Var = this.E;
+                    m19Var.I.post(new g19(m19Var, (byte) 0));
+                }
+                long j2 = open;
+                this.E.K = mp5.d(this.c.a.getResponseHeaders());
+                u7b u7bVar = this.c;
+                mp5 mp5Var = this.E.K;
+                if (mp5Var != null && (i = mp5Var.f) != -1) {
+                    y83Var = new kp5(u7bVar, i, this);
+                    v7c y = this.E.y(new l19(0, true));
+                    this.x = y;
+                    y.g(m19.m0);
+                } else {
+                    y83Var = u7bVar;
+                }
+                this.d.X(y83Var, this.b, this.c.a.getResponseHeaders(), j, j2, this.e);
+                if (this.E.K != null && (fa4Var = (fa4) this.d.c) != null) {
+                    fa4 a = fa4Var.a();
+                    if (a instanceof tl7) {
+                        ((tl7) a).t = true;
+                    }
+                }
+                if (this.r) {
+                    o17 o17Var = this.d;
+                    long j3 = this.s;
+                    fa4 fa4Var2 = (fa4) o17Var.c;
+                    fa4Var2.getClass();
+                    fa4Var2.d(j, j3);
+                    this.r = false;
+                }
+                while (i2 == 0 && !this.n) {
+                    try {
+                        jt2 jt2Var = this.f;
+                        synchronized (jt2Var) {
+                            while (!jt2Var.b) {
+                                jt2Var.a.getClass();
+                                jt2Var.wait();
+                            }
+                        }
+                        o17 o17Var2 = this.d;
+                        t21 t21Var = this.h;
+                        fa4 fa4Var3 = (fa4) o17Var2.c;
+                        fa4Var3.getClass();
+                        bd3 bd3Var = (bd3) o17Var2.d;
+                        bd3Var.getClass();
+                        i2 = fa4Var3.b(bd3Var, t21Var);
+                        long O = this.d.O();
+                        if (O > this.E.s + j) {
+                            this.f.d();
+                            m19 m19Var2 = this.E;
+                            m19Var2.I.post(m19Var2.H);
+                            j = O;
+                        }
+                    } catch (InterruptedException unused) {
+                        throw new InterruptedIOException();
+                    }
+                }
+                if (i2 == 1) {
+                    i2 = 0;
+                } else if (this.d.O() != -1) {
+                    this.h.a = this.d.O();
+                }
+                coe.a(this.c);
+            } finally {
+                if (i2 != 1 && this.d.O() != -1) {
+                    this.h.a = this.d.O();
+                }
+                coe.a(this.c);
             }
-            throw th;
         }
     }
 
-    public final void l(int i) {
-        while (true) {
-            int i2 = ((i & (-128)) > 0L ? 1 : ((i & (-128)) == 0L ? 0 : -1));
-            OutputStream outputStream = this.a;
-            if (i2 != 0) {
-                outputStream.write((i & 127) | 128);
-                i >>>= 7;
-            } else {
-                outputStream.write(i & 127);
-                return;
-            }
+    public final m93 b(long j, String str) {
+        Map map = m19.l0;
+        if (str != null && !str.startsWith("W/")) {
+            wp wpVar = new wp(4);
+            wpVar.y(map.entrySet());
+            wpVar.x("If-Range", str);
+            map = wpVar.f();
         }
+        Map map2 = Collections.EMPTY_MAP;
+        String str2 = this.E.r;
+        Uri uri = this.b;
+        w2f.l(uri, "The uri must be set.");
+        return new m93(uri, 1, null, map, j, -1L, str2, 6);
     }
 
-    public final void m(long j) {
-        while (true) {
-            int i = (((-128) & j) > 0L ? 1 : (((-128) & j) == 0L ? 0 : -1));
-            OutputStream outputStream = this.a;
-            if (i != 0) {
-                outputStream.write((((int) j) & 127) | 128);
-                j >>>= 7;
-            } else {
-                outputStream.write(((int) j) & 127);
-                return;
-            }
-        }
+    @Override
+    public final void e() {
+        this.n = true;
     }
 }

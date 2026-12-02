@@ -1,18 +1,38 @@
 package defpackage;
 
-import java.io.RandomAccessFile;
-public final class d08 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+public final class d08 extends View {
+    public int a;
+    public float b;
+    public final e08 c;
 
-    public d08(RandomAccessFile randomAccessFile) {
-        randomAccessFile.readUnsignedShort();
-        this.a = randomAccessFile.readUnsignedShort();
-        randomAccessFile.readUnsignedShort();
-        this.b = randomAccessFile.readUnsignedShort();
-        this.c = randomAccessFile.readUnsignedShort();
-        this.d = randomAccessFile.readUnsignedShort();
+    public d08(e08 e08Var, Context context) {
+        super(context);
+        this.c = e08Var;
+        setPadding(ol.M(4.0f), ol.M(4.0f), ol.M(4.0f), ol.M(4.0f));
+        setLayoutParams(new bd9(-2, 0));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        e08 e08Var = this.c;
+        Paint paint = e08Var.g3;
+        e08Var.f3.setColor(this.a);
+        float min = Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f;
+        if (this.b != 0.0f) {
+            min -= (paint.getStrokeWidth() + ol.M(3.0f)) * this.b;
+        }
+        float width = ((getWidth() / 2.0f) + getPaddingLeft()) - getPaddingRight();
+        float height = ((getHeight() / 2.0f) + getPaddingTop()) - getPaddingBottom();
+        e08.H1(width, height, min, this.a, canvas);
+        if (this.b != 0.0f) {
+            paint.setColor(this.a);
+            paint.setAlpha(255);
+            canvas.drawCircle(width, height, (Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f) - ol.M(2.0f), paint);
+        }
     }
 }

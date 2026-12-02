@@ -1,55 +1,75 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class cz1 implements gj, ed {
-    public final String a;
-    public final boolean b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.c;
+public final class cz1 implements hz4 {
+    public final byte a;
+    public final c b;
+    public final FrameLayout c;
 
-    public cz1(fz1 fz1Var, View view, Object obj, String str, Object obj2, rr6 rr6Var, boolean z) {
-        this.c = fz1Var;
-        this.d = view;
-        this.e = obj;
-        this.a = str;
-        this.f = obj2;
-        this.h = rr6Var;
-        this.b = z;
+    public cz1(c cVar, FrameLayout frameLayout, byte b) {
+        this.a = b;
+        this.b = cVar;
+        this.c = frameLayout;
     }
 
     @Override
-    public final void r(hd hdVar, int i) {
-        eh2 eh2Var = (eh2) this.c;
-        TLObject tLObject = (TLObject) this.e;
-        TLRPC.TL_chatAdminRights tL_chatAdminRights = (TLRPC.TL_chatAdminRights) this.f;
-        TLRPC.TL_chatBannedRights tL_chatBannedRights = (TLRPC.TL_chatBannedRights) this.h;
-        eh2Var.getClass();
-        long j = ((TLRPC.User) this.d).id;
-        int i2 = 1;
-        if (eh2Var.e1 == 1) {
-            i2 = 0;
+    public final void a(Canvas canvas) {
+        byte b = this.a;
+        wr1 wr1Var = null;
+        FrameLayout frameLayout = this.c;
+        c cVar = this.b;
+        cVar.getClass();
+        switch (b) {
+            case 0:
+                int[] iArr = new int[2];
+                int[] iArr2 = new int[2];
+                frameLayout.getLocationInWindow(iArr);
+                ChatActivityEnterView chatActivityEnterView = cVar.a;
+                psa psaVar = chatActivityEnterView.b2;
+                psaVar.getLocationInWindow(iArr2);
+                canvas.save();
+                canvas.translate(iArr2[0] - iArr[0], iArr2[1] - iArr[1]);
+                Drawable backgroundImage = psaVar.getBackgroundImage();
+                if (backgroundImage != null) {
+                    backgroundImage.draw(canvas);
+                }
+                bw1 bw1Var = chatActivityEnterView.E3;
+                if (bw1Var != null) {
+                    wr1Var = bw1Var.A0;
+                }
+                if (wr1Var != null && wr1Var.getWidth() > 0) {
+                    canvas.translate(wr1Var.getX(), wr1Var.getY());
+                    wr1Var.draw(canvas);
+                }
+                canvas.restore();
+                return;
+            default:
+                int[] iArr3 = new int[2];
+                int[] iArr4 = new int[2];
+                frameLayout.getLocationInWindow(iArr3);
+                ChatActivityEnterView chatActivityEnterView2 = cVar.a;
+                psa psaVar2 = chatActivityEnterView2.b2;
+                psaVar2.getLocationInWindow(iArr4);
+                canvas.save();
+                canvas.translate(iArr4[0] - iArr3[0], iArr4[1] - iArr3[1]);
+                Drawable backgroundImage2 = psaVar2.getBackgroundImage();
+                if (backgroundImage2 != null) {
+                    backgroundImage2.draw(canvas);
+                }
+                bw1 bw1Var2 = chatActivityEnterView2.E3;
+                if (bw1Var2 != null) {
+                    wr1Var = bw1Var2.A0;
+                }
+                if (wr1Var != null && wr1Var.getWidth() > 0) {
+                    canvas.translate(wr1Var.getX(), wr1Var.getY());
+                    wr1Var.draw(canvas);
+                }
+                canvas.restore();
+                return;
         }
-        eh2Var.x0(j, tLObject, tL_chatAdminRights, tL_chatBannedRights, this.a, this.b, i2, false);
-    }
-
-    @Override
-    public final void y(int i, int i2, boolean z) {
-        boolean z2 = this.b;
-        ((fz1) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (rr6) this.h, z2);
-    }
-
-    public cz1(eh2 eh2Var, TLRPC.User user, TLObject tLObject, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z) {
-        this.c = eh2Var;
-        this.d = user;
-        this.e = tLObject;
-        this.f = tL_chatAdminRights;
-        this.h = tL_chatBannedRights;
-        this.a = str;
-        this.b = z;
     }
 }

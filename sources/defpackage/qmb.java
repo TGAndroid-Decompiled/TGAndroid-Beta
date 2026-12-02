@@ -1,83 +1,143 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stats;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.tgnet.tl.TL_toncenter;
-public final class qmb implements Vector.TLDeserializer {
-    public final byte a;
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+public final class qmb implements iq6 {
+    public final MediaCodec a;
+    public final gm6 b;
 
-    public qmb(byte b) {
-        this.a = b;
+    public qmb(MediaCodec mediaCodec, gm6 gm6Var) {
+        this.a = mediaCodec;
+        this.b = gm6Var;
+        if (Build.VERSION.SDK_INT >= 35 && gm6Var != null) {
+            gm6Var.a(mediaCodec);
+        }
     }
 
     @Override
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        switch (this.a) {
-            case 0:
-                return TL_stars.StarGiftAuctionRound.TLdeserialize(inputSerializedData, i, z);
-            case 1:
-                return TL_stars.TL_starGiftCollection.TLdeserialize(inputSerializedData, i, z);
-            case 2:
-                return TL_stars.StarGiftAttribute.TLdeserialize(inputSerializedData, i, z);
-            case 3:
-                return TL_stars.StarsAmount.TLdeserialize(inputSerializedData, i, z);
-            case 4:
-                return TL_stars.StarGift.TLdeserialize(inputSerializedData, i, z);
-            case 5:
-                return TL_stars.TL_starsGiveawayWinnersOption.TLdeserialize(inputSerializedData, i, z);
-            case 6:
-                return TLRPC.MessageMedia.TLdeserialize(inputSerializedData, i, z);
-            case 7:
-                return TL_stars.starGiftAttributeCounter.TLdeserialize(inputSerializedData, i, z);
-            case 8:
-                return TL_stars.StarGiftUpgradePrice.TLdeserialize(inputSerializedData, i, z);
-            case 9:
-                return TL_stats.BroadcastRevenueTransaction.TLdeserialize(inputSerializedData, i, z);
-            case 10:
-                return TL_stats.PostInteractionCounters.TLdeserialize(inputSerializedData, i, z);
-            case 11:
-                return TL_stats.TL_statsGroupTopPoster.TLdeserialize(inputSerializedData, i, z);
-            case 12:
-                return TL_stats.TL_statsGroupTopAdmin.TLdeserialize(inputSerializedData, i, z);
-            case 13:
-                return TL_stats.TL_statsGroupTopInviter.TLdeserialize(inputSerializedData, i, z);
-            case 14:
-                return TL_stats.PublicForward.TLdeserialize(inputSerializedData, i, z);
-            case 15:
-                return TL_stories.TL_storyAlbum.TLdeserialize(inputSerializedData, i, z);
-            case 16:
-                return TL_stories.TL_foundStory.TLdeserialize(inputSerializedData, i, z);
-            case 17:
-                return TL_stories.StoryItem.TLdeserialize(inputSerializedData, i, z);
-            case 18:
-                return TL_stories.Boost.TLdeserialize(inputSerializedData, i, z);
-            case 19:
-                return TL_stories.PrepaidGiveaway.TLdeserialize(inputSerializedData, i, z);
-            case 20:
-                return TL_stories.TL_myBoost.TLdeserialize(inputSerializedData, i, z);
-            case 21:
-                return TL_stories.PeerStories.TLdeserialize(inputSerializedData, i, z);
-            case 22:
-                return TLRPC.TL_recentStory.TLdeserialize(inputSerializedData, i, z);
-            case 23:
-                return TL_stories.StoryViews.TLdeserialize(inputSerializedData, i, z);
-            case 24:
-                return TL_stories.MediaArea.TLdeserialize(inputSerializedData, i, z);
-            case 25:
-                return TL_stories.StoryReaction.TLdeserialize(inputSerializedData, i, z);
-            case 26:
-                return TL_stories.StoryView.TLdeserialize(inputSerializedData, i, z);
-            case 27:
-                return TL_toncenter.onrampProviderInfo.TLdeserialize(inputSerializedData, i, z);
-            case 28:
-                return TL_toncenter.onrampMethodAvailability.TLdeserialize(inputSerializedData, i, z);
-            default:
-                return TLRPC.TL_folderPeer.TLdeserialize(inputSerializedData, i, z);
+    public final void a(int i, f63 f63Var, long j, int i2) {
+        this.a.queueSecureInputBuffer(i, 0, f63Var.i, j, i2);
+    }
+
+    @Override
+    public final void b(int i, int i2, int i3, long j) {
+        this.a.queueInputBuffer(i, 0, i2, j, i3);
+    }
+
+    @Override
+    public final void c(int i) {
+        this.a.releaseOutputBuffer(i, false);
+    }
+
+    @Override
+    public final void d() {
+        this.a.detachOutputSurface();
+    }
+
+    @Override
+    public final void e(int i, long j) {
+        this.a.releaseOutputBuffer(i, j);
+    }
+
+    @Override
+    public final int f() {
+        return this.a.dequeueInputBuffer(0L);
+    }
+
+    @Override
+    public final void flush() {
+        this.a.flush();
+    }
+
+    @Override
+    public final int g(MediaCodec.BufferInfo bufferInfo) {
+        int dequeueOutputBuffer;
+        do {
+            dequeueOutputBuffer = this.a.dequeueOutputBuffer(bufferInfo, 0L);
+        } while (dequeueOutputBuffer == -3);
+        return dequeueOutputBuffer;
+    }
+
+    @Override
+    public final ByteBuffer getInputBuffer(int i) {
+        return this.a.getInputBuffer(i);
+    }
+
+    @Override
+    public final ByteBuffer getOutputBuffer(int i) {
+        return this.a.getOutputBuffer(i);
+    }
+
+    @Override
+    public final MediaFormat getOutputFormat() {
+        return this.a.getOutputFormat();
+    }
+
+    @Override
+    public final void h(gxb gxbVar) {
+        gxbVar.run();
+    }
+
+    @Override
+    public final void i(int i) {
+        this.a.setVideoScalingMode(i);
+    }
+
+    @Override
+    public final boolean j(zo3 zo3Var) {
+        return false;
+    }
+
+    @Override
+    public final void k(Surface surface) {
+        this.a.setOutputSurface(surface);
+    }
+
+    @Override
+    public final void l(ArrayList arrayList) {
+        this.a.subscribeToVendorParameters(arrayList);
+    }
+
+    @Override
+    public final void m(zq6 zq6Var, Handler handler) {
+        this.a.setOnFrameRenderedListener(new ay(this, zq6Var, (byte) 1), handler);
+    }
+
+    @Override
+    public final void n(ArrayList arrayList) {
+        this.a.unsubscribeFromVendorParameters(arrayList);
+    }
+
+    @Override
+    public final void release() {
+        gm6 gm6Var = this.b;
+        MediaCodec mediaCodec = this.a;
+        try {
+            int i = Build.VERSION.SDK_INT;
+            if (i >= 30 && i < 33) {
+                mediaCodec.stop();
+            }
+            if (i >= 35 && gm6Var != null) {
+                gm6Var.c(mediaCodec);
+            }
+            mediaCodec.release();
+        } catch (Throwable th) {
+            if (Build.VERSION.SDK_INT >= 35 && gm6Var != null) {
+                gm6Var.c(mediaCodec);
+            }
+            mediaCodec.release();
+            throw th;
         }
+    }
+
+    @Override
+    public final void setParameters(Bundle bundle) {
+        this.a.setParameters(bundle);
     }
 }

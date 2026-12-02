@@ -1,32 +1,39 @@
 package defpackage;
-public final class yc4 implements Runnable {
-    public final byte a;
-    public final dd4 b;
+public final class yc4 {
+    public long a;
+    public int b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final float f;
+    public final float g;
+    public final float h;
+    public final float i;
+    public final xc4 j;
 
-    public yc4(dd4 dd4Var, byte b) {
-        this.a = b;
-        this.b = dd4Var;
+    public yc4(long j, int i, long j2, float f, float f2, float f3, float f4, xc4 xc4Var) {
+        this.c = j;
+        this.e = i;
+        this.d = j2;
+        this.f = f;
+        this.g = f2;
+        this.h = f3;
+        this.i = f4;
+        this.j = xc4Var;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        dd4 dd4Var = this.b;
-        switch (b) {
-            case 0:
-                Runnable runnable = dd4Var.l;
-                if (runnable != null) {
-                    runnable.run();
-                    return;
-                }
-                return;
-            default:
-                Runnable runnable2 = dd4Var.l;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    return;
-                }
-                return;
+    public final String a() {
+        Object valueOf;
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.c);
+        sb.append(":");
+        long j = this.d;
+        if (j != 0) {
+            valueOf = ny6.n(j, "g");
+        } else {
+            valueOf = Integer.valueOf(this.e);
         }
+        sb.append(valueOf);
+        return sb.toString();
     }
 }

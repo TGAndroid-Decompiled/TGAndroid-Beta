@@ -1,31 +1,45 @@
 package defpackage;
 
-import android.util.SparseArray;
-import j$.util.Comparator$CC;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
-public final class af6 {
-    public SparseArray a;
+import android.content.Context;
+import android.os.Bundle;
+public final class af6 implements nha {
+    public final Bundle a;
 
-    public final void a(HashMap hashMap) {
-        if (this.a == null) {
-            this.a = new SparseArray(hashMap.size());
-            ArrayList arrayList = new ArrayList(hashMap.entrySet());
-            Collections.sort(arrayList, Comparator$CC.comparingInt(new mm((byte) 6)));
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                Map.Entry entry = (Map.Entry) obj;
-                this.a.append(((String) entry.getKey()).hashCode(), (String) entry.getValue());
-            }
-            return;
+    public af6(Context context) {
+        context.getClass();
+        Bundle bundle = context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
+        this.a = bundle == null ? Bundle.EMPTY : bundle;
+    }
+
+    @Override
+    public final Object a(wy2 wy2Var) {
+        return gfc.a;
+    }
+
+    @Override
+    public final Boolean b() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_enabled")) {
+            return Boolean.valueOf(bundle.getBoolean("firebase_sessions_enabled"));
         }
-        for (Map.Entry entry2 : hashMap.entrySet()) {
-            this.a.put(((String) entry2.getKey()).hashCode(), (String) entry2.getValue());
+        return null;
+    }
+
+    @Override
+    public final du3 c() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_sessions_restart_timeout")) {
+            return new du3(mqe.c(bundle.getInt("firebase_sessions_sessions_restart_timeout"), hu3.SECONDS));
         }
+        return null;
+    }
+
+    @Override
+    public final Double d() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_sampling_rate")) {
+            return Double.valueOf(bundle.getDouble("firebase_sessions_sampling_rate"));
+        }
+        return null;
     }
 }

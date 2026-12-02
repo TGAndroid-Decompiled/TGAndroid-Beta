@@ -1,102 +1,281 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class se5 extends tb9 {
-    public yd2 c;
-    public final int d;
-    public ArrayList f;
-    public ea5 h;
-    public final jc5 n;
-    public final ArrayList e = new ArrayList();
-    public boolean r = false;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.animation.OvershootInterpolator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+public final class se5 extends FrameLayout implements as7, VoIPService.StateListener {
+    public float E;
+    public final int F;
+    public final o79 G;
+    public final l79 H;
+    public boolean I;
+    public final re5[] J;
+    public boolean K;
+    public float L;
+    public float M;
+    public final OvershootInterpolator N;
+    public float O;
+    public final Paint a;
+    public final dl0 b;
+    public final dl0 c;
+    public float d;
+    public float e;
+    public float f;
+    public re5 h;
+    public re5 n;
+    public float r;
+    public boolean s;
+    public float w;
+    public final LinearGradient x;
+    public final Matrix y;
 
-    public se5(yd2 yd2Var, int i, jc5 jc5Var) {
-        this.c = yd2Var;
-        this.d = i;
-        this.n = jc5Var;
-    }
-
-    @Override
-    public final boolean D(zc9 zc9Var) {
-        return false;
-    }
-
-    public final void E(qc5 qc5Var, boolean z) {
-        if (z) {
-            if (qc5Var.getRenderer() == null) {
-                qc5Var.setRenderer(kd5.c(this.f, this.h, null, null, qc5Var, qc5Var.getParticipant(), this.c, this.n));
-            }
-        } else if (qc5Var.getRenderer() != null) {
-            qc5Var.getRenderer().setTabletGridView(null);
-            qc5Var.setRenderer(null);
+    public se5(Context context, int i) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new dl0(8);
+        this.c = new dl0(9);
+        this.r = 1.0f;
+        this.y = new Matrix();
+        this.E = 0.0f;
+        this.J = new re5[4];
+        this.N = new OvershootInterpolator();
+        this.F = i;
+        for (int i2 = 0; i2 < 4; i2++) {
+            this.J[i2] = new re5(i2);
         }
+        this.b.b = ol.M(37.0f);
+        this.b.a = ol.M(32.0f);
+        this.c.b = ol.M(37.0f);
+        this.c.a = ol.M(32.0f);
+        this.b.b();
+        this.c.b();
+        l79 l79Var = new l79(2131624331, ol.M(22.0f), ol.M(30.0f), true, null);
+        this.H = l79Var;
+        setWillNotDraw(false);
+        ?? imageView = new ImageView(context);
+        this.G = imageView;
+        imageView.setAnimation(l79Var);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView);
+        this.x = new LinearGradient(0.0f, 0.0f, ol.M(350.0f), 0.0f, new int[]{-2801343, -561538, 0}, new float[]{0.0f, 0.4f, 1.0f}, Shader.TileMode.CLAMP);
     }
 
-    public final int F() {
-        ub9 ub9Var = this.n.b4;
-        int size = this.e.size();
-        if (size <= 1) {
-            return ub9Var.getMeasuredHeight();
-        }
-        if (size <= 4) {
-            return ub9Var.getMeasuredHeight() / 2;
-        }
-        return (int) (ub9Var.getMeasuredHeight() / 2.5f);
+    private void setAmplitude(double d) {
+        float min = (float) (Math.min(8500.0d, d) / 8500.0d);
+        this.e = min;
+        this.f = (min - this.d) / 265.0f;
     }
 
-    public final void G(ArrayList arrayList, ea5 ea5Var) {
-        this.f = arrayList;
-        this.h = ea5Var;
-    }
-
-    public final void H(ub9 ub9Var, boolean z, boolean z2) {
-        this.r = z;
-        if (z2) {
-            for (int i = 0; i < ub9Var.getChildCount(); i++) {
-                View childAt = ub9Var.getChildAt(i);
-                if (childAt instanceof qc5) {
-                    qc5 qc5Var = (qc5) childAt;
-                    if (qc5Var.getParticipant() != null) {
-                        E(qc5Var, z);
+    public final void a() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null && sharedInstance.groupCall != null) {
+            int callState = sharedInstance.getCallState();
+            if (callState != 1 && callState != 2 && callState != 6 && callState != 5) {
+                TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
+                if (groupCallParticipant != null && !groupCallParticipant.can_self_unmute && groupCallParticipant.muted && !ne2.w(14, sharedInstance.getChat())) {
+                    if (!sharedInstance.isMicMute()) {
+                        sharedInstance.setMicMute(true, false, false);
                     }
+                    setState(3);
+                    long uptimeMillis = SystemClock.uptimeMillis();
+                    MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
+                    if (getParent() != null) {
+                        ((View) getParent()).dispatchTouchEvent(obtain);
+                        return;
+                    }
+                    return;
                 }
+                setState(sharedInstance.isMicMute() ? 1 : 0);
+                return;
+            }
+            setState(2);
+        }
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == es7.Q4) {
+            setAmplitude(((Float) objArr[0]).floatValue() * 4000.0f);
+        } else if (i == es7.v2) {
+            a();
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        boolean z;
+        int i;
+        super.onAttachedToWindow();
+        setAmplitude(0.0d);
+        es7.e().b(this, es7.Q4);
+        es7.f(this.F).b(this, es7.v2);
+        if (VoIPService.getSharedInstance() != null && VoIPService.getSharedInstance().isMicMute()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().registerStateListener(this);
+        }
+        if (z) {
+            i = 13;
+        } else {
+            i = 24;
+        }
+        l79 l79Var = this.H;
+        l79Var.K(i);
+        l79Var.I(l79Var.f - 1, false, true);
+        a();
+    }
+
+    @Override
+    public final void onAudioSettingsChanged() {
+        boolean z;
+        int i;
+        if (VoIPService.getSharedInstance() != null && VoIPService.getSharedInstance().isMicMute()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            i = 13;
+        } else {
+            i = 24;
+        }
+        l79 l79Var = this.H;
+        if (l79Var.K(i)) {
+            if (z) {
+                l79Var.H(0);
+            } else {
+                l79Var.H(12);
             }
         }
+        this.G.d();
+        a();
     }
 
-    public final void I(ub9 ub9Var, boolean z) {
-        if (this.c == null) {
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        es7.e().n(this, es7.Q4);
+        es7.f(this.F).n(this, es7.v2);
+        if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().unregisterStateListener(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.se5.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        int i;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        me5 me5Var = me5.f0;
+        if (me5Var != null) {
+            if (me5Var.y) {
+                i = 2131754897;
+            } else {
+                i = 2131754811;
+            }
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, pf6.M0(i, null)));
+        }
+    }
+
+    @Override
+    public final void onStateChanged(int i) {
+        a();
+    }
+
+    public void setPinnedProgress(float f) {
+        this.M = f;
+    }
+
+    public void setPressedState(boolean z) {
+        this.K = z;
+    }
+
+    public void setRemoveAngle(double d) {
+        this.O = (float) d;
+    }
+
+    public void setState(int i) {
+        String M0;
+        re5 re5Var = this.h;
+        if (re5Var != null && re5Var.i == i) {
             return;
         }
-        ArrayList arrayList = this.e;
-        if (z) {
-            ArrayList arrayList2 = new ArrayList();
-            arrayList2.addAll(arrayList);
-            arrayList.clear();
-            arrayList.addAll(this.c.f);
-            l28.a(new h62(this, arrayList2, (byte) 3), true).c(this);
-            gl.W3(ub9Var);
-            return;
+        this.n = re5Var;
+        re5 re5Var2 = this.J[i];
+        this.h = re5Var2;
+        float f = 0.0f;
+        if (re5Var != null) {
+            this.r = 0.0f;
+        } else {
+            this.r = 1.0f;
+            int i2 = re5Var2.i;
+            if (i2 != 3 && i2 != 2) {
+                f = 1.0f;
+            }
+            this.E = f;
         }
-        arrayList.clear();
-        arrayList.addAll(this.c.f);
-        f();
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null && ne2.W(sharedInstance.getChat())) {
+            M0 = pf6.M0(2131743085, null);
+        } else {
+            M0 = pf6.M0(2131742944, null);
+        }
+        if (i == 0) {
+            StringBuilder l = z00.l(M0, ", ");
+            l.append(pf6.M0(2131742871, null));
+            M0 = l.toString();
+        } else if (i == 2) {
+            StringBuilder l2 = z00.l(M0, ", ");
+            l2.append(pf6.M0(2131751766, null));
+            M0 = l2.toString();
+        } else if (i == 3) {
+            StringBuilder l3 = z00.l(M0, ", ");
+            l3.append(pf6.M0(2131742930, null));
+            M0 = l3.toString();
+        }
+        setContentDescription(M0);
+        invalidate();
     }
 
     @Override
-    public final int b() {
-        return this.e.size();
+    public final void onCameraFirstFrameAvailable() {
     }
 
     @Override
-    public final void t(defpackage.zc9 r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.se5.t(zc9, int):void");
+    public final void onCameraSwitch(boolean z) {
     }
 
     @Override
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        return new zc9(new dc5(this, viewGroup.getContext()));
+    public final void onScreenOnChange(boolean z) {
+    }
+
+    @Override
+    public final void onSignalBarsCountChanged(int i) {
+    }
+
+    @Override
+    public final void onVideoAvailableChange(boolean z) {
+    }
+
+    @Override
+    public final void onMediaStateUpdated(int i, int i2) {
     }
 }

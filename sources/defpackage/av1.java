@@ -1,96 +1,65 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.Collections;
-public final class av1 extends View {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final ov1 c;
+public final class av1 implements nic {
+    public final byte a;
+    public final ohb b;
+    public final View c;
+    public final ky0 d;
 
-    public av1(ov1 ov1Var, Context context) {
-        super(context);
-        this.c = ov1Var;
-        this.a = new ArrayList();
-        this.b = new ArrayList();
-    }
-
-    public final void a() {
-        ArrayList arrayList = this.a;
-        arrayList.clear();
-        ov1 ov1Var = this.c;
-        arrayList.add(ov1Var.Z1);
-        arrayList.add(ov1Var.A0);
-        arrayList.add(ov1Var.Z);
-        arrayList.add(ov1Var.Z3);
-        arrayList.add(ov1Var.X1);
-        arrayList.add(ov1Var.m3);
-        arrayList.add(ov1Var.a0);
-        arrayList.add(ov1Var.y1);
-        arrayList.add(ov1Var.U);
-        arrayList.add(ov1Var.g2);
-        arrayList.removeAll(Collections.singleton(null));
+    public av1(ky0 ky0Var, ohb ohbVar, View view, byte b) {
+        this.a = b;
+        this.d = ky0Var;
+        this.b = ohbVar;
+        this.c = view;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ov1 ov1Var = this.c;
-        ov1Var.rd = true;
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((View) obj).setVisibility(0);
-        }
-        arrayList.clear();
-        ov1Var.rd = false;
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        a();
-        ov1 ov1Var = this.c;
-        ov1Var.rd = true;
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            View view = (View) obj;
-            if (view.getVisibility() == 0) {
-                view.setVisibility(8);
-                this.b.add(view);
-            }
-        }
-        ov1Var.rd = false;
-    }
-
-    @Override
-    public void setTranslationX(float f) {
-        super.setTranslationX(f);
-        a();
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            View view = (View) obj;
-            if (view != null) {
-                view.setTranslationX(f);
-            }
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        byte b = this.a;
+        hhb hhbVar = null;
+        View view = this.c;
+        ohb ohbVar = this.b;
+        ky0 ky0Var = this.d;
+        switch (b) {
+            case 0:
+                fv1 fv1Var = (fv1) ky0Var;
+                Long l = (Long) obj;
+                Runnable runnable = (Runnable) obj2;
+                Long l2 = (Long) obj4;
+                if (((Boolean) obj3).booleanValue()) {
+                    ol.d3(new kk1(fv1Var, l2, (byte) 23));
+                    fv1Var.dismiss();
+                    ohbVar.Y(null);
+                } else {
+                    if ((view instanceof cka) && view.isAttachedToWindow()) {
+                        hhbVar = jhb.b((cka) view);
+                    }
+                    ohbVar.Y(hhbVar);
+                }
+                ol.d3(runnable);
+                return;
+            default:
+                q0b q0bVar = (q0b) ky0Var;
+                Long l3 = (Long) obj;
+                Runnable runnable2 = (Runnable) obj2;
+                Long l4 = (Long) obj4;
+                if (((Boolean) obj3).booleanValue()) {
+                    ol.d3(new kca(q0bVar, l4, (byte) 18));
+                    ohbVar.Y(null);
+                    tya tyaVar = q0bVar.Q2;
+                    if (tyaVar != null) {
+                        tyaVar.dismiss();
+                        q0bVar.Q2 = null;
+                    }
+                } else {
+                    if ((view instanceof cka) && view.isAttachedToWindow()) {
+                        hhbVar = jhb.b((cka) view);
+                    }
+                    ohbVar.Y(hhbVar);
+                }
+                ol.d3(runnable2);
+                return;
         }
     }
 }

@@ -1,14 +1,11 @@
 package defpackage;
 
-import android.util.DisplayMetrics;
-public final class kr extends b86 {
-    @Override
-    public final int i(int i, int i2, int i3, int i4, int i5) {
-        return gl.M(16.0f) + (i3 - i);
-    }
+import android.text.StaticLayout;
+import android.widget.TextView;
+public abstract class kr {
+    public abstract void a(StaticLayout.Builder builder, TextView textView);
 
-    @Override
-    public final float l(DisplayMetrics displayMetrics) {
-        return super.l(displayMetrics) * 3.0f;
+    public boolean b(TextView textView) {
+        return ((Boolean) lr.e(textView, Boolean.FALSE, "getHorizontallyScrolling")).booleanValue();
     }
 }

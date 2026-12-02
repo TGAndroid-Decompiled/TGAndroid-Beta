@@ -1,112 +1,74 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.graphics.RectF;
 import android.view.View;
-import java.util.HashSet;
-public final class ay2 extends View implements xsb {
-    public final Paint a;
-    public final Paint b;
-    public final RectF c;
-    public int d;
-    public long e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
+import java.util.ArrayList;
+public final class ay2 implements lw7, q99 {
+    public final oy2 a;
 
-    public ay2(Context context, int i) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        this.c = new RectF();
-        this.d = 0;
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(gl.M(2.0f));
-        paint2.setStyle(style);
-        paint2.setStrokeWidth(gl.M(2.0f));
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        if (i == 0) {
-            this.f = etb.B7;
-            this.h = etb.C7;
-        } else if (i == 1) {
-            this.f = etb.D7;
-            this.h = etb.E7;
-        } else if (i == 2) {
-            this.f = etb.F7;
-            this.h = etb.G7;
-        } else if (i == 3) {
-            this.f = etb.H7;
-            this.h = etb.I7;
+    public ay2(oy2 oy2Var) {
+        this.a = oy2Var;
+    }
+
+    @Override
+    public final void k(View view, fa9 fa9Var, boolean z, boolean z2) {
+        if (fa9Var != null) {
+            oy2 oy2Var = this.a;
+            d73 reactionsWindow = oy2Var.P.getReactionsWindow();
+            boolean contains = oy2Var.o.contains(fa9Var.f);
+            ArrayList arrayList = oy2Var.o;
+            if (contains) {
+                if (arrayList.size() > 1) {
+                    oy2Var.o.remove(fa9Var.f);
+                } else {
+                    return;
+                }
+            } else {
+                arrayList.add(fa9Var.f);
+                if (oy2Var.o.size() > 7) {
+                    oy2Var.o.remove(0);
+                }
+            }
+            oy2Var.P.setSelectedEmojis(oy2Var.o);
+            if (reactionsWindow != null) {
+                z63 z63Var = reactionsWindow.m;
+                oy2Var.P.m(null, null, false);
+                if (z63Var != null) {
+                    z63Var.setSelectedReactions(oy2Var.o);
+                    z63Var.setRecentReactions(oy2Var.P.W);
+                }
+                reactionsWindow.d();
+            }
         }
-        updateColors();
-    }
-
-    public final void a(int i, int i2) {
-        this.f = -1;
-        this.h = -1;
-        this.n = i;
-        this.r = i2;
-        updateColors();
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = System.currentTimeMillis();
-        invalidate();
+    public final boolean l() {
+        return true;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        if (getVisibility() != 0) {
-            return;
-        }
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.e;
-        this.e = currentTimeMillis;
-        this.d = (int) ((((float) (j * 360)) / 1000.0f) + this.d);
-        int measuredWidth = (getMeasuredWidth() / 2) - gl.M(9.0f);
-        int measuredHeight = (getMeasuredHeight() / 2) - gl.M(9.0f);
-        RectF rectF = this.c;
-        rectF.set(measuredWidth, measuredHeight, gl.M(18.0f) + measuredWidth, gl.M(18.0f) + measuredHeight);
-        canvas.drawCircle(getMeasuredWidth() / 2, getMeasuredHeight() / 2, gl.M(9.0f), this.a);
-        canvas.drawArc(rectF, this.d - 90, 90.0f, false, this.b);
-        invalidate();
+    public final boolean m() {
+        return false;
     }
 
     @Override
-    public void setVisibility(int i) {
-        super.setVisibility(i);
-        this.e = System.currentTimeMillis();
-        invalidate();
+    public final e9d p0(View view, e9d e9dVar) {
+        this.a.q = ol.I0(e9dVar, false);
+        return e9dVar;
     }
 
     @Override
-    public final void updateColors() {
-        int i = this.f;
-        Paint paint = this.a;
-        if (i >= 0) {
-            paint.setColor(etb.w0(null, i, false));
-        } else {
-            paint.setColor(this.n);
-        }
-        int i2 = this.h;
-        Paint paint2 = this.b;
-        if (i2 >= 0) {
-            paint2.setColor(etb.w0(null, i2, false));
-        } else {
-            paint2.setColor(this.r);
-        }
-        invalidate();
+    public final boolean u() {
+        return false;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void r() {
+    }
+
+    @Override
+    public final void p(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

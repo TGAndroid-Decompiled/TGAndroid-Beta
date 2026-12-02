@@ -1,37 +1,58 @@
 package defpackage;
 
-import java.lang.reflect.Method;
-public abstract class vj8 {
-    public static final Method a;
+import android.os.Bundle;
+import android.os.Looper;
+import j$.util.DesugarCollections;
+import java.util.Map;
+public final class vj8 {
+    public byte a;
+    public Object b;
+    public Object c;
 
-    static {
-        Method method;
-        Method[] methods = Throwable.class.getMethods();
-        methods.getClass();
-        int length = methods.length;
-        int i = 0;
-        while (true) {
-            method = null;
-            if (i >= length) {
-                break;
+    public vj8() {
+        this.b = DesugarCollections.synchronizedMap(new lra(0));
+        this.a = (byte) 0;
+    }
+
+    public final void a(String str, z66 z66Var) {
+        Map map = (Map) this.b;
+        if (!map.containsKey(str)) {
+            map.put(str, z66Var);
+            if (this.a > 0) {
+                new le9(Looper.getMainLooper(), (byte) 4).post(new wz1(this, z66Var, str, (byte) 4));
+                return;
             }
-            Method method2 = methods[i];
-            if (uu5.a(method2.getName(), "addSuppressed")) {
-                Class<?>[] parameterTypes = method2.getParameterTypes();
-                parameterTypes.getClass();
-                if (parameterTypes.length == 1) {
-                    method = parameterTypes[0];
-                }
-                if (uu5.a(method, Throwable.class)) {
-                    method = method2;
-                    break;
-                }
+            return;
+        }
+        of6.i(ny6.o("LifecycleCallback with tag ", str, " already added to this fragment.", new StringBuilder(str.length() + 59)));
+    }
+
+    public final void b(Bundle bundle) {
+        Bundle bundle2;
+        this.a = (byte) 1;
+        this.c = bundle;
+        for (Map.Entry entry : ((Map) this.b).entrySet()) {
+            z66 z66Var = (z66) entry.getValue();
+            if (bundle != null) {
+                bundle2 = bundle.getBundle((String) entry.getKey());
+            } else {
+                bundle2 = null;
             }
-            i++;
+            z66Var.onCreate(bundle2);
         }
-        a = method;
-        int length2 = methods.length;
-        for (int i2 = 0; i2 < length2 && !uu5.a(methods[i2].getName(), "getSuppressed"); i2++) {
+    }
+
+    public final void c(Bundle bundle) {
+        if (bundle != null) {
+            for (Map.Entry entry : ((Map) this.b).entrySet()) {
+                Bundle bundle2 = new Bundle();
+                ((z66) entry.getValue()).onSaveInstanceState(bundle2);
+                bundle.putBundle((String) entry.getKey(), bundle2);
+            }
         }
+    }
+
+    public vj8(int i) {
+        this.a = i;
     }
 }

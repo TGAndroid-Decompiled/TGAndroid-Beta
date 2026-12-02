@@ -1,10 +1,17 @@
 package defpackage;
-public final class k7f {
-    public final t7f a;
-    public final spd b;
+public final class k7f implements xv7 {
+    public static final k7f a = new Object();
 
-    public k7f(qob qobVar) {
-        this.a = (t7f) qobVar.b;
-        this.b = (spd) qobVar.c;
+    static {
+        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

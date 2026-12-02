@@ -1,123 +1,188 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PointF;
-import android.graphics.RectF;
-public final class g39 {
-    public final jm2 a;
-    public boolean b;
-    public f39 c;
-    public final lm d;
-    public final lm e;
-    public final lm f;
-    public final lm[] g;
-    public final lm[] h;
-    public final Paint i;
-    private final Path j;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.ResultReceiver;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class g39 extends c4 {
+    public static final Parcelable.Creator<g39> CREATOR = new egd((byte) 23);
+    public final j39 a;
+    public final m39 b;
+    public final byte[] c;
+    public final ArrayList d;
+    public final Double e;
+    public final ArrayList f;
+    public final b60 h;
+    public final Integer n;
+    public final zzb r;
+    public final cz s;
+    public final u50 w;
+    public final String x;
+    public final ResultReceiver y;
 
-    public g39(jm2 jm2Var) {
-        Paint paint = new Paint(1);
-        this.i = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(-8697);
-        paint.setStrokeWidth(gl.M(6.0f));
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setShadowLayer(1.0804527E9f, 0.0f, gl.M(3.0f), gl.M(6.0f));
-        this.j = new Path();
-        this.a = jm2Var;
-        q53 q53Var = q53.g;
-        this.d = new lm(0.0f, jm2Var, 0L, 320L, q53Var);
-        this.e = new lm(0.0f, jm2Var, 0L, 160L, q53Var);
-        this.f = new lm(0.0f, jm2Var, 0L, 160L, q53Var);
-        this.g = new lm[]{new lm(0.0f, jm2Var, 0L, 160L, q53Var), new lm(0.0f, jm2Var, 0L, 160L, q53Var), new lm(0.0f, jm2Var, 0L, 160L, q53Var), new lm(0.0f, jm2Var, 0L, 160L, q53Var)};
-        this.h = new lm[]{new lm(0.0f, jm2Var, 0L, 160L, q53Var), new lm(0.0f, jm2Var, 0L, 160L, q53Var), new lm(0.0f, jm2Var, 0L, 160L, q53Var), new lm(0.0f, jm2Var, 0L, 160L, q53Var)};
-    }
-
-    public final void a(Canvas canvas, RectF rectF) {
-        int i;
-        f39 f39Var = this.c;
-        if (f39Var != null && f39Var.b.length > 0) {
-            float d = this.d.d(this.b);
-            int i2 = 0;
-            float e = this.e.e(false, this.c.c);
-            float width = (rectF.width() * e) + rectF.left;
-            float e2 = this.f.e(false, this.c.d);
-            float height = (rectF.height() * e2) + rectF.top;
-            float S1 = gl.S1(0.5f, 1.1f, d);
-            canvas.save();
-            canvas.scale(S1, S1, width, height);
-            if (d > 0.0f) {
-                this.j.rewind();
-                int min = Math.min(4, this.c.b.length);
-                int i3 = 0;
-                while (i3 < min) {
-                    int i4 = i3 - 1;
-                    if (i4 < 0) {
-                        i4 = min - 1;
-                    }
-                    int i5 = i3 + 1;
-                    if (i5 >= min) {
-                        i = i2;
-                    } else {
-                        i = i5;
-                    }
-                    f39 f39Var2 = this.c;
-                    PointF[] pointFArr = f39Var2.b;
-                    PointF pointF = pointFArr[i4];
-                    PointF pointF2 = pointFArr[i3];
-                    PointF pointF3 = pointFArr[i];
-                    float f = rectF.left;
-                    float f2 = d;
-                    lm[] lmVarArr = this.g;
-                    float f3 = e;
-                    float width2 = (rectF.width() * (lmVarArr[i4].e(false, pointF.x - f39Var2.c) + f3)) + f;
-                    float f4 = rectF.top;
-                    lm[] lmVarArr2 = this.h;
-                    float height2 = (rectF.height() * (lmVarArr2[i4].e(false, pointF.y - this.c.d) + e2)) + f4;
-                    float width3 = (rectF.width() * (lmVarArr[i3].e(false, pointF2.x - this.c.c) + f3)) + rectF.left;
-                    float height3 = (rectF.height() * (lmVarArr2[i3].e(false, pointF2.y - this.c.d) + e2)) + rectF.top;
-                    float width4 = (rectF.width() * (lmVarArr[i].e(false, pointF3.x - this.c.c) + f3)) + rectF.left;
-                    float height4 = (rectF.height() * (lmVarArr2[i].e(false, pointF3.y - this.c.d) + e2)) + rectF.top;
-                    this.j.moveTo(((width2 - width3) * 0.18f) + width3, ((height2 - height3) * 0.18f) + height3);
-                    this.j.lineTo(width3, height3);
-                    this.j.lineTo(((width4 - width3) * 0.18f) + width3, ((height4 - height3) * 0.18f) + height3);
-                    i2 = 0;
-                    i3 = i5;
-                    d = f2;
-                    e = f3;
-                }
-                int i6 = (int) (d * 255.0f);
-                Paint paint = this.i;
-                paint.setAlpha(i6);
-                canvas.drawPath(this.j, paint);
-            }
-            canvas.restore();
-        }
-    }
-
-    public final void b(f39 f39Var) {
-        boolean z = false;
-        if (f39Var != null) {
-            this.c = f39Var;
-            float f = f39Var.d;
-            float f2 = f39Var.c;
-            PointF[] pointFArr = f39Var.b;
-            if (!this.b) {
-                this.e.e(true, f2);
-                this.f.e(true, f);
-                for (int i = 0; i < Math.min(4, pointFArr.length); i++) {
-                    this.g[i].e(true, pointFArr[i].x - f2);
-                    this.h[i].e(true, pointFArr[i].y - f);
-                }
+    public g39(j39 j39Var, m39 m39Var, byte[] bArr, ArrayList arrayList, Double d, ArrayList arrayList2, b60 b60Var, Integer num, zzb zzbVar, String str, u50 u50Var, String str2, ResultReceiver resultReceiver) {
+        this.y = resultReceiver;
+        if (str2 != null) {
+            try {
+                g39 b = b(new JSONObject(str2));
+                this.a = b.a;
+                this.b = b.b;
+                this.c = b.c;
+                this.d = b.d;
+                this.e = b.e;
+                this.f = b.f;
+                this.h = b.h;
+                this.n = b.n;
+                this.r = b.r;
+                this.s = b.s;
+                this.w = b.w;
+                this.x = str2;
+                return;
+            } catch (JSONException e) {
+                throw new IllegalArgumentException(e);
             }
         }
-        if (f39Var != null) {
-            z = true;
+        v2f.h(j39Var);
+        this.a = j39Var;
+        v2f.h(m39Var);
+        this.b = m39Var;
+        v2f.h(bArr);
+        this.c = bArr;
+        v2f.h(arrayList);
+        this.d = arrayList;
+        this.e = d;
+        this.f = arrayList2;
+        this.h = b60Var;
+        this.n = num;
+        this.r = zzbVar;
+        if (str != null) {
+            try {
+                this.s = cz.a(str);
+            } catch (bz e2) {
+                throw new IllegalArgumentException(e2);
+            }
+        } else {
+            this.s = null;
         }
-        this.b = z;
-        this.a.run();
+        this.w = u50Var;
+        this.x = null;
+    }
+
+    public static defpackage.g39 b(org.json.JSONObject r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g39.b(org.json.JSONObject):g39");
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof g39) {
+            g39 g39Var = (g39) obj;
+            ArrayList arrayList = g39Var.f;
+            ArrayList arrayList2 = g39Var.d;
+            if (q1f.a(this.a, g39Var.a) && q1f.a(this.b, g39Var.b) && Arrays.equals(this.c, g39Var.c) && q1f.a(this.e, g39Var.e)) {
+                ArrayList arrayList3 = this.d;
+                if (arrayList3.containsAll(arrayList2) && arrayList2.containsAll(arrayList3)) {
+                    ArrayList arrayList4 = this.f;
+                    if (arrayList4 == null) {
+                        if (arrayList != null) {
+                            return false;
+                        }
+                    } else if (arrayList == null || !arrayList4.containsAll(arrayList) || !arrayList.containsAll(arrayList4)) {
+                        return false;
+                    }
+                    if (q1f.a(this.h, g39Var.h) && q1f.a(this.n, g39Var.n) && q1f.a(this.r, g39Var.r) && q1f.a(this.s, g39Var.s) && q1f.a(this.w, g39Var.w) && q1f.a(this.x, g39Var.x)) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(Arrays.hashCode(this.c)), this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x});
+    }
+
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        String valueOf2 = String.valueOf(this.b);
+        String b = lzd.b(this.c);
+        String valueOf3 = String.valueOf(this.d);
+        String valueOf4 = String.valueOf(this.f);
+        String valueOf5 = String.valueOf(this.h);
+        String valueOf6 = String.valueOf(this.r);
+        String valueOf7 = String.valueOf(this.s);
+        String valueOf8 = String.valueOf(this.w);
+        StringBuilder l = utb.l("PublicKeyCredentialCreationOptions{\n rp=", valueOf, ", \n user=", valueOf2, ", \n challenge=");
+        ny6.u(l, b, ", \n parameters=", valueOf3, ", \n timeoutSeconds=");
+        l.append(this.e);
+        l.append(", \n excludeList=");
+        l.append(valueOf4);
+        l.append(", \n authenticatorSelection=");
+        l.append(valueOf5);
+        l.append(", \n requestId=");
+        l.append(this.n);
+        l.append(", \n tokenBinding=");
+        l.append(valueOf6);
+        l.append(", \n attestationConveyancePreference=");
+        l.append(valueOf7);
+        l.append(", \n authenticationExtensions=");
+        l.append(valueOf8);
+        l.append("}");
+        return l.toString();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        String str;
+        int r = w4f.r(parcel, 20293);
+        w4f.k(parcel, 2, this.a, i);
+        w4f.k(parcel, 3, this.b, i);
+        w4f.c(parcel, 4, this.c);
+        w4f.p(parcel, 5, this.d);
+        Double d = this.e;
+        if (d != null) {
+            w4f.q(parcel, 6, 8);
+            parcel.writeDouble(d.doubleValue());
+        }
+        w4f.p(parcel, 7, this.f);
+        w4f.k(parcel, 8, this.h, i);
+        w4f.i(parcel, 9, this.n);
+        w4f.k(parcel, 10, this.r, i);
+        cz czVar = this.s;
+        if (czVar == null) {
+            str = null;
+        } else {
+            str = czVar.a;
+        }
+        w4f.l(parcel, 11, str);
+        w4f.k(parcel, 12, this.w, i);
+        w4f.l(parcel, 13, this.x);
+        w4f.k(parcel, 14, this.y, i);
+        w4f.s(parcel, r);
+    }
+
+    public g39(String str) {
+        try {
+            g39 b = b(new JSONObject(str));
+            this.a = b.a;
+            this.b = b.b;
+            this.c = b.c;
+            this.d = b.d;
+            this.e = b.e;
+            this.f = b.f;
+            this.h = b.h;
+            this.n = b.n;
+            this.r = b.r;
+            this.s = b.s;
+            this.w = b.w;
+            this.x = str;
+        } catch (JSONException e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 }

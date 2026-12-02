@@ -1,124 +1,21 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-public final class ap0 extends Drawable {
-    public final RectF a = new RectF();
-    public final int b;
-    public final atb c;
-    public final upb d;
-    public final upb e;
-    public final Drawable f;
-    public final Drawable g;
-    public int h;
-    public int i;
-    public final Paint j;
-    public int k;
+public final class ap0 extends in6 {
+    public final byte h;
 
-    public ap0(int i, atb atbVar, Context context) {
-        Paint paint = new Paint(1);
-        this.j = paint;
-        this.b = i;
-        this.c = atbVar;
-        upb upbVar = new upb(ue6.M0(2131753053, null), 14.0f, gl.o());
-        this.d = upbVar;
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        upbVar.a();
-        upb upbVar2 = new upb("", 13.0f, null);
-        this.e = upbVar2;
-        upbVar2.l(4);
-        upbVar2.a();
-        this.f = context.getResources().getDrawable(2131231182).mutate();
-        Drawable e = m00.e(context, 2131230874);
-        this.g = e;
-        e.setAlpha(153);
-        paint.setColor(-16777216);
-        paint.setAlpha(30);
+    public ap0(Context context, byte b) {
+        super(context);
+        this.h = b;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int i;
-        int i2;
-        boolean b1;
-        atb atbVar = this.c;
-        if (etb.g1(atbVar)) {
-            int v0 = etb.v0(etb.Fa, atbVar);
-            i = etb.v0(etb.Ga, atbVar);
-            i2 = v0;
-        } else {
-            i = -1;
-            i2 = -1;
+    public final int getFullHeight() {
+        switch (this.h) {
+            case 0:
+                return ol.M(50.0f);
+            default:
+                return ol.M(50.0f);
         }
-        int i3 = this.k;
-        Drawable drawable = this.g;
-        Drawable drawable2 = this.f;
-        if (i3 != i || drawable2.getColorFilter() == null) {
-            this.k = i;
-            int i4 = this.k;
-            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-            drawable2.setColorFilter(new PorterDuffColorFilter(i4, mode));
-            drawable.setColorFilter(new PorterDuffColorFilter(this.k, mode));
-        }
-        Paint U0 = etb.U0("paintChatActionBackground", atbVar);
-        RectF rectF = this.a;
-        canvas.drawRoundRect(rectF, gl.M(16.0f), gl.M(16.0f), U0);
-        if (atbVar != null) {
-            b1 = atbVar.h();
-        } else {
-            b1 = etb.b1();
-        }
-        if (b1) {
-            canvas.drawRoundRect(rectF, gl.M(16.0f), gl.M(16.0f), etb.U0("paintChatActionBackgroundDarken", atbVar));
-        }
-        canvas.save();
-        canvas.translate(0.0f, rectF.top + gl.M(17.0f));
-        canvas.drawCircle(rectF.centerX(), gl.M(35.0f), gl.M(35.0f), this.j);
-        int centerX = (int) (rectF.centerX() - gl.M(20.0f));
-        int M = gl.M(15.0f);
-        drawable2.setBounds(centerX, M, gl.M(40.0f) + centerX, gl.M(40.0f) + M);
-        drawable2.draw(canvas);
-        canvas.translate(0.0f, gl.M(70.0f));
-        canvas.translate(0.0f, gl.M(14.0f));
-        float centerX2 = rectF.centerX();
-        upb upbVar = this.d;
-        this.d.c(centerX2 - (upbVar.j() / 2.0f), upbVar.h() / 2.0f, 1.0f, i2, canvas);
-        canvas.translate(0.0f, upbVar.h());
-        canvas.translate(0.0f, gl.M(4.0f));
-        float centerX3 = rectF.centerX();
-        upb upbVar2 = this.e;
-        this.e.c(centerX3 - (upbVar2.j() / 2.0f), 0.0f, 1.0f, i2, canvas);
-        canvas.translate(0.0f, upbVar2.h());
-        canvas.translate(0.0f, gl.M(2.0f));
-        drawable.setBounds((int) (rectF.centerX() - gl.M(10.0f)), 0, (int) (rectF.centerX() + gl.M(10.0f)), gl.M(20.0f));
-        drawable.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.a.set(rect);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

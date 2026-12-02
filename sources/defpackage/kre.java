@@ -1,62 +1,97 @@
 package defpackage;
-public enum kre implements jid {
-    NO_ERROR(0),
-    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(1),
-    INCOMPATIBLE_OUTPUT(2),
-    INCOMPATIBLE_TFLITE_VERSION(3),
-    MISSING_OP(4),
-    DATA_TYPE_ERROR(6),
-    TFLITE_INTERNAL_ERROR(7),
-    TFLITE_UNKNOWN_ERROR(8),
-    REMOTE_MODEL_INVALID(9),
-    TIME_OUT_FETCHING_MODEL_METADATA(5),
-    MODEL_NOT_DOWNLOADED(100),
-    URI_EXPIRED(101),
-    NO_NETWORK_CONNECTION(102),
-    METERED_NETWORK(103),
-    DOWNLOAD_FAILED(104),
-    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(105),
-    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(106),
-    REMOTE_MODEL_INVALID(107),
-    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(108),
-    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(109),
-    REMOTE_MODEL_INVALID(110),
-    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(111),
-    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(112),
-    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(113),
-    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(114),
-    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(115),
-    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(116),
-    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(201),
-    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(202),
-    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(203),
-    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(204),
-    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(205),
-    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(206),
-    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(207),
-    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(301),
-    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(302),
-    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(303),
-    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(304),
-    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(305),
-    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(400),
-    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(401),
-    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(402),
-    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(403),
-    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(404),
-    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(405),
-    CODE_SCANNER_PIPELINE_INFERENCE_ERROR(406),
-    CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD(407),
-    UNKNOWN_ERROR(9999);
-    
-    public final short a;
+public abstract class kre {
+    public static final int a = 0;
 
-    kre(int i) {
-        this.a = i;
+    static {
+        if (vqe.e && vqe.d) {
+            int i = n3e.a;
+        }
     }
 
-    @Override
-    public final int zza() {
-        return this.a;
+    public static int a(byte[] bArr, int i, int i2) {
+        int i3;
+        int i4 = i2 - i;
+        int i5 = bArr[i - 1];
+        if (i4 != 0) {
+            if (i4 != 1) {
+                if (i4 == 2) {
+                    int i6 = bArr[i];
+                    int i7 = bArr[i + 1];
+                    if (i5 <= -12 && i6 <= -65 && i7 <= -65) {
+                        i3 = i7 << 16;
+                        i5 ^= i6 << 8;
+                    } else {
+                        return -1;
+                    }
+                } else {
+                    v95.g();
+                    return 0;
+                }
+            } else {
+                int i8 = bArr[i];
+                if (i5 <= -12 && i8 <= -65) {
+                    i3 = i8 << 8;
+                } else {
+                    return -1;
+                }
+            }
+            return i5 ^ i3;
+        } else if (i5 <= -12) {
+            return i5;
+        } else {
+            return -1;
+        }
+    }
+
+    public static int b(java.lang.String r9, byte[] r10, int r11, int r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kre.b(java.lang.String, byte[], int, int):int");
+    }
+
+    public static int c(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length && str.charAt(i) < 128) {
+            i++;
+        }
+        int i2 = length;
+        while (true) {
+            if (i >= length) {
+                break;
+            }
+            char charAt = str.charAt(i);
+            if (charAt < 2048) {
+                i2 += (127 - charAt) >>> 31;
+                i++;
+            } else {
+                int length2 = str.length();
+                int i3 = 0;
+                while (i < length2) {
+                    char charAt2 = str.charAt(i);
+                    if (charAt2 < 2048) {
+                        i3 += (127 - charAt2) >>> 31;
+                    } else {
+                        i3 += 2;
+                        if (charAt2 >= 55296 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i) >= 65536) {
+                                i++;
+                            } else {
+                                throw new fre(i, length2);
+                            }
+                        }
+                    }
+                    i++;
+                }
+                i2 += i3;
+            }
+        }
+        if (i2 >= length) {
+            return i2;
+        }
+        h7d.i(i2 + 4294967296L);
+        return 0;
+    }
+
+    public static boolean d(int r6, int r7, byte[] r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kre.d(int, int, byte[]):boolean");
     }
 }

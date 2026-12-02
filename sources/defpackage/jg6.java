@@ -1,50 +1,47 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class jg6 implements Runnable {
-    public final byte a;
-    public final og6 b;
-    public final ng6 c;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
+public final class jg6 extends d6 {
+    public final vg6 a;
 
-    public jg6(og6 og6Var, ng6 ng6Var, byte b) {
-        this.a = b;
-        this.b = og6Var;
-        this.c = ng6Var;
+    public jg6(vg6 vg6Var) {
+        this.a = vg6Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ng6 ng6Var = this.c;
-        og6 og6Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = og6Var.J;
-                arrayList.remove(ng6Var);
-                og6Var.K.l(ng6Var.a);
-                if (arrayList.isEmpty()) {
-                    og6.s();
+    public final void b(int i) {
+        vg6 vg6Var = this.a;
+        if (i == -1) {
+            vg6Var.finishFragment();
+            return;
+        }
+        int i2 = 1;
+        if (i == 1) {
+            try {
+                TLRPC.GeoPoint geoPoint = vg6Var.J0.k.media.geo;
+                double d = geoPoint.lat;
+                double d2 = geoPoint._long;
+                vg6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
+            } catch (Exception e) {
+                ve4.g(e, true);
+            }
+        } else if (i == 5) {
+            vg6Var.C0(false);
+        } else if (i == 6) {
+            vg6Var.B0(null);
+        } else if ((i == 2 || i == 3 || i == 4) && vg6Var.F != null) {
+            vg6Var.D0();
+            h45 h45Var = vg6Var.F;
+            if (i != 3) {
+                if (i == 4) {
+                    i2 = 2;
+                } else {
+                    i2 = 0;
                 }
-                or7.e().k(284, new Object[0]);
-                return;
-            case 1:
-                ArrayList arrayList2 = og6Var.J;
-                arrayList2.remove(ng6Var);
-                og6Var.K.l(ng6Var.a);
-                if (arrayList2.isEmpty()) {
-                    og6.s();
-                }
-                or7.e().k(284, new Object[0]);
-                return;
-            default:
-                ArrayList arrayList3 = og6Var.J;
-                arrayList3.remove(ng6Var);
-                og6Var.K.l(ng6Var.a);
-                if (arrayList3.isEmpty()) {
-                    og6.s();
-                }
-                or7.e().k(284, new Object[0]);
-                return;
+            }
+            h45Var.j(i2);
         }
     }
 }

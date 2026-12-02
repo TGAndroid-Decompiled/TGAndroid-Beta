@@ -1,15 +1,26 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
 import java.util.List;
-public abstract class kk5 implements gi4 {
-    public final String a;
-    public final List b;
-    public final boolean c;
+public final class kk5 extends oh0 {
+    public final List d;
+    public final long e;
 
-    public kk5(String str, List list, boolean z) {
-        this.a = str;
-        this.b = DesugarCollections.unmodifiableList(list);
-        this.c = z;
+    public kk5(long j, List list) {
+        super(0L, list.size() - 1);
+        this.e = j;
+        this.d = list;
+    }
+
+    @Override
+    public final long a() {
+        b();
+        return this.e + ((yk5) this.d.get((int) this.c)).e;
+    }
+
+    @Override
+    public final long i() {
+        b();
+        yk5 yk5Var = (yk5) this.d.get((int) this.c);
+        return this.e + yk5Var.e + yk5Var.c;
     }
 }

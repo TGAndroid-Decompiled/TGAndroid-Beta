@@ -1,149 +1,31 @@
 package defpackage;
+public final class i10 {
+    public static final i10 d = new Object().a();
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
 
-import android.content.ActivityNotFoundException;
-import android.content.Intent;
-import android.graphics.RectF;
-import android.net.Uri;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
-import org.telegram.ui.ExternalActionActivity;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ProfileActivity;
-public final class i10 implements View.OnClickListener {
-    public final byte a;
-
-    public i10(byte b) {
-        this.a = b;
+    public i10(h10 h10Var) {
+        this.a = h10Var.a;
+        this.b = h10Var.b;
+        this.c = h10Var.c;
     }
 
-    @Override
-    public final void onClick(View view) {
-        int i;
-        vh2 vh2Var;
-        switch (this.a) {
-            case 0:
-                if (!MediaController.z().B0) {
-                    if (MediaController.z().G()) {
-                        MediaController.z().V(MediaController.z().v0);
-                        return;
-                    } else {
-                        MediaController.z().U(MediaController.z().v0, true);
-                        return;
-                    }
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && i10.class == obj.getClass()) {
+                i10 i10Var = (i10) obj;
+                if (this.a == i10Var.a && this.b == i10Var.b && this.c == i10Var.c) {
+                    return true;
                 }
-                return;
-            case 1:
-                return;
-            case 2:
-                e Q = LaunchActivity.Q();
-                if (Q != null) {
-                    Q.presentFragment(new PremiumPreviewFragment(0, "contact"));
-                    return;
-                }
-                return;
-            case 3:
-                pz4.a1(false, null);
-                return;
-            case 4:
-                ArrayList arrayList = ExternalActionActivity.y;
-                return;
-            case 5:
-            case 6:
-                return;
-            case 7:
-                float[] fArr = FragmentContextView.W0;
-                MediaController z = MediaController.z();
-                rkc rkcVar = z.F0;
-                if (rkcVar != null) {
-                    rkcVar.r0(false);
-                }
-                z.p0();
-                z.i();
-                z77 z77Var = z.v0;
-                if (z77Var != null) {
-                    or7 f = or7.f(z77Var.K1);
-                    z77 z77Var2 = z.v0;
-                    if (z77Var2 != null) {
-                        i = z77Var2.e1();
-                    } else {
-                        i = 0;
-                    }
-                    f.k(151, Integer.valueOf(i));
-                    return;
-                }
-                return;
-            case 8:
-                PhotoViewer.r0().b(1.0f, 0.0f, 0.0f, false);
-                return;
-            case 9:
-                String str = LaunchActivity.C1;
-                return;
-            case 10:
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(new dwc());
-                    return;
-                }
-                return;
-            case 11:
-                e S2 = LaunchActivity.S();
-                if (S2 != null) {
-                    S2.presentFragment(new dwc());
-                    return;
-                }
-                return;
-            case 12:
-                PhotoViewer.r0().b(1.0f, 0.0f, 0.0f, false);
-                return;
-            case 13:
-                RectF rectF = ProfileActivity.Z6;
-                try {
-                    view.getContext().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("https://fragment.com")));
-                    return;
-                } catch (ActivityNotFoundException e) {
-                    zd4.g(e, true);
-                    return;
-                }
-            case 14:
-            case 15:
-                return;
-            case 16:
-                ((vh2) view).c(!vh2Var.b(), true);
-                return;
-            default:
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                if (sharedInstance != null) {
-                    sharedInstance.hangUp();
-                    return;
-                } else {
-                    mqc.b();
-                    return;
-                }
+                return false;
+            }
+            return false;
         }
+        return true;
     }
 
-    public i10(Object obj, byte b) {
-        this.a = b;
-    }
-
-    private final void a(View view) {
-    }
-
-    private final void b(View view) {
-    }
-
-    private final void c(View view) {
-    }
-
-    private final void d(View view) {
-    }
-
-    private final void e(View view) {
+    public final int hashCode() {
+        return ((this.a ? 1 : 0) << 2) + ((this.b ? 1 : 0) << 1) + (this.c ? 1 : 0);
     }
 }

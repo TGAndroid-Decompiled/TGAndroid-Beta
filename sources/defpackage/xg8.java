@@ -1,60 +1,34 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-import java.lang.reflect.Method;
+import android.animation.ValueAnimator;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 import org.telegram.ui.PhotoViewer;
-public final class xg8 extends AnimatorListenerAdapter {
+public final class xg8 extends ViewOutlineProvider {
     public final byte a;
-    public final yg8 b;
+    public final float b;
+    public final Object c;
 
-    public xg8(yg8 yg8Var, byte b) {
+    public xg8(Object obj, float f, byte b) {
         this.a = b;
-        this.b = yg8Var;
+        this.c = obj;
+        this.b = f;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void getOutline(View view, Outline outline) {
         byte b = this.a;
-        yg8 yg8Var = this.b;
+        float f = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                PhotoViewer photoViewer = (PhotoViewer) yg8Var.b;
-                photoViewer.R1.getNextView().setText((CharSequence) null);
-                vg8 vg8Var = photoViewer.U1;
-                vg8Var.l0 = false;
-                if (vg8Var.m0 >= 0) {
-                    ((ViewGroup.MarginLayoutParams) vg8Var.o0.getLayoutParams()).topMargin = vg8Var.m0;
-                    vg8Var.m0 = -1;
-                    vg8Var.requestLayout();
-                    return;
-                }
+                float f2 = 1.0f / f;
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), f2 * ol.M(10.0f) * ((Float) ((ValueAnimator) obj).getAnimatedValue()).floatValue());
                 return;
             default:
-                ((PhotoViewer) yg8Var.b).R1.setTranslationY(0.0f);
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                vg8 vg8Var = ((PhotoViewer) this.b.b).U1;
-                Method method = vg8Var.f0;
-                if (method != null) {
-                    try {
-                        method.invoke(vg8Var, null);
-                        return;
-                    } catch (Exception e) {
-                        zd4.g(e, true);
-                        return;
-                    }
-                }
-                return;
-            default:
-                super.onAnimationStart(animator);
+                float f3 = 1.0f / f;
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), f3 * ol.M(10.0f) * (1.0f - ((PhotoViewer) obj).X));
                 return;
         }
     }

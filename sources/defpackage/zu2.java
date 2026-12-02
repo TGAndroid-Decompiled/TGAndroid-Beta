@@ -1,63 +1,48 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.tgnet.ConnectionsManager;
 public final class zu2 implements Runnable {
-    public final byte a = 0;
-    public final byte b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+    public final byte a;
+    public final Runnable b;
 
-    public zu2(fv2 fv2Var, TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
-        this.c = fv2Var;
-        this.d = fileLocation;
-        this.f = inputFile;
-        this.h = tLObject;
-        this.e = fileLocation2;
-        this.b = i;
+    public zu2(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        Object obj5 = this.c;
+        Runnable runnable = this.b;
         switch (b) {
             case 0:
-                ((fv2) obj5).g0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
+                ConnectionsManager.lambda$cancelRequest$9(runnable);
                 return;
-            default:
-                nv6 nv6Var = (nv6) obj5;
-                boolean[] zArr = (boolean[]) obj4;
-                ArrayList arrayList = (ArrayList) obj3;
-                Context context = (Context) obj2;
-                e eVar = (e) obj;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        nv6Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
-                    }
+            case 1:
+                runnable.run();
+                return;
+            case 2:
+                if (runnable != null) {
+                    runnable.run();
                     return;
                 }
                 return;
+            case 3:
+                OpusDred.lambda$whenReadyForGroupCall$2(runnable);
+                return;
+            case 4:
+                ol.r(runnable);
+                ol.d3(runnable);
+                return;
+            case 5:
+                ol.r(runnable);
+                ol.d3(runnable);
+                return;
+            default:
+                ol.r(runnable);
+                ol.d3(runnable);
+                return;
         }
-    }
-
-    public zu2(nv6 nv6Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
-        this.c = nv6Var;
-        this.d = zArr;
-        this.e = arrayList;
-        this.f = context;
-        this.h = eVar;
-        this.b = i;
     }
 }

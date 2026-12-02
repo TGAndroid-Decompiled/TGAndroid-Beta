@@ -1,48 +1,27 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class lsd extends hqd {
-    public final transient rhd c;
-    public final transient Object[] d;
-    public final transient int e;
+import android.os.BadParcelableException;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class lsd {
+    public static final int a = 0;
 
-    public lsd(rhd rhdVar, Object[] objArr, int i) {
-        this.c = rhdVar;
-        this.d = objArr;
-        this.e = i;
+    static {
+        lsd.class.getClassLoader();
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.c.get(key))) {
-                return true;
-            }
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        return false;
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 
-    @Override
-    public final int h(Object[] objArr) {
-        return k().h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return k().listIterator(0);
-    }
-
-    @Override
-    public final ppd n() {
-        return new esd(this);
-    }
-
-    @Override
-    public final int size() {
-        return this.e;
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
+        }
+        throw new BadParcelableException(dn9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
     }
 }

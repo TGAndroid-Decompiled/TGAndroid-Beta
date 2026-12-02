@@ -1,16 +1,12 @@
 package defpackage;
+public final class pze {
+    public final rqe a;
+    public final ure b;
+    public final pye c;
 
-import java.io.IOException;
-public class pze extends IOException {
-    public static pze a() {
-        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-    }
-
-    public static pze b() {
-        return new IOException("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-    }
-
-    public static pze c() {
-        return new IOException("Protocol message had invalid UTF-8.");
+    public pze(nyd nydVar) {
+        this.a = (rqe) nydVar.b;
+        this.b = (ure) nydVar.c;
+        this.c = (pye) nydVar.d;
     }
 }

@@ -1,16 +1,17 @@
 package defpackage;
-public interface f5e {
-    Object a();
+public final class f5e implements xv7 {
+    public static final f5e a = new Object();
 
-    void b(Object obj);
+    static {
+        utb.y(utb.q(uvd.class, utb.u(utb.q(uvd.class, utb.u(utb.q(uvd.class, utb.u(utb.q(uvd.class, utb.u(utb.q(uvd.class, new mud(1)), 2)), 3)), 4)), 5)));
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, eld eldVar);
-
-    void d(gtd gtdVar, gtd gtdVar2);
-
-    int e(gtd gtdVar);
-
-    boolean f(gtd gtdVar, gtd gtdVar2);
-
-    boolean g(Object obj);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

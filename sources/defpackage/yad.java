@@ -1,22 +1,94 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.List;
-public final class yad extends c4 {
-    public static final Parcelable.Creator<yad> CREATOR = new p07((byte) 26);
-    public final List a;
+import java.util.Iterator;
+import java.util.Set;
+public final class yad extends tad implements Set, j$.util.Set {
+    public static final Object[] w;
+    public static final yad x;
+    public transient xad n;
+    public final transient Object[] r;
+    public final transient Object[] s;
 
-    public yad(List list) {
-        list.getClass();
-        this.a = list;
+    static {
+        Object[] objArr = new Object[0];
+        w = objArr;
+        x = new yad(objArr, objArr);
+    }
+
+    public yad(Object[] objArr, Object[] objArr2) {
+        super((byte) 0);
+        this.r = objArr;
+        this.s = objArr2;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = y3f.r(parcel, 20293);
-        y3f.h(parcel, 1, this.a);
-        y3f.s(parcel, r);
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            int length = this.s.length;
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (set.size() == 0) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        System.arraycopy(this.r, 0, objArr, 0, 0);
+        return 0;
+    }
+
+    @Override
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override
+    public final int i() {
+        return 0;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        xad xadVar = this.n;
+        if (xadVar == null) {
+            uad uadVar = wad.n;
+            xadVar = xad.s;
+            this.n = xadVar;
+        }
+        return xadVar.listIterator(0);
+    }
+
+    @Override
+    public final int j() {
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r;
+    }
+
+    @Override
+    public final int size() {
+        return 0;
     }
 }

@@ -1,61 +1,41 @@
 package defpackage;
 
-import android.content.LocusId;
-import android.os.Build;
-import android.text.TextUtils;
-public final class fh6 {
-    public final String a;
-    public final LocusId b;
+import java.util.ArrayList;
+public final class fh6 implements Runnable {
+    public final byte a;
+    public final jh6 b;
+    public final ArrayList c;
 
-    public fh6(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            this.a = str;
-            if (Build.VERSION.SDK_INT >= 29) {
-                this.b = qr.c(str);
+    public fh6(jh6 jh6Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = jh6Var;
+        this.c = arrayList;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        jh6 jh6Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList2 = jh6Var.b;
+                arrayList2.addAll(arrayList);
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    ih6 ih6Var = (ih6) arrayList2.get(i);
+                    jh6Var.a.k(ih6Var.a, ih6Var);
+                }
+                ol.d3(new fh6(jh6Var, arrayList, (byte) 1));
                 return;
-            } else {
-                this.b = null;
+            default:
+                jh6Var.J.addAll(arrayList);
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    ih6 ih6Var2 = (ih6) arrayList.get(i2);
+                    jh6Var.K.k(ih6Var2.a, ih6Var2);
+                }
+                jh6.q();
+                es7.e().k(284, new Object[0]);
                 return;
-            }
         }
-        te6.i("id cannot be empty");
-        throw null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || fh6.class != obj.getClass()) {
-            return false;
-        }
-        String str = ((fh6) obj).a;
-        String str2 = this.a;
-        if (str2 == null) {
-            if (str == null) {
-                return true;
-            }
-            return false;
-        }
-        return str2.equals(str);
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        String str = this.a;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
-        }
-        return 31 + hashCode;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("LocusIdCompat[");
-        int length = this.a.length();
-        sb.append(length + "_chars");
-        sb.append("]");
-        return sb.toString();
     }
 }

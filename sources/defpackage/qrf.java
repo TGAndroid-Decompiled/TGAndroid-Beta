@@ -1,94 +1,497 @@
 package defpackage;
-public abstract class qrf {
-    public static final xld a;
 
-    static {
-        if (orf.e && orf.d) {
-            int i = vnf.a;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.Paint;
+import android.os.HandlerThread;
+import android.os.Looper;
+import android.text.SpannableStringBuilder;
+import android.util.Log;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+public final class qrf implements gg9, OnSuccessListener {
+    public static qrf e;
+    public int a;
+    public final Object b;
+    public Object c;
+    public Object d;
+
+    public qrf(byte b) {
+        switch (b) {
+            case 3:
+                tn tnVar = new tn(true, true, true);
+                this.d = tnVar;
+                Paint paint = new Paint(1);
+                tnVar.w(ol.M(13.0f));
+                tnVar.u(-1);
+                tnVar.x(ol.o());
+                paint.setColor(lo2.o(-16777216, 58));
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                this.b = spannableStringBuilder;
+                spannableStringBuilder.append((CharSequence) " ").setSpan(new kh3(ol.M(1.0f)), 0, 1, 0);
+                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+                this.c = spannableStringBuilder2;
+                spannableStringBuilder2.append((CharSequence) " ").setSpan(new kh3(ol.M(1.0f)), 0, 1, 0);
+                return;
+            default:
+                this.b = new Object();
+                this.c = null;
+                this.d = null;
+                this.a = 0;
+                return;
         }
-        a = new xld((byte) 4);
     }
 
-    public static int a(byte[] bArr, int i, int i2) {
-        int i3;
-        int i4 = i2 - i;
-        int i5 = bArr[i - 1];
-        if (i4 != 0) {
-            if (i4 != 1) {
-                if (i4 == 2) {
-                    int i6 = bArr[i];
-                    int i7 = bArr[i + 1];
-                    if (i5 <= -12 && i6 <= -65 && i7 <= -65) {
-                        i3 = i7 << 16;
-                        i5 ^= i6 << 8;
-                    } else {
-                        return -1;
-                    }
-                } else {
-                    a95.g();
-                    return 0;
-                }
-            } else {
-                int i8 = bArr[i];
-                if (i5 <= -12 && i8 <= -65) {
-                    i3 = i8 << 8;
-                } else {
-                    return -1;
-                }
+    public static synchronized qrf t(Context context) {
+        qrf qrfVar;
+        synchronized (qrf.class) {
+            qrfVar = e;
+            if (qrfVar == null) {
+                qrfVar = new qrf(context, Executors.unconfigurableScheduledExecutorService(Executors.newScheduledThreadPool(1, new iv7("MessengerIpcClient"))));
+                e = qrfVar;
             }
-            return i5 ^ i3;
-        } else if (i5 <= -12) {
-            return i5;
-        } else {
-            return -1;
         }
+        return qrfVar;
     }
 
-    public static int b(java.lang.String r9, byte[] r10, int r11, int r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qrf.b(java.lang.String, byte[], int, int):int");
-    }
-
-    public static int c(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length && str.charAt(i) < 128) {
-            i++;
+    public final qrf a(bea beaVar) {
+        byte b;
+        beaVar.getClass();
+        m06 m06Var = (m06) this.b;
+        dad b2 = aaf.b(m06Var, beaVar);
+        b8c b8cVar = (b8c) this.d;
+        wp wpVar = (wp) b8cVar.c;
+        int i = wpVar.b + 1;
+        wpVar.b = i;
+        Object[] objArr = (Object[]) wpVar.c;
+        if (i == objArr.length) {
+            int i2 = i << 1;
+            wpVar.c = Arrays.copyOf(objArr, i2);
+            wpVar.d = Arrays.copyOf((int[]) wpVar.d, i2);
         }
-        int i2 = length;
+        ((Object[]) wpVar.c)[i] = beaVar;
+        b8cVar.h(b2.a);
+        String str = (String) b8cVar.f;
+        int i3 = b8cVar.b;
         while (true) {
-            if (i >= length) {
+            int r = b8cVar.r(i3);
+            b = 10;
+            if (r != -1) {
+                char charAt = str.charAt(r);
+                if (charAt != '\t' && charAt != '\n' && charAt != '\r' && charAt != ' ') {
+                    b8cVar.b = r;
+                    b = pwd.a(charAt);
+                    break;
+                }
+                i3 = r + 1;
+            } else {
+                b8cVar.b = r;
                 break;
             }
-            char charAt = str.charAt(i);
-            if (charAt < 2048) {
-                i2 += (127 - charAt) >>> 31;
-                i++;
+        }
+        if (b != 4) {
+            int ordinal = b2.ordinal();
+            if (ordinal != 1 && ordinal != 2 && ordinal != 3) {
+                if (((dad) this.c) == b2) {
+                    return this;
+                }
+                return new qrf(m06Var, b2, b8cVar, beaVar);
+            }
+            return new qrf(m06Var, b2, b8cVar, beaVar);
+        }
+        b8c.m(b8cVar, "Unexpected leading comma", 0, 6);
+        throw null;
+    }
+
+    public final int b(bea beaVar) {
+        Object obj;
+        boolean z;
+        m06 m06Var = (m06) this.b;
+        b8c b8cVar = (b8c) this.d;
+        beaVar.getClass();
+        dad dadVar = (dad) this.c;
+        int ordinal = dadVar.ordinal();
+        boolean z2 = false;
+        int i = -1;
+        if (ordinal != 0) {
+            if (ordinal != 2) {
+                boolean u = b8cVar.u();
+                if (b8cVar.e()) {
+                    int i2 = this.a;
+                    if (i2 != -1 && !u) {
+                        b8c.m(b8cVar, "Expected end of the array or comma", 0, 6);
+                        throw null;
+                    }
+                    i = i2 + 1;
+                    this.a = i;
+                } else if (u) {
+                    ixe.a(b8cVar, "array");
+                    throw null;
+                }
             } else {
-                int length2 = str.length();
-                int i3 = 0;
-                while (i < length2) {
-                    char charAt2 = str.charAt(i);
-                    if (charAt2 < 2048) {
-                        i3 += (127 - charAt2) >>> 31;
-                    } else {
-                        i3 += 2;
-                        if (charAt2 >= 55296 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i) >= 65536) {
-                                i++;
-                            } else {
-                                throw new prf(i, length2);
+                int i3 = this.a;
+                if (i3 % 2 != 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (z) {
+                    if (i3 != -1) {
+                        z2 = b8cVar.u();
+                    }
+                } else {
+                    b8cVar.h(':');
+                }
+                if (b8cVar.e()) {
+                    if (z) {
+                        int i4 = this.a;
+                        int i5 = b8cVar.b;
+                        if (i4 == -1) {
+                            if (z2) {
+                                b8c.m(b8cVar, "Unexpected leading comma", i5, 4);
+                                throw null;
                             }
+                        } else if (!z2) {
+                            b8c.m(b8cVar, "Expected comma after the key-value pair", i5, 4);
+                            throw null;
                         }
                     }
-                    i++;
+                    i = this.a + 1;
+                    this.a = i;
+                } else if (z2) {
+                    ixe.a(b8cVar, "object");
+                    throw null;
                 }
-                i2 += i3;
+            }
+        } else {
+            boolean u2 = b8cVar.u();
+            if (b8cVar.e()) {
+                String g = b8cVar.g();
+                b8cVar.h(':');
+                beaVar.getClass();
+                g.getClass();
+                xld.a(m06Var, beaVar);
+                int d = beaVar.d(g);
+                if (d != -3) {
+                    i = d;
+                } else {
+                    if9 if9Var = m06Var.c;
+                    n43 n43Var = new n43(beaVar, m06Var, (byte) 2);
+                    ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) if9Var.b;
+                    Map map = (Map) concurrentHashMap.get(beaVar);
+                    kj5 kj5Var = xld.a;
+                    if (map != null) {
+                        obj = map.get(kj5Var);
+                    } else {
+                        obj = null;
+                    }
+                    if (obj == null) {
+                        obj = null;
+                    }
+                    if (obj == null) {
+                        obj = n43Var.invoke();
+                        Object obj2 = concurrentHashMap.get(beaVar);
+                        if (obj2 == null) {
+                            obj2 = new ConcurrentHashMap(2);
+                            concurrentHashMap.put(beaVar, obj2);
+                        }
+                        ((Map) obj2).put(kj5Var, obj);
+                    }
+                    Integer num = (Integer) ((Map) obj).get(g);
+                    if (num != null) {
+                        i = num.intValue();
+                    } else {
+                        i = -3;
+                    }
+                }
+                if (i == -3) {
+                    String obj3 = ((String) b8cVar.f).subSequence(0, b8cVar.b).toString();
+                    obj3.getClass();
+                    b8cVar.l(obj3.lastIndexOf(g, obj3.length() - 1), "Encountered an unknown key '" + g + '\'', "Use 'ignoreUnknownKeys = true' in 'Json {}' builder to ignore unknown keys.");
+                    throw null;
+                }
+            } else if (u2) {
+                ixe.a(b8cVar, "object");
+                throw null;
             }
         }
-        if (i2 >= length) {
+        if (dadVar != dad.e) {
+            wp wpVar = (wp) b8cVar.c;
+            ((int[]) wpVar.d)[wpVar.b] = i;
+        }
+        return i;
+    }
+
+    public final int c() {
+        b8c b8cVar = (b8c) this.d;
+        long i = b8cVar.i();
+        int i2 = (int) i;
+        if (i == i2) {
             return i2;
         }
-        u5d.i(i2 + 4294967296L);
-        return 0;
+        b8c.m(b8cVar, "Failed to parse int for input '" + i + '\'', 0, 6);
+        throw null;
+    }
+
+    @Override
+    public final void d() {
+        q();
+    }
+
+    @Override
+    public final void e(hg9 hg9Var) {
+        q();
+    }
+
+    public final int f(bea beaVar, int i) {
+        beaVar.getClass();
+        return c();
+    }
+
+    public final long g() {
+        return ((b8c) this.d).i();
+    }
+
+    public final long h(bea beaVar, int i) {
+        beaVar.getClass();
+        return g();
+    }
+
+    public final boolean i() {
+        boolean z;
+        b8c b8cVar = (b8c) this.d;
+        int r = b8cVar.r(b8cVar.t());
+        String str = (String) b8cVar.f;
+        int length = str.length() - r;
+        if (length >= 4 && r != -1) {
+            int i = 0;
+            while (true) {
+                if (i < 4) {
+                    if ("null".charAt(i) != str.charAt(r + i)) {
+                        break;
+                    }
+                    i++;
+                } else if (length <= 4 || pwd.a(str.charAt(r + 4)) != 0) {
+                    b8cVar.b = r + 4;
+                    z = true;
+                }
+            }
+        }
+        z = false;
+        if (!z) {
+            return true;
+        }
+        return false;
+    }
+
+    public final Object j(bea beaVar, int i, d16 d16Var, Object obj) {
+        beaVar.getClass();
+        d16Var.getClass();
+        if (!d16Var.d().c() && !i()) {
+            return null;
+        }
+        return l(d16Var);
+    }
+
+    public final Object k(bea beaVar, int i, d16 d16Var, Object obj) {
+        boolean z;
+        wp wpVar = (wp) ((b8c) this.d).c;
+        beaVar.getClass();
+        d16Var.getClass();
+        if (((dad) this.c) == dad.e && (i & 1) == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            int i2 = wpVar.b;
+            if (((int[]) wpVar.d)[i2] == -2) {
+                ((Object[]) wpVar.c)[i2] = xk7.c;
+            }
+        }
+        Object l = l(d16Var);
+        if (z) {
+            int[] iArr = (int[]) wpVar.d;
+            int i3 = wpVar.b;
+            if (iArr[i3] != -2) {
+                int i4 = i3 + 1;
+                wpVar.b = i4;
+                Object[] objArr = (Object[]) wpVar.c;
+                if (i4 == objArr.length) {
+                    int i5 = i4 << 1;
+                    wpVar.c = Arrays.copyOf(objArr, i5);
+                    iArr = Arrays.copyOf((int[]) wpVar.d, i5);
+                    wpVar.d = iArr;
+                }
+            }
+            int i6 = wpVar.b;
+            ((Object[]) wpVar.c)[i6] = l;
+            iArr[i6] = -2;
+        }
+        return l;
+    }
+
+    public final Object l(d16 d16Var) {
+        d16Var.getClass();
+        try {
+            return d16Var.c(this);
+        } catch (ok7 e2) {
+            String message = e2.getMessage();
+            message.getClass();
+            if (ajb.f(0, 2, message, "at path") >= 0) {
+                throw e2;
+            }
+            String message2 = e2.getMessage();
+            String m = ((wp) ((b8c) this.d).c).m();
+            throw new ok7(e2.a, message2 + " at path: " + m, e2);
+        }
+    }
+
+    public final String m() {
+        return ((b8c) this.d).j();
+    }
+
+    public final String n(bea beaVar, int i) {
+        beaVar.getClass();
+        return m();
+    }
+
+    public final void o(bea beaVar) {
+        b8c b8cVar = (b8c) this.d;
+        beaVar.getClass();
+        if (!b8cVar.u()) {
+            b8cVar.h(((dad) this.c).b);
+            wp wpVar = (wp) b8cVar.c;
+            int i = wpVar.b;
+            int[] iArr = (int[]) wpVar.d;
+            if (iArr[i] == -2) {
+                iArr[i] = -1;
+                i--;
+                wpVar.b = i;
+            }
+            if (i != -1) {
+                wpVar.b = i - 1;
+                return;
+            }
+            return;
+        }
+        ixe.a(b8cVar, "");
+        throw null;
+    }
+
+    @Override
+    public final void onSuccess(java.lang.Object r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qrf.onSuccess(java.lang.Object):void");
+    }
+
+    public final Looper p() {
+        Looper looper;
+        boolean z;
+        synchronized (this.b) {
+            looper = (Looper) this.c;
+            if (looper == null) {
+                if (this.a == 0 && ((HandlerThread) this.d) == null) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                w2f.p(z);
+                HandlerThread handlerThread = new HandlerThread("ExoPlayer:Playback", -16);
+                this.d = handlerThread;
+                handlerThread.start();
+                looper = ((HandlerThread) this.d).getLooper();
+                this.c = looper;
+            }
+            this.a++;
+        }
+        return looper;
+    }
+
+    public final void q() {
+        float[] fArr = (float[]) this.b;
+        Arrays.fill(fArr, 0.0f);
+        Iterator it = ((hg9) this.d).iterator();
+        while (it.hasNext()) {
+            wa6 wa6Var = (wa6) it.next();
+            fArr[((Integer) wa6Var.a).intValue()] = wa6Var.c();
+        }
+        ((in1) this.c).run();
+    }
+
+    public final void r() {
+        boolean z;
+        HandlerThread handlerThread;
+        synchronized (this.b) {
+            if (this.a > 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            w2f.p(z);
+            int i = this.a - 1;
+            this.a = i;
+            if (i == 0 && (handlerThread = (HandlerThread) this.d) != null) {
+                handlerThread.quit();
+                this.d = null;
+                this.c = null;
+            }
+        }
+    }
+
+    public final void s(int i, boolean z, boolean z2) {
+        int numberOfLeadingZeros = 31 - Integer.numberOfLeadingZeros(this.a);
+        int b = b0e.b(this.a, 1 << i, z);
+        this.a = b;
+        int numberOfLeadingZeros2 = 31 - Integer.numberOfLeadingZeros(b);
+        if (numberOfLeadingZeros != numberOfLeadingZeros2) {
+            ((hg9) this.d).h(Integer.valueOf(numberOfLeadingZeros2), z2);
+        }
+    }
+
+    public final synchronized Task u(mmf mmfVar) {
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            Log.d("MessengerIpcClient", "Queueing ".concat(mmfVar.toString()));
+        }
+        if (!((uif) this.d).a(mmfVar)) {
+            uif uifVar = new uif(this);
+            this.d = uifVar;
+            uifVar.a(mmfVar);
+        }
+        return mmfVar.b.getTask();
+    }
+
+    public qrf(Context context, ScheduledExecutorService scheduledExecutorService) {
+        this.d = new uif(this);
+        this.a = 1;
+        this.c = scheduledExecutorService;
+        this.b = context.getApplicationContext();
+    }
+
+    public qrf(in1 in1Var) {
+        this.b = new float[32];
+        this.a = 1;
+        this.d = new hg9(this, ho.a, 240L);
+        this.c = in1Var;
+    }
+
+    public qrf(m06 m06Var, dad dadVar, b8c b8cVar, bea beaVar) {
+        beaVar.getClass();
+        this.b = m06Var;
+        this.c = dadVar;
+        this.d = b8cVar;
+        this.a = -1;
+    }
+
+    public qrf(phe pheVar, String str, int i, SharedPreferences sharedPreferences) {
+        this.b = pheVar;
+        this.c = str;
+        this.a = i;
+        this.d = sharedPreferences;
     }
 }

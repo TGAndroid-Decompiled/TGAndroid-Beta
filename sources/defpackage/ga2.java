@@ -1,40 +1,34 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class ga2 extends ClickableSpan {
-    public final byte a;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+public final class ga2 extends om {
+    public final Bitmap a;
 
-    public ga2(byte b) {
-        this.a = b;
+    public ga2(ha2 ha2Var) {
+        super(-1L, (Paint.FontMetricsInt) null);
+        Bitmap createBitmap = Bitmap.createBitmap(ol.M(24.0f), ol.M(24.0f), Bitmap.Config.ARGB_8888);
+        this.a = createBitmap;
+        Drawable mutate = ha2Var.getParentActivity().getResources().getDrawable(2131232779).mutate();
+        mutate.setBounds(0, 0, ol.M(24.0f), ol.M(24.0f));
+        mutate.draw(new Canvas(createBitmap));
     }
 
     @Override
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                y01.u(view.getContext(), "https://t.me/BotFather");
-                return;
-            default:
-                return;
-        }
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+        canvas.save();
+        canvas.translate(f, ((i3 + i5) / 2.0f) - ol.M(12.0f));
+        float f2 = this.extraScale;
+        canvas.scale(f2, f2, f + ol.M(12.0f), ol.M(12.0f));
+        canvas.drawBitmap(this.a, 0.0f, 0.0f, (Paint) null);
+        canvas.restore();
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-            default:
-                textPaint.setUnderlineText(false);
-                textPaint.setColor(-1);
-                return;
-        }
-    }
-
-    private final void a(View view) {
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return ol.M(5.0f) + super.getSize(paint, charSequence, i, i2, fontMetricsInt);
     }
 }

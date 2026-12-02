@@ -1,23 +1,42 @@
 package defpackage;
+public final class ub1 implements cv4 {
+    public final byte a;
+    public final Object b;
 
-import org.telegram.tgnet.ConnectionsManager;
-public final class ub1 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public boolean d;
-
-    public ub1(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public ub1(zn7 zn7Var, yn7 yn7Var) {
+        this.a = (byte) 1;
+        this.b = zn7Var;
     }
 
-    public final void a(String str) {
-        if (this.d) {
-            return;
+    @Override
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        byte b = this.a;
+        gfc gfcVar = gfc.a;
+        Object obj4 = this.b;
+        switch (b) {
+            case 0:
+                jz2 jz2Var = (jz2) obj3;
+                ((a2) obj4).invoke((Throwable) obj);
+                return gfcVar;
+            case 1:
+                zn7 zn7Var = (zn7) obj4;
+                Throwable th = (Throwable) obj;
+                gfc gfcVar2 = (gfc) obj2;
+                jz2 jz2Var2 = (jz2) obj3;
+                zn7.h.set(zn7Var, null);
+                zn7Var.f(null);
+                return gfcVar;
+            default:
+                Throwable th2 = (Throwable) obj;
+                gfc gfcVar3 = (gfc) obj2;
+                jz2 jz2Var3 = (jz2) obj3;
+                ((v9a) obj4).b();
+                return gfcVar;
         }
-        this.d = true;
-        ConnectionsManager.native_receivedCaptchaResult(this.a, this.b, this.c, str);
+    }
+
+    public ub1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

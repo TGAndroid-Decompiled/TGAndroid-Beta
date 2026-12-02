@@ -1,240 +1,194 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.io.Serializable;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.ProfileActivity;
-public final class cq2 implements vhc {
+public final class cq2 implements oic, lw7, pic {
     public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+    public final nq2 b;
 
-    public cq2(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, String str, wwa wwaVar) {
-        this.a = (byte) 4;
-        this.b = i;
-        this.c = tL_starGiftUnique;
-        this.d = str;
-        this.e = wwaVar;
+    public cq2(nq2 nq2Var, byte b) {
+        this.a = b;
+        this.b = nq2Var;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final Boolean e(cec cecVar, View view, Integer num, Float f, Float f2) {
+        boolean z;
+        long j;
+        boolean z2;
+        boolean z3;
+        int i = nq2.L1;
+        Object obj = cecVar.H;
+        boolean z4 = obj instanceof TLRPC.Chat;
+        nq2 nq2Var = this.b;
+        boolean z5 = true;
+        if (z4) {
+            TLRPC.Chat chat = (TLRPC.Chat) obj;
+            long j2 = -chat.id;
+            boolean V = ne2.V(chat);
+            TLRPC.Chat chat2 = nq2Var.l1;
+            if (chat2 != null && (chat.creator || ne2.y(27, chat2))) {
+                z = true;
+            } else {
+                z = false;
+            }
+            j = j2;
+            z3 = V;
+            z2 = false;
+        } else {
+            if (obj instanceof TLRPC.User) {
+                TLRPC.User user = (TLRPC.User) obj;
+                long j3 = user.id;
+                boolean v = mhc.v(user);
+                TLRPC.Chat chat3 = nq2Var.l1;
+                if (chat3 != null && ((user.bot && user.bot_can_edit) || ne2.y(27, chat3))) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                j = j3;
+                z2 = v;
+                z3 = false;
+            }
+            z5 = false;
+            return Boolean.valueOf(z5);
+        }
+        if (z) {
+            cy5 I = cy5.I(nq2Var.c, null, view);
+            I.b(2131232095, pf6.M0(2131751872, null), new dn1(nq2Var, z2, z3, j, (byte) 2), true);
+            I.Z(nq2Var.q1.d.Z0(view, true));
+            I.c0();
+            return Boolean.valueOf(z5);
+        }
+        z5 = false;
+        return Boolean.valueOf(z5);
+    }
+
+    @Override
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        long j;
+        TLRPC.Chat chat;
+        int i;
         byte b = this.a;
-        boolean z = false;
-        int i = this.b;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        Object obj4 = this.c;
+        nq2 nq2Var = this.b;
+        cec cecVar = (cec) obj;
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
         switch (b) {
             case 0:
-                e eVar = (e) obj4;
-                TLRPC.Chat chat = (TLRPC.Chat) obj3;
-                long j = ((TLRPC.Chat) obj2).id;
-                boolean booleanValue = ((Boolean) obj).booleanValue();
-                boolean T = ae2.T(chat);
-                int i2 = this.b;
-                if (!T) {
-                    hd hdVar = new hd(3, null, eVar.getContext());
-                    hdVar.q(250L);
-                    fg7.s1(i2).R(eVar.getParentActivity(), chat.id, eVar, new dq2(hdVar, eVar, i2, j, booleanValue), null);
-                    return;
-                }
-                long j2 = chat.id;
-                fg7.s1(i2).Z2(-j2, j, false, booleanValue, new vy(eVar, j2, (byte) 1));
+                nq2Var.B0(cecVar);
                 return;
             case 1:
-                tz3 tz3Var = (tz3) obj4;
-                int[] iArr = (int[]) obj3;
-                ArrayList arrayList = (ArrayList) obj2;
-                e eVar2 = tz3Var.i1;
-                iArr[0] = iArr[0] + 1;
-                if (((Boolean) obj).booleanValue()) {
-                    iArr[1] = iArr[1] + 1;
-                }
-                if (iArr[0] == i && iArr[1] > 0) {
-                    tz3Var.dismiss();
-                    h31.g(eVar2, new n8b(eVar2.getFragmentView().getContext(), (TLObject) arrayList.get(0), iArr[1], 2, null, eVar2.getResourceProvider()), 1500).j();
-                    return;
-                }
+            default:
+                int i2 = nq2.L1;
+                nq2Var.y0(cecVar);
                 return;
             case 2:
-                e eVar3 = (e) obj4;
-                x36 x36Var = (x36) obj2;
-                ((uwa) obj3).a(Boolean.FALSE);
-                if (!((Boolean) obj).booleanValue()) {
-                    h31 Q = p31.Y().Q(2131624012, 36, ue6.M0(2131749272, null));
-                    Q.j = 5000;
-                    Q.j();
-                    return;
-                } else if (LaunchActivity.S() == eVar3 && dgc.t0 == i) {
-                    x36Var.run();
-                    return;
-                } else {
-                    h31 Q2 = p31.Y().Q(2131623990, 36, ue6.M0(2131749273, null));
-                    Q2.j = 5000;
-                    Q2.j();
-                    return;
-                }
+                int i3 = nq2.L1;
+                nq2Var.B0(cecVar);
+                return;
             case 3:
-                LaunchActivity launchActivity = (LaunchActivity) obj4;
-                tj5 tj5Var = (tj5) obj3;
-                Long l = (Long) obj2;
-                TL_stories.TL_storyAlbum tL_storyAlbum = (TL_stories.TL_storyAlbum) obj;
-                String str = LaunchActivity.C1;
-                try {
-                    tj5Var.run();
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                }
-                LaunchActivity.Q();
-                if (tL_storyAlbum == null) {
-                    p31 Y = p31.Y();
-                    if (Y != null) {
-                        et2.u(null, 2131744374, Y, 2131624233, 36);
-                        return;
-                    }
-                    return;
-                }
-                Bundle bundle = new Bundle();
-                if (l.longValue() > 0) {
-                    bundle.putLong("user_id", l.longValue());
-                    if (l.longValue() == dgc.h(launchActivity.P).e()) {
-                        z = true;
-                    }
-                    bundle.putBoolean("my_profile", z);
-                } else {
-                    bundle.putLong("chat_id", -l.longValue());
-                }
-                bundle.putInt("open_story_album_id", i);
-                launchActivity.t0(new ProfileActivity(bundle, null));
-                return;
-            case 4:
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj4;
-                String str2 = (String) obj3;
-                wwa wwaVar = (wwa) obj2;
-                if (!((Boolean) obj).booleanValue()) {
-                    qx7.o(i, tL_starGiftUnique.slug, false);
-                    qx7.v(tL_starGiftUnique, ue6.a0(null, null, 2131749573, str2));
-                    return;
-                }
-                j2b.v(i, false).O(tL_starGiftUnique.slug);
-                wwaVar.run();
-                qx7.v(tL_starGiftUnique, ue6.a0(null, null, 2131749376, str2));
-                return;
-            case 5:
-                PhotoViewer photoViewer = (PhotoViewer) obj4;
-                gac gacVar = (gac) obj3;
-                z77 z77Var = (z77) obj2;
-                String str3 = (String) obj;
-                Drawable[] drawableArr = PhotoViewer.e9;
-                if (i == photoViewer.P4) {
-                    photoViewer.n5 = str3;
-                    if (gacVar.r() && gacVar.a(z77Var, photoViewer.n5)) {
-                        boolean z2 = photoViewer.m5;
-                        r7 r7Var = photoViewer.p0;
-                        if (z2) {
-                            r7Var.S(20);
-                            photoViewer.p0.u(19);
+                int i4 = nq2.L1;
+                e eVar = nq2Var.p1;
+                if (!nq2Var.y0(cecVar)) {
+                    int i5 = cecVar.d;
+                    boolean z = false;
+                    if (i5 == 101) {
+                        nq2Var.m1 = !nq2Var.m1;
+                        zg7.s1(nq2Var.a).r5(nq2Var.k1, nq2Var.m1);
+                        if (view instanceof tqb) {
+                            ((tqb) view).getCheckBox().c(nq2Var.m1, true);
+                            return;
+                        } else {
+                            nq2Var.q1.d.g3.O(false);
                             return;
                         }
-                        r7Var.S(19);
-                        photoViewer.p0.u(20);
+                    } else if (i5 == 100) {
+                        nq2Var.j1.D(1);
+                        nq2Var.C1.e();
                         return;
-                    }
-                    photoViewer.p0.u(19);
-                    photoViewer.p0.u(20);
-                    return;
-                }
-                return;
-            case 6:
-                er9 er9Var = (er9) obj4;
-                xk0 xk0Var = (xk0) obj3;
-                String str4 = (String) obj2;
-                SpannableString spannableString = (SpannableString) obj;
-                if (i == er9Var.J && er9Var.y == xk0Var) {
-                    Editable text = er9Var.f.getText();
-                    if (TextUtils.equals(str4, text)) {
-                        for (il2 il2Var : (il2[]) text.getSpans(0, text.length(), il2.class)) {
-                            text.removeSpan(il2Var);
+                    } else {
+                        Object obj3 = cecVar.H;
+                        if (obj3 instanceof TLRPC.Chat) {
+                            TLRPC.Chat chat2 = (TLRPC.Chat) obj3;
+                            z = ne2.V(chat2);
+                            j = -chat2.id;
+                            chat = chat2;
+                        } else if (obj3 instanceof TLRPC.User) {
+                            j = ((TLRPC.User) obj3).id;
+                            chat = null;
+                        } else {
+                            return;
                         }
-                        il2[] il2VarArr = (il2[]) spannableString.getSpans(0, spannableString.length(), il2.class);
-                        int length = text.length();
-                        for (int i3 = 0; i3 < il2VarArr.length; i3++) {
-                            int spanStart = spannableString.getSpanStart(il2VarArr[i3]);
-                            int spanEnd = spannableString.getSpanEnd(il2VarArr[i3]);
-                            if (spanStart >= 0 && spanEnd <= length && spanStart < spanEnd) {
-                                text.setSpan(il2VarArr[i3], spanStart, spanEnd, 33);
+                        int b2 = wq2.b(nq2Var.a, j);
+                        if (b2 != 1 && b2 != 2) {
+                            if (b2 == 3) {
+                                g06 g06Var = new g06(nq2Var.getContext(), chat, null, nq2Var.p1, nq2Var.H0);
+                                g06Var.o1 = new b41((FrameLayout) nq2Var.b, nq2Var.H0);
+                                g06Var.show();
+                                return;
+                            } else if (b2 == 4) {
+                                b41 b41Var = new b41((FrameLayout) nq2Var.b, nq2Var.H0);
+                                if (z) {
+                                    i = 2131751887;
+                                } else {
+                                    i = 2131751884;
+                                }
+                                wt2.v(null, i, b41Var, 2131624007, 36);
+                                return;
+                            } else {
+                                return;
                             }
                         }
-                        er9Var.I = str4;
+                        if (eVar instanceof bw1) {
+                            bw1 bw1Var = (bw1) eVar;
+                            TLRPC.Chat chat3 = bw1Var.e;
+                            TLRPC.User i6 = bw1Var.i();
+                            if ((chat3 != null && chat3.id == (-j)) || (i6 != null && i6.id == j)) {
+                                nq2Var.dismiss();
+                                return;
+                            }
+                        }
+                        Bundle bundle = new Bundle();
+                        if (j > 0) {
+                            bundle.putLong("user_id", j);
+                        } else {
+                            bundle.putLong("chat_id", -j);
+                        }
+                        if (ne2.c0(chat)) {
+                            if (ne2.a(chat)) {
+                                bw1 bw1Var2 = new bw1(bundle);
+                                kr4.a(bw1Var2, oj7.a(j, zg7.s1(nq2Var.a).Y3.getLong(ny6.n(chat.id, "forumlasttopic"), 1L)));
+                                eVar.presentFragment(bw1Var2);
+                            } else {
+                                eVar.presentFragment(new r5c(bundle));
+                            }
+                        } else {
+                            eVar.presentFragment(new bw1(bundle));
+                        }
+                        nq2Var.dismiss();
                         return;
                     }
-                    return;
                 }
-                return;
-            case 7:
-                k51 k51Var = (k51) obj4;
-                Context context = (Context) obj3;
-                atb atbVar = (atb) obj2;
-                TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
-                if (savedStarGift != null) {
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(k51Var.getText());
-                    spannableStringBuilder.append((CharSequence) " ").append((CharSequence) l51.b(ue6.M0(2131744863, null), new dka(this.b, context, atbVar, savedStarGift, (byte) 4), atbVar, null));
-                    k51Var.setText(spannableStringBuilder);
-                    return;
-                }
-                return;
-            default:
-                DictationAsr.e0((String) obj4, ((String[]) obj3)[((Integer) obj).intValue()]);
-                ((vhc) obj2).a(Integer.valueOf(i));
                 return;
         }
     }
 
-    public cq2(tz3 tz3Var, int[] iArr, int i, ArrayList arrayList) {
-        this.a = (byte) 1;
-        this.c = tz3Var;
-        this.d = iArr;
-        this.b = i;
-        this.e = arrayList;
-    }
-
-    public cq2(uwa uwaVar, e eVar, int i, x36 x36Var) {
-        this.a = (byte) 2;
-        this.d = uwaVar;
-        this.c = eVar;
-        this.b = i;
-        this.e = x36Var;
-    }
-
-    public cq2(Object obj, int i, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
-        this.e = obj3;
-    }
-
-    public cq2(Object obj, Object obj2, Object obj3, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = i;
+    @Override
+    public final e9d p0(View view, e9d e9dVar) {
+        b9d b9dVar = e9dVar.a;
+        fu5 f = b9dVar.f(527);
+        nq2 nq2Var = this.b;
+        nq2Var.J1 = f;
+        nq2Var.K1 = b9dVar.f(519);
+        nq2Var.v1.j(ol.M(56.0f) + nq2Var.J1.b, nq2Var.J1.d, false);
+        nq2Var.x1.invalidate();
+        return e9d.b;
     }
 }

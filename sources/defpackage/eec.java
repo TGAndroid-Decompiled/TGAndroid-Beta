@@ -1,29 +1,29 @@
 package defpackage;
-public final class eec implements oy2, py2 {
-    public static final eec a = new Object();
 
-    @Override
-    public final Object fold(Object obj, gu4 gu4Var) {
-        return gu4Var.invoke(obj, this);
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+public final class eec extends URLSpan {
+    public final psb a;
+
+    public eec(String str, psb psbVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = psbVar;
     }
 
     @Override
-    public final oy2 get(py2 py2Var) {
-        return lje.a(this, py2Var);
+    public final void onClick(View view) {
+        k11.r(view.getContext(), Uri.parse(getURL()), true, true);
     }
 
     @Override
-    public final qy2 minusKey(py2 py2Var) {
-        return lje.b(this, py2Var);
-    }
-
-    @Override
-    public final qy2 plus(qy2 qy2Var) {
-        return lje.c(this, qy2Var);
-    }
-
-    @Override
-    public final py2 getKey() {
-        return this;
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        psb psbVar = this.a;
+        if (psbVar != null) {
+            psbVar.a(textPaint);
+        }
+        textPaint.setUnderlineText(true);
     }
 }

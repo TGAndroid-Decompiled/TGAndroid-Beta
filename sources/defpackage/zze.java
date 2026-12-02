@@ -1,21 +1,22 @@
 package defpackage;
+public abstract class zze {
+    public static float a(float f, float f2, float f3) {
+        if (f < f2) {
+            return f2;
+        }
+        if (f > f3) {
+            return f3;
+        }
+        return f;
+    }
 
-import java.io.Serializable;
-public enum zze {
-    VOID(Void.class, null),
-    INT(Integer.class, 0),
-    LONG(Long.class, 0L),
-    FLOAT(Float.class, Float.valueOf(0.0f)),
-    DOUBLE(Double.class, Double.valueOf(0.0d)),
-    BOOLEAN(Boolean.class, Boolean.FALSE),
-    STRING(String.class, ""),
-    BYTE_STRING(bte.class, bte.c),
-    ENUM(Integer.class, null),
-    MESSAGE(Object.class, null);
-    
-    public final Class a;
-
-    zze(Class cls, Serializable serializable) {
-        this.a = cls;
+    public static int b(int i, int i2, int i3) {
+        if (i < i2) {
+            return i2;
+        }
+        if (i > i3) {
+            return i3;
+        }
+        return i;
     }
 }

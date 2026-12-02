@@ -1,19 +1,105 @@
 package defpackage;
 
-import android.os.Bundle;
-public final class l06 extends p61 {
-    public final yk3 f;
+import j$.util.Objects;
+import java.util.List;
+public final class l06 implements fa4 {
+    public ha4 b;
+    public byte c;
+    public int d;
+    public int e;
+    public ql7 g;
+    public bd3 h;
+    public oi2 i;
+    public bm7 j;
+    public final d38 a = new d38(2);
+    public long f = -1;
 
-    public l06(Bundle bundle, yk3 yk3Var) {
-        super(bundle);
-        this.f = yk3Var;
+    @Override
+    public final int b(defpackage.ga4 r26, defpackage.t21 r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l06.b(ga4, t21):int");
     }
 
     @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        super.onTransitionAnimationEnd(z, z2);
-        if (z && !z2) {
-            this.f.removeSelfFromStack();
+    public final boolean c(ga4 ga4Var) {
+        String v;
+        d38 d38Var = this.a;
+        d38Var.K(2);
+        ((bd3) ga4Var).d(d38Var.a, 0, 2, false);
+        if (d38Var.H() == 65496) {
+            while (true) {
+                bd3 bd3Var = (bd3) ga4Var;
+                d38Var.K(2);
+                bd3Var.d(d38Var.a, 0, 2, false);
+                int H = d38Var.H();
+                this.d = H;
+                if (H == 65498) {
+                    break;
+                }
+                d38Var.K(2);
+                bd3Var.d(d38Var.a, 0, 2, false);
+                int H2 = d38Var.H() - 2;
+                if (H2 < 0) {
+                    break;
+                } else if (this.d != 65505) {
+                    bd3Var.a(H2, false);
+                } else {
+                    d38Var.K(H2);
+                    bd3Var.d(d38Var.a, 0, H2, false);
+                    if (Objects.equals(d38Var.v(), "http://ns.adobe.com/xap/1.0/") && (v = d38Var.v()) != null) {
+                        for (int i = 0; i < 4; i++) {
+                            if (v.contains(gpd.a[i] + "=\"1\"")) {
+                                return true;
+                            }
+                        }
+                        continue;
+                    }
+                }
+            }
         }
+        return false;
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        if (j == 0) {
+            this.c = (byte) 0;
+            this.j = null;
+        } else if (this.c == 5) {
+            bm7 bm7Var = this.j;
+            bm7Var.getClass();
+            bm7Var.d(j, j2);
+        }
+    }
+
+    @Override
+    public final List e() {
+        hs5 hs5Var = js5.b;
+        return te9.e;
+    }
+
+    @Override
+    public final void f(ha4 ha4Var) {
+        this.b = ha4Var;
+    }
+
+    public final void g() {
+        ha4 ha4Var = this.b;
+        ha4Var.getClass();
+        ha4Var.B();
+        this.b.m0(new nd0(-9223372036854775807L));
+        this.c = (byte) 6;
+    }
+
+    @Override
+    public final void release() {
+        bm7 bm7Var = this.j;
+        if (bm7Var != null) {
+            bm7Var.getClass();
+        }
+    }
+
+    @Override
+    public final fa4 a() {
+        return this;
     }
 }

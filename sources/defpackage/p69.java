@@ -1,61 +1,129 @@
 package defpackage;
-public final class p69 extends ql6 {
-    public final byte[] c;
-    public final int d;
-    public final int e;
 
-    public p69(int i, int i2, int[] iArr) {
-        super(i, i2);
-        int i3 = i * i2;
-        if (iArr.length >= i3) {
-            byte[] bArr = new byte[i3];
-            for (int i4 = 0; i4 < i3; i4++) {
-                int i5 = iArr[i4];
-                bArr[i4] = (byte) (((((i5 >> 16) & 255) + ((i5 >> 7) & 510)) + (i5 & 255)) / 4);
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class p69 implements ValueAnimator.AnimatorUpdateListener {
+    public final s69 a;
+    public final ld2 b;
+    public final ImageReceiver c;
+    public final long d;
+    public xl0 e;
+    public xl0 f;
+    public Paint g;
+    public final StaticLayout h;
+    public float i;
+    public float j;
+    public ValueAnimator k;
+    public float l;
+    public boolean m;
+    public ValueAnimator n;
+    public float o;
+    public boolean p;
+
+    public p69(s69 s69Var, long j) {
+        ImageReceiver imageReceiver;
+        String str;
+        String str2;
+        oc0 oc0Var = new oc0((stb) null);
+        int i = ygc.t0;
+        this.l = 1.0f;
+        this.m = true;
+        this.o = 0.0f;
+        this.p = false;
+        ImageReceiver imageReceiver2 = new ImageReceiver(s69Var.a);
+        this.c = imageReceiver2;
+        this.a = s69Var;
+        ld2 ld2Var = s69Var.E;
+        this.b = ld2Var;
+        this.d = j;
+        oc0Var.p = 1.0f;
+        if (uh3.D(j)) {
+            TLRPC.User X1 = zg7.s1(i).X1(Long.valueOf(j));
+            oc0Var.q(X1);
+            if (mhc.D(X1)) {
+                str2 = pf6.M0(2131745616, null);
+                oc0Var.f(1);
+                oc0Var.p = 0.75f;
+                imageReceiver = imageReceiver2;
+                imageReceiver.Z(null, null, null, null, oc0Var, 0L, null, X1, 0);
+                imageReceiver.q0(ol.M(21.0f));
+                imageReceiver.i0(0.0f, 0.0f, ol.M(42.0f), ol.M(42.0f));
+                Paint c2 = ld2Var.c2("paintChatActionText");
+                if (str2 == null && c2 != null) {
+                    int M = ol.M(48.0f);
+                    TextPaint textPaint = new TextPaint(c2);
+                    CharSequence ellipsize = TextUtils.ellipsize(str2, textPaint, ol.q.x - M, TextUtils.TruncateAt.END);
+                    this.h = new StaticLayout(ellipsize, textPaint, (int) Math.ceil(textPaint.measureText(ellipsize, 0, ellipsize.length())), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                    return;
+                }
             }
-            this.c = bArr;
-            this.d = i;
-            this.e = i2;
-            return;
+            imageReceiver = imageReceiver2;
+            str = X1 != null ? ix2.m(0, X1.first_name, X1.last_name) : "";
+            imageReceiver.U(X1, oc0Var, null);
+        } else {
+            imageReceiver = imageReceiver2;
+            TLRPC.Chat M0 = zg7.s1(i).M0(Long.valueOf(-j));
+            str = M0 != null ? M0.title : "";
+            oc0Var.p(M0);
+            imageReceiver.U(M0, oc0Var, null);
         }
-        te6.i("Pixel array length is less than width * height");
-        throw null;
+        str2 = str;
+        imageReceiver.q0(ol.M(21.0f));
+        imageReceiver.i0(0.0f, 0.0f, ol.M(42.0f), ol.M(42.0f));
+        Paint c22 = ld2Var.c2("paintChatActionText");
+        if (str2 == null) {
+        }
+    }
+
+    public static float b(float f, float f2, float f3, float f4) {
+        float f5 = f2 / 2.0f;
+        float f6 = f - f5;
+        float f7 = f + f5;
+        float f8 = f4 - f3;
+        if (f2 > f8) {
+            float f9 = (f3 + f4) / 2.0f;
+            float f10 = f2 - f8;
+            float max = Math.max(0.0f, f3 - f6);
+            float max2 = Math.max(0.0f, f7 - f4);
+            float f11 = max + max2;
+            if (f11 < 0.1f) {
+                return f9;
+            }
+            return z00.B(f10, 2.0f, (max - max2) / f11, f9);
+        } else if (f6 < f3) {
+            return f3 + f5;
+        } else {
+            if (f7 > f4) {
+                return f4 - f5;
+            }
+            return f;
+        }
+    }
+
+    public final void a(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.save();
+        canvas.translate(f - f3, f2 - f3);
+        canvas.scale(f3 / ol.M(21.0f), f3 / ol.M(21.0f));
+        ImageReceiver imageReceiver = this.c;
+        imageReceiver.setAlpha(((this.l * 0.25f) + 0.75f) * f4);
+        imageReceiver.h(canvas, null);
+        canvas.restore();
     }
 
     @Override
-    public final byte[] a() {
-        byte[] bArr = this.c;
-        int i = this.a;
-        int i2 = this.b;
-        int i3 = this.d;
-        if (i == i3 && i2 == this.e) {
-            return bArr;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        if (valueAnimator == this.n) {
+            this.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        } else if (valueAnimator == this.k) {
+            this.l = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         }
-        int i4 = i * i2;
-        byte[] bArr2 = new byte[i4];
-        if (i == i3) {
-            System.arraycopy(bArr, 0, bArr2, 0, i4);
-            return bArr2;
-        }
-        int i5 = 0;
-        for (int i6 = 0; i6 < i2; i6++) {
-            System.arraycopy(bArr, i5, bArr2, i6 * i, i);
-            i5 += i3;
-        }
-        return bArr2;
-    }
-
-    @Override
-    public final byte[] b(int i, byte[] bArr) {
-        if (i >= 0 && i < this.b) {
-            int i2 = this.a;
-            if (bArr == null || bArr.length < i2) {
-                bArr = new byte[i2];
-            }
-            System.arraycopy(this.c, i * this.d, bArr, 0, i2);
-            return bArr;
-        }
-        te6.i(nm9.j(i, "Requested row is outside the image: "));
-        return null;
+        this.a.invalidateSelf();
     }
 }

@@ -1,18 +1,22 @@
 package defpackage;
+public abstract class eq6 extends gj2 {
+    public final long s;
 
-import android.content.Context;
-import android.os.Handler;
-public final class eq6 {
-    public final Context a;
-    public boolean b;
-    public m33 c;
-    public short d;
-    public Handler e;
-    public t74 f;
-    public byte g;
+    public eq6(g93 g93Var, m93 m93Var, dr4 dr4Var, int i, Object obj, long j, long j2, long j3, String str) {
+        super(g93Var, m93Var, 1, dr4Var, i, obj, j, j2, str);
+        dr4Var.getClass();
+        this.s = j3;
+    }
 
-    public eq6(Context context) {
-        this.a = context;
-        this.c = new m33(context, (byte) 1);
+    public long b() {
+        long j = this.s;
+        if (j == -1) {
+            return -1L;
+        }
+        return j + 1;
+    }
+
+    public boolean c() {
+        throw null;
     }
 }

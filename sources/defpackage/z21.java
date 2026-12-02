@@ -1,33 +1,78 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.Typeface;
-import android.widget.ImageView;
-public class z21 extends c21 {
-    public final ImageView a;
-    public final t96 b;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.TextView;
+public final class z21 extends na6 {
+    public final byte M;
 
-    public z21(Context context, atb atbVar) {
-        super(context, atbVar);
-        int i = etb.yj;
-        getThemedColor(i);
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        cub.s(imageView, i, atbVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, vxe.i(24.0f, 24.0f, 8388627, 16.0f, 12.0f, 16.0f, 12.0f));
-        t96 t96Var = new t96(context, null);
-        this.b = t96Var;
-        t96Var.setDisablePaddingsOffsetY(true);
-        t96Var.setSingleLine();
-        cub.X(t96Var, i, atbVar);
-        t96Var.setTypeface(Typeface.SANS_SERIF);
-        t96Var.setTextSize(1, 15.0f);
-        addView(t96Var, vxe.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+    public z21(Context context, stb stbVar, byte b) {
+        super(context, stbVar);
+        this.M = b;
     }
 
     @Override
-    public CharSequence getAccessibilityText() {
-        return this.b.getText();
+    public final int a() {
+        switch (this.M) {
+            case 5:
+                return 3;
+            default:
+                return super.a();
+        }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.M) {
+            case 3:
+                if (getAlpha() < 0.95f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            case 4:
+                if (getAlpha() < 0.95f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            case 5:
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+            case 6:
+                if (getAlpha() < 0.9f) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.M) {
+            case 7:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        switch (this.M) {
+            case 0:
+                super.setText(sx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            case 1:
+                super.setText(sx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            case 2:
+                super.setText(sx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                return;
+            default:
+                super.setText(charSequence, bufferType);
+                return;
+        }
     }
 }

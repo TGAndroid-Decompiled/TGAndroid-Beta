@@ -1,22 +1,31 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-public final class g5c implements vhc {
+import android.os.Build;
+import androidx.recyclerview.widget.RecyclerView;
+public final class g5c extends fd9 {
     public final byte a;
+    public final r5c b;
+
+    public g5c(r5c r5cVar, byte b) {
+        this.a = b;
+        this.b = r5cVar;
+    }
 
     @Override
-    public final void a(Object obj) {
-        switch (this.a) {
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        us3 us3Var;
+        byte b = this.a;
+        r5c r5cVar = this.b;
+        switch (b) {
             case 0:
-                View view = (View) obj;
-                if (view instanceof q5c) {
-                    ((q5c) view).a(true);
-                    return;
-                }
+                r5cVar.z0();
                 return;
             default:
-                ArrayList arrayList = (ArrayList) obj;
+                if (Build.VERSION.SDK_INT >= 31 && (us3Var = r5cVar.i1) != null) {
+                    us3Var.f(i, i2);
+                    r5cVar.y0();
+                    return;
+                }
                 return;
         }
     }

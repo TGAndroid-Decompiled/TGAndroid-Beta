@@ -1,17 +1,4 @@
 package defpackage;
-public final class m4e implements hv7 {
-    public static final m4e a = new Object();
-
-    static {
-        psb.z(psb.r(vud.class, psb.v(psb.r(vud.class, psb.v(psb.r(vud.class, new ntd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class m4e {
+    public static final mo a = new mo("AppDataSearch.LIGHTWEIGHT_API", new mv5((byte) 15), new Object());
 }

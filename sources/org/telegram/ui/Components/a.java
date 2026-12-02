@@ -9,13 +9,13 @@ import android.widget.FrameLayout;
 public final class a extends FrameLayout {
     public final Paint a;
     public final RectF b;
-    public final atb c;
+    public final stb c;
     public final ChatActivityEnterView d;
 
-    public a(ChatActivityEnterView chatActivityEnterView, Activity activity, atb atbVar) {
+    public a(ChatActivityEnterView chatActivityEnterView, Activity activity, stb stbVar) {
         super(activity);
         this.d = chatActivityEnterView;
-        this.c = atbVar;
+        this.c = stbVar;
         this.a = new Paint(1);
         this.b = new RectF();
     }
@@ -23,19 +23,19 @@ public final class a extends FrameLayout {
     @Override
     public final void dispatchDraw(Canvas canvas) {
         ChatActivityEnterView chatActivityEnterView = this.d;
-        if (!chatActivityEnterView.b1 && !chatActivityEnterView.T7) {
-            kx1 kx1Var = chatActivityEnterView.T0;
+        if (!chatActivityEnterView.b1 && !chatActivityEnterView.U7) {
+            xx1 xx1Var = chatActivityEnterView.T0;
             float f = 1.0f;
-            if (kx1Var != null && kx1Var.getVisibility() == 0) {
+            if (xx1Var != null && xx1Var.getVisibility() == 0) {
                 f = 1.0f - chatActivityEnterView.T0.getAlpha();
             }
-            float O = gl.O(19.0f);
-            int J0 = chatActivityEnterView.J0(etb.Pe);
+            float O = ol.O(19.0f);
+            int J0 = chatActivityEnterView.J0(xtb.Pe);
             Paint paint = this.a;
             paint.setColor(J0);
-            float O2 = gl.O(3.0f);
-            float O3 = gl.O(38.0f);
-            float measuredWidth = (getMeasuredWidth() - gl.O(38.0f)) - O2;
+            float O2 = ol.O(3.0f);
+            float O3 = ol.O(38.0f);
+            float measuredWidth = (getMeasuredWidth() - ol.O(38.0f)) - O2;
             float measuredHeight = (getMeasuredHeight() - O3) - O2;
             float measuredWidth2 = getMeasuredWidth() - O2;
             float measuredHeight2 = getMeasuredHeight() - O2;
@@ -51,7 +51,7 @@ public final class a extends FrameLayout {
 
     @Override
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.d.T7) {
+        if (this.d.U7) {
             return false;
         }
         return true;

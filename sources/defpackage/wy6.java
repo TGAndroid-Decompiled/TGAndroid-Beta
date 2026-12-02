@@ -1,63 +1,33 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.CheckBox;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.RelativeLayout;
-import android.widget.TextView;
-public final class wy6 extends ry6 {
-    public final ImageView A;
-    public final ProgressBar B;
-    public final TextView C;
-    public final RelativeLayout D;
-    public final CheckBox E;
-    public final float F;
-    public final int G;
-    public final g6 H;
-    public final xy6 I;
-    public final View z;
+import android.widget.SeekBar;
+public final class wy6 implements SeekBar.OnSeekBarChangeListener {
+    public final fw3 a = new fw3(this, (byte) 29);
+    public final yy6 b;
 
-    public wy6(defpackage.xy6 r4, android.view.View r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wy6.<init>(xy6, android.view.View):void");
+    public wy6(yy6 yy6Var) {
+        this.b = yy6Var;
     }
 
-    public final boolean v(mz6 mz6Var) {
-        int i;
-        if (!mz6Var.g()) {
-            sq3 b = this.I.x.r.b(mz6Var);
-            if (b != null) {
-                bz6 bz6Var = (bz6) b.a;
-                if (bz6Var != null) {
-                    i = bz6Var.b;
-                } else {
-                    i = 1;
-                }
-                if (i != 3) {
-                    return false;
-                }
-            } else {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final void w(boolean z, boolean z2) {
-        CheckBox checkBox = this.E;
-        int i = 0;
-        checkBox.setEnabled(false);
-        this.z.setEnabled(false);
-        checkBox.setChecked(z);
+    @Override
+    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
         if (z) {
-            this.A.setVisibility(4);
-            this.B.setVisibility(0);
+            short s = yy6.G0;
+            ((g07) seekBar.getTag()).j(i);
         }
-        if (z2) {
-            if (z) {
-                i = this.G;
-            }
-            this.I.D(i, this.D);
+    }
+
+    @Override
+    public final void onStartTrackingTouch(SeekBar seekBar) {
+        yy6 yy6Var = this.b;
+        if (yy6Var.d0 != null) {
+            yy6Var.b0.removeCallbacks(this.a);
         }
+        yy6Var.d0 = (g07) seekBar.getTag();
+    }
+
+    @Override
+    public final void onStopTrackingTouch(SeekBar seekBar) {
+        this.b.b0.postDelayed(this.a, 500L);
     }
 }

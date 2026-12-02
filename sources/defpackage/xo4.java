@@ -1,24 +1,21 @@
 package defpackage;
-public final class xo4 implements mo4 {
-    public final byte a = 0;
-    public final Object b;
-    public final Object c;
-    public final blb d;
 
-    public xo4(mo4 mo4Var, qy2 qy2Var) {
-        this.b = qy2Var;
-        this.c = xnd.b(qy2Var);
-        this.d = new wi1(mo4Var, null, (byte) 8);
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.ImageButton;
+public final class xo4 extends ImageButton {
+    public final cp4 a;
+
+    public xo4(cp4 cp4Var, Context context) {
+        super(context);
+        this.a = cp4Var;
     }
 
     @Override
-    public final java.lang.Object c(java.lang.Object r12, defpackage.dy2 r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xo4.c(java.lang.Object, dy2):java.lang.Object");
-    }
-
-    public xo4(gd9 gd9Var, mo4 mo4Var, c93 c93Var) {
-        this.b = gd9Var;
-        this.c = mo4Var;
-        this.d = c93Var;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.a.N) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

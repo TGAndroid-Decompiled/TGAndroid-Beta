@@ -1,22 +1,47 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class ku {
-    public final ArrayList a = new ArrayList();
-    public final HashMap b = new HashMap();
-    public final lu c;
+import org.telegram.ui.o;
+public final class ku extends v6f {
+    public final byte a;
+    public final o b;
 
-    public ku(lu luVar) {
-        this.c = luVar;
+    public ku(o oVar, byte b) {
+        this.a = b;
+        this.b = oVar;
     }
 
-    public final float a(int i, int i2, float[] fArr) {
-        float f = 0.0f;
-        while (i < i2) {
-            f += fArr[i];
-            i++;
+    @Override
+    public final void a(boolean z) {
+        byte b = this.a;
+        o oVar = this.b;
+        switch (b) {
+            case 0:
+                if (z) {
+                    oVar.i0.h(false);
+                    return;
+                }
+                return;
+            default:
+                ky0 ky0Var = oVar.J;
+                if (ky0Var != null) {
+                    ky0Var.C0 = z;
+                    return;
+                }
+                return;
         }
-        return 1000.0f / f;
+    }
+
+    @Override
+    public final void b() {
+        switch (this.a) {
+            case 0:
+                if (ol.D3()) {
+                    new b41(this.b.h0, null).i(pf6.M0(2131743833, null)).j();
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
     }
 }

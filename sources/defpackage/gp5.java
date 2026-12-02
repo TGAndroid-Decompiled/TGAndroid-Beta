@@ -1,28 +1,30 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class gp5 extends c4 {
-    public static final Parcelable.Creator<gp5> CREATOR = new a9e((byte) 21);
-    public final int a;
-    public final int b;
-    public final int c;
+import android.os.IInterface;
+public interface gp5 extends IInterface {
+    void B(int i, byte[] bArr);
 
-    public gp5(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-    }
+    void E(int i, int i2, byte[] bArr);
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        y3f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        y3f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        y3f.s(parcel, r);
-    }
+    void I(byte[] bArr);
+
+    void J(int i, float f);
+
+    void O(int i);
+
+    void m(int i, int i2, int i3, byte[] bArr);
+
+    byte[] n(int i, int i2, int i3, int i4, int i5);
+
+    void o(int i);
+
+    void p(byte[] bArr, byte[] bArr2, double d, int i, int i2, float f, float f2, int i3, int i4);
+
+    float[] q(int i, byte[] bArr, float f, int i2, boolean z, byte[] bArr2);
+
+    void w(byte[] bArr);
+
+    float y(int i, byte[] bArr);
+
+    void z(int i, int i2, int i3, int[] iArr);
 }

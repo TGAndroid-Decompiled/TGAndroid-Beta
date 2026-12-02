@@ -1,18 +1,26 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class yda implements View.OnClickListener {
-    public final TLRPC.TL_authorization a;
-    public final dea b;
+import java.util.Iterator;
+public final class yda implements sda {
+    public final byte a;
+    public final Object b;
 
-    public yda(dea deaVar, TLRPC.TL_authorization tL_authorization) {
-        this.b = deaVar;
-        this.a = tL_authorization;
+    public yda(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void onClick(View view) {
-        this.b.y0(this.a.ip);
+    public final Iterator iterator() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ?? obj2 = new Object();
+                obj2.c = ((lz5) obj).create(obj2, obj2);
+                return obj2;
+            default:
+                return (Iterator) obj;
+        }
     }
 }

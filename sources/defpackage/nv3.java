@@ -2,45 +2,103 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import org.telegram.ui.ActionBar.e;
-public final class nv3 extends w34 {
-    public int V2;
-    public boolean W2;
-    public boolean X2;
-    public final tv3 Y2;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.view.ActionMode;
+import android.view.Menu;
+public final class nv3 extends nw3 {
+    public final stb d0;
+    public final boolean e0;
+    public final qv3 f0;
 
-    public nv3(tv3 tv3Var, e eVar, boolean z, Context context, boolean z2, boolean z3, atb atbVar, boolean z4) {
-        super(eVar, z, false, false, context, z2, null, null, z3, atbVar, false, z4);
-        this.Y2 = tv3Var;
+    public nv3(qv3 qv3Var, Context context, psa psaVar, stb stbVar, boolean z) {
+        super(context, psaVar, null, 4, true, null);
+        this.f0 = qv3Var;
+        this.d0 = stbVar;
+        this.e0 = z;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        tv3 tv3Var = this.Y2;
-        int i = tv3Var.L;
-        if (i == 2 || i == 3) {
-            tv3Var.h(canvas, this);
+    public final boolean a() {
+        if (this.f0.r && super.a()) {
+            return true;
         }
-        super.dispatchDraw(canvas);
+        return false;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        super.onLayout(z, i, i2, i3, i4);
-        tv3 tv3Var = this.Y2;
-        if (tv3Var.b()) {
-            int i6 = i4 - i2;
-            if (!this.W2 && tv3Var.y) {
-                this.X2 = true;
-            }
-            if (this.X2 && (i5 = this.V2) > 0 && i6 > 0 && i6 != i5) {
-                setTranslationY(i6 - i5);
-                zo8.t(animate().translationY(0.0f), gb.w, 250L);
-                this.X2 = false;
-            }
-            this.W2 = tv3Var.y;
-            this.V2 = i6;
+    public final boolean b() {
+        return this.f0.s;
+    }
+
+    @Override
+    public final int i() {
+        return this.f0.a();
+    }
+
+    @Override
+    public final void j(ActionMode actionMode, Menu menu) {
+        if (menu.findItem(2131296493) != null) {
+            return;
         }
+        menu.removeItem(16908341);
+        menu.add(2131296498, 2131296510, 6, pf6.M0(2131744905, null));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(pf6.M0(2131753656, null));
+        spannableStringBuilder.setSpan(new zdc(ol.o()), 0, spannableStringBuilder.length(), 33);
+        menu.add(2131296498, 2131296493, 7, spannableStringBuilder);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(pf6.M0(2131748833, null));
+        spannableStringBuilder2.setSpan(new zdc(ol.o1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
+        menu.add(2131296498, 2131296499, 8, spannableStringBuilder2);
+        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(pf6.M0(2131744076, null));
+        ?? obj = new Object();
+        obj.a |= 8;
+        spannableStringBuilder3.setSpan(new qsb(obj, 0), 0, spannableStringBuilder3.length(), 33);
+        menu.add(2131296498, 2131296511, 9, spannableStringBuilder3);
+        menu.add(2131296498, 2131296505, 10, pf6.M0(2131746051, null));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        int i;
+        canvas.save();
+        int i2 = 0;
+        canvas.clipRect(getPaddingLeft() + getScrollX(), 0, (getWidth() + getScrollX()) - getPaddingRight(), getHeight());
+        super.onDraw(canvas);
+        canvas.restore();
+        qv3 qv3Var = this.f0;
+        tn tnVar = qv3Var.y;
+        sl slVar = qv3Var.w;
+        if (slVar != null) {
+            if (qv3Var.x <= 0) {
+                i = xtb.p7;
+            } else {
+                i = xtb.P5;
+            }
+            tnVar.u(slVar.a(xtb.v0(i, this.d0), false));
+        }
+        int min = Math.min(ol.M(48.0f), getHeight());
+        boolean z = this.e0;
+        if (z) {
+            f = 0.0f;
+        } else {
+            f = -ol.M(1.0f);
+        }
+        float scrollX = getScrollX();
+        float height = (getHeight() + f) - min;
+        int width = getWidth() + getScrollX();
+        if (!z) {
+            i2 = 44;
+        }
+        tnVar.o(scrollX, height, width - ol.M(i2 + 12), f + getHeight());
+        tnVar.draw(canvas);
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.f0.y && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

@@ -1,52 +1,43 @@
 package defpackage;
 
-import android.view.ScaleGestureDetector;
+import android.content.Context;
 import org.telegram.messenger.Utilities;
-public final class tgb extends ScaleGestureDetector.SimpleOnScaleGestureListener {
-    public final ugb a;
+public final class tgb extends cu3 {
+    public final ohb c0;
 
-    public tgb(ugb ugbVar) {
-        this.a = ugbVar;
+    public tgb(ohb ohbVar, Context context, boolean z) {
+        super(context, z);
+        this.c0 = ohbVar;
     }
 
     @Override
-    public final boolean onScale(ScaleGestureDetector scaleGestureDetector) {
-        agb agbVar;
-        ugb ugbVar = this.a;
-        vgb vgbVar = ugbVar.u0;
-        if (!ugbVar.q0 || (agbVar = vgbVar.C0) == null || vgbVar.g0 != 0 || agbVar.s || vgbVar.B0.getFilledProgress() >= 1.0f) {
-            return false;
-        }
-        float scaleFactor = vgbVar.U1 + ((scaleGestureDetector.getScaleFactor() - 1.0f) * 0.75f);
-        vgbVar.U1 = scaleFactor;
-        vgbVar.U1 = Utilities.i(scaleFactor, 1.0f, 0.0f);
-        vgbVar.C0.setZoom(vgbVar.U1);
-        k9d k9dVar = vgbVar.W0;
-        if (k9dVar != null) {
-            k9dVar.b(false, vgbVar.U1);
-        }
-        vgbVar.j0(true);
-        return true;
+    public final void k0(boolean z) {
+        ohb ohbVar = this.c0;
+        ohbVar.p1.b(ohbVar.d1.getText());
+        ohbVar.p1.a(false, z, ohbVar.l0);
     }
 
     @Override
-    public final boolean onScaleBegin(ScaleGestureDetector scaleGestureDetector) {
-        ugb ugbVar = this.a;
-        vgb vgbVar = ugbVar.u0;
-        if (vgbVar.C0 != null && vgbVar.g0 == 0 && !vgbVar.L0) {
-            ugbVar.q0 = true;
-            return super.onScaleBegin(scaleGestureDetector);
+    public final void receivedAmplitude(double d) {
+        eb9 eb9Var = this.c0.P0;
+        if (eb9Var != null) {
+            eb9Var.h0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
         }
-        return false;
     }
 
     @Override
-    public final void onScaleEnd(ScaleGestureDetector scaleGestureDetector) {
-        ugb ugbVar = this.a;
-        ugbVar.q0 = false;
-        vgb vgbVar = ugbVar.u0;
-        vgbVar.d(false);
-        vgbVar.c();
-        super.onScaleEnd(scaleGestureDetector);
+    public final void toggleDual() {
+        int i;
+        super.toggleDual();
+        ohb ohbVar = this.c0;
+        ohbVar.G0.setValue(isDual());
+        nzb nzbVar = ohbVar.G0;
+        if (isDual()) {
+            i = 2131754882;
+        } else {
+            i = 2131754883;
+        }
+        nzbVar.setContentDescription(pf6.M0(i, null));
+        ohbVar.e0(ohbVar.B());
     }
 }

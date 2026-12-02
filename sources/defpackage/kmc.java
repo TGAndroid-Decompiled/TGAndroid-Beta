@@ -1,28 +1,15 @@
 package defpackage;
+public final class kmc extends b43 {
+    public final d38 b;
+    public final d38 c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public int g;
 
-import android.view.View;
-public abstract class kmc {
-    public static CharSequence a(View view) {
-        return view.getAccessibilityPaneTitle();
-    }
-
-    public static boolean b(View view) {
-        return view.isAccessibilityHeading();
-    }
-
-    public static boolean c(View view) {
-        return view.isScreenReaderFocusable();
-    }
-
-    public static void d(View view, boolean z) {
-        view.setAccessibilityHeading(z);
-    }
-
-    public static void e(View view, CharSequence charSequence) {
-        view.setAccessibilityPaneTitle(charSequence);
-    }
-
-    public static void f(View view, boolean z) {
-        view.setScreenReaderFocusable(z);
+    public kmc(v7c v7cVar) {
+        super(v7cVar);
+        this.b = new d38(lmd.a);
+        this.c = new d38(4);
     }
 }

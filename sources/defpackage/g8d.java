@@ -1,81 +1,48 @@
 package defpackage;
 
 import android.view.View;
-import android.view.Window;
-public class g8d extends z8f {
-    public final Window a;
-    public final jc9 b;
+import androidx.appcompat.widget.ActionBarOverlayLayout;
+import java.util.WeakHashMap;
+public final class g8d extends fpc {
+    public final byte a;
+    public final i8d b;
 
-    public g8d(Window window, jc9 jc9Var) {
-        this.a = window;
-        this.b = jc9Var;
+    public g8d(i8d i8dVar, byte b) {
+        this.a = b;
+        this.b = i8dVar;
     }
 
     @Override
-    public final void a() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i == 8) {
-                            ((xm8) this.b.b).s();
-                        }
-                    } else {
-                        f(2);
-                    }
-                } else {
-                    f(4);
+    public final void c() {
+        View view;
+        byte b = this.a;
+        i8d i8dVar = this.b;
+        switch (b) {
+            case 0:
+                if (i8dVar.o && (view = i8dVar.g) != null) {
+                    view.setTranslationY(0.0f);
+                    i8dVar.d.setTranslationY(0.0f);
                 }
-            }
-        }
-    }
-
-    @Override
-    public final void c(boolean z) {
-        if (z) {
-            Window window = this.a;
-            window.clearFlags(67108864);
-            window.addFlags(Integer.MIN_VALUE);
-            f(8192);
-            return;
-        }
-        g(8192);
-    }
-
-    @Override
-    public final void d() {
-        this.a.getDecorView().setTag(356039078, 2);
-        g(2048);
-        f(4096);
-    }
-
-    @Override
-    public final void e() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i != 1) {
-                    if (i != 2) {
-                        if (i == 8) {
-                            ((xm8) this.b.b).T();
-                        }
-                    } else {
-                        g(2);
-                    }
-                } else {
-                    g(4);
-                    this.a.clearFlags(1024);
+                i8dVar.d.setVisibility(8);
+                i8dVar.d.setTransitioning(false);
+                i8dVar.s = null;
+                aj2 aj2Var = i8dVar.k;
+                if (aj2Var != null) {
+                    aj2Var.G(i8dVar.j);
+                    i8dVar.j = null;
+                    i8dVar.k = null;
                 }
-            }
+                ActionBarOverlayLayout actionBarOverlayLayout = i8dVar.c;
+                if (actionBarOverlayLayout != null) {
+                    WeakHashMap weakHashMap = knc.a;
+                    anc.c(actionBarOverlayLayout);
+                    return;
+                }
+                return;
+            default:
+                i8dVar.s = null;
+                i8dVar.d.requestLayout();
+                return;
         }
-    }
-
-    public final void f(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void g(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

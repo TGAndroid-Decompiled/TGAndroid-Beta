@@ -1,27 +1,49 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-public abstract class by0 extends zy0 {
-    public final LinearLayout O1;
-    public FrameLayout P1;
-    public o51 Q1;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.view.View;
+public final class by0 extends iy0 {
+    public final ky0 I;
 
-    public by0(Context context, atb atbVar) {
-        super(context, null, false, false, atbVar);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.O1 = linearLayout;
-        linearLayout.setOrientation(1);
+    public by0(ky0 ky0Var, Context context) {
+        super(ky0Var, context);
+        this.I = ky0Var;
     }
 
     @Override
-    public final CharSequence E0() {
-        return null;
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        this.I.T(canvas);
     }
 
     @Override
-    public final void setTitle(CharSequence charSequence) {
-        this.k1.setTitle(charSequence);
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        try {
+            return super.drawChild(canvas, view, j);
+        } catch (Exception e) {
+            ve4.g(e, true);
+            return true;
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        setTag(2131296353, new nz((byte) 3));
+    }
+
+    @Override
+    public final void onConfigurationChanged(Configuration configuration) {
+        ky0 ky0Var = this.I;
+        ky0Var.f = null;
+        ky0Var.c.requestApplyInsets();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        setTag(2131296353, null);
     }
 }

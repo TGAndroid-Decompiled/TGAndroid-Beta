@@ -1,29 +1,28 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcelable;
-import androidx.versionedparcelable.ParcelImpl;
-public abstract class l28 {
-    public static final rx6 a = new rx6((byte) 5);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class l28 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final m28 b;
 
-    public static defpackage.do2 a(defpackage.toe r28, boolean r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l28.a(toe, boolean):do2");
+    public l28(m28 m28Var, byte b) {
+        this.a = b;
+        this.b = m28Var;
     }
 
-    public static hjc b(Bundle bundle) {
-        try {
-            Bundle bundle2 = (Bundle) bundle.getParcelable("android.support.v4.media.session.SESSION_TOKEN2");
-            if (bundle2 != null) {
-                bundle2.setClassLoader(l28.class.getClassLoader());
-                Parcelable parcelable = bundle2.getParcelable("a");
-                if (parcelable instanceof ParcelImpl) {
-                    return ((ParcelImpl) parcelable).a;
-                }
-                throw new IllegalArgumentException("Invalid parcel");
-            }
-            return null;
-        } catch (RuntimeException unused) {
-            return null;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        m28 m28Var = this.b;
+        switch (b) {
+            case 0:
+                m28Var.K = null;
+                m28Var.f.f(new of7(this, (byte) 22));
+                return;
+            default:
+                m28Var.f.f(new of7(this, (byte) 23));
+                return;
         }
     }
 }

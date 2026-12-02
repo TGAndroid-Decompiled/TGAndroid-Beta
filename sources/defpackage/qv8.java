@@ -1,74 +1,31 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.app.Activity;
-import android.graphics.RectF;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Paint;
 import org.telegram.ui.ProfileActivity;
-public final class qv8 extends AnimatorListenerAdapter {
+public final class qv8 extends Paint {
     public final byte a;
-    public final boolean b;
-    public final ProfileActivity c;
+    public final Object b;
 
-    public qv8(ProfileActivity profileActivity, boolean z, byte b) {
+    public qv8(Object obj, byte b) {
+        super(1);
         this.a = b;
-        this.c = profileActivity;
-        this.b = z;
+        this.b = obj;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 1:
-                this.c.g0 = null;
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        ve5 ve5Var;
+    public final void setAlpha(int i) {
         byte b = this.a;
-        boolean z = this.b;
-        ProfileActivity profileActivity = this.c;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                RectF rectF = ProfileActivity.Z6;
-                profileActivity.g4(z);
-                profileActivity.Y.setClickable(true);
-                if (z) {
-                    sqa sqaVar = profileActivity.U0;
-                    if (sqaVar.G.getWidth() != 0 && !sqaVar.e.isFocused()) {
-                        sqaVar.e.requestFocus();
-                        gl.F3(sqaVar.e);
-                    }
-                }
-                profileActivity.O2(true);
-                profileActivity.W1 = null;
-                profileActivity.fragmentView.invalidate();
-                if (z) {
-                    profileActivity.Y4 = true;
-                    profileActivity.j3();
-                    Activity parentActivity = profileActivity.getParentActivity();
-                    i = ((e) profileActivity).classGuid;
-                    gl.W2(parentActivity, i);
-                    profileActivity.P.setPreventMoving(false);
-                    return;
-                }
+                super.setAlpha(i);
+                ((ProfileActivity) obj).fragmentView.invalidate();
                 return;
             default:
-                if (profileActivity.g0 != null && (ve5Var = profileActivity.h0) != null) {
-                    if (!z) {
-                        ve5Var.setVisibility(4);
-                    }
-                    profileActivity.g0 = null;
-                    return;
-                }
+                super.setAlpha(i);
+                wt9 wt9Var = (wt9) obj;
+                wt9Var.a.setAlpha(Math.round(i * 0.2f));
+                wt9Var.invalidate();
                 return;
         }
     }

@@ -1,33 +1,32 @@
 package defpackage;
-public final class z39 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
 
-    public z39(int i, Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = obj;
-        this.d = obj2;
-    }
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class z39 {
+    public static final z39[] f = new z39[4];
+    public final int a;
+    public TLRPC.TL_shareThemeBackdrops b;
+    public boolean c;
+    public boolean d;
+    public final ArrayList e = new ArrayList();
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.z39.run():void");
-    }
-
-    public z39(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
-    }
-
-    public z39(Object obj, Object obj2, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = i;
+    public z39(int i) {
+        this.a = i;
+        String string = zg7.s1(i).Y3.getString("qrBackdrops", null);
+        if (!TextUtils.isEmpty(string)) {
+            try {
+                SerializedData serializedData = new SerializedData(Utilities.v(string));
+                TLRPC.ShareThemeBackdrops TLdeserialize = TLRPC.ShareThemeBackdrops.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+                if (TLdeserialize instanceof TLRPC.TL_shareThemeBackdrops) {
+                    this.b = (TLRPC.TL_shareThemeBackdrops) TLdeserialize;
+                }
+                serializedData.cleanup();
+            } catch (Exception e) {
+                ve4.g(e, true);
+            }
+        }
     }
 }

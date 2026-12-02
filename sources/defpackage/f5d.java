@@ -1,12 +1,21 @@
 package defpackage;
-public final class f5d {
-    public final s53 a;
-    public final long b;
-    public final long c;
 
-    public f5d(s53 s53Var, long j, long j2) {
-        this.a = s53Var;
-        this.b = j;
-        this.c = j2;
+import j$.util.function.IntUnaryOperator$CC;
+import java.util.function.IntUnaryOperator;
+public final class f5d implements IntUnaryOperator {
+    public final IntUnaryOperator andThen(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$CC.$default$andThen(this, intUnaryOperator);
+    }
+
+    @Override
+    public final int applyAsInt(int i) {
+        if (i >= 16777215) {
+            return 1;
+        }
+        return i + 1;
+    }
+
+    public final IntUnaryOperator compose(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$CC.$default$compose(this, intUnaryOperator);
     }
 }

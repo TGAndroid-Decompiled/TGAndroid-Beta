@@ -1,21 +1,39 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-public final class syd {
-    public static final dtd b = new dtd((byte) 1);
-    public final gzd a;
+import android.os.IBinder;
+import android.os.Messenger;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class syd implements Parcelable {
+    public static final Parcelable.Creator<syd> CREATOR = new vkd((byte) 17);
+    public final Messenger a;
 
-    public syd() {
-        y0e y0eVar;
-        try {
-            y0eVar = (y0e) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-        } catch (Exception unused) {
-            y0eVar = b;
+    public syd(IBinder iBinder) {
+        this.a = new Messenger(iBinder);
+    }
+
+    @Override
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != null) {
+            try {
+                return this.a.getBinder().equals(((syd) obj).a.getBinder());
+            } catch (ClassCastException unused) {
+                return false;
+            }
         }
-        y0e[] y0eVarArr = {dtd.b, y0eVar};
-        ?? obj = new Object();
-        obj.a = y0eVarArr;
-        Charset charset = ptd.a;
-        this.a = obj;
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.getBinder().hashCode();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeStrongBinder(this.a.getBinder());
     }
 }

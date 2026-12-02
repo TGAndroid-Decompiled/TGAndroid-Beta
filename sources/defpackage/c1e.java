@@ -1,12 +1,17 @@
 package defpackage;
+public final class c1e implements xv7 {
+    public static final c1e a = new Object();
 
-import java.util.List;
-public abstract class c1e {
-    public static String a(String str) {
-        if (str != null) {
-            return xhb.s(new xhb(str, (List) null));
+    static {
+        utb.y(utb.o(tjd.class, utb.s(utb.o(tjd.class, new mid(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-        te6.i("applicationId cannot be null");
-        return null;
+        throw new ClassCastException();
     }
 }

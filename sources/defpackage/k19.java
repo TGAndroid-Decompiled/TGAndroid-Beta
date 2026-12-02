@@ -1,70 +1,88 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.util.HashMap;
-public final class k19 implements u44 {
-    public final byte a;
-    public final HashMap b;
-    public final HashMap c;
+import java.io.IOException;
+public final class k19 implements ky9 {
+    public final int a;
+    public final boolean b;
+    public final m19 c;
 
-    public k19(byte b) {
-        this.a = b;
-        switch (b) {
-            case 2:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                return;
-            case 3:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                return;
-            default:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                return;
-        }
+    public k19(m19 m19Var, int i, boolean z) {
+        this.c = m19Var;
+        this.a = i;
+        this.b = z;
     }
 
     @Override
-    public final u44 a(Class cls, hv7 hv7Var) {
-        byte b = this.a;
-        HashMap hashMap = this.c;
-        HashMap hashMap2 = this.b;
-        switch (b) {
-            case 1:
-                hashMap2.put(cls, hv7Var);
-                hashMap.remove(cls);
-                return this;
-            case 2:
-                hashMap2.put(cls, hv7Var);
-                hashMap.remove(cls);
-                return this;
-            default:
-                hashMap2.put(cls, hv7Var);
-                hashMap.remove(cls);
-                return this;
+    public final int a() {
+        if (this.b) {
+            return 4;
         }
+        return 0;
     }
 
-    public final void b(Object obj, ByteArrayOutputStream byteArrayOutputStream) {
-        HashMap hashMap = this.c;
-        HashMap hashMap2 = this.b;
-        j19 j19Var = new j19(byteArrayOutputStream, hashMap2, hashMap);
-        if (obj == null) {
+    @Override
+    public final void g() {
+        int i = this.a;
+        m19 m19Var = this.c;
+        m19Var.M[i].C();
+        o17 o17Var = m19Var.y;
+        int v3 = m19Var.d.v3(m19Var.W);
+        IOException iOException = (IOException) o17Var.d;
+        if (iOException == null) {
+            ne6 ne6Var = (ne6) o17Var.c;
+            if (ne6Var != null) {
+                if (v3 == Integer.MIN_VALUE) {
+                    v3 = ne6Var.a;
+                }
+                IOException iOException2 = ne6Var.e;
+                if (iOException2 != null && ne6Var.f > v3) {
+                    throw iOException2;
+                }
+                return;
+            }
             return;
         }
-        hv7 hv7Var = (hv7) hashMap2.get(obj.getClass());
-        if (hv7Var != null) {
-            hv7Var.a(obj, j19Var);
-            return;
-        }
-        Class<?> cls = obj.getClass();
-        throw new RuntimeException("No encoder for " + cls);
+        throw iOException;
     }
 
-    public k19(HashMap hashMap, HashMap hashMap2) {
-        this.a = (byte) 0;
-        this.b = hashMap;
-        this.c = hashMap2;
+    @Override
+    public final boolean i() {
+        m19 m19Var = this.c;
+        if (!m19Var.C() && m19Var.M[this.a].A(m19Var.j0)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int m(long j) {
+        m19 m19Var = this.c;
+        if (m19Var.C()) {
+            return 0;
+        }
+        int i = this.a;
+        m19Var.v(i);
+        iy9 iy9Var = m19Var.M[i];
+        int x = iy9Var.x(j, m19Var.j0);
+        iy9Var.L(x);
+        if (x == 0) {
+            m19Var.x(i);
+        }
+        return x;
+    }
+
+    @Override
+    public final int p(em4 em4Var, rb3 rb3Var, int i) {
+        m19 m19Var = this.c;
+        if (m19Var.C()) {
+            return -3;
+        }
+        int i2 = this.a;
+        m19Var.v(i2);
+        int F = m19Var.M[i2].F(em4Var, rb3Var, i, m19Var.j0);
+        if (F == -3) {
+            m19Var.x(i2);
+        }
+        return F;
     }
 }

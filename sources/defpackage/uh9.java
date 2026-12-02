@@ -1,32 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class uh9 extends a8 {
-    public final int W;
-    public long a0;
-    public sh9 b0;
+import android.animation.ValueAnimator;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+public final class uh9 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final yi9 b;
 
-    public uh9(int i, atb atbVar, Context context) {
-        super(0, atbVar, context, false, false);
-        this.W = i;
-        setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
-        c(etb.E8, etb.F8);
-        setIconColor(-1);
-        this.c.setTranslationX(gl.M(2.0f));
-        this.c.setScaleX(1.2f);
-        this.c.setScaleY(1.2f);
-        a(2);
-        setBackground(null);
-        this.c.addOnAttachStateChangeListener(new wc(this, (byte) 16));
+    public uh9(yi9 yi9Var, byte b) {
+        this.a = b;
+        this.b = yi9Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = gl.M(250.0f);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int i;
+        byte b = this.a;
+        yi9 yi9Var = this.b;
+        switch (b) {
+            case 0:
+                yi9Var.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yi9Var.u0();
+                return;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yi9Var.U = floatValue;
+                yi9Var.S.setAlpha(floatValue);
+                yi9Var.S.setScaleX(ol.S1(0.6f, 1.0f, floatValue));
+                yi9Var.S.setScaleY(ol.S1(0.6f, 1.0f, floatValue));
+                FrameLayout frameLayout = yi9Var.S;
+                if (floatValue > 0.0f) {
+                    i = 0;
+                } else {
+                    i = 4;
+                }
+                frameLayout.setVisibility(i);
+                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) yi9Var.S.getLayoutParams();
+                layoutParams.rightMargin = ol.V1(floatValue, -yi9Var.S.getMeasuredWidth(), ol.M(-4.0f));
+                yi9Var.S.setLayoutParams(layoutParams);
+                return;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
     }
 }

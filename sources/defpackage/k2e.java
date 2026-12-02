@@ -1,14 +1,17 @@
 package defpackage;
+public final class k2e implements xv7 {
+    public static final k2e a = new Object();
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-public abstract class k2e {
-    public static List a(List list) {
-        if (list == null) {
-            return Collections.EMPTY_LIST;
+    static {
+        utb.y(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, new mid(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-        return DesugarCollections.unmodifiableList(new ArrayList(list));
+        throw new ClassCastException();
     }
 }

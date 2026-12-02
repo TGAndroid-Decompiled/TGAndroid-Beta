@@ -1,50 +1,33 @@
 package defpackage;
-public final class kpd extends ppd {
-    public final transient int c;
-    public final transient int d;
-    public final ppd e;
+public final class kpd extends cpd {
+    public final i39 a;
 
-    public kpd(ppd ppdVar, int i, int i2) {
-        this.e = ppdVar;
-        this.c = i;
-        this.d = i2;
+    public kpd(i39 i39Var) {
+        this.a = i39Var;
     }
 
     @Override
-    public final Object get(int i) {
-        raf.a(i, this.d);
-        return this.e.get(i + this.c);
+    public final Object a() {
+        return this.a;
     }
 
     @Override
-    public final int i() {
-        return this.e.j() + this.c + this.d;
-    }
-
-    @Override
-    public final int j() {
-        return this.e.j() + this.c;
-    }
-
-    @Override
-    public final boolean l() {
+    public final boolean b() {
         return true;
     }
 
-    @Override
-    public final Object[] m() {
-        return this.e.m();
+    public final boolean equals(Object obj) {
+        if (obj instanceof kpd) {
+            return this.a.equals(((kpd) obj).a);
+        }
+        return false;
     }
 
-    @Override
-    public final ppd subList(int i, int i2) {
-        raf.c(i, i2, this.d);
-        int i3 = this.c;
-        return this.e.subList(i + i3, i2 + i3);
+    public final int hashCode() {
+        return this.a.hashCode() + 1502476572;
     }
 
-    @Override
-    public final int size() {
-        return this.d;
+    public final String toString() {
+        return jg4.y("Optional.of(", this.a.toString(), ")");
     }
 }

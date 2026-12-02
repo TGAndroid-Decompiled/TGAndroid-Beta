@@ -1,67 +1,153 @@
 package defpackage;
 
-import java.io.IOException;
-public final class l73 implements qd6 {
-    public final o73 a;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Paint;
+import android.os.Build;
+import android.text.InputFilter;
+import android.text.SpannableStringBuilder;
+import android.view.ActionMode;
+import android.view.GestureDetector;
+import android.view.Menu;
+import android.view.MotionEvent;
+import java.util.HashSet;
+public abstract class l73 extends zv3 implements ptb {
+    public final stb f2;
+    public final nz3 g2;
+    public Runnable h2;
+    public int i2;
 
-    public l73(o73 o73Var) {
-        this.a = o73Var;
+    public l73(int i, stb stbVar, Context context) {
+        super(context, stbVar);
+        this.f2 = stbVar;
+        this.g2 = new nz3(getContext(), new GestureDetector.SimpleOnGestureListener());
+        setBackground(null);
+        setIncludeFontPadding(true);
+        setShowSoftInputOnFocus(false);
+        setSingleLine(false);
+        setMaxLines(50);
+        this.i2 = i;
+        setFilters(new InputFilter[]{new InputFilter.LengthFilter(i)});
+        setTextSize(1, 22.0f);
+        setGravity(80);
+        setPadding(ol.M(18.0f), ol.M(4.0f), ol.M(18.0f), ol.M(12.0f));
+        vub.X(this, xtb.Le, stbVar);
+        vub.G(this, xtb.Yc, stbVar);
+        vub.C(this, xtb.lg, stbVar);
+        int i2 = xtb.Me;
+        vub.l(this, 34, i2, stbVar);
+        vub.D(this, i2, stbVar);
+        vub.l(this, 30, xtb.Ne, stbVar);
+        vub.l(this, 36, xtb.mg, stbVar);
+        if (Build.VERSION.SDK_INT >= 28) {
+            setFallbackLineSpacing(false);
+        }
+        setOnFocusChangeListener(new rt0((ea2) this, (byte) 4));
+        setTextIsSelectable(true);
+        setLongClickable(false);
+        setFocusableInTouchMode(false);
     }
 
-    public final void a() {
-        long j;
-        o73 o73Var = this.a;
-        synchronized (qnd.b) {
-            if (qnd.c) {
-                j = qnd.d;
+    public final void K() {
+        setLongClickable(false);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(getText());
+        if (((qa[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), qa.class)).length == 0) {
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("x");
+            qa qaVar = new qa(this.f2);
+            ValueAnimator ofInt = ValueAnimator.ofInt(qaVar.f, 255);
+            ofInt.addUpdateListener(new pa(qaVar, this, (byte) 0));
+            ofInt.setDuration(200L);
+            ofInt.start();
+            spannableStringBuilder2.setSpan(qaVar, 0, spannableStringBuilder2.length(), 33);
+            setText(getText().append((CharSequence) spannableStringBuilder2));
+        }
+    }
+
+    public final void L(boolean z) {
+        qa[] qaVarArr;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(getText());
+        for (qa qaVar : (qa[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), qa.class)) {
+            yw2 yw2Var = new yw2(this, qaVar, (byte) 22);
+            if (z) {
+                setCursorVisible(false);
+                ValueAnimator ofInt = ValueAnimator.ofInt(qaVar.f, 0);
+                ofInt.addUpdateListener(new pa(qaVar, this, (byte) 1));
+                ofInt.addListener(new h0(yw2Var, (byte) 4));
+                ofInt.setDuration(200L);
+                ofInt.start();
             } else {
-                j = -9223372036854775807L;
+                yw2Var.run();
             }
         }
-        o73Var.N = j;
-        o73Var.z(true);
     }
 
     @Override
-    public final rd6 f2(td6 td6Var, long j, long j2, IOException iOException, int i) {
-        s28 s28Var = (s28) td6Var;
-        o73 o73Var = this.a;
-        jp jpVar = o73Var.r;
-        nd6 nd6Var = new nd6(s28Var.a, s28Var.b, j);
-        b7b b7bVar = s28Var.d;
-        nd6Var.d = b7bVar.c;
-        nd6Var.e = b7bVar.d;
-        nd6Var.f = j2;
-        nd6Var.g = b7bVar.b;
-        jpVar.s(new od6(nd6Var), s28Var.c, iOException, true);
-        o73Var.n.getClass();
-        o73Var.y(iOException);
-        return u07.y;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (((GestureDetector) this.g2.b).onTouchEvent(motionEvent) && !isLongClickable()) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    public int getEditTextSelectionEnd() {
+        int selectionEnd = getSelectionEnd();
+        if (selectionEnd < 0) {
+            return 0;
+        }
+        return selectionEnd;
+    }
+
+    public int getEditTextSelectionStart() {
+        int selectionStart = getSelectionStart();
+        if (selectionStart < 0) {
+            return 0;
+        }
+        return selectionStart;
+    }
+
+    public Paint.FontMetricsInt getFontMetricsInt() {
+        return getPaint().getFontMetricsInt();
     }
 
     @Override
-    public final void g0(td6 td6Var, long j, long j2) {
-        s28 s28Var = (s28) td6Var;
-        o73 o73Var = this.a;
-        nd6 nd6Var = new nd6(s28Var.a, s28Var.b, j);
-        b7b b7bVar = s28Var.d;
-        nd6Var.d = b7bVar.c;
-        nd6Var.e = b7bVar.d;
-        nd6Var.f = j2;
-        nd6Var.g = b7bVar.b;
-        od6 od6Var = new od6(nd6Var);
-        o73Var.n.getClass();
-        o73Var.r.p(od6Var, s28Var.c);
-        o73Var.N = ((Long) s28Var.f).longValue() - j;
-        o73Var.z(true);
+    public final void o(ActionMode actionMode, Menu menu) {
+        menu.clear();
+        menu.add(2131296496, 2131296496, 0, pf6.M0(2131751555, null));
     }
 
     @Override
-    public final void w(td6 td6Var, long j, long j2, boolean z) {
-        this.a.x((s28) td6Var, j, j2);
+    public final void onSelectionChanged(int i, int i2) {
+        super.onSelectionChanged(i, i2);
+        if (hasSelection() && ((qa[]) getText().getSpans(i, i2, qa.class)).length != 0) {
+            setSelection(i, i2 - 1);
+        }
+    }
+
+    public void setMaxLength(int i) {
+        if (this.i2 != i) {
+            this.i2 = i;
+            setFilters(new InputFilter[]{new InputFilter.LengthFilter(i)});
+        }
+    }
+
+    public void setOnFocused(Runnable runnable) {
+        this.h2 = runnable;
     }
 
     @Override
-    public final void W0(td6 td6Var, long j, long j2, int i) {
+    public final void updateColors() {
+        stb stbVar = this.f2;
+        try {
+            setHintColor(xtb.v0(xtb.Me, stbVar));
+            setCursorColor(xtb.v0(xtb.Ne, stbVar));
+            setHandlesColor(xtb.v0(xtb.mg, stbVar));
+            invalidate();
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

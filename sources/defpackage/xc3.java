@@ -1,26 +1,26 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class xc3 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final fd3 b;
+import java.util.ArrayDeque;
+public final class xc3 {
+    public final byte[] a = new byte[8];
+    public final ArrayDeque b = new ArrayDeque();
+    public final djc c = new djc();
+    public nz3 d;
+    public byte e;
+    public int f;
+    public long g;
 
-    public xc3(fd3 fd3Var, zc9 zc9Var, byte b) {
-        this.a = b;
-        this.b = fd3Var;
+    public final boolean a(defpackage.bd3 r39) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xc3.a(bd3):boolean");
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        fd3 fd3Var = this.b;
-        switch (b) {
-            case 0:
-                fd3Var.Q();
-                return;
-            default:
-                fd3Var.M();
-                return;
+    public final long b(bd3 bd3Var, int i) {
+        byte[] bArr = this.a;
+        bd3Var.c(bArr, 0, i, false);
+        long j = 0;
+        for (int i2 = 0; i2 < i; i2++) {
+            j = (j << 8) | (bArr[i2] & 255);
         }
+        return j;
     }
 }

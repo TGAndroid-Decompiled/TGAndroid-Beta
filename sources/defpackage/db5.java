@@ -1,96 +1,102 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-public final class db5 implements ed, bz5 {
-    public final kb5 a;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.LaunchActivity;
+public final class db5 extends FrameLayout {
+    public final Rect a;
+    public final RectF b;
+    final Path c;
+    public final ed5 d;
 
-    public db5(kb5 kb5Var) {
-        this.a = kb5Var;
+    public db5(ed5 ed5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.d = ed5Var;
+        this.a = new Rect();
+        this.b = new RectF();
+        this.c = new Path();
     }
 
     @Override
-    public final void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3) {
-        TLObject M0;
-        jc5 jc5Var = this.a.b;
-        yd2 yd2Var = jc5Var.P2;
-        k5 k5Var = jc5Var.j1;
-        if (yd2Var != null) {
-            boolean z4 = inputPeer instanceof TLRPC.TL_inputPeerUser;
-            if (z4) {
-                M0 = fg7.s1(k5Var.a).X1(Long.valueOf(inputPeer.user_id));
-            } else if (inputPeer instanceof TLRPC.TL_inputPeerChat) {
-                M0 = fg7.s1(k5Var.a).M0(Long.valueOf(inputPeer.chat_id));
-            } else {
-                M0 = fg7.s1(k5Var.a).M0(Long.valueOf(inputPeer.channel_id));
-            }
-            TLObject tLObject = M0;
-            if (jc5Var.P2.k()) {
-                jc5Var.X0().k(0L, 37, tLObject, jc5Var.O2, null, null);
-                if (inputPeer instanceof TLRPC.TL_inputPeerChannel) {
-                    TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
-                    jc5Var.q2 = tL_peerChannel;
-                    tL_peerChannel.channel_id = inputPeer.channel_id;
-                } else if (z4) {
-                    TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                    jc5Var.q2 = tL_peerUser;
-                    tL_peerUser.user_id = inputPeer.user_id;
-                } else if (inputPeer instanceof TLRPC.TL_inputPeerChat) {
-                    TLRPC.TL_peerChat tL_peerChat = new TLRPC.TL_peerChat();
-                    jc5Var.q2 = tL_peerChat;
-                    tL_peerChat.chat_id = inputPeer.chat_id;
-                }
-                jc5Var.N2 = inputPeer;
-                TLRPC.ChatFull N0 = fg7.s1(k5Var.a).N0(jc5Var.U0());
-                if (N0 != null) {
-                    N0.groupcall_default_join_as = jc5Var.q2;
-                    boolean z5 = N0 instanceof TLRPC.TL_chatFull;
-                    int i = N0.flags;
-                    if (z5) {
-                        N0.flags = i | 32768;
-                    } else {
-                        N0.flags = i | 67108864;
-                    }
-                }
-                TL_phone.saveDefaultGroupCallJoinAs savedefaultgroupcalljoinas = new TL_phone.saveDefaultGroupCallJoinAs();
-                savedefaultgroupcalljoinas.peer = fg7.l1(jc5Var.O2);
-                savedefaultgroupcalljoinas.join_as = inputPeer;
-                ConnectionsManager.getInstance(k5Var.a).sendRequest(savedefaultgroupcalljoinas, new ag2((byte) 0));
-                jc5Var.z1();
-            } else if (VoIPService.getSharedInstance() != null && z) {
-                TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) jc5Var.P2.d.f(z77.B1(jc5Var.q2));
-                VoIPService.getSharedInstance().setGroupCallPeer(inputPeer);
-                jc5Var.r2 = tLObject;
+    public final void dispatchDraw(Canvas canvas) {
+        View view;
+        fe5 fe5Var;
+        ed5 ed5Var = this.d;
+        bb5 bb5Var = ed5Var.h1;
+        if (ed5Var.S3 != 1.0f) {
+            if (ed5Var.I4 != null && ed5Var.M4) {
+                canvas.save();
+                float measuredHeight = (ed5Var.I4.getAvatarImageView().getMeasuredHeight() / 2.0f) * (getMeasuredHeight() / ed5Var.I4.getAvatarImageView().getMeasuredHeight());
+                float f = ed5Var.S3;
+                int M = (int) ((ol.M(13.0f) * f) + ((1.0f - ed5Var.S3) * measuredHeight));
+                int i = (int) ((1.0f - f) * measuredHeight);
+                ed5Var.I4.getAvatarWavesDrawable().a(canvas, ed5Var.I4.getAvatarImageView().getMeasuredHeight() / 2, ed5Var.I4.getAvatarImageView().getMeasuredHeight() / 2, this);
+                ed5Var.I4.getAvatarImageView().getImageReceiver().i0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                ed5Var.I4.getAvatarImageView().t(M, M, i, i);
+                ed5Var.I4.getAvatarImageView().getImageReceiver().h(canvas, null);
+                ed5Var.I4.getAvatarImageView().setRoundRadius(ed5Var.I4.getAvatarImageView().getMeasuredHeight() / 2);
+                canvas.restore();
+            } else if (ed5Var.L4 != null && ed5Var.K4 == null && ed5Var.A4) {
+                canvas.save();
+                float measuredHeight2 = (ed5Var.L4.getAvatarImageView().getMeasuredHeight() / 2.0f) * (getMeasuredHeight() / ed5Var.L4.getAvatarImageView().getMeasuredHeight());
+                float f2 = ed5Var.S3;
+                int M2 = (int) ((ol.M(13.0f) * f2) + ((1.0f - ed5Var.S3) * measuredHeight2));
+                int i2 = (int) ((1.0f - f2) * measuredHeight2);
+                ed5Var.L4.getAvatarImageView().getImageReceiver().i0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                ed5Var.L4.getAvatarImageView().t(M2, M2, i2, i2);
+                ed5Var.L4.getAvatarImageView().getImageReceiver().h(canvas, null);
+                ed5Var.L4.getAvatarImageView().setRoundRadius(ed5Var.L4.getAvatarImageView().getMeasuredHeight() / 2);
+                canvas.restore();
             }
         }
+        bb5Var.setAlpha(ed5Var.S3);
+        this.c.reset();
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, getMeasuredHeight(), getMeasuredWidth());
+        this.c.addRoundRect(rectF, new float[]{ol.M(13.0f), ol.M(13.0f), ol.M(13.0f), ol.M(13.0f), 0.0f, 0.0f, 0.0f, 0.0f}, Path.Direction.CCW);
+        canvas.save();
+        canvas.clipPath(this.c);
+        if (bb5Var.j1) {
+            for (int i3 = 0; i3 < bb5Var.getChildCount(); i3++) {
+                view = bb5Var.getChildAt(i3);
+                if (view instanceof my8) {
+                    break;
+                }
+            }
+        }
+        view = null;
+        if (view != null && (fe5Var = ed5Var.K4) != null && fe5Var.w && !ed5Var.r4) {
+            canvas.save();
+            Rect rect = this.a;
+            rect.setEmpty();
+            bb5Var.getChildVisibleRect(view, rect, null);
+            int i4 = rect.left;
+            if (i4 < (-bb5Var.getMeasuredWidth())) {
+                i4 += bb5Var.getMeasuredWidth() << 1;
+            } else if (i4 > bb5Var.getMeasuredWidth()) {
+                i4 -= bb5Var.getMeasuredWidth() << 1;
+            }
+            canvas.translate(i4, 0.0f);
+            ed5Var.K4.draw(canvas);
+            canvas.restore();
+        }
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final void r(hd hdVar, int i) {
-        kb5 kb5Var = this.a;
-        jc5 jc5Var = kb5Var.b;
-        yd2 yd2Var = jc5Var.P2;
-        k5 k5Var = jc5Var.j1;
-        if (yd2Var.k()) {
-            int i2 = k5Var.a;
-            int i3 = k5Var.a;
-            TLRPC.ChatFull N0 = fg7.s1(i2).N0(jc5Var.U0());
-            if (N0 != null) {
-                N0.flags &= -2097153;
-                N0.call = null;
-                or7.f(i3).k(or7.v2, Long.valueOf(jc5Var.U0()), Long.valueOf(jc5Var.P2.b.id), Boolean.FALSE);
-            }
-            TL_phone.discardGroupCall discardgroupcall = new TL_phone.discardGroupCall();
-            yd2 yd2Var2 = jc5Var.P2;
-            discardgroupcall.call = yd2Var2.h(yd2Var2.a);
-            ConnectionsManager.getInstance(i3).sendRequest(discardgroupcall, new l45(kb5Var, (byte) 2));
-        } else if (VoIPService.getSharedInstance() != null) {
-            VoIPService.getSharedInstance().hangUp(1);
-        }
-        jc5Var.dismiss();
-        or7.e().k(or7.u2, new Object[0]);
+    public final void invalidate() {
+        super.invalidate();
+        this.d.b.invalidate();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int min = Math.min(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + min, 1073741824));
     }
 }

@@ -1,13 +1,23 @@
 package defpackage;
 
-import android.content.ClipData;
-import android.view.ContentInfo;
-public interface ex2 {
-    int a();
+import java.text.CollationKey;
+import java.text.Collator;
+public final class ex2 extends Collator {
+    @Override
+    public final int compare(String str, String str2) {
+        if (str != null && str2 != null) {
+            return str.compareTo(str2);
+        }
+        return 0;
+    }
 
-    ClipData b();
+    @Override
+    public final CollationKey getCollationKey(String str) {
+        return null;
+    }
 
-    ContentInfo e();
-
-    int f();
+    @Override
+    public final int hashCode() {
+        return 0;
+    }
 }

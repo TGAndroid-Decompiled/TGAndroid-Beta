@@ -1,32 +1,24 @@
 package defpackage;
-
-import java.util.ArrayList;
-public final class ga0 {
+public final class ga0 extends r13 {
     public final String a;
-    public final ArrayList b;
+    public final String b;
 
-    public ga0(String str, ArrayList arrayList) {
-        if (str != null) {
-            this.a = str;
-            this.b = arrayList;
-            return;
-        }
-        u5d.j("Null userAgent");
-        throw null;
+    public ga0(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof ga0) {
-                ga0 ga0Var = (ga0) obj;
-                if (this.a.equals(ga0Var.a) && this.b.equals(ga0Var.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof r13) {
+            ga0 ga0Var = (ga0) ((r13) obj);
+            if (this.a.equals(ga0Var.a) && this.b.equals(ga0Var.b)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
@@ -34,6 +26,9 @@ public final class ga0 {
     }
 
     public final String toString() {
-        return "HeartBeatResult{userAgent=" + this.a + ", usedDates=" + this.b + "}";
+        StringBuilder sb = new StringBuilder("RolloutVariant{rolloutId=");
+        sb.append(this.a);
+        sb.append(", variantId=");
+        return z00.k(sb, this.b, "}");
     }
 }

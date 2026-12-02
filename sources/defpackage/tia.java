@@ -1,36 +1,39 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.widget.FrameLayout;
-public final class tia extends AnimatorListenerAdapter {
+import android.os.Build;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.WindowInsets;
+public final class tia implements a25, lw7, k8, b25 {
     public final byte a;
-    public final boolean b;
-    public final jja c;
+    public final zja b;
 
-    public tia(jja jjaVar, boolean z, byte b) {
+    public tia(zja zjaVar, byte b) {
         this.a = b;
-        this.c = jjaVar;
-        this.b = z;
+        this.b = zjaVar;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
+    public final int g() {
+        return xtb.v0(xtb.d6, this.b.H0);
+    }
+
+    @Override
+    public final void j(KeyEvent keyEvent) {
+        m8 m8Var;
+        m8 m8Var2;
         byte b = this.a;
-        jja jjaVar = this.c;
+        zja zjaVar = this.b;
         switch (b) {
-            case 0:
-                AnimatorSet[] animatorSetArr = jjaVar.K1;
-                AnimatorSet animatorSet = animatorSetArr[0];
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    animatorSetArr[0] = null;
+            case 2:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = zjaVar.A2) != null && m8Var.isShowing()) {
+                    zjaVar.A2.d(true);
                     return;
                 }
                 return;
             default:
-                if (animator.equals(jjaVar.u1)) {
-                    jjaVar.u1 = null;
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var2 = zjaVar.A2) != null && m8Var2.isShowing()) {
+                    zjaVar.A2.d(true);
                     return;
                 }
                 return;
@@ -38,39 +41,27 @@ public final class tia extends AnimatorListenerAdapter {
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        jja jjaVar = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet[] animatorSetArr = jjaVar.K1;
-                AnimatorSet animatorSet = animatorSetArr[0];
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    if (!z) {
-                        jjaVar.J1[0].setVisibility(4);
-                    }
-                    animatorSetArr[0] = null;
-                    return;
-                }
-                return;
-            default:
-                FrameLayout frameLayout = jjaVar.m1;
-                if (animator.equals(jjaVar.u1)) {
-                    if (!z) {
-                        jjaVar.i1.setVisibility(4);
-                        FrameLayout frameLayout2 = jjaVar.T1;
-                        if (frameLayout2 != null && frameLayout == null) {
-                            frameLayout2.setVisibility(4);
-                        }
-                        jjaVar.l1.setVisibility(4);
-                    } else if (frameLayout != null) {
-                        frameLayout.setVisibility(4);
-                    }
-                    jjaVar.u1 = null;
-                    return;
-                }
-                return;
+    public final void o(int i) {
+        zja zjaVar = this.b;
+        us3 us3Var = zjaVar.F2;
+        if (Build.VERSION.SDK_INT >= 31 && us3Var != null) {
+            if (b0e.a(i, 4)) {
+                us3Var.h(zjaVar.V0.e());
+            }
+            us3Var.e(zjaVar.K2, zjaVar.b.getWidth(), zjaVar.b.getHeight());
         }
+    }
+
+    @Override
+    public final e9d p0(View view, e9d e9dVar) {
+        WindowInsets g = e9dVar.g();
+        zja zjaVar = this.b;
+        zjaVar.m0(g);
+        fu5 f = e9dVar.a.f(519);
+        if (!zjaVar.x2.equals(f)) {
+            zjaVar.x2 = f;
+            zjaVar.c.requestLayout();
+        }
+        return e9d.b;
     }
 }

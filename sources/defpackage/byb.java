@@ -1,28 +1,44 @@
 package defpackage;
+public interface byb {
+    void B0(float f, int i);
 
-import org.telegram.tgnet.TLObject;
-public final class byb implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+    void C(long j, boolean z);
 
-    public byb(byte b, Object obj, Object obj2, TLObject tLObject) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = tLObject;
-    }
+    void E1(float f);
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.byb.run():void");
-    }
+    void H0(float f);
 
-    public byb(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-    }
+    void O1(float f, int i);
+
+    void P1(float f);
+
+    void S1();
+
+    void V();
+
+    void X(boolean z, float f);
+
+    void Z1(float f);
+
+    void b2(int i, long j);
+
+    void c1(long j);
+
+    void e1(boolean z);
+
+    void g2(long j);
+
+    void j(int i);
+
+    void m0(float f);
+
+    void p1(float f, int i);
+
+    void s1(float f);
+
+    void t(float f);
+
+    void v0(boolean z);
+
+    void y(float f);
 }

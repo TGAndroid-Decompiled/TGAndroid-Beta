@@ -1,56 +1,54 @@
 package defpackage;
 
-import android.os.Build;
+import android.util.JsonReader;
+import android.util.JsonToken;
+import java.io.BufferedReader;
+import java.io.IOException;
 public final class bb0 {
-    public final boolean a;
+    public final long a;
 
-    public bb0(boolean z) {
-        String str = Build.VERSION.RELEASE;
-        String str2 = Build.VERSION.CODENAME;
-        if (str != null) {
-            if (str2 != null) {
-                this.a = z;
-                return;
-            } else {
-                u5d.j("Null osCodeName");
-                throw null;
+    public bb0(long j) {
+        this.a = j;
+    }
+
+    public static bb0 a(BufferedReader bufferedReader) {
+        bb0 bb0Var;
+        JsonReader jsonReader = new JsonReader(bufferedReader);
+        try {
+            jsonReader.beginObject();
+            while (jsonReader.hasNext()) {
+                if (jsonReader.nextName().equals("nextRequestWaitMillis")) {
+                    if (jsonReader.peek() == JsonToken.STRING) {
+                        bb0Var = new bb0(Long.parseLong(jsonReader.nextString()));
+                    } else {
+                        bb0Var = new bb0(jsonReader.nextLong());
+                    }
+                    return bb0Var;
+                }
+                jsonReader.skipValue();
             }
+            throw new IOException("Response is missing nextRequestWaitMillis field.");
+        } finally {
+            jsonReader.close();
         }
-        u5d.j("Null osRelease");
-        throw null;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof bb0) {
-                bb0 bb0Var = (bb0) obj;
-                String str = Build.VERSION.RELEASE;
-                if (str.equals(str)) {
-                    String str2 = Build.VERSION.CODENAME;
-                    if (str2.equals(str2) && this.a == bb0Var.a) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if ((obj instanceof bb0) && this.a == ((bb0) obj).a) {
+            return true;
+        }
+        return false;
     }
 
     public final int hashCode() {
-        int i;
-        int hashCode = (((Build.VERSION.RELEASE.hashCode() ^ 1000003) * 1000003) ^ Build.VERSION.CODENAME.hashCode()) * 1000003;
-        if (this.a) {
-            i = 1231;
-        } else {
-            i = 1237;
-        }
-        return hashCode ^ i;
+        long j = this.a;
+        return 1000003 ^ ((int) ((j >>> 32) ^ j));
     }
 
     public final String toString() {
-        return "OsData{osRelease=" + Build.VERSION.RELEASE + ", osCodeName=" + Build.VERSION.CODENAME + ", isRooted=" + this.a + "}";
+        return ny6.p(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
     }
 }

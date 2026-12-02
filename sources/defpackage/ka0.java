@@ -1,40 +1,26 @@
 package defpackage;
-public final class ka0 {
+public final class ka0 extends w13 {
     public final String a;
-    public final String b;
 
-    public ka0(String str, String str2) {
+    public ka0(String str) {
         this.a = str;
-        if (str2 != null) {
-            this.b = str2;
-        } else {
-            u5d.j("Null version");
-            throw null;
-        }
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof ka0) {
-                ka0 ka0Var = (ka0) obj;
-                if (this.a.equals(ka0Var.a) && this.b.equals(ka0Var.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof w13) {
+            return this.a.equals(((ka0) ((w13) obj)).a);
+        }
+        return false;
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+        return 1000003 ^ this.a.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("LibraryVersion{libraryName=");
-        sb.append(this.a);
-        sb.append(", version=");
-        return m00.k(sb, this.b, "}");
+        return z00.k(new StringBuilder("User{identifier="), this.a, "}");
     }
 }

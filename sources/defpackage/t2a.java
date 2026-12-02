@@ -1,12 +1,13 @@
 package defpackage;
+public final class t2a extends yd3 {
+    public final yk3 F;
 
-import android.text.style.ClickableSpan;
-import android.widget.TextView;
-public final class t2a implements qhc {
+    public t2a(yk3 yk3Var) {
+        this.F = yk3Var;
+    }
+
     @Override
-    public final void a(Object obj, Object obj2, Object obj3) {
-        ClickableSpan clickableSpan = (ClickableSpan) obj;
-        TextView textView = (TextView) obj2;
-        Runnable runnable = (Runnable) obj3;
+    public final void P(pd9 pd9Var) {
+        this.F.invalidate();
     }
 }

@@ -1,207 +1,390 @@
 package defpackage;
 
-import android.text.Spannable;
-import android.text.SpannableString;
-import android.text.Spanned;
-import android.text.style.CharacterStyle;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-public abstract class pl2 {
-    public static int c;
-    public static final or8 a = new or8(new x22((byte) 15), new x22((byte) 16));
-    public static final LinkedHashMap b = new LinkedHashMap(8, 0.75f, true);
-    public static final Object d = new Object();
-    public static final ArrayList e = new ArrayList();
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.p;
+public final class pl2 implements TextWatcher {
+    public final byte a;
+    public int b;
+    public int c;
+    public final Object d;
 
-    public static void a(Spannable spannable, int i, int i2, l56 l56Var) {
-        Object[] spans;
-        il2[] il2VarArr;
-        Object[] spans2;
-        nl2[] nl2VarArr;
-        if (i != i2) {
-            boolean z = spannable instanceof jl2;
-            if (z) {
-                int i3 = jl2.b;
-                spans = ((jl2) spannable).c(i, i2, il2.class);
-            } else {
-                spans = spannable.getSpans(i, i2, il2.class);
-            }
-            for (il2 il2Var : (il2[]) spans) {
-                d(spannable, i, i2, il2Var);
-                spannable.removeSpan(il2Var);
-            }
-            if (z) {
-                int i4 = jl2.b;
-                spans2 = ((jl2) spannable).c(i, i2, nl2.class);
-            } else {
-                spans2 = spannable.getSpans(i, i2, nl2.class);
-            }
-            for (nl2 nl2Var : (nl2[]) spans2) {
-                d(spannable, i, i2, nl2Var);
-                spannable.removeSpan(nl2Var);
-            }
-            if (l56Var != null) {
-                int[] b2 = l56Var.b();
-                for (int i5 = 0; i5 < b2.length; i5 += 3) {
-                    int i6 = b2[i5] + i;
-                    int i7 = b2[i5 + 1] + i;
-                    int i8 = b2[i5 + 2];
-                    if (i6 >= i && i7 <= i2 && i6 < i7) {
-                        int i9 = i8 & 255;
-                        if (i9 != 0) {
-                            spannable.setSpan(new il2(i9), i6, i7, 33);
-                        }
-                        if ((i8 & 768) != 0) {
-                            spannable.setSpan(new nl2(i8), i6, i7, 33);
-                        }
-                    }
-                }
-            }
-        }
+    public pl2(ql2 ql2Var, int i, int i2) {
+        this.a = (byte) 0;
+        this.d = ql2Var;
+        this.b = i;
+        this.c = i2;
     }
 
-    public static SpannableString b(CharSequence charSequence, String str) {
-        boolean z;
-        if (charSequence == null) {
-            charSequence = "";
-        }
-        String b2 = or8.b(str);
-        if (!b2.isEmpty() && charSequence.length() != 0) {
-            String charSequence2 = charSequence.toString();
-            hl2 hl2Var = new hl2(b2, charSequence2);
-            if (!(charSequence instanceof Spanned) && charSequence2.length() <= 65536) {
-                z = true;
-            } else {
-                z = false;
-            }
-            LinkedHashMap linkedHashMap = b;
-            synchronized (linkedHashMap) {
-                if (z) {
-                    SpannableString spannableString = (SpannableString) linkedHashMap.get(hl2Var);
-                    if (spannableString != null) {
-                        return spannableString;
-                    }
-                }
-                jl2 jl2Var = new jl2(charSequence);
-                if (z) {
-                    linkedHashMap.put(hl2Var, jl2Var);
-                    c += charSequence2.length();
-                    while (true) {
-                        LinkedHashMap linkedHashMap2 = b;
-                        if (linkedHashMap2.size() <= 8 && c <= 65536) {
-                            break;
-                        }
-                        Map.Entry entry = (Map.Entry) linkedHashMap2.entrySet().iterator().next();
-                        c -= ((hl2) entry.getKey()).b.length();
-                        linkedHashMap2.remove(entry.getKey());
-                    }
-                }
-                c(jl2Var, 0, jl2Var.length(), b2);
-                return jl2Var;
-            }
-        }
-        return new SpannableString(charSequence);
-    }
-
-    public static void c(Spannable spannable, final int i, final int i2, String str) {
-        ol2 ol2Var;
-        nr8 nr8Var;
-        if (spannable == null) {
-            return;
-        }
-        if (i >= 0 && i2 >= i && i2 <= spannable.length()) {
-            final ll2 ll2Var = new ll2(spannable.subSequence(i, i2).toString());
-            final long j = (i << 32) | (i2 & 4294967295L);
-            synchronized (d) {
-                ArrayList arrayList = e;
-                Iterator it = arrayList.iterator();
-                while (true) {
-                    if (it.hasNext()) {
-                        ol2Var = (ol2) it.next();
-                        Spannable spannable2 = (Spannable) ol2Var.a.get();
-                        if (spannable2 == null) {
-                            it.remove();
-                        } else if (spannable2 == spannable) {
-                            break;
-                        }
-                    } else {
-                        ol2Var = new ol2(spannable);
-                        arrayList.add(ol2Var);
-                        break;
-                    }
-                }
-                ll2 ll2Var2 = (ll2) ol2Var.b.put(Long.valueOf(j), ll2Var);
-                if (ll2Var2 != null && (nr8Var = ll2Var2.b) != null) {
-                    nr8Var.a = null;
-                }
-            }
-            final ol2 ol2Var2 = ol2Var;
-            nr8 d2 = a.d(ll2Var.a, str, new lr8() {
-                @Override
-                public final void a(zo4 zo4Var) {
-                    boolean z;
-                    ol2 ol2Var3 = ol2.this;
-                    long j2 = j;
-                    ll2 ll2Var3 = ll2Var;
-                    int i3 = i;
-                    int i4 = i2;
-                    synchronized (pl2.d) {
-                        Spannable spannable3 = (Spannable) ol2Var3.a.get();
-                        if (spannable3 != null && ol2Var3.b.get(Long.valueOf(j2)) == ll2Var3) {
-                            if ((spannable3 instanceof jl2) && !((jl2) spannable3).a) {
-                                pl2.a(spannable3, i3, i4, (l56) zo4Var.b);
-                                z = true;
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        int length;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        byte b = this.a;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                int i9 = this.c;
+                int i10 = this.b;
+                ql2 ql2Var = (ql2) obj;
+                if (!ql2Var.d && (length = editable.length()) >= 1) {
+                    if (length > 1) {
+                        String obj2 = editable.toString();
+                        ql2Var.d = true;
+                        int i11 = i10;
+                        for (int i12 = 0; i12 < Math.min(i9 - i10, length); i12++) {
+                            if (i12 == 0) {
+                                editable.replace(0, length, obj2.substring(i12, i12 + 1));
                             } else {
-                                z = false;
+                                i11++;
+                                int i13 = i10 + i12;
+                                em2[] em2VarArr = ql2Var.f;
+                                if (i13 < em2VarArr.length) {
+                                    em2VarArr[i13].setText(obj2.substring(i12, i12 + 1));
+                                }
                             }
-                            gl.d3(new fl2(ol2Var3, j2, ll2Var3, i3, i4, z, zo4Var));
+                        }
+                        ql2Var.d = false;
+                        i10 = i11;
+                    }
+                    int i14 = i10 + 1;
+                    if (i14 >= 0) {
+                        em2[] em2VarArr2 = ql2Var.f;
+                        if (i14 < em2VarArr2.length) {
+                            em2 em2Var = em2VarArr2[i14];
+                            em2Var.setSelection(em2Var.length());
+                            ql2Var.f[i14].requestFocus();
                         }
                     }
+                    if ((i10 == i9 - 1 || (i10 == i9 - 2 && length >= 2)) && ql2Var.getCode().length() == i9) {
+                        ql2Var.a();
+                        return;
+                    }
+                    return;
                 }
-            });
-            synchronized (d) {
-                if (ol2Var2.b.get(Long.valueOf(j)) == ll2Var) {
-                    ll2Var.b = d2;
-                } else {
-                    d2.a = null;
+                return;
+            case 1:
+                rl6 rl6Var = (rl6) obj;
+                ol6 ol6Var = rl6Var.b;
+                if (!rl6Var.M) {
+                    int selectionStart = ol6Var.getSelectionStart();
+                    String obj3 = ol6Var.getText().toString();
+                    if (this.b == 3) {
+                        obj3 = obj3.substring(0, this.c).concat(obj3.substring(this.c + 1));
+                        selectionStart--;
+                    }
+                    StringBuilder sb = new StringBuilder(obj3.length());
+                    int i15 = 0;
+                    while (i15 < obj3.length()) {
+                        int i16 = i15 + 1;
+                        String substring = obj3.substring(i15, i16);
+                        if ("0123456789".contains(substring)) {
+                            sb.append(substring);
+                        }
+                        i15 = i16;
+                    }
+                    rl6Var.M = true;
+                    String hintText = ol6Var.getHintText();
+                    if (hintText != null) {
+                        int i17 = 0;
+                        while (true) {
+                            if (i17 < sb.length()) {
+                                if (i17 < hintText.length()) {
+                                    if (hintText.charAt(i17) == ' ') {
+                                        sb.insert(i17, ' ');
+                                        i17++;
+                                        if (selectionStart == i17 && (i2 = this.b) != 2 && i2 != 3) {
+                                            selectionStart++;
+                                        }
+                                    }
+                                    i17++;
+                                } else {
+                                    sb.insert(i17, ' ');
+                                    if (selectionStart == i17 + 1 && (i = this.b) != 2 && i != 3) {
+                                        selectionStart++;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    editable.replace(0, editable.length(), sb);
+                    if (selectionStart >= 0) {
+                        ol6Var.setSelection(Math.min(selectionStart, ol6Var.length()));
+                    }
+                    ol6Var.invalidate();
+                    rl6Var.q();
+                    rl6Var.M = false;
+                    return;
                 }
-            }
-            return;
+                return;
+            case 2:
+                up7 up7Var = (up7) obj;
+                if (!up7Var.u1) {
+                    int selectionStart2 = up7Var.F1.getSelectionStart();
+                    String obj4 = up7Var.F1.getText().toString();
+                    if (this.b == 3) {
+                        obj4 = obj4.substring(0, this.c).concat(obj4.substring(this.c + 1));
+                        selectionStart2--;
+                    }
+                    StringBuilder sb2 = new StringBuilder(obj4.length());
+                    int i18 = 0;
+                    while (i18 < obj4.length()) {
+                        int i19 = i18 + 1;
+                        String substring2 = obj4.substring(i18, i19);
+                        if ("0123456789".contains(substring2)) {
+                            sb2.append(substring2);
+                        }
+                        i18 = i19;
+                    }
+                    up7Var.u1 = true;
+                    String hintText2 = up7Var.F1.getHintText();
+                    if (hintText2 != null) {
+                        int i20 = 0;
+                        while (true) {
+                            if (i20 < sb2.length()) {
+                                if (i20 < hintText2.length()) {
+                                    if (hintText2.charAt(i20) == ' ') {
+                                        sb2.insert(i20, ' ');
+                                        i20++;
+                                        if (selectionStart2 == i20 && (i4 = this.b) != 2 && i4 != 3) {
+                                            selectionStart2++;
+                                        }
+                                    }
+                                    i20++;
+                                } else {
+                                    sb2.insert(i20, ' ');
+                                    if (selectionStart2 == i20 + 1 && (i3 = this.b) != 2 && i3 != 3) {
+                                        selectionStart2++;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    editable.replace(0, editable.length(), sb2);
+                    if (selectionStart2 >= 0) {
+                        tp7 tp7Var = up7Var.F1;
+                        tp7Var.setSelection(Math.min(selectionStart2, tp7Var.length()));
+                    }
+                    up7Var.F1.invalidate();
+                    up7Var.u1 = false;
+                    up7Var.G0();
+                    return;
+                }
+                return;
+            case 3:
+                b68 b68Var = (b68) obj;
+                if (!b68Var.b1) {
+                    ak5 ak5Var = (ak5) b68Var.Z[2];
+                    int selectionStart3 = ak5Var.getSelectionStart();
+                    String obj5 = ak5Var.getText().toString();
+                    if (this.b == 3) {
+                        obj5 = obj5.substring(0, this.c).concat(obj5.substring(this.c + 1));
+                        selectionStart3--;
+                    }
+                    StringBuilder sb3 = new StringBuilder(obj5.length());
+                    int i21 = 0;
+                    while (i21 < obj5.length()) {
+                        int i22 = i21 + 1;
+                        String substring3 = obj5.substring(i21, i22);
+                        if ("0123456789".contains(substring3)) {
+                            sb3.append(substring3);
+                        }
+                        i21 = i22;
+                    }
+                    b68Var.b1 = true;
+                    String hintText3 = ak5Var.getHintText();
+                    if (hintText3 != null) {
+                        int i23 = 0;
+                        while (true) {
+                            if (i23 < sb3.length()) {
+                                if (i23 < hintText3.length()) {
+                                    if (hintText3.charAt(i23) == ' ') {
+                                        sb3.insert(i23, ' ');
+                                        i23++;
+                                        if (selectionStart3 == i23 && (i6 = this.b) != 2 && i6 != 3) {
+                                            selectionStart3++;
+                                        }
+                                    }
+                                    i23++;
+                                } else {
+                                    sb3.insert(i23, ' ');
+                                    if (selectionStart3 == i23 + 1 && (i5 = this.b) != 2 && i5 != 3) {
+                                        selectionStart3++;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    ak5Var.setText(sb3);
+                    if (selectionStart3 >= 0) {
+                        ak5Var.setSelection(Math.min(selectionStart3, ak5Var.length()));
+                    }
+                    ak5Var.invalidate();
+                    b68Var.b1 = false;
+                    return;
+                }
+                return;
+            default:
+                p pVar = (p) obj;
+                if (!pVar.o0) {
+                    ak5 ak5Var2 = (ak5) pVar.f[9];
+                    int selectionStart4 = ak5Var2.getSelectionStart();
+                    String obj6 = ak5Var2.getText().toString();
+                    if (this.b == 3) {
+                        obj6 = obj6.substring(0, this.c).concat(obj6.substring(this.c + 1));
+                        selectionStart4--;
+                    }
+                    StringBuilder sb4 = new StringBuilder(obj6.length());
+                    int i24 = 0;
+                    while (i24 < obj6.length()) {
+                        int i25 = i24 + 1;
+                        String substring4 = obj6.substring(i24, i25);
+                        if ("0123456789".contains(substring4)) {
+                            sb4.append(substring4);
+                        }
+                        i24 = i25;
+                    }
+                    pVar.o0 = true;
+                    String hintText4 = ak5Var2.getHintText();
+                    if (hintText4 != null) {
+                        int i26 = 0;
+                        while (true) {
+                            if (i26 < sb4.length()) {
+                                if (i26 < hintText4.length()) {
+                                    if (hintText4.charAt(i26) == ' ') {
+                                        sb4.insert(i26, ' ');
+                                        i26++;
+                                        if (selectionStart4 == i26 && (i8 = this.b) != 2 && i8 != 3) {
+                                            selectionStart4++;
+                                        }
+                                    }
+                                    i26++;
+                                } else {
+                                    sb4.insert(i26, ' ');
+                                    if (selectionStart4 == i26 + 1 && (i7 = this.b) != 2 && i7 != 3) {
+                                        selectionStart4++;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    ak5Var2.setText(sb4);
+                    if (selectionStart4 >= 0) {
+                        ak5Var2.setSelection(Math.min(selectionStart4, ak5Var2.length()));
+                    }
+                    ak5Var2.invalidate();
+                    pVar.o0 = false;
+                    return;
+                }
+                return;
         }
-        throw new IndexOutOfBoundsException();
     }
 
-    public static void d(Spannable spannable, int i, int i2, CharacterStyle characterStyle) {
-        int spanStart;
-        int spanEnd;
-        Object nl2Var;
-        Object nl2Var2;
-        if (spannable instanceof jl2) {
-            jl2 jl2Var = (jl2) spannable;
-            int i3 = jl2.b;
-            spanStart = jl2Var.b(characterStyle);
-            spanEnd = jl2Var.a(characterStyle);
-        } else {
-            spanStart = spannable.getSpanStart(characterStyle);
-            spanEnd = spannable.getSpanEnd(characterStyle);
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                return;
+            case 1:
+                if (i2 == 0 && i3 == 1) {
+                    this.b = 1;
+                    return;
+                } else if (i2 == 1 && i3 == 0) {
+                    if (charSequence.charAt(i) == ' ' && i > 0) {
+                        this.b = 3;
+                        this.c = i - 1;
+                        return;
+                    }
+                    this.b = 2;
+                    return;
+                } else {
+                    this.b = -1;
+                    return;
+                }
+            case 2:
+                if (i2 == 0 && i3 == 1) {
+                    this.b = 1;
+                    return;
+                } else if (i2 == 1 && i3 == 0) {
+                    if (charSequence.charAt(i) == ' ' && i > 0) {
+                        this.b = 3;
+                        this.c = i - 1;
+                        return;
+                    }
+                    this.b = 2;
+                    return;
+                } else {
+                    this.b = -1;
+                    return;
+                }
+            case 3:
+                if (i2 == 0 && i3 == 1) {
+                    this.b = 1;
+                    return;
+                } else if (i2 == 1 && i3 == 0) {
+                    if (charSequence.charAt(i) == ' ' && i > 0) {
+                        this.b = 3;
+                        this.c = i - 1;
+                        return;
+                    }
+                    this.b = 2;
+                    return;
+                } else {
+                    this.b = -1;
+                    return;
+                }
+            default:
+                if (i2 == 0 && i3 == 1) {
+                    this.b = 1;
+                    return;
+                } else if (i2 == 1 && i3 == 0) {
+                    if (charSequence.charAt(i) == ' ' && i > 0) {
+                        this.b = 3;
+                        this.c = i - 1;
+                        return;
+                    }
+                    this.b = 2;
+                    return;
+                } else {
+                    this.b = -1;
+                    return;
+                }
         }
-        if (spanStart >= 0 && spanStart < i) {
-            if (characterStyle instanceof il2) {
-                nl2Var2 = new il2(((il2) characterStyle).a);
-            } else {
-                nl2Var2 = new nl2(((nl2) characterStyle).b);
-            }
-            spannable.setSpan(nl2Var2, spanStart, Math.min(i, spanEnd), 33);
-        }
-        if (spanEnd > i2) {
-            if (characterStyle instanceof il2) {
-                nl2Var = new il2(((il2) characterStyle).a);
-            } else {
-                nl2Var = new nl2(((nl2) characterStyle).b);
-            }
-            spannable.setSpan(nl2Var, Math.max(i2, spanStart), spanEnd, 33);
-        }
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    public pl2(Object obj, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = -1;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

@@ -1,21 +1,17 @@
 package defpackage;
-public abstract class hke {
-    public static qhe a(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        if (i != 4) {
-                            return null;
-                        }
-                        return qhe.NEVER;
-                    }
-                    return qhe.FAST_IF_RADIO_AWAKE;
-                }
-                return qhe.UNMETERED_OR_DAILY;
-            }
-            return qhe.UNMETERED_ONLY;
+public final class hke implements xv7 {
+    public static final hke a = new Object();
+
+    static {
+        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-        return qhe.DEFAULT;
+        throw new ClassCastException();
     }
 }

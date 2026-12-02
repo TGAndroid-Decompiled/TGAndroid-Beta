@@ -1,24 +1,43 @@
 package defpackage;
 
-import java.util.List;
-public interface mda {
-    String a();
+import android.content.Context;
+import android.text.TextUtils;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class mda extends LinearLayout {
+    public final mra a;
+    public final TextView b;
+    public final TextView c;
 
-    boolean c();
-
-    int d(String str);
-
-    k4f e();
-
-    int f();
-
-    String g(int i);
-
-    List getAnnotations();
-
-    List h(int i);
-
-    mda i(int i);
-
-    boolean isInline();
+    public mda(Context context, stb stbVar) {
+        super(context);
+        setLayoutParams(new bd9(-1, -2));
+        setOrientation(0);
+        setGravity(16);
+        int M = ol.M(14.0f);
+        int i = M / 2;
+        setPadding(M, i, M, i);
+        mra mraVar = new mra(context);
+        this.a = mraVar;
+        addView(mraVar, tye.c(40.0f, 40));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, tye.m(1.0f, 0, -1, 12, 0, 0));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        int i2 = xtb.E8;
+        vub.X(textView, i2, stbVar);
+        textView.setTextSize(1, 16.0f);
+        textView.setTag(textView);
+        textView.setMaxLines(1);
+        linearLayout.addView(textView);
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        vub.Y(textView2, vub.g(i2, 102), stbVar);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setTag(textView2);
+        textView2.setMaxLines(1);
+        textView2.setEllipsize(TextUtils.TruncateAt.END);
+        linearLayout.addView(textView2);
+    }
 }

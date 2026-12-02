@@ -1,19 +1,17 @@
 package defpackage;
-public final class qqd extends rhd {
-    public final transient Object[] e;
+public final class qqd implements xv7 {
+    public static final qqd a = new Object();
 
-    public qqd(Object[] objArr) {
-        super((byte) 2);
-        this.e = objArr;
+    static {
+        utb.y(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, new mid(1)), 2)), 3)));
     }
 
     @Override
-    public final java.lang.Object get(java.lang.Object r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qqd.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return 1;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

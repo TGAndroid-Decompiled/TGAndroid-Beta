@@ -1,52 +1,37 @@
 package defpackage;
 
-import android.os.Parcel;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.common.api.Status;
-public final class ped extends ug0 {
-    public final byte q;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.TimeUnit;
+public final class ped implements rb8 {
+    public final BasePendingResult a;
+    public final TaskCompletionSource b;
+    public final sb8 c;
 
-    public ped(hcd hcdVar, byte b) {
-        super(z40.a, hcdVar);
-        this.q = b;
+    public ped(BasePendingResult basePendingResult, TaskCompletionSource taskCompletionSource, sb8 sb8Var) {
+        this.a = basePendingResult;
+        this.b = taskCompletionSource;
+        this.c = sb8Var;
     }
 
     @Override
-    public final void a(dj9 dj9Var) {
-        a(dj9Var);
-    }
-
-    @Override
-    public final dj9 d(Status status) {
-        byte b = this.q;
-        return status;
-    }
-
-    @Override
-    public final void n(s25 s25Var) {
-        switch (this.q) {
-            case 0:
-                jed jedVar = (jed) s25Var;
-                ted tedVar = (ted) jedVar.k();
-                med medVar = new med(this, (byte) 0);
-                GoogleSignInOptions googleSignInOptions = jedVar.F;
-                Parcel e = tedVar.e();
-                int i = ged.a;
-                e.writeStrongBinder(medVar);
-                ged.c(e, googleSignInOptions);
-                tedVar.f(e, 102);
-                return;
-            default:
-                jed jedVar2 = (jed) s25Var;
-                ted tedVar2 = (ted) jedVar2.k();
-                med medVar2 = new med(this, (byte) 1);
-                GoogleSignInOptions googleSignInOptions2 = jedVar2.F;
-                Parcel e2 = tedVar2.e();
-                int i2 = ged.a;
-                e2.writeStrongBinder(medVar2);
-                ged.c(e2, googleSignInOptions2);
-                tedVar2.f(e2, 103);
-                return;
+    public final void a(Status status) {
+        if (status.b()) {
+            BasePendingResult basePendingResult = this.a;
+            TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+            v2f.j("Result has already been consumed.", !basePendingResult.j);
+            try {
+                if (!basePendingResult.d.await(0L, timeUnit)) {
+                    basePendingResult.e(Status.n);
+                }
+            } catch (InterruptedException unused) {
+                basePendingResult.e(Status.f);
+            }
+            v2f.j("Result is not ready.", basePendingResult.g());
+            this.b.setResult(this.c.D(basePendingResult.j()));
+            return;
         }
+        this.b.setException(rxd.a(status));
     }
 }

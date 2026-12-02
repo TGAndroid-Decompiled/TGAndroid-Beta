@@ -1,78 +1,72 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class rs0 implements ol1 {
-    @Override
-    public final long a() {
-        return 0L;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import org.json.JSONObject;
+public final class rs0 implements SensorEventListener {
+    public long a;
+    public float[] b;
+    public float[] c;
+    public final us0 d;
+
+    public rs0(us0 us0Var) {
+        this.d = us0Var;
+    }
+
+    public final void a() {
+        if (this.b != null && this.c != null) {
+            us0 us0Var = this.d;
+            if (us0Var.k != null) {
+                this.a = System.currentTimeMillis();
+                float[] fArr = new float[9];
+                if (SensorManager.getRotationMatrix(fArr, new float[9], this.b, this.c)) {
+                    float[] fArr2 = new float[3];
+                    SensorManager.getOrientation(fArr, fArr2);
+                    try {
+                        JSONObject jSONObject = new JSONObject();
+                        jSONObject.put("absolute", true);
+                        jSONObject.put("alpha", -fArr2[0]);
+                        jSONObject.put("beta", -fArr2[1]);
+                        jSONObject.put("gamma", fArr2[2]);
+                        kw0 kw0Var = us0Var.k;
+                        kw0Var.c("window.Telegram.WebView.receiveEvent('device_orientation_changed', " + jSONObject + ");");
+                    } catch (Exception unused) {
+                    }
+                }
+            }
+        }
     }
 
     @Override
-    public final long c() {
-        return 0L;
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        us0 us0Var = this.d;
+        e00 e00Var = us0Var.q;
+        if (e00Var != null) {
+            ol.r(e00Var);
+            us0Var.q = null;
+        }
+        if (!us0Var.l && us0Var.k != null) {
+            long currentTimeMillis = System.currentTimeMillis() - this.a;
+            if (sensorEvent.sensor.getType() == 1) {
+                this.b = sensorEvent.values;
+            }
+            if (sensorEvent.sensor.getType() == 2) {
+                this.c = sensorEvent.values;
+            }
+            long j = us0Var.h;
+            if (currentTimeMillis < j) {
+                e00 e00Var2 = new e00(this, (byte) 29);
+                us0Var.q = e00Var2;
+                ol.e3(e00Var2, j - currentTimeMillis);
+                return;
+            }
+            a();
+        }
     }
 
     @Override
-    public final boolean g() {
-        return true;
-    }
-
-    @Override
-    public final boolean j0(rl1 rl1Var, float f, float f2) {
-        return false;
-    }
-
-    @Override
-    public final e w() {
-        return null;
-    }
-
-    @Override
-    public final void I(long j) {
-    }
-
-    @Override
-    public final void J(rl1 rl1Var) {
-    }
-
-    @Override
-    public final void b0(rl1 rl1Var) {
-    }
-
-    @Override
-    public final void i(rl1 rl1Var) {
-    }
-
-    @Override
-    public final void o(rl1 rl1Var) {
-    }
-
-    @Override
-    public final void x(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-    }
-
-    @Override
-    public final void C(rl1 rl1Var, int i) {
-    }
-
-    @Override
-    public final void k(rl1 rl1Var, String str) {
-    }
-
-    @Override
-    public final void g0(rl1 rl1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
-    }
-
-    @Override
-    public final void n(rl1 rl1Var, int i, int i2) {
-    }
-
-    @Override
-    public final void r(rl1 rl1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
-    }
-
-    @Override
-    public final void y(rl1 rl1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

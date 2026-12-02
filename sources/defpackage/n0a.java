@@ -1,217 +1,154 @@
 package defpackage;
 
-import android.location.Location;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.SecretMediaViewer;
-import org.telegram.ui.SessionsActivity;
-public final class n0a implements Runnable {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.view.ViewConfiguration;
+import android.view.animation.AnimationUtils;
+import android.view.animation.DecelerateInterpolator;
+public final class n0a {
+    public static final float v = 0.6f;
+    public static final float[] w = new float[101];
+    public static final float x;
+    public boolean a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public long l;
+    public int m;
+    public float n;
+    public float o;
+    public float p;
+    public final DecelerateInterpolator r;
+    public float t;
+    public final float u;
+    public boolean q = true;
+    public final boolean s = true;
 
-    public n0a(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    static {
+        float f;
+        float f2;
+        float f3 = 0.0f;
+        for (int i = 0; i <= 100; i++) {
+            float f4 = i / 100.0f;
+            float f5 = 1.0f;
+            while (true) {
+                float z = cq1.z(f5, f3, 2.0f, f3);
+                float f6 = 1.0f - z;
+                f = 3.0f * z * f6;
+                f2 = z * z * z;
+                float z2 = utb.z(z, v, f6 * 0.4f, f) + f2;
+                if (Math.abs(z2 - f4) < 1.0E-5d) {
+                    break;
+                } else if (z2 > f4) {
+                    f5 = z;
+                } else {
+                    f3 = z;
+                }
+            }
+            w[i] = f + f2;
+        }
+        w[100] = 1.0f;
+        x = 1.0f;
+        x = 1.0f / e(1.0f);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                wg5 wg5Var = (wg5) obj;
-                wg5Var.dismiss();
-                y01.u(wg5Var.getContext(), ue6.M0(2131746332, null));
-                return;
-            case 1:
-                v0a v0aVar = (v0a) obj;
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                int i = v0aVar.d;
-                ud4.H(i).z(arrayList);
-                ud4.H(i).R(arrayList2);
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    ud4.H(i);
-                    if (ud4.O(((z77) arrayList.get(i2)).k, false, true).exists()) {
-                        arrayList3.add((z77) arrayList.get(i2));
-                    }
-                }
-                for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                    ud4.H(i);
-                    if (!ud4.O(((z77) arrayList2.get(i3)).k, false, true).exists()) {
-                        arrayList4.add((z77) arrayList2.get(i3));
-                    }
-                }
-                gl.d3(new sr9(v0aVar, arrayList3, arrayList4, (byte) 9));
-                return;
-            case 2:
-                ((y0a) obj).invalidateSelf();
-                return;
-            case 3:
-                ((k1a) obj).f.setVisibility(8);
-                return;
-            case 4:
-                ((fk3) obj).p();
-                return;
-            case 5:
-                r2a r2aVar = (r2a) obj;
-                ArrayList arrayList5 = r2aVar.f;
-                if (!arrayList5.isEmpty()) {
-                    r2aVar.getMessagesController().X3(arrayList5, null, null, false, 0);
-                    arrayList5.clear();
-                    return;
-                }
-                return;
-            case 6:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) ((ki8) obj).c;
-                Runnable runnable = secretMediaViewer.n0;
-                if (runnable != null) {
-                    runnable.run();
-                    secretMediaViewer.n0 = null;
-                    return;
-                }
-                return;
-            case 7:
-                f3a f3aVar = (f3a) ((jc9) obj).b;
-                f3aVar.R = true;
-                f3aVar.O.invalidate();
-                return;
-            case 8:
-                ((i3a) obj).k();
-                return;
-            case 9:
-                yc2 yc2Var = ((s3a) obj).n;
-                if (yc2Var != null) {
-                    yc2Var.invalidate();
-                    return;
-                }
-                return;
-            case 10:
-                x3a x3aVar = (x3a) obj;
-                x3aVar.q = false;
-                x3aVar.b.run();
-                return;
-            case 11:
-                gl.Q3(((z4a) obj).c, true, true);
-                return;
-            case 12:
-                qec qecVar = ((x6a) obj).Z1;
-                if (qecVar != null) {
-                    qecVar.O(true);
-                    return;
-                }
-                return;
-            case 13:
-                ((q6a) obj).a();
-                return;
-            case 14:
-                ((r7a) obj).f();
-                return;
-            case 15:
-                new op8(((r8a) obj).d.L.f, 14, false).show();
-                return;
-            case 16:
-                int i4 = v8a.c0;
-                new op8(((v8a) obj).L.f, 14, false).show();
-                return;
-            case 17:
-                gl.F3(((d9a) obj).i1);
-                return;
-            case 18:
-                gl.d3((maa) obj);
-                return;
-            case 19:
-                ((f9b) obj).a(null);
-                return;
-            case 20:
-                oca ocaVar = (oca) obj;
-                ocaVar.getNotificationCenter().a(ocaVar, 139);
-                ocaVar.getNotificationCenter().a(ocaVar, 141);
-                ocaVar.getNotificationCenter().a(ocaVar, 140);
-                ocaVar.getNotificationCenter().a(ocaVar, 145);
-                ocaVar.getNotificationCenter().a(ocaVar, 146);
-                ocaVar.getNotificationCenter().a(ocaVar, 147);
-                ocaVar.getNotificationCenter().a(ocaVar, 137);
-                ocaVar.getNotificationCenter().a(ocaVar, 136);
-                ocaVar.getNotificationCenter().a(ocaVar, 143);
-                ocaVar.getNotificationCenter().a(ocaVar, 144);
-                return;
-            case 21:
-                dp dpVar = (dp) obj;
-                kca kcaVar = (kca) dpVar.a;
-                Location location = (Location) dpVar.f;
-                if (location != null) {
-                    kcaVar.V(location);
-                } else {
-                    kcaVar.R();
-                }
-                dpVar.c();
-                return;
-            case 22:
-                ((SessionsActivity) obj).m0();
-                return;
-            case 23:
-                ((pia) obj).b.R0(1);
-                return;
-            case 24:
-                ((ix3) obj).setVisibility(8);
-                return;
-            case 25:
-                rja rjaVar = (rja) obj;
-                ix3[] ix3VarArr = rjaVar.a;
-                if (rjaVar.b != 1) {
-                    for (ix3 ix3Var : ix3VarArr) {
-                        era eraVar = (era) ix3Var.e;
-                        eraVar.setAlpha(1.0f);
-                        eraVar.setScaleX(1.0f);
-                        eraVar.setScaleY(1.0f);
-                        ((era) ix3Var.f).setAlpha(0.0f);
-                    }
-                    rjaVar.F = false;
-                    gl.e3(rjaVar.H, 4000L);
-                    return;
-                }
-                rjaVar.F = !rjaVar.F;
-                for (ix3 ix3Var2 : ix3VarArr) {
-                    era eraVar2 = (era) ix3Var2.f;
-                    ((era) ix3Var2.e).setPivotX(0.0f);
-                    eraVar2.setPivotX(0.0f);
-                    boolean z = rjaVar.F;
-                    era eraVar3 = (era) ix3Var2.e;
-                    if (z) {
-                        eraVar3.animate().alpha(0.0f).scaleX(0.98f).scaleY(0.98f).setDuration(150L).start();
-                        eraVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
-                    } else {
-                        eraVar3.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
-                        eraVar2.animate().alpha(0.0f).scaleX(0.98f).scaleY(0.98f).setDuration(150L).start();
-                    }
-                }
-                gl.e3(rjaVar.H, 4000L);
-                return;
-            case 26:
-                foa foaVar = ((bla) obj).H;
-                if (foaVar.F1) {
-                    foaVar.l1(false);
-                    return;
-                }
-                return;
-            case 27:
-                ((jma) obj).a.z1(false);
-                return;
-            case 28:
-                e eVar = ((qma) obj).f.y1;
-                if (eVar != null) {
-                    eVar.presentFragment(new PremiumPreviewFragment(0, "similar_channels"));
-                    return;
-                }
-                return;
-            default:
-                ((n0a) obj).run();
-                return;
+    public n0a(Context context, DecelerateInterpolator decelerateInterpolator) {
+        this.r = decelerateInterpolator;
+        this.u = context.getResources().getDisplayMetrics().density * 160.0f * 386.0878f * ViewConfiguration.getScrollFriction();
+    }
+
+    public static float e(float f) {
+        float A;
+        float f2 = f * 8.0f;
+        if (f2 < 1.0f) {
+            A = f2 - (1.0f - ((float) Math.exp(-f2)));
+        } else {
+            A = jg4.A(1.0f, (float) Math.exp(1.0f - f2), 0.63212055f, 0.36787945f);
         }
+        return A * x;
+    }
+
+    public final void a() {
+        this.j = this.d;
+        this.k = this.e;
+        this.q = true;
+    }
+
+    public final boolean b() {
+        float interpolation;
+        if (this.q) {
+            return false;
+        }
+        int currentAnimationTimeMillis = (int) (AnimationUtils.currentAnimationTimeMillis() - this.l);
+        int i = this.m;
+        if (currentAnimationTimeMillis < i) {
+            boolean z = this.a;
+            if (z) {
+                if (z) {
+                    float f = currentAnimationTimeMillis / i;
+                    int i2 = (int) (f * 100.0f);
+                    float f2 = i2 / 100.0f;
+                    int i3 = i2 + 1;
+                    float[] fArr = w;
+                    float f3 = fArr[i2];
+                    float A = jg4.A(fArr[i3], f3, (f - f2) / ((i3 / 100.0f) - f2), f3);
+                    int i4 = this.b;
+                    int round = Math.round((this.d - i4) * A) + i4;
+                    this.j = round;
+                    int min = Math.min(round, this.g);
+                    this.j = min;
+                    this.j = Math.max(min, this.f);
+                    int i5 = this.c;
+                    int round2 = Math.round(A * (this.e - i5)) + i5;
+                    this.k = round2;
+                    int min2 = Math.min(round2, this.i);
+                    this.k = min2;
+                    int max = Math.max(min2, this.h);
+                    this.k = max;
+                    if (this.j == this.d && max == this.e) {
+                        this.q = true;
+                    }
+                }
+                return true;
+            }
+            float f4 = currentAnimationTimeMillis * this.n;
+            DecelerateInterpolator decelerateInterpolator = this.r;
+            if (decelerateInterpolator == null) {
+                interpolation = e(f4);
+            } else {
+                interpolation = decelerateInterpolator.getInterpolation(f4);
+            }
+            this.j = Math.round(this.o * interpolation) + this.b;
+            this.k = Math.round(interpolation * this.p) + this.c;
+            return true;
+        }
+        this.j = this.d;
+        this.k = this.e;
+        this.q = true;
+        return true;
+    }
+
+    public final void c(int r10, int r11, int r12, int r13, int r14, int r15, int r16, int r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n0a.c(int, int, int, int, int, int, int, int):void");
+    }
+
+    public final void d(int i, int i2) {
+        this.a = false;
+        this.q = false;
+        this.m = i2;
+        this.l = AnimationUtils.currentAnimationTimeMillis();
+        this.b = 0;
+        this.c = 0;
+        this.d = 0;
+        this.e = i;
+        this.o = 0.0f;
+        this.p = i;
+        this.n = 1.0f / this.m;
     }
 }

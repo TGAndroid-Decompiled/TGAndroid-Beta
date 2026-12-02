@@ -1,35 +1,15 @@
 package defpackage;
+public final class x88 extends o6a {
+    public final a98 e;
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.SdpObserver;
-import org.webrtc.SessionDescription;
-public final class x88 implements NativeLifecycleLock.NativeRunnable {
-    public final byte a;
-    public final PeerConnection b;
-    public final SdpObserver c;
-    public final SessionDescription d;
-
-    public x88(PeerConnection peerConnection, SdpObserver sdpObserver, SessionDescription sessionDescription, byte b) {
-        this.a = b;
-        this.b = peerConnection;
-        this.c = sdpObserver;
-        this.d = sessionDescription;
+    public x88(a98 a98Var, w88 w88Var) {
+        super(w88Var);
+        this.e = a98Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        SessionDescription sessionDescription = this.d;
-        SdpObserver sdpObserver = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                peerConnection.lambda$setLocalDescription$7(sdpObserver, sessionDescription);
-                return;
-            default:
-                peerConnection.lambda$setRemoteDescription$8(sdpObserver, sessionDescription);
-                return;
-        }
+    public final void dismiss() {
+        super.dismiss();
+        this.e.p0 = null;
     }
 }

@@ -1,12 +1,7 @@
 package defpackage;
-
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-public final class mi extends hj {
+public final class mi extends fv7 {
     @Override
-    public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
-        InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
-        editorInfo.imeOptions &= -1073741825;
-        return onCreateInputConnection;
+    public final CharSequence d(int i) {
+        return pf6.G(i, "Hours", new Object[0]);
     }
 }

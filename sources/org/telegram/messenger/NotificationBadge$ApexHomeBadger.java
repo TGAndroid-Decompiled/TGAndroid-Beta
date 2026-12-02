@@ -3,15 +3,15 @@ package org.telegram.messenger;
 import android.content.Intent;
 import java.util.Arrays;
 import java.util.List;
-public class NotificationBadge$ApexHomeBadger implements cr7 {
+public class NotificationBadge$ApexHomeBadger implements sr7 {
     @Override
     public final void a(int i) {
         Intent intent = new Intent("com.anddoes.launcher.COUNTER_CHANGED");
-        intent.putExtra("package", er7.d.getPackageName());
+        intent.putExtra("package", ur7.d.getPackageName());
         intent.putExtra("count", i);
-        intent.putExtra("class", er7.d.getClassName());
-        if (er7.a(intent)) {
-            gl.d3(new gk(intent, (byte) 2));
+        intent.putExtra("class", ur7.d.getClassName());
+        if (ur7.a(intent)) {
+            ol.d3(new ok(intent, (byte) 2));
         }
     }
 

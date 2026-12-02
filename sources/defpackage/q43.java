@@ -1,66 +1,39 @@
 package defpackage;
+public final class q43 implements Runnable {
+    public final byte a;
+    public final t43 b;
+    public final Throwable c;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.BubbleActivity;
-public final class q43 extends View {
-    public final Paint a;
-    private final Path b;
-    public final RectF c;
-    public final Matrix d;
-    public final Matrix e;
-    public final Matrix f;
-    public final Matrix h;
-    public final Matrix n;
-    public final Matrix r;
-    public final r43 s;
-
-    public q43(r43 r43Var, Context context) {
-        super(context);
-        this.s = r43Var;
-        this.a = new Paint(1);
-        this.b = new Path();
-        this.c = new RectF();
-        this.d = new Matrix();
-        this.e = new Matrix();
-        this.f = new Matrix();
-        this.h = new Matrix();
-        this.n = new Matrix();
-        this.r = new Matrix();
-    }
-
-    private float getContainerHeight() {
-        float f;
-        if (!(getContext() instanceof BubbleActivity)) {
-            f = gl.m;
-        } else {
-            f = 0.0f;
-        }
-        return ((getHeight() - f) - this.s.f.E) - gl.M(32.0f);
-    }
-
-    private float getContainerWidth() {
-        return getWidth() - gl.M(32.0f);
-    }
-
-    public final void a(android.graphics.Matrix r14, boolean r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q43.a(android.graphics.Matrix, boolean):void");
-    }
-
-    public final void b(android.graphics.Canvas r19, boolean r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q43.b(android.graphics.Canvas, boolean):void");
+    public q43(t43 t43Var, Throwable th, byte b) {
+        this.a = b;
+        this.b = t43Var;
+        this.c = th;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.s.y == null) {
-            return;
+    public final void run() {
+        byte b = this.a;
+        Throwable th = this.c;
+        t43 t43Var = this.b;
+        switch (b) {
+            case 0:
+                e43 e43Var = t43Var.f;
+                if (e43Var != null) {
+                    e43Var.a(new p33(new i1((byte) 26), th.getMessage()));
+                    return;
+                } else {
+                    pv5.e("callback");
+                    throw null;
+                }
+            default:
+                e43 e43Var2 = t43Var.f;
+                if (e43Var2 != null) {
+                    e43Var2.a(new r23(th.getMessage(), (byte) 2));
+                    return;
+                } else {
+                    pv5.e("callback");
+                    throw null;
+                }
         }
-        b(canvas, false);
     }
 }

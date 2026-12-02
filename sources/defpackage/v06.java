@@ -1,3 +1,8 @@
 package defpackage;
-public final class v06 extends Exception {
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+@Retention(RetentionPolicy.RUNTIME)
+public @interface v06 {
+    String[] names();
 }

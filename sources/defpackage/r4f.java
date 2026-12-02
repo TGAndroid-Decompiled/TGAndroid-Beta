@@ -1,6 +1,9 @@
 package defpackage;
-
-import android.content.SharedPreferences;
 public abstract class r4f {
-    public static SharedPreferences a;
+    public static boolean a(char c) {
+        if (c != ' ' && c != '\t' && c != '\n' && c != '\r' && c != '\f') {
+            return false;
+        }
+        return true;
+    }
 }

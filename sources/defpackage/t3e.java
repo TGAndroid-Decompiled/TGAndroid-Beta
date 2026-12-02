@@ -1,25 +1,17 @@
 package defpackage;
+public final class t3e implements xv7 {
+    public static final t3e a = new Object();
 
-import android.content.Context;
-public final class t3e extends i33 {
-    public final vj7 b;
-
-    public t3e(vj7 vj7Var) {
-        super((byte) 4);
-        this.b = vj7Var;
+    static {
+        utb.y(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, new mid(1)), 2)), 3)));
     }
 
     @Override
-    public final Object a(Object obj) {
-        zld c41Var;
-        kp5 kp5Var = (kp5) obj;
-        Context b = this.b.b();
-        y25.b.getClass();
-        if (r35.a(b) >= 204700000) {
-            c41Var = new ztc(b, kp5Var);
-        } else {
-            c41Var = new c41(b, kp5Var);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-        return new tme(kp5Var, c41Var, uff.c());
+        throw new ClassCastException();
     }
 }

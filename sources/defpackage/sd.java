@@ -1,90 +1,37 @@
 package defpackage;
 
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import org.telegram.tgnet.TLRPC;
-public final class sd implements ed, Continuation, rf7 {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.content.DialogInterface;
+public final class sd extends AnimatorListenerAdapter {
     public final byte a;
-    public final Runnable b;
+    public final vd b;
 
-    public sd(Runnable runnable, byte b) {
+    public sd(vd vdVar, byte b) {
         this.a = b;
-        this.b = runnable;
+        this.b = vdVar;
     }
 
     @Override
-    public final boolean b(TLRPC.TL_error tL_error) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 9:
-                runnable.run();
-                return true;
-            case 10:
-                runnable.run();
-                return true;
-            case 11:
-                runnable.run();
-                return true;
-            case 12:
-                runnable.run();
-                return true;
-            case 13:
-                runnable.run();
-                return true;
-            default:
-                runnable.run();
-                return true;
-        }
-    }
-
-    @Override
-    public final void r(hd hdVar, int i) {
-        byte b = this.a;
-        Runnable runnable = this.b;
+        vd vdVar = this.b;
         switch (b) {
             case 0:
-                runnable.run();
-                return;
-            case 1:
-                runnable.run();
-                return;
-            case 2:
-                runnable.run();
-                return;
-            case 3:
-                hdVar.dismiss();
-                if (runnable != null) {
-                    runnable.run();
+                DialogInterface.OnShowListener onShowListener = vdVar.q1;
+                if (onShowListener != null) {
+                    onShowListener.onShow(vdVar);
                     return;
                 }
                 return;
-            case 4:
-                runnable.run();
-                return;
-            case 5:
-                runnable.run();
-                return;
-            case 6:
             default:
-                runnable.run();
-                return;
-            case 7:
-                runnable.run();
-                return;
-            case 8:
-                if (runnable != null) {
-                    runnable.run();
+                vdVar.t().removeView(vdVar.n1);
+                DialogInterface.OnDismissListener onDismissListener = vdVar.r1;
+                if (onDismissListener != null) {
+                    onDismissListener.onDismiss(vdVar);
                     return;
                 }
                 return;
         }
-    }
-
-    @Override
-    public final Object then(Task task) {
-        this.b.run();
-        return Tasks.forResult(null);
     }
 }

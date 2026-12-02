@@ -1,14 +1,12 @@
 package defpackage;
-public final class ot3 {
-    public final int a;
-    public final int[] b;
-    public final int[] c;
-    public final int[] d;
+public interface ot3 {
+    void I(int i, s37 s37Var);
 
-    public ot3(int i, int[] iArr, int[] iArr2, int[] iArr3) {
-        this.a = i;
-        this.b = iArr;
-        this.c = iArr2;
-        this.d = iArr3;
-    }
+    void N(int i, s37 s37Var, gl2 gl2Var);
+
+    void h(int i, s37 s37Var, Exception exc);
+
+    void n(int i, s37 s37Var, int i2);
+
+    void y(int i, s37 s37Var);
 }

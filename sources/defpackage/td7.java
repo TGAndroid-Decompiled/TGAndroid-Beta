@@ -1,17 +1,29 @@
 package defpackage;
-public final class td7 implements ohc {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public td7(Object obj, Object obj2, byte b) {
+import android.content.DialogInterface;
+public final class td7 implements DialogInterface.OnCancelListener {
+    public final byte a;
+    public final zg7 b;
+    public final int c;
+
+    public td7(zg7 zg7Var, int i, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = zg7Var;
+        this.c = i;
     }
 
     @Override
-    public final void a(java.lang.Object r31, java.lang.Object r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.td7.a(java.lang.Object, java.lang.Object):void");
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int i = this.c;
+        zg7 zg7Var = this.b;
+        switch (b) {
+            case 0:
+                zg7Var.getConnectionsManager().cancelRequest(i, true);
+                return;
+            default:
+                zg7Var.getConnectionsManager().cancelRequest(i, true);
+                return;
+        }
     }
 }

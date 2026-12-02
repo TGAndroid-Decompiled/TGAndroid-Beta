@@ -1,35 +1,68 @@
 package defpackage;
 
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class mw1 implements Runnable {
-    public final byte a;
-    public final ChatActivityEnterView b;
-    public final kj5 c;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.Space;
+import android.widget.TextView;
+public abstract class mw1 extends LinearLayout {
+    public ImageView a;
+    public TextView b;
+    public Space c;
+    public boolean d;
 
-    public mw1(ChatActivityEnterView chatActivityEnterView, kj5 kj5Var, byte b) {
-        this.a = b;
-        this.b = chatActivityEnterView;
-        this.c = kj5Var;
+    public final void a(ImageView imageView, LinearLayout.LayoutParams layoutParams) {
+        if (this.a == null) {
+            this.a = imageView;
+            addView(imageView, layoutParams);
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        kj5 kj5Var = this.c;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 0:
-                int i = ChatActivityEnterView.X7;
-                gl.C2(kj5Var);
-                if (chatActivityEnterView.G6 == kj5Var) {
-                    chatActivityEnterView.G6 = null;
-                    return;
-                }
-                return;
-            default:
-                int i2 = ChatActivityEnterView.X7;
-                chatActivityEnterView.removeView(kj5Var);
-                return;
+    public final void b(Space space, LinearLayout.LayoutParams layoutParams) {
+        if (this.c == null) {
+            this.c = space;
+            addView(space, layoutParams);
+        }
+    }
+
+    public final void c(TextView textView, LinearLayout.LayoutParams layoutParams) {
+        if (this.b == null) {
+            this.b = textView;
+            addView(textView, layoutParams);
+        }
+    }
+
+    public abstract void d();
+
+    public ImageView getImageView() {
+        return this.a;
+    }
+
+    public TextView getTextView() {
+        return this.b;
+    }
+
+    public void setEditButton(boolean z) {
+        this.d = z;
+    }
+
+    public void setOnlyIconMode(boolean z) {
+        int i;
+        TextView textView = this.b;
+        int i2 = 0;
+        if (textView != null) {
+            if (z) {
+                i = 8;
+            } else {
+                i = 0;
+            }
+            textView.setVisibility(i);
+        }
+        Space space = this.c;
+        if (space != null) {
+            if (z) {
+                i2 = 8;
+            }
+            space.setVisibility(i2);
         }
     }
 }

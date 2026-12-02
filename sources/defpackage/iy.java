@@ -1,51 +1,48 @@
 package defpackage;
-public final class iy {
-    public static final iy j = new iy(0, 0, 0, 0, 0, 0, 0, 0, false);
-    public final boolean a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
+public final class iy implements x19 {
+    public final byte a;
 
-    public iy(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z) {
-        this.a = z;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.g = i6;
-        this.h = i7;
-        this.i = i8;
+    public iy(int i) {
+        this.a = i;
     }
 
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("SheetInsets{");
-        sb.append(this.b);
-        sb.append(",");
-        sb.append(this.c);
-        sb.append(",");
-        sb.append(this.d);
-        sb.append(",");
-        sb.append(this.e);
-        sb.append(" nav=");
-        sb.append(this.f);
-        sb.append(" ime=");
-        sb.append(this.g);
-        sb.append(" corners=");
-        sb.append(this.h);
-        sb.append(",");
-        sb.append(this.i);
-        if (this.a) {
-            str = "";
-        } else {
-            str = " none";
+    @Override
+    public final Class annotationType() {
+        return x19.class;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof x19) {
+                x19 x19Var = (x19) obj;
+                if (this.a == x19Var.tag() && w19.a.equals(x19Var.intEncoding())) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        return m00.k(sb, str, "}");
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (w19.a.hashCode() ^ 2041407134);
+    }
+
+    @Override
+    public final w19 intEncoding() {
+        return w19.a;
+    }
+
+    @Override
+    public final int tag() {
+        return this.a;
+    }
+
+    @Override
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + w19.a + ')';
     }
 }

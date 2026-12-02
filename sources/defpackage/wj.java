@@ -1,34 +1,22 @@
 package defpackage;
-public abstract class wj {
-    public static final Class a;
-    public static final boolean b;
+public final class wj {
+    public static final wj a;
+    public static final wj b;
+    public static final wj[] c;
 
     static {
-        Class<?> cls;
-        boolean z;
-        Class<?> cls2 = null;
-        try {
-            cls = Class.forName("libcore.io.Memory");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        try {
-            cls2 = Class.forName("org.robolectric.Robolectric");
-        } catch (Throwable unused2) {
-        }
-        if (cls2 != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        b = z;
+        ?? r0 = new Enum("STARS", 0);
+        a = r0;
+        ?? r1 = new Enum("TON", 1);
+        b = r1;
+        c = new wj[]{r0, r1};
     }
 
-    public static boolean a() {
-        if (a != null && !b) {
-            return true;
-        }
-        return false;
+    public static wj valueOf(String str) {
+        return (wj) Enum.valueOf(wj.class, str);
+    }
+
+    public static wj[] values() {
+        return (wj[]) c.clone();
     }
 }

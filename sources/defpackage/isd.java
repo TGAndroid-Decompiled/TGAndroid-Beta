@@ -1,17 +1,18 @@
 package defpackage;
-public final class isd implements hv7 {
-    public static final isd a = new Object();
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class isd {
+    public static final int a = 0;
 
     static {
-        psb.z(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, new nhd(1)), 2)), 3)));
+        isd.class.getClassLoader();
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        throw new ClassCastException();
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

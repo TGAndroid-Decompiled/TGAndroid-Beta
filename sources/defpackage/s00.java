@@ -1,16 +1,23 @@
 package defpackage;
-public abstract class s00 {
-    public float a = 1.0f;
 
-    public abstract short a();
+import android.content.ContentResolver;
+import android.database.ContentObserver;
+import android.net.Uri;
+import android.os.Handler;
+public final class s00 extends ContentObserver {
+    public final ContentResolver a;
+    public final Uri b;
+    public final t00 c;
 
-    public int b() {
-        return -1;
+    public s00(t00 t00Var, Handler handler, ContentResolver contentResolver, Uri uri) {
+        super(handler);
+        this.c = t00Var;
+        this.a = contentResolver;
+        this.b = uri;
     }
 
-    public abstract boolean c();
-
-    public abstract void d();
-
-    public abstract void e(int i, int i2);
+    @Override
+    public final void onChange(boolean z) {
+        this.c.o();
+    }
 }

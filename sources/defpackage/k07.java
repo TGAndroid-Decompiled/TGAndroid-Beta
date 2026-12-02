@@ -1,26 +1,25 @@
 package defpackage;
 
-import android.media.session.MediaSessionManager;
-import android.text.TextUtils;
-public class k07 extends j07 {
-    @Override
-    public final u17 c() {
-        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
-        ?? obj = new Object();
-        String packageName = currentControllerInfo.getPackageName();
-        if (packageName != null) {
-            if (!TextUtils.isEmpty(packageName)) {
-                obj.a = new x17(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
-                return obj;
-            }
-            te6.i("packageName should be nonempty");
-            return null;
-        }
-        u5d.j("package shouldn't be null");
-        return null;
-    }
+import android.os.Bundle;
+public final class k07 {
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final Bundle e;
 
-    @Override
-    public final void d(u17 u17Var) {
+    public k07(j07 j07Var) {
+        Bundle bundle;
+        this.a = j07Var.a;
+        this.b = j07Var.b;
+        this.c = j07Var.c;
+        this.d = j07Var.d;
+        Bundle bundle2 = j07Var.e;
+        if (bundle2 == null) {
+            bundle = Bundle.EMPTY;
+        } else {
+            bundle = new Bundle(bundle2);
+        }
+        this.e = bundle;
     }
 }

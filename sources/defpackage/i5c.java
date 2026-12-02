@@ -1,38 +1,87 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.ArrayList;
-public final class i5c implements qhc {
-    public final s5c a;
-    public final String b;
-    public final long c;
-    public final Boolean d;
+import android.view.ViewGroup;
+import org.telegram.ui.ActionBar.e;
+public final class i5c extends la {
+    public final r5c d;
 
-    public i5c(s5c s5cVar, String str, long j, Boolean bool) {
-        this.a = s5cVar;
-        this.b = str;
-        this.c = j;
-        this.d = bool;
+    public i5c(r5c r5cVar) {
+        this.d = r5cVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3) {
-        ArrayList arrayList = (ArrayList) obj;
-        w3c w3cVar = (w3c) obj2;
-        Integer num = (Integer) obj3;
-        s5c s5cVar = this.a;
-        ArrayList arrayList2 = s5cVar.N;
-        boolean z = false;
-        s5cVar.O = 0;
-        if (this.b.equals(s5cVar.M)) {
-            if (this.c == s5cVar.V) {
-                if (Objects.equals(this.d, s5cVar.W)) {
-                    arrayList2.addAll(arrayList);
-                    s5cVar.Q = w3cVar;
-                    s5cVar.R = (w3cVar == null || arrayList2.size() >= num.intValue()) ? true : true;
-                    s5cVar.n();
-                }
-            }
+    public final boolean D(pd9 pd9Var) {
+        int i = pd9Var.f;
+        if (i != 0 && i != 3) {
+            return false;
         }
+        return true;
+    }
+
+    @Override
+    public final int b() {
+        return this.d.b.size() + 1;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == b() - 1) {
+            return 2;
+        }
+        return ((j5c) this.d.b.get(i)).a;
+    }
+
+    @Override
+    public final void f() {
+        this.d.c = b();
+        super.f();
+    }
+
+    @Override
+    public final void t(defpackage.pd9 r21, int r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i5c.t(pd9, int):void");
+    }
+
+    @Override
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        boolean z;
+        int i2;
+        int i3;
+        int i4;
+        r5c r5cVar = this.d;
+        if (i != 0 && i != 3) {
+            if (i == 2) {
+                h5c h5cVar = new h5c(this, r5cVar.getParentActivity());
+                r5cVar.F0 = h5cVar;
+                return new pd9(h5cVar);
+            }
+            ln4 ln4Var = new ln4(viewGroup.getContext(), null);
+            ln4Var.setViewType(24);
+            ln4Var.setIsSingleCell(true);
+            ln4Var.x = true;
+            return new pd9(ln4Var);
+        }
+        o5c o5cVar = new o5c(r5cVar, viewGroup.getContext(), false);
+        if (i == 3) {
+            i2 = ((e) r5cVar).currentAccount;
+            boolean x = mhc.x(zg7.s1(i2).X1(Long.valueOf(-r5cVar.a)));
+            o5cVar.setForumIcon(kr4.e(hr4.k[0], ""));
+            if (!x) {
+                i3 = 2131753051;
+            } else {
+                i3 = 2131753053;
+            }
+            o5cVar.setTitleOverride(pf6.M0(i3, null));
+            if (!x) {
+                i4 = 2131753052;
+            } else {
+                i4 = 2131753054;
+            }
+            o5cVar.setCustomMessage(pf6.M0(i4, null));
+        }
+        z = ((e) r5cVar).inPreviewMode;
+        o5cVar.l0 = z;
+        o5cVar.setArchivedPullAnimation(r5cVar.x);
+        return new pd9(o5cVar);
     }
 }

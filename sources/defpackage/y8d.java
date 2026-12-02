@@ -1,96 +1,57 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayDeque;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class y8d implements ServiceConnection {
-    public final Context a;
-    public final Intent b;
-    public final ScheduledThreadPoolExecutor c;
-    public final ArrayDeque d;
-    public w8d e;
-    public boolean f;
+import android.view.WindowInsets;
+public class y8d extends x8d {
+    public fu5 o;
+    public fu5 p;
+    public fu5 q;
 
-    public y8d(Context context) {
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new su7("Firebase-FirebaseInstanceIdServiceConnection"));
-        scheduledThreadPoolExecutor.setKeepAliveTime(40L, TimeUnit.SECONDS);
-        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
-        this.d = new ArrayDeque();
-        this.f = false;
-        Context applicationContext = context.getApplicationContext();
-        this.a = applicationContext;
-        this.b = new Intent("com.google.firebase.MESSAGING_EVENT").setPackage(applicationContext.getPackageName());
-        this.c = scheduledThreadPoolExecutor;
-    }
-
-    public final synchronized void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "flush queue called");
-        }
-        while (!this.d.isEmpty()) {
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "found intent to be delivered");
-            }
-            w8d w8dVar = this.e;
-            if (w8dVar != null && w8dVar.isBinderAlive()) {
-                if (Log.isLoggable("FirebaseMessaging", 3)) {
-                    Log.d("FirebaseMessaging", "binder is alive, sending the intent.");
-                }
-                this.e.a((x8d) this.d.poll());
-            } else {
-                c();
-                return;
-            }
-        }
-    }
-
-    public final synchronized Task b(Intent intent) {
-        x8d x8dVar;
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "new intent queued in the bind-strategy delivery");
-        }
-        x8dVar = new x8d(intent);
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = this.c;
-        x8dVar.b.getTask().addOnCompleteListener(scheduledThreadPoolExecutor, new lyb(scheduledThreadPoolExecutor.schedule(new g4d(x8dVar, (byte) 4), 20L, TimeUnit.SECONDS), (byte) 26));
-        this.d.add(x8dVar);
-        a();
-        return x8dVar.b.getTask();
-    }
-
-    public final void c() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y8d.c():void");
+    public y8d(e9d e9dVar, WindowInsets windowInsets) {
+        super(e9dVar, windowInsets);
+        this.o = null;
+        this.p = null;
+        this.q = null;
     }
 
     @Override
-    public final synchronized void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "onServiceConnected: " + componentName);
+    public fu5 h() {
+        fu5 fu5Var = this.p;
+        if (fu5Var == null) {
+            fu5 c = fu5.c(this.c.getMandatorySystemGestureInsets());
+            this.p = c;
+            return c;
         }
-        this.f = false;
-        if (!(iBinder instanceof w8d)) {
-            Log.e("FirebaseMessaging", "Invalid service connection: " + iBinder);
-            ArrayDeque arrayDeque = this.d;
-            while (!arrayDeque.isEmpty()) {
-                ((x8d) arrayDeque.poll()).b.trySetResult(null);
-            }
-            return;
-        }
-        this.e = (w8d) iBinder;
-        a();
+        return fu5Var;
     }
 
     @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "onServiceDisconnected: " + componentName);
+    public fu5 j() {
+        fu5 fu5Var = this.o;
+        if (fu5Var == null) {
+            fu5 c = fu5.c(this.c.getSystemGestureInsets());
+            this.o = c;
+            return c;
         }
-        a();
+        return fu5Var;
+    }
+
+    @Override
+    public fu5 l() {
+        fu5 fu5Var = this.q;
+        if (fu5Var == null) {
+            fu5 c = fu5.c(this.c.getTappableElementInsets());
+            this.q = c;
+            return c;
+        }
+        return fu5Var;
+    }
+
+    @Override
+    public e9d m(int i, int i2, int i3, int i4) {
+        return e9d.h(null, this.c.inset(i, i2, i3, i4));
+    }
+
+    @Override
+    public void s(fu5 fu5Var) {
     }
 }

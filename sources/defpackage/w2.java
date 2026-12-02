@@ -29,7 +29,7 @@ public class w2 implements Iterator {
                 }
                 return true;
             default:
-                if (this.b >= ((ry) obj).a) {
+                if (this.b >= ((ez) obj).a) {
                     return false;
                 }
                 return true;
@@ -47,7 +47,7 @@ public class w2 implements Iterator {
                     this.b = i + 1;
                     return ((z2) obj).get(i);
                 }
-                a95.m();
+                v95.m();
                 return null;
             case 1:
                 try {
@@ -59,11 +59,11 @@ public class w2 implements Iterator {
                     throw new NoSuchElementException(e.getMessage());
                 }
             default:
-                ry ryVar = (ry) obj;
-                String[] strArr = ryVar.c;
+                ez ezVar = (ez) obj;
+                String[] strArr = ezVar.c;
                 int i3 = this.b;
                 String str = strArr[i3];
-                String str2 = ryVar.b[i3];
+                String str2 = ezVar.b[i3];
                 if (str == null) {
                     str = "";
                 }
@@ -72,14 +72,14 @@ public class w2 implements Iterator {
                     obj2.a = str2.trim();
                     if (str2.length() != 0) {
                         obj2.b = str;
-                        obj2.c = ryVar;
+                        obj2.c = ezVar;
                         this.b++;
                         return obj2;
                     }
-                    te6.i("String must not be empty");
+                    of6.i("String must not be empty");
                     return null;
                 }
-                te6.i("Object must not be null");
+                of6.i("Object must not be null");
                 return null;
         }
     }
@@ -92,26 +92,26 @@ public class w2 implements Iterator {
             case 1:
                 throw new UnsupportedOperationException("Operation is not supported for read-only collection");
             default:
-                ry ryVar = (ry) this.c;
+                ez ezVar = (ez) this.c;
                 int i = this.b;
                 int i2 = i - 1;
                 this.b = i2;
-                int i3 = ryVar.a;
+                int i3 = ezVar.a;
                 if (i2 < i3) {
                     int i4 = (i3 - i2) - 1;
                     if (i4 > 0) {
-                        String[] strArr = ryVar.b;
+                        String[] strArr = ezVar.b;
                         System.arraycopy(strArr, i, strArr, i2, i4);
-                        String[] strArr2 = ryVar.c;
+                        String[] strArr2 = ezVar.c;
                         System.arraycopy(strArr2, i, strArr2, i2, i4);
                     }
-                    int i5 = ryVar.a - 1;
-                    ryVar.a = i5;
-                    ryVar.b[i5] = null;
-                    ryVar.c[i5] = null;
+                    int i5 = ezVar.a - 1;
+                    ezVar.a = i5;
+                    ezVar.b[i5] = null;
+                    ezVar.c[i5] = null;
                     return;
                 }
-                te6.i("Must be false");
+                of6.i("Must be false");
                 return;
         }
     }
@@ -121,9 +121,9 @@ public class w2 implements Iterator {
         this.c = z2Var;
     }
 
-    public w2(ry ryVar) {
+    public w2(ez ezVar) {
         this.a = (byte) 2;
-        this.c = ryVar;
+        this.c = ezVar;
         this.b = 0;
     }
 }

@@ -1,69 +1,97 @@
 package defpackage;
 
-import android.os.Build;
-import android.text.Editable;
-import android.text.SpanWatcher;
-import android.text.Spannable;
-import android.text.TextWatcher;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class ita implements TextWatcher, SpanWatcher {
-    public final Object a;
-    public final AtomicInteger b = new AtomicInteger(0);
+import java.util.Map;
+public final class ita implements Map.Entry, Comparable {
+    public final Comparable a;
+    public Object b;
+    public final hta c;
 
-    public ita(Object obj) {
-        this.a = obj;
+    public ita(hta htaVar, Comparable comparable, Object obj) {
+        this.c = htaVar;
+        this.a = comparable;
+        this.b = obj;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        ((TextWatcher) this.a).afterTextChanged(editable);
+    public final int compareTo(Object obj) {
+        return this.a.compareTo(((ita) obj).a);
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ((TextWatcher) this.a).beforeTextChanged(charSequence, i, i2, i3);
-    }
-
-    @Override
-    public final void onSpanAdded(Spannable spannable, Object obj, int i, int i2) {
-        if (this.b.get() > 0 && (obj instanceof ddc)) {
-            return;
-        }
-        ((SpanWatcher) this.a).onSpanAdded(spannable, obj, i, i2);
-    }
-
-    @Override
-    public final void onSpanChanged(Spannable spannable, Object obj, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        if (this.b.get() > 0 && (obj instanceof ddc)) {
-            return;
-        }
-        if (Build.VERSION.SDK_INT < 28) {
-            if (i > i2) {
-                i = 0;
+    public final boolean equals(Object obj) {
+        boolean equals;
+        boolean equals2;
+        if (obj != this) {
+            if (obj instanceof Map.Entry) {
+                Map.Entry entry = (Map.Entry) obj;
+                Object key = entry.getKey();
+                Comparable comparable = this.a;
+                if (comparable == null) {
+                    if (key == null) {
+                        equals = true;
+                    } else {
+                        equals = false;
+                    }
+                } else {
+                    equals = comparable.equals(key);
+                }
+                if (equals) {
+                    Object obj2 = this.b;
+                    Object value = entry.getValue();
+                    if (obj2 == null) {
+                        if (value == null) {
+                            equals2 = true;
+                        } else {
+                            equals2 = false;
+                        }
+                    } else {
+                        equals2 = obj2.equals(value);
+                    }
+                    if (equals2) {
+                    }
+                }
             }
-            if (i3 > i4) {
-                i5 = i;
-                i6 = 0;
-                ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
-            }
+            return false;
         }
-        i5 = i;
-        i6 = i3;
-        ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
+        return true;
     }
 
     @Override
-    public final void onSpanRemoved(Spannable spannable, Object obj, int i, int i2) {
-        if (this.b.get() > 0 && (obj instanceof ddc)) {
-            return;
-        }
-        ((SpanWatcher) this.a).onSpanRemoved(spannable, obj, i, i2);
+    public final Object getKey() {
+        return this.a;
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ((TextWatcher) this.a).onTextChanged(charSequence, i, i2, i3);
+    public final Object getValue() {
+        return this.b;
+    }
+
+    @Override
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        Comparable comparable = this.a;
+        if (comparable == null) {
+            hashCode = 0;
+        } else {
+            hashCode = comparable.hashCode();
+        }
+        Object obj = this.b;
+        if (obj != null) {
+            i = obj.hashCode();
+        }
+        return hashCode ^ i;
+    }
+
+    @Override
+    public final Object setValue(Object obj) {
+        this.c.c();
+        Object obj2 = this.b;
+        this.b = obj;
+        return obj2;
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.b;
     }
 }

@@ -1,61 +1,54 @@
 package defpackage;
-public final class dl8 extends exb {
-    public static final Object j = new Object();
-    public final iw6 e;
-    public final boolean f;
-    public final boolean g;
-    public final cw6 h;
-    public final long i;
 
-    public dl8(el8 el8Var) {
-        cw6 cw6Var;
-        this.e = el8Var.u();
-        this.f = el8Var.c0();
-        this.g = el8Var.u0();
-        if (el8Var.P0()) {
-            cw6Var = cw6.f;
+import android.content.Context;
+import android.util.Pair;
+import android.util.SparseArray;
+import java.util.concurrent.CopyOnWriteArraySet;
+public final class dl8 {
+    public static final pc q = new pc((byte) 2);
+    public final Context a;
+    public final bl8 b;
+    public final SparseArray c;
+    public final boolean d;
+    public final pf3 e;
+    public final rmb f;
+    public final CopyOnWriteArraySet g;
+    public final long h;
+    public final xkc i;
+    public uq j = new uq();
+    public tmb k;
+    public Pair l;
+    public int m;
+    public byte n;
+    public long o;
+    public int p;
+
+    public dl8(ro3 ro3Var) {
+        long j;
+        this.a = (Context) ro3Var.d;
+        bl8 bl8Var = (bl8) ro3Var.f;
+        bl8Var.getClass();
+        this.b = bl8Var;
+        this.c = new SparseArray();
+        hs5 hs5Var = js5.b;
+        te9 te9Var = te9.e;
+        this.d = ro3Var.a;
+        rmb rmbVar = (rmb) ro3Var.g;
+        this.f = rmbVar;
+        long j2 = ro3Var.c;
+        if (j2 != -9223372036854775807L) {
+            j = -j2;
         } else {
-            cw6Var = null;
+            j = -9223372036854775807L;
         }
-        this.h = cw6Var;
-        this.i = mhc.T(el8Var.z());
-    }
-
-    @Override
-    public final int b(Object obj) {
-        if (j != obj) {
-            return -1;
-        }
-        return 0;
-    }
-
-    @Override
-    public final bxb f(int i, bxb bxbVar, boolean z) {
-        da daVar = da.c;
-        Object obj = j;
-        bxbVar.h(obj, obj, 0, this.i, 0L, false);
-        return bxbVar;
-    }
-
-    @Override
-    public final int h() {
-        return 1;
-    }
-
-    @Override
-    public final Object l(int i) {
-        return j;
-    }
-
-    @Override
-    public final dxb m(int i, dxb dxbVar, long j2) {
-        dxbVar.b(j, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, this.f, this.g, this.h, 0L, this.i, 0, 0, 0L);
-        dxbVar.j = false;
-        return dxbVar;
-    }
-
-    @Override
-    public final int o() {
-        return 1;
+        this.h = j;
+        xkc xkcVar = (xkc) ro3Var.h;
+        this.i = xkcVar;
+        this.e = new pf3((wkc) ro3Var.e, xkcVar, rmbVar);
+        this.g = new CopyOnWriteArraySet();
+        new dr4(new cr4());
+        this.o = -9223372036854775807L;
+        this.p = -1;
+        this.n = (byte) 0;
     }
 }

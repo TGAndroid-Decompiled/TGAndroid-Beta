@@ -1,8 +1,18 @@
 package defpackage;
-public final class anc {
-    public final un4 a;
 
-    public anc(un4 un4Var) {
-        this.a = un4Var;
+import android.view.View;
+import android.view.WindowInsets;
+public abstract class anc {
+    public static WindowInsets a(View view, WindowInsets windowInsets) {
+        int i = mnc.a;
+        return view.dispatchApplyWindowInsets(windowInsets);
+    }
+
+    public static WindowInsets b(View view, WindowInsets windowInsets) {
+        return view.onApplyWindowInsets(windowInsets);
+    }
+
+    public static void c(View view) {
+        view.requestApplyInsets();
     }
 }

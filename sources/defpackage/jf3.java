@@ -1,35 +1,21 @@
 package defpackage;
+public abstract class jf3 {
+    public final int a;
+    public final r7c b;
+    public final int c;
+    public final dr4 d;
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class jf3 extends b4 implements ScheduledFuture {
-    public final ScheduledFuture n;
-
-    public jf3(if3 if3Var) {
-        this.n = if3Var.a(new l25(this));
+    public jf3(int i, r7c r7cVar, int i2) {
+        this.a = i;
+        this.b = r7cVar;
+        this.c = i2;
+        this.d = r7cVar.d[i2];
     }
 
-    @Override
-    public final int compareTo(Delayed delayed) {
-        return this.n.compareTo(delayed);
-    }
+    public abstract int a();
 
-    @Override
-    public final void d() {
-        boolean z;
-        ScheduledFuture scheduledFuture = this.n;
-        Object obj = this.a;
-        if ((obj instanceof u3) && ((u3) obj).a) {
-            z = true;
-        } else {
-            z = false;
-        }
-        scheduledFuture.cancel(z);
-    }
-
-    @Override
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.n.getDelay(timeUnit);
+    public boolean b(jf3 jf3Var) {
+        df3 df3Var = (df3) jf3Var;
+        return false;
     }
 }

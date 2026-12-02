@@ -1,244 +1,125 @@
 package defpackage;
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.Rect;
-import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.Utilities;
 public final class tl0 {
-    public int d;
-    public boolean e;
-    public int f;
-    public float i;
-    public float j;
-    public float o;
-    public float p;
-    public float q;
-    public float r;
-    public float t;
+    public vq3 a;
+    public final boolean b;
+    public final View c;
+    public final y81 d;
+    public Bitmap[] e;
+    public Bitmap[] f;
+    public Bitmap[] g;
+    public Canvas[] h;
+    public Canvas[] i;
+    public Canvas[] j;
+    public boolean k;
+    public float m;
+    public boolean n;
+    public boolean o;
+    public int q;
+    public int r;
+    public int s;
+    public boolean t;
     public float u;
-    public float v;
-    public float w;
-    public long x;
-    public final Rect a = new Rect();
-    public final float[] b = new float[8];
-    public final float[] c = new float[8];
-    public float g = 0.75f;
-    public final float h = 1.5f;
-    final Path k = new Path();
+    public final Paint x;
+    public final stb y;
     public boolean l = true;
-    public final Rect m = new Rect();
-    public int n = -1;
-    public final RectF s = new RectF();
-    public final Matrix y = new Matrix();
-    public final RectF z = new RectF();
-    public final float[] A = new float[4];
+    public boolean p = true;
+    public sl0 v = new sl0(this);
+    public final Paint w = new Paint(2);
 
-    public static long f(int i, long j) {
-        return (j ^ i) * 1099511628211L;
+    public tl0(View view, y81 y81Var, stb stbVar) {
+        Paint paint = new Paint();
+        this.x = paint;
+        this.b = true;
+        this.c = view;
+        this.d = y81Var;
+        this.y = stbVar;
+        paint.setColor(-16777216);
     }
 
     public final void a() {
-        boolean z;
-        float width;
-        float height;
-        int i;
-        float[] fArr;
-        float f;
-        float f2;
-        float f3;
-        float[] fArr2 = this.b;
-        this.l = w2f.a(fArr2);
-        Rect rect = this.a;
-        Rect rect2 = this.m;
-        rect2.set(rect);
-        int i2 = this.d;
-        rect2.inset(i2, i2);
-        RectF rectF = this.s;
-        rectF.set(rect2);
-        this.k.rewind();
-        if (e()) {
-            int i3 = this.n;
-            if (i3 != 0 && i3 != 2) {
-                z = false;
-            } else {
-                z = true;
+        Bitmap[] bitmapArr = this.g;
+        if (bitmapArr == null) {
+            bitmapArr = new Bitmap[2];
+            this.g = bitmapArr;
+            this.h = new Canvas[2];
+        }
+        if (this.e == null) {
+            this.e = new Bitmap[2];
+            this.j = new Canvas[2];
+        }
+        this.v.a = true;
+        this.v = new sl0(this);
+        for (int i = 0; i < 2; i++) {
+            y81 y81Var = this.d;
+            int measuredHeight = y81Var.getMeasuredHeight();
+            int measuredWidth = y81Var.getMeasuredWidth();
+            int M = ol.M(200.0f) + ol.m;
+            this.s = M;
+            if (i != 0) {
+                M = measuredHeight;
             }
-            if (i3 == 0) {
-                rectF.left += this.p;
-            } else if (i3 == 1) {
-                rectF.top += this.p;
-            } else if (i3 != 2) {
-                rectF.bottom -= this.p;
-            } else {
-                rectF.right -= this.p;
-            }
-            if (z) {
-                width = rectF.height();
-                height = rectF.width();
-            } else {
-                width = rectF.width();
-                height = rectF.height();
-            }
-            int i4 = this.n;
-            if (i4 != 0) {
-                if (i4 != 1) {
-                    if (i4 != 2) {
-                        i = 2;
+            Bitmap bitmap = bitmapArr[i];
+            if (bitmap == null || bitmap.getHeight() != M || bitmapArr[i].getWidth() != y81Var.getMeasuredWidth()) {
+                vq3 vq3Var = this.a;
+                if (vq3Var != null) {
+                    vq3Var.cleanupQueue();
+                }
+                Bitmap[] bitmapArr2 = this.e;
+                int i2 = (int) (measuredWidth / 15.0f);
+                Bitmap.Config config = Bitmap.Config.ARGB_8888;
+                bitmapArr2[i] = Bitmap.createBitmap(i2, (int) (M / 15.0f), config);
+                stb stbVar = this.y;
+                if (i == 1) {
+                    this.e[i].eraseColor(xtb.v0(xtb.d6, stbVar));
+                }
+                this.j[i] = new Canvas(this.e[i]);
+                if (i == 0) {
+                    measuredHeight = this.s;
+                }
+                this.g[i] = Bitmap.createBitmap(i2, (int) (measuredHeight / 15.0f), config);
+                this.h[i] = new Canvas(this.g[i]);
+                this.h[i].scale(this.g[i].getWidth() / this.e[i].getWidth(), this.g[i].getHeight() / this.e[i].getHeight());
+                this.j[i].save();
+                this.j[i].scale(0.06666667f, 0.06666667f, 0.0f, 0.0f);
+                View view = this.c;
+                Drawable background = view.getBackground();
+                if (background == null) {
+                    if (stbVar instanceof zv1) {
+                        background = ((zv1) stbVar).l();
                     } else {
-                        i = 1;
+                        background = xtb.s0();
                     }
-                } else {
-                    i = 0;
                 }
-            } else {
-                i = 3;
-            }
-            float max = Math.max(0.0f, Math.min(width, height) / 2.0f);
-            int i5 = 0;
-            while (true) {
-                fArr = this.A;
-                if (i5 >= 4) {
-                    break;
+                view.setTag(67108867, Integer.valueOf(i));
+                if (i == 0) {
+                    this.j[i].translate(0.0f, -this.u);
+                    view.draw(this.j[i]);
                 }
-                fArr[i5] = Math.min(fArr2[((i + i5) % 4) << 1], max);
-                i5++;
-            }
-            float f4 = fArr[0];
-            float f5 = fArr[1];
-            float f6 = fArr[2];
-            float f7 = fArr[3];
-            float f8 = this.p;
-            float min = Math.min(this.q, f8);
-            float f9 = this.r;
-            float u = nm9.u(min, f9, 0.41421354f, f8);
-            this.u = u;
-            int i6 = this.n;
-            if (i6 != 0) {
-                if (i6 != 1) {
-                    if (i6 != 2) {
-                        f = rectF.right;
-                        f2 = this.o;
-                    } else {
-                        f = this.o;
-                        f2 = rectF.top;
-                    }
-                } else {
-                    f = this.o;
-                    f2 = rectF.left;
+                if (i == 1) {
+                    Rect bounds = background.getBounds();
+                    background.setBounds(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+                    background.draw(this.j[i]);
+                    background.setBounds(bounds);
+                    view.draw(this.j[i]);
                 }
-            } else {
-                f = rectF.bottom;
-                f2 = this.o;
-            }
-            float f10 = f - f2;
-            float f11 = f4 + u;
-            float f12 = width - f5;
-            float f13 = f12 - u;
-            if (f11 <= f13) {
-                f3 = bze.a(f10, f11, f13);
-            } else {
-                f3 = width / 2.0f;
-            }
-            this.t = f3;
-            this.v = f3 - f4;
-            this.w = f12 - f3;
-            this.k.moveTo(f4, 0.0f);
-            float f14 = this.u;
-            float f15 = f3 - f14;
-            float f16 = f15 - f9;
-            float f17 = width;
-            float f18 = f9 * (-2.0f);
-            float f19 = f3;
-            float f20 = f15 + f9;
-            RectF rectF2 = this.z;
-            rectF2.set(f16, f18, f20, 0.0f);
-            float f21 = height;
-            this.k.arcTo(rectF2, 90.0f, -45.0f, false);
-            float f22 = -f8;
-            rectF2.set(f19 - min, f22, f19 + min, (min * 2.0f) + f22);
-            this.k.arcTo(rectF2, 225.0f, 90.0f, false);
-            float f23 = f19 + f14;
-            rectF2.set(f23 - f9, f18, f23 + f9, 0.0f);
-            this.k.arcTo(rectF2, 135.0f, -45.0f, false);
-            b(f17 - (f5 * 2.0f), 0.0f, f5, 270.0f);
-            float f24 = f6 * 2.0f;
-            b(f17 - f24, f21 - f24, f6, 0.0f);
-            b(0.0f, f21 - (f7 * 2.0f), f7, 90.0f);
-            b(0.0f, 0.0f, f4, 180.0f);
-            int i7 = this.n;
-            Matrix matrix = this.y;
-            if (i7 != 0) {
-                if (i7 != 1) {
-                    if (i7 != 2) {
-                        matrix.setRotate(180.0f);
-                        matrix.postTranslate(rectF.right, rectF.bottom);
-                    } else {
-                        matrix.setRotate(90.0f);
-                        matrix.postTranslate(rectF.right, rectF.top);
-                    }
-                } else {
-                    matrix.setTranslate(rectF.left, rectF.top);
+                view.setTag(67108867, null);
+                this.j[i].restore();
+                Utilities.stackBlurBitmap(this.e[i], 15);
+                Paint paint = this.w;
+                paint.setAlpha(255);
+                if (i == 1) {
+                    this.g[i].eraseColor(xtb.v0(xtb.d6, stbVar));
                 }
-            } else {
-                matrix.setRotate(-90.0f);
-                matrix.postTranslate(rectF.left, rectF.bottom);
+                this.h[i].drawBitmap(this.e[i], 0.0f, 0.0f, paint);
             }
-            this.k.transform(matrix);
-            long f25 = f(Math.round(f9 * 4.0f), f(Math.round(min * 4.0f), f(Math.round(f8 * 4.0f), f(Math.round(f19 * 4.0f), f(Math.round(f21 * 4.0f), f(Math.round(f17 * 4.0f), f(this.n, -3750763034362895579L)))))));
-            for (float f26 : fArr) {
-                f25 = f(Math.round(f26 * 4.0f), f25);
-            }
-            this.x = f(Math.round((rectF.top - rect2.top) * 4.0f), f(Math.round((rectF.left - rect2.left) * 4.0f), f25));
-        } else {
-            this.k.addRoundRect(rect2.left, rect2.top, rect2.right, rect2.bottom, fArr2, Path.Direction.CW);
         }
-        this.k.close();
-    }
-
-    public final void b(float f, float f2, float f3, float f4) {
-        if (f3 <= 0.0f) {
-            this.k.lineTo(f, f2);
-            return;
-        }
-        float f5 = f3 * 2.0f;
-        RectF rectF = this.z;
-        rectF.set(f, f2, f + f5, f5 + f2);
-        this.k.arcTo(rectF, f4, 90.0f, false);
-    }
-
-    public final void c(Canvas canvas, Paint paint) {
-        if (this.l && !e()) {
-            Rect rect = this.m;
-            float f = this.b[0];
-            canvas.drawRoundRect(rect.left, rect.top, rect.right, rect.bottom, f, f, paint);
-            return;
-        }
-        canvas.drawPath(this.k, paint);
-    }
-
-    public final void d(Canvas canvas, Paint paint, boolean z) {
-        Rect rect;
-        if (z && !e()) {
-            float f = this.m.top;
-            float[] fArr = this.b;
-            float a = bze.a((fArr[0] * 2.0f) + f, f, rect.bottom);
-            canvas.save();
-            Rect rect2 = this.a;
-            canvas.clipRect(rect2.left, rect2.top, rect2.right, a);
-            float f2 = fArr[0];
-            canvas.drawRoundRect(rect.left, rect.top, rect.right, a, f2, f2, paint);
-            canvas.restore();
-            return;
-        }
-        c(canvas, paint);
-    }
-
-    public final boolean e() {
-        if (this.n != -1 && this.p > 0.0f) {
-            return true;
-        }
-        return false;
     }
 }

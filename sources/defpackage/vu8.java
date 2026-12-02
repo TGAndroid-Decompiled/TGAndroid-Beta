@@ -1,31 +1,57 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class vu8 implements RequestDelegate {
+import org.telegram.ui.ActionBar.e;
+public final class vu8 implements Runnable {
     public final byte a;
-    public final xu8 b;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public vu8(xu8 xu8Var, byte b) {
-        this.a = b;
-        this.b = xu8Var;
+    public vu8(xca xcaVar, TLRPC.TL_error tL_error, TLRPC.TL_stickers_createStickerSet tL_stickers_createStickerSet, TLObject tLObject) {
+        this.a = (byte) 19;
+        this.b = xcaVar;
+        this.d = tL_error;
+        this.e = tL_stickers_createStickerSet;
+        this.c = tLObject;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        xu8 xu8Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
-                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
-                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
-                xu8Var.c.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new vu8(xu8Var, (byte) 1));
-                return;
-            default:
-                xu8Var.c.getMessagesController().a3(true);
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vu8.run():void");
+    }
+
+    public vu8(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+    }
+
+    public vu8(Object obj, TLObject tLObject, Object obj2, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = tLObject;
+        this.e = obj2;
+        this.d = tL_error;
+    }
+
+    public vu8(TLObject tLObject, boolean[] zArr, wu0 wu0Var, TLRPC.UserFull userFull) {
+        this.a = (byte) 24;
+        this.c = tLObject;
+        this.b = zArr;
+        this.d = wu0Var;
+        this.e = userFull;
+    }
+
+    public vu8(e eVar, TLRPC.TL_error tL_error, TLObject tLObject, String str, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.d = tL_error;
+        this.c = tLObject;
+        this.e = str;
     }
 }

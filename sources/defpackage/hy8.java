@@ -1,57 +1,90 @@
 package defpackage;
 
-import android.content.Context;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class hy8 extends jja {
-    public final e Q2;
-    public final cla R2;
+public final class hy8 implements eoc {
+    public final oy8 a;
 
-    public hy8(cla claVar, Context context, String str, String str2, atb atbVar, e eVar) {
-        super(context, null, str, false, str2, false, atbVar);
-        this.R2 = claVar;
-        this.Q2 = eVar;
+    public hy8(oy8 oy8Var) {
+        this.a = oy8Var;
     }
 
     @Override
-    public final void G0(fl6 fl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        p31 b0;
-        String str;
-        if (z && (b0 = p31.b0(this.Q2)) != null) {
-            if (fl6Var.m() == 1) {
-                long j = fl6Var.j(0);
-                if (j == dgc.h(this.a).n) {
-                    h31 G = b0.G(2131624187, 5000, gl.T2(ue6.a0(null, null, 2131749740, new Object[0])));
-                    G.s = false;
-                    G.j();
-                } else {
-                    int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                    int i3 = this.a;
-                    if (i2 < 0) {
-                        TLRPC.Chat M0 = fg7.s1(i3).M0(Long.valueOf(-j));
-                        if (tL_forumTopic != null) {
-                            str = tL_forumTopic.title;
-                        } else {
-                            str = M0.title;
+    public final void a(int i) {
+        boolean z;
+        oy8 oy8Var = this.a;
+        int i2 = oy8Var.p1;
+        int i3 = 0;
+        if (i >= i2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (i != i2) {
+            oy8Var.p1 = i;
+        }
+        ig7 ig7Var = oy8Var.T0;
+        if (ig7Var != null) {
+            ny8 ny8Var = oy8Var.E0;
+            if (ny8Var != null) {
+                i3 = ny8Var.j();
+            }
+            ig7Var.b(i - i3, z);
+        }
+    }
+
+    @Override
+    public final void b(float f, int i, int i2) {
+        dr5 dr5Var;
+        oy8 oy8Var = this.a;
+        oy8Var.B(f, i);
+        if (i2 == 0) {
+            int k = oy8Var.E0.k(i);
+            if (oy8Var.j1) {
+                k--;
+            }
+            oy8Var.getCurrentItemView();
+            int childCount = oy8Var.getChildCount();
+            for (int i3 = 0; i3 < childCount; i3++) {
+                View childAt = oy8Var.getChildAt(i3);
+                if (childAt instanceof af0) {
+                    ny8 ny8Var = oy8Var.E0;
+                    int k2 = ny8Var.k(ny8Var.d.indexOf(childAt));
+                    if (oy8Var.j1) {
+                        k2--;
+                    }
+                    ImageReceiver imageReceiver = ((af0) childAt).getImageReceiver();
+                    boolean z = imageReceiver.u0;
+                    if (k2 >= 0 && k2 < oy8Var.X0.size()) {
+                        if (k2 == k) {
+                            if (!z) {
+                                imageReceiver.u0 = true;
+                                imageReceiver.w0(false);
+                            }
+                            dr5 dr5Var2 = (dr5) oy8Var.X0.get(k2);
+                            if (dr5Var2 != null) {
+                                qe4 H = qe4.H(oy8Var.M0);
+                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = dr5Var2.f;
+                                if (tL_fileLocationToBeDeprecated != null) {
+                                    qe4.K.c(new c24(H, tL_fileLocationToBeDeprecated, (byte) 17));
+                                }
+                            }
+                        } else if (z) {
+                            sm m = imageReceiver.m();
+                            if (m != null && (dr5Var = (dr5) oy8Var.X0.get(k2)) != null) {
+                                m.y(dr5Var.j, false, true);
+                            }
+                            imageReceiver.u0 = false;
+                            imageReceiver.x0();
                         }
-                        h31 G2 = b0.G(2131624029, 5000, gl.T2(ue6.a0(null, null, 2131749744, str)));
-                        G2.s = false;
-                        G2.j();
-                    } else {
-                        h31 G3 = b0.G(2131624029, 5000, gl.T2(ue6.a0(null, null, 2131749744, fg7.s1(i3).X1(Long.valueOf(j)).first_name)));
-                        G3.s = false;
-                        G3.j();
                     }
                 }
-            } else {
-                h31 Q = b0.Q(2131624029, 36, gl.T2(ue6.G(fl6Var.m(), "GiftCollectionSharedToManyChats", Integer.valueOf(fl6Var.m()))));
-                Q.s = false;
-                Q.j();
-            }
-            try {
-                this.R2.performHapticFeedback(3);
-            } catch (Exception unused) {
             }
         }
+    }
+
+    @Override
+    public final void c(int i) {
     }
 }

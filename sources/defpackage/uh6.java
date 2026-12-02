@@ -1,42 +1,189 @@
 package defpackage;
-public final class uh6 implements Runnable {
-    public final byte a = 1;
-    public final xk6 b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
 
-    public uh6(xk6 xk6Var, int i, boolean z, boolean z2) {
-        this.b = xk6Var;
-        this.c = i;
-        this.d = z;
-        this.e = z2;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class uh6 extends j64 {
+    public final mh6 s0;
+    public boolean t0;
+    public int u0;
+    public int v0;
+    public TLRPC.MessageMedia w0;
+    public TL_stories.MediaArea x0;
+
+    public uh6(Context context, PointF pointF, int i, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea, float f, int i2) {
+        super(context, pointF);
+        mh6 mh6Var = new mh6(context, f);
+        this.s0 = mh6Var;
+        mh6Var.setMaxWidth(i2);
+        r(i, messageMedia, mediaArea);
+        mh6Var.e(0, this.u0);
+        addView(mh6Var, tye.e(-2, -2, 51));
+        setClipChildren(false);
+        setClipToPadding(false);
+        k();
+    }
+
+    public static String q(double d) {
+        String str;
+        String str2;
+        String str3;
+        double abs = Math.abs(d);
+        double floor = Math.floor(abs);
+        String str4 = "";
+        String l = dn9.l(new StringBuilder(""), (int) floor, "°");
+        double floor2 = Math.floor((abs - floor) * 60.0d);
+        StringBuilder sb = new StringBuilder(l);
+        if (floor2 > 0.0d) {
+            str = "";
+        } else {
+            str = "0";
+        }
+        sb.append(str);
+        if (floor2 >= 10.0d) {
+            str2 = "";
+        } else {
+            str2 = "0";
+        }
+        sb.append(str2);
+        String l2 = dn9.l(sb, (int) floor2, "'");
+        double floor3 = Math.floor(Math.floor(floor2) * 60.0d);
+        StringBuilder sb2 = new StringBuilder(l2);
+        if (floor3 > 0.0d) {
+            str3 = "";
+        } else {
+            str3 = "0";
+        }
+        sb2.append(str3);
+        if (floor3 < 10.0d) {
+            str4 = "0";
+        }
+        sb2.append(str4);
+        return dn9.l(sb2, (int) floor3, "\"");
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.e;
-        boolean z2 = this.d;
-        boolean z3 = this.c;
-        xk6 xk6Var = this.b;
-        switch (b) {
-            case 0:
-                xk6Var.L1(z3, z2, z);
-                return;
-            default:
-                boolean z4 = xk6Var.K;
-                xk6Var.K = z3;
-                xk6Var.L1(z2, z, true);
-                xk6Var.K = z4;
-                return;
-        }
+    public final i64 a() {
+        return new th6(this, getContext());
     }
 
-    public uh6(xk6 xk6Var, boolean z, boolean z2, boolean z3) {
-        this.b = xk6Var;
-        this.c = z;
-        this.d = z2;
-        this.e = z3;
+    public int getColor() {
+        return this.u0;
+    }
+
+    @Override
+    public float getMaxScale() {
+        return 1.5f;
+    }
+
+    @Override
+    public jb9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new Object();
+        }
+        float scaleX = viewGroup.getScaleX();
+        float scale = getScale();
+        float M = (ol.M(64.0f) / scaleX) + (scale * getMeasuredWidth());
+        float scale2 = getScale();
+        float M2 = (ol.M(64.0f) / scaleX) + (scale2 * getMeasuredHeight());
+        float e = dn9.e(M, 2.0f, getPositionX(), scaleX);
+        return new jb9(e, dn9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
+    }
+
+    @Override
+    public float getStickyPaddingBottom() {
+        return this.s0.K;
+    }
+
+    @Override
+    public float getStickyPaddingLeft() {
+        return this.s0.J;
+    }
+
+    @Override
+    public float getStickyPaddingRight() {
+        return this.s0.J;
+    }
+
+    @Override
+    public float getStickyPaddingTop() {
+        return this.s0.K;
+    }
+
+    public int getType() {
+        return this.v0;
+    }
+
+    public int getTypesCount() {
+        return this.s0.getTypesCount() - (!this.t0 ? 1 : 0);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        k();
+    }
+
+    public final void r(int i, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea) {
+        String str;
+        String str2;
+        String str3;
+        this.w0 = messageMedia;
+        this.x0 = mediaArea;
+        String str4 = null;
+        if (messageMedia instanceof TLRPC.TL_messageMediaGeo) {
+            TLRPC.GeoPoint geoPoint = messageMedia.geo;
+            double d = geoPoint.lat;
+            double d2 = geoPoint._long;
+            StringBuilder sb = new StringBuilder(q(d));
+            if (d > 0.0d) {
+                str2 = "N";
+            } else {
+                str2 = "S";
+            }
+            sb.append(str2);
+            sb.append(" ");
+            sb.append(q(d2));
+            if (d2 > 0.0d) {
+                str3 = "E";
+            } else {
+                str3 = "W";
+            }
+            sb.append(str3);
+            str = sb.toString();
+        } else if (messageMedia instanceof TLRPC.TL_messageMediaVenue) {
+            String upperCase = messageMedia.title.toUpperCase();
+            str4 = ((TLRPC.TL_messageMediaVenue) messageMedia).emoji;
+            str = upperCase;
+        } else {
+            str = "";
+        }
+        mh6 mh6Var = this.s0;
+        mh6Var.d(i, str4);
+        mh6Var.setText(str);
+        m();
+    }
+
+    public void setColor(int i) {
+        this.t0 = true;
+        this.u0 = i;
+    }
+
+    public void setMaxWidth(int i) {
+        this.s0.setMaxWidth(i);
+    }
+
+    public void setType(int i) {
+        this.v0 = i;
+        this.s0.e(i, this.u0);
     }
 }

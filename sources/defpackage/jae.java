@@ -1,16 +1,17 @@
 package defpackage;
-public final class jae extends hcf {
-    public final byte a;
+public final class jae implements xv7 {
+    public static final jae a = new Object();
+
+    static {
+        utb.y(utb.n(rid.class, new ohd(1)));
+    }
 
     @Override
-    public final void a(Exception exc) {
-        switch (this.a) {
-            case 0:
-                exc.printStackTrace();
-                return;
-            default:
-                exc.printStackTrace();
-                return;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

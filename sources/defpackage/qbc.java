@@ -1,45 +1,40 @@
 package defpackage;
-public final class qbc {
-    public final String a;
-    public final int b;
-    public final short c;
-    public int d;
-    public String e;
 
-    public qbc(int i, int i2, int i3) {
-        String str;
-        if (i == Integer.MIN_VALUE) {
-            str = "";
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
+public final class qbc extends n1a {
+    public final bcc f;
+
+    public qbc(bcc bccVar, Context context, stb stbVar) {
+        super(context, 14.0f, stbVar);
+        this.f = bccVar;
+    }
+
+    @Override
+    public final void a(String str) {
+        uab uabVar = this.f.w;
+        tab tabVar = uabVar.T;
+        int i = uabVar.c;
+        if (uabVar.O != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(uabVar.O, true);
+            uabVar.O = 0;
+        }
+        if (uabVar.P != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(uabVar.P, true);
+            uabVar.P = 0;
+        }
+        if (TextUtils.isEmpty(str)) {
+            uabVar.S = null;
+            uabVar.G.clear();
+            uabVar.J.clear();
+            uabVar.F.clear();
+            uabVar.e.b(false);
+            uabVar.f();
         } else {
-            str = pp1.n(i, "/");
+            uabVar.S = str.toLowerCase();
         }
-        this.a = str;
-        this.b = i2;
-        this.c = i3;
-        this.d = Integer.MIN_VALUE;
-        this.e = "";
-    }
-
-    public final void a() {
-        int i;
-        int i2 = this.d;
-        if (i2 == Integer.MIN_VALUE) {
-            i = this.b;
-        } else {
-            i = i2 + this.c;
-        }
-        this.d = i;
-        this.e = this.a + this.d;
-    }
-
-    public final void b() {
-        if (this.d != Integer.MIN_VALUE) {
-            return;
-        }
-        rmb.g("generateNewId() must be called before retrieving ids.");
-    }
-
-    public qbc(int i, int i2) {
-        this(Integer.MIN_VALUE, i, i2);
+        ol.r(tabVar);
+        ol.e3(tabVar, 300L);
     }
 }

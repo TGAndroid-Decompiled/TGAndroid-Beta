@@ -2,116 +2,240 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.ShapeDrawable;
+import android.graphics.Rect;
+import android.view.Choreographer;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+import java.util.TreeSet;
 import org.telegram.messenger.Utilities;
-public final class yvc extends FrameLayout implements xsb {
-    public final atb a;
-    public final x0 b;
-    public final TextView[] c;
-    public int d;
-    public boolean e;
-    public final lm f;
-    public final Paint h;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.b;
+import org.telegram.ui.Wallet.c;
+public final class yvc extends woc {
+    public boolean W;
+    public final xvc a0;
+    public final ArrayList b0;
+    public final b c0;
+    public final int d0;
+    public final Rect e0;
+    public final View[] f0;
 
-    public yvc(Context context, CharSequence[] charSequenceArr, lm9 lm9Var, atb atbVar) {
-        super(context);
-        int i;
-        this.d = 0;
-        this.e = false;
-        this.h = new Paint(1);
-        this.a = atbVar;
-        x0 x0Var = new x0(this, context, atbVar);
-        this.b = x0Var;
-        this.f = new lm(new xvc(this, (byte) 0), 420L, q53.h);
-        x0Var.setOrientation(0);
-        x0Var.setPadding(gl.M(3.0f), gl.M(3.0f), gl.M(3.0f), gl.M(3.0f));
-        this.c = new TextView[charSequenceArr.length];
-        for (int i2 = 0; i2 < charSequenceArr.length; i2++) {
-            TextView textView = new TextView(context);
-            textView.setPadding(gl.M(12.0f), gl.M(6.0f), gl.M(12.0f), gl.M(6.0f));
-            textView.setTypeface(gl.o());
-            textView.setTextSize(1, 14.0f);
-            textView.setText(charSequenceArr[i2]);
-            textView.setOnClickListener(new zd(this, lm9Var, i2, (byte) 21));
-            g4f.a(textView);
-            x0 x0Var2 = this.b;
-            if (i2 == 0) {
-                i = 0;
-            } else {
-                i = 3;
+    public yvc(Context context, stb stbVar, final ArrayList arrayList, final b bVar, int i, Rect rect, View[] viewArr) {
+        super(context, stbVar);
+        this.b0 = arrayList;
+        this.c0 = bVar;
+        this.d0 = i;
+        this.e0 = rect;
+        this.f0 = viewArr;
+        this.a0 = new as7() {
+            @Override
+            public final void didReceivedNotification(int i2, int i3, Object[] objArr) {
+                int i4;
+                ArrayList arrayList2 = arrayList;
+                ArrayList arrayList3 = bVar.c;
+                c[] cVarArr = c.T;
+                IdentityHashMap identityHashMap = new IdentityHashMap();
+                HashMap hashMap = new HashMap();
+                for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+                    c.L(identityHashMap, hashMap, i5, (TL_wallet.walletTransaction) arrayList2.get(i5), true);
+                }
+                int size = arrayList3.size();
+                int i6 = 0;
+                while (i6 < size) {
+                    Object obj = arrayList3.get(i6);
+                    i6++;
+                    TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                    TreeSet treeSet = (TreeSet) identityHashMap.get(wallettransaction);
+                    if (treeSet != null && !treeSet.isEmpty()) {
+                        i4 = ((Integer) treeSet.first()).intValue();
+                    } else {
+                        i4 = -1;
+                    }
+                    ArrayList y0 = c.y0(wallettransaction);
+                    int size2 = y0.size();
+                    int i7 = 0;
+                    while (i7 < size2) {
+                        Object obj2 = y0.get(i7);
+                        i7++;
+                        TreeSet treeSet2 = (TreeSet) hashMap.get((String) obj2);
+                        if (treeSet2 != null && !treeSet2.isEmpty()) {
+                            int intValue = ((Integer) treeSet2.first()).intValue();
+                            if (i4 < 0) {
+                                i4 = intValue;
+                            } else {
+                                i4 = Math.min(i4, intValue);
+                            }
+                        }
+                    }
+                    if (i4 >= 0) {
+                        TL_wallet.walletTransaction wallettransaction2 = (TL_wallet.walletTransaction) arrayList2.get(i4);
+                        if (wallettransaction2 != wallettransaction) {
+                            c.L(identityHashMap, hashMap, i4, wallettransaction2, false);
+                            arrayList2.set(i4, wallettransaction);
+                            c.L(identityHashMap, hashMap, i4, wallettransaction, true);
+                        }
+                    } else {
+                        arrayList2.add(wallettransaction);
+                        c.L(identityHashMap, hashMap, arrayList2.size() - 1, wallettransaction, true);
+                    }
+                }
             }
-            x0Var2.addView(textView, vxe.q(-2, -2, 0.0f, 19, i, 0, 0, 0));
-            this.c[i2] = textView;
-        }
-        addView(this.b, vxe.e(-2, -2, 17));
-        updateColors();
+        };
     }
 
-    public final void a() {
-        int i = 0;
-        float e = this.f.e(false, this.d);
-        while (true) {
-            TextView[] textViewArr = this.c;
-            if (i < textViewArr.length) {
-                float l = Utilities.l(1.0f - Math.abs(e - i));
-                TextView textView = textViewArr[i];
-                int i2 = etb.z6;
-                atb atbVar = this.a;
-                textView.setTextColor(yn2.f(l, etb.v0(i2, atbVar), etb.v0(etb.Fi, atbVar)));
-                i++;
+    @Override
+    public final void E(View view, float f) {
+        float measuredWidth;
+        view.setTranslationX(f);
+        if (getMeasuredWidth() > 0) {
+            float i = Utilities.i(f / getMeasuredWidth(), 1.0f, -1.0f);
+            view.setTranslationX(f - ((2.0f * i) * this.e0.left));
+            if (i > 0.0f) {
+                measuredWidth = 0.0f;
             } else {
-                this.b.invalidate();
-                return;
+                measuredWidth = view.getMeasuredWidth();
+            }
+            view.setPivotX(measuredWidth);
+            view.setCameraDistance(view.getMeasuredHeight() * 3.4f);
+            view.setScaleX(1.0f - Math.abs(0.25f * i));
+            view.setRotationY(10.0f * i);
+            fyc fycVar = (fyc) view.findViewWithTag(fyc.class);
+            if (fycVar != null) {
+                boolean z = this.W;
+                long nanoTime = System.nanoTime();
+                if (!fycVar.T) {
+                    fycVar.T = true;
+                    fycVar.O = i;
+                    fycVar.S = nanoTime;
+                    return;
+                }
+                float f2 = i - fycVar.O;
+                fycVar.O = i;
+                if (!z) {
+                    fycVar.R = 0.0f;
+                    fycVar.S = nanoTime;
+                } else if (f2 != 0.0f) {
+                    float w = ny6.w((float) (nanoTime - fycVar.S), 1.0E9f, 0.033333335f, 0.008333334f);
+                    fycVar.S = nanoTime;
+                    float f3 = f2 / w;
+                    float M = (-(f3 - fycVar.R)) * ol.M(140.0f);
+                    fycVar.R = f3;
+                    if (fycVar.P == null) {
+                        nva nvaVar = new nva(fycVar, nva.o);
+                        fycVar.P = nvaVar;
+                        ova ovaVar = new ova(0.0f);
+                        ovaVar.a(0.32f);
+                        ovaVar.b(300.0f);
+                        nvaVar.m = ovaVar;
+                        fycVar.P.b(new zxc(fycVar, (byte) 1));
+                    }
+                    float f4 = utb.f(fycVar.Q, M, ol.M(1600.0f), -ol.M(1600.0f));
+                    fycVar.Q = f4;
+                    nva nvaVar2 = fycVar.P;
+                    nvaVar2.a = f4;
+                    nvaVar2.c(0.0f);
+                }
+                if (f2 != 0.0f) {
+                    fycVar.V = Math.max(-720.0f, Math.min(720.0f, fycVar.V - (f2 * 300.0f)));
+                    if (!fycVar.a0 && fycVar.n) {
+                        fycVar.a0 = true;
+                        fycVar.W = 0L;
+                        Choreographer.getInstance().postFrameCallback(fycVar.b0);
+                    }
+                }
+            }
+        }
+    }
+
+    public final void K() {
+        if (this.b >= this.b0.size() - 2) {
+            b bVar = this.c0;
+            if (!bVar.l && !bVar.i) {
+                bVar.i();
             }
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(etb.z6));
-        hashSet.add(Integer.valueOf(etb.Fi));
-        hashSet.add(Integer.valueOf(etb.d6));
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        Rect rect = this.e0;
+        canvas.clipRect(rect.left, -getHeight(), getWidth() - rect.right, getHeight() << 1);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        x0 x0Var;
-        if (this.e && view == (x0Var = this.b)) {
-            float O = gl.O(1.67f);
-            float O2 = gl.O(0.67f);
-            Paint paint = this.h;
-            paint.setShadowLayer(O, 0.0f, O2, 520093696);
-            paint.setColor(etb.v0(etb.d6, this.a));
-            RectF rectF = gl.P;
-            rectF.set(x0Var.getX(), x0Var.getY(), x0Var.getX() + x0Var.getWidth(), x0Var.getY() + x0Var.getHeight());
-            canvas.drawRoundRect(rectF, gl.M(18.0f), gl.M(18.0f), paint);
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            this.W = true;
+        } else if (actionMasked == 1 || actionMasked == 3) {
+            this.W = false;
         }
-        return super.drawChild(canvas, view, j);
-    }
-
-    public void setSelected(int i) {
-        if (this.d == i) {
-            return;
-        }
-        this.d = i;
-        a();
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
-    public final void updateColors() {
-        ShapeDrawable b0;
-        a();
-        if (this.e) {
-            b0 = null;
-        } else {
-            b0 = etb.b0(gl.M(18.0f), etb.v0(etb.d6, this.a));
+    public final float getAvailableTranslationX() {
+        int measuredWidth = getMeasuredWidth();
+        Rect rect = this.e0;
+        return Math.max(1, (measuredWidth - rect.left) - rect.right);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        es7.f(this.d0).b(this.a0, es7.d4);
+        K();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        es7.f(this.d0).n(this.a0, es7.d4);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        View view = getViewPages()[0];
+        if (view != null) {
+            view.measure(i, 0);
+            int measuredHeight = view.getMeasuredHeight();
+            View view2 = getViewPages()[1];
+            if (view2 != null && view2.getVisibility() == 0 && getMeasuredWidth() > 0) {
+                view2.measure(i, 0);
+                measuredHeight = ol.V1(Utilities.i(Math.abs(view.getTranslationX()) / getAvailableTranslationX(), 1.0f, 0.0f), measuredHeight, view2.getMeasuredHeight());
+            }
+            i2 = View.MeasureSpec.makeMeasureSpec(measuredHeight, 1073741824);
         }
-        this.b.setBackground(b0);
+        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public final void r(View view, View view2, int i, int i2) {
+        requestLayout();
+        View childAt = ((FrameLayout) view).getChildAt(0);
+        if (childAt != null && (childAt.getTag() instanceof Runnable)) {
+            ((Runnable) childAt.getTag()).run();
+        }
+        K();
+        t31 t31Var = t31.x;
+        if (t31Var != null) {
+            t31Var.c(0L, false);
+        }
+    }
+
+    @Override
+    public final void v(boolean z) {
+        requestLayout();
+        View view = this.f0[0];
+        if (view != null) {
+            view.invalidate();
+        }
     }
 }

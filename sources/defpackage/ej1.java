@@ -1,37 +1,84 @@
 package defpackage;
 
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class ej1 implements Runnable {
-    public final byte a;
-    public final wj1 b;
-    public final w6b c;
-    public final TwoStepVerificationActivity d;
+import android.content.Context;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class ej1 extends o79 {
+    public final byte r;
+    public final Object s;
 
-    public ej1(wj1 wj1Var, w6b w6bVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = wj1Var;
-        this.c = w6bVar;
-        this.d = twoStepVerificationActivity;
+    public ej1(byte b, Context context, Object obj) {
+        super(context);
+        this.r = b;
+        this.s = obj;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        w6b w6bVar = this.c;
-        wj1 wj1Var = this.b;
+    public final void invalidate() {
+        byte b = this.r;
+        Object obj = this.s;
         switch (b) {
             case 0:
-                wj1Var.A0.setLoading(false);
-                w6bVar.presentFragment(twoStepVerificationActivity);
+                super.invalidate();
+                ((hj1) obj).h.invalidate();
                 return;
             case 1:
-                wj1Var.G0.setLoading(false);
-                w6bVar.presentFragment(twoStepVerificationActivity);
-                return;
             default:
-                wj1Var.G0.setLoading(false);
-                w6bVar.presentFragment(twoStepVerificationActivity);
+                super.invalidate();
+                return;
+            case 2:
+                super.invalidate();
+                ((jd5) obj).invalidate();
+                return;
+            case 3:
+                super.invalidate();
+                ((sg5) obj).e.invalidate();
+                return;
+            case 4:
+                super.invalidate();
+                ((ek6) obj).h.invalidate();
+                return;
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.r) {
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                if (((eg2) this.s).C1) {
+                    accessibilityNodeInfo.setText(pf6.M0(2131754746, null));
+                    return;
+                } else {
+                    accessibilityNodeInfo.setText(pf6.M0(2131754745, null));
+                    return;
+                }
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
+        }
+    }
+
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        byte b = this.r;
+        Object obj = this.s;
+        switch (b) {
+            case 0:
+                super.invalidate(i, i2, i3, i4);
+                ((hj1) obj).h.invalidate();
+                return;
+            case 1:
+            case 2:
+            default:
+                super.invalidate(i, i2, i3, i4);
+                return;
+            case 3:
+                super.invalidate(i, i2, i3, i4);
+                ((sg5) obj).e.invalidate();
+                return;
+            case 4:
+                super.invalidate(i, i2, i3, i4);
+                ((ek6) obj).h.invalidate();
                 return;
         }
     }

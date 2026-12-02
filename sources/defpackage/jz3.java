@@ -1,172 +1,144 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
+import android.os.Handler;
+import android.os.Looper;
 import java.util.ArrayList;
-import java.util.regex.Pattern;
-import org.telegram.tgnet.TLRPC;
-public final class jz3 extends tb9 {
-    public final tz3 c;
+import java.util.Arrays;
+import java.util.concurrent.locks.ReentrantReadWriteLock;
+public final class jz3 {
+    public static final Object i = new Object();
+    public static volatile jz3 j;
+    public final ReentrantReadWriteLock a;
+    public final dt b;
+    public volatile byte c;
+    public final Handler d;
+    public final ak e;
+    public final iz3 f;
+    public final boolean g;
+    public final dd3 h;
 
-    public jz3(tz3 tz3Var) {
-        this.c = tz3Var;
-    }
-
-    @Override
-    public final boolean D(zc9 zc9Var) {
-        if (zc9Var.f == 1) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int E(int i) {
-        int i2;
-        tz3 tz3Var = this.c;
-        fz3 fz3Var = tz3Var.k1;
-        if (tz3Var.y1) {
-            i2 = 2;
-        } else {
-            i2 = 1;
-        }
-        int i3 = 0;
-        while (true) {
-            ArrayList[] arrayListArr = fz3Var.c;
-            if (i3 >= arrayListArr.length || i3 == i) {
-                break;
-            }
-            int size = arrayListArr[i3].size();
-            if (fz3Var.c.length > 1) {
-                size = Math.min(tz3Var.t1.J << 1, size);
-            }
-            i2 += size + 2;
-            i3++;
-        }
-        return i2;
-    }
-
-    @Override
-    public final int b() {
-        ?? r1;
-        int i;
-        int min;
-        ArrayList arrayList;
-        tz3 tz3Var = this.c;
-        fz3 fz3Var = tz3Var.k1;
-        if (!dgc.h(tz3Var.a).p() && (arrayList = fz3Var.b) != null && arrayList.size() == 1 && z77.U3((TLRPC.TL_messages_stickerSet) fz3Var.b.get(0))) {
-            r1 = 1;
-        } else {
-            r1 = 0;
-        }
-        tz3Var.y1 = r1;
-        int i2 = r1 + 1;
-        if (fz3Var.c == null) {
-            i = 0;
-        } else {
-            int i3 = 0;
-            i = 0;
-            while (true) {
-                ArrayList[] arrayListArr = fz3Var.c;
-                if (i3 >= arrayListArr.length) {
-                    break;
-                }
-                ArrayList arrayList2 = arrayListArr[i3];
-                if (arrayList2 != null) {
-                    if (arrayListArr.length == 1) {
-                        min = arrayList2.size();
-                    } else {
-                        min = Math.min(fz3Var.f.t1.J << 1, arrayList2.size());
-                    }
-                    i = min + i + 1;
-                }
-                i3++;
+    public jz3(pq4 pq4Var) {
+        ReentrantReadWriteLock reentrantReadWriteLock = new ReentrantReadWriteLock();
+        this.a = reentrantReadWriteLock;
+        this.c = (byte) 3;
+        iz3 iz3Var = pq4Var.a;
+        this.f = iz3Var;
+        boolean z = pq4Var.b;
+        this.g = z;
+        this.h = pq4Var.c;
+        this.d = new Handler(Looper.getMainLooper());
+        this.b = new dt(0);
+        ak akVar = new ak(this);
+        this.e = akVar;
+        reentrantReadWriteLock.writeLock().lock();
+        if (!z) {
+            try {
+                this.c = (byte) 0;
+            } catch (Throwable th) {
+                this.a.writeLock().unlock();
+                throw th;
             }
         }
-        return Math.max(0, fz3Var.c.length - 1) + i2 + i;
-    }
-
-    @Override
-    public final int d(int i) {
-        tz3 tz3Var = this.c;
-        fz3 fz3Var = tz3Var.k1;
-        int i2 = 0;
-        if (i == 0) {
-            return 0;
-        }
-        int i3 = i - 1;
-        if (tz3Var.y1) {
-            if (i3 == 1) {
-                return 3;
+        reentrantReadWriteLock.writeLock().unlock();
+        if (b() == 0) {
+            try {
+                iz3Var.b(new fz3(akVar));
+            } catch (Throwable th2) {
+                d(th2);
             }
-            if (i3 > 0) {
-                i3 = i - 2;
-            }
-        }
-        int i4 = 0;
-        while (true) {
-            ArrayList[] arrayListArr = fz3Var.c;
-            if (i2 >= arrayListArr.length) {
-                return 1;
-            }
-            if (i3 == i4) {
-                return 2;
-            }
-            int size = arrayListArr[i2].size();
-            if (fz3Var.c.length > 1) {
-                size = Math.min(tz3Var.t1.J << 1, size);
-            }
-            int i5 = size + 1 + i4;
-            if (i3 == i5) {
-                return 4;
-            }
-            i4 = i5 + 1;
-            i2++;
         }
     }
 
-    @Override
-    public final void t(defpackage.zc9 r17, int r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jz3.t(zc9, int):void");
-    }
-
-    @Override
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        View view;
-        View view2;
-        tz3 tz3Var = this.c;
-        if (i == 0) {
-            view = tz3Var.j1;
-        } else {
-            boolean z = true;
-            if (i == 1) {
-                ?? view3 = new View(tz3Var.getContext());
-                view3.a = new kq5[2];
-                view = view3;
+    public static jz3 a() {
+        jz3 jz3Var;
+        boolean z;
+        synchronized (i) {
+            jz3Var = j;
+            if (jz3Var != null) {
+                z = true;
             } else {
-                if (i == 2) {
-                    Context context = tz3Var.getContext();
-                    if (tz3Var.k1.c.length > 1) {
-                        z = false;
-                    }
-                    view2 = new pz3(tz3Var, context, z);
-                } else if (i == 3) {
-                    view2 = new TextView(tz3Var.getContext());
-                } else if (i == 4) {
-                    view2 = new View(tz3Var.getContext());
-                    int i2 = etb.Cf;
-                    Pattern pattern = tz3.L1;
-                    cub.h(i2, tz3Var.H0, view2);
-                    lc9 lc9Var = new lc9(-1, gl.f1());
-                    ((ViewGroup.MarginLayoutParams) lc9Var).topMargin = gl.M(14.0f);
-                    view2.setLayoutParams(lc9Var);
-                } else {
-                    view = null;
-                }
-                view = view2;
+                z = false;
+            }
+            if (!z) {
+                throw new IllegalStateException("EmojiCompat is not initialized.\n\nYou must initialize EmojiCompat prior to referencing the EmojiCompat instance.\n\nThe most likely cause of this error is disabling the EmojiCompatInitializer\neither explicitly in AndroidManifest.xml, or by including\nandroidx.emoji2:emoji2-bundled.\n\nAutomatic initialization is typically performed by EmojiCompatInitializer. If\nyou are not expecting to initialize EmojiCompat manually in your application,\nplease check to ensure it has not been removed from your APK's manifest. You can\ndo this in Android Studio using Build > Analyze APK.\n\nIn the APK Analyzer, ensure that the startup entry for\nEmojiCompatInitializer and InitializationProvider is present in\n AndroidManifest.xml. If it is missing or contains tools:node=\"remove\", and you\nintend to use automatic configuration, verify:\n\n  1. Your application does not include emoji2-bundled\n  2. All modules do not contain an exclusion manifest rule for\n     EmojiCompatInitializer or InitializationProvider. For more information\n     about manifest exclusions see the documentation for the androidx startup\n     library.\n\nIf you intend to use emoji2-bundled, please call EmojiCompat.init. You can\nlearn more in the documentation for BundledEmojiCompatConfig.\n\nIf you intended to perform manual configuration, it is recommended that you call\nEmojiCompat.init immediately on application startup.\n\nIf you still cannot resolve this issue, please open a bug with your specific\nconfiguration to help improve error message.");
             }
         }
-        return new zc9(view);
+        return jz3Var;
+    }
+
+    public final int b() {
+        this.a.readLock().lock();
+        try {
+            return this.c;
+        } finally {
+            this.a.readLock().unlock();
+        }
+    }
+
+    public final void c() {
+        boolean z;
+        if (this.g) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            if (b() == 1) {
+                return;
+            }
+            this.a.writeLock().lock();
+            try {
+                if (this.c == 0) {
+                    return;
+                }
+                this.c = (byte) 0;
+                this.a.writeLock().unlock();
+                ak akVar = this.e;
+                jz3 jz3Var = (jz3) akVar.b;
+                try {
+                    jz3Var.f.b(new fz3(akVar));
+                    return;
+                } catch (Throwable th) {
+                    jz3Var.d(th);
+                    return;
+                }
+            } finally {
+                this.a.writeLock().unlock();
+            }
+        }
+        knb.g("Set metadataLoadStrategy to LOAD_STRATEGY_MANUAL to execute manual loading");
+    }
+
+    public final void d(Throwable th) {
+        ArrayList arrayList = new ArrayList();
+        this.a.writeLock().lock();
+        try {
+            this.c = (byte) 2;
+            arrayList.addAll(this.b);
+            this.b.clear();
+            this.a.writeLock().unlock();
+            this.d.post(new hz3(arrayList, this.c, th));
+        } catch (Throwable th2) {
+            this.a.writeLock().unlock();
+            throw th2;
+        }
+    }
+
+    public final java.lang.CharSequence e(int r11, int r12, java.lang.CharSequence r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jz3.e(int, int, java.lang.CharSequence):java.lang.CharSequence");
+    }
+
+    public final void f(gz3 gz3Var) {
+        a3f.a(gz3Var, "initCallback cannot be null");
+        this.a.writeLock().lock();
+        try {
+            if (this.c != 1 && this.c != 2) {
+                this.b.add(gz3Var);
+            } else {
+                this.d.post(new hz3(Arrays.asList(gz3Var), this.c, null));
+            }
+        } finally {
+            this.a.writeLock().unlock();
+        }
     }
 }

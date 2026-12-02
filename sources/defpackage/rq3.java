@@ -1,106 +1,65 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.Path;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public abstract class rq3 {
-    public static jlb a(int i) {
-        try {
-            jlb jlbVar = new jlb();
-            clb clbVar = new clb(256.0f, 256.0f, 204.8f);
-            jlbVar.a.add(clbVar);
-            jlbVar.b.put(clbVar, new Paint(1));
-            jlbVar.e = 512;
-            jlbVar.f = 512;
-            jlbVar.e(i, null, 0.65f, false);
-            return jlbVar;
-        } catch (Exception e) {
-            zd4.g(e, true);
-            return null;
-        }
+import android.os.Handler;
+import android.os.Message;
+import java.util.Iterator;
+public final class rq3 implements Handler.Callback {
+    public final byte a;
+    public final Object b;
+
+    public rq3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static jlb b(int i) {
-        Path path = new Path();
-        path.addRect(0.0f, 0.0f, 512.0f, 512.0f, Path.Direction.CW);
-        path.close();
-        jlb jlbVar = new jlb();
-        jlbVar.a.add(path);
-        jlbVar.b.put(path, new Paint(1));
-        jlbVar.e = 512;
-        jlbVar.f = 512;
-        jlbVar.e(i, null, 1.0f, false);
-        return jlbVar;
-    }
-
-    public static jlb c(float f, int i) {
-        jlb g = klb.g(2131624085, -65536);
-        if (g != null) {
-            g.e(i, null, f, false);
-        }
-        return g;
-    }
-
-    public static jlb d(ArrayList arrayList, int i, float f, boolean z) {
-        int size = arrayList.size();
-        int i2 = 512;
-        int i3 = 512;
-        TLRPC.TL_photoPathSize tL_photoPathSize = null;
-        for (int i4 = 0; i4 < size; i4++) {
-            TLRPC.PhotoSize photoSize = (TLRPC.PhotoSize) arrayList.get(i4);
-            if (photoSize instanceof TLRPC.TL_photoPathSize) {
-                tL_photoPathSize = (TLRPC.TL_photoPathSize) photoSize;
-            } else if ((photoSize instanceof TLRPC.TL_photoSize) && z) {
-                i2 = photoSize.w;
-                i3 = photoSize.h;
-            }
-        }
-        if (tL_photoPathSize == null || i2 == 0 || i3 == 0) {
-            return null;
-        }
-        jlb i5 = klb.i(i2, i3, tL_photoPathSize.svgPath);
-        if (i5 != null) {
-            i5.e(i, null, f, false);
-        }
-        return i5;
-    }
-
-    public static jlb e(TLRPC.Document document, int i, float f) {
-        return f(document, i, f, null);
-    }
-
-    public static jlb f(TLRPC.Document document, int i, float f, atb atbVar) {
-        int i2;
-        int i3;
-        if (document != null) {
-            int size = document.thumbs.size();
-            for (int i4 = 0; i4 < size; i4++) {
-                TLRPC.PhotoSize photoSize = document.thumbs.get(i4);
-                if (photoSize instanceof TLRPC.TL_photoPathSize) {
-                    int size2 = document.attributes.size();
-                    for (int i5 = 0; i5 < size2; i5++) {
-                        TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i5);
-                        if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                            i2 = documentAttribute.w;
-                            i3 = documentAttribute.h;
-                            break;
-                        }
+    @Override
+    public final boolean handleMessage(Message message) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((vq3) obj).handleMessage(message);
+                return true;
+            case 1:
+                cc6 cc6Var = (cc6) obj;
+                ac6 ac6Var = cc6Var.c;
+                ac6Var.getClass();
+                Iterator it = cc6Var.d.iterator();
+                while (it.hasNext()) {
+                    bc6 bc6Var = (bc6) it.next();
+                    if (!bc6Var.d && bc6Var.c) {
+                        dn4 f = bc6Var.b.f();
+                        bc6Var.b = new l41();
+                        bc6Var.c = false;
+                        ac6Var.b(bc6Var.a, f);
                     }
-                    i2 = 512;
-                    i3 = 512;
-                    if (i2 != 0 && i3 != 0) {
-                        jlb i6 = klb.i((int) (i2 * 1.0f), (int) (i3 * 1.0f), ((TLRPC.TL_photoPathSize) photoSize).svgPath);
-                        if (i6 != null) {
-                            i6.e(i, atbVar, f, false);
-                        }
-                        return i6;
+                    tmb tmbVar = cc6Var.b;
+                    tmbVar.getClass();
+                    if (tmbVar.a.hasMessages(1)) {
+                        return true;
                     }
-                    return null;
                 }
-            }
-            return null;
+                return true;
+            default:
+                na0 na0Var = (na0) obj;
+                int i = message.what;
+                if (i != 1) {
+                    if (i != 2) {
+                        if (i != 3) {
+                            if (i != 4) {
+                                return false;
+                            }
+                            ((ujb) na0Var.j).a();
+                        } else {
+                            ((tjb) na0Var.i).a();
+                        }
+                    } else {
+                        ((sjb) na0Var.h).a();
+                    }
+                } else {
+                    ((rjb) na0Var.g).a();
+                }
+                return true;
         }
-        return null;
     }
 }

@@ -1,33 +1,24 @@
 package defpackage;
+public final class wb2 implements Runnable {
+    public final byte a;
+    public final yb2 b;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class wb2 extends AnimatorListenerAdapter {
-    public final yc2 a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final cc2 f;
-
-    public wb2(cc2 cc2Var, yc2 yc2Var, float f, float f2, float f3, float f4) {
-        this.f = cc2Var;
-        this.a = yc2Var;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
-        this.e = f4;
+    public wb2(yb2 yb2Var, byte b) {
+        this.a = b;
+        this.b = yb2Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        yc2 yc2Var = this.a;
-        yc2Var.getTransitionParams().e();
-        yc2Var.getPhotoImage().i0(this.b, this.c, this.d, this.e);
-        ab2 ab2Var = this.f.P;
-        if (ab2Var != null) {
-            ab2Var.h.setAlpha(1.0f);
+    public final void run() {
+        byte b = this.a;
+        yb2 yb2Var = this.b;
+        switch (b) {
+            case 0:
+                yb2Var.y.d.Q = false;
+                return;
+            default:
+                yb2Var.y.d.Q = false;
+                return;
         }
-        yc2Var.invalidate();
     }
 }

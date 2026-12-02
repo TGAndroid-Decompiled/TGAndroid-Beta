@@ -1,23 +1,38 @@
 package defpackage;
 
-import android.content.Intent;
 import android.os.Bundle;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-public final class kgd implements Continuation, d8c, hpf {
-    public static final kgd a = new Object();
+import android.util.Log;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+public final class kgd implements js2, OnSuccessListener, OnFailureListener {
+    public final byte a;
 
-    @Override
-    public final Object apply(Object obj) {
-        return ((dze) obj).a();
+    public kgd(ie1 ie1Var) {
+        this.a = (byte) 3;
     }
 
     @Override
-    public final Object then(Task task) {
-        Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
-        if (intent != null) {
-            return new yk2(intent);
+    public final Object X(rn2 rn2Var) {
+        switch (this.a) {
+            case 0:
+                pk7 pk7Var = (pk7) rn2Var.b(pk7.class);
+                return new xk7((byte) 0);
+            default:
+                return new if9(rn2Var.H(hf9.class));
         }
-        return null;
+    }
+
+    @Override
+    public final void onFailure(Exception exc) {
+        Log.e("OptionalModuleUtils", "Failed to request modules install request", exc);
+    }
+
+    @Override
+    public final void onSuccess(Object obj) {
+        taf.a("com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES", (Bundle) obj);
+    }
+
+    public kgd(byte b) {
+        this.a = b;
     }
 }

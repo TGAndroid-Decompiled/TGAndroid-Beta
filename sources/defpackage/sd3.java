@@ -1,77 +1,55 @@
 package defpackage;
-public final class sd3 {
-    public final String a;
-    public int b;
-    public long c;
-    public final y27 d;
-    public boolean e;
-    public boolean f;
-    public final td3 g;
 
-    public sd3(td3 td3Var, String str, int i, y27 y27Var) {
-        long j;
-        this.g = td3Var;
-        this.a = str;
-        this.b = i;
-        if (y27Var == null) {
-            j = -1;
-        } else {
-            j = y27Var.d;
-        }
-        this.c = j;
-        if (y27Var != null && y27Var.c()) {
-            this.d = y27Var;
-        }
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import java.util.ArrayList;
+public final class sd3 implements Runnable {
+    public final byte a;
+    public final ArrayList b;
+    public final yd3 c;
+
+    public sd3(yd3 yd3Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = yd3Var;
+        this.b = arrayList;
     }
 
-    public final boolean a(tj tjVar) {
-        y27 y27Var = tjVar.d;
-        exb exbVar = tjVar.b;
-        if (y27Var == null) {
-            if (this.b != tjVar.c) {
-                return true;
-            }
-            return false;
-        }
-        long j = this.c;
-        if (j != -1) {
-            if (y27Var.d <= j) {
-                y27 y27Var2 = this.d;
-                if (y27Var2 != null) {
-                    int i = y27Var2.b;
-                    int b = exbVar.b(y27Var.a);
-                    int b2 = exbVar.b(y27Var2.a);
-                    if (y27Var.d >= y27Var2.d && b >= b2) {
-                        if (b <= b2) {
-                            if (y27Var.c()) {
-                                int i2 = y27Var.b;
-                                int i3 = y27Var.c;
-                                if (i2 <= i) {
-                                    if (i2 == i && i3 > y27Var2.c) {
-                                        return true;
-                                    }
-                                    return false;
-                                }
-                                return true;
-                            }
-                            int i4 = y27Var.e;
-                            if (i4 == -1 || i4 > i) {
-                                return true;
-                            }
-                            return false;
-                        }
-                        return true;
-                    }
-                    return false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.b;
+        yd3 yd3Var = this.c;
+        switch (b) {
+            case 0:
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    xd3 xd3Var = (xd3) obj;
+                    yd3Var.C(xd3Var.a, xd3Var);
+                    yd3Var.w.add(xd3Var);
                 }
-                return false;
-            }
-            return true;
+                arrayList.clear();
+                yd3Var.u.remove(arrayList);
+                return;
+            default:
+                int i2 = Integer.MAX_VALUE;
+                for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
+                    i2 = Math.min(i2, ((pd9) arrayList.get(size2)).b());
+                }
+                for (int size3 = arrayList.size() - 1; size3 >= 0; size3--) {
+                    pd9 pd9Var = (pd9) arrayList.get(size3);
+                    View view = pd9Var.a;
+                    ViewPropertyAnimator animate = view.animate();
+                    yd3Var.y.add(pd9Var);
+                    animate.alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(yd3Var.h()).setStartDelay((pd9Var.b() - i2) * yd3Var.D).setInterpolator(yd3Var.h);
+                    animate.setUpdateListener(new qd3(yd3Var, pd9Var, (byte) 1));
+                    animate.setListener(new td3(yd3Var, pd9Var, view, animate)).start();
+                }
+                arrayList.clear();
+                yd3Var.t.remove(arrayList);
+                return;
         }
-        return false;
-    }
-
-    public final boolean b(defpackage.exb r7, defpackage.exb r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sd3.b(exb, exb):boolean");
     }
 }

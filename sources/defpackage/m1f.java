@@ -1,17 +1,11 @@
 package defpackage;
-public final class m1f implements hv7 {
-    public static final m1f a = new Object();
-
-    static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
+public abstract class m1f {
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                h7d.j(dn9.k(i2, "at index "));
+                return;
+            }
         }
-        throw new ClassCastException();
     }
 }

@@ -1,71 +1,39 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.ImageButton;
-import androidx.mediarouter.app.MediaRouteVolumeSlider;
-import java.util.HashMap;
-public abstract class ry6 extends zc9 {
-    public mz6 v;
-    public final ImageButton w;
-    public final MediaRouteVolumeSlider x;
-    public final zy6 y;
+import android.view.ViewGroup;
+import android.view.animation.Animation;
+import android.view.animation.Transformation;
+public final class ry6 extends Animation {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final View d;
 
-    public ry6(zy6 zy6Var, View view, ImageButton imageButton, MediaRouteVolumeSlider mediaRouteVolumeSlider) {
-        super(view);
-        int color;
-        int color2;
-        this.y = zy6Var;
-        this.w = imageButton;
-        this.x = mediaRouteVolumeSlider;
-        Context context = zy6Var.E;
-        Drawable a = wwd.a(context, 2131232002);
-        if (lze.h(context)) {
-            a.setTint(context.getColor(2131099765));
-        }
-        imageButton.setImageDrawable(a);
-        if (lze.h(context)) {
-            color = context.getColor(2131099757);
-            color2 = context.getColor(2131099755);
-        } else {
-            color = context.getColor(2131099756);
-            color2 = context.getColor(2131099754);
-        }
-        mediaRouteVolumeSlider.a(color, color2);
+    public ry6(int i, int i2, View view, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
+        this.d = view;
     }
 
-    public final void t(mz6 mz6Var) {
-        boolean z;
-        this.v = mz6Var;
-        int i = mz6Var.p;
-        if (i == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        ImageButton imageButton = this.w;
-        imageButton.setActivated(z);
-        imageButton.setOnClickListener(new g6(this, (byte) 10));
-        mz6 mz6Var2 = this.v;
-        MediaRouteVolumeSlider mediaRouteVolumeSlider = this.x;
-        mediaRouteVolumeSlider.setTag(mz6Var2);
-        mediaRouteVolumeSlider.setMax(mz6Var.q);
-        mediaRouteVolumeSlider.setProgress(i);
-        mediaRouteVolumeSlider.setOnSeekBarChangeListener(this.y.L);
-    }
-
-    public final void u(boolean z) {
-        ImageButton imageButton = this.w;
-        if (imageButton.isActivated() == z) {
-            return;
-        }
-        imageButton.setActivated(z);
-        HashMap hashMap = this.y.O;
-        if (z) {
-            hashMap.put(this.v.c, Integer.valueOf(this.x.getProgress()));
-        } else {
-            hashMap.remove(this.v.c);
+    @Override
+    public final void applyTransformation(float f, Transformation transformation) {
+        byte b = this.a;
+        View view = this.d;
+        int i = this.c;
+        int i2 = this.b;
+        switch (b) {
+            case 0:
+                yy6.o(i2 - ((int) ((i2 - i) * f)), view);
+                return;
+            default:
+                int i3 = i + ((int) ((i2 - i) * f));
+                int i4 = tz6.k0;
+                ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+                layoutParams.height = i3;
+                view.setLayoutParams(layoutParams);
+                return;
         }
     }
 }

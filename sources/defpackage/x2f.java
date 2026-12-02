@@ -1,17 +1,9 @@
 package defpackage;
-public final class x2f implements hv7 {
-    public static final x2f a = new Object();
-
-    static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
+public abstract class x2f {
+    public static void a(Object obj, String str) {
+        if (obj != null) {
+            return;
         }
-        throw new ClassCastException();
+        h7d.j(str);
     }
 }

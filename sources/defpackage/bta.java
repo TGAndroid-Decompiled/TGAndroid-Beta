@@ -1,64 +1,196 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-import android.view.WindowInsetsController;
-import android.view.inputmethod.InputMethodManager;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class bta extends xm8 {
-    public View c;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+public final class bta extends qj9 implements av4 {
+    public Object b;
+    public Iterator c;
+    public int d;
+    public int e;
+    public byte f;
+    public Object h;
+    public final Iterator n;
 
-    @Override
-    public final void T() {
-        WindowInsetsController windowInsetsController;
-        View view = this.c;
-        if (view != null && Build.VERSION.SDK_INT < 33) {
-            ((InputMethodManager) view.getContext().getSystemService("input_method")).isActive();
-        }
-        if (view != null) {
-            windowInsetsController = view.getWindowInsetsController();
-        } else {
-            windowInsetsController = null;
-        }
-        if (windowInsetsController != null) {
-            windowInsetsController.show(WindowInsets.Type.ime());
-        }
-        super.T();
+    public bta(Iterator it, wy2 wy2Var) {
+        super(2, wy2Var);
+        this.n = it;
     }
 
     @Override
-    public final void s() {
-        WindowInsetsController windowInsetsController;
-        View view = this.c;
-        if (view != null) {
-            windowInsetsController = view.getWindowInsetsController();
-        } else {
-            windowInsetsController = null;
-        }
-        if (windowInsetsController != null) {
-            final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
-            WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListener = new WindowInsetsController.OnControllableInsetsChangedListener() {
-                @Override
-                public final void onControllableInsetsChanged(WindowInsetsController windowInsetsController2, int i) {
-                    boolean z;
-                    AtomicBoolean atomicBoolean2 = atomicBoolean;
-                    if ((i & 8) != 0) {
-                        z = true;
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        bta btaVar = new bta(this.n, wy2Var);
+        btaVar.h = obj;
+        return btaVar;
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        return ((bta) create((tda) obj, (wy2) obj2)).invokeSuspend(gfc.a);
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b;
+        int i;
+        int i2;
+        ArrayList arrayList;
+        Iterator it;
+        int i3;
+        int i4;
+        int i5;
+        es9 es9Var;
+        Object[] array;
+        tda tdaVar = (tda) this.h;
+        byte b2 = this.f;
+        boolean z = true;
+        sz2 sz2Var = sz2.a;
+        if (b2 != 0) {
+            if (b2 != 1) {
+                if (b2 != 2) {
+                    if (b2 != 3) {
+                        if (b2 != 4) {
+                            if (b2 == 5) {
+                                es9 es9Var2 = (es9) this.b;
+                            } else {
+                                knb.g("call to 'resume' before 'invoke' with coroutine");
+                                return null;
+                            }
+                        } else {
+                            i4 = this.e;
+                            i5 = this.d;
+                            es9Var = (es9) this.b;
+                            k4f.b(obj);
+                            es9Var.i();
+                        }
                     } else {
-                        z = false;
+                        i4 = this.e;
+                        int i6 = this.d;
+                        Iterator it2 = this.c;
+                        es9 es9Var3 = (es9) this.b;
+                        k4f.b(obj);
+                        es9Var3.i();
+                        while (true) {
+                            int i7 = es9Var3.b;
+                            Object[] objArr = es9Var3.a;
+                            if (it2.hasNext()) {
+                                Object next = it2.next();
+                                boolean z2 = z;
+                                if (es9Var3.h() != i7) {
+                                    int i8 = es9Var3.c;
+                                    int i9 = es9Var3.d;
+                                    objArr[(i8 + i9) % i7] = next;
+                                    es9Var3.d = i9 + 1;
+                                    if (es9Var3.h() == i7) {
+                                        if (es9Var3.d < 20) {
+                                            int i10 = i7 + (i7 >> 1) + 1;
+                                            if (i10 > 20) {
+                                                i10 = 20;
+                                            }
+                                            if (es9Var3.c == 0) {
+                                                array = Arrays.copyOf(objArr, i10);
+                                            } else {
+                                                array = es9Var3.toArray(new Object[i10]);
+                                            }
+                                            es9Var3 = new es9(es9Var3.d, array);
+                                        } else {
+                                            ArrayList arrayList2 = new ArrayList(es9Var3);
+                                            this.h = tdaVar;
+                                            this.b = es9Var3;
+                                            this.c = it2;
+                                            this.d = i6;
+                                            this.e = i4;
+                                            this.f = (byte) 3;
+                                            tdaVar.c(arrayList2, this);
+                                            return sz2Var;
+                                        }
+                                    }
+                                    z = z2;
+                                } else {
+                                    knb.g("ring buffer is full");
+                                    return null;
+                                }
+                            } else {
+                                i5 = i6;
+                                es9Var = es9Var3;
+                                break;
+                            }
+                        }
                     }
-                    atomicBoolean2.set(z);
+                    if (es9Var.d > 20) {
+                        ArrayList arrayList3 = new ArrayList(es9Var);
+                        this.h = tdaVar;
+                        this.b = es9Var;
+                        this.c = null;
+                        this.d = i5;
+                        this.e = i4;
+                        this.f = (byte) 4;
+                        tdaVar.c(arrayList3, this);
+                        return sz2Var;
+                    }
+                    if (!es9Var.isEmpty()) {
+                        this.h = null;
+                        this.b = null;
+                        this.c = null;
+                        this.d = i5;
+                        this.e = i4;
+                        this.f = (byte) 5;
+                        tdaVar.c(es9Var, this);
+                        return sz2Var;
+                    }
+                    return gfc.a;
                 }
-            };
-            windowInsetsController.addOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
-            if (!atomicBoolean.get() && view != null) {
-                ((InputMethodManager) view.getContext().getSystemService("input_method")).hideSoftInputFromWindow(view.getWindowToken(), 0);
+                ArrayList arrayList4 = (ArrayList) this.b;
+                k4f.b(obj);
+                return gfc.a;
             }
-            windowInsetsController.removeOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
-            windowInsetsController.hide(WindowInsets.Type.ime());
-            return;
+            b = 1;
+            i = this.e;
+            int i11 = this.d;
+            Iterator it3 = this.c;
+            ArrayList arrayList5 = (ArrayList) this.b;
+            k4f.b(obj);
+            arrayList = new ArrayList(20);
+            it = it3;
+            i3 = i11;
+            i2 = i;
+        } else {
+            b = 1;
+            k4f.b(obj);
+            i = 0;
+            i2 = 0;
+            arrayList = new ArrayList(20);
+            it = this.n;
+            i3 = 20;
         }
-        super.s();
+        while (it.hasNext()) {
+            Object next2 = it.next();
+            if (i > 0) {
+                i--;
+            } else {
+                arrayList.add(next2);
+                if (arrayList.size() == 20) {
+                    this.h = tdaVar;
+                    this.b = arrayList;
+                    this.c = it;
+                    this.d = i3;
+                    this.e = i2;
+                    this.f = b;
+                    tdaVar.c(arrayList, this);
+                    return sz2Var;
+                }
+            }
+        }
+        if (!arrayList.isEmpty()) {
+            this.h = null;
+            this.b = null;
+            this.c = null;
+            this.d = i3;
+            this.e = i2;
+            this.f = (byte) 2;
+            tdaVar.c(arrayList, this);
+            return sz2Var;
+        }
+        return gfc.a;
     }
 }

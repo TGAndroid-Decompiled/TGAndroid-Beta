@@ -1,23 +1,45 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class vo4 implements mo4 {
-    public final byte a = 1;
-    public final mo4 b;
-    public final Serializable c;
+import android.view.animation.Animation;
+import android.view.animation.Transformation;
+public final class vo4 extends Animation {
+    public final byte a;
+    public final float b;
+    public final float c;
+    public final int d;
+    public final cp4 e;
 
-    public vo4(mo4 mo4Var, jd9 jd9Var) {
-        this.b = mo4Var;
-        this.c = jd9Var;
+    public vo4(cp4 cp4Var, float f, float f2, int i, byte b) {
+        this.a = b;
+        this.e = cp4Var;
+        this.b = f;
+        this.c = f2;
+        this.d = i;
     }
 
     @Override
-    public final java.lang.Object c(java.lang.Object r10, defpackage.dy2 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vo4.c(java.lang.Object, dy2):java.lang.Object");
-    }
-
-    public vo4(b93 b93Var, mo4 mo4Var) {
-        this.c = b93Var;
-        this.b = mo4Var;
+    public final void applyTransformation(float f, Transformation transformation) {
+        byte b = this.a;
+        int i = this.d;
+        cp4 cp4Var = this.e;
+        float f2 = this.c;
+        float f3 = this.b;
+        switch (b) {
+            case 0:
+                float A = jg4.A(f2, f3, f, f3);
+                cp4Var.getClass();
+                cp4Var.i.setX(A + (cp4Var.f.getWidth() - i));
+                float f4 = 1.0f - f;
+                cp4Var.l.setAlpha(f4);
+                cp4Var.j.setAlpha(f4);
+                return;
+            default:
+                float A2 = jg4.A(f2, f3, f, f3);
+                cp4Var.getClass();
+                cp4Var.i.setX(A2 + (cp4Var.f.getWidth() - i));
+                cp4Var.l.setAlpha(f);
+                cp4Var.j.setAlpha(f);
+                return;
+        }
     }
 }

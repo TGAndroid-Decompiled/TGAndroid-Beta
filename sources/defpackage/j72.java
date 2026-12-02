@@ -1,200 +1,45 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.view.KeyEvent;
-import android.view.View;
+import android.content.Context;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class j72 implements x24 {
-    public final b82 a;
+import java.util.HashMap;
+public final class j72 {
+    public float a;
+    public int b;
+    public int c;
+    public int d;
+    public final Object e;
+    public final Object f;
+    public Object g;
+    public final Object h;
 
-    public j72(b82 b82Var) {
-        this.a = b82Var;
+    public j72(Context context, zo3 zo3Var) {
+        this.b = -1;
+        this.c = -1;
+        this.d = -1;
+        this.h = new int[]{Integer.MAX_VALUE, 0};
+        this.e = context;
+        this.f = zo3Var;
     }
 
-    @Override
-    public final boolean A() {
-        return false;
-    }
-
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final int f() {
-        return 0;
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final void j(int i) {
-        boolean z;
-        if (i != 0) {
-            z = true;
-        } else {
-            z = false;
+    public static float b(int i, int i2, float[] fArr) {
+        float f = 0.0f;
+        while (i < i2) {
+            f += fArr[i];
+            i++;
         }
-        b82 b82Var = this.a;
-        b82Var.t1 = z;
-        b82Var.d.y2.requestLayout();
+        return 1000.0f / f;
     }
 
-    @Override
-    public final boolean k() {
-        return false;
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j72.a():void");
     }
 
-    @Override
-    public final boolean l() {
-        EditTextBoldCursor editField;
-        pm8 pm8Var = this.a.s1;
-        if (pm8Var == null || (editField = pm8Var.getEditField()) == null) {
-            return false;
-        }
-        editField.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override
-    public final void m(String str) {
-        EditTextBoldCursor editField;
-        pm8 pm8Var = this.a.s1;
-        if (pm8Var == null || (editField = pm8Var.getEditField()) == null) {
-            return;
-        }
-        int selectionEnd = editField.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            CharSequence m = yw3.m(str, editField.getPaint().getFontMetricsInt(), false, null, 0);
-            editField.setText(editField.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            editField.setSelection(length, length);
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void n() {
-        b82 b82Var = this.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, b82Var.c, b82Var.getContext());
-        String M0 = ue6.M0(2131752025, null);
-        hd hdVar = alertDialog$Builder.a;
-        hdVar.S = M0;
-        hdVar.U = ue6.M0(2131752026, null);
-        alertDialog$Builder.j(ue6.M0(2131752056, null), new fe1(this, (byte) 19));
-        alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-        alertDialog$Builder.o();
-    }
-
-    @Override
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        EditTextBoldCursor editField;
-        gm gmVar;
-        pm8 pm8Var = this.a.s1;
-        if (pm8Var == null || (editField = pm8Var.getEditField()) == null) {
-            return;
-        }
-        int selectionEnd = editField.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            if (document != null) {
-                gmVar = new gm(document, editField.getPaint().getFontMetricsInt());
-            } else {
-                gmVar = new gm(j, editField.getPaint().getFontMetricsInt());
-            }
-            gmVar.cacheType = 3;
-            spannableString.setSpan(gmVar, 0, spannableString.length(), 33);
-            editField.setText(editField.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            editField.setSelection(length, length);
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
-    }
-
-    @Override
-    public final boolean z() {
-        return this.a.t1;
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void v() {
-    }
-
-    @Override
-    public final void g(ibc ibcVar) {
-    }
-
-    @Override
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void r(int i) {
-    }
-
-    @Override
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override
-    public final void y(long j) {
-    }
-
-    @Override
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, v77 v77Var, boolean z, int i) {
+    public j72(p72 p72Var, ArrayList arrayList) {
+        this.h = p72Var;
+        this.e = new ArrayList();
+        this.g = new HashMap();
+        this.f = arrayList;
+        a();
     }
 }

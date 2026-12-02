@@ -1,66 +1,64 @@
 package defpackage;
+public final class er1 extends j11 {
+    public final byte d;
+    public final int e;
+    public final ld2 f;
+    public final bw1 g;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class er1 extends g92 {
-    public final ov1 B0;
-
-    public er1(ov1 ov1Var, Context context, ov1 ov1Var2, boolean z, atb atbVar) {
-        super(context, ov1Var2, z, atbVar);
-        this.B0 = ov1Var;
+    public er1(bw1 bw1Var, int i, ld2 ld2Var, byte b) {
+        this.d = b;
+        this.g = bw1Var;
+        this.e = i;
+        this.f = ld2Var;
     }
 
     @Override
-    public final boolean a() {
-        boolean z;
-        ov1 ov1Var = this.B0;
-        if (!ov1Var.ob && !ov1Var.isInPreviewMode()) {
-            z = ((e) ov1Var).inBubbleMode;
-            if (!z && ov1Var.k0 != null && !ov1Var.H3) {
-                if (!ov1Var.j8() || ov1Var.x4) {
-                    return true;
+    public final void c(boolean z) {
+        switch (this.d) {
+            case 0:
+                if (!z) {
+                    ol.e3(new ge(this, this.e, (byte) 16), 240L);
+                    return;
                 }
-                return false;
-            }
-            return false;
+                return;
+            case 1:
+                if (!z) {
+                    ol.e3(new ge(this, this.e, (byte) 18), 240L);
+                    return;
+                }
+                return;
+            default:
+                if (!z) {
+                    ol.e3(new ge(this, this.e, (byte) 19), 240L);
+                    return;
+                }
+                return;
         }
-        return false;
     }
 
     @Override
-    public final boolean d() {
-        ov1 ov1Var = this.B0;
-        TLRPC.User user = ov1Var.f;
-        if (user != null && user.linked_community_id != 0) {
-            ov1Var.showDialog(new aq2(ov1Var, ov1Var.f.linked_community_id, null, null));
-            return true;
+    public final void d() {
+        byte b = this.d;
+        ld2 ld2Var = this.f;
+        int i = this.e;
+        bw1 bw1Var = this.g;
+        switch (b) {
+            case 0:
+                bw1Var.pc = i;
+                bw1Var.qc = 6;
+                ld2Var.invalidate();
+                return;
+            case 1:
+                bw1Var.pc = i;
+                bw1Var.qc = 5;
+                bw1Var.sc = null;
+                ld2Var.invalidate();
+                return;
+            default:
+                bw1Var.pc = i;
+                bw1Var.qc = 7;
+                ld2Var.invalidate();
+                return;
         }
-        TLRPC.Chat chat = ov1Var.e;
-        if (chat != null && chat.linked_community_id != 0) {
-            ov1Var.showDialog(new aq2(ov1Var, ov1Var.e.linked_community_id, null, null));
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void f() {
-        String str;
-        ov1 ov1Var = this.B0;
-        if (ov1Var.i8()) {
-            str = "";
-        } else {
-            str = null;
-        }
-        ov1Var.Ba(str);
-    }
-
-    @Override
-    public final boolean o() {
-        if (this.B0.g4 == 3) {
-            return true;
-        }
-        return false;
     }
 }

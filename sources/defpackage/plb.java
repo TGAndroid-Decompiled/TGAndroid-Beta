@@ -1,28 +1,73 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.Switch;
-public final class plb extends AnimatorListenerAdapter {
-    public final byte a;
-    public final Switch b;
+import android.app.Activity;
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.content.res.XmlResourceParser;
+import android.util.Xml;
+import android.view.InflateException;
+import android.view.Menu;
+import android.view.MenuInflater;
+import java.io.IOException;
+import org.xmlpull.v1.XmlPullParserException;
+public final class plb extends MenuInflater {
+    public static final Class[] e;
+    public static final Class[] f;
+    public final Object[] a;
+    public final Object[] b;
+    public final Context c;
+    public Object d;
 
-    public plb(Switch r1, byte b) {
-        this.a = b;
-        this.b = r1;
+    static {
+        Class[] clsArr = {Context.class};
+        e = clsArr;
+        f = clsArr;
+    }
+
+    public plb(Context context) {
+        super(context);
+        this.c = context;
+        Object[] objArr = {context};
+        this.a = objArr;
+        this.b = objArr;
+    }
+
+    public static Object a(Object obj) {
+        if (obj instanceof Activity) {
+            return obj;
+        }
+        if (obj instanceof ContextWrapper) {
+            return a(((ContextWrapper) obj).getBaseContext());
+        }
+        return obj;
+    }
+
+    public final void b(android.content.res.XmlResourceParser r17, android.util.AttributeSet r18, android.view.Menu r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.plb.b(android.content.res.XmlResourceParser, android.util.AttributeSet, android.view.Menu):void");
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Switch r1 = this.b;
-        switch (b) {
-            case 0:
-                r1.d = null;
-                return;
-            default:
-                r1.e = null;
-                return;
+    public final void inflate(int i, Menu menu) {
+        if (!(menu instanceof d67)) {
+            super.inflate(i, menu);
+            return;
+        }
+        XmlResourceParser xmlResourceParser = null;
+        try {
+            try {
+                xmlResourceParser = this.c.getResources().getLayout(i);
+                b(xmlResourceParser, Xml.asAttributeSet(xmlResourceParser), menu);
+                xmlResourceParser.close();
+            } catch (IOException e2) {
+                throw new InflateException("Error inflating menu XML", e2);
+            } catch (XmlPullParserException e3) {
+                throw new InflateException("Error inflating menu XML", e3);
+            }
+        } catch (Throwable th) {
+            if (xmlResourceParser != null) {
+                xmlResourceParser.close();
+            }
+            throw th;
         }
     }
 }

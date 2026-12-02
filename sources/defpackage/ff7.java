@@ -1,43 +1,90 @@
 package defpackage;
 
-import android.content.SharedPreferences;
+import android.content.Context;
+import org.telegram.messenger.voip.VoIPGroupNotification;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class ff7 extends n71 {
-    public final fg7 e;
+public final class ff7 implements RequestDelegate {
+    public final byte a = 2;
+    public final Object b;
+    public final long c;
+    public final int d;
+    public final int e;
+    public final long f;
+    public final boolean g;
+    public final Object h;
 
-    public ff7(fg7 fg7Var) {
-        this.e = fg7Var;
+    public ff7(zg7 zg7Var, long j, int i, int i2, long j2, boolean z, ho1 ho1Var) {
+        this.b = zg7Var;
+        this.c = j;
+        this.d = i;
+        this.e = i2;
+        this.f = j2;
+        this.g = z;
+        this.h = ho1Var;
     }
 
     @Override
-    public final boolean b(Object obj) {
-        Integer num = (Integer) obj;
-        return true;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.h;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                zg7 zg7Var = (zg7) obj2;
+                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj;
+                long j = this.c;
+                if (j != 0) {
+                    zg7Var.getMessagesStorage().r1(j);
+                }
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
+                    int i = tL_messages_affectedHistory.offset;
+                    long j2 = this.f;
+                    if (i > 0) {
+                        zg7Var.W(j2, 0, this.d, this.e, this.g, inputPeer, 0L);
+                    }
+                    zg7Var.V3(tL_messages_affectedHistory.pts, -1, tL_messages_affectedHistory.pts_count);
+                    pj7 messagesStorage = zg7Var.getMessagesStorage();
+                    messagesStorage.a.c(new ri7(messagesStorage, j2, (byte) 4));
+                    return;
+                }
+                return;
+            case 1:
+                zg7 zg7Var2 = (zg7) obj2;
+                ho1 ho1Var = (ho1) obj;
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory2 = (TLRPC.TL_messages_affectedHistory) tLObject;
+                    zg7Var2.V3(tL_messages_affectedHistory2.pts, -1, tL_messages_affectedHistory2.pts_count);
+                    zg7Var2.getMessagesStorage().a.c(new nf7(zg7Var2, this.c, this.d, this.e, this.f, tL_messages_affectedHistory2, this.g, ho1Var));
+                    return;
+                }
+                ol.d3(new of7(ho1Var, (byte) 0));
+                return;
+            default:
+                VoIPGroupNotification.lambda$request$1(this.d, this.c, this.f, this.e, this.g, (Context) obj2, (String) obj, tLObject, tL_error);
+                return;
+        }
     }
 
-    @Override
-    public final void e(int i, Object obj, ohc ohcVar) {
-        Integer num = (Integer) obj;
-        this.e.getMessagesStorage().a.c(new bf7(i, (f) ohcVar, (byte) 1));
+    public ff7(zg7 zg7Var, long j, long j2, int i, int i2, boolean z, TLRPC.InputPeer inputPeer) {
+        this.b = zg7Var;
+        this.c = j;
+        this.f = j2;
+        this.d = i;
+        this.e = i2;
+        this.g = z;
+        this.h = inputPeer;
     }
 
-    @Override
-    public final void f(int i, Object obj, long j, m71 m71Var) {
-        Integer num = (Integer) obj;
-        TLRPC.TL_messages_getAvailableEffects tL_messages_getAvailableEffects = new TLRPC.TL_messages_getAvailableEffects();
-        tL_messages_getAvailableEffects.hash = (int) j;
-        this.e.getConnectionsManager().sendRequest(tL_messages_getAvailableEffects, new cf7(m71Var, (byte) 1));
-    }
-
-    @Override
-    public final void g(int i, Object obj, Object obj2) {
-        Integer num = (Integer) obj;
-        vi7.a0(i).a.c(new lm3(i, (TLRPC.messages_AvailableEffects) obj2, (byte) 26));
-    }
-
-    @Override
-    public final void h(int i, long j) {
-        SharedPreferences.Editor edit = this.e.Y3.edit();
-        edit.putLong("effects_last_" + i, j).apply();
+    public ff7(Context context, int i, long j, String str, long j2, int i2, boolean z) {
+        this.d = i;
+        this.c = j;
+        this.f = j2;
+        this.e = i2;
+        this.g = z;
+        this.b = context;
+        this.h = str;
     }
 }

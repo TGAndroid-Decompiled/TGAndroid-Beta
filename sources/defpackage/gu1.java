@@ -1,18 +1,18 @@
 package defpackage;
 
 import android.content.Context;
-public abstract class gu1 extends ub9 implements kbb {
-    public final ov1 f3;
+public final class gu1 extends br0 {
+    public final ku1 M;
 
-    public gu1(ov1 ov1Var, Context context, mv1 mv1Var) {
-        super(context, mv1Var);
-        this.f3 = ov1Var;
+    public gu1(ku1 ku1Var, Context context, int i, stb stbVar) {
+        super(i, stbVar, context);
+        this.M = ku1Var;
     }
 
     @Override
-    public final void b(int[] iArr) {
-        ov1 ov1Var = this.f3;
-        iArr[0] = ((int) ov1Var.R9) - gl.M(4.0f);
-        iArr[1] = nm9.f(3.0f, ov1Var.A0.getPaddingBottom(), ov1Var.A0.getMeasuredHeight());
+    public final int getSideMenuWidth() {
+        bw1 bw1Var = this.M.R;
+        int i = bw1.Ed;
+        return bw1Var.n7();
     }
 }

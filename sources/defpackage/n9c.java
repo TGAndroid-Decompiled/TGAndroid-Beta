@@ -1,43 +1,51 @@
 package defpackage;
-public final class n9c implements Runnable {
-    public final byte a;
-    public final gac b;
-    public final String c;
-    public final z77 d;
-    public final long e;
-    public final int f;
 
-    public n9c(gac gacVar, String str, z77 z77Var, long j, int i, byte b) {
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+public final class n9c extends View {
+    public final byte a;
+
+    public n9c(Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = gacVar;
-        this.c = str;
-        this.d = z77Var;
-        this.e = j;
-        this.f = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        switch (b) {
-            case 0:
-                gac gacVar = this.b;
-                z77 z77Var = this.d;
-                long j = this.e;
-                int i = this.f;
-                mxe.b(str, new r9c(gacVar, z77Var, j, i), new r9c(gacVar, z77Var, j, i), false);
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        switch (this.a) {
+            case 1:
+                if (pf6.a0) {
+                    M = 0.0f;
+                } else {
+                    M = ol.M(20.0f);
+                }
+                float f = M;
+                float measuredHeight = getMeasuredHeight() - 1;
+                int measuredWidth = getMeasuredWidth();
+                if (pf6.a0) {
+                    i = ol.M(20.0f);
+                } else {
+                    i = 0;
+                }
+                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, xtb.j0);
                 return;
             default:
-                if (str == null) {
-                    str = "und";
-                }
-                z77 z77Var2 = this.d;
-                z77Var2.k.originalLanguage = str;
-                gac gacVar2 = this.b;
-                gacVar2.getMessagesStorage().Z1(this.e, z77Var2.k);
-                gacVar2.w.remove(Integer.valueOf(this.f));
-                gacVar2.e(z77Var2);
+                super.onDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (ol.q.y * 0.4f), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
                 return;
         }
     }

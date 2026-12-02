@@ -1,83 +1,43 @@
 package defpackage;
+public final class uj9 {
+    public static final uj9 a;
+    public static final uj9 b;
+    public static final uj9 c;
+    public static final uj9 d;
+    public static final uj9 e;
+    public static final uj9 f;
+    public static final uj9[] h;
+    uj9 EF0;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-public abstract class uj9 extends FrameLayout {
-    public xk0 a;
-    public final ge1 b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
-
-    public uj9(Context context) {
-        super(context);
-        ?? obj = new Object();
-        obj.b = Long.MIN_VALUE;
-        obj.a = -1;
-        this.b = obj;
+    static {
+        Enum r0 = new Enum("OTHER", 0);
+        Enum r1 = new Enum("ORIENTATION", 1);
+        ?? r3 = new Enum("BYTE_SEGMENTS", 2);
+        a = r3;
+        ?? r5 = new Enum("ERROR_CORRECTION_LEVEL", 3);
+        b = r5;
+        ?? r7 = new Enum("ERRORS_CORRECTED", 4);
+        c = r7;
+        Enum r9 = new Enum("ERASURES_CORRECTED", 5);
+        Enum r11 = new Enum("ISSUE_NUMBER", 6);
+        Enum r13 = new Enum("SUGGESTED_PRICE", 7);
+        Enum r15 = new Enum("POSSIBLE_COUNTRY", 8);
+        Enum r2 = new Enum("UPC_EAN_EXTENSION", 9);
+        Enum r4 = new Enum("PDF417_EXTRA_METADATA", 10);
+        ?? r6 = new Enum("STRUCTURED_APPEND_SEQUENCE", 11);
+        d = r6;
+        ?? r8 = new Enum("STRUCTURED_APPEND_PARITY", 12);
+        e = r8;
+        ?? r10 = new Enum("SYMBOLOGY_IDENTIFIER", 13);
+        f = r10;
+        h = new uj9[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r2, r4, r6, r8, r10};
     }
 
-    public final void c(xk0 xk0Var) {
-        this.b.a(xk0Var, new tj9(this, (byte) 0));
+    public static uj9 valueOf(String str) {
+        return (uj9) Enum.valueOf(uj9.class, str);
     }
 
-    public int d() {
-        return 0;
-    }
-
-    public void e(int i) {
-        int d;
-        int i2;
-        int i3;
-        int i4;
-        int d2 = n3f.d(this.a);
-        int i5 = 0;
-        if (i <= 0 && d2 <= 0) {
-            d = 0;
-        } else {
-            d = d();
-        }
-        xk0 xk0Var = this.a;
-        if (xk0Var != null && xk0Var.n) {
-            if (xk0Var.l <= 0) {
-                i2 = 0;
-            } else {
-                i2 = gl.M(((i4 - 1) << 4) + 10);
-            }
-        } else {
-            i2 = this.e;
-        }
-        xk0 xk0Var2 = this.a;
-        if (xk0Var2 != null && xk0Var2.o) {
-            if (xk0Var2.m > 0) {
-                i5 = gl.M(((i3 - 1) << 4) + 10);
-            }
-        } else {
-            i5 = this.h;
-        }
-        int i6 = i + d;
-        int i7 = d2 + d;
-        int i8 = this.d;
-        int i9 = this.f;
-        if (ue6.a0) {
-            setPadding(i8 + i7, i2, i9 + i6, i5);
-        } else {
-            setPadding(i8 + i6, i2, i9 + i7, i5);
-        }
-    }
-
-    public final void f(int i, int i2, int i3, int i4) {
-        this.d = i;
-        this.e = i2;
-        this.f = i3;
-        this.h = i4;
-        int i5 = this.c;
-        if (ue6.a0) {
-            setPadding(i, i2, i3 + i5, i4);
-        } else {
-            setPadding(i + i5, i2, i3, i4);
-        }
+    public static uj9[] values() {
+        return (uj9[]) h.clone();
     }
 }

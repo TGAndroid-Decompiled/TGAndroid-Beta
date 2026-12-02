@@ -1,4 +1,3 @@
 package defpackage;
-public interface j9d {
-    void b(float f);
+public final class j9d extends i9d {
 }

@@ -1,9 +1,12 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-public interface fyb {
-    void setSupportCompoundDrawablesTintList(ColorStateList colorStateList);
+import android.graphics.Bitmap;
+public final class fyb {
+    public final Bitmap a;
+    public final tm b;
 
-    void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode);
+    public fyb(gyb gybVar, Bitmap bitmap) {
+        this.b = new tm(0.0f, gybVar.n, 0L, 240L, j63.h);
+        this.a = bitmap;
+    }
 }

@@ -1,4 +1,6 @@
 package defpackage;
-public abstract class tjd {
-    public static final r9f a = new r9f((byte) 19);
+public @interface tjd {
+    int zza();
+
+    njd zzb() default njd.a;
 }

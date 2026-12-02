@@ -1,8 +1,13 @@
 package defpackage;
-public final class hnc {
-    public Object a;
-    public int b;
-    public boolean c;
-    public float d;
-    public float e;
+
+import android.view.View;
+import android.view.WindowInsets;
+public abstract class hnc {
+    public static WindowInsets a(View view, WindowInsets windowInsets) {
+        return view.dispatchApplyWindowInsets(windowInsets);
+    }
+
+    public static CharSequence b(View view) {
+        return view.getStateDescription();
+    }
 }

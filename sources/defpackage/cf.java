@@ -1,30 +1,26 @@
 package defpackage;
-
-import android.content.DialogInterface;
-public final class cf implements DialogInterface.OnShowListener {
+public final class cf implements Runnable {
     public final byte a;
-    public final hj b;
+    public final qic b;
+    public final long c;
 
-    public cf(hj hjVar, byte b) {
+    public cf(qic qicVar, long j, byte b) {
         this.a = b;
-        this.b = hjVar;
+        this.b = qicVar;
+        this.c = j;
     }
 
     @Override
-    public final void onShow(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        hj hjVar = this.b;
+        long j = this.c;
+        qic qicVar = this.b;
         switch (b) {
             case 0:
-                hjVar.requestFocus();
-                gl.F3(hjVar);
-                return;
-            case 1:
-                hjVar.requestFocus();
-                gl.F3(hjVar);
+                qicVar.a(Long.valueOf(j));
                 return;
             default:
-                gl.d3(new c1(hjVar, (byte) 10));
+                qicVar.a(Long.valueOf(j));
                 return;
         }
     }

@@ -1,9 +1,4 @@
 package defpackage;
-
-import android.graphics.drawable.BitmapDrawable;
-public final class op5 extends hq {
-    @Override
-    public final int t(Object obj) {
-        return hq5.Z((BitmapDrawable) obj);
-    }
+public interface op5 {
+    boolean a(int i, int i2, int i3, int i4, int i5);
 }

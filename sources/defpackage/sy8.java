@@ -1,27 +1,29 @@
 package defpackage;
+public final class sy8 implements ta4, kic {
+    public final rla a;
 
-import android.content.Context;
-public final class sy8 extends xza {
-    public final byte u3;
-    public final ty8 v3;
-
-    public sy8(ty8 ty8Var, Context context, int i, long j, atb atbVar, byte b) {
-        super(context, i, j, atbVar, null);
-        this.u3 = b;
-        this.v3 = ty8Var;
+    public sy8(rla rlaVar) {
+        this.a = rlaVar;
     }
 
     @Override
-    public final p31 j() {
-        byte b = this.u3;
-        ty8 ty8Var = this.v3;
-        switch (b) {
-            case 0:
-                return p31.b0(ty8Var.a.a);
-            case 1:
-                return p31.b0(ty8Var.a.a);
-            default:
-                return p31.b0(ty8Var.a.a);
+    public final void D(int i, float f, float f2, ua4 ua4Var) {
+        this.a.l();
+    }
+
+    @Override
+    public final Object g(Integer num, Object obj) {
+        Integer num2 = (Integer) obj;
+        rla rlaVar = this.a;
+        rlaVar.i();
+        if (num.intValue() == -1) {
+            rlaVar.h(new ty8(rlaVar, (byte) 1), null);
+            return Boolean.TRUE;
         }
+        return Boolean.FALSE;
+    }
+
+    @Override
+    public final void G(float f, int i) {
     }
 }

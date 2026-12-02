@@ -1,19 +1,40 @@
 package defpackage;
-public final class f2c implements Runnable {
-    public final byte a;
-    public final g2c b;
-    public final String c;
-    public final int d;
-
-    public f2c(g2c g2cVar, String str, int i, byte b) {
-        this.a = b;
-        this.b = g2cVar;
-        this.c = str;
-        this.d = i;
+public enum f2c extends q2c {
+    public f2c() {
+        super("AfterDoctypeSystemKeyword", 60);
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f2c.run():void");
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        char d = jl1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    l0c l0cVar = q2c.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            a0cVar.m(this);
+                            a0cVar.j();
+                            return;
+                        }
+                        a0cVar.l(this);
+                        a0cVar.j();
+                        a0cVar.c = l0cVar;
+                        return;
+                    }
+                    a0cVar.m(this);
+                    a0cVar.j();
+                    a0cVar.c = l0cVar;
+                    return;
+                }
+                a0cVar.m(this);
+                a0cVar.c = q2c.B0;
+                return;
+            }
+            a0cVar.m(this);
+            a0cVar.c = q2c.A0;
+            return;
+        }
+        a0cVar.c = q2c.z0;
     }
 }

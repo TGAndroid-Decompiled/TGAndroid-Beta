@@ -1,16 +1,22 @@
 package defpackage;
-
-import android.os.Build;
-public abstract class mo5 {
-    public static final as5 a;
+public final class mo5 {
+    public static final mo5 a;
+    public static final mo5 b;
+    public static final mo5[] c;
 
     static {
-        as5 s;
-        if (Build.VERSION.SDK_INT < 32) {
-            s = as5.p(4, 12, 252, 6396, 4);
-        } else {
-            s = as5.s(12, 252, 6396, 4, 3145980, 82172, 737532, 9126140, 33904892, 202070268, 744444, 67108860, 743676, 3152124, 88316, 81980, 205215996, 3890172);
-        }
-        a = s;
+        ?? r0 = new Enum("BACK", 0);
+        a = r0;
+        ?? r1 = new Enum("MENU", 1);
+        b = r1;
+        c = new mo5[]{r0, r1};
+    }
+
+    public static mo5 valueOf(String str) {
+        return (mo5) Enum.valueOf(mo5.class, str);
+    }
+
+    public static mo5[] values() {
+        return (mo5[]) c.clone();
     }
 }

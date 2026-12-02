@@ -1,33 +1,41 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicReference;
-public final class gk4 implements zd0 {
-    public static final AtomicReference a = new AtomicReference();
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+public final class gk4 extends yd3 {
+    @Override
+    public final void D(pd9 pd9Var) {
+        View view = pd9Var.a;
+        ViewPropertyAnimator animate = view.animate();
+        this.A.add(pd9Var);
+        animate.setDuration(this.d).alpha(0.0f).scaleX(0.0f).scaleY(0.0f).setListener(new b22(this, pd9Var, animate, view, (byte) 3)).start();
+    }
 
     @Override
-    public final void a(boolean z) {
-        synchronized (ik4.k) {
-            ArrayList arrayList = new ArrayList(ik4.l.values());
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ik4 ik4Var = (ik4) obj;
-                if (ik4Var.e.get()) {
-                    Log.d("FirebaseApp", "Notifying background state change listeners.");
-                    Iterator it = ik4Var.i.iterator();
-                    while (it.hasNext()) {
-                        ik4 ik4Var2 = ((fk4) it.next()).a;
-                        if (!z) {
-                            ((nc3) ik4Var2.h.get()).c();
-                        }
-                    }
-                }
-            }
-        }
+    public final long K(long j, long j2, long j3) {
+        return 0L;
+    }
+
+    @Override
+    public final long L() {
+        return 0L;
+    }
+
+    @Override
+    public final long h() {
+        return 220L;
+    }
+
+    @Override
+    public final long j() {
+        return 220L;
+    }
+
+    @Override
+    public final void p(pd9 pd9Var) {
+        super.p(pd9Var);
+        View view = pd9Var.a;
+        view.setScaleX(0.0f);
+        view.setScaleY(0.0f);
     }
 }

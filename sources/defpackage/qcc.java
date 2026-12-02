@@ -1,127 +1,38 @@
 package defpackage;
+public final class qcc {
+    public static qcc d;
+    public long a;
+    public long b;
+    public boolean c;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.text.method.TransformationMethod;
-public final class qcc implements TextWatcher {
-    public final byte a;
-    public final ucc b;
-
-    public qcc(ucc uccVar, byte b) {
-        this.a = b;
-        this.b = uccVar;
-    }
-
-    @Override
-    public final void afterTextChanged(Editable editable) {
-        t69 t69Var;
-        byte b = this.a;
-        ucc uccVar = this.b;
-        switch (b) {
-            case 0:
-                if (!uccVar.N) {
-                    byte b2 = uccVar.P;
-                    if (b2 == 0) {
-                        t69 animatedDrawable = uccVar.a.getAnimatedDrawable();
-                        if (uccVar.n.length() > 0) {
-                            TransformationMethod transformationMethod = uccVar.n.getTransformationMethod();
-                            t69[] t69VarArr = uccVar.g0;
-                            if (transformationMethod == null) {
-                                if (animatedDrawable != t69VarArr[3] && animatedDrawable != (t69Var = t69VarArr[5])) {
-                                    uccVar.a.setAnimation(t69Var);
-                                    uccVar.g0[5].O(false, 0.0f);
-                                    uccVar.a.d();
-                                    return;
-                                }
-                                return;
-                            } else if (animatedDrawable != t69VarArr[3]) {
-                                t69 t69Var2 = t69VarArr[2];
-                                if (animatedDrawable != t69Var2) {
-                                    uccVar.a.setAnimation(t69Var2);
-                                    uccVar.g0[2].K(49);
-                                    uccVar.g0[2].O(false, 0.0f);
-                                    uccVar.a.d();
-                                    return;
-                                } else if (t69Var2.b0 < 49) {
-                                    t69Var2.K(49);
-                                    return;
-                                } else {
-                                    return;
-                                }
-                            } else {
-                                return;
-                            }
-                        }
-                        if (animatedDrawable != uccVar.g0[3] || uccVar.n.getTransformationMethod() != null) {
-                            t69[] t69VarArr2 = uccVar.g0;
-                            if (animatedDrawable != t69VarArr2[5]) {
-                                t69VarArr2[2].K(-1);
-                                t69 t69Var3 = uccVar.g0[2];
-                                if (animatedDrawable != t69Var3) {
-                                    uccVar.a.setAnimation(t69Var3);
-                                    uccVar.g0[2].I(49, false, false);
-                                }
-                                uccVar.a.d();
-                                return;
-                            }
-                        }
-                        uccVar.a.setAnimation(uccVar.g0[4]);
-                        uccVar.g0[4].O(false, 0.0f);
-                        uccVar.a.d();
-                        return;
-                    } else if (b2 == 1) {
-                        try {
-                            uccVar.g0[6].K((int) ((Math.min(1.0f, uccVar.n.getLayout().getLineWidth(0) / uccVar.n.getWidth()) * 142.0f) + 18.0f));
-                            uccVar.a.d();
-                            return;
-                        } catch (Exception e) {
-                            zd4.g(e, true);
-                            return;
-                        }
-                    } else if (b2 == 8 && editable.length() > 0) {
-                        uccVar.M0(true);
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
-            default:
-                if (uccVar.G) {
-                    if (uccVar.F.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
-                        gl.U3(uccVar.F, true, 0.1f, true, true);
-                        return;
-                    } else if (uccVar.F.getVisibility() != 8 && TextUtils.isEmpty(editable)) {
-                        gl.U3(uccVar.F, false, 0.1f, true, true);
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
+    public final void a(double d2, double d3, long j) {
+        float f;
+        float f2;
+        double d4;
+        double d5 = (0.01720197f * (((float) (j - 946728000000L)) / 8.64E7f)) + 6.24006f;
+        double sin = (Math.sin(f2 * 3.0f) * 5.236000106378924E-6d) + (Math.sin(2.0f * f2) * 3.4906598739326E-4d) + (Math.sin(d5) * 0.03341960161924362d) + d5 + 1.796593063d + 3.141592653589793d;
+        double sin2 = (Math.sin(2.0d * sin) * (-0.0069d)) + (Math.sin(d5) * 0.0053d) + ((float) Math.round((f - 9.0E-4f) - d4)) + 9.0E-4f + ((-d3) / 360.0d);
+        double asin = Math.asin(Math.sin(sin) * 0.3979486262630266d);
+        double d6 = d2 * 0.01745329238474369d;
+        double sin3 = ((-0.10452846616578243d) - (Math.sin(asin) * Math.sin(d6))) / (Math.cos(asin) * Math.cos(d6));
+        if (sin3 >= 1.0d) {
+            this.c = true;
+            this.a = -1L;
+            this.b = -1L;
+        } else if (sin3 <= -1.0d) {
+            this.c = false;
+            this.a = -1L;
+            this.b = -1L;
+        } else {
+            double acos = (float) (Math.acos(sin3) / 6.283185307179586d);
+            this.a = Math.round((sin2 + acos) * 8.64E7d) + 946728000000L;
+            long round = Math.round((sin2 - acos) * 8.64E7d) + 946728000000L;
+            this.b = round;
+            if (round < j && this.a > j) {
+                this.c = false;
+            } else {
+                this.c = true;
+            }
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

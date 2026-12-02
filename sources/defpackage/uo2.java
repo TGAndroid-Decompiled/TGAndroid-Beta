@@ -1,27 +1,22 @@
 package defpackage;
-public final class uo2 implements Runnable {
-    public final byte a;
-    public final ap2 b;
-    public final long c;
 
-    public uo2(ap2 ap2Var, long j, byte b) {
-        this.a = b;
-        this.b = ap2Var;
-        this.c = j;
-    }
+import java.lang.reflect.Field;
+import java.util.Collections;
+import java.util.Map;
+public abstract class uo2 {
+    public static final Map a;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        ap2 ap2Var = this.b;
-        switch (b) {
-            case 0:
-                ap2Var.a0(j);
-                return;
-            default:
-                ap2Var.presentFragment(ov1.ga(j));
-                return;
+    static {
+        Map map;
+        try {
+            Field declaredField = yl5.class.getDeclaredField("a");
+            declaredField.setAccessible(true);
+            map = (Map) declaredField.get(null);
+        } catch (Throwable th) {
+            Map map2 = Collections.EMPTY_MAP;
+            th.printStackTrace();
+            map = map2;
         }
+        a = map;
     }
 }

@@ -1,23 +1,22 @@
 package defpackage;
+public interface k01 {
+    void a(float f);
 
-import j$.util.function.BiFunction$CC;
-import java.util.function.BiFunction;
-import java.util.function.Function;
-public final class k01 implements BiFunction {
-    public final byte a;
+    void b(r01 r01Var);
 
-    public final BiFunction andThen(Function function) {
-        byte b = this.a;
-        return BiFunction$CC.$default$andThen(this, function);
-    }
+    void c(String str);
 
-    @Override
-    public final Object apply(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                return Long.valueOf(Math.max(((Long) obj).longValue(), ((Long) obj2).longValue()));
-            default:
-                return Integer.valueOf(((Integer) obj2).intValue() + ((Integer) obj).intValue());
-        }
-    }
+    void d(long j);
+
+    void e(b01 b01Var);
+
+    void f();
+
+    void g(long j, int i, long j2);
+
+    long h();
+
+    dh i(o01 o01Var, n01 n01Var);
+
+    j01 j(Runnable runnable, long j);
 }

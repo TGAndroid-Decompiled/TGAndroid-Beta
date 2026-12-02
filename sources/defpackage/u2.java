@@ -10,10 +10,10 @@ import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 import java.util.concurrent.locks.LockSupport;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-public abstract class u2 implements bb6 {
+public abstract class u2 implements vb6 {
     public static final boolean d;
-    public static final l56 e;
-    public static final kvd f;
+    public static final g66 e;
+    public static final jwd f;
     public static final Object h;
     public volatile Object a;
     public volatile l2 b;
@@ -29,7 +29,7 @@ public abstract class u2 implements bb6 {
             z = false;
         }
         d = z;
-        e = new l56(u2.class, (byte) 0);
+        e = new g66(u2.class, (byte) 0);
         Throwable th2 = null;
         try {
             th = null;
@@ -45,11 +45,11 @@ public abstract class u2 implements bb6 {
         }
         f = m2Var;
         if (th2 != null) {
-            l56 l56Var = e;
-            Logger a = l56Var.a();
+            g66 g66Var = e;
+            Logger a = g66Var.a();
             Level level = Level.SEVERE;
             a.log(level, "UnsafeAtomicHelper is broken!", th);
-            l56Var.a().log(level, "SafeAtomicHelper is broken!", th2);
+            g66Var.a().log(level, "SafeAtomicHelper is broken!", th2);
         }
         h = new Object();
     }
@@ -128,8 +128,8 @@ public abstract class u2 implements bb6 {
         throw cancellationException;
     }
 
-    public static java.lang.Object i(defpackage.bb6 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u2.i(bb6):java.lang.Object");
+    public static java.lang.Object i(defpackage.vb6 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u2.i(vb6):java.lang.Object");
     }
 
     public final void a(StringBuilder sb) {
@@ -220,9 +220,9 @@ public abstract class u2 implements bb6 {
                 if (!(obj instanceof n2)) {
                     break;
                 }
-                bb6 bb6Var = ((n2) obj).b;
-                if (bb6Var instanceof p2) {
-                    this = (u2) bb6Var;
+                vb6 vb6Var = ((n2) obj).b;
+                if (vb6Var instanceof p2) {
+                    this = (u2) vb6Var;
                     obj = this.a;
                     if (obj == null) {
                         z3 = true;
@@ -234,7 +234,7 @@ public abstract class u2 implements bb6 {
                     }
                     z4 = true;
                 } else {
-                    bb6Var.cancel(z);
+                    vb6Var.cancel(z);
                     break;
                 }
             } else {
@@ -333,22 +333,22 @@ public abstract class u2 implements bb6 {
         return true;
     }
 
-    public final boolean n(bb6 bb6Var) {
+    public final boolean n(vb6 vb6Var) {
         k2 k2Var;
-        bb6Var.getClass();
+        vb6Var.getClass();
         Object obj = this.a;
         if (obj == null) {
-            if (bb6Var.isDone()) {
-                if (f.b(this, null, i(bb6Var))) {
+            if (vb6Var.isDone()) {
+                if (f.b(this, null, i(vb6Var))) {
                     f(this, false);
                     return true;
                 }
                 return false;
             }
-            n2 n2Var = new n2(this, bb6Var);
+            n2 n2Var = new n2(this, vb6Var);
             if (f.b(this, null, n2Var)) {
                 try {
-                    bb6Var.b(n2Var, sp3.a);
+                    vb6Var.b(n2Var, nq3.a);
                     return true;
                 } catch (Throwable th) {
                     try {
@@ -363,7 +363,7 @@ public abstract class u2 implements bb6 {
             obj = this.a;
         }
         if (obj instanceof i2) {
-            bb6Var.cancel(((i2) obj).a);
+            vb6Var.cancel(((i2) obj).a);
         }
         return false;
     }
@@ -388,9 +388,9 @@ public abstract class u2 implements bb6 {
             if (t2Var2 != t2Var) {
                 t2 t2Var3 = new t2();
                 do {
-                    kvd kvdVar = f;
-                    kvdVar.f(t2Var3, t2Var2);
-                    if (kvdVar.c(this, t2Var2, t2Var3)) {
+                    jwd jwdVar = f;
+                    jwdVar.f(t2Var3, t2Var2);
+                    if (jwdVar.c(this, t2Var2, t2Var3)) {
                         do {
                             LockSupport.park(this);
                             if (!Thread.interrupted()) {

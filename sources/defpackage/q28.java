@@ -1,45 +1,47 @@
 package defpackage;
 
-import java.io.IOException;
-public class q28 extends IOException {
-    public final boolean a;
-    public final byte b;
+import java.io.Serializable;
+public final class q28 implements Serializable {
+    public final Object a;
+    public final Object b;
 
-    public q28(String str, Exception exc, boolean z, int i) {
-        super(str, exc);
-        this.a = z;
-        this.b = i;
+    public q28(Object obj, Object obj2) {
+        this.a = obj;
+        this.b = obj2;
     }
 
-    public static q28 a(String str, Exception exc) {
-        return new q28(str, exc, true, 1);
-    }
-
-    public static q28 b(String str, Exception exc) {
-        return new q28(str, exc, true, 4);
-    }
-
-    public static q28 c(String str) {
-        return new q28(str, null, true, 8);
-    }
-
-    public static q28 d(String str) {
-        return new q28(str, null, false, 1);
-    }
-
-    @Override
-    public String getMessage() {
-        String str;
-        String message = super.getMessage();
-        if (message != null) {
-            str = message.concat(" ");
-        } else {
-            str = "";
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        StringBuilder sb = new StringBuilder(str);
-        sb.append("{contentIsMalformed=");
-        sb.append(this.a);
-        sb.append(", dataType=");
-        return nm9.k(sb, this.b, "}");
+        if (!(obj instanceof q28)) {
+            return false;
+        }
+        q28 q28Var = (q28) obj;
+        if (pv5.a(this.a, q28Var.a) && pv5.a(this.b, q28Var.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        Object obj = this.a;
+        if (obj == null) {
+            hashCode = 0;
+        } else {
+            hashCode = obj.hashCode();
+        }
+        int i2 = hashCode * 31;
+        Object obj2 = this.b;
+        if (obj2 != null) {
+            i = obj2.hashCode();
+        }
+        return i2 + i;
+    }
+
+    public final String toString() {
+        return "(" + this.a + ", " + this.b + ')';
     }
 }

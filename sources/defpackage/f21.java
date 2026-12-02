@@ -1,39 +1,44 @@
 package defpackage;
-public final class f21 extends tm4 {
-    public final byte a;
 
-    public f21(byte b) {
-        this.a = b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.style.LeadingMarginSpan;
+public final class f21 implements LeadingMarginSpan {
+    public final int a;
+    public final int b;
+
+    public f21(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
     @Override
-    public final float a(Object obj) {
-        switch (this.a) {
-            case 0:
-                return ((l21) obj).inOutOffset;
-            case 1:
-                return ((nm6) obj).O;
-            default:
-                return ((nm6) obj).N;
+    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
+        int i8;
+        if (((Spanned) charSequence).getSpanStart(this) == i6) {
+            Paint.Style style = paint.getStyle();
+            int color = paint.getColor();
+            paint.setColor(-11491093);
+            paint.setStyle(Paint.Style.FILL);
+            if (layout != null) {
+                if (layout.getLineForOffset(i6) != layout.getLineCount() - 1) {
+                    i8 = (int) layout.getSpacingAdd();
+                } else {
+                    i8 = 0;
+                }
+                i5 -= i8;
+            }
+            int i9 = this.b;
+            canvas.drawCircle((i2 * i9) + i, (i3 + i5) / 2.0f, i9, paint);
+            paint.setColor(color);
+            paint.setStyle(style);
         }
     }
 
     @Override
-    public final void b(Object obj, float f) {
-        switch (this.a) {
-            case 0:
-                l21.b((l21) obj, f);
-                return;
-            case 1:
-                nm6 nm6Var = (nm6) obj;
-                nm6Var.O = f;
-                nm6Var.invalidate();
-                return;
-            default:
-                nm6 nm6Var2 = (nm6) obj;
-                nm6Var2.N = f;
-                nm6Var2.invalidate();
-                return;
-        }
+    public final int getLeadingMargin(boolean z) {
+        return (this.b << 1) + this.a;
     }
 }

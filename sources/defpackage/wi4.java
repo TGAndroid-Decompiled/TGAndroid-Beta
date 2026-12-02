@@ -1,157 +1,65 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class wi4 extends pb9 {
-    public final Context r;
-    public final vi4 s = new vi4(this);
-    public final zi4 w;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.text.TextUtils;
+public final class wi4 {
+    public int a;
+    public CharSequence b;
+    public int c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public final aj4 h;
 
-    public wi4(zi4 zi4Var, Context context) {
-        this.w = zi4Var;
-        this.r = context;
+    public wi4(aj4 aj4Var, int i, CharSequence charSequence, boolean z) {
+        this.h = aj4Var;
+        this.a = i;
+        this.b = charSequence;
+        this.g = z;
     }
 
-    @Override
-    public final String F(int i) {
-        return null;
-    }
-
-    @Override
-    public final void G(ub9 ub9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
-    }
-
-    @Override
-    public final int M(int i) {
-        zi4 zi4Var = this.w;
-        ArrayList arrayList = zi4Var.n;
-        int i2 = 1;
-        if (i >= arrayList.size()) {
-            return 1;
-        }
-        int size = ((ArrayList) zi4Var.r.get(arrayList.get(i))).size();
-        if (i == 0) {
-            i2 = 0;
-        }
-        return size + i2;
-    }
-
-    @Override
-    public final Object O(int i, int i2) {
-        return null;
-    }
-
-    @Override
-    public final int P(int i, int i2) {
-        if (i < this.w.n.size()) {
-            if (i != 0 && i2 == 0) {
-                return 0;
+    public final int a(boolean z) {
+        int i;
+        int i2;
+        CharSequence charSequence = this.b;
+        aj4 aj4Var = this.h;
+        int ceil = (int) Math.ceil(fk5.h(charSequence, aj4Var.b));
+        this.c = ceil;
+        int i3 = 0;
+        if (z) {
+            i = aj4Var.K.u(this.a);
+            if (i < 0) {
+                i = 0;
             }
-            return 1;
-        }
-        return 2;
-    }
-
-    @Override
-    public final int R() {
-        zi4 zi4Var = this.w;
-        ArrayList arrayList = zi4Var.n;
-        int i = 0;
-        if (zi4Var.f.isEmpty() || (arrayList.isEmpty() && zi4Var.N)) {
-            return 0;
-        }
-        int size = arrayList.size();
-        if (!arrayList.isEmpty() && !zi4Var.O) {
-            i = 1;
-        }
-        return size + i;
-    }
-
-    @Override
-    public final View T(int i, View view) {
-        zi4 zi4Var = this.w;
-        ArrayList arrayList = zi4Var.n;
-        if (view == null) {
-            view = new m85(this.r, null);
-            view.setBackgroundColor(etb.w0(null, etb.e7, false) & (-218103809));
-        }
-        if (i == 0) {
-            view.setAlpha(0.0f);
-            return view;
-        }
-        if (i < arrayList.size()) {
-            view.setAlpha(1.0f);
-            ((m85) view).setText(ue6.e0(((z77) ((ArrayList) zi4Var.r.get((String) arrayList.get(i))).get(0)).k.date, false));
-        }
-        return view;
-    }
-
-    @Override
-    public final boolean V(int i, int i2, zc9 zc9Var) {
-        return true;
-    }
-
-    @Override
-    public final void W(int i, int i2, zc9 zc9Var) {
-        boolean z;
-        zi4 zi4Var = this.w;
-        ArrayList arrayList = zi4Var.n;
-        int i3 = zc9Var.f;
-        View view = zc9Var.a;
-        if (i3 != 2) {
-            ArrayList arrayList2 = (ArrayList) zi4Var.r.get((String) arrayList.get(i));
-            int i4 = zc9Var.f;
-            boolean z2 = false;
-            if (i4 != 0) {
-                if (i4 == 1) {
-                    if (i != 0) {
-                        i2--;
-                    }
-                    bka bkaVar = (bka) view;
-                    z77 z77Var = (z77) arrayList2.get(i2);
-                    if (bkaVar.getMessage() != null && bkaVar.getMessage().e1() == z77Var.e1()) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (i2 != arrayList2.size() - 1 || (i == arrayList.size() - 1 && zi4Var.N)) {
-                        z2 = true;
-                    }
-                    bkaVar.E = z2;
-                    bkaVar.e();
-                    bkaVar.c0 = z77Var;
-                    bkaVar.requestLayout();
-                    bkaVar.getViewTreeObserver().addOnPreDrawListener(new n42(this, bkaVar, z77Var, z, (byte) 4));
-                    return;
-                }
-                return;
-            }
-            ((m85) view).setText(ue6.e0(((z77) arrayList2.get(0)).k.date, false));
-        }
-    }
-
-    @Override
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        m85 m85Var;
-        Context context = this.r;
-        if (i != 0) {
-            if (i != 1) {
-                rm4 rm4Var = new rm4(context, null);
-                rm4Var.setViewType(5);
-                rm4Var.setIsSingleCell(true);
-                m85Var = rm4Var;
-            } else {
-                bka bkaVar = new bka(1, null, context);
-                bkaVar.setDelegate(this.s);
-                m85Var = bkaVar;
+            if (z) {
+                this.d = i;
             }
         } else {
-            m85Var = new m85(context, null);
+            i = this.d;
         }
-        return rw6.h(m85Var, m85Var, -1, -2);
+        if (i > 0) {
+            i2 = ol.M(-2.0f) + ol.M(10.0f) + Math.max(ol.M(7.333f), (int) Math.ceil(aj4Var.c.measureText(String.format("%d", Integer.valueOf(i)))));
+        } else {
+            if (!this.e && aj4Var.n) {
+                i3 = ol.M(12.333f);
+            }
+            i2 = i3;
+        }
+        return Math.max(ol.M(16.0f), ceil + i2);
+    }
+
+    public final void b(String str) {
+        TextPaint textPaint = this.h.b;
+        if (TextUtils.equals(this.b, str)) {
+            return;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
+        this.b = spannableStringBuilder;
+        CharSequence m = sx3.m(spannableStringBuilder, textPaint.getFontMetricsInt(), false, null, 0);
+        this.b = m;
+        this.b = t87.B5(m, null, textPaint.getFontMetricsInt(), false);
+        this.g = false;
     }
 }

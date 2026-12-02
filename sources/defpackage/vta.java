@@ -1,405 +1,212 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.RippleDrawable;
-import android.text.SpannableStringBuilder;
-import android.text.style.ImageSpan;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.Dictation.DictationAsr;
-public final class vta extends sec {
-    public sta e;
-    public uta f;
-    public uta[] h = new uta[0];
-    public String[] n = new String[0];
-    public final rta r = new rta(this, (byte) 0);
-    public boolean s;
-    public LinearLayout w;
+import java.nio.ByteBuffer;
+import java.nio.FloatBuffer;
+import java.util.Arrays;
+public final class vta implements wta {
+    public final float[] a;
+    public float[] b;
+    public float[] c;
+    public float[] d;
+    public double e;
+    public double f;
+    public double g;
+    public final yta h;
 
-    @Override
-    public final void Z(ArrayList arrayList, qec qecVar) {
-        LinearLayout linearLayout = this.w;
-        if (linearLayout == null) {
-            linearLayout = new LinearLayout(getParentActivity());
-            linearLayout.setOrientation(1);
-            linearLayout.setPadding(gl.M(21.0f), gl.M(16.0f), gl.M(21.0f), gl.M(13.0f));
-            FrameLayout d0 = d0(2131232773, ue6.M0(2131744961, null), ue6.M0(2131744962, null));
-            TextView textView = new TextView(getParentActivity());
-            textView.setTextSize(1, 14.0f);
-            int i = etb.q6;
-            int v0 = etb.v0(i, getResourceProvider());
-            textView.setTextColor(v0);
-            SpannableStringBuilder append = new SpannableStringBuilder(ue6.M0(2131744955, null)).append((CharSequence) " >");
-            zn2 zn2Var = new zn2(2131232067, 0);
-            zn2Var.a(i);
-            zn2Var.c(gl.M(16.0f));
-            zn2Var.F = gl.M(10.0f);
-            zn2Var.r = -gl.M(4.5f);
-            zn2Var.s = gl.M(1.0f);
-            append.setSpan(zn2Var, append.length() - 1, append.length(), 33);
-            textView.setText(append);
-            textView.setPadding(gl.M(6.75f), gl.M(3.0f), gl.M(5.0f), gl.M(3.0f));
-            GradientDrawable gradientDrawable = new GradientDrawable();
-            gradientDrawable.setColor(-1);
-            gradientDrawable.setCornerRadius(gl.M(8.0f));
-            textView.setBackground(new RippleDrawable(ColorStateList.valueOf(etb.p1(0.14f, v0)), null, gradientDrawable));
-            textView.setOnClickListener(new tta(this, (byte) 1));
-            ((LinearLayout) d0.getChildAt(1)).addView(textView, vxe.s(-2, -2, 3, -6.75f, -1.0f, 0.0f, 0.0f));
-            linearLayout.addView(d0(2131232774, ue6.M0(2131744944, null), ue6.M0(2131744963, null)));
-            linearLayout.addView(d0(2131232772, ue6.M0(2131744976, null), ue6.M0(2131744964, null)), vxe.k(0.0f, 16.0f, 0.0f, 0.0f, -1, -2));
-            linearLayout.addView(d0, vxe.k(0.0f, 16.0f, 0.0f, 0.0f, -1, -2));
-            linearLayout.setBackgroundColor(etb.v0(etb.d6, getResourceProvider()));
-            this.w = linearLayout;
-        }
-        arrayList.add(hdc.j(12, linearLayout));
-        arrayList.add(hdc.D(null));
-        hdc i2 = hdc.i(6, ue6.M0(2131744950, null));
-        i2.M(fg7.e1().getBoolean("asr_live_text", true));
-        arrayList.add(i2);
-        arrayList.add(hdc.D(ue6.M0(2131744949, null)));
-        qecVar.V();
-        pp1.o(2131744958, null, arrayList);
-        uta utaVar = this.f;
-        if (utaVar != null) {
-            arrayList.add(hdc.j(1, utaVar));
-        }
-        int i3 = 0;
-        while (true) {
-            uta[] utaVarArr = this.h;
-            if (i3 >= utaVarArr.length) {
-                break;
-            }
-            uta utaVar2 = utaVarArr[i3];
-            if (utaVar2 != null) {
-                arrayList.add(hdc.j(i3 + 100, utaVar2));
-            }
-            i3++;
-        }
-        boolean l = DictationAsr.l();
-        this.s = l;
-        uta[] utaVarArr2 = this.h;
-        if (utaVarArr2.length > 0 && utaVarArr2[utaVarArr2.length - 1] != null) {
-            uta utaVar3 = utaVarArr2[utaVarArr2.length - 1];
-            if (utaVar3.f != l) {
-                utaVar3.f = l;
-                utaVar3.requestLayout();
-                utaVar3.invalidate();
-            }
-        }
-        if (this.s) {
-            hdc e = hdc.e(4, ue6.M0(2131744975, null));
-            e.s = true;
-            arrayList.add(e);
-        }
-        qecVar.U();
-        arrayList.add(hdc.D(null));
-        boolean C = DictationAsr.C(this.currentAccount);
-        qecVar.V();
-        arrayList.add(hdc.v(ue6.M0(2131744922, null)));
-        hdc y = hdc.y(10, ue6.M0(2131744920, null));
-        y.M(C);
-        arrayList.add(y);
-        SpannableStringBuilder append2 = new SpannableStringBuilder(ue6.M0(2131744924, null)).append((CharSequence) "  *");
-        qp8 qp8Var = sp8.d().f;
-        if (qp8Var != null) {
-            ul ulVar = new ul(gl.M(18.0f), gl.M(18.0f), qp8Var);
-            ulVar.setBounds(0, 0, gl.M(18.0f), gl.M(18.0f));
-            append2.setSpan(new ImageSpan(ulVar, 2), append2.length() - 1, append2.length(), 33);
-        }
-        hdc y2 = hdc.y(11, append2);
-        y2.M(!C);
-        arrayList.add(y2);
-        qecVar.U();
-        arrayList.add(hdc.D(ue6.M0(2131744921, null)));
-        boolean z = r11.a;
-        hdc i4 = hdc.i(8, "Show Detected Languages");
-        i4.M(DictationAsr.E());
-        arrayList.add(i4);
-        arrayList.add(hdc.D(null));
-        g0();
+    public vta(yta ytaVar) {
+        this.h = ytaVar;
+        int i = ytaVar.h;
+        this.a = new float[i];
+        int i2 = i * ytaVar.b;
+        this.b = new float[i2];
+        this.c = new float[i2];
+        this.d = new float[i2];
     }
 
     @Override
-    public final CharSequence a0() {
-        return ue6.M0(2131744945, null);
+    public final void a(int i, ByteBuffer byteBuffer) {
+        FloatBuffer asFloatBuffer = byteBuffer.asFloatBuffer();
+        float[] fArr = this.b;
+        yta ytaVar = this.h;
+        asFloatBuffer.get(fArr, ytaVar.j * ytaVar.b, i / 4);
+        byteBuffer.position(byteBuffer.position() + i);
     }
 
     @Override
-    public final void b0(hdc hdcVar, View view) {
-        boolean z;
-        boolean z2;
-        int i = hdcVar.d;
-        if (i != 4) {
-            if (i != 5) {
-                if (i != 6) {
-                    if (i != 8) {
-                        if (i != 10) {
-                            if (i == 11) {
-                                z2 = false;
-                            } else {
-                                return;
-                            }
-                        } else {
-                            z2 = true;
-                        }
-                        if (!z2 && !dgc.h(this.currentAccount).p()) {
-                            h31 J = p31.b0(this).J(2131624213, gl.T2(ue6.M0(2131744923, null)), ue6.M0(2131743202, null), 2750, false, new rta(this, (byte) 1));
-                            l21 l21Var = J.e;
-                            if (l21Var instanceof o21) {
-                                ((o21) l21Var).b.setMaxLines(5);
-                            }
-                            J.j();
-                            return;
-                        } else if (z2 != DictationAsr.C(this.currentAccount)) {
-                            if (dgc.h(this.currentAccount).p()) {
-                                fg7.e1().edit().putBoolean("asr_local_premium", z2).apply();
-                            }
-                            for (int i2 = 0; i2 < 4; i2++) {
-                                if (dgc.h(i2).o()) {
-                                    or7.f(i2).k(or7.E1, new Object[0]);
-                                }
-                            }
-                        } else {
-                            return;
-                        }
-                    } else {
-                        fg7.e1().edit().putBoolean("asr_show_detected", !DictationAsr.E()).apply();
-                    }
-                } else {
-                    fg7.e1().edit().putBoolean("asr_live_text", !fg7.e1().getBoolean("asr_live_text", true)).apply();
-                }
-            } else {
-                for (int i3 = 0; i3 < 4; i3++) {
-                    if (dgc.h(i3).o()) {
-                        if (i3 == this.currentAccount) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        vi7 a0 = vi7.a0(i3);
-                        a0.a.c(new dc7(a0, new ra((byte) 6, this, z), (byte) 16));
-                    }
-                }
-                return;
-            }
-        } else {
-            DictationAsr.q();
-        }
-        this.a.g3.O(true);
+    public final void b(int i, ByteBuffer byteBuffer) {
+        FloatBuffer asFloatBuffer = byteBuffer.asFloatBuffer();
+        float[] fArr = this.c;
+        int i2 = this.h.b;
+        asFloatBuffer.put(fArr, 0, i * i2);
+        byteBuffer.position(((i << 2) * i2) + byteBuffer.position());
     }
 
     @Override
-    public final boolean c0(hdc hdcVar, View view) {
-        return false;
-    }
-
-    @Override
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        uta utaVar = new uta(context, null, ue6.M0(2131744977, null), false, true);
-        this.f = utaVar;
-        utaVar.setOnClickListener(new tta(this, (byte) 0));
-        e0(context);
-        this.fragmentView = super.createView(context);
-        this.a.x1();
-        this.a.setSectionsDrawBackground(true);
-        DictationAsr.i(this.r);
-        wo3.j();
-        return this.fragmentView;
-    }
-
-    public final FrameLayout d0(int i, String str, String str2) {
-        Activity parentActivity = getParentActivity();
-        FrameLayout frameLayout = new FrameLayout(parentActivity);
-        ImageView imageView = new ImageView(parentActivity);
-        imageView.setImageResource(i);
-        int i2 = etb.G6;
-        imageView.setColorFilter(new PorterDuffColorFilter(etb.v0(i2, getResourceProvider()), PorterDuff.Mode.SRC_IN));
-        frameLayout.addView(imageView, vxe.d(26, 26.0f, 51, -1.0f, 5.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(parentActivity);
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(parentActivity);
-        textView.setTypeface(gl.o());
-        textView.setTextSize(1, 15.0f);
-        textView.setTextColor(etb.v0(i2, getResourceProvider()));
-        textView.setText(str);
-        linearLayout.addView(textView);
-        t96 t96Var = new t96(parentActivity, getResourceProvider());
-        t96Var.setTextSize(1, 14.0f);
-        t96Var.setTextColor(etb.v0(etb.B6, getResourceProvider()));
-        t96Var.setLineSpacing(gl.M(1.5f), 1.0f);
-        t96Var.setText(str2);
-        linearLayout.addView(t96Var, vxe.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
-        linearLayout.setClipChildren(false);
-        linearLayout.setClipToPadding(false);
-        frameLayout.setClipChildren(false);
-        frameLayout.addView(linearLayout, vxe.d(-1, -2.0f, 48, 41.0f, 0.0f, 0.0f, 0.0f));
-        return frameLayout;
-    }
-
-    public final void e0(Context context) {
-        boolean z;
-        boolean z2;
-        String str;
-        String[] I = DictationAsr.I();
-        this.n = I;
-        this.h = new uta[I.length];
-        int i = 0;
-        while (i < I.length) {
-            sn3 N = DictationAsr.N(I[i]);
-            if (i != 0 && DictationAsr.N(I[i - 1]) == N) {
-                z = false;
-            } else {
-                z = true;
-            }
-            if (i < I.length - 1) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            String t = ho3.t(I[i]);
-            uta[] utaVarArr = this.h;
-            String str2 = I[i];
-            if (t != null) {
-                str = t;
-            } else {
-                str = str2;
-            }
-            Context context2 = context;
-            uta utaVar = new uta(context2, str2, str, z, z2);
-            utaVarArr[i] = utaVar;
-            utaVar.i0 = new vba(this, utaVar, (byte) 14);
-            utaVar.setOnClickListener(new f29(this, utaVar, (byte) 14));
-            i++;
-            context = context2;
+    public final void c(int i, int i2) {
+        for (int i3 = 0; i3 < this.h.b * i2; i3++) {
+            this.b[i + i3] = 0.0f;
         }
     }
 
-    public final boolean f0() {
-        if (gl.B(etb.v0(etb.d6, super.getResourceProvider())) < 0.5f) {
+    @Override
+    public final void d(int i, int i2) {
+        yta ytaVar = this.h;
+        int i3 = ytaVar.h / i2;
+        int i4 = ytaVar.b;
+        int i5 = i2 * i4;
+        int i6 = i * i4;
+        for (int i7 = 0; i7 < i3; i7++) {
+            double d = 0.0d;
+            for (int i8 = 0; i8 < i5; i8++) {
+                d += this.b[(i7 * i5) + i6 + i8];
+            }
+            this.a[i7] = (float) (d / i5);
+        }
+    }
+
+    @Override
+    public final int e(int i, int i2, int i3) {
+        return s(i, i2, i3, this.b);
+    }
+
+    @Override
+    public final void f() {
+        this.g = this.e;
+    }
+
+    @Override
+    public final void flush() {
+        this.g = 0.0d;
+        this.e = 0.0d;
+        this.f = 0.0d;
+    }
+
+    @Override
+    public final Object g() {
+        return this.b;
+    }
+
+    @Override
+    public final Object h() {
+        return this.c;
+    }
+
+    @Override
+    public final void i(int i) {
+        this.c = r(this.h.k, i, this.c);
+    }
+
+    @Override
+    public final boolean j() {
+        double d = this.e;
+        if (d != 0.0d && this.h.p != 0 && this.f <= d * 3.0d && d * 2.0d > this.g * 3.0d) {
             return true;
         }
         return false;
     }
 
-    public final void g0() {
-        uta[] utaVarArr;
-        uta utaVar = this.f;
-        if (utaVar != null) {
-            utaVar.e();
-        }
-        for (uta utaVar2 : this.h) {
-            if (utaVar2 != null) {
-                utaVar2.e();
+    @Override
+    public final void k(long j, int i, long j2) {
+        int i2 = 0;
+        while (true) {
+            yta ytaVar = this.h;
+            int i3 = ytaVar.b;
+            if (i2 < i3) {
+                float[] fArr = this.d;
+                int i4 = (i * i3) + i2;
+                float f = fArr[i4];
+                float f2 = fArr[i4 + i3];
+                int i5 = ytaVar.m;
+                long j3 = (i5 + 1) * j2;
+                long j4 = j3 - (ytaVar.n * j);
+                long j5 = j3 - (i5 * j2);
+                this.c[(ytaVar.k * i3) + i2] = ((((float) (j5 - j4)) * f2) + (((float) j4) * f)) / ((float) j5);
+                i2++;
+            } else {
+                return;
             }
         }
     }
 
     @Override
-    public final ub9 getListViewForSimpleGlass() {
-        return this.a;
+    public final Object l() {
+        return this.d;
     }
 
     @Override
-    public final atb getResourceProvider() {
-        sta staVar = this.e;
-        if (staVar == null) {
-            final atb resourceProvider = super.getResourceProvider();
-            ?? r1 = new atb() {
-                @Override
-                public final boolean b() {
-                    return etb.I.o();
-                }
-
-                @Override
-                public final void c(float f, float f2, int i, int i2) {
-                    etb.q(f, f2, i, i2);
-                }
-
-                @Override
-                public final ColorFilter d() {
-                    return etb.v3;
-                }
-
-                @Override
-                public final Paint e(String str) {
-                    return etb.T0(str);
-                }
-
-                @Override
-                public final boolean f() {
-                    return wja.D0;
-                }
-
-                @Override
-                public final int g(int i) {
-                    return i(i);
-                }
-
-                @Override
-                public final Drawable getDrawable(String str) {
-                    return null;
-                }
-
-                @Override
-                public final boolean h() {
-                    return false;
-                }
-
-                @Override
-                public final int i(int i) {
-                    vta vtaVar = vta.this;
-                    boolean f0 = vtaVar.f0();
-                    atb atbVar = resourceProvider;
-                    if (f0 && i == etb.N6) {
-                        return etb.v0(etb.Fi, atbVar);
-                    }
-                    if (vtaVar.f0() && i == etb.L6) {
-                        return yn2.f(0.28f, etb.v0(etb.Fi, atbVar), -1);
-                    }
-                    return etb.v0(i, atbVar);
-                }
-
-                @Override
-                public final int k(int i) {
-                    return i(i);
-                }
-
-                @Override
-                public final void j(int i, int i2) {
-                }
-            };
-            this.e = r1;
-            return r1;
+    public final void m(int i, int i2, int i3, int i4, int i5) {
+        float[] fArr = this.c;
+        float[] fArr2 = this.b;
+        for (int i6 = 0; i6 < i2; i6++) {
+            int i7 = (i3 * i2) + i6;
+            int i8 = (i5 * i2) + i6;
+            int i9 = (i4 * i2) + i6;
+            for (int i10 = 0; i10 < i; i10++) {
+                fArr[i7] = ((fArr2[i8] * i10) + (fArr2[i9] * (i - i10))) / i;
+                i7 += i2;
+                i9 += i2;
+                i8 += i2;
+            }
         }
-        return staVar;
     }
 
     @Override
-    public final boolean isSupportEdgeToEdge() {
-        return true;
+    public final void n(int i) {
+        this.d = r(this.h.l, i, this.d);
     }
 
     @Override
-    public final void onFragmentDestroy() {
-        DictationAsr.W(this.r);
-        super.onFragmentDestroy();
+    public final int o() {
+        return 4;
     }
 
     @Override
-    public final boolean useSimpleActionBar() {
-        return true;
+    public final void p(int i) {
+        this.b = r(this.h.j, i, this.b);
+    }
+
+    @Override
+    public final int q(int i, int i2) {
+        return s(0, i, i2, this.a);
+    }
+
+    public final float[] r(int i, int i2, float[] fArr) {
+        int length = fArr.length;
+        int i3 = this.h.b;
+        int i4 = length / i3;
+        if (i + i2 <= i4) {
+            return fArr;
+        }
+        return Arrays.copyOf(fArr, (((i4 * 3) / 2) + i2) * i3);
+    }
+
+    public final int s(int i, int i2, int i3, float[] fArr) {
+        int i4 = this.h.b * i;
+        double d = 1.0d;
+        int i5 = 0;
+        double d2 = 0.0d;
+        int i6 = 255;
+        int i7 = i2;
+        while (i7 <= i3) {
+            double d3 = 0.0d;
+            for (int i8 = 0; i8 < i7; i8++) {
+                d3 += Math.abs(fArr[i4 + i8] - fArr[(i4 + i7) + i8]);
+            }
+            int i9 = i4;
+            double d4 = i7;
+            if (i5 * d3 < d * d4) {
+                i5 = i7;
+                d = d3;
+            }
+            if (i6 * d3 > d4 * d2) {
+                i6 = i7;
+                d2 = d3;
+            }
+            i7++;
+            i4 = i9;
+        }
+        this.e = d / i5;
+        this.f = d2 / i6;
+        return i5;
     }
 }

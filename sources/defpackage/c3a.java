@@ -1,44 +1,31 @@
 package defpackage;
 
-import android.view.View;
-public final class c3a implements vv7, ed {
+import org.telegram.tgnet.TLRPC;
+public final class c3a implements Runnable {
     public final byte a;
-    public final f3a b;
+    public final h3a b;
+    public final TLRPC.TL_encryptedChatDiscarded c;
 
-    public c3a(f3a f3aVar, byte b) {
+    public c3a(h3a h3aVar, TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded, byte b) {
         this.a = b;
-        this.b = f3aVar;
+        this.b = h3aVar;
+        this.c = tL_encryptedChatDiscarded;
     }
 
     @Override
-    public final f8d q0(View view, f8d f8dVar) {
-        kt5 I0 = gl.I0(f8dVar, false);
-        f3a f3aVar = this.b;
-        f3aVar.e = I0;
-        f3aVar.c.setPadding(I0.a, I0.b, I0.c, I0.d);
-        f3aVar.b.requestLayout();
-        return f8d.b;
-    }
-
-    @Override
-    public final void r(hd hdVar, int i) {
+    public final void run() {
         byte b = this.a;
-        f3a f3aVar = this.b;
+        TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded = this.c;
+        h3a h3aVar = this.b;
         switch (b) {
-            case 1:
-                hd hdVar2 = f3aVar.d0;
-                if (hdVar2 != null) {
-                    hdVar2.dismiss();
-                    return;
-                }
+            case 0:
+                h3aVar.getMessagesController().e4(tL_encryptedChatDiscarded, false);
+                h3aVar.getNotificationCenter().k(36, tL_encryptedChatDiscarded);
                 return;
             default:
-                hd hdVar3 = f3aVar.d0;
-                if (hdVar3 != null) {
-                    hdVar3.dismiss();
-                    f3aVar.d0 = null;
-                }
-                f3aVar.dismiss();
+                h3aVar.getMessagesController().e4(tL_encryptedChatDiscarded, false);
+                h3aVar.getMessagesStorage().X1(tL_encryptedChatDiscarded);
+                h3aVar.getNotificationCenter().k(36, tL_encryptedChatDiscarded);
                 return;
         }
     }

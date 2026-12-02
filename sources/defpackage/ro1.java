@@ -1,33 +1,43 @@
 package defpackage;
 
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.PhotoViewer;
 public final class ro1 implements View.OnClickListener {
     public final byte a;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout b;
+    public final cy5 b;
 
-    public ro1(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, byte b) {
-        this.a = b;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+    public ro1(cy5 cy5Var, rc rcVar) {
+        this.a = (byte) 1;
+        this.b = cy5Var;
     }
 
     @Override
     public final void onClick(View view) {
         byte b = this.a;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
+        cy5 cy5Var = this.b;
         switch (b) {
             case 0:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                cy5Var.s();
                 return;
             case 1:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                if (cy5Var.O) {
+                    cy5Var.v();
+                    return;
+                }
                 return;
             case 2:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                Drawable[] drawableArr = PhotoViewer.e9;
+                cy5Var.s();
                 return;
             default:
-                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                cy5Var.s();
                 return;
         }
+    }
+
+    public ro1(cy5 cy5Var, byte b) {
+        this.a = b;
+        this.b = cy5Var;
     }
 }

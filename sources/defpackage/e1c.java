@@ -1,29 +1,67 @@
 package defpackage;
-public enum e1c extends x1c {
+public enum e1c extends q2c {
     public e1c() {
-        super("AfterDoctypeName", 53);
+        super("BeforeAttributeValue", 36);
     }
 
     @Override
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        boolean j = wk1Var.j();
-        szb szbVar = x1c.a;
-        if (j) {
-            hzbVar.l(this);
-            hzbVar.j();
-            hzbVar.c = szbVar;
-        } else if (wk1Var.n('\t', '\n', '\r', '\f', ' ')) {
-            wk1Var.a();
-        } else if (wk1Var.m('>')) {
-            hzbVar.j();
-            hzbVar.a(szbVar);
-        } else if (wk1Var.l("PUBLIC")) {
-            hzbVar.c = x1c.s0;
-        } else if (wk1Var.l("SYSTEM")) {
-            hzbVar.c = x1c.y0;
-        } else {
-            hzbVar.m(this);
-            hzbVar.a(x1c.D0);
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        char d = jl1Var.d();
+        i1c i1cVar = q2c.d0;
+        if (d != 0) {
+            if (d != ' ') {
+                if (d != '\"') {
+                    if (d != '`') {
+                        l0c l0cVar = q2c.a;
+                        if (d != 65535) {
+                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                                if (d != '&') {
+                                    if (d != '\'') {
+                                        switch (d) {
+                                            case '<':
+                                            case '=':
+                                                break;
+                                            case '>':
+                                                a0cVar.m(this);
+                                                a0cVar.k();
+                                                a0cVar.c = l0cVar;
+                                                return;
+                                            default:
+                                                jl1Var.q();
+                                                a0cVar.c = i1cVar;
+                                                return;
+                                        }
+                                    } else {
+                                        a0cVar.c = q2c.c0;
+                                        return;
+                                    }
+                                } else {
+                                    jl1Var.q();
+                                    a0cVar.c = i1cVar;
+                                    return;
+                                }
+                            } else {
+                                return;
+                            }
+                        } else {
+                            a0cVar.l(this);
+                            a0cVar.k();
+                            a0cVar.c = l0cVar;
+                            return;
+                        }
+                    }
+                    a0cVar.m(this);
+                    a0cVar.i.v(d);
+                    a0cVar.c = i1cVar;
+                    return;
+                }
+                a0cVar.c = q2c.b0;
+                return;
+            }
+            return;
         }
+        a0cVar.m(this);
+        a0cVar.i.v((char) 65533);
+        a0cVar.c = i1cVar;
     }
 }

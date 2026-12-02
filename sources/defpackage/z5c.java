@@ -1,32 +1,22 @@
 package defpackage;
-public final class z5c implements Runnable {
-    public final byte a;
-    public final q6c b;
 
-    public z5c(q6c q6cVar, byte b) {
-        this.a = b;
-        this.b = q6cVar;
-    }
+import android.view.View;
+import java.util.ArrayList;
+public final class z5c implements qic {
+    public final byte a;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        q6c q6cVar = this.b;
-        switch (b) {
+    public final void a(Object obj) {
+        switch (this.a) {
             case 0:
-                if (q6cVar.i()) {
-                    q6cVar.j();
+                View view = (View) obj;
+                if (view instanceof j6c) {
+                    ((j6c) view).a(true);
                     return;
                 }
                 return;
             default:
-                g6c g6cVar = q6cVar.K;
-                g6cVar.F1(true);
-                e6c e6cVar = q6cVar.y;
-                e6cVar.F1(true);
-                q6cVar.N.a(true, true);
-                gl.W3(e6cVar);
-                gl.W3(g6cVar);
+                ArrayList arrayList = (ArrayList) obj;
                 return;
         }
     }

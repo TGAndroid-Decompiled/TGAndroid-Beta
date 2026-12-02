@@ -1,29 +1,76 @@
 package defpackage;
-public final class vid extends mq2 {
-    public final byte f;
-    public final oq2 h;
 
-    public vid(oq2 oq2Var, byte b) {
-        super(oq2Var, (char) 0);
-        this.f = b;
-        this.h = oq2Var;
+import java.util.Map;
+public final class vid extends n3 {
+    public final Object b;
+    public int c;
+    public final br2 d;
+
+    public vid(br2 br2Var, int i) {
+        super((byte) 2, false);
+        this.d = br2Var;
+        Object[] objArr = br2Var.d;
+        objArr.getClass();
+        this.b = objArr[i];
+        this.c = i;
+    }
+
+    public final void a() {
+        int i = this.c;
+        Object obj = this.b;
+        br2 br2Var = this.d;
+        if (i != -1 && i < br2Var.size()) {
+            int i2 = this.c;
+            Object[] objArr = br2Var.d;
+            objArr.getClass();
+            if (zcf.a(obj, objArr[i2])) {
+                return;
+            }
+        }
+        Object obj2 = br2.w;
+        this.c = br2Var.s(obj);
     }
 
     @Override
-    public final Object b(int i) {
-        byte b = this.f;
-        oq2 oq2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = oq2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new ujd(oq2Var, i);
-            default:
-                Object[] objArr2 = oq2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
+    public final Object getKey() {
+        return this.b;
+    }
+
+    @Override
+    public final Object getValue() {
+        br2 br2Var = this.d;
+        Map m = br2Var.m();
+        if (m != null) {
+            return m.get(this.b);
         }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            return null;
+        }
+        Object[] objArr = br2Var.e;
+        objArr.getClass();
+        return objArr[i];
+    }
+
+    @Override
+    public final Object setValue(Object obj) {
+        br2 br2Var = this.d;
+        Map m = br2Var.m();
+        Object obj2 = this.b;
+        if (m != null) {
+            return m.put(obj2, obj);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            br2Var.put(obj2, obj);
+            return null;
+        }
+        Object[] objArr = br2Var.e;
+        objArr.getClass();
+        Object obj3 = objArr[i];
+        objArr[i] = obj;
+        return obj3;
     }
 }

@@ -1,17 +1,45 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
-public final class kf7 {
-    public final TL_communities.CommunityPeer a;
-    public final TLRPC.Chat b;
-    public final TLRPC.User c;
-    public final TLRPC.Dialog d;
+import android.app.Activity;
+public final class kf7 implements Runnable {
+    public final byte a;
+    public final Activity b;
+    public final pd c;
 
-    public kf7(TLRPC.Chat chat, TLRPC.Dialog dialog, TLRPC.User user, TL_communities.CommunityPeer communityPeer) {
-        this.a = communityPeer;
-        this.b = chat;
-        this.c = user;
-        this.d = dialog;
+    public kf7(Activity activity, pd pdVar, byte b) {
+        this.a = b;
+        this.b = activity;
+        this.c = pdVar;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        pd pdVar = this.c;
+        Activity activity = this.b;
+        switch (b) {
+            case 0:
+                if (!activity.isFinishing()) {
+                    try {
+                        pdVar.dismiss();
+                        return;
+                    } catch (Exception e) {
+                        ve4.g(e, true);
+                        return;
+                    }
+                }
+                return;
+            default:
+                try {
+                    if (!activity.isFinishing()) {
+                        pdVar.dismiss();
+                        return;
+                    }
+                    return;
+                } catch (Exception e2) {
+                    ve4.g(e2, true);
+                    return;
+                }
+        }
     }
 }

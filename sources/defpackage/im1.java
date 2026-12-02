@@ -1,50 +1,81 @@
 package defpackage;
+
+import android.app.Activity;
+import android.net.Uri;
+import android.text.TextUtils;
 public final class im1 implements Runnable {
     public final byte a;
-    public final ov1 b;
-    public final int c;
+    public final bw1 b;
+    public final String c;
 
-    public im1(ov1 ov1Var, int i, byte b) {
+    public im1(bw1 bw1Var, String str, byte b) {
         this.a = b;
-        this.b = ov1Var;
-        this.c = i;
+        this.b = bw1Var;
+        this.c = str;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ov1 ov1Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                ov1Var.a9(i);
-                return;
+                bw1 bw1Var = this.b;
+                String str = this.c;
+                bw1Var.getClass();
+                if (str != null && str.length() != 0) {
+                    bw1Var.getMessagesController().L4(str, bw1Var.f);
+                    return;
+                } else {
+                    bw1Var.getSendMessagesHelper().q0(bda.b("/start", bw1Var.l6, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                    return;
+                }
             case 1:
-                ov1Var.b9(i);
+                this.b.Ba(this.c);
                 return;
             case 2:
-                ov1Var.getConnectionsManager().cancelRequest(i, true);
+                this.b.V8(this.c);
                 return;
             case 3:
-                this.b.K(this.c, 0, 0, 0, false, true);
+                this.b.sa(this.c, false);
                 return;
             case 4:
-                ov1Var.C8(i);
+                bw1 bw1Var2 = this.b;
+                String str2 = this.c;
+                bw1Var2.getClass();
+                bw1Var2.presentFragment(new k0d(str2));
                 return;
             case 5:
-                ov1Var.getConnectionsManager().cancelRequest(i, true);
+                bw1 bw1Var3 = this.b;
+                String str3 = this.c;
+                String str4 = bw1Var3.getMessagesController().l4.P1.f;
+                if (TextUtils.isEmpty(str4)) {
+                    str4 = "https://tonviewer.com/";
+                } else if (!str4.endsWith("/")) {
+                    str4 = str4.concat("/");
+                }
+                Activity parentActivity = bw1Var3.getParentActivity();
+                k11.w(parentActivity, str4 + Uri.encode(str3), false);
                 return;
             case 6:
-                ov1Var.getConnectionsManager().cancelRequest(i, true);
+                k11.u(this.b.getParentActivity(), "tel:".concat(this.c));
                 return;
             case 7:
-                ov1Var.B8(i);
+                bw1 bw1Var4 = this.b;
+                ol.g(this.c);
+                b41.b0(bw1Var4).i(pf6.M0(2131747009, null)).j();
                 return;
             case 8:
-                ov1Var.G9(i);
+                this.b.W8(this.c);
+                return;
+            case 9:
+                k11.u(this.b.getParentActivity(), "tel:".concat(this.c));
+                return;
+            case 10:
+                bw1 bw1Var5 = this.b;
+                ol.g(this.c);
+                b41.b0(bw1Var5).i(pf6.M0(2131747009, null)).j();
                 return;
             default:
-                ov1Var.getConnectionsManager().cancelRequest(i, true);
+                k11.u(this.b.getParentActivity(), "https://fragment.com/username/".concat(this.c));
                 return;
         }
     }

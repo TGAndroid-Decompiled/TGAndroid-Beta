@@ -1,7 +1,9 @@
 package defpackage;
-public final class e21 extends h31 {
+public final class e21 extends ab6 {
+    public char g;
+
     @Override
-    public final h31 j() {
-        return this;
+    public final void a(bxd bxdVar) {
+        bxdVar.b(this);
     }
 }

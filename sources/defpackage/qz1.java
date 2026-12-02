@@ -1,193 +1,295 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.Switch;
-public final class qz1 extends FrameLayout {
-    public final byte a = 0;
-    public boolean b;
-    public final View c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
+public final class qz1 implements hi8 {
+    public boolean a;
+    public final Object b;
+    public final Object c;
+    public final ls6 d;
+    public final sz1 e;
 
-    public qz1(Activity activity, boolean z) {
-        super(activity);
-        int i;
-        int i2;
-        this.b = false;
-        ImageView imageView = new ImageView(activity);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, vxe.d(32, 32.0f, 0, 12.0f, 4.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, vxe.d(-1, -2.0f, 0, 64.0f, 4.0f, 0.0f, 4.0f));
-        TextView textView = new TextView(activity);
-        this.d = textView;
-        textView.setTextSize(2, 16.0f);
-        textView.setGravity(3);
-        cub.X(textView, etb.G6, null);
-        if (z) {
-            i = 64;
-        } else {
-            i = 0;
-        }
-        linearLayout.addView(textView, vxe.t(-1, -2, 0, 0, 0, i, 0));
-        TextView textView2 = new TextView(activity);
-        this.e = textView2;
-        textView2.setTextSize(2, 13.0f);
-        textView2.setGravity(3);
-        cub.X(textView2, etb.y6, null);
-        if (z) {
-            i2 = 64;
-        } else {
-            i2 = 0;
-        }
-        linearLayout.addView(textView2, vxe.t(-1, -2, 0, 0, 4, i2, 0));
-        setPadding(0, gl.M(4.0f), 0, gl.M(4.0f));
-        if (z) {
-            Switch r3 = new Switch(activity, null);
-            this.f = r3;
-            r3.setDrawIconType(1);
-            addView(r3, vxe.d(37, 40.0f, 21, 21.0f, 0.0f, 21.0f, 0.0f));
+    public qz1(sz1 sz1Var, Object obj, Object obj2, ls6 ls6Var) {
+        this.e = sz1Var;
+        this.b = obj;
+        this.c = obj2;
+        this.d = ls6Var;
+    }
+
+    @Override
+    public final CharSequence B(int i) {
+        return null;
+    }
+
+    @Override
+    public final int D(int i, pkc pkcVar) {
+        return 0;
+    }
+
+    @Override
+    public final void E(boolean z) {
+        this.a = z;
+    }
+
+    @Override
+    public final int G() {
+        return 0;
+    }
+
+    @Override
+    public final boolean H() {
+        return true;
+    }
+
+    @Override
+    public final boolean J() {
+        return false;
+    }
+
+    @Override
+    public final boolean K() {
+        return false;
+    }
+
+    @Override
+    public final void L(int i, pkc pkcVar, boolean z, int i2, int i3, boolean z2) {
+        this.e.B(null, this.b, null, this.c, z, i2, i3, this.d, this.a);
+    }
+
+    @Override
+    public final ii8 M(t87 t87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return null;
+    }
+
+    @Override
+    public final boolean N() {
+        return true;
+    }
+
+    @Override
+    public final boolean O() {
+        return false;
+    }
+
+    @Override
+    public final boolean P() {
+        return false;
+    }
+
+    @Override
+    public final boolean Q() {
+        return false;
+    }
+
+    @Override
+    public final int R(Object obj) {
+        return 0;
+    }
+
+    @Override
+    public final int S(int i) {
+        return 0;
+    }
+
+    @Override
+    public final boolean T() {
+        return false;
+    }
+
+    @Override
+    public final boolean U() {
+        return true;
+    }
+
+    @Override
+    public final t87 V() {
+        return null;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean a0() {
+        return false;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final String c0() {
+        return "";
+    }
+
+    @Override
+    public final ArrayList d() {
+        return null;
+    }
+
+    @Override
+    public final CharSequence d0(int i) {
+        return null;
+    }
+
+    @Override
+    public final void e() {
+        jc1 jc1Var;
+        tc1 d0 = PhotoViewer.r0().d0();
+        if (d0 != null && (jc1Var = d0.f) != null) {
+            gw3 gw3Var = jc1Var.a;
+            gw3Var.requestFocus();
+            mw3 mw3Var = jc1Var.Q;
+            if (mw3Var != null) {
+                ((w22) ((sfd) mw3Var).a).v(gw3Var);
+            } else {
+                ol.F3(gw3Var);
+            }
         }
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                super.dispatchDraw(canvas);
-                if (this.b) {
-                    canvas.drawRect(gl.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), etb.j0);
-                    return;
-                }
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
+    public final boolean h() {
+        return false;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 0:
-                if ((view instanceof era) && this.b) {
-                    era eraVar = (era) view;
-                    canvas.save();
-                    canvas.scale(0.8f, 0.8f);
-                    canvas.translate(-gl.M(12.0f), gl.M(6.0f));
-                    int color = eraVar.getTextPaint().getColor();
-                    eraVar.getTextPaint().setColor(-1);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    eraVar.getTextPaint().setColor(color);
-                    canvas.restore();
-                    return drawChild;
-                }
-                return super.drawChild(canvas, view, j);
-            default:
-                return super.drawChild(canvas, view, j);
-        }
+    public final boolean i() {
+        return false;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                Drawable drawable = (Drawable) this.f;
-                RectF rectF = (RectF) this.d;
-                if (this.b) {
-                    canvas.save();
-                    int M = gl.M(26.0f);
-                    canvas.translate(gl.M(5.0f), (getMeasuredHeight() - M) / 2.0f);
-                    float f = M;
-                    rectF.set(-gl.M(5.0f), 0.0f, getMeasuredWidth() - getPaddingEnd(), f);
-                    float f2 = f / 2.0f;
-                    canvas.drawRoundRect(rectF, f2, f2, (Paint) this.e);
-                    canvas.translate(((getMeasuredWidth() - getPaddingEnd()) - gl.M(6.0f)) - drawable.getIntrinsicWidth(), gl.M(5.0f));
-                    drawable.draw(canvas);
-                    canvas.restore();
-                    return;
-                }
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
+    public final gr5 k(int i) {
+        return null;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        int i;
-        switch (this.a) {
-            case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                Switch r0 = (Switch) this.f;
-                if (r0 != null) {
-                    accessibilityNodeInfo.setClassName("android.widget.Switch");
-                    accessibilityNodeInfo.setCheckable(true);
-                    accessibilityNodeInfo.setChecked(r0.h);
-                    StringBuilder sb = new StringBuilder();
-                    sb.append((Object) ((TextView) this.d).getText());
-                    sb.append("\n");
-                    sb.append((Object) ((TextView) this.e).getText());
-                    sb.append("\n");
-                    if (r0.h) {
-                        i = 2131747606;
-                    } else {
-                        i = 2131747608;
-                    }
-                    sb.append(ue6.M0(i, null));
-                    accessibilityNodeInfo.setText(sb.toString());
-                    return;
-                }
-                return;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                return;
-        }
+    public final boolean l() {
+        return true;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                ((Paint) this.e).setShader(new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{-9071617, -5999873}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-                return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
-        }
+    public final boolean o() {
+        return false;
     }
 
-    public qz1(Activity activity) {
-        super(activity);
-        this.d = new RectF();
-        this.e = new Paint(1);
-        this.b = false;
-        era eraVar = new era(activity);
-        this.c = eraVar;
-        addView(eraVar, vxe.c(-1.0f, -1));
-        setWillNotDraw(false);
-        Drawable drawable = activity.getDrawable(2131232243);
-        this.f = drawable;
-        drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
-        setClipToPadding(false);
-        setClipChildren(false);
-        g4f.a(this);
+    @Override
+    public final boolean p() {
+        return false;
+    }
+
+    @Override
+    public final boolean q() {
+        return false;
+    }
+
+    @Override
+    public final boolean s() {
+        return true;
+    }
+
+    @Override
+    public final boolean t() {
+        return false;
+    }
+
+    @Override
+    public final HashMap u() {
+        return null;
+    }
+
+    @Override
+    public final boolean v() {
+        return false;
+    }
+
+    @Override
+    public final boolean w(int i) {
+        return false;
+    }
+
+    @Override
+    public final int x() {
+        return 0;
+    }
+
+    @Override
+    public final boolean y() {
+        return true;
+    }
+
+    @Override
+    public final boolean z() {
+        return this.a;
+    }
+
+    @Override
+    public final void A(int i) {
+    }
+
+    @Override
+    public final void C() {
+    }
+
+    @Override
+    public final void F() {
+    }
+
+    @Override
+    public final void I() {
+    }
+
+    @Override
+    public final void W() {
+    }
+
+    @Override
+    public final void X(int i) {
+    }
+
+    @Override
+    public final void Y(bw1 bw1Var) {
+    }
+
+    @Override
+    public final void Z(int i) {
+    }
+
+    @Override
+    public final void b0(int i) {
+    }
+
+    @Override
+    public final void c(pkc pkcVar) {
+    }
+
+    @Override
+    public final void f(CharSequence charSequence) {
+    }
+
+    @Override
+    public final void j() {
+    }
+
+    @Override
+    public final void m() {
+    }
+
+    @Override
+    public final void n() {
+    }
+
+    @Override
+    public final void r() {
+    }
+
+    @Override
+    public final void g(String str, String str2, boolean z) {
     }
 }

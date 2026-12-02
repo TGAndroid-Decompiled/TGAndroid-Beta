@@ -1,35 +1,58 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Rect;
-import android.view.View;
-import androidx.core.widget.NestedScrollView;
-import org.telegram.ui.ActionBar.a;
-public final class ub8 extends NestedScrollView {
-    public View W;
-    public final bc8 a0;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class ub8 extends c89 {
+    public static final String c;
+    public final float b;
 
-    public ub8(bc8 bc8Var, Activity activity) {
-        super(activity);
-        this.a0 = bc8Var;
+    static {
+        String str = hic.a;
+        c = "1";
     }
 
-    @Override
-    public final int c(Rect rect) {
-        if (this.W != null && this.a0.j1.getTop() == getPaddingTop()) {
-            int c = super.c(rect);
-            int currentActionBarHeight = a.getCurrentActionBarHeight() - (((this.W.getTop() - getScrollY()) + rect.top) + c);
-            if (currentActionBarHeight > 0) {
-                return zo8.B(10.0f, currentActionBarHeight, c);
-            }
-            return c;
+    public ub8(float f) {
+        boolean z;
+        if (f >= 0.0f && f <= 100.0f) {
+            z = true;
+        } else {
+            z = false;
         }
-        return 0;
+        w2f.e("percent must be in the range of [0, 100]", z);
+        this.b = f;
     }
 
     @Override
-    public final void requestChildFocus(View view, View view2) {
-        this.W = view2;
-        super.requestChildFocus(view, view2);
+    public final boolean b() {
+        if (this.b != -1.0f) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(c89.a, 1);
+        bundle.putFloat(c, this.b);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ub8)) {
+            return false;
+        }
+        if (this.b != ((ub8) obj).b) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Float.valueOf(this.b));
+    }
+
+    public ub8() {
+        this.b = -1.0f;
     }
 }

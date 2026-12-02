@@ -1,67 +1,26 @@
 package defpackage;
+public final class p7f {
+    public final String a;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import java.io.File;
-import java.util.List;
-public abstract class p7f {
-    public static fq4 e(fq4[] fq4VarArr, int i) {
-        int i2;
-        boolean z;
-        int i3;
-        if ((i & 1) == 0) {
-            i2 = 400;
-        } else {
-            i2 = 700;
-        }
-        if ((i & 2) != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        fq4 fq4Var = null;
-        int i4 = Integer.MAX_VALUE;
-        for (fq4 fq4Var2 : fq4VarArr) {
-            int abs = Math.abs(fq4Var2.c - i2) << 1;
-            if (fq4Var2.d == z) {
-                i3 = 0;
-            } else {
-                i3 = 1;
-            }
-            int i5 = abs + i3;
-            if (fq4Var == null || i4 > i5) {
-                fq4Var = fq4Var2;
-                i4 = i5;
-            }
-        }
-        return fq4Var;
+    public p7f(String str) {
+        this.a = str;
     }
 
-    public abstract Typeface a(Context context, bq4 bq4Var, Resources resources, int i);
-
-    public abstract Typeface b(Context context, fq4[] fq4VarArr, int i);
-
-    public Typeface c(Context context, List list, int i) {
-        throw new IllegalStateException("createFromFontInfoWithFallback must only be called on API 29+");
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if ((obj instanceof p7f) && this.a.equals(((p7f) obj).a)) {
+            return true;
+        }
+        return false;
     }
 
-    public Typeface d(Context context, Resources resources, int i, String str, int i2) {
-        File c = s7f.c(context);
-        Typeface typeface = null;
-        if (c == null) {
-            return null;
-        }
-        try {
-            if (s7f.a(c, resources, i)) {
-                typeface = Typeface.createFromFile(c.getPath());
-            }
-        } catch (RuntimeException unused) {
-        } catch (Throwable th) {
-            c.delete();
-            throw th;
-        }
-        c.delete();
-        return typeface;
+    public final int hashCode() {
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ 1231) * 1000003) ^ 1;
+    }
+
+    public final String toString() {
+        return jg4.y("MLKitLoggingOptions{libraryName=", this.a, ", enableFirelog=true, firelogEventType=1}");
     }
 }

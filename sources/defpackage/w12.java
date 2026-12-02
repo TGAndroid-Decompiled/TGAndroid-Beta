@@ -1,39 +1,81 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.ViewGroup;
-public final class w12 {
-    public final byte a;
-    public final x12 b;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.e;
+public final class w12 extends nw3 {
+    public final w22 d0;
 
-    public w12(x12 x12Var, byte b) {
-        this.a = b;
-        this.b = x12Var;
+    public w12(w22 w22Var, Context context, f22 f22Var, stb stbVar) {
+        super(context, f22Var, null, 1, true, stbVar);
+        this.d0 = w22Var;
     }
 
-    public final void a(Canvas canvas, RectF rectF) {
-        byte b = this.a;
-        x12 x12Var = this.b;
-        switch (b) {
-            case 0:
-                x12Var.g(canvas, rectF);
-                return;
-            case 1:
-                ub9 ub9Var = (ub9) x12Var.y;
-                int width = ub9Var.getWidth();
-                int height = ub9Var.getHeight();
-                if ((ub9Var.getParent() instanceof ViewGroup) && ((ViewGroup) ub9Var.getParent()).getClipChildren()) {
-                    canvas.clipRect(0, 0, width, height);
-                }
-                if (ub9Var.getClipToPadding()) {
-                    canvas.clipRect(ub9Var.getPaddingLeft(), ub9Var.getPaddingTop(), width - ub9Var.getPaddingRight(), height - ub9Var.getPaddingBottom());
-                }
-                ub9Var.e(canvas, rectF);
-                return;
-            default:
-                x12Var.f(canvas, rectF);
-                return;
+    @Override
+    public final void g() {
+        super.g();
+        r44 emojiView = getEmojiView();
+        if (emojiView != null) {
+            emojiView.x0 = false;
+            emojiView.x2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(this.d0.T.e);
         }
+    }
+
+    @Override
+    public final void j(ActionMode actionMode, Menu menu) {
+        e eVar = this.d0.k1;
+        if (eVar instanceof bw1) {
+            bw1.E6(menu, ((bw1) eVar).h, true, true, true, true);
+        }
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        w22 w22Var = this.d0;
+        w12 w12Var = w22Var.Y1;
+        if (!w22Var.A2) {
+            if (motionEvent.getX() > w12Var.getEditText().getLeft() && motionEvent.getX() < w12Var.getEditText().getRight() && motionEvent.getY() > w12Var.getEditText().getTop() && motionEvent.getY() < w12Var.getEditText().getBottom()) {
+                w22Var.A0(w12Var.getEditText(), true);
+            } else {
+                w22Var.A0(w12Var.getEditText(), false);
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.d0.w1();
+    }
+
+    @Override
+    public final void r() {
+        this.d0.i1();
+    }
+
+    @Override
+    public final void t(int i, int i2) {
+        boolean z;
+        w22 w22Var = this.d0;
+        w22Var.w1();
+        if (w22Var.h1) {
+            if (i2 > 2 && !TextUtils.isEmpty(getEditText().getText().toString().trim())) {
+                z = true;
+            } else {
+                z = false;
+            }
+            w22Var.Z0(z);
+        }
+    }
+
+    @Override
+    public final void x() {
+        this.d0.q3 = true;
     }
 }

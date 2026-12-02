@@ -1,10 +1,16 @@
 package defpackage;
-public abstract class acd {
-    public final zbd a;
 
-    public acd(zbd zbdVar) {
-        this.a = zbdVar;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class acd implements ecd, IInterface {
+    public final IBinder a;
+
+    public acd(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    public abstract void a();
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

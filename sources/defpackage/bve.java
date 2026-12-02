@@ -1,25 +1,17 @@
 package defpackage;
-
-import java.util.Collections;
-import java.util.Map;
-public final class bve {
-    public static volatile bve a;
-    public static volatile bve b;
-    public static final bve c;
+public final class bve implements xv7 {
+    public static final bve a = new Object();
 
     static {
-        ?? obj = new Object();
-        Map map = Collections.EMPTY_MAP;
-        c = obj;
+        utb.y(utb.q(uvd.class, utb.u(utb.q(uvd.class, new mud(1)), 2)));
     }
 
-    public static void a() {
-        if (a == null) {
-            synchronized (bve.class) {
-                if (a == null) {
-                    a = c;
-                }
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

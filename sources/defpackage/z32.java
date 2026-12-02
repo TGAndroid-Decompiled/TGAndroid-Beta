@@ -1,59 +1,41 @@
 package defpackage;
 
-import java.io.File;
-import java.util.Comparator;
-public final class z32 implements Comparator {
-    public final byte a;
-    public final p42 b;
+import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
+public final class z32 {
+    public final int a;
+    public final long b;
 
-    public z32(p42 p42Var, byte b) {
-        this.a = b;
-        this.b = p42Var;
+    public z32(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        p42 p42Var = this.b;
-        i42 i42Var = (i42) obj;
-        i42 i42Var2 = (i42) obj2;
-        switch (b) {
-            case 0:
-                File file = i42Var.f;
-                if (file != null) {
-                    if (i42Var2.f == null) {
-                        return 1;
-                    }
-                    boolean isDirectory = file.isDirectory();
-                    if (isDirectory != i42Var2.f.isDirectory()) {
-                        if (!isDirectory) {
-                            return 1;
-                        }
-                    } else if (!isDirectory && !p42Var.q0) {
-                        int i = (i42Var.f.lastModified() > i42Var2.f.lastModified() ? 1 : (i42Var.f.lastModified() == i42Var2.f.lastModified() ? 0 : -1));
-                        if (i == 0) {
-                            return 0;
-                        }
-                        if (i <= 0) {
-                            return 1;
-                        }
-                    } else {
-                        return i42Var.f.getName().compareToIgnoreCase(i42Var2.f.getName());
-                    }
-                }
-                return -1;
-            default:
-                if (p42Var.q0) {
-                    return i42Var.f.getName().compareToIgnoreCase(i42Var2.f.getName());
-                }
-                int i2 = (i42Var.f.lastModified() > i42Var2.f.lastModified() ? 1 : (i42Var.f.lastModified() == i42Var2.f.lastModified() ? 0 : -1));
-                if (i2 == 0) {
-                    return 0;
-                }
-                if (i2 <= 0) {
-                    return 1;
-                }
-                return -1;
+    public static z32 a(Object obj) {
+        if (obj instanceof fx2) {
+            return new z32(2, ((fx2) obj).a);
         }
+        if (obj instanceof TLRPC.User) {
+            return new z32(1, ((TLRPC.User) obj).id);
+        }
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && z32.class == obj.getClass()) {
+                z32 z32Var = (z32) obj;
+                if (this.b == z32Var.b && this.a == z32Var.a) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(op8.b(this.a), Long.valueOf(this.b));
     }
 }

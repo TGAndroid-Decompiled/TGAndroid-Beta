@@ -1,32 +1,29 @@
 package defpackage;
+public final class ehd extends zq2 {
+    public final byte f;
+    public final br2 h;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class ehd extends c4 {
-    public static final Parcelable.Creator<ehd> CREATOR = new ffd((byte) 18);
-    public final String a;
-
-    public ehd(String str) {
-        x1f.h(str);
-        this.a = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ehd)) {
-            return false;
-        }
-        return this.a.equals(((ehd) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    public ehd(br2 br2Var, byte b) {
+        super(br2Var, (byte) 0);
+        this.f = b;
+        this.h = br2Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.l(parcel, 1, this.a);
-        y3f.s(parcel, r);
+    public final Object b(int i) {
+        byte b = this.f;
+        br2 br2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = br2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new vid(br2Var, i);
+            default:
+                Object[] objArr2 = br2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
+        }
     }
 }

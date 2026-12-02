@@ -1,77 +1,67 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.RemoteException;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.HashMap;
-public final class rmd implements me9 {
-    public final byte a;
-    public final lpd b;
-    public final String c;
-    public final String d;
+import java.util.Arrays;
+public enum rmd {
+    RESPONSE_CODE_UNSPECIFIED(-999),
+    SERVICE_TIMEOUT(-3),
+    FEATURE_NOT_SUPPORTED(-2),
+    SERVICE_DISCONNECTED(-1),
+    OK(0),
+    USER_CANCELED(1),
+    SERVICE_UNAVAILABLE(2),
+    BILLING_UNAVAILABLE(3),
+    ITEM_UNAVAILABLE(4),
+    DEVELOPER_ERROR(5),
+    ERROR(6),
+    ITEM_ALREADY_OWNED(7),
+    ITEM_NOT_OWNED(8),
+    EXPIRED_OFFER_TOKEN(11),
+    NETWORK_ERROR(12);
+    
+    public static final aud c;
+    public final int a;
 
-    public rmd(lpd lpdVar, String str, String str2, byte b) {
-        this.a = b;
-        this.b = lpdVar;
-        this.c = str;
-        this.d = str2;
+    static {
+        rmd[] values;
+        wp wpVar = new wp((byte) 19, false);
+        wpVar.c = new Object[8];
+        wpVar.b = 0;
+        for (rmd rmdVar : values()) {
+            Integer valueOf = Integer.valueOf(rmdVar.a);
+            Object[] objArr = (Object[]) wpVar.c;
+            int length = objArr.length;
+            int i = (wpVar.b + 1) << 1;
+            if (i > length) {
+                if (i > length) {
+                    length = length + (length >> 1) + 1;
+                    length = length < i ? Integer.highestOneBit(i - 1) << 1 : length;
+                    if (length < 0) {
+                        length = Integer.MAX_VALUE;
+                    }
+                }
+                objArr = Arrays.copyOf(objArr, length);
+                wpVar.c = objArr;
+            }
+            int i2 = wpVar.b;
+            int i3 = i2 << 1;
+            objArr[i3] = valueOf;
+            objArr[i3 + 1] = rmdVar;
+            wpVar.b = i2 + 1;
+        }
+        tqd tqdVar = (tqd) wpVar.d;
+        if (tqdVar == null) {
+            aud c2 = aud.c(wpVar.b, (Object[]) wpVar.c, wpVar);
+            tqd tqdVar2 = (tqd) wpVar.d;
+            if (tqdVar2 == null) {
+                c = c2;
+                return;
+            }
+            throw tqdVar2.a();
+        }
+        throw tqdVar.a();
     }
 
-    @Override
-    public final void accept(Object obj, Object obj2) {
-        boolean z = false;
-        boolean z2 = true;
-        switch (this.a) {
-            case 0:
-                lpd lpdVar = this.b;
-                String str = this.c;
-                String str2 = this.d;
-                trf trfVar = (trf) obj;
-                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
-                if (lpdVar.G != 2) {
-                    z2 = false;
-                }
-                x1f.j("Not connected to device", z2);
-                jhd jhdVar = (jhd) trfVar.k();
-                Parcel R = jhdVar.R();
-                R.writeString(str);
-                R.writeString(str2);
-                int i = tqd.a;
-                R.writeInt(0);
-                jhdVar.W(R, 14);
-                synchronized (lpdVar.s) {
-                    if (lpdVar.p != null) {
-                        lpdVar.i(2477);
-                    }
-                    lpdVar.p = taskCompletionSource;
-                }
-                return;
-            default:
-                lpd lpdVar2 = this.b;
-                String str3 = this.c;
-                String str4 = this.d;
-                trf trfVar2 = (trf) obj;
-                TaskCompletionSource taskCompletionSource2 = (TaskCompletionSource) obj2;
-                HashMap hashMap = lpdVar2.C;
-                long incrementAndGet = lpdVar2.r.incrementAndGet();
-                if (lpdVar2.G == 2) {
-                    z = true;
-                }
-                x1f.j("Not connected to device", z);
-                try {
-                    hashMap.put(Long.valueOf(incrementAndGet), taskCompletionSource2);
-                    jhd jhdVar2 = (jhd) trfVar2.k();
-                    Parcel R2 = jhdVar2.R();
-                    R2.writeString(str3);
-                    R2.writeString(str4);
-                    R2.writeLong(incrementAndGet);
-                    jhdVar2.W(R2, 9);
-                    return;
-                } catch (RemoteException e) {
-                    hashMap.remove(Long.valueOf(incrementAndGet));
-                    taskCompletionSource2.setException(e);
-                    return;
-                }
-        }
+    rmd(int i) {
+        this.a = i;
     }
 }

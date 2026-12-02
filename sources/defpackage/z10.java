@@ -1,60 +1,66 @@
 package defpackage;
 
-import android.view.ContextThemeWrapper;
+import android.graphics.drawable.Drawable;
 import org.telegram.ui.PhotoViewer;
-public final class z10 extends yd1 {
-    public final byte b;
-    public final kr7 c;
+public final class z10 implements Runnable {
+    public final byte a;
+    public final cy5 b;
+    public final cy5 c;
 
-    public z10(kr7 kr7Var, ContextThemeWrapper contextThemeWrapper, byte b) {
-        super(contextThemeWrapper);
-        this.b = b;
-        this.c = kr7Var;
+    public z10(cy5 cy5Var, cy5 cy5Var2, byte b) {
+        this.a = b;
+        this.b = cy5Var;
+        this.c = cy5Var2;
     }
 
     @Override
-    public final void c(boolean z) {
-        boolean z2;
-        int i;
-        byte b = this.b;
-        kr7 kr7Var = this.c;
+    public final void run() {
+        byte b = this.a;
+        cy5 cy5Var = this.c;
+        cy5 cy5Var2 = this.b;
         switch (b) {
             case 0:
-                s20 s20Var = (s20) kr7Var;
-                s20Var.updateColors();
-                gi2 gi2Var = s20Var.D1;
-                if (gi2Var != null) {
-                    gi2Var.a(fo.w());
-                    return;
-                }
+                cy5Var2.N(cy5Var);
+                return;
+            case 1:
+                cy5Var2.N(cy5Var);
+                return;
+            case 2:
+                cy5Var2.N(cy5Var);
+                return;
+            case 3:
+                cy5Var2.N(cy5Var);
+                return;
+            case 4:
+                cy5Var2.N(cy5Var);
+                return;
+            case 5:
+                cy5Var2.N(cy5Var);
+                return;
+            case 6:
+                cy5Var2.N(cy5Var);
+                return;
+            case 7:
+                cy5Var2.N(cy5Var);
+                return;
+            case 8:
+                Drawable[] drawableArr = PhotoViewer.e9;
+                cy5Var2.N(cy5Var);
+                return;
+            case 9:
+                cy5Var2.N(cy5Var);
+                return;
+            case 10:
+                cy5Var2.N(cy5Var);
+                return;
+            case 11:
+                cy5Var2.N(cy5Var);
+                return;
+            case 12:
+                cy5Var2.N(cy5Var);
                 return;
             default:
-                PhotoViewer photoViewer = (PhotoViewer) kr7Var;
-                a8 a8Var = photoViewer.G0;
-                if (a8Var != null) {
-                    a8Var.f(z);
-                    a8 a8Var2 = photoViewer.G0;
-                    if (z) {
-                        i = 259241196;
-                    } else {
-                        i = 268435455;
-                    }
-                    a8Var2.setSelectorColor(i);
-                }
-                rkc rkcVar = photoViewer.G2;
-                if (rkcVar != null) {
-                    if (!fo.w() && !photoViewer.r) {
-                        z2 = false;
-                    } else {
-                        z2 = true;
-                    }
-                    rkcVar.s0(z2);
-                }
-                gi2 gi2Var2 = photoViewer.x0;
-                if (gi2Var2 != null) {
-                    gi2Var2.a(fo.w());
-                    return;
-                }
+                cy5Var2.N(cy5Var);
                 return;
         }
     }

@@ -1,27 +1,32 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-public final class erc implements ohc {
+import android.animation.ValueAnimator;
+import android.view.WindowManager;
+public final class erc implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final VoIPService b;
+    public final hrc b;
 
-    public erc(VoIPService voIPService, byte b) {
+    public erc(hrc hrcVar, byte b) {
         this.a = b;
-        this.b = voIPService;
+        this.b = hrcVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        VoIPService voIPService = this.b;
-        Boolean bool = (Boolean) obj;
-        Boolean bool2 = (Boolean) obj2;
+        hrc hrcVar = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$switchToSpeaker$88(bool, bool2);
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams = hrcVar.d;
+                layoutParams.x = (int) floatValue;
+                ol.O3(hrcVar.c, hrcVar.a, layoutParams);
                 return;
             default:
-                voIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$92(bool, bool2);
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams2 = hrcVar.d;
+                layoutParams2.y = (int) floatValue2;
+                ol.O3(hrcVar.c, hrcVar.a, layoutParams2);
                 return;
         }
     }

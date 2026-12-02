@@ -1,17 +1,18 @@
 package defpackage;
-public final class lwe implements hv7 {
-    public static final lwe a = new Object();
 
-    static {
-        psb.z(psb.q(rsd.class, new lqd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
+import java.util.ArrayList;
+public abstract class lwe {
+    public static final Object a(Object obj, Object obj2) {
         if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
+            return obj2;
         }
-        throw new ClassCastException();
+        if (obj instanceof ArrayList) {
+            ((ArrayList) obj).add(obj2);
+            return obj;
+        }
+        ArrayList arrayList = new ArrayList(4);
+        arrayList.add(obj);
+        arrayList.add(obj2);
+        return arrayList;
     }
 }

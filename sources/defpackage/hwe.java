@@ -1,34 +1,17 @@
 package defpackage;
-public final class hwe extends mce {
-    private static final hwe zzb;
-    private int zzd;
-    private boolean zze;
-    private boolean zzf;
+public final class hwe implements xv7 {
+    public static final hwe a = new Object();
 
     static {
-        ?? mceVar = new mce();
-        zzb = mceVar;
-        mce.k(hwe.class, mceVar);
+        utb.y(utb.p(qtd.class, new lrd(1)));
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new oae(zzb);
-                }
-                return new mce();
-            }
-            return new ele(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001", new Object[]{"zzd", "zze", "zzf"});
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-        return (byte) 1;
+        throw new ClassCastException();
     }
 }

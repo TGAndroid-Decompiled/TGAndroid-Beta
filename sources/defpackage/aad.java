@@ -1,39 +1,29 @@
 package defpackage;
-public final class aad implements ead {
-    public static final Object c = new Object();
-    public volatile bad a;
-    public volatile Object b;
 
-    public static aad b(bad badVar) {
-        if (badVar instanceof aad) {
-            return (aad) badVar;
-        }
+import android.content.Context;
+public final class aad {
+    public static final aad b;
+    public u43 a;
+
+    static {
         ?? obj = new Object();
-        obj.b = c;
-        obj.a = badVar;
-        return obj;
+        obj.a = null;
+        b = obj;
     }
 
-    @Override
-    public final Object a() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 == obj3) {
-            synchronized (this) {
-                obj = this.b;
-                if (obj == obj3) {
-                    obj = this.a.a();
-                    Object obj4 = this.b;
-                    if (obj4 != obj3 && obj4 != obj) {
-                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
-                    }
-                    this.b = obj;
-                    this.a = null;
+    public static u43 a(Context context) {
+        u43 u43Var;
+        aad aadVar = b;
+        synchronized (aadVar) {
+            u43Var = aadVar.a;
+            if (u43Var == null) {
+                if (context.getApplicationContext() != null) {
+                    context = context.getApplicationContext();
                 }
+                u43Var = new u43(context, false);
+                aadVar.a = u43Var;
             }
-            return obj;
         }
-        return obj2;
+        return u43Var;
     }
 }

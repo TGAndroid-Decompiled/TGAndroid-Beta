@@ -1,36 +1,23 @@
 package defpackage;
 
-import android.os.BadParcelableException;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
 public abstract class ged {
-    public static final int a = 0;
+    public final byte a;
 
-    static {
-        ged.class.getClassLoader();
+    public ged(int i) {
+        this.a = i;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    public static Status e(RemoteException remoteException) {
+        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
     }
 
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
-        }
-        throw new BadParcelableException(nm9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
-    }
+    public abstract void a(Status status);
 
-    public static void c(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-            return;
-        }
-        parcel.writeInt(1);
-        parcelable.writeToParcel(parcel, 0);
-    }
+    public abstract void b(RuntimeException runtimeException);
+
+    public abstract void c(qib qibVar, boolean z);
+
+    public abstract void d(ddd dddVar);
 }

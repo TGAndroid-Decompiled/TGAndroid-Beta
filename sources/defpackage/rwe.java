@@ -1,17 +1,17 @@
 package defpackage;
-public final class rwe implements hv7 {
-    public static final rwe a = new Object();
-
-    static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
+public abstract class rwe {
+    public static wy2 a(wy2 wy2Var) {
+        xy2 xy2Var;
+        wy2 intercepted;
+        wy2Var.getClass();
+        if (wy2Var instanceof xy2) {
+            xy2Var = (xy2) wy2Var;
+        } else {
+            xy2Var = null;
         }
-        throw new ClassCastException();
+        if (xy2Var != null && (intercepted = xy2Var.intercepted()) != null) {
+            return intercepted;
+        }
+        return wy2Var;
     }
 }

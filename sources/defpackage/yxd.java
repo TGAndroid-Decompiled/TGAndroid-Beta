@@ -1,16 +1,8 @@
 package defpackage;
-public final class yxd extends n9d {
-    public sg0 b;
-    public final int c;
 
-    public yxd(sg0 sg0Var, int i) {
-        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
-        this.b = sg0Var;
-        this.c = i;
-    }
+import java.util.List;
+public interface yxd extends List {
+    List c();
 
-    @Override
-    public final boolean d(int r8, android.os.Parcel r9, android.os.Parcel r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yxd.d(int, android.os.Parcel, android.os.Parcel):boolean");
-    }
+    yxd g();
 }

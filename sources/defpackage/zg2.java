@@ -1,56 +1,37 @@
 package defpackage;
-public final class zg2 implements qm6, yra {
-    public final byte a;
-    public final ah2 b;
 
-    public zg2(ah2 ah2Var, byte b) {
-        this.a = b;
-        this.b = ah2Var;
+import org.telegram.tgnet.TLRPC;
+public final class zg2 extends gf2 {
+    public final boolean[] d1;
+    public final long e1;
+    public final rh2 f1;
+
+    public zg2(rh2 rh2Var, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, TLRPC.TL_chatBannedRights tL_chatBannedRights2, String str, int i, boolean[] zArr, long j3) {
+        super(j, j2, tL_chatAdminRights, tL_chatBannedRights, tL_chatBannedRights2, str, i, true, false, null);
+        this.f1 = rh2Var;
+        this.d1 = zArr;
+        this.e1 = j3;
     }
 
     @Override
-    public final boolean a(rm6 rm6Var, boolean z) {
-        eh2 eh2Var = this.b.d;
-        return eh2Var.i0(eh2Var.a.E(((Integer) rm6Var.getTag()).intValue()), !z, rm6Var);
-    }
-
-    @Override
-    public final void l(int i) {
-        byte b = this.a;
-        boolean z = true;
-        ah2 ah2Var = this.b;
-        switch (b) {
-            case 1:
-                eh2 eh2Var = ah2Var.d;
-                if (eh2Var.r != null) {
-                    int i2 = eh2Var.p1;
-                    if ((i2 <= 0 || i != 0) && (i2 != 0 || i <= 0)) {
-                        z = false;
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        if (!z && z2 && this.d1[0]) {
+            rh2 rh2Var = this.f1;
+            if (b41.a(rh2Var)) {
+                long j = this.e1;
+                if (j > 0) {
+                    TLRPC.User X1 = getMessagesController().X1(Long.valueOf(j));
+                    if (X1 != null) {
+                        b41.C(X1.first_name, rh2Var).j();
+                        return;
                     }
-                    eh2Var.p1 = i;
-                    if (z) {
-                        yg2 A0 = eh2Var.A0();
-                        eh2Var.F0();
-                        eh2Var.D0(A0);
-                    }
-                    eh2Var.a.g(eh2Var.P0);
                     return;
                 }
-                return;
-            default:
-                ah2Var.d.s1 = i + 1;
-                return;
+                TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(-j));
+                if (M0 != null) {
+                    b41.C(M0.title, rh2Var).j();
+                }
+            }
         }
-    }
-
-    @Override
-    public final void n() {
-        byte b = this.a;
-    }
-
-    private final void b() {
-    }
-
-    private final void c() {
     }
 }

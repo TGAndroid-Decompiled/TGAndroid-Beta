@@ -1,40 +1,17 @@
 package defpackage;
+public final class ord implements xv7 {
+    public static final ord a = new Object();
 
-import android.os.Handler;
-import android.os.Looper;
-import android.util.SparseArray;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class ord implements OnCompleteListener, Runnable {
-    public static final vd9 d = new Handler(Looper.getMainLooper());
-    public static final SparseArray e = new SparseArray(2);
-    public static final AtomicInteger f = new AtomicInteger();
-    public int a;
-    public rxd b;
-    public Task c;
+    static {
+        utb.y(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, new mid(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
 
-    public final void a() {
-        if (this.c != null && this.b != null) {
-            e.delete(this.a);
-            d.removeCallbacks(this);
-            rxd rxdVar = this.b;
-            if (rxdVar != null) {
-                Task task = this.c;
-                int i = rxd.d;
-                rxdVar.a(task);
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-    }
-
-    @Override
-    public final void onComplete(Task task) {
-        this.c = task;
-        a();
-    }
-
-    @Override
-    public final void run() {
-        e.delete(this.a);
+        throw new ClassCastException();
     }
 }

@@ -1,13 +1,20 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class sv8 extends jh4 {
+import android.content.Context;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ProfileActivity;
+public final class sv8 extends oy8 {
+    public final ProfileActivity t1;
+
+    public sv8(ProfileActivity profileActivity, Context context, long j, a aVar, iv8 iv8Var, rv8 rv8Var, ky8 ky8Var, gy8 gy8Var) {
+        super(context, j, aVar, iv8Var, rv8Var, ky8Var, gy8Var);
+        this.t1 = profileActivity;
+    }
+
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        canvas.save();
-        canvas.translate(gl.M(2.0f), 0.0f);
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-        canvas.restore();
+    public final void setCustomAvatarProgress(float f) {
+        ProfileActivity profileActivity = this.t1;
+        profileActivity.t5 = f;
+        profileActivity.I1();
     }
 }

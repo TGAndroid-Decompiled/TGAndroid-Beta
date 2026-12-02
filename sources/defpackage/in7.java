@@ -1,41 +1,57 @@
 package defpackage;
-public final class in7 implements hb1, wtc {
-    public final jb1 a;
-    public final jn7 b;
 
-    public in7(jn7 jn7Var, jb1 jb1Var) {
-        this.b = jn7Var;
-        this.a = jb1Var;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+public final class in7 extends r3 {
+    public final r3 e;
+    public final co4 f;
+
+    public in7(r3 r3Var, co4 co4Var) {
+        r3Var.getClass();
+        this.e = r3Var;
+        this.f = co4Var;
     }
 
     @Override
-    public final void a(c4a c4aVar, int i) {
-        this.a.a(c4aVar, i);
+    public final void b() {
+        this.e.b();
     }
 
     @Override
-    public final yd3 b(Object obj, iu4 iu4Var) {
-        jn7 jn7Var = this.b;
-        ib1 ib1Var = new ib1(jn7Var, this);
-        yd3 E = this.a.E((lec) obj, ib1Var);
-        if (E != null) {
-            jn7.h.set(jn7Var, null);
-        }
-        return E;
+    public final Map d() {
+        return new so6(this.e.a(), new aq6(this, (byte) 14));
     }
 
     @Override
-    public final void e(Object obj) {
-        this.a.e(obj);
+    public final Collection e() {
+        return new q3(this, (byte) 0);
     }
 
     @Override
-    public final qy2 getContext() {
-        return this.a.e;
+    public final Set f() {
+        return this.e.j();
     }
 
     @Override
-    public final void resumeWith(Object obj) {
-        this.a.resumeWith(obj);
+    public final Iterator h() {
+        return new ky5(this.e.g().iterator(), new po6(this.f));
+    }
+
+    @Override
+    public final Collection i(Object obj) {
+        return kze.b((List) this.e.i(obj), new no6(this.f, obj));
+    }
+
+    @Override
+    public final boolean k(Object obj, Object obj2) {
+        return i(obj).remove(obj2);
+    }
+
+    @Override
+    public final int l() {
+        return this.e.l();
     }
 }

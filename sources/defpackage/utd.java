@@ -1,20 +1,32 @@
 package defpackage;
-public final class utd implements Runnable {
-    public final czd a;
-    public final ixd b;
 
-    public utd(czd czdVar, ixd ixdVar) {
-        this.a = czdVar;
-        this.b = ixdVar;
+import j$.util.Objects;
+public final class utd extends pqd {
+    public final transient Object[] c;
+    public final transient boolean d;
+    public final transient int e;
+
+    public utd(int i, int i2, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+        this.e = i2;
     }
 
     @Override
-    public final void run() {
-        if (this.a.a == this) {
-            ixd ixdVar = this.b;
-            if (lud.h.f(this.a, this, czd.h(ixdVar))) {
-                czd.j(this.a);
-            }
-        }
+    public final Object get(int i) {
+        rbf.a(i, this.e);
+        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final int size() {
+        return this.e;
     }
 }

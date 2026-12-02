@@ -1,59 +1,55 @@
 package defpackage;
 
-import java.util.List;
-import java.util.ListIterator;
-public final class wgd extends d3 implements ListIterator {
-    public final m3 e;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class wgd extends mad {
+    public final byte b;
+    public final TaskCompletionSource c;
 
-    public wgd(m3 m3Var, int i) {
-        super(m3Var, ((List) m3Var.c).listIterator(i), (byte) 0);
-        this.e = m3Var;
+    public wgd(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 14);
+        this.b = b;
+        this.c = taskCompletionSource;
     }
 
     @Override
-    public final void add(Object obj) {
-        m3 m3Var = this.e;
-        boolean isEmpty = m3Var.isEmpty();
-        b();
-        ((ListIterator) this.b).add(obj);
-        ((vhd) m3Var.h).d++;
-        if (isEmpty) {
-            m3Var.k();
+    public final void Q(Status status, boolean z) {
+        switch (this.b) {
+            case 1:
+                q6f.a(status, Boolean.valueOf(z), this.c);
+                return;
+            default:
+                return;
         }
     }
 
     @Override
-    public final boolean hasPrevious() {
-        b();
-        return ((ListIterator) this.b).hasPrevious();
+    public final void R(Status status, u68 u68Var) {
+        switch (this.b) {
+            case 0:
+                int i = k80.b;
+                boolean b = status.b();
+                TaskCompletionSource taskCompletionSource = this.c;
+                if (b) {
+                    taskCompletionSource.setResult(u68Var);
+                    return;
+                } else {
+                    taskCompletionSource.setException(rxd.a(status));
+                    return;
+                }
+            default:
+                return;
+        }
     }
 
     @Override
-    public final int nextIndex() {
-        b();
-        return ((ListIterator) this.b).nextIndex();
-    }
-
-    @Override
-    public final Object previous() {
-        b();
-        return ((ListIterator) this.b).previous();
-    }
-
-    @Override
-    public final int previousIndex() {
-        b();
-        return ((ListIterator) this.b).previousIndex();
-    }
-
-    @Override
-    public final void set(Object obj) {
-        b();
-        ((ListIterator) this.b).set(obj);
-    }
-
-    public wgd(m3 m3Var) {
-        super(m3Var, (byte) 0);
-        this.e = m3Var;
+    public final void S(int i, boolean z) {
+        switch (this.b) {
+            case 1:
+                q6f.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
+                return;
+            default:
+                return;
+        }
     }
 }

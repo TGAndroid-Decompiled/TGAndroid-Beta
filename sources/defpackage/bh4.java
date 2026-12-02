@@ -1,94 +1,115 @@
 package defpackage;
 
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_chatlists;
-public final class bh4 extends ja {
-    public View.OnClickListener c;
-    public String d;
-    public String e;
-    public boolean f;
-    public boolean g;
-    public long h;
-    public String i;
-    public short j;
-    public int k;
-    public boolean l;
-    public TL_chatlists.TL_exportedChatlistInvite m;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
+public final class bh4 extends vg4 {
+    public final ch4 F;
 
-    public static bh4 b(int i, String str, boolean z) {
-        ?? jaVar = new ja(4, false);
-        jaVar.k = i;
-        jaVar.d = str;
-        jaVar.l = z;
-        return jaVar;
-    }
-
-    public static bh4 c(int i, String str, String str2, boolean z) {
-        ?? jaVar = new ja(1, false);
-        jaVar.g = z;
-        jaVar.d = str;
-        jaVar.i = str2;
-        jaVar.j = i;
-        return jaVar;
-    }
-
-    public static bh4 d(String str) {
-        int i;
-        if (TextUtils.isEmpty(str)) {
-            i = 3;
-        } else {
-            i = 6;
-        }
-        ?? jaVar = new ja(i, false);
-        jaVar.d = str;
-        return jaVar;
-    }
-
-    public final boolean equals(Object obj) {
-        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite;
-        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite2;
-        if (this != obj) {
-            if (obj != null && bh4.class == obj.getClass()) {
-                bh4 bh4Var = (bh4) obj;
-                int i = this.a;
-                if (i == bh4Var.a) {
-                    if (i == 11) {
-                        if (!TextUtils.equals(this.d, bh4Var.d) || !TextUtils.equals(this.e, bh4Var.e)) {
-                            return false;
-                        }
-                    } else if ((i != 0 && i != 1 && i != 3 && i != 4) || TextUtils.equals(this.d, bh4Var.d)) {
-                        int i2 = this.a;
-                        if (i2 == 0) {
-                            if (this.f != bh4Var.f) {
-                                return false;
-                            }
-                        } else if (i2 == 1) {
-                            if (this.h != bh4Var.h || !TextUtils.equals(this.i, bh4Var.i) || this.j != bh4Var.j) {
-                                return false;
-                            }
-                        } else if (i2 == 7 && (tL_exportedChatlistInvite = this.m) != (tL_exportedChatlistInvite2 = bh4Var.m)) {
-                            if (TextUtils.equals(tL_exportedChatlistInvite.url, tL_exportedChatlistInvite2.url)) {
-                                TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite3 = this.m;
-                                boolean z = tL_exportedChatlistInvite3.revoked;
-                                TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite4 = bh4Var.m;
-                                if (z != tL_exportedChatlistInvite4.revoked || !TextUtils.equals(tL_exportedChatlistInvite3.title, tL_exportedChatlistInvite4.title) || this.m.peers.size() != bh4Var.m.peers.size()) {
-                                    return false;
-                                }
-                            } else {
-                                return false;
-                            }
-                        }
-                    } else {
-                        return false;
-                    }
-                } else {
-                    return false;
-                }
-            } else {
-                return false;
-            }
-        }
-        return true;
+    public bh4(ch4 ch4Var, Activity activity, e eVar) {
+        super(activity);
+        this.F = ch4Var;
+        this.E = new float[2];
+        this.r = eVar;
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.a = frameLayout;
+        int M = ol.M(8.0f);
+        int i = xtb.e7;
+        int w0 = xtb.w0(null, i, false);
+        int w02 = xtb.w0(null, i, false);
+        int i2 = xtb.i6;
+        int v = xtb.v(w02, xtb.w0(null, i2, false));
+        Drawable i0 = xtb.i0(M, M, M, M, w0, v, v);
+        rub M2 = vub.M(i);
+        rub p = vub.p(i, i2);
+        frameLayout.setBackground(i0);
+        vub.j(frameLayout, i0, M2, p, null);
+        frameLayout.setOnClickListener(new sg4(this, (byte) 0));
+        addView(frameLayout, tye.d(-1, 48.0f, 55, 22.0f, 9.0f, 22.0f, 0.0f));
+        ura uraVar = new ura(activity);
+        this.b = uraVar;
+        uraVar.setTextSize(16);
+        int i3 = xtb.G6;
+        vub.W(uraVar, i3, null);
+        SpannableString spannableString = new SpannableString("t.me/folder/N3k/dImA/bIo");
+        ?? obj = new Object();
+        obj.a |= 256;
+        spannableString.setSpan(new qsb(obj, 0), 0, spannableString.length(), 33);
+        uraVar.l(spannableString, false);
+        uraVar.setAlpha(1.0f);
+        frameLayout.addView(uraVar, tye.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
+        ura uraVar2 = new ura(activity);
+        this.c = uraVar2;
+        uraVar2.setTextSize(16);
+        vub.W(uraVar2, i3, null);
+        uraVar2.l(spannableString, false);
+        uraVar2.setAlpha(0.0f);
+        frameLayout.addView(uraVar2, tye.d(-1, -2.0f, 23, 20.0f, 0.0f, 40.0f, 0.0f));
+        ImageView imageView = new ImageView(activity);
+        this.d = imageView;
+        imageView.setImageDrawable(getContext().getResources().getDrawable(2131231250));
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        vub.s(imageView, xtb.r5, null, PorterDuff.Mode.SRC_IN);
+        imageView.setAlpha(0.0f);
+        imageView.setVisibility(8);
+        imageView.setContentDescription(pf6.M0(2131754834, null));
+        imageView.setOnClickListener(new sg4(this, (byte) 1));
+        frameLayout.addView(imageView, tye.d(40, 40.0f, 21, 4.0f, 4.0f, 4.0f, 4.0f));
+        ug4 ug4Var = new ug4(activity);
+        this.e = ug4Var;
+        addView(ug4Var, tye.d(-1, 42.0f, 55, 22.0f, 69.0f, 22.0f, 0.0f));
+        xb xbVar = new xb(activity, (byte) 19);
+        this.f = xbVar;
+        xbVar.setGravity(17);
+        int i4 = xtb.Ji;
+        vub.X(xbVar, i4, null);
+        xbVar.setBackground(xtb.Y(822083583, 8, 8));
+        xbVar.setTypeface(ol.o());
+        xbVar.setTextSize(14.0f);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "..").setSpan(new mo2(0, activity.getDrawable(2131232112)), 0, 1, 0);
+        spannableStringBuilder.setSpan(new kh3(ol.M(8.0f)), 1, 2, 0);
+        spannableStringBuilder.append((CharSequence) pf6.M0(2131748669, null));
+        spannableStringBuilder.append((CharSequence) ".").setSpan(new kh3(ol.M(5.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
+        xbVar.setText(spannableStringBuilder);
+        xbVar.setOnClickListener(new sg4(this, (byte) 2));
+        xbVar.setAlpha(0.0f);
+        xbVar.setVisibility(8);
+        ug4Var.addView(xbVar, tye.e(-1, -1, 3));
+        xb xbVar2 = new xb(activity, (byte) 20);
+        this.h = xbVar2;
+        xbVar2.setGravity(17);
+        vub.X(xbVar2, i4, null);
+        xbVar2.setBackground(xtb.Y(822083583, 8, 8));
+        xbVar2.setTypeface(ol.o());
+        xbVar2.setTextSize(14.0f);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+        spannableStringBuilder2.append((CharSequence) "..").setSpan(new mo2(0, activity.getDrawable(2131232372)), 0, 1, 0);
+        spannableStringBuilder2.setSpan(new kh3(ol.M(8.0f)), 1, 2, 0);
+        spannableStringBuilder2.append((CharSequence) pf6.M0(2131748668, null));
+        spannableStringBuilder2.append((CharSequence) ".").setSpan(new kh3(ol.M(5.0f)), spannableStringBuilder2.length() - 1, spannableStringBuilder2.length(), 0);
+        xbVar2.setText(spannableStringBuilder2);
+        xbVar2.setOnClickListener(new sg4(this, (byte) 3));
+        xbVar2.setAlpha(0.0f);
+        xbVar2.setVisibility(8);
+        ug4Var.addView(xbVar2, tye.e(-1, -1, 5));
+        TextView textView = new TextView(activity);
+        this.n = textView;
+        textView.setGravity(17);
+        vub.X(textView, i4, null);
+        textView.setBackground(xtb.Y(822083583, 8, 8));
+        textView.setTypeface(ol.o());
+        textView.setTextSize(14.0f);
+        textView.setText("Generate Invite Link");
+        textView.setOnClickListener(new v10(this, (byte) 6));
+        textView.setAlpha(1.0f);
+        textView.setVisibility(0);
+        ug4Var.addView(textView, tye.c(-1.0f, -1));
     }
 }

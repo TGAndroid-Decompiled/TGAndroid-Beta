@@ -1,43 +1,69 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.text.method.LinkMovementMethod;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public class d31 extends c21 {
-    public final ne0 a;
-    public final TextView b;
-    public final TextView c;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class d31 implements q99 {
+    public final e31 a;
 
-    public d31(Context context, atb atbVar) {
-        super(context, atbVar);
-        int i = etb.yj;
-        getThemedColor(i);
-        ne0 ne0Var = new ne0(context);
-        this.a = ne0Var;
-        addView(ne0Var, vxe.i(29.0f, 29.0f, 8388627, 12.0f, 12.0f, 12.0f, 12.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, vxe.i(-2.0f, -2.0f, 8388627, 54.0f, 8.0f, 12.0f, 8.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setSingleLine();
-        nf4.x(textView, i, atbVar, 1, 14.0f);
-        linearLayout.addView(textView);
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        textView2.setMaxLines(2);
-        cub.X(textView2, i, atbVar);
-        cub.G(textView2, etb.xj, atbVar);
-        textView2.setMovementMethod(new LinkMovementMethod());
-        textView2.setTypeface(Typeface.SANS_SERIF);
-        textView2.setTextSize(1, 13.0f);
-        linearLayout.addView(textView2);
+    public d31(e31 e31Var) {
+        this.a = e31Var;
     }
 
     @Override
-    public CharSequence getAccessibilityText() {
-        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
+    public final void k(View view, fa9 fa9Var, boolean z, boolean z2) {
+        boolean z3;
+        e31 e31Var = this.a;
+        e eVar = e31Var.f;
+        if (e31Var.e == null) {
+            return;
+        }
+        long e = ygc.h(eVar.getCurrentAccount()).e();
+        if ((eVar instanceof bw1) && ((bw1) eVar).a() == e) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < e31Var.e.size(); i2++) {
+            int keyAt = e31Var.e.keyAt(i2);
+            TLRPC.Message message = new TLRPC.Message();
+            message.dialog_id = eVar.getUserConfig().e();
+            message.id = keyAt;
+            t87 t87Var = new t87(eVar.getCurrentAccount(), message, false, false);
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(fa9Var);
+            eVar.getSendMessagesHelper().r0(t87Var, arrayList, fa9Var, false, false, e31Var.f, null);
+            i = message.id;
+        }
+        e31Var.j();
+        t31.e();
+        ol.e3(new c31(this, fa9Var, !z3, eVar.getCurrentAccount(), i), 300L);
+    }
+
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final boolean m() {
+        return false;
+    }
+
+    @Override
+    public final boolean u() {
+        return false;
+    }
+
+    @Override
+    public final void r() {
+    }
+
+    @Override
+    public final void p(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

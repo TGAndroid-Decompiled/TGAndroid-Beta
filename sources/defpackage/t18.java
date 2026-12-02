@@ -1,29 +1,13 @@
 package defpackage;
-public final class t18 implements Runnable {
-    public final byte a;
-    public final w18 b;
 
-    public t18(w18 w18Var, byte b) {
-        this.a = b;
-        this.b = w18Var;
-    }
+import android.content.Context;
+import android.graphics.PointF;
+import java.util.ArrayList;
+public final class t18 extends d87 {
+    public final c28 O0;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        w18 w18Var = this.b;
-        switch (b) {
-            case 0:
-                w18Var.c = null;
-                jc9 jc9Var = w18Var.a;
-                if (jc9Var != null) {
-                    jc9Var.f0();
-                    return;
-                }
-                return;
-            default:
-                w18Var.b();
-                return;
-        }
+    public t18(c28 c28Var, Context context, PointF pointF, ArrayList arrayList, qm0 qm0Var, boolean z, l10 l10Var) {
+        super(context, pointF, arrayList, qm0Var, z, l10Var);
+        this.O0 = c28Var;
     }
 }

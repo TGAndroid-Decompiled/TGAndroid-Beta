@@ -1,59 +1,62 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.LinearLayout;
-public final class mf implements View.OnClickListener {
-    public final byte a = 0;
-    public final int[] b;
-    public final LinearLayout c;
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class mf implements DialogInterface.OnCancelListener {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-    public mf(LinearLayout linearLayout, int[] iArr) {
-        this.c = linearLayout;
-        this.b = iArr;
+    public mf(int i, int[] iArr, ok5 ok5Var) {
+        this.a = (byte) 1;
+        this.b = i;
+        this.c = iArr;
+        this.d = ok5Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        boolean z;
-        boolean z2;
+    public final void onCancel(DialogInterface dialogInterface) {
+        int[] iArr;
         byte b = this.a;
-        LinearLayout linearLayout = this.c;
-        int[] iArr = this.b;
+        Object obj = this.d;
+        int i = this.b;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                int childCount = linearLayout.getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    b79 b79Var = (b79) linearLayout.getChildAt(i);
-                    if (b79Var == view) {
-                        z = true;
-                    } else {
-                        z = false;
+                in1 in1Var = (in1) obj;
+                for (int i2 : (int[]) obj2) {
+                    if (i2 != 0) {
+                        ConnectionsManager.getInstance(i).cancelRequest(i2, true);
                     }
-                    b79Var.c.a(z, true);
                 }
-                iArr[0] = dqb.f[((Integer) view.getTag()).intValue()];
+                if (in1Var != null) {
+                    in1Var.run();
+                    return;
+                }
+                return;
+            case 1:
+                ok5 ok5Var = (ok5) obj;
+                String str = LaunchActivity.C1;
+                ConnectionsManager.getInstance(i).cancelRequest(((int[]) obj2)[0], true);
+                if (ok5Var != null) {
+                    ok5Var.run();
+                    return;
+                }
                 return;
             default:
-                iArr[0] = ((Integer) view.getTag()).intValue();
-                int childCount2 = linearLayout.getChildCount();
-                for (int i2 = 0; i2 < childCount2; i2++) {
-                    View childAt = linearLayout.getChildAt(i2);
-                    if (childAt instanceof b79) {
-                        b79 b79Var2 = (b79) childAt;
-                        if (childAt == view) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        b79Var2.c.a(z2, true);
-                    }
-                }
+                ((zg7) obj2).getConnectionsManager().cancelRequest(i, true);
+                ((e) obj).setVisibleDialog(null);
                 return;
         }
     }
 
-    public mf(int[] iArr, LinearLayout linearLayout) {
-        this.b = iArr;
-        this.c = linearLayout;
+    public mf(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
     }
 }

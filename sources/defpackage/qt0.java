@@ -1,94 +1,218 @@
 package defpackage;
 
+import android.app.Activity;
+import android.util.SparseArray;
 import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
+import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class qt0 implements RequestDelegate {
-    public final byte a;
-    public final wt0 b;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class qt0 implements Runnable {
+    public final byte a = 3;
+    public final boolean b;
+    public final long c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    public qt0(wt0 wt0Var, byte b) {
-        this.a = b;
-        this.b = wt0Var;
+    public qt0(yt0 yt0Var, TLRPC.TL_error tL_error, TwoStepVerificationActivity twoStepVerificationActivity, Activity activity, boolean z, long j, TLObject tLObject) {
+        this.d = yt0Var;
+        this.e = tL_error;
+        this.f = twoStepVerificationActivity;
+        this.h = activity;
+        this.b = z;
+        this.c = j;
+        this.n = tLObject;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final wt0 wt0Var = this.b;
-        switch (b) {
+    public final void run() {
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        ArrayList arrayList3;
+        ArrayList arrayList4;
+        String str;
+        ArrayList arrayList5;
+        switch (this.a) {
             case 0:
-                gl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        wt0 wt0Var2 = wt0Var;
-                        switch (b2) {
-                            case 0:
-                                wt0Var2.j = new ArrayList();
-                                wt0Var2.i = false;
-                                if (tLObject2 instanceof Vector) {
-                                    Vector vector = (Vector) tLObject2;
-                                    for (int i = 0; i < vector.objects.size(); i++) {
-                                        wt0Var2.j.add((TLRPC.User) vector.objects.get(i));
-                                    }
-                                    fg7.s1(wt0Var2.a).j4(wt0Var2.j, false);
-                                    return;
-                                }
-                                return;
-                            default:
-                                int i2 = wt0Var2.a;
-                                wt0Var2.l = new ArrayList();
-                                wt0Var2.k = false;
-                                if (tLObject2 instanceof TLRPC.messages_Chats) {
-                                    TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject2;
-                                    fg7.s1(i2).c4(messages_chats.chats, false);
-                                    wt0Var2.l.addAll(messages_chats.chats);
-                                }
-                                or7.f(i2).k(240, new Object[0]);
-                                return;
+                ((yt0) this.d).t0((TLRPC.TL_error) this.e, (TwoStepVerificationActivity) this.f, (Activity) this.h, this.b, this.c, (TLObject) this.n);
+                return;
+            case 1:
+                boolean z = true;
+                hw6 hw6Var = (hw6) this.d;
+                boolean z2 = this.b;
+                ArrayList arrayList6 = (ArrayList) this.h;
+                am6 am6Var = (am6) this.n;
+                long j = this.c;
+                hw6Var.getMessagesController().i4((ArrayList) this.e, z2);
+                hw6Var.getMessagesController().b4((ArrayList) this.f, z2);
+                int size = arrayList6.size();
+                int i = 0;
+                boolean z3 = false;
+                while (i < size) {
+                    t87 t87Var = (t87) arrayList6.get(i);
+                    SparseArray sparseArray = (SparseArray) am6Var.f(t87.B0(t87Var.k));
+                    if (sparseArray != null && (arrayList = (ArrayList) sparseArray.get(t87Var.e1())) != null) {
+                        int i2 = 0;
+                        while (i2 < arrayList.size()) {
+                            t87 t87Var2 = (t87) arrayList.get(i2);
+                            t87Var2.C = t87Var;
+                            t87Var2.m();
+                            TLRPC.MessageAction messageAction = t87Var2.k.action;
+                            if (messageAction instanceof TLRPC.TL_messageActionPinMessage) {
+                                t87Var2.q0(null, null);
+                            } else if (messageAction instanceof TLRPC.TL_messageActionGameScore) {
+                                t87Var2.m0(null);
+                            } else if (messageAction instanceof TLRPC.TL_messageActionPaymentSent) {
+                                t87Var2.p0(null, false);
+                            } else if (messageAction instanceof TLRPC.TL_messageActionPaymentSentMe) {
+                                t87Var2.p0(null, z);
+                            }
+                            i2++;
+                            z = true;
                         }
+                        z3 = true;
                     }
-                });
+                    i++;
+                    z = true;
+                }
+                if (z3) {
+                    hw6Var.getNotificationCenter().k(56, Long.valueOf(j), arrayList6, am6Var);
+                    return;
+                }
+                return;
+            case 2:
+                s47 s47Var = (s47) this.d;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.e;
+                TLObject tLObject = (TLObject) this.n;
+                TLRPC.TL_chatInviteImporter tL_chatInviteImporter = (TLRPC.TL_chatInviteImporter) this.f;
+                boolean z4 = this.b;
+                long j2 = this.c;
+                u47 u47Var = (u47) this.h;
+                s47Var.getClass();
+                if (tL_error == null) {
+                    TLRPC.TL_messages_chatInviteImporters tL_messages_chatInviteImporters = (TLRPC.TL_messages_chatInviteImporters) tLObject;
+                    if (tL_chatInviteImporter == null && z4) {
+                        s47Var.a.put(j2, tL_messages_chatInviteImporters);
+                    }
+                }
+                u47Var.run(tLObject, tL_error);
+                return;
+            case 3:
+                c3b c3bVar = (c3b) this.d;
+                jic jicVar = (jic) this.e;
+                TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift = (TLRPC.TL_payments_paymentFormStarGift) this.f;
+                TL_stars.StarGift starGift = (TL_stars.StarGift) this.h;
+                long j3 = this.c;
+                TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) this.n;
+                boolean z5 = this.b;
+                if (!c3bVar.e) {
+                    c3b.c("NO_BALANCE");
+                    jicVar.a(Boolean.FALSE, null);
+                    return;
+                }
+                c3bVar.f(tL_payments_paymentFormStarGift, starGift, j3, tL_textWithEntities, z5, jicVar);
                 return;
             default:
-                gl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        wt0 wt0Var2 = wt0Var;
-                        switch (b2) {
-                            case 0:
-                                wt0Var2.j = new ArrayList();
-                                wt0Var2.i = false;
-                                if (tLObject2 instanceof Vector) {
-                                    Vector vector = (Vector) tLObject2;
-                                    for (int i = 0; i < vector.objects.size(); i++) {
-                                        wt0Var2.j.add((TLRPC.User) vector.objects.get(i));
-                                    }
-                                    fg7.s1(wt0Var2.a).j4(wt0Var2.j, false);
-                                    return;
-                                }
-                                return;
-                            default:
-                                int i2 = wt0Var2.a;
-                                wt0Var2.l = new ArrayList();
-                                wt0Var2.k = false;
-                                if (tLObject2 instanceof TLRPC.messages_Chats) {
-                                    TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject2;
-                                    fg7.s1(i2).c4(messages_chats.chats, false);
-                                    wt0Var2.l.addAll(messages_chats.chats);
-                                }
-                                or7.f(i2).k(240, new Object[0]);
-                                return;
-                        }
+                zac zacVar = (zac) this.d;
+                vac vacVar = (vac) this.f;
+                TLObject tLObject2 = (TLObject) this.n;
+                boolean z6 = this.b;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) this.e;
+                long j4 = this.c;
+                HashSet hashSet = (HashSet) this.h;
+                synchronized (zacVar) {
+                    arrayList2 = vacVar.b;
+                    arrayList3 = vacVar.d;
+                    arrayList4 = vacVar.c;
+                    str = vacVar.e;
+                }
+                if (tLObject2 instanceof TLRPC.TL_messages_translateResult) {
+                    ArrayList<TLRPC.TL_textWithEntities> arrayList7 = ((TLRPC.TL_messages_translateResult) tLObject2).result;
+                    int min = Math.min(arrayList3.size(), arrayList7.size());
+                    for (int i3 = 0; i3 < min; i3++) {
+                        ((nic) arrayList3.get(i3)).a(Boolean.valueOf(z6), (Integer) arrayList2.get(i3), p9c.G0((TLRPC.TL_textWithEntities) arrayList4.get(i3), arrayList7.get(i3)), str);
                     }
-                });
+                } else {
+                    if (tL_error2 != null) {
+                        if ("TRANSLATIONS_DISABLED_ALT".equalsIgnoreCase(tL_error2.text)) {
+                            int i4 = 0;
+                            while (i4 < arrayList2.size()) {
+                                int intValue = ((Integer) arrayList2.get(i4)).intValue();
+                                nic nicVar = (nic) arrayList3.get(i4);
+                                ArrayList arrayList8 = arrayList3;
+                                String str2 = str;
+                                p9c.y0(((TLRPC.TL_textWithEntities) arrayList4.get(i4)).text, null, str2, new mac(zacVar, nicVar, z6, intValue, str2, j4, (byte) 1));
+                                i4++;
+                                arrayList3 = arrayList8;
+                                str = str2;
+                                arrayList4 = arrayList4;
+                            }
+                        } else {
+                            arrayList5 = arrayList3;
+                            if ("TO_LANG_INVALID".equals(tL_error2.text)) {
+                                zacVar.K(j4, false);
+                                es7.e().k(296, 1, pf6.M0(2131743587, null));
+                            } else if ("QUOTA_EXCEEDED".equals(tL_error2.text)) {
+                                es7.e().k(296, 1, pf6.M0(2131743588, null));
+                            }
+                        }
+                    } else {
+                        arrayList5 = arrayList3;
+                    }
+                    for (int i5 = 0; i5 < arrayList5.size(); i5++) {
+                        ((nic) arrayList5.get(i5)).a(Boolean.valueOf(z6), (Integer) arrayList2.get(i5), null, vacVar.e);
+                    }
+                }
+                synchronized (zacVar) {
+                    for (int i6 = 0; i6 < arrayList2.size(); i6++) {
+                        hashSet.remove(arrayList2.get(i6));
+                    }
+                }
                 return;
         }
+    }
+
+    public qt0(hw6 hw6Var, ArrayList arrayList, boolean z, ArrayList arrayList2, ArrayList arrayList3, am6 am6Var, long j) {
+        this.d = hw6Var;
+        this.e = arrayList;
+        this.b = z;
+        this.f = arrayList2;
+        this.h = arrayList3;
+        this.n = am6Var;
+        this.c = j;
+    }
+
+    public qt0(s47 s47Var, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z, long j, u47 u47Var) {
+        this.d = s47Var;
+        this.e = tL_error;
+        this.n = tLObject;
+        this.f = tL_chatInviteImporter;
+        this.b = z;
+        this.c = j;
+        this.h = u47Var;
+    }
+
+    public qt0(c3b c3bVar, jic jicVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift, TL_stars.StarGift starGift, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
+        this.d = c3bVar;
+        this.e = jicVar;
+        this.f = tL_payments_paymentFormStarGift;
+        this.h = starGift;
+        this.c = j;
+        this.n = tL_textWithEntities;
+        this.b = z;
+    }
+
+    public qt0(zac zacVar, vac vacVar, TLObject tLObject, boolean z, TLRPC.TL_error tL_error, long j, HashSet hashSet) {
+        this.d = zacVar;
+        this.f = vacVar;
+        this.n = tLObject;
+        this.b = z;
+        this.e = tL_error;
+        this.c = j;
+        this.h = hashSet;
     }
 }

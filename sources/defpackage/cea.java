@@ -1,36 +1,108 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.SessionsActivity;
-public final class cea implements View.OnClickListener {
-    public final sfa a;
-    public final TLRPC.TL_authorization b;
-    public final SessionsActivity c;
-    public final dea d;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+public final class cea implements bea, v81 {
+    public final bea a;
+    public final String b;
+    public final Set c;
 
-    public cea(dea deaVar, sfa sfaVar, TLRPC.TL_authorization tL_authorization, SessionsActivity sessionsActivity) {
-        this.d = deaVar;
-        this.a = sfaVar;
-        this.b = tL_authorization;
-        this.c = sessionsActivity;
+    public cea(bea beaVar) {
+        Set set;
+        beaVar.getClass();
+        this.a = beaVar;
+        this.b = beaVar.a() + '?';
+        if (beaVar instanceof v81) {
+            set = ((v81) beaVar).b();
+        } else {
+            HashSet hashSet = new HashSet(beaVar.f());
+            int f = beaVar.f();
+            for (int i = 0; i < f; i++) {
+                hashSet.add(beaVar.g(i));
+            }
+            set = hashSet;
+        }
+        this.c = set;
     }
 
     @Override
-    public final void onClick(View view) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.d.i1.getParentActivity());
-        String M0 = ue6.M0(2131743844, null);
-        hd hdVar = alertDialog$Builder.a;
-        hdVar.U = M0;
-        hdVar.S = ue6.M0(2131754058, null);
-        alertDialog$Builder.j(ue6.M0(2131743849, null), new y88(this, this.a, this.b, (byte) 12));
-        alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-        this.c.showDialog(hdVar);
-        TextView textView = (TextView) hdVar.c(-1);
-        if (textView != null) {
-            cub.X(textView, etb.q7, null);
+    public final String a() {
+        return this.b;
+    }
+
+    @Override
+    public final Set b() {
+        return this.c;
+    }
+
+    @Override
+    public final boolean c() {
+        return true;
+    }
+
+    @Override
+    public final int d(String str) {
+        str.getClass();
+        return this.a.d(str);
+    }
+
+    @Override
+    public final i5f e() {
+        return this.a.e();
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof cea)) {
+            return false;
+        }
+        if (pv5.a(this.a, ((cea) obj).a)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int f() {
+        return this.a.f();
+    }
+
+    @Override
+    public final String g(int i) {
+        return this.a.g(i);
+    }
+
+    @Override
+    public final List getAnnotations() {
+        return this.a.getAnnotations();
+    }
+
+    @Override
+    public final List h(int i) {
+        return this.a.h(i);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() * 31;
+    }
+
+    @Override
+    public final bea i(int i) {
+        return this.a.i(i);
+    }
+
+    @Override
+    public final boolean isInline() {
+        return this.a.isInline();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a);
+        sb.append('?');
+        return sb.toString();
     }
 }

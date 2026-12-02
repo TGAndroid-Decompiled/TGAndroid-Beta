@@ -1,17 +1,24 @@
 package defpackage;
-public final class g3e implements hv7 {
-    public static final g3e a = new Object();
 
-    static {
-        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
+import android.os.Parcelable;
+public final class g3e extends c4 {
+    public static final Parcelable.Creator<g3e> CREATOR = new a1e((byte) 8);
+    public final int a;
+    public final ParcelFileDescriptor b;
+
+    public g3e(int i, ParcelFileDescriptor parcelFileDescriptor) {
+        this.a = i;
+        this.b = parcelFileDescriptor;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        w4f.k(parcel, 3, this.b, i);
+        w4f.s(parcel, r);
     }
 }

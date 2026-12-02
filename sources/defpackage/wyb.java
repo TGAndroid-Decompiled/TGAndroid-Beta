@@ -1,15 +1,14 @@
 package defpackage;
-public class wyb extends kx5 {
-    public String e;
 
-    @Override
-    public final kx5 s() {
-        this.e = null;
-        return this;
-    }
+import android.content.Context;
+import android.content.ContextWrapper;
+public abstract class wyb extends ContextWrapper {
+    public static final Object a = null;
 
-    @Override
-    public String toString() {
-        return this.e;
+    public static void a(Context context) {
+        if (!(context.getResources() instanceof xyb)) {
+            context.getResources();
+            int i = tjc.a;
+        }
     }
 }

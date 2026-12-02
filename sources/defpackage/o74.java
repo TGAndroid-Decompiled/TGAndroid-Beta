@@ -1,30 +1,30 @@
 package defpackage;
-public final class o74 implements fb6, ru2 {
-    public final byte a;
-    public final float b;
 
-    public o74(float f, byte b) {
-        this.a = b;
-        this.b = f;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class o74 extends c4 {
+    public static final Parcelable.Creator<o74> CREATOR = new srd((byte) 19);
+    public String a;
 
-    @Override
-    public final void accept(Object obj) {
-        byte b = this.a;
-        float f = this.b;
-        el8 el8Var = (el8) obj;
-        switch (b) {
-            case 1:
-                el8Var.e(f);
-                return;
-            default:
-                el8Var.R(f);
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj instanceof o74) {
+            return q1f.a(this.a, ((o74) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
     @Override
-    public final void invoke(Object obj) {
-        ((rk8) obj).q(this.b);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.l(parcel, 1, this.a);
+        w4f.s(parcel, r);
     }
 }

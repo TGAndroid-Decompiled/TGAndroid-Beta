@@ -1,3 +1,4 @@
 package defpackage;
-public final class cmd extends o9d implements ao5 {
+public abstract class cmd {
+    public static final Object a = new Object();
 }

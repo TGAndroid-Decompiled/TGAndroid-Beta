@@ -1,10 +1,24 @@
 package defpackage;
-public final class f9a extends su4 implements gu4 {
-    public static final f9a a = new su4(2, h9a.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
+
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class f9a extends n89 {
+    public final g9a M;
+
+    public f9a(int i, w73 w73Var, g9a g9aVar, Context context) {
+        super(1, i, w73Var, context, false, true);
+        this.M = g9aVar;
+    }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        int i = h9a.a;
-        return new i9a(((Number) obj).longValue(), (i9a) obj2, 0);
+    public final void b(long j) {
+        e Q = LaunchActivity.Q();
+        if (Q == null) {
+            return;
+        }
+        hib createOverlayStoryViewer = Q.createOverlayStoryViewer();
+        createOverlayStoryViewer.getClass();
+        createOverlayStoryViewer.H(getContext(), j, fcb.a(this.M.d.r));
     }
 }

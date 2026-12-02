@@ -1,44 +1,112 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class xfc extends wo5 {
-    public final String b;
-    public final String c;
+import android.os.Build;
+import android.text.Spannable;
+import android.text.SpannableString;
+import j$.util.stream.IntStream;
+import java.util.stream.IntStream;
+public final class xfc implements Spannable {
+    public boolean a = false;
+    public Spannable b;
 
-    public xfc(String str, String str2, String str3) {
-        super(str);
-        this.b = str2;
-        this.c = str3;
+    public xfc(CharSequence charSequence) {
+        this.b = new SpannableString(charSequence);
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && xfc.class == obj.getClass()) {
-                xfc xfcVar = (xfc) obj;
-                if (this.a.equals(xfcVar.a) && Objects.equals(this.b, xfcVar.b) && this.c.equals(xfcVar.c)) {
-                    return true;
-                }
-                return false;
+    public final void a() {
+        xk7 xk7Var;
+        Spannable spannable = this.b;
+        if (!this.a) {
+            if (Build.VERSION.SDK_INT < 28) {
+                xk7Var = new xk7((byte) 28);
+            } else {
+                xk7Var = new xk7((byte) 28);
             }
-            return false;
+            if (xk7Var.c(spannable)) {
+                this.b = new SpannableString(spannable);
+            }
         }
-        return true;
+        this.a = true;
     }
 
-    public final int hashCode() {
-        int i;
-        int j = et2.j(527, 31, this.a);
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        return this.c.hashCode() + ((j + i) * 31);
+    @Override
+    public final char charAt(int i) {
+        return this.b.charAt(i);
+    }
+
+    @Override
+    public final IntStream chars() {
+        return IntStream.Wrapper.convert(chars());
+    }
+
+    @Override
+    public final java.util.stream.IntStream codePoints() {
+        return IntStream.Wrapper.convert(codePoints());
+    }
+
+    @Override
+    public final int getSpanEnd(Object obj) {
+        return this.b.getSpanEnd(obj);
+    }
+
+    @Override
+    public final int getSpanFlags(Object obj) {
+        return this.b.getSpanFlags(obj);
+    }
+
+    @Override
+    public final int getSpanStart(Object obj) {
+        return this.b.getSpanStart(obj);
+    }
+
+    @Override
+    public final Object[] getSpans(int i, int i2, Class cls) {
+        return this.b.getSpans(i, i2, cls);
+    }
+
+    @Override
+    public final int length() {
+        return this.b.length();
+    }
+
+    @Override
+    public final int nextSpanTransition(int i, int i2, Class cls) {
+        return this.b.nextSpanTransition(i, i2, cls);
+    }
+
+    @Override
+    public final void removeSpan(Object obj) {
+        a();
+        this.b.removeSpan(obj);
+    }
+
+    @Override
+    public final void setSpan(Object obj, int i, int i2, int i3) {
+        a();
+        this.b.setSpan(obj, i, i2, i3);
+    }
+
+    @Override
+    public final CharSequence subSequence(int i, int i2) {
+        return this.b.subSequence(i, i2);
     }
 
     @Override
     public final String toString() {
-        return this.a + ": url=" + this.c;
+        return this.b.toString();
+    }
+
+    @Override
+    public final j$.util.stream.IntStream chars() {
+        return ii0.b(this.b);
+    }
+
+    @Override
+    public final j$.util.stream.IntStream codePoints() {
+        return ii0.c(this.b);
+    }
+
+    public xfc(Spannable spannable) {
+        this.b = spannable;
     }
 }

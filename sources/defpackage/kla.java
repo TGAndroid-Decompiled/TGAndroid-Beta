@@ -1,22 +1,30 @@
 package defpackage;
-public final class kla extends r85 {
-    public final foa Q;
 
-    public kla(foa foaVar) {
-        super(3);
-        this.Q = foaVar;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+public final class kla implements nj7, md {
+    public final uoa a;
+    public final TL_stories.StoryItem b;
+
+    public kla(uoa uoaVar, TL_stories.StoryItem storyItem) {
+        this.a = uoaVar;
+        this.b = storyItem;
     }
 
     @Override
-    public final int n0(int i, qi2 qi2Var, wc9 wc9Var) {
-        if (this.Q.r1) {
-            i = 0;
-        }
-        return super.n0(i, qi2Var, wc9Var);
+    public final void a(String str) {
+        this.a.y0(this.b, str);
     }
 
     @Override
-    public final boolean x0() {
-        return false;
+    public final void n(pd pdVar, int i) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(this.b);
+        uoa uoaVar = this.a;
+        e eVar = uoaVar.y1;
+        eVar.getMessagesController().O1().r(arrayList, uoaVar.m1);
+        b41.b0(eVar).Q(2131624052, 36, pf6.G(1, "StoriesDeleted", new Object[0])).j();
+        uoaVar.E(false);
     }
 }

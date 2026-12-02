@@ -1,20 +1,12 @@
 package defpackage;
 public final class cu9 {
-    public final int a;
+    public final long a;
     public final long b;
-    public final long c;
-    public final char d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
+    public final String c;
 
-    public cu9(int i, long j, long j2, long j3, boolean z, boolean z2, boolean z3) {
-        this.a = i;
-        this.b = j;
-        this.c = j2;
-        this.d = (int) j3;
-        this.e = z;
-        this.f = z2;
-        this.g = z3;
+    public cu9(long j, long j2, String str) {
+        this.a = j;
+        this.b = j2;
+        this.c = str;
     }
 }

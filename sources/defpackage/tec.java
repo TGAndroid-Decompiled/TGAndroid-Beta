@@ -1,104 +1,69 @@
 package defpackage;
 
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class tec extends w84 {
-    public final byte X;
-    public final Object Y;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class tec implements Runnable {
+    public final byte a;
+    public final uec b;
+    public final TLObject c;
+    public final g71 d;
+    public final TLRPC.TL_error e;
 
-    public tec() {
-        super(100, false);
-        this.X = (byte) 2;
-        this.Y = new Object();
+    public tec(uec uecVar, TLObject tLObject, g71 g71Var, TLRPC.TL_error tL_error) {
+        this.a = (byte) 1;
+        this.b = uecVar;
+        this.c = tLObject;
+        this.d = g71Var;
+        this.e = tL_error;
     }
 
     @Override
-    public final qra B1(int i) {
-        switch (this.X) {
-            case 2:
-                qra qraVar = (qra) this.Y;
-                qraVar.b = 100.0f;
-                qraVar.a = 100.0f;
-                return qraVar;
-            default:
-                return super.B1(i);
-        }
-    }
-
-    @Override
-    public final void S(qi2 qi2Var, wc9 wc9Var, View view, v4 v4Var) {
-        l25 l25Var;
-        switch (this.X) {
-            case 2:
-                super.S(qi2Var, wc9Var, view, v4Var);
-                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-                AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
-                if (collectionItemInfo != null) {
-                    l25Var = new l25(collectionItemInfo);
-                } else {
-                    l25Var = null;
-                }
-                if (l25Var != null) {
-                    AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo2 = (AccessibilityNodeInfo.CollectionItemInfo) l25Var.a;
-                    if (collectionItemInfo2.isHeading()) {
-                        accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo2.getRowIndex(), collectionItemInfo2.getRowSpan(), collectionItemInfo2.getColumnIndex(), collectionItemInfo2.getColumnSpan(), false));
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.S(qi2Var, wc9Var, view, v4Var);
-                return;
-        }
-    }
-
-    @Override
-    public final int V0(wc9 wc9Var) {
-        byte b = this.X;
-        Object obj = this.Y;
+    public final void run() {
+        byte b = this.a;
+        boolean z = true;
+        TLRPC.TL_error tL_error = this.e;
+        TLObject tLObject = this.c;
+        g71 g71Var = this.d;
+        uec uecVar = this.b;
         switch (b) {
             case 0:
-                if (((vec) obj).i3) {
-                    return gl.q.y;
+                vec vecVar = uecVar.i;
+                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
+                    vecVar.getClass();
+                    z = false;
                 }
-                return super.V0(wc9Var);
+                g71Var.a(Boolean.valueOf(z));
+                vecVar.getClass();
+                return;
             case 1:
-                if (((vec) obj).i3) {
-                    return gl.q.y;
+                vec vecVar2 = uecVar.i;
+                boolean z2 = tLObject instanceof TLRPC.Updates;
+                if (z2) {
+                    zg7.s1(vecVar2.a).X3((TLRPC.Updates) tLObject, false);
                 }
-                return super.V0(wc9Var);
-            default:
-                return super.V0(wc9Var);
-        }
-    }
-
-    @Override
-    public final void y0(wc9 wc9Var, int[] iArr) {
-        switch (this.X) {
-            case 2:
-                super.y0(wc9Var, iArr);
-                iArr[1] = Math.max(iArr[1], koa.a(1) << 1);
+                w41.a(vecVar2.a).b();
+                if (!z2 || tL_error != null) {
+                    z = false;
+                }
+                g71Var.a(Boolean.valueOf(z));
                 return;
             default:
-                super.y0(wc9Var, iArr);
+                vec vecVar3 = uecVar.i;
+                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
+                    vecVar3.getClass();
+                    z = false;
+                }
+                g71Var.a(Boolean.valueOf(z));
+                vecVar3.getClass();
                 return;
         }
     }
 
-    @Override
-    public final int z() {
-        switch (this.X) {
-            case 2:
-                return 0;
-            default:
-                return super.z();
-        }
-    }
-
-    public tec(vec vecVar, int i, byte b) {
-        super(i, false);
-        this.X = b;
-        this.Y = vecVar;
+    public tec(uec uecVar, g71 g71Var, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = uecVar;
+        this.d = g71Var;
+        this.c = tLObject;
+        this.e = tL_error;
     }
 }

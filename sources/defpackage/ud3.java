@@ -1,46 +1,107 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.ArrayList;
-public class ud3 {
-    public final Context a;
-    public final m33 b;
-    public boolean c = false;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+public final class ud3 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final pd9 b;
+    public final int c;
+    public final View d;
+    public final int e;
+    public final ViewPropertyAnimator f;
+    public final sra h;
 
-    public ud3(Context context) {
-        this.a = context;
-        this.b = new m33(context, (byte) 1);
+    public ud3(sra sraVar, pd9 pd9Var, int i, View view, int i2, ViewPropertyAnimator viewPropertyAnimator, byte b) {
+        this.a = b;
+        this.h = sraVar;
+        this.b = pd9Var;
+        this.c = i;
+        this.d = view;
+        this.e = i2;
+        this.f = viewPropertyAnimator;
     }
 
-    public void a(android.content.Context r14, int r15, defpackage.h40 r16, android.os.Handler r17, defpackage.t74 r18, java.util.ArrayList r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ud3.a(android.content.Context, int, h40, android.os.Handler, t74, java.util.ArrayList):void");
-    }
-
-    public pb3 b(Context context) {
-        return new m30(context, (byte) 2).b();
-    }
-
-    public void c(android.content.Context r18, int r19, android.os.Handler r20, defpackage.t74 r21, java.util.ArrayList r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ud3.c(android.content.Context, int, android.os.Handler, t74, java.util.ArrayList):void");
-    }
-
-    public final fh0[] d(Handler handler, t74 t74Var, t74 t74Var2, t74 t74Var3, t74 t74Var4) {
-        ArrayList arrayList = new ArrayList();
-        c(this.a, this.c ? 1 : 0, handler, t74Var, arrayList);
-        Context context = this.a;
-        a(this.a, this.c ? 1 : 0, b(context), handler, t74Var2, arrayList);
-        arrayList.add(new brb(t74Var3, handler.getLooper()));
-        Looper looper = handler.getLooper();
-        for (int i = 0; i < 4; i++) {
-            arrayList.add(new lj7(t74Var4, looper));
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.c;
+        View view = this.d;
+        switch (b) {
+            case 0:
+                if (i2 != 0) {
+                    view.setTranslationX(0.0f);
+                }
+                if (i != 0) {
+                    view.setTranslationY(0.0f);
+                    return;
+                }
+                return;
+            default:
+                if (i2 != 0) {
+                    view.setTranslationX(0.0f);
+                }
+                if (i != 0) {
+                    view.setTranslationY(0.0f);
+                }
+                View view2 = this.b.a;
+                if (view2 instanceof mh3) {
+                    ((mh3) view2).setMoving(false);
+                    return;
+                } else if (view2 instanceof bm3) {
+                    ((bm3) view2).a = false;
+                    return;
+                } else {
+                    return;
+                }
         }
-        arrayList.add(new qa1());
-        ?? obj = new Object();
-        context.getClass();
-        obj.a = context;
-        arrayList.add(new sq5(obj));
-        return (fh0[]) arrayList.toArray(new fh0[0]);
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        pd9 pd9Var = this.b;
+        sra sraVar = this.h;
+        ViewPropertyAnimator viewPropertyAnimator = this.f;
+        switch (b) {
+            case 0:
+                viewPropertyAnimator.setListener(null);
+                yd3 yd3Var = (yd3) sraVar;
+                yd3Var.P(pd9Var);
+                yd3Var.v(pd9Var);
+                yd3Var.z.remove(pd9Var);
+                yd3Var.G();
+                yd3Var.z(pd9Var);
+                return;
+            default:
+                viewPropertyAnimator.setListener(null);
+                qj3 qj3Var = (qj3) sraVar;
+                qj3Var.v(pd9Var);
+                qj3Var.w.remove(pd9Var);
+                qj3Var.A();
+                View view = pd9Var.a;
+                if (view instanceof mh3) {
+                    ((mh3) view).setMoving(false);
+                } else if (view instanceof bm3) {
+                    ((bm3) view).a = false;
+                }
+                View view2 = this.d;
+                view2.setTranslationX(0.0f);
+                view2.setTranslationY(0.0f);
+                return;
+        }
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        byte b = this.a;
+    }
+
+    private final void a(Animator animator) {
+    }
+
+    private final void b(Animator animator) {
     }
 }

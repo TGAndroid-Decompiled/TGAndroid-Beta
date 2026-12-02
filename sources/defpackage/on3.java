@@ -1,26 +1,6 @@
 package defpackage;
 
-import org.telegram.ui.Dictation.DictationAsr;
-public final class on3 implements Runnable {
-    public final byte a;
-    public final sn3 b;
-
-    public on3(sn3 sn3Var, byte b) {
-        this.a = b;
-        this.b = sn3Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        sn3 sn3Var = this.b;
-        switch (b) {
-            case 0:
-                DictationAsr.J(sn3Var);
-                return;
-            default:
-                DictationAsr.J(sn3Var);
-                return;
-        }
-    }
+import java.util.ArrayList;
+public interface on3 {
+    void a(am6 am6Var, ArrayList arrayList);
 }

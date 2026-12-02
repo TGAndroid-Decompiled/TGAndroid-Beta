@@ -1,58 +1,73 @@
 package defpackage;
-public abstract class lhc {
-    public static final jhc a;
 
-    static {
-        jhc jhcVar;
-        if (ifc.e && ifc.d && !wj.a()) {
-            jhcVar = new jhc((byte) 1);
-        } else {
-            jhcVar = new jhc((byte) 0);
-        }
-        a = jhcVar;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.util.LruCache;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class lhc {
+    public final int a;
+    public final LruCache b = new LruCache(100);
+    public final HashMap c = new HashMap();
+
+    public lhc(int i) {
+        this.a = i;
     }
 
-    public static int a(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length && str.charAt(i) < 128) {
-            i++;
-        }
-        int i2 = length;
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = str.charAt(i);
-            if (charAt < 2048) {
-                i2 += (127 - charAt) >>> 31;
-                i++;
-            } else {
-                int length2 = str.length();
-                int i3 = 0;
-                while (i < length2) {
-                    char charAt2 = str.charAt(i);
-                    if (charAt2 < 2048) {
-                        i3 += (127 - charAt2) >>> 31;
-                    } else {
-                        i3 += 2;
-                        if (55296 <= charAt2 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i) >= 65536) {
-                                i++;
-                            } else {
-                                throw new khc(i, length2);
-                            }
-                        }
-                    }
-                    i++;
+    public final jhc a(String str, String str2, qic qicVar) {
+        TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername;
+        if (TextUtils.isEmpty(str2)) {
+            LruCache lruCache = this.b;
+            khc khcVar = (khc) lruCache.get(str);
+            if (khcVar != null) {
+                long j = khcVar.a;
+                if (System.currentTimeMillis() - khcVar.b < 3600000) {
+                    qicVar.a(Long.valueOf(j));
+                    ve4.b("resolve username from cache " + str + " " + j);
+                    return null;
                 }
-                i2 += i3;
+                lruCache.remove(str);
             }
         }
-        if (i2 >= length) {
-            return i2;
+        HashMap hashMap = this.c;
+        ArrayList arrayList = (ArrayList) hashMap.get(str);
+        if (arrayList != null) {
+            arrayList.add(qicVar);
+            return null;
         }
-        u5d.i(i2 + 4294967296L);
-        return 0;
+        ArrayList arrayList2 = new ArrayList();
+        arrayList2.add(qicVar);
+        hashMap.put(str, arrayList2);
+        Typeface typeface = ol.a;
+        try {
+            Double.parseDouble(str);
+            TLRPC.TL_contacts_resolvePhone tL_contacts_resolvePhone = new TLRPC.TL_contacts_resolvePhone();
+            tL_contacts_resolvePhone.phone = str;
+            tL_contacts_resolveUsername = tL_contacts_resolvePhone;
+        } catch (NumberFormatException unused) {
+            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername2 = new TLRPC.TL_contacts_resolveUsername();
+            tL_contacts_resolveUsername2.username = str;
+            if (!TextUtils.isEmpty(str2)) {
+                tL_contacts_resolveUsername2.flags |= 1;
+                tL_contacts_resolveUsername2.referer = str2;
+            }
+            tL_contacts_resolveUsername = tL_contacts_resolveUsername2;
+        }
+        return new jhc(this, str, ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_resolveUsername, new zxa(this, str, (byte) 21)));
+    }
+
+    public final void b(TLRPC.User user, TLRPC.User user2) {
+        String str;
+        if (user != null && user2 != null && (str = user.username) != null && !TextUtils.equals(str, user2.username)) {
+            String str2 = user.username;
+            LruCache lruCache = this.b;
+            lruCache.remove(str2);
+            String str3 = user2.username;
+            if (str3 != null) {
+                lruCache.put(str3, new khc(user2.id));
+            }
+        }
     }
 }

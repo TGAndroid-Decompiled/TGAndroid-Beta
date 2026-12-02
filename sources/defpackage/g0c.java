@@ -1,17 +1,17 @@
 package defpackage;
-public enum g0c extends x1c {
+public enum g0c extends q2c {
     public g0c() {
-        super("ScriptDataDoubleEscapedLessthanSign", 31);
+        super("RawtextEndTagOpen", 14);
     }
 
     @Override
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        if (wk1Var.m('/')) {
-            hzbVar.f('/');
-            hzbVar.e();
-            hzbVar.a(x1c.W);
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        if (jl1Var.o()) {
+            a0cVar.d(false);
+            a0cVar.c = q2c.F;
             return;
         }
-        hzbVar.c = x1c.S;
+        a0cVar.h("</");
+        a0cVar.c = q2c.e;
     }
 }

@@ -1,30 +1,33 @@
 package defpackage;
 
-import android.media.MediaDataSource;
-public final class l01 extends MediaDataSource {
-    public final byte[] a;
+import java.util.LinkedHashMap;
+public final class l01 {
+    public final long a;
+    public int b;
+    public j01 c;
+    public j01 d;
+    public int e;
+    public long f;
+    public boolean g;
+    public byte[] h;
+    public int i;
+    public int j;
+    public final LinkedHashMap k = new LinkedHashMap();
+    public long l;
 
-    public l01(byte[] bArr) {
-        this.a = bArr;
+    public l01(long j) {
+        this.a = j;
     }
 
-    @Override
-    public final long getSize() {
-        return this.a.length;
-    }
-
-    @Override
-    public final int readAt(long j, byte[] bArr, int i, int i2) {
-        byte[] bArr2 = this.a;
-        if (j >= bArr2.length) {
-            return -1;
+    public final boolean a() {
+        if (this.h != null) {
+            for (t01 t01Var : this.k.values()) {
+                if (t01Var.i == null) {
+                    return false;
+                }
+            }
+            return true;
         }
-        int min = (int) Math.min(i2, bArr2.length - j);
-        System.arraycopy(bArr2, (int) j, bArr, i, min);
-        return min;
-    }
-
-    @Override
-    public final void close() {
+        return false;
     }
 }

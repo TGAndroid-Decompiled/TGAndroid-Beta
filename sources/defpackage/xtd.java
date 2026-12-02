@@ -1,19 +1,17 @@
 package defpackage;
+public final class xtd implements xv7 {
+    public static final xtd a = new Object();
 
-import java.util.concurrent.Executor;
-public final class xtd {
-    public static final xtd d = new xtd();
-    public final Runnable a;
-    public final Executor b;
-    public xtd c;
-
-    public xtd() {
-        this.a = null;
-        this.b = null;
+    static {
+        utb.y(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, new mid(1)), 2)), 3)), 4)));
     }
 
-    public xtd(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

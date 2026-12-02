@@ -1,116 +1,96 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import org.telegram.ui.m;
-import org.telegram.ui.o;
-public final class t2d implements TextWatcher {
-    public final byte a;
-    public final ViewGroup b;
+import java.math.RoundingMode;
+public final class t2d implements u2d {
+    public static final int[] m = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};
+    public static final int[] n = {7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97, 107, 118, 130, 143, 157, 173, 190, 209, 230, 253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024, 3327, 3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442, 11487, 12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767};
+    public final ha4 a;
+    public final v7c b;
+    public final st9 c;
+    public final int d;
+    public final byte[] e;
+    public final d38 f;
+    public final int g;
+    public final dr4 h;
+    public int i;
+    public long j;
+    public int k;
+    public long l;
 
-    public t2d(ViewGroup viewGroup, byte b) {
-        this.a = b;
-        this.b = viewGroup;
-    }
-
-    @Override
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                vt vtVar = (vt) this.b;
-                ImageView imageView = vtVar.K;
-                if (editable.length() > 0 && vtVar.U) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                gl.Q3(imageView, z, true);
-                String obj = editable.toString();
-                o oVar = vtVar.C0;
-                String lowerCase = obj.toLowerCase();
-                li7 li7Var = oVar.X0;
-                if (li7Var != null) {
-                    gl.r(li7Var);
-                    oVar.X0 = null;
-                }
-                if (TextUtils.isEmpty(lowerCase)) {
-                    oVar.F.clear();
-                    oVar.G = lowerCase;
-                    oVar.v0[0].c.E.clear();
-                    oVar.b0(false);
-                    boolean e = oVar.v0[0].e();
-                    m[] mVarArr = oVar.v0;
-                    if (e) {
-                        if (mVarArr[0].getWebView() != null) {
-                            yv0 webView = oVar.v0[0].getWebView();
-                            webView.J = new ws(oVar, (byte) 7);
-                            webView.findAllAsync("");
-                            oVar.f0();
-                        }
-                    } else {
-                        mVarArr[0].b.l1();
-                        oVar.U(0);
-                    }
-                    oVar.Y0 = -1;
-                    return;
-                }
-                int i = oVar.Y0 + 1;
-                oVar.Y0 = i;
-                if (oVar.v0[0].e()) {
-                    oVar.b0(true);
-                    if (oVar.v0[0].getWebView() != null) {
-                        yv0 webView2 = oVar.v0[0].getWebView();
-                        webView2.J = new ws(oVar, (byte) 7);
-                        webView2.findAllAsync(lowerCase);
-                        oVar.f0();
-                        return;
-                    }
-                    return;
-                }
-                li7 li7Var2 = new li7(oVar, lowerCase, i, (byte) 3);
-                oVar.X0 = li7Var2;
-                gl.e3(li7Var2, 400L);
-                return;
-            default:
-                return;
+    public t2d(ha4 ha4Var, v7c v7cVar, st9 st9Var) {
+        int i;
+        this.a = ha4Var;
+        this.b = v7cVar;
+        this.c = st9Var;
+        int i2 = st9Var.b;
+        int max = Math.max(1, i2 / 10);
+        this.g = max;
+        d38 d38Var = new d38((byte[]) st9Var.f);
+        d38Var.t();
+        int t = d38Var.t();
+        this.d = t;
+        int i3 = st9Var.a;
+        int i4 = st9Var.c;
+        int i5 = (((i4 - (i3 << 2)) << 3) / (st9Var.d * i3)) + 1;
+        if (t == i5) {
+            int g = hic.g(max, t);
+            this.e = new byte[g * i4];
+            this.f = new d38((t << 1) * i3 * g);
+            int i6 = ((i4 * i2) << 3) / t;
+            cr4 cr4Var = new cr4();
+            cr4Var.s = jk7.n("audio/raw");
+            cr4Var.i = i6;
+            cr4Var.j = i6;
+            cr4Var.t = (max << 1) * i3;
+            cr4Var.M = i3;
+            int i7 = st9Var.e;
+            if (i7 == 0) {
+                i = -1;
+            } else {
+                i = i7 << 2;
+            }
+            cr4Var.N = i;
+            cr4Var.O = i2;
+            cr4Var.P = 2;
+            this.h = new dr4(cr4Var);
+            return;
         }
+        throw g38.a("Expected frames per block: " + i5 + "; got: " + t, null);
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                ak6 ak6Var = (ak6) this.b;
-                nj6 nj6Var = ak6Var.u0;
-                if (ak6Var.t0) {
-                    ak6Var.removeCallbacks(nj6Var);
-                    nj6Var.run();
-                    return;
-                }
-                return;
-        }
+    public final boolean a(defpackage.bd3 r26, long r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t2d.a(bd3, long):boolean");
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public final void b(long j) {
+        this.i = 0;
+        this.j = j;
+        this.k = 0;
+        this.l = 0L;
     }
 
-    private final void a(Editable editable) {
+    @Override
+    public final void c(int i, long j) {
+        y2d y2dVar = new y2d(this.c, this.d, i, j);
+        this.a.m0(y2dVar);
+        dr4 dr4Var = this.h;
+        v7c v7cVar = this.b;
+        v7cVar.g(dr4Var);
+        v7cVar.d(y2dVar.e);
     }
 
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    public final void d(int i) {
+        long j = this.j;
+        long j2 = this.l;
+        st9 st9Var = this.c;
+        long j3 = st9Var.b;
+        String str = hic.a;
+        long b0 = j + hic.b0(j2, 1000000L, j3, RoundingMode.DOWN);
+        int i2 = (i << 1) * st9Var.a;
+        this.b.a(b0, 1, i2, this.k - i2, null);
+        this.l += i;
+        this.k -= i2;
     }
 }

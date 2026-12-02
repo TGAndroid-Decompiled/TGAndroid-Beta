@@ -1,17 +1,20 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.NinePatch;
-public final class x15 {
-    public final NinePatch a;
-    public final Bitmap b;
-    public final int c;
-    public final int d;
+import android.view.View;
+public final class x15 implements cd9 {
+    public final e25 a;
 
-    public x15(NinePatch ninePatch, Bitmap bitmap, int i, int i2) {
-        this.a = ninePatch;
-        this.b = bitmap;
-        this.c = i;
-        this.d = i2;
+    public x15(e25 e25Var) {
+        this.a = e25Var;
+    }
+
+    @Override
+    public final void b(View view) {
+        this.a.i++;
+    }
+
+    @Override
+    public final void c() {
+        this.a.i++;
     }
 }

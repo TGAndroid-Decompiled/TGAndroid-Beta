@@ -1,27 +1,24 @@
 package defpackage;
-
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
-public final class wn0 implements Comparator {
+public final class wn0 implements Runnable {
     public final byte a;
-    public final Comparator b;
+    public final ao0 b;
 
-    public wn0(Comparator comparator, byte b) {
+    public wn0(ao0 ao0Var, byte b) {
         this.a = b;
-        this.b = comparator;
+        this.b = ao0Var;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
+    public final void run() {
         byte b = this.a;
-        Comparator comparator = this.b;
+        ao0 ao0Var = this.b;
         switch (b) {
             case 0:
-                return comparator.compare(((TLRPC.TL_help_country) obj).default_name, ((TLRPC.TL_help_country) obj2).default_name);
-            case 1:
-                return comparator.compare(((TLRPC.TL_help_country) obj).default_name, ((TLRPC.TL_help_country) obj2).default_name);
+                ao0Var.dismiss();
+                return;
             default:
-                return comparator.compare(((kz2) obj).a, ((kz2) obj2).a);
+                ao0Var.onBackPressed();
+                return;
         }
     }
 }

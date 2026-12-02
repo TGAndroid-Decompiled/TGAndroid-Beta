@@ -1,3 +1,16 @@
 package defpackage;
-public abstract class sgf {
+
+import android.os.IBinder;
+import android.os.IInterface;
+public final class sgf implements IInterface {
+    public final IBinder a;
+
+    public sgf(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

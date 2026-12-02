@@ -1,12 +1,20 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-public final class rfc extends o51 {
-    public SpannableStringBuilder m0;
+import java.nio.ByteBuffer;
+import java.util.logging.Logger;
+public final class rfc extends qg0 {
+    public ByteBuffer d;
 
-    public void setLvlRequiredState(int i) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) this.m0).append((CharSequence) ue6.G(i, "ReactionLevelRequiredBtn", new Object[0]));
-        g(spannableStringBuilder, true);
+    static {
+        Logger.getLogger(rfc.class.getName());
+    }
+
+    @Override
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
+    }
+
+    public final String toString() {
+        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
     }
 }

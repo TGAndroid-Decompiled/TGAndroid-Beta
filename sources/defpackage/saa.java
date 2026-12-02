@@ -1,40 +1,31 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_update;
 public final class saa implements Runnable {
     public final byte a;
-    public final oca b;
-    public final TLRPC.Message c;
-    public final int d;
+    public final dda b;
+    public final TL_update.TL_updateNewMessage c;
 
-    public saa(oca ocaVar, TLRPC.Message message, int i, byte b) {
+    public saa(dda ddaVar, TL_update.TL_updateNewMessage tL_updateNewMessage, byte b) {
         this.a = b;
-        this.b = ocaVar;
-        this.c = message;
-        this.d = i;
+        this.b = ddaVar;
+        this.c = tL_updateNewMessage;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int i = this.d;
-        TLRPC.Message message = this.c;
-        oca ocaVar = this.b;
-        boolean z = true;
+        TL_update.TL_updateNewMessage tL_updateNewMessage = this.c;
+        dda ddaVar = this.b;
         switch (b) {
             case 0:
-                message.send_state = 2;
-                ocaVar.getNotificationCenter().k(23, Integer.valueOf(message.id));
-                ocaVar.c0(message.id);
-                int i2 = message.id;
-                if (i == 0) {
-                    z = false;
-                }
-                ocaVar.h0(i2, z);
+                ddaVar.getMessagesController().V3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                return;
+            case 1:
+                ddaVar.getMessagesController().V3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
                 return;
             default:
-                message.send_state = 0;
-                ocaVar.getNotificationCenter().k(20, Integer.valueOf(i));
+                ddaVar.getMessagesController().V3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
                 return;
         }
     }

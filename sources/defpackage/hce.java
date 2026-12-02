@@ -1,64 +1,67 @@
 package defpackage;
-public final class hce extends xxe {
-    private static final hce zzi;
-    private static volatile m6f zzj;
+public final class hce extends vye {
+    private static final hce zzf;
+    private static volatile l7f zzg;
     private int zzc;
-    private obe zzd;
-    private cce zze;
-    private ybe zzf;
-    private int zzg;
-    private boolean zzh;
+    private String zzd = "";
+    private String zze = "";
 
     static {
-        ?? xxeVar = new xxe();
-        zzi = xxeVar;
-        xxe.g(hce.class, xxeVar);
+        hce hceVar = new hce();
+        zzf = hceVar;
+        vye.g(hce.class, hceVar);
     }
 
     public static gce k() {
-        return (gce) ((txe) zzi.d(5));
+        return (gce) ((rye) zzf.d(5));
     }
 
     @Override
     public final Object d(int i) {
-        m6f m6fVar;
-        switch (vce.a[i - 1]) {
+        l7f l7fVar;
+        switch (ude.a[i - 1]) {
             case 1:
-                return new xxe();
+                return new hce();
             case 2:
-                return new txe(zzi);
+                return new rye(zzf);
             case 3:
-                return new b7f(zzi, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003ဉ\u0002\u0004င\u0003\u0005ဇ\u0004", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh"});
+                return new a8f(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzc", "zzd", "zze"});
             case 4:
-                return zzi;
+                return zzf;
             case 5:
-                m6f m6fVar2 = zzj;
-                if (m6fVar2 == null) {
+                l7f l7fVar2 = zzg;
+                if (l7fVar2 == null) {
                     synchronized (hce.class) {
-                        m6f m6fVar3 = zzj;
-                        m6fVar = m6fVar3;
-                        if (m6fVar3 == null) {
+                        l7f l7fVar3 = zzg;
+                        l7fVar = l7fVar3;
+                        if (l7fVar3 == null) {
                             ?? obj = new Object();
-                            zzj = obj;
-                            m6fVar = obj;
+                            zzg = obj;
+                            l7fVar = obj;
                         }
                     }
-                    return m6fVar;
+                    return l7fVar;
                 }
-                return m6fVar2;
+                return l7fVar2;
             case 6:
                 return (byte) 1;
             case 7:
                 break;
             default:
-                u5d.b();
+                h7d.b();
                 break;
         }
         return null;
     }
 
-    public final void j(ybe ybeVar) {
-        this.zzf = ybeVar;
-        this.zzc |= 4;
+    public final void j(String str) {
+        str.getClass();
+        this.zzc |= 1;
+        this.zzd = str;
+    }
+
+    public final void m(String str) {
+        this.zzc |= 2;
+        this.zze = str;
     }
 }

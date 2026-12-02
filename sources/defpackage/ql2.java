@@ -1,92 +1,156 @@
 package defpackage;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class ql2 implements ActionMode.Callback {
-    public final byte a;
-    public final EditTextBoldCursor b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.LinearLayout;
+public abstract class ql2 extends LinearLayout {
+    public final Paint a;
+    public final Paint b;
+    public float c;
+    public boolean d;
+    public boolean e;
+    public em2[] f;
 
-    public ql2(EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
+    public ql2(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        paint.setStyle(Paint.Style.STROKE);
+        setOrientation(0);
     }
 
-    @Override
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        dl2 dl2Var;
-        ClipboardManager clipboardManager;
-        ClipData primaryClip;
-        int i;
-        switch (this.a) {
-            case 0:
-                rl2 rl2Var = (rl2) this.b;
-                if (menuItem.getItemId() == 16908322) {
-                    if (rl2Var.getParent() instanceof dl2) {
-                        dl2Var = (dl2) rl2Var.getParent();
+    public abstract void a();
+
+    public final void b(int r13, int r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ql2.b(int, int):void");
+    }
+
+    public final void c(String str, boolean z) {
+        if (this.f != null) {
+            int i = 0;
+            if (z) {
+                int i2 = 0;
+                while (true) {
+                    em2[] em2VarArr = this.f;
+                    if (i2 >= em2VarArr.length) {
+                        break;
+                    } else if (em2VarArr[i2].isFocused()) {
+                        i = i2;
+                        break;
                     } else {
-                        dl2Var = null;
+                        i2++;
                     }
-                    if (dl2Var != null && (clipboardManager = (ClipboardManager) rl2Var.getContext().getSystemService(ClipboardManager.class)) != null && (primaryClip = clipboardManager.getPrimaryClip()) != null) {
-                        String charSequence = primaryClip.getItemAt(0).getText().toString();
-                        try {
-                            i = Integer.parseInt(charSequence);
-                        } catch (Exception unused) {
-                            i = -1;
-                        }
-                        if (i > 0) {
-                            dl2Var.c(charSequence, true);
-                        }
-                    }
-                    rl2Var.m();
                 }
-                return true;
-            default:
-                return false;
+            }
+            for (int i3 = i; i3 < Math.min(this.f.length, str.length() + i); i3++) {
+                this.f[i3].setText(Character.toString(str.charAt(i3 - i)));
+            }
         }
     }
 
     @Override
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        switch (this.a) {
-            case 0:
-                menu.add(0, 16908322, 0, 17039371);
-                return true;
-            default:
-                return true;
-        }
-    }
-
-    @Override
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                if (((xk9) this.b).length() != 0) {
-                    return false;
-                }
-                for (int size = menu.size() - 1; size >= 0; size--) {
-                    int itemId = menu.getItem(size).getItemId();
-                    if (itemId != 16908322 && itemId != 16908337) {
-                        menu.removeItem(itemId);
+    public final void dispatchDraw(Canvas canvas) {
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            if (childAt instanceof em2) {
+                em2 em2Var = (em2) childAt;
+                if (!this.e) {
+                    if (childAt.isFocused()) {
+                        em2Var.C(1.0f);
+                    } else if (!childAt.isFocused()) {
+                        em2Var.C(0.0f);
                     }
                 }
+                float successProgress = em2Var.getSuccessProgress();
+                int f = lo2.f(successProgress, lo2.f(em2Var.getErrorProgress(), lo2.f(em2Var.getFocusedProgress(), xtb.w0(null, xtb.k6, false), xtb.w0(null, xtb.l6, false)), xtb.w0(null, xtb.q7, false)), xtb.w0(null, xtb.i7, false));
+                Paint paint = this.a;
+                paint.setColor(f);
+                RectF rectF = ol.P;
+                rectF.set(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom());
+                float f2 = this.c;
+                rectF.inset(f2, f2);
+                if (successProgress != 0.0f) {
+                    float f3 = -Math.max(0.0f, (em2Var.getSuccessScaleProgress() - 1.0f) * this.c);
+                    rectF.inset(f3, f3);
+                }
+                canvas.drawRoundRect(rectF, ol.M(4.0f), ol.M(4.0f), paint);
+            }
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view instanceof em2) {
+            em2 em2Var = (em2) view;
+            canvas.save();
+            float f = em2Var.W1;
+            RectF rectF = ol.P;
+            rectF.set(view.getX(), view.getY(), view.getX() + view.getMeasuredWidth(), view.getY() + view.getMeasuredHeight());
+            float f2 = this.c;
+            rectF.inset(f2, f2);
+            canvas.clipRect(rectF);
+            if (em2Var.Y1) {
+                float f3 = (f * 0.5f) + 0.5f;
+                view.setAlpha(f);
+                canvas.scale(f3, f3, (em2Var.getMeasuredWidth() / 2.0f) + em2Var.getX(), (em2Var.getMeasuredHeight() / 2.0f) + em2Var.getY());
+            } else {
+                view.setAlpha(1.0f);
+                canvas.translate(0.0f, (1.0f - f) * view.getMeasuredHeight());
+            }
+            super.drawChild(canvas, view, j);
+            canvas.restore();
+            float f4 = em2Var.X1;
+            if (f4 < 1.0f) {
+                canvas.save();
+                float f5 = 1.0f - f4;
+                float f6 = (f5 * 0.5f) + 0.5f;
+                canvas.scale(f6, f6, (em2Var.getMeasuredWidth() / 2.0f) + em2Var.getX(), (em2Var.getMeasuredHeight() / 2.0f) + em2Var.getY());
+                Paint paint = this.b;
+                paint.setAlpha((int) (f5 * 255.0f));
+                canvas.drawBitmap(em2Var.Z1, em2Var.getX(), em2Var.getY(), paint);
+                canvas.restore();
                 return true;
+            }
+            return true;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    public String getCode() {
+        if (this.f == null) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        int i = 0;
+        while (true) {
+            em2[] em2VarArr = this.f;
+            if (i < em2VarArr.length) {
+                sb.append(fc8.h(em2VarArr[i].getText().toString(), false));
+                i++;
+            } else {
+                return sb.toString();
+            }
         }
     }
 
-    private final void a(ActionMode actionMode) {
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        float M = ol.M(1.5f);
+        this.c = M;
+        this.a.setStrokeWidth(M);
     }
 
-    private final void b(ActionMode actionMode) {
+    public void setCode(String str) {
+        this.f[0].setText(str);
+    }
+
+    public void setText(String str) {
+        c(str, false);
     }
 }

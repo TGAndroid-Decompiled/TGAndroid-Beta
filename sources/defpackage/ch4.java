@@ -1,229 +1,270 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.app.Activity;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
-public final class ch4 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final Object b;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_chatlists;
+public final class ch4 extends lc9 {
+    public final dh4 c;
 
-    public ch4(hx5 hx5Var, RectF rectF) {
-        this.a = (byte) 18;
-        this.b = hx5Var;
+    public ch4(dh4 dh4Var) {
+        this.c = dh4Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final boolean D(pd9 pd9Var) {
+        if (pd9Var.f == 4) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int b() {
+        return this.c.H;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i != 0) {
+            dh4 dh4Var = this.c;
+            if (i != dh4Var.O && i != dh4Var.K) {
+                if (i == dh4Var.I) {
+                    return 3;
+                }
+                if (i >= dh4Var.M && i < dh4Var.N) {
+                    return 4;
+                }
+                if (i != dh4Var.L && i != dh4Var.J) {
+                    return 0;
+                }
+                return 5;
+            }
+            return 2;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void t(pd9 pd9Var, int i) {
+        String str;
+        String str2;
+        TLRPC.Chat chat;
+        String str3;
         float f;
-        float f2;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                fh4 fh4Var = (fh4) obj;
-                fh4Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                fh4Var.invalidate();
-                return;
-            case 1:
-                ((fi4) obj).f(valueAnimator);
-                return;
-            case 2:
-                fi4 fi4Var = ((xh4) obj).F;
-                fi4Var.G.invalidate();
-                fi4Var.invalidate();
-                return;
-            case 3:
-                ej4 ej4Var = (ej4) obj;
-                ej4Var.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ImageView imageView = ej4Var.c;
-                imageView.setAlpha(floatValue);
-                float f3 = (floatValue * 0.5f) + 0.5f;
-                imageView.setScaleX(f3);
-                imageView.setScaleY(f3);
-                View view = ej4Var.f;
-                float f4 = 1.0f - floatValue;
-                view.setAlpha(f4);
-                float f5 = (f4 * 0.5f) + 0.5f;
-                view.setScaleX(f5);
-                view.setScaleY(f5);
-                return;
-            case 4:
-                pm4 pm4Var = (pm4) obj;
-                pm4Var.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pm4Var.i();
-                return;
-            case 5:
-                qm4 qm4Var = (qm4) obj;
-                qm4Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qm4Var.invalidate();
-                return;
-            case 6:
-                ((wn4) obj).o.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 7:
-                ((gw4) obj).h1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 8:
-                jc5 jc5Var = (jc5) obj;
-                jc5Var.K2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jc5Var.E1(true);
-                jc5Var.k1.invalidate();
-                jc5Var.F1.invalidate();
-                return;
-            case 9:
-                wb5 wb5Var = (wb5) obj;
-                wb5Var.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wb5Var.a.invalidate();
-                return;
-            case 10:
-                zb5 zb5Var = (zb5) obj;
-                zb5Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jc5 jc5Var2 = zb5Var.L;
-                jc5Var2.F1.invalidate();
-                jc5Var2.P3.invalidate();
-                jc5Var2.b.invalidate();
-                jc5Var2.A1();
-                return;
-            case 11:
-                rd5 rd5Var = (rd5) obj;
-                pd5 pd5Var = rd5Var.a;
-                if (!rd5Var.H) {
-                    float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                    rd5Var.d0 = floatValue2;
-                    rd5Var.W.setPinnedProgress(floatValue2);
-                    pd5Var.setScaleX(1.0f - (rd5Var.d0 * 0.6f));
-                    pd5Var.setScaleY(1.0f - (rd5Var.d0 * 0.6f));
-                    if (rd5Var.Y) {
-                        rd5Var.j();
+        dh4 dh4Var = this.c;
+        ArrayList arrayList = dh4Var.f;
+        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite = dh4Var.d;
+        int i2 = pd9Var.f;
+        View view = pd9Var.a;
+        if (i2 == 0) {
+            dh4Var.Q = (rg4) view;
+            dh4Var.l0();
+        } else if (i2 == 2) {
+            grb grbVar = (grb) view;
+            if (i == dh4Var.O) {
+                grbVar.setFixedSize(0);
+                if (tL_exportedChatlistInvite != null && !arrayList.isEmpty()) {
+                    grbVar.setText(pf6.M0(2131750704, null));
+                    return;
+                } else {
+                    grbVar.setText(pf6.M0(2131750703, null));
+                    return;
+                }
+            }
+            grbVar.setFixedSize(12);
+        } else {
+            int i3 = 1;
+            if (i2 == 3) {
+                vg4 vg4Var = (vg4) view;
+                if (tL_exportedChatlistInvite == null) {
+                    str3 = null;
+                } else {
+                    str3 = tL_exportedChatlistInvite.url;
+                }
+                TextView textView = vg4Var.n;
+                ura uraVar = vg4Var.c;
+                ImageView imageView = vg4Var.d;
+                xb xbVar = vg4Var.f;
+                xb xbVar2 = vg4Var.h;
+                vg4Var.s = str3;
+                if (str3 != null) {
+                    if (str3.startsWith("http://")) {
+                        str3 = str3.substring(7);
+                    }
+                    if (str3.startsWith("https://")) {
+                        str3 = str3.substring(8);
+                    }
+                }
+                uraVar.l(str3, false);
+                float f2 = vg4Var.w;
+                if (str3 == null) {
+                    i3 = 0;
+                }
+                if (f2 != i3) {
+                    ValueAnimator valueAnimator = vg4Var.x;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                        vg4Var.x = null;
+                    }
+                    if (str3 != null) {
+                        f = 1.0f;
+                    } else {
+                        f = 0.0f;
+                    }
+                    vg4Var.w = f;
+                    ug4 ug4Var = vg4Var.e;
+                    ug4Var.d = f;
+                    ug4Var.invalidate();
+                    xbVar.setAlpha(vg4Var.w);
+                    xbVar2.setAlpha(vg4Var.w);
+                    imageView.setAlpha(vg4Var.w);
+                    vg4Var.n.setAlpha(1.0f - vg4Var.w);
+                    uraVar.setAlpha(vg4Var.w);
+                    vg4Var.b.setAlpha(1.0f - vg4Var.w);
+                    if (str3 == null) {
+                        textView.setVisibility(0);
+                        imageView.setVisibility(8);
+                        xbVar.setVisibility(8);
+                        xbVar2.setVisibility(8);
                         return;
                     }
-                    return;
+                    textView.setVisibility(8);
+                    imageView.setVisibility(0);
+                    xbVar.setVisibility(0);
+                    xbVar2.setVisibility(0);
                 }
-                return;
-            case 12:
-                zd5 zd5Var = (zd5) obj;
-                zd5Var.r = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zd5Var.d();
-                return;
-            case 13:
-                ag5 ag5Var = (ag5) obj;
-                ne0 ne0Var = ag5Var.a;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (ag5Var.I) {
-                    f = 1.0f - (0.18f * floatValue3);
+            } else if (i2 == 4) {
+                vg5 vg5Var = (vg5) view;
+                Long l = (Long) dh4Var.h.get(i - dh4Var.M);
+                long longValue = l.longValue();
+                if (longValue >= 0) {
+                    TLRPC.User X1 = dh4Var.getMessagesController().X1(l);
+                    if (X1 != null) {
+                        str = mhc.r(X1);
+                    } else {
+                        str = null;
+                    }
+                    str2 = null;
+                    chat = X1;
                 } else {
-                    f = 0.82f + (0.18f * floatValue3);
+                    TLRPC.Chat M0 = dh4Var.getMessagesController().M0(Long.valueOf(-longValue));
+                    if (M0 != null) {
+                        str = M0.title;
+                        if (M0.participants_count != 0) {
+                            boolean V = ne2.V(M0);
+                            int i4 = M0.participants_count;
+                            if (V) {
+                                str2 = pf6.H(',', "Subscribers", i4);
+                                chat = M0;
+                            } else {
+                                str2 = pf6.H(',', "Members", i4);
+                                chat = M0;
+                            }
+                        } else if (ne2.V(M0)) {
+                            str2 = pf6.N0("ChannelPublic");
+                            chat = M0;
+                        } else {
+                            str2 = pf6.N0("MegaPublic");
+                            chat = M0;
+                        }
+                    } else {
+                        str = null;
+                        str2 = null;
+                        chat = M0;
+                    }
                 }
-                ne0Var.setScaleX(f);
-                ne0Var.setScaleY(f);
-                if (!ag5Var.I) {
-                    floatValue3 = 1.0f - floatValue3;
-                }
-                ag5Var.J = floatValue3;
-                ag5Var.invalidate();
-                return;
-            case 14:
-                kj5 kj5Var = (kj5) obj;
-                kj5Var.A0 = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                kj5Var.invalidate();
-                return;
-            case 15:
-                zq5 zq5Var = (zq5) obj;
-                zq5Var.getClass();
-                zq5Var.i = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            case 16:
-                mw5 mw5Var = (mw5) obj;
-                mw5Var.X1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mw5Var.b.invalidate();
-                return;
-            case 17:
-                mw5 mw5Var2 = ((lw5) obj).e;
-                mw5Var2.a2 = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                mw5Var2.b.invalidate();
-                return;
-            case 18:
-                hx5 hx5Var = (hx5) obj;
-                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                dx5 dx5Var = hx5Var.C;
-                if (dx5Var != null) {
-                    dx5Var.setProgress(floatValue4);
-                }
-                hx5Var.y(floatValue4);
-                return;
-            case 19:
-                ((dx5) obj).setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 20:
-                pz5 pz5Var = (pz5) obj;
-                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pz5Var.s = floatValue5;
-                pz5Var.d(floatValue5);
-                return;
-            case 21:
-                LimitPreviewView limitPreviewView = (LimitPreviewView) obj;
-                int i = LimitPreviewView.p0;
-                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (floatValue6 < 0.5f) {
-                    f2 = (floatValue6 / 0.5f) * (-7.0f);
+                if (arrayList.contains(l)) {
+                    vg5Var.setForbiddenCheck(false);
+                    vg5Var.c(dh4Var.e.contains(l), false);
                 } else {
-                    f2 = (1.0f - ((floatValue6 - 0.5f) / 0.5f)) * (-7.0f);
+                    vg5Var.setForbiddenCheck(true);
+                    vg5Var.c(false, false);
+                    if (chat instanceof TLRPC.User) {
+                        if (((TLRPC.User) chat).bot) {
+                            str2 = pf6.M0(2131750728, null);
+                        } else {
+                            str2 = pf6.M0(2131750696, null);
+                        }
+                    } else if (chat instanceof TLRPC.Chat) {
+                        if (ne2.V(chat)) {
+                            str2 = pf6.M0(2131750726, null);
+                        } else {
+                            str2 = pf6.M0(2131750715, null);
+                        }
+                    }
                 }
-                limitPreviewView.c0 = f2;
-                return;
-            case 22:
-                zb6 zb6Var = (zb6) obj;
-                zb6Var.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zb6Var.invalidateSelf();
-                return;
-            case 23:
-                l98 l98Var = (l98) obj;
-                float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                l98Var.c.setAlpha(floatValue7);
-                l98Var.a.setAlpha(gl.S1(0.0f, 0.5f, floatValue7));
-                l98Var.invalidate();
-                return;
-            case 24:
-                ((uc6) obj).invalidate();
-                return;
-            case 25:
-                nc6 nc6Var = (nc6) obj;
-                float floatValue8 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                Drawable drawable = nc6Var.e;
-                if (drawable != null) {
-                    drawable.setAlpha((int) (gl.S1(nc6Var.f, 1.0f, floatValue8) * 255.0f));
-                    nc6Var.h.invalidate();
+                vg5Var.setTag(l);
+                vg5Var.d(chat, str, str2);
+            } else if (i2 == 5) {
+                fq4 fq4Var = (fq4) view;
+                if (fq4Var == dh4Var.P) {
+                    dh4Var.P = null;
+                }
+                if (i == dh4Var.J) {
+                    fq4Var.b(pf6.M0(2131748895, null), false);
+                    fq4Var.a("", null);
                     return;
                 }
-                return;
-            case 26:
-                float floatValue9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nc6 nc6Var2 = (nc6) ((fd5) obj).b;
-                Drawable drawable2 = nc6Var2.e;
-                if (drawable2 != null) {
-                    drawable2.setAlpha((int) (gl.S1(1.0f, nc6Var2.f, floatValue9) * 255.0f));
-                    nc6Var2.h.invalidate();
+                dh4Var.P = fq4Var;
+                if (tL_exportedChatlistInvite != null && !arrayList.isEmpty()) {
+                    dh4Var.k0(false);
                     return;
                 }
-                return;
-            case 27:
-                ((ag6) obj).v0();
-                return;
-            case 28:
-                ((tg8) obj).L.f0.invalidate();
-                return;
-            default:
-                ((ym7) obj).invalidate();
-                return;
+                fq4Var.b(pf6.M0(2131750710, null), false);
+                fq4Var.a("", null);
+            }
         }
     }
 
-    public ch4(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        View view;
+        dh4 dh4Var = this.c;
+        View view2 = null;
+        if (i == 0) {
+            Activity parentActivity = dh4Var.getParentActivity();
+            ?? frameLayout = new FrameLayout(parentActivity);
+            ?? imageView = new ImageView(parentActivity);
+            imageView.f(2131624028, 90, 90, null);
+            imageView.setScaleType(ImageView.ScaleType.CENTER);
+            imageView.d();
+            imageView.setImportantForAccessibility(2);
+            frameLayout.addView(imageView, tye.d(90, 90.0f, 49, 0.0f, 14.0f, 0.0f, 0.0f));
+            lva lvaVar = new lva(parentActivity);
+            frameLayout.a = lvaVar;
+            vub.X(lvaVar, xtb.B6, null);
+            lvaVar.setTextSize(1, 14.0f);
+            lvaVar.setGravity(17);
+            lvaVar.setLines(2);
+            frameLayout.addView(lvaVar, tye.d(-1, -2.0f, 49, 40.0f, 121.0f, 40.0f, 24.0f));
+            view = frameLayout;
+        } else {
+            if (i == 2) {
+                view2 = new grb(dh4Var.getParentActivity());
+            } else if (i == 3) {
+                View bh4Var = new bh4(this, dh4Var.getParentActivity(), dh4Var);
+                bh4Var.setLayoutParams(new bd9(-1, -2));
+                vub.h(xtb.d6, null, bh4Var);
+                view2 = bh4Var;
+            } else if (i == 4) {
+                View vg5Var = new vg5(dh4Var.getParentActivity(), 1, 0, false);
+                vub.h(xtb.d6, null, vg5Var);
+                view = vg5Var;
+            } else if (i == 5) {
+                View fq4Var = new fq4(dh4Var.getParentActivity());
+                vub.h(xtb.d6, null, fq4Var);
+                view = fq4Var;
+            }
+            return new pd9(view2);
+        }
+        view2 = view;
+        return new pd9(view2);
     }
 }

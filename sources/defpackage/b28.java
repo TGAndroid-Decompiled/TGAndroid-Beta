@@ -1,43 +1,46 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class b28 {
-    public final Object a;
-    public final Object b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class b28 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    public float U;
+    public float V;
+    public final t51 W;
+    public boolean a0;
 
-    public b28(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    public b28(c28 c28Var, Context context) {
+        super(context, c28Var.A1);
+        this.W = new t51(this);
+        this.a0 = true;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof b28)) {
-            return false;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float a = this.W.a(0.05f);
+        int i = (a > 1.0f ? 1 : (a == 1.0f ? 0 : -1));
+        if (i < 0) {
+            canvas.save();
+            canvas.scale(a, a, this.U, this.V);
         }
-        b28 b28Var = (b28) obj;
-        if (!Objects.equals(b28Var.a, this.a) || !Objects.equals(b28Var.b, this.b)) {
-            return false;
+        super.dispatchDraw(canvas);
+        if (i < 0) {
+            canvas.restore();
         }
-        return true;
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        Object obj = this.a;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        t51 t51Var = this.W;
+        if (action == 0) {
+            this.U = motionEvent.getX();
+            this.V = motionEvent.getY();
+            t51Var.c(this.a0);
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            t51Var.c(false);
         }
-        Object obj2 = this.b;
-        if (obj2 != null) {
-            i = obj2.hashCode();
-        }
-        return hashCode ^ i;
-    }
-
-    public final String toString() {
-        return "Pair{" + this.a + " " + this.b + "}";
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

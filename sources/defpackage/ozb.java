@@ -1,11 +1,7 @@
 package defpackage;
-public enum ozb extends x1c {
-    public ozb() {
-        super("RawtextEndTagName", 15);
-    }
-
+public final class ozb extends pzb {
     @Override
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        x1c.b(hzbVar, wk1Var, x1c.e);
+    public final String toString() {
+        return z00.k(new StringBuilder("<![CDATA["), this.e, "]]>");
     }
 }

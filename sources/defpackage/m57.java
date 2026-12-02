@@ -1,6 +1,10 @@
 package defpackage;
-public interface m57 {
-    void g(j57 j57Var, n57 n57Var);
+public final class m57 {
+    public final String a;
+    public final long b;
 
-    void o(j57 j57Var, n57 n57Var);
+    public m57(String str, long j) {
+        this.a = str;
+        this.b = j;
+    }
 }

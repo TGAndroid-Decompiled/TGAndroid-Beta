@@ -1,59 +1,30 @@
 package defpackage;
+public final class btb implements Runnable {
+    public final byte a;
+    public final dtb b;
+    public final ctb c;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class btb extends Drawable {
-    public final float[] b;
-    private Path a = new Path();
-    public boolean c = true;
-
-    public btb(float f, float f2, float f3, float f4) {
-        this.b = r0;
-        float M = gl.M(f);
-        float M2 = gl.M(f2);
-        float M3 = gl.M(f3);
-        float M4 = gl.M(f4);
-        float[] fArr = {M, M, M2, M2, M3, M3, M4, M4};
+    public btb(dtb dtbVar, ctb ctbVar, byte b) {
+        this.a = b;
+        this.b = dtbVar;
+        this.c = ctbVar;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        if (this.c) {
-            this.c = false;
-            this.a.reset();
-            RectF rectF = gl.P;
-            rectF.set(getBounds());
-            this.a.addRoundRect(rectF, this.b, Path.Direction.CW);
+    public final void run() {
+        byte b = this.a;
+        ctb ctbVar = this.c;
+        dtb dtbVar = this.b;
+        switch (b) {
+            case 0:
+                dtbVar.a(ctbVar);
+                return;
+            case 1:
+                dtbVar.a(ctbVar);
+                return;
+            default:
+                dtbVar.a(ctbVar);
+                return;
         }
-        canvas.drawPath(this.a, etb.z);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        this.c = true;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
-
-    public btb(float f, float f2) {
-        this.b = r0;
-        float M = gl.M(f);
-        float M2 = gl.M(f2);
-        float[] fArr = {M, M, M, M, M2, M2, M2, M2};
     }
 }

@@ -1,37 +1,14 @@
 package defpackage;
+public abstract class rod {
+    public static final Object a = new Object();
 
-import java.util.Iterator;
-public final class rod extends hld {
-    public final transient xod h;
-    public final transient uod n;
-
-    public rod(xod xodVar, uod uodVar) {
-        super((byte) 0);
-        this.h = xodVar;
-        this.n = uodVar;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
+    public static final Object a(dua duaVar, int i) {
+        Object obj;
+        duaVar.getClass();
+        int a2 = qs3.a(duaVar.c, i, duaVar.a);
+        if (a2 >= 0 && (obj = duaVar.b[a2]) != a) {
+            return obj;
         }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
+        return null;
     }
 }

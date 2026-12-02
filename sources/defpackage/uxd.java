@@ -1,13 +1,17 @@
 package defpackage;
-public final class uxd {
-    public final t3e a;
-    public final w64 b;
-    public final ief c;
+public final class uxd implements xv7 {
+    public static final uxd a = new Object();
 
-    public uxd(t3e t3eVar, w64 w64Var) {
-        ief c = uff.c();
-        this.a = t3eVar;
-        this.b = w64Var;
-        this.c = c;
+    static {
+        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

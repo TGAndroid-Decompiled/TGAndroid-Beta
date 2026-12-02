@@ -1,17 +1,12 @@
 package defpackage;
-public final class rle implements hv7 {
-    public static final rle a = new Object();
 
-    static {
-        psb.z(psb.o(shd.class, new pgd(1)));
-    }
+import j$.util.concurrent.ConcurrentHashMap;
+public final class rle {
+    public static final rle c = new rle();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final uu2 a = new uu2((byte) 1);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final defpackage.jme a(java.lang.Class r39) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rle.a(java.lang.Class):jme");
     }
 }

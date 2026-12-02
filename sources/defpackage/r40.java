@@ -1,19 +1,26 @@
 package defpackage;
+public interface r40 {
+    void A();
 
-import android.os.Handler;
-import java.util.concurrent.Executor;
-public final class r40 implements Executor {
-    public final byte a;
-    public final Handler b;
+    void A0(long j, int i, long j2);
 
-    public r40(Handler handler, byte b) {
-        this.a = b;
-        this.b = handler;
-    }
+    void K(kj5 kj5Var);
 
-    @Override
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        this.b.post(runnable);
-    }
+    void Y();
+
+    void f(int i);
+
+    void g0(Exception exc);
+
+    void i(boolean z);
+
+    void j0();
+
+    void m(long j);
+
+    void s(kj5 kj5Var);
+
+    void u0();
+
+    void z();
 }

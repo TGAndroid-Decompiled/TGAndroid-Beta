@@ -1,25 +1,68 @@
 package defpackage;
-public final class hyd extends dxd {
-    @Override
-    public final void a(long j, Object obj) {
-        ((pkd) ((xud) eae.l(j, obj))).a = false;
+public abstract class hyd {
+    public static boolean a(String str, String str2) {
+        char charAt;
+        char charAt2;
+        char c;
+        int length = str.length();
+        if (str != str2) {
+            if (length == str2.length()) {
+                for (int i = 0; i < length; i++) {
+                    if (str.charAt(i) == str2.charAt(i) || ((c = (char) ((charAt | ' ') - 97)) < 26 && c == ((char) ((charAt2 | ' ') - 97)))) {
+                    }
+                }
+                return true;
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override
-    public final void b(gtd gtdVar, gtd gtdVar2, long j) {
-        xud xudVar = (xud) eae.l(j, gtdVar);
-        xud xudVar2 = (xud) eae.l(j, gtdVar2);
-        int size = xudVar.size();
-        int size2 = xudVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((pkd) xudVar).a) {
-                xudVar = xudVar.f(size2 + size);
+    public static boolean b(char c) {
+        if (c >= 'A' && c <= 'Z') {
+            return true;
+        }
+        return false;
+    }
+
+    public static String c(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length) {
+            if (b(str.charAt(i))) {
+                char[] charArray = str.toCharArray();
+                while (i < length) {
+                    char c = charArray[i];
+                    if (b(c)) {
+                        charArray[i] = (char) (c ^ ' ');
+                    }
+                    i++;
+                }
+                return String.valueOf(charArray);
             }
-            xudVar.addAll(xudVar2);
+            i++;
         }
-        if (size > 0) {
-            xudVar2 = xudVar;
+        return str;
+    }
+
+    public static String d(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length) {
+            char charAt = str.charAt(i);
+            if (charAt >= 'a' && charAt <= 'z') {
+                char[] charArray = str.toCharArray();
+                while (i < length) {
+                    char c = charArray[i];
+                    if (c >= 'a' && c <= 'z') {
+                        charArray[i] = (char) (c ^ ' ');
+                    }
+                    i++;
+                }
+                return String.valueOf(charArray);
+            }
+            i++;
         }
-        eae.d(j, gtdVar, xudVar2);
+        return str;
     }
 }

@@ -1,84 +1,219 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-public final class eq4 {
-    public final byte a;
-    public final List b;
-    public final boolean c;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class eq4 extends FrameLayout implements ptb {
+    public float E;
+    public boolean F;
+    public ValueAnimator G;
+    public sj2 H;
+    public int I;
+    public boolean J;
+    public Paint a;
+    public tn b;
+    public tn c;
+    public float d;
+    public tm e;
+    public View f;
+    public ShapeDrawable h;
+    public float n;
+    public boolean r;
+    public ValueAnimator s;
+    public float w;
+    public ValueAnimator x;
+    public int y;
 
-    public eq4(ArrayList arrayList, boolean z) {
-        this.a = (byte) 1;
-        if (arrayList.isEmpty()) {
-            this.b = Collections.EMPTY_LIST;
-        } else {
-            this.b = DesugarCollections.unmodifiableList(new ArrayList(arrayList));
+    public final void a(boolean z) {
+        float f;
+        if (this.r != z) {
+            ValueAnimator valueAnimator = this.s;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.s = null;
+            }
+            float f2 = this.n;
+            this.r = z;
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+            this.s = ofFloat;
+            ofFloat.addUpdateListener(new cq4(this, (byte) 2));
+            this.s.addListener(new ai4((byte) 2, this, z));
+            this.s.setDuration(320L);
+            this.s.setInterpolator(j63.h);
+            this.s.start();
         }
-        this.c = z;
     }
 
-    public static eq4 a(Bundle bundle) {
-        hy6 hy6Var;
-        if (bundle == null) {
-            return null;
+    public final void b(CharSequence charSequence, boolean z) {
+        tn tnVar = this.b;
+        if (z) {
+            tnVar.a();
         }
-        ArrayList arrayList = new ArrayList();
-        ArrayList parcelableArrayList = bundle.getParcelableArrayList("routes");
-        if (parcelableArrayList != null) {
-            for (int i = 0; i < parcelableArrayList.size(); i++) {
-                Bundle bundle2 = (Bundle) parcelableArrayList.get(i);
-                if (bundle2 != null) {
-                    hy6Var = new hy6(bundle2);
-                } else {
-                    hy6Var = null;
-                }
-                arrayList.add(hy6Var);
+        tnVar.t(charSequence, z, true);
+        invalidate();
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        return false;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        boolean z;
+        Paint paint = this.a;
+        tn tnVar = this.c;
+        tn tnVar2 = this.b;
+        this.f.draw(canvas);
+        if (this.n > 0.0f) {
+            if (this.H == null) {
+                this.H = new sj2(tnVar2.a.getColor());
+            }
+            int M = (int) ((1.0f - this.n) * ol.M(24.0f));
+            this.H.setBounds(0, M, getWidth(), getHeight() + M);
+            this.H.setAlpha((int) (this.n * 255.0f));
+            this.H.draw(canvas);
+            invalidate();
+        }
+        float f = this.n;
+        if (f < 1.0f) {
+            if (f != 0.0f) {
+                canvas.save();
+                canvas.translate(0.0f, (int) (this.n * ol.M(-24.0f)));
+                canvas.scale(1.0f, 1.0f - (this.n * 0.4f));
+                z = true;
+            } else {
+                z = false;
+            }
+            float c = tnVar2.c();
+            float e = this.e.e(false, this.d);
+            float c2 = ((tnVar.c() + ol.M(15.66f)) * e) + c;
+            Rect rect = ol.Q;
+            rect.set((int) (((getMeasuredWidth() - c2) - getWidth()) / 2.0f), (int) (((getMeasuredHeight() - tnVar2.e) / 2.0f) - ol.M(1.0f)), (int) jg4.e(getMeasuredWidth() - c2, getWidth(), 2.0f, c), (int) (((getMeasuredHeight() + tnVar2.e) / 2.0f) - ol.M(1.0f)));
+            tnVar2.C = (int) (ol.S1(0.5f, 1.0f, this.E) * (1.0f - this.n) * 255.0f);
+            tnVar2.setBounds(rect);
+            tnVar2.draw(canvas);
+            rect.set((int) (cq1.z(getMeasuredWidth(), c2, 2.0f, c) + ol.M(5.0f)), (int) ((getMeasuredHeight() - ol.M(18.0f)) / 2.0f), (int) (Math.max(ol.M(9.0f), tnVar.c()) + cq1.z(getMeasuredWidth(), c2, 2.0f, c) + ol.M(13.0f)), (int) ((ol.M(18.0f) + getMeasuredHeight()) / 2.0f));
+            RectF rectF = ol.P;
+            rectF.set(rect);
+            if (this.w != 1.0f) {
+                canvas.save();
+                float f2 = this.w;
+                canvas.scale(f2, f2, rect.centerX(), rect.centerY());
+            }
+            paint.setAlpha((int) ((1.0f - this.n) * 255.0f * e * e));
+            canvas.drawRoundRect(rectF, ol.M(10.0f), ol.M(10.0f), paint);
+            rect.offset(-ol.M(0.3f), -ol.M(0.4f));
+            tnVar.C = (int) jg4.z(1.0f, this.n, 255.0f, e);
+            tnVar.setBounds(rect);
+            tnVar.draw(canvas);
+            if (this.w != 1.0f) {
+                canvas.restore();
+            }
+            if (z) {
+                canvas.restore();
             }
         }
-        return new eq4(arrayList, bundle.getBoolean("supportsDynamicGroupRoute", false));
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                StringBuilder sb = new StringBuilder("MediaRouteProviderDescriptor{ routes=");
-                List list = this.b;
-                sb.append(Arrays.toString(list.toArray()));
-                sb.append(", isValid=");
-                int size = list.size();
-                boolean z = false;
-                int i = 0;
-                while (true) {
-                    if (i < size) {
-                        hy6 hy6Var = (hy6) list.get(i);
-                        if (hy6Var != null && hy6Var.e()) {
-                            i++;
-                        }
-                    } else {
-                        z = true;
-                    }
-                }
-                sb.append(z);
-                sb.append(" }");
-                return sb.toString();
-            default:
-                return super.toString();
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        String str;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Button");
+        StringBuilder sb = new StringBuilder();
+        sb.append((Object) this.b.i);
+        if (this.y > 0) {
+            str = ", ".concat(pf6.G(this.y, "Chats", new Object[0]));
+        } else {
+            str = "";
+        }
+        sb.append(str);
+        accessibilityNodeInfo.setContentDescription(sb.toString());
+    }
+
+    @Override
+    public final void setEnabled(boolean z) {
+        float f;
+        if (this.F != z) {
+            ValueAnimator valueAnimator = this.G;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.G = null;
+            }
+            float f2 = this.E;
+            this.F = z;
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+            this.G = ofFloat;
+            ofFloat.addUpdateListener(new cq4(this, (byte) 0));
+            this.G.addListener(new AnimatorListenerAdapter());
+            this.G.start();
         }
     }
 
-    public eq4() {
-        this.a = (byte) 0;
-        this.c = true;
-        this.b = Collections.singletonList(null);
+    @Override
+    public final void updateColors() {
+        ShapeDrawable shapeDrawable = this.h;
+        tn tnVar = this.b;
+        Paint paint = this.a;
+        if (paint != null && tnVar != null) {
+            int i = xtb.Fi;
+            int w0 = xtb.w0(null, i, false);
+            if (w0 != this.I || this.J != xtb.I.o()) {
+                this.I = w0;
+                this.J = xtb.I.o();
+                View view = this.f;
+                if (view != null) {
+                    view.setBackground(otb.d(0, otb.b(w0), 8.0f));
+                }
+                if (shapeDrawable != null) {
+                    shapeDrawable.getPaint().setColor(w0);
+                    shapeDrawable.invalidateSelf();
+                }
+            }
+            int i2 = xtb.Ji;
+            paint.setColor(xtb.w0(null, i2, false));
+            tnVar.u(xtb.w0(null, i2, false));
+            try {
+                tn tnVar2 = this.c;
+                if (tnVar2 != null) {
+                    tnVar2.u(xtb.w0(null, i, false));
+                }
+            } catch (Exception e) {
+                ve4.g(e, true);
+            }
+            invalidate();
+        }
     }
 
-    public eq4(ArrayList arrayList) {
-        this.a = (byte) 0;
-        this.c = false;
-        this.b = arrayList;
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (this.b != drawable && this.c != drawable && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

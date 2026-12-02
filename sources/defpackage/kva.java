@@ -1,31 +1,32 @@
 package defpackage;
-public abstract class kva {
-    public static final int a = 0;
+public final class kva implements Runnable {
+    public final byte a;
+    public final lva b;
+    public final int c;
 
-    static {
-        Object bj9Var;
-        Object bj9Var2;
-        Exception exc = new Exception();
-        String simpleName = l9d.class.getSimpleName();
-        StackTraceElement stackTraceElement = exc.getStackTrace()[0];
-        new StackTraceElement("_COROUTINE.".concat(simpleName), "_", stackTraceElement.getFileName(), stackTraceElement.getLineNumber());
-        try {
-            bj9Var = ag0.class.getCanonicalName();
-        } catch (Throwable th) {
-            bj9Var = new bj9(th);
+    public kva(lva lvaVar, int i, byte b) {
+        this.a = b;
+        this.b = lvaVar;
+        this.c = i;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        lva lvaVar = this.b;
+        switch (b) {
+            case 0:
+                lvaVar.post(new kva(lvaVar, i, (byte) 1));
+                return;
+            default:
+                if (i == lvaVar.h) {
+                    lvaVar.f = false;
+                    lvaVar.d = true;
+                    lvaVar.b();
+                    return;
+                }
+                return;
         }
-        if (cj9.a(bj9Var) != null) {
-            bj9Var = "kotlin.coroutines.jvm.internal.BaseContinuationImpl";
-        }
-        String str = (String) bj9Var;
-        try {
-            bj9Var2 = kva.class.getCanonicalName();
-        } catch (Throwable th2) {
-            bj9Var2 = new bj9(th2);
-        }
-        if (cj9.a(bj9Var2) != null) {
-            bj9Var2 = "kotlinx.coroutines.internal.StackTraceRecoveryKt";
-        }
-        String str2 = (String) bj9Var2;
     }
 }

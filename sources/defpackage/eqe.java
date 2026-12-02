@@ -1,17 +1,19 @@
 package defpackage;
-public final class eqe implements hv7 {
-    public static final eqe a = new Object();
-
-    static {
-        psb.z(psb.r(vud.class, psb.v(psb.r(vud.class, psb.v(psb.r(vud.class, new ntd(1)), 2)), 3)));
+public abstract class eqe {
+    public static long a(double d) {
+        w2f.e("not a normal value", b(d));
+        int exponent = Math.getExponent(d);
+        long doubleToRawLongBits = Double.doubleToRawLongBits(d) & 4503599627370495L;
+        if (exponent == -1023) {
+            return doubleToRawLongBits << 1;
+        }
+        return doubleToRawLongBits | 4503599627370496L;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
+    public static boolean b(double d) {
+        if (Math.getExponent(d) <= 1023) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
     }
 }

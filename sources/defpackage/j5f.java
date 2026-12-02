@@ -1,18 +1,19 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
+import android.os.Parcel;
+import android.os.RemoteException;
 public abstract class j5f {
-    public static vxd a(hjb hjbVar) {
-        qrd qrdVar = (qrd) vj7.c().a(qrd.class);
-        apf b = ipf.b();
-        ?? ak7Var = new ak7((fxe) qrdVar.a.c(hjbVar), (Executor) qrdVar.b.a.get());
-        ?? obj = new Object();
-        obj.c = eff.TYPE_THIN;
-        xhb xhbVar = new xhb((byte) 20, false);
-        xhbVar.c = hjbVar.a();
-        xhbVar.b = vff.NO_ERROR;
-        obj.d = new glf(xhbVar);
-        psb.c(1, new rd1(b, new px((df4) obj, 1), yff.ON_DEVICE_SUBJECT_SEGMENTATION_CREATE, b.c(), (byte) 5));
-        return ak7Var;
+    public static void a(bo5 bo5Var) {
+        if (bo5Var != null) {
+            try {
+                ao5 ao5Var = (ao5) bo5Var;
+                Parcel obtain = Parcel.obtain();
+                obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
+                obtain.writeInt(0);
+                ao5Var.a.transact(3006, obtain, null, 1);
+                obtain.recycle();
+            } catch (RemoteException unused) {
+            }
+        }
     }
 }

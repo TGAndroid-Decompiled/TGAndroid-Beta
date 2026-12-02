@@ -1,8 +1,17 @@
 package defpackage;
+public final class q2f implements xv7 {
+    public static final q2f a = new Object();
 
-import android.os.IInterface;
-public interface q2f extends IInterface {
-    void t(gge ggeVar);
+    static {
+        utb.y(utb.p(qtd.class, new lrd(1)));
+    }
 
-    void zze();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

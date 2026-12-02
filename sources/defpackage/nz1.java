@@ -1,43 +1,26 @@
 package defpackage;
 
-import org.telegram.ui.Components.l;
-public final class nz1 implements Runnable {
-    public final byte a;
-    public final l b;
-    public final rz1 c;
+import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
+public final class nz1 extends bw1 {
+    public boolean Nd;
+    public final TLRPC.User Od;
+    public final TLRPC.User Pd;
+    public final long Qd;
 
-    public nz1(l lVar, rz1 rz1Var, byte b) {
-        this.a = b;
-        this.b = lVar;
-        this.c = rz1Var;
+    public nz1(Bundle bundle, TLRPC.User user, TLRPC.User user2, long j) {
+        super(bundle);
+        this.Od = user;
+        this.Pd = user2;
+        this.Qd = j;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        rz1 rz1Var = this.c;
-        l lVar = this.b;
-        switch (b) {
-            case 0:
-                lVar.removeView(rz1Var);
-                return;
-            case 1:
-                lVar.removeView(rz1Var);
-                return;
-            case 2:
-                lVar.removeView(rz1Var);
-                if (lVar.a == rz1Var) {
-                    lVar.a = null;
-                    return;
-                }
-                return;
-            default:
-                lVar.removeView(rz1Var);
-                if (lVar.b == rz1Var) {
-                    lVar.b = null;
-                    return;
-                }
-                return;
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (!this.Nd) {
+            this.Nd = true;
+            b41.b0(this).I(2131623990, pf6.a0(null, null, 2131751696, mhc.r(this.Od)), ol.O2(pf6.a0(null, null, 2131751697, mhc.r(this.Pd)), -1, 0, new vt(this, this.Qd, (byte) 6), null)).j();
         }
     }
 }

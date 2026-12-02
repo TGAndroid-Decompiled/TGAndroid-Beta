@@ -1,28 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class p84 extends gdc {
-    static {
-        gdc.h(new gdc());
-    }
+import android.media.MediaFormat;
+public final class p84 implements ukc, rl8 {
+    public ukc a;
+    public p84 b;
 
-    public static hdc i(String str, CharSequence charSequence, int i) {
-        hdc L = hdc.L(p84.class);
-        L.b = false;
-        L.A = i;
-        L.m = str;
-        L.n = charSequence;
-        return L;
+    public final void a() {
+        p84 p84Var = this.b;
+        if (p84Var != null) {
+            p84Var.a();
+        }
     }
 
     @Override
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        ((q84) view).a(hdcVar.A, hdcVar.m, hdcVar.n);
+    public final void b(long j, long j2, dr4 dr4Var, MediaFormat mediaFormat) {
+        ukc ukcVar = this.a;
+        if (ukcVar != null) {
+            ukcVar.b(j, j2, dr4Var, mediaFormat);
+        }
+    }
+
+    public final void c() {
+        p84 p84Var = this.b;
+        if (p84Var != null) {
+            p84Var.c();
+        }
     }
 
     @Override
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        return new q84(0, atbVar, context);
+    public final void d(int i, Object obj) {
+        if (i != 7) {
+            if (i != 8) {
+                if (i != 10000 || obj == null) {
+                    return;
+                }
+                rkc.c();
+                return;
+            }
+            this.b = (p84) obj;
+            return;
+        }
+        this.a = (ukc) obj;
     }
 }

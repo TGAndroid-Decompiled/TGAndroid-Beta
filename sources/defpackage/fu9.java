@@ -1,64 +1,52 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class fu9 extends Drawable {
-    public static Paint c;
-    public final byte a;
-    public Paint b;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class fu9 implements Runnable {
+    public final byte a = 2;
+    public final boolean b;
+    public final boolean c;
+    public final int d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    public fu9(byte b) {
-        this.a = b;
+    public fu9(int i, a61 a61Var, TLObject tLObject, TL_stars.StarsSubscription starsSubscription, boolean z, boolean z2, ky0[] ky0VarArr) {
+        this.e = a61Var;
+        this.f = ky0VarArr;
+        this.d = i;
+        this.b = z;
+        this.h = starsSubscription;
+        this.c = z2;
+        this.n = tLObject;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                canvas.drawCircle(getBounds().centerX(), getBounds().centerY() - gl.M(1.0f), (getBounds().width() - gl.M(8.0f)) / 2.0f, this.b);
-                return;
-            default:
-                Rect bounds = getBounds();
-                canvas.drawCircle(bounds.centerX(), bounds.centerY(), Math.max(bounds.width(), bounds.height()) / 2, this.b);
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fu9.run():void");
     }
 
-    @Override
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return 0;
-            default:
-                return -2;
-        }
+    public fu9(tu9 tu9Var, nt9 nt9Var, boolean z, File file, boolean z2, int i, pu9 pu9Var) {
+        this.e = tu9Var;
+        this.f = nt9Var;
+        this.b = z;
+        this.h = file;
+        this.c = z2;
+        this.d = i;
+        this.n = pu9Var;
     }
 
-    @Override
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(i);
-                return;
-            default:
-                return;
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
+    public fu9(dda ddaVar, boolean z, TLRPC.Message message, ArrayList arrayList, boolean z2, ArrayList arrayList2, int i) {
+        this.e = ddaVar;
+        this.b = z;
+        this.f = message;
+        this.h = arrayList;
+        this.c = z2;
+        this.n = arrayList2;
+        this.d = i;
     }
 }

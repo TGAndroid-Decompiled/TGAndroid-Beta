@@ -1,13 +1,18 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
+import android.view.ContextThemeWrapper;
 import org.telegram.ui.PhotoViewer;
-public final class tg8 extends no6 {
-    public final PhotoViewer L;
+public final class tg8 extends v8b {
+    public final PhotoViewer c;
 
-    public tg8(PhotoViewer photoViewer, Context context, int i, Bitmap bitmap, Bitmap bitmap2, int i2, jr6 jr6Var) {
-        super(context, i, bitmap, bitmap2, i2, jr6Var);
-        this.L = photoViewer;
+    public tg8(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper) {
+        super(contextThemeWrapper);
+        this.c = photoViewer;
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        this.c.h0.invalidate();
     }
 }

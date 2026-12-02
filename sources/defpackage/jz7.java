@@ -1,198 +1,171 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.app.Dialog;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.content.ContextWrapper;
+import android.os.Build;
+import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-public final class jz7 extends View {
-    public final int a;
-    public final RectF b;
-    public final gn c;
-    public final hz7 d;
-    public final ArrayList e;
-    public final int[] f;
-    public final ArrayList h;
-    public float n;
-    public ValueAnimator r;
-    public boolean s;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class jz7 extends Dialog implements no5 {
+    public final ActionBarLayout a;
+    public final FrameLayout b;
+    public final e48 c;
 
-    public jz7(Context context, int i) {
-        super(context);
-        this.b = new RectF();
-        q53 q53Var = q53.f;
-        gn gnVar = new gn(false, false, false);
-        this.c = gnVar;
-        this.e = new ArrayList();
-        this.f = new int[]{2131624216, 2131624217, 2131624218, 2131624219, 2131624220};
-        this.h = new ArrayList();
-        this.s = true;
-        this.a = i;
-        gnVar.setCallback(this);
-        gnVar.r(false, true);
-        gnVar.w(gl.M(40.0f));
-        gnVar.x(gl.o1("fonts/num.otf"));
-        gnVar.s(gl.M(12.0f), gl.M(3.5f), 0);
-        gnVar.N = gl.q.x;
-        gnVar.u(-1);
-        gnVar.b = 17;
-        this.d = new hz7(this, (byte) 0);
-    }
-
-    public final void a(float f, hz7 hz7Var) {
-        ValueAnimator valueAnimator = this.r;
-        if (valueAnimator != null) {
-            this.r = null;
-            valueAnimator.cancel();
+    public jz7(Context context) {
+        super(context, 2131755352);
+        ActionBarLayout actionBarLayout = new ActionBarLayout(context, false);
+        this.a = actionBarLayout;
+        actionBarLayout.setFragmentStack(new ArrayList());
+        oo5 oo5Var = new oo5(new ov0(this, (byte) 7));
+        oo5Var.c = true;
+        actionBarLayout.R(oo5Var);
+        actionBarLayout.setDelegate(this);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.b = frameLayout;
+        frameLayout.setLayoutParams(new ViewGroup.LayoutParams(-1, -1));
+        frameLayout.addView(actionBarLayout.getView(), new FrameLayout.LayoutParams(-1, -1, 17));
+        if (ol.P1() && !ol.E && !ol.O1()) {
+            frameLayout.setBackgroundColor(-1728053248);
+            frameLayout.setOnClickListener(new ov7(this, (byte) 1));
+            actionBarLayout.setRemoveActionBarExtraHeight(true);
+            ys9.b(actionBarLayout.getView());
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.n, f);
-        this.r = ofFloat;
-        ofFloat.addUpdateListener(new ws7(this, (byte) 1));
-        this.r.addListener(new mm4(this, f, hz7Var, (byte) 2));
-        this.r.setInterpolator(q53.h);
-        this.r.setDuration(320L);
-        this.r.start();
+        e48 e48Var = new e48(context);
+        this.c = e48Var;
+        frameLayout.addView(e48Var, tye.c(-1.0f, -1));
+        setContentView(frameLayout);
     }
 
-    public final void b() {
-        this.s = true;
-        gl.r(this.d);
-        this.c.t("", true, true);
-        invalidate();
-        a(0.0f, new hz7(this, (byte) 1));
-    }
-
-    public final void c(kz7 kz7Var) {
-        this.b.set(kz7Var.getX() - getX(), kz7Var.getY() - getY(), (kz7Var.getX() - getX()) + kz7Var.getWidth(), (kz7Var.getY() - getY()) + kz7Var.getHeight());
+    public final void c(e eVar) {
+        boolean z;
+        if (ol.P1() && !ol.E && !ol.O1()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.a.T(eVar, z);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        RectF rectF;
-        int i;
-        jz7 jz7Var = this;
-        Canvas canvas2 = canvas;
-        float f3 = 1.0f;
-        float S1 = gl.S1(1.0f, 1.8f, jz7Var.n);
-        float f4 = 90.0f;
-        int M = (int) (gl.M(90.0f) * S1);
-        boolean z = false;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = jz7Var.e;
-            int size = arrayList.size();
-            f = 255.0f;
-            f2 = 2.0f;
-            rectF = jz7Var.b;
-            if (i2 >= size) {
-                break;
-            }
-            t69 t69Var = (t69) arrayList.get(i2);
-            if (t69Var.b0 >= t69Var.e[0]) {
-                arrayList.remove(i2);
-                i2--;
-            } else {
-                float f5 = M / 2.0f;
-                t69Var.setBounds((int) (((gl.M(15.0f) * S1) + rectF.left) - f5), (int) (rectF.centerY() - f5), (int) et2.i(gl.M(15.0f), S1, rectF.left, f5), (int) (rectF.centerY() + f5));
-                t69Var.setAlpha((int) (jz7Var.n * 255.0f));
-                t69Var.draw(canvas2);
-            }
-            i2++;
-        }
-        canvas2.save();
-        canvas2.translate(rectF.centerX(), rectF.top - gl.M(1.0f));
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList2 = jz7Var.h;
-            if (i3 < arrayList2.size()) {
-                iz7 iz7Var = (iz7) arrayList2.get(i3);
-                float f6 = iz7Var.c;
-                float f7 = iz7Var.b;
-                ImageReceiver imageReceiver = iz7Var.f;
-                float e = iz7Var.i.e(z, f3);
-                float d = iz7Var.j.d(iz7Var.h);
-                float f8 = f4;
-                float M2 = gl.M(23.0f) + iz7Var.g.c;
-                float M3 = gl.M(18.0f);
-                float f9 = f;
-                float f10 = f2;
-                float f11 = f3;
-                float S12 = gl.S1(0.0f, gl.S1(f3, 0.0f, d), Utilities.l(Math.min(gl.y1(e, f3, 0.85f), gl.y1(e, 0.0f, 0.12f))));
-                Paint paint = iz7Var.e;
-                int i4 = (int) (S12 * f9);
-                paint.setAlpha(i4);
-                t69 t69Var2 = iz7Var.d;
-                if (t69Var2 != null) {
-                    t69Var2.setAlpha(i4);
-                }
-                imageReceiver.setAlpha(S12);
-                canvas2.save();
-                double d2 = e;
-                float sin = (float) Math.sin(Math.pow(d2, 0.44999998807907104d) * 3.141592653589793d * 3.0d);
-                float f12 = (f7 * f10) - f11;
-                canvas2.translate(gl.M(4.0f) * f12, 0.0f);
-                float f13 = 1.5f * ((f6 * f10) - f11);
-                canvas2.rotate(f13);
-                int i5 = i3;
-                canvas2.translate(0.0f, ((float) Math.pow(d2, 0.800000011920929d)) * (-gl.M(200.0f)));
-                canvas2.translate(gl.M(5.0f) * sin * ((float) Math.pow(d2, 0.5d)), 0.0f);
-                canvas2.rotate(((float) (Math.sin((Math.pow(d2, 0.44999998807907104d) - 0.15000000596046448d) * 3.141592653589793d * 3.0d) * Utilities.l((float) Math.pow(d2, 0.20000000298023224d)))) * (-6.0f));
-                float S13 = gl.S1(0.4f, f11, S12);
-                canvas2.scale(S13, S13);
-                canvas2.translate((-M2) / f10, (-M3) / f10);
-                float f14 = M3 / f10;
-                canvas2.drawRoundRect(0.0f, 0.0f, M2, M3, f14, f14, paint);
-                imageReceiver.h(canvas2, null);
-                Canvas canvas3 = canvas2;
-                iz7Var.g.c(gl.M(18.0f), f14, S12, -1, canvas3);
-                canvas2 = canvas3;
-                canvas2.restore();
-                if (t69Var2 != null) {
-                    canvas2.save();
-                    canvas2.translate(gl.M(4.0f) * f12, 0.0f);
-                    canvas2.rotate(f13);
-                    canvas2.translate(0.0f, (-gl.M(200.0f)) * ((float) Math.pow(d2, 0.800000011920929d)));
-                    canvas2.translate(sin * gl.M(5.0f) * ((float) Math.pow(d2, 0.5d)), 0.0f);
-                    int M4 = gl.M(f8);
-                    int i6 = (-M4) / 2;
-                    int i7 = M4 / 2;
-                    t69Var2.setBounds(i6, gl.M(8.0f) + i6, i7, gl.M(8.0f) + i7);
-                    t69Var2.draw(canvas2);
-                    canvas2.restore();
-                }
-                if (e < 1.0f && d < 1.0f) {
-                    i = i5;
-                } else {
-                    ((iz7) arrayList2.get(i5)).f.K();
-                    arrayList2.remove(i5);
-                    i = i5 - 1;
-                }
-                i3 = i + 1;
-                jz7Var = this;
-                f4 = f8;
-                f = f9;
-                f2 = f10;
-                f3 = 1.0f;
-                z = false;
-            } else {
-                canvas2.restore();
-                return;
-            }
+    public final void e(int[] iArr) {
+        if (ol.P1() && !ol.E && !ol.O1()) {
+            iArr[0] = View.MeasureSpec.makeMeasureSpec(Math.min(ol.M(530.0f), View.MeasureSpec.getSize(iArr[0])), 1073741824);
+            iArr[1] = View.MeasureSpec.makeMeasureSpec(Math.min(ol.M(528.0f), View.MeasureSpec.getSize(iArr[1])), 1073741824);
         }
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.c && !super.verifyDrawable(drawable)) {
-            return false;
+    public final boolean h(e eVar, ActionBarLayout actionBarLayout) {
+        return true;
+    }
+
+    @Override
+    public final boolean j() {
+        return false;
+    }
+
+    @Override
+    public final boolean k(ActionBarLayout actionBarLayout) {
+        if (actionBarLayout.getFragmentStack().size() <= 1) {
+            dismiss();
         }
         return true;
+    }
+
+    @Override
+    public final boolean l(ActionBarLayout actionBarLayout, oo5 oo5Var) {
+        e eVar = oo5Var.a;
+        return true;
+    }
+
+    @Override
+    public final void onBackPressed() {
+        if (this.c.getVisibility() == 0) {
+            if (getOwnerActivity() != null) {
+                getOwnerActivity().finish();
+                return;
+            }
+            return;
+        }
+        ActionBarLayout actionBarLayout = this.a;
+        actionBarLayout.G();
+        if (actionBarLayout.getFragmentStack().size() <= 1) {
+            dismiss();
+        }
+    }
+
+    @Override
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 30) {
+            window.addFlags(-2147483392);
+        } else {
+            window.addFlags(-2147417856);
+        }
+        window.setWindowAnimations(2131755178);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.gravity = 51;
+        attributes.dimAmount = 0.0f;
+        attributes.flags &= -3;
+        attributes.softInputMode = 16;
+        attributes.height = -1;
+        boolean z = true;
+        if (i >= 28) {
+            attributes.layoutInDisplayCutoutMode = 1;
+        }
+        window.setAttributes(attributes);
+        window.setStatusBarColor(0);
+        FrameLayout frameLayout = this.b;
+        frameLayout.setSystemUiVisibility(1280);
+        frameLayout.setOnApplyWindowInsetsListener(new ft((byte) 2));
+        if (i >= 26) {
+            if (lo2.h(xtb.w0(null, xtb.d6, true)) < 0.9d) {
+                z = false;
+            }
+            ol.j3(this, z);
+        }
+    }
+
+    @Override
+    public final void onStart() {
+        super.onStart();
+        Context context = getContext();
+        if ((context instanceof ContextWrapper) && !(context instanceof LaunchActivity)) {
+            context = ((ContextWrapper) context).getBaseContext();
+        }
+        if (context instanceof LaunchActivity) {
+            ((LaunchActivity) context).A0.add(this.c);
+        }
+    }
+
+    @Override
+    public final void onStop() {
+        super.onStop();
+        Context context = getContext();
+        if ((context instanceof ContextWrapper) && !(context instanceof LaunchActivity)) {
+            context = ((ContextWrapper) context).getBaseContext();
+        }
+        if (context instanceof LaunchActivity) {
+            ((LaunchActivity) context).A0.remove(this.c);
+        }
+    }
+
+    @Override
+    public final void a(float f) {
+    }
+
+    @Override
+    public final void b(ActionBarLayout actionBarLayout, boolean z) {
     }
 }

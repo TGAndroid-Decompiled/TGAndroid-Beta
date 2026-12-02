@@ -1,32 +1,33 @@
 package defpackage;
-public final class cb2 implements Runnable {
-    public final byte a;
-    public final pb2 b;
 
-    public cb2(pb2 pb2Var, byte b) {
-        this.a = b;
-        this.b = pb2Var;
+import android.content.Context;
+public final class cb2 implements f96 {
+    public final Context a;
+    public final jb2 b;
+
+    public cb2(jb2 jb2Var, Context context) {
+        this.b = jb2Var;
+        this.a = context;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        pb2 pb2Var = this.b;
-        switch (b) {
-            case 0:
-                hd hdVar = pb2Var.r;
-                if (hdVar != null) {
-                    hdVar.setOnCancelListener(new os0(pb2Var, (byte) 7));
-                    pb2Var.showDialog(pb2Var.r);
-                    return;
-                }
-                return;
-            case 1:
-                pb2Var.getMessagesController().e3(0, pb2Var.F, true);
-                return;
-            default:
-                pb2Var.getMessagesController().e3(0, pb2Var.F, true);
-                return;
-        }
+    public final void e() {
+        this.b.d0(true);
+    }
+
+    @Override
+    public final void h() {
+        jb2 jb2Var = this.b;
+        xw5 xw5Var = new xw5(this.a, jb2Var.m0, jb2Var.Z, jb2Var.p0, jb2Var, jb2Var.a0, true, ne2.T(jb2Var.Y));
+        jb2Var.q0 = xw5Var;
+        xw5Var.show();
+    }
+
+    @Override
+    public final void b() {
+    }
+
+    @Override
+    public final void i() {
     }
 }

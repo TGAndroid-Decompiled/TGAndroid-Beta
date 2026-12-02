@@ -1,63 +1,33 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class jj4 extends FrameLayout implements xsb {
-    public TextView a;
-    public TextView b;
-    public n09 c;
-    public boolean d;
-    public TLRPC.TL_dialogFilterSuggested e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class jj4 extends AnimatorListenerAdapter {
+    public final byte a = 0;
+    public final z42 b;
 
-    public TLRPC.TL_dialogFilterSuggested getSuggestedFilter() {
-        return this.e;
+    public jj4(z42 z42Var) {
+        this.b = z42Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawLine(0.0f, getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, etb.j0);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        z42 z42Var = this.b;
+        switch (b) {
+            case 0:
+                ((uj4) z42Var.d).m0.e();
+                return;
+            default:
+                ln4 ln4Var = z42Var.b;
+                ln4Var.setAlpha(1.0f);
+                ad9.w0(ln4Var);
+                ((uj4) z42Var.d).b.removeView(ln4Var);
+                return;
         }
     }
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-        accessibilityNodeInfo.setText(this.c.getText());
-        accessibilityNodeInfo.setClassName("android.widget.Button");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(64.0f));
-        measureChildWithMargins(this.c, i, 0, i2, 0);
-        TextView textView = this.a;
-        n09 n09Var = this.c;
-        measureChildWithMargins(textView, i, n09Var.getMeasuredWidth(), i2, 0);
-        measureChildWithMargins(this.b, i, n09Var.getMeasuredWidth(), i2, 0);
-    }
-
-    public void setAddOnClickListener(View.OnClickListener onClickListener) {
-        this.c.setOnClickListener(onClickListener);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.c.setProgressColor(etb.w0(null, etb.Ei, false));
-            invalidate();
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public jj4(z42 z42Var, ad9 ad9Var) {
+        this.b = z42Var;
     }
 }

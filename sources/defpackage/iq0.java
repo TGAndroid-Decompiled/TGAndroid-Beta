@@ -1,101 +1,97 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class iq0 extends Drawable {
-    public final long a;
-    public final Drawable b;
-    public final Paint c;
-    private final Path d;
-    public boolean e;
-    public final lm f;
+import android.app.DownloadManager;
+import android.net.Uri;
+import android.os.Environment;
+import android.text.TextUtils;
+import android.util.Pair;
+import java.io.File;
+import org.json.JSONObject;
+import org.telegram.tgnet.TLRPC;
+public final class iq0 {
+    public Long a;
+    public final String b;
+    public final String c;
+    public File d;
+    public final String e;
+    public long f;
+    public long g;
+    public boolean h;
+    public boolean i;
+    public long j;
+    public boolean k;
+    public boolean l;
+    public final Runnable m = new e00(this, (byte) 22);
+    public final jq0 n;
 
-    public iq0(Context context) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Path path = new Path();
-        this.d = path;
-        this.e = false;
-        this.f = new lm(new rz(this, (byte) 24), 420L, q53.h, 0);
-        this.a = System.currentTimeMillis();
-        this.b = m00.e(context, 2131231250);
-        paint.setPathEffect(new CornerPathEffect(gl.M(1.0f)));
-        path.rewind();
-        path.moveTo(-gl.O(1.33f), gl.O(0.16f));
-        path.lineTo(-gl.O(1.33f), -gl.O(3.5f));
-        path.lineTo(gl.O(1.33f), -gl.O(3.5f));
-        path.lineTo(gl.O(1.33f), gl.O(0.16f));
-        path.lineTo(gl.O(3.5f), gl.O(0.16f));
-        path.lineTo(0.0f, gl.O(3.5f));
-        path.lineTo(-gl.O(3.5f), gl.O(0.16f));
-        path.close();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        Drawable drawable = this.b;
-        drawable.setBounds(bounds);
-        drawable.draw(canvas);
-        float d = this.f.d(this.e);
-        if (d > 0.0f) {
-            canvas.save();
-            canvas.translate(getBounds().centerX(), getBounds().centerY());
-            canvas.translate(-gl.O(8.166f), gl.O(5.0f));
-            float f = (d * 0.5f) + 0.5f;
-            canvas.scale(f, f);
-            int p1 = etb.p1(0.4f, -1);
-            Paint paint = this.c;
-            paint.setColor(p1);
-            canvas.drawPath(this.d, paint);
-            float currentTimeMillis = ((float) ((System.currentTimeMillis() - this.a) % 450)) / 450.0f;
-            float f2 = 0.5f + currentTimeMillis;
-            canvas.save();
-            canvas.clipRect(-gl.M(5.0f), gl.S1(-gl.O(3.5f), gl.O(3.5f), currentTimeMillis), gl.M(5.0f), gl.S1(-gl.O(3.5f), gl.O(3.5f), f2));
-            paint.setColor(etb.p1(1.0f, -1));
-            canvas.drawPath(this.d, paint);
-            canvas.restore();
-            if (f2 > 1.0f) {
-                canvas.save();
-                canvas.clipRect(-gl.M(5.0f), gl.S1(-gl.O(3.5f), gl.O(3.5f), 0.0f), gl.M(5.0f), gl.S1(-gl.O(3.5f), gl.O(3.5f), f2 - 1.0f));
-                paint.setColor(etb.p1(1.0f, -1));
-                canvas.drawPath(this.d, paint);
-                canvas.restore();
-            }
-            canvas.restore();
-            invalidateSelf();
+    public iq0(jq0 jq0Var, String str, String str2) {
+        String y;
+        this.n = jq0Var;
+        this.b = str;
+        this.c = str2;
+        TLRPC.User X1 = zg7.s1(jq0Var.b).X1(Long.valueOf(jq0Var.c));
+        DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
+        request.setTitle(mhc.r(X1));
+        if (TextUtils.isEmpty(str2)) {
+            y = "Downloading file...";
+        } else {
+            y = jg4.y("Downloading ", str2, "...");
         }
+        request.setDescription(y);
+        request.setNotificationVisibility(0);
+        request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, str2);
+        this.a = Long.valueOf(jq0Var.d.enqueue(request));
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return this.b.getIntrinsicHeight();
+    public final void a() {
+        jq0 jq0Var = this.n;
+        jq0Var.getClass();
+        this.i = true;
+        Long l = this.a;
+        if (l != null) {
+            jq0Var.d.remove(l.longValue());
+            this.a = null;
+        }
+        jq0Var.e.remove(this);
+        jq0Var.e();
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return this.b.getIntrinsicWidth();
+    public final Pair b() {
+        if (this.h) {
+            return new Pair(Long.valueOf(this.g), Long.valueOf(this.g));
+        }
+        if (this.a != null && !this.i) {
+            if (System.currentTimeMillis() - this.j < 150) {
+                return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
+            }
+            d();
+            return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
+        }
+        return new Pair(Long.valueOf(this.f), Long.valueOf(this.g));
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
+    public final boolean c() {
+        if (!this.h && this.a != null) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
+    public final void d() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iq0.d():void");
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
+    public iq0(jq0 jq0Var, JSONObject jSONObject) {
+        this.n = jq0Var;
+        this.b = jSONObject.optString("url");
+        this.c = jSONObject.optString("file_name");
+        this.g = jSONObject.optLong("size");
+        this.h = jSONObject.optBoolean("done");
+        this.e = jSONObject.optString("mime");
+        String optString = jSONObject.optString("path");
+        if (TextUtils.isEmpty(optString)) {
+            return;
+        }
+        this.d = new File(optString);
     }
 }

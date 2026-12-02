@@ -1,114 +1,97 @@
 package defpackage;
 
-import android.text.Editable;
-import org.telegram.tgnet.tl.TL_iv;
-public final class lq9 implements wk9 {
-    public final uq9 a;
-    public final rq9 b;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+public final class lq9 extends np9 implements Drawable.Callback {
+    public final fgc Z;
+    public final int a0;
+    public final int b0;
+    public final int c0;
+    public final int d0;
+    public kqf e0;
+    public Bitmap f0;
 
-    public lq9(rq9 rq9Var, uq9 uq9Var) {
-        this.b = rq9Var;
-        this.a = uq9Var;
+    public lq9(rq9 rq9Var, Rect rect, int i, int i2, int i3) {
+        super(rq9Var, rect, i);
+        this.c0 = i2;
+        this.d0 = i3;
+        fgc fgcVar = new fgc();
+        this.Z = fgcVar;
+        fgcVar.setCallback(this);
+        fgcVar.n = pf6.M0(2131743472, null);
+        fgcVar.o = pf6.M0(2131743473, null);
+        fgcVar.p = pf6.M0(2131743467, null);
+        fgcVar.j = new ua9(rq9Var, (byte) 16);
+        int i4 = this.c;
+        this.a0 = i4;
+        this.b0 = fgcVar.a(i4);
     }
 
     @Override
-    public final boolean H(xk9 xk9Var) {
-        return false;
+    public final int J() {
+        Rect rect = this.b;
+        return rect.top + this.b0 + rect.bottom;
     }
 
     @Override
-    public final void P(CharSequence charSequence) {
-        qm9 qm9Var = this.b.F;
-        if (qm9Var != null && charSequence != null && charSequence.length() > 0) {
-            qm9Var.a.A4(charSequence.toString());
-        }
-    }
-
-    @Override
-    public final void T(Editable editable) {
-        TL_iv.pageTableCell pagetablecell = this.a.b;
-        if (pagetablecell != null) {
-            eob.d(pagetablecell, editable);
-        }
-        rq9 rq9Var = this.b;
-        rq9Var.w.requestLayout();
-        qm9 qm9Var = rq9Var.F;
-        if (qm9Var != null && rq9Var.a != null) {
-            qm9Var.a();
-        }
-    }
-
-    @Override
-    public final boolean Y(boolean z) {
-        return this.b.u(this.a, z);
-    }
-
-    @Override
-    public final void e(xk9 xk9Var) {
-        qm9 qm9Var = this.b.F;
-        if (qm9Var != null) {
-            in9 in9Var = qm9Var.a;
-            in9Var.o4(xk9Var);
-            in9Var.p3.g(xk9Var, true);
-        }
-    }
-
-    @Override
-    public final boolean h() {
-        rq9 rq9Var = this.b;
-        qm9 qm9Var = rq9Var.F;
-        if (qm9Var != null && rq9Var.a != null) {
-            return qm9Var.a.b5();
+    public final boolean Z(MotionEvent motionEvent) {
+        View view = this.Y;
+        if (view != null) {
+            return this.Z.i.a(view, motionEvent);
         }
         return false;
     }
 
     @Override
-    public final void m(int i, int i2) {
-        vl9 vl9Var;
-        rq9 rq9Var = this.b;
-        qm9 qm9Var = rq9Var.F;
-        if (qm9Var != null && rq9Var.a != null && (vl9Var = qm9Var.a.R3) != null) {
-            vl9Var.f(i, i2);
+    public final void invalidateDrawable(Drawable drawable) {
+        View view = this.Y;
+        if (view != null) {
+            view.invalidate();
         }
     }
 
-    @Override
-    public final void u(final xk9 xk9Var, final int i, final int i2) {
-        qm9 qm9Var;
-        final grb textSelectionHelper;
-        final int m;
-        rq9 rq9Var = this.b;
-        if (!rq9Var.H && i != i2 && (qm9Var = rq9Var.F) != null && (textSelectionHelper = qm9Var.a.getTextSelectionHelper()) != null) {
-            if ((!textSelectionHelper.w() || textSelectionHelper.W != rq9Var) && (m = rq9Var.m(this.a.b)) >= 0) {
-                rq9Var.post(new Runnable() {
-                    @Override
-                    public final void run() {
-                        rq9 rq9Var2 = lq9.this.b;
-                        xk9 xk9Var2 = xk9Var;
-                        int length = xk9Var2.length();
-                        int i3 = i2;
-                        if (length >= i3 && xk9Var2.getSelectionStart() != xk9Var2.getSelectionEnd() && textSelectionHelper.i0(rq9Var2, m, i, i3)) {
-                            rq9Var2.H = true;
-                            xk9Var2.setSelection(i3);
-                            rq9Var2.H = false;
-                        }
-                    }
-                });
+    public final float j0(sd2 sd2Var) {
+        int i;
+        if (sd2Var != null) {
+            rq9 rq9Var = this.a;
+            if (rq9Var.s || rq9Var.u) {
+                i = ol.V1(Math.max(0.0f, Math.min(1.0f, sd2Var.L1)), this.S, this.Q);
+                return i;
             }
         }
+        i = this.Q;
+        return i;
+    }
+
+    public final float k0(sd2 sd2Var) {
+        if (sd2Var != null) {
+            rq9 rq9Var = this.a;
+            if (rq9Var.s || rq9Var.u) {
+                return ol.S1(this.R, this.P, Math.max(0.0f, Math.min(1.0f, sd2Var.L1)));
+            }
+        }
+        return this.P;
     }
 
     @Override
-    public final boolean z(xk9 xk9Var) {
-        return false;
+    public final void r(Canvas canvas) {
+        Rect rect = this.b;
+        int i = rect.left;
+        int i2 = rect.top;
+        fgc fgcVar = this.Z;
+        fgcVar.setBounds(i, i2, this.a0 + i, this.b0 + i2);
+        fgcVar.draw(canvas);
     }
 
     @Override
-    public final void I() {
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
     }
 
     @Override
-    public final void W(xk9 xk9Var) {
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
     }
 }

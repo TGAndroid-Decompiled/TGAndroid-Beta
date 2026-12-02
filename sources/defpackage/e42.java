@@ -1,24 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class e42 extends b86 {
-    public final l32 r;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class e42 implements Runnable {
+    public final byte a;
+    public final f42 b;
+    public final String c;
+    public final int d;
 
-    public e42(l32 l32Var, Context context) {
-        super(context);
-        this.r = l32Var;
+    public e42(f42 f42Var, String str, int i, byte b) {
+        this.a = b;
+        this.b = f42Var;
+        this.c = str;
+        this.d = i;
     }
 
     @Override
-    public final int k(int i, View view) {
-        int k = super.k(i, view);
-        p42 p42Var = (p42) this.r.V;
-        return nm9.f(56.0f, p42Var.K.getPaddingTop() - p42Var.d.T.c, k);
-    }
-
-    @Override
-    public final int m(int i) {
-        return super.m(i) << 1;
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                f42 f42Var = this.b;
+                String str = this.c;
+                int i = this.d;
+                f42Var.getClass();
+                ol.d3(new e42(f42Var, str, i, (byte) 1));
+                return;
+            default:
+                f42 f42Var2 = this.b;
+                String str2 = this.c;
+                int i2 = this.d;
+                f42Var2.getClass();
+                int i3 = ygc.t0;
+                Utilities.g.c(new g01(f42Var2, str2, new ArrayList(ix2.r(i3).Z.values()), new ArrayList(ix2.r(i3).f0), i3, i2));
+                return;
+        }
     }
 }

@@ -1,31 +1,41 @@
 package defpackage;
 
-import android.util.SparseArray;
-public final class rc9 {
-    public final SparseArray a = new SparseArray();
-    public int b = 0;
+import androidx.recyclerview.widget.RecyclerView;
+public final class rc9 implements Runnable {
+    public final byte a;
+    public final RecyclerView b;
 
-    public final void a() {
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.a;
-            if (i < sparseArray.size()) {
-                ((qc9) sparseArray.valueAt(i)).a.clear();
-                i++;
-            } else {
-                return;
-            }
-        }
+    public rc9(RecyclerView recyclerView, byte b) {
+        this.a = b;
+        this.b = recyclerView;
     }
 
-    public final qc9 b(int i) {
-        SparseArray sparseArray = this.a;
-        qc9 qc9Var = (qc9) sparseArray.get(i);
-        if (qc9Var == null) {
-            qc9 qc9Var2 = new qc9();
-            sparseArray.put(i, qc9Var2);
-            return qc9Var2;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        RecyclerView recyclerView = this.b;
+        switch (b) {
+            case 0:
+                if (recyclerView.J && !recyclerView.isLayoutRequested()) {
+                    if (!recyclerView.H) {
+                        recyclerView.requestLayout();
+                        return;
+                    } else if (recyclerView.M) {
+                        recyclerView.L = true;
+                        return;
+                    } else {
+                        recyclerView.q();
+                        return;
+                    }
+                }
+                return;
+            default:
+                xc9 xc9Var = recyclerView.d0;
+                if (xc9Var != null) {
+                    xc9Var.m();
+                }
+                recyclerView.B0 = false;
+                return;
         }
-        return qc9Var;
     }
 }

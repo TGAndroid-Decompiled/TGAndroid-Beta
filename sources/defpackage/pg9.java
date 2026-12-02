@@ -1,35 +1,42 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.math.RoundingMode;
-import java.util.ArrayList;
-import java.util.List;
-public abstract class pg9 {
-    public final jq4 a;
-    public final or5 b;
-    public final long c;
-    public final List d;
-    public final f79 e;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+public final class pg9 implements Runnable {
+    public final byte a;
+    public final e b;
+    public final Context c;
+    public final stb d;
+    public final ap9 e;
 
-    public pg9(jq4 jq4Var, or5 or5Var, i4a i4aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        y1f.f(!or5Var.isEmpty());
-        this.a = jq4Var;
-        this.b = or5.q(or5Var);
-        this.d = DesugarCollections.unmodifiableList(arrayList);
-        this.e = i4aVar.b(this);
-        long j = i4aVar.c;
-        long j2 = i4aVar.b;
-        String str = mhc.a;
-        this.c = mhc.b0(j, 1000000L, j2, RoundingMode.DOWN);
+    public pg9(e eVar, Context context, stb stbVar, ap9 ap9Var, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.c = context;
+        this.d = stbVar;
+        this.e = ap9Var;
     }
 
-    public String a() {
-        return null;
-    }
-
-    public abstract p73 b();
-
-    public f79 c() {
-        return null;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ap9 ap9Var = this.e;
+        stb stbVar = this.d;
+        Context context = this.c;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                b41.b0(eVar).c(ol.O2(pf6.M0(2131754480, null), -1, 2, new yg1(context, (byte) 11), stbVar)).j();
+                ol.d3(ap9Var);
+                return;
+            case 1:
+                b41.b0(eVar).c(ol.O2(pf6.M0(2131754480, null), -1, 2, new yg1(context, (byte) 9), stbVar)).j();
+                ol.d3(ap9Var);
+                return;
+            default:
+                b41.b0(eVar).c(ol.O2(pf6.M0(2131754480, null), -1, 2, new yg1(context, (byte) 14), stbVar)).j();
+                ol.d3(ap9Var);
+                return;
+        }
     }
 }

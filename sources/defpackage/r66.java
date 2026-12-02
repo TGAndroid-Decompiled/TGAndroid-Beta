@@ -1,32 +1,24 @@
 package defpackage;
+public final class r66 {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final long b;
+    public final gfa c;
 
-import android.animation.ValueAnimator;
-public final class r66 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final u66 b;
-    public final t66 c;
-
-    public r66(u66 u66Var, t66 t66Var, byte b) {
-        this.a = b;
-        this.b = u66Var;
-        this.c = t66Var;
+    static {
+        String str = hic.a;
+        d = "0";
+        e = "1";
+        f = "4";
+        g = "5";
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        t66 t66Var = this.c;
-        u66 u66Var = this.b;
-        switch (b) {
-            case 0:
-                t66Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                u66Var.invalidate();
-                return;
-            default:
-                u66Var.getClass();
-                t66Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                u66Var.invalidate();
-                return;
-        }
+    public r66(int i, long j, gfa gfaVar) {
+        this.a = i;
+        this.b = j;
+        this.c = gfaVar;
     }
 }

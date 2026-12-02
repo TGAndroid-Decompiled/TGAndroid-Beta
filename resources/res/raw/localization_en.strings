@@ -8528,6 +8528,7 @@ its original content";
 "Gift2StarsSelf" = "Buy a gift";
 "PassportIdentityDriverLicence" = "Upload a scan of your driver's license";
 "QrNoPaidFree" = "Free";
+"#res_-1349831802" = "Select";
 "ChannelLinksInfoPaid" = "You can create additional invite links that have limited time, number of users or require a paid subscription.";
 "PassportDeleteSelfieAlert" = "Do you want to delete this selfie?";
 "EventLogFilterAll" = "All actions";

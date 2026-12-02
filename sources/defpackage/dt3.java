@@ -1,143 +1,45 @@
 package defpackage;
 
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.concurrent.ExecutorsRegistrar;
-import java.io.IOException;
-import java.util.concurrent.ScheduledExecutorService;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.webrtc.DtmfSender;
-import org.webrtc.EglThread;
-import org.webrtc.JniCommon;
-import org.webrtc.NativeLifecycleLock;
-public final class dt3 implements NativeLifecycleLock.NativeDisposer, NativeLifecycleLock.NativePointerCallable, EglThread.ReleaseMonitor, pu4, bx4, Vector.TLDeserializer, d8c, wr2, fb6, gb6, ed, Continuation {
-    public final byte a;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+public abstract class dt3 {
+    public static final int[] a = {16842912};
+    public static final int[] b = new int[0];
 
-    public dt3(byte b) {
-        this.a = b;
-    }
-
-    public static void d(Object obj, String str) {
-        throw new IOException(str + obj);
-    }
-
-    public static void e(String str) {
-        throw new IOException(str);
-    }
-
-    public static void f(String str, Throwable th) {
-        throw new IllegalStateException(str, th);
-    }
-
-    public static void g(String str) {
-        throw new IndexOutOfBoundsException(str);
-    }
-
-    @Override
-    public final Object X(dn2 dn2Var) {
-        switch (this.a) {
-            case 12:
-                return (ScheduledExecutorService) ExecutorsRegistrar.a.get();
-            case 13:
-                return (ScheduledExecutorService) ExecutorsRegistrar.c.get();
-            case 14:
-                return (ScheduledExecutorService) ExecutorsRegistrar.b.get();
-            default:
-                k56 k56Var = ExecutorsRegistrar.a;
-                return rdc.a;
+    public static void a(Drawable drawable) {
+        String name = drawable.getClass().getName();
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 29 && i < 31 && "android.graphics.drawable.ColorStateListDrawable".equals(name)) {
+            int[] state = drawable.getState();
+            if (state != null && state.length != 0) {
+                drawable.setState(b);
+            } else {
+                drawable.setState(a);
+            }
+            drawable.setState(state);
         }
     }
 
-    @Override
-    public final h31 a(p31 p31Var) {
-        return p31Var.k(false);
-    }
-
-    @Override
-    public final Object apply(Object obj) {
-        sea seaVar = (sea) obj;
-        String N = tea.b.N(seaVar);
-        N.getClass();
-        seaVar.getClass();
-        Log.d("FirebaseSessions", "Session Event Type: SESSION_START");
-        byte[] bytes = N.getBytes(yk1.a);
-        bytes.getClass();
-        return bytes;
-    }
-
-    @Override
-    public final void b(Object obj, jm4 jm4Var) {
-        ((rk8) obj).c(new qk8(jm4Var));
-    }
-
-    @Override
-    public final Object call(long j) {
-        Integer lambda$interToneGap$4;
-        lambda$interToneGap$4 = DtmfSender.lambda$interToneGap$4(j);
-        return lambda$interToneGap$4;
-    }
-
-    @Override
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.MessageReplyHeader.TLdeserialize(inputSerializedData, i, z);
-    }
-
-    @Override
-    public final void dispose(long j) {
-        JniCommon.nativeReleaseRef(j);
-    }
-
-    @Override
-    public final void invoke(Object obj) {
-        rk8 rk8Var = (rk8) obj;
-        switch (this.a) {
-            case 17:
-                rk8Var.F(new k74(2, new RuntimeException("Player release timed out."), 1003));
-                return;
-            default:
-                rk8Var.onRenderedFirstFrame();
-                return;
+    public static PorterDuff.Mode b(int i, PorterDuff.Mode mode) {
+        if (i != 3) {
+            if (i != 5) {
+                if (i != 9) {
+                    switch (i) {
+                        case 14:
+                            return PorterDuff.Mode.MULTIPLY;
+                        case 15:
+                            return PorterDuff.Mode.SCREEN;
+                        case 16:
+                            return PorterDuff.Mode.ADD;
+                        default:
+                            return mode;
+                    }
+                }
+                return PorterDuff.Mode.SRC_ATOP;
+            }
+            return PorterDuff.Mode.SRC_IN;
         }
-    }
-
-    @Override
-    public final Object j(Object obj) {
-        Integer num = (Integer) obj;
-        int i = w34.U2;
-        return 0;
-    }
-
-    @Override
-    public final boolean onRelease(EglThread eglThread) {
-        boolean lambda$create$1;
-        lambda$create$1 = EglThread.lambda$create$1(eglThread);
-        return lambda$create$1;
-    }
-
-    @Override
-    public final void r(hd hdVar, int i) {
-        hdVar.dismiss();
-    }
-
-    @Override
-    public final Object then(Task task) {
-        int i;
-        switch (this.a) {
-            case 21:
-                i = 403;
-                break;
-            default:
-                i = -1;
-                break;
-        }
-        return Integer.valueOf(i);
-    }
-
-    public dt3(Object obj, byte b) {
-        this.a = b;
+        return PorterDuff.Mode.SRC_OVER;
     }
 }

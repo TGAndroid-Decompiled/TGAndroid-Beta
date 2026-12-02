@@ -1,25 +1,39 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import java.util.ArrayList;
-public final class it1 extends lh8 {
-    public final Bitmap a;
-    public final ArrayList b;
-    public final ov1 c;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public final class it1 implements q99 {
+    public final bw1 a;
 
-    public it1(ov1 ov1Var, Bitmap bitmap, ArrayList arrayList) {
-        this.c = ov1Var;
-        this.a = bitmap;
-        this.b = arrayList;
+    public it1(bw1 bw1Var) {
+        this.a = bw1Var;
     }
 
     @Override
-    public final void L(int i, vjc vjcVar, boolean z, int i2, int i3, boolean z2) {
-        this.c.H((rr6) this.b.get(0), vjcVar, z, i2, z2, 0L);
+    public final void k(android.view.View r23, defpackage.fa9 r24, boolean r25, boolean r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.it1.k(android.view.View, fa9, boolean, boolean):void");
     }
 
     @Override
-    public final lq5 k(int i) {
-        return new lq5(this.a, null, 0);
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final boolean m() {
+        return false;
+    }
+
+    @Override
+    public final boolean u() {
+        return false;
+    }
+
+    @Override
+    public final void r() {
+    }
+
+    @Override
+    public final void p(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

@@ -1,23 +1,54 @@
 package defpackage;
 
-import java.util.List;
-public final class ji0 implements mi0, a39 {
-    public final byte a;
-    public final ni0 b;
+import android.util.Log;
+import java.util.Locale;
+public final class ji0 {
+    public int a;
+    public String b;
+    public String c;
 
-    public ji0(ni0 ni0Var, byte b) {
-        this.a = b;
-        this.b = ni0Var;
+    public ji0(String str, String... strArr) {
+        String sb;
+        if (strArr.length == 0) {
+            sb = "";
+        } else {
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append('[');
+            for (String str2 : strArr) {
+                if (sb2.length() > 1) {
+                    sb2.append(",");
+                }
+                sb2.append(str2);
+            }
+            sb2.append("] ");
+            sb = sb2.toString();
+        }
+        this.c = sb;
+        this.b = str;
+        int i = 2;
+        v2f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
+        while (i <= 7 && !Log.isLoggable(this.b, i)) {
+            i++;
+        }
+        this.a = i;
     }
 
-    @Override
-    public final void a(ri0 ri0Var, List list) {
-        this.b.m(ri0Var, list, null);
+    public final void a(String str, Object... objArr) {
+        if (this.a <= 3) {
+            Log.d(this.b, b(str, objArr));
+        }
     }
 
-    @Override
-    public final void f(ri0 ri0Var, List list) {
-        byte b = this.a;
-        this.b.n(ri0Var, list);
+    public final String b(String str, Object... objArr) {
+        if (objArr.length > 0) {
+            str = String.format(Locale.US, str, objArr);
+        }
+        return this.c.concat(str);
+    }
+
+    public ji0(String str, int i, String str2) {
+        this.b = str;
+        this.a = i;
+        this.c = str2;
     }
 }

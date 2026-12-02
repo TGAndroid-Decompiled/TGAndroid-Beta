@@ -1,61 +1,55 @@
 package defpackage;
+public final class h22 extends d6 {
+    public final byte a;
+    public final w22 b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class h22 extends View {
-    public final p15 a;
-    public final g22 b;
-
-    public h22(Context context, j22 j22Var, g22 g22Var) {
-        super(context);
-        this.b = g22Var;
-        p15 a = pg0.a(j22Var.e, j22Var.I4, j22Var.J4, this);
-        this.a = a;
-        a.setCallback(this);
-        a.setAlpha(0);
-        j22Var.g1.add(a);
-        setVisibility(4);
+    public h22(w22 w22Var, byte b) {
+        this.a = b;
+        this.b = w22Var;
     }
 
     @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int min = Math.min(getHeight(), (int) Math.ceil(this.b.get() + gl.M(5.33f)));
-        p15 p15Var = this.a;
-        Rect bounds = p15Var.getBounds();
-        if (bounds.right != getWidth() || bounds.bottom != min || bounds.left != 0 || bounds.top != 0) {
-            p15Var.setBounds(0, 0, getWidth(), min);
+    public final void b(int i) {
+        k22 k22Var;
+        byte b = this.a;
+        w22 w22Var = this.b;
+        switch (b) {
+            case 0:
+                k22 k22Var2 = w22Var.H1;
+                if (i == -1) {
+                    if (!k22Var2.r()) {
+                        w22Var.dismiss();
+                        return;
+                    }
+                    return;
+                }
+                k22Var2.J(i);
+                return;
+            default:
+                bra braVar = w22Var.h2;
+                if (i == -100) {
+                    braVar.U(w22Var.l2, w22Var.q2);
+                    return;
+                } else if (i == -101) {
+                    w22Var.s2.callOnClick();
+                    return;
+                } else if (i == -102) {
+                    r7 r7Var = w22Var.u2;
+                    if (r7Var != null) {
+                        r7Var.callOnClick();
+                        return;
+                    }
+                    return;
+                } else if (i == -103) {
+                    braVar.U(w22Var.o2, w22Var.w2);
+                    return;
+                } else if (i != -1 && (k22Var = w22Var.j4) != null) {
+                    k22Var.J(i);
+                    return;
+                } else {
+                    w22Var.g2.getActionBarMenuOnItemClick().b(i);
+                    return;
+                }
         }
-        p15Var.draw(canvas);
-    }
-
-    public void setFadeAlpha(float f) {
-        int i;
-        int i2 = (int) (f * 255.0f);
-        p15 p15Var = this.a;
-        if (p15Var.c != i2) {
-            p15Var.setAlpha(i2);
-        }
-        if (i2 > 0) {
-            i = 0;
-        } else {
-            i = 4;
-        }
-        setVisibility(i);
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.a && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
     }
 }

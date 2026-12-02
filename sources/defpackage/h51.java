@@ -1,88 +1,38 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.content.DialogInterface;
+import android.view.KeyEvent;
 import android.view.View;
-import android.view.animation.OvershootInterpolator;
-public class h51 {
-    public View a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public byte e;
-    public Runnable f;
-    public ValueAnimator g;
-    public final float h;
-    public boolean i;
-    public float j;
+import org.telegram.messenger.voip.VoIPService;
+public final class h51 implements DialogInterface.OnShowListener {
+    public final byte a;
+    public final KeyEvent.Callback b;
+    public final Object c;
 
-    public h51(l18 l18Var) {
-        this.e = (byte) 0;
-        this.h = 1.0f;
-        this.a = l18Var;
-        this.b = 1.5f;
-        this.c = 1.0f;
-        this.d = 2.0f;
+    public h51(KeyEvent.Callback callback, Object obj, byte b) {
+        this.a = b;
+        this.b = callback;
+        this.c = obj;
     }
 
-    public final float a(float f) {
-        return nf4.A(1.0f, this.j, f, 1.0f - f) * this.h;
-    }
-
-    public void b() {
-        View view = this.a;
-        if (view != null) {
-            view.invalidate();
+    @Override
+    public final void onShow(DialogInterface dialogInterface) {
+        byte b = this.a;
+        Object obj = this.c;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                View view = (View) callback;
+                i51 i51Var = (i51) obj;
+                if (view != null) {
+                    view.clearFocus();
+                }
+                i51Var.requestFocus();
+                ol.F3(i51Var);
+                return;
+            default:
+                VoIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$91((ky0) callback, (Integer) obj, dialogInterface);
+                return;
         }
-        Runnable runnable = this.f;
-        if (runnable != null) {
-            runnable.run();
-        }
-    }
-
-    public final void c(boolean z) {
-        float f;
-        if (this.i != z) {
-            this.i = z;
-            ValueAnimator valueAnimator = this.g;
-            this.g = null;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            float f2 = this.j;
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.g = ofFloat;
-            ofFloat.addUpdateListener(new g0(this, (byte) 23));
-            this.g.addListener(new y7((byte) 9, this, z));
-            boolean z2 = this.i;
-            ValueAnimator valueAnimator2 = this.g;
-            if (z2) {
-                valueAnimator2.setInterpolator(q53.f);
-                this.g.setDuration(this.b * 60.0f);
-                this.g.setStartDelay(0L);
-            } else {
-                valueAnimator2.setInterpolator(new OvershootInterpolator(this.d));
-                this.g.setDuration(this.c * 350.0f);
-                this.g.setStartDelay(this.e);
-            }
-            this.g.start();
-        }
-    }
-
-    public h51(View view, float f, float f2) {
-        this.e = (byte) 0;
-        this.h = 1.0f;
-        this.a = view;
-        this.c = f;
-        this.b = f;
-        this.d = f2;
-    }
-
-    public h51(View view) {
-        this(view, 1.0f, 5.0f);
     }
 }

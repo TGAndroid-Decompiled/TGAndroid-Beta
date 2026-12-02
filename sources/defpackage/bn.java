@@ -1,74 +1,183 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
-public final class bn implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final int b;
-    public final int c;
-    public final Object d;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import java.util.ArrayList;
+public abstract class bn extends Drawable {
+    public final TextPaint a;
+    public TextPaint b;
+    public StaticLayout c;
+    public CharSequence d;
+    public final ArrayList e;
+    public final ArrayList f;
+    private final Path g;
+    public final RectF h;
+    public final short i;
+    public final byte j;
+    public final short k;
+    public final float l;
+    public final float m;
+    public final j63 n;
+    public int o;
 
-    public bn(Object obj, int i, int i2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = i2;
+    public bn() {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        this.e = new ArrayList();
+        this.f = new ArrayList();
+        this.g = new Path();
+        this.h = new RectF();
+        this.i = (short) 260;
+        this.j = (byte) 14;
+        this.k = (short) 300;
+        this.l = 0.18f;
+        this.m = 0.18f;
+        this.n = j63.h;
+        this.o = 255;
+        textPaint.setTextSize(ol.M(16.0f));
+    }
+
+    public final void a(ArrayList arrayList, StaticLayout staticLayout, CharSequence charSequence, int i, int i2, Class cls, boolean z) {
+        float primaryHorizontal;
+        int lineForOffset = staticLayout.getLineForOffset(i);
+        int lineForOffset2 = staticLayout.getLineForOffset(Math.max(i, i2 - 1));
+        for (int i3 = lineForOffset; i3 <= lineForOffset2; i3++) {
+            int max = Math.max(i, staticLayout.getLineStart(i3));
+            int min = Math.min(i2, staticLayout.getLineEnd(i3));
+            if (min > max) {
+                this.g.reset();
+                staticLayout.getSelectionPath(max, min, this.g);
+                Path path = this.g;
+                RectF rectF = this.h;
+                path.computeBounds(rectF, true);
+                if (rectF.width() <= 0.0f || rectF.height() <= 0.0f) {
+                    float primaryHorizontal2 = staticLayout.getPrimaryHorizontal(max);
+                    if (min >= staticLayout.getLineEnd(i3)) {
+                        primaryHorizontal = staticLayout.getLineRight(i3);
+                    } else {
+                        primaryHorizontal = staticLayout.getPrimaryHorizontal(min);
+                    }
+                    rectF.set(Math.min(primaryHorizontal2, primaryHorizontal), staticLayout.getLineTop(i3), Math.max(primaryHorizontal2, primaryHorizontal), staticLayout.getLineBottom(i3));
+                }
+                if (rectF.width() > 0.0f && rectF.height() > 0.0f) {
+                    arrayList.add(new an(charSequence.subSequence(max, min).toString(), cls, i3, max, min, new RectF((float) Math.floor(rectF.left), staticLayout.getLineTop(i3), (float) Math.ceil(rectF.right), staticLayout.getLineBottom(i3)), z));
+                }
+            }
+        }
+    }
+
+    public final void b(Canvas canvas, StaticLayout staticLayout, RectF rectF, int i, float f, float f2, float f3, float f4, boolean z) {
+        int max = Math.max(0, Math.min(255, Math.round(this.o * f4)));
+        if (max <= 0) {
+            return;
+        }
+        float f5 = f - (rectF.left + 0.0f);
+        float f6 = rectF.top;
+        float f7 = f2 - f6;
+        if (i == 0) {
+            f6 -= ol.M(4.0f);
+        }
+        int lineCount = staticLayout.getLineCount() - 1;
+        float f8 = rectF.bottom;
+        if (i == lineCount) {
+            f8 += ol.M(4.0f);
+        }
+        canvas.save();
+        canvas.translate(f5, f7);
+        if (f3 != 1.0f) {
+            canvas.scale(f3, f3, rectF.centerX() + 0.0f, rectF.centerY());
+        }
+        canvas.translate(0.0f, 0.0f);
+        canvas.clipRect(rectF.left, f6, rectF.right, f8);
+        if (max < 255) {
+            if (z) {
+                int saveLayerAlpha = canvas.saveLayerAlpha(rectF.left, f6, rectF.right, f8, max, 31);
+                staticLayout.draw(canvas);
+                canvas.restoreToCount(saveLayerAlpha);
+            } else {
+                TextPaint paint = staticLayout.getPaint();
+                int alpha = paint.getAlpha();
+                paint.setAlpha((max * alpha) / 255);
+                staticLayout.draw(canvas);
+                paint.setAlpha(alpha);
+            }
+        } else {
+            staticLayout.draw(canvas);
+        }
+        canvas.restore();
+    }
+
+    public final float c(float f) {
+        if (f <= 0.0f) {
+            return 0.0f;
+        }
+        if (f >= 1.0f) {
+            return 1.0f;
+        }
+        j63 j63Var = this.n;
+        if (j63Var == null) {
+            return f;
+        }
+        return j63Var.getInterpolation(f);
+    }
+
+    public final boolean d() {
+        if (!this.f.isEmpty()) {
+            return true;
+        }
+        long uptimeMillis = SystemClock.uptimeMillis();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i >= arrayList.size()) {
+                return false;
+            }
+            if (((an) arrayList.get(i)).a(uptimeMillis)) {
+                return true;
+            }
+            i++;
+        }
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        int i = this.c;
-        int i2 = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                gn gnVar = (gn) obj;
-                gnVar.getClass();
-                gnVar.u(yn2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
-                gnVar.invalidateSelf();
-                return;
-            case 1:
-                int S0 = gl.S0(valueAnimator.getAnimatedFraction(), 1.0f, i2, i);
-                w69 w69Var = ((ze5) obj).f;
-                w69Var.setColorFilter(new PorterDuffColorFilter(S0, PorterDuff.Mode.SRC_IN));
-                etb.F1(w69Var.getDrawable(), S0 & 620756991, true);
-                return;
-            case 2:
-                y16 y16Var = (y16) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                y16Var.A1.a = yn2.f(floatValue, i2, i);
-                y16Var.S0.invalidate();
-                return;
-            case 3:
-                m18 m18Var = (m18) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                m18Var.q1.a = yn2.f(floatValue2, i2, i);
-                m18Var.J0.invalidate();
-                return;
-            case 4:
-                ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = (ScrollSlidingTextTabStrip) obj;
-                int i3 = ScrollSlidingTextTabStrip.p0;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                scrollSlidingTextTabStrip.a0 = i2 * floatValue3;
-                scrollSlidingTextTabStrip.b0 = i * floatValue3;
-                scrollSlidingTextTabStrip.a.invalidate();
-                scrollSlidingTextTabStrip.invalidate();
-                return;
-            default:
-                float animatedFraction = valueAnimator.getAnimatedFraction();
-                u9b u9bVar = (u9b) ((yg8) obj).b;
-                u9bVar.i1.setAlpha(animatedFraction);
-                u9bVar.m1.setAlpha(animatedFraction);
-                if (i2 != 0) {
-                    int i4 = (int) ((1.0f - animatedFraction) * i2);
-                    u9bVar.L0(i + i4);
-                    u9bVar.i1.setTranslationY(i4);
-                    return;
-                }
-                return;
-        }
+    public final void draw(android.graphics.Canvas r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bn.draw(android.graphics.Canvas):void");
+    }
+
+    public final void e() {
+        this.c = null;
+        this.d = null;
+        this.e.clear();
+        this.f.clear();
+    }
+
+    public final void f(android.text.StaticLayout r52, boolean r53) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bn.f(android.text.StaticLayout, boolean):void");
+    }
+
+    @Override
+    public final int getAlpha() {
+        return this.o;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.o = Math.max(0, Math.min(255, i));
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

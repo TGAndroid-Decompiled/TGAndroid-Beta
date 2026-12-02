@@ -1,4 +1,4 @@
 package defpackage;
 public abstract class cld {
-    public static final Object a = new Object();
+    public static final kqf a = new kqf((byte) 19);
 }

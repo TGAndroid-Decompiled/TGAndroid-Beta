@@ -1,17 +1,21 @@
 package defpackage;
-public final class eve implements hv7 {
-    public static final eve a = new Object();
 
-    static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
+import java.nio.ByteBuffer;
+public abstract class eve {
+    public static int a(ByteBuffer byteBuffer, int i, int i2) {
+        int i3 = 0;
+        while (i < i2) {
+            int i4 = byteBuffer.get(i) & 255;
+            if (i3 >= 2 && i4 == 1) {
+                return i - 2;
+            }
+            if (i4 == 0) {
+                i3++;
+            } else {
+                i3 = 0;
+            }
+            i++;
         }
-        throw new ClassCastException();
+        return i2;
     }
 }

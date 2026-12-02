@@ -1,30 +1,17 @@
 package defpackage;
-public final class rud extends afc {
-    public static final Object c = new Object();
-    public Object b;
+public final class rud implements xv7 {
+    public static final rud a = new Object();
 
-    public rud(Object obj) {
-        super((byte) 10);
-        this.b = obj;
+    static {
+        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)));
     }
 
     @Override
-    public final boolean hasNext() {
-        if (this.b != c) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        Object obj = this.b;
-        Object obj2 = c;
-        if (obj != obj2) {
-            this.b = obj2;
-            return obj;
-        }
-        a95.m();
-        return null;
+        throw new ClassCastException();
     }
 }

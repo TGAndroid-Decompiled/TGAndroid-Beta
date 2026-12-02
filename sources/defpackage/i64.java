@@ -1,109 +1,78 @@
 package defpackage;
-public abstract class i64 implements Runnable, Comparable, kq3 {
-    private volatile Object _heap;
-    public long a;
-    public int b = -1;
 
-    public i64(long j) {
-        this.a = j;
+import android.content.Context;
+import android.graphics.DashPathEffect;
+import android.graphics.Paint;
+import android.widget.FrameLayout;
+public abstract class i64 extends FrameLayout {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public int d;
+    public final tm e;
+    public boolean f;
+    public final j64 h;
+
+    public i64(j64 j64Var, Context context) {
+        super(context);
+        this.h = j64Var;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        Paint paint3 = new Paint(1);
+        this.c = paint3;
+        this.e = new tm(this, 0L, 250L, j63.h);
+        this.f = true;
+        setWillNotDraw(false);
+        paint.setColor(-1);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(ol.M(2.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setPathEffect(new DashPathEffect(new float[]{ol.M(10.0f), ol.M(10.0f)}, 0.5f));
+        paint.setShadowLayer(ol.O(0.75f), 0.0f, 0.0f, 1342177280);
+        paint2.setColor(-15033089);
+        paint3.setColor(-1);
+        paint3.setStyle(style);
+        paint3.setStrokeWidth(ol.O(2.66f));
+        paint3.setShadowLayer(ol.O(0.75f), 0.0f, 0.0f, 1342177280);
     }
 
-    public final iwb b() {
-        Object obj = this._heap;
-        if (obj instanceof iwb) {
-            return (iwb) obj;
-        }
-        return null;
-    }
-
-    public final int c(long j, j64 j64Var, k64 k64Var) {
-        i64 i64Var;
-        boolean z;
-        synchronized (this) {
-            if (this._heap == ljd.a) {
-                return 2;
-            }
-            synchronized (j64Var) {
-                i64[] i64VarArr = j64Var.a;
-                if (i64VarArr != null) {
-                    i64Var = i64VarArr[0];
-                } else {
-                    i64Var = null;
-                }
-                int i = k64.s;
-                if (dx.a.getIntVolatile(k64Var, k64.n) != 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (z) {
-                    return 1;
-                }
-                if (i64Var == null) {
-                    j64Var.c = j;
-                } else {
-                    long j2 = i64Var.a;
-                    if (j2 - j < 0) {
-                        j = j2;
-                    }
-                    long j3 = j64Var.c;
-                    if (j - j3 > 0) {
-                        j64Var.c = j;
-                    } else {
-                        j = j3;
-                    }
-                }
-                if (this.a - j < 0) {
-                    this.a = j;
-                }
-                j64Var.a(this);
-                return 0;
-            }
-        }
-    }
-
-    @Override
-    public final int compareTo(Object obj) {
-        int i = ((this.a - ((i64) obj).a) > 0L ? 1 : ((this.a - ((i64) obj).a) == 0L ? 0 : -1));
-        if (i > 0) {
+    public int a(float f, float f2) {
+        float M = ol.M(19.5f);
+        float M2 = ol.M(1.0f) + M;
+        float f3 = M2 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f3;
+        float z = cq1.z(getMeasuredHeight(), f3, 2.0f, M2);
+        if (f > M2 - M && f2 > z - M && f < M2 + M && f2 < z + M) {
             return 1;
         }
-        if (i < 0) {
-            return -1;
+        float f4 = M2 + measuredWidth;
+        if (f > f4 - M && f2 > z - M && f < f4 + M && f2 < z + M) {
+            return 2;
         }
         return 0;
     }
 
-    public final void d(j64 j64Var) {
-        if (this._heap != ljd.a) {
-            this._heap = j64Var;
-        } else {
-            te6.i("Failed requirement.");
-        }
+    public final void b() {
+        j64 j64Var = this.h;
+        jb9 selectionBounds = j64Var.getSelectionBounds();
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) getLayoutParams();
+        layoutParams.leftMargin = (int) selectionBounds.a;
+        layoutParams.topMargin = (int) selectionBounds.b;
+        layoutParams.width = (int) selectionBounds.c;
+        layoutParams.height = (int) selectionBounds.d;
+        setLayoutParams(layoutParams);
+        setRotation(j64Var.getRotation());
+    }
+
+    public float getShowAlpha() {
+        return this.e.d(this.f);
     }
 
     @Override
-    public final void dispose() {
-        j64 j64Var;
-        synchronized (this) {
-            Object obj = this._heap;
-            yd3 yd3Var = ljd.a;
-            if (obj == yd3Var) {
-                return;
-            }
-            if (obj instanceof j64) {
-                j64Var = (j64) obj;
-            } else {
-                j64Var = null;
-            }
-            if (j64Var != null) {
-                j64Var.c(this);
-            }
-            this._heap = yd3Var;
-        }
-    }
-
-    public String toString() {
-        return "Delayed[nanos=" + this.a + ']';
+    public final boolean onTouchEvent(android.view.MotionEvent r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i64.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

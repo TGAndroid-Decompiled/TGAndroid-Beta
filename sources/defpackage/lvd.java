@@ -1,27 +1,18 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-public final class lvd implements Executor {
-    public static final lvd a;
-    public static final lvd[] b;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class lvd extends bp5 {
+    public final Boolean b;
+    public final TaskCompletionSource c;
 
-    static {
-        ?? r0 = new Enum("INSTANCE", 0);
-        a = r0;
-        b = new lvd[]{r0};
-    }
-
-    public static lvd[] values() {
-        return (lvd[]) b.clone();
+    public lvd(Boolean bool, TaskCompletionSource taskCompletionSource) {
+        this.b = bool;
+        this.c = taskCompletionSource;
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        runnable.run();
-    }
-
-    @Override
-    public final String toString() {
-        return "MoreExecutors.directExecutor()";
+    public final void T(Status status) {
+        q6f.a(status, this.b, this.c);
     }
 }

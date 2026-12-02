@@ -1,13 +1,17 @@
 package defpackage;
-public abstract class z7f {
-    public static byte a(long j) {
-        boolean z;
-        if ((j >> 8) == 0) {
-            z = true;
-        } else {
-            z = false;
+public final class z7f implements xv7 {
+    public static final z7f a = new Object();
+
+    static {
+        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-        y1f.d(j, "out of range: %s", z);
-        return (byte) j;
+        throw new ClassCastException();
     }
 }

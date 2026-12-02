@@ -1,71 +1,66 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-public final class t48 extends AnimatorListenerAdapter {
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class t48 implements View.OnTouchListener {
     public final byte a;
-    public final boolean b;
-    public final l58 c;
+    public final b68 b;
 
-    public t48(l58 l58Var, boolean z, byte b) {
+    public t48(b68 b68Var, byte b) {
         this.a = b;
-        this.c = l58Var;
-        this.b = z;
+        this.b = b68Var;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
         byte b = this.a;
-        l58 l58Var = this.c;
+        b68 b68Var = this.b;
         switch (b) {
             case 0:
-                AnimatorSet animatorSet = l58Var.N;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    l58Var.N = null;
-                    return;
+                if (b68Var.getParentActivity() == null) {
+                    return false;
                 }
-                return;
+                if (motionEvent.getAction() == 1) {
+                    h03 h03Var = new h03(null, false);
+                    h03Var.r = new qq6(b68Var, view, (byte) 14);
+                    b68Var.presentFragment(h03Var);
+                }
+                return true;
+            case 1:
+                if (b68Var.getParentActivity() == null) {
+                    return false;
+                }
+                if (motionEvent.getAction() == 1) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(b68Var.getParentActivity());
+                    String M0 = pf6.M0(2131747180, null);
+                    pd pdVar = alertDialog$Builder.a;
+                    pdVar.S = M0;
+                    alertDialog$Builder.e(new CharSequence[]{pf6.M0(2131747222, null), pf6.M0(2131747283, null)}, new o30(b68Var, (byte) 3));
+                    alertDialog$Builder.j(pf6.M0(2131752562, null), null);
+                    b68Var.showDialog(pdVar);
+                }
+                return true;
+            case 2:
+                if (b68Var.getParentActivity() == null) {
+                    return false;
+                }
+                if (motionEvent.getAction() == 1) {
+                    h03 h03Var2 = new h03(null, false);
+                    h03Var2.r = new u48(b68Var, (byte) 2);
+                    b68Var.presentFragment(h03Var2);
+                }
+                return true;
             default:
-                AnimatorSet animatorSet2 = l58Var.N;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    l58Var.N = null;
-                    return;
+                if (b68Var.getParentActivity() == null) {
+                    return false;
                 }
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        l58 l58Var = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = l58Var.N;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    if (!z) {
-                        l58Var.O.setVisibility(4);
-                        return;
-                    } else {
-                        l58Var.M.getContentView().setVisibility(4);
-                        return;
-                    }
+                if (motionEvent.getAction() == 1) {
+                    h03 h03Var3 = new h03(null, false);
+                    h03Var3.r = new u48(b68Var, (byte) 3);
+                    b68Var.presentFragment(h03Var3);
                 }
-                return;
-            default:
-                AnimatorSet animatorSet2 = l58Var.N;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    if (!z) {
-                        l58Var.Q.setVisibility(4);
-                        return;
-                    } else {
-                        l58Var.P.setVisibility(4);
-                        return;
-                    }
-                }
-                return;
+                return true;
         }
     }
 }

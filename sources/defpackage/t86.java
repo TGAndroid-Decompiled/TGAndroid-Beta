@@ -1,29 +1,68 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.EditText;
-public final class t86 extends EditText {
-    public final byte a;
+import android.view.View;
+import java.util.List;
+public final class t86 {
+    public boolean a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public List k;
+    public boolean l;
 
-    public t86(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public final void a(View view) {
+        int b;
+        int size = this.k.size();
+        View view2 = null;
+        int i = Integer.MAX_VALUE;
+        for (int i2 = 0; i2 < size; i2++) {
+            View view3 = ((pd9) this.k.get(i2)).a;
+            bd9 bd9Var = (bd9) view3.getLayoutParams();
+            if (view3 != view && !bd9Var.a.j() && (b = (bd9Var.b() - this.d) * this.e) >= 0 && b < i) {
+                view2 = view3;
+                if (b == 0) {
+                    break;
+                }
+                i = b;
+            }
+        }
+        if (view2 == null) {
+            this.d = -1;
+        } else {
+            this.d = ((bd9) view2.getLayoutParams()).b();
+        }
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
-                }
-                return super.onTouchEvent(motionEvent);
-            default:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
-                }
-                return super.onTouchEvent(motionEvent);
+    public final boolean b(md9 md9Var) {
+        int i = this.d;
+        if (i >= 0 && i < md9Var.b()) {
+            return true;
         }
+        return false;
+    }
+
+    public final View c(dj2 dj2Var) {
+        List list = this.k;
+        if (list != null) {
+            int size = list.size();
+            for (int i = 0; i < size; i++) {
+                View view = ((pd9) this.k.get(i)).a;
+                bd9 bd9Var = (bd9) view.getLayoutParams();
+                if (!bd9Var.a.j() && this.d == bd9Var.b()) {
+                    a(view);
+                    return view;
+                }
+            }
+            return null;
+        }
+        View view2 = dj2Var.k(this.d, Long.MAX_VALUE).a;
+        this.d += this.e;
+        return view2;
     }
 }

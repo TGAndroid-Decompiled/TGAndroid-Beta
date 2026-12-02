@@ -1,32 +1,50 @@
 package defpackage;
 
-import android.graphics.Color;
-import android.os.SystemClock;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public final class kp3 extends CharacterStyle implements UpdateAppearance {
-    public final long a;
-    public long b;
-    public final int c;
-    public final int d;
-    public boolean e;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.LaunchActivity;
+public final class kp3 implements Runnable {
+    public final byte a = 0;
+    public final int b;
+    public final long c;
+    public final boolean d;
+    public final Object e;
+    public final Object f;
 
-    public kp3(long j, int i, int i2) {
-        this.a = j;
-        this.c = i;
-        this.d = i2;
+    public kp3(lp3 lp3Var, boolean z, float[] fArr, long j, int i) {
+        this.e = lp3Var;
+        this.d = z;
+        this.f = fArr;
+        this.c = j;
+        this.b = i;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        long uptimeMillis = SystemClock.uptimeMillis();
-        int f = yn2.f(np3.b(Math.max(0.0f, Math.min(1.0f, ((float) (uptimeMillis - this.a)) / 750.0f))), this.c, this.d);
-        textPaint.setColor(f);
-        long j = this.b;
-        if (j > 0) {
-            float max = 1.0f - Math.max(0.0f, Math.min(1.0f, ((float) (uptimeMillis - j)) / 220.0f));
-            textPaint.setAlpha((int) (Color.alpha(f) * pp1.v(max, max, max, 1.0f)));
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kp3.run():void");
+    }
+
+    public kp3(pj7 pj7Var, long j, List list, boolean z, int i) {
+        this.e = pj7Var;
+        this.c = j;
+        this.f = list;
+        this.d = z;
+        this.b = i;
+    }
+
+    public kp3(pj7 pj7Var, boolean z, String str, long j, int i, String str2) {
+        this.e = pj7Var;
+        this.d = z;
+        this.f = str;
+        this.c = j;
+        this.b = i;
+    }
+
+    public kp3(LaunchActivity launchActivity, TLObject tLObject, int i, long j, boolean z) {
+        this.e = launchActivity;
+        this.f = tLObject;
+        this.b = i;
+        this.c = j;
+        this.d = z;
     }
 }

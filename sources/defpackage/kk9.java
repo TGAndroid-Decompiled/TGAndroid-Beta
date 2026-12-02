@@ -1,67 +1,83 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.Components.AnimatedArrowDrawable;
-public final class kk9 extends gdc {
-    public static final int b = 0;
+import android.widget.FrameLayout;
+public abstract class kk9 extends FrameLayout {
+    public jl0 a;
+    public final se1 b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
 
-    static {
-        gdc.h(new gdc());
+    public kk9(Context context) {
+        super(context);
+        ?? obj = new Object();
+        obj.b = Long.MIN_VALUE;
+        obj.a = -1;
+        this.b = obj;
     }
 
-    @Override
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        boolean z2;
-        float f;
-        lk9 lk9Var = (lk9) view;
-        xk0 xk0Var = (xk0) hdcVar.H;
-        rm9 rm9Var = (rm9) hdcVar.I;
-        xk9 xk9Var = lk9Var.d;
-        boolean z3 = false;
-        if (lk9Var.f != xk0Var) {
-            z2 = true;
+    public final void c(jl0 jl0Var) {
+        this.b.a(jl0Var, new jk9(this, (byte) 0));
+    }
+
+    public int d() {
+        return 0;
+    }
+
+    public void e(int i) {
+        int d;
+        int i2;
+        int i3;
+        int i4;
+        int d2 = l4f.d(this.a);
+        int i5 = 0;
+        if (i <= 0 && d2 <= 0) {
+            d = 0;
         } else {
-            z2 = false;
+            d = d();
         }
-        lk9Var.f = xk0Var;
-        lk9Var.h = rm9Var;
-        TL_iv.PageBlock pageBlock = xk0Var.b;
-        if (pageBlock instanceof TL_iv.pageBlockDetails) {
-            TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) pageBlock;
-            AnimatedArrowDrawable animatedArrowDrawable = lk9Var.c;
-            if (pageblockdetails.open) {
-                f = 0.0f;
+        jl0 jl0Var = this.a;
+        if (jl0Var != null && jl0Var.n) {
+            if (jl0Var.l <= 0) {
+                i2 = 0;
             } else {
-                f = 1.0f;
+                i2 = ol.M(((i4 - 1) << 4) + 10);
             }
-            animatedArrowDrawable.a(f);
-            SpannableStringBuilder r = gr9.r(pageblockdetails.title, null, true);
-            if (!xk0Var.s) {
-                xk0Var.s = true;
-                if (r.length() == 0 || (gr9.q(0, r.length(), r) & 1) != 0) {
-                    z3 = true;
-                }
-                xk0Var.r = z3;
+        } else {
+            i2 = this.e;
+        }
+        jl0 jl0Var2 = this.a;
+        if (jl0Var2 != null && jl0Var2.o) {
+            if (jl0Var2.m > 0) {
+                i5 = ol.M(((i3 - 1) << 4) + 10);
             }
-            xk9Var.setAutoBold(xk0Var.r);
-            if (!z2 && String.valueOf(xk9Var.getText()).equals(gr9.l(pageblockdetails.title))) {
-                return;
-            }
-            xk9Var.setTextSilently(r);
-            xk9Var.f();
+        } else {
+            i5 = this.h;
+        }
+        int i6 = i + d;
+        int i7 = d2 + d;
+        int i8 = this.d;
+        int i9 = this.f;
+        if (pf6.a0) {
+            setPadding(i8 + i7, i2, i9 + i6, i5);
+        } else {
+            setPadding(i8 + i6, i2, i9 + i7, i5);
         }
     }
 
-    @Override
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        return new lk9(context, atbVar);
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+    public final void f(int i, int i2, int i3, int i4) {
+        this.d = i;
+        this.e = i2;
+        this.f = i3;
+        this.h = i4;
+        int i5 = this.c;
+        if (pf6.a0) {
+            setPadding(i, i2, i3 + i5, i4);
+        } else {
+            setPadding(i + i5, i2, i3, i4);
+        }
     }
 }

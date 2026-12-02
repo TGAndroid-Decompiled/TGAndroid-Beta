@@ -1,3 +1,7 @@
 package defpackage;
-public abstract class zmb {
+
+import android.content.BroadcastReceiver;
+public abstract class zmb extends BroadcastReceiver {
+    public static final int a = 0;
+    public static final int b = 0;
 }

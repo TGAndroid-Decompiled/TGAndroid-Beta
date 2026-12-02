@@ -1,3 +1,11 @@
 package defpackage;
-public abstract class lc {
+
+import org.telegram.tgnet.tl.TL_aicompose;
+public final class lc {
+    public boolean a;
+    public boolean b;
+    public String c;
+    public TL_aicompose.InputAiComposeTone d;
+    public String e;
+    public int f;
 }

@@ -1,85 +1,37 @@
 package defpackage;
 
-import android.view.View;
-import java.util.HashMap;
-public abstract class ys2 {
-    public int a = 1;
-    public Object b;
-    public Object c;
+import java.util.List;
+public final class ys2 implements vda {
+    public final vda a;
+    public final js5 b;
 
-    public abstract int a(View view);
-
-    public abstract int b(View view);
-
-    public abstract int c(View view);
-
-    public abstract int d(View view);
-
-    public abstract int e();
-
-    public abstract int f();
-
-    public abstract int g();
-
-    public abstract int h();
-
-    public abstract int i();
-
-    public abstract int j();
-
-    public abstract int k();
-
-    public abstract int l(View view);
-
-    public abstract int m(View view);
-
-    public final void n() {
-        this.a = 2;
+    public ys2(vda vdaVar, List list) {
+        this.a = vdaVar;
+        this.b = js5.q(list);
     }
 
-    public final void o(String str) {
-        this.b = str;
+    @Override
+    public final long e() {
+        return this.a.e();
     }
 
-    public abstract void p(int i);
-
-    public final void q(mt2 mt2Var, bt2 bt2Var) {
-        String str = (String) this.c;
-        if (str != null && !str.isEmpty()) {
-            bt2Var.b = (String) this.c;
-        }
-        HashMap hashMap = mt2Var.a;
-        String str2 = bt2Var.a;
-        if (!hashMap.containsKey(str2)) {
-            if (mt2Var.b.add(bt2Var.e())) {
-                hashMap.put(str2, bt2Var);
-                return;
-            } else {
-                a95.n(bt2Var.e(), "Config storage key used twice: ");
-                return;
-            }
-        }
-        rmb.g(m00.i("Config key registered twice: ", str2));
+    @Override
+    public final boolean f() {
+        return this.a.f();
     }
 
-    public final void r(boolean z, Number number) {
-        if (z) {
-            return;
-        }
-        String s = s();
-        throw new IllegalStateException("Config key " + s + ": default " + number + " is outside its range");
+    @Override
+    public final boolean r(xe6 xe6Var) {
+        return this.a.r(xe6Var);
     }
 
-    public final String s() {
-        String str = (String) this.b;
-        if (str != null && !str.isEmpty()) {
-            return (String) this.b;
-        }
-        rmb.g("Config key without a name");
-        return null;
+    @Override
+    public final long s() {
+        return this.a.s();
     }
 
-    public final void t(String str) {
-        this.c = str;
+    @Override
+    public final void u(long j) {
+        this.a.u(j);
     }
 }

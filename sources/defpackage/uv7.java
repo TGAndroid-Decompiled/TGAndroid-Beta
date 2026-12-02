@@ -1,78 +1,161 @@
 package defpackage;
 
-import java.security.cert.CertificateParsingException;
-import java.security.cert.X509Certificate;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
-import java.util.Locale;
-import java.util.regex.Pattern;
-import javax.net.ssl.HostnameVerifier;
-import javax.net.ssl.SSLException;
-import javax.net.ssl.SSLSession;
-public final class uv7 implements HostnameVerifier {
-    public static final uv7 a = new Object();
-    public static final Pattern b = Pattern.compile("([0-9a-fA-F]*:[0-9a-fA-F:.]*)|([\\d.]+)");
+import java.util.Arrays;
+public final class uv7 {
+    public transient Object[] a;
+    public transient int[] b;
+    public transient int c;
+    public transient int[] d;
+    public transient long[] e;
+    public transient float f;
+    public transient int g;
 
-    public static List a(X509Certificate x509Certificate, int i) {
-        Integer num;
-        String str;
-        ArrayList arrayList = new ArrayList();
-        try {
-            Collection<List<?>> subjectAlternativeNames = x509Certificate.getSubjectAlternativeNames();
-            if (subjectAlternativeNames == null) {
-                return Collections.EMPTY_LIST;
-            }
-            for (List<?> list : subjectAlternativeNames) {
-                if (list != null && list.size() >= 2 && (num = (Integer) list.get(0)) != null && num.intValue() == i && (str = (String) list.get(1)) != null) {
-                    arrayList.add(str);
-                }
-            }
-            return arrayList;
-        } catch (CertificateParsingException unused) {
-            return Collections.EMPTY_LIST;
+    public final void a(int i) {
+        if (i > this.e.length) {
+            f(i);
+        }
+        if (i >= this.g) {
+            g(Math.max(2, Integer.highestOneBit(i - 1) << 1));
         }
     }
 
-    public static boolean b(java.lang.String r18, java.security.cert.X509Certificate r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uv7.b(java.lang.String, java.security.cert.X509Certificate):boolean");
+    public final int b(Object obj) {
+        int c = c(obj);
+        if (c == -1) {
+            return 0;
+        }
+        return this.b[c];
     }
 
-    public static boolean c(String str, String str2) {
-        if (str != null && str.length() != 0 && !str.startsWith(".") && !str.endsWith("..") && str2 != null && str2.length() != 0 && !str2.startsWith(".") && !str2.endsWith("..")) {
-            if (!str.endsWith(".")) {
-                str = str.concat(".");
+    public final int c(Object obj) {
+        int b = zue.b(obj);
+        int[] iArr = this.d;
+        int i = iArr[(iArr.length - 1) & b];
+        while (i != -1) {
+            long j = this.e[i];
+            if (((int) (j >>> 32)) == b && o1f.a(obj, this.a[i])) {
+                return i;
             }
-            if (!str2.endsWith(".")) {
-                str2 = str2.concat(".");
-            }
-            String lowerCase = str2.toLowerCase(Locale.US);
-            if (!lowerCase.contains("*")) {
-                return str.equals(lowerCase);
-            }
-            if (lowerCase.startsWith("*.") && lowerCase.indexOf(42, 1) == -1 && str.length() >= lowerCase.length() && !"*.".equals(lowerCase)) {
-                String substring = lowerCase.substring(1);
-                if (str.endsWith(substring)) {
-                    int length = str.length() - substring.length();
-                    if (length <= 0 || str.lastIndexOf(46, length - 1) == -1) {
-                        return true;
+            i = (int) j;
+        }
+        return -1;
+    }
+
+    public final void d(int i) {
+        boolean z;
+        if (i >= 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        w2f.e("Initial capacity must be non-negative", z);
+        int max = Math.max(i, 2);
+        int highestOneBit = Integer.highestOneBit(max);
+        if (max > ((int) (1.0d * highestOneBit)) && (highestOneBit = highestOneBit << 1) <= 0) {
+            highestOneBit = 1073741824;
+        }
+        int[] iArr = new int[highestOneBit];
+        Arrays.fill(iArr, -1);
+        this.d = iArr;
+        this.f = 1.0f;
+        this.a = new Object[i];
+        this.b = new int[i];
+        long[] jArr = new long[i];
+        Arrays.fill(jArr, -1L);
+        this.e = jArr;
+        this.g = Math.max(1, (int) (highestOneBit * 1.0f));
+    }
+
+    public final void e(int i, Object obj) {
+        long j;
+        if (i > 0) {
+            long[] jArr = this.e;
+            Object[] objArr = this.a;
+            int[] iArr = this.b;
+            int b = zue.b(obj);
+            int[] iArr2 = this.d;
+            int length = (iArr2.length - 1) & b;
+            int i2 = this.c;
+            int i3 = iArr2[length];
+            if (i3 == -1) {
+                iArr2[length] = i2;
+                j = 4294967295L;
+            } else {
+                while (true) {
+                    long j2 = jArr[i3];
+                    j = 4294967295L;
+                    if (((int) (j2 >>> 32)) == b && o1f.a(obj, objArr[i3])) {
+                        int i4 = iArr[i3];
+                        iArr[i3] = i;
+                        return;
                     }
-                    return false;
+                    int i5 = (int) j2;
+                    if (i5 == -1) {
+                        jArr[i3] = (j2 & (-4294967296L)) | (i2 & 4294967295L);
+                        break;
+                    }
+                    i3 = i5;
                 }
-                return false;
             }
-            return false;
+            int i6 = Integer.MAX_VALUE;
+            if (i2 != Integer.MAX_VALUE) {
+                int i7 = i2 + 1;
+                int length2 = this.e.length;
+                if (i7 > length2) {
+                    int max = Math.max(1, length2 >>> 1) + length2;
+                    if (max >= 0) {
+                        i6 = max;
+                    }
+                    if (i6 != length2) {
+                        f(i6);
+                    }
+                }
+                this.e[i2] = (b << 32) | j;
+                this.a[i2] = obj;
+                this.b[i2] = i;
+                this.c = i7;
+                if (i2 >= this.g) {
+                    g(this.d.length << 1);
+                    return;
+                }
+                return;
+            }
+            knb.g("Cannot contain more than Integer.MAX_VALUE elements!");
+            return;
         }
-        return false;
+        of6.i(dn9.k(i, "count must be positive but was: "));
     }
 
-    @Override
-    public final boolean verify(String str, SSLSession sSLSession) {
-        try {
-            return b(str, (X509Certificate) sSLSession.getPeerCertificates()[0]);
-        } catch (SSLException unused) {
-            return false;
+    public final void f(int i) {
+        this.a = Arrays.copyOf(this.a, i);
+        this.b = Arrays.copyOf(this.b, i);
+        long[] jArr = this.e;
+        int length = jArr.length;
+        long[] copyOf = Arrays.copyOf(jArr, i);
+        if (i > length) {
+            Arrays.fill(copyOf, length, i, -1L);
         }
+        this.e = copyOf;
+    }
+
+    public final void g(int i) {
+        if (this.d.length >= 1073741824) {
+            this.g = Integer.MAX_VALUE;
+            return;
+        }
+        int i2 = ((int) (i * this.f)) + 1;
+        int[] iArr = new int[i];
+        Arrays.fill(iArr, -1);
+        long[] jArr = this.e;
+        int i3 = i - 1;
+        for (int i4 = 0; i4 < this.c; i4++) {
+            int i5 = (int) (jArr[i4] >>> 32);
+            int i6 = i5 & i3;
+            int i7 = iArr[i6];
+            iArr[i6] = i4;
+            jArr[i4] = (i5 << 32) | (i7 & 4294967295L);
+        }
+        this.g = i2;
+        this.d = iArr;
     }
 }

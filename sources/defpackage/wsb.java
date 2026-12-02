@@ -1,121 +1,86 @@
 package defpackage;
 
-import android.content.res.ColorStateList;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.RippleDrawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.RectShape;
-import android.graphics.drawable.shapes.RoundRectShape;
-import android.util.StateSet;
-public abstract class wsb {
-    public static final int a = etb.d6;
-    public static float[] b;
+import android.graphics.Bitmap;
+import android.opengl.GLES20;
+import android.opengl.GLUtils;
+import android.os.Build;
+import java.nio.ByteBuffer;
+import java.nio.IntBuffer;
+public final class wsb {
+    public final Bitmap a;
+    public int b;
 
-    public static float[] a(float... fArr) {
-        if (fArr.length == 0) {
-            return new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
-        }
-        return fArr.length == 1 ? new float[]{gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0])} : fArr.length == 2 ? new float[]{gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[1]), gl.M(fArr[1]), gl.M(fArr[1]), gl.M(fArr[1])} : fArr.length == 3 ? new float[]{gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[1]), gl.M(fArr[1]), gl.M(fArr[2]), gl.M(fArr[2]), gl.M(fArr[2]), gl.M(fArr[2])} : fArr.length < 8 ? new float[]{gl.M(fArr[0]), gl.M(fArr[0]), gl.M(fArr[1]), gl.M(fArr[1]), gl.M(fArr[2]), gl.M(fArr[2]), gl.M(fArr[3]), gl.M(fArr[3])} : new float[]{gl.M(fArr[0]), gl.M(fArr[1]), gl.M(fArr[2]), gl.M(fArr[3]), gl.M(fArr[4]), gl.M(fArr[5]), gl.M(fArr[6]), gl.M(fArr[7])};
+    public wsb(Bitmap bitmap) {
+        this.a = bitmap;
     }
 
-    public static int b(int i) {
-        float f;
-        float f2;
-        float f3;
-        float[] fArr = b;
-        if (fArr == null) {
-            fArr = new float[3];
-            b = fArr;
-        }
-        Color.colorToHSV(i, fArr);
-        float[] fArr2 = b;
-        float f4 = fArr2[1];
-        if (f4 > 0.01f) {
-            if (etb.I.o()) {
-                f2 = 0.25f;
-            } else {
-                f2 = -0.25f;
-            }
-            fArr2[1] = Math.min(1.0f, Math.max(0.0f, f4 + f2));
-            float[] fArr3 = b;
-            float f5 = fArr3[2];
-            if (etb.I.o()) {
-                f3 = 0.05f;
-            } else {
-                f3 = -0.05f;
-            }
-            fArr3[2] = Math.min(1.0f, Math.max(0.0f, f5 + f3));
-        } else {
-            float f6 = fArr2[2];
-            if (etb.I.o()) {
-                f = 0.1f;
-            } else {
-                f = -0.1f;
-            }
-            fArr2[2] = Math.min(1.0f, Math.max(0.0f, f6 + f));
-        }
-        return Color.HSVToColor(127, b);
+    public static int b(gsa gsaVar) {
+        int i = (int) gsaVar.a;
+        int i2 = (int) gsaVar.b;
+        int[] iArr = new int[1];
+        GLES20.glGenTextures(1, iArr, 0);
+        int i3 = iArr[0];
+        GLES20.glBindTexture(3553, i3);
+        GLES20.glTexParameteri(3553, 10242, 33071);
+        GLES20.glTexParameteri(3553, 10243, 33071);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        GLES20.glTexImage2D(3553, 0, 6408, i, i2, 0, 6408, 5121, null);
+        return i3;
     }
 
-    public static rf0 c(fu9 fu9Var, int i) {
-        ColorStateList colorStateList = new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i});
-        fu9 fu9Var2 = new fu9((byte) 1);
-        if (fu9.c == null) {
-            Paint paint = new Paint(1);
-            fu9.c = paint;
-            paint.setColor(-1);
-        }
-        fu9Var2.b = fu9.c;
-        return new RippleDrawable(colorStateList, fu9Var, fu9Var2);
-    }
-
-    public static rf0 d(int i, int i2, float... fArr) {
-        ShapeDrawable shapeDrawable;
-        ShapeDrawable shapeDrawable2;
+    public final void a(boolean z) {
+        Bitmap bitmap;
+        int i = this.b;
         if (i != 0) {
-            int i3 = 0;
-            while (true) {
-                if (i3 < Math.min(8, fArr.length)) {
-                    if (fArr[i3] > 0.0f) {
-                        ShapeDrawable shapeDrawable3 = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
-                        shapeDrawable3.getPaint().setColor(i);
-                        shapeDrawable = shapeDrawable3;
-                        break;
-                    }
-                    i3++;
-                } else {
-                    shapeDrawable = new ColorDrawable(i);
-                    break;
-                }
-            }
-        } else {
-            shapeDrawable = null;
-        }
-        int i4 = 0;
-        while (true) {
-            if (i4 < Math.min(8, fArr.length)) {
-                if (fArr[i4] > 0.0f) {
-                    shapeDrawable2 = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
-                    shapeDrawable2.getPaint().setColor(-1);
-                    break;
-                }
-                i4++;
-            } else {
-                shapeDrawable2 = new ShapeDrawable(new RectShape());
-                shapeDrawable2.getPaint().setColor(-1);
-                break;
+            GLES20.glDeleteTextures(1, new int[]{i}, 0);
+            this.b = 0;
+            if (z && (bitmap = this.a) != null && !bitmap.isRecycled()) {
+                bitmap.recycle();
             }
         }
-        return new RippleDrawable(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i2}), shapeDrawable, shapeDrawable2);
     }
 
-    public static rf0 e(int i, float... fArr) {
-        return d(i, b(i), fArr);
-    }
-
-    public static rf0 f(int i, float... fArr) {
-        return e(etb.w0(null, i, false), fArr);
+    public final int c() {
+        int i = this.b;
+        if (i != 0) {
+            return i;
+        }
+        Bitmap bitmap = this.a;
+        if (bitmap == null || bitmap.isRecycled()) {
+            return 0;
+        }
+        int[] iArr = new int[1];
+        GLES20.glGenTextures(1, iArr, 0);
+        int i2 = iArr[0];
+        this.b = i2;
+        GLES20.glBindTexture(3553, i2);
+        GLES20.glTexParameteri(3553, 10242, 33071);
+        GLES20.glTexParameteri(3553, 10243, 33071);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        try {
+            GLUtils.texImage2D(3553, 0, 6408, this.a, 5121, 0);
+        } catch (Exception e) {
+            ve4.g(e, true);
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            int i3 = width * height;
+            int[] iArr2 = new int[i3];
+            this.a.getPixels(iArr2, 0, width, 0, 0, width, height);
+            for (int i4 = 0; i4 < i3; i4++) {
+                int i5 = iArr2[i4];
+                iArr2[i4] = (i5 & (-16711936)) | ((i5 & 255) << 16) | ((i5 >> 16) & 255);
+            }
+            GLES20.glTexImage2D(3553, 0, 6408, width, height, 0, 6408, 5121, IntBuffer.wrap(iArr2));
+        }
+        if (!bitmap.isRecycled() && Build.VERSION.SDK_INT <= 28) {
+            int pixel = bitmap.getPixel(0, 0);
+            ByteBuffer allocateDirect = ByteBuffer.allocateDirect(4);
+            allocateDirect.putInt(((-16711936) & pixel) | ((pixel & 255) << 16) | ((pixel >> 16) & 255)).position(0);
+            GLES20.glTexSubImage2D(3553, 0, 0, 0, 1, 1, 6408, 5121, allocateDirect);
+        }
+        g9f.a();
+        return this.b;
     }
 }

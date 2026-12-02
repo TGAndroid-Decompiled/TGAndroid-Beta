@@ -1,34 +1,58 @@
 package defpackage;
+public final class bid extends lid {
+    public final transient lid r;
 
-import android.util.Log;
-public final class bid extends sgd {
-    public final byte i;
-
-    public bid(is9 is9Var, String str, Object obj, byte b) {
-        super(is9Var, str, obj);
-        this.i = b;
+    public bid(lid lidVar) {
+        super((byte) 3);
+        this.r = lidVar;
     }
 
     @Override
-    public final Object d(String str) {
-        switch (this.i) {
-            case 0:
-                if (yrf.c.matcher(str).matches()) {
-                    return Boolean.TRUE;
-                }
-                if (yrf.d.matcher(str).matches()) {
-                    return Boolean.FALSE;
-                }
-                String str2 = this.b;
-                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
-                sb.append("Invalid boolean value for ");
-                sb.append(str2);
-                sb.append(": ");
-                sb.append(str);
-                Log.e("PhenotypeFlag", sb.toString());
-                return null;
-            default:
-                return str;
+    public final boolean contains(Object obj) {
+        return this.r.contains(obj);
+    }
+
+    @Override
+    public final Object get(int i) {
+        lid lidVar = this.r;
+        rff.a(i, lidVar.size());
+        return lidVar.get((lidVar.size() - 1) - i);
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        lid lidVar = this.r;
+        int lastIndexOf = lidVar.lastIndexOf(obj);
+        if (lastIndexOf < 0) {
+            return -1;
         }
+        return (lidVar.size() - 1) - lastIndexOf;
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        lid lidVar = this.r;
+        int indexOf = lidVar.indexOf(obj);
+        if (indexOf < 0) {
+            return -1;
+        }
+        return (lidVar.size() - 1) - indexOf;
+    }
+
+    @Override
+    public final int size() {
+        return this.r.size();
+    }
+
+    @Override
+    public final lid y() {
+        return this.r;
+    }
+
+    @Override
+    public final lid subList(int i, int i2) {
+        lid lidVar = this.r;
+        rff.b(i, i2, lidVar.size());
+        return lidVar.subList(lidVar.size() - i2, lidVar.size() - i).y();
     }
 }

@@ -1,55 +1,27 @@
 package defpackage;
-public final class wx5 extends y1 {
-    public final vx5 a = new em6();
-    public final StringBuilder b = new StringBuilder();
-    public final int c;
 
-    public wx5(int i) {
-        this.c = i;
+import android.view.View;
+import android.view.ViewGroup;
+public final class wx5 extends m8 {
+    public final ViewGroup o;
+    public final cy5 p;
+
+    public wx5(cy5 cy5Var, View view, ViewGroup viewGroup) {
+        super(view, -2, -2);
+        this.p = cy5Var;
+        this.o = viewGroup;
     }
 
     @Override
-    public final void a(CharSequence charSequence) {
-        StringBuilder sb = this.b;
-        sb.append(charSequence);
-        sb.append('\n');
-    }
-
-    @Override
-    public final void d() {
-        this.a.g = this.b.toString();
-    }
-
-    @Override
-    public final sk0 e() {
-        return this.a;
-    }
-
-    @Override
-    public final tl2 h(tq3 tq3Var) {
-        int i;
-        int i2 = tq3Var.e;
-        String str = tq3Var.a;
-        int length = str.length();
-        if (tq3Var.g < 4) {
-            int i3 = i2;
-            while (true) {
-                if (i3 < length) {
-                    if ('$' != str.charAt(i3)) {
-                        i = i3 - i2;
-                        break;
-                    }
-                    i3++;
-                } else {
-                    i = length - i2;
-                    break;
-                }
-            }
-            int i4 = this.c;
-            if (i == i4 && c1f.b(' ', str, i2 + i4, length) == length) {
-                return new tl2(-1, -1, true);
-            }
+    public final void dismiss() {
+        d(true);
+        ViewGroup viewGroup = this.o;
+        cy5 cy5Var = this.p;
+        cy5Var.w(viewGroup);
+        Runnable runnable = cy5Var.p;
+        if (runnable != null) {
+            runnable.run();
+            cy5Var.p = null;
         }
-        return tl2.a(tq3Var.b);
     }
 }

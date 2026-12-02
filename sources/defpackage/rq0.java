@@ -1,16 +1,10 @@
 package defpackage;
-public abstract class rq0 {
-    public int a() {
-        return 1;
-    }
+public final class rq0 {
+    public final long a;
+    public final int b;
 
-    public long b() {
-        return 0L;
+    public rq0(long j, int i) {
+        this.a = j;
+        this.b = i;
     }
-
-    public int c() {
-        return 0;
-    }
-
-    public abstract String d();
 }

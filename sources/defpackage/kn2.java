@@ -1,10 +1,21 @@
 package defpackage;
-public interface kn2 {
-    void a(boolean z);
 
-    void b();
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+public abstract class kn2 {
+    public static List a(Object obj) {
+        List singletonList = Collections.singletonList(obj);
+        singletonList.getClass();
+        return singletonList;
+    }
 
-    void c(int i, int i2, boolean z);
-
-    int d(int i);
+    public static List b(Object... objArr) {
+        if (objArr.length > 0) {
+            List asList = Arrays.asList(objArr);
+            asList.getClass();
+            return asList;
+        }
+        return a54.a;
+    }
 }

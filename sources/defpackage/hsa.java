@@ -1,84 +1,48 @@
 package defpackage;
-
-import java.util.ArrayList;
-import java.util.Collections;
 public final class hsa {
-    public static final fsa g = new fsa((byte) 0);
-    public static final fsa h = new fsa((byte) 1);
-    public int d;
-    public int e;
-    public int f;
-    public final gsa[] b = new gsa[5];
-    public final ArrayList a = new ArrayList();
-    public int c = -1;
+    public static final hsa c = new hsa(-1, -1);
+    public final int a;
+    public final int b;
 
-    public final void a(float f, int i) {
-        gsa gsaVar;
-        int i2 = this.c;
-        ArrayList arrayList = this.a;
-        if (i2 != 1) {
-            Collections.sort(arrayList, g);
-            this.c = 1;
-        }
-        int i3 = this.f;
-        gsa[] gsaVarArr = this.b;
-        if (i3 > 0) {
-            int i4 = i3 - 1;
-            this.f = i4;
-            gsaVar = gsaVarArr[i4];
-        } else {
-            gsaVar = new Object();
-        }
-        int i5 = this.d;
-        this.d = i5 + 1;
-        gsaVar.a = i5;
-        gsaVar.b = i;
-        gsaVar.c = f;
-        arrayList.add(gsaVar);
-        this.e += i;
-        while (true) {
-            int i6 = this.e;
-            if (i6 > 2000) {
-                int i7 = i6 - 2000;
-                gsa gsaVar2 = (gsa) arrayList.get(0);
-                int i8 = gsaVar2.b;
-                if (i8 <= i7) {
-                    this.e -= i8;
-                    arrayList.remove(0);
-                    int i9 = this.f;
-                    if (i9 < 5) {
-                        this.f = i9 + 1;
-                        gsaVarArr[i9] = gsaVar2;
-                    }
-                } else {
-                    gsaVar2.b = i8 - i7;
-                    this.e -= i7;
-                }
-            } else {
-                return;
-            }
-        }
+    static {
+        new hsa(0, 0);
+        String str = hic.a;
     }
 
-    public final float b() {
-        int i = this.c;
-        ArrayList arrayList = this.a;
-        if (i != 0) {
-            Collections.sort(arrayList, h);
-            this.c = 0;
+    public hsa(int i, int i2) {
+        boolean z;
+        if ((i != -1 && i < 0) || (i2 != -1 && i2 < 0)) {
+            z = false;
+        } else {
+            z = true;
         }
-        float f = 0.5f * this.e;
-        int i2 = 0;
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            gsa gsaVar = (gsa) arrayList.get(i3);
-            i2 += gsaVar.b;
-            if (i2 >= f) {
-                return gsaVar.c;
+        w2f.f(z);
+        this.a = i;
+        this.b = i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == null) {
+            return false;
+        }
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof hsa) {
+            hsa hsaVar = (hsa) obj;
+            if (this.a == hsaVar.a && this.b == hsaVar.b) {
+                return true;
             }
         }
-        if (arrayList.isEmpty()) {
-            return Float.NaN;
-        }
-        return ((gsa) m00.g(1, arrayList)).c;
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        return this.b ^ ((i << 16) | (i >>> 16));
+    }
+
+    public final String toString() {
+        return this.a + "x" + this.b;
     }
 }

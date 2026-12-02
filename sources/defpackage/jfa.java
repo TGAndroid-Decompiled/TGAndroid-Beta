@@ -1,64 +1,33 @@
 package defpackage;
+public final class jfa extends ulb implements av4 {
+    public hu5 a;
+    public lfa b;
+    public ifa c;
+    public cl4 d;
+    public ffa e;
+    public oga f;
+    public byte h;
+    public final lfa n;
+    public final ffa r;
 
-import android.media.session.MediaSession;
-import android.os.Bundle;
-import android.text.TextUtils;
-import j$.util.Objects;
-public final class jfa {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public final int a;
-    public final String b;
-    public final v27 c;
-    public final Bundle d;
-    public final MediaSession.Token e;
-
-    static {
-        String str = mhc.a;
-        f = "0";
-        g = "1";
-        h = "2";
-        i = "3";
-        j = "4";
-        k = "5";
-        l = "6";
-        m = "7";
-        n = "8";
-        o = "9";
+    public jfa(lfa lfaVar, ffa ffaVar, wy2 wy2Var) {
+        super(2, wy2Var);
+        this.n = lfaVar;
+        this.r = ffaVar;
     }
 
-    public jfa(int i2, String str, v27 v27Var, Bundle bundle, MediaSession.Token token) {
-        str.getClass();
-        this.a = i2;
-        this.b = str;
-        this.c = v27Var;
-        this.d = bundle;
-        this.e = token;
+    @Override
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        return new jfa(this.n, this.r, wy2Var);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof jfa) {
-            jfa jfaVar = (jfa) obj;
-            if (this.a == jfaVar.a && TextUtils.equals(this.b, jfaVar.b) && this.c == jfaVar.c && Objects.equals(this.e, jfaVar.e)) {
-                return true;
-            }
-        }
-        return false;
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        return ((jfa) create((rz2) obj, (wy2) obj2)).invokeSuspend(gfc.a);
     }
 
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), 0, 1011001300, 10, this.b, "", null, this.c, this.e, null);
-    }
-
-    public final String toString() {
-        return "SessionToken {pkg=" + this.b + " type=0 libraryVersion=1011001300 interfaceVersion=10 service= IMediaSession=" + this.c + " extras=" + this.d + "}";
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jfa.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

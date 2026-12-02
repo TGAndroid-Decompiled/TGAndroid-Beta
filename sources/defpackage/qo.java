@@ -1,74 +1,35 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.PopupWindow;
-import java.util.WeakHashMap;
-public final class qo extends koc {
-    public final byte a;
-    public final Object b;
+import android.os.Build;
+import java.util.HashSet;
+public abstract class qo {
+    public static final HashSet c = new HashSet();
+    public final String a;
+    public final String b;
 
-    public qo(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public qo(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        c.add(this);
     }
 
-    @Override
-    public final void b() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((po) obj).b.E.setVisibility(0);
-                return;
-            case 1:
-                ap apVar = (ap) obj;
-                apVar.E.setVisibility(0);
-                if (apVar.E.getParent() instanceof View) {
-                    WeakHashMap weakHashMap = pmc.a;
-                    fmc.c((View) apVar.E.getParent());
-                    return;
-                }
-                return;
-            default:
-                return;
+    public boolean a() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            return true;
         }
+        return false;
     }
 
-    @Override
-    public final void c() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ap apVar = ((po) obj).b;
-                apVar.E.setAlpha(1.0f);
-                apVar.H.d(null);
-                apVar.H = null;
-                return;
-            case 1:
-                ap apVar2 = (ap) obj;
-                apVar2.E.setAlpha(1.0f);
-                apVar2.H.d(null);
-                apVar2.H = null;
-                return;
-            default:
-                ap apVar3 = (ap) ((ni2) obj).c;
-                apVar3.E.setVisibility(8);
-                PopupWindow popupWindow = apVar3.F;
-                if (popupWindow != null) {
-                    popupWindow.dismiss();
-                } else if (apVar3.E.getParent() instanceof View) {
-                    WeakHashMap weakHashMap = pmc.a;
-                    fmc.c((View) apVar3.E.getParent());
-                }
-                apVar3.E.e();
-                apVar3.H.d(null);
-                apVar3.H = null;
-                ViewGroup viewGroup = apVar3.K;
-                WeakHashMap weakHashMap2 = pmc.a;
-                fmc.c(viewGroup);
-                return;
+    public boolean b() {
+        HashSet hashSet = oo.a;
+        String str = this.b;
+        if (!hashSet.contains(str)) {
+            String str2 = Build.TYPE;
+            if ((!"eng".equals(str2) && !"userdebug".equals(str2)) || !hashSet.contains(str.concat(":dev"))) {
+                return false;
+            }
+            return true;
         }
+        return true;
     }
 }

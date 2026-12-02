@@ -1,17 +1,33 @@
 package defpackage;
+public final class ht5 extends js5 {
+    public final ss5 c;
 
-import android.content.ClipDescription;
-import android.net.Uri;
-public interface ht5 {
-    Uri f();
+    public ht5(ss5 ss5Var) {
+        this.c = ss5Var;
+    }
 
-    ClipDescription getDescription();
+    @Override
+    public final Object get(int i) {
+        ss5 ss5Var = this.c;
+        switch (ss5Var.d) {
+            case 0:
+                uv7 uv7Var = ((ze9) ss5Var.e).e;
+                w2f.j(i, uv7Var.c);
+                return new tv7(uv7Var, i);
+            default:
+                uv7 uv7Var2 = ((ze9) ss5Var.e).e;
+                w2f.j(i, uv7Var2.c);
+                return uv7Var2.a[i];
+        }
+    }
 
-    void h();
+    @Override
+    public final boolean m() {
+        return this.c.m();
+    }
 
-    Uri i();
-
-    Object k();
-
-    void n();
+    @Override
+    public final int size() {
+        return this.c.size();
+    }
 }

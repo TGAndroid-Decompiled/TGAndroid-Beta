@@ -1,44 +1,79 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class lq1 implements Runnable {
-    public final byte a;
-    public final mq1 b;
+import android.util.SparseIntArray;
+import android.widget.HorizontalScrollView;
+import android.widget.LinearLayout;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class lq1 implements eoc {
+    public final AtomicBoolean a;
+    public final LinearLayout b;
     public final int c;
-    public final boolean d;
-    public final a99 e;
-    public final float f;
-    public final float h;
-    public final o99 n;
+    public final HorizontalScrollView d;
+    public final SparseIntArray e;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout f;
+    public final int[] g;
 
-    public lq1(mq1 mq1Var, int i, boolean z, a99 a99Var, float f, float f2, o99 o99Var, byte b) {
-        this.a = b;
-        this.b = mq1Var;
+    public lq1(AtomicBoolean atomicBoolean, LinearLayout linearLayout, int i, HorizontalScrollView horizontalScrollView, SparseIntArray sparseIntArray, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
+        this.a = atomicBoolean;
+        this.b = linearLayout;
         this.c = i;
-        this.d = z;
-        this.e = a99Var;
-        this.f = f;
-        this.h = f2;
-        this.n = o99Var;
+        this.d = horizontalScrollView;
+        this.e = sparseIntArray;
+        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.g = iArr;
     }
 
     @Override
-    public final void run() {
-        int i;
-        switch (this.a) {
-            case 0:
-                gl.e3(new lq1(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 1), 50L);
-                return;
-            default:
-                ov1 ov1Var = this.b.s;
-                tf0 L6 = ov1Var.L6(this.c, true);
-                if (this.d) {
-                    i = ((e) ov1Var).currentAccount;
-                    k99.d(ov1Var, this.e, L6, null, this.f, this.h, this.n, i, 1);
-                    k99.f();
-                    return;
+    public final void a(int i) {
+        this.f.getSwipeBack().f(this.g[0], this.e.get(i), true);
+    }
+
+    @Override
+    public final void b(float f, int i, int i2) {
+        HorizontalScrollView horizontalScrollView;
+        SparseIntArray sparseIntArray;
+        float f2;
+        if (!this.a.get()) {
+            float f3 = -1.0f;
+            float f4 = -1.0f;
+            int i3 = 0;
+            while (true) {
+                LinearLayout linearLayout = this.b;
+                int childCount = linearLayout.getChildCount();
+                horizontalScrollView = this.d;
+                if (i3 >= childCount) {
+                    break;
                 }
-                return;
+                a99 a99Var = (a99) linearLayout.getChildAt(i3);
+                if (i3 == i) {
+                    f2 = 1.0f - f;
+                } else if (i3 == (i + 1) % this.c) {
+                    f2 = f;
+                } else {
+                    f2 = 0.0f;
+                }
+                a99Var.setOutlineProgress(f2);
+                if (i3 == i) {
+                    f3 = a99Var.getX() - ((horizontalScrollView.getWidth() - a99Var.getWidth()) / 2.0f);
+                }
+                if (i3 == i + 1) {
+                    f4 = a99Var.getX() - ((horizontalScrollView.getWidth() - a99Var.getWidth()) / 2.0f);
+                }
+                i3++;
+            }
+            if (f3 != -1.0f && f4 != -1.0f) {
+                horizontalScrollView.setScrollX((int) jg4.A(f4, f3, f, f3));
+            }
+            int i4 = this.e.get(i, 0);
+            this.f.getSwipeBack().f(this.g[0], (int) ((sparseIntArray.get(i + 1, 0) * f) + ((1.0f - f) * i4)), false);
+        }
+    }
+
+    @Override
+    public final void c(int i) {
+        if (i == 0) {
+            this.a.set(false);
         }
     }
 }

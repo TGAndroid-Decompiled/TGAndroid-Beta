@@ -1,39 +1,29 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.os.Build;
-import android.util.Log;
-import android.view.View;
-import java.lang.reflect.Method;
-import java.util.WeakHashMap;
-public abstract class moc {
-    public static final Method a;
-    public static final boolean b;
+import android.content.Context;
+public final class moc extends voc {
+    public final woc u0;
 
-    static {
+    public moc(woc wocVar, Context context, boolean z, int i, stb stbVar) {
+        super(i, stbVar, context, z);
+        this.u0 = wocVar;
+    }
+
+    @Override
+    public final void f(float f, int i, int i2) {
+        int i3;
         boolean z;
-        if (Build.VERSION.SDK_INT >= 27) {
+        super.f(f, i, i2);
+        if (f <= 0.5f) {
+            i3 = i;
+        } else {
+            i3 = i2;
+        }
+        if (i < i2) {
             z = true;
         } else {
             z = false;
         }
-        b = z;
-        try {
-            Method declaredMethod = View.class.getDeclaredMethod("computeFitSystemWindows", Rect.class, Rect.class);
-            a = declaredMethod;
-            if (!declaredMethod.isAccessible()) {
-                declaredMethod.setAccessible(true);
-            }
-        } catch (NoSuchMethodException unused) {
-            Log.d("ViewUtils", "Could not find method computeFitSystemWindows. Oh well.");
-        }
-    }
-
-    public static boolean a(View view) {
-        WeakHashMap weakHashMap = pmc.a;
-        if (view.getLayoutDirection() == 1) {
-            return true;
-        }
-        return false;
+        this.u0.y(i3, z);
     }
 }

@@ -1,19 +1,14 @@
 package defpackage;
+
+import org.telegram.tgnet.TLRPC;
 public final class ch5 {
-    public boolean a;
-    public boolean b;
-    public sn7 c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
+    public final boolean a;
+    public final TLRPC.TL_messages_stickerSet b;
+    public final hh5 c;
+
+    public ch5(hh5 hh5Var, boolean z, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        this.c = hh5Var;
+        this.a = z;
+        this.b = tL_messages_stickerSet;
+    }
 }

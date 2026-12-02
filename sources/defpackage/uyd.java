@@ -1,17 +1,13 @@
 package defpackage;
-public final class uyd implements hv7 {
-    public static final uyd a = new Object();
+public final class uyd {
+    public final t4e a;
+    public final r74 b;
+    public final iff c;
 
-    static {
-        psb.z(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, new nhd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public uyd(t4e t4eVar, r74 r74Var) {
+        iff c = ugf.c();
+        this.a = t4eVar;
+        this.b = r74Var;
+        this.c = c;
     }
 }

@@ -1,31 +1,17 @@
 package defpackage;
+public abstract class yj5 {
+    public static int[] a() {
+        return new int[]{10000, 3600, 400, 20, -10787210, -8681059, -14341066, 2000, 1800, 280, 10, -2013375, -1482439, -7666429, 500, 900, 200, 7, -1214690, -1214690, -6606592, 250, 600, 150, 4, -1926647, -1926647, -6668800, 100, 300, 110, 3, -12539616, -12539616, -15244800, 50, 120, 80, 2, -12147733, -12147733, -16756594, 10, 60, 60, 1, -6988581, -6988581, -11991141, 0, 30, 30, 0, -6988581, -6988581, -11991141};
+    }
 
-import android.net.Uri;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class yj5 {
-    public final String a;
-    public Uri c;
-    public Uri d;
-    public boolean j;
-    public Boolean o;
-    public String p;
-    public String q;
-    public String t;
-    public final HashMap b = new HashMap();
-    public long e = -9223372036854775807L;
-    public long f = -9223372036854775807L;
-    public long g = -9223372036854775807L;
-    public long h = -9223372036854775807L;
-    public ArrayList i = new ArrayList();
-    public long k = -9223372036854775807L;
-    public long l = -9223372036854775807L;
-    public ArrayList m = new ArrayList();
-    public ArrayList n = new ArrayList();
-    public long r = -9223372036854775807L;
-    public long s = -9223372036854775807L;
-
-    public yj5(String str) {
-        this.a = str;
+    public static int b(int i, int i2, int i3) {
+        int[] iArr = zg7.s1(i).U3;
+        for (int i4 = 0; i4 < iArr.length / 7; i4++) {
+            int i5 = i4 * 7;
+            if (i2 >= iArr[i5]) {
+                return iArr[i5 + 1 + i3];
+            }
+        }
+        return 0;
     }
 }

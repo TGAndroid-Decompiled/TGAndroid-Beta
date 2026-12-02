@@ -1,57 +1,82 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-public final class pga extends gdc {
-    static {
-        gdc.h(new gdc());
-    }
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Iterator;
+public final class pga extends AbstractSet {
+    public final vs5 a;
+    public final vs5 b;
 
-    public static hdc i(String str, CharSequence charSequence, String str2, View.OnClickListener onClickListener, CharSequence charSequence2, View.OnClickListener onClickListener2) {
-        hdc L = hdc.L(pga.class);
-        L.m = str;
-        L.n = charSequence;
-        L.o = str2;
-        L.E = onClickListener;
-        L.p = charSequence2;
-        L.F = onClickListener2;
-        return L;
+    public pga(vs5 vs5Var, vs5 vs5Var2) {
+        this.a = vs5Var;
+        this.b = vs5Var2;
     }
 
     @Override
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        qga qgaVar = (qga) view;
-        CharSequence charSequence = hdcVar.m;
-        CharSequence charSequence2 = hdcVar.n;
-        CharSequence charSequence3 = hdcVar.o;
-        View.OnClickListener onClickListener = hdcVar.E;
-        CharSequence charSequence4 = hdcVar.p;
-        View.OnClickListener onClickListener2 = hdcVar.F;
-        o51 o51Var = qgaVar.e;
-        t96 t96Var = qgaVar.b;
-        int i = 0;
-        t96Var.setText(yw3.m(charSequence, t96Var.getPaint().getFontMetricsInt(), false, null, 0));
-        t96 t96Var2 = qgaVar.c;
-        t96Var2.setText(yw3.m(charSequence2, t96Var2.getPaint().getFontMetricsInt(), false, null, 0));
-        o51 o51Var2 = qgaVar.d;
-        if (TextUtils.isEmpty(charSequence3)) {
-            i = 8;
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void clear() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.a.contains(obj) && this.b.contains(obj)) {
+            return true;
         }
-        o51Var2.setVisibility(i);
-        o51Var2.setText(charSequence3);
-        o51Var2.setOnClickListener(onClickListener);
-        o51Var.setText(charSequence4);
-        o51Var.setOnClickListener(onClickListener2);
-    }
-
-    @Override
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        return new qga(context, atbVar);
-    }
-
-    @Override
-    public final boolean f() {
         return false;
+    }
+
+    @Override
+    public final boolean containsAll(Collection collection) {
+        if (this.a.containsAll(collection) && this.b.containsAll(collection)) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        return Collections.disjoint(this.b, this.a);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new jy5(this);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final int size() {
+        int i = 0;
+        for (Object obj : this.a) {
+            if (this.b.contains(obj)) {
+                i++;
+            }
+        }
+        return i;
     }
 }

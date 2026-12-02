@@ -1,148 +1,78 @@
 package defpackage;
+public final class r7a extends d6 {
+    public final r7 a;
+    public final long b;
+    public final s7a c;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-public final class r7a extends sf0 {
-    public final qh2 s;
-    public TLRPC.TL_help_country w;
-    public final TextPaint x;
-    public final n0a y;
-
-    public r7a(Context context, atb atbVar) {
-        super(context, atbVar);
-        int i;
-        TextPaint textPaint = new TextPaint();
-        this.x = textPaint;
-        this.y = new n0a(this, (byte) 14);
-        textPaint.setTextSize(gl.M(20.0f));
-        this.f.setVisibility(8);
-        this.c.setVisibility(8);
-        qh2 qh2Var = new qh2(21, atbVar, context);
-        this.s = qh2Var;
-        qh2Var.b(etb.B5, etb.j7, etb.C5);
-        qh2Var.setDrawUnchecked(true);
-        qh2Var.setDrawBackgroundAsArc(10);
-        addView(qh2Var);
-        qh2Var.a(false, false);
-        if (ue6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        qh2Var.setLayoutParams(vxe.d(24, 24.0f, i | 16, 13.0f, 0.0f, 14.0f, 0.0f));
+    public r7a(s7a s7aVar, r7 r7Var, long j) {
+        this.c = s7aVar;
+        this.a = r7Var;
+        this.b = j;
     }
 
     @Override
-    public final int a() {
-        return 22;
-    }
-
-    @Override
-    public final boolean b() {
-        return true;
-    }
-
-    @Override
-    public final void c(boolean z, boolean z2) {
-        qh2 qh2Var = this.s;
-        if (qh2Var.getVisibility() == 0) {
-            qh2Var.a(z, z2);
+    public final void b(int i) {
+        boolean w;
+        a8 a8Var;
+        a8 a8Var2;
+        s7a s7aVar = this.c;
+        t2b t2bVar = s7aVar.P1;
+        if (i == 1) {
+            cy5 cy5Var = s7aVar.U1;
+            if (cy5Var != null) {
+                cy5Var.v();
+            }
+            cy5 I = cy5.I(s7aVar.c, s7aVar.H0, this.a);
+            s7aVar.U1 = I;
+            long e = ygc.h(s7aVar.a).e();
+            long j = this.b;
+            if (j == e) {
+                w = true;
+            } else if (j >= 0) {
+                w = false;
+            } else {
+                w = ne2.w(5, zg7.s1(s7aVar.a).M0(Long.valueOf(-j)));
+            }
+            a8 a8Var3 = new a8(0, I.d, I.e, false, false);
+            I.c(a8Var3);
+            I.k();
+            a8 g = I.g();
+            g.setText(pf6.M0(2131750146, null));
+            a8 g2 = I.g();
+            g2.setText(pf6.M0(2131750150, null));
+            a8 g3 = I.g();
+            g3.setText(pf6.M0(2131750145, null));
+            a8 g4 = I.g();
+            g4.setText(pf6.M0(2131750147, null));
+            if (w) {
+                I.k();
+                a8 g5 = I.g();
+                g5.setText(pf6.M0(2131750152, null));
+                a8 g6 = I.g();
+                g6.setText(pf6.M0(2131750151, null));
+                a8Var2 = g6;
+                a8Var = g5;
+            } else {
+                a8Var = null;
+                a8Var2 = null;
+            }
+            q7a q7aVar = new q7a(this, a8Var3, g, g2, g3, g4, w, a8Var, a8Var2);
+            q7aVar.run();
+            a8Var3.setOnClickListener(new w29(this, q7aVar, (byte) 9));
+            oz8.j(g, t2bVar, q7aVar, 1);
+            oz8.j(g2, t2bVar, q7aVar, 2);
+            oz8.j(g3, t2bVar, q7aVar, 4);
+            oz8.j(g4, t2bVar, q7aVar, 8);
+            if (w) {
+                oz8.j(a8Var, t2bVar, q7aVar, 256);
+                oz8.j(a8Var2, t2bVar, q7aVar, 512);
+            }
+            I.j0 = true;
+            I.O = false;
+            I.s = (short) 0;
+            I.c0();
+        } else if (i == -1) {
+            s7aVar.dismiss();
         }
-    }
-
-    @Override
-    public final void d() {
-        int i;
-        float f;
-        float f2;
-        int i2;
-        float f3;
-        float f4;
-        float f5;
-        float f6;
-        boolean z = ue6.a0;
-        int i3 = 3;
-        if (z) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        int i4 = i | 16;
-        if (z) {
-            f = 20.0f;
-        } else {
-            f = 52.0f;
-        }
-        if (z) {
-            f2 = 52.0f;
-        } else {
-            f2 = 20.0f;
-        }
-        this.d.setLayoutParams(vxe.d(-1, -2.0f, i4, f, 0.0f, f2, 0.0f));
-        boolean z2 = ue6.a0;
-        if (z2) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        int i5 = i2 | 16;
-        if (z2) {
-            f3 = 20.0f;
-        } else {
-            f3 = 52.0f;
-        }
-        if (z2) {
-            f4 = 52.0f;
-        } else {
-            f4 = 20.0f;
-        }
-        this.e.setLayoutParams(vxe.d(-1, -2.0f, i5, f3, 0.0f, f4, 0.0f));
-        boolean z3 = ue6.a0;
-        if (z3) {
-            i3 = 5;
-        }
-        int i6 = i3 | 16;
-        if (z3) {
-            f5 = 15.0f;
-        } else {
-            f5 = 20.0f;
-        }
-        if (z3) {
-            f6 = 20.0f;
-        } else {
-            f6 = 15.0f;
-        }
-        this.f.setLayoutParams(vxe.d(22, 22.0f, i6, f5, 0.0f, f6, 0.0f));
-    }
-
-    public final void f() {
-        TLRPC.TL_help_country tL_help_country = this.w;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        CharSequence o = yw3.o(ue6.E0(tL_help_country.iso2), this.x.getFontMetricsInt(), 0, this.y);
-        if (o != null) {
-            spannableStringBuilder.append(o).append((CharSequence) " ");
-            spannableStringBuilder.setSpan(new q7a(16), o.length(), o.length() + 1, 0);
-        } else {
-            spannableStringBuilder.append((CharSequence) " ");
-            spannableStringBuilder.setSpan(new q7a(34), 0, 1, 0);
-        }
-        String i0 = ue6.i0(2131750473, tL_help_country.iso2);
-        if (TextUtils.isEmpty(i0)) {
-            i0 = tL_help_country.default_name;
-        }
-        spannableStringBuilder.append((CharSequence) i0);
-        this.d.k(spannableStringBuilder);
-    }
-
-    public TLRPC.TL_help_country getCountry() {
-        return this.w;
-    }
-
-    @Override
-    public int getFullHeight() {
-        return 44;
     }
 }

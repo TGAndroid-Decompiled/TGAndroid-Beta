@@ -1,39 +1,46 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class w78 extends gdc {
-    public static final int b = 0;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import org.telegram.ui.p;
+public final class w78 implements TextWatcher {
+    public int a = -1;
+    public boolean b;
+    public int c;
+    public final p d;
 
-    static {
-        gdc.h(new gdc());
+    public w78(p pVar) {
+        this.d = pVar;
     }
 
     @Override
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        x78 x78Var = (x78) view;
-        TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) hdcVar.H;
-        h05 h05Var = x78Var.h;
-        d05 d05Var = x78Var.e;
-        x78Var.a = savedStarGift.gift.id;
-        x78Var.setPadding(0, 0, 0, 0);
-        x78Var.c(savedStarGift.gift.getDocument(), savedStarGift.gift);
-        x78Var.b = (TL_stars.starGiftAttributeBackdrop) j2b.i(savedStarGift.gift.attributes, TL_stars.starGiftAttributeBackdrop.class);
-        x78Var.c = (TL_stars.starGiftAttributePattern) j2b.i(savedStarGift.gift.attributes, TL_stars.starGiftAttributePattern.class);
-        d05Var.d(x78Var.b);
-        d05Var.e(x78Var.c);
-        if (h05Var != null) {
-            h05Var.setBackdrop(x78Var.b);
-            String concat = "#".concat(ue6.E(savedStarGift.gift.num, ','));
-            h05Var.b = concat;
-            h05Var.a.h(9, concat, false);
+    public final void afterTextChanged(android.text.Editable r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w78.afterTextChanged(android.text.Editable):void");
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        boolean z = false;
+        if (i2 == 0 && i3 == 1) {
+            if (TextUtils.indexOf((CharSequence) this.d.f[1].getText(), '/') != -1) {
+                z = true;
+            }
+            this.b = z;
+            this.a = 1;
+        } else if (i2 == 1 && i3 == 0) {
+            if (charSequence.charAt(i) == '/' && i > 0) {
+                this.b = false;
+                this.a = 3;
+                this.c = i - 1;
+                return;
+            }
+            this.a = 2;
+        } else {
+            this.a = -1;
         }
-        x78Var.b(hdcVar.e, false);
     }
 
     @Override
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        return new x78(atbVar, context, true);
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

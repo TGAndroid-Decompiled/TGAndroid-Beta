@@ -1,20 +1,25 @@
 package defpackage;
-public final class j93 extends ey2 {
-    public u93 a;
-    public jn7 b;
-    public Object c;
-    public final u93 d;
-    public int e;
 
-    public j93(u93 u93Var, ey2 ey2Var) {
-        super(ey2Var);
-        this.d = u93Var;
+import java.io.IOException;
+public class j93 extends IOException {
+    public final int a;
+
+    public j93(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.e(this);
+    public j93(Exception exc, int i) {
+        super(exc);
+        this.a = i;
+    }
+
+    public j93(String str, int i) {
+        super(str);
+        this.a = i;
+    }
+
+    public j93(String str, Exception exc, int i) {
+        super(str, exc);
+        this.a = i;
     }
 }

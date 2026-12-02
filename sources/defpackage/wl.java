@@ -1,106 +1,42 @@
 package defpackage;
 
-import android.graphics.Rect;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class wl {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public long i;
-    public boolean j;
-    public float k;
-    public final xl l;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class wl implements Runnable {
+    public final byte a;
+    public final zl b;
+    public final ArrayList c;
+    public final HashSet d;
 
-    public wl(xl xlVar) {
-        this.l = xlVar;
+    public wl(zl zlVar, ArrayList arrayList, HashSet hashSet, byte b) {
+        this.a = b;
+        this.b = zlVar;
+        this.c = arrayList;
+        this.d = hashSet;
     }
 
-    public final void a() {
-        float f;
-        long j;
-        xl xlVar = this.l;
-        boolean z = xlVar.f;
-        ArrayList arrayList = xlVar.c;
-        Rect rect = xlVar.b;
-        float f2 = 0.0f;
-        this.h = 0.0f;
-        float b = b();
-        float c = c();
-        for (int i = 0; i < 20; i++) {
-            float b2 = b();
-            float c2 = c();
-            float f3 = 2.1474836E9f;
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                float f4 = ((wl) arrayList.get(i2)).c - b2;
-                float f5 = ((wl) arrayList.get(i2)).d - c2;
-                float f6 = (f5 * f5) + (f4 * f4);
-                if (f6 < f3) {
-                    f3 = f6;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        HashSet hashSet = this.d;
+        ArrayList arrayList = this.c;
+        zl zlVar = this.b;
+        switch (b) {
+            case 0:
+                ol.d3(new wl(zlVar, arrayList, hashSet, (byte) 1));
+                return;
+            default:
+                zlVar.d(arrayList);
+                if (!hashSet.isEmpty()) {
+                    ArrayList<Long> arrayList2 = new ArrayList<>(hashSet);
+                    TLRPC.TL_messages_getCustomEmojiDocuments tL_messages_getCustomEmojiDocuments = new TLRPC.TL_messages_getCustomEmojiDocuments();
+                    tL_messages_getCustomEmojiDocuments.document_id = arrayList2;
+                    ConnectionsManager.getInstance(zlVar.e).sendRequest(tL_messages_getCustomEmojiDocuments, new xl(zlVar, arrayList2, (byte) 0));
+                    return;
                 }
-            }
-            if (f3 > f2) {
-                b = b2;
-                c = c2;
-                f2 = f3;
-            }
+                return;
         }
-        if (z) {
-            f = 0.8f;
-        } else {
-            f = 0.5f;
-        }
-        this.c = b;
-        if (b > rect.width() * f) {
-            this.a = rect.width() * f;
-        } else {
-            float width = rect.width() * f;
-            this.a = width;
-            if (this.c > width) {
-                this.c = width - 0.1f;
-            }
-        }
-        i9d i9dVar = Utilities.c;
-        this.b = m00.B(Math.abs(((int) i9dVar.nextLong()) % 100), 100.0f, rect.height() * 0.1f, rect.height() * 0.45f);
-        if (z) {
-            float B = m00.B(Math.abs(((int) i9dVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
-            this.f = B;
-            this.g = (((Math.abs(((int) i9dVar.nextLong()) % 100) / 100.0f) * 1.5f) + 1.5f) * B;
-            this.d = m00.B(Math.abs(((int) i9dVar.nextLong()) % 100), 100.0f, rect.height() * 0.1f, this.f / 2.0f);
-            this.e = rect.height() + this.f;
-            j = Math.abs(((int) i9dVar.nextLong()) % 600) + 1000;
-            this.i = j;
-        } else {
-            float B2 = m00.B(Math.abs(((int) i9dVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
-            this.f = B2;
-            this.g = (((Math.abs(((int) i9dVar.nextLong()) % 100) / 100.0f) * 0.5f) + 1.5f) * B2;
-            this.d = c;
-            this.e = c + rect.height();
-            j = 1800;
-            this.i = 1800L;
-        }
-        this.i = ((float) j) / 1.75f;
-        this.j = i9dVar.nextBoolean();
-        this.k = ((((int) i9dVar.nextLong()) % 100) / 100.0f) * 20.0f;
-    }
-
-    public final float b() {
-        xl xlVar = this.l;
-        boolean z = xlVar.f;
-        Rect rect = xlVar.b;
-        if (z) {
-            float width = rect.width() * 1.5f;
-            return m00.B(Math.abs(((int) Utilities.c.nextLong()) % 100), 100.0f, width, rect.width() * (-0.25f));
-        }
-        return (Math.abs(((int) Utilities.c.nextLong()) % 100) / 100.0f) * rect.width();
-    }
-
-    public final float c() {
-        return (Math.abs(((int) Utilities.c.nextLong()) % 100) / 100.0f) * this.l.b.height() * 0.5f;
     }
 }

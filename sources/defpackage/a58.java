@@ -1,111 +1,175 @@
 package defpackage;
 
-import android.os.SystemClock;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-public final class a58 implements RequestDelegate {
-    public final boolean a;
-    public final byte[] b;
-    public final TL_account.getPasswordSettings c;
-    public final String d;
-    public final l58 e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.StaticLayout;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class a58 extends FrameLayout {
+    public final byte a;
+    public Object b;
+    public float c;
+    public final KeyEvent.Callback d;
 
-    public a58(l58 l58Var, boolean z, byte[] bArr, TL_account.getPasswordSettings getpasswordsettings, String str) {
-        this.e = l58Var;
-        this.a = z;
-        this.b = bArr;
-        this.c = getpasswordsettings;
-        this.d = str;
-    }
-
-    public final void a() {
-        int i;
-        wn5 wn5Var;
-        wn5 wn5Var2;
-        int i2;
-        l58 l58Var = this.e;
-        if (l58Var.Z == null) {
-            return;
-        }
-        if (!this.a) {
-            i2 = ((e) l58Var).currentAccount;
-            dgc h = dgc.h(i2);
-            byte[] bArr = this.b;
-            byte[] bArr2 = this.e.f1;
-            h.m0 = SystemClock.elapsedRealtime();
-            h.k0 = bArr;
-            h.l0 = bArr2;
-        }
-        int i3 = 0;
-        gl.u1(this.e.Z[0]);
-        l58 l58Var2 = this.e;
-        l58Var2.g1 = true;
-        long j = l58Var2.c;
-        if (j == 0) {
-            i3 = 8;
-        }
-        l58 l58Var3 = new l58(i3, j, l58Var2.h, l58Var2.r, l58Var2.d, l58Var2.e, l58Var2.n, l58Var2.E, l58Var2.K);
-        l58 l58Var4 = this.e;
-        l58Var3.e1 = l58Var4.e1;
-        i = ((e) l58Var4).currentAccount;
-        ((e) l58Var3).currentAccount = i;
-        l58 l58Var5 = this.e;
-        l58Var3.f1 = l58Var5.f1;
-        l58Var3.d1 = l58Var5.d1;
-        l58Var3.c1 = l58Var5.c1;
-        l58Var3.D1 = l58Var5.D1;
-        wn5Var = ((e) l58Var5).parentLayout;
-        if (wn5Var != null) {
-            wn5Var2 = ((e) this.e).parentLayout;
-            if (((ActionBarLayout) wn5Var2).h()) {
-                this.e.i1 = l58Var3;
-                return;
-            }
-        }
-        this.e.presentFragment(l58Var3, true);
-    }
-
-    public final void b() {
-        int i;
-        TL_account.updatePasswordSettings updatepasswordsettings = new TL_account.updatePasswordSettings();
-        l58 l58Var = this.e;
-        TL_account.Password password = l58Var.K;
-        TLRPC.PasswordKdfAlgo passwordKdfAlgo = password.current_algo;
-        if (passwordKdfAlgo instanceof TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
-            updatepasswordsettings.password = yw9.d(this.b, password.srp_id, password.srp_B, (TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) passwordKdfAlgo);
-        }
-        TL_account.passwordInputSettings passwordinputsettings = new TL_account.passwordInputSettings();
-        updatepasswordsettings.new_settings = passwordinputsettings;
-        passwordinputsettings.new_secure_settings = new TLRPC.TL_secureSecretSettings();
-        TLRPC.TL_secureSecretSettings tL_secureSecretSettings = updatepasswordsettings.new_settings.new_secure_settings;
-        tL_secureSecretSettings.secure_secret = new byte[0];
-        tL_secureSecretSettings.secure_algo = new TLRPC.TL_securePasswordKdfAlgoUnknown();
-        TL_account.passwordInputSettings passwordinputsettings2 = updatepasswordsettings.new_settings;
-        passwordinputsettings2.new_secure_settings.secure_secret_id = 0L;
-        passwordinputsettings2.flags |= 4;
-        i = ((e) l58Var).currentAccount;
-        ConnectionsManager.getInstance(i).sendRequest(this.c, new x48(this, (byte) 2));
+    public a58(u39 u39Var, Context context, b51 b51Var) {
+        super(context);
+        this.a = (byte) 3;
+        this.d = u39Var;
+        this.b = b51Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int i;
-        if (tL_error != null) {
-            if ("SRP_ID_INVALID".equals(tL_error.text)) {
-                TL_account.getPassword getpassword = new TL_account.getPassword();
-                i = ((e) this.e).currentAccount;
-                ConnectionsManager.getInstance(i).sendRequest(getpassword, new e91((byte) 7, this, this.a), 8);
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                if (((StaticLayout) this.b) != null) {
+                    canvas.save();
+                    canvas.translate(ol.M(21.0f) + this.c, ((EditTextBoldCursor) callback).getLineY() + ol.M(3.0f));
+                    ((StaticLayout) this.b).draw(canvas);
+                    canvas.restore();
+                    return;
+                }
                 return;
-            }
-            gl.d3(new yu6(this, this.a, tL_error, (byte) 9));
-            return;
+            case 1:
+                if (((StaticLayout) this.b) != null) {
+                    canvas.save();
+                    canvas.translate(ol.M(21.0f) + this.c, ((EditTextBoldCursor) callback).getLineY() + ol.M(3.0f));
+                    ((StaticLayout) this.b).draw(canvas);
+                    canvas.restore();
+                    return;
+                }
+                return;
+            case 2:
+                if (((StaticLayout) this.b) != null) {
+                    canvas.save();
+                    canvas.translate(ol.M(21.0f) + this.c, ((EditTextBoldCursor) callback).getLineY() + ol.M(3.0f));
+                    ((StaticLayout) this.b).draw(canvas);
+                    canvas.restore();
+                    return;
+                }
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
         }
-        Utilities.e.c(new we7(this, tLObject, this.d, this.a, (byte) 8));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        u39 u39Var;
+        byte b = this.a;
+        int i3 = 0;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i) - ol.M(34.0f);
+                StaticLayout p = ((EditTextBoldCursor) callback).p(size);
+                this.b = p;
+                if (p != null) {
+                    int lineCount = p.getLineCount();
+                    if (lineCount > 1) {
+                        i2 = View.MeasureSpec.makeMeasureSpec((((StaticLayout) this.b).getLineBottom(lineCount - 1) - ((StaticLayout) this.b).getLineBottom(0)) + ol.M(64.0f), 1073741824);
+                    }
+                    if (pf6.a0) {
+                        float f = 0.0f;
+                        while (true) {
+                            if (i3 < lineCount) {
+                                if (((StaticLayout) this.b).getLineLeft(i3) != 0.0f) {
+                                    this.c = 0.0f;
+                                } else {
+                                    f = Math.max(f, ((StaticLayout) this.b).getLineWidth(i3));
+                                    if (i3 == lineCount - 1) {
+                                        this.c = size - f;
+                                    }
+                                    i3++;
+                                }
+                            }
+                        }
+                    }
+                }
+                super.onMeasure(i, i2);
+                return;
+            case 1:
+                int size2 = View.MeasureSpec.getSize(i) - ol.M(34.0f);
+                StaticLayout p2 = ((EditTextBoldCursor) callback).p(size2);
+                this.b = p2;
+                if (p2 != null) {
+                    int lineCount2 = p2.getLineCount();
+                    if (lineCount2 > 1) {
+                        i2 = View.MeasureSpec.makeMeasureSpec((((StaticLayout) this.b).getLineBottom(lineCount2 - 1) - ((StaticLayout) this.b).getLineBottom(0)) + ol.M(64.0f), 1073741824);
+                    }
+                    if (pf6.a0) {
+                        float f2 = 0.0f;
+                        while (true) {
+                            if (i3 < lineCount2) {
+                                if (((StaticLayout) this.b).getLineLeft(i3) != 0.0f) {
+                                    this.c = 0.0f;
+                                } else {
+                                    f2 = Math.max(f2, ((StaticLayout) this.b).getLineWidth(i3));
+                                    if (i3 == lineCount2 - 1) {
+                                        this.c = size2 - f2;
+                                    }
+                                    i3++;
+                                }
+                            }
+                        }
+                    }
+                }
+                super.onMeasure(i, i2);
+                return;
+            case 2:
+                int size3 = View.MeasureSpec.getSize(i) - ol.M(34.0f);
+                StaticLayout p3 = ((EditTextBoldCursor) callback).p(size3);
+                this.b = p3;
+                if (p3 != null) {
+                    int lineCount3 = p3.getLineCount();
+                    if (lineCount3 > 1) {
+                        i2 = View.MeasureSpec.makeMeasureSpec((((StaticLayout) this.b).getLineBottom(lineCount3 - 1) - ((StaticLayout) this.b).getLineBottom(0)) + ol.M(64.0f), 1073741824);
+                    }
+                    if (pf6.a0) {
+                        float f3 = 0.0f;
+                        while (true) {
+                            if (i3 < lineCount3) {
+                                if (((StaticLayout) this.b).getLineLeft(i3) != 0.0f) {
+                                    this.c = 0.0f;
+                                } else {
+                                    f3 = Math.max(f3, ((StaticLayout) this.b).getLineWidth(i3));
+                                    if (i3 == lineCount3 - 1) {
+                                        this.c = size3 - f3;
+                                    }
+                                    i3++;
+                                }
+                            }
+                        }
+                    }
+                }
+                super.onMeasure(i, i2);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                o79 o79Var = ((u39) callback).m1;
+                float measuredHeight = (u39Var.l1 / 768.0f) * ((b51) this.b).getMeasuredHeight();
+                if (this.c != measuredHeight) {
+                    this.c = measuredHeight;
+                    ViewGroup.LayoutParams layoutParams = o79Var.getLayoutParams();
+                    int i4 = (int) measuredHeight;
+                    o79Var.getLayoutParams().width = i4;
+                    layoutParams.height = i4;
+                    super.onMeasure(i, i2);
+                    return;
+                }
+                return;
+        }
+    }
+
+    public a58(Context context, EditTextBoldCursor editTextBoldCursor, byte b) {
+        super(context);
+        this.a = b;
+        this.d = editTextBoldCursor;
     }
 }

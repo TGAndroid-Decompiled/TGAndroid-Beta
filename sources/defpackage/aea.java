@@ -1,24 +1,62 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.Switch;
-public final class aea implements View.OnClickListener {
-    public final qz1 a;
-    public final TLRPC.TL_authorization b;
-    public final dea c;
+import java.util.ArrayDeque;
+import java.util.concurrent.Executor;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.logging.Logger;
+public final class aea implements Executor {
+    public static final Logger f = Logger.getLogger(aea.class.getName());
+    public final Executor a;
+    public final ArrayDeque b = new ArrayDeque();
+    public int c = 1;
+    public long d = 0;
+    public final pv4 e = new pv4(this);
 
-    public aea(dea deaVar, qz1 qz1Var, TLRPC.TL_authorization tL_authorization) {
-        this.c = deaVar;
-        this.a = qz1Var;
-        this.b = tL_authorization;
+    public aea(Executor executor) {
+        v2f.h(executor);
+        this.a = executor;
     }
 
     @Override
-    public final void onClick(View view) {
-        Switch r3 = (Switch) this.a.f;
-        r3.c(!r3.h, true);
-        this.b.encrypted_requests_disabled = !r3.h;
-        this.c.z0();
+    public final void execute(Runnable runnable) {
+        v2f.h(runnable);
+        synchronized (this.b) {
+            int i = this.c;
+            if (i != 4 && i != 3) {
+                long j = this.d;
+                boolean z = true;
+                zx9 zx9Var = new zx9(runnable, (byte) 1);
+                this.b.add(zx9Var);
+                this.c = 2;
+                try {
+                    this.a.execute(this.e);
+                    if (this.c == 2) {
+                        synchronized (this.b) {
+                            if (this.d == j && this.c == 2) {
+                                this.c = 3;
+                            }
+                        }
+                        return;
+                    }
+                    return;
+                } catch (Error | RuntimeException e) {
+                    synchronized (this.b) {
+                        int i2 = this.c;
+                        if ((i2 != 1 && i2 != 2) || !this.b.removeLastOccurrence(zx9Var)) {
+                            z = false;
+                        }
+                        if (!(e instanceof RejectedExecutionException) || z) {
+                            throw e;
+                        }
+                    }
+                    return;
+                }
+            }
+            this.b.add(runnable);
+        }
+    }
+
+    public final String toString() {
+        return "SequentialExecutor@" + System.identityHashCode(this) + "{" + this.a + "}";
     }
 }

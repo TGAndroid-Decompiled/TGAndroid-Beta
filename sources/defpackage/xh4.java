@@ -1,73 +1,94 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
+import android.text.TextUtils;
 import android.view.View;
-public final class xh4 extends fd3 {
-    public final fi4 F;
+import org.telegram.tgnet.tl.TL_chatlists;
+public final class xh4 extends ka {
+    public View.OnClickListener c;
+    public String d;
+    public String e;
+    public boolean f;
+    public boolean g;
+    public long h;
+    public String i;
+    public short j;
+    public int k;
+    public boolean l;
+    public TL_chatlists.TL_exportedChatlistInvite m;
 
-    public xh4(fi4 fi4Var) {
-        this.F = fi4Var;
+    public static xh4 b(int i, String str, boolean z) {
+        ?? kaVar = new ka(4, false);
+        kaVar.k = i;
+        kaVar.d = str;
+        kaVar.l = z;
+        return kaVar;
     }
 
-    @Override
-    public final void C(zc9 zc9Var, ed3 ed3Var) {
-        super.C(zc9Var, ed3Var);
-        View view = zc9Var.a;
-        if (view instanceof di4) {
-            di4 di4Var = (di4) view;
-            if (di4Var.x) {
-                ValueAnimator valueAnimator = di4Var.a;
-                if (valueAnimator != null) {
-                    valueAnimator.removeAllListeners();
-                    di4Var.a.removeAllUpdateListeners();
-                    di4Var.a.cancel();
+    public static xh4 c(int i, String str, String str2, boolean z) {
+        ?? kaVar = new ka(1, false);
+        kaVar.g = z;
+        kaVar.d = str;
+        kaVar.i = str2;
+        kaVar.j = i;
+        return kaVar;
+    }
+
+    public static xh4 d(String str) {
+        int i;
+        if (TextUtils.isEmpty(str)) {
+            i = 3;
+        } else {
+            i = 6;
+        }
+        ?? kaVar = new ka(i, false);
+        kaVar.d = str;
+        return kaVar;
+    }
+
+    public final boolean equals(Object obj) {
+        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite;
+        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite2;
+        if (this != obj) {
+            if (obj != null && xh4.class == obj.getClass()) {
+                xh4 xh4Var = (xh4) obj;
+                int i = this.a;
+                if (i == xh4Var.a) {
+                    if (i == 11) {
+                        if (!TextUtils.equals(this.d, xh4Var.d) || !TextUtils.equals(this.e, xh4Var.e)) {
+                            return false;
+                        }
+                    } else if ((i != 0 && i != 1 && i != 3 && i != 4) || TextUtils.equals(this.d, xh4Var.d)) {
+                        int i2 = this.a;
+                        if (i2 == 0) {
+                            if (this.f != xh4Var.f) {
+                                return false;
+                            }
+                        } else if (i2 == 1) {
+                            if (this.h != xh4Var.h || !TextUtils.equals(this.i, xh4Var.i) || this.j != xh4Var.j) {
+                                return false;
+                            }
+                        } else if (i2 == 7 && (tL_exportedChatlistInvite = this.m) != (tL_exportedChatlistInvite2 = xh4Var.m)) {
+                            if (TextUtils.equals(tL_exportedChatlistInvite.url, tL_exportedChatlistInvite2.url)) {
+                                TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite3 = this.m;
+                                boolean z = tL_exportedChatlistInvite3.revoked;
+                                TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite4 = xh4Var.m;
+                                if (z != tL_exportedChatlistInvite4.revoked || !TextUtils.equals(tL_exportedChatlistInvite3.title, tL_exportedChatlistInvite4.title) || this.m.peers.size() != xh4Var.m.peers.size()) {
+                                    return false;
+                                }
+                            } else {
+                                return false;
+                            }
+                        }
+                    } else {
+                        return false;
+                    }
+                } else {
+                    return false;
                 }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat.addUpdateListener(new wh4(di4Var, (byte) 0));
-                ofFloat.addListener(new rh2(di4Var, (byte) 23));
-                di4Var.a = ofFloat;
-                ofFloat.setDuration(this.e);
-                ofFloat.start();
+            } else {
+                return false;
             }
         }
-    }
-
-    @Override
-    public final void f(zc9 zc9Var) {
-        super.f(zc9Var);
-        View view = zc9Var.a;
-        view.setTranslationX(0.0f);
-        if (view instanceof di4) {
-            ((di4) view).a();
-        }
-    }
-
-    @Override
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.s.isEmpty();
-        boolean isEmpty4 = this.q.isEmpty();
-        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.1f);
-            ofFloat.addUpdateListener(new ch4(this, (byte) 2));
-            ofFloat.setDuration(this.e);
-            ofFloat.start();
-        }
-        super.m();
-    }
-
-    @Override
-    public final boolean r(defpackage.zc9 r23, defpackage.e59 r24, int r25, int r26, int r27, int r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xh4.r(zc9, e59, int, int, int, int):boolean");
-    }
-
-    @Override
-    public final void x(zc9 zc9Var) {
-        zc9Var.a.setTranslationX(0.0f);
-        View view = zc9Var.a;
-        if (view instanceof di4) {
-            ((di4) view).a();
-        }
+        return true;
     }
 }

@@ -1,45 +1,41 @@
 package defpackage;
+public final class ea7 implements Runnable {
+    public final byte a;
+    public final ta7 b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-public final class ea7 extends g92 {
-    public final ia7 B0;
-
-    public ea7(ia7 ia7Var, Context context) {
-        super(context, null, false, null);
-        this.B0 = ia7Var;
+    public ea7(ta7 ta7Var, byte b) {
+        this.a = b;
+        this.b = ta7Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        ia7 ia7Var = this.B0;
-        ia7Var.X.i0(ia7Var.c0.getAvatarImageView().getX(), ia7Var.c0.getAvatarImageView().getY(), ia7Var.c0.getAvatarImageView().getWidth(), ia7Var.c0.getAvatarImageView().getHeight());
-        if (ia7Var.Z) {
-            canvas.save();
-            canvas.scale(0.9f, 0.9f, ia7Var.X.r(), ia7Var.X.s());
-            ia7Var.X.h(canvas, null);
-            canvas.restore();
+    public final void run() {
+        byte b = this.a;
+        ta7 ta7Var = this.b;
+        switch (b) {
+            case 0:
+                ta7Var.l();
+                return;
+            case 1:
+                ta7Var.getClass();
+                eva.f(false);
+                eva evaVar = ta7Var.i0;
+                if (evaVar != null) {
+                    evaVar.b(ta7Var.F);
+                }
+                ol.d3(new ea7(ta7Var, (byte) 0));
+                return;
+            case 2:
+                eva.f(false);
+                eva evaVar2 = ta7Var.i0;
+                if (evaVar2 != null) {
+                    evaVar2.b(ta7Var.F);
+                }
+                ol.d3(new ea7(ta7Var, (byte) 3));
+                return;
+            default:
+                ta7Var.k();
+                return;
         }
-        if (ia7Var.Y) {
-            int r = (int) (ia7Var.X.r() - (etb.T0.getIntrinsicWidth() / 2));
-            int s = (int) (ia7Var.X.s() - (etb.T0.getIntrinsicHeight() / 2));
-            Drawable drawable = etb.T0;
-            drawable.setBounds(r, s, drawable.getIntrinsicWidth() + r, etb.T0.getIntrinsicHeight() + s);
-            etb.T0.draw(canvas);
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.B0.X.I();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.B0.X.K();
     }
 }

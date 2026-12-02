@@ -1,14 +1,12 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.view.View;
 public interface l0a {
-    boolean F1(int i);
+    boolean B0(int i, View view);
 
-    fl6 G0();
+    void a(float f);
 
-    void a2(ArrayList arrayList);
+    void c(int i, boolean z);
 
-    fl6 e1();
-
-    void o(int i);
+    void e();
 }

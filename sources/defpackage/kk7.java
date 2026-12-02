@@ -1,22 +1,33 @@
 package defpackage;
-
-import android.os.Build;
-import java.lang.reflect.Method;
 public final class kk7 {
-    public Method a;
-    public Method b;
-    public Method c;
+    public final char a;
+    public final int b;
+    public final kk7 c;
+    public final int d;
 
-    public kk7(Method method, Method method2, Method method3) {
-        this.a = method;
-        this.b = method2;
-        this.c = method3;
-    }
-
-    public static void a() {
-        if (Build.VERSION.SDK_INT < 29) {
-            return;
+    public kk7(char c, zu3 zu3Var, int i, kk7 kk7Var) {
+        char c2;
+        int length;
+        int i2;
+        if (c == 65535) {
+            c2 = 1000;
+        } else {
+            c2 = c;
         }
-        throw new UnsupportedClassVersionError("This function can only be used for API Level < 29.");
+        this.a = c2;
+        this.b = i;
+        this.c = kk7Var;
+        if (c2 == 1000) {
+            length = 1;
+        } else {
+            length = String.valueOf(c).getBytes(zu3Var.a[i].charset()).length;
+        }
+        if (kk7Var == null) {
+            i2 = 0;
+        } else {
+            i2 = kk7Var.b;
+        }
+        length = i2 != i ? length + 3 : length;
+        this.d = kk7Var != null ? length + kk7Var.d : length;
     }
 }

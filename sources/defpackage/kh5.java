@@ -1,124 +1,49 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.CancellationException;
-public final class kh5 extends ty2 implements cf3 {
-    public final Handler c;
-    public final boolean d;
-    public final kh5 e;
+import java.util.ArrayList;
+public final class kh5 implements b1a {
+    public final lh5 a;
 
-    public kh5(Handler handler, boolean z) {
-        kh5 kh5Var;
-        this.c = handler;
-        this.d = z;
-        if (z) {
-            kh5Var = this;
-        } else {
-            kh5Var = new kh5(handler, true);
-        }
-        this.e = kh5Var;
+    public kh5(lh5 lh5Var) {
+        this.a = lh5Var;
     }
 
     @Override
-    public final kq3 a(long j, sxb sxbVar, qy2 qy2Var) {
-        if (j > 4611686018427387903L) {
-            j = 4611686018427387903L;
-        }
-        if (this.c.postDelayed(sxbVar, j)) {
-            return new jh5(this, sxbVar, (byte) 0);
-        }
-        f(qy2Var, sxbVar);
-        return wq7.a;
-    }
-
-    @Override
-    public final void b(long j, jb1 jb1Var) {
-        ewd ewdVar = new ewd(jb1Var, this, (byte) 5);
-        if (j > 4611686018427387903L) {
-            j = 4611686018427387903L;
-        }
-        if (this.c.postDelayed(ewdVar, j)) {
-            jb1Var.u(new r33(this, ewdVar, (byte) 3));
-        } else {
-            f(jb1Var.e, ewdVar);
-        }
-    }
-
-    @Override
-    public final void c(qy2 qy2Var, Runnable runnable) {
-        if (!this.c.post(runnable)) {
-            f(qy2Var, runnable);
-        }
-    }
-
-    @Override
-    public final boolean d(qy2 qy2Var) {
-        if (this.d && uu5.a(Looper.myLooper(), this.c.getLooper())) {
-            return false;
-        }
+    public final boolean C1(int i) {
         return true;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof kh5) {
-            kh5 kh5Var = (kh5) obj;
-            if (kh5Var.c == this.c && kh5Var.d == this.d) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final void f(qy2 qy2Var, Runnable runnable) {
-        CancellationException cancellationException = new CancellationException("The task was rejected, the handler underlying the dispatcher '" + this + "' was closed");
-        gy5 gy5Var = (gy5) qy2Var.get(pi5.c);
-        if (gy5Var != null) {
-            gy5Var.cancel(cancellationException);
-        }
-        wd3 wd3Var = hq3.a;
-        wc3.c.c(qy2Var, runnable);
-    }
-
-    public final int hashCode() {
-        int i;
-        int identityHashCode = System.identityHashCode(this.c);
-        if (this.d) {
-            i = 1231;
-        } else {
-            i = 1237;
-        }
-        return identityHashCode ^ i;
+    @Override
+    public final am6 D0() {
+        return this.a.x.U1;
     }
 
     @Override
-    public final String toString() {
-        kh5 kh5Var;
-        String str;
-        wd3 wd3Var = hq3.a;
-        kh5 kh5Var2 = fm6.a;
-        if (this == kh5Var2) {
-            str = "Dispatchers.Main";
-        } else {
-            try {
-                kh5Var = kh5Var2.e;
-            } catch (UnsupportedOperationException unused) {
-                kh5Var = null;
+    public final am6 a1() {
+        return null;
+    }
+
+    @Override
+    public final void o(int i) {
+        lh5 lh5Var = this.a;
+        mh5 mh5Var = lh5Var.x;
+        if (i >= 0 && i == lh5Var.n && !lh5Var.h) {
+            boolean z = true;
+            int i2 = lh5Var.f - 1;
+            if (mh5Var.p1.getVisibility() != 0) {
+                z = false;
             }
-            if (this == kh5Var) {
-                str = "Dispatchers.Main.immediate";
-            } else {
-                str = null;
+            lh5Var.f();
+            if (lh5Var.f > i2) {
+                mh5Var.E0(i2);
+            }
+            if (!lh5Var.d.e() && mh5Var.j1.W0()) {
+                mh5Var.p1.e(false, z);
             }
         }
-        if (str == null) {
-            String handler = this.c.toString();
-            if (this.d) {
-                return nf4.p(handler, ".immediate");
-            }
-            return handler;
-        }
-        return str;
+    }
+
+    @Override
+    public final void X1(ArrayList arrayList) {
     }
 }

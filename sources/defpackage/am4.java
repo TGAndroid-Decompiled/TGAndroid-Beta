@@ -1,23 +1,27 @@
 package defpackage;
 
-import java.util.List;
-public final class am4 extends gh0 {
-    @Override
-    public final int d() {
-        return 0;
-    }
+import android.app.Application;
+import android.content.Context;
+import android.util.Log;
+public final class am4 {
+    public final cl4 a;
+    public final oga b;
 
-    @Override
-    public final int o() {
-        return 0;
-    }
-
-    @Override
-    public final Object r() {
-        return null;
-    }
-
-    @Override
-    public final void b(long j, long j2, long j3, List list, lp6[] lp6VarArr) {
+    public am4(cl4 cl4Var, oga ogaVar, jz2 jz2Var, mga mgaVar) {
+        cl4Var.getClass();
+        ogaVar.getClass();
+        jz2Var.getClass();
+        mgaVar.getClass();
+        this.a = cl4Var;
+        this.b = ogaVar;
+        Log.d("FirebaseSessions", "Initializing Firebase Sessions 3.0.8.");
+        cl4Var.a();
+        Context applicationContext = cl4Var.a.getApplicationContext();
+        if (applicationContext instanceof Application) {
+            ((Application) applicationContext).registerActivityLifecycleCallbacks(mgaVar);
+            k1e.b(ile.a(jz2Var), new zl4(this, mgaVar, null, (byte) 0));
+            return;
+        }
+        Log.e("FirebaseSessions", "Failed to register lifecycle callbacks, unexpected context " + applicationContext.getClass() + '.');
     }
 }

@@ -1,46 +1,89 @@
 package defpackage;
 public final class yea {
-    public final String a;
-    public final String b;
-    public final int c;
-    public final long d;
-    public final z73 e;
-    public final String f;
-    public final String g;
+    public static final xea Companion = new Object();
+    public final Boolean a;
+    public final Double b;
+    public final Integer c;
+    public final Integer d;
+    public final Long e;
 
-    public yea(String str, String str2, int i, long j, z73 z73Var, String str3, String str4) {
-        str.getClass();
-        str2.getClass();
-        str4.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = j;
-        this.e = z73Var;
-        this.f = str3;
-        this.g = str4;
+    public yea(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        if (31 == (i & 31)) {
+            this.a = bool;
+            this.b = d;
+            this.c = num;
+            this.d = num2;
+            this.e = l;
+            return;
+        }
+        p2f.a(i, 31, wea.a.d());
+        throw null;
     }
 
     public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof yea) {
-                yea yeaVar = (yea) obj;
-                if (!uu5.a(this.a, yeaVar.a) || !uu5.a(this.b, yeaVar.b) || this.c != yeaVar.c || this.d != yeaVar.d || !this.e.equals(yeaVar.e) || !this.f.equals(yeaVar.f) || !uu5.a(this.g, yeaVar.g)) {
-                    return false;
-                }
-                return true;
-            }
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof yea)) {
             return false;
         }
-        return true;
+        yea yeaVar = (yea) obj;
+        if (pv5.a(this.a, yeaVar.a) && pv5.a(this.b, yeaVar.b) && pv5.a(this.c, yeaVar.c) && pv5.a(this.d, yeaVar.d) && pv5.a(this.e, yeaVar.e)) {
+            return true;
+        }
+        return false;
     }
 
     public final int hashCode() {
-        long j = this.d;
-        return this.g.hashCode() + et2.j((this.e.hashCode() + ((((et2.j(this.a.hashCode() * 31, 31, this.b) + this.c) * 31) + ((int) (j ^ (j >>> 32)))) * 31)) * 31, 31, this.f);
+        int hashCode;
+        int hashCode2;
+        int hashCode3;
+        int hashCode4;
+        int i = 0;
+        Boolean bool = this.a;
+        if (bool == null) {
+            hashCode = 0;
+        } else {
+            hashCode = bool.hashCode();
+        }
+        int i2 = hashCode * 31;
+        Double d = this.b;
+        if (d == null) {
+            hashCode2 = 0;
+        } else {
+            hashCode2 = d.hashCode();
+        }
+        int i3 = (i2 + hashCode2) * 31;
+        Integer num = this.c;
+        if (num == null) {
+            hashCode3 = 0;
+        } else {
+            hashCode3 = num.hashCode();
+        }
+        int i4 = (i3 + hashCode3) * 31;
+        Integer num2 = this.d;
+        if (num2 == null) {
+            hashCode4 = 0;
+        } else {
+            hashCode4 = num2.hashCode();
+        }
+        int i5 = (i4 + hashCode4) * 31;
+        Long l = this.e;
+        if (l != null) {
+            i = l.hashCode();
+        }
+        return i5 + i;
     }
 
     public final String toString() {
-        return "SessionInfo(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", eventTimestampUs=" + this.d + ", dataCollectionStatus=" + this.e + ", firebaseInstallationId=" + this.f + ", firebaseAuthenticationToken=" + this.g + ')';
+        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
+    }
+
+    public yea(Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        this.a = bool;
+        this.b = d;
+        this.c = num;
+        this.d = num2;
+        this.e = l;
     }
 }

@@ -1,10 +1,37 @@
 package defpackage;
-public final class jm {
-    public final byte a;
-    public final Object b;
 
-    public jm(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+import android.graphics.Rect;
+import android.text.Layout;
+import android.view.View;
+import java.lang.ref.WeakReference;
+public final class jm implements lm {
+    public final WeakReference a;
+    public final boolean b;
+    public Layout c;
+    public om d;
+    public Rect e;
+    public dm f;
+    public ox3 h;
+    public boolean n;
+    public float r;
+    public float s;
+    public boolean w;
+
+    public jm(View view, boolean z) {
+        this.a = new WeakReference(view);
+        this.b = z;
+    }
+
+    @Override
+    public final void invalidate() {
+        View view = (View) this.a.get();
+        if (view == null) {
+            return;
+        }
+        if (this.b && view.getParent() != null) {
+            ((View) view.getParent()).invalidate();
+        } else {
+            view.invalidate();
+        }
     }
 }

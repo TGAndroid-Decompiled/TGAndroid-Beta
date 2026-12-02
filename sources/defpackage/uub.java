@@ -1,116 +1,136 @@
 package defpackage;
 
 import android.graphics.drawable.Drawable;
+import android.util.SparseArray;
 import android.view.View;
-import org.telegram.ui.Components.p;
-public final class uub implements View.OnClickListener {
-    public final byte a;
-    public int b = 0;
-    public final uvb c;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+public final class uub implements lv2 {
+    public final IdentityHashMap a = new IdentityHashMap();
+    public boolean b;
+    public boolean c;
+    public HashSet d;
+    public boolean e;
 
-    public uub(uvb uvbVar, byte b) {
-        this.a = b;
-        this.c = uvbVar;
+    public final void a() {
+        this.a.clear();
+        this.d = null;
+        this.e = false;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        uvb uvbVar = this.c;
-        switch (b) {
-            case 0:
-                uvbVar.H0.setRotation(this.b);
-                this.b -= 45;
-                uvbVar.H0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(q53.g).start();
-                kvb[] kvbVarArr = uvbVar.y0;
-                kvb kvbVar = kvbVarArr[0];
-                if (kvbVar != null) {
-                    Drawable background = kvbVar.getBackground();
-                    if (background instanceof tk7) {
-                        ((tk7) background).v(false);
-                    } else {
-                        ctb ctbVar = uvbVar.w;
-                        if (uvbVar.b == 2) {
-                            uvbVar.j1 += 45;
-                            while (true) {
-                                int i = uvbVar.j1;
-                                if (i >= 360) {
-                                    uvbVar.j1 = i - 360;
-                                } else {
-                                    uvbVar.f1(uvbVar.b1, 0, true);
-                                }
-                            }
-                        } else if (ctbVar != null) {
-                            ctbVar.n += 45;
-                            while (true) {
-                                int i2 = ctbVar.n;
-                                if (i2 >= 360) {
-                                    ctbVar.n = i2 - 360;
-                                } else {
-                                    etb.r1(false, false);
-                                }
-                            }
+    public final void accept(Object obj) {
+        b((View) obj);
+    }
+
+    public final void b(View view) {
+        hd9 recycledViewPool;
+        if (view != null && this.a.put(view, Boolean.TRUE) == null) {
+            int i = 0;
+            if (!this.c) {
+                if (view instanceof ptb) {
+                    try {
+                        ((ptb) view).updateColors();
+                    } catch (Exception e) {
+                        ve4.g(e, true);
+                    }
+                }
+                try {
+                    vub.a0(view);
+                } catch (Exception e2) {
+                    ve4.g(e2, true);
+                }
+                Drawable background = view.getBackground();
+                if (background instanceof ptb) {
+                    try {
+                        ((ptb) background).updateColors();
+                    } catch (Exception e3) {
+                        ve4.g(e3, true);
+                    }
+                    background.invalidateSelf();
+                }
+                Drawable foreground = view.getForeground();
+                if (foreground instanceof ptb) {
+                    try {
+                        ((ptb) foreground).updateColors();
+                    } catch (Exception e4) {
+                        ve4.g(e4, true);
+                    }
+                    foreground.invalidateSelf();
+                }
+                view.invalidate();
+            } else {
+                HashSet hashSet = this.d;
+                if (view instanceof ptb) {
+                    ((ptb) view).addColorKeys(hashSet);
+                }
+                qub o = vub.o(view, false);
+                if (o != null) {
+                    for (int i2 = 0; i2 < 6; i2++) {
+                        pub pubVar = o.a[i2];
+                        if (pubVar != null) {
+                            vub.f(pubVar, hashSet);
                         }
                     }
-                }
-                kvb kvbVar2 = kvbVarArr[1];
-                if (kvbVar2 != null) {
-                    Drawable background2 = kvbVar2.getBackground();
-                    if (background2 instanceof tk7) {
-                        ((tk7) background2).v(false);
-                        return;
+                    if (o.b != null) {
+                        for (int i3 = 0; i3 < o.b.size(); i3++) {
+                            vub.f((pub) o.b.get(i3), hashSet);
+                        }
                     }
-                    return;
-                }
-                return;
-            default:
-                ssb ssbVar = uvbVar.T;
-                uvbVar.I0.setRotation(this.b);
-                this.b -= 45;
-                uvbVar.I0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(q53.g).start();
-                ctb ctbVar2 = uvbVar.w;
-                if (ctbVar2.i) {
-                    if (ssbVar.j() != null) {
-                        ssbVar.j().v(false);
-                        return;
+                    if (o.c != null) {
+                        for (int i4 = 0; i4 < o.c.size(); i4++) {
+                            vub.f((pub) o.c.get(i4), hashSet);
+                        }
                     }
-                    return;
-                }
-                int i3 = ctbVar2.h;
-                int i4 = ctbVar2.e;
-                if (i3 != 0) {
-                    if (i4 == 0) {
-                        i4 = ctbVar2.c;
+                    pub pubVar2 = o.e;
+                    if (pubVar2 != null) {
+                        vub.f(pubVar2, hashSet);
                     }
-                    ctbVar2.e = ctbVar2.f;
-                    ctbVar2.f = ctbVar2.g;
-                    ctbVar2.g = i3;
-                    ctbVar2.h = i4;
-                    i3 = i4;
-                } else {
-                    if (i4 == 0) {
-                        i4 = ctbVar2.c;
+                    pub pubVar3 = o.f;
+                    if (pubVar3 != null) {
+                        vub.f(pubVar3, hashSet);
                     }
-                    ctbVar2.e = ctbVar2.f;
-                    ctbVar2.f = ctbVar2.g;
-                    ctbVar2.g = i4;
                 }
-                uvbVar.X.e(i3, 3);
-                uvbVar.X.e(ctbVar2.g, 2);
-                uvbVar.X.e(ctbVar2.f, 1);
-                p pVar = uvbVar.X;
-                int i5 = ctbVar2.e;
-                if (i5 == 0) {
-                    i5 = ctbVar2.c;
+            }
+            if (view instanceof RecyclerView) {
+                RecyclerView recyclerView = (RecyclerView) view;
+                boolean z = this.b;
+                for (int i5 = 0; i5 < recyclerView.getChildCount(); i5++) {
+                    b(recyclerView.getChildAt(i5));
                 }
-                pVar.e(i5, 0);
-                uvbVar.M0[1].b(0, ctbVar2.e);
-                uvbVar.M0[1].b(1, ctbVar2.f);
-                uvbVar.M0[1].b(2, ctbVar2.g);
-                uvbVar.M0[1].b(3, ctbVar2.h);
-                etb.r1(true, true);
-                uvbVar.w0.l1();
-                return;
+                for (int i6 = 0; i6 < recyclerView.getHiddenChildCount(); i6++) {
+                    b(recyclerView.X(i6));
+                }
+                for (int i7 = 0; i7 < recyclerView.getAttachedScrapChildCount(); i7++) {
+                    b(recyclerView.P(i7));
+                }
+                for (int i8 = 0; i8 < recyclerView.getCachedChildCount(); i8++) {
+                    b(recyclerView.Q(i8));
+                }
+                if (z && (recycledViewPool = recyclerView.getRecycledViewPool()) != null) {
+                    ArrayList arrayList = new ArrayList();
+                    SparseArray sparseArray = recycledViewPool.a;
+                    for (int i9 = 0; i9 < sparseArray.size(); i9++) {
+                        ArrayList arrayList2 = ((gd9) sparseArray.valueAt(i9)).a;
+                        for (int i10 = 0; i10 < arrayList2.size(); i10++) {
+                            arrayList.add(((pd9) arrayList2.get(i10)).a);
+                        }
+                    }
+                    while (i < arrayList.size()) {
+                        b((View) arrayList.get(i));
+                        i++;
+                    }
+                }
+            } else if (view instanceof ViewGroup) {
+                ViewGroup viewGroup = (ViewGroup) view;
+                while (i < viewGroup.getChildCount()) {
+                    b(viewGroup.getChildAt(i));
+                    i++;
+                }
+            }
         }
     }
 }

@@ -1,47 +1,32 @@
 package defpackage;
-public final class ju7 implements i06 {
-    public final i06 a;
-    public final nda b;
 
-    public ju7(i06 i06Var) {
-        i06Var.getClass();
-        this.a = i06Var;
-        this.b = new nda(i06Var.d());
+import java.util.function.ToDoubleFunction;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class ju7 implements ToDoubleFunction {
+    public final byte a;
+
+    public ju7(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void b(m30 m30Var, Object obj) {
-        if (obj != null) {
-            m30Var.j(this.a, obj);
-        } else {
-            m30Var.g();
+    public final double applyAsDouble(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 1:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 2:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 3:
+                return ywa.U0((TL_stars.starGiftAttributeBackdrop) obj);
+            case 4:
+                return ywa.U0((TL_stars.starGiftAttributePattern) obj);
+            case 5:
+                return ywa.U0((TL_stars.starGiftAttributeModel) obj);
+            default:
+                return ((dmc) obj).a;
         }
-    }
-
-    @Override
-    public final Object c(qqf qqfVar) {
-        if (qqfVar.i()) {
-            return qqfVar.l(this.a);
-        }
-        return null;
-    }
-
-    @Override
-    public final mda d() {
-        return this.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && ju7.class == obj.getClass() && uu5.a(this.a, ((ju7) obj).a)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
     }
 }

@@ -1,20 +1,19 @@
 package defpackage;
-public final class l93 extends ey2 {
-    public u93 a;
-    public int b;
-    public Object c;
-    public final u93 d;
-    public int e;
 
-    public l93(u93 u93Var, ey2 ey2Var) {
-        super(ey2Var);
-        this.d = u93Var;
-    }
+import android.net.Uri;
+import java.util.Map;
+public final class l93 {
+    public Uri a;
+    public byte b;
+    public byte[] c;
+    public Map d;
+    public long e;
+    public long f;
+    public String g;
+    public byte h;
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= Integer.MIN_VALUE;
-        return this.d.f(this);
+    public final m93 a() {
+        w2f.l(this.a, "The uri must be set.");
+        return new m93(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h);
     }
 }

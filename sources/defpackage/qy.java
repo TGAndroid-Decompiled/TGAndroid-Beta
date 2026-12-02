@@ -1,88 +1,78 @@
 package defpackage;
 
-import java.util.Map;
-public final class qy implements Map.Entry, Cloneable {
-    public String a;
-    public String b;
-    public ry c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+public final class qy extends AnimatorListenerAdapter {
+    public final byte a;
+    public final w22 b;
 
-    public final Object clone() {
-        try {
-            return (qy) super.clone();
-        } catch (CloneNotSupportedException e) {
-            rmb.h(e);
-            return null;
+    public qy(w22 w22Var, byte b) {
+        this.a = b;
+        this.b = w22Var;
+    }
+
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        w22 w22Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = w22Var.y;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    w22Var.y = null;
+                    w22Var.E = (byte) 0;
+                    return;
+                }
+                return;
+            case 1:
+            default:
+                super.onAnimationCancel(animator);
+                return;
+            case 2:
+                AnimatorSet animatorSet2 = w22Var.y;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    w22Var.y = null;
+                    w22Var.E = (byte) 0;
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void onAnimationEnd(Animator animator) {
+        nva nvaVar;
+        byte b = this.a;
+        w22 w22Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = w22Var.y;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    w22Var.y = null;
+                    w22Var.E = (byte) 0;
+                    ol.d3(new c1(this, (byte) 28));
+                }
+                es7.e().k(100, 512);
+                return;
+            case 1:
+                if (w22Var.A3 == animator) {
+                    w22Var.A3 = null;
+                    return;
+                }
+                return;
+            default:
+                AnimatorSet animatorSet2 = w22Var.y;
+                if (animatorSet2 != null && animatorSet2.equals(animator) && (nvaVar = w22Var.R3) != null && !nvaVar.f) {
+                    po1 po1Var = w22Var.T3;
+                    w22Var.T3 = null;
+                    if (po1Var != null) {
+                        po1Var.run();
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        if (obj != null && qy.class == obj.getClass()) {
-            qy qyVar = (qy) obj;
-            String str = this.a;
-            String str2 = qyVar.a;
-            if (str == null ? str2 != null : !str.equals(str2)) {
-                return false;
-            }
-            String str3 = this.b;
-            String str4 = qyVar.b;
-            if (str3 != null) {
-                return str3.equals(str4);
-            }
-            if (str4 == null) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override
-    public final int hashCode() {
-        int i;
-        String str = this.a;
-        int i2 = 0;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        int i3 = i * 31;
-        String str2 = this.b;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        }
-        return i3 + i2;
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        String str;
-        String str2 = (String) obj;
-        ry ryVar = this.c;
-        String str3 = this.a;
-        int h = ryVar.h(str3);
-        String str4 = "";
-        if (h != -1 && (str = ryVar.c[h]) != null) {
-            str4 = str;
-        }
-        int h2 = ryVar.h(str3);
-        if (h2 != -1) {
-            ryVar.c[h2] = str2;
-        }
-        this.b = str2;
-        return str4;
     }
 }

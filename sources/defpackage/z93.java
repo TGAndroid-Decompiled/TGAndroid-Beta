@@ -1,66 +1,49 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class z93 implements fb9, ed {
-    public final da3 a;
+import java.io.File;
+public final class z93 extends ulb implements av4 {
+    public final byte a;
+    public byte b;
+    public Object c;
+    public Object d;
+    public final Object e;
 
-    public z93(da3 da3Var) {
-        this.a = da3Var;
+    public z93(Object obj, wy2 wy2Var, byte b) {
+        super(2, wy2Var);
+        this.a = b;
+        this.e = obj;
     }
 
     @Override
-    public final void r(hd hdVar, int i) {
-        int i2;
-        int i3;
-        int i4;
-        da3 da3Var = this.a;
-        ga3 ga3Var = da3Var.w3;
-        ArrayList arrayList = da3Var.n3;
-        arrayList.clear();
-        int i5 = 0;
-        while (true) {
-            ca3[] ca3VarArr = da3Var.o3;
-            if (i5 >= ca3VarArr.length) {
-                i2 = ((e) ga3Var).currentAccount;
-                a7b.c(i2).l(0);
-                i3 = ((e) ga3Var).currentAccount;
-                a7b.c(i3).l(1);
-                i4 = ((e) ga3Var).currentAccount;
-                a7b.c(i4).l(2);
-                da3Var.f3 = true;
-                da3Var.I1();
-                da3Var.J1(true);
-                return;
-            }
-            ca3 ca3Var = ca3VarArr[i5];
-            if (ca3Var.c > 0) {
-                arrayList.add(Integer.valueOf(ca3Var.d));
-            }
-            i5++;
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        byte b = this.a;
+        Object obj2 = this.e;
+        switch (b) {
+            case 0:
+                z93 z93Var = new z93((na3) obj2, wy2Var, (byte) 0);
+                z93Var.c = obj;
+                return z93Var;
+            default:
+                z93 z93Var2 = new z93((File) obj2, wy2Var, (byte) 1);
+                z93Var2.c = obj;
+                return z93Var2;
         }
     }
 
     @Override
-    public final int run() {
-        da3 da3Var = this.a;
-        ArrayList arrayList = da3Var.k3;
-        int i = 0;
-        while (true) {
-            if (i < arrayList.size()) {
-                if (((y93) arrayList.get(i)).a == 5) {
-                    break;
-                }
-                i++;
-            } else {
-                i = -1;
-                break;
-            }
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        gfc gfcVar = gfc.a;
+        switch (b) {
+            case 0:
+                return ((z93) create((gp4) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+            default:
+                return ((z93) create((bu8) obj, (wy2) obj2)).invokeSuspend(gfcVar);
         }
-        if (i < 0) {
-            return -1;
-        }
-        da3Var.h3.g1(i, gl.M(60.0f));
-        return i;
+    }
+
+    @Override
+    public final java.lang.Object invokeSuspend(java.lang.Object r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z93.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

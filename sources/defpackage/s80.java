@@ -1,56 +1,24 @@
 package defpackage;
+public final class s80 implements xv7 {
+    public static final s80 a = new Object();
+    public static final ld4 b = ld4.c("sessionId");
+    public static final ld4 c = ld4.c("firstSessionId");
+    public static final ld4 d = ld4.c("sessionIndex");
+    public static final ld4 e = ld4.c("eventTimestampUs");
+    public static final ld4 f = ld4.c("dataCollectionStatus");
+    public static final ld4 g = ld4.c("firebaseInstallationId");
+    public static final ld4 h = ld4.c("firebaseAuthenticationToken");
 
-import java.util.List;
-public final class s80 extends i03 {
-    public final List a;
-    public final String b;
-
-    public s80(String str, List list) {
-        this.a = list;
-        this.b = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof i03) {
-                s80 s80Var = (s80) ((i03) obj);
-                if (this.a.equals(s80Var.a)) {
-                    String str = s80Var.b;
-                    String str2 = this.b;
-                    if (str2 == null) {
-                        if (str == null) {
-                            return true;
-                        }
-                        return false;
-                    } else if (str2.equals(str)) {
-                        return true;
-                    } else {
-                        return false;
-                    }
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2 = (this.a.hashCode() ^ 1000003) * 1000003;
-        String str = this.b;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
-        }
-        return hashCode2 ^ hashCode;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("FilesPayload{files=");
-        sb.append(this.a);
-        sb.append(", orgId=");
-        return m00.k(sb, this.b, "}");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        nfa nfaVar = (nfa) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, nfaVar.a);
+        yv7Var.a(c, nfaVar.b);
+        yv7Var.e(d, nfaVar.c);
+        yv7Var.g(e, nfaVar.d);
+        yv7Var.a(f, nfaVar.e);
+        yv7Var.a(g, nfaVar.f);
+        yv7Var.a(h, nfaVar.g);
     }
 }

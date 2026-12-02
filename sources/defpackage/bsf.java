@@ -1,26 +1,18 @@
 package defpackage;
-public final class bsf extends ohf {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public interface bsf {
+    void a(Object obj);
 
-    public bsf(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
-    }
+    boolean b(dqf dqfVar, dqf dqfVar2);
 
-    @Override
-    public final Object get(int i) {
-        ecf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
+    void c(Object obj, Object obj2);
 
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
-    }
+    int d(dqf dqfVar);
+
+    int e(dqf dqfVar);
+
+    boolean f(Object obj);
+
+    void g(Object obj, hxd hxdVar);
+
+    dqf zzc();
 }

@@ -1,100 +1,75 @@
 package defpackage;
 
-import android.view.View;
-import java.util.HashMap;
-public final class g7a extends zy0 implements kr7 {
-    public final w84 O1;
-    public final o51 P1;
-    public final xab Q1;
-    public final HashMap R1;
-    public final int S1;
-    public int T1;
-    public qec U1;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class g7a implements TextWatcher {
+    public final f1a a = new f1a(this, (byte) 12);
+    public final n7a b;
 
-    public g7a(org.telegram.ui.ActionBar.e r17, long r18, int r20, defpackage.ux7 r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g7a.<init>(org.telegram.ui.ActionBar.e, long, int, ux7):void");
+    public g7a(n7a n7aVar) {
+        this.b = n7aVar;
     }
 
-    @Override
-    public final tb9 B0(ub9 ub9Var) {
-        qec qecVar = new qec(ub9Var, getContext(), this.a, 0, false, new cn8(this, (byte) 20), this.H0);
-        this.U1 = qecVar;
-        qecVar.r = false;
-        return qecVar;
-    }
-
-    @Override
-    public final CharSequence E0() {
-        return ue6.M0(2131744442, null);
-    }
-
-    public final void T0() {
-        int abs;
-        w84 w84Var = this.O1;
-        int K0 = w84Var.K0();
-        if (K0 == -1) {
-            abs = 0;
+    public final void a() {
+        boolean z;
+        boolean z2;
+        TLRPC.TL_channelParticipantsSearch tL_channelParticipantsSearch = new TLRPC.TL_channelParticipantsSearch();
+        n7a n7aVar = this.b;
+        String obj = n7aVar.T1.getText().toString();
+        tL_channelParticipantsSearch.q = obj;
+        m7a m7aVar = n7aVar.X1;
+        TLRPC.ChannelParticipantsFilter channelParticipantsFilter = m7aVar.c;
+        if (channelParticipantsFilter instanceof TLRPC.TL_channelParticipantsSearch) {
+            z = !TextUtils.equals(channelParticipantsFilter.q, obj);
+            z2 = false;
         } else {
-            abs = Math.abs(w84Var.M0() - K0) + 1;
+            z = true;
+            z2 = true;
         }
-        xab xabVar = this.Q1;
-        if (xabVar != null) {
-            int i = K0 + abs;
-            int i2 = xabVar.i();
-            int i3 = this.S1;
-            if (i > i2 - i3) {
-                xabVar.p(Math.min(100, Math.max(1, i3 / 2) * i3 * i3), false);
-            }
-        }
-    }
-
-    public final boolean U0(int i, View view) {
-        hdc G;
-        qec qecVar = this.U1;
-        if (qecVar == null || i == 0 || (G = qecVar.G(i - 1)) == null) {
-            return false;
-        }
-        Object obj = G.H;
-        if (obj instanceof z77) {
-            z77 z77Var = (z77) obj;
-            int e1 = z77Var.e1();
-            Integer valueOf = Integer.valueOf(e1);
-            HashMap hashMap = this.R1;
-            if (hashMap.containsKey(valueOf)) {
-                hashMap.remove(Integer.valueOf(e1));
-                G.e = false;
-                ((joa) view).i(false, true);
+        m7aVar.c = tL_channelParticipantsSearch;
+        if (z) {
+            if (z2) {
+                m7aVar.r = false;
+                if (m7aVar.n >= 0) {
+                    ConnectionsManager.getInstance(m7aVar.a).cancelRequest(m7aVar.n, true);
+                    m7aVar.n = -1;
+                }
+                m7aVar.f = false;
+                m7aVar.d.clear();
+                m7aVar.h = false;
             } else {
-                hashMap.put(Integer.valueOf(e1), z77Var.l);
-                G.e = true;
-                ((joa) view).i(true, true);
+                m7aVar.r = true;
+                m7aVar.h = false;
             }
-            o51 o51Var = this.P1;
-            o51Var.setEnabled(!hashMap.isEmpty());
-            o51Var.c(hashMap.size(), true);
+            m7aVar.b();
         }
-        return true;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == or7.A5 && ((xab) objArr[0]) == this.Q1) {
-            this.U1.O(false);
-            T0();
+        lfc lfcVar = n7aVar.Z1;
+        if (lfcVar != null) {
+            lfcVar.O(true);
         }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.T1 = this.Q1.o();
-        or7.f(this.a).b(this, or7.A5);
+    public final void afterTextChanged(Editable editable) {
+        int length = editable.length();
+        f1a f1aVar = this.a;
+        if (length <= 0) {
+            ol.r(f1aVar);
+            a();
+            return;
+        }
+        ol.r(f1aVar);
+        ol.e3(f1aVar, 300L);
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.Q1.z(this.T1);
-        or7.f(this.a).n(this, or7.A5);
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

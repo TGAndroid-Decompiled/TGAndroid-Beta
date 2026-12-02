@@ -1,54 +1,31 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
-public final class hd6 implements Runnable {
-    public final byte a;
-    public final Surface b;
-    public final SurfaceTexture c;
+import android.content.Context;
+import android.view.View;
+public final class hd6 extends bec {
+    public static final int b = 0;
 
-    public hd6(Surface surface, SurfaceTexture surfaceTexture, byte b) {
-        this.a = b;
-        this.b = surface;
-        this.c = surfaceTexture;
+    static {
+        bec.h(new bec());
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        SurfaceTexture surfaceTexture = this.c;
-        Surface surface = this.b;
-        switch (b) {
-            case 0:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                return;
-            case 1:
-                if (surface != null) {
-                    surface.release();
-                }
-                if (surfaceTexture != null) {
-                    surfaceTexture.release();
-                    return;
-                }
-                return;
-            case 2:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                return;
-            case 3:
-                gl.d3(new hd6(surface, surfaceTexture, (byte) 4));
-                return;
-            default:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                return;
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        ((id6) view).set((nd6) cecVar.H);
+    }
+
+    @Override
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        id6 id6Var = new id6(i, context, false);
+        id6Var.setLayoutParams(new bd9(-2, -2));
+        return id6Var;
+    }
+
+    @Override
+    public final boolean e(cec cecVar, cec cecVar2) {
+        if (cecVar.H == cecVar2.H) {
+            return true;
         }
+        return false;
     }
 }

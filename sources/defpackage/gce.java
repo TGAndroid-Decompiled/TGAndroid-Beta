@@ -1,3 +1,3 @@
 package defpackage;
-public final class gce extends txe {
+public final class gce extends rye {
 }

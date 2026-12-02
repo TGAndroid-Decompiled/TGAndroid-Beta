@@ -1,4 +1,4 @@
 package defpackage;
-public interface qt4 extends hu4 {
-    Object invoke();
+public final class qt4 {
+    public static final qt4 a = new Object();
 }

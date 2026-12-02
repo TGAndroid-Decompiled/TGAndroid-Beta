@@ -1,63 +1,55 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class f12 extends FrameLayout {
-    private final Path a;
-    public final un3 b;
-    public int c;
-    public final j22 d;
+import android.view.KeyEvent;
+public final class f12 implements nic {
+    public final byte a;
+    public final KeyEvent.Callback b;
 
-    public f12(j22 j22Var, Context context) {
-        super(context);
-        this.d = j22Var;
-        this.a = new Path();
-        this.b = new un3((byte) 8);
+    public f12(KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.b = callback;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        j22 j22Var = this.d;
-        ul0 ul0Var = j22Var.K1;
-        if (ul0Var != null) {
-            ul0Var.setBounds(0, (int) j22Var.Z2, getMeasuredWidth(), getMeasuredHeight());
-            ul0Var.draw(canvas);
-        }
-        float M = gl.M(20.0f);
-        int M2 = gl.M(7.0f);
-        int M3 = gl.M(7.0f);
-        RectF rectF = gl.P;
-        float f = M2;
-        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), getHeight() - M3);
-        this.a.rewind();
-        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.a);
-        canvas.saveLayerAlpha(rectF, 255, 31);
-        super.dispatchDraw(canvas);
-        rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), gl.M(6.0f) + M2);
-        un3 un3Var = this.b;
-        un3Var.s(canvas, rectF, 1, 1.0f);
-        rectF.set(getPaddingLeft(), (getHeight() - M3) - gl.M(6.0f), getWidth() - getPaddingRight(), getHeight() - M3);
-        un3Var.s(canvas, rectF, 3, 1.0f);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = this.c;
-        ImageView imageView = this.d.C0;
-        int top = i5 - imageView.getTop();
-        super.onLayout(z, i, i2, i3, i4);
-        this.c = getHeight();
-        if (imageView.getVisibility() == 0 && getHeight() - imageView.getTop() != top) {
-            imageView.setTranslationY(imageView.getTranslationY() + ((getHeight() - imageView.getTop()) - top));
-            imageView.animate().translationY(0.0f).setDuration(320L).setInterpolator(q53.h).start();
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                w22 w22Var = (w22) callback;
+                CharSequence charSequence = (CharSequence) obj;
+                Integer num = (Integer) obj2;
+                Integer num2 = (Integer) obj3;
+                Boolean bool = (Boolean) obj4;
+                w12 w12Var = w22Var.Y1;
+                w12Var.setText(charSequence);
+                w12Var.A(charSequence.length(), charSequence.length());
+                w22Var.H0();
+                return;
+            case 1:
+                w22 w22Var2 = (w22) callback;
+                CharSequence charSequence2 = (CharSequence) obj;
+                Integer num3 = (Integer) obj2;
+                Integer num4 = (Integer) obj3;
+                Boolean bool2 = (Boolean) obj4;
+                t12 t12Var = w22Var2.N1;
+                t12Var.setText(charSequence2);
+                t12Var.A(charSequence2.length(), charSequence2.length());
+                w22Var2.H0();
+                return;
+            default:
+                tc1 tc1Var = (tc1) callback;
+                Integer num5 = (Integer) obj2;
+                Integer num6 = (Integer) obj3;
+                Boolean bool3 = (Boolean) obj4;
+                jc1 jc1Var = tc1Var.f;
+                jc1Var.setText((CharSequence) obj);
+                jc1Var.l();
+                jc1Var.m(true);
+                hc1 hc1Var = tc1Var.d0;
+                ol.r(hc1Var);
+                hc1Var.run();
+                return;
         }
     }
 }

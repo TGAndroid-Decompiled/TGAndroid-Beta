@@ -1,53 +1,12 @@
 package defpackage;
-
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
 public final class p7c {
-    public final HashSet a = new HashSet();
-    public final HashMap b = new HashMap();
+    public final boolean a;
+    public final String b;
+    public final u7c c;
+    public final short d;
+    public final byte[] e;
 
-    public static String c(int i, String str) {
-        if (str.length() <= (i << 1) + 1) {
-            return str;
-        }
-        return str.substring(0, i) + "…" + str.substring(str.length() - i);
-    }
-
-    public final String a(String str) {
-        if (str == null) {
-            return null;
-        }
-        String str2 = (String) this.b.get(str);
-        if (str2 == null) {
-            return str;
-        }
-        return str2;
-    }
-
-    public final void b(int i, ArrayList arrayList) {
-        HashMap hashMap = new HashMap();
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            String str = (String) obj;
-            String c = c(i, str);
-            ArrayList arrayList2 = (ArrayList) hashMap.get(c);
-            if (arrayList2 == null) {
-                arrayList2 = new ArrayList();
-                hashMap.put(c, arrayList2);
-            }
-            arrayList2.add(str);
-        }
-        for (ArrayList arrayList3 : hashMap.values()) {
-            if (arrayList3.size() == 1) {
-                String str2 = (String) arrayList3.get(0);
-                this.b.put(str2, c(i, str2));
-            } else {
-                b(i + 1, arrayList3);
-            }
-        }
+    public p7c(boolean r5, java.lang.String r6, int r7, byte[] r8, int r9, int r10, byte[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p7c.<init>(boolean, java.lang.String, int, byte[], int, int, byte[]):void");
     }
 }

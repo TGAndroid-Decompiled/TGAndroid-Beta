@@ -1,11 +1,4 @@
 package defpackage;
-public final class wse {
-    public static final a7a a;
-
-    static {
-        int i = xsd.r;
-        Object[] objArr = fwd.F;
-        new jxd("FIDO");
-        a = new a7a(Boolean.FALSE);
-    }
+public interface wse {
+    byte[] a(int i, int i2, byte[] bArr);
 }

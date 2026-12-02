@@ -1,42 +1,69 @@
 package defpackage;
-public abstract class tk1 implements go8 {
-    public static tk1 a(String str) {
-        int length = str.length();
-        if (length != 0) {
-            if (length != 1) {
-                if (length != 2) {
-                    return new ok1(str);
+
+import java.util.Arrays;
+public final class tk1 extends rp5 implements sk1 {
+    public final String b;
+    public final int c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final rp5[] g;
+
+    public tk1(String str, int i, int i2, long j, long j2, rp5[] rp5VarArr) {
+        super("CHAP");
+        boolean z;
+        String str2;
+        if (i <= i2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        w2f.f(z);
+        this.b = str;
+        this.c = i;
+        this.d = i2;
+        int length = rp5VarArr.length;
+        int i3 = 0;
+        while (true) {
+            if (i3 < length) {
+                rp5 rp5Var = rp5VarArr[i3];
+                if (rp5Var instanceof hrb) {
+                    hrb hrbVar = (hrb) rp5Var;
+                    js5 js5Var = hrbVar.c;
+                    if (hrbVar.a.equals("TIT2") && !js5Var.isEmpty()) {
+                        str2 = (String) js5Var.get(0);
+                        break;
+                    }
                 }
-                return new rk1(str.charAt(0), str.charAt(1));
+                i3++;
+            } else {
+                str2 = null;
+                break;
             }
-            return new qk1(str.charAt(0), (byte) 0);
         }
-        return nk1.f;
-    }
-
-    public static String d(char c) {
-        char[] cArr = new char[6];
-        cArr[0] = '\\';
-        cArr[1] = 'u';
-        cArr[2] = 0;
-        cArr[3] = 0;
-        cArr[4] = 0;
-        cArr[5] = 0;
-        for (int i = 0; i < 4; i++) {
-            cArr[5 - i] = "0123456789ABCDEF".charAt(c & 15);
-            c = (char) (c >> 4);
+        if (str2 != null) {
+            new u26(null, str2);
         }
-        return String.copyValueOf(cArr);
+        this.e = j;
+        this.f = j2;
+        this.g = rp5VarArr;
     }
 
-    @Override
-    public final boolean apply(Object obj) {
-        return b(((Character) obj).charValue());
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && tk1.class == obj.getClass()) {
+                tk1 tk1Var = (tk1) obj;
+                if (this.c == tk1Var.c && this.d == tk1Var.d && this.e == tk1Var.e && this.f == tk1Var.f && this.b.equals(tk1Var.b) && Arrays.equals(this.g, tk1Var.g)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
-    public abstract boolean b(char c);
-
-    public tk1 c() {
-        return new ok1(this);
+    public final int hashCode() {
+        return this.b.hashCode() + ((((((((527 + this.c) * 31) + this.d) * 31) + ((int) this.e)) * 31) + ((int) this.f)) * 31);
     }
 }

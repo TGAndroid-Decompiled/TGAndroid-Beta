@@ -1,34 +1,35 @@
 package defpackage;
-public final class lu5 {
-    public final int a;
-    public final int b;
 
-    public lu5(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.r;
+public final class lu5 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final r b;
+
+    public lu5(r rVar, byte b) {
+        this.a = b;
+        this.b = rVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        r rVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue() * rVar.getMeasuredHeight() * 0.5f;
+                rVar.z0 = floatValue;
+                rVar.w.setTranslationY(floatValue + rVar.y0);
+                return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rVar.B0 = floatValue2;
+                tu9 tu9Var = rVar.Q;
+                if (tu9Var != null) {
+                    tu9Var.y(floatValue2);
+                    return;
+                }
+                return;
         }
-        if (obj != null && lu5.class == obj.getClass()) {
-            lu5 lu5Var = (lu5) obj;
-            if (this.a == lu5Var.a && this.b == lu5Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("IntSize(");
-        sb.append(this.a);
-        sb.append(", ");
-        return nm9.k(sb, this.b, ")");
     }
 }

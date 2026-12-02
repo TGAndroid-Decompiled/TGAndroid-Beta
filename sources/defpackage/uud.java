@@ -1,17 +1,15 @@
 package defpackage;
-public final class uud implements hv7 {
-    public static final uud a = new Object();
+public final class uud extends Throwable {
+    public final byte a;
 
-    static {
-        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)));
+    public uud(String str, byte b) {
+        super(str);
+        this.a = b;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Throwable fillInStackTrace() {
+        byte b = this.a;
+        return this;
     }
 }

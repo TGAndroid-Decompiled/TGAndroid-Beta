@@ -1,85 +1,45 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class mc0 implements su2 {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+public final class mc0 implements Runnable {
+    public final g72 a;
 
-    public mc0(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public mc0(g72 g72Var) {
+        this.a = g72Var;
     }
 
     @Override
-    public final void accept(Object obj) {
-        byte b = this.a;
-        String str = null;
-        boolean z = true;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                nc0 nc0Var = (nc0) obj3;
-                ic0 ic0Var = (ic0) obj2;
-                oc0[] oc0VarArr = ic0Var.i;
-                kc0 kc0Var = ic0Var.j;
-                if (!nc0Var.F) {
-                    if (obj instanceof TLRPC.UserFull) {
-                        nc0Var.a(ic0.c((TLRPC.User) kc0Var.c, (TLRPC.UserFull) obj, oc0VarArr));
-                        return;
-                    } else if (obj instanceof TLRPC.ChatFull) {
-                        nc0Var.a(ic0.a((TLRPC.Chat) kc0Var.c, (TLRPC.ChatFull) obj, oc0VarArr));
-                        return;
-                    } else {
-                        return;
-                    }
+    public final void run() {
+        ul ulVar;
+        g72 g72Var = this.a;
+        ol.e3(g72Var.E, 1000L);
+        TLRPC.TL_emojiList tL_emojiList = g72Var.n;
+        if (tL_emojiList != null && !tL_emojiList.document_id.isEmpty() && g72Var.x == 1.0f) {
+            if (g72Var.y || ((ulVar = g72Var.b.k) != null && ulVar.C())) {
+                int i = g72Var.w + 1;
+                g72Var.w = i;
+                g72Var.s++;
+                if (i > tL_emojiList.document_id.size() - 1) {
+                    g72Var.w = 0;
                 }
-                return;
-            case 1:
-                vhc vhcVar = (vhc) obj2;
-                ri0 ri0Var = (ri0) obj;
-                if (((ri0) obj3).a == 0) {
-                    gl.d3(new un0(vhcVar, (byte) 0));
-                    return;
+                if (g72Var.s > 6) {
+                    g72Var.s = 0;
                 }
-                return;
-            case 2:
-                eo0 eo0Var = (eo0) obj2;
-                ri0 ri0Var2 = (ri0) obj;
-                if (((ri0) obj3).a == 0) {
-                    gl.d3(new rz(eo0Var, (byte) 17));
-                    return;
-                }
-                return;
-            case 3:
-                ((zfb) obj3).v0((kb8) obj2, (Integer) obj);
-                return;
-            case 4:
-                wx4 wx4Var = (wx4) obj2;
-                ri0 ri0Var3 = (ri0) obj;
-                int i = ((ri0) obj3).a;
-                if (i != 0) {
-                    z = false;
-                }
-                if (!z) {
-                    str = ni0.i(i);
-                }
-                gl.d3(new yu6(wx4Var, z, str, (byte) 24));
-                return;
-            default:
-                tf2 tf2Var = (tf2) obj2;
-                ri0 ri0Var4 = (ri0) obj;
-                int i2 = ((ri0) obj3).a;
-                if (i2 != 0) {
-                    z = false;
-                }
-                if (!z) {
-                    str = ni0.i(i2);
-                }
-                gl.d3(new yu6(tf2Var, z, str, (byte) 25));
-                return;
+                dm dmVar = new dm(4, g72Var.r, tL_emojiList.document_id.get(g72Var.w).longValue());
+                g72Var.a = dmVar;
+                g72Var.d.setAnimatedEmojiDrawable(dmVar);
+                int[] iArr = lc0.d0[g72Var.s];
+                int i2 = iArr[0];
+                int i3 = iArr[1];
+                int i4 = iArr[2];
+                int i5 = iArr[3];
+                y45 y45Var = new y45();
+                g72Var.f = y45Var;
+                y45Var.d(i2, i3, i4, i5);
+                g72Var.x = 0.0f;
+                g72Var.b();
+                g72Var.invalidate();
+            }
         }
     }
 }

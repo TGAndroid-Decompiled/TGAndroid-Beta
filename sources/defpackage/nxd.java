@@ -1,83 +1,126 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class nxd {
-    public final byte a;
-    public Object b;
-    public Object c;
-    public Object d;
+import j$.util.DesugarCollections;
+import java.nio.charset.Charset;
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+public final class nxd extends pld implements yxd, RandomAccess {
+    public final ArrayList b;
 
-    public nxd(String str, byte b) {
-        this.a = b;
-        switch (b) {
-            case 5:
-                is9 is9Var = new is9((byte) 29, false);
-                this.c = is9Var;
-                this.d = is9Var;
-                this.b = str;
-                return;
-            default:
-                is9 is9Var2 = new is9((byte) 27, false);
-                this.c = is9Var2;
-                this.d = is9Var2;
-                this.b = str;
-                return;
-        }
+    static {
+        new nxd(10).a = false;
     }
 
-    public final String toString() {
-        String str = "";
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder(32);
-                sb.append((String) this.b);
-                sb.append('{');
-                is9 is9Var = (is9) ((is9) this.c).d;
-                while (is9Var != null) {
-                    Object obj = is9Var.c;
-                    sb.append(str);
-                    String str2 = (String) is9Var.b;
-                    if (str2 != null) {
-                        sb.append(str2);
-                        sb.append('=');
-                    }
-                    if (obj != null && obj.getClass().isArray()) {
-                        String deepToString = Arrays.deepToString(new Object[]{obj});
-                        sb.append((CharSequence) deepToString, 1, deepToString.length() - 1);
-                    } else {
-                        sb.append(obj);
-                    }
-                    is9Var = (is9) is9Var.d;
-                    str = ", ";
-                }
-                sb.append('}');
-                return sb.toString();
-            case 5:
-                StringBuilder sb2 = new StringBuilder(32);
-                sb2.append((String) this.b);
-                sb2.append('{');
-                is9 is9Var2 = (is9) ((is9) this.c).d;
-                while (is9Var2 != null) {
-                    Object obj2 = is9Var2.c;
-                    sb2.append(str);
-                    String str3 = (String) is9Var2.b;
-                    if (str3 != null) {
-                        sb2.append(str3);
-                        sb2.append('=');
-                    }
-                    if (obj2 != null && obj2.getClass().isArray()) {
-                        String deepToString2 = Arrays.deepToString(new Object[]{obj2});
-                        sb2.append((CharSequence) deepToString2, 1, deepToString2.length() - 1);
-                    } else {
-                        sb2.append(obj2);
-                    }
-                    is9Var2 = (is9) is9Var2.d;
-                    str = ", ";
-                }
-                sb2.append('}');
-                return sb2.toString();
-            default:
-                return super.toString();
+    public nxd(int i) {
+        this(new ArrayList(i));
+    }
+
+    @Override
+    public final void add(int i, Object obj) {
+        h();
+        this.b.add(i, (String) obj);
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override
+    public final boolean addAll(int i, Collection collection) {
+        h();
+        if (collection instanceof yxd) {
+            collection = ((yxd) collection).c();
         }
+        boolean addAll = this.b.addAll(i, collection);
+        ((AbstractList) this).modCount++;
+        return addAll;
+    }
+
+    @Override
+    public final List c() {
+        return DesugarCollections.unmodifiableList(this.b);
+    }
+
+    @Override
+    public final void clear() {
+        h();
+        this.b.clear();
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override
+    public final wvd f(int i) {
+        ArrayList arrayList = this.b;
+        if (i >= arrayList.size()) {
+            ArrayList arrayList2 = new ArrayList(i);
+            arrayList2.addAll(arrayList);
+            return new nxd(arrayList2);
+        }
+        zf8.d();
+        return null;
+    }
+
+    @Override
+    public final yxd g() {
+        if (this.a) {
+            return new nae(this);
+        }
+        return this;
+    }
+
+    @Override
+    public final java.lang.Object get(int r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nxd.get(int):java.lang.Object");
+    }
+
+    @Override
+    public final Object remove(int i) {
+        h();
+        Object remove = this.b.remove(i);
+        ((AbstractList) this).modCount++;
+        if (remove instanceof String) {
+            return (String) remove;
+        }
+        if (remove instanceof pod) {
+            pod podVar = (pod) remove;
+            Charset charset = oud.a;
+            if (podVar.size() == 0) {
+                return "";
+            }
+            return new String(podVar.b, podVar.h(), podVar.size(), charset);
+        }
+        return new String((byte[]) remove, oud.a);
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        h();
+        Object obj2 = this.b.set(i, (String) obj);
+        if (obj2 instanceof String) {
+            return (String) obj2;
+        }
+        if (obj2 instanceof pod) {
+            pod podVar = (pod) obj2;
+            Charset charset = oud.a;
+            if (podVar.size() == 0) {
+                return "";
+            }
+            return new String(podVar.b, podVar.h(), podVar.size(), charset);
+        }
+        return new String((byte[]) obj2, oud.a);
+    }
+
+    @Override
+    public final int size() {
+        return this.b.size();
+    }
+
+    public nxd(ArrayList arrayList) {
+        this.b = arrayList;
+    }
+
+    @Override
+    public final boolean addAll(Collection collection) {
+        return addAll(this.b.size(), collection);
     }
 }

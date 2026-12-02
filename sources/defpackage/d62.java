@@ -1,58 +1,68 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import java.io.File;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraSessionWrapper;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.Components.ShutterButton;
-public final class d62 implements rpa {
-    public File a;
-    public boolean b;
-    public final atb c;
-    public final FrameLayout d;
-    public final ChatAttachAlertPhotoLayout e;
+public final class d62 implements lv2 {
+    public final byte a;
 
-    public d62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, atb atbVar, FrameLayout frameLayout) {
-        this.e = chatAttachAlertPhotoLayout;
-        this.c = atbVar;
-        this.d = frameLayout;
+    public d62(byte b) {
+        this.a = b;
     }
 
-    public final void a() {
-        p62 p62Var;
+    @Override
+    public final void accept(Object obj) {
         boolean z;
         boolean z2;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.e;
-        j22 j22Var = chatAttachAlertPhotoLayout.d;
-        ShutterButton shutterButton = chatAttachAlertPhotoLayout.w0;
-        if (!chatAttachAlertPhotoLayout.E0 && (p62Var = chatAttachAlertPhotoLayout.e0) != null && p62Var.getCameraSession() != null) {
-            if (shutterButton.getState() == spa.b) {
-                chatAttachAlertPhotoLayout.E0();
-                CameraController.getInstance().stopVideoRecording(chatAttachAlertPhotoLayout.e0.getCameraSession(), false);
-                shutterButton.a(spa.a);
-            } else if (!chatAttachAlertPhotoLayout.J0) {
-                psb.y(null, 2131749305, new p31(chatAttachAlertPhotoLayout.e0, this.c), null);
-            } else {
-                e eVar = j22Var.k1;
-                if ((eVar instanceof ov1) && ((ov1) eVar).y()) {
-                    z = true;
-                } else {
-                    z = false;
+        long j;
+        boolean z3 = true;
+        switch (this.a) {
+            case 0:
+                View view = (View) obj;
+                boolean z4 = ChatAttachAlertPhotoLayout.J1;
+                if (view instanceof dd8) {
+                    dd8 dd8Var = (dd8) view;
+                    if (dd8Var.getPhotoEntry() != null && dd8Var.getPhotoEntry().M) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    dd8Var.d(z, Float.valueOf(250.0f));
+                    if (dd8Var.getPhotoEntry() != null && dd8Var.getPhotoEntry().c()) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    dd8Var.setHighQuality(z2);
+                    if (dd8Var.getPhotoEntry() != null) {
+                        j = dd8Var.getPhotoEntry().N;
+                    } else {
+                        j = 0;
+                    }
+                    if (ChatAttachAlertPhotoLayout.L1.size() <= 1) {
+                        z3 = false;
+                    }
+                    dd8Var.g(j, z3);
+                    return;
                 }
-                File r0 = gl.r0(null, z);
-                boolean isSameTakePictureOrientation = chatAttachAlertPhotoLayout.e0.getCameraSession().isSameTakePictureOrientation();
-                CameraSessionWrapper cameraSession = chatAttachAlertPhotoLayout.e0.getCameraSession();
-                if (!(j22Var.k1 instanceof ov1) && j22Var.Z1 != 2) {
-                    z2 = false;
-                } else {
-                    z2 = true;
+                return;
+            case 1:
+                TLRPC.User user = (TLRPC.User) obj;
+                return;
+            case 2:
+                View view2 = (View) obj;
+                if (view2 instanceof z1a) {
+                    ((z1a) view2).a(false, true);
+                    return;
                 }
-                cameraSession.setFlipFront(z2);
-                chatAttachAlertPhotoLayout.E0 = CameraController.getInstance().takePicture(r0, false, chatAttachAlertPhotoLayout.e0.getCameraSessionObject(), new b62(this, r0, isSameTakePictureOrientation, (byte) 0));
-                chatAttachAlertPhotoLayout.e0.startTakePictureAnimation(true);
-            }
+                return;
+            default:
+                View view3 = (View) obj;
+                if (view3 instanceof z1a) {
+                    ((z1a) view3).a(false, true);
+                    return;
+                }
+                return;
         }
     }
 }

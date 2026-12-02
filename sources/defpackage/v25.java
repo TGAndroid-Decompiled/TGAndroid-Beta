@@ -1,13 +1,30 @@
 package defpackage;
 
-import android.os.Looper;
+import j$.util.Objects;
 public final class v25 {
-    public static final v25 c = new v25(new mof((byte) 13), Looper.getMainLooper());
-    public final mof a;
-    public final Looper b;
+    public final boolean a;
+    public final boolean b;
 
-    public v25(mof mofVar, Looper looper) {
-        this.a = mofVar;
-        this.b = looper;
+    public v25(boolean z, boolean z2) {
+        this.a = z;
+        this.b = z2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof v25)) {
+            return false;
+        }
+        v25 v25Var = (v25) obj;
+        if (this.a == v25Var.a && this.b == v25Var.b) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b));
     }
 }

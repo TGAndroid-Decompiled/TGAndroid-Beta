@@ -1,3 +1,3 @@
 package defpackage;
-public final class jqf {
+public interface jqf extends lqf {
 }

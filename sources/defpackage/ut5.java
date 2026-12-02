@@ -1,88 +1,51 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Matrix;
-import android.os.SystemClock;
-import android.view.TextureView;
-import android.view.View;
-import org.telegram.ui.Components.r;
-public final class ut5 extends TextureView {
-    public final byte a;
-    public final Object b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class ut5 extends AnimatorListenerAdapter {
+    public final bm8 a;
+    public final float b;
+    public final t11 c;
+    public final boolean d;
+    public final tf9 e;
+    public final vt5 f;
 
-    public ut5(byte b, Context context, Object obj) {
-        super(context);
-        this.a = b;
-        this.b = obj;
+    public ut5(vt5 vt5Var, bm8 bm8Var, float f, t11 t11Var, boolean z, tf9 tf9Var) {
+        this.f = vt5Var;
+        this.a = bm8Var;
+        this.b = f;
+        this.c = t11Var;
+        this.d = z;
+        this.e = tf9Var;
     }
 
     @Override
-    public final void invalidate() {
-        cu9 cu9Var;
-        switch (this.a) {
-            case 0:
-                r rVar = (r) this.b;
-                if (!rVar.K0 && (cu9Var = rVar.S) != null && cu9Var.a == 3) {
-                    rVar.K0 = true;
-                    try {
-                        rVar.I0 = SystemClock.elapsedRealtimeNanos();
-                        rVar.B();
-                    } finally {
-                        rVar.K0 = false;
-                    }
-                }
-                super.invalidate();
-                return;
-            default:
-                super.invalidate();
-                return;
+    public final void onAnimationEnd(Animator animator) {
+        int currentColor;
+        yf9 yf9Var;
+        vt5 vt5Var = this.f;
+        vt5Var.x = null;
+        j68 j68Var = new j68(new bm8[]{this.a});
+        zf9 zf9Var = vt5Var.a;
+        j68Var.c = zf9Var.getCurrentColor();
+        j68Var.d = this.b * 1.0f;
+        t11 t11Var = this.c;
+        j68Var.e = t11Var;
+        t11Var.getClass();
+        if (t11Var instanceof p11) {
+            currentColor = -1;
+        } else {
+            currentColor = zf9Var.getCurrentColor();
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                View.MeasureSpec.getSize(i);
-                super.onMeasure(i, i2);
-                return;
-            case 2:
-                lua luaVar = (lua) this.b;
-                setMeasuredDimension(luaVar.g, luaVar.h);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
+        m28 painting = zf9Var.getPainting();
+        boolean z = this.d;
+        painting.c(j68Var, currentColor, z, null);
+        if (z && (yf9Var = zf9Var.a) != null) {
+            yf9Var.B();
         }
-    }
-
-    @Override
-    public final void setTransform(Matrix matrix) {
-        switch (this.a) {
-            case 1:
-                super.setTransform(matrix);
-                qh4 qh4Var = ((md8) this.b).m0;
-                if (qh4Var != null) {
-                    int width = getWidth();
-                    int height = getHeight();
-                    jm0 jm0Var = qh4Var.J;
-                    if (jm0Var != null) {
-                        Matrix matrix2 = jm0Var.v;
-                        matrix.invert(matrix2);
-                        float f = width;
-                        float f2 = height;
-                        matrix2.preScale(f, f2);
-                        matrix2.postScale(1.0f / f, 1.0f / f2);
-                        jm0Var.c(matrix2);
-                        qh4Var.b(false, false, false);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.setTransform(matrix);
-                return;
+        tf9 tf9Var = this.e;
+        if (tf9Var != null) {
+            tf9Var.run();
         }
     }
 }

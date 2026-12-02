@@ -1,13 +1,13 @@
 package defpackage;
 
 import java.util.ListIterator;
-public abstract class v2 extends afc implements ListIterator {
+public abstract class v2 extends vfc implements ListIterator {
     public final int b;
     public int c;
 
     public v2(int i, int i2) {
         super((byte) 0);
-        y1f.m(i2, i);
+        w2f.m(i2, i);
         this.b = i;
         this.c = i2;
     }
@@ -42,7 +42,7 @@ public abstract class v2 extends afc implements ListIterator {
             this.c = i + 1;
             return a(i);
         }
-        a95.m();
+        v95.m();
         return null;
     }
 
@@ -58,7 +58,7 @@ public abstract class v2 extends afc implements ListIterator {
             this.c = i;
             return a(i);
         }
-        a95.m();
+        v95.m();
         return null;
     }
 

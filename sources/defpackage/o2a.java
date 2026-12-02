@@ -1,56 +1,95 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class o2a implements Runnable {
+import android.text.TextUtils;
+import androidx.recyclerview.widget.RecyclerView;
+public final class o2a extends fd9 {
     public final byte a;
-    public final r2a b;
-    public final Activity c;
-    public final hd d;
+    public final rl3 b;
+    public final yk3 c;
 
-    public o2a(r2a r2aVar, Activity activity, hd hdVar, byte b) {
+    public o2a(yk3 yk3Var, rl3 rl3Var, byte b) {
         this.a = b;
-        this.b = r2aVar;
-        this.c = activity;
-        this.d = hdVar;
+        this.c = yk3Var;
+        this.b = rl3Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(RecyclerView recyclerView, int i) {
         byte b = this.a;
-        hd hdVar = this.d;
-        Activity activity = this.c;
-        r2a r2aVar = this.b;
+        rl3 rl3Var = this.b;
         switch (b) {
             case 0:
-                r2aVar.n = false;
-                if (!activity.isFinishing()) {
-                    try {
-                        hdVar.dismiss();
-                        return;
-                    } catch (Exception e) {
-                        zd4.g(e, true);
-                        return;
-                    }
+                if (i == 1) {
+                    ol.u1(rl3Var.getParentActivity().getCurrentFocus());
+                    return;
+                }
+                return;
+            case 1:
+                if (i == 1) {
+                    ol.u1(rl3Var.getParentActivity().getCurrentFocus());
+                    return;
+                }
+                return;
+            case 2:
+                if (i == 1) {
+                    ol.u1(rl3Var.getParentActivity().getCurrentFocus());
+                    return;
                 }
                 return;
             default:
-                if (!activity.isFinishing()) {
-                    r2aVar.n = false;
-                    try {
-                        hdVar.dismiss();
-                    } catch (Exception e2) {
-                        zd4.g(e2, true);
-                    }
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-                    String M0 = ue6.M0(2131689472, null);
-                    hd hdVar2 = alertDialog$Builder.a;
-                    hdVar2.S = M0;
-                    hdVar2.U = ue6.M0(2131751707, null);
-                    alertDialog$Builder.j(ue6.M0(2131747545, null), null);
-                    alertDialog$Builder.o().setCanceledOnTouchOutside(true);
+                if (i == 1) {
+                    ol.u1(rl3Var.getParentActivity().getCurrentFocus());
                     return;
                 }
+                return;
+        }
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        al3 al3Var;
+        int i3;
+        mc9 mc9Var;
+        byte b = this.a;
+        yk3 yk3Var = this.c;
+        switch (b) {
+            case 0:
+                yk3Var.r0.W();
+                yk3Var.S();
+                return;
+            case 1:
+                yk3Var.y0.X();
+                yk3Var.S();
+                return;
+            case 2:
+                s2a s2aVar = yk3Var.e0;
+                v86 v86Var = yk3Var.f0;
+                int K0 = v86Var.K0();
+                int M0 = v86Var.M0();
+                int abs = Math.abs(v86Var.M0() - K0) + 1;
+                int b2 = recyclerView.getAdapter().b();
+                if (abs > 0 && (((s2aVar.V.a() != 0 && !s2aVar.Y) || !s2aVar.X) && (M0 == b2 - 1 || ((al3Var = s2aVar.V) != null && al3Var.a() != 0 && (i3 = s2aVar.Z) >= 0 && K0 <= i3 && M0 >= i3)))) {
+                    s2aVar.P();
+                }
+                yk3Var.S();
+                return;
+            default:
+                u2a u2aVar = yk3Var.m0;
+                if (u2aVar.b0 && !u2aVar.Z && !TextUtils.isEmpty(u2aVar.e0) && (mc9Var = u2aVar.d) != null) {
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 < mc9Var.getChildCount()) {
+                            if (mc9Var.getChildAt(i4) instanceof ln4) {
+                                if (u2aVar.b0 && !u2aVar.Z && !TextUtils.isEmpty(u2aVar.e0)) {
+                                    u2aVar.W(true);
+                                }
+                            } else {
+                                i4++;
+                            }
+                        }
+                    }
+                }
+                yk3Var.S();
                 return;
         }
     }

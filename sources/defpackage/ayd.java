@@ -1,16 +1,17 @@
 package defpackage;
+public final class ayd implements xv7 {
+    public static final ayd a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public abstract class ayd extends pld implements k3e {
-    public static k3e asInterface(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    static {
+        utb.y(utb.n(rid.class, new ohd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
-        if (queryLocalInterface instanceof k3e) {
-            return (k3e) queryLocalInterface;
-        }
-        return new srd(iBinder);
+        throw new ClassCastException();
     }
 }

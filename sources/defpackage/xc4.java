@@ -1,30 +1,45 @@
 package defpackage;
-public final class xc4 implements Runnable {
-    public final byte a;
-    public final ed4 b;
-    public final dd4 c;
+public final class xc4 {
+    public final Long a;
+    public final int b;
+    public final String c;
 
-    public xc4(ed4 ed4Var, dd4 dd4Var, byte b) {
-        this.a = b;
-        this.b = ed4Var;
-        this.c = dd4Var;
+    public xc4(Long l, int i, String str) {
+        this.a = l;
+        this.b = i;
+        this.c = str;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        dd4 dd4Var = this.c;
-        ed4 ed4Var = this.b;
-        switch (b) {
-            case 0:
-                ed4Var.k(dd4Var, null);
-                dd4Var.f.freeResources();
-                return;
-            default:
-                dd4Var.l = null;
-                ed4Var.H0.remove(dd4Var);
-                dd4Var.k = true;
-                return;
+    public final boolean equals(Object obj) {
+        if ((obj instanceof xc4) && obj.toString().equals(toString())) {
+            return true;
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return toString().hashCode();
+    }
+
+    public final String toString() {
+        String l;
+        StringBuilder sb = new StringBuilder();
+        String str = "-";
+        Long l2 = this.a;
+        if (l2 == null) {
+            l = "-";
+        } else {
+            l = l2.toString();
+        }
+        sb.append(l);
+        sb.append("#");
+        sb.append(this.b);
+        sb.append(" ");
+        String str2 = this.c;
+        if (str2 != null) {
+            str = str2;
+        }
+        sb.append(str);
+        return sb.toString();
     }
 }

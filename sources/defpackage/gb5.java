@@ -1,32 +1,8 @@
 package defpackage;
+public final class gb5 implements xd5 {
+    public final ed5 a;
 
-import android.view.ViewTreeObserver;
-public final class gb5 implements ViewTreeObserver.OnPreDrawListener {
-    public final byte a;
-    public final jc5 b;
-
-    public gb5(jc5 jc5Var, byte b) {
-        this.a = b;
-        this.b = jc5Var;
-    }
-
-    @Override
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        jc5 jc5Var = this.b;
-        switch (b) {
-            case 0:
-                jc5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
-                jc5Var.P3.h(null);
-                gl.W3(jc5Var.a4);
-                jc5Var.b.requestLayout();
-                return false;
-            default:
-                jc5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
-                jc5Var.P3.h(null);
-                gl.W3(jc5Var.a4);
-                jc5Var.b.requestLayout();
-                return false;
-        }
+    public gb5(ed5 ed5Var) {
+        this.a = ed5Var;
     }
 }

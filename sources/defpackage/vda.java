@@ -1,19 +1,12 @@
 package defpackage;
+public interface vda {
+    long e();
 
-import android.view.View;
-public final class vda implements View.OnClickListener {
-    public final dea a;
+    boolean f();
 
-    public vda(dea deaVar) {
-        this.a = deaVar;
-    }
+    boolean r(xe6 xe6Var);
 
-    @Override
-    public final void onClick(View view) {
-        w69 w69Var = this.a.j1;
-        if (!w69Var.b() && w69Var.getAnimatedDrawable() != null) {
-            w69Var.getAnimatedDrawable().H(40);
-            w69Var.d();
-        }
-    }
+    long s();
+
+    void u(long j);
 }

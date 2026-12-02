@@ -1,87 +1,98 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class zi3 extends a86 {
-    public boolean I;
-    public boolean J;
-    public ValueAnimator K;
-    public final xk3 L;
-    public final yk3 M;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class zi3 implements View.OnLongClickListener {
+    public final byte a;
+    public final rl3 b;
 
-    public zi3(yk3 yk3Var, xk3 xk3Var) {
-        this.M = yk3Var;
-        this.L = xk3Var;
+    public zi3(rl3 rl3Var, byte b) {
+        this.a = b;
+        this.b = rl3Var;
     }
 
     @Override
-    public final int Q0() {
-        xk3 xk3Var = this.L;
-        if (xk3Var.s == 0 && this.M.y3() && xk3Var.w == 2) {
-            return 1;
+    public final boolean onLongClick(View view) {
+        boolean z;
+        boolean z2;
+        int i;
+        int i2;
+        byte b = this.a;
+        rl3 rl3Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = rl3Var.K2;
+                if (rl3Var.getParentActivity() == null) {
+                    return false;
+                }
+                boolean z3 = !arrayList.isEmpty();
+                boolean z4 = true;
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    long longValue = ((Long) arrayList.get(i3)).longValue();
+                    if (z3 && longValue != rl3Var.getUserConfig().e()) {
+                        z3 = false;
+                    }
+                    if (uh3.B(longValue)) {
+                        z4 = false;
+                    }
+                    TLRPC.Chat M0 = rl3Var.getMessagesController().M0(Long.valueOf(-longValue));
+                    if (M0 != null && !ne2.B(M0)) {
+                        z4 = false;
+                    }
+                }
+                if (rl3Var.z3() && rl3Var.G2()) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (z) {
+                    ArrayList arrayList2 = rl3Var.F2;
+                    int size = arrayList2.size();
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 < size) {
+                            Object obj = arrayList2.get(i4);
+                            i4++;
+                            if (((ls6) obj).b()) {
+                                z = false;
+                            }
+                        }
+                    }
+                }
+                ArrayList arrayList3 = rl3Var.F2;
+                if (arrayList3 != null && arrayList3.size() > 1) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                cy5 K = cy5.K(rl3Var, view);
+                if (z2) {
+                    i = 2131745350;
+                } else {
+                    i = 2131745351;
+                }
+                K.l(2131232367, pf6.M0(i, null), new pi3(rl3Var, (byte) 22), z);
+                K.b(2131231515, pf6.M0(2131745298, null), new pi3(rl3Var, (byte) 23), false);
+                if (z3) {
+                    i2 = 2131745229;
+                } else {
+                    i2 = 2131745574;
+                }
+                K.l(2131232085, pf6.M0(i2, null), new xgc((byte) 15, rl3Var, z3), z4);
+                K.c0();
+                return true;
+            case 1:
+                rl3 rl3Var2 = this.b;
+                rl3Var2.K4(rl3Var2.K2, 104, true, true, null);
+                return true;
+            case 2:
+                rl3Var.E4(view);
+                return true;
+            default:
+                rl3Var.getContactsController().B();
+                rl3Var.f5();
+                return true;
         }
-        return 0;
-    }
-
-    @Override
-    public final void a0(qi2 qi2Var, wc9 wc9Var) {
-        boolean z = r11.a;
-        try {
-            super.a0(qi2Var, wc9Var);
-        } catch (IndexOutOfBoundsException e) {
-            zd4.g(e, true);
-            gl.d3(new yi3(this.L, (byte) 0));
-        }
-    }
-
-    @Override
-    public final void a1(View view, View view2, int i, int i2) {
-        this.I = true;
-        super.a1(view, view2, i, i2);
-        this.I = false;
-    }
-
-    @Override
-    public final void e0() {
-        ValueAnimator valueAnimator = this.K;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            this.K.cancel();
-        }
-        xk3 xk3Var = this.L;
-        if (xk3Var.a.getScrollState() != 1) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.M.U, 0.0f);
-            this.K = ofFloat;
-            ofFloat.addUpdateListener(new kk(this, xk3Var, (byte) 14));
-            this.K.addListener(new rh2(this, (byte) 9));
-            this.K.setDuration(200L);
-            this.K.setInterpolator(q53.f);
-            this.K.start();
-        }
-    }
-
-    @Override
-    public final void g1(int i, int i2) {
-        if (this.I) {
-            i2 -= this.L.a.getPaddingTop();
-        }
-        super.g1(i, i2);
-    }
-
-    @Override
-    public final int n0(int r23, defpackage.qi2 r24, defpackage.wc9 r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zi3.n0(int, qi2, wc9):int");
-    }
-
-    @Override
-    public final void u0(RecyclerView recyclerView, wc9 wc9Var, int i) {
-        if (this.M.y3() && i == 1) {
-            super.u0(recyclerView, wc9Var, i);
-            return;
-        }
-        c86 c86Var = new c86(recyclerView.getContext(), 0);
-        c86Var.a = i;
-        v0(c86Var);
     }
 }

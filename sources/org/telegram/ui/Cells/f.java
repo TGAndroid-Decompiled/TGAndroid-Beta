@@ -11,13 +11,13 @@ import java.util.HashMap;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.RadioButton;
-public abstract class f extends ub9 implements kr7 {
+public abstract class f extends mc9 implements as7 {
     public static final byte[] q3 = new byte[1024];
     public boolean f3;
-    public final yr g3;
+    public final ls g3;
     public final HashMap h3;
     public final HashMap i3;
-    public dtb j3;
+    public wtb j3;
     public final e k3;
     public final ArrayList l3;
     public final ArrayList m3;
@@ -34,52 +34,52 @@ public abstract class f extends ub9 implements kr7 {
         this.n3 = i;
         this.p3 = eVar;
         if (i == 2) {
-            cub.h(etb.h5, null, this);
+            vub.h(xtb.h5, null, this);
         } else {
-            cub.h(etb.d6, null, this);
+            vub.h(xtb.d6, null, this);
         }
         setItemAnimator(null);
         setLayoutAnimation(null);
-        yr yrVar = new yr((byte) 18);
-        this.g3 = yrVar;
+        ls lsVar = new ls((byte) 18);
+        this.g3 = lsVar;
         setPadding(0, 0, 0, 0);
         setClipToPadding(false);
-        yrVar.i1(0);
-        setLayoutManager(yrVar);
+        lsVar.i1(0);
+        setLayoutManager(lsVar);
         e eVar2 = new e(this, context);
         this.k3 = eVar2;
         setAdapter(eVar2);
-        setOnItemClickListener(new ib9() {
+        setOnItemClickListener(new ac9() {
             @Override
             public final void c(int i2, View view) {
-                dtb dtbVar = ((ThemesHorizontalListCell$InnerThemeView) view).b;
+                wtb wtbVar = ((ThemesHorizontalListCell$InnerThemeView) view).b;
                 f fVar = f.this;
-                fVar.H1(dtbVar, view);
+                fVar.I1(wtbVar, view);
                 int left = view.getLeft();
                 int right = view.getRight();
                 if (left < 0) {
-                    fVar.A0(left - gl.M(8.0f), 0, null);
+                    fVar.A0(left - ol.M(8.0f), 0, null);
                 } else if (right > fVar.getMeasuredWidth()) {
                     fVar.A0(right - fVar.getMeasuredWidth(), 0, null);
                 }
             }
         });
-        setOnItemLongClickListener(new kb9() {
+        setOnItemLongClickListener(new cc9() {
             @Override
             public final boolean c(int i2, View view) {
-                f.this.I1(((ThemesHorizontalListCell$InnerThemeView) view).b);
+                f.this.J1(((ThemesHorizontalListCell$InnerThemeView) view).b);
                 return true;
             }
         });
     }
 
-    public final void F1(dtb dtbVar) {
+    public final void G1(wtb wtbVar) {
         int childCount = getChildCount();
         for (int i = 0; i < childCount; i++) {
             View childAt = getChildAt(i);
             if (childAt instanceof ThemesHorizontalListCell$InnerThemeView) {
                 ThemesHorizontalListCell$InnerThemeView themesHorizontalListCell$InnerThemeView = (ThemesHorizontalListCell$InnerThemeView) childAt;
-                if (themesHorizontalListCell$InnerThemeView.b == dtbVar && themesHorizontalListCell$InnerThemeView.c()) {
+                if (themesHorizontalListCell$InnerThemeView.b == wtbVar && themesHorizontalListCell$InnerThemeView.c()) {
                     themesHorizontalListCell$InnerThemeView.b.V = true;
                     themesHorizontalListCell$InnerThemeView.a();
                 }
@@ -87,17 +87,17 @@ public abstract class f extends ub9 implements kr7 {
         }
     }
 
-    public final void G1(int i) {
-        dtb B0;
+    public final void H1(int i) {
+        wtb B0;
         View view;
         if (i == 0 && (view = (View) getParent()) != null) {
             i = view.getMeasuredWidth();
         }
         if (i != 0) {
             if (this.n3 == 1) {
-                B0 = etb.J;
+                B0 = xtb.J;
             } else {
-                B0 = etb.B0();
+                B0 = xtb.B0();
             }
             this.j3 = B0;
             ArrayList arrayList = this.m3;
@@ -105,22 +105,22 @@ public abstract class f extends ub9 implements kr7 {
             if (indexOf < 0 && (indexOf = this.l3.indexOf(this.j3) + arrayList.size()) < 0) {
                 return;
             }
-            this.g3.g1(indexOf, (i - gl.M(76.0f)) / 2);
+            this.g3.g1(indexOf, (i - ol.M(76.0f)) / 2);
         }
     }
 
-    public final void H1(dtb dtbVar, View view) {
+    public final void I1(wtb wtbVar, View view) {
         String str;
-        dtb B0;
+        wtb B0;
         boolean z;
         boolean z2;
-        TLRPC.TL_theme tL_theme = dtbVar.G;
+        TLRPC.TL_theme tL_theme = wtbVar.G;
         if (tL_theme != null) {
-            if (dtbVar.V) {
+            if (wtbVar.V) {
                 if (tL_theme.document == null) {
                     org.telegram.ui.ActionBar.e eVar = this.p3;
                     if (eVar != null) {
-                        eVar.presentFragment(new cwb(dtbVar, null, true));
+                        eVar.presentFragment(new vwb(wtbVar, null, true));
                         return;
                     }
                     return;
@@ -130,42 +130,42 @@ public abstract class f extends ub9 implements kr7 {
             }
         }
         SharedPreferences.Editor edit = org.telegram.messenger.a.b.getSharedPreferences("themeconfig", 0).edit();
-        if (this.n3 != 1 && !dtbVar.o()) {
+        if (this.n3 != 1 && !wtbVar.o()) {
             str = "lastDayTheme";
         } else {
             str = "lastDarkTheme";
         }
-        edit.putString(str, dtbVar.k());
+        edit.putString(str, wtbVar.k());
         edit.commit();
         if (this.n3 == 1) {
-            if (dtbVar != etb.J) {
-                if (etb.I == etb.J) {
+            if (wtbVar != xtb.J) {
+                if (xtb.I == xtb.J) {
                     z2 = true;
                 } else {
                     z2 = false;
                 }
-                etb.J = dtbVar;
+                xtb.J = wtbVar;
                 if (z2) {
-                    etb.l(true);
+                    xtb.l(true);
                 }
             } else {
                 return;
             }
-        } else if (dtbVar != etb.B0()) {
-            etb.I1(dtbVar, false, -1, view);
+        } else if (wtbVar != xtb.B0()) {
+            xtb.I1(wtbVar, false, -1, view);
         } else {
             return;
         }
-        J1();
+        K1();
         int childCount = getChildCount();
         for (int i = 0; i < childCount; i++) {
             View childAt = getChildAt(i);
             if (childAt instanceof ThemesHorizontalListCell$InnerThemeView) {
                 ThemesHorizontalListCell$InnerThemeView themesHorizontalListCell$InnerThemeView = (ThemesHorizontalListCell$InnerThemeView) childAt;
                 if (themesHorizontalListCell$InnerThemeView.b0.n3 == 1) {
-                    B0 = etb.J;
+                    B0 = xtb.J;
                 } else {
-                    B0 = etb.B0();
+                    B0 = xtb.B0();
                 }
                 RadioButton radioButton = themesHorizontalListCell$InnerThemeView.a;
                 if (themesHorizontalListCell$InnerThemeView.b == B0) {
@@ -176,29 +176,29 @@ public abstract class f extends ub9 implements kr7 {
                 radioButton.a(z, true);
             }
         }
-        m04.q(dtbVar, dtbVar.Z);
+        h14.q(wtbVar, wtbVar.Z);
         if (this.n3 != 1) {
-            etb.K1(this.p3);
+            xtb.K1(this.p3);
         }
     }
 
-    public abstract void J1();
+    public abstract void K1();
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == or7.Y1) {
+        if (i == es7.Y1) {
             String str = (String) objArr[0];
             File file = (File) objArr[1];
-            dtb dtbVar = (dtb) this.h3.get(str);
-            if (dtbVar != null) {
+            wtb wtbVar = (wtb) this.h3.get(str);
+            if (wtbVar != null) {
                 this.h3.remove(str);
-                if (this.i3.remove(dtbVar) != null) {
-                    Utilities.e.c(new qxa(this, dtbVar, file, (byte) 29));
+                if (this.i3.remove(wtbVar) != null) {
+                    Utilities.e.c(new jya(this, wtbVar, file, (byte) 29));
                 } else {
-                    F1(dtbVar);
+                    G1(wtbVar);
                 }
             }
-        } else if (i == or7.Z1) {
+        } else if (i == es7.Z1) {
             this.h3.remove((String) objArr[0]);
         }
     }
@@ -207,8 +207,8 @@ public abstract class f extends ub9 implements kr7 {
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         for (int i = 0; i < 4; i++) {
-            or7.f(i).b(this, or7.Y1);
-            or7.f(i).b(this, or7.Z1);
+            es7.f(i).b(this, es7.Y1);
+            es7.f(i).b(this, es7.Z1);
         }
     }
 
@@ -216,8 +216,8 @@ public abstract class f extends ub9 implements kr7 {
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         for (int i = 0; i < 4; i++) {
-            or7.f(i).n(this, or7.Y1);
-            or7.f(i).n(this, or7.Z1);
+            es7.f(i).n(this, es7.Y1);
+            es7.f(i).n(this, es7.Z1);
         }
     }
 
@@ -227,20 +227,20 @@ public abstract class f extends ub9 implements kr7 {
         int i;
         super.onDraw(canvas);
         if (this.f3) {
-            if (ue6.a0) {
+            if (pf6.a0) {
                 M = 0.0f;
             } else {
-                M = gl.M(20.0f);
+                M = ol.M(20.0f);
             }
             float f = M;
             float measuredHeight = getMeasuredHeight() - 1;
             int measuredWidth = getMeasuredWidth();
-            if (ue6.a0) {
-                i = gl.M(20.0f);
+            if (pf6.a0) {
+                i = ol.M(20.0f);
             } else {
                 i = 0;
             }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, etb.j0);
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, xtb.j0);
         }
     }
 
@@ -255,13 +255,13 @@ public abstract class f extends ub9 implements kr7 {
     @Override
     public void setBackgroundColor(int i) {
         super.setBackgroundColor(i);
-        l1();
+        m1();
     }
 
     public void setDrawDivider(boolean z) {
         this.f3 = z;
     }
 
-    public void I1(dtb dtbVar) {
+    public void J1(wtb wtbVar) {
     }
 }

@@ -1,22 +1,20 @@
 package defpackage;
-public abstract class kp6 extends ti2 {
-    public final long s;
+public final class kp6 extends xxb {
+    public final cx6 e;
 
-    public kp6(n83 n83Var, t83 t83Var, jq4 jq4Var, int i, Object obj, long j, long j2, long j3, String str) {
-        super(n83Var, t83Var, 1, jq4Var, i, obj, j, j2, str);
-        jq4Var.getClass();
-        this.s = j3;
+    public kp6(cx6 cx6Var) {
+        this.e = cx6Var;
     }
 
-    public long b() {
-        long j = this.s;
-        if (j == -1) {
-            return -1L;
-        }
-        return j + 1;
+    @Override
+    public final wxb m(int i, wxb wxbVar, long j) {
+        wxbVar.b(wxb.p, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, false, true, null, 0L, -9223372036854775807L, 0, 0, 0L);
+        wxbVar.j = true;
+        return wxbVar;
     }
 
-    public boolean c() {
-        throw null;
+    @Override
+    public final int o() {
+        return 1;
     }
 }

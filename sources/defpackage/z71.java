@@ -1,58 +1,109 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class z71 extends FrameLayout {
-    public final qh2 a;
-    public final FrameLayout b;
-    public final TextView c;
-    public boolean d;
-    public byte e;
-    public final byte f;
-    public final v71 h;
+import android.content.SharedPreferences;
+import android.util.Pair;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public abstract class z71 {
+    public final long a;
+    public HashMap b;
+    public HashMap c;
+    public HashMap d;
 
-    public z71(v71 v71Var, Context context, byte b) {
-        super(context);
-        this.f = b;
-        this.h = v71Var;
-        qh2 qh2Var = new qh2(21, null, context);
-        this.a = qh2Var;
-        qh2Var.setDrawBackgroundAsArc(14);
-        qh2Var.b(etb.i7, etb.g7, etb.k7);
-        View view = new View(getContext());
-        view.setOnClickListener(new w2d(this, (byte) 1));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 16.0f);
-        textView.setGravity(5);
-        cub.X(textView, etb.n6, null);
-        if (ue6.a0) {
-            addView(qh2Var, vxe.d(24, 24.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
-            addView(view, vxe.d(40, 40.0f, 21, 0.0f, 0.0f, 0.0f, 0.0f));
-            addView(frameLayout, vxe.d(-1, -2.0f, 0, 90.0f, 0.0f, 40.0f, 0.0f));
-            addView(textView, vxe.d(69, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
-            return;
-        }
-        addView(qh2Var, vxe.d(24, 24.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
-        addView(view, vxe.d(40, 40.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
-        addView(frameLayout, vxe.d(-1, -2.0f, 0, 48.0f, 0.0f, 90.0f, 0.0f));
-        addView(textView, vxe.d(69, -2.0f, 21, 0.0f, 0.0f, 21.0f, 0.0f));
+    public z71() {
+        this(240000);
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.d) {
-            if (ue6.a0) {
-                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - gl.M(48.0f), getMeasuredHeight() - 1, etb.j0);
-            } else {
-                canvas.drawLine(getMeasuredWidth() - gl.M(90.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, etb.j0);
+    public final void a(Pair pair, Object obj) {
+        if (!j(pair.second)) {
+            return;
+        }
+        HashMap hashMap = this.b;
+        if (hashMap == null) {
+            hashMap = new HashMap();
+            this.b = hashMap;
+        }
+        hashMap.put(pair, obj);
+    }
+
+    public boolean b(Object obj) {
+        return false;
+    }
+
+    public final void c(int i, Object obj, qic qicVar) {
+        Object obj2;
+        Pair pair = new Pair(Integer.valueOf(i), obj);
+        HashMap hashMap = this.c;
+        if (hashMap != null && hashMap.get(pair) != null) {
+            ol.d3(new rv0(this, pair, qicVar, (byte) 10));
+            return;
+        }
+        HashMap hashMap2 = this.b;
+        if (hashMap2 == null) {
+            obj2 = null;
+        } else {
+            obj2 = hashMap2.get(pair);
+        }
+        if (obj2 != null && !i(pair)) {
+            qicVar.a(obj2);
+            return;
+        }
+        ol.d3(new rv0(this, pair, qicVar, (byte) 10));
+        e(i, obj, new f(this, pair, obj, i, (byte) 4));
+    }
+
+    public final void d(int i, Integer num) {
+        if (this.d != null) {
+            Pair pair = new Pair(Integer.valueOf(i), num);
+            this.d.remove(pair);
+            if (this instanceof zf7) {
+                h(pair.hashCode(), 0L);
             }
         }
+    }
+
+    public void e(int i, Object obj, jic jicVar) {
+        ((f) jicVar).a(0L, null);
+    }
+
+    public void f(int i, Object obj, long j, y71 y71Var) {
+        TLRPC.TL_messages_searchCustomEmoji tL_messages_searchCustomEmoji = new TLRPC.TL_messages_searchCustomEmoji();
+        tL_messages_searchCustomEmoji.emoticon = (String) obj;
+        tL_messages_searchCustomEmoji.hash = j;
+        ConnectionsManager.getInstance(i).sendRequest(tL_messages_searchCustomEmoji, new wf7(y71Var, (byte) 3));
+    }
+
+    public final boolean i(Pair pair) {
+        Long l;
+        HashMap hashMap = this.d;
+        if (hashMap != null) {
+            l = (Long) hashMap.get(pair);
+        } else {
+            l = null;
+        }
+        if ((this instanceof zf7) && l == null) {
+            int hashCode = pair.hashCode();
+            SharedPreferences sharedPreferences = ((zf7) this).e.Y3;
+            l = Long.valueOf(sharedPreferences.getLong("effects_last_" + hashCode, 0L));
+        }
+        if (l != null && System.currentTimeMillis() - l.longValue() < this.a) {
+            return false;
+        }
+        return true;
+    }
+
+    public boolean j(Object obj) {
+        return true;
+    }
+
+    public z71(int i) {
+        this.a = i;
+    }
+
+    public void h(int i, long j) {
+    }
+
+    public void g(int i, Object obj, Object obj2) {
     }
 }

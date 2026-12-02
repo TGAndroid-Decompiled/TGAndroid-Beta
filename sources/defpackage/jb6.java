@@ -1,56 +1,75 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.ListIterator;
-public final class jb6 extends c8c implements ListIterator {
-    public final byte b;
-    public final AbstractList c;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import java.util.ArrayList;
+public final class jb6 extends BaseAdapter {
+    public int a = -1;
+    public final kb6 b;
 
-    public jb6(AbstractList abstractList, ListIterator listIterator, byte b) {
-        super(listIterator);
-        this.b = b;
-        this.c = abstractList;
+    public jb6(kb6 kb6Var) {
+        this.b = kb6Var;
+        a();
     }
 
-    @Override
-    public final Object a(Object obj) {
-        byte b = this.b;
-        AbstractList abstractList = this.c;
-        switch (b) {
-            case 0:
-                return ((kb6) abstractList).b.apply(obj);
-            default:
-                return ((lb6) abstractList).b.apply(obj);
+    public final void a() {
+        d67 d67Var = this.b.c;
+        h67 h67Var = d67Var.v;
+        if (h67Var != null) {
+            d67Var.i();
+            ArrayList arrayList = d67Var.j;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                if (((h67) arrayList.get(i)) == h67Var) {
+                    this.a = i;
+                    return;
+                }
+            }
         }
+        this.a = -1;
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    public final h67 getItem(int i) {
+        d67 d67Var = this.b.c;
+        d67Var.i();
+        ArrayList arrayList = d67Var.j;
+        int i2 = this.a;
+        if (i2 >= 0 && i >= i2) {
+            i++;
+        }
+        return (h67) arrayList.get(i);
     }
 
     @Override
-    public final boolean hasPrevious() {
-        return ((ListIterator) this.a).hasPrevious();
+    public final int getCount() {
+        d67 d67Var = this.b.c;
+        d67Var.i();
+        int size = d67Var.j.size();
+        if (this.a < 0) {
+            return size;
+        }
+        return size - 1;
     }
 
     @Override
-    public final int nextIndex() {
-        return ((ListIterator) this.a).nextIndex();
+    public final long getItemId(int i) {
+        return i;
     }
 
     @Override
-    public final Object previous() {
-        return a(((ListIterator) this.a).previous());
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        if (view == null) {
+            view = this.b.b.inflate(2131492880, viewGroup, false);
+        }
+        ((z67) view).a(getItem(i));
+        return view;
     }
 
     @Override
-    public final int previousIndex() {
-        return ((ListIterator) this.a).previousIndex();
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final void notifyDataSetChanged() {
+        a();
+        super.notifyDataSetChanged();
     }
 }

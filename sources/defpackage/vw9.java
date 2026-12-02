@@ -1,4 +1,8 @@
 package defpackage;
+
+import java.util.ArrayList;
 public interface vw9 {
-    Object apply(Object obj);
+    void onRejoinRequested();
+
+    void onStreamChannels(ArrayList arrayList);
 }

@@ -1,26 +1,11 @@
 package defpackage;
-public abstract class wo5 implements ej7 {
-    public final String a;
 
-    public wo5(String str) {
-        this.a = str;
-    }
+import android.os.IBinder;
+public final class wo5 implements xo5 {
+    public IBinder a;
 
     @Override
-    public final jq4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public String toString() {
+    public final IBinder asBinder() {
         return this.a;
-    }
-
-    @Override
-    public void b(ow6 ow6Var) {
     }
 }

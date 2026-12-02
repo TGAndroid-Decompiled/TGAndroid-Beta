@@ -2,56 +2,71 @@ package defpackage;
 
 import android.content.Context;
 import android.view.MotionEvent;
-public final class z04 extends ub9 {
-    public boolean f3;
-    public boolean g3;
-    public final w34 h3;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class z04 extends m0a {
+    public int h;
+    public boolean n;
+    public float r;
+    public final a14 s;
 
-    public z04(w34 w34Var, Context context) {
-        super(context, null);
-        this.h3 = w34Var;
+    public z04(a14 a14Var, Context context) {
+        super(context);
+        float f;
+        this.s = a14Var;
+        boolean z = a14Var.h;
+        this.n = z;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        this.r = f;
+        setSmoothScrollingEnabled(true);
+        setHorizontalScrollBarEnabled(false);
+        setVerticalScrollBarEnabled(false);
+        setNestedScrollingEnabled(true);
+        lub lubVar = new lub((byte) 5, context, this);
+        this.b = lubVar;
+        lubVar.setOrientation(0);
+        addView(this.b, new FrameLayout.LayoutParams(-2, -1));
+        for (int i = 0; i < 8; i++) {
+            int i2 = a14.e0[i];
+            y04 y04Var = new y04(this, context, a14.f0[i]);
+            y04Var.setContentDescription(a14.f(i));
+            this.b.addView(y04Var);
+        }
     }
 
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        vx2 e = vx2.e();
-        w34 w34Var = this.h3;
-        boolean h = e.h(motionEvent, w34Var.i0, w34Var.h2, this.o2);
-        if (!super.onInterceptTouchEvent(motionEvent) && !h) {
-            return false;
+    public final void d(MotionEvent motionEvent) {
+        if (this.n && !this.d) {
+            int action = motionEvent.getAction();
+            if (action != 0) {
+                if (action != 1) {
+                    if (action != 2) {
+                        return;
+                    }
+                } else {
+                    this.a = false;
+                    return;
+                }
+            }
+            this.a = true;
+            if (!this.d) {
+                this.e = -1;
+            }
+            this.s.requestDisallowInterceptTouchEvent(true);
         }
-        return true;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        w34 w34Var = this.h3;
-        if (w34Var.r0 && w34Var.o0.H > 1) {
-            this.f3 = true;
-            w34Var.j0.g1(0, 0);
-            w34Var.p0.setVisibility(0);
-            w34Var.q0.k(0, 0);
-            w34Var.r0 = false;
-            this.f3 = false;
-        }
-        super.onLayout(z, i, i2, i3, i4);
-        w34Var.k(true);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (!this.g3) {
-            this.h3.o0.f();
-            this.g3 = true;
-        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(ol.V1(this.r, ol.M(30.0f), ol.M(Math.min(5.7f, this.b.getChildCount()) * 32.0f)), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(30.0f), 1073741824));
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.f3) {
-            return;
-        }
-        super.requestLayout();
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        d(motionEvent);
+        return super.onTouchEvent(motionEvent);
     }
 }

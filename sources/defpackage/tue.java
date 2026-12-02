@@ -1,167 +1,312 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.util.Log;
-import java.io.File;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class tue extends s25 {
-    public final ExecutorService F;
-    public final zed G;
-    public final zed H;
-    public final zed I;
-    public final zed J;
-    public final zed K;
-    public final zed L;
-    public final zed M;
-    public final zed N;
-    public final zed O;
-    public final zed P;
-    public final dwe Q;
+import java.util.logging.Logger;
+public final class tue {
+    public static final Logger e = Logger.getLogger(tue.class.getName());
+    public static final boolean f = sbf.e;
+    public yc9 a;
+    public final byte[] b;
+    public final int c;
+    public int d;
 
-    public tue(df4 df4Var, z25 z25Var, a35 a35Var, Context context, Looper looper) {
-        super(14, df4Var, z25Var, a35Var, context, looper);
-        ExecutorService unconfigurableExecutorService = Executors.unconfigurableExecutorService(Executors.newCachedThreadPool());
-        dwe a = dwe.a(context);
-        this.G = new zed((byte) 4);
-        this.H = new zed((byte) 4);
-        this.I = new zed((byte) 4);
-        this.J = new zed((byte) 4);
-        this.K = new zed((byte) 4);
-        this.L = new zed((byte) 4);
-        this.M = new zed((byte) 4);
-        this.N = new zed((byte) 4);
-        this.O = new zed((byte) 4);
-        this.P = new zed((byte) 4);
-        x1f.h(unconfigurableExecutorService);
-        this.F = unconfigurableExecutorService;
-        this.Q = a;
-        File file = new File(new File(context.getFilesDir(), "wearos_assets"), "streamtmp");
-        file.mkdirs();
-        File[] listFiles = file.listFiles();
-        if (listFiles != null) {
-            for (File file2 : listFiles) {
-                file2.delete();
-            }
+    public tue(int i, byte[] bArr) {
+        if (((bArr.length - i) | i) >= 0) {
+            this.b = bArr;
+            this.d = 0;
+            this.c = i;
+            return;
+        }
+        throw new IllegalArgumentException(String.format("Array range is invalid. Buffer.length=%d, offset=%d, length=%d", Integer.valueOf(bArr.length), 0, Integer.valueOf(i)));
+    }
+
+    public static int f(String str) {
+        int length;
+        try {
+            length = zbf.a(str);
+        } catch (icf unused) {
+            length = str.getBytes(oze.a).length;
+        }
+        return t(length) + length;
+    }
+
+    public static int h(int i, yoe yoeVar, f8f f8fVar) {
+        int t = t(i << 3) << 1;
+        int c = yoeVar.c();
+        if (c == -1) {
+            c = f8fVar.zzb(yoeVar);
+            yoeVar.b(c);
+        }
+        return t + c;
+    }
+
+    public static int i(int i, aue aueVar) {
+        int t = t(i << 3);
+        int i2 = aueVar.i();
+        return utb.A(i2, i2, t);
+    }
+
+    public static int m(int i) {
+        return t(i << 3);
+    }
+
+    public static int n(int i, long j) {
+        return o(j) + t(i << 3);
+    }
+
+    public static int o(long j) {
+        int i;
+        if (((-128) & j) == 0) {
+            return 1;
+        }
+        if (j < 0) {
+            return 10;
+        }
+        if (((-34359738368L) & j) != 0) {
+            j >>>= 28;
+            i = 6;
+        } else {
+            i = 2;
+        }
+        if (((-2097152) & j) != 0) {
+            i += 2;
+            j >>>= 14;
+        }
+        if ((j & (-16384)) != 0) {
+            return i + 1;
+        }
+        return i;
+    }
+
+    public static int p(int i) {
+        if (i >= 0) {
+            return t(i);
+        }
+        return 10;
+    }
+
+    public static int q(int i, long j) {
+        return o((j << 1) ^ (j >> 63)) + t(i << 3);
+    }
+
+    public static int r(int i) {
+        return t(i << 3) + 8;
+    }
+
+    public static int s(int i, int i2) {
+        return t(i2) + t(i << 3);
+    }
+
+    public static int t(int i) {
+        if ((i & (-128)) == 0) {
+            return 1;
+        }
+        if ((i & (-16384)) == 0) {
+            return 2;
+        }
+        if (((-2097152) & i) == 0) {
+            return 3;
+        }
+        if ((i & (-268435456)) == 0) {
+            return 4;
+        }
+        return 5;
+    }
+
+    public static int u(int i, int i2) {
+        return t((i2 << 1) ^ (i2 >> 31)) + t(i << 3);
+    }
+
+    public static int v(int i) {
+        return t(i << 3) + 4;
+    }
+
+    public final void a(byte b) {
+        try {
+            byte[] bArr = this.b;
+            int i = this.d;
+            this.d = i + 1;
+            bArr[i] = b;
+        } catch (IndexOutOfBoundsException e2) {
+            throw new uue(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
         }
     }
 
-    @Override
-    public final void a(qg0 qg0Var) {
-        int i;
-        bmd bmdVar = this.k;
-        AtomicInteger atomicInteger = this.C;
-        Context context = this.h;
-        if (!v()) {
-            try {
-                Bundle bundle = context.getPackageManager().getApplicationInfo("com.google.android.wearable.app.cn", 128).metaData;
-                if (bundle != null) {
-                    i = bundle.getInt("com.google.android.wearable.api.version", 0);
-                } else {
-                    i = 0;
-                }
-                if (i < 8600000) {
-                    Log.w("WearableClient", "The Wear OS app is out of date. Requires API version 8600000 but found " + i);
-                    Intent intent = new Intent("com.google.android.wearable.app.cn.UPDATE_ANDROID_WEAR").setPackage("com.google.android.wearable.app.cn");
-                    if (context.getPackageManager().resolveActivity(intent, 65536) == null) {
-                        intent = new Intent("android.intent.action.VIEW", Uri.parse("market://details").buildUpon().appendQueryParameter("id", "com.google.android.wearable.app.cn").build());
+    public final void b(int i) {
+        if (i >= 0) {
+            g(i);
+        } else {
+            d(i);
+        }
+    }
+
+    public final void c(int i, int i2) {
+        g((i << 3) | i2);
+    }
+
+    public final void d(long j) {
+        boolean z = f;
+        byte[] bArr = this.b;
+        if (!z || e() < 10) {
+            while (true) {
+                int i = ((j & (-128)) > 0L ? 1 : ((j & (-128)) == 0L ? 0 : -1));
+                try {
+                    int i2 = this.d;
+                    if (i == 0) {
+                        this.d = i2 + 1;
+                        bArr[i2] = (byte) j;
+                        return;
                     }
-                    PendingIntent activity = PendingIntent.getActivity(context, 0, intent, pxd.a);
-                    x1f.i(qg0Var, "Connection progress callbacks cannot be null.");
-                    this.o = qg0Var;
-                    bmdVar.sendMessage(bmdVar.obtainMessage(3, atomicInteger.get(), 6, activity));
+                    this.d = i2 + 1;
+                    bArr[i2] = (byte) ((((int) j) & 127) | 128);
+                    j >>>= 7;
+                } catch (IndexOutOfBoundsException e2) {
+                    throw new uue(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+                }
+            }
+        } else {
+            while (true) {
+                int i3 = ((j & (-128)) > 0L ? 1 : ((j & (-128)) == 0L ? 0 : -1));
+                int i4 = this.d;
+                if (i3 == 0) {
+                    this.d = i4 + 1;
+                    sbf.e(bArr, i4, (byte) j);
                     return;
                 }
-            } catch (PackageManager.NameNotFoundException unused) {
-                x1f.i(qg0Var, "Connection progress callbacks cannot be null.");
-                this.o = qg0Var;
-                bmdVar.sendMessage(bmdVar.obtainMessage(3, atomicInteger.get(), 16, null));
-                return;
+                this.d = i4 + 1;
+                sbf.e(bArr, i4, (byte) ((((int) j) & 127) | 128));
+                j >>>= 7;
             }
         }
-        super.a(qg0Var);
     }
 
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final int e() {
+        return this.c - this.d;
+    }
+
+    public final void g(int i) {
+        boolean z = f;
+        byte[] bArr = this.b;
+        if (z && !rpe.a() && e() >= 5) {
+            int i2 = i & (-128);
+            int i3 = this.d;
+            if (i2 == 0) {
+                this.d = i3 + 1;
+                sbf.e(bArr, i3, (byte) i);
+                return;
+            }
+            this.d = i3 + 1;
+            sbf.e(bArr, i3, (byte) (i | 128));
+            int i4 = i >>> 7;
+            int i5 = i4 & (-128);
+            int i6 = this.d;
+            if (i5 == 0) {
+                this.d = i6 + 1;
+                sbf.e(bArr, i6, (byte) i4);
+                return;
+            }
+            this.d = i6 + 1;
+            sbf.e(bArr, i6, (byte) (i4 | 128));
+            int i7 = i >>> 14;
+            int i8 = i7 & (-128);
+            int i9 = this.d;
+            if (i8 == 0) {
+                this.d = i9 + 1;
+                sbf.e(bArr, i9, (byte) i7);
+                return;
+            }
+            this.d = i9 + 1;
+            sbf.e(bArr, i9, (byte) (i7 | 128));
+            int i10 = i >>> 21;
+            int i11 = i10 & (-128);
+            int i12 = this.d;
+            if (i11 == 0) {
+                this.d = i12 + 1;
+                sbf.e(bArr, i12, (byte) i10);
+                return;
+            }
+            this.d = i12 + 1;
+            sbf.e(bArr, i12, (byte) (i10 | 128));
+            int i13 = this.d;
+            this.d = i13 + 1;
+            sbf.e(bArr, i13, (byte) (i >>> 28));
+            return;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IWearableService");
-        if (queryLocalInterface instanceof v9e) {
-            return (v9e) queryLocalInterface;
+        while (true) {
+            int i14 = i & (-128);
+            try {
+                int i15 = this.d;
+                if (i14 == 0) {
+                    this.d = i15 + 1;
+                    bArr[i15] = (byte) i;
+                    return;
+                }
+                this.d = i15 + 1;
+                bArr[i15] = (byte) ((i & 127) | 128);
+                i >>>= 7;
+            } catch (IndexOutOfBoundsException e2) {
+                throw new uue(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
+            }
         }
-        return new o9d(iBinder, "com.google.android.gms.wearable.internal.IWearableService", (byte) 9);
     }
 
-    @Override
-    public final ga4[] f() {
-        return ipd.a;
-    }
-
-    @Override
-    public final int i() {
-        return 8600000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.wearable.internal.IWearableService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.wearable.BIND";
-    }
-
-    @Override
-    public final String o() {
-        if (this.Q.b()) {
-            return "com.google.android.wearable.app.cn";
+    public final void j(long j) {
+        try {
+            byte[] bArr = this.b;
+            int i = this.d;
+            int i2 = i + 1;
+            this.d = i2;
+            bArr[i] = (byte) j;
+            int i3 = i + 2;
+            this.d = i3;
+            bArr[i2] = (byte) (j >> 8);
+            int i4 = i + 3;
+            this.d = i4;
+            bArr[i3] = (byte) (j >> 16);
+            int i5 = i + 4;
+            this.d = i5;
+            bArr[i4] = (byte) (j >> 24);
+            int i6 = i + 5;
+            this.d = i6;
+            bArr[i5] = (byte) (j >> 32);
+            int i7 = i + 6;
+            this.d = i7;
+            bArr[i6] = (byte) (j >> 40);
+            int i8 = i + 7;
+            this.d = i8;
+            bArr[i7] = (byte) (j >> 48);
+            this.d = i + 8;
+            bArr[i8] = (byte) (j >> 56);
+        } catch (IndexOutOfBoundsException e2) {
+            throw new uue(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
         }
-        return "com.google.android.gms";
     }
 
-    @Override
-    public final void u(int i, IBinder iBinder, Bundle bundle, int i2) {
-        if (Log.isLoggable("WearableClient", 2)) {
-            Log.v("WearableClient", "onPostInitHandler: statusCode " + i);
+    public final void k(byte[] bArr, int i, int i2) {
+        try {
+            System.arraycopy(bArr, i, this.b, this.d, i2);
+            this.d += i2;
+        } catch (IndexOutOfBoundsException e2) {
+            throw new uue(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), Integer.valueOf(i2)), e2);
         }
-        if (i == 0) {
-            this.G.e(iBinder);
-            this.H.e(iBinder);
-            this.I.e(iBinder);
-            this.K.e(iBinder);
-            this.L.e(iBinder);
-            this.M.e(iBinder);
-            this.N.e(iBinder);
-            this.O.e(iBinder);
-            this.P.e(iBinder);
-            this.J.e(iBinder);
-            i = 0;
-        }
-        super.u(i, iBinder, bundle, i2);
     }
 
-    @Override
-    public final boolean v() {
-        if (!this.Q.b()) {
-            return true;
+    public final void l(int i) {
+        try {
+            byte[] bArr = this.b;
+            int i2 = this.d;
+            int i3 = i2 + 1;
+            this.d = i3;
+            bArr[i2] = (byte) i;
+            int i4 = i2 + 2;
+            this.d = i4;
+            bArr[i3] = (byte) (i >> 8);
+            int i5 = i2 + 3;
+            this.d = i5;
+            bArr[i4] = (byte) (i >> 16);
+            this.d = i2 + 4;
+            bArr[i5] = (byte) (i >>> 24);
+        } catch (IndexOutOfBoundsException e2) {
+            throw new uue(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
         }
-        return false;
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
     }
 }

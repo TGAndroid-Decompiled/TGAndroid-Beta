@@ -4,86 +4,222 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.WeakHashMap;
-public final class qfc extends ViewGroup {
-    public final Paint a;
-    public View b;
-    public boolean c;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public class qfc extends mc9 {
+    public v86 f3;
+    public final lfc g3;
+    public iy5 h3;
+    public boolean i3;
+    public boolean j3;
+    public boolean k3;
+    public pd9 l3;
+    public boolean m3;
 
-    public qfc(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        setClipToPadding(false);
+    public qfc(Context context, int i, int i2, boolean z, jic jicVar, oic oicVar, pic picVar, stb stbVar, int i3, int i4) {
+        super(context, stbVar);
+        this.m3 = true;
+        if (i3 == -1) {
+            eh2 eh2Var = new eh2(this, i4);
+            this.f3 = eh2Var;
+            setLayoutManager(eh2Var);
+        } else {
+            ofc ofcVar = new ofc(this, i3, (byte) 0);
+            ofcVar.O = new oma(this, ofcVar, (byte) 1);
+            this.f3 = ofcVar;
+            setLayoutManager(ofcVar);
+        }
+        lfc lfcVar = new lfc(this, context, i, i2, z, jicVar, stbVar);
+        this.g3 = lfcVar;
+        setAdapter(lfcVar);
+        if (oicVar != null) {
+            setOnItemClickListener(new k2a(this, oicVar, (byte) 18));
+        }
+        if (picVar != null) {
+            setOnItemLongClickListener(new k2a(this, picVar, (byte) 19));
+        }
+        pfc pfcVar = new pfc(this);
+        pfcVar.m = false;
+        pfcVar.C = false;
+        pfcVar.o(j63.h);
+        pfcVar.n(350L);
+        setItemAnimator(pfcVar);
     }
 
-    public final boolean a() {
-        View view = this.b;
-        if (view != null && view.getVisibility() == 0) {
-            return true;
+    public final void G1(boolean z) {
+        if (this.k3 == z) {
+            return;
         }
+        this.k3 = z;
+        this.g3.O = z;
+        ol.e0(this, new bn9(this, (byte) 23));
+    }
+
+    public final int H1(int i) {
+        int i2 = 0;
+        while (true) {
+            lfc lfcVar = this.g3;
+            if (i2 < lfcVar.E.size()) {
+                cec G = lfcVar.G(i2);
+                if (G != null && G.d == i) {
+                    return i2;
+                }
+                i2++;
+            } else {
+                return -1;
+            }
+        }
+    }
+
+    public final View I1(int i) {
+        int i2 = 0;
+        while (true) {
+            lfc lfcVar = this.g3;
+            if (i2 < lfcVar.E.size()) {
+                cec G = lfcVar.G(i2);
+                if (G != null && G.d == i) {
+                    break;
+                }
+                i2++;
+            } else {
+                i2 = -1;
+                break;
+            }
+        }
+        return Y0(i2);
+    }
+
+    public final View J1(Object obj) {
+        int i = 0;
+        while (true) {
+            lfc lfcVar = this.g3;
+            if (i < lfcVar.E.size()) {
+                cec G = lfcVar.G(i);
+                if (G != null && G.H == obj) {
+                    break;
+                }
+                i++;
+            } else {
+                i = -1;
+                break;
+            }
+        }
+        return Y0(i);
+    }
+
+    public boolean K1() {
         return false;
     }
 
+    public final void L1(jic jicVar, boolean z) {
+        this.j3 = z;
+        iy5 iy5Var = new iy5(new p20(this, (byte) 8));
+        this.h3 = iy5Var;
+        iy5Var.h(this);
+        this.g3.N = jicVar;
+    }
+
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int paddingBottom = getPaddingBottom();
-        float S1 = gl.S1(0.1f, 0.75f, gl.R0(paddingBottom));
-        int w0 = etb.w0(null, etb.Fi, false);
-        int k = yn2.k(etb.p1(S1, etb.w0(null, etb.d6, false)), w0);
-        Paint paint = this.a;
-        paint.setColor(w0);
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - paddingBottom, paint);
-        paint.setColor(k);
-        canvas.drawRect(0.0f, getMeasuredHeight() - paddingBottom, getMeasuredWidth(), getMeasuredHeight(), paint);
+    public void dispatchDraw(Canvas canvas) {
+        int i;
+        if (!g1()) {
+            lfc lfcVar = this.g3;
+            ArrayList arrayList = lfcVar.H;
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                ifc ifcVar = (ifc) arrayList.get(i2);
+                int i3 = ifcVar.b;
+                if (i3 >= 0) {
+                    int i4 = ifcVar.a;
+                    if (lfcVar.n) {
+                        i = xtb.h5;
+                    } else {
+                        i = xtb.d6;
+                    }
+                    int v0 = xtb.v0(i, lfcVar.x);
+                    if (i3 >= i4 && i4 >= 0 && i3 >= 0) {
+                        int i5 = Integer.MAX_VALUE;
+                        int i6 = Integer.MIN_VALUE;
+                        for (int i7 = 0; i7 < getChildCount(); i7++) {
+                            View childAt = getChildAt(i7);
+                            if (childAt != null) {
+                                int S = RecyclerView.S(childAt);
+                                int top = childAt.getTop();
+                                if (S >= i4 && S <= i3) {
+                                    i5 = Math.min(top, i5);
+                                    i6 = Math.max((int) ((childAt.getAlpha() * childAt.getHeight()) + top), i6);
+                                }
+                            }
+                        }
+                        if (i5 < i6) {
+                            Paint paint = this.t2;
+                            if (paint == null) {
+                                paint = new Paint(1);
+                                this.t2 = paint;
+                            }
+                            paint.setColor(v0);
+                            canvas.drawRect(0.0f, i5, getWidth(), i6, this.t2);
+                        }
+                    }
+                }
+            }
+        }
         super.dispatchDraw(canvas);
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
+    public int getSpanCount() {
+        v86 v86Var = this.f3;
+        if (v86Var instanceof r94) {
+            return ((r94) v86Var).J;
+        }
+        return -1;
+    }
+
+    public void setReorderLongPressEnabled(boolean z) {
+        this.m3 = z;
+    }
+
+    public void setSpanCount(int i) {
+        v86 v86Var = this.f3;
+        if (v86Var instanceof r94) {
+            ((r94) v86Var).x1(i);
+        } else if (v86Var != null && i != -1) {
+            getContext();
+            ofc ofcVar = new ofc(this, i, (byte) 1);
+            ofcVar.O = new oma(this, ofcVar, (byte) 2);
+            this.f3 = ofcVar;
+            setLayoutManager(ofcVar);
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        boolean a = a();
-        int size = View.MeasureSpec.getSize(i);
-        if (a) {
-            i3 = getPaddingBottom() + gl.M(44.0f);
-        } else {
-            i3 = 0;
-        }
-        setMeasuredDimension(size, i3);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(i3, 1073741824);
-        int childCount = getChildCount();
-        for (int i4 = 0; i4 < childCount; i4++) {
-            getChildAt(i4).measure(makeMeasureSpec, makeMeasureSpec2);
-        }
-        if (this.c != a) {
-            this.c = a;
-            WeakHashMap weakHashMap = pmc.a;
-            fmc.c(this);
-        }
+    public final void z1(int i, float f, boolean z) {
+        A1(new y22(this, (byte) 11), new sb((byte) 13), i, f, z);
     }
 
-    @Override
-    public final void onViewAdded(View view) {
-        super.onViewAdded(view);
-        this.b = view;
+    public void M1() {
     }
 
-    @Override
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        super.setPadding(i, i2, i3, i4);
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            getChildAt(i5).setPadding(i, i2, i3, i4);
-        }
+    public void N1() {
+    }
+
+    public void O1(pd9 pd9Var) {
+    }
+
+    public void P1(pd9 pd9Var) {
+    }
+
+    public void Q1(pd9 pd9Var) {
+    }
+
+    public void R1() {
+    }
+
+    public qfc(Context context, int i, int i2, boolean z, jic jicVar, oic oicVar, pic picVar, stb stbVar) {
+        this(context, i, i2, z, jicVar, oicVar, picVar, stbVar, -1, 1);
+    }
+
+    public qfc(e eVar, jic jicVar, oic oicVar, pic picVar) {
+        this(eVar.getContext(), eVar.getCurrentAccount(), eVar.getClassGuid(), false, jicVar, oicVar, picVar, eVar.getResourceProvider());
     }
 }

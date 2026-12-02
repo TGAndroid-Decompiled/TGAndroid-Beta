@@ -1,142 +1,82 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.content.Context;
-import android.os.Build;
-import android.os.Bundle;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.window.OnBackInvokedDispatcher;
-public class ur2 extends Dialog implements k66, py9 {
-    public m66 a;
-    public final px b;
-    public final dw7 c;
+import java.util.Collections;
+import java.util.HashSet;
+public final class ur2 {
+    public String a = null;
+    public final HashSet b;
+    public final HashSet c;
+    public byte d;
+    public boolean e;
+    public js2 f;
+    public final HashSet g;
 
-    public ur2(Context context, int i) {
-        super(context, i);
-        this.b = new px(this);
-        this.c = new dw7(new od2(this, (byte) 13));
-    }
-
-    public static final void b(ur2 ur2Var) {
-        super.onBackPressed();
-    }
-
-    public final void a() {
-        Window window = getWindow();
-        window.getClass();
-        View decorView = window.getDecorView();
-        decorView.getClass();
-        decorView.setTag(2131296731, this);
-        Window window2 = getWindow();
-        window2.getClass();
-        View decorView2 = window2.getDecorView();
-        decorView2.getClass();
-        decorView2.setTag(2131296732, this);
-        Window window3 = getWindow();
-        window3.getClass();
-        View decorView3 = window3.getDecorView();
-        decorView3.getClass();
-        decorView3.setTag(2131296733, this);
-    }
-
-    @Override
-    public void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
-        view.getClass();
-        a();
-        super.addContentView(view, layoutParams);
-    }
-
-    @Override
-    public final no g() {
-        return (no) this.b.d;
-    }
-
-    @Override
-    public final m66 m() {
-        m66 m66Var = this.a;
-        if (m66Var == null) {
-            m66 m66Var2 = new m66(this);
-            this.a = m66Var2;
-            return m66Var2;
+    public ur2(Class cls, Class... clsArr) {
+        HashSet hashSet = new HashSet();
+        this.b = hashSet;
+        this.c = new HashSet();
+        this.d = (byte) 0;
+        this.e = false;
+        this.g = new HashSet();
+        hashSet.add(t59.a(cls));
+        for (Class cls2 : clsArr) {
+            x2f.a(cls2, "Null interface");
+            this.b.add(t59.a(cls2));
         }
-        return m66Var;
     }
 
-    @Override
-    public final void onBackPressed() {
-        this.c.a();
-    }
-
-    @Override
-    public void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        if (Build.VERSION.SDK_INT >= 33) {
-            OnBackInvokedDispatcher onBackInvokedDispatcher = getOnBackInvokedDispatcher();
-            onBackInvokedDispatcher.getClass();
-            dw7 dw7Var = this.c;
-            dw7Var.getClass();
-            dw7Var.e = onBackInvokedDispatcher;
-            dw7Var.b(dw7Var.g);
+    public final void a(pg3 pg3Var) {
+        if (!this.b.contains(pg3Var.a)) {
+            this.c.add(pg3Var);
+        } else {
+            of6.i("Components are not allowed to depend on interfaces they themselves provide.");
         }
-        this.b.g(bundle);
-        m66 m66Var = this.a;
-        if (m66Var == null) {
-            m66Var = new m66(this);
-            this.a = m66Var;
+    }
+
+    public final vr2 b() {
+        boolean z;
+        if (this.f != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        m66Var.e(a66.ON_CREATE);
-    }
-
-    @Override
-    public final Bundle onSaveInstanceState() {
-        Bundle onSaveInstanceState = super.onSaveInstanceState();
-        onSaveInstanceState.getClass();
-        this.b.h(onSaveInstanceState);
-        return onSaveInstanceState;
-    }
-
-    @Override
-    public final void onStart() {
-        super.onStart();
-        m66 m66Var = this.a;
-        if (m66Var == null) {
-            m66Var = new m66(this);
-            this.a = m66Var;
+        if (z) {
+            String str = this.a;
+            HashSet hashSet = new HashSet(this.b);
+            HashSet hashSet2 = new HashSet(this.c);
+            byte b = this.d;
+            boolean z2 = this.e;
+            return new vr2(str, hashSet, hashSet2, b, z2 ? 1 : 0, this.f, this.g);
         }
-        m66Var.e(a66.ON_RESUME);
+        knb.g("Missing required property: factory.");
+        return null;
     }
 
-    @Override
-    public void onStop() {
-        m66 m66Var = this.a;
-        if (m66Var == null) {
-            m66Var = new m66(this);
-            this.a = m66Var;
+    public final void c(int i) {
+        boolean z;
+        if (this.d == 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        m66Var.e(a66.ON_DESTROY);
-        this.a = null;
-        super.onStop();
+        if (z) {
+            this.d = i;
+        } else {
+            knb.g("Instantiation type has already been set.");
+        }
     }
 
-    @Override
-    public void setContentView(View view) {
-        view.getClass();
-        a();
-        super.setContentView(view);
-    }
-
-    @Override
-    public void setContentView(int i) {
-        a();
-        super.setContentView(i);
-    }
-
-    @Override
-    public void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
-        view.getClass();
-        a();
-        super.setContentView(view, layoutParams);
+    public ur2(t59 t59Var, t59... t59VarArr) {
+        HashSet hashSet = new HashSet();
+        this.b = hashSet;
+        this.c = new HashSet();
+        this.d = (byte) 0;
+        this.e = false;
+        this.g = new HashSet();
+        hashSet.add(t59Var);
+        for (t59 t59Var2 : t59VarArr) {
+            x2f.a(t59Var2, "Null interface");
+        }
+        Collections.addAll(this.b, t59VarArr);
     }
 }

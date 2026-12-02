@@ -1,21 +1,49 @@
 package defpackage;
 
+import android.view.View;
 import android.webkit.WebView;
-public final class wv0 implements WebView.FindListener {
-    public final yv0 a;
+public final class wv0 implements View.OnLongClickListener {
+    public final kw0 a;
 
-    public wv0(yv0 yv0Var) {
-        this.a = yv0Var;
+    public wv0(kw0 kw0Var) {
+        this.a = kw0Var;
     }
 
     @Override
-    public final void onFindResultReceived(int i, int i2, boolean z) {
-        yv0 yv0Var = this.a;
-        yv0Var.H = i;
-        yv0Var.I = i2;
-        Runnable runnable = yv0Var.J;
-        if (runnable != null) {
-            runnable.run();
+    public final boolean onLongClick(View view) {
+        WebView.HitTestResult hitTestResult = this.a.getHitTestResult();
+        if (hitTestResult.getType() == 7) {
+            final String extra = hitTestResult.getExtra();
+            ol.d3(new Runnable(this) {
+                public final wv0 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    throw new UnsupportedOperationException("Method not decompiled: defpackage.uv0.run():void");
+                }
+            });
+            return true;
+        } else if (hitTestResult.getType() != 5) {
+            return false;
+        } else {
+            final String extra2 = hitTestResult.getExtra();
+            ol.d3(new Runnable(this) {
+                public final wv0 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    throw new UnsupportedOperationException("Method not decompiled: defpackage.uv0.run():void");
+                }
+            });
+            return true;
         }
     }
 }

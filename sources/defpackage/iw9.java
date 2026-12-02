@@ -1,11 +1,30 @@
 package defpackage;
-public final class iw9 extends pp6 {
+
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class iw9 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final ow9 b;
+
+    public iw9(ow9 ow9Var, byte b) {
+        this.a = b;
+        this.b = ow9Var;
+    }
+
     @Override
-    public final cb3 M(sp6 sp6Var, jq4 jq4Var, jq4 jq4Var2, boolean z) {
-        cb3 M = super.M(sp6Var, jq4Var, jq4Var2, z);
-        if (M.d == 1) {
-            return new cb3(sp6Var.a, jq4Var, jq4Var2, 3, 0);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ow9 ow9Var = this.b;
+        switch (b) {
+            case 0:
+                ow9Var.Y = null;
+                return;
+            case 1:
+                ow9Var.V = null;
+                return;
+            default:
+                ow9Var.p0 = null;
+                return;
         }
-        return M;
     }
 }

@@ -1,18 +1,53 @@
 package defpackage;
-public enum nbe implements lye {
-    REASON_UNKNOWN(0),
-    REASON_MISSING(1),
-    REASON_UPGRADE(2),
-    REASON_INVALID(3);
-    
-    public final byte a;
+public abstract class nbe implements Cloneable {
+    public final lde a;
+    public lde b;
 
-    nbe(int i) {
-        this.a = i;
+    public nbe(lde ldeVar) {
+        this.a = ldeVar;
+        if (!ldeVar.m()) {
+            this.b = (lde) ldeVar.d(4);
+        } else {
+            of6.i("Default instance must be immutable.");
+            throw null;
+        }
     }
 
-    @Override
-    public final String toString() {
-        return "<" + nbe.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final lde a() {
+        boolean m = this.b.m();
+        lde ldeVar = this.b;
+        if (m) {
+            ldeVar.getClass();
+            rle.c.a(ldeVar.getClass()).zzf(ldeVar);
+            ldeVar.j();
+            ldeVar = this.b;
+        }
+        ldeVar.getClass();
+        if (lde.c(ldeVar, true)) {
+            return ldeVar;
+        }
+        throw new dpe();
+    }
+
+    public final void b() {
+        if (!this.b.m()) {
+            lde ldeVar = (lde) this.a.d(4);
+            rle.c.a(ldeVar.getClass()).zzg(ldeVar, this.b);
+            this.b = ldeVar;
+        }
+    }
+
+    public final Object clone() {
+        nbe nbeVar = (nbe) this.a.d(5);
+        boolean m = this.b.m();
+        lde ldeVar = this.b;
+        if (m) {
+            ldeVar.getClass();
+            rle.c.a(ldeVar.getClass()).zzf(ldeVar);
+            ldeVar.j();
+            ldeVar = this.b;
+        }
+        nbeVar.b = ldeVar;
+        return nbeVar;
     }
 }

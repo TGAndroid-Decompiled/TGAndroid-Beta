@@ -1,32 +1,12 @@
 package defpackage;
 
-import android.graphics.Path;
-import android.text.Layout;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Stack;
-public class hua extends Path {
-    public final View a;
-    public final Layout b;
-    public final Stack c;
-    public final List d;
-    public final int e;
-    public final int f;
-    public final ArrayList g;
+import android.view.ViewGroup;
+public abstract class hua {
+    public boolean a;
 
-    public hua(View view, Layout layout, Stack stack, List list, int i, int i2, ArrayList arrayList) {
-        this.a = view;
-        this.b = layout;
-        this.c = stack;
-        this.d = list;
-        this.e = i;
-        this.f = i2;
-        this.g = arrayList;
-    }
+    public abstract void a(ViewGroup viewGroup);
 
-    @Override
-    public final void addRect(float r7, float r8, float r9, float r10, android.graphics.Path.Direction r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hua.addRect(float, float, float, float, android.graphics.Path$Direction):void");
-    }
+    public abstract void b(ee0 ee0Var, ViewGroup viewGroup);
+
+    public abstract void c(ViewGroup viewGroup);
 }

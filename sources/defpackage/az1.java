@@ -1,26 +1,23 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-public final class az1 extends ov1 {
-    public boolean Nd;
-    public final TLRPC.User Od;
-    public final TLRPC.User Pd;
-    public final long Qd;
+import android.content.Context;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class az1 extends ta7 {
+    public final otc E0;
+    public final ChatActivityEnterView F0;
 
-    public az1(Bundle bundle, TLRPC.User user, TLRPC.User user2, long j) {
-        super(bundle);
-        this.Od = user;
-        this.Pd = user2;
-        this.Qd = j;
+    public az1(ChatActivityEnterView chatActivityEnterView, Context context, stb stbVar, otc otcVar) {
+        super(context, stbVar);
+        this.F0 = chatActivityEnterView;
+        this.E0 = otcVar;
     }
 
     @Override
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (!this.Nd) {
-            this.Nd = true;
-            p31.b0(this).I(2131623990, ue6.a0(null, null, 2131751696, rgc.r(this.Od)), gl.O2(ue6.a0(null, null, 2131751697, rgc.r(this.Pd)), -1, 0, new ht(this, this.Qd, (byte) 6), null)).j();
+    public final void m(long j) {
+        this.F0.setEffectId(j);
+        otc otcVar = this.E0;
+        if (otcVar != null) {
+            otcVar.invalidate();
         }
     }
 }

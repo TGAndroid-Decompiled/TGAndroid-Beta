@@ -1,37 +1,37 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class hfd extends c4 {
-    public static final Parcelable.Creator<hfd> CREATOR = new vjd((byte) 15);
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public String h;
-    public String n;
-    public String r;
-    public boolean s;
-    public String w;
+import java.util.Arrays;
+public final class hfd implements jo {
+    public static final hfd c;
+    public final boolean a;
+    public final String b;
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.l(parcel, 2, this.a);
-        y3f.l(parcel, 3, this.b);
-        y3f.l(parcel, 4, this.c);
-        y3f.l(parcel, 5, this.d);
-        y3f.l(parcel, 6, this.e);
-        y3f.l(parcel, 7, this.f);
-        y3f.l(parcel, 8, this.h);
-        y3f.l(parcel, 9, this.n);
-        y3f.l(parcel, 10, this.r);
-        boolean z = this.s;
-        y3f.q(parcel, 11, 4);
-        parcel.writeInt(z ? 1 : 0);
-        y3f.l(parcel, 12, this.w);
-        y3f.s(parcel, r);
+    static {
+        qib qibVar = new qib((byte) 12, false);
+        qibVar.b = Boolean.FALSE;
+        c = new hfd(qibVar);
+    }
+
+    public hfd(qib qibVar) {
+        this.a = ((Boolean) qibVar.b).booleanValue();
+        this.b = (String) qibVar.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof hfd)) {
+            return false;
+        }
+        hfd hfdVar = (hfd) obj;
+        if (q1f.a(null, null) && this.a == hfdVar.a && q1f.a(this.b, hfdVar.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
     }
 }

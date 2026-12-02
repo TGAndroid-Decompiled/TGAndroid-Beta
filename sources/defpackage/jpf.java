@@ -1,3 +1,6 @@
 package defpackage;
-public interface jpf extends lpf {
+
+import java.util.HashMap;
+public abstract class jpf {
+    public static final HashMap a = new HashMap();
 }

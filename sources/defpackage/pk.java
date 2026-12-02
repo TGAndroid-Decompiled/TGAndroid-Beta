@@ -1,30 +1,12 @@
 package defpackage;
 
-import android.view.PixelCopy;
-import java.util.concurrent.CountDownLatch;
-public final class pk implements PixelCopy.OnPixelCopyFinishedListener {
-    public final byte a;
-    public final Object b;
-
-    public pk(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
+import android.text.util.Linkify;
+public final class pk implements Linkify.MatchFilter {
     @Override
-    public final void onPixelCopyFinished(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((CountDownLatch) obj).countDown();
-                return;
-            case 1:
-                ((CountDownLatch) obj).countDown();
-                return;
-            default:
-                ((Runnable) obj).run();
-                return;
+    public final boolean acceptMatch(CharSequence charSequence, int i, int i2) {
+        if (i == 0 || charSequence.charAt(i - 1) != '@') {
+            return true;
         }
+        return false;
     }
 }

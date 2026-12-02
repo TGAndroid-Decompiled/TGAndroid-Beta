@@ -1,11 +1,8 @@
 package defpackage;
 public abstract class mod {
-    public static final ga4 a;
-    public static final ga4[] b;
+    public static final int[] a = {1769172845, 1769172786, 1769172787, 1769172788, 1769172789, 1769172790, 1769172793, 1635148593, 1752589105, 1751479857, 1635135537, 1836069937, 1836069938, 862401121, 862401122, 862417462, 862417718, 862414134, 862414646, 1295275552, 1295270176, 1714714144, 1801741417, 1295275600, 1903435808, 1297305174, 1684175153, 1769172332, 1885955686};
 
-    static {
-        ga4 ga4Var = new ga4("moduleinstall", 7L);
-        a = ga4Var;
-        b = new ga4[]{ga4Var};
+    public static defpackage.nta a(defpackage.ga4 r23, boolean r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mod.a(ga4, boolean):nta");
     }
 }

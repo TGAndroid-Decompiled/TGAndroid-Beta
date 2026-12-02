@@ -1,33 +1,30 @@
 package defpackage;
-public class x01 {
-    public Runnable a;
-    public Runnable b;
-    public Runnable c;
 
-    public final void a(boolean z) {
-        Runnable runnable = this.b;
-        if (runnable != null) {
-            runnable.run();
-        }
-        c(z);
+import android.media.MediaDataSource;
+public final class x01 extends MediaDataSource {
+    public final byte[] a;
+
+    public x01(byte[] bArr) {
+        this.a = bArr;
     }
 
-    public void b() {
-        c(false);
+    @Override
+    public final long getSize() {
+        return this.a.length;
     }
 
-    public void c(boolean z) {
-        Runnable runnable = this.c;
-        if (runnable != null) {
-            runnable.run();
+    @Override
+    public final int readAt(long j, byte[] bArr, int i, int i2) {
+        byte[] bArr2 = this.a;
+        if (j >= bArr2.length) {
+            return -1;
         }
+        int min = (int) Math.min(i2, bArr2.length - j);
+        System.arraycopy(bArr2, (int) j, bArr, i, min);
+        return min;
     }
 
-    public void d() {
-        Runnable runnable = this.a;
-        if (runnable != null) {
-            runnable.run();
-            this.a = null;
-        }
+    @Override
+    public final void close() {
     }
 }

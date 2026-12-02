@@ -1,33 +1,28 @@
 package defpackage;
+public final class eb5 implements eoc {
+    public final ed5 a;
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class eb5 implements DialogInterface.OnShowListener {
-    public final byte a;
-    public final hd b;
-    public final EditTextBoldCursor c;
-    public final Object d;
-
-    public eb5(Object obj, hd hdVar, EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = hdVar;
-        this.c = editTextBoldCursor;
+    public eb5(ed5 ed5Var) {
+        this.a = ed5Var;
     }
 
     @Override
-    public final void onShow(DialogInterface dialogInterface) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        hd hdVar = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                ((kb5) obj).b.f1(null, hdVar, editTextBoldCursor, true);
-                return;
-            default:
-                ((fb5) obj).n1.b.f1(null, hdVar, editTextBoldCursor, true);
-                return;
-        }
+    public final void a(int i) {
+        ed5 ed5Var = this.a;
+        ed5Var.h1.E0.k(i);
+        ab5 ab5Var = ed5Var.p4;
+        ab5Var.K = ab5Var.M;
+        ab5Var.L = ab5Var.N;
+        ab5Var.O = 0.0f;
+        ab5Var.P = 1;
+        ab5Var.invalidate();
+    }
+
+    @Override
+    public final void c(int i) {
+    }
+
+    @Override
+    public final void b(float f, int i, int i2) {
     }
 }

@@ -1,70 +1,33 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-public final class fl3 extends nqb {
-    public long E;
-    public int F;
-    public int G;
-    public final jl3 H;
-    public boolean x;
-    public float y;
+import android.view.MotionEvent;
+public final class fl3 extends aj4 {
+    public final rl3 I0;
 
-    public fl3(jl3 jl3Var, Context context) {
-        super(context);
-        this.H = jl3Var;
+    public fl3(rl3 rl3Var, Context context, stb stbVar) {
+        super(context, stbVar);
+        this.I0 = rl3Var;
     }
 
     @Override
-    public final void a() {
-        jl3 jl3Var = this.H;
-        Drawable drawable = jl3Var.P;
-        if (drawable != null) {
-            Rect bounds = drawable.getBounds();
-            Drawable drawable2 = jl3Var.P;
-            int i = this.F;
-            drawable2.setBounds(i, this.G, bounds.width() + i, bounds.height() + this.G);
+    public final void g() {
+        rl3 rl3Var = this.I0;
+        if (!rl3Var.getMessagesController().L3()) {
+            try {
+                performHapticFeedback(3, 1);
+            } catch (Exception unused) {
+            }
+            t31 J = b41.b0(rl3Var).J(2131624018, ol.T2(pf6.a0(null, null, 2131748687, pf6.M0(2131750764, null))), pf6.M0(2131746749, null), 5000, false, new bf3(this, (byte) 9));
+            J.k(true);
+            rl3Var.q3 = J;
         }
     }
 
     @Override
-    public final void b() {
-        jl3 jl3Var = this.H;
-        Drawable drawable = jl3Var.P;
-        if (drawable != null) {
-            Rect bounds = drawable.getBounds();
-            int M = (int) (this.y * gl.M(3.0f));
-            int i = bounds.left;
-            this.F = i;
-            int i2 = bounds.top;
-            this.G = i2;
-            jl3Var.P.setBounds(i + M, gl.M(1.0f) + i2, bounds.width() + this.F + M, bounds.height() + gl.M(1.0f) + this.G);
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = elapsedRealtime - this.E;
-            if (j > 17) {
-                j = 17;
-            }
-            this.E = elapsedRealtime;
-            boolean z = this.x;
-            float f = this.y;
-            if (!z) {
-                float f2 = (((float) j) / 664.0f) + f;
-                this.y = f2;
-                if (f2 >= 1.0f) {
-                    this.x = true;
-                    this.y = 1.0f;
-                }
-            } else {
-                float f3 = f - (((float) j) / 664.0f);
-                this.y = f3;
-                if (f3 <= 0.0f) {
-                    this.x = false;
-                    this.y = 0.0f;
-                }
-            }
-            getTextView().invalidate();
-        }
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+        this.I0.p3 = false;
+        return super.onInterceptTouchEvent(motionEvent);
     }
 }

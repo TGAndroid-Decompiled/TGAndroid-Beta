@@ -1,29 +1,55 @@
 package defpackage;
-public final class hd0 implements fb1 {
-    public final gd0[] a;
 
-    public hd0(gd0[] gd0VarArr) {
-        this.a = gd0VarArr;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+public final class hd0 implements xa6, ug3 {
+    public final ImageReceiver a;
+    public final oc0 b;
+    public long c;
+    public boolean d;
+    public final id0 e;
+
+    public hd0(id0 id0Var, View view) {
+        this.e = id0Var;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.a = imageReceiver;
+        imageReceiver.q0(id0Var.e / 2);
+        oc0 oc0Var = new oc0((stb) null);
+        this.b = oc0Var;
+        oc0Var.s(ol.M(22.0f));
     }
 
     @Override
-    public final void a(Throwable th) {
-        b();
-    }
-
-    public final void b() {
-        for (gd0 gd0Var : this.a) {
-            kq3 kq3Var = gd0Var.f;
-            if (kq3Var != null) {
-                kq3Var.dispose();
-            } else {
-                uu5.e("handle");
-                throw null;
-            }
+    public final void a() {
+        if (this.d) {
+            this.d = false;
+            this.a.K();
         }
+        this.c = 0L;
     }
 
-    public final String toString() {
-        return "DisposeHandlersOnCancel[" + this.a + ']';
+    @Override
+    public final int b(boolean z) {
+        if (z) {
+            return 0;
+        }
+        return -this.e.f;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof hd0) || this.c != ((hd0) obj).c) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int getHeight() {
+        return this.e.e;
+    }
+
+    @Override
+    public final int getWidth() {
+        return this.e.e;
     }
 }

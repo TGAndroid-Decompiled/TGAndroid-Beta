@@ -1,17 +1,45 @@
 package defpackage;
-public final class p2e implements hv7 {
-    public static final p2e a = new Object();
+public final class p2e extends w2e {
+    public final transient int c;
+    public final transient int d;
+    public final w2e e;
 
-    static {
-        psb.z(psb.o(shd.class, new pgd(1)));
+    public p2e(w2e w2eVar, int i, int i2) {
+        this.e = w2eVar;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        wcf.a(i, this.d);
+        return this.e.get(i + this.c);
+    }
+
+    @Override
+    public final int i() {
+        return this.e.j() + this.c + this.d;
+    }
+
+    @Override
+    public final int j() {
+        return this.e.j() + this.c;
+    }
+
+    @Override
+    public final Object[] l() {
+        return this.e.l();
+    }
+
+    @Override
+    public final w2e subList(int i, int i2) {
+        wcf.b(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
     }
 }

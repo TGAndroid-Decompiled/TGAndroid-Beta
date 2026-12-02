@@ -1,4 +1,7 @@
 package defpackage;
-public final class bib implements x84 {
-    public final byte a;
+
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public interface bib {
+    void h(float f, Canvas canvas, RectF rectF, boolean z);
 }

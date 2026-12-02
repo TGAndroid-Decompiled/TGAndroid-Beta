@@ -1,51 +1,55 @@
 package defpackage;
 
-import android.util.Property;
-import android.view.View;
-public final class ey1 extends Property {
-    public final byte a;
+import android.content.Context;
+import android.widget.ImageView;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class ey1 extends ImageView {
+    public float a;
+    public final ChatActivityEnterView b;
 
-    public ey1(Class cls, String str, byte b) {
-        super(cls, str);
-        this.a = b;
+    public ey1(ChatActivityEnterView chatActivityEnterView, Context context) {
+        super(context);
+        this.b = chatActivityEnterView;
     }
 
     @Override
-    public final Object get(Object obj) {
-        switch (this.a) {
-            case 0:
-                return Integer.valueOf(Math.round(((View) obj).getTranslationY()));
-            case 1:
-                return Float.valueOf(((yc2) obj).xd);
-            case 2:
-                return Float.valueOf(((xh8) obj).a);
-            case 3:
-                return Float.valueOf(((a99) obj).w);
-            default:
-                return Float.valueOf(((yvb) obj).h);
-        }
+    public final float getTranslationX() {
+        return this.a;
     }
 
     @Override
-    public final void set(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                ((View) obj).setTranslationY(((Integer) obj2).intValue());
-                return;
-            case 1:
-                ((yc2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
-                return;
-            case 2:
-                ((xh8) obj).b(((Float) obj2).floatValue());
-                return;
-            case 3:
-                ((a99) obj).setTransitionProgress(((Float) obj2).floatValue());
-                return;
-            default:
-                yvb yvbVar = (yvb) obj;
-                yvbVar.h = ((Float) obj2).floatValue();
-                yvbVar.invalidate();
-                return;
+    public final void setTranslationX(float f) {
+        float f2;
+        float alpha;
+        this.a = f;
+        float f3 = -44.0f;
+        float M = ol.M(-44.0f) + this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        float f4 = M + chatActivityEnterView.E + chatActivityEnterView.y;
+        xx1 xx1Var = chatActivityEnterView.z2;
+        float f5 = 0.0f;
+        if (xx1Var != null && xx1Var.getVisibility() == 0) {
+            f2 = -44.0f;
+        } else {
+            f2 = 0.0f;
         }
+        float M2 = ol.M(f2);
+        xx1 xx1Var2 = chatActivityEnterView.z2;
+        if (xx1Var2 == null) {
+            alpha = 0.0f;
+        } else {
+            alpha = xx1Var2.getAlpha();
+        }
+        float f6 = (M2 * alpha) + f4;
+        xx1 xx1Var3 = chatActivityEnterView.m2;
+        if (xx1Var3 == null || xx1Var3.getVisibility() != 0) {
+            f3 = 0.0f;
+        }
+        float M3 = ol.M(f3);
+        xx1 xx1Var4 = chatActivityEnterView.m2;
+        if (xx1Var4 != null) {
+            f5 = xx1Var4.getAlpha();
+        }
+        super.setTranslationX((M3 * f5) + f6);
     }
 }

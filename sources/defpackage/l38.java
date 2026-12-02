@@ -1,93 +1,41 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class l38 extends FrameLayout {
-    public final ImageView a;
-    public final TextView b;
-    public final TextView c;
+import org.telegram.ui.PasscodeActivity;
+public final class l38 implements Runnable {
+    public final byte a;
+    public final PasscodeActivity b;
+    public final boolean c;
 
-    public l38(Context context) {
-        super(context);
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131231195);
-        addView(imageView, vxe.e(-1, -1, 119));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTypeface(gl.o());
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 26.0f);
-        textView.setGravity(17);
-        addView(textView, vxe.d(-1, -2.0f, 17, 0.0f, -5.33f, 0.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        textView2.setTypeface(gl.o());
-        textView2.setTextSize(1, 10.0f);
-        textView2.setTextColor(Integer.MAX_VALUE);
-        textView2.setGravity(17);
-        addView(textView2, vxe.d(-1, -2.0f, 17, 0.0f, 14.0f, 0.0f, 0.0f));
+    public l38(PasscodeActivity passcodeActivity, boolean z, byte b) {
+        this.a = b;
+        this.b = passcodeActivity;
+        this.c = z;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Button");
-    }
-
-    public void setImage(int i) {
-        ImageView imageView = this.a;
-        imageView.setVisibility(0);
-        this.b.setVisibility(8);
-        this.c.setVisibility(8);
-        imageView.setImageResource(i);
-    }
-
-    public void setNum(int i) {
-        String str;
-        this.a.setVisibility(8);
-        TextView textView = this.b;
-        textView.setVisibility(0);
-        TextView textView2 = this.c;
-        textView2.setVisibility(0);
-        textView.setText(String.valueOf(i));
-        if (i != 0) {
-            switch (i) {
-                case 2:
-                    str = "ABC";
-                    break;
-                case 3:
-                    str = "DEF";
-                    break;
-                case 4:
-                    str = "GHI";
-                    break;
-                case 5:
-                    str = "JKL";
-                    break;
-                case 6:
-                    str = "MNO";
-                    break;
-                case 7:
-                    str = "PQRS";
-                    break;
-                case 8:
-                    str = "TUV";
-                    break;
-                case 9:
-                    str = "WXYZ";
-                    break;
-                default:
-                    str = "";
-                    break;
-            }
-        } else {
-            str = "+";
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        PasscodeActivity passcodeActivity = this.b;
+        switch (b) {
+            case 0:
+                passcodeActivity.getMediaDataController().o();
+                if (z) {
+                    passcodeActivity.presentFragment(new PasscodeActivity(0), true);
+                    u96 u96Var = passcodeActivity.V;
+                    if (u96Var != null) {
+                        ol.d3(u96Var);
+                        passcodeActivity.V = null;
+                    }
+                } else {
+                    passcodeActivity.finishFragment();
+                }
+                es7.e().k(51, new Object[0]);
+                return;
+            default:
+                passcodeActivity.x.e(true, z);
+                ol.r(passcodeActivity.U);
+                return;
         }
-        textView2.setText(str);
     }
 }

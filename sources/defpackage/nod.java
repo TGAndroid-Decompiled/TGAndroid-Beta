@@ -1,54 +1,41 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class nod extends hld {
-    public final transient rhd h;
-    public final transient Object[] n;
-    public final transient boolean r;
-
-    public nod(rhd rhdVar, Object[] objArr) {
-        super((byte) 0);
-        this.h = rhdVar;
-        this.n = objArr;
-        this.r = true;
-    }
+import java.util.Set;
+public abstract class nod extends jkd implements Set {
+    public transient znd f;
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
             }
         }
         return false;
     }
 
     @Override
-    public final int h(Object[] objArr) {
-        mkd mkdVar = this.f;
-        if (mkdVar == null) {
-            mkdVar = new iod(this);
-            this.f = mkdVar;
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        for (Object obj : this) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i2 += i;
         }
-        return mkdVar.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        mkd mkdVar = this.f;
-        if (mkdVar == null) {
-            mkdVar = new iod(this);
-            this.f = mkdVar;
-        }
-        return mkdVar.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+        return i2;
     }
 }

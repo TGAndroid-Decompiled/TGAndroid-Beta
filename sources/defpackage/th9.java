@@ -1,54 +1,63 @@
 package defpackage;
+public final class th9 implements Runnable {
+    public final byte a;
+    public final yi9 b;
+    public final qfc[] c;
+    public final cy5 d;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class th9 extends gdc {
-    public static final int b = 0;
-
-    static {
-        gdc.h(new gdc());
+    public th9(yi9 yi9Var, qfc[] qfcVarArr, cy5 cy5Var, byte b) {
+        this.a = b;
+        this.b = yi9Var;
+        this.c = qfcVarArr;
+        this.d = cy5Var;
     }
 
     @Override
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        uh9 uh9Var = (uh9) view;
-        TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) hdcVar.H;
-        int i = hdcVar.A;
-        String str = (String) hdcVar.m;
-        boolean z2 = hdcVar.e;
-        w69 w69Var = uh9Var.c;
-        sh9 sh9Var = uh9Var.b0;
-        if (sh9Var == null || uh9Var.a0 != stargiftattributemodel.document.id) {
-            uh9Var.a0 = stargiftattributemodel.document.id;
-            if (sh9Var != null) {
-                sh9Var.o(w69Var);
-            }
-            uh9Var.b0 = new vl(3, uh9Var.W, stargiftattributemodel.document);
+    public final void run() {
+        byte b = this.a;
+        cy5 cy5Var = this.d;
+        qfc[] qfcVarArr = this.c;
+        yi9 yi9Var = this.b;
+        switch (b) {
+            case 0:
+                pi9 pi9Var = yi9Var.e;
+                if (!pi9Var.l.isEmpty()) {
+                    pi9Var.l.clear();
+                    pi9Var.p();
+                    qfc qfcVar = qfcVarArr[0];
+                    if (qfcVar != null) {
+                        qfcVar.g3.O(true);
+                    }
+                    cy5Var.y0 = true;
+                    return;
+                }
+                return;
+            case 1:
+                pi9 pi9Var2 = yi9Var.e;
+                if (!pi9Var2.k.isEmpty()) {
+                    pi9Var2.k.clear();
+                    pi9Var2.p();
+                    qfc qfcVar2 = qfcVarArr[0];
+                    if (qfcVar2 != null) {
+                        qfcVar2.g3.O(true);
+                    }
+                    cy5Var.y0 = true;
+                    return;
+                }
+                return;
+            default:
+                pi9 pi9Var3 = yi9Var.e;
+                if (!pi9Var3.m.isEmpty()) {
+                    pi9Var3.m.clear();
+                    pi9Var3.p();
+                    qfc qfcVar3 = qfcVarArr[0];
+                    if (qfcVar3 != null) {
+                        qfcVar3.g3.O(true);
+                    }
+                    cy5Var.y0 = true;
+                    return;
+                }
+                return;
         }
-        if (w69Var.isAttachedToWindow()) {
-            uh9Var.b0.b(w69Var);
-        }
-        SpannableStringBuilder spannableStringBuilder = stargiftattributemodel.name;
-        if (!TextUtils.isEmpty(str)) {
-            spannableStringBuilder = gl.v1(spannableStringBuilder, str, uh9Var.P);
-        }
-        if (i > 0) {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
-            spannableStringBuilder2.append((CharSequence) "  ");
-            int length = spannableStringBuilder2.length();
-            spannableStringBuilder2.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder2.setSpan(new edc(gl.o()), length, spannableStringBuilder2.length(), 33);
-            spannableStringBuilder = spannableStringBuilder2;
-        }
-        uh9Var.j(spannableStringBuilder, 0, uh9Var.b0);
-        uh9Var.setChecked(z2);
-    }
-
-    @Override
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        return new uh9(i, atbVar, context);
     }
 }

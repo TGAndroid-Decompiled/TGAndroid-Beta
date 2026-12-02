@@ -1,61 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class tm8 implements Runnable {
-    public final byte a = 1;
-    public final an8 b;
-    public final boolean c;
-    public final TLRPC.PollAnswer d;
-    public final e e;
-    public final ArrayList f;
+import android.animation.ValueAnimator;
+public final class tm8 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final cn8 b;
 
-    public tm8(an8 an8Var, boolean z, TLRPC.PollAnswer pollAnswer, e eVar, ArrayList arrayList) {
-        this.b = an8Var;
-        this.c = z;
-        this.d = pollAnswer;
-        this.e = eVar;
-        this.f = arrayList;
+    public tm8(cn8 cn8Var, byte b) {
+        this.a = b;
+        this.b = cn8Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        ArrayList arrayList = this.f;
-        e eVar = this.e;
-        TLRPC.PollAnswer pollAnswer = this.d;
-        boolean z = this.c;
-        an8 an8Var = this.b;
+        cn8 cn8Var = this.b;
         switch (b) {
             case 0:
-                if (!z) {
-                    eVar.getSendMessagesHelper().v0(an8Var.I, null, null);
-                } else {
-                    arrayList.remove(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(an8Var.I, arrayList, null);
-                }
-                an8Var.b(true);
+                cn8Var.S.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             default:
-                if (!z) {
-                    ArrayList arrayList2 = new ArrayList(1);
-                    arrayList2.add(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(an8Var.I, arrayList2, null);
-                } else {
-                    arrayList.add(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(an8Var.I, arrayList, null);
-                }
-                an8Var.b(true);
+                cn8Var.S.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
         }
-    }
-
-    public tm8(an8 an8Var, boolean z, e eVar, ArrayList arrayList, TLRPC.PollAnswer pollAnswer) {
-        this.b = an8Var;
-        this.c = z;
-        this.e = eVar;
-        this.f = arrayList;
-        this.d = pollAnswer;
     }
 }

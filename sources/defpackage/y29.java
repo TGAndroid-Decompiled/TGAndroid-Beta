@@ -1,69 +1,90 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-public final class y29 extends Drawable {
-    private Path a = new Path();
-    public final Paint b = new Paint(1);
-    public float c;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class y29 implements TextWatcher {
+    public final byte a;
+    public final z29 b;
 
-    public y29() {
-        a();
-    }
-
-    public final void a() {
-        int M = gl.M(18.0f);
-        this.a.reset();
-        float f = M >> 1;
-        this.a.moveTo(f, gl.O(4.98f));
-        this.a.lineTo(gl.O(4.95f), gl.O(9.0f));
-        this.a.lineTo(M - gl.O(4.95f), gl.O(9.0f));
-        this.a.lineTo(f, gl.O(4.98f));
-        Paint.Style style = Paint.Style.FILL_AND_STROKE;
-        Paint paint = this.b;
-        paint.setStyle(style);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(gl.O(1.0f));
-        this.c = gl.p;
+    public y29(z29 z29Var, byte b) {
+        this.a = b;
+        this.b = z29Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        if (this.c != gl.p) {
-            a();
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        z29 z29Var = this.b;
+        switch (b) {
+            case 0:
+                z29Var.Z(true);
+                return;
+            case 1:
+                if (!z29Var.L) {
+                    EditTextBoldCursor editTextBoldCursor = z29Var.a[1];
+                    int selectionStart = editTextBoldCursor.getSelectionStart();
+                    String obj = editTextBoldCursor.getText().toString();
+                    StringBuilder sb = new StringBuilder(obj.length());
+                    int i = 0;
+                    while (i < obj.length()) {
+                        int i2 = i + 1;
+                        String substring = obj.substring(i, i2);
+                        if ("0123456789".contains(substring)) {
+                            sb.append(substring);
+                        }
+                        i = i2;
+                    }
+                    z29Var.L = true;
+                    int intValue = Utilities.z(sb.toString()).intValue();
+                    if (intValue >= 0 && intValue <= 65535 && obj.equals(sb.toString())) {
+                        if (selectionStart >= 0) {
+                            editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
+                        }
+                    } else if (intValue < 0) {
+                        editTextBoldCursor.setText("0");
+                    } else if (intValue > 65535) {
+                        editTextBoldCursor.setText("65535");
+                    } else {
+                        editTextBoldCursor.setText(sb.toString());
+                    }
+                    z29Var.L = false;
+                    z29Var.Z(true);
+                    return;
+                }
+                return;
+            default:
+                z29Var.Z(true);
+                return;
         }
-        canvas.save();
-        canvas.translate(getBounds().left, getBounds().top);
-        Path path = this.a;
-        Paint paint = this.b;
-        canvas.drawPath(path, paint);
-        canvas.drawRect(gl.O(7.56f), gl.O(8.0f), gl.M(18.0f) - gl.O(7.56f), gl.O(11.1f), paint);
-        canvas.restore();
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return gl.M(18.0f);
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return gl.M(18.0f);
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override
-    public final int getOpacity() {
-        return 0;
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
     }
 
-    @Override
-    public final void setAlpha(int i) {
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

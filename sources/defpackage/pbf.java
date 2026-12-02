@@ -1,13 +1,17 @@
 package defpackage;
+public final class pbf extends cgc {
+    @Override
+    public final void m(Object obj, long j, double d) {
+        this.a.putDouble(obj, j, d);
+    }
 
-import sun.misc.Unsafe;
-public abstract class pbf {
-    public static boolean a(Unsafe unsafe, lud ludVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(ludVar, j, obj, obj2)) {
-            if (unsafe.getObject(ludVar, j) != obj && unsafe.getObject(ludVar, j) != obj) {
-                return false;
-            }
-        }
-        return true;
+    @Override
+    public final void n(Object obj, long j, float f) {
+        this.a.putFloat(obj, j, f);
+    }
+
+    @Override
+    public final void o(Object obj, long j, boolean z) {
+        this.a.putBoolean(obj, j, z);
     }
 }

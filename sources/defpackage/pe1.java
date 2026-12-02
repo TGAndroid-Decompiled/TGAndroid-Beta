@@ -1,26 +1,24 @@
 package defpackage;
-public final class pe1 extends rjb implements Comparable {
-    public long s;
+
+import android.database.ContentObserver;
+import android.os.Handler;
+public final class pe1 extends ContentObserver {
+    public final byte a;
+
+    public pe1(Handler handler, byte b) {
+        super(handler);
+        this.a = b;
+    }
 
     @Override
-    public final int compareTo(Object obj) {
-        pe1 pe1Var = (pe1) obj;
-        if (isEndOfStream() != pe1Var.isEndOfStream()) {
-            if (isEndOfStream()) {
-                return 1;
-            }
-            return -1;
+    public final void onChange(boolean z) {
+        switch (this.a) {
+            case 0:
+                so.C(so.g());
+                return;
+            default:
+                ysf.e.set(true);
+                return;
         }
-        long j = this.e - pe1Var.e;
-        if (j == 0) {
-            j = this.s - pe1Var.s;
-            if (j == 0) {
-                return 0;
-            }
-        }
-        if (j > 0) {
-            return 1;
-        }
-        return -1;
     }
 }

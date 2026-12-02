@@ -1,47 +1,51 @@
 package defpackage;
 
-import android.os.Bundle;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Build;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class rd implements View.OnClickListener {
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+public final class rd implements lw7, mqa {
     public final byte a;
-    public final TLRPC.User b;
-    public final e c;
-    public final AlertDialog$Builder d;
+    public final FrameLayout b;
 
-    public rd(TLRPC.User user, e eVar, AlertDialog$Builder alertDialog$Builder, byte b) {
+    public rd(FrameLayout frameLayout, byte b) {
         this.a = b;
-        this.b = user;
-        this.c = eVar;
-        this.d = alertDialog$Builder;
+        this.b = frameLayout;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void d(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
         byte b = this.a;
-        AlertDialog$Builder alertDialog$Builder = this.d;
-        e eVar = this.c;
-        TLRPC.User user = this.b;
+        FrameLayout frameLayout = this.b;
         switch (b) {
-            case 0:
-                Bundle bundle = new Bundle();
-                bundle.putLong("user_id", user.id);
-                if (eVar.getMessagesController().C(bundle, eVar, null, null)) {
-                    eVar.presentFragment(new ProfileActivity(bundle, null));
-                }
-                alertDialog$Builder.a.M0.run();
+            case 1:
+                mc9 mc9Var = (mc9) recyclerView;
+                rl0.a(mc9Var, canvas, rectF, mc9Var, frameLayout);
                 return;
             default:
-                Bundle bundle2 = new Bundle();
-                bundle2.putLong("user_id", user.id);
-                if (eVar.getMessagesController().C(bundle2, eVar, null, null)) {
-                    eVar.presentFragment(new ProfileActivity(bundle2, null));
-                }
-                alertDialog$Builder.a.M0.run();
+                mc9 mc9Var2 = (mc9) recyclerView;
+                rl0.a(mc9Var2, canvas, rectF, mc9Var2, frameLayout);
                 return;
         }
+    }
+
+    @Override
+    public final e9d p0(View view, e9d e9dVar) {
+        Rect rect = new Rect();
+        int i = Build.VERSION.SDK_INT;
+        b9d b9dVar = e9dVar.a;
+        if (i >= 30) {
+            fu5 f = b9dVar.f(527);
+            rect.set(f.a, f.b, f.c, f.d);
+        } else {
+            rect.set(b9dVar.i().a, b9dVar.i().b, b9dVar.i().c, b9dVar.i().d);
+        }
+        FrameLayout frameLayout = this.b;
+        frameLayout.setPadding(rect.left, rect.top, rect.right, rect.bottom + ol.n);
+        frameLayout.requestLayout();
+        return e9dVar;
     }
 }

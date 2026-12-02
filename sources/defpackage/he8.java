@@ -1,103 +1,65 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.Components.Crop.CropAreaView;
-import org.telegram.ui.PhotoViewer;
-public final class he8 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final PhotoViewer b;
+import org.telegram.tgnet.TLRPC;
+public final class he8 implements cd8 {
+    public final p30 a;
 
-    public he8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
-        this.b = photoViewer;
+    public he8(p30 p30Var) {
+        this.a = p30Var;
+    }
+
+    public final void a() {
+        bw1 bw1Var;
+        TLRPC.Chat chat;
+        ke8 ke8Var = (ke8) this.a.e;
+        if (ke8Var.J && (bw1Var = ke8Var.V) != null && (chat = bw1Var.e) != null && !ne2.N(chat) && chat.slowmode_enabled && ke8Var.X != 2) {
+            qj.r0(ke8Var, pf6.M0(2131745025, null), pf6.M0(2131745018, null), null);
+            if (ke8Var.X == 1) {
+                ke8Var.X = (byte) 2;
+            }
+        }
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.e9;
-                photoViewer.i3.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+    public final void d(dd8 dd8Var) {
+        boolean z;
+        int intValue = ((Integer) dd8Var.getTag()).intValue();
+        ke8 ke8Var = (ke8) this.a.e;
+        bs6 bs6Var = ke8Var.K;
+        int i = -1;
+        int i2 = 1;
+        if (bs6Var != null) {
+            ls6 ls6Var = (ls6) bs6Var.e.get(intValue);
+            boolean containsKey = ke8Var.b.containsKey(Integer.valueOf(ls6Var.C));
+            z = !containsKey;
+            if (!containsKey && ke8Var.I > 0 && ke8Var.b.size() >= ke8Var.I) {
+                a();
                 return;
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.e9;
-                CropAreaView cropAreaView = photoViewer.D1.b.a;
-                float S1 = gl.S1(photoViewer.Z5, photoViewer.d6, photoViewer.k6);
-                float S12 = gl.S1(photoViewer.W5, photoViewer.b6, photoViewer.k6);
-                float S13 = gl.S1(photoViewer.X5, photoViewer.c6, photoViewer.k6);
-                cropAreaView.o0 = 0.0f;
-                cropAreaView.p0 = S1;
-                cropAreaView.q0 = S12;
-                cropAreaView.r0 = S13;
-                cropAreaView.invalidate();
+            }
+            if (ke8Var.e && !containsKey) {
+                i = ke8Var.c.size();
+            }
+            dd8Var.c(i, z, true);
+            ke8Var.b0(intValue, ls6Var);
+        } else {
+            ol.u1(ke8Var.getParentActivity().getCurrentFocus());
+            ps6 ps6Var = (ps6) ke8Var.f.get(intValue);
+            boolean containsKey2 = ke8Var.b.containsKey(ps6Var.B);
+            z = !containsKey2;
+            if (!containsKey2 && ke8Var.I > 0 && ke8Var.b.size() >= ke8Var.I) {
+                a();
                 return;
-            case 2:
-                Drawable[] drawableArr3 = PhotoViewer.e9;
-                photoViewer.M1.v0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 3:
-                Drawable[] drawableArr4 = PhotoViewer.e9;
-                photoViewer.M1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 4:
-                Drawable[] drawableArr5 = PhotoViewer.e9;
-                photoViewer.D2();
-                return;
-            case 5:
-                Drawable[] drawableArr6 = PhotoViewer.e9;
-                photoViewer.l6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            case 6:
-                Drawable[] drawableArr7 = PhotoViewer.e9;
-                ug8 ug8Var = photoViewer.M1;
-                if (ug8Var != null) {
-                    ug8Var.T0.invalidate();
-                    return;
-                }
-                return;
-            case 7:
-                Drawable[] drawableArr8 = PhotoViewer.e9;
-                photoViewer.M1.v0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 8:
-                Drawable[] drawableArr9 = PhotoViewer.e9;
-                photoViewer.M1.setOffsetTranslationX(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 9:
-                Drawable[] drawableArr10 = PhotoViewer.e9;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.Y5 = floatValue;
-                ug8 ug8Var2 = photoViewer.M1;
-                if (ug8Var2 != null && Math.abs(floatValue - ug8Var2.N1) > 0.1f) {
-                    ug8Var2.N1 = floatValue;
-                    ug8Var2.x0(ug8Var2.y0, ug8Var2.z0, ug8Var2.A0, ug8Var2.D0, ug8Var2.E0);
-                }
-                photoViewer.f0.invalidate();
-                return;
-            case 10:
-                Drawable[] drawableArr11 = PhotoViewer.e9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                photoViewer.H0();
-                return;
-            case 11:
-                Drawable[] drawableArr12 = PhotoViewer.e9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            case 12:
-                Drawable[] drawableArr13 = PhotoViewer.e9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            case 13:
-                Drawable[] drawableArr14 = PhotoViewer.e9;
-                photoViewer.X0[0].e(1, ((Float) valueAnimator.getAnimatedValue()).floatValue(), false);
-                return;
-            default:
-                Drawable[] drawableArr15 = PhotoViewer.e9;
-                photoViewer.l6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
+            }
+            if (ke8Var.e && !containsKey2) {
+                i = ke8Var.c.size();
+            }
+            dd8Var.c(i, z, true);
+            ke8Var.b0(intValue, ps6Var);
         }
+        if (!z) {
+            i2 = 2;
+        }
+        ke8Var.n0(i2);
+        ke8Var.t0.b();
     }
 }

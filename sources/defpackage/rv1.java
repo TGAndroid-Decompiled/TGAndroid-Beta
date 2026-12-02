@@ -1,58 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class rv1 extends FrameLayout {
-    public final atb a;
-    public qv1 b;
-    public iz2 c;
-    public boolean d;
+import android.animation.ValueAnimator;
+import android.view.View;
+public final class rv1 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final sv1 b;
 
-    public rv1(Context context, atb atbVar) {
-        super(context);
-        this.a = atbVar;
-    }
-
-    public final void a(int i, boolean z) {
-        if (this.c == null) {
-            iz2 iz2Var = new iz2(getContext(), this.a);
-            this.c = iz2Var;
-            iz2Var.setReverse(this.d);
-            addView(this.c, vxe.e(-1, 28, 48));
-        }
-        this.c.a.c(i, z);
-    }
-
-    public final void b(boolean z, boolean z2) {
-        super.setEnabled(z);
-        this.b.e(z, z2);
-    }
-
-    public final void c(boolean z, boolean z2) {
-        qv1 qv1Var = this.b;
-        if (qv1Var.d == null) {
-            if (!z) {
-                return;
-            }
-            fj2 fj2Var = new fj2(gl.M(18.0f), gl.M(1.7f), -9079435);
-            qv1Var.e = fj2Var;
-            fj2Var.f = 90.0f;
-            ImageView imageView = new ImageView(qv1Var.getContext());
-            qv1Var.d = imageView;
-            imageView.setBackground(qv1Var.e);
-            qv1Var.d.setVisibility(8);
-            qv1Var.addView(qv1Var.d, vxe.e(46, 46, 17));
-        }
-        qm0 qm0Var = qv1Var.a;
-        if (!qm0Var.f && qm0Var.e == 0.0f) {
-            qv1Var.e.c = -1L;
-        }
-        qm0Var.a(z, z2);
+    public rv1(sv1 sv1Var, byte b) {
+        this.a = b;
+        this.b = sv1Var;
     }
 
     @Override
-    public void setEnabled(boolean z) {
-        b(z, false);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        sv1 sv1Var = this.b;
+        switch (b) {
+            case 0:
+                sv1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view = sv1Var.b.fragmentView;
+                if (view != null) {
+                    view.invalidate();
+                    return;
+                }
+                return;
+            case 1:
+                sv1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view2 = sv1Var.b.fragmentView;
+                if (view2 != null) {
+                    view2.invalidate();
+                    return;
+                }
+                return;
+            default:
+                sv1Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view3 = sv1Var.b.fragmentView;
+                if (view3 != null) {
+                    view3.invalidate();
+                    return;
+                }
+                return;
+        }
     }
 }

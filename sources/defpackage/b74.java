@@ -1,21 +1,21 @@
 package defpackage;
-public final class b74 {
-    public final char a;
-    public final String b;
-    public final byte c;
-    public final int d;
+public final class b74 extends d74 {
+    public final vb1 c;
+    public final f74 d;
 
-    public b74(String str, int i, int i2) {
-        this.b = str;
-        this.a = i;
-        this.c = i2;
-        this.d = -1;
+    public b74(f74 f74Var, long j, vb1 vb1Var) {
+        super(j);
+        this.d = f74Var;
+        this.c = vb1Var;
     }
 
-    public b74(int i, int i2, int i3, String str) {
-        this.b = str;
-        this.a = i;
-        this.c = i2;
-        this.d = i3;
+    @Override
+    public final void run() {
+        this.c.C(this.d);
+    }
+
+    @Override
+    public final String toString() {
+        return super.toString() + this.c;
     }
 }

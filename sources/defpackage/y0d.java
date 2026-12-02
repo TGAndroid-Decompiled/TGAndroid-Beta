@@ -1,23 +1,17 @@
 package defpackage;
+public final class y0d implements qic {
+    public final z0d a;
+    public final boolean b;
+    public final long c;
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import java.util.List;
-public final class y0d extends BitmapDrawable {
-    public final List a;
-
-    public y0d(Bitmap bitmap, List list) {
-        super(bitmap);
-        this.a = list;
+    public y0d(z0d z0dVar, boolean z, long j) {
+        this.a = z0dVar;
+        this.b = z;
+        this.c = j;
     }
 
-    public static BitmapDrawable a(Bitmap bitmap, List list) {
-        if (bitmap == null) {
-            return null;
-        }
-        if (list != null && !list.isEmpty()) {
-            return new y0d(bitmap, list);
-        }
-        return new BitmapDrawable(bitmap);
+    @Override
+    public final void a(Object obj) {
+        this.a.j0(this.c, (String) obj, this.b);
     }
 }

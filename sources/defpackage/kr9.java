@@ -1,46 +1,102 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class kr9 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final lr9 b;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.tl.TL_iv;
+public final class kr9 extends FrameLayout {
+    public final nl9 a;
+    public TL_iv.pageTableCell b;
 
-    public kr9(lr9 lr9Var, byte b) {
-        this.a = b;
-        this.b = lr9Var;
+    public kr9(Context context, stb stbVar) {
+        super(context);
+        nl9 nl9Var = new nl9(context, stbVar);
+        this.a = nl9Var;
+        nl9Var.setTextSize(1, Math.max(8, mka.R0 - 2));
+        nl9Var.setAllowNewlines(true);
+        setCompact(false);
+        addView(nl9Var, tye.e(-1, -2, 51));
+    }
+
+    public final void a() {
+        int i;
+        int i2;
+        int i3;
+        nl9 nl9Var = this.a;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) nl9Var.getLayoutParams();
+        TL_iv.pageTableCell pagetablecell = this.b;
+        if (pagetablecell.align_right) {
+            i = 5;
+        } else if (pagetablecell.align_center) {
+            i = 1;
+        } else {
+            i = 3;
+        }
+        if (pagetablecell.valign_middle) {
+            i2 = i | 16;
+        } else if (pagetablecell.valign_bottom) {
+            i2 = i | 80;
+        } else {
+            i2 = i | 48;
+        }
+        layoutParams.gravity = i2;
+        nl9Var.setLayoutParams(layoutParams);
+        TL_iv.pageTableCell pagetablecell2 = this.b;
+        if (pagetablecell2.align_right) {
+            i3 = 53;
+        } else if (pagetablecell2.align_center) {
+            i3 = 49;
+        } else {
+            i3 = 51;
+        }
+        nl9Var.setGravity(i3);
+        nl9Var.setTypeface(null);
+    }
+
+    public final void b(org.telegram.tgnet.tl.TL_iv.pageTableCell r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kr9.b(org.telegram.tgnet.tl.TL_iv$pageTableCell):void");
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        lr9 lr9Var = this.b;
-        switch (b) {
-            case 0:
-                if (lr9Var.h != null) {
-                    lr9Var.h = null;
-                    lr9Var.e = 0.0f;
-                    lr9Var.g();
-                    lr9Var.n.e();
-                    xj3 xj3Var = lr9Var.a;
-                    if (xj3Var != null) {
-                        xj3Var.onPause();
-                        lr9Var.a.onFragmentDestroy();
-                        lr9Var.removeAllViews();
-                        lr9Var.a = null;
-                        or7.e().k(272, new Object[0]);
-                    }
-                    lr9Var.d(false);
-                    return;
-                }
-                return;
-            default:
-                if (lr9Var.h != null) {
-                    lr9Var.h = null;
-                    lr9Var.d(true);
-                    return;
-                }
-                return;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        nl9 nl9Var = this.a;
+        if (nl9Var.getVisibility() == 0 && motionEvent.getActionMasked() != 3) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            boolean z2 = false;
+            if (x >= nl9Var.getLeft() && x < nl9Var.getRight()) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (y < nl9Var.getTop() || y >= nl9Var.getBottom()) {
+                z2 = true;
+            }
+            if (z && z2 && nl9Var.getHeight() > 0) {
+                float max = Math.max(0.0f, Math.min(y - nl9Var.getTop(), nl9Var.getHeight() - 1));
+                MotionEvent obtain = MotionEvent.obtain(motionEvent);
+                obtain.setLocation(x - nl9Var.getLeft(), max);
+                boolean onTouchEvent = nl9Var.onTouchEvent(obtain);
+                obtain.recycle();
+                return onTouchEvent;
+            }
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    public void setCompact(boolean z) {
+        nl9 nl9Var = this.a;
+        if (z) {
+            nl9Var.setPadding(ol.M(5.0f), ol.M(5.0f), ol.M(5.0f), ol.M(5.0f));
+            nl9Var.setMinHeight(ol.M(18.0f));
+            return;
+        }
+        nl9Var.setPadding(ol.M(12.0f), ol.M(8.0f), ol.M(12.0f), ol.M(9.0f));
+        nl9Var.setMinHeight(ol.M(36.0f));
+    }
+
+    public void setLocked(boolean z) {
+        this.a.setLocked(z);
     }
 }

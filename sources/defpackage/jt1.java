@@ -1,45 +1,13 @@
 package defpackage;
+public final class jt1 implements ij7 {
+    public final bw1 a;
 
-import java.util.ArrayList;
-public final class jt1 extends lh8 {
-    public final ArrayList a;
-    public final boolean[] b;
-    public final ov1 c;
-
-    public jt1(ov1 ov1Var, ArrayList arrayList, boolean[] zArr) {
-        this.c = ov1Var;
-        this.a = arrayList;
-        this.b = zArr;
+    public jt1(bw1 bw1Var) {
+        this.a = bw1Var;
     }
 
     @Override
-    public final void L(int i, vjc vjcVar, boolean z, int i2, int i3, boolean z2) {
-        ArrayList arrayList = this.a;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (!this.b[size]) {
-                arrayList.remove(size);
-            }
-        }
-        this.c.Cb(i2, arrayList, z, z2);
-    }
-
-    @Override
-    public final boolean T() {
-        return false;
-    }
-
-    @Override
-    public final lq5 k(int i) {
-        return null;
-    }
-
-    @Override
-    public final boolean w(int i) {
-        return this.b[i];
-    }
-
-    @Override
-    public final int D(int i, vjc vjcVar) {
-        return i;
+    public final void a(int i) {
+        this.a.l8(i);
     }
 }

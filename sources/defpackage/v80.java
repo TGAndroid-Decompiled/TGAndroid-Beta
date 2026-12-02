@@ -1,28 +1,28 @@
 package defpackage;
-public final class v80 extends j03 {
-    public final int a;
 
-    public v80(int i) {
-        this.a = i;
+import java.util.ArrayList;
+public final class v80 extends yh0 {
+    public final ArrayList a;
+
+    public v80(ArrayList arrayList) {
+        this.a = arrayList;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof j03) {
-            if (this.a == ((v80) ((j03) obj)).a) {
-                return true;
-            }
+        if (obj instanceof yh0) {
+            return this.a.equals(((v80) ((yh0) obj)).a);
         }
         return false;
     }
 
     public final int hashCode() {
-        return 1000003 ^ this.a;
+        return 1000003 ^ this.a.hashCode();
     }
 
     public final String toString() {
-        return nm9.k(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
+        return "BatchedLogRequest{logRequests=" + this.a + "}";
     }
 }

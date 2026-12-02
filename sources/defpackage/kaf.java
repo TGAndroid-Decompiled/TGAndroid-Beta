@@ -1,14 +1,21 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-public final class kaf implements ServiceConnection {
-    @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-    }
-
-    @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+import android.os.Bundle;
+import java.util.ArrayList;
+public abstract class kaf {
+    public static final ArrayList a(ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ibd ibdVar = (ibd) obj;
+            Bundle bundle = new Bundle();
+            bundle.putInt("event_type", ibdVar.a);
+            bundle.putLong("event_timestamp", ibdVar.b);
+            arrayList2.add(bundle);
+        }
+        return arrayList2;
     }
 }

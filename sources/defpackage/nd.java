@@ -1,118 +1,236 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.DialogInterface;
-import android.content.res.TypedArray;
-import android.util.TypedValue;
-import android.view.ContextThemeWrapper;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.WeakHashMap;
-public final class nd extends hd {
-    public static final int[] v1 = {16842932, 16842933};
-    public int l1;
-    public int m1;
-    public FrameLayout n1;
-    public ViewGroup o1;
-    public View p1;
-    public DialogInterface.OnShowListener q1;
-    public DialogInterface.OnDismissListener r1;
-    public boolean s1;
-    public short t1;
-    public final c1 u1;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.util.SparseIntArray;
+import org.telegram.ui.ActionBar.e;
+public final class nd implements stb {
+    public final byte a;
+    public final Object b;
 
-    public nd(int i, atb atbVar, Context context) {
-        super(i, atbVar, context);
-        this.s1 = false;
-        this.t1 = (short) 0;
-        this.u1 = new c1(this, (byte) 9);
-    }
-
-    public static Activity s(Context context) {
-        if (context instanceof Activity) {
-            return (Activity) context;
-        }
-        if (context instanceof ContextThemeWrapper) {
-            return s(((ContextThemeWrapper) context).getBaseContext());
-        }
-        return null;
+    public nd(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void dismiss() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nd.dismiss():void");
-    }
-
-    @Override
-    public final boolean isShowing() {
-        if (t().indexOfChild(this.n1) != -1 && !this.s1) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void q(long j) {
-        if (isShowing()) {
-            return;
-        }
-        this.t1 = (int) j;
-        show();
-    }
-
-    @Override
-    public final void setOnDismissListener(DialogInterface.OnDismissListener onDismissListener) {
-        this.r1 = onDismissListener;
-    }
-
-    @Override
-    public final void setOnShowListener(DialogInterface.OnShowListener onShowListener) {
-        this.q1 = onShowListener;
-    }
-
-    @Override
-    public final void show() {
-        TypedValue typedValue = new TypedValue();
-        getContext().getTheme().resolveAttribute(16842926, typedValue, true);
-        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(typedValue.resourceId, v1);
-        this.l1 = obtainStyledAttributes.getResourceId(0, -1);
-        this.m1 = obtainStyledAttributes.getResourceId(1, -1);
-        obtainStyledAttributes.recycle();
-        this.k0 = true;
-        ViewGroup f = f(false);
-        this.o1 = f;
-        f.setClickable(true);
-        WindowManager.LayoutParams attributes = getWindow().getAttributes();
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        frameLayout.setOnClickListener(new k1(this, (byte) 7));
-        View view = new View(getContext());
-        this.p1 = view;
-        view.setBackgroundColor(etb.p1(attributes.dimAmount, -16777216));
-        frameLayout.addView(this.p1, new FrameLayout.LayoutParams(-1, -1));
-        FrameLayout frameLayout2 = new FrameLayout(getContext());
-        frameLayout2.addView(this.o1, new FrameLayout.LayoutParams(-1, -2, 17));
-        frameLayout.addView(frameLayout2, new FrameLayout.LayoutParams(attributes.width, -2, 17));
-        this.n1 = frameLayout;
-        t().addView(this.n1);
-        FrameLayout frameLayout3 = this.n1;
-        WeakHashMap weakHashMap = pmc.a;
-        fmc.c(frameLayout3);
-        hmc.i(this.n1, new jd(frameLayout2, (byte) 0));
-        this.n1.setVisibility(4);
-        long j = this.t1;
-        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        c1 c1Var = this.u1;
-        if (i == 0) {
-            c1Var.run();
-        } else {
-            gl.e3(c1Var, j);
+    public final boolean b() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+            case 1:
+            case 2:
+            default:
+                return xtb.I.o();
+            case 3:
+                return ((h98) obj).T;
+            case 4:
+                return ((jwb) obj).f.a.b();
         }
     }
 
-    public final ViewGroup t() {
-        return (ViewGroup) s(getContext()).getWindow().getDecorView();
+    @Override
+    public final void c(float f, float f2, int i, int i2) {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            default:
+                xtb.q(f, f2, i, i2);
+                return;
+            case 4:
+                ovb ovbVar = ((jwb) this.b).f.a;
+                if (ovbVar != null) {
+                    ovbVar.c(f, f2, i, i2);
+                    return;
+                } else {
+                    xtb.q(f, f2, i, i2);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final ColorFilter d() {
+        byte b = this.a;
+        return xtb.v3;
+    }
+
+    @Override
+    public final Paint e(String str) {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            default:
+                return xtb.T0(str);
+            case 3:
+                return xtb.T0(str);
+            case 4:
+                return ((jwb) this.b).f.a.e(str);
+        }
+    }
+
+    @Override
+    public final boolean f() {
+        byte b = this.a;
+        return mka.C0;
+    }
+
+    @Override
+    public final int g(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((pd) obj).e(i);
+            case 1:
+                return ((e) obj).getThemedColor(i);
+            case 2:
+                return ((bw1) obj).getThemedColor(i);
+            case 3:
+                return i(i);
+            case 4:
+                return ((jwb) obj).f.a.i(i);
+            default:
+                return ((lfc) obj).I(i);
+        }
+    }
+
+    @Override
+    public final Drawable getDrawable(String str) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+            case 1:
+            case 2:
+                return null;
+            case 3:
+                h98 h98Var = (h98) obj;
+                if (str.equals("drawableMsgIn")) {
+                    return h98Var.x;
+                }
+                if (str.equals("drawableMsgInSelected")) {
+                    return h98Var.y;
+                }
+                stb stbVar = h98Var.s;
+                if (stbVar != null) {
+                    return stbVar.getDrawable(str);
+                }
+                return xtb.P0(str);
+            case 4:
+                nwb nwbVar = ((jwb) obj).f;
+                if (str.equals("drawableMsgOut")) {
+                    return nwbVar.T;
+                }
+                if (str.equals("drawableMsgOutSelected")) {
+                    return nwbVar.U;
+                }
+                if (str.equals("drawableMsgOutMedia")) {
+                    return nwbVar.V;
+                }
+                if (str.equals("drawableMsgOutMediaSelected")) {
+                    return nwbVar.W;
+                }
+                ovb ovbVar = nwbVar.a;
+                if (ovbVar != null) {
+                    return ovbVar.getDrawable(str);
+                }
+                return xtb.P0(str);
+            default:
+                return null;
+        }
+    }
+
+    @Override
+    public final boolean h() {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                return false;
+            case 4:
+                return ((jwb) this.b).f.a.h();
+            default:
+                return false;
+        }
+    }
+
+    @Override
+    public final int i(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((pd) obj).e(i);
+            case 1:
+                return ((e) obj).getThemedColor(i);
+            case 2:
+                return ((bw1) obj).getThemedColor(i);
+            case 3:
+                h98 h98Var = (h98) obj;
+                SparseIntArray sparseIntArray = h98Var.w;
+                int indexOfKey = sparseIntArray.indexOfKey(i);
+                if (indexOfKey >= 0) {
+                    return sparseIntArray.valueAt(indexOfKey);
+                }
+                stb stbVar = h98Var.s;
+                if (stbVar != null) {
+                    return stbVar.i(i);
+                }
+                return xtb.w0(null, i, false);
+            case 4:
+                return ((jwb) obj).f.a.i(i);
+            default:
+                return ((lfc) obj).I(i);
+        }
+    }
+
+    @Override
+    public final void j(int i, int i2) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final int k(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((pd) obj).e(i);
+            case 1:
+                return ((e) obj).getThemedColor(i);
+            case 2:
+                return ((bw1) obj).getThemedColor(i);
+            case 3:
+                return i(i);
+            case 4:
+                return ((jwb) obj).f.a.k(i);
+            default:
+                return ((lfc) obj).I(i);
+        }
+    }
+
+    private final void a(int i, int i2) {
+    }
+
+    private final void l(int i, int i2) {
+    }
+
+    private final void m(int i, int i2) {
+    }
+
+    private final void n(int i, int i2) {
+    }
+
+    private final void o(int i, int i2) {
+    }
+
+    private final void p(int i, int i2) {
     }
 }

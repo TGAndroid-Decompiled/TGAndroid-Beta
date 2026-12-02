@@ -1,35 +1,54 @@
 package defpackage;
-public final class nhf extends dpf {
-    private static final nhf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
 
-    static {
-        ?? dpfVar = new dpf();
-        zzb = dpfVar;
-        dpf.e(nhf.class, dpfVar);
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public abstract class nhf {
+    public static String a(String str, Object... objArr) {
+        int length;
+        int indexOf;
+        StringBuilder sb = new StringBuilder(str.length() + (objArr.length << 4));
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            length = objArr.length;
+            if (i >= length || (indexOf = str.indexOf("%s", i2)) == -1) {
+                break;
+            }
+            sb.append((CharSequence) str, i2, indexOf);
+            sb.append(b(objArr[i]));
+            i2 = indexOf + 2;
+            i++;
+        }
+        sb.append((CharSequence) str, i2, str.length());
+        if (i < length) {
+            String str2 = " [";
+            while (i < objArr.length) {
+                sb.append(str2);
+                sb.append(b(objArr[i]));
+                i++;
+                str2 = ", ";
+            }
+            sb.append(']');
+        }
+        return sb.toString();
     }
 
-    @Override
-    public final Object h(int i, dpf dpfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new cpf(zzb);
-                }
-                return new dpf();
-            }
-            return new arf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", rcf.s, "zzf", "zzg"});
+    public static String b(Object obj) {
+        if (obj == null) {
+            return "null";
         }
-        return (byte) 1;
+        try {
+            return obj.toString();
+        } catch (Exception e) {
+            String name = obj.getClass().getName();
+            String hexString = Integer.toHexString(System.identityHashCode(obj));
+            String o = ny6.o(name, "@", hexString, new StringBuilder(name.length() + 1 + String.valueOf(hexString).length()));
+            Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(o), (Throwable) e);
+            String name2 = e.getClass().getName();
+            StringBuilder sb = new StringBuilder(o.length() + 8 + name2.length() + 1);
+            ny6.u(sb, "<", o, " threw ", name2);
+            sb.append(">");
+            return sb.toString();
+        }
     }
 }

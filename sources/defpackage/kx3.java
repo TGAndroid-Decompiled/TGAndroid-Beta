@@ -1,60 +1,17 @@
 package defpackage;
 
-import android.content.Context;
-public final class kx3 extends c86 {
-    public final byte q;
-    public final Object r;
+import android.webkit.JavascriptInterface;
+public final class kx3 {
+    public final lx3 a;
 
-    public kx3(byte b, Context context, Object obj) {
-        super(context, 2);
-        this.q = b;
-        this.r = obj;
+    public kx3(lx3 lx3Var) {
+        this.a = lx3Var;
     }
 
-    @Override
-    public final void e() {
-        byte b = this.q;
-        Object obj = this.r;
-        switch (b) {
-            case 0:
-                ((nx3) obj).j3 = true;
-                return;
-            case 1:
-                ((w34) obj).g0 = true;
-                return;
-            case 2:
-            case 3:
-            default:
-                return;
-            case 4:
-                ((i6a) obj).y1 = true;
-                return;
-        }
-    }
-
-    @Override
-    public final void i() {
-        byte b = this.q;
-        Object obj = this.r;
-        switch (b) {
-            case 0:
-                ((nx3) obj).j3 = false;
-                return;
-            case 1:
-                ((w34) obj).g0 = false;
-                return;
-            case 2:
-                ((x14) obj).Q.g0 = false;
-                return;
-            case 3:
-                ((w4a) obj).R.y1 = false;
-                return;
-            case 4:
-                ((i6a) obj).y1 = false;
-                return;
-            default:
-                ((w4a) obj).R.y1 = false;
-                return;
+    @JavascriptInterface
+    public void postEvent(String str, String str2) {
+        if ("loaded".equals(str)) {
+            ol.d3(new bf3(this, (byte) 28));
         }
     }
 }

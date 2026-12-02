@@ -1,134 +1,188 @@
 package defpackage;
 
+import android.content.ComponentName;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Path;
-import android.view.TextureView;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-public final class b77 extends FrameLayout {
-    public final Matrix a;
-    public final float[] b;
-    private final Path c;
-    public final d18 d;
+import android.content.Intent;
+import android.view.KeyEvent;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.SubMenu;
+public final class b77 extends kp implements Menu {
+    public final d67 c;
 
-    public b77(d18 d18Var, Context context) {
+    public b77(Context context, d67 d67Var) {
         super(context);
-        this.d = d18Var;
-        this.a = new Matrix();
-        this.b = new float[8];
-        this.c = new Path();
+        if (d67Var != null) {
+            this.c = d67Var;
+        } else {
+            of6.i("Wrapped Object can not be null.");
+            throw null;
+        }
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        ImageReceiver photoImage;
-        d18 d18Var = this.d;
-        c77 c77Var = d18Var.t0;
-        if (view == d18Var.y0) {
-            yc2 q = j77.q(d18Var);
-            int i = 0;
-            if (q == null || (photoImage = q.getPhotoImage()) == null) {
-                return false;
+    public final MenuItem add(CharSequence charSequence) {
+        return f(this.c.a(0, 0, 0, charSequence));
+    }
+
+    @Override
+    public final int addIntentOptions(int i, int i2, int i3, ComponentName componentName, Intent[] intentArr, Intent intent, int i4, MenuItem[] menuItemArr) {
+        MenuItem[] menuItemArr2;
+        if (menuItemArr != null) {
+            menuItemArr2 = new MenuItem[menuItemArr.length];
+        } else {
+            menuItemArr2 = null;
+        }
+        MenuItem[] menuItemArr3 = menuItemArr2;
+        int addIntentOptions = this.c.addIntentOptions(i, i2, i3, componentName, intentArr, intent, i4, menuItemArr3);
+        if (menuItemArr3 != null) {
+            int length = menuItemArr3.length;
+            for (int i5 = 0; i5 < length; i5++) {
+                menuItemArr[i5] = f(menuItemArr3[i5]);
             }
-            Matrix matrix = this.a;
-            matrix.reset();
-            float max = Math.max(photoImage.N0 / d18Var.A0, photoImage.O0 / d18Var.B0);
-            matrix.postScale((d18Var.A0 / d18Var.y0.getWidth()) * max, (d18Var.B0 / d18Var.y0.getHeight()) * max);
-            matrix.postTranslate((photoImage.r() + (q.getX() + c77Var.getX())) - ((d18Var.A0 * max) / 2.0f), (photoImage.s() + (q.getY() + c77Var.getY())) - ((d18Var.B0 * max) / 2.0f));
-            d18Var.y0.setTransform(matrix);
-            canvas.save();
-            this.c.rewind();
-            gl.P.set(q.getX() + c77Var.getX() + photoImage.L0, q.getY() + c77Var.getY() + photoImage.M0, photoImage.w() + q.getX() + c77Var.getX(), photoImage.x() + q.getY() + c77Var.getY());
+        }
+        return addIntentOptions;
+    }
+
+    @Override
+    public final SubMenu addSubMenu(CharSequence charSequence) {
+        return this.c.addSubMenu(0, 0, 0, charSequence);
+    }
+
+    @Override
+    public final void clear() {
+        lra lraVar = (lra) this.b;
+        if (lraVar != null) {
+            lraVar.clear();
+        }
+        this.c.clear();
+    }
+
+    @Override
+    public final void close() {
+        this.c.close();
+    }
+
+    @Override
+    public final MenuItem findItem(int i) {
+        return f(this.c.findItem(i));
+    }
+
+    @Override
+    public final MenuItem getItem(int i) {
+        return f(this.c.getItem(i));
+    }
+
+    @Override
+    public final boolean hasVisibleItems() {
+        return this.c.hasVisibleItems();
+    }
+
+    @Override
+    public final boolean isShortcutKey(int i, KeyEvent keyEvent) {
+        return this.c.isShortcutKey(i, keyEvent);
+    }
+
+    @Override
+    public final boolean performIdentifierAction(int i, int i2) {
+        return this.c.performIdentifierAction(i, i2);
+    }
+
+    @Override
+    public final boolean performShortcut(int i, KeyEvent keyEvent, int i2) {
+        return this.c.performShortcut(i, keyEvent, i2);
+    }
+
+    @Override
+    public final void removeGroup(int i) {
+        if (((lra) this.b) != null) {
+            int i2 = 0;
             while (true) {
-                int[] iArr = photoImage.X0;
-                int length = iArr.length;
-                float[] fArr = this.b;
-                if (i < length) {
-                    int i2 = i << 1;
-                    float f = iArr[i];
-                    fArr[i2] = f;
-                    fArr[i2 + 1] = f;
-                    i++;
+                lra lraVar = (lra) this.b;
+                if (i2 >= lraVar.c) {
+                    break;
+                }
+                if (((qlb) lraVar.f(i2)).getGroupId() == i) {
+                    ((lra) this.b).g(i2);
+                    i2--;
+                }
+                i2++;
+            }
+        }
+        this.c.removeGroup(i);
+    }
+
+    @Override
+    public final void removeItem(int i) {
+        if (((lra) this.b) != null) {
+            int i2 = 0;
+            while (true) {
+                lra lraVar = (lra) this.b;
+                if (i2 >= lraVar.c) {
+                    break;
+                } else if (((qlb) lraVar.f(i2)).getItemId() == i) {
+                    ((lra) this.b).g(i2);
+                    break;
                 } else {
-                    this.c.addRoundRect(gl.P, fArr, Path.Direction.CW);
-                    canvas.clipPath(this.c);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    return drawChild;
+                    i2++;
                 }
             }
-        } else {
-            return super.drawChild(canvas, view, j);
         }
+        this.c.removeItem(i);
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        d18 d18Var = this.d;
-        c77 c77Var = d18Var.t0;
-        int measuredWidth = c77Var.getMeasuredWidth();
-        for (int i5 = 0; i5 < c77Var.getChildCount(); i5++) {
-            View childAt = c77Var.getChildAt(i5);
-            int left = childAt.getLeft();
-            childAt.getRight();
-            if (childAt instanceof yc2) {
-                yc2 yc2Var = (yc2) childAt;
-                left = childAt.getLeft() + yc2Var.getBoundsLeft();
-                childAt.getLeft();
-                yc2Var.getBoundsRight();
-            } else if (childAt instanceof rl1) {
-                rl1 rl1Var = (rl1) childAt;
-                left = childAt.getLeft() + rl1Var.getBoundsLeft();
-                childAt.getLeft();
-                rl1Var.getBoundsRight();
-            }
-            measuredWidth = Math.min(left, measuredWidth);
-        }
-        c77Var.layout(-measuredWidth, 0, c77Var.getMeasuredWidth() - measuredWidth, c77Var.getMeasuredHeight());
-        TextureView textureView = d18Var.y0;
-        if (textureView != null) {
-            textureView.layout(0, 0, getMeasuredWidth(), c77Var.getMeasuredHeight());
-        }
+    public final void setGroupCheckable(int i, boolean z, boolean z2) {
+        this.c.setGroupCheckable(i, z, z2);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int left;
-        int boundsRight;
-        d18 d18Var = this.d;
-        c77 c77Var = d18Var.t0;
-        c77Var.measure(i, 0);
-        TextureView textureView = d18Var.y0;
-        if (textureView != null) {
-            textureView.measure(View.MeasureSpec.makeMeasureSpec(c77Var.getMeasuredWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(c77Var.getMeasuredHeight(), 1073741824));
-        }
-        int measuredWidth = c77Var.getMeasuredWidth();
-        int i3 = 0;
-        for (int i4 = 0; i4 < c77Var.getChildCount(); i4++) {
-            View childAt = c77Var.getChildAt(i4);
-            int left2 = childAt.getLeft();
-            int right = childAt.getRight();
-            if (childAt instanceof yc2) {
-                yc2 yc2Var = (yc2) childAt;
-                left2 = childAt.getLeft() + yc2Var.getBoundsLeft();
-                left = childAt.getLeft();
-                boundsRight = yc2Var.getBoundsRight();
-            } else if (childAt instanceof rl1) {
-                rl1 rl1Var = (rl1) childAt;
-                left2 = childAt.getLeft() + rl1Var.getBoundsLeft();
-                left = childAt.getLeft();
-                boundsRight = rl1Var.getBoundsRight();
-            } else {
-                measuredWidth = Math.min(left2, measuredWidth);
-                i3 = Math.max(right, i3);
-            }
-            right = boundsRight + left;
-            measuredWidth = Math.min(left2, measuredWidth);
-            i3 = Math.max(right, i3);
-        }
-        setMeasuredDimension(i3 - measuredWidth, c77Var.getMeasuredHeight());
+    public final void setGroupEnabled(int i, boolean z) {
+        this.c.setGroupEnabled(i, z);
+    }
+
+    @Override
+    public final void setGroupVisible(int i, boolean z) {
+        this.c.setGroupVisible(i, z);
+    }
+
+    @Override
+    public final void setQwertyMode(boolean z) {
+        this.c.setQwertyMode(z);
+    }
+
+    @Override
+    public final int size() {
+        return this.c.f.size();
+    }
+
+    @Override
+    public final SubMenu addSubMenu(int i) {
+        return this.c.addSubMenu(i);
+    }
+
+    @Override
+    public final SubMenu addSubMenu(int i, int i2, int i3, CharSequence charSequence) {
+        return this.c.addSubMenu(i, i2, i3, charSequence);
+    }
+
+    @Override
+    public final SubMenu addSubMenu(int i, int i2, int i3, int i4) {
+        return this.c.addSubMenu(i, i2, i3, i4);
+    }
+
+    @Override
+    public final MenuItem add(int i) {
+        return f(this.c.add(i));
+    }
+
+    @Override
+    public final MenuItem add(int i, int i2, int i3, CharSequence charSequence) {
+        return f(this.c.a(i, i2, i3, charSequence));
+    }
+
+    @Override
+    public final MenuItem add(int i, int i2, int i3, int i4) {
+        return f(this.c.add(i, i2, i3, i4));
     }
 }

@@ -1,40 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-public final class nq3 extends View {
-    public boolean a;
-    public final Paint b;
-    public final atb c;
+import java.util.concurrent.Executor;
+public final class nq3 implements Executor {
+    public static final nq3 a;
+    public static final nq3[] b;
 
-    public nq3(Context context, atb atbVar) {
-        super(context);
-        this.b = new Paint();
-        this.c = atbVar;
-        setPadding(0, gl.M(8.0f), 0, gl.M(8.0f));
+    static {
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        b = new nq3[]{r0};
+    }
+
+    public static nq3 valueOf(String str) {
+        return (nq3) Enum.valueOf(nq3.class, str);
+    }
+
+    public static nq3[] values() {
+        return (nq3[]) b.clone();
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        boolean z = this.a;
-        atb atbVar = this.c;
-        Paint paint = this.b;
-        if (z) {
-            paint.setColor(yn2.f(0.2f, -16777216, etb.v0(etb.lh, atbVar)));
-        } else {
-            paint.setColor(etb.v0(etb.d7, atbVar));
-        }
-        canvas.drawLine(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getPaddingTop(), paint);
+    public final void execute(Runnable runnable) {
+        runnable.run();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), getPaddingBottom() + getPaddingTop() + 1);
-    }
-
-    public void setForceDarkTheme(boolean z) {
-        this.a = z;
+    public final String toString() {
+        return "MoreExecutors.directExecutor()";
     }
 }

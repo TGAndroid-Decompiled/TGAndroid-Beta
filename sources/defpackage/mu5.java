@@ -1,34 +1,53 @@
 package defpackage;
 
-import android.content.Intent;
-import android.content.IntentSender;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class mu5 implements Parcelable {
-    public static final Parcelable.Creator<mu5> CREATOR = new s31((byte) 23);
-    public final IntentSender a;
-    public final Intent b;
-    public final int c;
-    public final int d;
+import android.os.SystemClock;
+import org.telegram.ui.Components.r;
+public final class mu5 implements Runnable {
+    public final byte a;
+    public final r b;
 
-    public mu5(IntentSender intentSender, Intent intent, int i, int i2) {
-        this.a = intentSender;
-        this.b = intent;
-        this.c = i;
-        this.d = i2;
+    public mu5(r rVar, byte b) {
+        this.a = b;
+        this.b = rVar;
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        parcel.writeParcelable(this.a, i);
-        parcel.writeParcelable(this.b, i);
-        parcel.writeInt(this.c);
-        parcel.writeInt(this.d);
+    public final void run() {
+        su9 su9Var;
+        byte b = this.a;
+        r rVar = this.b;
+        switch (b) {
+            case 0:
+                su9 su9Var2 = rVar.S;
+                if (su9Var2 != null && su9Var2.a == 3) {
+                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
+                    long j = rVar.I0;
+                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
+                        rVar.B();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                int i = r.N0;
+                rVar.k();
+                return;
+            default:
+                int i2 = r.N0;
+                tu9 tu9Var = rVar.Q;
+                if (tu9Var != null && (su9Var = rVar.S) != null) {
+                    if (su9Var.a == 3) {
+                        rVar.r();
+                        return;
+                    } else if (su9Var.e) {
+                        tu9Var.p();
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+                return;
+        }
     }
 }

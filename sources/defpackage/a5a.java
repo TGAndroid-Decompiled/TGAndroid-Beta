@@ -1,33 +1,59 @@
 package defpackage;
 
-import android.content.Context;
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.view.View;
-public final class a5a extends View {
+public final class a5a implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final Integer b;
+    public final y6a b;
 
-    public a5a(Context context, Integer num, byte b) {
-        super(context);
+    public a5a(y6a y6aVar, byte b) {
         this.a = b;
-        this.b = num;
+        this.b = y6aVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        Integer num = this.b;
+        y6a y6aVar = this.b;
         switch (b) {
             case 0:
-                super.onMeasure(i, i2);
-                if (num != null) {
-                    setPivotX(num.intValue());
-                    return;
+                y6aVar.getClass();
+                y6aVar.E(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                return;
+            case 1:
+                s5a s5aVar = y6aVar.b0;
+                float floatValue = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                y6aVar.setTranslationY((1.0f - floatValue) * ol.M(8.0f));
+                View view = y6aVar.n0;
+                if (view != null) {
+                    view.setAlpha(floatValue);
                 }
+                h82 h82Var = y6aVar.o0;
+                if (h82Var != null) {
+                    h82Var.setAlpha(floatValue * floatValue);
+                }
+                s5aVar.setAlpha(floatValue);
+                s5aVar.invalidate();
+                y6aVar.invalidate();
+                return;
+            case 2:
+                y6aVar.l();
                 return;
             default:
-                super.onMeasure(i, i2);
-                if (num != null) {
-                    setPivotX(num.intValue());
+                View view2 = y6aVar.u0;
+                if (view2 != null) {
+                    view2.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                }
+                int v = xtb.v(xtb.v0(xtb.G8, y6aVar.a1), lo2.o(-16777216, (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f)));
+                View view3 = y6aVar.n0;
+                if (view3 != null) {
+                    view3.getBackground().setColorFilter(new PorterDuffColorFilter(v, PorterDuff.Mode.MULTIPLY));
+                }
+                h82 h82Var2 = y6aVar.o0;
+                if (h82Var2 != null) {
+                    h82Var2.getBackground().setColorFilter(new PorterDuffColorFilter(v, PorterDuff.Mode.MULTIPLY));
                     return;
                 }
                 return;

@@ -1,5 +1,6 @@
 package defpackage;
+public @interface rid {
+    int zza();
 
-import android.os.IInterface;
-public interface rid extends IInterface {
+    jid zzb() default jid.a;
 }

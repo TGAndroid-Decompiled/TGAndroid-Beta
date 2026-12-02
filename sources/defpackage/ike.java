@@ -1,44 +1,50 @@
 package defpackage;
-public final class ike extends zke {
-    public final int d;
-    public final int e;
 
-    public ike(byte[] bArr, int i, int i2) {
-        super(bArr);
-        zke.n(i, i + i2, bArr.length);
-        this.d = i;
-        this.e = i2;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ike extends c4 {
+    public static final Parcelable.Creator<ike> CREATOR = new z9e((byte) 13);
+    public final String a;
+    public final String b;
+    public final int c;
+    public final boolean d;
+
+    public ike(int i, String str, String str2, boolean z) {
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = z;
     }
 
-    @Override
-    public final byte h(int i) {
-        int i2 = this.e;
-        if (((i2 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(nm9.j(i, "Index < 0: "));
-            }
-            throw new ArrayIndexOutOfBoundsException(m00.h(i, i2, "Index > length: ", ", "));
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ike)) {
+            return false;
         }
-        return this.b[this.d + i];
+        return ((ike) obj).a.equals(this.a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder l = utb.l("Node{", this.b, ", id=", this.a, ", hops=");
+        l.append(this.c);
+        l.append(", isNearby=");
+        l.append(this.d);
+        l.append("}");
+        return l.toString();
     }
 
     @Override
-    public final byte i(int i) {
-        return this.b[this.d + i];
-    }
-
-    @Override
-    public final int j() {
-        return this.d;
-    }
-
-    @Override
-    public final int k() {
-        return this.e;
-    }
-
-    @Override
-    public final void l(int i, byte[] bArr) {
-        System.arraycopy(this.b, this.d, bArr, 0, i);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.l(parcel, 2, this.a);
+        w4f.l(parcel, 3, this.b);
+        w4f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        w4f.q(parcel, 5, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        w4f.s(parcel, r);
     }
 }

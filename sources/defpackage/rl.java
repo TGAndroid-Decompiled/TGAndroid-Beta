@@ -1,137 +1,103 @@
 package defpackage;
 
-import android.os.Looper;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class rl {
-    public HashMap a;
-    public HashMap b;
-    public HashSet c;
-    public c1 d;
-    public final int e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Picture;
+import android.text.TextUtils;
+public abstract class rl extends ia6 implements ta4 {
+    public final ua4 Q0;
+    public Picture R0;
+    public float S0;
+    public int T0;
+    public Paint U0;
 
-    public rl(int i) {
-        this.e = i;
+    public rl(Context context) {
+        super(context);
+        this.Q0 = new ua4(0, this, j63.h, 320L, 1.0f);
+        this.T0 = 0;
     }
 
-    public static boolean a() {
-        if (Thread.currentThread() != Looper.getMainLooper().getThread()) {
-            boolean z = r11.a;
-            zd4.e("EmojiDocumentFetcher", new IllegalStateException("Wrong thread"));
-            return false;
-        }
-        return true;
-    }
-
-    public final void b(long j, sl slVar) {
-        TLRPC.Document document;
-        if (j != 0) {
-            synchronized (this) {
-                HashMap hashMap = this.a;
-                if (hashMap != null && (document = (TLRPC.Document) hashMap.get(Long.valueOf(j))) != null) {
-                    if (slVar != null) {
-                        slVar.a(document);
-                    }
-                } else if (a()) {
-                    HashMap hashMap2 = this.b;
-                    if (hashMap2 == null) {
-                        hashMap2 = new HashMap();
-                        this.b = hashMap2;
-                    }
-                    ArrayList arrayList = (ArrayList) hashMap2.get(Long.valueOf(j));
-                    if (arrayList != null) {
-                        arrayList.add(slVar);
-                        return;
-                    }
-                    ArrayList arrayList2 = new ArrayList(1);
-                    arrayList2.add(slVar);
-                    this.b.put(Long.valueOf(j), arrayList2);
-                    HashSet hashSet = this.c;
-                    if (hashSet == null) {
-                        hashSet = new HashSet();
-                        this.c = hashSet;
-                    }
-                    hashSet.add(Long.valueOf(j));
-                    if (this.d != null) {
-                        return;
-                    }
-                    c1 c1Var = new c1(this, (byte) 14);
-                    this.d = c1Var;
-                    gl.d3(c1Var);
-                }
+    @Override
+    public final void G(float f, int i) {
+        if (f == 1.0f) {
+            if (this.R0 != null) {
+                this.R0 = null;
+                super.setLayerType(this.T0, this.U0);
             }
+            invalidate();
         }
     }
 
-    public final TLRPC.InputStickerSet c(long j) {
-        synchronized (this) {
-            HashMap hashMap = this.a;
-            if (hashMap == null) {
-                return null;
-            }
-            TLRPC.Document document = (TLRPC.Document) hashMap.get(Long.valueOf(j));
-            if (document == null) {
-                return null;
-            }
-            return z77.i1(document);
-        }
+    @Override
+    public int getLayerType() {
+        return this.T0;
     }
 
-    public final void d(ArrayList arrayList) {
-        ArrayList arrayList2;
-        if (a()) {
-            vl.w();
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (arrayList.get(i) instanceof TLRPC.Document) {
-                    TLRPC.Document document = (TLRPC.Document) arrayList.get(i);
-                    e(document);
-                    HashMap hashMap = this.b;
-                    if (hashMap != null && (arrayList2 = (ArrayList) hashMap.remove(Long.valueOf(document.id))) != null) {
-                        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                            sl slVar = (sl) arrayList2.get(i2);
-                            if (slVar != null) {
-                                slVar.a(document);
-                            }
-                        }
-                        arrayList2.clear();
-                    }
-                }
-            }
-        }
-    }
-
-    public final void e(TLRPC.Document document) {
-        if (document == null) {
+    public final void n(Canvas canvas, float f, float f2) {
+        if (f >= 1.0f && f2 == 0.0f) {
+            super.onDraw(canvas);
             return;
         }
-        synchronized (this) {
-            HashMap hashMap = this.a;
-            if (hashMap == null) {
-                hashMap = new HashMap();
-                this.a = hashMap;
-            }
-            hashMap.put(Long.valueOf(document.id), document);
-        }
+        canvas.save();
+        canvas.translate(0.0f, f2);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (f * 255.0f));
+        super.onDraw(canvas);
+        canvas.restore();
+        canvas.restore();
     }
 
-    public final void f(ArrayList arrayList) {
-        if (arrayList == null) {
+    public final boolean o(CharSequence charSequence, boolean z) {
+        CharSequence text = getText();
+        if (TextUtils.equals(text, charSequence)) {
+            return l(charSequence, false);
+        }
+        ua4 ua4Var = this.Q0;
+        if (z && isAttachedToWindow() && isLaidOut() && getVisibility() == 0 && getAlpha() > 0.0f && getWidth() > 0 && getHeight() > 0 && !TextUtils.isEmpty(text)) {
+            Picture picture = new Picture();
+            n(picture.beginRecording(getWidth(), getHeight()), 1.0f, 0.0f);
+            picture.endRecording();
+            ua4Var.c(0.0f);
+            this.R0 = picture;
+            this.S0 = getTranslationX();
+            super.setLayerType(0, null);
+            ua4Var.a(1.0f);
+        } else {
+            ua4Var.c(1.0f);
+            if (this.R0 != null) {
+                this.R0 = null;
+                super.setLayerType(this.T0, this.U0);
+            }
+            invalidate();
+        }
+        invalidate();
+        return l(charSequence, false);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (this.R0 == null) {
+            super.onDraw(canvas);
             return;
         }
-        synchronized (this) {
-            if (this.a == null) {
-                this.a = new HashMap();
-            }
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                TLRPC.Document document = (TLRPC.Document) obj;
-                this.a.put(Long.valueOf(document.id), document);
-            }
+        float f = this.Q0.f;
+        int M = ol.M(6.0f);
+        canvas.save();
+        canvas.translate(this.S0 - getTranslationX(), (-M) * f);
+        float f2 = 1.0f - f;
+        canvas.saveLayerAlpha(0.0f, 0.0f, this.R0.getWidth(), this.R0.getHeight(), (int) (255.0f * f2));
+        canvas.drawPicture(this.R0);
+        canvas.restore();
+        canvas.restore();
+        n(canvas, f, M * f2);
+    }
+
+    @Override
+    public final void setLayerType(int i, Paint paint) {
+        this.T0 = i;
+        this.U0 = paint;
+        if (this.R0 == null) {
+            super.setLayerType(i, paint);
         }
     }
 }

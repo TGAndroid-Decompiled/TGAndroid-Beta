@@ -1,82 +1,52 @@
 package defpackage;
 
+import android.util.SparseIntArray;
+import java.util.ArrayList;
 import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.NotificationsSettingsActivity;
 public final class rb7 implements Runnable {
     public final byte a;
-    public final fg7 b;
-    public final long c;
-    public final int d;
-    public final int e;
-    public final boolean f;
+    public final as7 b;
+    public final Cloneable c;
+    public final Cloneable d;
+    public final Cloneable e;
+    public final Cloneable f;
+    public final Cloneable h;
+    public final Cloneable n;
+    public final Cloneable r;
+    public final Object s;
+    public final Cloneable w;
 
-    public rb7(fg7 fg7Var, long j, int i, int i2, boolean z, byte b) {
-        this.a = b;
-        this.b = fg7Var;
-        this.c = j;
-        this.d = i;
-        this.e = i2;
-        this.f = z;
+    public rb7(NotificationsSettingsActivity notificationsSettingsActivity, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5, ArrayList arrayList6, ArrayList arrayList7, ArrayList arrayList8, xw2 xw2Var) {
+        this.a = (byte) 2;
+        this.b = notificationsSettingsActivity;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.w = arrayList3;
+        this.e = arrayList4;
+        this.f = arrayList5;
+        this.h = arrayList6;
+        this.n = arrayList7;
+        this.r = arrayList8;
+        this.s = xw2Var;
     }
 
     @Override
     public final void run() {
-        long j;
-        int i;
-        switch (this.a) {
-            case 0:
-                gl.d3(new rb7(this.b, this.c, this.d, this.e, this.f, (byte) 1));
-                return;
-            default:
-                fg7 fg7Var = this.b;
-                fl6 fl6Var = fg7Var.R;
-                long j2 = this.c;
-                TLRPC.Dialog dialog = (TLRPC.Dialog) fl6Var.f(j2);
-                int i2 = this.e;
-                if (dialog != null) {
-                    int i3 = dialog.unread_count;
-                    int i4 = this.d;
-                    if (i4 != 0 && i2 < dialog.top_message) {
-                        int max = Math.max(i3 - i4, 0);
-                        dialog.unread_count = max;
-                        if (i2 != Integer.MIN_VALUE && max > (i = dialog.top_message - i2)) {
-                            dialog.unread_count = i;
-                        }
-                    } else {
-                        dialog.unread_count = 0;
-                    }
-                    boolean z = dialog.unread_mark;
-                    if (z) {
-                        dialog.unread_mark = false;
-                        fg7Var.getMessagesStorage().H1(dialog.id, false);
-                    }
-                    if ((i3 != 0 || z) && dialog.unread_count == 0) {
-                        j = j2;
-                        fg7Var.p2(j, 0L, null);
-                        if (fg7Var.l0()) {
-                            fg7Var.h5(null);
-                            fg7Var.getNotificationCenter().k(3, new Object[0]);
-                        }
-                    } else {
-                        j = j2;
-                    }
-                    fg7Var.getNotificationCenter().k(2, 256);
-                } else {
-                    j = j2;
-                }
-                long j3 = j;
-                if (!this.f) {
-                    fg7Var.getNotificationsController().L(null, j3, 0, i2, false);
-                    LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
-                    longSparseIntArray.put(j3, 0);
-                    fg7Var.getNotificationsController().J(longSparseIntArray);
-                    return;
-                }
-                fg7Var.getNotificationsController().L(null, j3, 0, i2, true);
-                LongSparseIntArray longSparseIntArray2 = new LongSparseIntArray(1);
-                longSparseIntArray2.put(j3, -1);
-                fg7Var.getNotificationsController().J(longSparseIntArray2);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rb7.run():void");
+    }
+
+    public rb7(zg7 zg7Var, LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, SparseIntArray sparseIntArray, am6 am6Var, am6 am6Var2, am6 am6Var3, am6 am6Var4, am6 am6Var5, LongSparseIntArray longSparseIntArray3, byte b) {
+        this.a = b;
+        this.b = zg7Var;
+        this.c = longSparseIntArray;
+        this.d = longSparseIntArray2;
+        this.e = sparseIntArray;
+        this.f = am6Var;
+        this.h = am6Var2;
+        this.n = am6Var3;
+        this.r = am6Var4;
+        this.s = am6Var5;
+        this.w = longSparseIntArray3;
     }
 }

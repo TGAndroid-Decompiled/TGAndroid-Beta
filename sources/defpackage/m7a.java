@@ -2,62 +2,81 @@ package defpackage;
 
 import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.List;
-public final class m7a implements vhc {
-    public final byte a;
-    public final p7a b;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class m7a implements as7 {
+    public final int a;
+    public final TLRPC.Chat b;
+    public TLRPC.ChannelParticipantsFilter c;
+    public boolean f;
+    public boolean h;
+    public boolean r;
+    public boolean s;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public int n = -1;
 
-    public m7a(p7a p7aVar, byte b) {
-        this.a = b;
-        this.b = p7aVar;
+    public m7a(int i, long j, TLRPC.ChannelParticipantsFilter channelParticipantsFilter) {
+        this.a = i;
+        this.b = zg7.s1(i).M0(Long.valueOf(j));
+        TLRPC.ChatFull N0 = zg7.s1(i).N0(j);
+        this.c = channelParticipantsFilter;
+        if (N0 == null) {
+            if (!this.s) {
+                this.s = true;
+                es7.f(i).b(this, es7.T);
+            }
+            zg7.s1(i).d3(0, j, false);
+        }
+    }
+
+    public final void a() {
+        if (!this.s) {
+            return;
+        }
+        this.s = false;
+        int i = this.a;
+        es7.f(i).n(this, es7.T);
+        if (this.n >= 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(this.n, true);
+            this.n = -1;
+        }
+        this.f = false;
+    }
+
+    public final void b() {
+        int size;
+        if (!this.f && !this.h) {
+            TLRPC.ChannelParticipantsFilter channelParticipantsFilter = this.c;
+            if (!(channelParticipantsFilter instanceof TLRPC.TL_channelParticipantsSearch) || !TextUtils.isEmpty(channelParticipantsFilter.q)) {
+                this.f = true;
+                TLRPC.Chat chat = this.b;
+                if (ne2.T(chat)) {
+                    TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
+                    tL_channels_getParticipants.channel = zg7.i1(chat);
+                    tL_channels_getParticipants.filter = this.c;
+                    tL_channels_getParticipants.limit = 30;
+                    if (this.r) {
+                        size = 0;
+                    } else {
+                        size = this.d.size();
+                    }
+                    tL_channels_getParticipants.offset = size;
+                    ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_channels_getParticipants, new pc((byte) 0), new rn8(this, (byte) 18));
+                }
+            }
+        }
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        p7a p7aVar = this.b;
-        switch (b) {
-            case 0:
-                String str = (String) obj;
-                ArrayList arrayList = p7aVar.X1;
-                f87 f87Var = p7aVar.m2;
-                p7aVar.e2 = str;
-                byte b2 = p7aVar.i2;
-                if (b2 != 1) {
-                    if (b2 != 2) {
-                        if (b2 == 3) {
-                            p7aVar.c1(false, true);
-                            p7aVar.Z0(true);
-                            return;
-                        }
-                        return;
-                    } else if (TextUtils.isEmpty(str)) {
-                        gl.r(f87Var);
-                        arrayList.clear();
-                        arrayList.addAll(zn0.f(p7aVar.h2.id));
-                        p7aVar.c1(false, true);
-                        p7aVar.Z0(true);
-                        return;
-                    } else {
-                        gl.r(f87Var);
-                        gl.e3(f87Var, 350L);
-                        return;
-                    }
-                }
-                gl.r(f87Var);
-                gl.e3(f87Var, 350L);
-                return;
-            default:
-                List list = (List) obj;
-                ArrayList arrayList2 = p7aVar.X1;
-                if (!TextUtils.isEmpty(p7aVar.e2)) {
-                    arrayList2.clear();
-                    arrayList2.addAll(list);
-                    p7aVar.d1(true, true);
-                    p7aVar.Z0(true);
-                    return;
-                }
-                return;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == es7.T) {
+            long j = ((TLRPC.ChatFull) objArr[0]).id;
+            TLRPC.Chat chat = this.b;
+            if (j == chat.id && !ne2.T(chat) && this.f) {
+                this.f = false;
+                b();
+            }
         }
     }
 }

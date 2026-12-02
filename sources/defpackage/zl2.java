@@ -1,20 +1,43 @@
 package defpackage;
 
-import java.io.IOException;
-public final class zl2 extends IOException {
-    public zl2(int r3, int r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zl2.<init>(int, int):void");
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class zl2 extends CharacterStyle {
+    public final String a;
+    public final String b;
+    public final float c;
+    public final boolean d;
+
+    public zl2(String str, String str2, boolean z) {
+        int length;
+        int i;
+        this.d = z;
+        this.a = str;
+        this.b = str2;
+        if (str2 == null) {
+            length = 0;
+        } else {
+            length = str2.length();
+        }
+        ds8 ds8Var = cm2.a;
+        if (length > 120) {
+            i = 5;
+        } else if (length > 50) {
+            i = 3;
+        } else {
+            i = 2;
+        }
+        this.c = i;
     }
 
-    public zl2(IndexOutOfBoundsException indexOutOfBoundsException) {
-        super("CodedOutputStream was writing to a flat byte array and ran out of space.", indexOutOfBoundsException);
-    }
-
-    public zl2(long r3, long r5, int r7, java.lang.IndexOutOfBoundsException r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zl2.<init>(long, long, int, java.lang.IndexOutOfBoundsException):void");
-    }
-
-    public zl2(String str, IndexOutOfBoundsException indexOutOfBoundsException) {
-        super("CodedOutputStream was writing to a flat byte array and ran out of space.: ".concat(str), indexOutOfBoundsException);
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        if (this.d) {
+            textPaint.setTextSize(ol.M(mka.R0 - this.c));
+        }
+        textPaint.setColor(xtb.w0(null, xtb.Vc, false));
+        textPaint.setTypeface(Typeface.MONOSPACE);
+        textPaint.setUnderlineText(false);
     }
 }

@@ -1,6 +1,45 @@
 package defpackage;
-public final class ibf extends IllegalArgumentException {
-    public ibf(int r3, int r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ibf.<init>(int, int):void");
+
+import android.os.IBinder;
+import android.os.IInterface;
+public final class ibf extends n35 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        iBinder.getClass();
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
+        if (queryLocalInterface instanceof y9e) {
+            return (y9e) queryLocalInterface;
+        }
+        return new y9e(iBinder);
+    }
+
+    @Override
+    public final bb4[] f() {
+        return hqd.c;
+    }
+
+    @Override
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.recaptchabase.service.START";
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
+        return false;
     }
 }

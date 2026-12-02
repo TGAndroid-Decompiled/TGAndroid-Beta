@@ -1,19 +1,20 @@
 package defpackage;
-public final class ib3 implements fb6 {
-    public final byte a = 1;
-    public final nlc b;
+
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+public final class ib3 extends zja {
+    public final jb3 Q2;
+
+    public ib3(jb3 jb3Var, Activity activity, String str) {
+        super(activity, null, str, false, null, false, null);
+        this.Q2 = jb3Var;
+    }
 
     @Override
-    public final void invoke(Object obj) {
-        switch (this.a) {
-            case 0:
-                nlc nlcVar = this.b;
-                ((uj) obj).s(nlcVar);
-                int i = nlcVar.a;
-                return;
-            default:
-                ((rk8) obj).a(this.b);
-                return;
+    public final void G0(am6 am6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (!z) {
+            return;
         }
+        ol.e3(new yw2(this, am6Var, i), 250L);
     }
 }

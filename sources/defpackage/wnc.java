@@ -1,13 +1,38 @@
 package defpackage;
-public final class wnc extends fd3 {
-    public final aoc F;
 
-    public wnc(aoc aocVar) {
-        this.F = aocVar;
+import android.view.View;
+import java.util.ArrayList;
+public final class wnc implements View.OnAttachStateChangeListener {
+    @Override
+    public final void onViewAttachedToWindow(View view) {
+        vnc a;
+        xnc xncVar = (xnc) view.getTag(2131296699);
+        if (xncVar != null && (a = k9f.a(view, xncVar)) != null) {
+            ArrayList arrayList = xncVar.a;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((be9) a.a.b).add((v15) obj);
+            }
+        }
     }
 
     @Override
-    public final void P(zc9 zc9Var) {
-        this.F.invalidate();
+    public final void onViewDetachedFromWindow(View view) {
+        vnc vncVar;
+        xnc xncVar = (xnc) view.getTag(2131296699);
+        if (xncVar != null && (vncVar = xncVar.b) != null) {
+            ArrayList arrayList = xncVar.a;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((be9) vncVar.a.b).remove((v15) obj);
+            }
+            xncVar.b = null;
+        }
     }
 }

@@ -1,109 +1,167 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.drawable.Drawable;
-import android.view.animation.DecelerateInterpolator;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.Crop.CropAreaView;
-import org.telegram.ui.PhotoViewer;
-public final class vy1 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final float b;
-    public final float c;
-    public final Object d;
+public final class vy1 extends yz1 {
+    public boolean h2;
+    public float i2;
+    public float j2;
+    public boolean k2;
+    public final ChatActivityEnterView l2;
 
-    public vy1(Object obj, float f, float f2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = f;
-        this.c = f2;
+    public vy1(ChatActivityEnterView chatActivityEnterView, Context context, stb stbVar) {
+        super(chatActivityEnterView, context, stbVar);
+        this.l2 = chatActivityEnterView;
+        this.h2 = true;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        boolean z;
-        byte b = this.a;
-        float f = this.c;
-        float f2 = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ChatActivityEnterView chatActivityEnterView = ((wy1) obj).d;
-                chatActivityEnterView.H = f2 * floatValue;
-                chatActivityEnterView.C2();
-                chatActivityEnterView.R0.setTranslationX(f * floatValue);
-                return;
-            case 1:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wu4 wu4Var = ((dn3) obj).a;
-                wu4Var.d = f2 * floatValue2;
-                wu4Var.i = f * floatValue2;
-                return;
-            case 2:
-                f04 f04Var = (f04) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                f04Var.L = floatValue3;
-                f04Var.K = gl.S1(f2, f, floatValue3);
-                f04Var.b.invalidate();
-                return;
-            case 3:
-                z94 z94Var = (z94) obj;
-                if (z94Var.h) {
-                    DecelerateInterpolator decelerateInterpolator = tn.a;
-                    float animatedFraction = valueAnimator.getAnimatedFraction();
-                    z94Var.d((f * animatedFraction) + f2, animatedFraction);
-                    return;
-                }
-                return;
-            case 4:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.e9;
-                CropAreaView cropAreaView = photoViewer.D1.b.a;
-                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue() * f2;
-                float f3 = photoViewer.Z5;
-                cropAreaView.o0 = floatValue4;
-                cropAreaView.p0 = ((photoViewer.d6 - f3) * photoViewer.k6) + f3;
-                cropAreaView.q0 = 0.0f;
-                cropAreaView.r0 = 0.0f;
-                cropAreaView.invalidate();
-                photoViewer.D1.c.b(gl.S1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
-                return;
-            case 5:
-                ppc ppcVar = (ppc) obj;
-                ppcVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float M = f2 + gl.M(28.0f);
-                float M2 = f + gl.M(52.0f);
-                float f4 = ppcVar.E;
-                ppcVar.H = M - (M * f4);
-                ppcVar.I = M2 - (f4 * M2);
-                ppcVar.invalidate();
-                return;
-            case 6:
-                vgb vgbVar = (vgb) obj;
-                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vgbVar.r.setTranslationY(f2 * floatValue5);
-                vgbVar.r.b(f * floatValue5);
-                return;
-            case 7:
-                iuc iucVar = (iuc) obj;
-                float floatValue6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                iucVar.A = (f2 * floatValue6) + iucVar.g();
-                iucVar.B = (f * floatValue6) + (iucVar.k.F * 0.14f);
-                if (floatValue6 > 0.0f) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                iucVar.D = z;
-                iucVar.a.invalidate();
-                return;
-            default:
-                jwc jwcVar = (jwc) obj;
-                float floatValue7 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jwcVar.O = f2 * floatValue7;
-                jwcVar.P = f * floatValue7;
-                return;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ChatActivityEnterView chatActivityEnterView = this.l2;
+        bw1 bw1Var = chatActivityEnterView.E3;
+        View view = chatActivityEnterView.u6;
+        if (view != null) {
+            setWindowView(view);
+        } else if (bw1Var != null && bw1Var.getParentLayout() != null && ((ActionBarLayout) bw1Var.getParentLayout()).b) {
+            setWindowView(bw1Var.getParentLayout().getWindow().getDecorView());
+        } else {
+            setWindowView(chatActivityEnterView.D3.getWindow().getDecorView());
         }
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vy1.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        boolean z;
+        super.onMeasure(i, i2);
+        ChatActivityEnterView chatActivityEnterView = this.l2;
+        if (chatActivityEnterView.U != chatActivityEnterView.F0.getLineCount()) {
+            boolean z2 = false;
+            if (chatActivityEnterView.F0.getLineCount() > 2 && chatActivityEnterView.F0.getText() != null && !TextUtils.isEmpty(chatActivityEnterView.F0.getText().toString().trim())) {
+                z = true;
+            } else {
+                z = false;
+            }
+            chatActivityEnterView.d2(z);
+            if (chatActivityEnterView.F0.getLineCount() > 2 && chatActivityEnterView.F0.getText() != null && !TextUtils.isEmpty(chatActivityEnterView.F0.getText().toString().trim())) {
+                z2 = true;
+            }
+            chatActivityEnterView.k2(z2);
+        }
+    }
+
+    @Override
+    public final boolean onTextContextMenuItem(int i) {
+        ClipData primaryClip;
+        if (i == 16908322) {
+            int i2 = ChatActivityEnterView.Y7;
+            ChatActivityEnterView chatActivityEnterView = this.l2;
+            if (chatActivityEnterView.F0 != null) {
+                try {
+                    ClipboardManager clipboardManager = (ClipboardManager) chatActivityEnterView.getContext().getSystemService("clipboard");
+                    if (clipboardManager == null) {
+                        primaryClip = null;
+                    } else {
+                        primaryClip = clipboardManager.getPrimaryClip();
+                    }
+                    if (primaryClip != null && primaryClip.getItemCount() >= 1 && primaryClip.getDescription() != null && primaryClip.getDescription().hasMimeType("text/html")) {
+                        String htmlText = primaryClip.getItemAt(0).getHtmlText();
+                        if (!TextUtils.isEmpty(htmlText)) {
+                            HashMap hashMap = new HashMap();
+                            ArrayList z = fo9.z(htmlText, hashMap);
+                            if (!z.isEmpty()) {
+                                if (ep9.d(z, hashMap)) {
+                                    zg7.s1(chatActivityEnterView.R);
+                                    boolean z2 = d21.a;
+                                    int max = Math.max(0, chatActivityEnterView.F0.getSelectionStart());
+                                    int min = Math.min(chatActivityEnterView.F0.getText().length(), chatActivityEnterView.F0.getSelectionEnd());
+                                    chatActivityEnterView.r1(chatActivityEnterView.F0.getText().subSequence(0, Math.min(max, min)), chatActivityEnterView.F0.getText().subSequence(Math.max(max, min), chatActivityEnterView.F0.getText().length()), htmlText);
+                                    return true;
+                                }
+                                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ep9.f(z, false));
+                                sx3.m(spannableStringBuilder, chatActivityEnterView.F0.getPaint().getFontMetricsInt(), false, null, 0);
+                                om[] omVarArr = (om[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), om.class);
+                                if (omVarArr != null) {
+                                    for (om omVar : omVarArr) {
+                                        omVar.applyFontMetrics(chatActivityEnterView.F0.getPaint().getFontMetricsInt(), dm.f());
+                                    }
+                                }
+                                int max2 = Math.max(0, chatActivityEnterView.F0.getSelectionStart());
+                                int min2 = Math.min(chatActivityEnterView.F0.getText().length(), chatActivityEnterView.F0.getSelectionEnd());
+                                a79[] a79VarArr = (a79[]) chatActivityEnterView.F0.getText().getSpans(max2, min2, a79.class);
+                                if (a79VarArr != null && a79VarArr.length > 0) {
+                                    a79[] a79VarArr2 = (a79[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), a79.class);
+                                    for (int i3 = 0; i3 < a79VarArr2.length; i3++) {
+                                        spannableStringBuilder.removeSpan(a79VarArr2[i3]);
+                                        spannableStringBuilder.removeSpan(a79VarArr2[i3].a);
+                                    }
+                                } else {
+                                    b79.c(spannableStringBuilder);
+                                }
+                                vy1 vy1Var = chatActivityEnterView.F0;
+                                vy1Var.setText(vy1Var.getText().replace(max2, min2, spannableStringBuilder));
+                                chatActivityEnterView.F0.setSelection(Math.min(max2 + spannableStringBuilder.length(), chatActivityEnterView.F0.getText().length()));
+                                return true;
+                            }
+                        }
+                    }
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                }
+            }
+        }
+        return super.onTextContextMenuItem(i);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        ChatActivityEnterView chatActivityEnterView = this.l2;
+        if (chatActivityEnterView.z()) {
+            if (motionEvent.getAction() == 0) {
+                this.i2 = motionEvent.getX();
+                this.j2 = motionEvent.getY();
+                this.k2 = true;
+            } else if (this.k2 && motionEvent.getAction() == 2) {
+                if (Math.abs(motionEvent.getX() - this.i2) > ol.e || Math.abs(motionEvent.getY() - this.j2) > ol.e) {
+                    this.k2 = false;
+                }
+            } else if (this.k2) {
+                if (chatActivityEnterView.O3 != null) {
+                    vub.l(this, 36, xtb.mg, chatActivityEnterView.K4);
+                    chatActivityEnterView.O3.W0();
+                }
+                vy1 vy1Var = chatActivityEnterView.F0;
+                if (vy1Var != null && !ol.F3(vy1Var)) {
+                    chatActivityEnterView.F0.clearFocus();
+                    chatActivityEnterView.F0.requestFocus();
+                }
+            }
+            return this.k2;
+        }
+        if (motionEvent.getAction() == 0 && chatActivityEnterView.O3 != null) {
+            vub.l(this, 36, xtb.mg, chatActivityEnterView.K4);
+            chatActivityEnterView.O3.W0();
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void setOffsetY(float f) {
+        super.setOffsetY(f);
+        this.l2.n2.invalidate();
     }
 }

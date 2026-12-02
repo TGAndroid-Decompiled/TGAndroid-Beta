@@ -1,34 +1,54 @@
 package defpackage;
 
+import android.os.IInterface;
 import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class mfd extends c4 {
-    public static final Parcelable.Creator<mfd> CREATOR = new vjd((byte) 16);
-    public final String a;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.common.api.Status;
+public final class mfd extends mad implements IInterface {
+    public final byte b;
+    public final pfd c;
 
-    public mfd(String str) {
-        this.a = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof mfd)) {
-            return false;
-        }
-        return ee1.d(this.a, ((mfd) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    public mfd(pfd pfdVar, byte b) {
+        super("com.google.android.gms.auth.api.signin.internal.ISignInCallbacks", (byte) 2);
+        this.b = b;
+        this.c = pfdVar;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.l(parcel, 2, this.a);
-        y3f.s(parcel, r);
+    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
+        pfd pfdVar = this.c;
+        byte b = this.b;
+        switch (i) {
+            case 101:
+                GoogleSignInAccount googleSignInAccount = (GoogleSignInAccount) gfd.a(parcel, GoogleSignInAccount.CREATOR);
+                Status status = (Status) gfd.a(parcel, Status.CREATOR);
+                gfd.b(parcel);
+                h7d.b();
+                return false;
+            case 102:
+                Status status2 = (Status) gfd.a(parcel, Status.CREATOR);
+                gfd.b(parcel);
+                switch (b) {
+                    case 0:
+                        pfdVar.a(status2);
+                        break;
+                    default:
+                        throw new UnsupportedOperationException();
+                }
+            case 103:
+                Status status3 = (Status) gfd.a(parcel, Status.CREATOR);
+                gfd.b(parcel);
+                switch (b) {
+                    case 1:
+                        pfdVar.a(status3);
+                        break;
+                    default:
+                        throw new UnsupportedOperationException();
+                }
+            default:
+                return false;
+        }
+        parcel2.writeNoException();
+        return true;
     }
 }

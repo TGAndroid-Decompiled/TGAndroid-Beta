@@ -1,36 +1,31 @@
 package defpackage;
 
 import java.util.ArrayList;
-public final class fv6 implements Runnable {
-    public final byte a = 2;
-    public final Object b;
-    public final boolean c;
-    public final ArrayList d;
-    public final byte e;
+import org.telegram.tgnet.TLRPC;
+public final class fv6 implements qic {
+    public final byte a;
+    public final hw6 b;
+    public final TLRPC.StickerSet c;
 
-    public fv6(nv6 nv6Var, boolean z, int i, ArrayList arrayList) {
-        this.b = nv6Var;
-        this.c = z;
-        this.e = i;
-        this.d = arrayList;
+    public fv6(hw6 hw6Var, TLRPC.StickerSet stickerSet, byte b) {
+        this.a = b;
+        this.b = hw6Var;
+        this.c = stickerSet;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fv6.run():void");
-    }
-
-    public fv6(nv6 nv6Var, boolean z, ArrayList arrayList, int i) {
-        this.b = nv6Var;
-        this.c = z;
-        this.d = arrayList;
-        this.e = i;
-    }
-
-    public fv6(l58 l58Var, ArrayList arrayList, int i, boolean z) {
-        this.b = l58Var;
-        this.d = arrayList;
-        this.e = i;
-        this.c = z;
+    public final void a(Object obj) {
+        byte b = this.a;
+        TLRPC.StickerSet stickerSet = this.c;
+        hw6 hw6Var = this.b;
+        ArrayList arrayList = (ArrayList) obj;
+        switch (b) {
+            case 0:
+                hw6Var.h1(stickerSet.id, false);
+                return;
+            default:
+                hw6Var.i1(stickerSet.id, false);
+                return;
+        }
     }
 }

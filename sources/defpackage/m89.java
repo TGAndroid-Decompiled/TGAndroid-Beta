@@ -1,59 +1,33 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public final class m89 implements vhc {
-    public final byte a;
-    public final a99 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+public final class m89 extends af0 {
+    public final boolean H;
+    public final n89 I;
 
-    public m89(a99 a99Var, byte b) {
-        this.a = b;
-        this.b = a99Var;
+    public m89(n89 n89Var, Context context, int i) {
+        super(context);
+        this.I = n89Var;
+        this.H = i;
     }
 
     @Override
-    public final void a(Object obj) {
-        float f;
-        byte b = this.a;
-        a99 a99Var = this.b;
-        View view = (View) obj;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = a99Var.d;
-                a99Var.b.getClass();
-                int S = RecyclerView.S(view);
-                if (S >= 0 && S < arrayList.size() && (view instanceof y89)) {
-                    ((y89) view).f(((q89) arrayList.get(S)).c, true);
-                    return;
-                }
-                return;
-            default:
-                if (view instanceof y89) {
-                    y89 y89Var = (y89) view;
-                    x89 x89Var = y89Var.b;
-                    y89Var.O = false;
-                    float f2 = 1.0f;
-                    x89Var.setAlpha(1.0f);
-                    if (a99Var.O0) {
-                        float f3 = y89Var.J;
-                        if (y89Var.x) {
-                            f = 0.76f;
-                        } else {
-                            f = 1.0f;
-                        }
-                        x89Var.setScaleX(f3 * f);
-                        float f4 = y89Var.J;
-                        if (y89Var.x) {
-                            f2 = 0.76f;
-                        }
-                        x89Var.setScaleY(f4 * f2);
-                        return;
-                    }
-                    y89Var.c();
-                    return;
-                }
-                return;
+    public final void onDraw(Canvas canvas) {
+        n89 n89Var = this.I;
+        o92 o92Var = n89Var.F;
+        z97 z97Var = n89.I;
+        if (this.H) {
+            o92Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            ncb.h(n89Var.E, canvas, getImageReceiver(), o92Var);
+            return;
         }
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.I.F.a(this, motionEvent);
     }
 }

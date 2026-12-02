@@ -1,110 +1,70 @@
 package defpackage;
+public final class ux4 {
+    public static final ux4 h = new ux4(4201, 4096, 1);
+    public static final ux4 i = new ux4(1033, 1024, 1);
+    public static final ux4 j = new ux4(67, 64, 1);
+    public static final ux4 k = new ux4(19, 16, 1);
+    public static final ux4 l = new ux4(285, 256, 0);
+    public static final ux4 m = new ux4(301, 256, 1);
+    public final int[] a;
+    public final int[] b;
+    public final vx4 c;
+    public final vx4 d;
+    public final short e;
+    public final short f;
+    public final boolean g;
 
-import android.accounts.Account;
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.os.RemoteException;
-import android.util.Log;
-import com.google.android.gms.common.api.Scope;
-public final class ux4 extends c4 {
-    public static final Parcelable.Creator<ux4> CREATOR = new laf((byte) 1);
-    public static final Scope[] F = new Scope[0];
-    public static final ga4[] G = new ga4[0];
-    public final String E;
-    public final int a;
-    public final int b;
-    public final int c;
-    public String d;
-    public IBinder e;
-    public Scope[] f;
-    public Bundle h;
-    public Account n;
-    public ga4[] r;
-    public ga4[] s;
-    public final boolean w;
-    public final int x;
-    public boolean y;
-
-    public ux4(int i, int i2, int i3, String str, IBinder iBinder, Scope[] scopeArr, Bundle bundle, Account account, ga4[] ga4VarArr, ga4[] ga4VarArr2, boolean z, int i4, boolean z2, String str2) {
-        Scope[] scopeArr2;
-        Bundle bundle2;
-        ga4[] ga4VarArr3;
-        Account account2;
-        IInterface o9dVar;
-        if (scopeArr == null) {
-            scopeArr2 = F;
-        } else {
-            scopeArr2 = scopeArr;
-        }
-        if (bundle == null) {
-            bundle2 = new Bundle();
-        } else {
-            bundle2 = bundle;
-        }
-        ga4[] ga4VarArr4 = G;
-        if (ga4VarArr == null) {
-            ga4VarArr3 = ga4VarArr4;
-        } else {
-            ga4VarArr3 = ga4VarArr;
-        }
-        ga4VarArr4 = ga4VarArr2 != null ? ga4VarArr2 : ga4VarArr4;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        if ("com.google.android.gms".equals(str)) {
-            this.d = "com.google.android.gms";
-        } else {
-            this.d = str;
-        }
-        if (i < 2) {
-            account2 = null;
-            if (iBinder != null) {
-                int i5 = f5.b;
-                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-                if (queryLocalInterface instanceof wl5) {
-                    o9dVar = (wl5) queryLocalInterface;
-                } else {
-                    o9dVar = new o9d(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
-                }
-                long clearCallingIdentity = Binder.clearCallingIdentity();
-                try {
-                    try {
-                        sof sofVar = (sof) o9dVar;
-                        Parcel P = sofVar.P(sofVar.R(), 2);
-                        Account account3 = (Account) wqd.a(P, Account.CREATOR);
-                        P.recycle();
-                        Binder.restoreCallingIdentity(clearCallingIdentity);
-                        account2 = account3;
-                    } catch (RemoteException unused) {
-                        Log.w("AccountAccessor", "Remote account accessor probably died");
-                        Binder.restoreCallingIdentity(clearCallingIdentity);
-                    }
-                } catch (Throwable th) {
-                    Binder.restoreCallingIdentity(clearCallingIdentity);
-                    throw th;
-                }
+    public ux4(int i2, int i3, int i4) {
+        this.f = i2;
+        this.e = i3;
+        this.g = i4;
+        this.a = new int[i3];
+        this.b = new int[i3];
+        int i5 = 1;
+        for (int i6 = 0; i6 < i3; i6++) {
+            this.a[i6] = i5;
+            i5 <<= 1;
+            if (i5 >= i3) {
+                i5 = (i5 ^ i2) & (i3 - 1);
             }
-        } else {
-            this.e = iBinder;
-            account2 = account;
         }
-        this.n = account2;
-        this.f = scopeArr2;
-        this.h = bundle2;
-        this.r = ga4VarArr3;
-        this.s = ga4VarArr4;
-        this.w = z;
-        this.x = i4;
-        this.y = z2;
-        this.E = str2;
+        for (int i7 = 0; i7 < i3 - 1; i7++) {
+            this.b[this.a[i7]] = i7;
+        }
+        this.c = new vx4(this, new int[]{0});
+        this.d = new vx4(this, new int[]{1});
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        laf.a(this, parcel, i);
+    public final vx4 a(int i2, int i3) {
+        if (i2 >= 0) {
+            if (i3 == 0) {
+                return this.c;
+            }
+            int[] iArr = new int[i2 + 1];
+            iArr[0] = i3;
+            return new vx4(this, iArr);
+        }
+        zf8.d();
+        return null;
+    }
+
+    public final int b(int i2) {
+        if (i2 != 0) {
+            int i3 = this.b[i2];
+            return this.a[(this.e - i3) - 1];
+        }
+        throw new ArithmeticException();
+    }
+
+    public final int c(int i2, int i3) {
+        if (i2 != 0 && i3 != 0) {
+            int[] iArr = this.b;
+            return this.a[(iArr[i2] + iArr[i3]) % (this.e - 1)];
+        }
+        return 0;
+    }
+
+    public final String toString() {
+        return "GF(0x" + Integer.toHexString(this.f) + ',' + ((int) this.e) + ')';
     }
 }

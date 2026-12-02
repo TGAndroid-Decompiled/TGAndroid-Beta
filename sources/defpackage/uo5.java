@@ -1,12 +1,6 @@
 package defpackage;
-public final class uo5 {
-    public final short a;
-    public final boolean b;
-    public final int c;
 
-    public uo5(int i, int i2, boolean z) {
-        this.a = i;
-        this.b = z;
-        this.c = i2;
-    }
+import android.os.IInterface;
+public interface uo5 extends IInterface {
+    public static final String g = "android$support$v4$app$INotificationSideChannel".replace('$', '.');
 }

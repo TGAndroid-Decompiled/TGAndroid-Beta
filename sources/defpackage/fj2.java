@@ -1,115 +1,215 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-public class fj2 extends Drawable {
-    public static final da4 h = new da4((byte) 1);
-    public float a;
-    public final float b;
-    public long c;
-    public final float[] d;
-    public final Paint e;
-    public float f;
-    public final RectF g;
+import j$.util.DesugarCollections;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.logging.Level;
+public final class fj2 implements n63 {
+    public final byte a;
+    public final ArrayList b;
 
-    public fj2(float f, float f2, int i) {
-        this.a = gl.M(18.0f);
-        this.b = gl.M(2.25f);
-        this.c = -1L;
-        this.d = new float[2];
-        Paint paint = new Paint();
-        this.e = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.g = new RectF();
-        this.a = f;
-        this.b = f2;
-        b(i);
-    }
-
-    public static void a(float f, float[] fArr) {
-        int i;
-        float f2 = (1520.0f * f) / 5400.0f;
-        fArr[0] = Math.max(0.0f, f2 - 20.0f);
-        fArr[1] = f2;
-        for (int i2 = 0; i2 < 4; i2++) {
-            da4 da4Var = h;
-            fArr[1] = (da4Var.getInterpolation((f - (i2 * 1350)) / 667.0f) * 250.0f) + fArr[1];
-            fArr[0] = (da4Var.getInterpolation((f - (i + 667)) / 667.0f) * 250.0f) + fArr[0];
+    public fj2(byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                File file = new File(System.getProperty("java.io.tmpdir"));
+                if (!file.exists()) {
+                    file.mkdirs();
+                }
+                this.b = new ArrayList();
+                return;
+            case 3:
+                this.b = new ArrayList();
+                return;
+            case 4:
+                this.b = new ArrayList();
+                return;
+            default:
+                this.b = new ArrayList();
+                return;
         }
     }
 
-    public final void b(int i) {
-        this.e.setColor(i);
-    }
-
     @Override
-    public final void draw(Canvas canvas) {
-        if (this.c < 0) {
-            this.c = SystemClock.elapsedRealtime();
+    public final long a(long j) {
+        ArrayList arrayList = this.b;
+        if (!arrayList.isEmpty()) {
+            if (j < ((o63) arrayList.get(0)).b) {
+                return ((o63) arrayList.get(0)).b;
+            }
+            for (int i = 1; i < arrayList.size(); i++) {
+                long j2 = ((o63) arrayList.get(i)).b;
+                if (j < j2) {
+                    long j3 = ((o63) arrayList.get(i - 1)).d;
+                    if (j3 != -9223372036854775807L && j3 > j && j3 < j2) {
+                        return j3;
+                    }
+                    return j2;
+                }
+            }
+            long j4 = ((o63) ywe.b(arrayList)).d;
+            if (j4 != -9223372036854775807L && j < j4) {
+                return j4;
+            }
+            return Long.MIN_VALUE;
         }
-        float[] fArr = this.d;
-        a((float) ((SystemClock.elapsedRealtime() - this.c) % 5400), fArr);
-        float f = this.f;
-        float f2 = fArr[0];
-        Paint paint = this.e;
-        canvas.drawArc(this.g, f + f2, fArr[1] - f2, false, paint);
-        invalidateSelf();
+        return Long.MIN_VALUE;
     }
 
     @Override
-    public int getIntrinsicHeight() {
-        return (int) (this.a + this.b);
+    public final boolean b(defpackage.o63 r10, long r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fj2.b(o63, long):boolean");
     }
 
     @Override
-    public int getIntrinsicWidth() {
-        return (int) (this.a + this.b);
+    public final js5 c(long j) {
+        int f = f(j);
+        if (f == 0) {
+            hs5 hs5Var = js5.b;
+            return te9.e;
+        }
+        o63 o63Var = (o63) this.b.get(f - 1);
+        long j2 = o63Var.d;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            hs5 hs5Var2 = js5.b;
+            return te9.e;
+        }
+        return o63Var.a;
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final void clear() {
+        byte b = this.a;
+        ArrayList arrayList = this.b;
+        switch (b) {
+            case 2:
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    if (obj != null) {
+                        rkc.c();
+                        return;
+                    }
+                    try {
+                        throw null;
+                        break;
+                    } catch (Exception e) {
+                        qo7.d.log(Level.WARNING, "could not delete file ", (Throwable) e);
+                    }
+                }
+                arrayList.clear();
+                return;
+            default:
+                arrayList.clear();
+                return;
+        }
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.e.setAlpha(i);
+    public final long d(long j) {
+        ArrayList arrayList = this.b;
+        if (arrayList.isEmpty() || j < ((o63) arrayList.get(0)).b) {
+            return -9223372036854775807L;
+        }
+        for (int i = 1; i < arrayList.size(); i++) {
+            long j2 = ((o63) arrayList.get(i)).b;
+            int i2 = (j > j2 ? 1 : (j == j2 ? 0 : -1));
+            if (i2 == 0) {
+                return j2;
+            }
+            if (i2 < 0) {
+                o63 o63Var = (o63) arrayList.get(i - 1);
+                long j3 = o63Var.d;
+                if (j3 != -9223372036854775807L && j3 <= j) {
+                    return j3;
+                }
+                return o63Var.b;
+            }
+        }
+        o63 o63Var2 = (o63) ywe.b(arrayList);
+        long j4 = o63Var2.d;
+        if (j4 != -9223372036854775807L && j >= j4) {
+            return j4;
+        }
+        return o63Var2.b;
     }
 
     @Override
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        float f = i;
-        float f2 = i3 - i;
-        float f3 = this.b;
-        float f4 = this.a;
-        float f5 = i2;
-        float f6 = i4 - i2;
-        this.g.set(pp1.z(f2 - (f3 / 2.0f), f4, 2.0f, f), (((f6 - (f3 / 2.0f)) - f4) / 2.0f) + f5, ((((f3 / 2.0f) + f2) + f4) / 2.0f) + f, ((((f3 / 2.0f) + f6) + f4) / 2.0f) + f5);
-        super.setBounds(i, i2, i3, i4);
-        this.e.setStrokeWidth(f3);
+    public final void e(long j) {
+        int f = f(j);
+        if (f == 0) {
+            return;
+        }
+        ArrayList arrayList = this.b;
+        long j2 = ((o63) arrayList.get(f - 1)).d;
+        if (j2 == -9223372036854775807L || j2 >= j) {
+            f--;
+        }
+        arrayList.subList(0, f).clear();
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final int f(long j) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                if (j < ((o63) arrayList.get(i)).b) {
+                    return i;
+                }
+                i++;
+            } else {
+                return arrayList.size();
+            }
+        }
     }
 
-    public fj2(int i) {
-        this.a = gl.M(18.0f);
-        this.b = gl.M(2.25f);
-        this.c = -1L;
-        this.d = new float[2];
-        Paint paint = new Paint();
-        this.e = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.g = new RectF();
-        b(i);
+    public final synchronized List g() {
+        return DesugarCollections.unmodifiableList(new ArrayList(this.b));
+    }
+
+    public final ej2 h(int i) {
+        return (ej2) this.b.get(i);
+    }
+
+    public final ArrayList i(int i, int i2, int i3, boolean z) {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = this.b;
+        ArrayList arrayList3 = new ArrayList(arrayList2);
+        int size = arrayList3.size();
+        int i4 = 0;
+        while (i4 < size) {
+            Object obj = arrayList3.get(i4);
+            i4++;
+            int[] iArr = (int[]) obj;
+            if (!z || iArr[2] != 0) {
+                if (i3 != 0) {
+                    if (iArr[2] <= i3) {
+                        arrayList.add(iArr);
+                        arrayList2.remove(iArr);
+                    }
+                } else if (iArr[0] == i) {
+                    if (i2 != 0 && iArr[1] != i2) {
+                    }
+                    arrayList.add(iArr);
+                    arrayList2.remove(iArr);
+                }
+            }
+        }
+        return arrayList;
+    }
+
+    public fj2(ej2 ej2Var) {
+        this.a = (byte) 0;
+        ArrayList arrayList = new ArrayList(1);
+        this.b = arrayList;
+        arrayList.add(ej2Var);
+    }
+
+    public fj2(ArrayList arrayList) {
+        this.a = (byte) 0;
+        this.b = arrayList;
     }
 }

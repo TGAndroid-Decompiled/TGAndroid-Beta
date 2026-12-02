@@ -1,29 +1,40 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.widget.TextView;
-public class t21 extends c21 {
-    public final ne0 a;
-    public final TextView b;
+import android.animation.ObjectAnimator;
+public final class t21 implements w21 {
+    public long a;
 
-    public t21(Context context, atb atbVar) {
-        super(context, atbVar);
-        ne0 ne0Var = new ne0(getContext());
-        this.a = ne0Var;
-        TextView textView = new TextView(getContext());
-        this.b = textView;
-        addView(ne0Var, vxe.i(30.0f, 30.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
-        textView.setGravity(8388611);
-        textView.setPadding(0, gl.M(8.0f), 0, gl.M(8.0f));
-        cub.X(textView, etb.yj, atbVar);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(Typeface.SANS_SERIF);
-        addView(textView, vxe.i(-1.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+    public t21(t87 t87Var) {
+        this.a = t87.B0(t87Var.k);
+        t87Var.e1();
+    }
+
+    public final boolean a(wm6 wm6Var) {
+        if (wm6Var.b == this.a && xm5.c(wm6Var)) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public CharSequence getAccessibilityText() {
-        return this.b.getText();
+    public final void c(x21 x21Var, h21 h21Var, ss0 ss0Var, j62 j62Var) {
+        x21Var.setInOutOffset(x21Var.getMeasuredHeight());
+        j62Var.accept(Float.valueOf(x21Var.getTranslationY()));
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(x21Var, x21.IN_OUT_OFFSET_Y2, 0.0f);
+        ofFloat.setDuration(this.a);
+        ofFloat.setInterpolator(fv3.d);
+        ofFloat.addListener(new v5(h21Var, ss0Var, false, (byte) 5));
+        ofFloat.addUpdateListener(new sk(j62Var, x21Var, (byte) 5));
+        ofFloat.start();
+    }
+
+    @Override
+    public final void q(x21 x21Var, h21 h21Var, i21 i21Var, sw swVar) {
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(x21Var, x21.IN_OUT_OFFSET_Y2, x21Var.getHeight());
+        ofFloat.setDuration(175L);
+        ofFloat.setInterpolator(fv3.c);
+        ofFloat.addListener(new v5(h21Var, i21Var, false, (byte) 6));
+        ofFloat.addUpdateListener(new sk(swVar, x21Var, (byte) 4));
+        ofFloat.start();
     }
 }

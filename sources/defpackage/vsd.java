@@ -1,32 +1,17 @@
 package defpackage;
+public final class vsd implements xv7 {
+    public static final vsd a = new Object();
 
-import j$.util.Objects;
-public final class vsd extends ppd {
-    public final transient Object[] c;
-    public final transient boolean d;
-    public final transient int e;
-
-    public vsd(int i, int i2, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-        this.e = i2;
+    static {
+        utb.y(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, new mid(1)), 2)), 3)));
     }
 
     @Override
-    public final Object get(int i) {
-        raf.a(i, this.e);
-        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override
-    public final boolean l() {
-        return true;
-    }
-
-    @Override
-    public final int size() {
-        return this.e;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,24 +1,37 @@
 package defpackage;
 
-import org.telegram.messenger.a;
-public final class mlb implements lu7, nu7 {
-    public final olb a;
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.DialogInterface;
+public class mlb extends rh3 {
+    public AlertDialog B0;
+    public DialogInterface.OnCancelListener C0;
+    public AlertDialog D0;
 
     @Override
-    public final String c(int i) {
-        return this.a.n[i];
+    public final Dialog P() {
+        AlertDialog alertDialog = this.B0;
+        if (alertDialog == null) {
+            this.s0 = false;
+            AlertDialog alertDialog2 = this.D0;
+            if (alertDialog2 == null) {
+                Context n = n();
+                v2f.h(n);
+                AlertDialog create = new AlertDialog.Builder(n).create();
+                this.D0 = create;
+                return create;
+            }
+            return alertDialog2;
+        }
+        return alertDialog;
     }
 
     @Override
-    public final void e(pu7 pu7Var, int i) {
-        olb olbVar = this.a;
-        olbVar.b();
-        wja.n1 = i;
-        a.b.getSharedPreferences("mainconfig", 0).edit().putInt("ChatSwipeAction", wja.n1).apply();
-        olbVar.invalidate();
-        try {
-            pu7Var.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
+    public final void onCancel(DialogInterface dialogInterface) {
+        DialogInterface.OnCancelListener onCancelListener = this.C0;
+        if (onCancelListener != null) {
+            onCancelListener.onCancel(dialogInterface);
         }
     }
 }

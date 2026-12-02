@@ -1,22 +1,19 @@
 package defpackage;
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.CancellationException;
+import java.nio.ByteBuffer;
 public abstract class t5f {
-    public static final Object a(Task task, lt5 lt5Var) {
-        if (task.isComplete()) {
-            Exception exception = task.getException();
-            if (exception == null) {
-                if (!task.isCanceled()) {
-                    return task.getResult();
-                }
-                throw new CancellationException("Task " + task + " was cancelled normally.");
-            }
-            throw exception;
+    public final ak7 a(ck7 ck7Var) {
+        boolean z;
+        ByteBuffer byteBuffer = ck7Var.c;
+        byteBuffer.getClass();
+        if (byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        jb1 jb1Var = new jb1(1, tve.a(lt5Var));
-        jb1Var.s();
-        task.addOnCompleteListener(tp3.b, new bc9(jb1Var, (byte) 16));
-        return jb1Var.q();
+        w2f.f(z);
+        return b(ck7Var, byteBuffer);
     }
+
+    public abstract ak7 b(ck7 ck7Var, ByteBuffer byteBuffer);
 }

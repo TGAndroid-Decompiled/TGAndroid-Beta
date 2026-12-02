@@ -1,19 +1,17 @@
 package defpackage;
+public final class wp1 implements iic {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class wp1 extends tz3 {
-    public final xp1 M1;
-
-    public wp1(xp1 xp1Var, e eVar, Activity activity, atb atbVar, ArrayList arrayList) {
-        super(eVar, activity, atbVar, arrayList);
-        this.M1 = xp1Var;
+    public wp1(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.M1.p.y6(false, true, 0.0f);
+    public final java.lang.Object run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wp1.run():java.lang.Object");
     }
 }

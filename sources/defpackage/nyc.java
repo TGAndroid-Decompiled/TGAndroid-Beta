@@ -1,35 +1,37 @@
 package defpackage;
-public final class nyc implements vhc {
-    public final byte a;
-    public final syc b;
 
-    public nyc(syc sycVar, byte b) {
-        this.a = b;
-        this.b = sycVar;
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class nyc implements Runnable {
+    public final byte a = 0;
+    public final WalletEngine2 b;
+    public final qic c;
+    public final String d;
+
+    public nyc(WalletEngine2 walletEngine2, qic qicVar, String str) {
+        this.b = walletEngine2;
+        this.c = qicVar;
+        this.d = str;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        syc sycVar = this.b;
+        String str = this.d;
+        qic qicVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                sycVar.h0((vhc) obj);
-                return;
-            case 1:
-                String str = (String) obj;
-                if (str != null) {
-                    p31.b0(sycVar).f0(str, false);
-                    return;
-                }
-                h31 I = p31.b0(sycVar).I(2131623990, ue6.M0(2131742826, null), ue6.M0(2131742824, null));
-                I.j = 5000;
-                I.j();
-                sycVar.a.g3.O(true);
+                walletEngine2.lambda$getTransactionByHash$42(str, qicVar);
                 return;
             default:
-                sycVar.e0((Boolean) obj);
+                walletEngine2.lambda$previewSignMessage$10(qicVar, str);
                 return;
         }
+    }
+
+    public nyc(WalletEngine2 walletEngine2, String str, qic qicVar) {
+        this.b = walletEngine2;
+        this.d = str;
+        this.c = qicVar;
     }
 }

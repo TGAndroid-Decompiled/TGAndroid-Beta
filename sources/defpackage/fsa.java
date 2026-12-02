@@ -1,15 +1,12 @@
 package defpackage;
+public final class fsa {
+    public static final fsa b;
+    public final nz3 a = new nz3((byte) 4);
 
-import java.util.Comparator;
-public final class fsa implements Comparator {
-    public final byte a;
-
-    public fsa(byte b) {
-        this.a = b;
-    }
-
-    @Override
-    public final int compare(java.lang.Object r6, java.lang.Object r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fsa.compare(java.lang.Object, java.lang.Object):int");
+    static {
+        fsa fsaVar = new fsa();
+        synchronized (fsa.class) {
+            b = fsaVar;
+        }
     }
 }

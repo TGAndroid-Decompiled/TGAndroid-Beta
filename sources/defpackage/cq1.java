@@ -1,42 +1,137 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.SharedPreferences;
+import android.graphics.drawable.Drawable;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 import org.telegram.tgnet.TLRPC;
-public final class cq1 extends p67 {
-    public final ov1 f;
+public abstract class cq1 {
+    public static int A(int i, int i2, Drawable drawable) {
+        return i2 - (drawable.getIntrinsicWidth() / i);
+    }
 
-    public cq1(ov1 ov1Var, Context context, int i, z77 z77Var) {
-        super(context);
-        this.f = ov1Var;
-        this.a = null;
-        if (!z77Var.g4()) {
-            z77Var.O4();
+    public static boolean a(t87 t87Var) {
+        if (t87Var != null && t87.B0(t87Var.k) == 1271266957) {
+            return true;
         }
-        rm4 rm4Var = new rm4(context, null);
-        this.c = rm4Var;
-        rm4Var.e(etb.G8, etb.i6, -1);
-        rm4Var.setViewType(13);
-        rm4Var.setIsSingleCell(false);
-        addView(rm4Var, vxe.c(-1.0f, -2));
-        t96 t96Var = new t96(context, null);
-        this.b = t96Var;
-        t96Var.setTextSize(1, 14.0f);
-        t96Var.setGravity(19);
-        cub.X(t96Var, etb.E8, null);
-        cub.G(t96Var, etb.Xc, null);
-        t96Var.setEllipsize(TextUtils.TruncateAt.END);
-        t96Var.setSingleLine();
-        t96Var.setLines(1);
-        t96Var.setMaxLines(1);
-        addView(t96Var, vxe.d(-1, -2.0f, 19, 12.0f, 0.0f, 12.0f, 0.0f));
-        TLRPC.TL_channels_getMessageAuthor tL_channels_getMessageAuthor = new TLRPC.TL_channels_getMessageAuthor();
-        tL_channels_getMessageAuthor.channel = fg7.s1(i).h1(-z77.B0(z77Var.k));
-        tL_channels_getMessageAuthor.id = z77Var.e1();
-        t96Var.setAlpha(0.0f);
-        ConnectionsManager.getInstance(i).sendRequest(tL_channels_getMessageAuthor, new w22(this, i, (byte) 3));
-        setBackground(etb.Y(etb.w0(null, etb.I5, false), 6, 0));
-        setEnabled(false);
+        return false;
+    }
+
+    public static ot2 b() {
+        return new qt2();
+    }
+
+    public static rt2 c() {
+        ?? qt2Var = new qt2();
+        qt2Var.e = -1.7976931348623157E308d;
+        qt2Var.f = Double.MAX_VALUE;
+        return qt2Var;
+    }
+
+    public static ut2 d() {
+        return new qt2();
+    }
+
+    public static float e(float f, float f2, float f3) {
+        return (ol.O(f) * f2) + f3;
+    }
+
+    public static float f(float f, float f2, float f3, float f4) {
+        return Math.max(f4, (f - f2) / f3);
+    }
+
+    public static float g(float f, float f2, float f3, float f4, float f5) {
+        return (((f * f2) + f3) * f4) + f5;
+    }
+
+    public static int h(int i, int i2, int i3, int i4) {
+        return ((i - i2) * i3) + i4;
+    }
+
+    public static int i(int i, int i2, Drawable drawable) {
+        return (drawable.getIntrinsicHeight() / i) + i2;
+    }
+
+    public static ova j(float f, float f2, float f3) {
+        ova ovaVar = new ova(f);
+        ovaVar.b(f2);
+        ovaVar.a(f3);
+        return ovaVar;
+    }
+
+    public static SharedPreferences k(StringBuilder sb, int i, Context context, int i2) {
+        sb.append(i);
+        return context.getSharedPreferences(sb.toString(), i2);
+    }
+
+    public static Integer l(int i, ArrayList arrayList, int i2, ArrayList arrayList2, int i3) {
+        arrayList.add(pf6.M0(i, null));
+        arrayList2.add(Integer.valueOf(i2));
+        return Integer.valueOf(i3);
+    }
+
+    public static Object m(int i, List list) {
+        return list.get(list.size() - i);
+    }
+
+    public static String n(int i, String str) {
+        return i + str;
+    }
+
+    public static void o(int i, String str, ArrayList arrayList) {
+        arrayList.add(cec.v(pf6.M0(i, str)));
+    }
+
+    public static void p(int i, ArrayList arrayList, ArrayList arrayList2, Integer num) {
+        arrayList.add(pf6.M0(i, null));
+        arrayList2.add(num);
+    }
+
+    public static void q(int i, HashMap hashMap, String str, int i2, String str2) {
+        hashMap.put(str, Integer.valueOf(i));
+        hashMap.put(str2, Integer.valueOf(i2));
+    }
+
+    public static void r(d5d d5dVar) {
+        kh9.a().getClass();
+        kh9.b(d5dVar);
+    }
+
+    public static void s(String str, String str2, String str3) {
+        bmd.f(str3, str + str2);
+    }
+
+    public static boolean t(String str) {
+        return new File(str).exists();
+    }
+
+    public static boolean u(TLRPC.TL_game tL_game) {
+        if (tL_game != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public static float v(float f, float f2, float f3, float f4) {
+        return f4 - ((f * f2) * f3);
+    }
+
+    public static int w(int i, int i2, Drawable drawable) {
+        return (drawable.getIntrinsicWidth() / i) + i2;
+    }
+
+    public static float x(float f, float f2, float f3, float f4) {
+        return Math.max(f4, f3 - (f / f2));
+    }
+
+    public static int y(int i, int i2, Drawable drawable) {
+        return i2 - (drawable.getIntrinsicHeight() / i);
+    }
+
+    public static float z(float f, float f2, float f3, float f4) {
+        return ((f - f2) / f3) + f4;
     }
 }

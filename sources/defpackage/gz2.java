@@ -1,146 +1,185 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-public final class gz2 extends Drawable {
-    public final byte a = 0;
-    public final TextPaint b;
-    public String c;
-    public final RectF d;
-    public float e;
-    public final Paint f;
-    public final Object g;
+import android.os.Build;
+import java.util.ArrayList;
+import java.util.List;
+public class gz2 extends Path {
+    public static ArrayList g;
+    public final ArrayList a;
+    public boolean b;
+    public boolean c;
+    public float d;
+    public int e;
+    public int f;
 
-    public gz2(yv9 yv9Var) {
-        this.g = yv9Var;
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        this.f = new Paint(1);
-        String M0 = ue6.M0(2131743113, null);
-        this.c = M0;
-        this.d = new RectF();
-        textPaint.setTextSize(gl.M(11.0f));
-        textPaint.setTypeface(gl.o());
-        textPaint.setColor(-1);
-        this.e = textPaint.measureText(M0);
+    public gz2() {
+        this.b = false;
+        this.c = true;
+        this.d = 0.0f;
+        this.a = new ArrayList(1);
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        TextPaint textPaint = this.b;
-        Object obj = this.g;
-        Paint paint = this.f;
-        RectF rectF = this.d;
-        switch (b) {
-            case 0:
-                Rect bounds = getBounds();
-                rectF.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
-                canvas.drawRoundRect(rectF, gl.M(12.0f), gl.M(12.0f), (TextPaint) paint);
-                Drawable drawable = (Drawable) obj;
-                drawable.setBounds(gl.M(2.0f) + bounds.left, gl.M(1.0f) + bounds.top, drawable.getIntrinsicWidth() + gl.M(2.0f) + bounds.left, drawable.getIntrinsicHeight() + gl.M(1.0f) + getBounds().top);
-                drawable.draw(canvas);
-                String str = this.c;
-                if (str != null) {
-                    canvas.drawText(str, gl.M(16.5f) + bounds.left, gl.M(13.0f) + bounds.top, textPaint);
-                    return;
-                }
-                return;
-            default:
-                Rect bounds2 = getBounds();
-                int i = bounds2.left;
-                int M = gl.M(6.0f) + bounds2.left;
-                float f = this.e;
-                rectF.set(gl.M(6.0f) + i, bounds2.top, nm9.v(16.0f, (int) Math.ceil(f), M), bounds2.bottom);
-                yv9 yv9Var = (yv9) obj;
-                paint.setColor(yn2.f(yv9Var.x0, -12761513, -1163700));
-                canvas.drawRoundRect(rectF, gl.M(9.0f), gl.M(9.0f), paint);
-                Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
-                canvas.drawText(this.c, rectF.centerX() - (f / 2.0f), et2.B(fontMetrics.ascent, fontMetrics.descent, 2.0f, rectF.centerY()), textPaint);
-                if (yv9Var.w0) {
-                    paint.setColor(-1163700);
-                    canvas.drawCircle(rectF.right + gl.M(10.0f), rectF.centerY(), gl.M(4.0f), paint);
-                    return;
-                }
-                return;
+    public final void a() {
+        if (Build.VERSION.SDK_INT >= 34 && this.c && !this.b) {
+            b(this.a);
+            this.b = true;
         }
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 0:
-                return gl.M(18.0f);
-            default:
-                return gl.M(18.0f);
-        }
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        int i;
-        switch (this.a) {
-            case 0:
-                return (int) (gl.M(23.0f) + this.e);
-            default:
-                int v = nm9.v(16.0f, (int) Math.ceil(this.e), gl.M(6.0f));
-                if (((yv9) this.g).w0) {
-                    i = gl.M(14.0f);
+    public final void addRect(RectF rectF, Path.Direction direction) {
+        RectF rectF2;
+        if (Build.VERSION.SDK_INT >= 34 && this.c) {
+            ArrayList arrayList = this.a;
+            if (arrayList.size() > 0 && ((RectF) z00.g(1, arrayList)).contains(rectF)) {
+                return;
+            }
+            if (arrayList.size() > 0 && Math.abs(rectF.top - ((RectF) z00.g(1, arrayList)).top) <= this.d && Math.abs(rectF.bottom - ((RectF) z00.g(1, arrayList)).bottom) <= this.d) {
+                ((RectF) z00.g(1, arrayList)).union(rectF);
+            } else {
+                ArrayList arrayList2 = g;
+                if (arrayList2 != null && arrayList2.size() > 0) {
+                    rectF2 = (RectF) g.remove(0);
                 } else {
-                    i = 0;
+                    rectF2 = new RectF();
                 }
-                return v + i;
+                rectF2.set(rectF);
+                arrayList.add(rectF2);
+            }
+            this.b = false;
+            return;
+        }
+        float f = rectF.left;
+        int i = this.e;
+        float f2 = f - i;
+        float f3 = rectF.top;
+        int i2 = this.f;
+        super.addRect(f2, f3 - i2, rectF.right + i, rectF.bottom + i2, direction);
+    }
+
+    public final void b(List list) {
+        if (!list.isEmpty()) {
+            boolean z = false;
+            if (list.size() == 1) {
+                super.addRect(((RectF) list.get(0)).left - this.e, ((RectF) list.get(0)).top - this.f, ((RectF) list.get(0)).right + this.e, ((RectF) list.get(0)).bottom + this.f, Path.Direction.CW);
+                return;
+            }
+            RectF rectF = (RectF) list.get(0);
+            int size = list.size() - 1;
+            super.moveTo(rectF.left - this.e, rectF.top - this.f);
+            for (int i = 1; i < list.size(); i++) {
+                RectF rectF2 = (RectF) list.get(i);
+                if (rectF2.width() != 0.0f) {
+                    float f = rectF.bottom;
+                    int i2 = this.f;
+                    float f2 = f + i2;
+                    float f3 = rectF2.top;
+                    if (f2 >= f3 - i2) {
+                        float f4 = rectF.left;
+                        if (f4 <= rectF2.right) {
+                            float f5 = rectF.right;
+                            float f6 = rectF2.left;
+                            if (f5 >= f6) {
+                                if (f4 != f6) {
+                                    super.lineTo(f4 - this.e, f3);
+                                    super.lineTo(rectF2.left - this.e, rectF2.top);
+                                }
+                                rectF = rectF2;
+                            }
+                        }
+                    }
+                    z = true;
+                    size = i;
+                    break;
+                }
+            }
+            super.lineTo(rectF.left - this.e, rectF.bottom + this.f);
+            super.lineTo(rectF.right + this.e, rectF.bottom + this.f);
+            for (int i3 = size - 1; i3 >= 0; i3--) {
+                RectF rectF3 = (RectF) list.get(i3);
+                if (rectF3.width() != 0.0f) {
+                    float f7 = rectF.right;
+                    if (f7 != rectF3.right) {
+                        super.lineTo(f7 + this.e, rectF.top);
+                        super.lineTo(rectF3.right + this.e, rectF.top);
+                    }
+                    rectF = rectF3;
+                }
+            }
+            super.lineTo(rectF.right + this.e, rectF.top - this.f);
+            super.close();
+            if (z) {
+                b(list.subList(size, list.size()));
+            }
         }
     }
 
     @Override
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return -1;
-            default:
-                return -3;
+    public void reset() {
+        super.reset();
+        if (Build.VERSION.SDK_INT >= 34 && this.c) {
+            ArrayList arrayList = g;
+            ArrayList arrayList2 = this.a;
+            if (arrayList == null) {
+                arrayList = new ArrayList(arrayList2.size());
+                g = arrayList;
+            }
+            arrayList.addAll(arrayList2);
+            arrayList2.clear();
+            this.b = false;
         }
     }
 
     @Override
-    public final void setAlpha(int i) {
-        byte b = this.a;
+    public final void rewind() {
+        super.rewind();
+        if (Build.VERSION.SDK_INT >= 34 && this.c) {
+            ArrayList arrayList = g;
+            ArrayList arrayList2 = this.a;
+            if (arrayList == null) {
+                arrayList = new ArrayList(arrayList2.size());
+                g = arrayList;
+            }
+            arrayList.addAll(arrayList2);
+            arrayList2.clear();
+            this.b = false;
+        }
+    }
+
+    public gz2(int i) {
+        this.b = false;
+        this.c = true;
+        this.d = 0.0f;
+        this.a = new ArrayList(i);
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(int i) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    private final void d(ColorFilter colorFilter) {
-    }
-
-    public gz2(Context context) {
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        TextPaint textPaint2 = new TextPaint(1);
-        this.f = textPaint2;
-        this.d = new RectF();
-        textPaint.setColor(-1);
-        textPaint.setTypeface(gl.o());
-        textPaint.setTextSize(gl.M(12.0f));
-        textPaint2.setColor(-6915073);
-        this.g = context.getDrawable(2131231935);
+    public void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        RectF rectF;
+        if (Build.VERSION.SDK_INT >= 34 && this.c) {
+            ArrayList arrayList = this.a;
+            if (arrayList.size() <= 0 || !((RectF) z00.g(1, arrayList)).contains(f, f2, f3, f4)) {
+                if (arrayList.size() > 0 && Math.abs(f2 - ((RectF) z00.g(1, arrayList)).top) <= this.d && Math.abs(f4 - ((RectF) z00.g(1, arrayList)).bottom) <= this.d) {
+                    ((RectF) z00.g(1, arrayList)).union(f, f2, f3, f4);
+                } else {
+                    ArrayList arrayList2 = g;
+                    if (arrayList2 != null && arrayList2.size() > 0) {
+                        rectF = (RectF) g.remove(0);
+                    } else {
+                        rectF = new RectF();
+                    }
+                    rectF.set(f, f2, f3, f4);
+                    arrayList.add(rectF);
+                }
+                this.b = false;
+                return;
+            }
+            return;
+        }
+        int i = this.e;
+        int i2 = this.f;
+        super.addRect(f - i, f2 - i2, f3 + i, f4 + i2, direction);
     }
 }

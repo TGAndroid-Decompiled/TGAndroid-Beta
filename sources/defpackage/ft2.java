@@ -1,49 +1,47 @@
 package defpackage;
 
-import java.util.function.IntSupplier;
-public final class ft2 extends ys2 {
-    public int d;
-    public IntSupplier e;
-    public int f;
-    public int g;
-    public Integer h;
+import java.io.Serializable;
+import java.util.Arrays;
+import java.util.Comparator;
+public final class ft2 extends cz7 implements Serializable {
+    public final Comparator[] a;
 
-    public final void u() {
-        this.h = 25;
+    public ft2(b61 b61Var, b61 b61Var2) {
+        this.a = new Comparator[]{b61Var, b61Var2};
     }
 
-    public final gt2 v(mt2 mt2Var) {
-        boolean z;
-        iv9 iv9Var;
-        IntSupplier intSupplier = this.e;
-        if (intSupplier != null) {
-            iv9Var = intSupplier;
-        } else {
-            int i = this.d;
-            if (i >= this.f && i <= this.g) {
-                z = true;
-            } else {
-                z = false;
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        int i = 0;
+        while (true) {
+            Comparator[] comparatorArr = this.a;
+            if (i >= comparatorArr.length) {
+                return 0;
             }
-            r(z, Integer.valueOf(i));
-            iv9Var = new iv9(this.d);
+            int compare = comparatorArr[i].compare(obj, obj2);
+            if (compare != 0) {
+                return compare;
+            }
+            i++;
         }
-        gt2 gt2Var = new gt2(s(), iv9Var, this.f, this.g, this.h, this.a);
-        q(mt2Var, gt2Var);
-        return gt2Var;
     }
 
-    public final void w(int i) {
-        this.d = i;
-        this.e = null;
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof ft2) {
+            return Arrays.equals(this.a, ((ft2) obj).a);
+        }
+        return false;
     }
 
-    public final void x(int i, int i2) {
-        if (i <= i2) {
-            this.f = i;
-            this.g = i2;
-            return;
-        }
-        te6.i(m00.h(i, i2, "range ", ".."));
+    public final int hashCode() {
+        return Arrays.hashCode(this.a);
+    }
+
+    public final String toString() {
+        return z00.k(new StringBuilder("Ordering.compound("), Arrays.toString(this.a), ")");
     }
 }

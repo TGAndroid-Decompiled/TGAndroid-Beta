@@ -1,17 +1,19 @@
 package defpackage;
-public final class oxe implements hv7 {
-    public static final oxe a = new Object();
-
-    static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
+public abstract class oxe {
+    public static pnc a(Class cls) {
+        try {
+            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
+            newInstance.getClass();
+            return (pnc) newInstance;
+        } catch (IllegalAccessException e) {
+            dx9.f("Cannot create an instance of ", cls, e);
+            return null;
+        } catch (InstantiationException e2) {
+            dx9.f("Cannot create an instance of ", cls, e2);
+            return null;
+        } catch (NoSuchMethodException e3) {
+            dx9.f("Cannot create an instance of ", cls, e3);
+            return null;
         }
-        throw new ClassCastException();
     }
 }

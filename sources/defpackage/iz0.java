@@ -1,46 +1,41 @@
 package defpackage;
-public final class iz0 implements gz0 {
-    public final n28 a;
-    public final int b;
-    public final int c;
-    public int d;
-    public short e;
+public final class iz0 extends uc9 {
+    public final uc9 a;
+    public final jz0 b;
 
-    public iz0(il7 il7Var) {
-        n28 n28Var = il7Var.e;
-        this.a = n28Var;
-        n28Var.N(12);
-        this.c = n28Var.E() & 255;
-        this.b = n28Var.E();
+    public iz0(jz0 jz0Var, uc9 uc9Var) {
+        this.b = jz0Var;
+        this.a = uc9Var;
     }
 
     @Override
-    public final int a() {
-        return -1;
+    public final void a() {
+        this.a.a();
     }
 
     @Override
-    public final int b() {
-        return this.b;
+    public final void b(int i, int i2) {
+        this.a.b(i + (!((lz0) this.b.f).F1 ? 1 : 0), i2);
     }
 
     @Override
-    public final int c() {
-        n28 n28Var = this.a;
-        int i = this.c;
-        if (i == 8) {
-            return n28Var.A();
-        }
-        if (i == 16) {
-            return n28Var.H();
-        }
-        int i2 = this.d;
-        this.d = i2 + 1;
-        if (i2 % 2 == 0) {
-            ?? A = n28Var.A();
-            this.e = A;
-            return (A & 240) >> 4;
-        }
-        return this.e & 15;
+    public final void c(int i, int i2, Object obj) {
+        this.a.c(i + (!((lz0) this.b.f).F1 ? 1 : 0), i2, obj);
+    }
+
+    @Override
+    public final void d(int i, int i2) {
+        this.a.d(i + (!((lz0) this.b.f).F1 ? 1 : 0), i2);
+    }
+
+    @Override
+    public final void e(int i, int i2) {
+        int i3 = !((lz0) this.b.f).F1 ? 1 : 0;
+        this.a.e(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final void f(int i, int i2) {
+        this.a.f(i + (!((lz0) this.b.f).F1 ? 1 : 0), i2);
     }
 }

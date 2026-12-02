@@ -1,3 +1,5 @@
 package defpackage;
-public interface rm5 {
+
+import android.os.IInterface;
+public interface rm5 extends IInterface {
 }

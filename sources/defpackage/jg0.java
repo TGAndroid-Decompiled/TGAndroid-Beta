@@ -1,84 +1,36 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class jg0 implements d21 {
+import android.animation.ValueAnimator;
+public final class jg0 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final e b;
+    public final mg0 b;
 
-    public jg0(e eVar, byte b) {
+    public jg0(mg0 mg0Var, byte b) {
         this.a = b;
-        this.b = eVar;
+        this.b = mg0Var;
     }
 
     @Override
-    public final boolean a() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        return true;
-    }
-
-    @Override
-    public final void b(float f) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void c(h31 h31Var) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final boolean d() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override
-    public final int e(int i) {
-        byte b = this.a;
-        e eVar = this.b;
+        mg0 mg0Var = this.b;
         switch (b) {
             case 0:
-                if (eVar.isSupportEdgeToEdge()) {
-                    return gl.n;
-                }
-                return 0;
+                mg0Var.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mg0Var.I = true;
+                mg0Var.invalidate();
+                return;
+            case 1:
+                mg0Var.l0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mg0Var.I = true;
+                mg0Var.invalidate();
+                return;
             default:
-                return eVar.getBottomInset();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mg0Var.w0 = floatValue;
+                mg0Var.u0.setAlpha(floatValue);
+                mg0Var.invalidate();
+                return;
         }
-    }
-
-    @Override
-    public final boolean f(int i) {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final void g(h31 h31Var) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final int h(int i) {
-        byte b = this.a;
-        return 0;
-    }
-
-    private final void i(float f) {
-    }
-
-    private final void j(float f) {
-    }
-
-    private final void k(h31 h31Var) {
-    }
-
-    private final void l(h31 h31Var) {
-    }
-
-    private final void m(h31 h31Var) {
-    }
-
-    private final void n(h31 h31Var) {
     }
 }

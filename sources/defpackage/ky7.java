@@ -1,79 +1,159 @@
 package defpackage;
 
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.KeyEvent;
+import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.Arrays;
-public final class ky7 extends yhb {
-    public static final byte[] o = {79, 112, 117, 115, 72, 101, 97, 100};
-    public static final byte[] p = {79, 112, 117, 115, 84, 97, 103, 115};
-    public boolean n;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class ky7 implements qic {
+    public final byte a;
+    public final long b;
+    public final int c;
+    public final KeyEvent.Callback d;
 
-    public static boolean e(n28 n28Var, byte[] bArr) {
-        if (n28Var.a() < bArr.length) {
-            return false;
-        }
-        int i = n28Var.b;
-        byte[] bArr2 = new byte[bArr.length];
-        n28Var.k(0, bArr.length, bArr2);
-        n28Var.N(i);
-        return Arrays.equals(bArr2, bArr);
+    public ky7(KeyEvent.Callback callback, long j, int i, byte b) {
+        this.a = b;
+        this.d = callback;
+        this.b = j;
+        this.c = i;
     }
 
     @Override
-    public final long b(n28 n28Var) {
-        byte[] bArr = n28Var.a;
-        byte b = 0;
-        byte b2 = bArr[0];
-        if (bArr.length > 1) {
-            b = bArr[1];
-        }
-        return (this.i * a1f.b(b2, b)) / 1000000;
-    }
-
-    @Override
-    public final boolean c(n28 n28Var, long j, xhb xhbVar) {
-        if (e(n28Var, o)) {
-            byte[] copyOf = Arrays.copyOf(n28Var.a, n28Var.c);
-            int i = copyOf[9] & 255;
-            ArrayList a = a1f.a(copyOf);
-            if (((jq4) xhbVar.b) == null) {
-                iq4 iq4Var = new iq4();
-                iq4Var.r = pj7.n("audio/ogg");
-                iq4Var.s = pj7.n("audio/opus");
-                iq4Var.M = i;
-                iq4Var.O = 48000;
-                iq4Var.v = a;
-                xhbVar.b = new jq4(iq4Var);
-                return true;
-            }
-        } else {
-            boolean e = e(n28Var, p);
-            jq4 jq4Var = (jq4) xhbVar.b;
-            if (e) {
-                jq4Var.getClass();
-                if (!this.n) {
-                    this.n = true;
-                    n28Var.O(8);
-                    gj7 a2 = vtc.a(or5.r((String[]) p8f.b(n28Var, false, false).b));
-                    if (a2 != null) {
-                        iq4 a3 = ((jq4) xhbVar.b).a();
-                        a3.l = a2.b(((jq4) xhbVar.b).m);
-                        xhbVar.b = new jq4(a3);
-                        return true;
-                    }
+    public final void a(Object obj) {
+        byte b = this.a;
+        int i = this.c;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                my7 my7Var = (my7) callback;
+                Long l = (Long) obj;
+                if (!my7Var.I) {
+                    final Context context = my7Var.getContext();
+                    final int i2 = my7Var.a;
+                    final TL_stars.TL_starGiftUnique tL_starGiftUnique = my7Var.h1;
+                    final long j = my7Var.i1;
+                    long longValue = l.longValue();
+                    final stb stbVar = my7Var.H0;
+                    a61 a61Var = my7Var.r1;
+                    Objects.requireNonNull(a61Var);
+                    final lm7 lm7Var = new lm7(a61Var, (byte) 7);
+                    final b41 b41Var = new b41(my7Var.c, my7Var.H0);
+                    final jy7 jy7Var = new jy7(my7Var, (byte) 1);
+                    final jy7 jy7Var2 = new jy7(my7Var, (byte) 2);
+                    HashMap hashMap = tx7.a;
+                    TL_stars.sendStarGiftOnchainOffer sendstargiftonchainoffer = new TL_stars.sendStarGiftOnchainOffer();
+                    sendstargiftonchainoffer.slug = tL_starGiftUnique.slug;
+                    final long j2 = this.b;
+                    sendstargiftonchainoffer.amount = j2;
+                    sendstargiftonchainoffer.duration = i;
+                    sendstargiftonchainoffer.random_id = longValue;
+                    gy7.i(tL_starGiftUnique);
+                    lm7Var.a(Boolean.TRUE);
+                    ConnectionsManager.getInstance(i2).sendRequestTyped(sendstargiftonchainoffer, new pc((byte) 0), new jic() {
+                        @Override
+                        public final void a(Object obj2, Object obj3) {
+                            String str;
+                            String a0;
+                            kx7 kx7Var;
+                            TL_stars.TL_payments_starGiftOnchainOfferTx tL_payments_starGiftOnchainOfferTx = (TL_stars.TL_payments_starGiftOnchainOfferTx) obj2;
+                            TLRPC.TL_error tL_error = (TLRPC.TL_error) obj3;
+                            lm7.this.a(Boolean.FALSE);
+                            int i3 = i2;
+                            TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
+                            Context context2 = context;
+                            stb stbVar2 = stbVar;
+                            b41 b41Var2 = b41Var;
+                            if (tL_payments_starGiftOnchainOfferTx != null && tL_payments_starGiftOnchainOfferTx.message != null) {
+                                k65 p = tx7.p(context2, stbVar2, b41Var2, i3, tL_payments_starGiftOnchainOfferTx);
+                                if (p == null) {
+                                    return;
+                                }
+                                String i4 = gy7.i(tL_starGiftUnique2);
+                                kx7 kx7Var2 = new kx7(context2, i3, tL_starGiftUnique2, stbVar2);
+                                long j3 = j;
+                                if (j3 != 0) {
+                                    str = uh3.r(i3, j3);
+                                } else {
+                                    str = null;
+                                }
+                                String M0 = pf6.M0(2131749559, null);
+                                if (!TextUtils.isEmpty(str)) {
+                                    a0 = pf6.a0(null, null, 2131749560, str, i4);
+                                } else {
+                                    a0 = pf6.a0(null, null, 2131749561, i4);
+                                }
+                                kx7Var2.b1(ol.T2(a0), M0);
+                                int g = gy7.g(tL_starGiftUnique2);
+                                long j4 = j2;
+                                long p2 = gy7.p(g, j4);
+                                long j5 = p.b;
+                                long j6 = ((j5 + 99999) / 100000) * 100000;
+                                long max = Math.max(0L, j6 - j4);
+                                ?? r13 = 0;
+                                String M02 = pf6.M0(2131749526, null);
+                                SpannableStringBuilder j7 = gy7.j(j4 - p2);
+                                epb epbVar = kx7Var2.U1;
+                                epbVar.g(M02, j7, null, null);
+                                if (p2 > 0) {
+                                    r13 = 0;
+                                    epbVar.g(pf6.M0(2131749528, null), TextUtils.concat(gy7.j(p2), " ", x51.b(gy7.h(g), null, stbVar2, null)), null, null);
+                                }
+                                if (j5 > j4) {
+                                    epbVar.g(pf6.M0(2131749493, r13), gy7.j(max), r13, r13);
+                                }
+                                epbVar.g(pf6.M0(2131749527, r13), gy7.j(j6), r13, r13);
+                                epbVar.g(pf6.M0(2131749485, r13), i4, r13, r13);
+                                int i5 = tL_payments_starGiftOnchainOfferTx.expires_at;
+                                if (i5 > 0) {
+                                    kx7Var = kx7Var2;
+                                    epbVar.g(pf6.M0(2131749529, r13), pf6.x(i5, true), r13, r13);
+                                } else {
+                                    kx7Var = kx7Var2;
+                                }
+                                TL_wallet.walletOnchainGiftActionOfferCreate walletonchaingiftactionoffercreate = new TL_wallet.walletOnchainGiftActionOfferCreate();
+                                walletonchaingiftactionoffercreate.offer_address = tL_payments_starGiftOnchainOfferTx.offer_address;
+                                if (!TextUtils.isEmpty(tL_starGiftUnique2.owner_address)) {
+                                    walletonchaingiftactionoffercreate.flags |= 1;
+                                    walletonchaingiftactionoffercreate.counterparty_address = tL_starGiftUnique2.owner_address;
+                                }
+                                walletonchaingiftactionoffercreate.price = j4;
+                                walletonchaingiftactionoffercreate.amount = j5;
+                                walletonchaingiftactionoffercreate.service_fee = p2;
+                                if (i5 > 0) {
+                                    walletonchaingiftactionoffercreate.flags |= 2;
+                                    walletonchaingiftactionoffercreate.expires_at = i5;
+                                }
+                                p.h = walletonchaingiftactionoffercreate;
+                                p.i = tL_starGiftUnique2;
+                                kx7 kx7Var3 = kx7Var;
+                                kx7Var3.a1(ol.T2(pf6.M0(2131749532, null)));
+                                kx7Var3.l2 = 2131749567;
+                                kx7Var3.Z0(p);
+                                kx7Var3.o2 = new ea5(jy7Var2, p, i5, (byte) 19);
+                                kx7Var3.X0(new of7(jy7Var, (byte) 18), new lm7(tL_starGiftUnique2, (byte) 6), new lx7(context2, i3, stbVar2, kx7Var3, (byte) 1));
+                                kx7Var3.show();
+                                return;
+                            }
+                            if (tL_error != null && "STARGIFT_ONCHAIN_OFFER_INTENT_CONFLICT".equals(tL_error.text)) {
+                                String str2 = tL_starGiftUnique2.slug;
+                                pj7 a02 = pj7.a0(i3);
+                                a02.a.c(new wc7(a02, str2, (byte) 24));
+                            }
+                            gy7.u(context2, i3, stbVar2, b41Var2, tL_error, null);
+                        }
+                    });
+                    return;
                 }
-            } else {
-                jq4Var.getClass();
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public final void d(boolean z) {
-        super.d(z);
-        if (z) {
-            this.n = false;
+                return;
+            default:
+                ((uoa) callback).D0(i, this.b, (ArrayList) obj);
+                return;
         }
     }
 }

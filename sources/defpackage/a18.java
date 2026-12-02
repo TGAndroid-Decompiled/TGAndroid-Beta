@@ -1,34 +1,44 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class a18 extends AnimatorListenerAdapter {
+public final class a18 implements ru3 {
     public final byte a;
-    public final m18 b;
+    public final c28 b;
+    public final boolean c;
 
-    public a18(m18 m18Var, byte b) {
+    public a18(c28 c28Var, boolean z, byte b) {
         this.a = b;
-        this.b = m18Var;
+        this.b = c28Var;
+        this.c = z;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void a(nva nvaVar, boolean z, float f, float f2) {
         byte b = this.a;
-        m18 m18Var = this.b;
+        boolean z2 = this.c;
+        c28 c28Var = this.b;
         switch (b) {
             case 0:
-                m18Var.R1 = 0.0f;
-                m18Var.P1.setAlpha(1.0f);
-                m18Var.P1.setVisibility(8);
-                m18Var.P1.k();
-                return;
-            case 1:
-                m18Var.j2.setTranslationY(0.0f);
+                m18 m18Var = c28Var.q1;
+                if (nvaVar == c28Var.w1) {
+                    c28Var.w1 = null;
+                    if (!z2) {
+                        m18Var.setVisibility(8);
+                        ac8.e(c28Var.z1).g();
+                        m18Var.getAdapter().f();
+                        return;
+                    }
+                    return;
+                }
                 return;
             default:
-                m18Var.m2 = false;
-                m18Var.j2.setTranslationY(0.0f);
-                m18Var.t0();
+                w08 w08Var = c28Var.g1;
+                if (nvaVar == c28Var.p1) {
+                    c28Var.p1 = null;
+                    if (!z2) {
+                        w08Var.setVisibility(8);
+                    }
+                    w08Var.setMaskProvider(null);
+                    return;
+                }
                 return;
         }
     }

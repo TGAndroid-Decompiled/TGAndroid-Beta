@@ -1,12 +1,27 @@
 package defpackage;
-public final class kw9 extends gq6 {
-    @Override
-    public final boolean V0(sp6 sp6Var) {
-        return false;
+
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+public final class kw9 extends gm0 {
+    public final RectF j0;
+
+    public kw9(lw9 lw9Var) {
+        super(lw9Var, lw9Var, lw9Var);
+        this.j0 = new RectF();
     }
 
     @Override
-    public final boolean W0(sp6 sp6Var) {
-        return false;
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        Rect rect = this.S.m;
+        if (!rect.isEmpty() && this.c != 0) {
+            RectF rectF = this.j0;
+            rectF.set(rect);
+            canvas.save();
+            canvas.clipPath(m());
+            o49.c(canvas, rectF, 0.0f, this.c / 255.0f);
+            canvas.restore();
+        }
     }
 }

@@ -1,90 +1,49 @@
 package defpackage;
-public final class cb0 {
-    public final String a;
-    public final long b;
-    public final int c;
+public final class cb0 extends jp7 {
+    public final ip7 a;
+    public final hp7 b;
 
-    public cb0(String str, long j, int i) {
-        this.a = str;
-        this.b = j;
-        this.c = i;
+    public cb0(ip7 ip7Var, hp7 hp7Var) {
+        this.a = ip7Var;
+        this.b = hp7Var;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof cb0) {
-                cb0 cb0Var = (cb0) obj;
-                String str = cb0Var.a;
-                String str2 = this.a;
-                if (str2 == null) {
-                    if (str != null) {
-                        return false;
-                    }
-                } else if (!str2.equals(str)) {
-                    return false;
-                }
-                if (this.b == cb0Var.b) {
-                    int i = cb0Var.c;
-                    int i2 = this.c;
-                    if (i2 == 0) {
-                        if (i == 0) {
-                            return true;
-                        }
-                        return false;
-                    } else if (zo8.c(i2, i)) {
-                        return true;
-                    } else {
-                        return false;
-                    }
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof jp7) {
+            jp7 jp7Var = (jp7) obj;
+            ip7 ip7Var = this.a;
+            if (ip7Var != null ? ip7Var.equals(((cb0) jp7Var).a) : ((cb0) jp7Var).a == null) {
+                hp7 hp7Var = this.b;
+                cb0 cb0Var = (cb0) jp7Var;
+                if (hp7Var != null ? hp7Var.equals(cb0Var.b) : cb0Var.b == null) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
         int hashCode;
         int i = 0;
-        String str = this.a;
-        if (str == null) {
+        ip7 ip7Var = this.a;
+        if (ip7Var == null) {
             hashCode = 0;
         } else {
-            hashCode = str.hashCode();
+            hashCode = ip7Var.hashCode();
         }
-        long j = this.b;
-        int i2 = (((hashCode ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003;
-        int i3 = this.c;
-        if (i3 != 0) {
-            i = zo8.F(i3);
+        int i2 = (hashCode ^ 1000003) * 1000003;
+        hp7 hp7Var = this.b;
+        if (hp7Var != null) {
+            i = hp7Var.hashCode();
         }
         return i2 ^ i;
     }
 
     public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("TokenResult{token=");
-        sb.append(this.a);
-        sb.append(", tokenExpirationTimestamp=");
-        sb.append(this.b);
-        sb.append(", responseCode=");
-        int i = this.c;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    str = "null";
-                } else {
-                    str = "AUTH_ERROR";
-                }
-            } else {
-                str = "BAD_CONFIG";
-            }
-        } else {
-            str = "OK";
-        }
-        sb.append(str);
-        sb.append("}");
-        return sb.toString();
+        return "NetworkConnectionInfo{networkType=" + this.a + ", mobileSubtype=" + this.b + "}";
     }
 }

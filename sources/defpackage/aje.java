@@ -1,19 +1,42 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Comparator;
-public abstract class aje {
-    public static final Comparator a;
+import java.util.Iterator;
+public final class aje extends zfe {
+    public final transient Object s;
 
-    static {
-        Comparator comparator;
-        try {
-            Object[] enumConstants = Class.forName(aje.class.getName().concat("$UnsafeComparator")).getEnumConstants();
-            Objects.requireNonNull(enumConstants);
-            comparator = (Comparator) enumConstants[0];
-        } catch (Throwable unused) {
-            comparator = vie.a;
-        }
-        a = comparator;
+    public aje(Object obj) {
+        super((byte) 5);
+        this.s = obj;
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        return this.s.equals(obj);
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.s.hashCode();
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return new ege(this.s);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        objArr[0] = this.s;
+        return 1;
+    }
+
+    @Override
+    public final int size() {
+        return 1;
+    }
+
+    @Override
+    public final String toString() {
+        return jg4.y("[", this.s.toString(), "]");
     }
 }

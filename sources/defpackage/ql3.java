@@ -1,84 +1,88 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import java.util.ArrayList;
-public class ql3 extends qec {
-    public final int Q;
-    public final int R;
-    public final boolean S;
-    public final pl3 T;
-    public final ArrayList U;
-    public final ArrayList V;
-    public final ArrayList W;
-    public boolean X;
-    public boolean Y;
-    public final SpannableStringBuilder Z;
-    public int a0;
-    public int b0;
-    public boolean c0;
-    public boolean d0;
-    public boolean e0;
-    public int f0;
-    public int g0;
-    public String h0;
-    public final ll3 i0;
-    public boolean j0;
-    public final dl3 k0;
+import android.widget.FrameLayout;
+public final class ql3 extends FrameLayout {
+    public static final int M = 0;
+    public qb9 E;
+    public boolean F;
+    public hk3 G;
+    public cm3 H;
+    public boolean I;
+    public final rj3 J;
+    public final rj3 K;
+    public final rl3 L;
+    public nl3 a;
+    public wp b;
+    public sj3 c;
+    public wj3 d;
+    public iy5 e;
+    public pl3 f;
+    public int h;
+    public vj3 n;
+    public e07 r;
+    public int s;
+    public byte w;
+    public ln4 x;
+    public qj3 y;
 
-    public ql3(ub9 ub9Var, Context context, int i, int i2, boolean z, atb atbVar) {
-        super(ub9Var, context, i, 0, true, null, atbVar);
-        this.U = new ArrayList();
-        this.V = new ArrayList();
-        this.W = new ArrayList();
-        this.i0 = new ll3(this, (byte) 0);
-        this.j0 = true;
-        this.k0 = new dl3(this, (byte) 1);
-        this.w = new o92(this, (byte) 19);
-        this.Q = i;
-        this.R = i2;
-        this.S = z;
-        this.T = new pl3(i, new ll3(this, (byte) 1));
-        this.Z = gl.E2(gl.O2(ue6.M0(2131754162, null), -1, 0, new re0(this, atbVar, context), null), true);
-        O(false);
-        nv6.d0(i).P0(true);
+    public ql3(rl3 rl3Var, Context context) {
+        super(context);
+        this.L = rl3Var;
+        this.J = new rj3(this, (byte) 1);
+        this.K = new rj3(this, (byte) 2);
     }
 
-    public final void W() {
-        boolean isEmpty = TextUtils.isEmpty(this.h0);
-        ub9 ub9Var = this.d;
-        if (!isEmpty) {
-            if (this.e0 && !this.c0 && ub9Var != null) {
-                int i = 0;
-                while (true) {
-                    if (i >= ub9Var.getChildCount()) {
-                        break;
-                    } else if (ub9Var.getChildAt(i) instanceof rm4) {
-                        if (this.e0 && !this.c0 && !TextUtils.isEmpty(this.h0)) {
-                            X(true);
-                        }
-                    } else {
-                        i++;
-                    }
-                }
-            }
-        } else {
-            if (!this.j0) {
-                if (ub9Var != null) {
-                    for (int i2 = 0; i2 < ub9Var.getChildCount(); i2++) {
-                        if (!(ub9Var.getChildAt(i2) instanceof rm4)) {
-                        }
-                    }
-                }
-            }
-            this.T.a();
-            break;
+    public final boolean a() {
+        int i = this.s;
+        if (i != 0 && i != 7 && i != 8) {
+            return false;
         }
-        this.j0 = false;
+        return true;
     }
 
-    public final void X(boolean r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ql3.X(boolean):void");
+    public final void b(boolean z) {
+        if (!rl3.V0(this.L)) {
+            rj3 rj3Var = this.K;
+            if (z) {
+                ol.r(rj3Var);
+                this.a.setItemAnimator(this.y);
+                rj3Var.run();
+            } else if (this.I) {
+            } else {
+                this.I = true;
+                if (!this.y.k()) {
+                    this.a.setItemAnimator(null);
+                }
+                ol.e3(rj3Var, 36L);
+            }
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        ((FrameLayout.LayoutParams) this.a.getLayoutParams()).bottomMargin = 0;
+        super.onMeasure(i, i2);
+    }
+
+    @Override
+    public void setTranslationX(float f) {
+        ql3 ql3Var;
+        if (getTranslationX() != f) {
+            super.setTranslationX(f);
+            rl3 rl3Var = this.L;
+            if (rl3Var.j3 && (ql3Var = rl3Var.f0[0]) == this) {
+                rl3Var.A0.j(Math.abs(ql3Var.getTranslationX()) / rl3Var.f0[0].getMeasuredWidth(), rl3Var.f0[1].h);
+            }
+            rl3.a0(rl3Var).g();
+        }
+    }
+
+    @Override
+    public void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            rl3.Z(this.L).g();
+        }
+        super.setTranslationY(f);
     }
 }

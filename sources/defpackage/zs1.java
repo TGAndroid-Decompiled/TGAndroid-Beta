@@ -1,65 +1,85 @@
 package defpackage;
 
-import android.app.Activity;
-import android.text.style.CharacterStyle;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.LaunchActivity;
-public final class zs1 extends UndoView {
-    public final byte k0 = 1;
-    public final Object l0;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class zs1 extends a2a {
+    public final bw1 J;
 
-    public zs1(ov1 ov1Var, Activity activity, ov1 ov1Var2, atb atbVar) {
-        super(activity, ov1Var2, true, atbVar);
-        this.l0 = ov1Var;
+    public zs1(bw1 bw1Var, Context context, bw1 bw1Var2, int i, long j, stb stbVar) {
+        super(context, bw1Var2, i, j, stbVar);
+        this.J = bw1Var;
     }
 
     @Override
-    public final void b(CharacterStyle characterStyle) {
-        switch (this.k0) {
-            case 0:
-                ((ov1) this.l0).m6(characterStyle, false, null, null);
-                return;
-            default:
-                return;
+    public final void b(boolean z) {
+        bw1 bw1Var = this.J;
+        bw1Var.F5();
+        bw1Var.D5();
+        ht1 ht1Var = bw1Var.Qb;
+        if (ht1Var != null) {
+            ht1Var.setTranslationY(bw1Var.V9 + getCurrentHeight());
+        }
+        if (z) {
+            bw1Var.ca = true;
+            bw1Var.Rc();
         }
     }
 
     @Override
-    public final void invalidate() {
-        switch (this.k0) {
-            case 1:
-                super.invalidate();
-                ((ea5) this.l0).invalidate();
-                return;
-            default:
-                super.invalidate();
-                return;
+    public final boolean f(fa9 fa9Var) {
+        boolean z;
+        int i;
+        boolean z2;
+        bw1 bw1Var = this.J;
+        bw1Var.F3 = fa9Var;
+        if (fa9Var != null) {
+            z = true;
+        } else {
+            z = false;
         }
+        bw1Var.G3 = z;
+        if (fa9Var == null) {
+            hw6 mediaDataController = bw1Var.getMediaDataController();
+            mediaDataController.Z0.clear();
+            mediaDataController.a1.clear();
+            mediaDataController.b1.clear();
+            bw1Var.Jb(false);
+            bw1Var.nd(0, 0, -1);
+        }
+        bw1Var.qd();
+        bw1Var.dd();
+        bw1Var.I3 = bw1Var.k0.getSearchField().getText().toString();
+        hw6 mediaDataController2 = bw1Var.getMediaDataController();
+        String str = bw1Var.I3;
+        long j = bw1Var.l6;
+        long j2 = bw1Var.d7;
+        i = ((e) bw1Var).classGuid;
+        long j3 = bw1Var.s4;
+        TLRPC.User user = bw1Var.D3;
+        TLRPC.Chat chat = bw1Var.E3;
+        if (TextUtils.isEmpty(bw1Var.I3) && bw1Var.F3 == null) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        mediaDataController2.a2(str, j, j2, i, 0, j3, false, user, chat, z2, bw1Var.F3);
+        ol.u1(bw1Var.k0.getSearchField());
+        return true;
     }
 
     @Override
-    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
-        float f;
-        int i2;
-        switch (this.k0) {
-            case 0:
-                ur1 ur1Var = ((ov1) this.l0).m2;
-                if (ur1Var != null && (((i2 = ur1Var.U) == 1 || i2 == 3) && ur1Var.T)) {
-                    f = gl.M(ur1Var.getStyleHeight());
-                } else {
-                    f = 0.0f;
-                }
-                setAdditionalTranslationY(f);
-                super.k(j, i, obj, obj2, runnable, runnable2);
-                return;
-            default:
-                super.k(j, i, obj, obj2, runnable, runnable2);
-                return;
+    public final void h(boolean z) {
+        boolean z2;
+        super.h(z);
+        bw1 bw1Var = this.J;
+        r7 r7Var = bw1Var.k0;
+        if (r7Var != null && r7Var.w() && a() && bw1Var.J3 == null) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-    }
-
-    public zs1(ea5 ea5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.l0 = ea5Var;
+        g(z2);
     }
 }

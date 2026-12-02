@@ -1,22 +1,40 @@
 package defpackage;
 public abstract class scf {
-    public static byte[] a(byte[]... bArr) {
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            if (i >= bArr.length) {
-                break;
+    public void a(hbf hbfVar, hbf hbfVar2) {
+        hbfVar.b = hbfVar2;
+    }
+
+    public void b(hbf hbfVar, Thread thread) {
+        hbfVar.a = thread;
+    }
+
+    public boolean c(hgf hgfVar, one oneVar, one oneVar2) {
+        synchronized (hgfVar) {
+            if (hgfVar.b == oneVar) {
+                hgfVar.b = oneVar2;
+                return true;
             }
-            i2 += bArr[i].length;
-            i++;
+            return false;
         }
-        byte[] bArr2 = new byte[i2];
-        int i3 = 0;
-        for (byte[] bArr3 : bArr) {
-            int length = bArr3.length;
-            System.arraycopy(bArr3, 0, bArr2, i3, length);
-            i3 += length;
+    }
+
+    public boolean d(hgf hgfVar, Object obj, Object obj2) {
+        synchronized (hgfVar) {
+            if (hgfVar.a == obj) {
+                hgfVar.a = obj2;
+                return true;
+            }
+            return false;
         }
-        return bArr2;
+    }
+
+    public boolean e(hgf hgfVar, hbf hbfVar, hbf hbfVar2) {
+        synchronized (hgfVar) {
+            if (hgfVar.c == hbfVar) {
+                hgfVar.c = hbfVar2;
+                return true;
+            }
+            return false;
+        }
     }
 }

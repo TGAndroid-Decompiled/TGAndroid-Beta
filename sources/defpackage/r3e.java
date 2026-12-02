@@ -1,64 +1,32 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public final class r3e extends o9d {
-    public final tld Z() {
-        tld o9dVar;
-        Parcel Q = Q(R(), 4);
-        IBinder readStrongBinder = Q.readStrongBinder();
-        if (readStrongBinder == null) {
-            o9dVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.ICameraUpdateFactoryDelegate");
-            if (queryLocalInterface instanceof tld) {
-                o9dVar = (tld) queryLocalInterface;
-            } else {
-                o9dVar = new o9d(readStrongBinder, "com.google.android.gms.maps.internal.ICameraUpdateFactoryDelegate", (byte) 6);
-            }
-        }
-        Q.recycle();
-        return o9dVar;
+import java.util.Arrays;
+public final class r3e {
+    public final vgf a;
+    public final Boolean b;
+    public final wnf c;
+
+    public r3e(nyd nydVar) {
+        this.a = (vgf) nydVar.b;
+        this.b = (Boolean) nydVar.c;
+        this.c = (wnf) nydVar.d;
     }
 
-    public final t6f a0(jv7 jv7Var) {
-        t6f o9dVar;
-        Parcel R = R();
-        crd.c(R, jv7Var);
-        R.writeInt(0);
-        Parcel Q = Q(R, 3);
-        IBinder readStrongBinder = Q.readStrongBinder();
-        if (readStrongBinder == null) {
-            o9dVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.IMapViewDelegate");
-            if (queryLocalInterface instanceof t6f) {
-                o9dVar = (t6f) queryLocalInterface;
-            } else {
-                o9dVar = new o9d(readStrongBinder, "com.google.android.gms.maps.internal.IMapViewDelegate", (byte) 6);
-            }
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        Q.recycle();
-        return o9dVar;
+        if (!(obj instanceof r3e)) {
+            return false;
+        }
+        r3e r3eVar = (r3e) obj;
+        if (q1f.a(this.a, r3eVar.a) && q1f.a(this.b, r3eVar.b) && q1f.a(null, null) && q1f.a(this.c, r3eVar.c)) {
+            return true;
+        }
+        return false;
     }
 
-    public final yre b0() {
-        yre o9dVar;
-        Parcel Q = Q(R(), 5);
-        IBinder readStrongBinder = Q.readStrongBinder();
-        int i = lme.b;
-        if (readStrongBinder == null) {
-            o9dVar = 0;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IBitmapDescriptorFactoryDelegate");
-            if (queryLocalInterface instanceof yre) {
-                o9dVar = (yre) queryLocalInterface;
-            } else {
-                o9dVar = new o9d(readStrongBinder, "com.google.android.gms.maps.model.internal.IBitmapDescriptorFactoryDelegate", (byte) 6);
-            }
-        }
-        Q.recycle();
-        return o9dVar;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

@@ -1,27 +1,10 @@
 package defpackage;
-public final class ri0 {
-    public int a;
-    public int b;
-    public String c;
 
-    public static h1 a() {
-        ?? obj = new Object();
-        obj.b = 0;
-        obj.c = "";
-        return obj;
-    }
+import java.math.BigInteger;
+public abstract class ri0 {
+    public static final int a = 0;
 
-    public final String toString() {
-        rld rldVar;
-        int i = this.a;
-        int i2 = hrd.a;
-        btd btdVar = rld.c;
-        Integer valueOf = Integer.valueOf(i);
-        if (!btdVar.containsKey(valueOf)) {
-            rldVar = rld.RESPONSE_CODE_UNSPECIFIED;
-        } else {
-            rldVar = (rld) btdVar.get(valueOf);
-        }
-        return nf4.r("Response Code: ", rldVar.toString(), ", Debug Message: ", this.c);
+    static {
+        new BigInteger("16a09e667f3bcc908b2fb1366ea957d3e3adec17512775099da2f590b0667322a", 16);
     }
 }

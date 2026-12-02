@@ -1,21 +1,29 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class o89 implements ValueAnimator.AnimatorUpdateListener {
-    public final float a;
-    public final a99 b;
+import org.telegram.tgnet.TLObject;
+public final class o89 implements Runnable {
+    public final byte a;
+    public final y89 b;
+    public final TLObject c;
 
-    public o89(a99 a99Var, float f) {
-        this.b = a99Var;
-        this.a = f;
+    public o89(y89 y89Var, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = y89Var;
+        this.c = tLObject;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        a99 a99Var = this.b;
-        a99Var.p0 = floatValue;
-        a99Var.o0 = (1.0f - floatValue) * this.a;
-        a99Var.invalidate();
+    public final void run() {
+        byte b = this.a;
+        TLObject tLObject = this.c;
+        y89 y89Var = this.b;
+        switch (b) {
+            case 0:
+                es7.f(y89Var.b).d(new o89(y89Var, tLObject, (byte) 1));
+                return;
+            default:
+                y89Var.b(tLObject);
+                return;
+        }
     }
 }

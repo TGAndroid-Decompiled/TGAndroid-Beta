@@ -1,81 +1,98 @@
 package defpackage;
 
-import android.os.Parcelable;
-public final class ffd implements Parcelable.Creator {
-    public final byte a;
+import android.os.AsyncTask;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Set;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Semaphore;
+public final class ffd {
+    public se6 a;
+    public boolean b = false;
+    public boolean c = false;
+    public boolean d = true;
+    public boolean e = false;
+    public Executor f;
+    public volatile zx g;
+    public volatile zx h;
+    public final Semaphore i;
+    public final Set j;
 
-    public ffd(byte b) {
-        this.a = b;
+    public ffd(SignInHubActivity signInHubActivity, Set set) {
+        signInHubActivity.getApplicationContext();
+        this.i = new Semaphore(0);
+        this.j = set;
     }
 
-    @Override
-    public final java.lang.Object createFromParcel(android.os.Parcel r48) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ffd.createFromParcel(android.os.Parcel):java.lang.Object");
-    }
-
-    @Override
-    public final Object[] newArray(int i) {
-        switch (this.a) {
-            case 0:
-                return new xe0[i];
-            case 1:
-                return new yk2[i];
-            case 2:
-                return new zt2[i];
-            case 3:
-                return new vg6[i];
-            case 4:
-                return new e68[i];
-            case 5:
-                return new us7[i];
-            case 6:
-                return new jsf[i];
-            case 7:
-                return new esf[i];
-            case 8:
-                return new wg6[i];
-            case 9:
-                return new f68[i];
-            case 10:
-                return new yfd[i];
-            case 11:
-                return new zfd[i];
-            case 12:
-                return new hgd[i];
-            case 13:
-                return new m78[i];
-            case 14:
-                return new lgd[i];
-            case 15:
-                return new n78[i];
-            case 16:
-                return new w35[i];
-            case 17:
-                return new wr9[i];
-            case 18:
-                return new ehd[i];
-            case 19:
-                return new phd[i];
-            case 20:
-                return new xhd[i];
-            case 21:
-                return new iid[i];
-            case 22:
-                return new fpa[i];
-            case 23:
-                return new p29[i];
-            case 24:
-                return new n29[i];
-            case 25:
-                return new r7c[i];
-            case 26:
-                return new bjd[i];
-            case 27:
-                return new q29[i];
-            case 28:
-                return new r29[i];
-            default:
-                return new s29[i];
+    public final void a() {
+        if (this.h == null && this.g != null) {
+            this.g.getClass();
+            if (this.f == null) {
+                this.f = AsyncTask.THREAD_POOL_EXECUTOR;
+            }
+            zx zxVar = this.g;
+            Executor executor = this.f;
+            if (zxVar.b != 1) {
+                int F = op8.F(zxVar.b);
+                if (F != 1) {
+                    if (F != 2) {
+                        knb.g("We should never reach this state");
+                        return;
+                    } else {
+                        knb.g("Cannot execute task: the task has already been executed (a task can be executed only once)");
+                        return;
+                    }
+                }
+                knb.g("Cannot execute task: the task is already running.");
+                return;
+            }
+            zxVar.b = 2;
+            executor.execute(zxVar.a);
         }
+    }
+
+    public final boolean b() {
+        if (this.g == null) {
+            return false;
+        }
+        boolean z = this.b;
+        if (!z) {
+            if (z) {
+                c();
+            } else {
+                this.e = true;
+            }
+        }
+        zx zxVar = this.h;
+        zx zxVar2 = this.g;
+        if (zxVar != null) {
+            zxVar2.getClass();
+            this.g = null;
+            return false;
+        }
+        zxVar2.getClass();
+        zx zxVar3 = this.g;
+        zxVar3.c.set(true);
+        boolean cancel = zxVar3.a.cancel(false);
+        if (cancel) {
+            this.h = this.g;
+        }
+        this.g = null;
+        return cancel;
+    }
+
+    public final void c() {
+        b();
+        this.g = new zx(this);
+        a();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(64);
+        Class<?> cls = getClass();
+        sb.append(cls.getSimpleName());
+        sb.append("{");
+        sb.append(Integer.toHexString(System.identityHashCode(cls)));
+        sb.append(" id=0}");
+        return sb.toString();
     }
 }

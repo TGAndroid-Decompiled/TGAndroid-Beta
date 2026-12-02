@@ -1,97 +1,54 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class gab extends FrameLayout implements xsb {
-    public vrb E;
-    public float F;
-    public float G;
-    public ValueAnimator H;
-    public ValueAnimator I;
-    public wj4 J;
-    public float K;
-    public boolean L;
-    public te1 M;
-    public Paint a;
-    public Paint b;
-    public Paint c;
-    public Paint d;
-    public boolean e;
-    public iv8 f;
-    public TextView h;
-    public TextView n;
-    public TextView r;
-    public TextView s;
-    public TextView w;
-    public View x;
-    public int y;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLRPC;
+public final class gab extends hy5 {
+    public int f;
+    public final nab g;
 
-    @Override
-    public final void invalidate() {
-        TextView textView = this.s;
-        TextView textView2 = this.r;
-        TextView textView3 = this.n;
-        TextView textView4 = this.h;
-        super.invalidate();
-        this.f.invalidate();
-        int i = this.y;
-        int i2 = etb.Mj;
-        if (i != etb.w0(null, i2, false)) {
-            this.y = etb.w0(null, i2, false);
-            textView4.setCompoundDrawablesWithIntrinsicBounds(etb.K(gl.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
-            textView4.setCompoundDrawablePadding(gl.M(6.0f));
-            textView3.setCompoundDrawablesWithIntrinsicBounds(etb.K(gl.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
-            textView3.setCompoundDrawablePadding(gl.M(6.0f));
-            textView2.setCompoundDrawablesWithIntrinsicBounds(etb.K(gl.M(10.0f), yn2.o(this.y, 64)), (Drawable) null, (Drawable) null, (Drawable) null);
-            textView2.setCompoundDrawablePadding(gl.M(6.0f));
-            textView.setCompoundDrawablesWithIntrinsicBounds(etb.K(gl.M(10.0f), yn2.o(this.y, 127)), (Drawable) null, (Drawable) null, (Drawable) null);
-            textView.setCompoundDrawablePadding(gl.M(6.0f));
-        }
-        cub.X(this.E.getTextView(), etb.G6, null);
-        cub.h(etb.d7, null, this.x);
+    public gab(nab nabVar) {
+        this.g = nabVar;
+        this.e = (byte) 15;
+        this.f = -1;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        wj4 wj4Var = this.J;
-        if (wj4Var != null) {
-            wj4Var.a = true;
-            AnimatorSet animatorSet = (AnimatorSet) wj4Var.d;
-            if (!animatorSet.isRunning()) {
-                animatorSet.start();
+    public final boolean o(RecyclerView recyclerView, pd9 pd9Var, pd9 pd9Var2) {
+        int i = pd9Var.f;
+        if (i != 3 && i == pd9Var2.f) {
+            nab nabVar = this.g;
+            if (nabVar.I1 == null) {
+                return false;
             }
+            int b = pd9Var.b();
+            int b2 = pd9Var2.b();
+            nabVar.I1.documents.add(b2, nabVar.I1.documents.remove(b));
+            nabVar.j1.j(b, b2);
+            this.f = b2;
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void q(pd9 pd9Var, int i) {
+        nab nabVar = this.g;
+        if (i == 0 && nabVar.l1 != null && this.f > 0) {
+            TLRPC.TL_stickers_changeStickerPosition tL_stickers_changeStickerPosition = new TLRPC.TL_stickers_changeStickerPosition();
+            tL_stickers_changeStickerPosition.position = this.f;
+            tL_stickers_changeStickerPosition.sticker = hw6.c0(nabVar.l1, "").document;
+            this.f = -1;
+            nabVar.l1 = null;
+        } else if (i == 2) {
+            nabVar.l1 = ((r8b) pd9Var.a).getSticker();
         }
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        wj4 wj4Var = this.J;
-        if (wj4Var != null) {
-            wj4Var.a = false;
-            ((AnimatorSet) wj4Var.d).cancel();
-        }
+    public final void r(pd9 pd9Var) {
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            if (this.f != null && this.h != null && this.y != etb.w0(null, etb.Mj, false)) {
-                invalidate();
-            }
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void p(RecyclerView recyclerView, pd9 pd9Var, pd9 pd9Var2, int i, int i2, int i3) {
     }
 }

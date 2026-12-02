@@ -1,27 +1,98 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public abstract class bpb {
-    public final ga4[] a;
-    public final boolean b;
-    public final char c;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class bpb extends FrameLayout {
+    public final epb a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
 
-    public bpb(ga4[] ga4VarArr, boolean z, int i) {
-        this.a = ga4VarArr;
-        boolean z2 = false;
-        if (ga4VarArr != null && z) {
-            z2 = true;
+    public bpb(epb epbVar, View view, boolean z) {
+        super(epbVar.getContext());
+        this.d = false;
+        this.e = true;
+        this.a = epbVar;
+        setWillNotDraw(false);
+        if (!z) {
+            setPadding(ol.M(12.66f), ol.M(9.33f), ol.M(12.66f), ol.M(9.33f));
         }
-        this.b = z2;
-        this.c = i;
+        addView(view, tye.c(-1.0f, -1));
     }
 
-    public static apb b() {
-        ?? obj = new Object();
-        obj.b = true;
-        obj.d = (char) 0;
-        return obj;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float f;
+        float f2;
+        float f3;
+        Path path;
+        float f4;
+        Path path2;
+        Path path3;
+        boolean z = this.b;
+        epb epbVar = this.a;
+        if (!z && !this.c) {
+            float f5 = epbVar.h;
+            float f6 = epbVar.h;
+            canvas2 = canvas;
+            canvas2.drawRect(f5, f5, getWidth() - f6, getHeight() + f6, epbVar.e);
+        } else {
+            canvas2 = canvas;
+            float M = ol.M(10.0f);
+            float[] fArr = epbVar.c;
+            float f7 = epbVar.h;
+            boolean z2 = this.b;
+            if (z2 && this.d) {
+                f = M;
+            } else {
+                f = 0.0f;
+            }
+            fArr[1] = f;
+            fArr[0] = f;
+            if (z2 && this.e) {
+                f2 = M;
+            } else {
+                f2 = 0.0f;
+            }
+            fArr[3] = f2;
+            fArr[2] = f2;
+            boolean z3 = this.c;
+            if (z3 && this.e) {
+                f3 = M;
+            } else {
+                f3 = 0.0f;
+            }
+            fArr[5] = f3;
+            fArr[4] = f3;
+            if (!z3 || !this.d) {
+                M = 0.0f;
+            }
+            fArr[7] = M;
+            fArr[6] = M;
+            path = epbVar.b;
+            path.rewind();
+            RectF rectF = ol.P;
+            float width = getWidth() - f7;
+            float height = getHeight();
+            if (this.c) {
+                f4 = -1.0f;
+            } else {
+                f4 = 1.0f;
+            }
+            rectF.set(f7, f7, width, (f4 * f7) + height);
+            if (!this.e) {
+                rectF.right += epbVar.f;
+            }
+            path2 = epbVar.b;
+            path2.addRoundRect(rectF, epbVar.c, Path.Direction.CW);
+            path3 = epbVar.b;
+            canvas2.drawPath(path3, epbVar.e);
+        }
+        super.onDraw(canvas2);
     }
-
-    public abstract void c(s25 s25Var, TaskCompletionSource taskCompletionSource);
 }

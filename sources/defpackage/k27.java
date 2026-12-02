@@ -1,26 +1,60 @@
 package defpackage;
-public final class k27 implements s27 {
-    public final byte a;
-    public final s27 b;
 
-    public k27(s27 s27Var, byte b) {
-        this.a = b;
-        this.b = s27Var;
+import j$.util.Objects;
+public final class k27 implements t07 {
+    public final o27 a;
+
+    public k27(o27 o27Var) {
+        this.a = o27Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && obj.getClass() == k27.class) {
+            return Objects.equals(this.a, ((k27) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a);
     }
 
     @Override
-    public final Object m(b17 b17Var, a07 a07Var, int i) {
-        byte b = this.a;
-        s27 s27Var = this.b;
-        switch (b) {
-            case 0:
-                if (b17Var == null) {
-                    v27.e(null, a07Var, i, s27Var, new vg(a07Var, i, (byte) 14));
-                    throw null;
-                }
-                throw new ClassCastException();
-            default:
-                return v27.e(b17Var, a07Var, i, s27Var, new af(b17Var, a07Var, i, (byte) 9));
-        }
+    public final void e() {
+    }
+
+    @Override
+    public final void b(int i) {
+    }
+
+    @Override
+    public final void a(int i, uea ueaVar) {
+    }
+
+    @Override
+    public final void d(int i, r66 r66Var) {
+    }
+
+    @Override
+    public final void f(int i, fl8 fl8Var) {
+    }
+
+    @Override
+    public final void g(int i, tfa tfaVar) {
+    }
+
+    @Override
+    public final void c(int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void h(int i, ql8 ql8Var, fl8 fl8Var, boolean z, boolean z2) {
+    }
+
+    @Override
+    public final void i(int i, qfa qfaVar, boolean z, boolean z2, int i2) {
     }
 }

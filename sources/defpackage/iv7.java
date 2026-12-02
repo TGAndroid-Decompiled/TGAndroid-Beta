@@ -1,12 +1,56 @@
 package defpackage;
-public interface iv7 {
-    iv7 a(pc4 pc4Var, Object obj);
 
-    iv7 d(pc4 pc4Var, boolean z);
+import java.io.Serializable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class iv7 implements ThreadFactory {
+    public final byte a;
+    public final ThreadFactory b;
+    public final Serializable c;
 
-    iv7 e(pc4 pc4Var, int i);
+    public iv7(si0 si0Var) {
+        this.a = (byte) 1;
+        this.b = Executors.defaultThreadFactory();
+        this.c = new AtomicInteger(1);
+    }
 
-    iv7 f(pc4 pc4Var, double d);
+    @Override
+    public final Thread newThread(Runnable runnable) {
+        byte b = this.a;
+        Serializable serializable = this.c;
+        ThreadFactory threadFactory = this.b;
+        switch (b) {
+            case 0:
+                Thread newThread = threadFactory.newThread(new zx9(runnable, (byte) 2));
+                int andIncrement = ((AtomicInteger) serializable).getAndIncrement();
+                StringBuilder sb = new StringBuilder(String.valueOf(andIncrement).length() + 14);
+                sb.append("GAC_Executor[");
+                sb.append(andIncrement);
+                sb.append("]");
+                newThread.setName(sb.toString());
+                return newThread;
+            case 1:
+                Thread newThread2 = threadFactory.newThread(runnable);
+                int andIncrement2 = ((AtomicInteger) serializable).getAndIncrement();
+                newThread2.setName("PlayBillingLibrary-" + andIncrement2);
+                return newThread2;
+            default:
+                Thread newThread3 = threadFactory.newThread(new zx9(runnable, (byte) 2));
+                newThread3.setName((String) serializable);
+                return newThread3;
+        }
+    }
 
-    iv7 g(pc4 pc4Var, long j);
+    public iv7() {
+        this.a = (byte) 0;
+        this.c = new AtomicInteger();
+        this.b = Executors.defaultThreadFactory();
+    }
+
+    public iv7(String str) {
+        this.a = (byte) 2;
+        this.b = Executors.defaultThreadFactory();
+        this.c = str;
+    }
 }

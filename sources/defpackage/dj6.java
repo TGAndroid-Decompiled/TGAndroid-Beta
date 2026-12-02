@@ -1,47 +1,39 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class dj6 implements ed {
-    public final byte a;
-    public final jj6 b;
+import android.content.Context;
+import org.telegram.ui.PasscodeActivity;
+public final class dj6 extends ql2 {
+    public final byte h;
+    public final Object n;
 
-    public dj6(jj6 jj6Var, byte b) {
-        this.a = b;
-        this.b = jj6Var;
+    public dj6(byte b, Context context, Object obj) {
+        super(context);
+        this.h = b;
+        this.n = obj;
     }
 
     @Override
-    public final void r(hd hdVar, int i) {
-        byte b = this.a;
-        jj6 jj6Var = this.b;
+    public final void a() {
+        byte b = this.h;
+        Object obj = this.n;
         switch (b) {
             case 0:
-                jj6Var.c(true);
-                jj6Var.Q.J1(0, true, null, true);
-                jj6Var.n();
+                ((fj6) obj).h(null);
                 return;
             case 1:
-                jj6Var.Q.s0.popup = false;
-                jj6Var.h(null);
+                ((xj6) obj).h(null);
                 return;
             case 2:
-                xk6 xk6Var = jj6Var.Q;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(xk6Var.getParentActivity());
-                String M0 = ue6.M0(2131743838, "TermsOfService");
-                hd hdVar2 = alertDialog$Builder.a;
-                hdVar2.S = M0;
-                hdVar2.U = ue6.M0(2131743619, "TosDecline");
-                alertDialog$Builder.j(ue6.M0(2131745035, "SignUp"), new dj6(jj6Var, (byte) 3));
-                alertDialog$Builder.g(ue6.M0(2131751561, "Decline"), new dj6(jj6Var, (byte) 4));
-                xk6Var.showDialog(hdVar2);
-                return;
-            case 3:
-                jj6Var.Q.s0.popup = false;
-                jj6Var.h(null);
-                return;
+                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
+                if (!passcodeActivity.F) {
+                    postDelayed(new of7(this, (byte) 24), 260L);
+                    return;
+                } else {
+                    passcodeActivity.u0();
+                    return;
+                }
             default:
-                jj6Var.c(true);
-                jj6Var.Q.J1(0, true, null, true);
+                ((pdc) obj).H0();
                 return;
         }
     }

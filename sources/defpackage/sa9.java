@@ -1,93 +1,101 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.CheckBoxSquare;
-public final class sa9 extends FrameLayout {
-    public final q96 a;
-    public final t96 b;
-    public final CheckBoxSquare c;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+public final class sa9 extends lz0 {
+    public final ArrayList O1;
+    public final ArrayList P1;
+    public final TLRPC.Chat Q1;
+    public final s45 R1;
+    public ra9 S1;
+    public na9 T1;
 
-    public sa9(Context context, atb atbVar) {
-        super(context);
-        int i;
-        int i2;
-        float f;
-        float f2;
-        CheckBoxSquare checkBoxSquare = new CheckBoxSquare(null, context, false);
-        this.c = checkBoxSquare;
-        checkBoxSquare.setDuplicateParentStateEnabled(false);
-        checkBoxSquare.setFocusable(false);
-        checkBoxSquare.setFocusableInTouchMode(false);
-        checkBoxSquare.setClickable(false);
-        if (ue6.a0) {
-            i = 5;
-        } else {
-            i = 3;
+    public sa9(e eVar, TL_stories.TL_premium_myBoosts tL_premium_myBoosts, TLRPC.Chat chat) {
+        super(eVar, false);
+        this.O1 = new ArrayList();
+        this.P1 = new ArrayList();
+        this.q1 = 0.3f;
+        this.Q1 = chat;
+        ArrayList<TL_stories.TL_myBoost> arrayList = tL_premium_myBoosts.my_boosts;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            TL_stories.TL_myBoost tL_myBoost = arrayList.get(i);
+            i++;
+            TL_stories.TL_myBoost tL_myBoost2 = tL_myBoost;
+            TLRPC.Peer peer = tL_myBoost2.peer;
+            if (peer != null && uh3.n(peer) != (-chat.id)) {
+                this.P1.add(tL_myBoost2);
+            }
         }
-        addView(checkBoxSquare, vxe.d(18, 18.0f, i | 16, 21.0f, 0.0f, 21.0f, 0.0f));
-        q96 q96Var = new q96(this);
-        this.a = q96Var;
-        t96 t96Var = new t96(context, q96Var, atbVar);
-        this.b = t96Var;
-        cub.X(t96Var, etb.G6, atbVar);
-        cub.G(t96Var, etb.J6, atbVar);
-        t96Var.setTextSize(1, 15.0f);
-        t96Var.setMaxLines(2);
-        if (ue6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        t96Var.setGravity(i2 | 16);
-        t96Var.setEllipsize(TextUtils.TruncateAt.END);
-        boolean z = ue6.a0;
-        int i3 = (z ? 5 : 3) | 48;
-        if (z) {
-            f = 16.0f;
-        } else {
-            f = 58.0f;
-        }
-        if (z) {
-            f2 = 58.0f;
-        } else {
-            f2 = 16.0f;
-        }
-        addView(t96Var, vxe.d(-1, -1.0f, i3, f, 21.0f, f2, 21.0f));
-        setWillNotDraw(false);
-    }
-
-    public CheckBoxSquare getCheckBox() {
-        return this.c;
-    }
-
-    public TextView getTextView() {
-        return this.b;
+        as0 as0Var = new as0(getContext(), this.H0, this.j1);
+        as0Var.setClickable(true);
+        as0Var.setOrientation(1);
+        as0Var.setPadding(ol.M(8.0f), ol.M(8.0f), ol.M(8.0f), ol.M(8.0f));
+        vub.h(xtb.h5, this.H0, as0Var);
+        s45 s45Var = new s45(getContext(), this.H0);
+        this.R1 = s45Var;
+        s45Var.k();
+        s45Var.setCounterColor(-6785796);
+        s45Var.setOnClickListener(new w29(this, chat, (byte) 3));
+        as0Var.addView(s45Var, tye.r(-1, 48, 87));
+        ViewGroup viewGroup = this.b;
+        int i2 = this.s0;
+        viewGroup.addView(as0Var, tye.f(-2.0f, -1, 87, i2, 0, i2, 0));
+        mc9 mc9Var = this.j1;
+        int i3 = this.s0;
+        mc9Var.setPadding(i3, 0, i3, ol.M(64.0f));
+        this.j1.setOnItemClickListener(new l0(this, chat, (byte) 20));
+        F();
+        R0();
+        T0(false);
+        t31.a(this.c, new Object());
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        q96 q96Var = this.a;
-        if (q96Var != null) {
-            canvas.save();
-            t96 t96Var = this.b;
-            canvas.translate(t96Var.getLeft(), t96Var.getTop());
-            if (q96Var.g(canvas)) {
-                invalidate();
-            }
-            canvas.restore();
+    public final lc9 B0(mc9 mc9Var) {
+        return new oa9(this);
+    }
+
+    @Override
+    public final CharSequence E0() {
+        return pf6.M0(2131753306, null);
+    }
+
+    public final void T0(boolean z) {
+        s45 s45Var = this.R1;
+        boolean z2 = false;
+        s45Var.setShowZero(false);
+        ArrayList arrayList = this.O1;
+        if (arrayList.size() > 1) {
+            s45Var.i(pf6.M0(2131753301, null), z, true);
+        } else {
+            s45Var.i(pf6.M0(2131753306, null), z, true);
         }
+        s45Var.c(arrayList.size(), z);
+        if (arrayList.size() > 0) {
+            z2 = true;
+        }
+        s45Var.setEnabled(z2);
     }
 
-    public void setChecked(boolean z) {
-        this.c.a(z, true);
+    @Override
+    public final void i0() {
+        this.T1.start();
     }
 
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.T1 = new na9(this);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.T1.cancel();
     }
 }

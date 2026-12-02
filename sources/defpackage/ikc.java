@@ -1,48 +1,26 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class ikc extends c4 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public static final oh6 d = new oh6("VideoInfo", null);
-    public static final Parcelable.Creator<ikc> CREATOR = new a0e((byte) 9);
+import org.telegram.messenger.voip.VideoCapturerDevice;
+public final class ikc implements Runnable {
+    public final byte a;
+    public final VideoCapturerDevice b;
 
-    public ikc(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ikc)) {
-            return false;
-        }
-        ikc ikcVar = (ikc) obj;
-        if (this.b == ikcVar.b && this.a == ikcVar.a && this.c == ikcVar.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Integer.valueOf(this.c)});
+    public ikc(VideoCapturerDevice videoCapturerDevice, byte b) {
+        this.a = b;
+        this.b = videoCapturerDevice;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        y3f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        y3f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        y3f.s(parcel, r);
+    public final void run() {
+        byte b = this.a;
+        VideoCapturerDevice videoCapturerDevice = this.b;
+        switch (b) {
+            case 0:
+                videoCapturerDevice.lambda$onDestroy$8();
+                return;
+            default:
+                videoCapturerDevice.lambda$onDestroy$9();
+                return;
+        }
     }
 }

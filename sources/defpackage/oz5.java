@@ -1,31 +1,22 @@
 package defpackage;
-public final class oz5 implements Runnable {
-    public final byte a;
-    public final pz5 b;
-    public final boolean c;
-    public final boolean d;
-
-    public oz5(pz5 pz5Var, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.b = pz5Var;
-        this.c = z;
-        this.d = z2;
-    }
+public final class oz5 extends mv4 implements cv4 {
+    public static final oz5 a = new mv4(3, pz5.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        boolean z2 = this.c;
-        pz5 pz5Var = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new oz5(pz5Var, z2, z, (byte) 1));
-                return;
-            default:
-                pz5Var.setJoinRequest(z2);
-                pz5Var.setJoinToSend(z);
-                return;
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        Object v;
+        pz5 pz5Var = (pz5) obj;
+        if (obj2 == null) {
+            int i = pz5.c;
+            do {
+                v = pz5Var.v();
+                if (!(v instanceof bt5)) {
+                    throw null;
+                }
+            } while (pz5Var.K(v) < 0);
+            dxe.c(pz5Var, true, new wh6());
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

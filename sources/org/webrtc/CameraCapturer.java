@@ -216,10 +216,10 @@ abstract class CameraCapturer implements CameraVideoCapturer {
             if (asList.contains(this.cameraName)) {
                 return;
             }
-            te6.i(m00.k(new StringBuilder("Camera name "), this.cameraName, " does not match any known camera device."));
+            of6.i(z00.k(new StringBuilder("Camera name "), this.cameraName, " does not match any known camera device."));
             throw null;
         }
-        kk4.i("No cameras attached.");
+        el4.i("No cameras attached.");
         throw null;
     }
 
@@ -228,7 +228,7 @@ abstract class CameraCapturer implements CameraVideoCapturer {
             return;
         }
         Logging.e("CameraCapturer", "Check is on camera thread failed.");
-        kk4.i("Not on camera thread.");
+        el4.i("Not on camera thread.");
     }
 
     public void createSessionInternal(int i) {
@@ -252,7 +252,7 @@ abstract class CameraCapturer implements CameraVideoCapturer {
     public void switchCameraInternal(CameraVideoCapturer.CameraSwitchHandler cameraSwitchHandler, String str) {
         Logging.d("CameraCapturer", "switchCamera internal");
         if (!Arrays.asList(this.cameraEnumerator.getDeviceNames()).contains(str)) {
-            reportCameraSwitchError(m00.i("Attempted to switch to unknown camera device ", str), cameraSwitchHandler);
+            reportCameraSwitchError(z00.i("Attempted to switch to unknown camera device ", str), cameraSwitchHandler);
             return;
         }
         synchronized (this.stateLock) {
@@ -298,9 +298,9 @@ abstract class CameraCapturer implements CameraVideoCapturer {
 
     @Override
     public void changeCaptureFormat(int i, int i2, int i3) {
-        StringBuilder o = et2.o("changeCaptureFormat: ", i, "x", i2, "@");
-        o.append(i3);
-        Logging.d("CameraCapturer", o.toString());
+        StringBuilder p = wt2.p("changeCaptureFormat: ", i, "x", i2, "@");
+        p.append(i3);
+        Logging.d("CameraCapturer", p.toString());
         synchronized (this.stateLock) {
             stopCapture();
             startCapture(i, i2, i3);
@@ -375,9 +375,9 @@ abstract class CameraCapturer implements CameraVideoCapturer {
 
     @Override
     public void startCapture(int i, int i2, int i3) {
-        StringBuilder o = et2.o("startCapture: ", i, "x", i2, "@");
-        o.append(i3);
-        Logging.d("CameraCapturer", o.toString());
+        StringBuilder p = wt2.p("startCapture: ", i, "x", i2, "@");
+        p.append(i3);
+        Logging.d("CameraCapturer", p.toString());
         if (this.applicationContext != null) {
             synchronized (this.stateLock) {
                 if (!this.sessionOpening && this.currentSession == null) {
@@ -393,7 +393,7 @@ abstract class CameraCapturer implements CameraVideoCapturer {
                 return;
             }
         }
-        kk4.i("CameraCapturer must be initialized before calling startCapture.");
+        el4.i("CameraCapturer must be initialized before calling startCapture.");
     }
 
     @Override

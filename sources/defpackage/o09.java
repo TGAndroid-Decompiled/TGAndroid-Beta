@@ -1,20 +1,31 @@
 package defpackage;
 
-import android.graphics.Paint;
-public final class o09 {
-    public Paint a;
-    public Paint b;
-    public float c;
-    public int d;
-    public int e;
-    public float f;
+import org.telegram.ui.ProfileActivity;
+public final class o09 implements Runnable {
+    public final byte a;
+    public final ProfileActivity b;
 
-    public final void a(float f) {
-        this.c = f;
-        if (f < 0.0f) {
-            this.c = 0.0f;
-        } else if (f > 1.0f) {
-            this.c = 1.0f;
+    public o09(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                profileActivity.k3(true);
+                return;
+            default:
+                qw8 qw8Var = profileActivity.O;
+                if (qw8Var != null) {
+                    qw8Var.f1(14);
+                    profileActivity.k3(false);
+                    return;
+                }
+                return;
         }
     }
 }

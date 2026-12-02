@@ -1,17 +1,12 @@
 package defpackage;
-public final class sge implements hv7 {
-    public static final sge a = new Object();
+
+import java.nio.charset.Charset;
+public abstract class sge {
+    public static final Object a;
 
     static {
-        psb.z(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, new nhd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        a = new Object();
     }
 }

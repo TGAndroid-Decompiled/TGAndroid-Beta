@@ -1,46 +1,77 @@
 package defpackage;
-public final class wmd extends zmd {
-    public final transient int h;
-    public final transient int n;
-    public final zmd r;
 
-    public wmd(zmd zmdVar, int i, int i2) {
-        super((byte) 1);
-        this.r = zmdVar;
-        this.h = i;
-        this.n = i2;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class wmd extends c4 {
+    public static final Parcelable.Creator<wmd> CREATOR = new frf((byte) 13);
+    public int a;
+    public final boolean b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
+    public final boolean f;
+
+    public wmd() {
+        this.a = 0;
+        this.b = true;
+        this.c = null;
+        this.d = null;
+        this.e = null;
+        this.f = false;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("MetadataImpl { { eventStatus: '");
+        sb.append(this.a);
+        sb.append("' } { uploadable: '");
+        sb.append(this.b);
+        sb.append("' } ");
+        String str = this.c;
+        if (str != null) {
+            op8.z("{ completionToken: '", str, "' } ", sb);
+        }
+        String str2 = this.d;
+        if (str2 != null) {
+            op8.z("{ accountName: '", str2, "' } ", sb);
+        }
+        byte[] bArr = this.e;
+        if (bArr != null) {
+            sb.append("{ ssbContext: [ ");
+            for (byte b : bArr) {
+                sb.append("0x");
+                sb.append(Integer.toHexString(b));
+                sb.append(" ");
+            }
+            sb.append("] } ");
+        }
+        sb.append("{ contextOnly: '");
+        sb.append(this.f);
+        sb.append("' } }");
+        return sb.toString();
     }
 
     @Override
-    public final Object get(int i) {
-        aff.a(i, this.n);
-        return this.r.get(i + this.h);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        int i2 = this.a;
+        w4f.q(parcel, 1, 4);
+        parcel.writeInt(i2);
+        w4f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        w4f.l(parcel, 3, this.c);
+        w4f.l(parcel, 4, this.d);
+        w4f.c(parcel, 5, this.e);
+        w4f.q(parcel, 6, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        w4f.s(parcel, r);
     }
 
-    @Override
-    public final int i() {
-        return this.r.j() + this.h + this.n;
-    }
-
-    @Override
-    public final int j() {
-        return this.r.j() + this.h;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override
-    public final zmd subList(int i, int i2) {
-        aff.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public wmd(int i, boolean z, String str, String str2, byte[] bArr, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = str;
+        this.d = str2;
+        this.e = bArr;
+        this.f = z2;
     }
 }

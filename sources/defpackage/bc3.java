@@ -1,21 +1,19 @@
 package defpackage;
-
-import android.os.Handler;
-public final class bc3 implements vs3 {
-    public final ts3 a;
-    public qs3 b;
-    public boolean c;
-    public final cc3 d;
-
-    public bc3(cc3 cc3Var, ts3 ts3Var) {
-        this.d = cc3Var;
-        this.a = ts3Var;
-    }
+public final class bc3 implements zb6 {
+    public final byte a = 0;
+    public final imc b;
 
     @Override
-    public final void release() {
-        Handler handler = this.d.K;
-        handler.getClass();
-        mhc.X(handler, new od2(this, (byte) 28));
+    public final void invoke(Object obj) {
+        switch (this.a) {
+            case 0:
+                imc imcVar = this.b;
+                ((ck) obj).s(imcVar);
+                int i = imcVar.a;
+                return;
+            default:
+                ((hl8) obj).a(this.b);
+                return;
+        }
     }
 }

@@ -1,20 +1,69 @@
 package defpackage;
-public abstract class bua implements ej7 {
-    @Override
-    public final jq4 a() {
-        return null;
+
+import android.os.Build;
+import android.text.Editable;
+import android.text.SpanWatcher;
+import android.text.Spannable;
+import android.text.TextWatcher;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class bua implements TextWatcher, SpanWatcher {
+    public final Object a;
+    public final AtomicInteger b = new AtomicInteger(0);
+
+    public bua(Object obj) {
+        this.a = obj;
     }
 
     @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public String toString() {
-        return "SCTE-35 splice command: type=".concat(getClass().getSimpleName());
+    public final void afterTextChanged(Editable editable) {
+        ((TextWatcher) this.a).afterTextChanged(editable);
     }
 
     @Override
-    public final void b(ow6 ow6Var) {
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        ((TextWatcher) this.a).beforeTextChanged(charSequence, i, i2, i3);
+    }
+
+    @Override
+    public final void onSpanAdded(Spannable spannable, Object obj, int i, int i2) {
+        if (this.b.get() > 0 && (obj instanceof ydc)) {
+            return;
+        }
+        ((SpanWatcher) this.a).onSpanAdded(spannable, obj, i, i2);
+    }
+
+    @Override
+    public final void onSpanChanged(Spannable spannable, Object obj, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        if (this.b.get() > 0 && (obj instanceof ydc)) {
+            return;
+        }
+        if (Build.VERSION.SDK_INT < 28) {
+            if (i > i2) {
+                i = 0;
+            }
+            if (i3 > i4) {
+                i5 = i;
+                i6 = 0;
+                ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
+            }
+        }
+        i5 = i;
+        i6 = i3;
+        ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
+    }
+
+    @Override
+    public final void onSpanRemoved(Spannable spannable, Object obj, int i, int i2) {
+        if (this.b.get() > 0 && (obj instanceof ydc)) {
+            return;
+        }
+        ((SpanWatcher) this.a).onSpanRemoved(spannable, obj, i, i2);
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        ((TextWatcher) this.a).onTextChanged(charSequence, i, i2, i3);
     }
 }

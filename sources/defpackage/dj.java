@@ -1,23 +1,35 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.FrameLayout;
-public final class dj extends FrameLayout {
-    public final vh2[] a;
+public final class dj extends fv7 {
+    public final int[] z0;
 
-    public dj(Context context, vh2[] vh2VarArr) {
-        super(context);
-        this.a = vh2VarArr;
+    public dj(Context context, stb stbVar, int[] iArr) {
+        super(context, stbVar);
+        this.z0 = iArr;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        vh2[] vh2VarArr = this.a;
-        if (vh2VarArr[0] != null) {
-            int measuredWidth = getMeasuredWidth();
-            int measuredHeight = getMeasuredHeight();
-            setMeasuredDimension(measuredWidth, gl.M(7.0f) + vh2VarArr[0].getMeasuredHeight() + measuredHeight);
+    public final CharSequence d(int i) {
+        int i2 = this.z0[i];
+        if (i2 == 0) {
+            return pf6.M0(2131748050, null);
         }
+        if (i2 < 60) {
+            return pf6.G(i2, "Minutes", new Object[0]);
+        }
+        if (i2 < 1440) {
+            return pf6.G(i2 / 60, "Hours", new Object[0]);
+        }
+        if (i2 < 10080) {
+            return pf6.G(i2 / 1440, "Days", new Object[0]);
+        }
+        if (i2 < 44640) {
+            return pf6.G(i2 / 10080, "Weeks", new Object[0]);
+        }
+        if (i2 < 525600) {
+            return pf6.G(i2 / 44640, "Months", new Object[0]);
+        }
+        return pf6.G(i2 / 525600, "Years", new Object[0]);
     }
 }

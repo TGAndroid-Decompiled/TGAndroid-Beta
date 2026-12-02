@@ -1,31 +1,23 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class n7b implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final q7b b;
+import android.content.Context;
+public final class n7b extends z6b {
+    public wp1 E;
+    public final int w;
+    public final int x;
+    public int y;
 
-    public n7b(q7b q7bVar, byte b) {
-        this.a = b;
-        this.b = q7bVar;
+    public n7b(Context context, int i, int i2, lg0 lg0Var, int i3) {
+        super(context, i2, lg0Var, null);
+        this.w = i;
+        this.x = i3;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        q7b q7bVar = this.b;
-        switch (b) {
-            case 0:
-                q7bVar.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                q7bVar.invalidate();
-                return;
-            case 1:
-                q7bVar.m(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            default:
-                q7bVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                q7bVar.invalidate();
-                return;
+    public final void b(b7b b7bVar) {
+        int i;
+        if (b7bVar != null && (i = this.y) >= 0) {
+            b7bVar.a(this.w, this.x, i, this.E);
         }
     }
 }

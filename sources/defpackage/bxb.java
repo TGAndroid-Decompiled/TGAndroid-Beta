@@ -1,170 +1,71 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class bxb {
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public Object a;
-    public Object b;
-    public int c;
-    public long d;
-    public long e;
-    public boolean f;
+import java.util.Arrays;
+public abstract class bxb {
+    public static final long b = qx.a.objectFieldOffset(bxb.class.getDeclaredField("_size$volatile"));
+    private volatile int _size$volatile;
+    public d74[] a;
 
-    static {
-        String str = mhc.a;
-        g = "0";
-        h = "1";
-        i = "2";
-        j = "3";
-        k = "4";
-        l = "5";
-        m = "6";
-    }
-
-    public bxb() {
-        da daVar = da.c;
-    }
-
-    public final long a(int i2, int i3) {
-        ba a = da.c.a(i2);
-        if (a.a != -1) {
-            return a.e[i3];
+    public final void a(d74 d74Var) {
+        d74Var.d((e74) this);
+        d74[] d74VarArr = this.a;
+        if (d74VarArr == null) {
+            d74VarArr = new d74[4];
+            this.a = d74VarArr;
+        } else if (b() >= d74VarArr.length) {
+            d74VarArr = (d74[]) Arrays.copyOf(d74VarArr, b() << 1);
+            this.a = d74VarArr;
         }
-        return -9223372036854775807L;
+        int b2 = b();
+        qx.a.putIntVolatile(this, b, b2 + 1);
+        d74VarArr[b2] = d74Var;
+        d74Var.b = b2;
+        e(b2);
     }
 
-    public final int b(long j2) {
-        int i2;
-        ba a;
-        int i3;
-        da daVar = da.c;
-        long j3 = this.d;
-        int i4 = daVar.a;
-        if (j2 != Long.MIN_VALUE && (j3 == -9223372036854775807L || j2 < j3)) {
-            int i5 = 0;
-            while (i5 < i4) {
-                daVar.a(i5).getClass();
-                daVar.a(i5).getClass();
-                if (0 > j2 && ((i3 = (a = daVar.a(i5)).a) == -1 || a.a(-1) < i3)) {
-                    break;
-                }
-                i5++;
-            }
-            if (i5 < i4) {
-                if (i2 != 0) {
-                    daVar.a(i5).getClass();
-                    if (0 <= j3) {
-                    }
-                }
-                return i5;
+    public final int b() {
+        return qx.a.getIntVolatile(this, b);
+    }
+
+    public final void c(d74 d74Var) {
+        synchronized (this) {
+            if (d74Var.b() != null) {
+                d(d74Var.b);
             }
         }
-        return -1;
     }
 
-    public final int c(long j2) {
-        da daVar = da.c;
-        int i2 = daVar.a;
-        int i3 = i2 - 1;
-        if (i3 == i2 - 1) {
-            daVar.a(i3).getClass();
-        }
-        while (i3 >= 0 && j2 != Long.MIN_VALUE) {
-            daVar.a(i3).getClass();
-            if (j2 >= 0) {
-                break;
+    public final defpackage.d74 d(int r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bxb.d(int):d74");
+    }
+
+    public final void e(int i) {
+        while (i > 0) {
+            d74[] d74VarArr = this.a;
+            d74VarArr.getClass();
+            int i2 = (i - 1) / 2;
+            d74 d74Var = d74VarArr[i2];
+            d74Var.getClass();
+            d74 d74Var2 = d74VarArr[i];
+            d74Var2.getClass();
+            if (d74Var.compareTo(d74Var2) <= 0) {
+                return;
             }
-            i3--;
+            f(i, i2);
+            i = i2;
         }
-        if (i3 >= 0) {
-            ba a = daVar.a(i3);
-            int i4 = a.a;
-            if (i4 != -1) {
-                for (int i5 = 0; i5 < i4; i5++) {
-                    int i6 = a.d[i5];
-                    if (i6 != 0 && i6 != 1) {
-                    }
-                }
-            }
-            return i3;
-        }
-        return -1;
     }
 
-    public final long d(int i2) {
-        da.c.a(i2).getClass();
-        return 0L;
-    }
-
-    public final int e(int i2) {
-        return da.c.a(i2).a(-1);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && bxb.class.equals(obj.getClass())) {
-                bxb bxbVar = (bxb) obj;
-                if (Objects.equals(this.a, bxbVar.a) && Objects.equals(this.b, bxbVar.b) && this.c == bxbVar.c && this.d == bxbVar.d && this.e == bxbVar.e && this.f == bxbVar.f) {
-                    da daVar = da.c;
-                    if (daVar.equals(daVar)) {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final boolean f(int i2) {
-        da daVar = da.c;
-        int i3 = daVar.a;
-        if (i2 == i3 - 1 && i2 == i3 - 1) {
-            daVar.a(i2).getClass();
-            return false;
-        }
-        return false;
-    }
-
-    public final boolean g(int i2) {
-        da.c.a(i2).getClass();
-        return false;
-    }
-
-    public final void h(Object obj, Object obj2, int i2, long j2, long j3, boolean z) {
-        da daVar = da.c;
-        this.a = obj;
-        this.b = obj2;
-        this.c = i2;
-        this.d = j2;
-        this.e = j3;
-        this.f = z;
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        Object obj = this.a;
-        int i2 = 0;
-        if (obj == null) {
-            hashCode = 0;
-        } else {
-            hashCode = obj.hashCode();
-        }
-        int i3 = (217 + hashCode) * 31;
-        Object obj2 = this.b;
-        if (obj2 != null) {
-            i2 = obj2.hashCode();
-        }
-        long j2 = this.d;
-        long j3 = this.e;
-        return da.c.hashCode() + ((((((((((i3 + i2) * 31) + this.c) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.f ? 1 : 0)) * 31);
+    public final void f(int i, int i2) {
+        d74[] d74VarArr = this.a;
+        d74VarArr.getClass();
+        d74 d74Var = d74VarArr[i2];
+        d74Var.getClass();
+        d74 d74Var2 = d74VarArr[i];
+        d74Var2.getClass();
+        d74VarArr[i] = d74Var;
+        d74VarArr[i2] = d74Var2;
+        d74Var.b = i;
+        d74Var2.b = i2;
     }
 }

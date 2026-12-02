@@ -1,78 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.DashPathEffect;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
-public abstract class n54 extends FrameLayout {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public int d;
-    public final lm e;
-    public boolean f;
-    public final o54 h;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+public abstract class n54 {
+    public static final int[] a = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 36, -1, -1, -1, 37, 38, -1, -1, -1, -1, 39, 40, -1, 41, 42, 43, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 44, -1, -1, -1, -1, -1, -1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, -1, -1, -1, -1, -1};
+    public static final Charset b = StandardCharsets.ISO_8859_1;
 
-    public n54(o54 o54Var, Context context) {
-        super(context);
-        this.h = o54Var;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        Paint paint3 = new Paint(1);
-        this.c = paint3;
-        this.e = new lm(this, 0L, 250L, q53.h);
-        this.f = true;
-        setWillNotDraw(false);
-        paint.setColor(-1);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(gl.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setPathEffect(new DashPathEffect(new float[]{gl.M(10.0f), gl.M(10.0f)}, 0.5f));
-        paint.setShadowLayer(gl.O(0.75f), 0.0f, 0.0f, 1342177280);
-        paint2.setColor(-15033089);
-        paint3.setColor(-1);
-        paint3.setStyle(style);
-        paint3.setStrokeWidth(gl.O(2.66f));
-        paint3.setShadowLayer(gl.O(0.75f), 0.0f, 0.0f, 1342177280);
+    public static void a(java.lang.String r8, defpackage.vk7 r9, defpackage.ok0 r10, java.nio.charset.Charset r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n54.a(java.lang.String, vk7, ok0, java.nio.charset.Charset):void");
     }
 
-    public int a(float f, float f2) {
-        float M = gl.M(19.5f);
-        float M2 = gl.M(1.0f) + M;
-        float f3 = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f3;
-        float z = pp1.z(getMeasuredHeight(), f3, 2.0f, M2);
-        if (f > M2 - M && f2 > z - M && f < M2 + M && f2 < z + M) {
-            return 1;
+    public static defpackage.b8c b(java.lang.String r27, defpackage.t64 r28, java.util.AbstractMap r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n54.b(java.lang.String, t64, java.util.AbstractMap):b8c");
+    }
+
+    public static boolean c(String str) {
+        byte[] bytes = str.getBytes(yib.b);
+        int length = bytes.length;
+        if (length % 2 != 0) {
+            return false;
         }
-        float f4 = M2 + measuredWidth;
-        if (f > f4 - M && f2 > z - M && f < f4 + M && f2 < z + M) {
-            return 2;
+        for (int i = 0; i < length; i += 2) {
+            int i2 = bytes[i] & 255;
+            if ((i2 < 129 || i2 > 159) && (i2 < 224 || i2 > 235)) {
+                return false;
+            }
         }
-        return 0;
+        return true;
     }
 
-    public final void b() {
-        o54 o54Var = this.h;
-        ra9 selectionBounds = o54Var.getSelectionBounds();
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) getLayoutParams();
-        layoutParams.leftMargin = (int) selectionBounds.a;
-        layoutParams.topMargin = (int) selectionBounds.b;
-        layoutParams.width = (int) selectionBounds.c;
-        layoutParams.height = (int) selectionBounds.d;
-        setLayoutParams(layoutParams);
-        setRotation(o54Var.getRotation());
-    }
-
-    public float getShowAlpha() {
-        return this.e.d(this.f);
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n54.onTouchEvent(android.view.MotionEvent):boolean");
+    public static boolean d(int i, yjc yjcVar, t64 t64Var) {
+        int i2 = yjcVar.d;
+        cj0 cj0Var = yjcVar.c[t64Var.ordinal()];
+        byte b2 = cj0Var.a;
+        int i3 = 0;
+        for (xjc xjcVar : (xjc[]) cj0Var.b) {
+            i3 += xjcVar.a;
+        }
+        if (i2 - (i3 * b2) < (i + 7) / 8) {
+            return false;
+        }
+        return true;
     }
 }

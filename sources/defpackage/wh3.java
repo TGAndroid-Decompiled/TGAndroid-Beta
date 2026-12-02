@@ -1,15 +1,13 @@
 package defpackage;
-public final class wh3 implements Runnable {
-    public final byte a;
-    public final yk3 b;
 
-    public wh3(yk3 yk3Var, byte b) {
-        this.a = b;
-        this.b = yk3Var;
-    }
+import android.view.animation.Interpolator;
+public final class wh3 implements Interpolator {
+    public final byte a;
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wh3.run():void");
+    public final float getInterpolation(float f) {
+        byte b = this.a;
+        float f2 = f - 1.0f;
+        return (f2 * f2 * f2 * f2 * f2) + 1.0f;
     }
 }

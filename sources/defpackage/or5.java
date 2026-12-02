@@ -1,241 +1,138 @@
 package defpackage;
 
-import j$.util.List;
+import android.app.Activity;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
+import android.widget.TextView;
+import androidx.core.content.FileProvider;
+import java.io.File;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
-public abstract class or5 extends ir5 implements List, RandomAccess, j$.util.List {
-    public static final mr5 b = new mr5(de9.e, 0);
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.f0;
+import org.telegram.ui.g0;
+public final class or5 implements DialogInterface.OnClickListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public static de9 o(int i, Object[] objArr) {
-        if (i == 0) {
-            return de9.e;
-        }
-        return new de9(i, objArr);
-    }
-
-    public static lr5 p() {
-        return new gr5(4);
-    }
-
-    public static or5 q(Collection collection) {
-        if (collection instanceof ir5) {
-            or5 h = ((ir5) collection).h();
-            if (h.m()) {
-                Object[] array = h.toArray(ir5.a);
-                return o(array.length, array);
-            }
-            return h;
-        }
-        Object[] array2 = collection.toArray();
-        o0f.a(array2.length, array2);
-        return o(array2.length, array2);
-    }
-
-    public static de9 r(Object[] objArr) {
-        if (objArr.length == 0) {
-            return de9.e;
-        }
-        Object[] objArr2 = (Object[]) objArr.clone();
-        o0f.a(objArr2.length, objArr2);
-        return o(objArr2.length, objArr2);
-    }
-
-    public static de9 t(Long l, Long l2, Long l3, Long l4, Long l5) {
-        Object[] objArr = {l, l2, l3, l4, l5};
-        o0f.a(5, objArr);
-        return o(5, objArr);
-    }
-
-    public static de9 u(Object obj) {
-        Object[] objArr = {obj};
-        o0f.a(1, objArr);
-        return o(1, objArr);
-    }
-
-    public static de9 v(Object obj, Object obj2) {
-        Object[] objArr = {obj, obj2};
-        o0f.a(2, objArr);
-        return o(2, objArr);
-    }
-
-    public static de9 w(Comparator comparator, List list) {
-        List list2;
-        comparator.getClass();
-        if (list instanceof Collection) {
-            list2 = list;
-        } else {
-            Iterator it = list.iterator();
-            ArrayList arrayList = new ArrayList();
-            it.getClass();
-            while (it.hasNext()) {
-                arrayList.add(it.next());
-            }
-            list2 = arrayList;
-        }
-        Object[] array = list2.toArray();
-        o0f.a(array.length, array);
-        Arrays.sort(array, comparator);
-        return o(array.length, array);
+    public or5(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
     @Override
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (list instanceof RandomAccess) {
-                        for (int i = 0; i < size; i++) {
-                            if (q0f.a(get(i), list.get(i))) {
-                            }
-                        }
-                    } else {
-                        Iterator it = list.iterator();
-                        for (Object obj2 : this) {
-                            if (it.hasNext()) {
-                                if (!q0f.a(obj2, it.next())) {
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        e eVar;
+        byte b = this.a;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
+        int i2 = 1;
+        switch (b) {
+            case 0:
+                tr5 tr5Var = (tr5) obj3;
+                Runnable runnable = (Runnable) obj;
+                int intValue = ((Integer) ((ArrayList) obj2).get(i)).intValue();
+                if (intValue != 0) {
+                    if (intValue != 1) {
+                        if (intValue != 2) {
+                            if (intValue != 3) {
+                                if (intValue == 4 && (eVar = tr5Var.a) != null && eVar.getParentActivity() != null) {
+                                    try {
+                                        if (tr5Var.a.getParentActivity().checkSelfPermission("android.permission.CAMERA") != 0) {
+                                            tr5Var.a.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 19);
+                                            return;
+                                        }
+                                        Intent intent = new Intent("android.media.action.VIDEO_CAPTURE");
+                                        File t0 = ol.t0(false);
+                                        if (t0 != null) {
+                                            if (Build.VERSION.SDK_INT >= 24) {
+                                                Activity parentActivity = tr5Var.a.getParentActivity();
+                                                a.d();
+                                                intent.putExtra("output", FileProvider.c(parentActivity, "org.telegram.messenger.beta.provider", t0));
+                                                intent.addFlags(2);
+                                                intent.addFlags(1);
+                                            } else {
+                                                intent.putExtra("output", Uri.fromFile(t0));
+                                            }
+                                            intent.putExtra("android.intent.extras.CAMERA_FACING", 1);
+                                            intent.putExtra("android.intent.extras.LENS_FACING_FRONT", 1);
+                                            intent.putExtra("android.intent.extra.USE_FRONT_CAMERA", true);
+                                            intent.putExtra("android.intent.extra.durationLimit", 10);
+                                            tr5Var.f = t0.getAbsolutePath();
+                                        }
+                                        tr5Var.a.startActivityForResult(intent, 15);
+                                        return;
+                                    } catch (Exception e) {
+                                        ve4.g(e, true);
+                                        return;
+                                    }
                                 }
+                                return;
                             }
+                            runnable.run();
+                            return;
                         }
-                        return !it.hasNext();
+                        tr5Var.q();
+                        return;
+                    }
+                    tr5Var.m();
+                    return;
+                }
+                tr5Var.l();
+                return;
+            default:
+                f0 f0Var = (f0) obj3;
+                vtb vtbVar = (vtb) obj2;
+                g0 g0Var = (g0) obj;
+                ThemeActivity themeActivity = f0Var.e;
+                if (themeActivity.getParentActivity() != null) {
+                    if (i == 0) {
+                        if (i == 1) {
+                            i2 = 2;
+                        }
+                        qj.T(themeActivity, i2, vtbVar.b, vtbVar);
+                        return;
+                    } else if (i == 1) {
+                        if (vtbVar.r == null) {
+                            themeActivity.getMessagesController().I4(vtbVar.b, vtbVar);
+                            es7.e().k(273, vtbVar.b, vtbVar);
+                            return;
+                        }
+                        String str = "https://" + themeActivity.getMessagesController().N2 + "/addtheme/" + vtbVar.r.slug;
+                        themeActivity.showDialog(new zja(themeActivity.getParentActivity(), null, str, false, str, false, null));
+                        return;
+                    } else if (i == 2) {
+                        themeActivity.presentFragment(new vwb(vtbVar.b, vtbVar, false));
+                        return;
+                    } else if (i == 3 && themeActivity.getParentActivity() != null) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(themeActivity.getParentActivity());
+                        String M0 = pf6.M0(2131751441, "DeleteThemeTitle");
+                        pd pdVar = alertDialog$Builder.a;
+                        pdVar.S = M0;
+                        pdVar.U = pf6.M0(2131751442, "DeleteThemeAlert");
+                        alertDialog$Builder.j(pf6.M0(2131751555, "Delete"), new o98(f0Var, g0Var, vtbVar, (byte) 17));
+                        alertDialog$Builder.g(pf6.M0(2131752562, "Cancel"), null);
+                        themeActivity.showDialog(pdVar);
+                        TextView textView = (TextView) pdVar.c(-1);
+                        if (textView != null) {
+                            vub.X(textView, xtb.q7, null);
+                            return;
+                        }
+                        return;
+                    } else {
+                        return;
                     }
                 }
-            }
-            return false;
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = ~(~(get(i2).hashCode() + (i * 31)));
-        }
-        return i;
-    }
-
-    @Override
-    public int i(int i, Object[] objArr) {
-        int size = size();
-        for (int i2 = 0; i2 < size; i2++) {
-            objArr[i + i2] = get(i2);
-        }
-        return i + size;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    @Override
-    public Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    public ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final afc n() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void replaceAll(UnaryOperator unaryOperator) {
-        List.CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override
-    public final mr5 listIterator(int i) {
-        y1f.m(i, size());
-        if (isEmpty()) {
-            return b;
-        }
-        return new mr5(this, i);
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void sort(Comparator comparator) {
-        List.CC.$default$sort(this, comparator);
-    }
-
-    @Override
-    public or5 subList(int i, int i2) {
-        y1f.n(i, i2, size());
-        int i3 = i2 - i;
-        if (i3 == size()) {
-            return this;
-        }
-        if (i3 == 0) {
-            return de9.e;
-        }
-        return new nr5(this, i, i3);
-    }
-
-    @Override
-    public final or5 h() {
-        return this;
     }
 }

@@ -1,9 +1,20 @@
 package defpackage;
+public final class jp4 extends xy2 {
+    public Object a;
+    public int b;
+    public final kp4 c;
+    public Object d;
+    public gp4 e;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class jp4 extends AnimatorListenerAdapter {
+    public jp4(kp4 kp4Var, wy2 wy2Var) {
+        super(wy2Var);
+        this.c = kp4Var;
+    }
+
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= Integer.MIN_VALUE;
+        return this.c.k(null, this);
     }
 }

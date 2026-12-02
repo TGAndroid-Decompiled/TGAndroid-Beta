@@ -1,35 +1,38 @@
 package defpackage;
-public enum o1c extends x1c {
+public enum o1c extends q2c {
     public o1c() {
-        super("DoctypeSystemIdentifier_doubleQuoted", 62);
+        super("CommentStartDash", 45);
     }
 
     @Override
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        yyb yybVar = hzbVar.m;
-        char d = wk1Var.d();
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        qzb qzbVar = a0cVar.n;
+        char d = jl1Var.d();
+        p1c p1cVar = q2c.k0;
         if (d != 0) {
-            if (d != '\"') {
-                szb szbVar = x1c.a;
+            if (d != '-') {
+                l0c l0cVar = q2c.a;
                 if (d != '>') {
                     if (d != 65535) {
-                        yybVar.g.append(d);
+                        qzbVar.e.append(d);
+                        a0cVar.c = p1cVar;
                         return;
                     }
-                    hzbVar.l(this);
-                    hzbVar.j();
-                    hzbVar.c = szbVar;
+                    a0cVar.l(this);
+                    a0cVar.i();
+                    a0cVar.c = l0cVar;
                     return;
                 }
-                hzbVar.m(this);
-                hzbVar.j();
-                hzbVar.c = szbVar;
+                a0cVar.m(this);
+                a0cVar.i();
+                a0cVar.c = l0cVar;
                 return;
             }
-            hzbVar.c = x1c.C0;
+            a0cVar.c = q2c.j0;
             return;
         }
-        hzbVar.m(this);
-        yybVar.g.append((char) 65533);
+        a0cVar.m(this);
+        qzbVar.e.append((char) 65533);
+        a0cVar.c = p1cVar;
     }
 }

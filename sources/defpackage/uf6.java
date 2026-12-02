@@ -1,17 +1,43 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class uf6 extends m8 {
-    public final ag6 o;
+import android.os.LocaleList;
+import java.util.Locale;
+public final class uf6 implements tf6 {
+    public final LocaleList a;
 
-    public uf6(ag6 ag6Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.o = ag6Var;
+    public uf6(Object obj) {
+        this.a = (LocaleList) obj;
     }
 
     @Override
-    public final void dismiss() {
-        d(true);
-        this.o.P0 = null;
+    public final String a() {
+        return this.a.toLanguageTags();
+    }
+
+    @Override
+    public final Object b() {
+        return this.a;
+    }
+
+    public final boolean equals(Object obj) {
+        return this.a.equals(((tf6) obj).b());
+    }
+
+    @Override
+    public final Locale get(int i) {
+        return this.a.get(i);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    @Override
+    public final int size() {
+        return this.a.size();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

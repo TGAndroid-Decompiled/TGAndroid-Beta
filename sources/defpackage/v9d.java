@@ -1,83 +1,30 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class v9d extends afc implements ListIterator {
-    public final int b;
-    public int c;
-    public final x9d d;
+import android.content.Intent;
+import android.os.Binder;
+import android.os.Process;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.firebase.messaging.FirebaseMessagingService;
+public final class v9d extends Binder {
+    public final if9 a;
 
-    public v9d(x9d x9dVar, int i) {
-        super((byte) 1);
-        int size = x9dVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = x9dVar;
+    public v9d(if9 if9Var) {
+        this.a = if9Var;
+    }
+
+    public final void a(w9d w9dVar) {
+        if (Binder.getCallingUid() == Process.myUid()) {
+            if (Log.isLoggable("FirebaseMessaging", 3)) {
+                Log.d("FirebaseMessaging", "service received new intent via bind strategy");
+            }
+            Intent intent = w9dVar.a;
+            FirebaseMessagingService firebaseMessagingService = (FirebaseMessagingService) this.a.b;
+            TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+            firebaseMessagingService.a.execute(new dx2(firebaseMessagingService, intent, taskCompletionSource, (byte) 21));
+            taskCompletionSource.getTask().addOnCompleteListener(new pc((byte) 1), new ezb(w9dVar, (byte) 25));
             return;
         }
-        dt3.g(h9f.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        a95.m();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        a95.m();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        throw new SecurityException("Binding only allowed within app");
     }
 }

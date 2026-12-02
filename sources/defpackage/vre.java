@@ -1,17 +1,6 @@
 package defpackage;
-public final class vre implements hv7 {
-    public static final vre a = new Object();
-
-    static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class vre {
+    public static float a(float f) {
+        return 1.0f - zze.a(f, 0.0f, 1.0f);
     }
 }

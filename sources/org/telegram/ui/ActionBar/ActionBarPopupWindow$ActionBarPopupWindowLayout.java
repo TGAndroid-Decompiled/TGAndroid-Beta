@@ -24,9 +24,9 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
     public final Rect H;
     public l8 I;
     public float J;
-    public final xn8 K;
+    public final mo8 K;
     public final ScrollView L;
-    public final stb M;
+    public final lub M;
     public int N;
     public Drawable O;
     public boolean P;
@@ -48,7 +48,7 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
     public boolean x;
     public ArrayList y;
 
-    public ActionBarPopupWindow$ActionBarPopupWindowLayout(int i, int i2, atb atbVar, Context context) {
+    public ActionBarPopupWindow$ActionBarPopupWindowLayout(int i, int i2, stb stbVar, Context context) {
         super(context);
         int i3;
         this.f = 1.0f;
@@ -66,21 +66,21 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
         this.N = -1;
         if (i != 0) {
             this.O = getResources().getDrawable(i).mutate();
-            setPadding(gl.M(8.0f), gl.M(8.0f), gl.M(8.0f), gl.M(8.0f));
+            setPadding(ol.M(8.0f), ol.M(8.0f), ol.M(8.0f), ol.M(8.0f));
         }
         Drawable drawable = this.O;
         if (drawable != null) {
             drawable.getPadding(rect);
-            cub.h(etb.G8, atbVar, this);
+            vub.h(xtb.G8, stbVar, this);
         }
         setWillNotDraw(false);
         if ((i2 & 2) > 0) {
             this.w = true;
         }
         if ((i2 & 1) > 0) {
-            xn8 xn8Var = new xn8(context, atbVar);
-            this.K = xn8Var;
-            addView(xn8Var, vxe.c(-2.0f, -2));
+            mo8 mo8Var = new mo8(context, stbVar);
+            this.K = mo8Var;
+            addView(mo8Var, tye.c(-2.0f, -2));
         }
         if ((i2 & 4) == 0) {
             try {
@@ -88,34 +88,34 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
                 this.L = scrollView;
                 scrollView.getViewTreeObserver().addOnScrollChangedListener(new h8(this));
                 scrollView.setVerticalScrollBarEnabled(false);
-                xn8 xn8Var2 = this.K;
-                if (xn8Var2 != null) {
+                mo8 mo8Var2 = this.K;
+                if (mo8Var2 != null) {
                     if (this.w) {
                         i3 = 80;
                     } else {
                         i3 = 48;
                     }
-                    xn8Var2.addView(scrollView, vxe.e(-2, -2, i3));
+                    mo8Var2.addView(scrollView, tye.e(-2, -2, i3));
                 } else {
-                    addView(scrollView, vxe.c(-2.0f, -2));
+                    addView(scrollView, tye.c(-2.0f, -2));
                 }
             } catch (Throwable th) {
-                zd4.g(th, true);
+                ve4.g(th, true);
             }
         }
-        stb stbVar = new stb((byte) 1, context, this);
-        this.M = stbVar;
-        stbVar.setOrientation(1);
+        lub lubVar = new lub((byte) 1, context, this);
+        this.M = lubVar;
+        lubVar.setOrientation(1);
         ScrollView scrollView2 = this.L;
         if (scrollView2 != null) {
-            scrollView2.addView(stbVar, new FrameLayout.LayoutParams(-2, -2));
+            scrollView2.addView(lubVar, new FrameLayout.LayoutParams(-2, -2));
             return;
         }
-        xn8 xn8Var3 = this.K;
-        if (xn8Var3 != null) {
-            xn8Var3.addView(stbVar, vxe.e(-2, -2, this.w ? 80 : 48));
+        mo8 mo8Var3 = this.K;
+        if (mo8Var3 != null) {
+            mo8Var3.addView(lubVar, tye.e(-2, -2, this.w ? 80 : 48));
         } else {
-            addView(stbVar, vxe.c(-2.0f, -2));
+            addView(lubVar, tye.c(-2.0f, -2));
         }
     }
 
@@ -135,17 +135,17 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
         } else {
             i = 48;
         }
-        FrameLayout.LayoutParams e = vxe.e(-2, -2, i);
-        xn8 xn8Var = this.K;
-        xn8Var.addView(view, e);
-        return xn8Var.getChildCount() - 1;
+        FrameLayout.LayoutParams e = tye.e(-2, -2, i);
+        mo8 mo8Var = this.K;
+        mo8Var.addView(view, e);
+        return mo8Var.getChildCount() - 1;
     }
 
     public final void c() {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), Integer.MIN_VALUE);
-        stb stbVar = this.M;
-        stbVar.measure(makeMeasureSpec, makeMeasureSpec);
-        stbVar.getMeasuredHeight();
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(ol.M(1000.0f), Integer.MIN_VALUE);
+        lub lubVar = this.M;
+        lubVar.measure(makeMeasureSpec, makeMeasureSpec);
+        lubVar.getMeasuredHeight();
     }
 
     public final void d() {
@@ -156,7 +156,7 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
     public void dispatchDraw(Canvas canvas) {
         int scrollY;
         int scrollY2;
-        stb stbVar;
+        lub lubVar;
         int i;
         boolean z;
         int i2;
@@ -181,7 +181,7 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
         float scaleY;
         int scrollY3;
         boolean z2 = this.c;
-        xn8 xn8Var = this.K;
+        mo8 mo8Var = this.K;
         float f3 = 16.0f;
         float f4 = 1.0f;
         if (z2) {
@@ -189,8 +189,8 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
             View view = this.Q;
             if (view != null) {
                 view.setTranslationX((1.0f - this.f) * getMeasuredWidth());
-                this.Q.setAlpha(1.0f - xn8Var.b);
-                float f5 = (-(this.Q.getMeasuredHeight() - gl.M(16.0f))) * xn8Var.b;
+                this.Q.setAlpha(1.0f - mo8Var.b);
+                float f5 = (-(this.Q.getMeasuredHeight() - ol.M(16.0f))) * mo8Var.b;
                 this.Q.setTranslationY(f5);
                 setTranslationY(f5);
             }
@@ -216,10 +216,10 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
             int i19 = i18 - scrollY2;
             int i20 = 0;
             while (true) {
-                stbVar = this.M;
+                lubVar = this.M;
                 i = 1;
-                if (i20 < stbVar.getChildCount()) {
-                    if ((stbVar.getChildAt(i20) instanceof j8) && stbVar.getChildAt(i20).getVisibility() == 0) {
+                if (i20 < lubVar.getChildCount()) {
+                    if ((lubVar.getChildAt(i20) instanceof j8) && lubVar.getChildAt(i20).getVisibility() == 0) {
                         z = true;
                         break;
                     }
@@ -230,7 +230,7 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
                 }
             }
             int i21 = 0;
-            while (i21 < 2 && (i21 != i || i17 >= (-gl.M(f3)))) {
+            while (i21 < 2 && (i21 != i || i17 >= (-ol.M(f3)))) {
                 int saveCount = canvas.getSaveCount();
                 Rect rect3 = this.H;
                 if (z && this.r != 255) {
@@ -270,15 +270,15 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
                 drawable.setAlpha(i8);
                 if (this.w) {
                     int measuredHeight = getMeasuredHeight();
-                    rect2 = gl.Q;
+                    rect2 = ol.Q;
                     i10 = 0;
                     rect2.set(0, (int) ((f2 - this.h) * measuredHeight), (int) (getMeasuredWidth() * this.f), measuredHeight);
                 } else {
-                    if (i17 > (-gl.M(f))) {
+                    if (i17 > (-ol.M(f))) {
                         int measuredHeight2 = (int) (getMeasuredHeight() * this.h);
                         if (i2 == 0) {
-                            if (xn8Var != null && xn8Var.R) {
-                                rect2 = gl.Q;
+                            if (mo8Var != null && mo8Var.R) {
+                                rect2 = ol.Q;
                                 int measuredWidth = getMeasuredWidth() - ((int) (getMeasuredWidth() * this.f));
                                 if (scrollView == null) {
                                     i14 = 0;
@@ -286,32 +286,32 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
                                     i14 = -scrollView.getScrollY();
                                 }
                                 if (this.F != i5) {
-                                    i15 = gl.M(f2);
+                                    i15 = ol.M(f2);
                                 } else {
                                     i15 = 0;
                                 }
                                 int i22 = i14 + i15;
                                 int measuredWidth2 = getMeasuredWidth();
                                 if (this.F != i5) {
-                                    measuredHeight2 = Math.min(measuredHeight2, gl.M(f) + i17);
+                                    measuredHeight2 = Math.min(measuredHeight2, ol.M(f) + i17);
                                 }
                                 rect2.set(measuredWidth, i22, measuredWidth2, measuredHeight2);
                             } else {
-                                rect2 = gl.Q;
+                                rect2 = ol.Q;
                                 if (scrollView == null) {
                                     i12 = 0;
                                 } else {
                                     i12 = -scrollView.getScrollY();
                                 }
                                 if (this.F != i5) {
-                                    i13 = gl.M(f2);
+                                    i13 = ol.M(f2);
                                 } else {
                                     i13 = 0;
                                 }
                                 int i23 = i12 + i13;
                                 int measuredWidth3 = (int) (getMeasuredWidth() * this.f);
                                 if (this.F != i5) {
-                                    measuredHeight2 = Math.min(measuredHeight2, gl.M(f) + i17);
+                                    measuredHeight2 = Math.min(measuredHeight2, ol.M(f) + i17);
                                 }
                                 rect2.set(0, i23, measuredWidth3, measuredHeight2);
                             }
@@ -323,28 +323,28 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
                             i = i3;
                             f3 = f;
                             f4 = f2;
-                        } else if (xn8Var != null && xn8Var.R) {
-                            rect2 = gl.Q;
+                        } else if (mo8Var != null && mo8Var.R) {
+                            rect2 = ol.Q;
                             rect2.set(getMeasuredWidth() - ((int) (getMeasuredWidth() * this.f)), i19, getMeasuredWidth(), measuredHeight2);
                         } else {
-                            rect2 = gl.Q;
+                            rect2 = ol.Q;
                             rect2.set(0, i19, (int) (getMeasuredWidth() * this.f), measuredHeight2);
                         }
-                    } else if (xn8Var != null && xn8Var.R) {
-                        rect2 = gl.Q;
+                    } else if (mo8Var != null && mo8Var.R) {
+                        rect2 = ol.Q;
                         int measuredWidth4 = getMeasuredWidth() - ((int) (getMeasuredWidth() * this.f));
                         if (this.F < 0) {
                             i11 = 0;
                         } else {
-                            i11 = -gl.M(f);
+                            i11 = -ol.M(f);
                         }
                         rect2.set(measuredWidth4, i11, getMeasuredWidth(), (int) (getMeasuredHeight() * this.h));
                     } else {
-                        rect2 = gl.Q;
+                        rect2 = ol.Q;
                         if (this.F < 0) {
                             i9 = 0;
                         } else {
-                            i9 = -gl.M(f);
+                            i9 = -ol.M(f);
                         }
                         i10 = 0;
                         rect2.set(0, i9, (int) (getMeasuredWidth() * this.f), (int) (getMeasuredHeight() * this.h));
@@ -360,7 +360,7 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
                     int i24 = rect2.right;
                     int i25 = rect2.top;
                     rect4.set(i24, i25, i24, i25);
-                    gl.X1(this.S, rect2, this.J, rect2);
+                    ol.X1(this.S, rect2, this.J, rect2);
                 }
                 this.O.setBounds(rect2);
                 this.O.draw(canvas2);
@@ -373,21 +373,21 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
                 }
                 if (z) {
                     canvas2.save();
-                    RectF rectF = gl.P;
+                    RectF rectF = ol.P;
                     rectF.set(this.O.getBounds());
-                    rectF.inset(gl.M(8.0f), gl.M(8.0f));
+                    rectF.inset(ol.M(8.0f), ol.M(8.0f));
                     Path path = this.T;
                     if (path == null) {
                         this.T = new Path();
                     } else {
                         path.rewind();
                     }
-                    this.T.addRoundRect(rectF, gl.M(12.0f), gl.M(12.0f), Path.Direction.CW);
+                    this.T.addRoundRect(rectF, ol.M(12.0f), ol.M(12.0f), Path.Direction.CW);
                     canvas2.clipPath(this.T);
-                    for (int i26 = i10; i26 < stbVar.getChildCount(); i26++) {
-                        if ((stbVar.getChildAt(i26) instanceof j8) && stbVar.getChildAt(i26).getVisibility() == 0) {
+                    for (int i26 = i10; i26 < lubVar.getChildCount(); i26++) {
+                        if ((lubVar.getChildAt(i26) instanceof j8) && lubVar.getChildAt(i26).getVisibility() == 0) {
                             canvas2.save();
-                            j8 j8Var = (j8) stbVar.getChildAt(i26);
+                            j8 j8Var = (j8) lubVar.getChildAt(i26);
                             float f6 = 0.0f;
                             View view2 = j8Var;
                             float f7 = 0.0f;
@@ -426,7 +426,7 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
         }
         float f9 = this.J;
         if (f9 != f4) {
-            Rect rect5 = gl.Q;
+            Rect rect5 = ol.Q;
             canvas.saveLayerAlpha(rect5.left, rect5.top, rect5.right, rect5.bottom, (int) (f9 * 255.0f), 31);
             float f10 = (this.J * 0.5f) + 0.5f;
             canvas.scale(f10, f10, rect5.right, rect5.top);
@@ -441,7 +441,7 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
     public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
         k8 k8Var = this.e;
         if (k8Var != null) {
-            k8Var.m(keyEvent);
+            k8Var.j(keyEvent);
         }
         return super.dispatchKeyEvent(keyEvent);
     }
@@ -462,7 +462,7 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
             } else {
                 f2 = -6.0f;
             }
-            animatorSet.playTogether(ofFloat, ObjectAnimator.ofFloat(view, View.TRANSLATION_Y, gl.M(f2), 0.0f));
+            animatorSet.playTogether(ofFloat, ObjectAnimator.ofFloat(view, View.TRANSLATION_Y, ol.M(f2), 0.0f));
             animatorSet.setDuration(180L);
             animatorSet.addListener(new i8(this, animatorSet, view, (byte) 0));
             animatorSet.setInterpolator(m8.m);
@@ -479,12 +479,12 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
     public final void f() {
         boolean z;
         boolean z2;
-        stb stbVar = this.M;
-        int childCount = stbVar.getChildCount();
+        lub lubVar = this.M;
+        int childCount = lubVar.getChildCount();
         View view = null;
         View view2 = null;
         for (int i = 0; i < childCount; i++) {
-            View childAt = stbVar.getChildAt(i);
+            View childAt = lubVar.getChildAt(i);
             if (childAt.getVisibility() == 0) {
                 if (view == null) {
                     view = childAt;
@@ -494,7 +494,7 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
         }
         boolean z3 = false;
         for (int i2 = 0; i2 < childCount; i2++) {
-            View childAt2 = stbVar.getChildAt(i2);
+            View childAt2 = lubVar.getChildAt(i2);
             if (childAt2.getVisibility() == 0) {
                 Object tag = childAt2.getTag(2131296587);
                 if (childAt2 instanceof a8) {
@@ -548,7 +548,7 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
         return this.H;
     }
 
-    public xn8 getSwipeBack() {
+    public mo8 getSwipeBack() {
         return this.K;
     }
 
@@ -563,9 +563,9 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
     @Override
     public void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
-        xn8 xn8Var = this.K;
-        if (xn8Var != null) {
-            xn8Var.c(!this.n);
+        mo8 mo8Var = this.K;
+        if (mo8Var != null) {
+            mo8Var.c(!this.n);
         }
     }
 
@@ -596,16 +596,16 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
         if (this.h != f) {
             this.h = f;
             if (this.x && this.a) {
-                int measuredHeight = getMeasuredHeight() - gl.M(16.0f);
+                int measuredHeight = getMeasuredHeight() - ol.M(16.0f);
                 boolean z = this.w;
                 HashMap hashMap = this.E;
-                stb stbVar = this.M;
+                lub lubVar = this.M;
                 if (z) {
                     for (int i = this.s; i >= 0; i--) {
-                        View childAt = stbVar.getChildAt(i);
+                        View childAt = lubVar.getChildAt(i);
                         if (childAt != null && childAt.getVisibility() == 0 && !(childAt instanceof j8)) {
                             if (((Integer) hashMap.get(childAt)) != null) {
-                                if (zo8.B(32.0f, gl.M(48.0f) * num.intValue(), measuredHeight) > measuredHeight * f) {
+                                if (op8.B(32.0f, ol.M(48.0f) * num.intValue(), measuredHeight) > measuredHeight * f) {
                                     break;
                                 }
                             }
@@ -617,11 +617,11 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
                     int itemsCount = getItemsCount();
                     int i2 = 0;
                     for (int i3 = 0; i3 < itemsCount; i3++) {
-                        View childAt2 = stbVar.getChildAt(i3);
+                        View childAt2 = lubVar.getChildAt(i3);
                         if (childAt2.getVisibility() == 0) {
                             int measuredHeight2 = childAt2.getMeasuredHeight() + i2;
                             if (i3 >= this.s) {
-                                if (((Integer) hashMap.get(childAt2)) != null && measuredHeight2 - gl.M(24.0f) > measuredHeight * f) {
+                                if (((Integer) hashMap.get(childAt2)) != null && measuredHeight2 - ol.M(24.0f) > measuredHeight * f) {
                                     break;
                                 }
                                 this.s = i3 + 1;
@@ -696,10 +696,10 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
 
     public void setupRadialSelectors(int i) {
         int i2;
-        stb stbVar = this.M;
-        int childCount = stbVar.getChildCount();
+        lub lubVar = this.M;
+        int childCount = lubVar.getChildCount();
         for (int i3 = 0; i3 < childCount; i3++) {
-            View childAt = stbVar.getChildAt(i3);
+            View childAt = lubVar.getChildAt(i3);
             int i4 = 6;
             if (i3 == 0) {
                 i2 = 6;
@@ -709,11 +709,11 @@ public class ActionBarPopupWindow$ActionBarPopupWindowLayout extends FrameLayout
             if (i3 != childCount - 1) {
                 i4 = 0;
             }
-            childAt.setBackground(etb.Y(i, i2, i4));
+            childAt.setBackground(xtb.Y(i, i2, i4));
         }
     }
 
-    public ActionBarPopupWindow$ActionBarPopupWindowLayout(Context context, atb atbVar) {
-        this(2131232585, 0, atbVar, context);
+    public ActionBarPopupWindow$ActionBarPopupWindowLayout(Context context, stb stbVar) {
+        this(2131232585, 0, stbVar, context);
     }
 }

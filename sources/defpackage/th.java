@@ -1,21 +1,50 @@
 package defpackage;
 
-import android.app.Activity;
-import android.widget.FrameLayout;
-public final class th extends FrameLayout {
-    public final vh2[] a;
+import android.view.KeyEvent;
+import android.widget.TextView;
+public final class th implements TextView.OnEditorActionListener {
+    public final byte a;
 
-    public th(Activity activity, vh2[] vh2VarArr) {
-        super(activity);
-        this.a = vh2VarArr;
+    public th(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        vh2[] vh2VarArr = this.a;
-        if (vh2VarArr[0] != null) {
-            setMeasuredDimension(getMeasuredWidth(), vh2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        switch (this.a) {
+            case 0:
+                ol.u1(textView);
+                return false;
+            case 1:
+                if (i != 6) {
+                    return false;
+                }
+                ol.u1(textView);
+                return true;
+            case 2:
+                if (i == 6) {
+                    textView.clearFocus();
+                    ol.u1(textView);
+                }
+                return false;
+            case 3:
+                if (i == 6) {
+                    textView.clearFocus();
+                    ol.u1(textView);
+                }
+                return false;
+            case 4:
+                if (i != 6) {
+                    return false;
+                }
+                ol.u1(textView);
+                return true;
+            default:
+                if (i != 6) {
+                    return false;
+                }
+                ol.u1(textView);
+                return true;
         }
     }
 }

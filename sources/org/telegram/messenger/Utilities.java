@@ -19,15 +19,15 @@ import java.util.regex.Pattern;
 public class Utilities {
     public static final Pattern a = Pattern.compile("[\\-0-9]+");
     public static final SecureRandom b;
-    public static final i9d c;
-    public static volatile zp3 d;
-    public static volatile zp3 e;
-    public static volatile zp3 f;
-    public static volatile zp3 g;
-    public static volatile zp3 h;
-    public static volatile zp3 i;
-    public static volatile zp3 j;
-    public static volatile aq3 k;
+    public static final had c;
+    public static volatile uq3 d;
+    public static volatile uq3 e;
+    public static volatile uq3 f;
+    public static volatile uq3 g;
+    public static volatile uq3 h;
+    public static volatile uq3 i;
+    public static volatile uq3 j;
+    public static volatile vq3 k;
     public static final char[] l;
     public static final ThreadLocal m;
     public static final char[] n;
@@ -37,23 +37,23 @@ public class Utilities {
         b = secureRandom;
         long nextLong = secureRandom.nextLong();
         ?? random = new Random(0L);
-        long a2 = g0f.a(nextLong);
+        long a2 = e1f.a(nextLong);
         random.a = a2;
-        long a3 = g0f.a(a2);
+        long a3 = e1f.a(a2);
         random.b = a3;
         if (random.a == 0 && a3 == 0) {
-            long a4 = g0f.a(3735928559L);
+            long a4 = e1f.a(3735928559L);
             random.a = a4;
-            random.b = g0f.a(a4);
+            random.b = e1f.a(a4);
         }
         c = random;
-        d = new zp3("stageQueue");
-        e = new zp3("globalQueue");
-        f = new zp3("cacheClearQueue");
-        g = new zp3("searchQueue");
-        h = new zp3("phoneBookQueue");
-        i = new zp3("themeQueue");
-        j = new zp3("externalNetworkQueue");
+        d = new uq3("stageQueue");
+        e = new uq3("globalQueue");
+        f = new uq3("cacheClearQueue");
+        g = new uq3("searchQueue");
+        h = new uq3("phoneBookQueue");
+        i = new uq3("themeQueue");
+        j = new uq3("externalNetworkQueue");
         l = new char[]{'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
         try {
             FileInputStream fileInputStream = new FileInputStream(new File("/dev/urandom"));
@@ -62,7 +62,7 @@ public class Utilities {
             fileInputStream.close();
             secureRandom.setSeed(bArr);
         } catch (Exception e2) {
-            zd4.g(e2, true);
+            ve4.g(e2, true);
         }
         m = new ThreadLocal();
         n = new char[]{'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
@@ -83,14 +83,14 @@ public class Utilities {
         return Long.valueOf(j2);
     }
 
-    public static void B(Runnable runnable, vhc... vhcVarArr) {
-        if (vhcVarArr.length == 0) {
+    public static void B(Runnable runnable, qic... qicVarArr) {
+        if (qicVarArr.length == 0) {
             runnable.run();
             return;
         }
-        byb bybVar = new byb(new int[]{0}, vhcVarArr, runnable, (byte) 10);
-        for (vhc vhcVar : vhcVarArr) {
-            vhcVar.a(bybVar);
+        uyb uybVar = new uyb(new int[]{0}, qicVarArr, runnable, (byte) 10);
+        for (qic qicVar : qicVarArr) {
+            qicVar.a(uybVar);
         }
     }
 
@@ -99,8 +99,8 @@ public class Utilities {
     }
 
     public static Bitmap D(Bitmap bitmap, boolean z) {
-        int M = gl.M(20.0f);
-        int M2 = (int) ((gl.M(20.0f) * bitmap.getHeight()) / bitmap.getWidth());
+        int M = ol.M(20.0f);
+        int M2 = (int) ((ol.M(20.0f) * bitmap.getHeight()) / bitmap.getWidth());
         Bitmap createBitmap = Bitmap.createBitmap(M, M2, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(createBitmap);
         canvas.save();
@@ -117,8 +117,8 @@ public class Utilities {
     }
 
     public static Bitmap E(float f2, Bitmap bitmap) {
-        int max = (int) Math.max(gl.M(20.0f), bitmap.getWidth() / f2);
-        int max2 = (int) Math.max((gl.M(20.0f) * bitmap.getHeight()) / bitmap.getWidth(), bitmap.getHeight() / f2);
+        int max = (int) Math.max(ol.M(20.0f), bitmap.getWidth() / f2);
+        int max2 = (int) Math.max((ol.M(20.0f) * bitmap.getHeight()) / bitmap.getWidth(), bitmap.getHeight() / f2);
         Bitmap createBitmap = Bitmap.createBitmap(max, max2, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(createBitmap);
         canvas.save();
@@ -140,7 +140,7 @@ public class Utilities {
                 messageDigest = MessageDigest.getInstance("MD5");
                 threadLocal.set(messageDigest);
             }
-            byte[] digest = messageDigest.digest(gl.h1(str));
+            byte[] digest = messageDigest.digest(ol.h1(str));
             char[] cArr = new char[digest.length << 1];
             for (int i2 = 0; i2 < digest.length; i2++) {
                 byte b2 = digest[i2];
@@ -151,7 +151,7 @@ public class Utilities {
             }
             return new String(cArr);
         } catch (NoSuchAlgorithmException e2) {
-            zd4.g(e2, true);
+            ve4.g(e2, true);
             return null;
         }
     }
@@ -169,6 +169,8 @@ public class Utilities {
     private static native void aesIgeEncryptionByteArray(byte[] bArr, byte[] bArr2, byte[] bArr3, boolean z, int i2, int i3);
 
     public static native boolean applyAlphaInvert(Bitmap bitmap, Bitmap bitmap2, int i2);
+
+    public static native boolean applyMultiply(Bitmap bitmap, Bitmap bitmap2, float f2);
 
     public static native boolean applySoftLight(Bitmap bitmap, Bitmap bitmap2, int i2);
 
@@ -302,7 +304,7 @@ public class Utilities {
             messageDigest.update(bArr, 0, length);
             return messageDigest.digest();
         } catch (Exception e2) {
-            zd4.g(e2, true);
+            ve4.g(e2, true);
             return new byte[20];
         }
     }
@@ -317,7 +319,7 @@ public class Utilities {
             messageDigest.update(bArr, 0, (int) j2);
             return messageDigest.digest();
         } catch (Exception e2) {
-            zd4.g(e2, true);
+            ve4.g(e2, true);
             return new byte[32];
         }
     }
@@ -334,7 +336,7 @@ public class Utilities {
                 messageDigest.update(byteBuffer);
                 return messageDigest.digest();
             } catch (Exception e2) {
-                zd4.g(e2, true);
+                ve4.g(e2, true);
                 byteBuffer.limit(limit);
                 byteBuffer.position(position);
                 return new byte[32];
@@ -355,7 +357,7 @@ public class Utilities {
             }
             return messageDigest.digest();
         } catch (Exception e2) {
-            zd4.g(e2, true);
+            ve4.g(e2, true);
             return new byte[32];
         }
     }
@@ -367,7 +369,7 @@ public class Utilities {
             messageDigest.update(bArr2, 0, bArr2.length);
             return messageDigest.digest();
         } catch (Exception e2) {
-            zd4.g(e2, true);
+            ve4.g(e2, true);
             return new byte[64];
         }
     }
@@ -384,7 +386,7 @@ public class Utilities {
             messageDigest.update(bArr3, 0, bArr3.length);
             return messageDigest.digest();
         } catch (Exception e2) {
-            zd4.g(e2, true);
+            ve4.g(e2, true);
             return new byte[64];
         }
     }
@@ -399,9 +401,9 @@ public class Utilities {
         return (float) Math.sqrt((f7 * f7) + (f6 * f6));
     }
 
-    public static void u(int i2, vhc... vhcVarArr) {
-        if (vhcVarArr.length > i2) {
-            vhcVarArr[i2].a(new xh7(i2, vhcVarArr, (byte) 24));
+    public static void u(int i2, qic... qicVarArr) {
+        if (qicVarArr.length > i2) {
+            qicVarArr[i2].a(new ni7(i2, qicVarArr, (byte) 26));
         }
     }
 
@@ -432,7 +434,7 @@ public class Utilities {
     }
 
     public static void y(Bitmap bitmap, Bitmap bitmap2) {
-        nLibyuvARGBSaleBitmap(bitmap, bitmap2, zo8.F(4));
+        nLibyuvARGBSaleBitmap(bitmap, bitmap2, op8.F(4));
     }
 
     public static Integer z(CharSequence charSequence) {

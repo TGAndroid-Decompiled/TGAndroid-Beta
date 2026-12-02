@@ -1,28 +1,32 @@
 package defpackage;
-
-import java.util.HashMap;
-public final class yf implements Runnable {
+public final class yf implements dv7 {
     public final byte a;
-    public final vhc b;
-    public final HashMap c;
+    public final fv7 b;
+    public final fv7 c;
+    public final fv7 d;
 
-    public yf(vhc vhcVar, HashMap hashMap, byte b) {
+    public yf(fv7 fv7Var, fv7 fv7Var2, fv7 fv7Var3, byte b) {
         this.a = b;
-        this.b = vhcVar;
-        this.c = hashMap;
+        this.b = fv7Var;
+        this.c = fv7Var2;
+        this.d = fv7Var3;
     }
 
     @Override
-    public final void run() {
+    public final void e(fv7 fv7Var, int i) {
         byte b = this.a;
-        HashMap hashMap = this.c;
-        vhc vhcVar = this.b;
+        fv7 fv7Var2 = this.d;
+        fv7 fv7Var3 = this.c;
+        fv7 fv7Var4 = this.b;
         switch (b) {
             case 0:
-                vhcVar.a(hashMap);
+                qj.v0(fv7Var4, fv7Var3, fv7Var2);
+                return;
+            case 1:
+                qj.v0(fv7Var4, fv7Var3, fv7Var2);
                 return;
             default:
-                vhcVar.a(hashMap);
+                qj.b(fv7Var4, fv7Var3, fv7Var2);
                 return;
         }
     }

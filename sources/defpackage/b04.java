@@ -1,18 +1,18 @@
 package defpackage;
-public final class b04 extends tp8 {
-    @Override
-    public final void invalidate() {
-        if (rl5.b(this)) {
-            return;
-        }
-        super.invalidate();
+
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class b04 extends o04 {
+    public final o04 M1;
+
+    public b04(o04 o04Var, e eVar, Context context, stb stbVar, ArrayList arrayList) {
+        super(eVar, context, stbVar, arrayList);
+        this.M1 = o04Var;
     }
 
     @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (rl5.b(this)) {
-            return;
-        }
-        super.invalidate(i, i2, i3, i4);
+    public final void B0() {
+        this.M1.dismiss();
     }
 }

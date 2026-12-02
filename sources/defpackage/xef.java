@@ -1,13 +1,26 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public abstract class xef {
-    public static boolean a(Unsafe unsafe, dmf dmfVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(dmfVar, j, obj, obj2)) {
-            if (unsafe.getObject(dmfVar, j) != obj && unsafe.getObject(dmfVar, j) != obj) {
-                return false;
-            }
+import android.content.Context;
+import java.util.ArrayList;
+public final class xef implements gff {
+    public final ArrayList a;
+
+    public xef(Context context, qef qefVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        qefVar.getClass();
+        arrayList.add(new zff(context, qefVar));
+    }
+
+    @Override
+    public final void a(dy dyVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((gff) obj).a(dyVar);
         }
-        return true;
     }
 }

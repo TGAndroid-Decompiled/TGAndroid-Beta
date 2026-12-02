@@ -1,32 +1,32 @@
 package defpackage;
 
-import android.content.SharedPreferences;
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.GradientDrawable;
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import android.util.SparseArray;
-import java.io.File;
+import android.graphics.Matrix;
+import android.graphics.SurfaceTexture;
+import android.opengl.GLES20;
+import android.opengl.GLES30;
+import android.opengl.GLUtils;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.view.View;
 import java.util.ArrayList;
-import org.json.JSONObject;
+import java.util.concurrent.atomic.AtomicBoolean;
+import javax.microedition.khronos.egl.EGL10;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.egl.EGLContext;
+import javax.microedition.khronos.egl.EGLDisplay;
+import javax.microedition.khronos.egl.EGLSurface;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class dtb implements kr7 {
+public final class dtb extends vq3 {
     public int E;
     public int F;
-    public TLRPC.TL_theme G;
-    public boolean H;
-    public String I;
-    public String J;
-    public TLRPC.InputFile K;
-    public TLRPC.InputFile L;
+    public int G;
+    public int H;
+    public int I;
+    public int J;
+    public int K;
+    public int L;
     public int M;
     public int N;
     public int O;
@@ -34,783 +34,587 @@ public final class dtb implements kr7 {
     public int Q;
     public int R;
     public int S;
-    public boolean T;
-    public boolean U;
-    public boolean V;
-    public byte W;
-    public int X;
-    public int Y;
-    public int Z;
-    public String a;
-    public int a0;
-    public String b;
-    public SparseArray b0;
-    public String c;
-    public ArrayList c0;
-    public String d;
-    public LongSparseArray d0;
-    public String e;
-    public final LongSparseArray e0;
-    public boolean f;
-    public int f0;
-    public int g0;
-    public boolean h;
-    public String h0;
-    public String i0;
-    public zsb j0;
-    public int k0;
-    public boolean n;
-    public int r;
-    public int s;
-    public int w;
+    public volatile boolean T;
+    public final ArrayList U;
+    public final ArrayList V;
+    public boolean W;
+    public final ArrayList X;
+    public boolean a;
+    public final AtomicBoolean b;
+    public final SurfaceTexture c;
+    public atb d;
+    public int e;
+    public int f;
+    public EGL10 h;
+    public EGLDisplay n;
+    public EGLConfig r;
+    public EGLSurface s;
+    public EGLContext w;
     public int x;
     public int y;
 
-    public dtb(dtb dtbVar) {
-        this.y = 45;
-        this.H = true;
-        this.V = true;
-        this.a0 = -1;
-        this.e0 = new LongSparseArray();
-        this.f0 = 0;
-        this.g0 = 100;
-        this.k0 = -1;
-        this.a = dtbVar.a;
-        this.b = dtbVar.b;
-        this.c = dtbVar.c;
-        this.d = dtbVar.d;
-        this.e = dtbVar.e;
-        this.f = dtbVar.f;
-        this.h = dtbVar.h;
-        this.n = dtbVar.n;
-        this.r = dtbVar.r;
-        this.s = dtbVar.s;
-        this.w = dtbVar.w;
-        this.x = dtbVar.x;
-        this.y = dtbVar.y;
-        this.E = dtbVar.E;
-        this.F = dtbVar.F;
-        this.G = dtbVar.G;
-        this.H = dtbVar.H;
-        this.I = dtbVar.I;
-        this.J = dtbVar.J;
-        this.K = dtbVar.K;
-        this.L = dtbVar.L;
-        this.M = dtbVar.M;
-        this.N = dtbVar.N;
-        this.O = dtbVar.O;
-        this.P = dtbVar.P;
-        this.Q = dtbVar.Q;
-        this.R = dtbVar.R;
-        this.S = dtbVar.S;
-        this.T = dtbVar.T;
-        this.U = dtbVar.U;
-        this.V = dtbVar.V;
-        this.W = dtbVar.W;
-        this.X = dtbVar.X;
-        this.Y = dtbVar.Y;
-        this.Z = dtbVar.Z;
-        this.a0 = dtbVar.a0;
-        this.b0 = dtbVar.b0;
-        this.c0 = dtbVar.c0;
-        this.d0 = dtbVar.d0;
-        this.g0 = dtbVar.g0;
-        this.h0 = dtbVar.h0;
-        this.i0 = dtbVar.i0;
-        this.j0 = dtbVar.j0;
+    public dtb(SurfaceTexture surfaceTexture, atb atbVar, atb atbVar2, int i, int i2) {
+        super("ThanosEffect.DrawingThread", false);
+        this.b = new AtomicBoolean(true);
+        this.U = new ArrayList();
+        this.V = new ArrayList();
+        this.W = false;
+        this.X = new ArrayList();
+        this.c = surfaceTexture;
+        this.d = atbVar2;
+        this.e = i;
+        this.f = i2;
+        start();
     }
 
-    public static boolean a(ctb ctbVar, TLRPC.ThemeSettings themeSettings) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        boolean z;
-        boolean z2;
-        long j;
-        long j2;
-        long j3;
-        int i5;
-        int i6;
-        String str;
-        float f;
-        TLRPC.WallPaperSettings wallPaperSettings;
-        if (themeSettings.message_colors.size() > 0) {
-            i = themeSettings.message_colors.get(0).intValue() | (-16777216);
-        } else {
-            i = 0;
-        }
-        if (themeSettings.message_colors.size() > 1) {
-            i2 = themeSettings.message_colors.get(1).intValue() | (-16777216);
-        } else {
-            i2 = 0;
-        }
-        if (i == i2) {
-            i2 = 0;
-        }
-        if (themeSettings.message_colors.size() > 2) {
-            i3 = themeSettings.message_colors.get(2).intValue() | (-16777216);
-        } else {
-            i3 = 0;
-        }
-        if (themeSettings.message_colors.size() > 3) {
-            i4 = themeSettings.message_colors.get(3).intValue() | (-16777216);
-        } else {
-            i4 = 0;
-        }
-        TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
-        if (wallPaper != null && (wallPaperSettings = wallPaper.settings) != null) {
-            i5 = etb.Y0(wallPaperSettings.background_color);
-            int i7 = themeSettings.wallpaper.settings.second_background_color;
-            j3 = 4294967296L;
-            if (i7 == 0) {
-                j = 4294967296L;
-            } else {
-                j = etb.Y0(i7);
+    public final void a(ctb ctbVar) {
+        int i = 0;
+        GLES20.glGenTextures(1, ctbVar.A, 0);
+        GLES20.glBindTexture(3553, ctbVar.A[0]);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10242, 33071);
+        GLES20.glTexParameteri(3553, 10243, 33071);
+        GLUtils.texImage2D(3553, 0, ctbVar.C, 0);
+        GLES20.glBindTexture(3553, 0);
+        ctbVar.C.recycle();
+        ctbVar.C = null;
+        if (ctbVar.D) {
+            ArrayList arrayList = this.U;
+            int size = arrayList.size();
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((ctb) obj).a();
             }
-            int i8 = themeSettings.wallpaper.settings.third_background_color;
-            if (i8 == 0) {
-                j2 = 4294967296L;
-            } else {
-                j2 = etb.Y0(i8);
-            }
-            int i9 = themeSettings.wallpaper.settings.fourth_background_color;
-            if (i9 != 0) {
-                j3 = etb.Y0(i9);
-            }
-            i6 = gl.r1(themeSettings.wallpaper.settings.rotation, false);
-            z = false;
-            TLRPC.WallPaper wallPaper2 = themeSettings.wallpaper;
-            z2 = true;
-            if (!(wallPaper2 instanceof TLRPC.TL_wallPaperNoFile) && wallPaper2.pattern) {
-                str = wallPaper2.slug;
-                f = wallPaper2.settings.intensity / 100.0f;
-                long j4 = j2;
-                if (themeSettings.accent_color != ctbVar.c && themeSettings.outbox_accent_color == ctbVar.d && i == ctbVar.e && i2 == ctbVar.f && i3 == ctbVar.g && i4 == ctbVar.h && themeSettings.message_colors_animated == ctbVar.i && i5 == ctbVar.j && j == ctbVar.k && j4 == ctbVar.l && j3 == ctbVar.m && i6 == ctbVar.n && TextUtils.equals(str, ctbVar.o) && Math.abs(f - ctbVar.p) < 0.001d) {
-                    return z2;
-                }
-                return z;
-            }
-        } else {
-            z = false;
-            z2 = true;
-            j = 0;
-            j2 = 0;
-            j3 = 0;
-            i5 = 0;
-            i6 = 0;
+            this.U.clear();
         }
-        str = null;
-        f = 0.0f;
-        long j42 = j2;
-        if (themeSettings.accent_color != ctbVar.c) {
-        }
-        return z;
+        this.U.add(ctbVar);
+        this.T = true;
     }
 
-    public static dtb e(JSONObject jSONObject) {
-        if (jSONObject == null) {
-            return null;
-        }
-        try {
-            dtb dtbVar = new dtb();
-            dtbVar.a = jSONObject.getString("name");
-            dtbVar.b = jSONObject.getString("path");
-            if (jSONObject.has("account")) {
-                dtbVar.F = jSONObject.getInt("account");
+    public final void b(float f, View view, Runnable runnable) {
+        if (!this.b.get()) {
+            if (view != null) {
+                view.setVisibility(8);
             }
-            if (jSONObject.has("info")) {
-                SerializedData serializedData = new SerializedData(Utilities.v(jSONObject.getString("info")));
-                dtbVar.G = TLRPC.Theme.TLdeserialize(serializedData, serializedData.readInt32(true), true);
+            if (runnable != null) {
+                ol.d3(runnable);
             }
-            if (jSONObject.has("loaded")) {
-                dtbVar.H = jSONObject.getBoolean("loaded");
-            }
-            return dtbVar;
-        } catch (Exception e) {
-            zd4.g(e, true);
-            return null;
-        }
-    }
-
-    public static dtb f(String str) {
-        if (TextUtils.isEmpty(str)) {
-            return null;
-        }
-        String[] split = str.split("\\|");
-        if (split.length != 2) {
-            return null;
-        }
-        dtb dtbVar = new dtb();
-        dtbVar.a = split[0];
-        dtbVar.b = split[1];
-        return dtbVar;
-    }
-
-    public static void g(ctb ctbVar, TLRPC.ThemeSettings themeSettings) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        TLRPC.WallPaperSettings wallPaperSettings;
-        int i5;
-        ctbVar.c = themeSettings.accent_color;
-        ctbVar.d = themeSettings.outbox_accent_color;
-        if (themeSettings.message_colors.size() > 0) {
-            i = themeSettings.message_colors.get(0).intValue() | (-16777216);
-        } else {
-            i = 0;
-        }
-        ctbVar.e = i;
-        if (themeSettings.message_colors.size() > 1) {
-            i2 = themeSettings.message_colors.get(1).intValue() | (-16777216);
-        } else {
-            i2 = 0;
-        }
-        ctbVar.f = i2;
-        if (ctbVar.e == i2) {
-            ctbVar.f = 0;
-        }
-        if (themeSettings.message_colors.size() > 2) {
-            i3 = themeSettings.message_colors.get(2).intValue() | (-16777216);
-        } else {
-            i3 = 0;
-        }
-        ctbVar.g = i3;
-        if (themeSettings.message_colors.size() > 3) {
-            i4 = themeSettings.message_colors.get(3).intValue() | (-16777216);
-        } else {
-            i4 = 0;
-        }
-        ctbVar.h = i4;
-        ctbVar.i = themeSettings.message_colors_animated;
-        TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
-        if (wallPaper != null && (wallPaperSettings = wallPaper.settings) != null) {
-            if (wallPaperSettings.background_color == 0) {
-                ctbVar.j = 4294967296L;
-            } else {
-                ctbVar.j = etb.Y0(i5);
-            }
-            TLRPC.WallPaperSettings wallPaperSettings2 = themeSettings.wallpaper.settings;
-            if ((wallPaperSettings2.flags & 16) != 0 && wallPaperSettings2.second_background_color == 0) {
-                ctbVar.k = 4294967296L;
-            } else {
-                ctbVar.k = etb.Y0(wallPaperSettings2.second_background_color);
-            }
-            TLRPC.WallPaperSettings wallPaperSettings3 = themeSettings.wallpaper.settings;
-            if ((wallPaperSettings3.flags & 32) != 0 && wallPaperSettings3.third_background_color == 0) {
-                ctbVar.l = 4294967296L;
-            } else {
-                ctbVar.l = etb.Y0(wallPaperSettings3.third_background_color);
-            }
-            TLRPC.WallPaperSettings wallPaperSettings4 = themeSettings.wallpaper.settings;
-            if ((wallPaperSettings4.flags & 64) != 0 && wallPaperSettings4.fourth_background_color == 0) {
-                ctbVar.m = 4294967296L;
-            } else {
-                ctbVar.m = etb.Y0(wallPaperSettings4.fourth_background_color);
-            }
-            ctbVar.n = gl.r1(themeSettings.wallpaper.settings.rotation, false);
-            TLRPC.WallPaper wallPaper2 = themeSettings.wallpaper;
-            if (!(wallPaper2 instanceof TLRPC.TL_wallPaperNoFile) && wallPaper2.pattern) {
-                ctbVar.o = wallPaper2.slug;
-                TLRPC.WallPaperSettings wallPaperSettings5 = wallPaper2.settings;
-                ctbVar.p = wallPaperSettings5.intensity / 100.0f;
-                ctbVar.q = wallPaperSettings5.motion;
-            }
-        }
-    }
-
-    public final boolean b(File file, String str) {
-        Bitmap.CompressFormat compressFormat;
-        int V0;
-        try {
-            Bitmap e1 = gl.e1(gl.M(640.0f), gl.M(360.0f), file.getAbsolutePath(), null, 0);
-            if (e1 != null && this.r != 0) {
-                Bitmap createBitmap = Bitmap.createBitmap(e1.getWidth(), e1.getHeight(), e1.getConfig());
-                Canvas canvas = new Canvas(createBitmap);
-                int i = this.w;
-                if (i != 0) {
-                    V0 = tk7.g(this.r, this.s, i, this.x);
-                } else {
-                    int i2 = this.s;
-                    int i3 = this.r;
-                    if (i2 != 0) {
-                        V0 = gl.x0(i3, i2);
-                        GradientDrawable gradientDrawable = new GradientDrawable(ie0.c(this.y), new int[]{this.r, this.s});
-                        gradientDrawable.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
-                        gradientDrawable.draw(canvas);
-                    } else {
-                        V0 = gl.V0(i3, false);
-                        canvas.drawColor(this.r);
-                    }
-                }
-                Paint paint = new Paint(2);
-                paint.setColorFilter(new PorterDuffColorFilter(V0, PorterDuff.Mode.SRC_IN));
-                paint.setAlpha((int) ((this.E / 100.0f) * 255.0f));
-                canvas.drawBitmap(e1, 0.0f, 0.0f, paint);
-                canvas.setBitmap(null);
-                e1 = createBitmap;
-            }
-            if (this.h) {
-                e1 = Utilities.e(e1);
-            }
-            if (this.w != 0) {
-                compressFormat = Bitmap.CompressFormat.PNG;
-            } else {
-                compressFormat = Bitmap.CompressFormat.JPEG;
-            }
-            return x0d.c(e1, compressFormat, new File(str));
-        } catch (Throwable th) {
-            zd4.g(th, true);
-            return false;
-        }
-    }
-
-    public final ctb c(long j, TLRPC.ThemeSettings themeSettings, TLRPC.TL_theme tL_theme, int i, boolean z) {
-        if (z) {
-            LongSparseArray longSparseArray = this.e0;
-            ctb ctbVar = (ctb) longSparseArray.get(j);
-            if (ctbVar != null) {
-                return ctbVar;
-            }
-            int i2 = this.f0 + 1;
-            this.f0 = i2;
-            ctb ctbVar2 = new ctb();
-            g(ctbVar2, themeSettings);
-            ctbVar2.b = this;
-            ctbVar2.a = i2;
-            ctbVar2.r = tL_theme;
-            ctbVar2.t = i;
-            longSparseArray.put(i2, ctbVar2);
-            return ctbVar2;
-        }
-        ctb ctbVar3 = (ctb) this.d0.get(j);
-        if (ctbVar3 != null) {
-            return ctbVar3;
-        }
-        int i3 = this.g0 + 1;
-        this.g0 = i3;
-        ctb ctbVar4 = new ctb();
-        g(ctbVar4, themeSettings);
-        ctbVar4.b = this;
-        ctbVar4.a = i3;
-        ctbVar4.r = tL_theme;
-        ctbVar4.t = i;
-        this.b0.put(i3, ctbVar4);
-        this.c0.add(0, ctbVar4);
-        etb.H1(this);
-        this.d0.put(j, ctbVar4);
-        return ctbVar4;
-    }
-
-    public final ctb d(TLRPC.TL_theme tL_theme, int i, int i2) {
-        TLRPC.ThemeSettings themeSettings = null;
-        if (tL_theme == null) {
-            return null;
-        }
-        if (i2 < tL_theme.settings.size()) {
-            themeSettings = tL_theme.settings.get(i2);
-        }
-        return c(tL_theme.id, themeSettings, tL_theme, i, false);
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = or7.Y1;
-        if (i == i3 || i == or7.Z1) {
-            String str = (String) objArr[0];
-            TLRPC.TL_theme tL_theme = this.G;
-            if (tL_theme != null && tL_theme.document != null) {
-                if (str.equals(this.h0)) {
-                    this.h0 = null;
-                    Utilities.e.c(new pdb(this, (File) objArr[1], (byte) 10));
-                } else if (str.equals(ud4.s(null, this.G.document))) {
-                    s();
-                    if (i == i3) {
-                        File file = new File(this.b);
-                        TLRPC.TL_theme tL_theme2 = this.G;
-                        dtb k0 = etb.k0(file, tL_theme2.title, tL_theme2);
-                        if (k0 != null && k0.c != null && !new File(k0.c).exists()) {
-                            this.r = k0.r;
-                            this.s = k0.s;
-                            this.w = k0.w;
-                            this.x = k0.x;
-                            this.y = k0.y;
-                            this.h = k0.h;
-                            this.E = k0.E;
-                            this.i0 = k0.c;
-                            TL_account.getWallPaper getwallpaper = new TL_account.getWallPaper();
-                            TLRPC.TL_inputWallPaperSlug tL_inputWallPaperSlug = new TLRPC.TL_inputWallPaperSlug();
-                            tL_inputWallPaperSlug.slug = k0.e;
-                            getwallpaper.wallpaper = tL_inputWallPaperSlug;
-                            ConnectionsManager.getInstance(k0.F).sendRequest(getwallpaper, new gxa(this, k0, (byte) 13));
-                            return;
-                        }
-                        r();
-                    }
-                }
-            }
-        }
-    }
-
-    public final String h(ctb ctbVar, boolean z) {
-        String p;
-        String k;
-        if (ctbVar == null) {
-            ctbVar = i(false);
-        }
-        if (ctbVar != null) {
-            String str = this.a;
-            if (z) {
-                StringBuilder sb = new StringBuilder();
-                sb.append(str);
-                sb.append("_");
-                k = nm9.k(sb, ctbVar.a, "_wp_o");
-            } else {
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(str);
-                sb2.append("_");
-                k = nm9.k(sb2, ctbVar.a, "_wp");
-            }
-            return k + Utilities.b.nextInt() + ".jpg";
-        }
-        String str2 = this.a;
-        if (z) {
-            p = nf4.p(str2, "_wp_o");
-        } else {
-            p = nf4.p(str2, "_wp");
-        }
-        return p + Utilities.b.nextInt() + ".jpg";
-    }
-
-    public final ctb i(boolean z) {
-        ctb ctbVar;
-        if (this.c0 == null || (ctbVar = (ctb) this.b0.get(this.Z)) == null) {
-            return null;
-        }
-        if (z) {
-            int i = this.g0 + 1;
-            this.g0 = i;
-            ctb ctbVar2 = new ctb();
-            ctbVar2.c = ctbVar.c;
-            ctbVar2.d = ctbVar.d;
-            ctbVar2.e = ctbVar.e;
-            ctbVar2.f = ctbVar.f;
-            ctbVar2.g = ctbVar.g;
-            ctbVar2.h = ctbVar.h;
-            ctbVar2.i = ctbVar.i;
-            ctbVar2.j = ctbVar.j;
-            ctbVar2.k = ctbVar.k;
-            ctbVar2.l = ctbVar.l;
-            ctbVar2.m = ctbVar.m;
-            ctbVar2.n = ctbVar.n;
-            ctbVar2.o = ctbVar.o;
-            ctbVar2.p = ctbVar.p;
-            ctbVar2.q = ctbVar.q;
-            ctbVar2.b = this;
-            zsb zsbVar = this.j0;
-            if (zsbVar != null) {
-                ?? obj = new Object();
-                obj.a = "";
-                obj.b = "";
-                obj.c = "";
-                obj.c = zsbVar.c;
-                obj.d = zsbVar.d;
-                obj.e = zsbVar.e;
-                obj.f = zsbVar.f;
-                obj.g = zsbVar.g;
-                obj.h = zsbVar.h;
-                obj.i = zsbVar.i;
-                obj.j = zsbVar.j;
-                obj.k = zsbVar.k;
-                obj.p = this;
-                obj.q = ctbVar2;
-                if (!TextUtils.isEmpty(zsbVar.a)) {
-                    try {
-                        File e = x0d.e(zsbVar.a);
-                        String h = obj.p.h(obj.q, false);
-                        obj.a = h;
-                        x0d.a(e, x0d.e(h));
-                    } catch (Exception e2) {
-                        obj.a = "";
-                        zd4.g(e2, true);
-                    }
-                } else {
-                    obj.a = "";
-                }
-                if (!TextUtils.isEmpty(zsbVar.b)) {
-                    if (!zsbVar.b.equals(zsbVar.a)) {
-                        try {
-                            File e3 = x0d.e(zsbVar.b);
-                            String h2 = obj.p.h(obj.q, true);
-                            obj.b = h2;
-                            x0d.a(e3, x0d.e(h2));
-                        } catch (Exception e4) {
-                            obj.b = "";
-                            zd4.g(e4, true);
-                        }
-                    } else {
-                        obj.b = obj.a;
-                    }
-                } else {
-                    obj.b = "";
-                }
-                ctbVar2.y = obj;
-            }
-            this.a0 = this.Z;
-            ctbVar2.a = i;
-            this.Z = i;
-            this.j0 = ctbVar2.y;
-            this.b0.put(i, ctbVar2);
-            this.c0.add(0, ctbVar2);
-            etb.H1(this);
-            return ctbVar2;
-        }
-        return ctbVar;
-    }
-
-    public final int j(int i) {
-        ctb ctbVar = (ctb) this.b0.get(i);
-        if (ctbVar != null) {
-            return ctbVar.c;
-        }
-        return 0;
-    }
-
-    public final String k() {
-        if (this.G != null) {
-            return "remote" + this.G.id;
-        }
-        return this.a;
-    }
-
-    public final String l() {
-        if ("Blue".equals(this.a)) {
-            return ue6.M0(2131743826, null);
-        }
-        if ("Dark Blue".equals(this.a)) {
-            return ue6.M0(2131743823, null);
-        }
-        if ("Arctic Blue".equals(this.a)) {
-            return ue6.M0(2131743827, null);
-        }
-        if ("Day".equals(this.a)) {
-            return ue6.M0(2131743822, null);
-        }
-        if ("Night".equals(this.a)) {
-            return ue6.M0(2131743815, null);
-        }
-        TLRPC.TL_theme tL_theme = this.G;
-        if (tL_theme != null) {
-            return tL_theme.title;
-        }
-        return this.a;
-    }
-
-    public final int m() {
-        if (this.T && this.Z == etb.n) {
-            return -3155485;
-        }
-        return this.M;
-    }
-
-    public final int n() {
-        if (this.T && this.Z == etb.n) {
-            return -983328;
-        }
-        return this.S;
-    }
-
-    public final boolean o() {
-        int i = this.k0;
-        if (i != -1) {
-            if (i != 1) {
-                return false;
-            }
-            return true;
-        }
-        if (!"Dark Blue".equals(this.a) && !"Night".equals(this.a)) {
-            if ("Blue".equals(this.a) || "Arctic Blue".equals(this.a) || "Day".equals(this.a)) {
-                this.k0 = 0;
-            }
-        } else {
-            this.k0 = 1;
-        }
-        if (this.k0 == -1) {
-            etb.G(etb.R0(new File(this.b), null, new String[1]), this);
-        }
-        if (this.k0 != 1) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void p(SharedPreferences sharedPreferences, ctb ctbVar, String str) {
-        try {
-            String string = sharedPreferences.getString(str, null);
-            if (!TextUtils.isEmpty(string)) {
-                JSONObject jSONObject = new JSONObject(string);
-                zsb zsbVar = new zsb();
-                zsbVar.a = jSONObject.getString("wall");
-                zsbVar.b = jSONObject.getString("owall");
-                zsbVar.d = jSONObject.getInt("pColor");
-                zsbVar.e = jSONObject.getInt("pGrColor");
-                zsbVar.f = jSONObject.optInt("pGrColor2");
-                zsbVar.g = jSONObject.optInt("pGrColor3");
-                zsbVar.h = jSONObject.getInt("pGrAngle");
-                zsbVar.c = jSONObject.getString("wallSlug");
-                zsbVar.i = jSONObject.getBoolean("wBlur");
-                zsbVar.j = jSONObject.getBoolean("wMotion");
-                zsbVar.k = (float) jSONObject.getDouble("pIntensity");
-                zsbVar.p = this;
-                zsbVar.q = ctbVar;
-                if (ctbVar != null) {
-                    ctbVar.y = zsbVar;
-                } else {
-                    this.j0 = zsbVar;
-                }
-                if (jSONObject.has("wallId") && jSONObject.getLong("wallId") == 1000001) {
-                    zsbVar.c = "d";
-                }
-            }
-        } catch (Throwable th) {
-            zd4.g(th, true);
-        }
-    }
-
-    public final void q(SharedPreferences sharedPreferences) {
-        ArrayList arrayList = this.c0;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            int size = this.c0.size();
-            for (int i = 0; i < size; i++) {
-                ctb ctbVar = (ctb) this.c0.get(i);
-                StringBuilder sb = new StringBuilder();
-                sb.append(this.a);
-                sb.append("_");
-                p(sharedPreferences, ctbVar, nm9.k(sb, ctbVar.a, "_owp"));
+            atb atbVar = this.d;
+            if (atbVar != null) {
+                ol.d3(atbVar);
+                this.d = null;
+                return;
             }
             return;
         }
-        p(sharedPreferences, null, m00.k(new StringBuilder(), this.a, "_owp"));
+        ctb ctbVar = new ctb(this, view, f, runnable);
+        getHandler();
+        this.T = true;
+        postRunnable(new btb(this, ctbVar, (byte) 2));
     }
 
-    public final void r() {
-        boolean z = true;
-        this.H = true;
-        this.U = false;
-        etb.w1(true, false);
-        if (this == etb.I && etb.M == null) {
-            if (this != etb.J) {
-                z = false;
-            }
-            etb.I1(this, z, -1, null);
+    public final void c(Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
+        if (!this.b.get()) {
+            ol.d3(new y3b(runnable, runnable2, (byte) 1));
+            ftb.b(this.d);
+            this.d = null;
+            return;
         }
+        ctb ctbVar = new ctb(this, matrix, bitmap, runnable, runnable2);
+        getHandler();
+        this.T = true;
+        postRunnable(new btb(this, ctbVar, (byte) 1));
     }
 
-    public final void s() {
-        or7.f(this.F).n(this, or7.Y1);
-        or7.f(this.F).n(this, or7.Z1);
+    public final void d(ArrayList arrayList, Runnable runnable) {
+        if (!this.b.get()) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                ((View) arrayList.get(i)).setVisibility(8);
+            }
+            if (runnable != null) {
+                ol.d3(runnable);
+            }
+            atb atbVar = this.d;
+            if (atbVar != null) {
+                ol.d3(atbVar);
+                this.d = null;
+                return;
+            }
+            return;
+        }
+        ctb ctbVar = new ctb(this, arrayList, runnable);
+        this.T = true;
+        postRunnable(new btb(this, ctbVar, (byte) 0));
     }
 
-    public final void t(int[] iArr, int[] iArr2, int[] iArr3, int[] iArr4, int[] iArr5, int[] iArr6, int[] iArr7, int[] iArr8, String[] strArr, int[] iArr9, int[] iArr10) {
-        this.X = iArr.length;
-        this.c0 = new ArrayList();
-        this.b0 = new SparseArray();
-        this.d0 = new LongSparseArray();
-        for (int i = 0; i < iArr.length; i++) {
-            ctb ctbVar = new ctb();
-            ctbVar.a = iArr8[i];
-            if (etb.j1(ctbVar)) {
-                ctbVar.z = true;
-            }
-            ctbVar.c = iArr[i];
-            ctbVar.b = this;
-            ctbVar.e = iArr2[i];
-            ctbVar.f = iArr3[i];
-            long j = iArr4[i];
-            ctbVar.j = j;
-            boolean z = this.T;
-            if (z && ctbVar.a == etb.n) {
-                ctbVar.j = 4294967296L;
-            } else {
-                ctbVar.j = j;
-            }
-            if (z && ctbVar.a == etb.n) {
-                ctbVar.k = 4294967296L;
-            } else {
-                ctbVar.k = iArr5[i];
-            }
-            if (iArr6 != null) {
-                if (z && ctbVar.a == etb.n) {
-                    ctbVar.l = 4294967296L;
+    public final void e() {
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        long j;
+        double d;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        int i;
+        int i2;
+        int i3;
+        int j2;
+        int i4;
+        int i5;
+        int i6;
+        if (this.b.get()) {
+            GLES20.glClear(16384);
+            int i7 = 0;
+            int i8 = 0;
+            while (i8 < this.U.size()) {
+                ctb ctbVar = (ctb) this.U.get(i8);
+                if (ctbVar.d) {
+                    ArrayList arrayList3 = this.U;
+                    int i9 = 0;
+                    for (int i10 = 0; i10 < arrayList3.size(); i10++) {
+                        i9 += ((ctb) arrayList3.get(i10)).u;
+                    }
+                    float f5 = ctbVar.u;
+                    float f6 = f5 / i9;
+                    int[] iArr = ctbVar.B;
+                    int i11 = ctbVar.t;
+                    int o = mka.o();
+                    int i12 = 120000;
+                    if (o != 1) {
+                        if (o != 2) {
+                            i3 = 30000;
+                        } else {
+                            i3 = 120000;
+                        }
+                    } else {
+                        i3 = 60000;
+                    }
+                    if (!ctbVar.E.a) {
+                        i12 = i3;
+                    }
+                    if (ctbVar.D) {
+                        i12 /= 2;
+                    }
+                    float max = Math.max(ol.O(0.4f), 1.0f);
+                    ctbVar.s = Utilities.j((int) ((i2 * i11) / (max * max)), (int) (i12 * f6), 10);
+                    float f7 = i11;
+                    float f8 = f7 / f5;
+                    int round = (int) Math.round(Math.sqrt(j2 / f8));
+                    ctbVar.w = round;
+                    ctbVar.v = Math.round(ctbVar.s / round);
+                    while (true) {
+                        i4 = ctbVar.v;
+                        i5 = ctbVar.w;
+                        i6 = i4 * i5;
+                        if (i6 >= ctbVar.s) {
+                            break;
+                        } else if (i4 / i5 < f8) {
+                            ctbVar.v = i4 + 1;
+                        } else {
+                            ctbVar.w = i5 + 1;
+                        }
+                    }
+                    ctbVar.s = i6;
+                    ctbVar.x = Math.max(f7 / i4, f5 / i5);
+                    GLES20.glGenBuffers(2, iArr, 0);
+                    for (int i13 = 0; i13 < 2; i13++) {
+                        GLES20.glBindBuffer(34962, iArr[i13]);
+                        GLES20.glBufferData(34962, ctbVar.s * 28, null, 35048);
+                    }
+                    if (ctbVar.e != null) {
+                        this.V.add(ctbVar);
+                    }
+                }
+                this.W = true;
+                int[] iArr2 = ctbVar.B;
+                boolean z = ctbVar.D;
+                float f9 = ctbVar.m;
+                int i14 = ctbVar.u;
+                int i15 = ctbVar.t;
+                Matrix matrix = ctbVar.r;
+                dtb dtbVar = ctbVar.E;
+                long nanoTime = System.nanoTime();
+                if (ctbVar.b < 0) {
+                    d = 0.0d;
                 } else {
-                    ctbVar.l = iArr6[i];
+                    d = (nanoTime - j) / 1.0E9d;
                 }
-            }
-            if (iArr7 != null) {
-                if (z && ctbVar.a == etb.n) {
-                    ctbVar.m = 4294967296L;
+                ctbVar.b = nanoTime;
+                if (ctbVar.n && !ctbVar.o) {
+                    matrix.reset();
+                    matrix.postScale(i15, i14);
+                    matrix.postTranslate(ctbVar.i, ctbVar.j);
+                    ctbVar.c();
+                }
+                ctbVar.c = (float) ((f9 * d) + ctbVar.c);
+                GLES20.glUniformMatrix3fv(dtbVar.y, 1, false, ctbVar.p, 0);
+                int i16 = dtbVar.E;
+                if (ctbVar.d) {
+                    f = 1.0f;
                 } else {
-                    ctbVar.m = iArr7[i];
+                    f = 0.0f;
+                }
+                GLES20.glUniform1f(i16, f);
+                GLES20.glUniform1f(dtbVar.F, ctbVar.c);
+                GLES20.glUniform1f(dtbVar.G, ((float) d) * f9);
+                GLES20.glUniform1f(dtbVar.H, ctbVar.s);
+                GLES20.glUniform3f(dtbVar.J, ctbVar.v, ctbVar.w, ctbVar.x);
+                GLES20.glUniform2f(dtbVar.Q, ctbVar.g, ctbVar.h);
+                int i17 = dtbVar.R;
+                if (z) {
+                    f2 = 0.8f;
+                } else {
+                    f2 = 1.0f;
+                }
+                GLES20.glUniform1f(i17, f2);
+                int i18 = dtbVar.S;
+                if (z) {
+                    f3 = 1.0f;
+                } else {
+                    f3 = 0.6f;
+                }
+                GLES20.glUniform1f(i18, f3);
+                GLES20.glUniform2f(dtbVar.K, i15, i14);
+                GLES20.glUniform1f(dtbVar.L, ctbVar.y);
+                GLES20.glUniform2f(dtbVar.M, 0.0f, 0.0f);
+                GLES20.glUniform1f(dtbVar.O, ctbVar.k);
+                GLES20.glUniform1f(dtbVar.P, ctbVar.l);
+                GLES20.glActiveTexture(33984);
+                GLES20.glBindTexture(3553, ctbVar.A[0]);
+                GLES20.glUniform1i(dtbVar.N, 0);
+                GLES20.glBindBuffer(34962, iArr2[ctbVar.z]);
+                GLES20.glVertexAttribPointer(0, 2, 5126, false, 28, 0);
+                GLES20.glEnableVertexAttribArray(0);
+                GLES20.glVertexAttribPointer(1, 2, 5126, false, 28, 8);
+                GLES20.glEnableVertexAttribArray(1);
+                GLES20.glVertexAttribPointer(2, 2, 5126, false, 28, 16);
+                GLES20.glEnableVertexAttribArray(2);
+                GLES20.glVertexAttribPointer(3, 1, 5126, false, 28, 24);
+                GLES20.glEnableVertexAttribArray(3);
+                GLES30.glBindBufferBase(35982, 0, iArr2[1 - ctbVar.z]);
+                GLES20.glVertexAttribPointer(0, 2, 5126, false, 28, 0);
+                GLES20.glEnableVertexAttribArray(0);
+                GLES20.glVertexAttribPointer(1, 2, 5126, false, 28, 8);
+                GLES20.glEnableVertexAttribArray(1);
+                GLES20.glVertexAttribPointer(2, 2, 5126, false, 28, 16);
+                GLES20.glEnableVertexAttribArray(2);
+                GLES20.glVertexAttribPointer(3, 1, 5126, false, 28, 24);
+                GLES20.glEnableVertexAttribArray(3);
+                GLES30.glBeginTransformFeedback(0);
+                GLES20.glDrawArrays(0, 0, ctbVar.s);
+                GLES30.glEndTransformFeedback();
+                GLES20.glBindBuffer(34962, 0);
+                GLES20.glBindBuffer(35982, 0);
+                ctbVar.d = false;
+                ctbVar.z = 1 - ctbVar.z;
+                float f10 = ctbVar.c;
+                float f11 = ctbVar.l;
+                if (ctbVar.D) {
+                    f4 = 2.0f;
+                } else {
+                    f4 = 0.9f;
+                }
+                if (f10 > f11 + f4) {
+                    ctbVar.a();
+                    this.U.remove(i8);
+                    i = 1;
+                    this.T = !this.U.isEmpty();
+                    i8--;
+                } else {
+                    i = 1;
+                }
+                i8 += i;
+            }
+            while (true) {
+                int glGetError = GLES20.glGetError();
+                if (glGetError != 0) {
+                    ve4.d("thanos gles error " + glGetError);
+                } else {
+                    try {
+                        break;
+                    } catch (Exception e) {
+                        ve4.g(e, true);
+                        int i19 = 0;
+                        while (true) {
+                            int size = this.V.size();
+                            arrayList = this.V;
+                            if (i19 >= size) {
+                                break;
+                            }
+                            ol.d3(((ctb) arrayList.get(i19)).e);
+                            i19++;
+                        }
+                        arrayList.clear();
+                        while (true) {
+                            int size2 = this.U.size();
+                            ArrayList arrayList4 = this.U;
+                            if (i7 < size2) {
+                                ((ctb) arrayList4.get(i7)).a();
+                                i7++;
+                            } else {
+                                arrayList4.clear();
+                                ol.d3(new hya((byte) 7));
+                                h();
+                                return;
+                            }
+                        }
+                    }
                 }
             }
-            ctbVar.p = iArr10[i] / 100.0f;
-            ctbVar.n = iArr9[i];
-            ctbVar.o = strArr[i];
-            if ((etb.j1(ctbVar) && this.a.equals("Dark Blue")) || this.a.equals("Night")) {
-                ctbVar.e = -14316059;
-                ctbVar.f = -12422433;
-                ctbVar.g = -8304937;
-                ctbVar.h = -6340950;
-                if (this.a.equals("Night")) {
-                    ctbVar.p = -0.57f;
-                    ctbVar.j = -9666650L;
-                    ctbVar.k = -13749173L;
-                    ctbVar.l = -8883033L;
-                    ctbVar.m = -13421992L;
+            this.h.eglSwapBuffers(this.n, this.s);
+            while (true) {
+                int size3 = this.V.size();
+                arrayList2 = this.V;
+                if (i7 >= size3) {
+                    break;
                 }
+                ol.d3(((ctb) arrayList2.get(i7)).e);
+                i7++;
             }
-            this.b0.put(ctbVar.a, ctbVar);
-            this.c0.add(ctbVar);
-        }
-        this.Y = ((ctb) this.b0.get(0)).c;
-    }
-
-    public final void u(int i) {
-        this.Z = i;
-        ctb i2 = i(false);
-        if (i2 != null) {
-            this.j0 = i2.y;
-        }
-    }
-
-    public final void v(zsb zsbVar) {
-        if (this.j0 != zsbVar) {
-            ctb i = i(false);
-            zsb zsbVar2 = this.j0;
-            if (zsbVar2 != null) {
-                zsbVar2.a();
-            }
-            if (zsbVar != null) {
-                zsbVar.q = i;
-                zsbVar.p = this;
-                zsbVar.c();
-            }
-            this.j0 = zsbVar;
-            if (i != null) {
-                i.y = zsbVar;
+            arrayList2.clear();
+            if (this.U.isEmpty() && this.W) {
+                h();
             }
         }
     }
 
-    public dtb() {
-        this.y = 45;
-        this.H = true;
-        this.V = true;
-        this.a0 = -1;
-        this.e0 = new LongSparseArray();
-        this.f0 = 0;
-        this.g0 = 100;
-        this.k0 = -1;
+    public final void f() {
+        EGL10 egl10 = (EGL10) EGLContext.getEGL();
+        this.h = egl10;
+        EGLDisplay eglGetDisplay = egl10.eglGetDisplay(0);
+        this.n = eglGetDisplay;
+        EGL10 egl102 = this.h;
+        if (eglGetDisplay == EGL10.EGL_NO_DISPLAY) {
+            ve4.d("ThanosEffect: eglDisplay == egl.EGL_NO_DISPLAY");
+            h();
+        } else if (!egl102.eglInitialize(eglGetDisplay, new int[2])) {
+            ve4.d("ThanosEffect: failed eglInitialize");
+            h();
+        } else {
+            EGLConfig[] eGLConfigArr = new EGLConfig[1];
+            if (!this.h.eglChooseConfig(this.n, new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12352, 64, 12344}, eGLConfigArr, 1, new int[1])) {
+                ve4.d("ThanosEffect: failed eglChooseConfig");
+                g();
+                return;
+            }
+            EGLConfig eGLConfig = eGLConfigArr[0];
+            this.r = eGLConfig;
+            EGLContext eglCreateContext = this.h.eglCreateContext(this.n, eGLConfig, EGL10.EGL_NO_CONTEXT, new int[]{12440, 3, 12344});
+            this.w = eglCreateContext;
+            if (eglCreateContext == null) {
+                ve4.d("ThanosEffect: eglContext == null");
+                h();
+                return;
+            }
+            EGLSurface eglCreateWindowSurface = this.h.eglCreateWindowSurface(this.n, this.r, this.c, null);
+            this.s = eglCreateWindowSurface;
+            if (eglCreateWindowSurface == null) {
+                ve4.d("ThanosEffect: eglSurface == null");
+                h();
+            } else if (!this.h.eglMakeCurrent(this.n, eglCreateWindowSurface, eglCreateWindowSurface, this.w)) {
+                ve4.d("ThanosEffect: failed eglMakeCurrent");
+                h();
+            } else {
+                int glCreateShader = GLES20.glCreateShader(35633);
+                int glCreateShader2 = GLES20.glCreateShader(35632);
+                if (glCreateShader != 0 && glCreateShader2 != 0) {
+                    GLES20.glShaderSource(glCreateShader, ol.w2(null, 2131624286));
+                    GLES20.glCompileShader(glCreateShader);
+                    int[] iArr = new int[1];
+                    GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+                    if (iArr[0] != 1) {
+                        ve4.d("ThanosEffect, compile vertex shader error: " + GLES20.glGetShaderInfoLog(glCreateShader));
+                        GLES20.glDeleteShader(glCreateShader);
+                        h();
+                        return;
+                    }
+                    GLES20.glShaderSource(glCreateShader2, ol.w2(null, 2131624285));
+                    GLES20.glCompileShader(glCreateShader2);
+                    GLES20.glGetShaderiv(glCreateShader2, 35713, iArr, 0);
+                    if (iArr[0] != 1) {
+                        ve4.d("ThanosEffect, compile fragment shader error: " + GLES20.glGetShaderInfoLog(glCreateShader2));
+                        GLES20.glDeleteShader(glCreateShader2);
+                        h();
+                        return;
+                    }
+                    int glCreateProgram = GLES20.glCreateProgram();
+                    this.x = glCreateProgram;
+                    if (glCreateProgram == 0) {
+                        ve4.d("ThanosEffect: drawProgram == 0");
+                        h();
+                        return;
+                    }
+                    GLES20.glAttachShader(glCreateProgram, glCreateShader);
+                    GLES20.glAttachShader(this.x, glCreateShader2);
+                    GLES30.glTransformFeedbackVaryings(this.x, new String[]{"outUV", "outPosition", "outVelocity", "outTime"}, 35980);
+                    GLES20.glLinkProgram(this.x);
+                    GLES20.glGetProgramiv(this.x, 35714, iArr, 0);
+                    int i = iArr[0];
+                    int i2 = this.x;
+                    if (i != 1) {
+                        ve4.d("ThanosEffect, link program error: " + GLES20.glGetProgramInfoLog(i2));
+                        h();
+                        return;
+                    }
+                    this.y = GLES20.glGetUniformLocation(i2, "matrix");
+                    this.K = GLES20.glGetUniformLocation(this.x, "rectSize");
+                    this.M = GLES20.glGetUniformLocation(this.x, "rectPos");
+                    this.E = GLES20.glGetUniformLocation(this.x, "reset");
+                    this.F = GLES20.glGetUniformLocation(this.x, "time");
+                    this.G = GLES20.glGetUniformLocation(this.x, "deltaTime");
+                    this.H = GLES20.glGetUniformLocation(this.x, "particlesCount");
+                    this.I = GLES20.glGetUniformLocation(this.x, "size");
+                    this.J = GLES20.glGetUniformLocation(this.x, "gridSize");
+                    this.N = GLES20.glGetUniformLocation(this.x, "tex");
+                    this.L = GLES20.glGetUniformLocation(this.x, "seed");
+                    this.O = GLES20.glGetUniformLocation(this.x, "dp");
+                    this.P = GLES20.glGetUniformLocation(this.x, "longevity");
+                    this.Q = GLES20.glGetUniformLocation(this.x, "offset");
+                    this.R = GLES20.glGetUniformLocation(this.x, "scale");
+                    this.S = GLES20.glGetUniformLocation(this.x, "uvOffset");
+                    GLES20.glViewport(0, 0, this.e, this.f);
+                    GLES20.glDisable(3042);
+                    GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+                    GLES20.glUseProgram(this.x);
+                    GLES20.glUniform2f(this.I, this.e, this.f);
+                    return;
+                }
+                ve4.d("ThanosEffect: vertexShader == 0 || fragmentShader == 0");
+                h();
+            }
+        }
+    }
+
+    public final void g() {
+        if (!this.b.get()) {
+            ve4.b("ThanosEffect: kill failed, already dead");
+            return;
+        }
+        ve4.b("ThanosEffect: kill");
+        try {
+            Handler handler = getHandler();
+            if (handler != null) {
+                handler.sendMessage(handler.obtainMessage(2));
+            }
+        } catch (Exception unused) {
+        }
+    }
+
+    public final void h() {
+        ArrayList arrayList;
+        AtomicBoolean atomicBoolean = this.b;
+        if (!atomicBoolean.get()) {
+            ve4.b("ThanosEffect: killInternal failed, already dead");
+            return;
+        }
+        ve4.b("ThanosEffect: killInternal");
+        int i = 0;
+        atomicBoolean.set(false);
+        while (true) {
+            arrayList = this.U;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            ((ctb) arrayList.get(i)).a();
+            i++;
+        }
+        arrayList.clear();
+        SurfaceTexture surfaceTexture = this.c;
+        if (surfaceTexture != null) {
+            surfaceTexture.release();
+        }
+        ftb.b(this.d);
+        this.d = null;
+        Looper myLooper = Looper.myLooper();
+        if (myLooper != null) {
+            myLooper.quit();
+        }
+    }
+
+    @Override
+    public final void handleMessage(Message message) {
+        int i = message.what;
+        if (i != 0) {
+            int i2 = 0;
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        ArrayList arrayList = this.U;
+                        if (i != 4) {
+                            if (i == 5) {
+                                View view = (View) message.obj;
+                                while (i2 < arrayList.size()) {
+                                    ctb ctbVar = (ctb) arrayList.get(i2);
+                                    if (ctbVar.a.contains(view)) {
+                                        ctbVar.a();
+                                        arrayList.remove(i2);
+                                        i2--;
+                                    }
+                                    i2++;
+                                }
+                                return;
+                            }
+                            return;
+                        }
+                        while (i2 < arrayList.size()) {
+                            ctb ctbVar2 = (ctb) arrayList.get(i2);
+                            ctbVar2.g += message.arg1;
+                            ctbVar2.h += message.arg2;
+                            i2++;
+                        }
+                        return;
+                    }
+                    a((ctb) message.obj);
+                    return;
+                }
+                h();
+                return;
+            }
+            int i3 = message.arg1;
+            int i4 = message.arg2;
+            if (this.b.get()) {
+                this.e = i3;
+                this.f = i4;
+                GLES20.glViewport(0, 0, i3, i4);
+                GLES20.glUniform2f(this.I, i3, i4);
+            }
+            e();
+            return;
+        }
+        e();
+    }
+
+    @Override
+    public final void run() {
+        ArrayList arrayList = this.X;
+        int i = 0;
+        try {
+            f();
+            if (!arrayList.isEmpty()) {
+                while (i < arrayList.size()) {
+                    a((ctb) arrayList.get(i));
+                    i++;
+                }
+                arrayList.clear();
+            }
+            super.run();
+        } catch (Exception e) {
+            ve4.g(e, true);
+            while (i < arrayList.size()) {
+                ctb ctbVar = (ctb) arrayList.get(i);
+                Runnable runnable = ctbVar.e;
+                if (runnable != null) {
+                    ol.d3(runnable);
+                }
+                ctbVar.a();
+                i++;
+            }
+            arrayList.clear();
+            ol.d3(new hya((byte) 6));
+            h();
+        }
     }
 }

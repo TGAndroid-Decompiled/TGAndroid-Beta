@@ -1,3 +1,5 @@
 package defpackage;
-public final class zkd extends o9d {
+
+import android.os.IInterface;
+public interface zkd extends IInterface {
 }

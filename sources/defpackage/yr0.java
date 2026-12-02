@@ -1,32 +1,31 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-public final class yr0 implements Runnable {
-    public final byte a;
-    public final cs0 b;
-    public final AnimatorSet c;
+import android.content.Context;
+public final class yr0 extends cs0 {
+    public final ds0 w;
 
-    public yr0(cs0 cs0Var, AnimatorSet animatorSet, byte b) {
-        this.a = b;
-        this.b = cs0Var;
-        this.c = animatorSet;
+    public yr0(ds0 ds0Var, Context context) {
+        super(ds0Var, context);
+        this.w = ds0Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        AnimatorSet animatorSet = this.c;
-        cs0 cs0Var = this.b;
-        switch (b) {
-            case 0:
-                cs0Var.c.postOnAnimation(new yr0(cs0Var, animatorSet, (byte) 1));
-                return;
-            default:
-                if (cs0Var.y == animatorSet) {
-                    animatorSet.start();
-                    return;
-                }
-                return;
+    public final void f() {
+        boolean z;
+        super.f();
+        ds0 ds0Var = this.w;
+        if (ds0Var.r.getVisibility() == 0) {
+            ds0Var.x.f();
+        }
+        t8b t8bVar = ds0Var.E;
+        if (t8bVar != null) {
+            kbb kbbVar = this.e;
+            if (kbbVar != null && kbbVar.C) {
+                z = true;
+            } else {
+                z = false;
+            }
+            t8bVar.e(z, true);
         }
     }
 }

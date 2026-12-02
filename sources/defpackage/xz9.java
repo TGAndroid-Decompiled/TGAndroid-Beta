@@ -1,154 +1,84 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ViewConfiguration;
-import android.view.animation.AnimationUtils;
-import android.view.animation.DecelerateInterpolator;
-public final class xz9 {
-    public static final float v = 0.6f;
-    public static final float[] w = new float[101];
-    public static final float x;
-    public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public long l;
-    public int m;
-    public float n;
-    public float o;
-    public float p;
-    public final DecelerateInterpolator r;
-    public float t;
-    public final float u;
-    public boolean q = true;
-    public final boolean s = true;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+public final class xz9 extends b43 {
+    public long b;
+    public long[] c;
+    public long[] d;
 
-    static {
-        float f;
-        float f2;
-        float f3 = 0.0f;
-        for (int i = 0; i <= 100; i++) {
-            float f4 = i / 100.0f;
-            float f5 = 1.0f;
-            while (true) {
-                float z = pp1.z(f5, f3, 2.0f, f3);
-                float f6 = 1.0f - z;
-                f = 3.0f * z * f6;
-                f2 = z * z * z;
-                float A = psb.A(z, v, f6 * 0.4f, f) + f2;
-                if (Math.abs(A - f4) < 1.0E-5d) {
-                    break;
-                } else if (A > f4) {
-                    f5 = z;
-                } else {
-                    f3 = z;
-                }
-            }
-            w[i] = f + f2;
-        }
-        w[100] = 1.0f;
-        x = 1.0f;
-        x = 1.0f / e(1.0f);
-    }
-
-    public xz9(Context context, DecelerateInterpolator decelerateInterpolator) {
-        this.r = decelerateInterpolator;
-        this.u = context.getResources().getDisplayMetrics().density * 160.0f * 386.0878f * ViewConfiguration.getScrollFriction();
-    }
-
-    public static float e(float f) {
-        float A;
-        float f2 = f * 8.0f;
-        if (f2 < 1.0f) {
-            A = f2 - (1.0f - ((float) Math.exp(-f2)));
-        } else {
-            A = nf4.A(1.0f, (float) Math.exp(1.0f - f2), 0.63212055f, 0.36787945f);
-        }
-        return A * x;
-    }
-
-    public final void a() {
-        this.j = this.d;
-        this.k = this.e;
-        this.q = true;
-    }
-
-    public final boolean b() {
-        float interpolation;
-        if (this.q) {
-            return false;
-        }
-        int currentAnimationTimeMillis = (int) (AnimationUtils.currentAnimationTimeMillis() - this.l);
-        int i = this.m;
-        if (currentAnimationTimeMillis < i) {
-            boolean z = this.a;
-            if (z) {
-                if (z) {
-                    float f = currentAnimationTimeMillis / i;
-                    int i2 = (int) (f * 100.0f);
-                    float f2 = i2 / 100.0f;
-                    int i3 = i2 + 1;
-                    float[] fArr = w;
-                    float f3 = fArr[i2];
-                    float A = nf4.A(fArr[i3], f3, (f - f2) / ((i3 / 100.0f) - f2), f3);
-                    int i4 = this.b;
-                    int round = Math.round((this.d - i4) * A) + i4;
-                    this.j = round;
-                    int min = Math.min(round, this.g);
-                    this.j = min;
-                    this.j = Math.max(min, this.f);
-                    int i5 = this.c;
-                    int round2 = Math.round(A * (this.e - i5)) + i5;
-                    this.k = round2;
-                    int min2 = Math.min(round2, this.i);
-                    this.k = min2;
-                    int max = Math.max(min2, this.h);
-                    this.k = max;
-                    if (this.j == this.d && max == this.e) {
-                        this.q = true;
+    public static Serializable h(int i, d38 d38Var) {
+        if (i != 0) {
+            boolean z = false;
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        if (i != 8) {
+                            if (i != 10) {
+                                if (i != 11) {
+                                    return null;
+                                }
+                                Date date = new Date((long) Double.longBitsToDouble(d38Var.u()));
+                                d38Var.O(2);
+                                return date;
+                            }
+                            int E = d38Var.E();
+                            ArrayList arrayList = new ArrayList(E);
+                            for (int i2 = 0; i2 < E; i2++) {
+                                Serializable h = h(d38Var.A(), d38Var);
+                                if (h != null) {
+                                    arrayList.add(h);
+                                }
+                            }
+                            return arrayList;
+                        }
+                        return i(d38Var);
                     }
+                    HashMap hashMap = new HashMap();
+                    while (true) {
+                        String j = j(d38Var);
+                        int A = d38Var.A();
+                        if (A == 9) {
+                            return hashMap;
+                        }
+                        Serializable h2 = h(A, d38Var);
+                        if (h2 != null) {
+                            hashMap.put(j, h2);
+                        }
+                    }
+                } else {
+                    return j(d38Var);
                 }
-                return true;
-            }
-            float f4 = currentAnimationTimeMillis * this.n;
-            DecelerateInterpolator decelerateInterpolator = this.r;
-            if (decelerateInterpolator == null) {
-                interpolation = e(f4);
             } else {
-                interpolation = decelerateInterpolator.getInterpolation(f4);
+                if (d38Var.A() == 1) {
+                    z = true;
+                }
+                return Boolean.valueOf(z);
             }
-            this.j = Math.round(this.o * interpolation) + this.b;
-            this.k = Math.round(interpolation * this.p) + this.c;
-            return true;
+        } else {
+            return Double.valueOf(Double.longBitsToDouble(d38Var.u()));
         }
-        this.j = this.d;
-        this.k = this.e;
-        this.q = true;
-        return true;
     }
 
-    public final void c(int r10, int r11, int r12, int r13, int r14, int r15, int r16, int r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xz9.c(int, int, int, int, int, int, int, int):void");
+    public static HashMap i(d38 d38Var) {
+        int E = d38Var.E();
+        HashMap hashMap = new HashMap(E);
+        for (int i = 0; i < E; i++) {
+            String j = j(d38Var);
+            Serializable h = h(d38Var.A(), d38Var);
+            if (h != null) {
+                hashMap.put(j, h);
+            }
+        }
+        return hashMap;
     }
 
-    public final void d(int i, int i2) {
-        this.a = false;
-        this.q = false;
-        this.m = i2;
-        this.l = AnimationUtils.currentAnimationTimeMillis();
-        this.b = 0;
-        this.c = 0;
-        this.d = 0;
-        this.e = i;
-        this.o = 0.0f;
-        this.p = i;
-        this.n = 1.0f / this.m;
+    public static String j(d38 d38Var) {
+        int H = d38Var.H();
+        int i = d38Var.b;
+        d38Var.O(H);
+        return new String(d38Var.a, i, H);
     }
 }

@@ -1,10 +1,7 @@
 package defpackage;
-
-import android.widget.Button;
-import android.widget.TextView;
-public final class ii extends TextView {
+public final class ii extends fv7 {
     @Override
-    public final CharSequence getAccessibilityClassName() {
-        return Button.class.getName();
+    public final CharSequence d(int i) {
+        return pf6.G(i, "Minutes", new Object[0]);
     }
 }

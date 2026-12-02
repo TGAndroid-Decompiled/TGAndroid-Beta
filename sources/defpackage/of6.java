@@ -1,47 +1,141 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
+import android.media.MediaCodecInfo;
+import android.media.MediaRoute2Info;
+import android.os.Build;
+import java.util.List;
 import org.telegram.tgnet.TLRPC;
-public final class of6 extends d6 {
-    public final ag6 a;
+public final class of6 implements uq6, wx4, u17, m37, kv2, k37 {
+    public final byte a;
 
-    public of6(ag6 ag6Var) {
-        this.a = ag6Var;
+    public static MediaCodecInfo.VideoCapabilities.PerformancePoint e(Object obj) {
+        return (MediaCodecInfo.VideoCapabilities.PerformancePoint) obj;
+    }
+
+    public static MediaRoute2Info f(Object obj) {
+        return (MediaRoute2Info) obj;
+    }
+
+    public static void g(int i, StringBuilder sb) {
+        sb.append(i);
+        throw new IndexOutOfBoundsException(sb.toString());
+    }
+
+    public static void h(Object obj, String str) {
+        throw new IllegalArgumentException(str + obj);
+    }
+
+    public static void i(String str) {
+        throw new IllegalArgumentException(str);
     }
 
     @Override
-    public final void b(int i) {
-        ag6 ag6Var = this.a;
-        if (i == -1) {
-            ag6Var.finishFragment();
-            return;
-        }
-        int i2 = 1;
-        if (i == 1) {
-            try {
-                TLRPC.GeoPoint geoPoint = ag6Var.J0.k.media.geo;
-                double d = geoPoint.lat;
-                double d2 = geoPoint._long;
-                ag6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
-            } catch (Exception e) {
-                zd4.g(e, true);
+    public final int a(Object obj) {
+        String str = ((mq6) obj).a;
+        if (!str.startsWith("OMX.google") && !str.startsWith("c2.android")) {
+            if (Build.VERSION.SDK_INT < 26 && str.equals("OMX.MTK.AUDIO.DECODER.RAW")) {
+                return -1;
             }
-        } else if (i == 5) {
-            ag6Var.C0(false);
-        } else if (i == 6) {
-            ag6Var.B0(null);
-        } else if ((i == 2 || i == 3 || i == 4) && ag6Var.F != null) {
-            ag6Var.D0();
-            m35 m35Var = ag6Var.F;
-            if (i != 3) {
-                if (i == 4) {
-                    i2 = 2;
-                } else {
-                    i2 = 0;
-                }
-            }
-            m35Var.j(i2);
+            return 0;
         }
+        return 1;
+    }
+
+    @Override
+    public final void accept(Object obj) {
+        ul8 ul8Var = (ul8) obj;
+        switch (this.a) {
+            case 19:
+                ul8Var.C0();
+                return;
+            case 20:
+                ul8Var.d0();
+                return;
+            case 21:
+            default:
+                ul8Var.I();
+                return;
+            case 22:
+                ul8Var.E0();
+                return;
+            case 23:
+                ul8Var.C();
+                return;
+        }
+    }
+
+    @Override
+    public final void b(t07 t07Var, int i) {
+        switch (this.a) {
+            case 14:
+                t07Var.getClass();
+                return;
+            case 15:
+                t07Var.b(i);
+                return;
+            default:
+                t07Var.getClass();
+                return;
+        }
+    }
+
+    @Override
+    public final void c(ul8 ul8Var, u07 u07Var, List list) {
+        switch (this.a) {
+            case 27:
+                ul8Var.w0(list);
+                return;
+            default:
+                ul8Var.w0(list);
+                return;
+        }
+    }
+
+    @Override
+    public final Object j(Object obj) {
+        Void r1 = (Void) obj;
+        switch (this.a) {
+            case 8:
+                return new TLRPC.TL_messageEntityBold();
+            case 9:
+                return new TLRPC.TL_messageEntityItalic();
+            case 10:
+                return new TLRPC.TL_messageEntitySpoiler();
+            default:
+                return new TLRPC.TL_messageEntityStrike();
+        }
+    }
+
+    @Override
+    public final Object l(v17 v17Var, u07 u07Var, int i) {
+        switch (this.a) {
+            case 17:
+                v17Var.getClass();
+                throw new ClassCastException();
+            case 18:
+                v17Var.getClass();
+                throw new ClassCastException();
+            case 19:
+            case 20:
+            case 22:
+            case 23:
+            default:
+                v17Var.getClass();
+                throw new ClassCastException();
+            case 21:
+                return v17Var.m(u07Var);
+            case 24:
+                v17Var.getClass();
+                throw new ClassCastException();
+            case 25:
+                kqf kqfVar = v17Var.e;
+                v17Var.q(u07Var);
+                kqfVar.getClass();
+                return eue.c(new tfa(-6));
+        }
+    }
+
+    public of6(byte b) {
+        this.a = b;
     }
 }

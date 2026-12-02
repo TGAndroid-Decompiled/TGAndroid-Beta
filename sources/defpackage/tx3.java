@@ -1,13 +1,55 @@
 package defpackage;
 
 import android.view.View;
-import android.widget.FrameLayout;
-public final class tx3 extends FrameLayout {
-    public ne0 a;
-    public int b;
+public final class tx3 implements Runnable {
+    public final int a;
+    public final int b;
+    public final wx3 c;
+
+    public tx3(wx3 wx3Var, int i, int i2) {
+        this.c = wx3Var;
+        this.a = i;
+        this.b = i2;
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec((int) Math.max(gl.M(170.0f), (gl.q.y * 0.34999996f) - gl.M(142.0f)), 1073741824));
+    public final void run() {
+        ld2 ld2Var;
+        bw1 bw1Var;
+        wx3 wx3Var = this.c;
+        wr1 wr1Var = wx3Var.I;
+        if (wx3Var.n) {
+            int i = 0;
+            while (true) {
+                if (i < wr1Var.getChildCount()) {
+                    View childAt = wr1Var.getChildAt(i);
+                    if (childAt instanceof ld2) {
+                        ld2Var = (ld2) childAt;
+                        String V1 = ld2Var.getMessageObject().V1();
+                        if (V1 == null) {
+                            V1 = ld2Var.getMessageObject().k.message;
+                        }
+                        if (ld2Var.getPhotoImage().E() && V1 != null && ld2Var.getMessageObject().e1() == this.a) {
+                            break;
+                        }
+                    }
+                    i++;
+                } else {
+                    ld2Var = null;
+                    break;
+                }
+            }
+            if (ld2Var != null && (bw1Var = wx3Var.a) != null) {
+                bw1Var.ib(ld2Var);
+                String V12 = ld2Var.getMessageObject().V1();
+                if (!mz3.a(V12) && !"🍑".equals(V12) && !"⚰".equals(V12) && !ld2Var.getMessageObject().V3() && !ld2Var.getMessageObject().F2()) {
+                    try {
+                        ld2Var.performHapticFeedback(3);
+                    } catch (Exception unused) {
+                    }
+                }
+                wx3Var.n(ld2Var, this.b, false, true);
+            }
+        }
     }
 }

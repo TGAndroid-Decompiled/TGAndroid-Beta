@@ -1,145 +1,116 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
 import android.view.View;
-import android.widget.ImageView;
-import java.util.HashSet;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class k92 extends sf0 implements xsb {
-    public int E;
-    public final ImageView s;
-    public j92 w;
-    public TLRPC.Chat x;
-    public boolean y;
+public final class k92 extends k22 {
+    public final e54 J;
+    public final mc9 K;
+    public final byte L;
+    public final vr M;
+    public int N;
 
-    public k92(Context context, atb atbVar) {
-        super(context, atbVar);
-        int i;
-        float f;
-        float f2;
-        float f3;
-        this.d.setTypeface(gl.o());
-        ImageView imageView = new ImageView(context);
-        this.s = imageView;
-        imageView.setFocusable(false);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int w0 = etb.w0(null, etb.Mi, false);
-        this.E = w0;
-        imageView.setBackground(etb.f0(w0, 1, -1));
-        imageView.setImageResource(2131232581);
-        cub.s(imageView, etb.m6, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setContentDescription(ue6.M0(2131751555, null));
-        boolean z = ue6.a0;
-        if (z) {
-            i = 3;
+    public k92(int i, w22 w22Var, stb stbVar, Context context) {
+        super(w22Var, stbVar, context);
+        this.L = i;
+        e54 e54Var = new e54(context, stbVar);
+        this.J = e54Var;
+        e54Var.setText(pf6.M0(2131747898, null));
+        e54Var.setOnTouchListener(null);
+        e54Var.setTextSize(16);
+        addView(e54Var, tye.c(-2.0f, -1));
+        e54Var.a(2131624088, 150, 150);
+        TLRPC.Chat h0 = this.d.h0();
+        if (i == 1) {
+            e54Var.setText(ne2.L(7, h0));
+        } else if (i == 3) {
+            e54Var.setText(ne2.L(18, h0));
+        } else if (i == 4) {
+            e54Var.setText(ne2.L(19, h0));
         } else {
-            i = 5;
+            e54Var.setText(ne2.L(22, h0));
         }
-        int i2 = i | 17;
-        if (z) {
-            f = 3.0f;
-        } else {
-            f = 0.0f;
-        }
-        if (z) {
-            f2 = 0.0f;
-        } else {
-            f2 = 3.0f;
-        }
-        addView(imageView, vxe.d(48, 50.0f, i2, f, 0.0f, f2, 0.0f));
-        pf0 pf0Var = this.d;
-        if (ue6.a0) {
-            f3 = 24.0f;
-        } else {
-            f3 = 0.0f;
-        }
-        pf0Var.setPadding(gl.M(f3), 0, gl.M(ue6.a0 ? 0.0f : 24.0f), 0);
+        e54Var.c();
+        mc9 mc9Var = new mc9(context, stbVar);
+        this.K = mc9Var;
+        mc9Var.setSectionsType(2);
+        mc9Var.setVerticalScrollBarEnabled(false);
+        mc9Var.setLayoutManager(new v86());
+        mc9Var.setClipToPadding(false);
+        vr vrVar = new vr(this, (byte) 4);
+        this.M = vrVar;
+        mc9Var.setAdapter(vrVar);
+        mc9Var.setPadding(0, 0, 0, ol.M(48.0f));
+        mc9Var.setOnScrollListener(new y(this, (byte) 24));
+        addView(mc9Var, tye.c(-1.0f, -1));
+        a(mc9Var);
     }
 
-    public final void f(TLRPC.Chat chat, int i, boolean z, int i2) {
-        String str;
+    @Override
+    public final void N(int i, int i2) {
         int i3;
-        String M0;
-        String str2;
-        this.y = z;
-        this.x = chat;
-        bc0 bc0Var = this.b;
-        bc0Var.p(chat);
-        int M = gl.M(20.0f);
-        ne0 ne0Var = this.c;
-        ne0Var.setRoundRadius(M);
-        ne0Var.g(chat, bc0Var);
-        String str3 = chat.title;
-        pf0 pf0Var = this.d;
-        pf0Var.k(yw3.m(str3, pf0Var.getPaint().getFontMetricsInt(), false, null, 0));
-        boolean V = ae2.V(chat);
-        if (z) {
-            if (i2 >= 1) {
-                if (V) {
-                    str2 = "Subscribers";
-                } else {
-                    str2 = "Members";
-                }
-                M0 = ue6.G(i2, str2, new Object[0]);
-            } else {
-                if (V) {
-                    i3 = 2131751347;
-                } else {
-                    i3 = 2131754872;
-                }
-                M0 = ue6.M0(i3, null);
-            }
-            setSubtitle(M0);
+        w22 w22Var = this.d;
+        int i4 = 0;
+        int max = Math.max(0, i2 - w22Var.N0());
+        if (this.N != max) {
+            this.N = max;
+            this.M.f();
+        }
+        if (w22Var.l()) {
+            i3 = (int) (i2 / 3.5f);
         } else {
-            if (V) {
-                str = "BoostingChannelWillReceiveBoost";
-            } else {
-                str = "BoostingGroupWillReceiveBoost";
-            }
-            setSubtitle(ue6.G(i, str, new Object[0]));
+            i3 = (i2 / 5) << 1;
         }
-        cub.W(this.e, etb.r5, this.a);
-        setDivider(true);
-        ImageView imageView = this.s;
-        if (z) {
-            imageView.setVisibility(0);
-        } else {
-            imageView.setVisibility(4);
+        int M = i3 - ol.M(52.0f);
+        if (M >= 0) {
+            i4 = M;
         }
-        imageView.setOnClickListener(new fc1(this, chat, (byte) 14));
-    }
-
-    public TLRPC.Chat getChat() {
-        return this.x;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.s.measure(View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), 1073741824));
-    }
-
-    public void setChatDeleteListener(j92 j92Var) {
-        this.w = j92Var;
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            int w0 = etb.w0(null, etb.Mi, false);
-            ImageView imageView = this.s;
-            if (imageView != null && w0 != this.E) {
-                this.E = w0;
-                etb.F1(imageView.getBackground(), w0, true);
-                imageView.invalidate();
-            }
-        } catch (Exception e) {
-            zd4.g(e, true);
+        mc9 mc9Var = this.K;
+        if (mc9Var.getPaddingTop() != i4) {
+            mc9Var.setPadding(ol.M(6.0f), i4, ol.M(6.0f), ol.M(48.0f));
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public int getCurrentItemTop() {
+        mc9 mc9Var = this.K;
+        if (mc9Var.getChildCount() <= 0) {
+            return Integer.MAX_VALUE;
+        }
+        int i = 0;
+        View childAt = mc9Var.getChildAt(0);
+        wb9 wb9Var = (wb9) mc9Var.H(childAt);
+        int top = childAt.getTop() - ol.M(8.0f);
+        if (top > 0 && wb9Var != null && wb9Var.b() == 0) {
+            i = top;
+        }
+        if (top < 0 || wb9Var == null || wb9Var.b() != 0) {
+            top = i;
+        }
+        e54 e54Var = this.J;
+        e54Var.setTranslationY(((((getMeasuredHeight() - top) - ol.M(50.0f)) - e54Var.getMeasuredHeight()) / 2) + top);
+        return ol.M(12.0f) + top;
+    }
+
+    @Override
+    public int getFirstOffset() {
+        return ol.M(4.0f) + getListTopPadding();
+    }
+
+    @Override
+    public int getListTopPadding() {
+        return this.K.getPaddingTop();
+    }
+
+    @Override
+    public final void j(ArrayList arrayList) {
+        arrayList.add(this.J);
+    }
+
+    @Override
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        this.d.d.invalidate();
     }
 }

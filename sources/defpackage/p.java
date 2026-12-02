@@ -2,17 +2,17 @@ package defpackage;
 
 import android.app.Activity;
 import org.telegram.ui.Wallet.c;
-public final class p implements ohc {
+public final class p implements jic {
     public final byte a;
     public final Object b;
     public final Object c;
     public final Object d;
 
-    public p(qq7 qq7Var, String str, ah7 ah7Var, Activity activity) {
+    public p(gr7 gr7Var, String str, uh7 uh7Var, Activity activity) {
         this.a = (byte) 22;
-        this.b = qq7Var;
+        this.b = gr7Var;
         this.c = str;
-        this.d = ah7Var;
+        this.d = uh7Var;
     }
 
     @Override
@@ -27,9 +27,9 @@ public final class p implements ohc {
         this.d = obj3;
     }
 
-    public p(c cVar, zu0 zu0Var, String str, String str2) {
+    public p(c cVar, lv0 lv0Var, String str, String str2) {
         this.a = (byte) 16;
-        this.b = zu0Var;
+        this.b = lv0Var;
         this.c = str;
         this.d = str2;
     }

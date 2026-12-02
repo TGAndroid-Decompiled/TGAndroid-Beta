@@ -1,17 +1,8 @@
 package defpackage;
-public final class g5e implements hv7 {
-    public static final g5e a = new Object();
-
-    static {
-        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class g5e {
+    public static lr2 a() {
+        ?? pz5Var = new pz5(true);
+        pz5Var.y(null);
+        return pz5Var;
     }
 }

@@ -1,325 +1,247 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.os.Handler;
-import android.view.Gravity;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.widget.HeaderViewListAdapter;
-import android.widget.ListAdapter;
-import android.widget.PopupWindow;
+import androidx.car.app.model.CarIcon;
+import androidx.core.graphics.drawable.IconCompat;
+import java.lang.reflect.Array;
+import java.nio.charset.Charset;
+import java.nio.charset.CharsetEncoder;
 import java.util.ArrayList;
-import java.util.WeakHashMap;
-public final class td1 extends t57 implements View.OnKeyListener, PopupWindow.OnDismissListener {
-    public View E;
-    public View F;
-    public int G;
-    public boolean H;
-    public boolean I;
-    public int J;
-    public int K;
-    public boolean M;
-    public c67 N;
-    public ViewTreeObserver O;
-    public u57 P;
-    public boolean Q;
-    public final Context b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public final Handler f;
-    public final ArrayList h = new ArrayList();
-    public final ArrayList n = new ArrayList();
-    public final tp r = new tp(this, (byte) 2);
-    public final wc s = new wc(this, (byte) 5);
-    public final vr9 w = new vr9(this, (byte) 14);
-    public int x = 0;
-    public int y = 0;
-    public boolean L = false;
+public final class td1 implements av3 {
+    public static final td1 c = new td1(new int[]{1, 2});
+    public final byte a = 1;
+    public final int[] b;
 
-    public td1(Context context, View view, int i, boolean z) {
-        this.b = context;
-        this.E = view;
-        this.d = i;
-        this.e = z;
-        WeakHashMap weakHashMap = pmc.a;
-        this.G = view.getLayoutDirection() != 1 ? 1 : 0;
-        Resources resources = context.getResources();
-        this.c = Math.max(resources.getDisplayMetrics().widthPixels / 2, resources.getDimensionPixelSize(2131165207));
-        this.f = new Handler();
-    }
-
-    @Override
-    public final boolean a() {
-        ArrayList arrayList = this.n;
-        if (arrayList.size() <= 0 || !((sd1) arrayList.get(0)).a.P.isShowing()) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean b(djb djbVar) {
-        ArrayList arrayList = this.n;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            sd1 sd1Var = (sd1) obj;
-            if (djbVar == sd1Var.b) {
-                sd1Var.a.c.requestFocus();
-                return true;
-            }
-        }
-        if (!djbVar.hasVisibleItems()) {
-            return false;
-        }
-        l(djbVar);
-        c67 c67Var = this.N;
-        if (c67Var != null) {
-            c67Var.L(djbVar);
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final void dismiss() {
-        ArrayList arrayList = this.n;
-        int size = arrayList.size();
-        if (size > 0) {
-            sd1[] sd1VarArr = (sd1[]) arrayList.toArray(new sd1[size]);
-            for (int i = size - 1; i >= 0; i--) {
-                sd1 sd1Var = sd1VarArr[i];
-                if (sd1Var.a.P.isShowing()) {
-                    sd1Var.a.dismiss();
-                }
-            }
-        }
-    }
-
-    @Override
-    public final ct3 e() {
-        ArrayList arrayList = this.n;
-        if (arrayList.isEmpty()) {
-            return null;
-        }
-        return ((sd1) m00.g(1, arrayList)).a.c;
-    }
-
-    @Override
-    public final void f(j57 j57Var, boolean z) {
+    public td1(String str, Charset charset) {
         int i;
-        ArrayList arrayList = this.n;
-        int size = arrayList.size();
-        int i2 = 0;
-        while (true) {
-            if (i2 < size) {
-                if (j57Var == ((sd1) arrayList.get(i2)).b) {
-                    break;
+        int i2;
+        zu3 zu3Var = new zu3(str, charset);
+        CharsetEncoder[] charsetEncoderArr = zu3Var.a;
+        int i3 = 0;
+        int i4 = -1;
+        if (charsetEncoderArr.length == 1) {
+            this.b = new int[str.length()];
+            while (i3 < this.b.length) {
+                char charAt = str.charAt(i3);
+                int[] iArr = this.b;
+                if (charAt == 65535) {
+                    charAt = 1000;
                 }
-                i2++;
-            } else {
-                i2 = -1;
-                break;
+                iArr[i3] = charAt;
+                i3++;
+            }
+            return;
+        }
+        int length = str.length();
+        kk7[][] kk7VarArr = (kk7[][]) Array.newInstance(kk7.class, length + 1, charsetEncoderArr.length);
+        c(str, zu3Var, kk7VarArr, 0, null);
+        for (int i5 = 1; i5 <= length; i5++) {
+            for (int i6 = 0; i6 < charsetEncoderArr.length; i6++) {
+                kk7 kk7Var = kk7VarArr[i5][i6];
+                if (kk7Var != null && i5 < length) {
+                    c(str, zu3Var, kk7VarArr, i5, kk7Var);
+                }
+            }
+            for (int i7 = 0; i7 < charsetEncoderArr.length; i7++) {
+                kk7VarArr[i5 - 1][i7] = null;
             }
         }
-        if (i2 >= 0) {
-            int i3 = i2 + 1;
-            if (i3 < arrayList.size()) {
-                ((sd1) arrayList.get(i3)).b.c(false);
+        int i8 = Integer.MAX_VALUE;
+        for (int i9 = 0; i9 < charsetEncoderArr.length; i9++) {
+            kk7 kk7Var2 = kk7VarArr[length][i9];
+            if (kk7Var2 != null && (i2 = kk7Var2.d) < i8) {
+                i4 = i9;
+                i8 = i2;
             }
-            sd1 sd1Var = (sd1) arrayList.remove(i2);
-            j57 j57Var2 = sd1Var.b;
-            b67 b67Var = sd1Var.a;
-            mp mpVar = b67Var.P;
-            j57Var2.r(this);
-            if (this.Q) {
-                x57.b(mpVar, null);
-                mpVar.setAnimationStyle(0);
-            }
-            b67Var.dismiss();
-            int size2 = arrayList.size();
-            if (size2 > 0) {
-                this.G = ((sd1) arrayList.get(size2 - 1)).c;
-            } else {
-                View view = this.E;
-                WeakHashMap weakHashMap = pmc.a;
-                if (view.getLayoutDirection() == 1) {
+        }
+        if (i4 >= 0) {
+            ArrayList arrayList = new ArrayList();
+            kk7 kk7Var3 = kk7VarArr[length][i4];
+            while (kk7Var3 != null) {
+                kk7 kk7Var4 = kk7Var3.c;
+                int i10 = kk7Var3.b;
+                char c2 = kk7Var3.a;
+                if (c2 == 1000) {
+                    arrayList.add(0, 1000);
+                } else {
+                    byte[] bytes = String.valueOf(c2).getBytes(charsetEncoderArr[i10].charset());
+                    for (int length2 = bytes.length - 1; length2 >= 0; length2--) {
+                        arrayList.add(0, Integer.valueOf(bytes[length2] & 255));
+                    }
+                }
+                if (kk7Var4 == null) {
                     i = 0;
                 } else {
-                    i = 1;
+                    i = kk7Var4.b;
                 }
-                this.G = i;
+                if (i != i10) {
+                    arrayList.add(0, Integer.valueOf(kl1.a(charsetEncoderArr[i10].charset()).a[0] + 256));
+                }
+                kk7Var3 = kk7Var4;
             }
-            if (size2 == 0) {
-                dismiss();
-                c67 c67Var = this.N;
-                if (c67Var != null) {
-                    c67Var.f(j57Var, true);
-                }
-                ViewTreeObserver viewTreeObserver = this.O;
-                if (viewTreeObserver != null) {
-                    if (viewTreeObserver.isAlive()) {
-                        this.O.removeGlobalOnLayoutListener(this.r);
-                    }
-                    this.O = null;
-                }
-                this.F.removeOnAttachStateChangeListener(this.s);
-                this.P.onDismiss();
-            } else if (z) {
-                ((sd1) arrayList.get(0)).b.c(false);
-            }
-        }
-    }
-
-    @Override
-    public final void g(c67 c67Var) {
-        this.N = c67Var;
-    }
-
-    @Override
-    public final void h() {
-        if (!a()) {
-            ArrayList arrayList = this.h;
             int size = arrayList.size();
-            boolean z = false;
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                u((j57) obj);
+            int[] iArr2 = new int[size];
+            while (i3 < size) {
+                iArr2[i3] = ((Integer) arrayList.get(i3)).intValue();
+                i3++;
             }
-            arrayList.clear();
-            View view = this.E;
-            this.F = view;
-            if (view != null) {
-                if (this.O == null) {
-                    z = true;
-                }
-                ViewTreeObserver viewTreeObserver = view.getViewTreeObserver();
-                this.O = viewTreeObserver;
-                if (z) {
-                    viewTreeObserver.addOnGlobalLayoutListener(this.r);
-                }
-                this.F.addOnAttachStateChangeListener(this.s);
-            }
+            this.b = iArr2;
+            return;
         }
+        knb.g(jg4.y("Failed to encode \"", str, "\""));
+        throw null;
     }
 
-    @Override
-    public final void j() {
-        ArrayList arrayList = this.n;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ListAdapter adapter = ((sd1) obj).a.c.getAdapter();
-            if (adapter instanceof HeaderViewListAdapter) {
-                adapter = ((HeaderViewListAdapter) adapter).getWrappedAdapter();
-            }
-            ((g57) adapter).notifyDataSetChanged();
-        }
-    }
-
-    @Override
-    public final void l(j57 j57Var) {
-        j57Var.b(this, this.b);
-        if (a()) {
-            u(j57Var);
+    public static void c(String str, zu3 zu3Var, kk7[][] kk7VarArr, int i, kk7 kk7Var) {
+        char charAt = str.charAt(i);
+        CharsetEncoder[] charsetEncoderArr = zu3Var.a;
+        int length = charsetEncoderArr.length;
+        int i2 = zu3Var.b;
+        if (i2 >= 0 && (charAt == 65535 || charsetEncoderArr[i2].canEncode(String.valueOf(charAt)))) {
+            length = i2 + 1;
         } else {
-            this.h.add(j57Var);
+            i2 = 0;
         }
-    }
-
-    @Override
-    public final void n(View view) {
-        if (this.E != view) {
-            this.E = view;
-            int i = this.x;
-            WeakHashMap weakHashMap = pmc.a;
-            this.y = Gravity.getAbsoluteGravity(i, view.getLayoutDirection());
-        }
-    }
-
-    @Override
-    public final void o(boolean z) {
-        this.L = z;
-    }
-
-    @Override
-    public final void onDismiss() {
-        sd1 sd1Var;
-        ArrayList arrayList = this.n;
-        int size = arrayList.size();
-        int i = 0;
-        while (true) {
-            if (i < size) {
-                sd1Var = (sd1) arrayList.get(i);
-                if (!sd1Var.a.P.isShowing()) {
-                    break;
+        while (i2 < length) {
+            if (charAt == 65535 || charsetEncoderArr[i2].canEncode(String.valueOf(charAt))) {
+                kk7 kk7Var2 = new kk7(charAt, zu3Var, i2, kk7Var);
+                kk7[] kk7VarArr2 = kk7VarArr[i + 1];
+                kk7 kk7Var3 = kk7VarArr2[i2];
+                if (kk7Var3 == null || kk7Var3.d > kk7Var2.d) {
+                    kk7VarArr2[i2] = kk7Var2;
                 }
-                i++;
-            } else {
-                sd1Var = null;
-                break;
+            }
+            i2++;
+        }
+    }
+
+    @Override
+    public final int a(int i) {
+        if (i >= 0) {
+            int[] iArr = this.b;
+            if (i < iArr.length) {
+                if (b(i)) {
+                    return iArr[i] - 256;
+                }
+                of6.i(jg4.n(i, "value at ", " is not an ECI but a character"));
+                return 0;
             }
         }
-        if (sd1Var != null) {
-            sd1Var.b.c(false);
-        }
+        xt3.g(String.valueOf(i));
+        return 0;
     }
 
     @Override
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        if (keyEvent.getAction() == 1 && i == 82) {
-            dismiss();
-            return true;
+    public final boolean b(int i) {
+        if (i >= 0) {
+            int[] iArr = this.b;
+            if (i < iArr.length) {
+                int i2 = iArr[i];
+                if (i2 > 255 && i2 <= 999) {
+                    return true;
+                }
+                return false;
+            }
         }
+        xt3.g(String.valueOf(i));
         return false;
     }
 
     @Override
-    public final void p(int i) {
-        if (this.x != i) {
-            this.x = i;
-            View view = this.E;
-            WeakHashMap weakHashMap = pmc.a;
-            this.y = Gravity.getAbsoluteGravity(i, view.getLayoutDirection());
+    public final char charAt(int i) {
+        if (i >= 0) {
+            int[] iArr = this.b;
+            if (i < iArr.length) {
+                if (!b(i)) {
+                    if (i >= 0 && i < iArr.length) {
+                        int i2 = iArr[i];
+                        if (i2 == 1000) {
+                            return (char) 65535;
+                        }
+                        return (char) i2;
+                    }
+                    xt3.g(String.valueOf(i));
+                    return (char) 0;
+                }
+                of6.i(jg4.n(i, "value at ", " is not a character but an ECI"));
+                return (char) 0;
+            }
+        }
+        xt3.g(String.valueOf(i));
+        return (char) 0;
+    }
+
+    public final void d(CarIcon carIcon) {
+        if (carIcon != null && carIcon.getType() == 1) {
+            IconCompat icon = carIcon.getIcon();
+            if (icon != null) {
+                int i = icon.i();
+                for (int i2 : this.b) {
+                    if (i == i2) {
+                        if (i == 4 && !"content".equalsIgnoreCase(icon.j().getScheme())) {
+                            of6.h(icon, "Unsupported URI scheme for: ");
+                            return;
+                        }
+                        return;
+                    }
+                }
+                of6.i(dn9.k(i, "Custom icon type is not allowed: "));
+                return;
+            }
+            knb.g("Custom icon does not have a backing IconCompat");
         }
     }
 
     @Override
-    public final void q(int i) {
-        this.H = true;
-        this.J = i;
+    public final int length() {
+        return this.b.length;
     }
 
     @Override
-    public final void r(PopupWindow.OnDismissListener onDismissListener) {
-        this.P = (u57) onDismissListener;
+    public final CharSequence subSequence(int i, int i2) {
+        if (i >= 0 && i <= i2 && i2 <= this.b.length) {
+            StringBuilder sb = new StringBuilder();
+            while (i < i2) {
+                if (!b(i)) {
+                    sb.append(charAt(i));
+                    i++;
+                } else {
+                    of6.i(jg4.n(i, "value at ", " is not a character but an ECI"));
+                    return null;
+                }
+            }
+            return sb;
+        }
+        xt3.g(String.valueOf(i));
+        return null;
     }
 
-    @Override
-    public final void s(boolean z) {
-        this.M = z;
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                StringBuilder sb = new StringBuilder();
+                for (int i = 0; i < this.b.length; i++) {
+                    if (i > 0) {
+                        sb.append(", ");
+                    }
+                    if (b(i)) {
+                        sb.append("ECI(");
+                        sb.append(a(i));
+                        sb.append(')');
+                    } else if (charAt(i) < 128) {
+                        sb.append('\'');
+                        sb.append(charAt(i));
+                        sb.append('\'');
+                    } else {
+                        sb.append((int) charAt(i));
+                    }
+                }
+                return sb.toString();
+            default:
+                return super.toString();
+        }
     }
 
-    @Override
-    public final void t(int i) {
-        this.I = true;
-        this.K = i;
-    }
-
-    public final void u(defpackage.j57 r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.td1.u(j57):void");
+    public td1(int[] iArr) {
+        this.b = iArr;
     }
 }

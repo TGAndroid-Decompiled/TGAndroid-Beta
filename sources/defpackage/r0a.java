@@ -1,83 +1,83 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class r0a extends toe {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final ArrayList f;
-    public final int g;
-    public final int h;
-    public final ArrayList i;
-    public final v0a j;
+import android.content.ComponentName;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.util.Log;
+public final class r0a implements ServiceConnection {
+    public ap5 a;
+    public final s0a b;
 
-    public r0a(v0a v0aVar, int i, int i2, int i3, int i4, int i5, ArrayList arrayList, int i6, int i7, ArrayList arrayList2) {
-        this.j = v0aVar;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = arrayList;
-        this.g = i6;
-        this.h = i7;
-        this.i = arrayList2;
+    public r0a(s0a s0aVar) {
+        this.b = s0aVar;
     }
 
-    @Override
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
-    }
-
-    @Override
-    public final boolean b(int i, int i2) {
-        z77 z77Var;
-        v0a v0aVar = this.j;
-        if (i >= 0 && i2 >= 0) {
-            if (i != this.b || i2 != v0aVar.s) {
-                if (i == this.c && i2 == v0aVar.y) {
-                    return true;
-                }
-            } else {
-                return true;
-            }
-        }
-        z77 z77Var2 = null;
-        int i3 = this.d;
-        if (i >= i3 && i < this.e) {
-            z77Var = (z77) this.f.get(i - i3);
-        } else {
-            int i4 = this.g;
-            if (i >= i4 && i < this.h) {
-                z77Var = (z77) this.i.get(i - i4);
-            } else {
-                z77Var = null;
-            }
-        }
-        int i5 = v0aVar.w;
-        if (i2 >= i5 && i2 < v0aVar.x) {
-            z77Var2 = (z77) v0aVar.e.get(i2 - i5);
-        } else {
-            int i6 = v0aVar.E;
-            if (i2 >= i6 && i2 < v0aVar.F) {
-                z77Var2 = (z77) v0aVar.f.get(i2 - i6);
-            }
-        }
-        if (z77Var2 != null && z77Var != null && z77Var2.F0() != null && z77Var.F0() != null && z77Var2.F0().id == z77Var.F0().id) {
+    public final boolean a() {
+        if (this.a != null) {
             return true;
         }
         return false;
     }
 
-    @Override
-    public final int c() {
-        return this.j.r;
+    public final boolean b(Intent intent, Bundle bundle) {
+        boolean z;
+        ap5 ap5Var = this.a;
+        if (ap5Var != null) {
+            yo5 yo5Var = (yo5) ap5Var;
+            Parcel obtain = Parcel.obtain();
+            obtain.writeInterfaceToken("com.google.android.search.verification.api.ISearchActionVerificationService");
+            int i = jm2.a;
+            if (intent == null) {
+                obtain.writeInt(0);
+            } else {
+                obtain.writeInt(1);
+                intent.writeToParcel(obtain, 0);
+            }
+            obtain.writeInt(1);
+            bundle.writeToParcel(obtain, 0);
+            Parcel a = yo5Var.a(obtain, 1);
+            if (a.readInt() != 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            a.recycle();
+            if (z) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final int d() {
-        return this.a;
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        ap5 yo5Var;
+        if (this.b.a) {
+            Log.d("SAVerificationClientS", "onServiceConnected");
+        }
+        int i = zo5.a;
+        if (iBinder == null) {
+            yo5Var = null;
+        } else {
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.search.verification.api.ISearchActionVerificationService");
+            if (queryLocalInterface instanceof ap5) {
+                yo5Var = (ap5) queryLocalInterface;
+            } else {
+                yo5Var = new yo5(iBinder);
+            }
+        }
+        this.a = yo5Var;
+    }
+
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+        this.a = null;
+        if (this.b.a) {
+            Log.d("SAVerificationClientS", "onServiceDisconnected");
+        }
     }
 }

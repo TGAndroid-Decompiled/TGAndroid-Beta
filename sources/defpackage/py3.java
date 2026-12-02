@@ -1,144 +1,179 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
+import android.os.Bundle;
+import android.util.Pair;
+import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.concurrent.locks.ReentrantReadWriteLock;
-public final class py3 {
-    public static final Object i = new Object();
-    public static volatile py3 j;
-    public final ReentrantReadWriteLock a;
-    public final qs b;
-    public volatile byte c;
-    public final Handler d;
-    public final sj e;
-    public final oy3 f;
-    public final boolean g;
-    public final kc3 h;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.FiltersSetupActivity;
+import org.telegram.ui.LaunchActivity;
+public final class py3 implements RequestDelegate {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public py3(vp4 vp4Var) {
-        ReentrantReadWriteLock reentrantReadWriteLock = new ReentrantReadWriteLock();
-        this.a = reentrantReadWriteLock;
-        this.c = (byte) 3;
-        oy3 oy3Var = vp4Var.a;
-        this.f = oy3Var;
-        boolean z = vp4Var.b;
-        this.g = z;
-        this.h = vp4Var.c;
-        this.d = new Handler(Looper.getMainLooper());
-        this.b = new qs(0);
-        sj sjVar = new sj(this);
-        this.e = sjVar;
-        reentrantReadWriteLock.writeLock().lock();
-        if (!z) {
-            try {
-                this.c = (byte) 0;
-            } catch (Throwable th) {
-                this.a.writeLock().unlock();
-                throw th;
-            }
-        }
-        reentrantReadWriteLock.writeLock().unlock();
-        if (b() == 0) {
-            try {
-                oy3Var.b(new ly3(sjVar));
-            } catch (Throwable th2) {
-                d(th2);
-            }
-        }
+    public py3(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public static py3 a() {
-        py3 py3Var;
-        boolean z;
-        synchronized (i) {
-            py3Var = j;
-            if (py3Var != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (!z) {
-                throw new IllegalStateException("EmojiCompat is not initialized.\n\nYou must initialize EmojiCompat prior to referencing the EmojiCompat instance.\n\nThe most likely cause of this error is disabling the EmojiCompatInitializer\neither explicitly in AndroidManifest.xml, or by including\nandroidx.emoji2:emoji2-bundled.\n\nAutomatic initialization is typically performed by EmojiCompatInitializer. If\nyou are not expecting to initialize EmojiCompat manually in your application,\nplease check to ensure it has not been removed from your APK's manifest. You can\ndo this in Android Studio using Build > Analyze APK.\n\nIn the APK Analyzer, ensure that the startup entry for\nEmojiCompatInitializer and InitializationProvider is present in\n AndroidManifest.xml. If it is missing or contains tools:node=\"remove\", and you\nintend to use automatic configuration, verify:\n\n  1. Your application does not include emoji2-bundled\n  2. All modules do not contain an exclusion manifest rule for\n     EmojiCompatInitializer or InitializationProvider. For more information\n     about manifest exclusions see the documentation for the androidx startup\n     library.\n\nIf you intend to use emoji2-bundled, please call EmojiCompat.init. You can\nlearn more in the documentation for BundledEmojiCompatConfig.\n\nIf you intended to perform manual configuration, it is recommended that you call\nEmojiCompat.init immediately on application startup.\n\nIf you still cannot resolve this issue, please open a bug with your specific\nconfiguration to help improve error message.");
-            }
-        }
-        return py3Var;
-    }
-
-    public final int b() {
-        this.a.readLock().lock();
-        try {
-            return this.c;
-        } finally {
-            this.a.readLock().unlock();
-        }
-    }
-
-    public final void c() {
-        boolean z;
-        if (this.g) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            if (b() == 1) {
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ol.d3(new dx2((qy3) obj2, (String) obj, tLObject, (byte) 19));
                 return;
-            }
-            this.a.writeLock().lock();
-            try {
-                if (this.c == 0) {
+            case 1:
+                ol.d3(new c24((bh4) obj2, (pd) obj, (byte) 24));
+                return;
+            case 2:
+                ol.d3(new c24((hi4) obj2, (pd) obj, (byte) 28));
+                return;
+            case 3:
+                ol.d3(new ph4((bi4) obj2, tL_error, (zh4) obj, (byte) 1));
+                return;
+            case 4:
+                FiltersSetupActivity filtersSetupActivity = (FiltersSetupActivity) obj2;
+                filtersSetupActivity.getClass();
+                ol.d3(new ji4(filtersSetupActivity, (TLRPC.TL_messages_toggleDialogFilterTags) obj, (byte) 2));
+                return;
+            case 5:
+                ol.d3(new cp1((iq4) obj2, tL_error, tLObject, (qic) obj, false, (byte) 20));
+                return;
+            case 6:
+                ol.d3(new ji4((iq4) obj2, (Pair) obj, (byte) 8));
+                return;
+            case 7:
+                ol.d3(new ph4((byte) 8, (rw4) obj2, (zg7) obj, tLObject));
+                return;
+            case 8:
+                ol.d3(new ph4((k05) obj2, (String) obj, tLObject, (byte) 9));
+                return;
+            case 9:
+                ol.d3(new z95((oc5) obj2, tL_error, tLObject, (String) obj, (byte) 3));
+                return;
+            case 10:
+                dh5 dh5Var = (dh5) obj2;
+                if (Objects.equals(dh5Var.a.e, (String) obj)) {
+                    ol.d3(new ji4(dh5Var, tLObject, (byte) 26));
                     return;
                 }
-                this.c = (byte) 0;
-                this.a.writeLock().unlock();
-                sj sjVar = this.e;
-                py3 py3Var = (py3) sjVar.b;
-                try {
-                    py3Var.f.b(new ly3(sjVar));
-                    return;
-                } catch (Throwable th) {
-                    py3Var.d(th);
+                return;
+            case 11:
+                ol.d3(new z95((mh5) obj2, tL_error, tLObject, (TLRPC.TL_channels_getParticipants) obj, (byte) 6));
+                return;
+            case 12:
+                tv5 tv5Var = (tv5) obj2;
+                String str = (String) obj;
+                if (tLObject instanceof Vector) {
+                    Vector vector = (Vector) tLObject;
+                    if (!vector.objects.isEmpty()) {
+                        TLRPC.LangPackString langPackString = (TLRPC.LangPackString) vector.objects.get(0);
+                        if (langPackString instanceof TLRPC.TL_langPackString) {
+                            ol.d3(new ph4(tv5Var, (TLRPC.TL_langPackString) langPackString, str, (byte) 27));
+                            return;
+                        }
+                        return;
+                    }
                     return;
                 }
-            } finally {
-                this.a.writeLock().unlock();
-            }
-        }
-        rmb.g("Set metadataLoadStrategy to LOAD_STRATEGY_MANUAL to execute manual loading");
-    }
-
-    public final void d(Throwable th) {
-        ArrayList arrayList = new ArrayList();
-        this.a.writeLock().lock();
-        try {
-            this.c = (byte) 2;
-            arrayList.addAll(this.b);
-            this.b.clear();
-            this.a.writeLock().unlock();
-            this.d.post(new ny3(arrayList, this.c, th));
-        } catch (Throwable th2) {
-            this.a.writeLock().unlock();
-            throw th2;
-        }
-    }
-
-    public final java.lang.CharSequence e(int r11, int r12, java.lang.CharSequence r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.py3.e(int, int, java.lang.CharSequence):java.lang.CharSequence");
-    }
-
-    public final void f(my3 my3Var) {
-        c2f.a(my3Var, "initCallback cannot be null");
-        this.a.writeLock().lock();
-        try {
-            if (this.c != 1 && this.c != 2) {
-                this.b.add(my3Var);
-            } else {
-                this.d.post(new ny3(Arrays.asList(my3Var), this.c, null));
-            }
-        } finally {
-            this.a.writeLock().unlock();
+                return;
+            case 13:
+                String str2 = LaunchActivity.C1;
+                ol.d3(new z95((pd) obj2, tLObject, (u8) obj, tL_error, (byte) 10));
+                return;
+            case 14:
+                String str3 = LaunchActivity.C1;
+                ol.d3(new pw5((LaunchActivity) obj2, tLObject, (wtb) obj, false, (byte) 5));
+                return;
+            case 15:
+                ol.d3(new z95((g96) obj2, (TLRPC.TL_chatInviteExported) obj, tL_error, tLObject, (byte) 11));
+                return;
+            case 16:
+                ol.d3(new pw5((ca6) obj2, tLObject, (String) obj, false, (byte) 11));
+                return;
+            case 17:
+                ol.d3(new pw5((z96) obj2, tLObject, (TLRPC.User) obj, false, (byte) 12));
+                return;
+            case 18:
+                ol.d3(new z95((z96) obj2, tLObject, (HashSet) obj, tL_error, (byte) 13));
+                return;
+            case 19:
+                sl6 sl6Var = (sl6) obj2;
+                Bundle bundle = (Bundle) obj;
+                if (tLObject != null && !(((TLRPC.auth_SentCode) tLObject).type instanceof TLRPC.TL_auth_sentCodeTypeFirebaseSms)) {
+                    ol.d3(new pw5(sl6Var, bundle, tLObject, (byte) 21));
+                    return;
+                } else {
+                    ol.d3(new ki6(sl6Var, (byte) 2));
+                    return;
+                }
+            case 20:
+                ol.d3(new z95((xj6) obj2, tLObject, (String) obj, tL_error, (byte) 17));
+                return;
+            case 21:
+                ol.d3(new pw5((vk6) obj2, tL_error, (TL_account.confirmPhone) obj, (byte) 25));
+                return;
+            case 22:
+                ol.d3(new jl6((rl6) obj2, tLObject, (HashMap) obj, (byte) 0));
+                return;
+            case 23:
+                ol.d3(new z95((rl6) obj2, tL_error, tLObject, (String) obj, (byte) 21));
+                return;
+            case 24:
+                hw6 hw6Var = (hw6) obj2;
+                TLRPC.TL_messages_saveGif tL_messages_saveGif = (TLRPC.TL_messages_saveGif) obj;
+                if (tL_error != null && qf4.r(tL_error.text)) {
+                    hw6Var.getFileRefController().u(new Object[]{tL_messages_saveGif}, "gif");
+                    return;
+                }
+                return;
+            case 25:
+                ol.d3(new jl6((hw6) obj2, tLObject, (TLRPC.Document) obj, (byte) 6));
+                return;
+            case 26:
+                hw6 hw6Var2 = (hw6) obj2;
+                c05 c05Var = (c05) obj;
+                int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+                if (tLObject instanceof TLRPC.TL_attachMenuBotsNotModified) {
+                    hw6Var2.x1(null, 0L, currentTimeMillis, false);
+                } else if (tLObject instanceof TLRPC.TL_attachMenuBots) {
+                    TLRPC.TL_attachMenuBots tL_attachMenuBots = (TLRPC.TL_attachMenuBots) tLObject;
+                    hw6Var2.x1(tL_attachMenuBots, tL_attachMenuBots.hash, currentTimeMillis, false);
+                }
+                if (c05Var != null) {
+                    ol.d3(c05Var);
+                    return;
+                }
+                return;
+            case 27:
+                ol.d3(new jl6((byte) 14, (p57) obj2, (String) obj, tLObject));
+                return;
+            case 28:
+                ol.d3(new jl6((zg7) obj2, tLObject, (ArrayList) obj, (byte) 18));
+                return;
+            default:
+                zg7 zg7Var = (zg7) obj2;
+                ip2 ip2Var = (ip2) obj;
+                if (tL_error == null) {
+                    zg7Var.X3((TLRPC.Updates) tLObject, false);
+                    if (ip2Var != null) {
+                        ol.d3(ip2Var);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
     }
 }

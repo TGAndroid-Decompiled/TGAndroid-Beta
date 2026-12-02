@@ -1,182 +1,106 @@
 package defpackage;
 
-import j$.util.List;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.media.MediaMetadataRetriever;
 import java.util.ArrayList;
-import java.util.zip.CRC32;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public abstract class gyb {
-    public static void a(TLRPC.GroupCall groupCall, TLRPC.GroupCall groupCall2) {
-        if ((groupCall2 instanceof TLRPC.TL_groupCall) && (groupCall instanceof TLRPC.TL_groupCall)) {
-            TLRPC.TL_groupCall tL_groupCall = (TLRPC.TL_groupCall) groupCall2;
-            TLRPC.TL_groupCall tL_groupCall2 = (TLRPC.TL_groupCall) groupCall;
-            int i = tL_groupCall.flags;
-            if ((i & 16) == 0 && (tL_groupCall2.flags & 16) != 0 && tL_groupCall.id == tL_groupCall2.id) {
-                tL_groupCall.stream_dc_id = tL_groupCall2.stream_dc_id;
-                tL_groupCall.flags = i | 16;
+import org.telegram.messenger.Utilities;
+public final class gyb {
+    public long a;
+    public volatile long b;
+    public int c;
+    public volatile int f;
+    public volatile int g;
+    public final boolean h;
+    public boolean i;
+    public long j;
+    private Path m;
+    public final iyb n;
+    public final ArrayList d = new ArrayList();
+    public boolean k = false;
+    public final Paint l = new Paint(3);
+    public MediaMetadataRetriever e = new MediaMetadataRetriever();
+
+    public gyb(iyb iybVar, boolean z, final String str, final int i, final int i2, final Long l, final long j, final long j2, final long j3, final Runnable runnable) {
+        this.n = iybVar;
+        this.h = z;
+        Utilities.i.c(new Runnable() {
+            @Override
+            public final void run() {
+                throw new UnsupportedOperationException("Method not decompiled: defpackage.eyb.run():void");
             }
-            if (tL_groupCall.min) {
-                tL_groupCall.can_change_join_muted = tL_groupCall2.can_change_join_muted;
-                tL_groupCall.can_start_video = tL_groupCall2.can_start_video;
-                tL_groupCall.creator = tL_groupCall2.creator;
-                tL_groupCall.can_change_messages_enabled = tL_groupCall2.can_change_messages_enabled;
+        });
+    }
+
+    public final void a() {
+        this.i = true;
+        int i = 0;
+        Utilities.i.a(new dyb(this, (byte) 0));
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Bitmap bitmap = ((fyb) obj).a;
+            if (bitmap != null) {
+                bitmap.recycle();
+            }
+        }
+        this.d.clear();
+        MediaMetadataRetriever mediaMetadataRetriever = this.e;
+        if (mediaMetadataRetriever != null) {
+            try {
+                mediaMetadataRetriever.release();
+            } catch (Exception e) {
+                this.e = null;
+                ve4.g(e, true);
             }
         }
     }
 
-    public static void b(TLRPC.Poll poll, long j) {
-        if (poll != null) {
-            int size = poll.answers.size();
-            for (int i = 0; i < size; i++) {
-                poll.answers.get(i).unshuffled_index = i;
-            }
-            if (!poll.creator && poll.shuffle_answers) {
-                CRC32 crc32 = new CRC32();
-                int size2 = poll.answers.size();
-                for (int i2 = 0; i2 < size2; i2++) {
-                    TLRPC.PollAnswer pollAnswer = poll.answers.get(i2);
-                    if (pollAnswer.option != null) {
-                        crc32.reset();
-                        String l = Long.toString(j);
-                        Charset charset = StandardCharsets.UTF_8;
-                        crc32.update(l.getBytes(charset));
-                        crc32.update(pollAnswer.option);
-                        crc32.update(Long.toString(poll.id).getBytes(charset));
-                        pollAnswer.shuffle_hash = crc32.getValue();
+    public final void b() {
+        if (!this.k && this.e != null && this.d.size() < this.c) {
+            this.k = true;
+            this.j += this.b;
+            Utilities.i.a(new dyb(this, (byte) 0));
+            Utilities.i.c(new dyb(this, (byte) 0));
+        }
+    }
+
+    public final void c() {
+        MediaMetadataRetriever mediaMetadataRetriever = this.e;
+        if (mediaMetadataRetriever == null) {
+            return;
+        }
+        Bitmap bitmap = null;
+        try {
+            bitmap = mediaMetadataRetriever.getFrameAtTime(this.j * 1000, 2);
+            if (bitmap != null) {
+                Bitmap createBitmap = Bitmap.createBitmap(this.f, this.g, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                float max = Math.max(this.f / bitmap.getWidth(), this.g / bitmap.getHeight());
+                Rect rect = new Rect(0, 0, bitmap.getWidth(), bitmap.getHeight());
+                Rect rect2 = new Rect((int) ((createBitmap.getWidth() - (bitmap.getWidth() * max)) / 2.0f), (int) ((createBitmap.getHeight() - (bitmap.getHeight() * max)) / 2.0f), (int) (((bitmap.getWidth() * max) + createBitmap.getWidth()) / 2.0f), (int) (((bitmap.getHeight() * max) + createBitmap.getHeight()) / 2.0f));
+                if (this.h) {
+                    Path path = this.m;
+                    if (path == null) {
+                        path = new Path();
+                        this.m = path;
                     }
+                    path.rewind();
+                    this.m.addCircle(this.f / 2.0f, this.g / 2.0f, Math.min(this.f, this.g) / 2.0f, Path.Direction.CW);
+                    canvas.clipPath(this.m);
                 }
-                ArrayList<TLRPC.PollAnswer> arrayList = new ArrayList<>(poll.answers);
-                poll.shuffled_answers = arrayList;
-                List.EL.sort(arrayList, new fsa((byte) 11));
+                canvas.drawBitmap(bitmap, rect, rect2, this.l);
+                bitmap.recycle();
+                bitmap = createBitmap;
             }
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
-    }
-
-    public static ArrayList c(Class cls, java.util.List list) {
-        ArrayList arrayList = new ArrayList();
-        if (list != null) {
-            for (Object obj : list) {
-                if (cls.isInstance(obj)) {
-                    arrayList.add(cls.cast(obj));
-                }
-            }
-        }
-        return arrayList;
-    }
-
-    public static Object d(ArrayList arrayList, Class cls) {
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                if (cls.isInstance(obj)) {
-                    return cls.cast(obj);
-                }
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public static TLRPC.Document e(TL_stars.StarGift starGift) {
-        TLRPC.Document document = starGift.sticker;
-        ArrayList<TL_stars.StarGiftAttribute> arrayList = starGift.attributes;
-        if (arrayList != null && document == null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                TL_stars.StarGiftAttribute starGiftAttribute = arrayList.get(i);
-                i++;
-                TL_stars.StarGiftAttribute starGiftAttribute2 = starGiftAttribute;
-                if (starGiftAttribute2 instanceof TL_stars.starGiftAttributeModel) {
-                    return ((TL_stars.starGiftAttributeModel) starGiftAttribute2).document;
-                }
-            }
-        }
-        return document;
-    }
-
-    public static String f(TLRPC.ChatTheme chatTheme) {
-        if (chatTheme instanceof TLRPC.TL_chatTheme) {
-            return ((TLRPC.TL_chatTheme) chatTheme).emoticon;
-        }
-        if (chatTheme instanceof TLRPC.TL_chatThemeUniqueGift) {
-            return ((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift.title;
-        }
-        return null;
-    }
-
-    public static boolean g(Object obj, Class... clsArr) {
-        if (obj != null) {
-            for (Class cls : clsArr) {
-                if (cls.isInstance(obj)) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public static TLRPC.InputMedia h(TLRPC.MessageMedia messageMedia) {
-        TLRPC.InputMedia tL_inputMediaGeoPoint;
-        if (messageMedia instanceof TLRPC.TL_messageMediaVenue) {
-            tL_inputMediaGeoPoint = new TLRPC.TL_inputMediaVenue();
-            tL_inputMediaGeoPoint.address = messageMedia.address;
-            tL_inputMediaGeoPoint.title = messageMedia.title;
-            tL_inputMediaGeoPoint.provider = messageMedia.provider;
-            tL_inputMediaGeoPoint.venue_id = messageMedia.venue_id;
-            tL_inputMediaGeoPoint.venue_type = "";
-        } else if (messageMedia instanceof TLRPC.TL_messageMediaGeoLive) {
-            tL_inputMediaGeoPoint = new TLRPC.TL_inputMediaGeoLive();
-            tL_inputMediaGeoPoint.period = messageMedia.period;
-            int i = tL_inputMediaGeoPoint.flags;
-            int i2 = i | 2;
-            tL_inputMediaGeoPoint.flags = i2;
-            int i3 = messageMedia.heading;
-            if (i3 != 0) {
-                tL_inputMediaGeoPoint.heading = i3;
-                i2 = i | 6;
-                tL_inputMediaGeoPoint.flags = i2;
-            }
-            int i4 = messageMedia.proximity_notification_radius;
-            if (i4 != 0) {
-                tL_inputMediaGeoPoint.proximity_notification_radius = i4;
-                tL_inputMediaGeoPoint.flags = i2 | 8;
-            }
-        } else {
-            tL_inputMediaGeoPoint = new TLRPC.TL_inputMediaGeoPoint();
-        }
-        TLRPC.TL_inputGeoPoint tL_inputGeoPoint = new TLRPC.TL_inputGeoPoint();
-        tL_inputMediaGeoPoint.geo_point = tL_inputGeoPoint;
-        TLRPC.GeoPoint geoPoint = messageMedia.geo;
-        tL_inputGeoPoint.lat = geoPoint.lat;
-        tL_inputGeoPoint._long = geoPoint._long;
-        return tL_inputMediaGeoPoint;
-    }
-
-    public static void i(String str, ArrayList arrayList) {
-        int i;
-        int i2;
-        int i3;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            a.l();
-            if (str != null) {
-                i = str.length();
-            } else {
-                i = 0;
-            }
-            for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                TLRPC.MessageEntity messageEntity = (TLRPC.MessageEntity) arrayList.get(i4);
-                if (messageEntity == null || (i2 = messageEntity.offset) < 0 || i2 > i || (i3 = messageEntity.length) <= 0 || i3 > i - i2) {
-                    arrayList.clear();
-                    return;
-                }
-            }
-        }
+        ol.d3(new ieb(this, bitmap, (byte) 17));
     }
 }

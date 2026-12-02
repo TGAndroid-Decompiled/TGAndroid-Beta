@@ -1,79 +1,166 @@
 package defpackage;
 
-import android.os.Handler;
-public final class cs9 implements Runnable {
-    public final byte a;
-    public final ks9 b;
-    public final ns9 c;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.SweepGradient;
+import android.os.Build;
+public final class cs9 {
+    public static float i;
+    public static float j;
+    public final Paint a = new Paint(1);
+    public final Paint b;
+    public final SweepGradient[] c;
+    public int d;
+    public final Matrix e;
+    private final Path f;
+    public final RectF g;
+    public final RectF h;
 
-    public cs9(ks9 ks9Var, ns9 ns9Var, byte b) {
-        this.a = b;
-        this.b = ks9Var;
-        this.c = ns9Var;
+    public cs9() {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new SweepGradient[4];
+        this.d = -1;
+        this.e = new Matrix();
+        this.f = new Path();
+        this.g = new RectF();
+        this.h = new RectF();
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    @Override
-    public final void run() {
-        ts9 ts9Var;
-        switch (this.a) {
-            case 0:
-                ks9 ks9Var = this.b;
-                cs9 cs9Var = new cs9(ks9Var, this.c, (byte) 3);
-                Handler handler = ks9Var.n;
-                if (handler != null) {
-                    handler.post(cs9Var);
-                    return;
-                }
-                return;
-            case 1:
-                ks9 ks9Var2 = this.b;
-                cs9 cs9Var2 = new cs9(ks9Var2, this.c, (byte) 2);
-                Handler handler2 = ks9Var2.n;
-                if (handler2 != null) {
-                    handler2.post(cs9Var2);
-                    return;
-                }
-                return;
-            case 2:
-                ks9 ks9Var3 = this.b;
-                ns9 ns9Var = this.c;
-                if (ks9Var3.U && !ks9Var3.Y && ks9Var3.w == ns9Var) {
-                    ks9Var3.f();
-                    if (ks9Var3.f0 == 0) {
-                        ks9Var3.f0 = ns9Var.e;
-                    }
-                    os9 os9Var = ks9Var3.j;
-                    os9Var.b("common A/V start completed: segmentElapsedMs=" + ks9.x(ks9Var3.C0));
-                    du9 du9Var = (du9) ks9Var3.k.b;
-                    du9Var.i.post(new ot9(du9Var, (byte) 2));
-                    return;
-                }
-                return;
-            default:
-                ks9 ks9Var4 = this.b;
-                ns9 ns9Var2 = this.c;
-                if (ks9Var4.U && !ks9Var4.Y && ks9Var4.w == ns9Var2 && ks9Var4.z != null && (ts9Var = ks9Var4.v) != null) {
-                    try {
-                        long j = ns9Var2.F;
-                        if (j > 0) {
-                            ts9Var.p = j;
-                            ts9Var.Q = -1L;
-                            ts9Var.R = 0L;
-                            ts9Var.S = -1L;
-                            ts9Var.q = Long.MAX_VALUE;
-                            ts9Var.t0 = true;
-                            os9 os9Var2 = ks9Var4.j;
-                            os9Var2.b("common A/V start armed; waiting for next camera frame: segmentElapsedMs=" + ks9.x(ks9Var4.C0));
-                            return;
+    public final void a(float f, float f2, int i2, Canvas canvas, RectF rectF) {
+        int i3;
+        float f3;
+        float f4;
+        float f5;
+        float f6 = 0.004f;
+        if (f2 > 0.004f && !o49.a(f, f2, i2, canvas, rectF)) {
+            int i4 = this.d;
+            float[][] fArr = eod.a;
+            int i5 = 4;
+            SweepGradient[] sweepGradientArr = this.c;
+            int i6 = 1;
+            if (i4 != 1) {
+                this.d = 1;
+                int i7 = 0;
+                while (i7 < i5) {
+                    float[] fArr2 = fArr[i7];
+                    int[] iArr = new int[73];
+                    float f7 = f6;
+                    float[] fArr3 = new float[73];
+                    int i8 = i5;
+                    int i9 = 0;
+                    for (int i10 = 73; i9 < i10; i10 = 73) {
+                        int i11 = i6;
+                        double radians = Math.toRadians(i9 * 5);
+                        int[] iArr2 = iArr;
+                        SweepGradient[] sweepGradientArr2 = sweepGradientArr;
+                        float pow = (float) Math.pow(Math.abs(Math.cos(radians)), fArr2[6]);
+                        if (((float) Math.sin(radians)) < 0.0f) {
+                            f5 = fArr2[11];
+                        } else {
+                            f5 = fArr2[12];
                         }
-                        throw new IllegalArgumentException("Invalid recording time origin");
-                    } catch (RuntimeException e) {
-                        ks9Var4.f();
-                        ks9Var4.M(e);
-                        return;
+                        float f8 = f5 / 100.0f;
+                        iArr2[i9] = ((int) ((Math.max(0.0f, Math.min(1.0f, (((fArr2[5] / 100.0f) - f8) * pow) + f8)) * 255.0f) + 0.5f)) << 24;
+                        fArr3[i9] = i9 / 72.0f;
+                        i9++;
+                        i6 = i11;
+                        iArr = iArr2;
+                        sweepGradientArr = sweepGradientArr2;
                     }
+                    SweepGradient[] sweepGradientArr3 = sweepGradientArr;
+                    sweepGradientArr3[i7] = new SweepGradient(0.0f, 0.0f, iArr, fArr3);
+                    i7++;
+                    f6 = f7;
+                    i5 = i8;
+                    sweepGradientArr = sweepGradientArr3;
                 }
-                return;
+            }
+            float f9 = f6;
+            int i12 = i5;
+            SweepGradient[] sweepGradientArr4 = sweepGradientArr;
+            int i13 = i6;
+            float[] fArr4 = fArr[i2];
+            float f10 = i;
+            float f11 = j;
+            float O = ol.O(fArr4[8]);
+            RectF rectF2 = this.g;
+            rectF2.set(rectF);
+            rectF2.inset(O, O);
+            float max = Math.max(0.0f, f - O);
+            Matrix matrix = this.e;
+            matrix.setRotate(f10);
+            matrix.postScale(rectF2.width() / Math.max(1.0f, rectF2.height()), 1.0f);
+            matrix.postTranslate(rectF2.centerX(), rectF2.centerY());
+            float O2 = ol.O(fArr4[i12]);
+            int i14 = (O2 > 0.05f ? 1 : (O2 == 0.05f ? 0 : -1));
+            RectF rectF3 = this.h;
+            if (i14 > 0) {
+                sweepGradientArr4[i2].setLocalMatrix(matrix);
+                SweepGradient sweepGradient = sweepGradientArr4[i2];
+                Paint paint = this.b;
+                paint.setShader(sweepGradient);
+                paint.setColor(-1);
+                paint.setAlpha((int) (f2 * 255.0f));
+                paint.setStrokeWidth(O2);
+                rectF3.set(rectF2);
+                float f12 = (-O2) / 2.0f;
+                rectF3.inset(f12, f12);
+                float f13 = (O2 / 2.0f) + max;
+                canvas.drawRoundRect(rectF3, f13, f13, paint);
+                paint.setShader(null);
+            }
+            double radians2 = Math.toRadians(f10);
+            float f14 = (float) (-Math.sin(radians2));
+            float cos = (float) Math.cos(radians2);
+            float O3 = ol.O(fArr4[0]);
+            float O4 = ol.O(fArr4[2]);
+            float min = Math.min(1.0f, (fArr4[i13] / 100.0f) * (f11 + 1.0f));
+            float min2 = Math.min(1.0f, (1.0f - f11) * (fArr4[3] / 100.0f));
+            if (Build.VERSION.SDK_INT >= 29) {
+                i3 = i13;
+            } else {
+                i3 = 0;
+            }
+            float min3 = Math.min(max, Math.min(rectF2.width(), rectF2.height()) / 2.0f);
+            int i15 = 0;
+            for (int i16 = 2; i15 < i16; i16 = 2) {
+                if (i15 == 0) {
+                    f3 = O3;
+                    f4 = min;
+                } else {
+                    f3 = -O4;
+                    f4 = min2;
+                }
+                if (f4 > f9 && Math.abs(f3) >= 0.1f) {
+                    rectF3.set(rectF2);
+                    rectF3.offset(f14 * f3, f3 * cos);
+                    this.f.rewind();
+                    this.f.addRoundRect(rectF3, min3, min3, Path.Direction.CW);
+                    canvas.save();
+                    uy.f(canvas, this.f);
+                    Paint paint2 = this.a;
+                    if (i3 != 0) {
+                        int round = Math.round(Math.min(1.0f, f4) * 255.0f);
+                        paint2.setColor((round << 16) | (-16777216) | (round << 8) | round);
+                        paint2.setAlpha((int) (f2 * 255.0f));
+                        uy.w(i13, paint2);
+                    } else {
+                        paint2.setColor(-1);
+                        paint2.setAlpha((int) (f4 * 255.0f * f2));
+                    }
+                    canvas.drawRoundRect(rectF2, min3, min3, paint2);
+                    if (i3 != 0) {
+                        uy.w(0, paint2);
+                    }
+                    canvas.restore();
+                }
+                i15++;
+            }
         }
     }
 }

@@ -1,56 +1,146 @@
 package defpackage;
 
-import android.graphics.Point;
 import android.view.View;
-import java.util.ArrayList;
-public final class aj3 implements wf5, lb9 {
-    public final yk3 a;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.SessionsActivity;
+import org.telegram.ui.ThemeActivity;
+public final class aj3 implements Runnable {
+    public final byte a;
+    public final rl3 b;
 
-    public aj3(yk3 yk3Var) {
-        this.a = yk3Var;
+    public aj3(rl3 rl3Var, byte b) {
+        this.a = b;
+        this.b = rl3Var;
     }
 
     @Override
-    public final void a(xf5 xf5Var, long j) {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(ui7.a(-j, 0L));
-        yk3 yk3Var = this.a;
-        sk3 sk3Var = yk3Var.E2;
-        if (yk3Var.D2) {
-            yk3Var.removeSelfFromStack();
-        }
-        sk3Var.q(yk3Var, arrayList, null, true, yk3Var.L2, yk3Var.M2, yk3Var.N2, null);
-    }
-
-    @Override
-    public final void g() {
-        Point point = gl.q;
-        if (point.x > point.y) {
-            this.a.finishPreviewFragment();
-        }
-    }
-
-    @Override
-    public final boolean mo23h(float f, float f2, int i, View view) {
-        boolean z = view instanceof uz8;
-        yk3 yk3Var = this.a;
-        if (z) {
-            uz8 uz8Var = (uz8) view;
-            if (uz8Var.p0) {
-                yk3Var.i5(uz8Var.getDialogId(), view);
-                return true;
-            }
-        }
-        fk3 fk3Var = yk3Var.D0;
-        c1a c1aVar = fk3Var.b0;
-        return yk3Var.D4(view, i, f, fk3Var.e0);
-    }
-
-    @Override
-    public final void l(float f) {
-        Point point = gl.q;
-        if (point.x > point.y) {
-            this.a.movePreviewFragment(f);
+    public final void run() {
+        r5c r5cVar;
+        byte b = this.a;
+        rl3 rl3Var = this.b;
+        switch (b) {
+            case 0:
+                rl3Var.fragmentView.dispatchTouchEvent(ol.S());
+                return;
+            case 1:
+                rl3Var.presentFragment(new ThemeActivity(1));
+                return;
+            case 2:
+                rl3Var.getMessagesController().V4(rl3Var.x3(), false);
+                return;
+            case 3:
+                if (LaunchActivity.Q() != null) {
+                    rl3Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                    return;
+                }
+                return;
+            case 4:
+                ql3[] ql3VarArr = rl3Var.f0;
+                if (ql3VarArr != null) {
+                    for (ql3 ql3Var : ql3VarArr) {
+                        ql3Var.a.requestLayout();
+                    }
+                }
+                rl3Var.o5();
+                View view = rl3Var.fragmentView;
+                if (view != null) {
+                    view.invalidate();
+                    return;
+                }
+                return;
+            case 5:
+                yk3 yk3Var = rl3Var.D0;
+                if (yk3Var != null && yk3Var.B0) {
+                    yk3Var.Q(false);
+                    return;
+                }
+                rl3Var.Y.r.getText().clear();
+                ol.u1(rl3Var.Y.r);
+                rl3Var.Y.r.clearFocus();
+                rl3Var.Z.b(false);
+                return;
+            case 6:
+                if (rl3Var.T0 != 10) {
+                    rl3Var.B3(false);
+                }
+                if (rl3Var.M && rl3Var.v3().H()) {
+                    rl3Var.F0.h();
+                    return;
+                } else {
+                    rl3Var.R4(true, true);
+                    return;
+                }
+            case 7:
+                ob2 ob2Var = rl3Var.A1;
+                if (ob2Var != null) {
+                    ob2Var.d();
+                }
+                rl3Var.O2();
+                rl3Var.P2();
+                bk3 bk3Var = rl3Var.E1;
+                if (bk3Var != null) {
+                    bk3Var.setTranslationY(-rl3Var.w.d());
+                    return;
+                }
+                return;
+            case 8:
+                rl3Var.w4();
+                return;
+            case 9:
+                rl3Var.U3();
+                return;
+            case 10:
+                rl3Var.getNotificationCenter().k(24, new Object[0]);
+                return;
+            case 11:
+                rl3Var.i3();
+                return;
+            case 12:
+                rl3Var.q5();
+                return;
+            case 13:
+                rl3Var.Q3();
+                return;
+            case 14:
+                rl3Var.L3();
+                return;
+            case 15:
+                rl3Var.getMessagesController().u4(0L, "SETUP_LOGIN_EMAIL");
+                return;
+            case 16:
+                fk5 fk5Var = rl3Var.r0;
+                if (fk5Var != null) {
+                    fk5Var.f(true);
+                }
+                rl3Var.presentFragment(new PremiumPreviewFragment(0, "stories"));
+                return;
+            case 17:
+                rl3Var.f0[0].a.requestLayout();
+                jk3 jk3Var = rl3Var.H3;
+                if (jk3Var != null && (jk3Var.getFragment() instanceof r5c)) {
+                    r5cVar = (r5c) rl3Var.H3.getFragment();
+                } else {
+                    r5cVar = null;
+                }
+                if (r5cVar != null) {
+                    r5cVar.C0();
+                }
+                rl3Var.c3(false);
+                rl3Var.o5();
+                yk3 yk3Var2 = rl3Var.D0;
+                if (yk3Var2 != null) {
+                    yk3Var2.invalidate();
+                    return;
+                }
+                return;
+            case 18:
+                rl3Var.y5();
+                return;
+            default:
+                t31.e();
+                rl3Var.presentFragment(new SessionsActivity(0));
+                return;
         }
     }
 }

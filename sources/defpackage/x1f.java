@@ -1,93 +1,164 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.text.TextUtils;
-public abstract class x1f {
-    public static void a(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        te6.i(str);
+import j$.util.DesugarCollections;
+import java.nio.charset.Charset;
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+public final class x1f extends wpe implements m2f, RandomAccess {
+    public final ArrayList b;
+
+    static {
+        new x1f(10).a = false;
     }
 
-    public static void b(boolean z) {
-        if (z) {
-            return;
-        }
-        af8.d();
+    public x1f(int i) {
+        this(new ArrayList(i));
     }
 
-    public static void c(boolean z, String str, Object... objArr) {
-        if (z) {
-            return;
-        }
-        throw new IllegalArgumentException(String.format(str, objArr));
+    @Override
+    public final void add(int i, Object obj) {
+        h();
+        this.b.add(i, (String) obj);
+        ((AbstractList) this).modCount++;
     }
 
-    public static void d(Handler handler) {
+    @Override
+    public final boolean addAll(int i, Collection collection) {
+        h();
+        if (collection instanceof m2f) {
+            collection = ((m2f) collection).zzd();
+        }
+        boolean addAll = this.b.addAll(i, collection);
+        ((AbstractList) this).modCount++;
+        return addAll;
+    }
+
+    @Override
+    public final void clear() {
+        h();
+        this.b.clear();
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override
+    public final Object d(int i) {
+        return this.b.get(i);
+    }
+
+    @Override
+    public final void e(aue aueVar) {
+        h();
+        this.b.add(aueVar);
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override
+    public final Object get(int i) {
         String str;
-        Looper myLooper = Looper.myLooper();
-        if (myLooper != handler.getLooper()) {
-            if (myLooper != null) {
-                str = myLooper.getThread().getName();
+        ArrayList arrayList = this.b;
+        Object obj = arrayList.get(i);
+        if (obj instanceof String) {
+            return (String) obj;
+        }
+        if (obj instanceof aue) {
+            aue aueVar = (aue) obj;
+            Charset charset = oze.a;
+            if (aueVar.i() == 0) {
+                str = "";
             } else {
-                str = "null current looper";
+                str = new String(aueVar.b, aueVar.m(), aueVar.i(), charset);
             }
-            String name = handler.getLooper().getThread().getName();
-            int length = String.valueOf(name).length();
-            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + length + 35 + 1);
-            rw6.v(sb, "Must be called on ", name, " thread, but got ", str);
-            nic.h(sb, ".");
+            int m = aueVar.m();
+            byte[] bArr = aueVar.b;
+            if (zbf.a.c(m, aueVar.i() + m, bArr)) {
+                arrayList.set(i, str);
+            }
+            return str;
         }
+        byte[] bArr2 = (byte[]) obj;
+        String str2 = new String(bArr2, oze.a);
+        if (zbf.a.c(0, bArr2.length, bArr2)) {
+            arrayList.set(i, str2);
+        }
+        return str2;
     }
 
-    public static void e(String str) {
-        if (Looper.getMainLooper() == Looper.myLooper()) {
-            return;
+    @Override
+    public final Object remove(int i) {
+        h();
+        Object remove = this.b.remove(i);
+        ((AbstractList) this).modCount++;
+        if (remove instanceof String) {
+            return (String) remove;
         }
-        rmb.g(str);
+        if (remove instanceof aue) {
+            aue aueVar = (aue) remove;
+            Charset charset = oze.a;
+            if (aueVar.i() == 0) {
+                return "";
+            }
+            return new String(aueVar.b, aueVar.m(), aueVar.i(), charset);
+        }
+        return new String((byte[]) remove, oze.a);
     }
 
-    public static void f(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            return;
+    @Override
+    public final Object set(int i, Object obj) {
+        h();
+        Object obj2 = this.b.set(i, (String) obj);
+        if (obj2 instanceof String) {
+            return (String) obj2;
         }
-        te6.i("Given String is empty or null");
+        if (obj2 instanceof aue) {
+            aue aueVar = (aue) obj2;
+            Charset charset = oze.a;
+            if (aueVar.i() == 0) {
+                return "";
+            }
+            return new String(aueVar.b, aueVar.m(), aueVar.i(), charset);
+        }
+        return new String((byte[]) obj2, oze.a);
     }
 
-    public static void g(String str, String str2) {
-        if (!TextUtils.isEmpty(str)) {
-            return;
-        }
-        te6.i(str2);
+    @Override
+    public final int size() {
+        return this.b.size();
     }
 
-    public static void h(Object obj) {
-        if (obj != null) {
-            return;
+    @Override
+    public final s0f zza(int i) {
+        ArrayList arrayList = this.b;
+        if (i >= arrayList.size()) {
+            ArrayList arrayList2 = new ArrayList(i);
+            arrayList2.addAll(arrayList);
+            return new x1f(arrayList2);
         }
-        u5d.j("null reference");
+        zf8.d();
+        return null;
     }
 
-    public static void i(Object obj, String str) {
-        if (obj != null) {
-            return;
-        }
-        u5d.j(str);
+    @Override
+    public final List zzd() {
+        return DesugarCollections.unmodifiableList(this.b);
     }
 
-    public static void j(String str, boolean z) {
-        if (z) {
-            return;
+    @Override
+    public final m2f zze() {
+        if (this.a) {
+            return new dbf(this);
         }
-        rmb.g(str);
+        return this;
     }
 
-    public static void k(boolean z) {
-        if (z) {
-            return;
-        }
-        rmb.c();
+    public x1f(ArrayList arrayList) {
+        this.b = arrayList;
+    }
+
+    @Override
+    public final boolean addAll(Collection collection) {
+        return addAll(this.b.size(), collection);
     }
 }

@@ -1,51 +1,96 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
 import android.view.View;
-public final class sia implements View.OnTouchListener {
+import android.widget.Toast;
+import org.telegram.ui.PhotoViewer;
+public final class sia implements View.OnClickListener {
     public final byte a;
-    public final Rect b;
-    public final jja c;
+    public final zja b;
 
-    public sia(jja jjaVar, byte b) {
+    public sia(zja zjaVar, byte b) {
         this.a = b;
-        switch (b) {
-            case 1:
-                this.c = jjaVar;
-                this.b = new Rect();
-                return;
-            default:
-                this.c = jjaVar;
-                this.b = new Rect();
-                return;
-        }
+        this.b = zjaVar;
     }
 
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        m8 m8Var;
-        m8 m8Var2;
+    public final void onClick(View view) {
         byte b = this.a;
-        jja jjaVar = this.c;
-        Rect rect = this.b;
+        zja zjaVar = this.b;
         switch (b) {
             case 0:
-                if (motionEvent.getActionMasked() == 0 && (m8Var = jjaVar.A2) != null && m8Var.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        jjaVar.A2.d(true);
-                    }
+                zjaVar.K0(true);
+                return;
+            case 1:
+                di2 di2Var = zjaVar.V1;
+                di2Var.a(!di2Var.a.q, true);
+                zjaVar.Q0();
+                return;
+            case 2:
+                m8 m8Var = zjaVar.A2;
+                if (m8Var != null && m8Var.isShowing()) {
+                    zjaVar.A2.d(true);
                 }
-                return false;
+                zjaVar.K0(false);
+                return;
+            case 3:
+                m8 m8Var2 = zjaVar.A2;
+                if (m8Var2 != null && m8Var2.isShowing()) {
+                    zjaVar.A2.d(true);
+                }
+                zjaVar.K0(true);
+                return;
+            case 4:
+                String[] strArr = zjaVar.f2;
+                if (zjaVar.L1.m() == 0) {
+                    if (zjaVar.e2 || strArr[0] != null) {
+                        zjaVar.dismiss();
+                        PhotoViewer.r0().z(true, false);
+                        if (strArr[0] == null && zjaVar.c2) {
+                            zjaVar.d2 = true;
+                            Toast.makeText(zjaVar.getContext(), pf6.M0(2131748522, null), 0).show();
+                            return;
+                        }
+                        zjaVar.getContext();
+                        zjaVar.A0();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 5:
+                String[] strArr2 = zjaVar.f2;
+                if (zjaVar.L1.m() == 0) {
+                    if (zjaVar.e2 || strArr2[0] != null) {
+                        zjaVar.dismiss();
+                        if (strArr2[0] == null && zjaVar.c2) {
+                            zjaVar.d2 = true;
+                            Toast.makeText(zjaVar.getContext(), pf6.M0(2131748522, null), 0).show();
+                            return;
+                        }
+                        zjaVar.getContext();
+                        zjaVar.A0();
+                        return;
+                    }
+                    return;
+                }
+                return;
             default:
-                if (motionEvent.getActionMasked() == 0 && (m8Var2 = jjaVar.A2) != null && m8Var2.isShowing()) {
-                    view.getHitRect(rect);
-                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                        jjaVar.A2.d(true);
+                String[] strArr3 = zjaVar.f2;
+                if (zjaVar.L1.m() == 0) {
+                    if (zjaVar.e2 || strArr3[0] != null) {
+                        zjaVar.dismiss();
+                        if (strArr3[0] == null && zjaVar.c2) {
+                            zjaVar.d2 = true;
+                            Toast.makeText(zjaVar.getContext(), pf6.M0(2131748522, null), 0).show();
+                            return;
+                        }
+                        zjaVar.getContext();
+                        zjaVar.A0();
+                        return;
                     }
+                    return;
                 }
-                return false;
+                return;
         }
     }
 }

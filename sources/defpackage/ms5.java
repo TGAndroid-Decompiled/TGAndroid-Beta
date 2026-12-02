@@ -1,33 +1,25 @@
 package defpackage;
-public final class ms5 extends or5 {
-    public final xr5 c;
+public final class ms5 {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    public ms5(xr5 xr5Var) {
-        this.c = xr5Var;
+    public ms5(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override
-    public final Object get(int i) {
-        xr5 xr5Var = this.c;
-        switch (xr5Var.d) {
-            case 0:
-                ev7 ev7Var = ((je9) xr5Var.e).e;
-                y1f.j(i, ev7Var.c);
-                return new dv7(ev7Var, i);
-            default:
-                ev7 ev7Var2 = ((je9) xr5Var.e).e;
-                y1f.j(i, ev7Var2.c);
-                return ev7Var2.a[i];
-        }
-    }
-
-    @Override
-    public final boolean m() {
-        return this.c.m();
-    }
-
-    @Override
-    public final int size() {
-        return this.c.size();
+    public final IllegalArgumentException a() {
+        StringBuilder sb = new StringBuilder("Multiple entries with same key: ");
+        Object obj = this.a;
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.b);
+        sb.append(" and ");
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.c);
+        return new IllegalArgumentException(sb.toString());
     }
 }

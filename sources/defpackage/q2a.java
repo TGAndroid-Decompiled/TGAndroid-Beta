@@ -1,44 +1,20 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class q2a extends TLObject {
-    public int a;
-    public TLRPC.TL_decryptedMessageLayer b;
-    public TLRPC.EncryptedFile c;
-    public boolean d;
-    public byte e;
+import android.app.Activity;
+public final class q2a extends yi5 {
+    public final yk3 f0;
 
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        inputSerializedData.readInt64(z);
-        this.a = inputSerializedData.readInt32(z);
-        this.b = TLRPC.TL_decryptedMessageLayer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (inputSerializedData.readBool(z)) {
-            this.c = TLRPC.EncryptedFile.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        this.d = inputSerializedData.readBool(z);
+    public q2a(yk3 yk3Var, mc9 mc9Var, Activity activity, int i) {
+        super(mc9Var, activity, i);
+        this.f0 = yk3Var;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z;
-        outputSerializedData.writeInt32(1431655929);
-        outputSerializedData.writeInt64(0L);
-        outputSerializedData.writeInt32(this.a);
-        this.b.serializeToStream(outputSerializedData);
-        if (this.c != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        outputSerializedData.writeBool(z);
-        TLRPC.EncryptedFile encryptedFile = this.c;
-        if (encryptedFile != null) {
-            encryptedFile.serializeToStream(outputSerializedData);
-        }
-        outputSerializedData.writeBool(this.d);
+    public final void O(boolean z) {
+        super.O(z);
+        m2a m2aVar = this.f0.v0;
+        m2aVar.e(false, z);
+        m2aVar.d.setText(pf6.M0(2131747885, null));
+        m2aVar.e.setVisibility(8);
     }
 }

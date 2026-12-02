@@ -1,194 +1,36 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-public final class q7b extends w69 implements xsb {
-    public float E;
-    public float F;
-    public ValueAnimator G;
-    public ValueAnimator H;
-    public final u7b I;
-    public int r;
-    public float s;
-    public ValueAnimator w;
-    public boolean x;
-    public long y;
+import org.telegram.tgnet.tl.TL_stats;
+public final class q7b extends af0 {
+    public final stb H;
+    public final s7b I;
 
-    public q7b(u7b u7bVar, Context context) {
+    public q7b(s7b s7bVar, Context context, stb stbVar) {
         super(context);
-        int v0;
-        atb atbVar = u7bVar.o2;
-        this.I = u7bVar;
-        this.x = false;
-        this.E = 1.0f;
-        if (u7bVar.E3) {
-            v0 = yn2.o(etb.v0(etb.Nl, atbVar), 102);
-        } else {
-            v0 = etb.v0(etb.Ef, atbVar);
-        }
-        k(v0);
-        setScaleType(ImageView.ScaleType.CENTER);
-        setLayerNum(null);
+        this.I = s7bVar;
+        this.H = stbVar;
     }
 
     @Override
-    public final void c() {
-        this.x = true;
-        if (this.E < 1.0f) {
-            ValueAnimator valueAnimator = this.H;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.H = null;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.E, 1.0f);
-            this.H = ofFloat;
-            ofFloat.addUpdateListener(new n7b(this, (byte) 2));
-            this.H.addListener(new p7b(this, (byte) 0));
-            this.H.setDuration(320L);
-            this.H.setInterpolator(q53.h);
-            this.H.start();
+    public final void onDraw(Canvas canvas) {
+        int M;
+        s7b s7bVar = this.I;
+        kcb kcbVar = s7bVar.r;
+        m7b m7bVar = s7bVar.w;
+        if (m7bVar != null && (m7bVar.a instanceof TL_stats.TL_postInteractionCountersStory)) {
+            float M2 = ol.M(1.0f);
+            kcbVar.F.set(M2, M2, getMeasuredWidth() - M, getMeasuredHeight() - M);
+            kcbVar.a = false;
+            kcbVar.b = false;
+            kcbVar.v = true;
+            kcbVar.o = false;
+            kcbVar.z = 1;
+            kcbVar.J = this.H;
+            ncb.h(0L, canvas, this.a, kcbVar);
+            return;
         }
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        if (isPressed()) {
-            float f = this.F;
-            if (f != 1.0f) {
-                this.F = Utilities.i(((1000.0f / gl.r) / 100.0f) + f, 1.0f, 0.0f);
-                invalidate();
-                this.I.invalidate();
-            }
-        }
-        float A = nf4.A(1.0f, this.F, 0.15f, 0.85f) * this.E;
-        int i = (A > 1.0f ? 1 : (A == 1.0f ? 0 : -1));
-        if (i != 0) {
-            canvas.save();
-            canvas.scale(A, A, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        }
-        super.draw(canvas);
-        if (i != 0) {
-            canvas.restore();
-        }
-    }
-
-    public final void j() {
-        if (System.currentTimeMillis() - this.y > 250) {
-            this.y = System.currentTimeMillis();
-            t69 animatedDrawable = getAnimatedDrawable();
-            if (animatedDrawable == null && getImageReceiver() != null) {
-                animatedDrawable = getImageReceiver().y();
-            }
-            if (animatedDrawable != null) {
-                animatedDrawable.stop();
-                animatedDrawable.H(0);
-                animatedDrawable.C(true);
-            } else if (animatedDrawable == null) {
-                setProgress(0.0f);
-                d();
-            }
-        }
-    }
-
-    public final void k(int i) {
-        if (this.r != i) {
-            this.r = i;
-            setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-        }
-    }
-
-    public final void l(boolean z, boolean z2) {
-        if (Math.abs(this.s - (z ? 1.0f : 0.0f)) > 0.01f) {
-            ValueAnimator valueAnimator = this.w;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.w = null;
-            }
-            float f = 0.0f;
-            if (z2) {
-                float f2 = this.s;
-                if (z) {
-                    f = 1.0f;
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-                this.w = ofFloat;
-                ofFloat.addUpdateListener(new n7b(this, (byte) 1));
-                this.w.addListener(new p7b(this, (byte) 1));
-                this.w.setDuration(350L);
-                this.w.setInterpolator(q53.h);
-                this.w.start();
-                return;
-            }
-            if (z) {
-                f = 1.0f;
-            }
-            m(f);
-        }
-    }
-
-    public final void m(float f) {
-        this.s = f;
-        u7b u7bVar = this.I;
-        atb atbVar = u7bVar.o2;
-        if (u7bVar.E3) {
-            k(yn2.o(etb.v0(etb.Nl, atbVar), (int) (gl.S1(0.4f, 0.8f, f) * 255.0f)));
-        } else {
-            k(yn2.f(this.s, etb.v0(etb.Ef, atbVar), etb.v0(etb.Gf, atbVar)));
-        }
-        invalidate();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        super.onMeasure(zo8.f(4.0f, size, 1073741824), View.MeasureSpec.makeMeasureSpec(size, 1073741824));
-    }
-
-    @Override
-    public final void setPressed(boolean z) {
-        ValueAnimator valueAnimator;
-        if (isPressed() != z) {
-            super.setPressed(z);
-            invalidate();
-            this.I.invalidate();
-            if (z && (valueAnimator = this.G) != null) {
-                valueAnimator.removeAllListeners();
-                this.G.cancel();
-            }
-            if (!z) {
-                float f = this.F;
-                if (f != 0.0f) {
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                    this.G = ofFloat;
-                    ofFloat.addUpdateListener(new n7b(this, (byte) 0));
-                    this.G.addListener(new p7b(this, (byte) 2));
-                    m00.o(3.0f, this.G);
-                    this.G.setDuration(350L);
-                    this.G.start();
-                }
-            }
-        }
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            if (this.w == null) {
-                m(this.s);
-            }
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+        super.onDraw(canvas);
     }
 }

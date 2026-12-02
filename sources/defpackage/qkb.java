@@ -1,41 +1,25 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class qkb implements pkb, Serializable {
-    public final transient Object a = new Object();
-    public final pkb b;
-    public volatile transient boolean c;
-    public transient Object d;
+import android.content.Context;
+public final class qkb extends gj5 {
+    public final un r;
 
-    public qkb(pkb pkbVar) {
-        this.b = pkbVar;
-    }
-
-    @Override
-    public final Object get() {
-        if (!this.c) {
-            synchronized (this.a) {
-                if (!this.c) {
-                    Object obj = this.b.get();
-                    this.d = obj;
-                    this.c = true;
-                    return obj;
-                }
-            }
-        }
-        return this.d;
-    }
-
-    public final String toString() {
-        Object obj;
-        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (this.c) {
-            obj = "<supplier that returned " + this.d + ">";
+    public qkb(Context context, stb stbVar) {
+        super(context, stbVar);
+        int i;
+        un unVar = new un(context, true, true, true);
+        this.r = unVar;
+        unVar.b(0.45f, 240L, j63.h);
+        if (pf6.a0) {
+            i = 3;
         } else {
-            obj = this.b;
+            i = 5;
         }
-        sb.append(obj);
-        sb.append(")");
-        return sb.toString();
+        unVar.setGravity(i);
+        unVar.setTextSize(ol.M(15.0f));
+        unVar.setTypeface(ol.o());
+        vub.U(unVar, xtb.L6, stbVar);
+        addView(unVar, tye.d(-2, 24.0f, (pf6.a0 ? 3 : 5) | 80, 24.0f, 0.0f, 24.0f, 0.0f));
+        vub.h(xtb.h5, stbVar, this);
     }
 }

@@ -1,110 +1,94 @@
 package defpackage;
+public final class af9 extends vs5 {
+    public static final Object[] r;
+    public static final af9 s;
+    public final transient Object[] d;
+    public final transient int e;
+    public final transient Object[] f;
+    public final transient int h;
+    public final transient int n;
 
-import android.graphics.RecordingCanvas;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-import android.util.SparseArray;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-public final class af9 {
-    public final RenderNode a;
-    public final z31 b;
-    public final ujb c = new Object();
-    public long d = 0;
-    public int e;
-    public int f;
-
-    public af9(RenderNode renderNode, z31 z31Var) {
-        this.a = renderNode;
-        this.b = z31Var;
+    static {
+        Object[] objArr = new Object[0];
+        r = objArr;
+        s = new af9(0, 0, 0, objArr, objArr);
     }
 
-    public final void a() {
-        long j;
-        boolean z;
-        RecordingCanvas recordingCanvas;
-        g25 A;
-        g25 A2;
-        int width = this.a.getWidth();
-        int height = this.a.getHeight();
-        ujb ujbVar = this.c;
-        ujbVar.a = 0L;
-        int i = 0;
-        ujbVar.b = false;
-        z31 z31Var = this.b;
-        boolean z2 = z31Var.b;
-        lm6 lm6Var = (lm6) z31Var.c;
-        int themedColor = lm6Var.getThemedColor(etb.d6);
-        RectF rectF = lm6Var.Z;
-        ujbVar.a(themedColor);
-        ujbVar.b(wja.f());
-        SparseArray sparseArray = lm6Var.a;
-        int size = sparseArray.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            e eVar = ((mnc) sparseArray.valueAt(i2)).a;
-            View view = eVar.fragmentView;
-            if (view != null && eoc.c(view, lm6Var.b, rectF) && rectF.right > 0.0f && rectF.left < lm6Var.fragmentView.getMeasuredWidth()) {
-                km6 km6Var = (km6) eVar;
-                if (z2) {
-                    A2 = km6Var.j();
-                } else {
-                    A2 = km6Var.A();
-                }
-                if (A2 != null) {
-                    ujbVar.c(rectF.left);
-                    ujbVar.c(rectF.top);
-                    ujbVar.a(eVar.getClassGuid());
+    public af9(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        this.d = objArr;
+        this.e = i;
+        this.f = objArr2;
+        this.h = i2;
+        this.n = i3;
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            Object[] objArr = this.f;
+            if (objArr.length != 0) {
+                int b = zue.b(obj);
+                while (true) {
+                    int i = b & this.h;
+                    Object obj2 = objArr[i];
+                    if (obj2 == null) {
+                        return false;
+                    }
+                    if (obj2.equals(obj)) {
+                        return true;
+                    }
+                    b = i + 1;
                 }
             }
         }
-        if (ujbVar.b) {
-            j = -1;
-        } else {
-            j = ujbVar.a;
-        }
-        if (this.a.hasDisplayList() && width == this.e && height == this.f && j == this.d && j != -1) {
-            z = false;
-        } else {
-            z = true;
-        }
-        this.e = width;
-        this.f = height;
-        this.d = j;
-        if (z) {
-            RecordingCanvas beginRecording = this.a.beginRecording();
-            View view2 = lm6Var.fragmentView;
-            SparseArray sparseArray2 = lm6Var.a;
-            RectF rectF2 = lm6Var.Z;
-            int measuredWidth = view2.getMeasuredWidth();
-            int measuredHeight = lm6Var.fragmentView.getMeasuredHeight();
-            beginRecording.drawColor(lm6Var.getThemedColor(etb.d6));
-            int size2 = sparseArray2.size();
-            while (i < size2) {
-                e eVar2 = ((mnc) sparseArray2.valueAt(i)).a;
-                View view3 = eVar2.fragmentView;
-                if (view3 != null && eoc.c(view3, lm6Var.b, rectF2) && rectF2.right > 0.0f && rectF2.left < lm6Var.fragmentView.getMeasuredWidth()) {
-                    km6 km6Var2 = (km6) eVar2;
-                    if (z2) {
-                        A = km6Var2.j();
-                    } else {
-                        A = km6Var2.A();
-                    }
-                    g25 g25Var = A;
-                    if (g25Var != null) {
-                        beginRecording.save();
-                        beginRecording.translate(rectF2.left, rectF2.top);
-                        recordingCanvas = beginRecording;
-                        g25Var.e(0.0f, 0.0f, measuredWidth, measuredHeight, recordingCanvas);
-                        recordingCanvas.restore();
-                        i++;
-                        beginRecording = recordingCanvas;
-                    }
-                }
-                recordingCanvas = beginRecording;
-                i++;
-                beginRecording = recordingCanvas;
-            }
-            this.a.endRecording();
-        }
+        return false;
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.e;
+    }
+
+    @Override
+    public final int i(int i, Object[] objArr) {
+        Object[] objArr2 = this.d;
+        int i2 = this.n;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
+    }
+
+    @Override
+    public final Object[] j() {
+        return this.d;
+    }
+
+    @Override
+    public final int k() {
+        return this.n;
+    }
+
+    @Override
+    public final int l() {
+        return 0;
+    }
+
+    @Override
+    public final boolean m() {
+        return false;
+    }
+
+    @Override
+    public final vfc iterator() {
+        return h().listIterator(0);
+    }
+
+    @Override
+    public final js5 r() {
+        return js5.o(this.n, this.d);
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

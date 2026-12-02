@@ -1,29 +1,40 @@
 package defpackage;
-public final class rh6 implements ed {
-    public final byte a;
-    public final xk6 b;
 
-    public rh6(xk6 xk6Var, byte b) {
-        this.a = b;
-        this.b = xk6Var;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class rh6 extends c4 {
+    public static final Parcelable.Creator<rh6> CREATOR = new egd((byte) 8);
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+
+    public rh6(boolean z, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6) {
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = z4;
+        this.e = z5;
+        this.f = z6;
     }
 
     @Override
-    public final void r(hd hdVar, int i) {
-        byte b = this.a;
-        xk6 xk6Var = this.b;
-        switch (b) {
-            case 0:
-                xk6Var.b[xk6Var.a].e();
-                xk6Var.y1(true, true);
-                return;
-            default:
-                xk6Var.m0 = true;
-                if (xk6Var.a != 0) {
-                    xk6Var.J1(0, true, null, true);
-                    return;
-                }
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        w4f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        w4f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        w4f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        w4f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        w4f.q(parcel, 6, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        w4f.s(parcel, r);
     }
 }

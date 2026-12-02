@@ -1,46 +1,49 @@
 package defpackage;
 
-import android.util.Log;
-import com.google.firebase.components.ComponentRegistrar;
-import java.lang.reflect.InvocationTargetException;
-public final class vr2 implements o19 {
-    public final byte a;
-    public final Object b;
+import j$.util.DesugarCollections;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+public final class vr2 {
+    public final String a;
+    public final Set b;
+    public final Set c;
+    public final byte d;
+    public final boolean e;
+    public final js2 f;
+    public final Set g;
 
-    public vr2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public vr2(String str, Set set, Set set2, int i, int i2, js2 js2Var, Set set3) {
+        this.a = str;
+        this.b = DesugarCollections.unmodifiableSet(set);
+        this.c = DesugarCollections.unmodifiableSet(set2);
+        this.d = i;
+        this.e = i2;
+        this.f = js2Var;
+        this.g = DesugarCollections.unmodifiableSet(set3);
     }
 
-    @Override
-    public final Object get() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                String str = (String) obj;
-                try {
-                    Class<?> cls = Class.forName(str);
-                    if (ComponentRegistrar.class.isAssignableFrom(cls)) {
-                        return (ComponentRegistrar) cls.getDeclaredConstructor(null).newInstance(null);
-                    }
-                    throw new RuntimeException("Class " + str + " is not an instance of com.google.firebase.components.ComponentRegistrar");
-                } catch (ClassNotFoundException unused) {
-                    Log.w("ComponentDiscovery", "Class " + str + " is not an found.");
-                    return null;
-                } catch (IllegalAccessException e) {
-                    throw new RuntimeException(rw6.o("Could not instantiate ", str, "."), e);
-                } catch (InstantiationException e2) {
-                    throw new RuntimeException(rw6.o("Could not instantiate ", str, "."), e2);
-                } catch (NoSuchMethodException e3) {
-                    throw new RuntimeException(m00.i("Could not instantiate ", str), e3);
-                } catch (InvocationTargetException e4) {
-                    throw new RuntimeException(m00.i("Could not instantiate ", str), e4);
-                }
-            case 1:
-                return (ComponentRegistrar) obj;
-            default:
-                return new cp5((ik4) obj);
+    public static ur2 a(t59 t59Var) {
+        return new ur2(t59Var, new t59[0]);
+    }
+
+    public static ur2 b(Class cls) {
+        return new ur2(cls, new Class[0]);
+    }
+
+    public static vr2 c(Object obj, Class cls, Class... clsArr) {
+        HashSet hashSet = new HashSet();
+        HashSet hashSet2 = new HashSet();
+        HashSet hashSet3 = new HashSet();
+        hashSet.add(t59.a(cls));
+        for (Class cls2 : clsArr) {
+            x2f.a(cls2, "Null interface");
+            hashSet.add(t59.a(cls2));
         }
+        return new vr2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new tr2(obj, (byte) 0), hashSet3);
+    }
+
+    public final String toString() {
+        return "Component<" + Arrays.toString(this.b.toArray()) + ">{" + ((int) this.d) + ", type=" + (this.e ? 1 : 0) + ", deps=" + Arrays.toString(this.c.toArray()) + "}";
     }
 }

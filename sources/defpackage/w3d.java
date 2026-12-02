@@ -1,323 +1,45 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.util.Property;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-public final class w3d extends FrameLayout {
-    public static final int J = 0;
-    public AnimatorSet E;
-    public int F;
-    public int G;
-    public final lpc H;
-    public final a4d I;
-    public final ImageReceiver a;
-    public boolean b;
-    public final TextPaint c;
-    public StaticLayout d;
-    public StaticLayout e;
-    public final Paint f;
-    public final Paint h;
-    public final Paint n;
-    public int r;
-    public int s;
-    public int w;
-    public int x;
-    public boolean y;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class w3d {
+    public ii2 a;
+    public pd b;
+    public TextView c;
 
-    public w3d(a4d a4dVar, Activity activity) {
-        super(activity);
-        this.I = a4dVar;
-        this.y = true;
-        this.H = new lpc(this, (byte) 29);
-        setWillNotDraw(false);
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        textPaint.setColor(-1);
-        textPaint.setTextSize(gl.M(12.0f));
-        Paint paint = new Paint(1);
-        this.f = paint;
-        paint.setColor(-15095832);
-        Paint paint2 = new Paint();
-        this.h = paint2;
-        paint2.setColor(-6975081);
-        Paint paint3 = new Paint(1);
-        this.n = paint3;
-        paint3.setColor(-1);
-        this.a = new ImageReceiver(this);
-    }
-
-    public final void a() {
-        lpc lpcVar = this.H;
-        gl.r(lpcVar);
-        if (this.y && this.I.a.c0()) {
-            gl.e3(lpcVar, 3000L);
-        }
-    }
-
-    public final void b(int i) {
-        if (this.s != i && i >= 0 && !this.I.I) {
-            this.s = i;
-            StaticLayout staticLayout = new StaticLayout(gl.h0(this.s, false, false), this.c, gl.M(1000.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.d = staticLayout;
-            if (staticLayout.getLineCount() > 0) {
-                this.r = (int) Math.ceil(this.d.getLineWidth(0));
-            }
-            invalidate();
-        }
-    }
-
-    public final void c(int i) {
-        if (!this.b && i >= 0 && !this.I.I) {
-            this.w = i;
-            this.e = new StaticLayout(gl.h0(this.w, false, false), this.c, gl.M(1000.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            invalidate();
-        }
-    }
-
-    public final void d(boolean z, boolean z2) {
-        if (this.y == z) {
-            return;
-        }
-        this.y = z;
-        AnimatorSet animatorSet = this.E;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        boolean z3 = this.y;
-        Property property = View.ALPHA;
-        if (z3) {
-            if (z2) {
-                AnimatorSet animatorSet2 = new AnimatorSet();
-                this.E = animatorSet2;
-                animatorSet2.playTogether(ObjectAnimator.ofFloat(this, property, 1.0f));
-                this.E.setDuration(150L);
-                this.E.addListener(new v3d(this, (byte) 0));
-                this.E.start();
-            } else {
-                setAlpha(1.0f);
-            }
-        } else if (z2) {
-            AnimatorSet animatorSet3 = new AnimatorSet();
-            this.E = animatorSet3;
-            animatorSet3.playTogether(ObjectAnimator.ofFloat(this, property, 0.0f));
-            this.E.setDuration(150L);
-            this.E.addListener(new v3d(this, (byte) 1));
-            this.E.start();
-        } else {
-            setAlpha(0.0f);
-        }
-        a();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int M;
-        int M2;
-        Canvas canvas2;
-        int i;
-        int i2;
-        int i3;
-        a4d a4dVar = this.I;
-        if (a4dVar.Q) {
-            if (a4dVar.N && a4dVar.O != 0.0f) {
-                long currentTimeMillis = System.currentTimeMillis();
-                a4dVar.M = currentTimeMillis;
-                float f = a4dVar.O - (((float) (currentTimeMillis - a4dVar.M)) / 150.0f);
-                a4dVar.O = f;
-                if (f < 0.0f) {
-                    a4dVar.O = 0.0f;
-                }
-                invalidate();
-            }
-            float f2 = a4dVar.O;
-            ImageReceiver imageReceiver = this.a;
-            imageReceiver.setAlpha(f2);
-            imageReceiver.h(canvas, null);
-        }
-        if (a4dVar.a.d != null && !a4dVar.I) {
-            int measuredWidth = getMeasuredWidth();
-            int measuredHeight = getMeasuredHeight();
-            if (!a4dVar.V) {
-                int i4 = 10;
-                if (this.d != null) {
-                    canvas.save();
-                    float M3 = (measuredWidth - gl.M(58.0f)) - this.r;
-                    if (a4dVar.U) {
-                        i3 = 6;
-                    } else {
-                        i3 = 10;
-                    }
-                    canvas.translate(M3, measuredHeight - gl.M(i3 + 29));
-                    this.d.draw(canvas);
-                    canvas.restore();
-                }
-                if (this.e != null) {
-                    canvas.save();
-                    float M4 = gl.M(18.0f);
-                    if (a4dVar.U) {
-                        i4 = 6;
-                    }
-                    canvas.translate(M4, measuredHeight - gl.M(i4 + 29));
-                    this.e.draw(canvas);
-                    canvas.restore();
-                }
-            }
-            if (this.s != 0) {
-                float f3 = 7.0f;
-                int i5 = 0;
-                if (a4dVar.V) {
-                    M = measuredHeight - gl.M(3.0f);
-                    M2 = gl.M(7.0f);
-                } else if (a4dVar.U) {
-                    M = measuredHeight - gl.M(29.0f);
-                    i5 = gl.M(36.0f) + this.r;
-                    measuredWidth = (measuredWidth - gl.M(76.0f)) - this.r;
-                    M2 = gl.M(28.0f);
-                } else {
-                    M = measuredHeight - gl.M(13.0f);
-                    M2 = gl.M(12.0f);
-                }
-                int i6 = measuredHeight - M2;
-                boolean z = a4dVar.U;
-                Paint paint = this.h;
-                if (z) {
-                    canvas.drawRect(i5, M, measuredWidth, gl.M(3.0f) + M, paint);
-                    canvas2 = canvas;
-                } else {
-                    canvas2 = canvas;
-                }
-                if (this.b) {
-                    i = this.G;
-                } else {
-                    i = ((int) ((this.w / this.s) * (measuredWidth - i5))) + i5;
-                }
-                int i7 = this.x;
-                if (i7 != 0 && (i2 = this.s) != 0) {
-                    float f4 = i5;
-                    float f5 = M;
-                    float B = m00.B(i7, i2, measuredWidth - i5, f4);
-                    float M5 = gl.M(3.0f) + M;
-                    if (a4dVar.U) {
-                        paint = this.n;
-                    }
-                    canvas2.drawRect(f4, f5, B, M5, paint);
-                }
-                float f6 = i;
-                Paint paint2 = this.f;
-                canvas2.drawRect(i5, M, f6, gl.M(3.0f) + M, paint2);
-                if (!a4dVar.V) {
-                    float f7 = i6;
-                    if (!this.b) {
-                        f3 = 5.0f;
-                    }
-                    canvas2.drawCircle(f6, f7, gl.M(f3), paint2);
-                }
-            }
-        }
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            if (!this.y) {
-                d(true, true);
-                return true;
-            }
-            onTouchEvent(motionEvent);
-            return this.b;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int measuredWidth;
-        int measuredHeight;
-        int i;
-        int i2;
-        a4d a4dVar = this.I;
-        rkc rkcVar = a4dVar.a;
-        if (a4dVar.U) {
-            i = gl.M(36.0f) + this.r;
-            measuredWidth = (getMeasuredWidth() - gl.M(76.0f)) - this.r;
-            measuredHeight = getMeasuredHeight() - gl.M(28.0f);
-        } else {
-            measuredWidth = getMeasuredWidth();
-            measuredHeight = getMeasuredHeight() - gl.M(12.0f);
-            i = 0;
-        }
-        int i3 = this.s;
-        if (i3 != 0) {
-            i2 = (int) ((this.w / i3) * (measuredWidth - i));
-        } else {
-            i2 = 0;
-        }
-        int i4 = i2 + i;
-        int action = motionEvent.getAction();
-        lpc lpcVar = this.H;
-        if (action == 0) {
-            if (this.y && !a4dVar.V && !a4dVar.I) {
-                if (this.s != 0) {
-                    int x = (int) motionEvent.getX();
-                    int y = (int) motionEvent.getY();
-                    if (x >= i4 - gl.M(10.0f) && x <= gl.M(10.0f) + i4 && y >= measuredHeight - gl.M(10.0f) && y <= gl.M(10.0f) + measuredHeight) {
-                        this.b = true;
-                        this.F = x;
-                        this.G = i4;
-                        getParent().requestDisallowInterceptTouchEvent(true);
-                        invalidate();
-                    }
-                }
-            } else {
-                d(true, true);
-            }
-            gl.r(lpcVar);
-        } else if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
-            if (motionEvent.getAction() == 2 && this.b) {
-                int x2 = (int) motionEvent.getX();
-                int i5 = this.G - (this.F - x2);
-                this.G = i5;
-                this.F = x2;
-                if (i5 < i) {
-                    this.G = i;
-                    i5 = i;
-                } else if (i5 > measuredWidth) {
-                    this.G = measuredWidth;
-                    i5 = measuredWidth;
-                }
-                c((int) (((i5 - i) / (measuredWidth - i)) * this.s * 1000));
-                invalidate();
-            }
-        } else {
-            if (a4dVar.x && rkcVar.c0()) {
-                gl.e3(lpcVar, 3000L);
-            }
-            if (this.b) {
-                this.b = false;
-                if (a4dVar.x) {
-                    int i6 = (int) (((this.G - i) / (measuredWidth - i)) * this.s);
-                    this.w = i6;
-                    rkcVar.p0(i6 * 1000, false);
-                }
-            }
-        }
-        super.onTouchEvent(motionEvent);
-        return true;
-    }
-
-    @Override
-    public final void requestDisallowInterceptTouchEvent(boolean z) {
-        super.requestDisallowInterceptTouchEvent(z);
-        a();
+    public static void a(Context context, qic qicVar, Runnable runnable) {
+        ?? obj = new Object();
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
+        String M0 = pf6.M0(2131743834, null);
+        pd pdVar = alertDialog$Builder.a;
+        pdVar.S = M0;
+        LinearLayout j = dn9.j(context, 1);
+        TextView textView = new TextView(context);
+        textView.setLetterSpacing(0.025f);
+        vub.X(textView, xtb.j5, null);
+        textView.setTextSize(1, 14.0f);
+        j.addView(textView, tye.t(-1, -2, 0, 24, 0, 24, 0));
+        ii2 ii2Var = new ii2(1, null, context);
+        obj.a = ii2Var;
+        ii2Var.getTextView().getLayoutParams().width = -1;
+        obj.a.getTextView().setTextSize(1, 14.0f);
+        j.addView(obj.a, tye.t(-1, 48, 3, 8, 0, 8, 0));
+        boolean[] zArr = new boolean[1];
+        textView.setText(ol.T2(pf6.M0(2131752892, null)));
+        obj.a.e(ol.O2(pf6.M0(2131752893, null), -1, 0, new yg1(context, (byte) 28), null), "", false, false, false);
+        alertDialog$Builder.n(j);
+        alertDialog$Builder.j(pf6.M0(2131751728, null), new le((byte) 1, qicVar, zArr));
+        alertDialog$Builder.g(pf6.M0(2131752562, null), new rkc((byte) 9));
+        obj.b = pdVar;
+        pdVar.show();
+        TextView textView2 = (TextView) obj.b.c(-1);
+        obj.c = textView2;
+        textView2.setEnabled(false);
+        obj.c.setAlpha(0.5f);
+        obj.a.setOnClickListener(new v3d(obj, (byte) 0));
+        obj.a.setBackground(xtb.f0(xtb.w0(null, xtb.i6, false), 7, -1));
+        obj.b.setOnDismissListener(new dg(zArr, runnable));
     }
 }

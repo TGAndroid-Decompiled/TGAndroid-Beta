@@ -1,67 +1,65 @@
 package defpackage;
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.style.ReplacementSpan;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class rqb extends ReplacementSpan {
-    public ImageReceiver a;
-    public int b;
-    public int c;
-    public final boolean d;
-    public final int e;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.CheckBoxSquare;
+public final class rqb extends FrameLayout {
+    public TextView a;
+    public CheckBoxSquare b;
+    public boolean c;
 
-    public rqb(View view, Bitmap bitmap, int i, int i2, int i3, int i4) {
-        this.b = i;
-        this.c = i2;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.a = imageReceiver;
-        imageReceiver.K0 = true;
-        imageReceiver.f0(bitmap);
-        imageReceiver.p1 = new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN);
-        this.e = i4;
-        this.d = true;
+    public final void a(String str, boolean z, boolean z2) {
+        this.a.setText(str);
+        this.b.a(z, false);
+        this.c = z2;
+        setWillNotDraw(!z2);
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6 = this.b;
-        int i7 = this.c;
-        ImageReceiver imageReceiver = this.a;
-        canvas.save();
-        if (this.d) {
-            imageReceiver.i0((int) f, i4 - (i7 - this.e), i6, i7);
-        } else {
-            imageReceiver.i0((int) f, zo8.g(rw6.y(4.0f, i5, i3), i7, 2, i3), i6, i7);
-        }
-        imageReceiver.h(canvas, null);
-        canvas.restore();
+    public final void invalidate() {
+        super.invalidate();
+        this.b.invalidate();
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        int i3 = this.c;
-        if (fontMetricsInt != null) {
-            if (this.d) {
-                int i4 = this.e;
-                int i5 = -(i3 - i4);
-                fontMetricsInt.ascent = i5;
-                fontMetricsInt.top = i5;
-                fontMetricsInt.descent = i4;
-                fontMetricsInt.bottom = i4;
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.c) {
+            if (pf6.a0) {
+                M = 0.0f;
             } else {
-                int M = ((-i3) / 2) - gl.M(4.0f);
-                fontMetricsInt.ascent = M;
-                fontMetricsInt.top = M;
-                int M2 = (i3 - (i3 / 2)) - gl.M(4.0f);
-                fontMetricsInt.descent = M2;
-                fontMetricsInt.bottom = M2;
+                M = ol.M(20.0f);
             }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (pf6.a0) {
+                i = ol.M(20.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, xtb.j0);
         }
-        return this.b;
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.CheckBox");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.b.h);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(50.0f) + (this.c ? 1 : 0), 1073741824));
+    }
+
+    public void setChecked(boolean z) {
+        this.b.a(z, true);
     }
 }

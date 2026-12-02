@@ -1,17 +1,45 @@
 package defpackage;
-public final class ezd implements hv7 {
-    public static final ezd a = new Object();
 
-    static {
-        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)));
+import android.os.Build;
+public abstract class ezd {
+    public static int a(gk0 gk0Var, fk0 fk0Var) {
+        byte b = gk0Var.d;
+        if (b != 0) {
+            return b;
+        }
+        if (fk0Var != null) {
+            return 15;
+        }
+        return 255;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
+    public static boolean b(int i) {
+        if ((i & 32768) != 0) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public static boolean c(int i) {
+        if (i != 15 && i != 255) {
+            if (i != 32768) {
+                if (i != 32783) {
+                    if (i != 33023 && i != 0) {
+                        return false;
+                    }
+                    return true;
+                }
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 >= 28 && i2 <= 29) {
+                    return false;
+                }
+                return true;
+            } else if (Build.VERSION.SDK_INT < 30) {
+                return false;
+            } else {
+                return true;
+            }
+        }
+        return true;
     }
 }

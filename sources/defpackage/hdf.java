@@ -1,6 +1,4 @@
 package defpackage;
-
-import android.database.Cursor;
-public final class hdf {
-    public Cursor a;
+public abstract class hdf {
+    public abstract void a(Exception exc);
 }

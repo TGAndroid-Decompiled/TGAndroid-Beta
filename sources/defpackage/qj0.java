@@ -1,157 +1,32 @@
 package defpackage;
+public final class qj0 implements Runnable {
+    public final byte a;
+    public final zj0 b;
 
-import android.app.KeyguardManager;
-import android.content.Context;
-import android.hardware.biometrics.BiometricManager;
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.fingerprint.FingerprintManager;
-import android.os.Build;
-import android.util.Log;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-public final class qj0 {
-    public final pj0 a;
-    public final BiometricManager b;
-    public final pj0 c;
-
-    public qj0(pj0 pj0Var) {
-        BiometricManager biometricManager;
-        Context context = pj0Var.a;
-        this.a = pj0Var;
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 29) {
-            biometricManager = nj0.b(context);
-        } else {
-            biometricManager = null;
-        }
-        this.b = biometricManager;
-        this.c = i <= 29 ? new pj0(context, false) : null;
+    public qj0(zj0 zj0Var, byte b) {
+        this.a = b;
+        this.b = zj0Var;
     }
 
-    public final int a(int i) {
-        boolean b;
-        boolean b2;
-        BiometricPrompt.CryptoObject b3;
-        boolean b4;
-        int i2 = Build.VERSION.SDK_INT;
-        int i3 = 1;
-        if (i2 >= 30) {
-            BiometricManager biometricManager = this.b;
-            if (biometricManager == null) {
-                Log.e("BiometricManager", "Failure in canAuthenticate(). BiometricManager was null.");
-                return 1;
-            }
-            return oj0.a(biometricManager, i);
-        } else if (!eyd.c(i)) {
-            return -2;
-        } else {
-            if (i != 0) {
-                pj0 pj0Var = this.a;
-                Context context = pj0Var.a;
-                if (u06.a(context) != null) {
-                    int i4 = 0;
-                    if (eyd.b(i)) {
-                        KeyguardManager a = u06.a(context);
-                        if (a == null) {
-                            b4 = false;
-                        } else {
-                            b4 = u06.b(a);
-                        }
-                        if (b4) {
-                            return 0;
-                        }
-                        return 11;
-                    } else if (i2 == 29) {
-                        if ((i & 255) == 255) {
-                            BiometricManager biometricManager2 = this.b;
-                            if (biometricManager2 == null) {
-                                Log.e("BiometricManager", "Failure in canAuthenticate(). BiometricManager was null.");
-                                return 1;
-                            }
-                            return nj0.a(biometricManager2);
-                        }
-                        Method c = nj0.c();
-                        if (c != null && (b3 = ule.b(ule.a())) != null) {
-                            try {
-                                Object invoke = c.invoke(this.b, b3);
-                                if (invoke instanceof Integer) {
-                                    return ((Integer) invoke).intValue();
-                                }
-                                Log.w("BiometricManager", "Invalid return type for canAuthenticate(CryptoObject).");
-                            } catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException e) {
-                                Log.w("BiometricManager", "Failed to invoke canAuthenticate(CryptoObject).", e);
-                            }
-                        }
-                        BiometricManager biometricManager3 = this.b;
-                        if (biometricManager3 == null) {
-                            Log.e("BiometricManager", "Failure in canAuthenticate(). BiometricManager was null.");
-                        } else {
-                            i3 = nj0.a(biometricManager3);
-                        }
-                        String str = Build.MODEL;
-                        if (Build.VERSION.SDK_INT < 30 && str != null) {
-                            for (String str2 : context.getResources().getStringArray(2130903041)) {
-                                if (str.equals(str2)) {
-                                    return i3;
-                                }
-                            }
-                        }
-                        if (i3 == 0) {
-                            KeyguardManager a2 = u06.a(pj0Var.a);
-                            if (a2 == null) {
-                                b2 = false;
-                            } else {
-                                b2 = u06.b(a2);
-                            }
-                            if (!b2) {
-                                i4 = b();
-                            } else if (b() != 0) {
-                                i4 = -1;
-                            }
-                            return i4;
-                        }
-                        return i3;
-                    } else if (i2 == 28) {
-                        if (context == null || context.getPackageManager() == null || !yy7.a(context.getPackageManager())) {
-                            return 12;
-                        }
-                        KeyguardManager a3 = u06.a(pj0Var.a);
-                        if (a3 == null) {
-                            b = false;
-                        } else {
-                            b = u06.b(a3);
-                        }
-                        if (!b) {
-                            return b();
-                        }
-                        if (b() == 0) {
-                            return 0;
-                        }
-                        return -1;
-                    } else {
-                        return b();
-                    }
+    @Override
+    public final void run() {
+        byte b = this.a;
+        zj0 zj0Var = this.b;
+        switch (b) {
+            case 0:
+                kk0 kk0Var = zj0Var.m0;
+                wzd wzdVar = kk0Var.c;
+                wzd wzdVar2 = wzdVar;
+                if (wzdVar == null) {
+                    ?? obj = new Object();
+                    kk0Var.c = obj;
+                    wzdVar2 = obj;
                 }
-            }
-            return 12;
+                wzdVar2.b();
+                return;
+            default:
+                zj0Var.m0.u = false;
+                return;
         }
-    }
-
-    public final int b() {
-        pj0 pj0Var = this.c;
-        if (pj0Var == null) {
-            Log.e("BiometricManager", "Failure in canAuthenticate(). FingerprintManager was null.");
-            return 1;
-        }
-        Context context = pj0Var.a;
-        FingerprintManager c = ck4.c(context);
-        if (c != null && ck4.e(c)) {
-            FingerprintManager c2 = ck4.c(context);
-            if (c2 != null && ck4.d(c2)) {
-                return 0;
-            }
-            return 11;
-        }
-        return 12;
     }
 }

@@ -1,50 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-public final class pf0 extends era {
-    public final byte N0;
-
-    public pf0(Context context, byte b) {
-        super(context);
-        this.N0 = b;
-    }
-
-    @Override
-    public final boolean k(CharSequence charSequence) {
-        switch (this.N0) {
-            case 0:
-                return l(yw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 4:
-                return l(yw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 5:
-                return l(yw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            default:
-                return super.k(charSequence);
-        }
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class pf0 extends c4 {
+    public static final Parcelable.Creator<pf0> CREATOR = new z9e((byte) 9);
+    public int a;
+    public String b;
+    public String c;
+    public String d;
 
     @Override
-    public final boolean l(CharSequence charSequence, boolean z) {
-        switch (this.N0) {
-            case 1:
-                return super.l(yw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
-            case 2:
-                return super.l(yw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
-            default:
-                return super.l(charSequence, z);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.N0) {
-            case 3:
-                super.onMeasure(i, i2);
-                setPivotY(getMeasuredHeight() / 2.0f);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        int i2 = this.a;
+        w4f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        w4f.l(parcel, 3, this.b);
+        w4f.l(parcel, 4, this.c);
+        w4f.l(parcel, 5, this.d);
+        w4f.s(parcel, r);
     }
 }

@@ -1,58 +1,14 @@
 package defpackage;
+public abstract class hqd {
+    public static final bb4 a;
+    public static final bb4 b;
+    public static final bb4[] c;
 
-import java.util.Set;
-public abstract class hqd extends yod implements Set, j$.util.Set {
-    public transient ppd b;
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
-        }
-        return i2;
-    }
-
-    @Override
-    public ppd k() {
-        ppd ppdVar = this.b;
-        if (ppdVar == null) {
-            ppd n = n();
-            this.b = n;
-            return n;
-        }
-        return ppdVar;
-    }
-
-    public ppd n() {
-        Object[] array = toArray(yod.a);
-        dpd dpdVar = ppd.b;
-        return ppd.o(array.length, array);
+    static {
+        bb4 bb4Var = new bb4("EXECUTE", 1L);
+        a = bb4Var;
+        bb4 bb4Var2 = new bb4("INIT", 1L);
+        b = bb4Var2;
+        c = new bb4[]{bb4Var, bb4Var2};
     }
 }

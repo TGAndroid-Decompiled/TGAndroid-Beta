@@ -1,67 +1,46 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import java.io.Serializable;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-public final class lu2 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final Serializable e;
-    public final Object f;
+import java.util.ArrayList;
+public final class lu2 extends o5d {
+    public final byte b;
 
-    public lu2(int i, int i2, int i3, Serializable serializable, Object obj, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = serializable;
-        this.f = obj;
+    public lu2(String str, i5d i5dVar, int i, byte b) {
+        super(str, i5dVar, i);
+        this.b = b;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.f;
-        Serializable serializable = this.e;
-        int i = this.d;
-        int i2 = this.c;
-        int i3 = this.b;
+    public final void a() {
+        byte b = this.b;
+        i5d i5dVar = this.a;
         switch (b) {
             case 0:
-                ConnectionsManager.lambda$onCaptchaCheck$28(i3, i2, i, (String) serializable, (String) obj);
-                return;
-            default:
-                Bitmap[] bitmapArr = (Bitmap[]) serializable;
-                vhc vhcVar = (vhc) obj;
-                Bitmap createBitmap = Bitmap.createBitmap(i3, i2, Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(createBitmap);
-                Path path = new Path();
-                RectF rectF = new RectF();
-                rectF.set(0.0f, 0.0f, createBitmap.getWidth(), createBitmap.getHeight());
-                float f = i;
-                path.addRoundRect(rectF, f, f, Path.Direction.CW);
-                canvas.clipPath(path);
-                for (int i4 = 0; i4 < bitmapArr.length; i4++) {
-                    if (bitmapArr[i4] != null) {
-                        canvas.save();
-                        canvas.translate(createBitmap.getWidth() / 2.0f, createBitmap.getHeight() / 2.0f);
-                        float max = Math.max(createBitmap.getWidth() / bitmapArr[i4].getWidth(), createBitmap.getHeight() / bitmapArr[i4].getHeight());
-                        canvas.scale(max, max);
-                        canvas.translate((-bitmapArr[i4].getWidth()) / 2.0f, (-bitmapArr[i4].getHeight()) / 2.0f);
-                        canvas.drawBitmap(bitmapArr[i4], 0.0f, 0.0f, (Paint) null);
-                        canvas.restore();
-                        gl.x2(bitmapArr[i4]);
+                try {
+                    i5dVar.b();
+                    return;
+                } catch (j5d e) {
+                    qk4 qk4Var = i5dVar.d;
+                    qk4Var.f(e);
+                    ArrayList arrayList = (ArrayList) qk4Var.u();
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        l75 l75Var = (l75) obj;
+                        try {
+                            try {
+                                ol.d3(new et6(l75Var.c, (i5d) qk4Var.b, l75Var.a, "connect error: ".concat(m75.b(e)), (byte) 25));
+                            } catch (Throwable unused) {
+                            }
+                        } catch (Throwable unused2) {
+                            l75Var.getClass();
+                        }
                     }
+                    return;
                 }
-                Utilities.stackBlurBitmap(createBitmap, 1);
-                gl.d3(new n68(vhcVar, createBitmap, (byte) 25));
+            default:
+                i5dVar.d();
                 return;
         }
     }

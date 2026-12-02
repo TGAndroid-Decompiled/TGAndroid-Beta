@@ -1,83 +1,71 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.TextView;
-public final class bi0 extends View {
-    public Bitmap a;
-    public Bitmap b;
-    public Paint c;
-    public byte d;
-    public int e;
-    public ai0 f;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+public final class bi0 extends c4 {
+    public static final Parcelable.Creator<bi0> CREATOR = new kcd((byte) 19);
+    public final boolean a;
+    public final String b;
+    public final String c;
+    public final boolean d;
+    public final String e;
+    public final ArrayList f;
+    public final boolean h;
 
-    public int getRating() {
-        return this.e;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        Bitmap bitmap;
-        Paint paint = this.c;
-        for (int i2 = 0; i2 < this.d; i2++) {
-            if (i2 < this.e) {
-                i = etb.m5;
-            } else {
-                i = etb.t5;
-            }
-            paint.setColor(etb.w0(null, i, false));
-            if (i2 < this.e) {
-                bitmap = this.a;
-            } else {
-                bitmap = this.b;
-            }
-            canvas.drawBitmap(bitmap, gl.M(48.0f) * i2, 0.0f, paint);
+    public bi0(boolean z, String str, String str2, boolean z2, String str3, ArrayList arrayList, boolean z3) {
+        boolean z4 = true;
+        if (z2 && z3) {
+            z4 = false;
         }
+        v2f.a("filterByAuthorizedAccounts and requestVerifiedPhoneNumber must not both be true; the Verified Phone Number feature only works in sign-ups.", z4);
+        this.a = z;
+        if (z) {
+            v2f.i(str, "serverClientId must be provided if Google ID tokens are requested");
+        }
+        this.b = str;
+        this.c = str2;
+        this.d = z2;
+        ArrayList arrayList2 = null;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            arrayList2 = new ArrayList(arrayList);
+            Collections.sort(arrayList2);
+        }
+        this.f = arrayList2;
+        this.e = str3;
+        this.h = z3;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.d;
-        setMeasuredDimension(nm9.y(16.0f, b - 1, gl.M(32.0f) * b), gl.M(32.0f));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int i;
-        int i2;
-        float M = gl.M(-8.0f);
-        boolean z = false;
-        for (int i3 = 0; i3 < this.d; i3++) {
-            if (motionEvent.getX() > M && motionEvent.getX() < gl.M(48.0f) + M && this.e != (i = i3 + 1)) {
-                this.e = i;
-                ai0 ai0Var = this.f;
-                if (ai0Var != null) {
-                    View view = ((pm0) ai0Var).a;
-                    if (i > 0) {
-                        z = true;
-                    }
-                    view.setEnabled(z);
-                    TextView textView = (TextView) view;
-                    if (i < 4) {
-                        i2 = 2131747968;
-                    } else {
-                        i2 = 2131745355;
-                    }
-                    textView.setText(ue6.M0(i2, null).toUpperCase());
-                }
-                invalidate();
+    public final boolean equals(Object obj) {
+        if (obj instanceof bi0) {
+            bi0 bi0Var = (bi0) obj;
+            if (this.a == bi0Var.a && q1f.a(this.b, bi0Var.b) && q1f.a(this.c, bi0Var.c) && this.d == bi0Var.d && q1f.a(this.e, bi0Var.e) && q1f.a(this.f, bi0Var.f) && this.h == bi0Var.h) {
                 return true;
             }
-            M += gl.M(48.0f);
+            return false;
         }
-        return true;
+        return false;
     }
 
-    public void setOnRatingChangeListener(ai0 ai0Var) {
-        this.f = ai0Var;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b, this.c, Boolean.valueOf(this.d), this.e, this.f, Boolean.valueOf(this.h)});
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        w4f.l(parcel, 2, this.b);
+        w4f.l(parcel, 3, this.c);
+        w4f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        w4f.l(parcel, 5, this.e);
+        w4f.n(parcel, 6, this.f);
+        w4f.q(parcel, 7, 4);
+        parcel.writeInt(this.h ? 1 : 0);
+        w4f.s(parcel, r);
     }
 }

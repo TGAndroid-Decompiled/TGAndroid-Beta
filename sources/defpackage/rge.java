@@ -1,35 +1,48 @@
 package defpackage;
+public final class rge extends dfe {
+    public static final rge w = new rge(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-import java.io.Serializable;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-public final class rge extends lcf implements Serializable {
-    public final MessageDigest a;
-    public final int b;
-    public final boolean c;
-    public final String d;
-
-    public rge() {
-        boolean z;
-        try {
-            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-            this.a = messageDigest;
-            this.b = messageDigest.getDigestLength();
-            this.d = "Hashing.sha256()";
-            try {
-                messageDigest.clone();
-                z = true;
-            } catch (CloneNotSupportedException unused) {
-                z = false;
-            }
-            this.c = z;
-        } catch (NoSuchAlgorithmException e) {
-            h27.c(e);
-            throw null;
-        }
+    public rge(int i, Object[] objArr) {
+        super((byte) 5);
+        this.r = objArr;
+        this.s = i;
     }
 
-    public final String toString() {
-        return this.d;
+    @Override
+    public final Object get(int i) {
+        ddf.a(i, this.s);
+        Object obj = this.r[i];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int q() {
+        return this.s;
+    }
+
+    @Override
+    public final int s() {
+        return 0;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] x() {
+        return this.r;
     }
 }

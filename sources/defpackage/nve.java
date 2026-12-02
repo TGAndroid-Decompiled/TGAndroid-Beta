@@ -1,18 +1,14 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class nve {
-    public static final Object a(Object obj, Object obj2) {
-        if (obj == null) {
-            return obj2;
+    public static void a(Parcel parcel, Parcelable parcelable) {
+        if (parcelable != null) {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
+            return;
         }
-        if (obj instanceof ArrayList) {
-            ((ArrayList) obj).add(obj2);
-            return obj;
-        }
-        ArrayList arrayList = new ArrayList(4);
-        arrayList.add(obj);
-        arrayList.add(obj2);
-        return arrayList;
+        parcel.writeInt(0);
     }
 }

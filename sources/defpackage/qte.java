@@ -1,19 +1,6 @@
 package defpackage;
-
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
 public abstract class qte {
-    public abstract void b();
-
-    public abstract void c(Canvas canvas);
-
-    public boolean d() {
-        return false;
-    }
-
-    public abstract void e(float f);
-
-    public void a(Rect rect, RectF rectF) {
+    public static final java.io.Serializable a(defpackage.fp4 r4, defpackage.gp4 r5, defpackage.wy2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qte.a(fp4, gp4, wy2):java.io.Serializable");
     }
 }

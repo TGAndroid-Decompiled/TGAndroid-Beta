@@ -1,27 +1,15 @@
 package defpackage;
-public final class ly5 extends jb1 {
-    public final uy5 r;
+public final class ly5 extends v2 {
+    public static final ly5 e = new ly5(new Object[0]);
+    public final Object[] d;
 
-    public ly5(dy2 dy2Var, uy5 uy5Var) {
-        super(1, dy2Var);
-        this.r = uy5Var;
+    public ly5(Object[] objArr) {
+        super(objArr.length, 0);
+        this.d = objArr;
     }
 
     @Override
-    public final Throwable p(uy5 uy5Var) {
-        Throwable c;
-        Object v = this.r.v();
-        if ((v instanceof ny5) && (c = ((ny5) v).c()) != null) {
-            return c;
-        }
-        if (v instanceof br2) {
-            return ((br2) v).a;
-        }
-        return uy5Var.getCancellationException();
-    }
-
-    @Override
-    public final String y() {
-        return "AwaitContinuation";
+    public final Object a(int i) {
+        return this.d[i];
     }
 }

@@ -1,50 +1,44 @@
 package defpackage;
-public final class aye implements n4f {
-    public static final aye b = new aye((byte) 0);
-    public final byte a;
 
-    public aye(byte b2) {
-        this.a = b2;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class aye extends mad {
+    public final byte b;
+    public final TaskCompletionSource c;
+
+    public aye(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 13);
+        this.b = b;
+        this.c = taskCompletionSource;
     }
 
     @Override
-    public final boolean zza(Class cls) {
-        switch (this.a) {
+    public final void P(Status status, kt5 kt5Var) {
+        switch (this.b) {
             case 0:
-                return xxe.class.isAssignableFrom(cls);
+                return;
             default:
-                return false;
+                status.getClass();
+                q6f.a(status, kt5Var, this.c);
+                return;
         }
     }
 
     @Override
-    public final b7f zzb(Class cls) {
-        String str;
-        String str2;
-        switch (this.a) {
+    public final void f(Status status, o74 o74Var) {
+        switch (this.b) {
             case 0:
-                if (!xxe.class.isAssignableFrom(cls)) {
-                    String name = cls.getName();
-                    if (name.length() != 0) {
-                        str2 = "Unsupported message type: ".concat(name);
-                    } else {
-                        str2 = new String("Unsupported message type: ");
-                    }
-                    throw new IllegalArgumentException(str2);
-                }
-                try {
-                    return (b7f) xxe.f(cls.asSubclass(xxe.class)).d(3);
-                } catch (Exception e) {
-                    String name2 = cls.getName();
-                    if (name2.length() != 0) {
-                        str = "Unable to get message info for ".concat(name2);
-                    } else {
-                        str = new String("Unable to get message info for ");
-                    }
-                    throw new RuntimeException(str, e);
-                }
+                status.getClass();
+                q6f.a(status, o74Var, this.c);
+                return;
             default:
-                throw new IllegalStateException("This should never be called.");
+                return;
         }
+    }
+
+    private final void T(Status status, o74 o74Var) {
+    }
+
+    private final void U(Status status, kt5 kt5Var) {
     }
 }

@@ -1,138 +1,93 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Path;
+import android.graphics.PointF;
 import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.os.SystemClock;
 import android.view.View;
 import android.view.ViewGroup;
-import org.telegram.ui.ActionBar.e;
-public final class nnc extends boc {
-    public boolean W;
-    private final Path a0;
-    public final onc b0;
+import org.telegram.ui.ProfileActivity;
+public final class nnc implements tm5 {
+    public final ViewGroup c;
+    public final cg5 d;
+    public final ViewGroup e;
+    public boolean h;
+    public final RectF a = new RectF();
+    public final PointF b = new PointF();
+    public final RectF f = new RectF();
 
-    public nnc(onc oncVar, Context context) {
-        super(context, null);
-        this.b0 = oncVar;
-        this.a0 = new Path();
+    public nnc(ViewGroup viewGroup, ViewGroup viewGroup2, cg5 cg5Var) {
+        this.c = viewGroup;
+        this.d = cg5Var;
+        this.e = viewGroup2;
     }
 
     @Override
-    public final boolean d(MotionEvent motionEvent) {
-        e c0 = ((lm6) this.b0).c0();
-        if (!(c0 instanceof km6)) {
-            return false;
-        }
-        return ((km6) c0).X(motionEvent, false);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.W) {
-            this.a0.rewind();
-            float O = gl.O(24.0f);
-            RectF rectF = gl.P;
-            rectF.set(0.0f, gl.m, getWidth(), getHeight());
-            this.a0.addRoundRect(rectF, O, O, Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.a0);
-        }
-        super.dispatchDraw(canvas);
-        if (this.W) {
-            canvas.restore();
+    public final void a(nkb nkbVar, RectF rectF) {
+        ViewGroup viewGroup = this.c;
+        ViewGroup viewGroup2 = this.e;
+        PointF pointF = this.b;
+        if (!zoc.b(viewGroup, viewGroup2, pointF)) {
+            nkbVar.b = true;
+        } else if ((viewGroup instanceof tm5) && !this.h) {
+            nkbVar.c(pointF.x);
+            nkbVar.c(pointF.y);
+            RectF rectF2 = this.f;
+            rectF2.set(rectF);
+            rectF.offset(-pointF.x, -pointF.y);
+            ((tm5) viewGroup).a(nkbVar, rectF);
+            rectF.set(rectF2);
+        } else {
+            nkbVar.b = true;
         }
     }
 
     @Override
-    public final boolean g(MotionEvent motionEvent) {
-        e c0 = ((lm6) this.b0).c0();
-        if (c0 instanceof km6) {
-            return ((km6) c0).X(motionEvent, true);
-        }
-        return false;
-    }
-
-    @Override
-    public float getAvailableTranslationX() {
-        return getMeasuredWidth();
-    }
-
-    @Override
-    public long getManualScrollDuration() {
-        return 320L;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    @Override
-    public final void r(View view, View view2, int i, int i2) {
-        this.b0.Z();
-    }
-
-    @Override
-    public void setLayoutParams(ViewGroup.LayoutParams layoutParams) {
-        super.setLayoutParams(layoutParams);
-    }
-
-    public void setTabletLayout(boolean z) {
-        if (this.W == z) {
+    public final void e(Canvas canvas, RectF rectF) {
+        long uptimeMillis = SystemClock.uptimeMillis();
+        ViewGroup viewGroup = this.c;
+        ViewGroup viewGroup2 = this.e;
+        PointF pointF = this.b;
+        if (!zoc.b(viewGroup, viewGroup2, pointF)) {
             return;
         }
-        this.W = z;
-        invalidate();
-    }
-
-    @Override
-    public final void t() {
-        yk3 yk3Var;
-        onc oncVar = this.b0;
-        lm6 lm6Var = (lm6) oncVar;
-        if (lm6Var.J != null) {
-            lm6Var.u0(lm6Var.c.getCurrentPosition(), true);
-            lm6Var.v0(false, 0.0f);
-        }
-        lm6Var.d0();
-        nnc nncVar = lm6Var.c;
-        if (nncVar != null) {
-            int currentPosition = nncVar.getCurrentPosition();
-            lm6Var.i0(true);
-            if (currentPosition != 3) {
-                lm6Var.b0(3);
-            }
-            Integer num = lm6Var.M;
-            if (num != null && currentPosition == lm6Var.w && (yk3Var = lm6Var.N) != null) {
-                yk3Var.Q4(num.intValue());
-                lm6Var.M = null;
-            }
-        }
-        if (lm6Var.y) {
-            lm6Var.y = false;
-            gl.d3(new gm6(lm6Var, (byte) 6));
-        }
-        oncVar.Z();
-    }
-
-    @Override
-    public final void v(boolean z) {
-        onc oncVar = this.b0;
-        lm6 lm6Var = (lm6) oncVar;
-        boolean z2 = !z;
-        if (lm6Var.J != null) {
-            float positionAnimated = lm6Var.c.getPositionAnimated();
-            lm6Var.v0(z2, positionAnimated);
-            if (!z) {
-                lm6Var.u0(Math.round(positionAnimated), true);
+        canvas.save();
+        canvas.clipRect(rectF);
+        canvas.translate(pointF.x, pointF.y);
+        if ((viewGroup instanceof tm5) && !this.h) {
+            RectF rectF2 = this.f;
+            rectF2.set(rectF);
+            rectF.offset(-pointF.x, -pointF.y);
+            ((tm5) viewGroup).e(canvas, rectF);
+            rectF.set(rectF2);
+        } else {
+            for (int i = 0; i < viewGroup.getChildCount(); i++) {
+                View childAt = viewGroup.getChildAt(i);
+                RectF rectF3 = this.a;
+                if (zoc.c(childAt, viewGroup2, rectF3) && rectF3.intersect(rectF)) {
+                    cg5 cg5Var = this.d;
+                    byte b = cg5Var.a;
+                    Object obj = cg5Var.b;
+                    switch (b) {
+                        case 0:
+                            ((mc9) obj).drawChild(canvas, childAt, uptimeMillis);
+                            continue;
+                        case 1:
+                            ProfileActivity profileActivity = (ProfileActivity) obj;
+                            RectF rectF4 = ProfileActivity.Z6;
+                            if (childAt != profileActivity.O) {
+                                profileActivity.a.drawChild(canvas, childAt, uptimeMillis);
+                                break;
+                            } else {
+                                continue;
+                            }
+                        default:
+                            ((d5c) obj).drawChild(canvas, childAt, uptimeMillis);
+                            continue;
+                    }
+                }
             }
         }
-        lm6Var.j0();
-        lm6Var.d0();
-        lm6Var.b.invalidate();
-        oncVar.Z();
-        oncVar.checkSystemBarColors();
+        canvas.restore();
     }
 }

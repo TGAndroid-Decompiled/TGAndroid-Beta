@@ -1,83 +1,116 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.DialogInterface;
-import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.p;
-public final class ng implements DialogInterface.OnClickListener {
+import org.telegram.tgnet.tl.TL_stories;
+public final class ng implements RequestDelegate {
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public final int b;
+    public final long c;
     public final Object d;
     public final Object e;
 
-    public ng(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    public ng(int i, a61 a61Var, ky0 ky0Var, long j) {
+        this.a = (byte) 0;
+        this.b = i;
+        this.d = a61Var;
+        this.e = ky0Var;
+        this.c = j;
     }
 
     @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        int i2;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        TL_stories.StoryItem storyItem;
         byte b = this.a;
+        int i = this.b;
         Object obj = this.e;
         Object obj2 = this.d;
-        Object obj3 = this.c;
-        Object obj4 = this.b;
         switch (b) {
             case 0:
-                Context context = (Context) obj3;
-                d73 d73Var = (d73) obj2;
-                mg mgVar = (mg) obj;
-                int i3 = ((int[]) obj4)[i];
-                if (i3 == 100) {
-                    new wi(context, i3, d73Var, mgVar).show();
-                    return;
-                } else {
-                    mgVar.a(Integer.valueOf(i3), "");
-                    return;
-                }
-            default:
-                p pVar = (p) obj4;
-                ArrayList arrayList = (ArrayList) obj2;
-                ArrayList arrayList2 = (ArrayList) obj;
-                a78 a78Var = new a78(pVar, (Runnable) obj3);
-                TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard = pVar.z0;
-                if (tL_paymentSavedCredentialsCard == null && pVar.y0 == null) {
-                    i2 = 0;
-                } else {
-                    i2 = 1;
-                }
-                if ((tL_paymentSavedCredentialsCard == null && pVar.y0 == null) || i != 0) {
-                    if (i >= i2 && i < arrayList.size() + i2) {
-                        TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard2 = (TLRPC.TL_paymentSavedCredentialsCard) arrayList.get(i - i2);
-                        pVar.z0 = tL_paymentSavedCredentialsCard2;
-                        a78Var.c(null, tL_paymentSavedCredentialsCard2.title, true, null, tL_paymentSavedCredentialsCard2);
-                        return;
-                    } else if (i < arrayList2.size() - 1) {
-                        p pVar2 = new p(pVar.c1, pVar.D0, pVar.O0, pVar.P0, 2, pVar.F0, pVar.H0, pVar.I0, null, pVar.y0, pVar.J0, pVar.V0, null, pVar.s0, pVar.X0);
-                        pVar2.d1 = pVar.d1;
-                        pVar2.e1 = pVar.e1;
-                        pVar2.G0 = pVar.D0.additional_methods.get((i - arrayList.size()) - i2);
-                        pVar2.U = a78Var;
-                        pVar.presentFragment(pVar2);
-                        return;
-                    } else if (i == arrayList2.size() - 1) {
-                        p pVar3 = new p(pVar.c1, pVar.D0, pVar.O0, pVar.P0, 2, pVar.F0, pVar.H0, pVar.I0, null, pVar.y0, pVar.J0, pVar.V0, null, pVar.s0, pVar.X0);
-                        pVar3.d1 = pVar.d1;
-                        pVar3.e1 = pVar.e1;
-                        pVar3.U = a78Var;
-                        pVar.presentFragment(pVar3);
-                        return;
+                ol.d3(new oe(tLObject, this.b, (a61) obj2, (ky0) obj, this.c, tL_error));
+                return;
+            case 1:
+                ol.d3(new uz((iu0) obj2, (hu0) obj, this.b, tLObject, this.c, (byte) 2));
+                return;
+            case 2:
+                vd2 vd2Var = (vd2) obj2;
+                t87 t87Var = (t87) obj;
+                if (tLObject != null) {
+                    TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
+                    if (tL_stories_stories.stories.size() > 0) {
+                        storyItem = tL_stories_stories.stories.get(0);
                     } else {
-                        return;
+                        storyItem = null;
                     }
+                    if (storyItem == null) {
+                        storyItem = new TL_stories.TL_storyItemDeleted();
+                    }
+                    TL_stories.StoryItem storyItem2 = storyItem;
+                    storyItem2.lastUpdateTime = System.currentTimeMillis();
+                    storyItem2.id = i;
+                    ol.d3(new fe7(vd2Var, t87Var, this.c, storyItem2, (byte) 6));
+                    return;
                 }
                 return;
+            case 3:
+                ol.d3(new uz((hw6) obj2, tLObject, this.b, (qic) obj, this.c, (byte) 5));
+                return;
+            case 4:
+                ol.d3(new oe((da7) obj2, tL_error, tLObject, this.c, this.b, (TLRPC.Chat) obj));
+                return;
+            case 5:
+                zg7 zg7Var = (zg7) obj2;
+                TLRPC.TL_help_promoData tL_help_promoData = (TLRPC.TL_help_promoData) obj;
+                if (i == zg7Var.p2) {
+                    zg7Var.o2 = 0;
+                    TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs = (TLRPC.TL_messages_peerDialogs) tLObject;
+                    if (tL_messages_peerDialogs != null && !tL_messages_peerDialogs.dialogs.isEmpty()) {
+                        zg7Var.getMessagesStorage().n1(tL_help_promoData.users, tL_help_promoData.chats, true, true);
+                        TLRPC.TL_messages_dialogs tL_messages_dialogs = new TLRPC.TL_messages_dialogs();
+                        tL_messages_dialogs.chats = tL_messages_peerDialogs.chats;
+                        tL_messages_dialogs.users = tL_messages_peerDialogs.users;
+                        tL_messages_dialogs.dialogs = tL_messages_peerDialogs.dialogs;
+                        tL_messages_dialogs.messages = tL_messages_peerDialogs.messages;
+                        zg7Var.getMessagesStorage().e1(tL_messages_dialogs, 2);
+                        ol.d3(new fe7(zg7Var, tL_help_promoData, tL_messages_peerDialogs, this.c, (byte) 1));
+                    } else {
+                        ol.d3(new oc7(zg7Var, (byte) 29));
+                    }
+                    zg7Var.n2 = false;
+                    return;
+                }
+                return;
+            case 6:
+                ol.d3(new ub7((a61) obj2, (ky0[]) obj, this.b, this.c, (byte) 18));
+                return;
+            default:
+                ol.d3(new uz((xbb) obj2, tLObject, this.b, (String) obj, this.c, (byte) 13));
+                return;
         }
+    }
+
+    public ng(da7 da7Var, long j, int i, TLRPC.Chat chat) {
+        this.a = (byte) 4;
+        this.d = da7Var;
+        this.c = j;
+        this.b = i;
+        this.e = chat;
+    }
+
+    public ng(Object obj, int i, Object obj2, long j, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = i;
+        this.e = obj2;
+        this.c = j;
+    }
+
+    public ng(Object obj, Object obj2, int i, long j, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.b = i;
+        this.c = j;
     }
 }

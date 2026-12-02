@@ -1,38 +1,23 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class u7a implements View.OnKeyListener {
-    public boolean a;
-    public final HashSet b;
-    public final Runnable c;
-    public final x7a d;
-
-    public u7a(x7a x7aVar, HashSet hashSet, Runnable runnable) {
-        this.d = x7aVar;
-        this.b = hashSet;
-        this.c = runnable;
-    }
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+public final class u7a extends f31 {
+    public int c;
 
     @Override
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        x7a x7aVar = this.d;
-        ArrayList arrayList = x7aVar.e;
-        if (i == 67) {
-            boolean z = true;
-            if (keyEvent.getAction() == 0) {
-                if (x7aVar.b.length() != 0) {
-                    z = false;
-                }
-                this.a = z;
-                return false;
-            } else if (keyEvent.getAction() == 1 && this.a && !arrayList.isEmpty()) {
-                x7aVar.a((zf5) m00.g(1, arrayList), this.b, this.c);
-                return true;
+    public final void updateColors() {
+        super.updateColors();
+        try {
+            int themedColor = getThemedColor(xtb.yj);
+            af0 af0Var = this.a;
+            if (af0Var != null && themedColor != this.c) {
+                this.c = themedColor;
+                af0Var.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.SRC_IN));
             }
+            invalidate();
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
-        return false;
     }
 }

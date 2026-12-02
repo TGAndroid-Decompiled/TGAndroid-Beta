@@ -1,49 +1,36 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.view.View;
-import java.util.WeakHashMap;
-public final class o8d implements Runnable {
-    public final byte a;
-    public final p8d b;
+import android.view.animation.Interpolator;
+public abstract class o8d {
+    public final int a;
+    public float b;
+    public final Interpolator c;
+    public final short d;
 
-    public o8d(p8d p8dVar, byte b) {
-        this.a = b;
-        this.b = p8dVar;
+    public o8d(int i, Interpolator interpolator, long j) {
+        this.a = i;
+        this.c = interpolator;
+        this.d = (int) j;
     }
 
-    @Override
-    public final void run() {
-        f8d a;
-        byte b = this.a;
-        p8d p8dVar = this.b;
-        switch (b) {
-            case 0:
-                if (p8dVar.w != 0) {
-                    p8dVar.i(false);
-                    return;
-                }
-                return;
-            default:
-                int i = p8dVar.H;
-                if (i != 0) {
-                    int i2 = i - 1;
-                    p8dVar.H = i2;
-                    if (i2 == 0) {
-                        if (p8dVar.I) {
-                            a = p8dVar.r;
-                        } else {
-                            View view = p8dVar.F;
-                            RectF rectF = d7d.e;
-                            WeakHashMap weakHashMap = pmc.a;
-                            a = d7d.a(imc.a(view), view, view.getRootView());
-                        }
-                        p8dVar.k(a, false);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public long a() {
+        return this.d;
+    }
+
+    public float b() {
+        float f = this.b;
+        Interpolator interpolator = this.c;
+        if (interpolator != null) {
+            return interpolator.getInterpolation(f);
         }
+        return f;
+    }
+
+    public int c() {
+        return this.a;
+    }
+
+    public void d(float f) {
+        this.b = f;
     }
 }

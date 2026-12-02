@@ -1,20 +1,41 @@
 package defpackage;
-
-import java.util.HashMap;
-public abstract class wjf {
-    public static final String[] a = {"text1", "text2", "icon", "intent_action", "intent_data", "intent_data_id", "intent_extra_data", "suggest_large_icon", "intent_activity", "thing_proto"};
-    public static final HashMap b = new HashMap(10);
+public final class wjf extends dqf {
+    private static final wjf zzb;
+    private int zzd;
+    private long zze;
+    private jqf zzf;
+    private jqf zzg;
 
     static {
-        int i = 0;
-        while (true) {
-            String[] strArr = a;
-            if (i < 10) {
-                b.put(strArr[i], Integer.valueOf(i));
-                i++;
-            } else {
-                return;
+        wjf wjfVar = new wjf();
+        zzb = wjfVar;
+        dqf.e(wjf.class, wjfVar);
+    }
+
+    public wjf() {
+        hrf hrfVar = hrf.d;
+        this.zzf = hrfVar;
+        this.zzg = hrfVar;
+    }
+
+    @Override
+    public final Object h(int i, dqf dqfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new cqf(zzb);
+                }
+                return new wjf();
             }
+            return new asf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001စ\u0000\u0002\u0017\u0003\u0017", new Object[]{"zzd", "zze", "zzf", "zzg"});
         }
+        return (byte) 1;
     }
 }

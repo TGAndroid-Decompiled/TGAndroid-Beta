@@ -1,44 +1,46 @@
 package defpackage;
-public final class n79 {
-    public final xw4 a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
 
-    public n79(xw4 xw4Var, String str, Object[] objArr) {
-        this.a = xw4Var;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 13;
-        int i3 = 1;
-        while (true) {
-            int i4 = i3 + 1;
-            char charAt2 = str.charAt(i3);
-            if (charAt2 >= 55296) {
-                i |= (charAt2 & 8191) << i2;
-                i2 += 13;
-                i3 = i4;
-            } else {
-                this.d = i | (charAt2 << i2);
-                return;
-            }
-        }
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class n79 extends Drawable {
+    public final byte a;
+    public final byte b;
+    public final o79 c;
+
+    public n79(o79 o79Var, int i, int i2) {
+        this.c = o79Var;
+        this.a = i;
+        this.b = i2;
     }
 
-    public final int a() {
-        int i = this.d;
-        if ((i & 1) != 0) {
-            return 1;
-        }
-        if ((i & 4) == 4) {
-            return 3;
-        }
-        return 2;
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect rect = ol.Q;
+        int centerX = getBounds().centerX();
+        float f = this.a;
+        int M = centerX - (ol.M(f) / 2);
+        int centerY = getBounds().centerY();
+        float f2 = this.b;
+        rect.set(M, centerY - (ol.M(f2) / 2), (ol.M(f) / 2) + getBounds().centerX(), (ol.M(f2) / 2) + getBounds().centerY());
+        o79 o79Var = this.c;
+        o79Var.c.j0(rect);
+        o79Var.c.h(canvas, null);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.c.c.setAlpha(i / 255.0f);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.c.p1 = colorFilter;
     }
 }

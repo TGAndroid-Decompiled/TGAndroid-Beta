@@ -1,14 +1,34 @@
 package defpackage;
-public final class e84 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final qpa d;
 
-    public e84(int i, int i2, int i3, qpa qpaVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = qpaVar;
-    }
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+public interface e84 {
+    Map b(byte[] bArr);
+
+    d84 d();
+
+    gu4 f(byte[] bArr);
+
+    byte[] g();
+
+    void h(byte[] bArr, byte[] bArr2);
+
+    void j(byte[] bArr);
+
+    void l(sfd sfdVar);
+
+    byte[] o(byte[] bArr, byte[] bArr2);
+
+    void r(byte[] bArr);
+
+    void release();
+
+    c84 t(byte[] bArr, List list, int i, HashMap hashMap);
+
+    int u();
+
+    void v(byte[] bArr, ol8 ol8Var);
+
+    boolean z(String str, byte[] bArr);
 }

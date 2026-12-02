@@ -1,34 +1,28 @@
 package defpackage;
-public final class wg9 implements Runnable {
-    public final byte a;
-    public final ii9 b;
 
-    public wg9(ii9 ii9Var, byte b) {
-        this.a = b;
-        this.b = ii9Var;
+import android.content.Context;
+import android.text.Editable;
+import android.text.TextUtils;
+public final class wg9 extends bw3 {
+    public final xg9 F;
+
+    public wg9(xg9 xg9Var, Context context, stb stbVar) {
+        super(context, "", true, false, 1024, stbVar);
+        this.F = xg9Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ii9 ii9Var = this.b;
-        switch (b) {
-            case 0:
-                zh9 zh9Var = ii9Var.e;
-                if (zh9Var != null) {
-                    zh9Var.s(ii9Var.K);
-                    return;
-                }
-                return;
-            case 1:
-                ii9Var.e.t(yh9.a);
-                return;
-            case 2:
-                ii9Var.e.t(yh9.b);
-                return;
-            default:
-                ii9Var.e.t(yh9.c);
-                return;
+    public final void b(Editable editable) {
+        boolean z;
+        xg9 xg9Var = this.F;
+        a61 a61Var = xg9Var.s;
+        if (a61Var != null) {
+            if (!xg9Var.d.optional && TextUtils.isEmpty(xg9Var.n.getText())) {
+                z = false;
+            } else {
+                z = true;
+            }
+            a61Var.setEnabled(z);
         }
     }
 }

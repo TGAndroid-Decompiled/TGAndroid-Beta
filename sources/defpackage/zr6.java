@@ -1,106 +1,26 @@
 package defpackage;
 
-import android.media.MediaMetadata;
-import android.media.session.MediaController;
-import android.media.session.MediaSession;
-import android.media.session.PlaybackState;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.support.v4.media.MediaDescriptionCompat;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.MediaSessionCompat$QueueItem;
-import android.support.v4.media.session.PlaybackStateCompat;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.List;
-public final class zr6 extends MediaController.Callback {
-    public final WeakReference a;
+import org.telegram.messenger.a;
+public final class zr6 implements Runnable {
+    public final byte a;
+    public final String b;
+    public final float c;
 
-    public zr6(by6 by6Var) {
-        this.a = new WeakReference(by6Var);
+    public zr6(String str, float f, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = f;
     }
 
     @Override
-    public final void onAudioInfoChanged(MediaController.PlaybackInfo playbackInfo) {
-        if (((by6) this.a.get()) != null) {
-            playbackInfo.getPlaybackType();
-            playbackInfo.getAudioAttributes();
-            if (Build.VERSION.SDK_INT >= 26) {
-            }
-            playbackInfo.getVolumeControl();
-            playbackInfo.getMaxVolume();
-            playbackInfo.getCurrentVolume();
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
+                return;
+            default:
+                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
+                return;
         }
-    }
-
-    @Override
-    public final void onExtrasChanged(Bundle bundle) {
-        u07.E(bundle);
-        by6 by6Var = (by6) this.a.get();
-    }
-
-    @Override
-    public final void onMetadataChanged(MediaMetadata mediaMetadata) {
-        MediaMetadataCompat mediaMetadataCompat;
-        by6 by6Var = (by6) this.a.get();
-        if (by6Var != null) {
-            os osVar = MediaMetadataCompat.d;
-            if (mediaMetadata != null) {
-                Parcel obtain = Parcel.obtain();
-                mediaMetadata.writeToParcel(obtain, 0);
-                obtain.setDataPosition(0);
-                mediaMetadataCompat = MediaMetadataCompat.CREATOR.createFromParcel(obtain);
-                obtain.recycle();
-                mediaMetadataCompat.b = mediaMetadata;
-            } else {
-                mediaMetadataCompat = null;
-            }
-            by6Var.a(mediaMetadataCompat);
-        }
-    }
-
-    @Override
-    public final void onPlaybackStateChanged(PlaybackState playbackState) {
-        by6 by6Var = (by6) this.a.get();
-        if (by6Var != null && by6Var.c == null) {
-            by6Var.b(PlaybackStateCompat.a(playbackState));
-        }
-    }
-
-    @Override
-    public final void onQueueChanged(List list) {
-        MediaSessionCompat$QueueItem mediaSessionCompat$QueueItem;
-        if (((by6) this.a.get()) != null && list != null) {
-            ArrayList arrayList = new ArrayList(list.size());
-            for (Object obj : list) {
-                if (obj != null) {
-                    MediaSession.QueueItem queueItem = (MediaSession.QueueItem) obj;
-                    mediaSessionCompat$QueueItem = new MediaSessionCompat$QueueItem(queueItem, MediaDescriptionCompat.a(q07.b(queueItem)), q07.c(queueItem));
-                } else {
-                    mediaSessionCompat$QueueItem = null;
-                }
-                arrayList.add(mediaSessionCompat$QueueItem);
-            }
-        }
-    }
-
-    @Override
-    public final void onQueueTitleChanged(CharSequence charSequence) {
-        by6 by6Var = (by6) this.a.get();
-    }
-
-    @Override
-    public final void onSessionDestroyed() {
-        by6 by6Var = (by6) this.a.get();
-        if (by6Var != null) {
-            by6Var.d();
-        }
-    }
-
-    @Override
-    public final void onSessionEvent(String str, Bundle bundle) {
-        u07.E(bundle);
-        by6 by6Var = (by6) this.a.get();
     }
 }

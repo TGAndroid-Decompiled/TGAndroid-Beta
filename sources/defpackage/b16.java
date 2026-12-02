@@ -1,25 +1,12 @@
 package defpackage;
-public final class b16 implements su2 {
-    public final byte a;
-    public final ug8 b;
+public interface b16 extends z06, bv4 {
+    boolean isExternal();
 
-    public b16(ug8 ug8Var, byte b) {
-        this.a = b;
-        this.b = ug8Var;
-    }
+    boolean isInfix();
 
-    @Override
-    public final void accept(Object obj) {
-        byte b = this.a;
-        ug8 ug8Var = this.b;
-        Integer num = (Integer) obj;
-        switch (b) {
-            case 0:
-                ug8Var.m0(num);
-                return;
-            default:
-                ug8Var.l0(num);
-                return;
-        }
-    }
+    boolean isInline();
+
+    boolean isOperator();
+
+    boolean isSuspend();
 }

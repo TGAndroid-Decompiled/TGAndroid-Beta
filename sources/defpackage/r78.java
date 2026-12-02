@@ -1,57 +1,42 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stars;
-public final class r78 implements ohc {
-    public final byte a;
-    public final TL_stars.TL_starGiftUnique b;
-    public final long c;
-    public final kr7 d;
-    public final Object e;
-    public final Object f;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.p;
+public final class r78 implements z78 {
+    public final p a;
 
-    public r78(kr7 kr7Var, Object obj, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Object obj2, byte b) {
-        this.a = b;
-        this.d = kr7Var;
-        this.e = obj;
-        this.b = tL_starGiftUnique;
-        this.c = j;
-        this.f = obj2;
+    public r78(p pVar) {
+        this.a = pVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        boolean z;
-        byte b = this.a;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        kr7 kr7Var = this.d;
-        switch (b) {
-            case 0:
-                ((r88) kr7Var).H0((boolean[]) obj4, this.b, this.c, (o78) obj3, (aza) obj, (x01) obj2);
-                return;
-            default:
-                xza xzaVar = (xza) kr7Var;
-                vy4 vy4Var = (vy4) obj3;
-                String str = (String) obj2;
-                ((x01) obj4).b();
-                if (((Boolean) obj).booleanValue()) {
-                    jya jyaVar = xzaVar.I2;
-                    if (jyaVar != null) {
-                        if (vy4Var != null) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        jyaVar.b(this.b, this.c, z);
-                    }
-                    if (vy4Var != null) {
-                        gl.d3(new oy4(vy4Var, (byte) 3));
-                        xzaVar.M0 = true;
-                    }
-                    xzaVar.dismiss();
-                    return;
-                }
-                return;
+    public final void a(TL_account.Password password) {
+        this.a.b0 = password;
+    }
+
+    @Override
+    public final void b() {
+        this.a.g0 = null;
+    }
+
+    @Override
+    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
+        p pVar = this.a;
+        z78 z78Var = pVar.U;
+        if (z78Var != null) {
+            z78Var.c(str, str2, z, tL_inputPaymentCredentialsGooglePay, tL_paymentSavedCredentialsCard);
         }
+        if (pVar.T0) {
+            pVar.removeSelfFromStack();
+        }
+        if (pVar.U != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
     }
 }

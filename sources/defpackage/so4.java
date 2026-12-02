@@ -1,20 +1,29 @@
 package defpackage;
-public final class so4 extends ey2 {
-    public Object a;
-    public int b;
-    public final t07 c;
-    public t07 d;
-    public mo4 e;
 
-    public so4(t07 t07Var, dy2 dy2Var) {
-        super(dy2Var);
-        this.c = t07Var;
+import android.view.View;
+public final class so4 implements View.OnClickListener {
+    public final byte a;
+    public final cp4 b;
+
+    public so4(cp4 cp4Var, byte b) {
+        this.a = b;
+        this.b = cp4Var;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= Integer.MIN_VALUE;
-        return this.c.k(null, this);
+    public final void onClick(View view) {
+        byte b = this.a;
+        cp4 cp4Var = this.b;
+        switch (b) {
+            case 0:
+                cp4Var.f();
+                return;
+            case 1:
+                cp4Var.f();
+                return;
+            default:
+                cp4Var.f();
+                return;
+        }
     }
 }

@@ -1,37 +1,35 @@
 package defpackage;
+public final class vq5 implements Runnable {
+    public final byte a;
+    public final xq5 b;
+    public final Boolean c;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class vq5 extends lh8 {
-    public final ArrayList a;
-    public final yq5 b;
-
-    public vq5(yq5 yq5Var, ArrayList arrayList) {
-        this.b = yq5Var;
-        this.a = arrayList;
+    public vq5(xq5 xq5Var, Boolean bool, byte b) {
+        this.a = b;
+        this.b = xq5Var;
+        this.c = bool;
     }
 
     @Override
-    public final void L(int i, vjc vjcVar, boolean z, int i2, int i3, boolean z2) {
-        this.b.s((rr6) this.a.get(0));
-    }
-
-    @Override
-    public final sh8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        xq5 xq5Var = this.b.b;
-        if (xq5Var == null) {
-            return null;
+    public final void run() {
+        byte b = this.a;
+        Boolean bool = this.c;
+        xq5 xq5Var = this.b;
+        switch (b) {
+            case 0:
+                xq5Var.h.u.remove(xq5Var.a.e);
+                ol.d3(new vq5(xq5Var, bool, (byte) 1));
+                return;
+            default:
+                boolean booleanValue = bool.booleanValue();
+                qq5 qq5Var = xq5Var.a;
+                if (booleanValue) {
+                    es7.f(qq5Var.o).k(143, qq5Var.e, qq5Var.p);
+                    return;
+                } else {
+                    es7.f(qq5Var.o).k(144, qq5Var.e, 2);
+                    return;
+                }
         }
-        return xq5Var.getCloseIntoObject();
-    }
-
-    @Override
-    public final boolean T() {
-        return false;
-    }
-
-    @Override
-    public final boolean y() {
-        return false;
     }
 }

@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class pve {
-    public static final gve a = new Object();
-    public static final gve b;
+public final class pve implements xv7 {
+    public static final pve a = new Object();
 
     static {
-        gve gveVar = null;
-        try {
-            gveVar = (gve) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        utb.y(utb.q(uvd.class, utb.u(utb.q(uvd.class, new mud(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-        b = gveVar;
+        throw new ClassCastException();
     }
 }

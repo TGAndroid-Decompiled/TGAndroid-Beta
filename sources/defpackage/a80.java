@@ -1,24 +1,18 @@
 package defpackage;
-
-import android.os.Build;
-public final class a80 implements hv7 {
+public final class a80 implements xv7 {
     public static final a80 a = new Object();
-    public static final pc4 b = pc4.c("packageName");
-    public static final pc4 c = pc4.c("versionName");
-    public static final pc4 d = pc4.c("appBuildVersion");
-    public static final pc4 e = pc4.c("deviceManufacturer");
-    public static final pc4 f = pc4.c("currentProcessDetails");
-    public static final pc4 g = pc4.c("appProcessDetails");
+    public static final ld4 b = new ld4("window", z00.n(z00.m(x19.class, new iy(1))));
+    public static final ld4 c = new ld4("logSourceMetrics", z00.n(z00.m(x19.class, new iy(2))));
+    public static final ld4 d = new ld4("globalMetrics", z00.n(z00.m(x19.class, new iy(3))));
+    public static final ld4 e = new ld4("appNamespace", z00.n(z00.m(x19.class, new iy(4))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        xj xjVar = (xj) obj;
-        iv7 iv7Var = (iv7) obj2;
-        iv7Var.a(b, xjVar.a);
-        iv7Var.a(c, xjVar.b);
-        iv7Var.a(d, xjVar.c);
-        iv7Var.a(e, Build.MANUFACTURER);
-        iv7Var.a(f, xjVar.d);
-        iv7Var.a(g, xjVar.e);
+        xk2 xk2Var = (xk2) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, xk2Var.a);
+        yv7Var.a(c, xk2Var.b);
+        yv7Var.a(d, xk2Var.c);
+        yv7Var.a(e, xk2Var.d);
     }
 }

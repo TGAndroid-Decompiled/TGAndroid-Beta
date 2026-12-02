@@ -1,99 +1,57 @@
 package defpackage;
 
-import android.view.View;
-import android.view.Window;
-import java.lang.ref.WeakReference;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class g56 {
-    public final byte a = 1;
-    public boolean b;
-    public boolean c;
-    public final Object d;
+public final class g56 implements qic {
+    public final byte a;
+    public final LaunchActivity b;
 
-    public g56(LaunchActivity launchActivity, boolean z) {
-        this.d = new WeakReference(launchActivity);
+    public g56(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
     }
 
-    public final void a() {
-        switch (this.a) {
-            case 0:
-                b(false);
-                this.c = true;
-                return;
-            default:
-                b(false);
-                this.c = true;
-                return;
-        }
-    }
-
-    public final void b(boolean z) {
-        int i;
+    @Override
+    public final void a(Object obj) {
+        e lastFragment;
         byte b = this.a;
-        int i2 = 8;
-        Object obj = this.d;
-        int i3 = 1;
-        boolean z2 = true;
+        LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
-                if (this.b != z && !this.c) {
-                    this.b = z;
-                    LaunchActivity launchActivity = (LaunchActivity) ((WeakReference) obj).get();
-                    if (launchActivity != null) {
-                        String str = LaunchActivity.C1;
-                        int i4 = launchActivity.B1;
-                        if (!z) {
-                            i3 = -1;
-                        }
-                        int i5 = i4 + i3;
-                        launchActivity.B1 = i5;
-                        f56 f56Var = launchActivity.v0;
-                        if (f56Var != null) {
-                            if (i5 <= 0) {
-                                i2 = 0;
-                            }
-                            f56Var.setVisibility(i2);
-                        }
-                        launchActivity.getWindow();
-                        return;
-                    }
-                    return;
-                }
+                TLRPC.User user = (TLRPC.User) obj;
+                String str = LaunchActivity.C1;
+                zg7.s1(launchActivity.P).F3(null, user, null, 0, null, false, false);
                 return;
             default:
-                if (this.b != z && !this.c) {
-                    this.b = z;
-                    iic iicVar = (iic) obj;
-                    if (z) {
-                        i = iicVar.b + 1;
-                        iicVar.b = i;
-                    } else {
-                        i = iicVar.b - 1;
-                        iicVar.b = i;
-                    }
-                    if (i <= 0) {
-                        z2 = false;
-                    }
-                    if (iicVar.a != z2) {
-                        iicVar.a = z2;
-                        Window window = (Window) ((WeakReference) ((lyb) iicVar.c).b).get();
-                        if (window != null) {
-                            View decorView = window.getDecorView();
-                            if (!z2) {
-                                i2 = 0;
-                            }
-                            decorView.setVisibility(i2);
-                            return;
-                        }
-                        return;
-                    }
+                boolean booleanValue = ((Boolean) obj).booleanValue();
+                String str2 = LaunchActivity.C1;
+                if (launchActivity.p0 != null && booleanValue && gc6.c() < 100 && (lastFragment = launchActivity.p0.getLastFragment()) != null && !(lastFragment instanceof oc6)) {
+                    int b2 = gc6.b();
+                    b41 b0 = b41.b0(lastFragment);
+                    ai0 ai0Var = new ai0(b2 / 100.0f, lastFragment.getThemedColor(xtb.Y5));
+                    String M0 = pf6.M0(2131748458, null);
+                    String a0 = pf6.a0("LowPowerEnabledSubtitle", null, 2131748459, String.format("%d%%", Integer.valueOf(b2)));
+                    String M02 = pf6.M0(2131751392, null);
+                    p36 p36Var = new p36(launchActivity, (byte) 9);
+                    b0.getClass();
+                    Context X = b0.X();
+                    stb stbVar = b0.c;
+                    q31 q31Var = new q31(X, stbVar);
+                    q31Var.a.setImageDrawable(ai0Var);
+                    q31Var.b.setText(M0);
+                    q31Var.c.setText(a0);
+                    r31 r31Var = new r31(stbVar, b0.X(), true);
+                    r31Var.e(M02);
+                    r31Var.b = p36Var;
+                    q31Var.setButton(r31Var);
+                    t31 b3 = b0.b(q31Var, 2750);
+                    b3.j = 5000;
+                    b3.j();
                     return;
                 }
                 return;
         }
-    }
-
-    public g56(iic iicVar) {
-        this.d = iicVar;
     }
 }

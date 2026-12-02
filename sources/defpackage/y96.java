@@ -1,74 +1,24 @@
 package defpackage;
+public final class y96 implements Runnable {
+    public final byte a;
+    public final ca6 b;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-public final class y96 implements i06 {
-    public final i06 a;
-    public final x96 b;
-
-    public y96(i06 i06Var) {
-        eib eibVar = eib.a;
-        this.a = i06Var;
-        this.b = new x96(eib.b, i06Var.d());
+    public y96(ca6 ca6Var, byte b) {
+        this.a = b;
+        this.b = ca6Var;
     }
 
     @Override
-    public final void b(m30 m30Var, Object obj) {
-        Map map = (Map) obj;
-        map.getClass();
-        map.size();
-        x96 x96Var = this.b;
-        m30 a = m30Var.a(x96Var);
-        Map map2 = (Map) obj;
-        map2.getClass();
-        int i = 0;
-        for (Map.Entry entry : map2.entrySet()) {
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            int i2 = i + 1;
-            a.i(x96Var, i, eib.a, key);
-            i += 2;
-            a.i(x96Var, i2, this.a, value);
+    public final void run() {
+        byte b = this.a;
+        ca6 ca6Var = this.b;
+        switch (b) {
+            case 0:
+                ca6Var.b();
+                return;
+            default:
+                ca6Var.c();
+                return;
         }
-        a.l(x96Var);
-    }
-
-    @Override
-    public final Object c(qqf qqfVar) {
-        Object k;
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        int size = linkedHashMap.size() << 1;
-        qqf a = qqfVar.a(d());
-        while (true) {
-            int b = a.b(d());
-            if (b != -1) {
-                int i = b + size;
-                LinkedHashMap linkedHashMap2 = linkedHashMap;
-                eib eibVar = eib.a;
-                x96 x96Var = this.b;
-                Object k2 = a.k(x96Var, i, eibVar, null);
-                int b2 = a.b(x96Var);
-                if (b2 == i + 1) {
-                    boolean containsKey = linkedHashMap2.containsKey(k2);
-                    i06 i06Var = this.a;
-                    if (containsKey && !(i06Var.d().e() instanceof fr8)) {
-                        k = a.k(x96Var, b2, i06Var, ao6.a(linkedHashMap2, k2));
-                    } else {
-                        k = a.k(x96Var, b2, i06Var, null);
-                    }
-                    linkedHashMap2.put(k2, k);
-                } else {
-                    wka.h(m00.h(i, b2, "Value must follow key in a map, index for key: ", ", returned index for value: "));
-                }
-            } else {
-                a.o(d());
-                return linkedHashMap;
-            }
-        }
-    }
-
-    @Override
-    public final mda d() {
-        return this.b;
     }
 }

@@ -1,147 +1,146 @@
 package defpackage;
 
-import android.text.TextUtils;
-import j$.util.Objects;
-import org.telegram.tgnet.TLRPC;
-public final class o99 {
-    public boolean a;
-    public boolean b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public String f;
-    public long g;
-    public long h;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import org.telegram.messenger.ImageReceiver;
+public final class o99 extends af0 {
+    public final byte H;
+    public final p99 I;
 
-    public static o99 b(String str) {
-        if (str == null) {
-            str = "";
-        }
-        ?? obj = new Object();
-        if (str.startsWith("animated_")) {
-            try {
-                long parseLong = Long.parseLong(str.substring(9));
-                obj.g = parseLong;
-                obj.h = parseLong;
-                return obj;
-            } catch (Exception unused) {
-                obj.f = str;
-                obj.h = str.hashCode();
-                return obj;
-            }
-        }
-        obj.f = str;
-        obj.h = str.hashCode();
-        return obj;
+    public o99(p99 p99Var, Context context, byte b) {
+        super(context);
+        this.H = b;
+        this.I = p99Var;
     }
 
-    public static o99 c(TLRPC.TL_availableReaction tL_availableReaction) {
-        ?? obj = new Object();
-        String str = tL_availableReaction.reaction;
-        obj.f = str;
-        obj.h = str.hashCode();
-        return obj;
-    }
-
-    public static o99 d(TLRPC.Reaction reaction) {
-        ?? obj = new Object();
-        if (reaction instanceof TLRPC.TL_reactionPaid) {
-            obj.a = true;
-            return obj;
-        } else if (reaction instanceof TLRPC.TL_reactionEmoji) {
-            String str = ((TLRPC.TL_reactionEmoji) reaction).emoticon;
-            obj.f = str;
-            obj.h = str.hashCode();
-            return obj;
-        } else {
-            if (reaction instanceof TLRPC.TL_reactionCustomEmoji) {
-                long j = ((TLRPC.TL_reactionCustomEmoji) reaction).document_id;
-                obj.g = j;
-                obj.h = j;
-            }
-            return obj;
+    @Override
+    public final ImageReceiver c() {
+        switch (this.H) {
+            case 0:
+                return new n99(this, (byte) 0);
+            case 1:
+                return new n99(this, (byte) 1);
+            default:
+                return super.c();
         }
     }
 
-    public static o99 e(TLRPC.TL_availableEffect tL_availableEffect) {
-        ?? obj = new Object();
-        boolean z = true;
-        obj.b = true;
-        long j = tL_availableEffect.id;
-        obj.c = j;
-        if (tL_availableEffect.effect_animation_id != 0) {
-            z = false;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.H) {
+            case 0:
+                p99 p99Var = this.I;
+                o99 o99Var = p99Var.b;
+                super.dispatchDraw(canvas);
+                if (this.a.y() != null && !p99Var.F) {
+                    this.a.y().start();
+                }
+                if (p99Var.s && !p99Var.w && this.a.y() != null && this.a.y().v() && o99Var.a.y() != null && o99Var.a.y().p()) {
+                    p99Var.w = true;
+                    o99Var.a.y().I(0, false, true);
+                    o99Var.setVisibility(0);
+                    Runnable runnable = p99Var.Q.Q0;
+                    if (runnable != null) {
+                        runnable.run();
+                    }
+                    ol.d3(new rj8(this, (byte) 29));
+                }
+                invalidate();
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
         }
-        obj.e = z;
-        obj.g = tL_availableEffect.effect_sticker_id;
-        obj.h = j;
-        obj.d = tL_availableEffect.premium_required;
-        obj.f = tL_availableEffect.emoticon;
-        return obj;
     }
 
-    public final o99 a() {
-        String V;
-        long j = this.g;
-        if (j != 0 && (V = z77.V(vl.e(dgc.t0, j), null, null)) != null) {
-            return b(V);
+    @Override
+    public final void invalidate() {
+        byte b = this.H;
+        p99 p99Var = this.I;
+        switch (b) {
+            case 0:
+                r99 r99Var = p99Var.Q;
+                if (!mm5.c(this, r99Var)) {
+                    super.invalidate();
+                    r99Var.invalidate();
+                    return;
+                }
+                return;
+            case 1:
+                if (!mm5.c(this)) {
+                    super.invalidate();
+                    return;
+                }
+                return;
+            default:
+                super.invalidate();
+                p99Var.Q.invalidate();
+                return;
         }
-        return this;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        ImageReceiver imageReceiver;
+        switch (this.H) {
+            case 1:
+                this.I.a();
+                super.onDraw(canvas);
+                return;
+            case 2:
+                dm dmVar = this.e;
+                if (dmVar != null) {
+                    imageReceiver = dmVar.k;
+                } else {
+                    imageReceiver = this.a;
+                }
+                if (imageReceiver != null && imageReceiver.y() != null) {
+                    imageReceiver.y().start();
+                }
+                super.onDraw(canvas);
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
         }
-        if (obj != null && o99.class == obj.getClass()) {
-            o99 o99Var = (o99) obj;
-            if (this.g == o99Var.g && Objects.equals(this.f, o99Var.f)) {
-                return true;
-            }
-        }
-        return false;
     }
 
-    public final boolean f(TLRPC.Reaction reaction) {
-        if (reaction instanceof TLRPC.TL_reactionEmoji) {
-            return TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, this.f);
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        switch (this.H) {
+            case 0:
+                if (mm5.c(this)) {
+                    return;
+                }
+                super.invalidate(i, i2, i3, i4);
+                return;
+            case 1:
+                if (mm5.c(this)) {
+                    return;
+                }
+                super.invalidate(i, i2, i3, i4);
+                return;
+            default:
+                super.invalidate(i, i2, i3, i4);
+                return;
         }
-        if (!(reaction instanceof TLRPC.TL_reactionCustomEmoji) || ((TLRPC.TL_reactionCustomEmoji) reaction).document_id != this.g) {
-            return false;
-        }
-        return true;
     }
 
-    public final TLRPC.Reaction g() {
-        if (this.a) {
-            return new TLRPC.TL_reactionPaid();
+    @Override
+    public final void invalidate(Rect rect) {
+        switch (this.H) {
+            case 0:
+                r99 r99Var = this.I.Q;
+                if (mm5.c(this, r99Var)) {
+                    return;
+                }
+                super.invalidate(rect);
+                r99Var.invalidate();
+                return;
+            default:
+                super.invalidate(rect);
+                return;
         }
-        if (this.f != null) {
-            TLRPC.TL_reactionEmoji tL_reactionEmoji = new TLRPC.TL_reactionEmoji();
-            tL_reactionEmoji.emoticon = this.f;
-            return tL_reactionEmoji;
-        }
-        TLRPC.TL_reactionCustomEmoji tL_reactionCustomEmoji = new TLRPC.TL_reactionCustomEmoji();
-        tL_reactionCustomEmoji.document_id = this.g;
-        return tL_reactionCustomEmoji;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.f, Long.valueOf(this.g));
-    }
-
-    public final String toString() {
-        TLRPC.Document e;
-        if (!TextUtils.isEmpty(this.f)) {
-            return this.f;
-        }
-        long j = this.g;
-        if (j != 0 && (e = vl.e(dgc.t0, j)) != null) {
-            return z77.V(e, null, null);
-        }
-        StringBuilder sb = new StringBuilder("VisibleReaction{");
-        sb.append(this.g);
-        sb.append(", ");
-        return m00.k(sb, this.f, "}");
     }
 }

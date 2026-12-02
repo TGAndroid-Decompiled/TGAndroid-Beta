@@ -1,41 +1,32 @@
 package defpackage;
 
-import java.util.Set;
-public abstract class hld extends jjd implements Set {
-    public transient mkd f;
+import android.content.Context;
+public final class hld implements Runnable {
+    public final byte a;
+    public final dmd b;
 
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+    public hld(dmd dmdVar, byte b) {
+        this.a = b;
+        this.b = dmdVar;
     }
 
     @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
+    public final void run() {
+        byte b = this.a;
+        dmd dmdVar = this.b;
+        switch (b) {
+            case 0:
+                jpb jpbVar = dmdVar.e;
+                i07 i07Var = (i07) jpbVar.c;
+                if (i07Var == null) {
+                    i07Var = i07.d((Context) jpbVar.b);
+                    jpbVar.c = i07Var;
+                }
+                i07Var.h(dmdVar);
+                return;
+            default:
+                dmdVar.n();
+                return;
         }
-        return i2;
     }
 }

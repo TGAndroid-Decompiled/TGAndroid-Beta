@@ -1,13 +1,13 @@
 package defpackage;
 public abstract class z8f {
-    public abstract void a();
-
-    public abstract void c(boolean z);
-
-    public abstract void d();
-
-    public abstract void e();
-
-    public void b() {
+    public static byte a(long j) {
+        boolean z;
+        if ((j >> 8) == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        w2f.d(j, "out of range: %s", z);
+        return (byte) j;
     }
 }

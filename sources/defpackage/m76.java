@@ -1,15 +1,32 @@
 package defpackage;
 
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class m76 extends LinearLayout {
-    public TextView a;
-    public TextView b;
-    public final xm0 c;
-    public LinearLayout d;
-    public final o76 e;
+import android.animation.ValueAnimator;
+public final class m76 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final p76 b;
+    public final o76 c;
 
-    public m76(defpackage.o76 r44, android.content.Context r45) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m76.<init>(o76, android.content.Context):void");
+    public m76(p76 p76Var, o76 o76Var, byte b) {
+        this.a = b;
+        this.b = p76Var;
+        this.c = o76Var;
+    }
+
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        o76 o76Var = this.c;
+        p76 p76Var = this.b;
+        switch (b) {
+            case 0:
+                o76Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                p76Var.invalidate();
+                return;
+            default:
+                p76Var.getClass();
+                o76Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                p76Var.invalidate();
+                return;
+        }
     }
 }

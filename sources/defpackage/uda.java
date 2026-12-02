@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class uda implements k66 {
+public interface uda {
+    void t(vda vdaVar);
 }

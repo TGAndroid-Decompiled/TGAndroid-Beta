@@ -1,237 +1,84 @@
 package defpackage;
 
-import java.lang.reflect.Array;
+import android.net.Uri;
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
-public final class is implements Collection {
-    public final byte a = 1;
-    public final Object b;
+public final class is extends c4 {
+    public static final Parcelable.Creator<is> CREATOR = new srd((byte) 27);
+    public final String a;
+    public final String b;
+    public final ArrayList c;
+    public final String d;
+    public final Uri e;
+    public final String f;
+    public final String h;
+    public final Boolean n;
+    public final Boolean r;
 
-    public is(Object[] objArr) {
-        objArr.getClass();
-        this.b = objArr;
+    public is(String str, String str2, ArrayList arrayList, String str3, Uri uri, String str4, String str5, Boolean bool, Boolean bool2) {
+        this.a = str;
+        this.b = str2;
+        this.c = arrayList;
+        this.d = str3;
+        this.e = uri;
+        this.f = str4;
+        this.h = str5;
+        this.n = bool;
+        this.r = bool2;
     }
 
-    @Override
-    public final boolean add(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override
-    public final boolean addAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override
-    public final void clear() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-            default:
-                ((os) this.b).clear();
-                return;
-        }
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                return rs.a((Object[]) obj2, obj);
-            default:
-                if (((os) obj2).b(obj) >= 0) {
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof is) {
+                is isVar = (is) obj;
+                if (qe1.d(this.a, isVar.a) && qe1.d(this.b, isVar.b) && qe1.d(this.c, isVar.c) && qe1.d(this.d, isVar.d) && qe1.d(this.e, isVar.e) && qe1.d(this.f, isVar.f) && qe1.d(this.h, isVar.h)) {
                     return true;
                 }
                 return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f});
+    }
+
+    public final String toString() {
+        int size;
+        ArrayList arrayList = this.c;
+        if (arrayList == null) {
+            size = 0;
+        } else {
+            size = arrayList.size();
+        }
+        String valueOf = String.valueOf(this.e);
+        StringBuilder l = utb.l("applicationId: ", this.a, ", name: ", this.b, ", namespaces.count: ");
+        l.append(size);
+        l.append(", senderAppIdentifier: ");
+        l.append(this.d);
+        l.append(", senderAppLaunchUrl: ");
+        ny6.u(l, valueOf, ", iconUrl: ", this.f, ", type: ");
+        l.append(this.h);
+        return l.toString();
     }
 
     @Override
-    public final boolean containsAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                Collection<Object> collection2 = collection;
-                if (collection2.isEmpty()) {
-                    return true;
-                }
-                for (Object obj : collection2) {
-                    if (!rs.a((Object[]) this.b, obj)) {
-                        return false;
-                    }
-                }
-                return true;
-            default:
-                for (Object obj2 : collection) {
-                    if (!contains(obj2)) {
-                        return false;
-                    }
-                }
-                return true;
-        }
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                if (((Object[]) obj).length == 0) {
-                    return true;
-                }
-                return false;
-            default:
-                return ((os) obj).isEmpty();
-        }
-    }
-
-    @Override
-    public final Iterator iterator() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                Object[] objArr = (Object[]) obj;
-                objArr.getClass();
-                return new w2(objArr);
-            default:
-                return new ls((os) obj, (byte) 1);
-        }
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-            default:
-                os osVar = (os) this.b;
-                int b = osVar.b(obj);
-                if (b >= 0) {
-                    osVar.g(b);
-                    return true;
-                }
-                return false;
-        }
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-            default:
-                os osVar = (os) this.b;
-                int i = osVar.c;
-                int i2 = 0;
-                boolean z = false;
-                while (i2 < i) {
-                    if (collection.contains(osVar.i(i2))) {
-                        osVar.g(i2);
-                        i2--;
-                        i--;
-                        z = true;
-                    }
-                    i2++;
-                }
-                return z;
-        }
-    }
-
-    @Override
-    public final boolean retainAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-            default:
-                os osVar = (os) this.b;
-                int i = osVar.c;
-                int i2 = 0;
-                boolean z = false;
-                while (i2 < i) {
-                    if (!collection.contains(osVar.i(i2))) {
-                        osVar.g(i2);
-                        i2--;
-                        i--;
-                        z = true;
-                    }
-                    i2++;
-                }
-                return z;
-        }
-    }
-
-    @Override
-    public final int size() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return ((Object[]) obj).length;
-            default:
-                return ((os) obj).c;
-        }
-    }
-
-    @Override
-    public final Object[] toArray(Object[] objArr) {
-        switch (this.a) {
-            case 0:
-                objArr.getClass();
-                return ra3.c(this, objArr);
-            default:
-                os osVar = (os) this.b;
-                int i = osVar.c;
-                if (objArr.length < i) {
-                    objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), i);
-                }
-                for (int i2 = 0; i2 < i; i2++) {
-                    objArr[i2] = osVar.i(i2);
-                }
-                if (objArr.length > i) {
-                    objArr[i] = null;
-                }
-                return objArr;
-        }
-    }
-
-    public is(os osVar) {
-        this.b = osVar;
-    }
-
-    @Override
-    public final Object[] toArray() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                Object[] objArr = (Object[]) obj;
-                objArr.getClass();
-                Object[] copyOf = Arrays.copyOf(objArr, objArr.length, Object[].class);
-                copyOf.getClass();
-                return copyOf;
-            default:
-                os osVar = (os) obj;
-                int i = osVar.c;
-                Object[] objArr2 = new Object[i];
-                for (int i2 = 0; i2 < i; i2++) {
-                    objArr2[i2] = osVar.i(i2);
-                }
-                return objArr2;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.l(parcel, 2, this.a);
+        w4f.l(parcel, 3, this.b);
+        w4f.n(parcel, 5, DesugarCollections.unmodifiableList(this.c));
+        w4f.l(parcel, 6, this.d);
+        w4f.k(parcel, 7, this.e, i);
+        w4f.l(parcel, 8, this.f);
+        w4f.l(parcel, 9, this.h);
+        w4f.a(parcel, 10, this.n);
+        w4f.a(parcel, 11, this.r);
+        w4f.s(parcel, r);
     }
 }

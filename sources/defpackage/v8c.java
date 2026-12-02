@@ -1,40 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-public final class v8c extends cc9 {
-    public Context c;
-    public View d;
-    public int e;
+import java.util.Iterator;
+import java.util.Map;
+public abstract class v8c implements Iterator {
+    public final Iterator a;
 
-    public final void D(View view) {
-        if (this.d == view) {
-            return;
-        }
-        this.e++;
-        this.d = view;
-        g(1);
+    public v8c(Iterator it) {
+        it.getClass();
+        this.a = it;
+    }
+
+    public Object a(Object obj) {
+        return ((Map.Entry) obj).getValue();
     }
 
     @Override
-    public final int b() {
-        return 2;
+    public final boolean hasNext() {
+        return this.a.hasNext();
     }
 
     @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        return this.e;
+    public final Object next() {
+        return a(this.a.next());
     }
 
     @Override
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        if (i == 0) {
-            return new zc9(new u8c(this.c, (byte) 0));
-        }
-        return new zc9(this.d);
+    public final void remove() {
+        this.a.remove();
     }
 }

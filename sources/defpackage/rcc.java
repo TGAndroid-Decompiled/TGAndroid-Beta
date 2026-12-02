@@ -1,50 +1,53 @@
 package defpackage;
 
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-public final class rcc extends d6 {
-    public final ucc a;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+public final class rcc extends ps2 {
+    public final byte d;
 
-    public rcc(ucc uccVar) {
-        this.a = uccVar;
+    public rcc(byte b) {
+        super((byte) 2);
+        this.d = b;
     }
 
     @Override
-    public final void b(int i) {
-        String M0;
-        wn5 wn5Var;
-        ucc uccVar = this.a;
-        if (i == -1) {
-            if (uccVar.H >= 0) {
-                wn5Var = ((e) uccVar).parentLayout;
-                if (wn5Var.getFragmentStack().size() == 1) {
-                    uccVar.N0();
-                    return;
-                }
-            }
-            uccVar.finishFragment();
-        } else if (i == 1) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(uccVar.getParentActivity());
-            TL_account.Password password = uccVar.V;
-            if (password != null && password.has_password) {
-                M0 = ue6.M0(2131752559, null);
-            } else {
-                M0 = ue6.M0(2131752551, null);
-            }
-            String M02 = ue6.M0(2131752558, null);
-            String M03 = ue6.M0(2131754946, null);
-            hd hdVar = alertDialog$Builder.a;
-            hdVar.U = M0;
-            hdVar.S = M02;
-            alertDialog$Builder.j(M03, new lyb(this, (byte) 3));
-            alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-            uccVar.showDialog(hdVar);
-            TextView textView = (TextView) hdVar.c(-1);
-            if (textView != null) {
-                cub.X(textView, etb.q7, null);
-            }
+    public final void F(Canvas canvas, t1d t1dVar) {
+        byte b = this.d;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Bitmap a = t1dVar.a();
+                Paint paint = (Paint) this.a;
+                paint.setAlpha(t1dVar.a);
+                canvas.save();
+                canvas.concat(t1dVar.c);
+                canvas.drawBitmap(a, 0.0f, 0.0f, paint);
+                canvas.restore();
+                b(canvas, t1dVar.c(), t1dVar);
+                return;
+            case 1:
+                Paint paint2 = (Paint) obj;
+                paint2.setColor(t1dVar.b());
+                paint2.setAlpha(t1dVar.a);
+                canvas.drawRect(t1dVar.b, paint2);
+                b(canvas, t1dVar.c(), t1dVar);
+                return;
+            default:
+                Paint paint3 = (Paint) obj;
+                paint3.setColor(t1dVar.j);
+                paint3.setAlpha(t1dVar.a);
+                canvas.drawRect(t1dVar.b, paint3);
+                Paint paint4 = (Paint) this.c;
+                paint4.setShader(null);
+                paint4.setColor(t1dVar.e());
+                Bitmap bitmap = t1dVar.k;
+                paint4.setAlpha(t1dVar.a);
+                canvas.save();
+                canvas.concat(t1dVar.d);
+                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint4);
+                canvas.restore();
+                return;
         }
     }
 }

@@ -1,19 +1,20 @@
 package defpackage;
-public final class u7d extends t7d {
-    public u7d() {
-    }
+public final class u7d {
+    public final u6d a;
+    public final float[] b;
+    public final float[] c;
+    public final double d;
+    public final double e;
+    public final boolean f;
+    public final float[] g;
 
-    @Override
-    public void c(int i, kt5 kt5Var) {
-        this.c.setInsets(e8d.a(i), kt5Var.d());
-    }
-
-    @Override
-    public void i(int i, boolean z) {
-        this.c.setVisible(e8d.a(i), z);
-    }
-
-    public u7d(f8d f8dVar) {
-        super(f8dVar);
+    public u7d(u6d u6dVar, float[] fArr, float[] fArr2, double d, double d2, boolean z, float[] fArr3) {
+        this.a = u6dVar;
+        this.b = fArr;
+        this.c = fArr2;
+        this.d = d;
+        this.e = d2;
+        this.f = z;
+        this.g = fArr3;
     }
 }

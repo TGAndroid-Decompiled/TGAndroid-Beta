@@ -1,247 +1,54 @@
 package defpackage;
 
-import android.view.ActionMode;
-import android.view.KeyEvent;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.MotionEvent;
-import android.view.SearchEvent;
-import android.view.View;
-import android.view.Window;
-import android.view.WindowManager;
-import android.view.accessibility.AccessibilityEvent;
-import java.util.ArrayList;
-import java.util.List;
-public final class vo implements Window.Callback {
-    public final Window.Callback a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public final ap e;
+import j$.util.Objects;
+import java.util.Arrays;
+public final class vo extends rp5 {
+    public final String b;
+    public final String c;
+    public final short d;
+    public final byte[] e;
 
-    public vo(ap apVar, Window.Callback callback) {
-        this.e = apVar;
-        if (callback != null) {
-            this.a = callback;
-        } else {
-            te6.i("Window callback may not be null");
-            throw null;
-        }
-    }
-
-    public final void a(Window.Callback callback) {
-        try {
-            this.b = true;
-            callback.onContentChanged();
-        } finally {
-            this.b = false;
-        }
-    }
-
-    public final boolean b(int i, Menu menu) {
-        return this.a.onMenuOpened(i, menu);
-    }
-
-    public final void c(int i, Menu menu) {
-        this.a.onPanelClosed(i, menu);
-    }
-
-    public final void d(List list, Menu menu, int i) {
-        f7d.a(this.a, list, menu, i);
+    public vo(int i, String str, String str2, byte[] bArr) {
+        super("APIC");
+        this.b = str;
+        this.c = str2;
+        this.d = i;
+        this.e = bArr;
     }
 
     @Override
-    public final boolean dispatchGenericMotionEvent(MotionEvent motionEvent) {
-        return this.a.dispatchGenericMotionEvent(motionEvent);
+    public final void b(ix6 ix6Var) {
+        ix6Var.a(this.d, this.e);
     }
 
-    @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        boolean z = this.c;
-        Window.Callback callback = this.a;
-        if (z) {
-            return callback.dispatchKeyEvent(keyEvent);
-        }
-        if (!this.e.i(keyEvent) && !callback.dispatchKeyEvent(keyEvent)) {
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && vo.class == obj.getClass()) {
+                vo voVar = (vo) obj;
+                if (this.d == voVar.d && this.b.equals(voVar.b) && Objects.equals(this.c, voVar.c) && Arrays.equals(this.e, voVar.e)) {
+                    return true;
+                }
+                return false;
+            }
             return false;
         }
         return true;
     }
 
-    @Override
-    public final boolean dispatchKeyShortcutEvent(android.view.KeyEvent r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vo.dispatchKeyShortcutEvent(android.view.KeyEvent):boolean");
-    }
-
-    @Override
-    public final boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        return this.a.dispatchPopulateAccessibilityEvent(accessibilityEvent);
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return this.a.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean dispatchTrackballEvent(MotionEvent motionEvent) {
-        return this.a.dispatchTrackballEvent(motionEvent);
-    }
-
-    @Override
-    public final void onActionModeFinished(ActionMode actionMode) {
-        this.a.onActionModeFinished(actionMode);
-    }
-
-    @Override
-    public final void onActionModeStarted(ActionMode actionMode) {
-        this.a.onActionModeStarted(actionMode);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        this.a.onAttachedToWindow();
-    }
-
-    @Override
-    public final void onContentChanged() {
-        if (this.b) {
-            this.a.onContentChanged();
-        }
-    }
-
-    @Override
-    public final boolean onCreatePanelMenu(int i, Menu menu) {
-        if (i == 0 && !(menu instanceof j57)) {
-            return false;
-        }
-        return this.a.onCreatePanelMenu(i, menu);
-    }
-
-    @Override
-    public final View onCreatePanelView(int i) {
-        return this.a.onCreatePanelView(i);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        this.a.onDetachedFromWindow();
-    }
-
-    @Override
-    public final boolean onMenuItemSelected(int i, MenuItem menuItem) {
-        return this.a.onMenuItemSelected(i, menuItem);
-    }
-
-    @Override
-    public final boolean onMenuOpened(int i, Menu menu) {
-        j7d p;
-        b(i, menu);
-        if (i == 108 && (p = this.e.p()) != null) {
-            ArrayList arrayList = p.m;
-            if (true != p.l) {
-                p.l = true;
-                if (arrayList.size() > 0) {
-                    arrayList.get(0).getClass();
-                    nic.d();
-                    return false;
-                }
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public final void onPanelClosed(int i, Menu menu) {
-        if (this.d) {
-            this.a.onPanelClosed(i, menu);
-            return;
-        }
-        c(i, menu);
-        ap apVar = this.e;
-        if (i == 108) {
-            j7d p = apVar.p();
-            if (p != null) {
-                ArrayList arrayList = p.m;
-                if (p.l) {
-                    p.l = false;
-                    if (arrayList.size() > 0) {
-                        arrayList.get(0).getClass();
-                        nic.d();
-                    }
-                }
-            }
-        } else if (i == 0) {
-            zo o = apVar.o(i);
-            if (o.m) {
-                apVar.h(o, false);
-            }
-        }
-    }
-
-    @Override
-    public final void onPointerCaptureChanged(boolean z) {
-        g7d.a(this.a, z);
-    }
-
-    @Override
-    public final boolean onPreparePanel(int i, View view, Menu menu) {
-        j57 j57Var;
-        if (menu instanceof j57) {
-            j57Var = (j57) menu;
+    public final int hashCode() {
+        int i;
+        int j = wt2.j((527 + this.d) * 31, 31, this.b);
+        String str = this.c;
+        if (str != null) {
+            i = str.hashCode();
         } else {
-            j57Var = null;
+            i = 0;
         }
-        if (i == 0 && j57Var == null) {
-            return false;
-        }
-        if (j57Var != null) {
-            j57Var.x = true;
-        }
-        boolean onPreparePanel = this.a.onPreparePanel(i, view, menu);
-        if (j57Var != null) {
-            j57Var.x = false;
-        }
-        return onPreparePanel;
+        return Arrays.hashCode(this.e) + ((j + i) * 31);
     }
 
     @Override
-    public final void onProvideKeyboardShortcuts(List list, Menu menu, int i) {
-        j57 j57Var = this.e.o(0).h;
-        if (j57Var != null) {
-            d(list, j57Var, i);
-        } else {
-            d(list, menu, i);
-        }
-    }
-
-    @Override
-    public final boolean onSearchRequested(SearchEvent searchEvent) {
-        return e7d.a(this.a, searchEvent);
-    }
-
-    @Override
-    public final void onWindowAttributesChanged(WindowManager.LayoutParams layoutParams) {
-        this.a.onWindowAttributesChanged(layoutParams);
-    }
-
-    @Override
-    public final void onWindowFocusChanged(boolean z) {
-        this.a.onWindowFocusChanged(z);
-    }
-
-    @Override
-    public final android.view.ActionMode onWindowStartingActionMode(android.view.ActionMode.Callback r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vo.onWindowStartingActionMode(android.view.ActionMode$Callback, int):android.view.ActionMode");
-    }
-
-    @Override
-    public final boolean onSearchRequested() {
-        return this.a.onSearchRequested();
-    }
-
-    @Override
-    public final ActionMode onWindowStartingActionMode(ActionMode.Callback callback) {
-        return null;
+    public final String toString() {
+        return this.a + ": mimeType=" + this.b + ", description=" + this.c;
     }
 }

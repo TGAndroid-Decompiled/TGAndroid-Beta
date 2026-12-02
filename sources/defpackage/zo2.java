@@ -1,40 +1,78 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class zo2 extends FrameLayout implements xsb {
-    public final ne0 a;
+public final class zo2 extends lz0 {
+    public lfc O1;
+    public boolean P1;
+    public final FrameLayout Q1;
+    public final boolean R1;
+    public final boolean S1;
+    public int T1;
 
-    public zo2(Context context) {
-        super(context);
-        ne0 ne0Var = new ne0(context);
-        this.a = ne0Var;
-        ne0Var.setRoundRadius(gl.M(20.0f));
-        addView(ne0Var, vxe.d(72, 72.0f, 81, 0.0f, 0.0f, 0.0f, 28.0f));
+    public zo2(android.content.Context r17, org.telegram.tgnet.TLRPC.Chat r18, long r19, defpackage.qic r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zo2.<init>(android.content.Context, org.telegram.tgnet.TLRPC$Chat, long, qic):void");
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        Drawable drawable = etb.R0;
-        ne0 ne0Var = this.a;
-        is3.a(canvas, drawable, (ne0Var.getWidth() / 2.0f) + ne0Var.getLeft(), (ne0Var.getHeight() / 2.0f) + ne0Var.getTop(), ne0Var.getHeight());
+    public final lc9 B0(mc9 mc9Var) {
+        lfc lfcVar = new lfc(this.j1, getContext(), this.a, 0, false, new ba2(this, (byte) 7), this.H0);
+        this.O1 = lfcVar;
+        lfcVar.r = false;
+        return lfcVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(136.0f), 1073741824));
+    public final CharSequence E0() {
+        int i;
+        if (this.S1) {
+            i = 2131751939;
+        } else {
+            i = 2131751934;
+        }
+        return pf6.M0(i, null);
     }
 
-    @Override
-    public final void updateColors() {
+    public final void T0(qic qicVar, boolean z, boolean z2) {
+        int i;
+        if (z2 && !z && !this.S1) {
+            Context context = getContext();
+            stb stbVar = this.H0;
+            String M0 = pf6.M0(2131751927, null);
+            if (this.R1) {
+                i = 2131751930;
+            } else {
+                i = 2131751929;
+            }
+            qj.M(context, stbVar, M0, pf6.M0(i, null), pf6.M0(2131754479, null), new de7(this, qicVar, z, (byte) 15)).show();
+            return;
+        }
+        qicVar.a(Boolean.valueOf(z));
+        dismiss();
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void U0(boolean z) {
+        boolean z2;
+        if (this.P1 != z) {
+            this.P1 = z;
+            mc9 mc9Var = this.j1;
+            View Y0 = mc9Var.Y0(this.T1 + 1);
+            if (Y0 instanceof r79) {
+                ((r79) Y0).a(!z);
+                z2 = false;
+            } else {
+                z2 = true;
+            }
+            View Y02 = mc9Var.Y0(this.T1 + 2);
+            if (Y02 instanceof r79) {
+                ((r79) Y02).a(z);
+            } else {
+                z2 = true;
+            }
+            if (z2) {
+                this.O1.O(true);
+            }
+        }
     }
 }

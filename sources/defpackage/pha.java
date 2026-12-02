@@ -2,67 +2,26 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class pha extends View {
-    public int a;
-    public final int b;
-    public boolean c;
-    public boolean d;
+public final class pha extends bec {
+    public static final int b = 0;
 
-    public pha(Context context, nm9 nm9Var) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.a = 12;
-        int i = this.b;
-        if (i == 0) {
-            setBackground(null);
-        } else {
-            setBackgroundColor(i);
-        }
+    static {
+        bec.h(new bec());
     }
 
-    private int getBackgroundResId() {
-        boolean z = this.c;
-        boolean z2 = this.d;
-        if (z) {
-            if (z2) {
-                return 2131231235;
-            }
-            return 2131231236;
-        } else if (z2) {
-            return 2131231237;
-        } else {
-            return 2131232816;
+    @Override
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        Object obj = cecVar.H;
+        if (obj instanceof ox8) {
+            ox8 ox8Var = (ox8) obj;
+            ((rha) view).b(cecVar.m, ox8Var.d, ox8Var.e, z);
+        } else if (obj instanceof mg7) {
+            ((rha) view).a(cecVar.m, ((mg7) obj).b, true, z);
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(this.a), 1073741824));
-    }
-
-    public void setSize(int i) {
-        this.a = i;
-    }
-
-    public pha(Context context, Object obj) {
-        this(context, (nm9) null);
-    }
-
-    public pha(Context context) {
-        this(context, (nm9) null);
-    }
-
-    public pha(Context context, int i, int i2) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.b = i;
-        this.a = 12;
-        if (i == 0) {
-            setBackground(null);
-        } else {
-            setBackgroundColor(i);
-        }
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new rha(context);
     }
 }

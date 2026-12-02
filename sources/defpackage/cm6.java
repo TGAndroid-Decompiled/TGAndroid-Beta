@@ -1,8 +1,20 @@
 package defpackage;
-public final class cm6 extends u51 {
-    public int d;
 
-    public final String toString() {
-        return rw6.q(new StringBuilder("mp3[pos="), this.b, "]");
+import java.util.Arrays;
+public abstract class cm6 {
+    public static final byte[] a;
+
+    static {
+        byte[] bArr = new byte[128];
+        Arrays.fill(bArr, (byte) -1);
+        for (int i = 0; i < 10; i++) {
+            bArr[i + 48] = (byte) i;
+        }
+        for (int i2 = 0; i2 < 26; i2++) {
+            byte b = (byte) (i2 + 10);
+            bArr[i2 + 65] = b;
+            bArr[i2 + 97] = b;
+        }
+        a = bArr;
     }
 }

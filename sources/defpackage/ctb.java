@@ -1,141 +1,161 @@
 package defpackage;
 
-import android.graphics.Color;
-import android.util.SparseIntArray;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.opengl.GLES20;
+import java.util.ArrayList;
 public final class ctb {
-    public int a;
-    public dtb b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public boolean i;
-    public long j;
-    public long k;
-    public long l;
-    public long m;
-    public float p;
-    public boolean q;
-    public TLRPC.TL_theme r;
-    public TLRPC.TL_wallPaper s;
-    public int t;
-    public String u;
-    public String v;
-    public TLRPC.InputFile w;
-    public TLRPC.InputFile x;
-    public zsb y;
-    public boolean z;
-    public int n = 45;
-    public String o = "";
-    public final float[] A = new float[3];
+    public final int[] A;
+    public final int[] B;
+    public Bitmap C;
+    public final boolean D;
+    public final dtb E;
+    public final ArrayList a;
+    public long b;
+    public float c;
+    public boolean d;
+    public final Runnable e;
+    public Runnable f;
+    public float g;
+    public float h;
+    public final float i;
+    public final float j;
+    public final float k;
+    public final float l;
+    public final float m;
+    public boolean n;
+    public final boolean o;
+    public final float[] p;
+    public final float[] q;
+    public final Matrix r;
+    public int s;
+    public final int t;
+    public final int u;
+    public int v;
+    public int w;
+    public float x;
+    public final float y;
+    public int z;
 
-    public static int a(SparseIntArray sparseIntArray, int... iArr) {
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < iArr.length; i5++) {
-            if (sparseIntArray.indexOfKey(iArr[i5]) >= 0) {
-                try {
-                    int i6 = sparseIntArray.get(iArr[i5]);
-                    i2 += Color.red(i6);
-                    i3 += Color.green(i6);
-                    i4 += Color.blue(i6);
-                    i++;
-                } catch (Exception unused) {
-                }
-            }
+    public ctb(defpackage.dtb r32, java.util.ArrayList r33, java.lang.Runnable r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ctb.<init>(dtb, java.util.ArrayList, java.lang.Runnable):void");
+    }
+
+    public static void b(Canvas canvas, ld2 ld2Var, int i, float f, float f2) {
+        float f3;
+        canvas.save();
+        if (ld2Var.a()) {
+            f3 = ld2Var.getAlpha();
+        } else {
+            f3 = 1.0f;
         }
+        canvas.translate(f, f2);
+        boolean z = true;
+        ld2Var.setInvalidatesParent(true);
         if (i == 0) {
-            return 0;
-        }
-        return Color.argb(255, i2 / i, i3 / i, i4 / i);
-    }
-
-    public static int c(SparseIntArray sparseIntArray, int i) {
-        int i2;
-        int indexOfKey = sparseIntArray.indexOfKey(i);
-        if (indexOfKey < 0 && (i2 = etb.im.get(i, -1)) >= 0) {
-            indexOfKey = sparseIntArray.indexOfKey(i2);
-        }
-        if (indexOfKey >= 0) {
-            return sparseIntArray.valueAt(indexOfKey);
-        }
-        return etb.hm[i];
-    }
-
-    public static void g(SparseIntArray sparseIntArray) {
-        for (int i = etb.qb; i < etb.xb; i++) {
-            sparseIntArray.delete(i);
-            sparseIntArray.put(i, etb.hm[i]);
-        }
-        for (int i2 = etb.yb; i2 < etb.Kc; i2++) {
-            sparseIntArray.delete(i2);
-            sparseIntArray.put(i2, etb.hm[i2]);
-        }
-        for (int i3 = etb.Lc; i3 < etb.Tc; i3++) {
-            sparseIntArray.delete(i3);
-            sparseIntArray.put(i3, etb.hm[i3]);
-        }
-    }
-
-    public final int b(int i, int i2) {
-        float[] fArr = this.A;
-        Color.colorToHSV(i2, fArr);
-        float f = fArr[0];
-        Color.colorToHSV(i, fArr);
-        float f2 = fArr[1];
-        if (f2 <= 0.0f) {
-            fArr[0] = f;
-        }
-        fArr[1] = psb.f(f2, 0.6f, 1.0f, 0.0f);
-        fArr[2] = Math.max(0.0f, Math.min(1.0f, fArr[2] - 0.05f));
-        return Color.HSVToColor(30, fArr);
-    }
-
-    public final boolean d(android.util.SparseIntArray r21, android.util.SparseIntArray r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ctb.d(android.util.SparseIntArray, android.util.SparseIntArray):boolean");
-    }
-
-    public final int e(int i, int i2, boolean z) {
-        int f = yn2.f(0.25f, i, i2);
-        float[] fArr = this.A;
-        Color.colorToHSV(f, fArr);
-        float f2 = 0.1f;
-        fArr[1] = Math.max(0.0f, Math.min(1.0f, fArr[1] - 0.1f));
-        float f3 = fArr[2];
-        if (!z) {
-            f2 = 0.0f;
-        }
-        fArr[2] = psb.f(f3, f2, 1.0f, 0.0f);
-        return Color.HSVToColor(51, fArr);
-    }
-
-    public final int f(int i, float f, boolean z) {
-        if (z) {
-            return 520093695;
-        }
-        float[] fArr = this.A;
-        Color.colorToHSV(i, fArr);
-        if (fArr[1] > 0.0f) {
-            float f2 = fArr[2];
-            if (f2 < 1.0f && f2 > 0.0f) {
-                fArr[0] = bze.a(fArr[0] + 0.22f, 0.0f, 1.0f);
-                fArr[1] = bze.a(fArr[1] - 0.35f, 0.0f, 1.0f);
-                fArr[2] = bze.a(fArr[2] - 0.65f, 0.0f, 1.0f);
-                return Color.HSVToColor(90, fArr);
+            ld2Var.A1(f3, canvas, true);
+        } else if (i == 1) {
+            ld2Var.h1(canvas, f3);
+        } else if (i == 2) {
+            if (ld2Var.getCurrentPosition() == null || (ld2Var.getCurrentPosition().l & 1) != 0) {
+                z = false;
             }
+            ld2Var.Q0(f3, canvas, z);
+        } else if (ld2Var.getCurrentPosition() == null || (ld2Var.getCurrentPosition().l & 1) != 0) {
+            ld2Var.q1(canvas, f3, null);
+            ld2Var.V0(canvas, f3);
         }
-        fArr[0] = f;
-        fArr[1] = 0.2f;
-        fArr[2] = bze.a(fArr[2] - 0.65f, 0.0f, 1.0f);
-        return Color.HSVToColor(90, fArr);
+        ld2Var.setInvalidatesParent(false);
+        canvas.restore();
     }
 
-    public final int h(int r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ctb.h(int, int):int");
+    public final void a() {
+        try {
+            GLES20.glDeleteBuffers(2, this.B, 0);
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+        dtb dtbVar = this.E;
+        int i = dtbVar.x;
+        if (i != 0) {
+            try {
+                GLES20.glDeleteProgram(i);
+            } catch (Exception e2) {
+                ve4.g(e2, true);
+            }
+            dtbVar.x = 0;
+        }
+        try {
+            GLES20.glDeleteTextures(1, this.A, 0);
+        } catch (Exception e3) {
+            ve4.g(e3, true);
+        }
+        Runnable runnable = this.f;
+        if (runnable != null) {
+            ftb.b(runnable);
+            this.f = null;
+        }
+    }
+
+    public final void c() {
+        Matrix matrix = this.r;
+        float[] fArr = this.q;
+        matrix.getValues(fArr);
+        float f = fArr[0];
+        float[] fArr2 = this.p;
+        fArr2[0] = f;
+        fArr2[1] = fArr[3];
+        fArr2[2] = fArr[6];
+        fArr2[3] = fArr[1];
+        fArr2[4] = fArr[4];
+        fArr2[5] = fArr[7];
+        fArr2[6] = fArr[2];
+        fArr2[7] = fArr[5];
+        fArr2[8] = fArr[8];
+        this.n = false;
+    }
+
+    public ctb(dtb dtbVar, Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
+        this.E = dtbVar;
+        this.a = new ArrayList();
+        this.b = -1L;
+        this.c = 0.0f;
+        this.d = true;
+        this.g = 0.0f;
+        this.h = 0.0f;
+        this.i = 0.0f;
+        this.j = 0.0f;
+        this.k = ol.p;
+        this.l = 1.5f;
+        this.m = 1.15f;
+        this.n = true;
+        this.o = false;
+        this.p = new float[9];
+        this.q = new float[9];
+        Matrix matrix2 = new Matrix();
+        this.r = matrix2;
+        this.y = (float) (Math.random() * 2.0d);
+        this.A = new int[1];
+        this.B = new int[2];
+        this.D = true;
+        float[] fArr = {0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f};
+        matrix.mapPoints(fArr);
+        this.i = fArr[0];
+        this.j = fArr[1];
+        this.t = (int) yze.a(fArr[2], fArr[3], fArr[6], fArr[7]);
+        this.u = (int) yze.a(fArr[4], fArr[5], fArr[6], fArr[7]);
+        this.o = true;
+        matrix2.set(matrix);
+        c();
+        this.e = runnable;
+        this.f = runnable2;
+        this.l = 4.0f;
+        this.c = -0.1f;
+        this.C = bitmap;
+    }
+
+    public ctb(defpackage.dtb r11, android.view.View r12, float r13, java.lang.Runnable r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ctb.<init>(dtb, android.view.View, float, java.lang.Runnable):void");
     }
 }

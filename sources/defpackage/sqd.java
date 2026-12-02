@@ -1,87 +1,48 @@
 package defpackage;
+public final class sqd extends znd {
+    public static final sqd r = new sqd(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-import android.os.Parcelable;
-import com.google.android.gms.cast.MediaTrack;
-import com.google.android.gms.common.api.Scope;
-import com.google.android.gms.vision.face.internal.client.FaceParcel;
-import com.google.android.gms.wallet.wobs.CommonWalletObject;
-import com.google.android.gms.wearable.ConnectionConfiguration;
-import com.google.android.gms.wearable.internal.DataItemAssetParcelable;
-public final class sqd implements Parcelable.Creator {
-    public final byte a;
-
-    public sqd(byte b) {
-        this.a = b;
+    public sqd(int i, Object[] objArr) {
+        super((byte) 1);
+        this.h = objArr;
+        this.n = i;
     }
 
     @Override
-    public final java.lang.Object createFromParcel(android.os.Parcel r43) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sqd.createFromParcel(android.os.Parcel):java.lang.Object");
+    public final Object get(int i) {
+        agf.a(i, this.n);
+        Object obj = this.h[i];
+        obj.getClass();
+        return obj;
     }
 
     @Override
-    public final Object[] newArray(int i) {
-        switch (this.a) {
-            case 0:
-                return new mqd[i];
-            case 1:
-                return new lw6[i];
-            case 2:
-                return new bj2[i];
-            case 3:
-                return new nh5[i];
-            case 4:
-                return new gfd[i];
-            case 5:
-                return new CommonWalletObject[i];
-            case 6:
-                return new fr2[i];
-            case 7:
-                return new i50[i];
-            case 8:
-                return new aa[i];
-            case 9:
-                return new nw6[i];
-            case 10:
-                return new msd[i];
-            case 11:
-                return new pw6[i];
-            case 12:
-                return new gx6[i];
-            case 13:
-                return new ctd[i];
-            case 14:
-                return new hx6[i];
-            case 15:
-                return new ix6[i];
-            case 16:
-                return new m37[i];
-            case 17:
-                return new MediaTrack[i];
-            case 18:
-                return new drd[i];
-            case 19:
-                return new t64[i];
-            case 20:
-                return new ye0[i];
-            case 21:
-                return new FaceParcel[i];
-            case 22:
-                return new a26[i];
-            case 23:
-                return new ConnectionConfiguration[i];
-            case 24:
-                return new prd[i];
-            case 25:
-                return new Scope[i];
-            case 26:
-                return new h50[i];
-            case 27:
-                return new vr[i];
-            case 28:
-                return new tyd[i];
-            default:
-                return new DataItemAssetParcelable[i];
-        }
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int i() {
+        return this.n;
+    }
+
+    @Override
+    public final int j() {
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.h;
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

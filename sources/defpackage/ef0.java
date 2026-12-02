@@ -1,27 +1,54 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ef0 extends c4 {
-    public static final Parcelable.Creator<ef0> CREATOR = new ase((byte) 2);
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public String h;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class ef0 implements Runnable {
+    public final byte a;
+    public final stb b;
+    public final Context c;
+
+    public ef0(jm3 jm3Var, stb stbVar, Context context) {
+        this.a = (byte) 1;
+        this.b = stbVar;
+        this.c = context;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.l(parcel, 2, this.a);
-        y3f.l(parcel, 3, this.b);
-        y3f.l(parcel, 4, this.c);
-        y3f.l(parcel, 5, this.d);
-        y3f.l(parcel, 6, this.e);
-        y3f.l(parcel, 7, this.f);
-        y3f.l(parcel, 8, this.h);
-        y3f.s(parcel, r);
+    public final void run() {
+        byte b = this.a;
+        stb stbVar = this.b;
+        Context context = this.c;
+        switch (b) {
+            case 0:
+                new w4b(context, stbVar).show();
+                return;
+            case 1:
+                pd[] pdVarArr = new pd[1];
+                SpannableStringBuilder R2 = ol.R2(ol.I2(pf6.M0(2131754160, null), stbVar, new ui0(pdVarArr, (byte) 8)));
+                Matcher matcher = Pattern.compile("@([a-zA-Z0-9_-]+)").matcher(R2);
+                while (matcher.find()) {
+                    R2.setSpan(new bl(pdVarArr, context, matcher.group(1)), matcher.start(), matcher.end(), 33);
+                }
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar, context);
+                String M0 = pf6.M0(2131754159, null);
+                pd pdVar = alertDialog$Builder.a;
+                pdVar.S = M0;
+                pdVar.U = R2;
+                alertDialog$Builder.j(pf6.M0(2131754161, null), null);
+                pdVarArr[0] = alertDialog$Builder.o();
+                return;
+            default:
+                ywc.N0(context, stbVar);
+                return;
+        }
+    }
+
+    public ef0(Context context, stb stbVar, byte b) {
+        this.a = b;
+        this.c = context;
+        this.b = stbVar;
     }
 }

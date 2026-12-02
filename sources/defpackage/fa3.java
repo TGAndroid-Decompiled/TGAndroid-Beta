@@ -1,13 +1,21 @@
 package defpackage;
+public final class fa3 extends xy2 {
+    public na3 a;
+    public a6b b;
+    public boolean c;
+    public Object d;
+    public final na3 e;
+    public int f;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class fa3 extends FrameLayout {
-    public TextView a;
+    public fa3(na3 na3Var, wy2 wy2Var) {
+        super(wy2Var);
+        this.e = na3Var;
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= Integer.MIN_VALUE;
+        return this.e.g(false, this);
     }
 }

@@ -1,17 +1,10 @@
 package defpackage;
-public final class qsd implements hv7 {
-    public static final qsd a = new Object();
+public final class qsd {
+    public final u4e a;
+    public final r74 b;
 
-    static {
-        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public qsd(u4e u4eVar, r74 r74Var) {
+        this.a = u4eVar;
+        this.b = r74Var;
     }
 }

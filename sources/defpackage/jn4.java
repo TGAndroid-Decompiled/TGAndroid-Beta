@@ -1,277 +1,191 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.app.Activity;
-import android.content.SharedPreferences;
-import android.content.res.Configuration;
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.util.DisplayMetrics;
-import android.view.MotionEvent;
+import android.graphics.ColorSpace;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.os.Build;
 import android.view.View;
 import android.view.Window;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.view.WindowManager;
 import java.util.ArrayList;
-import java.util.List;
-import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.LaunchActivity;
-public final class jn4 extends FrameLayout implements kr7 {
-    public ub9 E;
-    public ArrayList F;
-    public int G;
-    public rt a;
-    public co2 b;
-    public uua c;
-    public uua d;
-    public SharedPreferences e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
-    public en4 r;
-    public boolean s;
-    public int w;
-    public LinearLayout x;
-    public TextView y;
+public final class jn4 {
+    public final Context a;
+    public final fn4 b;
+    public final fn4 c;
+    public final WindowManager e;
+    public final View f;
+    public final WindowManager.LayoutParams g;
+    public ValueAnimator i;
+    public int j;
+    public int k;
+    public int l;
+    public float m;
+    public int n;
+    public RadialGradient r;
+    public final Paint s;
+    public final ArrayList d = new ArrayList();
+    public float h = 0.0f;
+    public float o = 0.75f;
+    public float p = 1.0f;
+    public final Matrix q = new Matrix();
 
-    public static float a(DisplayMetrics displayMetrics, float f) {
-        return bze.a(f, gl.M(16.0f), displayMetrics.widthPixels - gl.M(72.0f));
+    public jn4(Context context, WindowManager windowManager, View view, WindowManager.LayoutParams layoutParams) {
+        Paint paint = new Paint(1);
+        this.s = paint;
+        this.a = context;
+        this.e = windowManager;
+        this.f = view;
+        this.g = layoutParams;
+        this.b = new fn4(this, context, (byte) 0);
+        this.c = new fn4(this, context, (byte) 1);
+        paint.setAlpha(0);
     }
 
-    public static float b(DisplayMetrics displayMetrics, float f) {
-        return bze.a(f, gl.M(16.0f), displayMetrics.heightPixels - gl.M(72.0f));
+    public static int f(float f) {
+        if (f < 0.5f) {
+            return lo2.f(Utilities.i(f / 0.5f, 1.0f, 0.0f), -7544833, -1);
+        }
+        return lo2.f(Utilities.i((f - 0.5f) / 0.5f, 1.0f, 0.0f), -1, -70004);
     }
 
-    private List<bn4> getBuiltInDebugItems() {
-        int i;
-        String str;
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(new bn4("Theme"));
-        arrayList.add(new bn4("Draw action bar shadow", new nn3((byte) 7)));
-        arrayList.add(new bn4("Show blur settings", new en4(this, (byte) 0)));
-        arrayList.add(new bn4(ue6.M0(2131751604, null)));
-        if (wja.F0) {
-            i = 2131751595;
-        } else {
-            i = 2131751587;
-        }
-        arrayList.add(new bn4(ue6.M0(i, null), new en4(this, (byte) 1)));
-        if (etb.I.o()) {
-            str = "Switch to day theme";
-        } else {
-            str = "Switch to dark theme";
-        }
-        arrayList.add(new bn4(str, new nn3((byte) 8)));
-        arrayList.add(new bn4(ue6.M0(2131751570, null), new en4(this, (byte) 2)));
-        return arrayList;
+    public final void a(in4 in4Var) {
+        in4Var.setInvert(this.h);
+        this.d.add(in4Var);
     }
 
-    public final void c(final boolean z) {
-        float f;
-        rt rtVar = this.a;
-        ArrayList arrayList = this.F;
-        if (this.s == z) {
-            return;
-        }
-        this.s = z;
-        if (z) {
-            this.x.setVisibility(0);
-            arrayList.clear();
-            if (getContext() instanceof LaunchActivity) {
-                wn5 N = ((LaunchActivity) getContext()).N();
-                if (N instanceof cn4) {
-                    arrayList.addAll(((cn4) N).E());
-                }
-                ActionBarLayout actionBarLayout = ((LaunchActivity) getContext()).r0;
-                if (actionBarLayout != null) {
-                    arrayList.addAll(actionBarLayout.E());
-                }
-                ActionBarLayout actionBarLayout2 = ((LaunchActivity) getContext()).q0;
-                if (actionBarLayout2 != null) {
-                    arrayList.addAll(actionBarLayout2.E());
-                }
+    public final void b(Canvas canvas, boolean z) {
+        if (this.r != null) {
+            g();
+            this.r.setLocalMatrix(this.q);
+            Paint paint = this.s;
+            if (z) {
+                canvas.drawRect(0.0f, 0.0f, this.j, this.k, paint);
+                return;
             }
-            arrayList.addAll(getBuiltInDebugItems());
-            this.E.getAdapter().f();
+            RectF rectF = ol.P;
+            fn4 fn4Var = this.c;
+            rectF.set(0.0f, 0.0f, fn4Var.getMeasuredWidth(), fn4Var.getMeasuredHeight());
+            canvas.drawRoundRect(rectF, ol.M(12.0f) - 2, ol.M(12.0f) - 2, paint);
         }
-        final Window window = ((Activity) getContext()).getWindow();
-        if (z) {
-            this.w = window.getStatusBarColor();
-        }
-        final float translationX = rtVar.getTranslationX();
-        final float translationY = rtVar.getTranslationY();
-        float f2 = 0.0f;
-        if (z) {
-            f = 0.0f;
-        } else {
-            f = 1000.0f;
-        }
-        uua uuaVar = new uua(new vm4(f));
-        vua j = pp1.j(1000.0f, 900.0f, 1.0f);
-        if (z) {
-            f2 = 1000.0f;
-        }
-        j.i = f2;
-        uuaVar.m = j;
-        uuaVar.b(new yt3() {
-            @Override
-            public final void a(uua uuaVar2, float f3, float f4) {
-                float f5 = f3 / 1000.0f;
-                jn4 jn4Var = jn4.this;
-                LinearLayout linearLayout = jn4Var.x;
-                linearLayout.setAlpha(f5);
-                float f6 = translationX;
-                linearLayout.setTranslationX(gl.S1(f6 - gl.M(8.0f), 0.0f, f5));
-                float f7 = translationY;
-                linearLayout.setTranslationY(gl.S1(f7 - gl.M(8.0f), 0.0f, f5));
-                rt rtVar2 = jn4Var.a;
-                linearLayout.setPivotX(rtVar2.getTranslationX() + gl.M(28.0f));
-                linearLayout.setPivotY(rtVar2.getTranslationY() + gl.M(28.0f));
-                if (linearLayout.getWidth() != 0) {
-                    linearLayout.setScaleX(gl.S1(rtVar2.getWidth() / linearLayout.getWidth(), 1.0f, f5));
-                }
-                if (linearLayout.getHeight() != 0) {
-                    linearLayout.setScaleY(gl.S1(rtVar2.getHeight() / linearLayout.getHeight(), 1.0f, f5));
-                }
-                rtVar2.setTranslationX(gl.S1(f6, (jn4Var.getWidth() / 2.0f) - gl.M(28.0f), f5));
-                rtVar2.setTranslationY(gl.S1(f7, (jn4Var.getHeight() / 2.0f) - gl.M(28.0f), f5));
-                rtVar2.setAlpha(1.0f - f5);
-                window.setStatusBarColor(yn2.f(f5, jn4Var.w, 2046820352));
-                jn4Var.invalidate();
-            }
-        });
-        uuaVar.a(new xt3() {
-            @Override
-            public final void a(uua uuaVar2, boolean z2, float f3, float f4) {
-                jn4 jn4Var = jn4.this;
-                rt rtVar2 = jn4Var.a;
-                rtVar2.setTranslationX(translationX);
-                rtVar2.setTranslationY(translationY);
-                if (!z) {
-                    jn4Var.x.setVisibility(8);
-                }
-            }
-        });
-        uuaVar.h();
+    }
+
+    public final void c(ngb ngbVar) {
+        h(this.p);
+        e(1.0f, 320L, ngbVar);
     }
 
     public final void d() {
-        rf0 h0 = etb.h0(gl.M(56.0f), etb.w0(null, etb.P9, false), etb.w0(null, etb.Q9, false));
-        Drawable mutate = getResources().getDrawable(2131231203).mutate();
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        mutate.setColorFilter(new PorterDuffColorFilter(-16777216, mode));
-        co2 co2Var = new co2(mutate, h0, 0, 0);
-        int M = gl.M(56.0f);
-        int M2 = gl.M(56.0f);
-        co2Var.e = M;
-        co2Var.f = M2;
-        this.b = co2Var;
-        Drawable drawable = getResources().getDrawable(2131232586);
-        cub.x(this, drawable, etb.h5, null, mode);
-        this.x.setBackground(drawable);
-        cub.X(this.y, etb.j5, null);
-        invalidate();
+        h(-1.0f);
+        e(0.0f, 240L, null);
     }
 
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == or7.q4) {
-            d();
-            this.E.getAdapter().f();
+    public final void e(float f, long j, Runnable runnable) {
+        ValueAnimator valueAnimator = this.i;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.i = null;
+        }
+        if (j <= 0) {
+            this.h = f;
+            i();
+            if (runnable != null) {
+                runnable.run();
+                return;
+            }
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.h, f);
+        this.i = ofFloat;
+        ofFloat.addUpdateListener(new yh4(this, (byte) 4));
+        this.i.addListener(new gn4(this, f, runnable, (byte) 0));
+        this.i.setDuration(j);
+        this.i.setInterpolator(j63.i);
+        this.i.start();
+    }
+
+    public final void g() {
+        RadialGradient radialGradient;
+        int i = this.l;
+        int i2 = this.n;
+        fn4 fn4Var = this.b;
+        if (i != i2 || this.j != fn4Var.getMeasuredWidth() || this.k != fn4Var.getMeasuredHeight() || Math.abs(this.m - this.h) > 0.005f) {
+            this.l = this.n;
+            this.j = fn4Var.getMeasuredWidth();
+            int measuredHeight = fn4Var.getMeasuredHeight();
+            this.k = measuredHeight;
+            this.m = this.h;
+            if (this.j > 0 && measuredHeight > 0) {
+                if (Build.VERSION.SDK_INT >= 29) {
+                    int i3 = this.j;
+                    int i4 = this.k;
+                    float min = (2.0f - this.h) * (Math.min(i3, i4) / 2.0f) * 1.35f;
+                    ColorSpace.Named named = ColorSpace.Named.EXTENDED_SRGB;
+                    float[] fArr = {ol.S1(0.9f, 0.22f, this.h), 1.0f};
+                    Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                    radialGradient = wl1.b(i3 * 0.5f, i4 * 0.4f, min, new long[]{Color.valueOf(Color.red(this.n) / 255.0f, Color.green(this.n) / 255.0f, Color.blue(this.n) / 255.0f, 0.0f, ColorSpace.get(named)).pack(), Color.valueOf(Color.red(this.n) / 255.0f, Color.green(this.n) / 255.0f, Color.blue(this.n) / 255.0f, 1.0f, ColorSpace.get(named)).pack()}, fArr);
+                    this.r = radialGradient;
+                } else {
+                    int i5 = this.j;
+                    int i6 = this.k;
+                    RadialGradient radialGradient2 = new RadialGradient(i5 * 0.5f, i6 * 0.4f, (2.0f - this.h) * (Math.min(i5, i6) / 2.0f) * 1.35f, new int[]{lo2.o(this.n, 0), this.n}, new float[]{ol.S1(0.9f, 0.22f, this.h), 1.0f}, Shader.TileMode.CLAMP);
+                    this.r = radialGradient2;
+                    radialGradient = radialGradient2;
+                }
+                this.s.setShader(radialGradient);
+                fn4Var.invalidate();
+                this.c.invalidate();
+            }
         }
     }
 
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        LinearLayout linearLayout = this.x;
-        if (view == linearLayout) {
-            canvas.drawColor(Color.argb((int) (linearLayout.getAlpha() * 122.0f), 0, 0, 0));
+    public final void h(float f) {
+        Window window;
+        WindowManager.LayoutParams layoutParams;
+        View view = this.f;
+        if (view != null && (layoutParams = this.g) != null) {
+            layoutParams.screenBrightness = f;
+            WindowManager windowManager = this.e;
+            if (windowManager != null) {
+                windowManager.updateViewLayout(view, layoutParams);
+                return;
+            }
+            return;
         }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        float a;
-        float b;
-        super.onAttachedToWindow();
-        SharedPreferences sharedPreferences = this.e;
-        float f = sharedPreferences.getFloat("x", -1.0f);
-        float f2 = sharedPreferences.getFloat("y", -1.0f);
-        DisplayMetrics displayMetrics = getResources().getDisplayMetrics();
-        rt rtVar = this.a;
-        if (f != -1.0f && f < displayMetrics.widthPixels / 2.0f) {
-            a = a(displayMetrics, -2.1474836E9f);
-        } else {
-            a = a(displayMetrics, 2.1474836E9f);
+        Activity X = ol.X(this.a);
+        if (X == null) {
+            X = LaunchActivity.H1;
         }
-        rtVar.setTranslationX(a);
-        if (f2 == -1.0f) {
-            b = b(displayMetrics, 2.1474836E9f);
-        } else {
-            b = b(displayMetrics, f2);
+        if (X != null && !X.isFinishing() && (window = X.getWindow()) != null) {
+            WindowManager.LayoutParams attributes = window.getAttributes();
+            attributes.screenBrightness = f;
+            window.setAttributes(attributes);
         }
-        rtVar.setTranslationY(b);
-        uua uuaVar = new uua(rtVar, uua.o, rtVar.getTranslationX());
-        vua vuaVar = new vua(rtVar.getTranslationX());
-        vuaVar.b(650.0f);
-        vuaVar.a(0.75f);
-        uuaVar.m = vuaVar;
-        this.c = uuaVar;
-        uua uuaVar2 = new uua(rtVar, uua.p, rtVar.getTranslationY());
-        vua vuaVar2 = new vua(rtVar.getTranslationY());
-        vuaVar2.b(650.0f);
-        vuaVar2.a(0.75f);
-        uuaVar2.m = vuaVar2;
-        this.d = uuaVar2;
-        or7.e().b(this, or7.q4);
     }
 
-    @Override
-    public final void onConfigurationChanged(Configuration configuration) {
-        float f;
-        super.onConfigurationChanged(configuration);
-        this.c.d();
-        this.d.d();
-        DisplayMetrics displayMetrics = getResources().getDisplayMetrics();
-        rt rtVar = this.a;
-        if (rtVar.getTranslationX() >= displayMetrics.widthPixels / 2.0f) {
-            f = 2.1474836E9f;
-        } else {
-            f = -2.1474836E9f;
+    public final void i() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i < arrayList.size()) {
+                ((in4) arrayList.get(i)).setInvert(this.h);
+                ((in4) arrayList.get(i)).invalidate();
+                i++;
+            } else {
+                this.s.setAlpha((int) (this.p * 255.0f * this.h));
+                this.b.invalidate();
+                this.c.invalidate();
+                return;
+            }
         }
-        rtVar.setTranslationX(a(displayMetrics, f));
-        rtVar.setTranslationY(b(displayMetrics, rtVar.getTranslationY()));
-        this.c.m.i = rtVar.getTranslationX();
-        this.d.m.i = rtVar.getTranslationY();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.d();
-        this.d.d();
-        or7.e().n(this, or7.q4);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        rt rtVar = this.a;
-        canvas.translate(rtVar.getTranslationX(), rtVar.getTranslationY());
-        canvas.scale(rtVar.getScaleX(), rtVar.getScaleY(), rtVar.getPivotX(), rtVar.getPivotY());
-        this.b.setAlpha((int) (rtVar.getAlpha() * 255.0f));
-        this.b.setBounds(rtVar.getLeft(), rtVar.getTop(), rtVar.getRight(), rtVar.getBottom());
-        this.b.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.s;
     }
 }

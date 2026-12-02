@@ -1,11 +1,37 @@
 package defpackage;
 public abstract class x9f {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                u5d.j(nm9.j(i2, "at index "));
-                return;
+    public static int a(int i) {
+        if (i != 1) {
+            if (i == 2) {
+                return 1;
             }
+            if (i == 4) {
+                return 2;
+            }
+            if (i != 8) {
+                if (i == 16) {
+                    return 4;
+                }
+                if (i != 32) {
+                    if (i != 64) {
+                        if (i != 128) {
+                            if (i == 256) {
+                                return 8;
+                            }
+                            if (i == 512) {
+                                return 9;
+                            }
+                            of6.i(dn9.k(i, "type needs to be >= FIRST and <= LAST, type="));
+                            return 0;
+                        }
+                        return 7;
+                    }
+                    return 6;
+                }
+                return 5;
+            }
+            return 3;
         }
+        return 0;
     }
 }

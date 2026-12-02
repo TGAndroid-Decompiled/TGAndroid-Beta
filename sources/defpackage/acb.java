@@ -1,107 +1,89 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.media.AudioManager;
-import android.os.Build;
-import android.view.KeyEvent;
+import android.text.TextPaint;
+import android.util.TypedValue;
 import android.view.View;
 public final class acb extends View {
-    public Paint a;
-    public boolean b;
-    public apa c;
-    public lm d;
-    public lm e;
-    public float f;
+    public final String a;
+    public final String b;
+    public final l79 c;
+    public final Paint d;
+    public final TextPaint e;
+    public final TextPaint f;
+    public final RectF h;
+    public float n;
+    public final Rect r;
 
-    public final void a(boolean z) {
-        apa apaVar = this.c;
-        AudioManager audioManager = (AudioManager) getContext().getSystemService("audio");
-        int streamMaxVolume = audioManager.getStreamMaxVolume(3);
-        int streamVolume = audioManager.getStreamVolume(3);
-        float f = streamMaxVolume;
-        int max = (int) Math.max(1.0f, f / 15.0f);
-        if (z) {
-            int i = streamVolume + max;
-            if (i <= streamMaxVolume) {
-                streamMaxVolume = i;
-            }
-        } else {
-            streamMaxVolume = streamVolume - max;
-            if (streamMaxVolume < 0) {
-                streamMaxVolume = 0;
-            }
-        }
-        audioManager.setStreamVolume(3, streamMaxVolume, 0);
-        float f2 = streamMaxVolume / f;
-        this.f = f2;
-        if (!this.b) {
-            this.e.e(true, f2);
-        }
-        invalidate();
-        this.b = true;
-        gl.r(apaVar);
-        gl.e3(apaVar, 2000L);
-    }
-
-    public final void b() {
-        int i;
-        apa apaVar = this.c;
-        AudioManager audioManager = (AudioManager) getContext().getSystemService("audio");
-        int streamMaxVolume = audioManager.getStreamMaxVolume(3);
-        if (Build.VERSION.SDK_INT >= 28) {
-            i = audioManager.getStreamMinVolume(3);
-        } else {
-            i = 0;
-        }
-        int streamVolume = audioManager.getStreamVolume(3);
-        if (streamVolume <= i) {
-            a(true);
-        } else if (!this.b) {
-            float f = streamVolume / streamMaxVolume;
-            this.f = f;
-            this.e.e(true, f);
-            this.b = true;
-            invalidate();
-            gl.r(apaVar);
-            gl.e3(apaVar, 2000L);
-        }
+    public acb(Context context, int i, String str, String str2) {
+        super(context);
+        this.r = new Rect();
+        this.a = str;
+        this.b = str2;
+        l79 l79Var = new l79(i, ol.M(36.0f), ol.M(36.0f), true, null);
+        this.c = l79Var;
+        l79Var.F(1);
+        l79Var.M(this);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        paint.setColor(383310040);
+        TextPaint textPaint = new TextPaint(1);
+        this.e = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(TypedValue.applyDimension(1, 16.0f, getResources().getDisplayMetrics()));
+        textPaint.setTypeface(ol.o());
+        TextPaint textPaint2 = new TextPaint(1);
+        this.f = textPaint2;
+        textPaint2.setColor(-1761607681);
+        textPaint2.setTextSize(TypedValue.applyDimension(1, 14.0f, getResources().getDisplayMetrics()));
+        this.h = new RectF();
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        float f;
-        Paint paint = this.a;
         super.onDraw(canvas);
-        lm lmVar = this.e;
-        lmVar.e(false, this.f);
-        lm lmVar2 = this.d;
-        if (this.b) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
+        int M = ol.M(40.0f);
+        int M2 = (int) ((ol.M(8.0f) * this.n) + ol.M(36.0f));
+        int i = M2 / 2;
+        int i2 = M - i;
+        int measuredHeight = (getMeasuredHeight() / 2) - i;
+        l79 l79Var = this.c;
+        l79Var.setBounds(i2, measuredHeight, i2 + M2, M2 + measuredHeight);
+        l79Var.draw(canvas);
+        if (this.n > 0.0f) {
+            float O = (1.0f - this.n) * ol.O(4.0f);
+            float f = O * 2.0f;
+            float measuredWidth = getMeasuredWidth() - f;
+            float measuredHeight2 = getMeasuredHeight() - f;
+            RectF rectF = this.h;
+            rectF.set(O, O, measuredWidth, measuredHeight2);
+            int i3 = (int) (this.n * 30.0f);
+            Paint paint = this.d;
+            paint.setAlpha(i3);
+            canvas.drawRoundRect(rectF, ol.O(12.0f), ol.O(12.0f), paint);
+            canvas.save();
+            float f2 = this.n;
+            canvas.scale((f2 * 0.05f) + 1.0f, (f2 * 0.05f) + 1.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
         }
-        lmVar2.e(false, f);
-        if (lmVar2.c != 0.0f) {
-            float measuredHeight = getMeasuredHeight() / 2.0f;
-            paint.setAlpha((int) (lmVar2.c * 255.0f));
-            RectF rectF = gl.P;
-            rectF.set(0.0f, 0.0f, getMeasuredWidth() * lmVar.c, getMeasuredHeight());
-            canvas.drawRoundRect(rectF, measuredHeight, measuredHeight, paint);
+        canvas.drawText(this.a, ol.O(80.0f), (getMeasuredHeight() / 2.0f) - ol.O(4.0f), this.e);
+        canvas.drawText(this.b, ol.O(80.0f), ol.O(18.0f) + (getMeasuredHeight() / 2.0f), this.f);
+        if (this.n > 0.0f) {
+            canvas.restore();
         }
     }
 
     @Override
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        if (keyEvent.getAction() == 0 && i == 24) {
-            a(true);
-            return true;
-        } else if (keyEvent.getAction() == 0 && i == 25) {
-            a(false);
-            return true;
-        } else {
-            return super.onKeyDown(i, keyEvent);
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int M = ol.M(40.0f);
+        int M2 = ol.M(36.0f);
+        int i3 = M2 / 2;
+        int i4 = M - i3;
+        int measuredHeight = (getMeasuredHeight() / 2) - i3;
+        this.c.setBounds(i4, measuredHeight, i4 + M2, M2 + measuredHeight);
     }
 }

@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class lse {
-    public static final java.lang.Object a(defpackage.mwb r4, defpackage.d93 r5, java.lang.Throwable r6, defpackage.dy2 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lse.a(mwb, d93, java.lang.Throwable, dy2):java.lang.Object");
+public final class lse implements xv7 {
+    public static final lse a = new Object();
+
+    static {
+        utb.y(utb.q(uvd.class, utb.u(utb.q(uvd.class, utb.u(utb.q(uvd.class, new mud(3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

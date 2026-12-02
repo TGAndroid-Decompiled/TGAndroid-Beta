@@ -1,25 +1,42 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class n77 extends TLRPC.TL_messageMediaStory {
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.user_id = inputSerializedData.readInt64(z);
-        this.id = inputSerializedData.readInt32(z);
-        this.storyItem = TL_stories.StoryItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.via_mention = inputSerializedData.readBool(z);
-        this.peer = fg7.s1(dgc.t0).y1(this.user_id);
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class n77 extends CharacterStyle {
+    public final byte a;
+
+    public n77(o77 o77Var) {
+        this.a = (byte) 0;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-946147811);
-        outputSerializedData.writeInt64(this.user_id);
-        outputSerializedData.writeInt32(this.id);
-        this.storyItem.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.via_mention);
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                textPaint.setTypeface(ol.o());
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(xtb.w0(null, xtb.n6, false));
+                textPaint.setAlpha(alpha);
+                return;
+            case 1:
+                textPaint.setTextSize(textPaint.getTextSize() * 0.8f);
+                textPaint.setColor(xtb.T2.getColor());
+                return;
+            case 2:
+                textPaint.setColor(xtb.o2.linkColor);
+                return;
+            case 3:
+                return;
+            default:
+                textPaint.setAlpha(128);
+                return;
+        }
+    }
+
+    public n77(byte b) {
+        this.a = b;
+    }
+
+    private final void a(TextPaint textPaint) {
     }
 }

@@ -1,50 +1,54 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-public final class zc6 implements RequestDelegate {
+import org.telegram.tgnet.tl.TL_phone;
+public final class zc6 implements Runnable {
     public final byte a;
-    public final cd6 b;
+    public final ba8 b;
 
-    public zc6(cd6 cd6Var, byte b) {
+    public zc6(ba8 ba8Var, byte b) {
         this.a = b;
-        this.b = cd6Var;
+        this.b = ba8Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        cd6 cd6Var = this.b;
+        ba8 ba8Var = this.b;
         switch (b) {
             case 0:
-                if (tLObject instanceof TLRPC.Updates) {
-                    fg7.s1(cd6Var.e).Y3((TLRPC.Updates) tLObject, false);
-                    return;
-                }
+                ba8Var.a();
                 return;
             case 1:
-                gl.d3(new uv5(this.b, tLObject, tL_error, false, (byte) 14));
+                if (ba8Var.P != null && !ba8Var.V) {
+                    ol.r(ba8Var.W);
+                    ba8Var.V = true;
+                    TL_phone.getGroupCallStars getgroupcallstars = new TL_phone.getGroupCallStars();
+                    getgroupcallstars.call = ba8Var.P;
+                    ConnectionsManager.getInstance(ba8Var.O).sendRequestTyped(getgroupcallstars, new pc((byte) 0), new gg2(ba8Var, getgroupcallstars, (byte) 27));
+                    return;
+                }
                 return;
             case 2:
-                int i = cd6Var.e;
-                if (tLObject instanceof TLRPC.Updates) {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    fg7.s1(i).j4(updates.users, false);
-                    fg7.s1(i).c4(updates.chats, false);
-                    fg7.s1(i).Y3(updates, false);
-                    return;
-                } else if (tL_error != null && "GROUPCALL_ALREADY_DISCARDED".equalsIgnoreCase(tL_error.text)) {
-                    gl.d3(new ad6(cd6Var, (byte) 7));
-                    return;
-                } else {
+                ol.r(ba8Var.e0);
+                t31 t31Var = ba8Var.a0;
+                if (t31Var != null) {
+                    t31Var.b();
+                    ba8Var.a0 = null;
+                }
+                long j = ba8Var.S;
+                if (j > 0) {
+                    ba8Var.S = 0L;
+                    ba8Var.T = true;
+                    ba8Var.n(new TLRPC.TL_textWithEntities(), j);
                     return;
                 }
+                ba8Var.i();
+                return;
             default:
-                if (tLObject instanceof TLRPC.Updates) {
-                    fg7.s1(cd6Var.e).Y3((TLRPC.Updates) tLObject, false);
-                    return;
-                }
+                ba8Var.e.O(true);
+                ba8Var.n.O(true);
                 return;
         }
     }

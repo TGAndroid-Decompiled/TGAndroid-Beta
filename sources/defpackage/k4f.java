@@ -1,24 +1,14 @@
 package defpackage;
 public abstract class k4f {
-    public final byte a = 1;
-
-    public final int hashCode() {
-        switch (this.a) {
-            case 1:
-                return toString().hashCode();
-            default:
-                return super.hashCode();
-        }
+    public static final rj9 a(Throwable th) {
+        th.getClass();
+        return new rj9(th);
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                String b = md9.a(getClass()).b();
-                b.getClass();
-                return b;
-            default:
-                return super.toString();
+    public static final void b(Object obj) {
+        if (!(obj instanceof rj9)) {
+            return;
         }
+        throw ((rj9) obj).a;
     }
 }

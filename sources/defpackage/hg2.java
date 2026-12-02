@@ -1,58 +1,59 @@
 package defpackage;
 
-import android.view.View;
-public final class hg2 implements pi7, ed, jb9, kb9 {
-    public final byte a;
-    public final eh2 b;
+import android.content.Context;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class hg2 implements Runnable {
+    public final byte a = 1;
+    public final Object b;
+    public final long c;
+    public final boolean d;
+    public final Object e;
+    public final Object f;
 
-    public hg2(eh2 eh2Var, byte b) {
-        this.a = b;
-        this.b = eh2Var;
+    public hg2(f30 f30Var, long j, boolean z, TLRPC.Document document, Runnable runnable) {
+        this.e = f30Var;
+        this.c = j;
+        this.d = z;
+        this.f = document;
+        this.b = runnable;
     }
 
     @Override
-    public final boolean c(int i, View view) {
-        eh2 eh2Var = this.b;
-        if (eh2Var.getParentActivity() != null) {
-            cc9 adapter = eh2Var.c.getAdapter();
-            ah2 ah2Var = eh2Var.a;
-            if (adapter == ah2Var) {
-                return eh2Var.i0(ah2Var.E(i), false, view);
-            }
-        }
-        return false;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hg2.run():void");
     }
 
-    @Override
-    public final boolean f0(View view) {
-        return false;
+    public hg2(qg2 qg2Var, TLObject tLObject, long j, boolean z, String str, rc rcVar) {
+        this.e = qg2Var;
+        this.f = tLObject;
+        this.c = j;
+        this.d = z;
+        this.b = str;
     }
 
-    @Override
-    public final void h(float f, float f2, int i, View view) {
-        this.b.s0(i, view);
+    public hg2(d75 d75Var, long j, String str, boolean z, qic qicVar) {
+        this.e = d75Var;
+        this.c = j;
+        this.b = str;
+        this.d = z;
+        this.f = qicVar;
     }
 
-    @Override
-    public final void r(hd hdVar, int i) {
-        byte b = this.a;
-        eh2 eh2Var = this.b;
-        switch (b) {
-            case 1:
-                eh2Var.y0();
-                return;
-            default:
-                eh2Var.finishFragment();
-                return;
-        }
+    public hg2(pj7 pj7Var, boolean z, long j, Integer[] numArr, CountDownLatch countDownLatch) {
+        this.e = pj7Var;
+        this.d = z;
+        this.c = j;
+        this.f = numArr;
+        this.b = countDownLatch;
     }
 
-    @Override
-    public final void run(long j) {
-        this.b.t0(j);
-    }
-
-    @Override
-    public final void H(View view, float f, float f2) {
+    public hg2(Context context, String str, long j, boolean z, j11 j11Var) {
+        this.e = context;
+        this.b = str;
+        this.c = j;
+        this.d = z;
+        this.f = j11Var;
     }
 }

@@ -1,21 +1,22 @@
 package defpackage;
-public final class ub3 extends bh0 {
-    public final tb3 d;
 
-    public ub3(tb3 tb3Var, long j, long j2) {
-        super(j, j2);
-        this.d = tb3Var;
-    }
+import java.util.ArrayList;
+public final class ub3 {
+    public final String a;
+    public final ArrayList b;
+    public final String c;
+    public Integer d;
+    public raf e;
+    public final int f;
+    public final int g;
+    public final byte h;
 
-    @Override
-    public final long a() {
-        b();
-        return this.d.e(this.c);
-    }
-
-    @Override
-    public final long i() {
-        b();
-        return this.d.d(this.c);
+    public ub3(byte[] bArr, String str, ArrayList arrayList, String str2, int i, int i2, int i3) {
+        this.a = str;
+        this.b = arrayList;
+        this.c = str2;
+        this.f = i2;
+        this.g = i;
+        this.h = i3;
     }
 }

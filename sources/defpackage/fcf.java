@@ -1,19 +1,26 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.SharedPreferences;
-public abstract class fcf {
-    public static SharedPreferences a;
+import java.util.ArrayList;
+public final class fcf implements xbf {
+    public final ArrayList a;
 
-    public static SharedPreferences a(Context context) {
-        SharedPreferences sharedPreferences;
-        synchronized (SharedPreferences.class) {
-            sharedPreferences = a;
-            if (sharedPreferences == null) {
-                sharedPreferences = (SharedPreferences) rbf.a(new fk7(context, (byte) 4));
-                a = sharedPreferences;
-            }
+    public fcf(Context context, tbf tbfVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        tbfVar.getClass();
+        arrayList.add(new cdf(context, tbfVar));
+    }
+
+    @Override
+    public final void a(qib qibVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((xbf) obj).a(qibVar);
         }
-        return sharedPreferences;
     }
 }

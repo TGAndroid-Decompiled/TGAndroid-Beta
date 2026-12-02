@@ -1,126 +1,271 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Rect;
-import android.os.Build;
-import android.util.Property;
-import android.view.View;
-import android.widget.ScrollView;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class tcc extends ScrollView {
-    public final int[] a;
-    public final Rect b;
-    public boolean c;
-    public final ucc d;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class tcc implements RequestDelegate {
+    public final byte a;
+    public final TwoStepVerificationActivity b;
 
-    public tcc(ucc uccVar, Context context) {
-        super(context);
-        this.d = uccVar;
-        this.a = new int[2];
-        this.b = new Rect();
-        this.c = true;
+    public tcc(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = twoStepVerificationActivity;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        this.c = false;
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        a aVar;
-        boolean z;
-        boolean z2;
-        Integer num;
-        float f;
-        a aVar2;
-        super.onScrollChanged(i, i2, i3, i4);
-        ucc uccVar = this.d;
-        TextView textView = uccVar.c;
-        if (textView != null) {
-            int[] iArr = this.a;
-            textView.getLocationOnScreen(iArr);
-            int measuredHeight = uccVar.c.getMeasuredHeight() + iArr[1];
-            aVar = ((e) uccVar).actionBar;
-            if (measuredHeight < aVar.getBottom()) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (uccVar.c.getTag() == null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (z != z2) {
-                TextView textView2 = uccVar.c;
-                if (z) {
-                    num = null;
-                } else {
-                    num = 1;
-                }
-                textView2.setTag(num);
-                AnimatorSet animatorSet = uccVar.L;
-                if (animatorSet != null) {
-                    animatorSet.cancel();
-                    uccVar.L = null;
-                }
-                AnimatorSet animatorSet2 = new AnimatorSet();
-                uccVar.L = animatorSet2;
-                m81 m81Var = uccVar.E;
-                float f2 = 0.0f;
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                float[] fArr = {f};
-                Property property = View.ALPHA;
-                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(m81Var, property, fArr);
-                aVar2 = ((e) uccVar).actionBar;
-                era titleTextView = aVar2.getTitleTextView();
-                if (z) {
-                    f2 = 1.0f;
-                }
-                animatorSet2.playTogether(ofFloat, ObjectAnimator.ofFloat(titleTextView, property, f2));
-                uccVar.L.setDuration(150L);
-                uccVar.L.addListener(new reb(this, (byte) 12));
-                uccVar.L.start();
-            }
-        }
-    }
-
-    @Override
-    public final void requestChildFocus(View view, View view2) {
-        if (Build.VERSION.SDK_INT < 29 && view2 != null && !this.c) {
-            scrollToDescendant(view2);
-        }
-        super.requestChildFocus(view, view2);
-    }
-
-    @Override
-    public final void requestLayout() {
-        this.c = true;
-        super.requestLayout();
-    }
-
-    @Override
-    public final void scrollToDescendant(View view) {
-        Rect rect = this.b;
-        view.getDrawingRect(rect);
-        offsetDescendantRectToMyCoords(view, rect);
-        rect.bottom = gl.M(120.0f) + rect.bottom;
-        int computeScrollDeltaToGetChildRectOnScreen = computeScrollDeltaToGetChildRectOnScreen(rect);
-        if (computeScrollDeltaToGetChildRectOnScreen < 0) {
-            computeScrollDeltaToGetChildRectOnScreen -= (getMeasuredHeight() - view.getMeasuredHeight()) / 2;
-        }
-        if (computeScrollDeltaToGetChildRectOnScreen != 0) {
-            smoothScrollBy(0, computeScrollDeltaToGetChildRectOnScreen);
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final TwoStepVerificationActivity twoStepVerificationActivity = this.b;
+        switch (b) {
+            case 0:
+                ol.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        String G;
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b2) {
+                            case 0:
+                                twoStepVerificationActivity2.t0();
+                                if (tLObject2 instanceof TL_account.resetPasswordOk) {
+                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(twoStepVerificationActivity2.getParentActivity());
+                                    alertDialog$Builder.g(pf6.M0(2131747545, null), null);
+                                    String M0 = pf6.M0(2131745807, null);
+                                    pd pdVar = alertDialog$Builder.a;
+                                    pdVar.S = M0;
+                                    pdVar.U = pf6.M0(2131745781, null);
+                                    twoStepVerificationActivity2.showDialog(pdVar, new jf8(twoStepVerificationActivity2, (byte) 14));
+                                    return;
+                                } else if (tLObject2 instanceof TL_account.resetPasswordRequestedWait) {
+                                    twoStepVerificationActivity2.J.pending_reset_date = ((TL_account.resetPasswordRequestedWait) tLObject2).until_date;
+                                    twoStepVerificationActivity2.D0();
+                                    return;
+                                } else if (tLObject2 instanceof TL_account.resetPasswordFailedWait) {
+                                    int currentTime = ((TL_account.resetPasswordFailedWait) tLObject2).retry_date - twoStepVerificationActivity2.getConnectionsManager().getCurrentTime();
+                                    if (currentTime > 86400) {
+                                        G = pf6.G(currentTime / 86400, "Days", new Object[0]);
+                                    } else if (currentTime > 3600) {
+                                        G = pf6.G(currentTime / 86400, "Hours", new Object[0]);
+                                    } else if (currentTime > 60) {
+                                        G = pf6.G(currentTime / 60, "Minutes", new Object[0]);
+                                    } else {
+                                        G = pf6.G(Math.max(1, currentTime), "Seconds", new Object[0]);
+                                    }
+                                    twoStepVerificationActivity2.B0(pf6.M0(2131745807, null), pf6.a0("ResetPasswordWait", null, 2131745806, G));
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
+                                    twoStepVerificationActivity2.J.pending_reset_date = 0;
+                                    twoStepVerificationActivity2.D0();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 1:
+                ol.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b2) {
+                            case 0:
+                                twoStepVerificationActivity2.m0(tLObject2, tL_error2);
+                                return;
+                            case 1:
+                                twoStepVerificationActivity2.g0(tLObject2, tL_error2);
+                                return;
+                            case 2:
+                                twoStepVerificationActivity2.p0(tLObject2, tL_error2);
+                                return;
+                            case 3:
+                                twoStepVerificationActivity2.i0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                twoStepVerificationActivity2.h0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 2:
+                ol.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        String G;
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b2) {
+                            case 0:
+                                twoStepVerificationActivity2.t0();
+                                if (tLObject2 instanceof TL_account.resetPasswordOk) {
+                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(twoStepVerificationActivity2.getParentActivity());
+                                    alertDialog$Builder.g(pf6.M0(2131747545, null), null);
+                                    String M0 = pf6.M0(2131745807, null);
+                                    pd pdVar = alertDialog$Builder.a;
+                                    pdVar.S = M0;
+                                    pdVar.U = pf6.M0(2131745781, null);
+                                    twoStepVerificationActivity2.showDialog(pdVar, new jf8(twoStepVerificationActivity2, (byte) 14));
+                                    return;
+                                } else if (tLObject2 instanceof TL_account.resetPasswordRequestedWait) {
+                                    twoStepVerificationActivity2.J.pending_reset_date = ((TL_account.resetPasswordRequestedWait) tLObject2).until_date;
+                                    twoStepVerificationActivity2.D0();
+                                    return;
+                                } else if (tLObject2 instanceof TL_account.resetPasswordFailedWait) {
+                                    int currentTime = ((TL_account.resetPasswordFailedWait) tLObject2).retry_date - twoStepVerificationActivity2.getConnectionsManager().getCurrentTime();
+                                    if (currentTime > 86400) {
+                                        G = pf6.G(currentTime / 86400, "Days", new Object[0]);
+                                    } else if (currentTime > 3600) {
+                                        G = pf6.G(currentTime / 86400, "Hours", new Object[0]);
+                                    } else if (currentTime > 60) {
+                                        G = pf6.G(currentTime / 60, "Minutes", new Object[0]);
+                                    } else {
+                                        G = pf6.G(Math.max(1, currentTime), "Seconds", new Object[0]);
+                                    }
+                                    twoStepVerificationActivity2.B0(pf6.M0(2131745807, null), pf6.a0("ResetPasswordWait", null, 2131745806, G));
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
+                                    twoStepVerificationActivity2.J.pending_reset_date = 0;
+                                    twoStepVerificationActivity2.D0();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 3:
+                twoStepVerificationActivity.getClass();
+                ol.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b2) {
+                            case 0:
+                                twoStepVerificationActivity2.m0(tLObject2, tL_error2);
+                                return;
+                            case 1:
+                                twoStepVerificationActivity2.g0(tLObject2, tL_error2);
+                                return;
+                            case 2:
+                                twoStepVerificationActivity2.p0(tLObject2, tL_error2);
+                                return;
+                            case 3:
+                                twoStepVerificationActivity2.i0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                twoStepVerificationActivity2.h0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 4:
+                twoStepVerificationActivity.getClass();
+                ol.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b2) {
+                            case 0:
+                                twoStepVerificationActivity2.m0(tLObject2, tL_error2);
+                                return;
+                            case 1:
+                                twoStepVerificationActivity2.g0(tLObject2, tL_error2);
+                                return;
+                            case 2:
+                                twoStepVerificationActivity2.p0(tLObject2, tL_error2);
+                                return;
+                            case 3:
+                                twoStepVerificationActivity2.i0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                twoStepVerificationActivity2.h0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 5:
+                twoStepVerificationActivity.getClass();
+                ol.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b2) {
+                            case 0:
+                                twoStepVerificationActivity2.m0(tLObject2, tL_error2);
+                                return;
+                            case 1:
+                                twoStepVerificationActivity2.g0(tLObject2, tL_error2);
+                                return;
+                            case 2:
+                                twoStepVerificationActivity2.p0(tLObject2, tL_error2);
+                                return;
+                            case 3:
+                                twoStepVerificationActivity2.i0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                twoStepVerificationActivity2.h0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                twoStepVerificationActivity.getClass();
+                ol.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        switch (b2) {
+                            case 0:
+                                twoStepVerificationActivity2.m0(tLObject2, tL_error2);
+                                return;
+                            case 1:
+                                twoStepVerificationActivity2.g0(tLObject2, tL_error2);
+                                return;
+                            case 2:
+                                twoStepVerificationActivity2.p0(tLObject2, tL_error2);
+                                return;
+                            case 3:
+                                twoStepVerificationActivity2.i0(tLObject2, tL_error2);
+                                return;
+                            default:
+                                twoStepVerificationActivity2.h0(tLObject2, tL_error2);
+                                return;
+                        }
+                    }
+                });
+                return;
         }
     }
 }

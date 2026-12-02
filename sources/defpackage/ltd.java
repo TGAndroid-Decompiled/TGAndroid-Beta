@@ -1,17 +1,48 @@
 package defpackage;
-public final class ltd implements hv7 {
-    public static final ltd a = new Object();
 
-    static {
-        psb.z(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, new nhd(1)), 2)), 3)), 4)), 5)));
+import java.util.Iterator;
+import java.util.Map;
+public final class ltd extends hrd {
+    public final transient qid c;
+    public final transient Object[] d;
+    public final transient int e;
+
+    public ltd(qid qidVar, Object[] objArr, int i) {
+        this.c = qidVar;
+        this.d = objArr;
+        this.e = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.c.get(key))) {
+                return true;
+            }
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        return k().h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return k().listIterator(0);
+    }
+
+    @Override
+    public final pqd n() {
+        return new etd(this);
+    }
+
+    @Override
+    public final int size() {
+        return this.e;
     }
 }

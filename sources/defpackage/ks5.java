@@ -1,84 +1,75 @@
 package defpackage;
-public final class ks5 implements u3a {
-    public final dd a;
-    public final dd b;
-    public long c;
 
-    public ks5(long j, long[] jArr, long[] jArr2) {
-        boolean z;
-        dd ddVar;
-        dd ddVar2;
-        if (jArr.length == jArr2.length) {
-            z = true;
-        } else {
-            z = false;
-        }
-        y1f.f(z);
-        int length = jArr2.length;
-        if (length > 0 && jArr2[0] > 0) {
-            int i = length + 1;
-            ddVar = new dd(i, (byte) 9);
-            this.a = ddVar;
-            ddVar2 = new dd(i, (byte) 9);
-            this.b = ddVar2;
-            ddVar.Y(0L);
-            ddVar2.Y(0L);
-        } else {
-            ddVar = new dd(length, (byte) 9);
-            this.a = ddVar;
-            ddVar2 = new dd(length, (byte) 9);
-            this.b = ddVar2;
-        }
-        ddVar.Z(jArr);
-        ddVar2.Z(jArr2);
-        this.c = j;
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
+public class ks5 extends gh0 implements Serializable {
+    public final transient ye9 e;
+    public final transient int f;
+
+    public ks5(ye9 ye9Var, int i) {
+        this.e = ye9Var;
+        this.f = i;
     }
 
     @Override
-    public final boolean c() {
-        if (this.b.b > 0) {
+    public final boolean c(Object obj) {
+        if (obj != null && super.c(obj)) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final boolean d() {
-        return false;
+    public final Collection e() {
+        return new ps5(this);
     }
 
     @Override
-    public final t3a e(long j) {
-        dd ddVar = this.b;
-        if (ddVar.b == 0) {
-            w3a w3aVar = w3a.c;
-            return new t3a(w3aVar, w3aVar);
-        }
-        int c = mhc.c(ddVar, j);
-        long h0 = ddVar.h0(c);
-        dd ddVar2 = this.a;
-        w3a w3aVar2 = new w3a(h0, ddVar2.h0(c));
-        if (h0 != j && c != ddVar.b - 1) {
-            int i = c + 1;
-            return new t3a(w3aVar2, new w3a(ddVar.h0(i), ddVar2.h0(i)));
-        }
-        return new t3a(w3aVar2, w3aVar2);
+    public final Collection g() {
+        return (ds5) super.g();
     }
 
     @Override
-    public final long h() {
-        return this.c;
+    public final Iterator h() {
+        return new os5(this);
     }
 
-    public final void i(long j, long j2) {
-        dd ddVar = this.b;
-        int i = ddVar.b;
-        dd ddVar2 = this.a;
-        if (i == 0 && j > 0) {
-            ddVar2.Y(0L);
-            ddVar.Y(0L);
+    @Override
+    public final Collection i(Object obj) {
+        js5 js5Var = (js5) this.e.get(obj);
+        if (js5Var == null) {
+            hs5 hs5Var = js5.b;
+            return te9.e;
         }
-        ddVar2.Y(j2);
-        ddVar.Y(j);
+        return js5Var;
+    }
+
+    @Override
+    public final Set j() {
+        ye9 ye9Var = this.e;
+        vs5 vs5Var = ye9Var.b;
+        if (vs5Var == null) {
+            we9 d = ye9Var.d();
+            ye9Var.b = d;
+            return d;
+        }
+        return vs5Var;
+    }
+
+    @Override
+    public final boolean k(Object obj, Object obj2) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final int l() {
+        return this.f;
+    }
+
+    @Override
+    public ns5 a() {
+        return this.e;
     }
 }

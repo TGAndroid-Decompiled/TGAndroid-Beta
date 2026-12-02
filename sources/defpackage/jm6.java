@@ -1,61 +1,62 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-public final class jm6 extends ReplacementSpan {
-    public final String a;
-    public final boolean b;
-    public final TextPaint c;
-    public final Paint d;
-    public final float e;
-    public final lm6 f;
-
-    public jm6(lm6 lm6Var, int i, boolean z) {
-        this.f = lm6Var;
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        this.d = new Paint(1);
-        String valueOf = String.valueOf(i);
-        this.a = valueOf;
-        this.b = z;
-        textPaint.setTextSize(gl.O(11.0f));
-        textPaint.setTypeface(gl.o());
-        this.e = Math.max(gl.M(7.333f), textPaint.measureText(valueOf)) + gl.M(10.0f);
-    }
-
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6;
-        float M = f + gl.M(5.0f);
-        float M2 = ((i3 + i5) / 2.0f) + gl.M(1.0f);
-        float M3 = gl.M(17.333f) / 2.0f;
-        if (this.b) {
-            i6 = etb.Fi;
-        } else {
-            i6 = etb.U9;
-        }
-        lm6 lm6Var = this.f;
-        int themedColor = lm6Var.getThemedColor(i6);
-        Paint paint2 = this.d;
-        paint2.setColor(themedColor);
-        int themedColor2 = lm6Var.getThemedColor(etb.s8);
-        TextPaint textPaint = this.c;
-        textPaint.setColor(themedColor2);
-        RectF rectF = gl.P;
-        float f2 = this.e;
-        rectF.set(M, M2 - M3, M + f2, M2 + M3);
-        canvas.drawRoundRect(rectF, M3, M3, paint2);
-        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
-        float B = et2.B(fontMetrics.ascent, fontMetrics.descent, 2.0f, M2);
-        String str = this.a;
-        canvas.drawText(str, ((f2 - textPaint.measureText(str)) / 2.0f) + M, B, textPaint);
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class jm6 extends c4 {
+    public static final Parcelable.Creator<jm6> CREATOR = new lbf((byte) 20);
+    public ArrayList E;
+    public String F;
+    public String G;
+    public ArrayList H;
+    public boolean I;
+    public ArrayList J;
+    public ArrayList K;
+    public ArrayList L;
+    public hm6 M;
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public String h;
+    public String n;
+    public String r;
+    public String s;
+    public int w;
+    public ArrayList x;
+    public mxb y;
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) Math.ceil(gl.M(5.0f) + this.e);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.l(parcel, 2, this.a);
+        w4f.l(parcel, 3, this.b);
+        w4f.l(parcel, 4, this.c);
+        w4f.l(parcel, 5, this.d);
+        w4f.l(parcel, 6, this.e);
+        w4f.l(parcel, 7, this.f);
+        w4f.l(parcel, 8, this.h);
+        w4f.l(parcel, 9, this.n);
+        w4f.l(parcel, 10, this.r);
+        w4f.l(parcel, 11, this.s);
+        int i2 = this.w;
+        w4f.q(parcel, 12, 4);
+        parcel.writeInt(i2);
+        w4f.p(parcel, 13, this.x);
+        w4f.k(parcel, 14, this.y, i);
+        w4f.p(parcel, 15, this.E);
+        w4f.l(parcel, 16, this.F);
+        w4f.l(parcel, 17, this.G);
+        w4f.p(parcel, 18, this.H);
+        boolean z = this.I;
+        w4f.q(parcel, 19, 4);
+        parcel.writeInt(z ? 1 : 0);
+        w4f.p(parcel, 20, this.J);
+        w4f.p(parcel, 21, this.K);
+        w4f.p(parcel, 22, this.L);
+        w4f.k(parcel, 23, this.M, i);
+        w4f.s(parcel, r);
     }
 }

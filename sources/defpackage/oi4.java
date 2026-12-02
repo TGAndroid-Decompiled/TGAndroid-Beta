@@ -1,33 +1,53 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class oi4 extends AnimatorListenerAdapter {
-    public final byte a = 0;
-    public final m42 b;
+import android.graphics.PointF;
+import java.nio.ByteBuffer;
+public interface oi4 {
+    ByteBuffer g();
 
-    public oi4(m42 m42Var) {
-        this.b = m42Var;
-    }
+    float getBlurAngle();
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        m42 m42Var = this.b;
-        switch (b) {
-            case 0:
-                ((zi4) m42Var.d).m0.e();
-                return;
-            default:
-                rm4 rm4Var = m42Var.b;
-                rm4Var.setAlpha(1.0f);
-                kc9.w0(rm4Var);
-                ((zi4) m42Var.d).b.removeView(rm4Var);
-                return;
-        }
-    }
+    float getBlurExcludeBlurSize();
 
-    public oi4(m42 m42Var, kc9 kc9Var) {
-        this.b = m42Var;
-    }
+    PointF getBlurExcludePoint();
+
+    float getBlurExcludeSize();
+
+    int getBlurType();
+
+    float getContrastValue();
+
+    float getEnhanceValue();
+
+    float getExposureValue();
+
+    float getFadeValue();
+
+    float getGrainValue();
+
+    float getHighlightsValue();
+
+    float getSaturationValue();
+
+    float getShadowsValue();
+
+    float getSharpenValue();
+
+    float getSoftenSkinValue();
+
+    int getTintHighlightsColor();
+
+    float getTintHighlightsIntensityValue();
+
+    int getTintShadowsColor();
+
+    float getTintShadowsIntensityValue();
+
+    float getVignetteValue();
+
+    float getWarmthValue();
+
+    boolean l();
+
+    boolean r();
 }

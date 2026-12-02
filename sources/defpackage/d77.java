@@ -1,64 +1,148 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Paint;
-import android.text.TextPaint;
-public final class d77 extends rl1 {
-    public final TextPaint A2;
-    public final f77 B2;
-    public final im0 z2;
+import java.util.List;
+public final class d77 implements f94 {
+    public final f94 a;
+    public final r7c b;
 
-    public d77(f77 f77Var, Context context, h77 h77Var) {
-        super(h77Var, context, false);
-        this.B2 = f77Var;
-        this.z2 = new im0(f77Var.d, this, 10, false);
-        TextPaint textPaint = new TextPaint(1);
-        this.A2 = textPaint;
-        textPaint.setTypeface(gl.o());
-        textPaint.setTextSize(gl.M(Math.max(16, wja.S0) - 2));
-        textPaint.setColor(-1);
+    public d77(f94 f94Var, r7c r7cVar) {
+        this.a = f94Var;
+        this.b = r7cVar;
     }
 
     @Override
-    public final Paint P(String str) {
-        float f;
-        float f2;
-        if (!"paintChatActionText".equals(str) && !"paintChatActionText2".equals(str)) {
-            if ("paintChatActionBackground".equals(str)) {
-                d18 d18Var = this.B2.h;
-                d18Var.x0 = true;
-                boolean z = d18Var.D0;
-                im0 im0Var = this.z2;
-                if (im0Var.r != z) {
-                    im0Var.r = z;
-                    if (im0Var.i == 10) {
-                        ColorMatrix colorMatrix = new ColorMatrix();
-                        colorMatrix.setSaturation(1.6f);
-                        if (im0Var.r) {
-                            f = 0.97f;
-                        } else {
-                            f = 0.92f;
-                        }
-                        gl.m2(colorMatrix, f);
-                        if (im0Var.r) {
-                            f2 = 0.12f;
-                        } else {
-                            f2 = -0.06f;
-                        }
-                        gl.h(colorMatrix, f2);
-                        im0Var.h.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-                        im0Var.g.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-                    }
-                }
-                Paint c = im0Var.c(1.0f);
-                if (c != null) {
-                    return c;
-                }
-            }
-            return super.P(str);
+    public final boolean a(int i, long j) {
+        return this.a.a(i, j);
+    }
+
+    @Override
+    public final void b(long j, long j2, long j3, List list, fq6[] fq6VarArr) {
+        this.a.b(j, j2, j3, list, fq6VarArr);
+    }
+
+    @Override
+    public final r7c c() {
+        return this.b;
+    }
+
+    @Override
+    public final int d() {
+        return this.a.d();
+    }
+
+    @Override
+    public final int e(dr4 dr4Var) {
+        return this.a.u(this.b.a(dr4Var));
+    }
+
+    @Override
+    public final void enable() {
+        this.a.enable();
+    }
+
+    public final boolean equals(Object obj) {
+        if (v(obj) && (obj instanceof d77)) {
+            return this.b.equals(((d77) obj).b);
         }
-        return this.A2;
+        return false;
+    }
+
+    @Override
+    public final void f() {
+        this.a.f();
+    }
+
+    @Override
+    public final boolean g(long j, gj2 gj2Var, List list) {
+        return this.a.g(j, gj2Var, list);
+    }
+
+    @Override
+    public final void h(boolean z) {
+        this.a.h(z);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
+    }
+
+    @Override
+    public final dr4 i(int i) {
+        return this.b.d[this.a.j(i)];
+    }
+
+    @Override
+    public final int j(int i) {
+        return this.a.j(i);
+    }
+
+    @Override
+    public final int k(long j, List list) {
+        return this.a.k(j, list);
+    }
+
+    @Override
+    public final void l() {
+        this.a.l();
+    }
+
+    @Override
+    public final int length() {
+        return this.a.length();
+    }
+
+    @Override
+    public final int m() {
+        return this.a.m();
+    }
+
+    @Override
+    public final dr4 n() {
+        return this.b.d[this.a.m()];
+    }
+
+    @Override
+    public final int o() {
+        return this.a.o();
+    }
+
+    @Override
+    public final boolean p(int i, long j) {
+        return this.a.p(i, j);
+    }
+
+    @Override
+    public final void q(float f) {
+        this.a.q(f);
+    }
+
+    @Override
+    public final Object r() {
+        return this.a.r();
+    }
+
+    @Override
+    public final void s() {
+        this.a.s();
+    }
+
+    @Override
+    public final void t() {
+        this.a.t();
+    }
+
+    @Override
+    public final int u(int i) {
+        return this.a.u(i);
+    }
+
+    public final boolean v(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof d77)) {
+            return false;
+        }
+        return this.a.equals(((d77) obj).a);
     }
 }

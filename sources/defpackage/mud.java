@@ -1,18 +1,48 @@
 package defpackage;
+public final class mud implements uvd {
+    public final byte a;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class mud extends go5 {
-    public final Boolean b;
-    public final TaskCompletionSource c;
-
-    public mud(Boolean bool, TaskCompletionSource taskCompletionSource) {
-        this.b = bool;
-        this.c = taskCompletionSource;
+    public mud(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void T(Status status) {
-        r5f.a(status, this.b, this.c);
+    public final Class annotationType() {
+        return uvd.class;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof uvd) {
+                uvd uvdVar = (uvd) obj;
+                if (this.a == uvdVar.zza() && ovd.a.equals(uvdVar.zzb())) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (ovd.a.hashCode() ^ 2041407134);
+    }
+
+    @Override
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + ovd.a + ')';
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override
+    public final ovd zzb() {
+        return ovd.a;
     }
 }

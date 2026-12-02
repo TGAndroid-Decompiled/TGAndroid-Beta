@@ -1,287 +1,142 @@
 package defpackage;
 
-import android.graphics.drawable.ColorDrawable;
-import android.text.TextUtils;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class h8a implements kb9 {
-    public final ohb a;
-    public final v8a b;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+public class h8a extends FrameLayout implements ptb {
+    public int a;
+    public final stb b;
+    public final ImageView c;
+    public final TextView d;
+    public Runnable e;
+    public final de0 f;
+    public final Paint h;
 
-    public h8a(v8a v8aVar, ohb ohbVar) {
-        this.b = v8aVar;
-        this.a = ohbVar;
+    public h8a(Context context, stb stbVar) {
+        super(context);
+        int i;
+        float f;
+        float f2;
+        this.h = new Paint(1);
+        this.b = stbVar;
+        TextView textView = new TextView(context);
+        this.d = textView;
+        op8.v(textView, 1, 20.0f);
+        if (pf6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i);
+        int i2 = xtb.j5;
+        vub.X(textView, i2, stbVar);
+        boolean z = pf6.a0;
+        if (z) {
+            f = 16.0f;
+        } else {
+            f = 53.0f;
+        }
+        if (z) {
+            f2 = 53.0f;
+        } else {
+            f2 = 16.0f;
+        }
+        addView(textView, tye.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        de0 de0Var = new de0(false);
+        this.f = de0Var;
+        imageView.setImageDrawable(de0Var);
+        int v0 = xtb.v0(i2, stbVar);
+        this.a = v0;
+        de0Var.a(v0);
+        de0Var.b(xtb.v0(i2, stbVar));
+        de0Var.k = 220.0f;
+        addView(imageView, tye.d(24, 24.0f, (pf6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        imageView.setOnClickListener(new xs8(this, (byte) 21));
     }
 
     @Override
-    public final boolean c(int i, View view) {
-        final TL_stories.StoryView storyView;
-        final fg7 s1;
-        final TLRPC.User X1;
-        boolean z;
-        boolean z2;
-        String str;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        boolean z7;
-        boolean z8;
-        TLRPC.InputStickerSet c;
-        v8a v8aVar = this.b;
-        d73 d73Var = v8aVar.s;
-        int i2 = v8aVar.w;
-        if (view instanceof v79) {
-            final v79 v79Var = (v79) view;
-            ohb ohbVar = this.a;
-            if (ohbVar.w != null && (storyView = ((o8a) v8aVar.x.c.get(i)).b) != null && (X1 = (s1 = fg7.s1(i2)).X1(Long.valueOf(storyView.user_id))) != null) {
-                if (s1.x0.indexOfKey(X1.id) >= 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (!X1.contact && pw2.r(i2).g0.get(Long.valueOf(X1.id)) == null) {
-                    z2 = false;
-                } else {
-                    z2 = true;
-                }
-                boolean b = v8aVar.b(storyView);
-                boolean M = s1.O1().M(storyView);
-                boolean D = rgc.D(X1);
-                if (TextUtils.isEmpty(X1.first_name)) {
-                    if (TextUtils.isEmpty(X1.last_name)) {
-                        str = "";
-                    } else {
-                        str = X1.last_name;
-                    }
-                } else {
-                    str = X1.first_name;
-                }
-                int indexOf = str.indexOf(" ");
-                if (indexOf > 2) {
-                    str = str.substring(0, indexOf);
-                }
-                if (!D) {
-                    hx5 I = hx5.I(ohbVar.w, d73Var, view);
-                    I.i = (byte) 3;
-                    I.j = true;
-                    I.Z(new ColorDrawable(etb.v0(etb.h5, d73Var)));
-                    I.s = (short) 133;
-                    if (b && !M && !z && !D) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                    final String str2 = str;
-                    I.l(2131232396, ue6.a0(null, null, 2131744303, str), new Runnable(this) {
-                        public final h8a b;
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int v0 = xtb.v0(xtb.d7, this.b);
+        Paint paint = this.h;
+        paint.setColor(v0);
+        canvas.drawRect(0.0f, getHeight() - ol.f1(), getWidth(), getHeight(), paint);
+    }
 
-                        {
-                            this.b = this;
-                        }
+    public int getHeaderHeight() {
+        return ol.M(56.0f);
+    }
 
-                        @Override
-                        public final void run() {
-                            byte b2 = r7;
-                            float f = 0.5f;
-                            TL_stories.StoryView storyView2 = storyView;
-                            v79 v79Var2 = v79Var;
-                            String str3 = str2;
-                            TLRPC.User user = X1;
-                            fg7 fg7Var = s1;
-                            h8a h8aVar = this.b;
-                            switch (b2) {
-                                case 0:
-                                    fg7Var.O1().m0(user.id, true, true);
-                                    v8a v8aVar2 = h8aVar.b;
-                                    new p31(v8aVar2, v8aVar2.s).Q(2131624050, 36, ue6.a0(null, null, 2131744304, str3)).j();
-                                    if (v8aVar2.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    v79Var2.a(true, f);
-                                    return;
-                                default:
-                                    fg7Var.O1().m0(user.id, false, true);
-                                    v8a v8aVar3 = h8aVar.b;
-                                    new p31(v8aVar3, v8aVar3.s).Q(2131623990, 36, ue6.a0(null, null, 2131744102, str3)).j();
-                                    if (v8aVar3.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    v79Var2.a(true, f);
-                                    return;
-                            }
-                        }
-                    }, z3);
-                    I.H();
-                    I.u();
-                    if (M && !z && !D) {
-                        z4 = true;
-                    } else {
-                        z4 = false;
-                    }
-                    I.l(2131232231, ue6.a0(null, null, 2131744103, str2), new Runnable(this) {
-                        public final h8a b;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(getHeaderHeight(), 1073741824));
+    }
 
-                        {
-                            this.b = this;
-                        }
+    public void setBackImage(int i) {
+        this.c.setImageResource(i);
+    }
 
-                        @Override
-                        public final void run() {
-                            byte b2 = r7;
-                            float f = 0.5f;
-                            TL_stories.StoryView storyView2 = storyView;
-                            v79 v79Var2 = v79Var;
-                            String str3 = str2;
-                            TLRPC.User user = X1;
-                            fg7 fg7Var = s1;
-                            h8a h8aVar = this.b;
-                            switch (b2) {
-                                case 0:
-                                    fg7Var.O1().m0(user.id, true, true);
-                                    v8a v8aVar2 = h8aVar.b;
-                                    new p31(v8aVar2, v8aVar2.s).Q(2131624050, 36, ue6.a0(null, null, 2131744304, str3)).j();
-                                    if (v8aVar2.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    v79Var2.a(true, f);
-                                    return;
-                                default:
-                                    fg7Var.O1().m0(user.id, false, true);
-                                    v8a v8aVar3 = h8aVar.b;
-                                    new p31(v8aVar3, v8aVar3.s).Q(2131623990, 36, ue6.a0(null, null, 2131744102, str3)).j();
-                                    if (v8aVar3.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    v79Var2.a(true, f);
-                                    return;
-                            }
-                        }
-                    }, z4);
-                    I.H();
-                    I.u();
-                    if (!z2 && !z && !D) {
-                        z5 = true;
-                    } else {
-                        z5 = false;
-                    }
-                    I.m(2131232423, new Runnable(this) {
-                        public final h8a b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void run() {
-                            byte b2 = r6;
-                            float f = 0.5f;
-                            TL_stories.StoryView storyView2 = storyView;
-                            v79 v79Var2 = v79Var;
-                            TLRPC.User user = X1;
-                            fg7 fg7Var = s1;
-                            h8a h8aVar = this.b;
-                            switch (b2) {
-                                case 0:
-                                    fg7Var.u(user.id);
-                                    v8a v8aVar2 = h8aVar.b;
-                                    new p31(v8aVar2, v8aVar2.s).e(true).j();
-                                    if (v8aVar2.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    v79Var2.a(true, f);
-                                    return;
-                                default:
-                                    fg7Var.O1().m0(user.id, false, true);
-                                    fg7Var.t5(null, user.id);
-                                    v8a v8aVar3 = h8aVar.b;
-                                    new p31(v8aVar3, v8aVar3.s).e(false).j();
-                                    if (v8aVar3.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    v79Var2.a(true, f);
-                                    return;
-                            }
-                        }
-                    }, ue6.M0(2131753677, null), z5, true);
-                    if (!z2 && z && !D) {
-                        z6 = true;
-                    } else {
-                        z6 = false;
-                    }
-                    I.l(2131232075, ue6.M0(2131743553, null), new Runnable(this) {
-                        public final h8a b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void run() {
-                            byte b2 = r6;
-                            float f = 0.5f;
-                            TL_stories.StoryView storyView2 = storyView;
-                            v79 v79Var2 = v79Var;
-                            TLRPC.User user = X1;
-                            fg7 fg7Var = s1;
-                            h8a h8aVar = this.b;
-                            switch (b2) {
-                                case 0:
-                                    fg7Var.u(user.id);
-                                    v8a v8aVar2 = h8aVar.b;
-                                    new p31(v8aVar2, v8aVar2.s).e(true).j();
-                                    if (v8aVar2.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    v79Var2.a(true, f);
-                                    return;
-                                default:
-                                    fg7Var.O1().m0(user.id, false, true);
-                                    fg7Var.t5(null, user.id);
-                                    v8a v8aVar3 = h8aVar.b;
-                                    new p31(v8aVar3, v8aVar3.s).e(false).j();
-                                    if (v8aVar3.b(storyView2)) {
-                                        f = 1.0f;
-                                    }
-                                    v79Var2.a(true, f);
-                                    return;
-                            }
-                        }
-                    }, z6);
-                    if (z2 && !D) {
-                        z7 = true;
-                    } else {
-                        z7 = false;
-                    }
-                    I.m(2131232423, new jt7(this, X1, str2, v79Var, storyView, (byte) 20), ue6.M0(2131744328, null), z7, true);
-                    TLRPC.Reaction reaction = storyView.reaction;
-                    if ((reaction instanceof TLRPC.TL_reactionCustomEmoji) && (c = vl.g(i2).c(((TLRPC.TL_reactionCustomEmoji) reaction).document_id)) != null) {
-                        I.k();
-                        ArrayList arrayList = new ArrayList();
-                        arrayList.add(c);
-                        u67 u67Var = new u67(v8aVar.w, 3, d73Var, v8aVar.getContext(), arrayList);
-                        u67Var.setOnClickListener(new zy4(this, arrayList, I, (byte) 21));
-                        I.q(u67Var);
-                        z8 = true;
-                    } else {
-                        z8 = false;
-                    }
-                    if (I.A() <= 0 && !z8) {
-                        return false;
-                    }
-                    I.c0();
-                    try {
-                        v8aVar.performHapticFeedback(0, 1);
-                    } catch (Exception unused) {
-                    }
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public void setCloseImageVisible(boolean z) {
+        int i;
+        float f;
+        float f2;
+        if (z) {
+            i = 0;
+        } else {
+            i = 8;
         }
-        return false;
+        this.c.setVisibility(i);
+        boolean z2 = pf6.a0;
+        if (!z2 && z) {
+            f = 53.0f;
+        } else {
+            f = 22.0f;
+        }
+        if (z2 && z) {
+            f2 = 53.0f;
+        } else {
+            f2 = 22.0f;
+        }
+        this.d.setLayoutParams(tye.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
+    }
+
+    public void setOnCloseClickListener(Runnable runnable) {
+        this.e = runnable;
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.d.setText(charSequence);
+    }
+
+    @Override
+    public final void updateColors() {
+        de0 de0Var = this.f;
+        if (de0Var != null) {
+            try {
+                int v0 = xtb.v0(xtb.j5, this.b);
+                if (v0 != this.a) {
+                    this.a = v0;
+                    de0Var.a(v0);
+                    de0Var.b(v0);
+                    ImageView imageView = this.c;
+                    if (imageView != null) {
+                        imageView.invalidate();
+                    }
+                }
+            } catch (Exception e) {
+                ve4.g(e, true);
+            }
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

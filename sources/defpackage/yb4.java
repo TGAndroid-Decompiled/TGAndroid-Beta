@@ -1,29 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class yb4 implements Runnable {
-    public final byte a;
-    public final af b;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class yb4 implements lc4, ir5 {
+    public final hc4 a;
 
-    public yb4(af afVar, byte b) {
-        this.a = b;
-        this.b = afVar;
+    public yb4(hc4 hc4Var) {
+        this.a = hc4Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        af afVar = this.b;
-        switch (b) {
-            case 0:
-                ((gc4) afVar.c).a(afVar.b, -4, (ArrayList) afVar.d);
-                return;
-            case 1:
-                ((gc4) afVar.c).a(afVar.b, -3, (ArrayList) afVar.d);
-                return;
-            default:
-                ((gc4) afVar.c).a(afVar.b, -4, (ArrayList) afVar.d);
-                return;
+    public final void E(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        if (z && !z2) {
+            hc4 hc4Var = this.a;
+            if (hc4Var.T >= 1.0f) {
+                hc4Var.post(new xb4(hc4Var, (byte) 1));
+            }
         }
+    }
+
+    @Override
+    public final void w(ImageReceiver imageReceiver) {
+    }
+
+    @Override
+    public final void H(int i, Drawable drawable) {
     }
 }

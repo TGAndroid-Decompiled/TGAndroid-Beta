@@ -1,46 +1,78 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
-public final class fz7 extends TextView {
-    public final gz7 a;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.media.MediaMetadataRetriever;
+import java.io.File;
+public final class fz7 extends e10 {
+    public final MediaMetadataRetriever r;
+    public final boolean s;
 
-    public fz7(gz7 gz7Var, Context context, int i) {
-        super(context);
-        this.a = gz7Var;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        gz7 gz7Var = this.a;
-        if (gz7Var.e.getAdapter() instanceof q24) {
-            ((q24) gz7Var.e.getAdapter()).getClass();
-        }
-    }
-
-    @Override
-    public final void setSelected(boolean z) {
-        float f;
-        float f2;
-        super.setSelected(z);
-        Drawable background = getBackground();
-        gz7 gz7Var = this.a;
-        if (background != null) {
-            if (z) {
-                f2 = 0.1f;
-            } else {
-                f2 = 0.05f;
+    public fz7(File file) {
+        long j;
+        MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
+        this.r = mediaMetadataRetriever;
+        try {
+            mediaMetadataRetriever.setDataSource(file.getAbsolutePath());
+            this.a = "OTHER";
+            try {
+                j = Long.parseLong(mediaMetadataRetriever.extractMetadata(9));
+            } catch (Exception unused) {
+                j = 0;
             }
-            etb.F1(background, gz7Var.b(f2), true);
+            this.b = j;
+            this.c = c(7);
+            this.d = c(2);
+            this.e = c(13);
+            this.f = c(1);
+            this.g = b(8);
+            this.h = c(6);
+            this.j = b(0);
+            b(10);
+            this.k = b(14);
+            this.m = c(4);
+            byte[] embeddedPicture = this.r.getEmbeddedPicture();
+            if (embeddedPicture != null) {
+                this.o = BitmapFactory.decodeByteArray(embeddedPicture, 0, embeddedPicture.length);
+            }
+            Bitmap bitmap = this.o;
+            if (bitmap != null) {
+                float max = Math.max(bitmap.getWidth(), this.o.getHeight()) / 120.0f;
+                int i = (max > 0.0f ? 1 : (max == 0.0f ? 0 : -1));
+                Bitmap bitmap2 = this.o;
+                if (i > 0) {
+                    this.p = Bitmap.createScaledBitmap(bitmap2, (int) (bitmap2.getWidth() / max), (int) (this.o.getHeight() / max), true);
+                } else {
+                    this.p = bitmap2;
+                }
+            }
+        } catch (Exception e) {
+            this.s = true;
+            ve4.g(e, true);
         }
-        if (z) {
-            f = 0.8f;
-        } else {
-            f = 0.6f;
+        try {
+            MediaMetadataRetriever mediaMetadataRetriever2 = this.r;
+            if (mediaMetadataRetriever2 != null) {
+                ny6.r(mediaMetadataRetriever2);
+            }
+        } catch (Exception e2) {
+            ve4.g(e2, true);
         }
-        setTextColor(gz7Var.b(f));
+    }
+
+    public final short b(int i) {
+        try {
+            return Short.parseShort(this.r.extractMetadata(i));
+        } catch (Exception unused) {
+            return (short) 0;
+        }
+    }
+
+    public final String c(int i) {
+        try {
+            return this.r.extractMetadata(i);
+        } catch (Exception unused) {
+            return null;
+        }
     }
 }

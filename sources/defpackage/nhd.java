@@ -1,48 +1,19 @@
 package defpackage;
-public final class nhd implements uid {
-    public final byte a;
+public final class nhd extends qid {
+    public final transient Object[] e;
 
-    public nhd(int i) {
-        this.a = i;
+    public nhd(Object[] objArr) {
+        super((byte) 6);
+        this.e = objArr;
     }
 
     @Override
-    public final Class annotationType() {
-        return uid.class;
+    public final java.lang.Object get(java.lang.Object r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nhd.get(java.lang.Object):java.lang.Object");
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof uid) {
-                uid uidVar = (uid) obj;
-                if (this.a == uidVar.zza() && oid.a.equals(uidVar.zzb())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (oid.a.hashCode() ^ 2041407134);
-    }
-
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + oid.a + ')';
-    }
-
-    @Override
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override
-    public final oid zzb() {
-        return oid.a;
+    public final int size() {
+        return 1;
     }
 }

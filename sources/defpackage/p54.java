@@ -1,5 +1,4 @@
 package defpackage;
-
-import java.util.List;
-public interface p54 extends List {
+public interface p54 {
+    p54 a(Class cls, xv7 xv7Var);
 }

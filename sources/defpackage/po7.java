@@ -1,12 +1,16 @@
 package defpackage;
 
-import android.view.View;
-public interface po7 {
-    void addOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
+import java.io.IOException;
+public final class po7 extends Exception {
+    public final int a;
 
-    int getMeasuredHeight();
+    public po7(String str) {
+        super(str);
+        this.a = 13;
+    }
 
-    int getTop();
-
-    void removeOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
+    public po7(String str, IOException iOException) {
+        super(str, iOException);
+        this.a = 29;
+    }
 }

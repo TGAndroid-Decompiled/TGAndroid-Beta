@@ -1,32 +1,28 @@
 package defpackage;
-public final class w97 implements Runnable {
-    public final byte a;
-    public final x97 b;
 
-    public w97(x97 x97Var, byte b) {
-        this.a = b;
-        this.b = x97Var;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+public final class w97 extends ura {
+    public final Paint N0;
+    public final stb O0;
+
+    public w97(Context context, stb stbVar) {
+        super(context);
+        this.O0 = stbVar;
+        this.N0 = new Paint(1);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        x97 x97Var = this.b;
-        switch (b) {
-            case 0:
-                x97Var.W = null;
-                if (r11.a) {
-                    zd4.b("chatItemAnimator enable notifications");
-                    return;
-                }
-                return;
-            default:
-                x97Var.W = null;
-                if (r11.a) {
-                    zd4.b("chatItemAnimator enable notifications");
-                    return;
-                }
-                return;
-        }
+    public final void dispatchDraw(Canvas canvas) {
+        int v0 = xtb.v0(xtb.K5, this.O0);
+        Paint paint = this.N0;
+        paint.setColor(v0);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(1.0f);
+        float height = getHeight() / 2.0f;
+        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - (getTextWidth() / 2.0f)) - ol.M(8.0f), height, paint);
+        canvas.drawLine((getTextWidth() / 2.0f) + (getWidth() / 2.0f) + ol.M(8.0f), height, getWidth(), height, paint);
+        super.dispatchDraw(canvas);
     }
 }

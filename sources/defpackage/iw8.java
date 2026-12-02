@@ -1,11 +1,15 @@
 package defpackage;
+public final class iw8 extends vg6 {
+    public final byte X0;
 
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-public final class iw8 extends hqb {
+    public iw8(int i, byte b) {
+        super(i);
+        this.X0 = b;
+    }
+
     @Override
-    public final int a(int i) {
-        RectF rectF = ProfileActivity.Z6;
-        return i;
+    public final boolean j0() {
+        byte b = this.X0;
+        return true;
     }
 }

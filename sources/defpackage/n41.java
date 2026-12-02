@@ -1,9 +1,13 @@
 package defpackage;
-public final class n41 extends ab2 {
+public final class n41 implements wu4 {
+    public final byte a;
+
+    public n41(byte b) {
+        this.a = b;
+    }
+
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        setPivotX(getMeasuredWidth() / 2.0f);
-        setPivotY(getMeasuredHeight());
+    public final java.lang.Object apply(java.lang.Object r36) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n41.apply(java.lang.Object):java.lang.Object");
     }
 }

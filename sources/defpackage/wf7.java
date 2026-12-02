@@ -1,226 +1,98 @@
 package defpackage;
 
-import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class wf7 {
-    public final boolean a;
-    public final int b;
-    public final ArrayList c = new ArrayList();
-    public final fl6 d = new fl6();
+public final class wf7 implements RequestDelegate {
+    public final byte a;
+    public final y71 b;
 
-    public wf7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public wf7(y71 y71Var, byte b) {
+        this.a = b;
+        this.b = y71Var;
     }
 
-    public static defpackage.wf7 b(int r19, java.lang.String r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wf7.b(int, java.lang.String):wf7");
-    }
-
-    public static wf7 c(int i, TLRPC.TL_help_peerColors tL_help_peerColors) {
-        boolean z;
-        try {
-            wf7 wf7Var = new wf7(i, tL_help_peerColors.hash);
-            for (int i2 = 0; i2 < tL_help_peerColors.colors.size(); i2++) {
-                vf7 b = vf7.b(tL_help_peerColors.colors.get(i2));
-                if (b != null) {
-                    if (b.c < 7 && i == 0) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    b.b = z;
-                    if (!b.d) {
-                        wf7Var.c.add(b);
-                    }
-                    wf7Var.d.k(b.c, b);
-                }
-            }
-            return wf7Var;
-        } catch (Exception e) {
-            zd4.g(e, true);
-            return null;
-        }
-    }
-
-    public final int a(int i, boolean z) {
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 < arrayList.size()) {
-                vf7 vf7Var = (vf7) arrayList.get(i2);
-                if (!vf7Var.d && i >= vf7Var.l(z)) {
-                    i3++;
-                }
-                i2++;
-            } else {
-                return i3;
-            }
-        }
-    }
-
-    public final vf7 d(int i) {
-        return (vf7) this.d.f(i);
-    }
-
-    public final int e(boolean z) {
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i < arrayList.size()) {
-                vf7 vf7Var = (vf7) arrayList.get(i);
-                if (!vf7Var.d) {
-                    i2 = Math.max(i2, vf7Var.l(z));
-                }
-                i++;
-            } else {
-                return i2;
-            }
-        }
-    }
-
-    public final int f() {
-        int i = 0;
-        int e = e(false);
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i < arrayList.size()) {
-                vf7 vf7Var = (vf7) arrayList.get(i);
-                if (!vf7Var.d) {
-                    e = Math.min(e, vf7Var.e);
-                }
-                i++;
-            } else {
-                return e;
-            }
-        }
-    }
-
-    public final boolean g() {
-        ArrayList arrayList;
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        int i;
+        TLRPC.TL_help_appConfig tL_help_appConfig;
+        int i2;
+        TLRPC.TL_messages_availableEffects tL_messages_availableEffects;
+        TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups;
+        byte b = this.a;
         boolean z = true;
-        int i = 0;
-        boolean z2 = false;
-        while (true) {
-            arrayList = this.c;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            if (((vf7) arrayList.get(i)).e > 0) {
-                z = false;
-            }
-            if (((vf7) arrayList.get(i)).c < 7) {
-                z2 = true;
-            }
-            i++;
-        }
-        boolean z3 = this.a;
-        if (z3 && !z) {
-            int size = arrayList.size();
-            int i2 = 0;
-            while (true) {
-                if (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    if (((vf7) obj).f > 0) {
-                        z = false;
-                        break;
-                    }
+        String str = "";
+        y71 y71Var = this.b;
+        switch (b) {
+            case 0:
+                if (tLObject instanceof TLRPC.TL_help_appConfigNotModified) {
+                    Boolean bool = Boolean.TRUE;
+                    y71Var.a(bool, null, 0L, bool);
+                    return;
+                } else if (tLObject instanceof TLRPC.TL_help_appConfig) {
+                    y71Var.a(Boolean.FALSE, (TLRPC.TL_help_appConfig) tLObject, Long.valueOf(tL_help_appConfig.hash), Boolean.TRUE);
+                    return;
                 } else {
-                    z = true;
-                    break;
-                }
-            }
-        }
-        if (z || (!z3 && !z2)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        int i = this.b;
-        if (i != 0) {
-            sb.append("@");
-            sb.append(i);
-            sb.append("^");
-        }
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 < arrayList.size()) {
-                vf7 vf7Var = (vf7) arrayList.get(i2);
-                if (i2 > 0) {
-                    sb.append(";");
-                }
-                int[] iArr = vf7Var.h;
-                int[] iArr2 = vf7Var.g;
-                sb.append("#");
-                if (vf7Var.d) {
-                    sb.append("H");
-                }
-                if (vf7Var.e != 0 || vf7Var.f != 0) {
-                    sb.append("[");
-                    sb.append(vf7Var.e);
-                    sb.append(",");
-                    sb.append(vf7Var.f);
-                    sb.append("]");
-                }
-                sb.append(vf7Var.c);
-                sb.append("{");
-                sb.append(iArr2[0]);
-                if (iArr2[1] != iArr2[0]) {
-                    sb.append(",");
-                    sb.append(iArr2[1]);
-                    int i3 = iArr2[2];
-                    int i4 = iArr2[0];
-                    if (i3 != i4 || iArr2[3] != i4) {
-                        sb.append(",");
-                        sb.append(iArr2[2]);
-                        sb.append(",");
-                        sb.append(iArr2[3]);
-                        int i5 = iArr2[4];
-                        int i6 = iArr2[0];
-                        if (i5 != i6 || iArr2[5] != i6) {
-                            sb.append(",");
-                            sb.append(iArr2[4]);
-                            sb.append(",");
-                            sb.append(iArr2[5]);
-                        }
+                    if (tL_error != null) {
+                        str = tL_error.code + " " + tL_error.text;
                     }
-                }
-                if (iArr[0] != iArr2[0] || iArr[1] != iArr2[1] || iArr[2] != iArr2[2]) {
-                    sb.append("@");
-                    sb.append(iArr[0]);
-                    if (iArr[1] != iArr[0]) {
-                        sb.append(",");
-                        sb.append(iArr[1]);
-                        int i7 = iArr[2];
-                        int i8 = iArr[0];
-                        if (i7 != i8 || iArr[3] != i8) {
-                            sb.append(",");
-                            sb.append(iArr[2]);
-                            sb.append(",");
-                            sb.append(iArr[3]);
-                            int i9 = iArr[4];
-                            int i10 = iArr[0];
-                            if (i9 != i10 || iArr[5] != i10) {
-                                sb.append(",");
-                                sb.append(iArr[4]);
-                                sb.append(",");
-                                sb.append(iArr[5]);
-                            }
-                        }
+                    ve4.d("getting appconfig error ".concat(str));
+                    Boolean bool2 = Boolean.FALSE;
+                    if (tL_error != null && ((i = tL_error.code) == -2000 || i == -2001)) {
+                        z = false;
                     }
+                    y71Var.a(bool2, null, 0L, Boolean.valueOf(z));
+                    return;
                 }
-                sb.append("}");
-                i2++;
-            } else {
-                return sb.toString();
-            }
+            case 1:
+                if (tLObject instanceof TLRPC.TL_messages_availableEffectsNotModified) {
+                    Boolean bool3 = Boolean.TRUE;
+                    y71Var.a(bool3, null, 0L, bool3);
+                    return;
+                } else if (tLObject instanceof TLRPC.TL_messages_availableEffects) {
+                    y71Var.a(Boolean.FALSE, (TLRPC.TL_messages_availableEffects) tLObject, Long.valueOf(tL_messages_availableEffects.hash), Boolean.TRUE);
+                    return;
+                } else {
+                    if (tL_error != null) {
+                        str = tL_error.code + " " + tL_error.text;
+                    }
+                    ve4.d("getting available effects error ".concat(str));
+                    Boolean bool4 = Boolean.FALSE;
+                    if (tL_error != null && ((i2 = tL_error.code) == -2000 || i2 == -2001)) {
+                        z = false;
+                    }
+                    y71Var.a(bool4, null, 0L, Boolean.valueOf(z));
+                    return;
+                }
+            case 2:
+                if (tLObject instanceof TLRPC.TL_messages_emojiGroupsNotModified) {
+                    Boolean bool5 = Boolean.TRUE;
+                    y71Var.a(bool5, null, 0L, bool5);
+                    return;
+                }
+                boolean z2 = tLObject instanceof TLRPC.TL_messages_emojiGroups;
+                Boolean bool6 = Boolean.FALSE;
+                if (z2) {
+                    y71Var.a(bool6, (TLRPC.TL_messages_emojiGroups) tLObject, Long.valueOf(tL_messages_emojiGroups.hash), Boolean.TRUE);
+                    return;
+                }
+                y71Var.a(bool6, null, 0L, Boolean.TRUE);
+                return;
+            default:
+                if (tLObject instanceof TLRPC.TL_emojiListNotModified) {
+                    Boolean bool7 = Boolean.TRUE;
+                    y71Var.a(bool7, null, 0L, bool7);
+                    return;
+                }
+                boolean z3 = tLObject instanceof TLRPC.TL_emojiList;
+                Boolean bool8 = Boolean.FALSE;
+                if (z3) {
+                    TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) tLObject;
+                    y71Var.a(bool8, tL_emojiList, Long.valueOf(tL_emojiList.hash), Boolean.TRUE);
+                    return;
+                }
+                y71Var.a(bool8, null, 0L, Boolean.TRUE);
+                return;
         }
     }
 }

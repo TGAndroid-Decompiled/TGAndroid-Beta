@@ -1,11 +1,12 @@
 package defpackage;
-public enum bu9 {
-    P480(480),
-    P360(360);
-    
+public final class bu9 {
     public final short a;
+    public final int b;
+    public final int c;
 
-    bu9(int i) {
+    public bu9(int i, int i2, int i3) {
         this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

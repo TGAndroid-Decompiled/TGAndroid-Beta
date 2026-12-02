@@ -1,101 +1,127 @@
 package defpackage;
 
-import android.view.ViewGroup;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-public final class ba9 extends zy0 {
-    public final ArrayList O1;
-    public final ArrayList P1;
-    public final TLRPC.Chat Q1;
-    public final x35 R1;
-    public aa9 S1;
-    public w99 T1;
+public final class ba9 {
+    public static ba9 B;
+    public static ba9 C;
+    public static int D;
+    public static long E;
+    public boolean A;
+    public final int a;
+    public final z99 b;
+    public final z99 c;
+    public final z99 d;
+    public final FrameLayout e;
+    public final ba9 f;
+    public float g;
+    public float h;
+    public final y99 i;
+    public WindowManager k;
+    public boolean l;
+    public float m;
+    public final int n;
+    public final long o;
+    public final fa9 p;
+    public float q;
+    public float r;
+    public boolean s;
+    public final p99 t;
+    public boolean u;
+    public final View v;
+    public boolean w;
+    public long y;
+    public boolean z;
+    public final int[] j = new int[2];
+    public final ArrayList x = new ArrayList();
 
-    public ba9(e eVar, TL_stories.TL_premium_myBoosts tL_premium_myBoosts, TLRPC.Chat chat) {
-        super(eVar, false);
-        this.O1 = new ArrayList();
-        this.P1 = new ArrayList();
-        this.q1 = 0.3f;
-        this.Q1 = chat;
-        ArrayList<TL_stories.TL_myBoost> arrayList = tL_premium_myBoosts.my_boosts;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            TL_stories.TL_myBoost tL_myBoost = arrayList.get(i);
-            i++;
-            TL_stories.TL_myBoost tL_myBoost2 = tL_myBoost;
-            TLRPC.Peer peer = tL_myBoost2.peer;
-            if (peer != null && bh3.n(peer) != (-chat.id)) {
-                this.P1.add(tL_myBoost2);
+    public ba9(android.content.Context r34, org.telegram.ui.ActionBar.e r35, defpackage.r99 r36, android.view.View r37, android.view.View r38, float r39, float r40, defpackage.fa9 r41, int r42, int r43, boolean r44) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ba9.<init>(android.content.Context, org.telegram.ui.ActionBar.e, r99, android.view.View, android.view.View, float, float, fa9, int, int, boolean):void");
+    }
+
+    public static String a() {
+        return e() + "_" + e() + "_nolimit_pcache";
+    }
+
+    public static void b(boolean z) {
+        ba9 ba9Var;
+        for (int i = 0; i < 2; i++) {
+            if (i == 0) {
+                ba9Var = B;
+            } else {
+                ba9Var = C;
+            }
+            if (ba9Var != null) {
+                if (z) {
+                    ba9Var.c();
+                } else {
+                    ba9Var.l = true;
+                }
             }
         }
-        or0 or0Var = new or0(getContext(), this.H0, this.j1);
-        or0Var.setClickable(true);
-        or0Var.setOrientation(1);
-        or0Var.setPadding(gl.M(8.0f), gl.M(8.0f), gl.M(8.0f), gl.M(8.0f));
-        cub.h(etb.h5, this.H0, or0Var);
-        x35 x35Var = new x35(getContext(), this.H0);
-        this.R1 = x35Var;
-        x35Var.k();
-        x35Var.setCounterColor(-6785796);
-        x35Var.setOnClickListener(new f29(this, chat, (byte) 3));
-        or0Var.addView(x35Var, vxe.r(-1, 48, 87));
-        ViewGroup viewGroup = this.b;
-        int i2 = this.s0;
-        viewGroup.addView(or0Var, vxe.f(-2.0f, -1, 87, i2, 0, i2, 0));
-        ub9 ub9Var = this.j1;
-        int i3 = this.s0;
-        ub9Var.setPadding(i3, 0, i3, gl.M(64.0f));
-        this.j1.setOnItemClickListener(new l0(this, chat, (byte) 20));
-        G();
-        R0();
-        T0(false);
-        h31.a(this.c, new Object());
+        C = null;
+        B = null;
     }
 
-    @Override
-    public final tb9 B0(ub9 ub9Var) {
-        return new x99(this);
+    public static void d(org.telegram.ui.ActionBar.e r14, defpackage.r99 r15, defpackage.gg0 r16, android.view.View r17, float r18, float r19, defpackage.fa9 r20, int r21, int r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ba9.d(org.telegram.ui.ActionBar.e, r99, gg0, android.view.View, float, float, fa9, int, int):void");
     }
 
-    @Override
-    public final CharSequence E0() {
-        return ue6.M0(2131753306, null);
+    public static int e() {
+        return (int) ((ol.M(40.0f) * 2.0f) / ol.p);
     }
 
-    public final void T0(boolean z) {
-        x35 x35Var = this.R1;
-        boolean z2 = false;
-        x35Var.setShowZero(false);
-        ArrayList arrayList = this.O1;
-        if (arrayList.size() > 1) {
-            x35Var.i(ue6.M0(2131753301, null), z, true);
-        } else {
-            x35Var.i(ue6.M0(2131753306, null), z, true);
+    public static void f() {
+        ba9 ba9Var = B;
+        if (ba9Var != null) {
+            ba9Var.s = true;
+            ba9Var.y = System.currentTimeMillis();
+            if (B.a == 0 && System.currentTimeMillis() - E > 200) {
+                E = System.currentTimeMillis();
+                B.v.performHapticFeedback(3);
+                return;
+            }
+            return;
         }
-        x35Var.c(arrayList.size(), z);
-        if (arrayList.size() > 0) {
-            z2 = true;
+        g();
+        ba9 ba9Var2 = C;
+        if (ba9Var2 != null) {
+            View view = ba9Var2.v;
+            if (view instanceof ld2) {
+                ((ld2) view).O.b(ba9Var2.p);
+            } else if (view instanceof em1) {
+                ((em1) view).F0.b(ba9Var2.p);
+            }
         }
-        x35Var.setEnabled(z2);
     }
 
-    @Override
-    public final void i0() {
-        this.T1.start();
+    public static void g() {
+        ba9 ba9Var = C;
+        if (ba9Var != null && !ba9Var.s) {
+            ba9Var.s = true;
+            ba9Var.y = System.currentTimeMillis();
+            if (C.a == 1 && System.currentTimeMillis() - E > 200) {
+                E = System.currentTimeMillis();
+                View view = C.v;
+                if (view != null) {
+                    view.performHapticFeedback(3);
+                }
+            }
+        }
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.T1 = new w99(this);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.T1.cancel();
+    public final void c() {
+        try {
+            boolean z = this.w;
+            y99 y99Var = this.i;
+            if (z) {
+                this.k.removeView(y99Var);
+            } else {
+                ol.C2(y99Var);
+            }
+        } catch (Exception unused) {
+        }
     }
 }

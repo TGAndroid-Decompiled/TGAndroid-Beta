@@ -1,15 +1,18 @@
 package defpackage;
-public final class ksd {
-    public static final ksd a;
-    public static final ksd[] b;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class ksd {
+    public static final int a = 0;
 
     static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new ksd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+        ksd.class.getClassLoader();
     }
 
-    public static ksd[] values() {
-        return (ksd[]) b.clone();
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

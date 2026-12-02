@@ -41,22 +41,6 @@ public class RtpSender {
         this.dtmfSender = null;
     }
 
-    public static Boolean b(RtpSender rtpSender, MediaStreamTrack mediaStreamTrack, boolean z, long j) {
-        return rtpSender.lambda$setTrack$1(mediaStreamTrack, z, j);
-    }
-
-    public static RtpParameters e(long j) {
-        return lambda$getParameters$5(j);
-    }
-
-    public static List f(long j) {
-        return lambda$getStreams$3(j);
-    }
-
-    public static String i(long j) {
-        return lambda$id$6(j);
-    }
-
     public void lambda$dispose$8(long j) {
         DtmfSender dtmfSender = this.dtmfSender;
         if (dtmfSender != null) {
@@ -102,7 +86,7 @@ public class RtpSender {
         if (mediaStreamTrack == null) {
             booleanValue = RtpSenderJni.get().setTrack(j, 0L);
         } else {
-            booleanValue = ((Boolean) mediaStreamTrack.lifecycleLock.callOrDefault((NativeLifecycleLock.NativePointerCallable<q40>) new q40((byte) 5, j), (q40) Boolean.FALSE)).booleanValue();
+            booleanValue = ((Boolean) mediaStreamTrack.lifecycleLock.callOrDefault((NativeLifecycleLock.NativePointerCallable<d50>) new d50((byte) 5, j), (d50) Boolean.FALSE)).booleanValue();
         }
         if (!booleanValue) {
             return Boolean.FALSE;
@@ -117,7 +101,7 @@ public class RtpSender {
     }
 
     public void dispose() {
-        this.lifecycleLock.dispose(new tj9(this, (byte) 18));
+        this.lifecycleLock.dispose(new jk9(this, (byte) 18));
     }
 
     public DtmfSender dtmf() {
@@ -129,31 +113,31 @@ public class RtpSender {
     }
 
     public RtpParameters getParameters() {
-        return (RtpParameters) this.lifecycleLock.call(new ew9((byte) 4));
+        return (RtpParameters) this.lifecycleLock.call(new dx9((byte) 3));
     }
 
     public List<String> getStreams() {
-        return (List) this.lifecycleLock.call(new ew9((byte) 5));
+        return (List) this.lifecycleLock.call(new dx9((byte) 4));
     }
 
     public String id() {
-        return (String) this.lifecycleLock.call(new ew9((byte) 3));
+        return (String) this.lifecycleLock.call(new dx9((byte) 2));
     }
 
     public void setFrameEncryptor(FrameEncryptor frameEncryptor) {
-        this.lifecycleLock.run(new tj9(frameEncryptor, (byte) 16));
+        this.lifecycleLock.run(new jk9(frameEncryptor, (byte) 16));
     }
 
     public boolean setParameters(RtpParameters rtpParameters) {
-        return ((Boolean) this.lifecycleLock.call(new tj9(rtpParameters, (byte) 17))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new jk9(rtpParameters, (byte) 17))).booleanValue();
     }
 
     public void setStreams(List<String> list) {
-        this.lifecycleLock.run(new pw9(list));
+        this.lifecycleLock.run(new fx9(list));
     }
 
     public boolean setTrack(MediaStreamTrack mediaStreamTrack, boolean z) {
-        return ((Boolean) this.lifecycleLock.callOrDefault((NativeLifecycleLock.NativePointerCallable<ah>) new ah(this, mediaStreamTrack, z, (byte) 12), (ah) Boolean.FALSE)).booleanValue();
+        return ((Boolean) this.lifecycleLock.callOrDefault((NativeLifecycleLock.NativePointerCallable<ih>) new ih(this, mediaStreamTrack, z, (byte) 12), (ih) Boolean.FALSE)).booleanValue();
     }
 
     public MediaStreamTrack track() {

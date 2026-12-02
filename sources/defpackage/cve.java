@@ -1,12 +1,17 @@
 package defpackage;
+public final class cve implements xv7 {
+    public static final cve a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class cve {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
+    static {
+        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-        return null;
+        throw new ClassCastException();
     }
 }

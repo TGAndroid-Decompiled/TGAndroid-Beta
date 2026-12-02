@@ -1,18 +1,18 @@
 package defpackage;
-public final class g4 implements jw3 {
+public final class g4 implements dx3 {
     public final byte a;
-    public final ne1 b;
-    public final n28 c;
+    public final ze1 b;
+    public final d38 c;
     public final String d;
     public final int e;
     public final String f;
     public String g;
-    public c7c h;
+    public v7c h;
     public byte i;
     public int j;
     public boolean k;
     public long l;
-    public jq4 m;
+    public dr4 m;
     public int n;
     public long o;
 
@@ -20,9 +20,9 @@ public final class g4 implements jw3 {
         this.a = b;
         switch (b) {
             case 1:
-                ne1 ne1Var = new ne1(16, new byte[16]);
-                this.b = ne1Var;
-                this.c = new n28(ne1Var.b);
+                ze1 ze1Var = new ze1(16, new byte[16]);
+                this.b = ze1Var;
+                this.c = new d38(ze1Var.b);
                 this.i = (byte) 0;
                 this.j = 0;
                 this.k = false;
@@ -32,9 +32,9 @@ public final class g4 implements jw3 {
                 this.f = str2;
                 return;
             default:
-                ne1 ne1Var2 = new ne1(128, new byte[128]);
-                this.b = ne1Var2;
-                this.c = new n28(ne1Var2.b);
+                ze1 ze1Var2 = new ze1(128, new byte[128]);
+                this.b = ze1Var2;
+                this.c = new d38(ze1Var2.b);
                 this.i = (byte) 0;
                 this.o = -9223372036854775807L;
                 this.d = str;
@@ -45,8 +45,8 @@ public final class g4 implements jw3 {
     }
 
     @Override
-    public final void b(defpackage.n28 r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g4.b(n28):void");
+    public final void b(defpackage.d38 r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g4.b(d38):void");
     }
 
     @Override
@@ -90,21 +90,21 @@ public final class g4 implements jw3 {
     }
 
     @Override
-    public final void h(m94 m94Var, qbc qbcVar) {
+    public final void h(ha4 ha4Var, jcc jccVar) {
         switch (this.a) {
             case 0:
-                qbcVar.a();
-                qbcVar.b();
-                this.g = qbcVar.e;
-                qbcVar.b();
-                this.h = m94Var.c0(qbcVar.d, 1);
+                jccVar.a();
+                jccVar.b();
+                this.g = jccVar.e;
+                jccVar.b();
+                this.h = ha4Var.e0(jccVar.d, 1);
                 return;
             default:
-                qbcVar.a();
-                qbcVar.b();
-                this.g = qbcVar.e;
-                qbcVar.b();
-                this.h = m94Var.c0(qbcVar.d, 1);
+                jccVar.a();
+                jccVar.b();
+                this.g = jccVar.e;
+                jccVar.b();
+                this.h = ha4Var.e0(jccVar.d, 1);
                 return;
         }
     }

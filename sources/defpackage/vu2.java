@@ -1,52 +1,46 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.ConnectionsManager;
 public final class vu2 implements Runnable {
     public final byte a;
-    public final fv2 b;
-    public final TLRPC.User c;
+    public final int b;
+    public final int c;
 
-    public vu2(fv2 fv2Var, TLRPC.User user, byte b) {
+    public vu2(int i, int i2, byte b) {
         this.a = b;
-        this.b = fv2Var;
-        this.c = user;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
     public final void run() {
-        String str;
         byte b = this.a;
-        TLRPC.User user = this.c;
-        fv2 fv2Var = this.b;
+        int i = this.c;
+        int i2 = this.b;
         switch (b) {
             case 0:
-                if (user != null && fv2Var.N == null && fv2Var.O == null) {
-                    if (user.phone == null && (str = fv2Var.M) != null) {
-                        user.phone = pb8.h(str, false);
-                    }
-                    fv2Var.b.setText(user.first_name);
-                    gv3 gv3Var = fv2Var.b.d;
-                    gv3Var.setSelection(gv3Var.length());
-                    fv2Var.c.setText(user.last_name);
-                }
-                TLRPC.UserFull Y1 = fv2Var.getMessagesController().Y1(fv2Var.I);
-                if (Y1 != null) {
-                    TLRPC.TL_textWithEntities tL_textWithEntities = Y1.note;
-                    hv3 hv3Var = fv2Var.d;
-                    if (tL_textWithEntities != null) {
-                        hv3Var.setText(tL_textWithEntities);
-                    } else {
-                        hv3Var.setText("");
-                    }
-                }
-                if (fv2Var.K) {
-                    fv2Var.d.d.requestFocus();
-                    gl.F3(fv2Var.d.d);
-                    return;
-                }
+                ConnectionsManager.lambda$onConnectionStateChanged$15(i2, i);
+                return;
+            case 1:
+                ConnectionsManager.lambda$onRequestNewServerIpAndPort$18(i2, i);
+                return;
+            case 2:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                return;
+            case 3:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                return;
+            case 4:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                return;
+            case 5:
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                es7.f(i2).k(157, Integer.valueOf(i));
                 return;
             default:
-                fv2Var.d0(user);
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
                 return;
         }
     }

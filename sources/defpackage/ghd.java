@@ -1,46 +1,55 @@
 package defpackage;
-public final class ghd extends mhd {
-    public final transient int r;
-    public final transient int s;
-    public final mhd w;
 
-    public ghd(mhd mhdVar, int i, int i2) {
-        super((byte) 3);
-        this.w = mhdVar;
-        this.r = i;
-        this.s = i2;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class ghd extends c4 {
+    public static final Parcelable.Creator<ghd> CREATOR = new egd((byte) 12);
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
+
+    public ghd(int i, int i2, long j, long j2) {
+        this.a = i;
+        this.b = i2;
+        this.c = j;
+        this.d = j2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof ghd) {
+            ghd ghdVar = (ghd) obj;
+            if (this.a == ghdVar.a && this.b == ghdVar.b && this.c == ghdVar.c && this.d == ghdVar.d) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        StringBuilder p = wt2.p("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
+        p.append(this.d);
+        p.append(" system time ms: ");
+        p.append(this.c);
+        return p.toString();
     }
 
     @Override
-    public final Object get(int i) {
-        ref.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final Object[] r() {
-        return this.w.r();
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final int t() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final mhd subList(int i, int i2) {
-        ref.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        w4f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        w4f.q(parcel, 3, 8);
+        parcel.writeLong(this.c);
+        w4f.q(parcel, 4, 8);
+        parcel.writeLong(this.d);
+        w4f.s(parcel, r);
     }
 }

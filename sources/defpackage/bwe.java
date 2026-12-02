@@ -1,19 +1,14 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Arrays;
+import java.io.Closeable;
+import java.io.IOException;
 public abstract class bwe {
-    public static final Object a(dn7 dn7Var, qo8 qo8Var, Serializable serializable) {
-        dn7Var.getClass();
-        qo8Var.getClass();
-        Object obj = dn7Var.a.get(qo8Var);
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            obj = Arrays.copyOf(bArr, bArr.length);
+    public static void a(Closeable closeable) {
+        if (closeable != null) {
+            try {
+                closeable.close();
+            } catch (IOException unused) {
+            }
         }
-        if (obj == null) {
-            return serializable;
-        }
-        return obj;
     }
 }

@@ -1,17 +1,17 @@
 package defpackage;
-public final class vde implements hv7 {
-    public static final vde a = new Object();
 
-    static {
-        psb.z(psb.r(vud.class, psb.v(psb.r(vud.class, new ntd(1)), 2)));
+import com.google.android.gms.common.api.Status;
+public final class vde implements tj9 {
+    public final Status a;
+    public final int b;
+
+    public vde(Status status, int i) {
+        this.a = status;
+        this.b = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Status a() {
+        return this.a;
     }
 }

@@ -1,33 +1,96 @@
 package defpackage;
-public final class nb0 extends d6 {
-    public final byte a;
-    public final yb0 b;
 
-    public nb0(yb0 yb0Var, byte b) {
-        this.a = b;
-        this.b = yb0Var;
+import android.os.Build;
+public final class nb0 {
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final boolean e;
+    public final int f;
+
+    public nb0(int i, int i2, int i3, long j, long j2, boolean z) {
+        String str = Build.MODEL;
+        String str2 = Build.MANUFACTURER;
+        String str3 = Build.PRODUCT;
+        this.a = i;
+        if (str != null) {
+            this.b = i2;
+            this.c = j;
+            this.d = j2;
+            this.e = z;
+            this.f = i3;
+            if (str2 != null) {
+                if (str3 != null) {
+                    return;
+                }
+                h7d.j("Null modelClass");
+                throw null;
+            }
+            h7d.j("Null manufacturer");
+            throw null;
+        }
+        h7d.j("Null model");
+        throw null;
     }
 
-    @Override
-    public final void b(int i) {
-        byte b = this.a;
-        yb0 yb0Var = this.b;
-        switch (b) {
-            case 0:
-                if (i == -1) {
-                    yb0Var.i0();
-                    return;
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof nb0) {
+                nb0 nb0Var = (nb0) obj;
+                if (this.a == nb0Var.a) {
+                    String str = Build.MODEL;
+                    if (str.equals(str) && this.b == nb0Var.b && this.c == nb0Var.c && this.d == nb0Var.d && this.e == nb0Var.e && this.f == nb0Var.f) {
+                        String str2 = Build.MANUFACTURER;
+                        if (str2.equals(str2)) {
+                            String str3 = Build.PRODUCT;
+                            if (str3.equals(str3)) {
+                                return true;
+                            }
+                            return false;
+                        }
+                        return false;
+                    }
+                    return false;
                 }
-                return;
-            default:
-                if (i == -1) {
-                    yb0Var.i0();
-                }
-                if (i == 1) {
-                    yb0Var.k0();
-                    return;
-                }
-                return;
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i;
+        long j = this.c;
+        long j2 = this.d;
+        int hashCode = (((((((((this.a ^ 1000003) * 1000003) ^ Build.MODEL.hashCode()) * 1000003) ^ this.b) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
+        if (this.e) {
+            i = 1231;
+        } else {
+            i = 1237;
+        }
+        return ((((((hashCode ^ i) * 1000003) ^ this.f) * 1000003) ^ Build.MANUFACTURER.hashCode()) * 1000003) ^ Build.PRODUCT.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("DeviceData{arch=");
+        sb.append(this.a);
+        sb.append(", model=");
+        sb.append(Build.MODEL);
+        sb.append(", availableProcessors=");
+        sb.append(this.b);
+        sb.append(", totalRam=");
+        sb.append(this.c);
+        sb.append(", diskSpace=");
+        sb.append(this.d);
+        sb.append(", isEmulator=");
+        sb.append(this.e);
+        sb.append(", state=");
+        sb.append(this.f);
+        sb.append(", manufacturer=");
+        sb.append(Build.MANUFACTURER);
+        sb.append(", modelClass=");
+        return z00.k(sb, Build.PRODUCT, "}");
     }
 }

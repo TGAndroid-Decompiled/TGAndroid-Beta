@@ -1,34 +1,31 @@
 package defpackage;
-public final class gx2 implements Runnable {
-    public final byte a;
-    public final vx2 b;
 
-    public gx2(vx2 vx2Var, byte b) {
-        this.a = b;
-        this.b = vx2Var;
+import android.database.ContentObserver;
+import org.telegram.messenger.Utilities;
+public final class gx2 extends ContentObserver {
+    public final rc a;
+    public final ix2 b;
+
+    public gx2(ix2 ix2Var) {
+        super(null);
+        this.b = ix2Var;
+        this.a = new rc((byte) 26);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        vx2 vx2Var = this.b;
-        switch (b) {
-            case 0:
-                vx2Var.c0 = null;
+    public final boolean deliverSelfNotifications() {
+        return false;
+    }
+
+    @Override
+    public final void onChange(boolean z) {
+        super.onChange(z);
+        synchronized (this.b.f) {
+            if (this.b.d) {
                 return;
-            case 1:
-                vx2Var.A.g0(null);
-                z18 z18Var = vx2Var.C;
-                if (z18Var != null) {
-                    z18Var.a();
-                    vx2Var.z.removeView(vx2Var.C);
-                    vx2Var.C = null;
-                    return;
-                }
-                return;
-            default:
-                vx2Var.Q.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(420L).setInterpolator(q53.h).start();
-                return;
+            }
+            Utilities.e.a(this.a);
+            Utilities.e.d(this.a, 500L);
         }
     }
 }

@@ -1,25 +1,24 @@
 package defpackage;
+public final class zk6 implements Runnable {
+    public final byte a;
+    public final wl3 b;
 
-import android.view.View;
-public final class zk6 implements jb9, ed {
-    public final al6 a;
-
-    @Override
-    public final boolean f0(View view) {
-        return false;
+    public zk6(wl3 wl3Var, byte b) {
+        this.a = b;
+        this.b = wl3Var;
     }
 
     @Override
-    public final void h(float f, float f2, int i, View view) {
-        this.a.Z(i);
-    }
-
-    @Override
-    public final void r(hd hdVar, int i) {
-        this.a.b0();
-    }
-
-    @Override
-    public final void H(View view, float f, float f2) {
+    public final void run() {
+        byte b = this.a;
+        wl3 wl3Var = this.b;
+        switch (b) {
+            case 0:
+                ol.d3(new zk6(wl3Var, (byte) 1));
+                return;
+            default:
+                wl3Var.a("CANCELLED");
+                return;
+        }
     }
 }

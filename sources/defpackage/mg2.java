@@ -1,37 +1,29 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class mg2 extends te2 {
-    public final boolean[] d1;
-    public final long e1;
-    public final eh2 f1;
+import android.graphics.Bitmap;
+public final class mg2 implements Runnable {
+    public final byte a;
+    public final long b;
+    public final Bitmap c;
 
-    public mg2(eh2 eh2Var, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, TLRPC.TL_chatBannedRights tL_chatBannedRights2, String str, int i, boolean[] zArr, long j3) {
-        super(j, j2, tL_chatAdminRights, tL_chatBannedRights, tL_chatBannedRights2, str, i, true, false, null);
-        this.f1 = eh2Var;
-        this.d1 = zArr;
-        this.e1 = j3;
+    public mg2(long j, Bitmap bitmap, byte b) {
+        this.a = b;
+        this.b = j;
+        this.c = bitmap;
     }
 
     @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (!z && z2 && this.d1[0]) {
-            eh2 eh2Var = this.f1;
-            if (p31.a(eh2Var)) {
-                long j = this.e1;
-                if (j > 0) {
-                    TLRPC.User X1 = getMessagesController().X1(Long.valueOf(j));
-                    if (X1 != null) {
-                        p31.C(X1.first_name, eh2Var).j();
-                        return;
-                    }
-                    return;
-                }
-                TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(-j));
-                if (M0 != null) {
-                    p31.C(M0.title, eh2Var).j();
-                }
-            }
+    public final void run() {
+        byte b = this.a;
+        Bitmap bitmap = this.c;
+        long j = this.b;
+        switch (b) {
+            case 0:
+                t9f.d(t9f.c(j), bitmap);
+                return;
+            default:
+                t9f.d("thumb_" + j, bitmap);
+                return;
         }
     }
 }

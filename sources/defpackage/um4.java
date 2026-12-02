@@ -1,74 +1,26 @@
 package defpackage;
+public final class um4 extends uq {
+    public static final um4 e;
 
-import android.os.Bundle;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-public abstract class um4 extends n3a {
-    public final boolean d;
-
-    public um4(boolean z) {
-        this.d = z;
-    }
-
-    @Override
-    public final boolean a() {
-        if (k() > j()) {
-            return true;
+    static {
+        int[] iArr = new int[288];
+        int i = 0;
+        while (i < 144) {
+            iArr[i] = 8;
+            i++;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean b() {
-        if (k() < i()) {
-            return true;
+        while (i < 256) {
+            iArr[i] = 9;
+            i++;
         }
-        return false;
-    }
-
-    @Override
-    public final void c(boolean z) {
-        float h = h();
-        if (z) {
-            h *= -1.0f;
+        while (i < 280) {
+            iArr[i] = 7;
+            i++;
         }
-        l(Math.min(i(), Math.max(j(), k() + h)));
-    }
-
-    @Override
-    public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.e(view, accessibilityNodeInfo);
-        if (this.d) {
-            accessibilityNodeInfo.addAction((AccessibilityNodeInfo.AccessibilityAction) s4.j.a);
-            accessibilityNodeInfo.setRangeInfo(AccessibilityNodeInfo.RangeInfo.obtain(1, j(), i(), k()));
+        while (i < 288) {
+            iArr[i] = 8;
+            i++;
         }
+        e = new uq(iArr);
     }
-
-    @Override
-    public final boolean g(View view, int i, Bundle bundle) {
-        if (super.g(view, i, bundle)) {
-            return true;
-        }
-        if (i == s4.j.a()) {
-            l(bundle.getFloat("android.view.accessibility.action.ARGUMENT_PROGRESS_VALUE"));
-            return true;
-        }
-        return false;
-    }
-
-    public float h() {
-        return 0.05f;
-    }
-
-    public float i() {
-        return 1.0f;
-    }
-
-    public float j() {
-        return 0.0f;
-    }
-
-    public abstract float k();
-
-    public abstract void l(float f);
 }

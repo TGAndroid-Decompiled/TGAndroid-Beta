@@ -1,59 +1,51 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Bundle;
-import android.text.SpannableStringBuilder;
-import android.view.inputmethod.EditorInfo;
-public abstract class cw3 {
-    public static final String[] a = new String[0];
+import java.util.ArrayList;
+public final class cw3 implements Runnable {
+    public final byte a;
+    public final dw3 b;
 
-    public static String[] a(EditorInfo editorInfo) {
-        if (Build.VERSION.SDK_INT >= 25) {
-            String[] strArr = editorInfo.contentMimeTypes;
-            if (strArr != null) {
-                return strArr;
-            }
-        } else {
-            Bundle bundle = editorInfo.extras;
-            if (bundle != null) {
-                String[] stringArray = bundle.getStringArray("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES");
-                if (stringArray == null) {
-                    stringArray = editorInfo.extras.getStringArray("android.support.v13.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES");
-                }
-                if (stringArray != null) {
-                    return stringArray;
-                }
-            }
-        }
-        return a;
+    public cw3(dw3 dw3Var, byte b) {
+        this.a = b;
+        this.b = dw3Var;
     }
 
-    public static void b(EditorInfo editorInfo, String[] strArr) {
-        if (Build.VERSION.SDK_INT >= 25) {
-            editorInfo.contentMimeTypes = strArr;
-            return;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        dw3 dw3Var = this.b;
+        switch (b) {
+            case 0:
+                dw3Var.post(new cw3(dw3Var, (byte) 1));
+                return;
+            case 1:
+                dw3Var.h();
+                dw3Var.d();
+                return;
+            case 2:
+                dw3Var.y = false;
+                dw3Var.d = false;
+                dw3Var.h();
+                ArrayList arrayList = dw3Var.a;
+                if (!arrayList.isEmpty()) {
+                    ((fva) arrayList.get(0)).q = new cw3(dw3Var, (byte) 3);
+                    float sqrt = (float) Math.sqrt(Math.pow(dw3Var.getHeight(), 2.0d) + Math.pow(dw3Var.getWidth(), 2.0d));
+                    int size = arrayList.size();
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        ((fva) obj).k(dw3Var.w, dw3Var.x, sqrt, true);
+                    }
+                    return;
+                }
+                return;
+            case 3:
+                dw3Var.post(new cw3(dw3Var, (byte) 4));
+                return;
+            default:
+                dw3Var.j(false, true);
+                return;
         }
-        Bundle bundle = editorInfo.extras;
-        if (bundle == null) {
-            bundle = new Bundle();
-            editorInfo.extras = bundle;
-        }
-        bundle.putStringArray("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES", strArr);
-        editorInfo.extras.putStringArray("android.support.v13.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES", strArr);
-    }
-
-    public static void c(EditorInfo editorInfo, CharSequence charSequence, int i, int i2) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (editorInfo.extras == null) {
-            editorInfo.extras = new Bundle();
-        }
-        if (charSequence != null) {
-            spannableStringBuilder = new SpannableStringBuilder(charSequence);
-        } else {
-            spannableStringBuilder = null;
-        }
-        editorInfo.extras.putCharSequence("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SURROUNDING_TEXT", spannableStringBuilder);
-        editorInfo.extras.putInt("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SELECTION_HEAD", i);
-        editorInfo.extras.putInt("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SELECTION_END", i2);
     }
 }

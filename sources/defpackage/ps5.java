@@ -1,23 +1,37 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ps5 extends c4 {
-    public static final Parcelable.Creator<ps5> CREATOR = new a9e((byte) 7);
+import java.util.Collection;
+import java.util.Map;
+public final class ps5 extends ds5 {
+    public final ks5 b;
 
-    public final boolean equals(Object obj) {
-        if (this == obj || (obj instanceof ps5)) {
-            return true;
+    public ps5(ks5 ks5Var) {
+        this.b = ks5Var;
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            Collection collection = (Collection) this.b.a().get(key);
+            if (collection != null && collection.contains(value)) {
+                return true;
+            }
         }
         return false;
     }
 
-    public final int hashCode() {
-        return 0;
+    @Override
+    public final vfc iterator() {
+        ks5 ks5Var = this.b;
+        ks5Var.getClass();
+        return new os5(ks5Var);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        y3f.s(parcel, y3f.r(parcel, 20293));
+    public final int size() {
+        return this.b.f;
     }
 }

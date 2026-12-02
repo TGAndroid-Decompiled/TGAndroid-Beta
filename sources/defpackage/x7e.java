@@ -1,11 +1,17 @@
 package defpackage;
-
-import java.util.Collections;
-import java.util.Map;
-public abstract class x7e {
-    public static final int a = 0;
+public final class x7e implements xv7 {
+    public static final x7e a = new Object();
 
     static {
-        Map map = Collections.EMPTY_MAP;
+        utb.y(utb.q(uvd.class, utb.u(utb.q(uvd.class, utb.u(utb.q(uvd.class, utb.u(utb.q(uvd.class, new mud(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

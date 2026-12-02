@@ -1,12 +1,18 @@
 package defpackage;
 
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.os.SystemClock;
 public abstract class mmd {
-    public static Task a(BasePendingResult basePendingResult, cb8 cb8Var) {
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        basePendingResult.b(new qdd(basePendingResult, taskCompletionSource, cb8Var));
-        return taskCompletionSource.getTask();
+    public static final yld a;
+
+    static {
+        yld yldVar;
+        try {
+            SystemClock.elapsedRealtimeNanos();
+            yldVar = new yld((byte) 0);
+        } catch (Throwable unused) {
+            SystemClock.elapsedRealtime();
+            yldVar = new yld((byte) 1);
+        }
+        a = yldVar;
     }
 }

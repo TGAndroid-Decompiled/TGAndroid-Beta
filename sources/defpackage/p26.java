@@ -1,326 +1,144 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.SweepGradient;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.RadioButton;
-import org.telegram.ui.LanguageSelectActivity;
-public final class p26 extends tb9 {
-    public final byte c;
-    public final Context d;
-    public final boolean e;
-    public final e f;
+public final class p26 extends FrameLayout {
+    public float a;
+    public float b;
+    private Path c;
+    public final kh8 d;
 
-    public p26(e eVar, Context context, boolean z, byte b) {
-        this.c = b;
-        this.f = eVar;
-        this.d = context;
-        this.e = z;
+    public p26(kh8 kh8Var, Context context) {
+        super(context);
+        this.d = kh8Var;
+        this.c = new Path();
+        setWillNotDraw(false);
+        Paint paint = kh8Var.B1;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(ol.M(2.0f));
     }
 
     @Override
-    public final boolean D(zc9 zc9Var) {
-        switch (this.c) {
-            case 0:
-                int i = zc9Var.f;
-                if (i != 0 && i != 4 && i != 5 && i != 2) {
-                    return false;
+    public final void onDraw(Canvas canvas) {
+        ViewGroup barView;
+        Canvas canvas2;
+        ViewGroup viewGroup;
+        ViewGroup viewGroup2;
+        super.onDraw(canvas);
+        kh8 kh8Var = this.d;
+        emb embVar = kh8Var.E1;
+        Paint paint = kh8Var.C1;
+        Paint paint2 = kh8Var.B1;
+        Paint paint3 = kh8Var.D1;
+        barView = kh8Var.getBarView();
+        Rect rect = ol.Q;
+        int left = barView.getLeft();
+        o26 o26Var = kh8Var.A1;
+        rect.set(ol.V1(kh8Var.H1, left, o26Var.getLeft()), ol.V1(kh8Var.H1, barView.getTop(), o26Var.getTop()), ol.V1(kh8Var.H1, barView.getRight(), o26Var.getRight()), ol.V1(kh8Var.H1, barView.getBottom(), o26Var.getBottom()));
+        RectF rectF = ol.P;
+        rectF.set(rect);
+        float V1 = ol.V1(kh8Var.H1, ol.M(32.0f), ol.M(24.0f));
+        if (kh8Var.a2 != null) {
+            rect.inset(-ol.M(4.0f), -ol.M(4.0f));
+            kh8Var.a2.s(V1);
+            kh8Var.a2.setBounds(rect);
+            kh8Var.a2.draw(canvas);
+        } else {
+            canvas.drawRoundRect(rectF, V1, V1, kh8Var.I1);
+        }
+        if (barView.getChildCount() >= 1 && kh8Var.H1 != 1.0f) {
+            canvas.save();
+            canvas.translate(barView.getLeft(), barView.getTop());
+            View childAt = barView.getChildAt(0);
+            if (barView instanceof l08) {
+                childAt = ((l08) barView).getColorClickableView();
+            }
+            if (childAt.getAlpha() != 0.0f) {
+                canvas.scale(childAt.getScaleX(), childAt.getScaleY(), childAt.getPivotX(), childAt.getPivotY());
+                paint2.setAlpha((int) (childAt.getAlpha() * (1.0f - kh8Var.H1) * 255.0f));
+                int width = (childAt.getWidth() - childAt.getPaddingLeft()) - childAt.getPaddingRight();
+                int height = (childAt.getHeight() - childAt.getPaddingTop()) - childAt.getPaddingBottom();
+                float x = (width / 2.0f) + childAt.getX() + childAt.getPaddingLeft();
+                float y = (height / 2.0f) + childAt.getY() + childAt.getPaddingTop();
+                int i = embVar.a;
+                int i2 = kh8Var.b1;
+                View view = childAt;
+                if (i2 != -1) {
+                    if (i2 == 0) {
+                        viewGroup = kh8Var.n1;
+                    } else if (i2 == 2) {
+                        viewGroup = kh8Var.o1;
+                    } else {
+                        viewGroup = null;
+                    }
+                    if (viewGroup == null) {
+                        viewGroup2 = barView;
+                    } else {
+                        viewGroup2 = viewGroup;
+                    }
+                    View childAt2 = viewGroup2.getChildAt(0);
+                    if (viewGroup instanceof l08) {
+                        childAt2 = ((l08) viewGroup).getColorClickableView();
+                    }
+                    x = ol.S1(x, (((childAt2.getWidth() - childAt2.getPaddingLeft()) - childAt2.getPaddingRight()) / 2.0f) + childAt2.getX() + childAt2.getPaddingLeft(), kh8Var.c1);
+                    y = ol.S1(y, (((childAt2.getHeight() - childAt2.getPaddingTop()) - childAt2.getPaddingBottom()) / 2.0f) + childAt2.getY() + childAt2.getPaddingTop(), kh8Var.c1);
                 }
-                return true;
-            default:
-                if (zc9Var.f != 0) {
-                    return false;
+                if (o26Var != null && o26Var.getChildCount() > 0) {
+                    View childAt3 = o26Var.getChildAt(0);
+                    x = ol.S1(x, (childAt3.getWidth() / 2.0f) + childAt3.getX() + (o26Var.getX() - barView.getLeft()), kh8Var.H1);
+                    y = ol.S1(y, (childAt3.getHeight() / 2.0f) + childAt3.getY() + (o26Var.getY() - barView.getTop()), kh8Var.H1);
+                    i = lo2.f(kh8Var.H1, embVar.a, kh8Var.P1.b(0));
                 }
-                return true;
+                float f = x;
+                float f2 = y;
+                if (f != this.a || f2 != this.b) {
+                    this.a = f;
+                    this.b = f2;
+                    paint2.setShader(new SweepGradient(f, f2, new int[]{-1356981, -1146130, -10452764, -16711681, -7352832, -256, -23296, -1356981}, (float[]) null));
+                }
+                float min = (Math.min(width, height) / 2.0f) - ol.M(0.5f);
+                if (o26Var != null && o26Var.getChildCount() > 0) {
+                    View childAt4 = o26Var.getChildAt(0);
+                    min = ol.S1(min, (Math.min((childAt4.getWidth() - childAt4.getPaddingLeft()) - childAt4.getPaddingRight(), (childAt4.getHeight() - childAt4.getPaddingTop()) - childAt4.getPaddingBottom()) / 2.0f) - ol.M(2.0f), kh8Var.H1);
+                }
+                float f3 = min;
+                rectF.set(f - f3, f2 - f3, f + f3, f2 + f3);
+                canvas2 = canvas;
+                canvas2.drawArc(rectF, 0.0f, 360.0f, false, paint2);
+                paint.setColor(i);
+                paint.setAlpha((int) (view.getAlpha() * paint.getAlpha()));
+                paint3.setColor(i);
+                paint3.setAlpha((int) (view.getAlpha() * 255.0f));
+                float M = f3 - ol.M(3.0f);
+                if (o26Var != null && o26Var.getSelectedColorIndex() != 0) {
+                    M = ol.S1(f3 - ol.M(3.0f), ol.M(2.0f) + f3, kh8Var.H1);
+                }
+                e08.H1(f, f2, M, paint.getColor(), canvas2);
+                if (o26Var != null && o26Var.getSelectedColorIndex() == 0) {
+                    paint3.setAlpha((int) (view.getAlpha() * paint3.getAlpha() * kh8Var.H1));
+                    canvas2.drawCircle(f, f2, ny6.B(1.0f, kh8Var.H1, paint3.getStrokeWidth() + ol.M(3.0f), f3), paint3);
+                }
+            } else {
+                canvas2 = canvas;
+            }
+            canvas2.restore();
         }
     }
 
     @Override
-    public final int b() {
-        int i;
-        int i2;
-        byte b = this.c;
-        int i3 = 1;
-        e eVar = this.f;
-        boolean z = this.e;
-        switch (b) {
-            case 0:
-                LanguageSelectActivity languageSelectActivity = (LanguageSelectActivity) eVar;
-                if (z) {
-                    ArrayList arrayList = languageSelectActivity.e;
-                    if (arrayList == null) {
-                        return 0;
-                    }
-                    return arrayList.size();
-                }
-                if (!languageSelectActivity.getMessagesController().N2() && !languageSelectActivity.getMessagesController().M2()) {
-                    i2 = 1;
-                } else {
-                    if (languageSelectActivity.getMessagesController().N2()) {
-                        i = 3;
-                    } else {
-                        i = 2;
-                    }
-                    if (languageSelectActivity.getMessagesController().M2() && !languageSelectActivity.getMessagesController().M3()) {
-                        i++;
-                    }
-                    if (languageSelectActivity.f0() || languageSelectActivity.g0()) {
-                        i++;
-                    }
-                    i2 = i + 1;
-                }
-                int size = languageSelectActivity.f.size() + i2 + 1;
-                if (!languageSelectActivity.h.isEmpty()) {
-                    return size + languageSelectActivity.h.size() + 1;
-                }
-                return size;
-            default:
-                zi9 zi9Var = (zi9) eVar;
-                if (z) {
-                    ArrayList arrayList2 = zi9Var.f;
-                    if (arrayList2 == null) {
-                        return 0;
-                    }
-                    return arrayList2.size();
-                }
-                if (zi9Var.e < 0) {
-                    i3 = 0;
-                }
-                return zi9Var.h.size() + i3;
-        }
-    }
-
-    @Override
-    public final int d(int i) {
-        int i2;
-        byte b = this.c;
-        e eVar = this.f;
-        boolean z = this.e;
-        switch (b) {
-            case 0:
-                LanguageSelectActivity languageSelectActivity = (LanguageSelectActivity) eVar;
-                if (!z) {
-                    if (!languageSelectActivity.getMessagesController().N2() && !languageSelectActivity.getMessagesController().M2()) {
-                        i2 = i;
-                    } else {
-                        int i3 = i - 1;
-                        if (i != 0) {
-                            if (!languageSelectActivity.getMessagesController().N2()) {
-                                languageSelectActivity.manualTranslationPosition = -1;
-                            } else {
-                                int i4 = i - 2;
-                                if (i3 == 0) {
-                                    languageSelectActivity.manualTranslationPosition = i;
-                                    return 2;
-                                }
-                                i3 = i4;
-                            }
-                            if (!languageSelectActivity.getMessagesController().M2() || languageSelectActivity.getMessagesController().M3()) {
-                                languageSelectActivity.autoTranslationPosition = -1;
-                            } else {
-                                int i5 = i3 - 1;
-                                if (i3 == 0) {
-                                    languageSelectActivity.autoTranslationPosition = i;
-                                    return 2;
-                                }
-                                i3 = i5;
-                            }
-                            if (languageSelectActivity.f0() || languageSelectActivity.g0()) {
-                                languageSelectActivity.doNotTranslatePosition = i;
-                                int i6 = i3 - 1;
-                                if (i3 == 0) {
-                                    return 4;
-                                }
-                                i3 = i6;
-                            }
-                            i2 = i3 - 1;
-                            if (i3 == 0) {
-                                languageSelectActivity.n = i;
-                                return 6;
-                            }
-                        }
-                        return 3;
-                    }
-                    int i7 = i2 - 1;
-                    if (i2 != 0) {
-                        if (!languageSelectActivity.h.isEmpty()) {
-                            if (i7 == languageSelectActivity.h.size()) {
-                                return 1;
-                            }
-                            if (i7 == languageSelectActivity.f.size() + languageSelectActivity.h.size() + 1) {
-                                return 1;
-                            }
-                        }
-                        if (languageSelectActivity.h.isEmpty() && i7 == languageSelectActivity.f.size()) {
-                            return 1;
-                        }
-                        languageSelectActivity.r = i - i7;
-                    }
-                    return 3;
-                }
-                return 0;
-            default:
-                if (!z && i == ((zi9) eVar).e) {
-                    return 1;
-                }
-                return 0;
-        }
-    }
-
-    @Override
-    public final void t(defpackage.zc9 r22, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p26.t(zc9, int):void");
-    }
-
-    @Override
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        int i2;
-        int i3;
-        float f;
-        float f2;
-        int i4;
-        int i5;
-        float f3;
-        float f4;
-        pha phaVar;
-        li5 li5Var;
-        byte b = this.c;
-        Context context = this.d;
-        switch (b) {
-            case 0:
-                int i6 = 5;
-                if (i != 0) {
-                    if (i != 2) {
-                        if (i != 3) {
-                            if (i != 4 && i != 5) {
-                                if (i != 6) {
-                                    phaVar = new pha(context, (nm9) null);
-                                } else {
-                                    phaVar = new nqb(context);
-                                }
-                            } else {
-                                phaVar = new vrb(context);
-                            }
-                        } else {
-                            phaVar = new li5(context);
-                        }
-                    } else {
-                        phaVar = new bqb(context);
-                    }
-                } else {
-                    ?? frameLayout = new FrameLayout(context);
-                    frameLayout.e = 50;
-                    frameLayout.n = (byte) 21;
-                    TextView textView = new TextView(context);
-                    frameLayout.a = textView;
-                    cub.X(textView, etb.G6, null);
-                    zo8.w(textView, 1, 16.0f, 1, 1);
-                    textView.setSingleLine(true);
-                    if (ue6.a0) {
-                        i2 = 5;
-                    } else {
-                        i2 = 3;
-                    }
-                    textView.setGravity(i2 | 16);
-                    TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-                    textView.setEllipsize(truncateAt);
-                    boolean z = ue6.a0;
-                    if (z) {
-                        i3 = 5;
-                    } else {
-                        i3 = 3;
-                    }
-                    int i7 = i3 | 48;
-                    if (z) {
-                        f = 21.0f;
-                    } else {
-                        f = 64.0f;
-                    }
-                    if (z) {
-                        f2 = 64.0f;
-                    } else {
-                        f2 = 21.0f;
-                    }
-                    frameLayout.addView(textView, vxe.d(-1, -1.0f, i7, f, 0.0f, f2, 0.0f));
-                    TextView textView2 = new TextView(context);
-                    frameLayout.b = textView2;
-                    cub.X(textView2, etb.z6, null);
-                    textView2.setTextSize(1, 13.0f);
-                    if (ue6.a0) {
-                        i4 = 5;
-                    } else {
-                        i4 = 3;
-                    }
-                    textView2.setGravity(i4);
-                    textView2.setLines(1);
-                    textView2.setMaxLines(1);
-                    textView2.setSingleLine(true);
-                    textView2.setPadding(0, 0, 0, 0);
-                    textView2.setEllipsize(truncateAt);
-                    boolean z2 = ue6.a0;
-                    if (z2) {
-                        i5 = 5;
-                    } else {
-                        i5 = 3;
-                    }
-                    int i8 = i5 | 48;
-                    if (z2) {
-                        f3 = 21.0f;
-                    } else {
-                        f3 = 64.0f;
-                    }
-                    if (z2) {
-                        f4 = 64.0f;
-                    } else {
-                        f4 = 21.0f;
-                    }
-                    frameLayout.addView(textView2, vxe.d(-2, -2.0f, i8, f3, 36.0f, f4, 0.0f));
-                    RadioButton radioButton = new RadioButton(context);
-                    frameLayout.c = radioButton;
-                    radioButton.setSize(gl.M(20.0f));
-                    cub.O(radioButton, etb.g7, etb.h7, null);
-                    if (!ue6.a0) {
-                        i6 = 3;
-                    }
-                    frameLayout.addView(radioButton, vxe.d(20, 20.0f, i6 | 16, 22.0f, 0.0f, 22.0f, 0.0f));
-                    frameLayout.h = ue6.a0;
-                    frameLayout.setClipChildren(false);
-                    phaVar = frameLayout;
-                }
-                return new zc9(phaVar);
-            default:
-                if (i != 0) {
-                    if (i != 2) {
-                        li5Var = new pha(context, (nm9) null);
-                    } else {
-                        li5 li5Var2 = new li5(context);
-                        li5Var2.setText(ue6.M0(2131752081, null));
-                        li5Var = li5Var2;
-                    }
-                } else {
-                    li5Var = new cqb(context);
-                }
-                return new zc9(li5Var);
-        }
-    }
-
-    @Override
-    public final void y(zc9 zc9Var) {
-        switch (this.c) {
-            case 0:
-                View view = zc9Var.a;
-                if (view instanceof arb) {
-                    ((arb) view).c();
-                    return;
-                }
-                return;
-            default:
-                return;
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        gd gdVar = this.d.X0;
+        if (gdVar != null) {
+            gdVar.invalidate();
         }
     }
 }

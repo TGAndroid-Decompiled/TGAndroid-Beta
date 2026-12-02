@@ -1,76 +1,124 @@
 package defpackage;
 
-import android.util.SparseArray;
-public enum ro7 {
-    UNKNOWN_MOBILE_SUBTYPE(0),
-    GPRS(1),
-    EDGE(2),
-    UMTS(3),
-    CDMA(4),
-    EVDO_0(5),
-    EVDO_A(6),
-    RTT(7),
-    HSDPA(8),
-    HSUPA(9),
-    HSPA(10),
-    IDEN(11),
-    EVDO_B(12),
-    LTE_CA(13),
-    TD_SCDMA(14),
-    IWLAN(15),
-    LTE_CA(16),
-    TD_SCDMA(17),
-    IWLAN(18),
-    LTE_CA(19),
-    COMBINED(100);
-    
-    public static final SparseArray a;
+import android.os.Build;
+public abstract class ro7 {
+    public static volatile boolean a = false;
+    public static final StringBuilder b = new StringBuilder();
+    public static final int[] c = {2002, 2000, 1920, 1601, 1600, 1001, 1000, 960, 800, 800, 480, 400, 400, 2048};
 
-    static {
-        ro7 ro7Var;
-        ro7 ro7Var2;
-        ro7 ro7Var3;
-        ro7 ro7Var4;
-        ro7 ro7Var5;
-        ro7 ro7Var6;
-        ro7 ro7Var7;
-        ro7 ro7Var8;
-        ro7 ro7Var9;
-        ro7 ro7Var10;
-        ro7 ro7Var11;
-        ro7 ro7Var12;
-        ro7 ro7Var13;
-        ro7 ro7Var14;
-        ro7 ro7Var15;
-        ro7 ro7Var16;
-        ro7 ro7Var17;
-        ro7 ro7Var18;
-        ro7 ro7Var19;
-        ro7 ro7Var20;
-        SparseArray sparseArray = new SparseArray();
-        a = sparseArray;
-        sparseArray.put(0, ro7Var);
-        sparseArray.put(1, ro7Var2);
-        sparseArray.put(2, ro7Var3);
-        sparseArray.put(3, ro7Var4);
-        sparseArray.put(4, ro7Var5);
-        sparseArray.put(5, ro7Var6);
-        sparseArray.put(6, ro7Var7);
-        sparseArray.put(7, ro7Var8);
-        sparseArray.put(8, ro7Var9);
-        sparseArray.put(9, ro7Var10);
-        sparseArray.put(10, ro7Var11);
-        sparseArray.put(11, ro7Var12);
-        sparseArray.put(12, ro7Var13);
-        sparseArray.put(13, ro7Var14);
-        sparseArray.put(14, ro7Var15);
-        sparseArray.put(15, ro7Var16);
-        sparseArray.put(16, ro7Var17);
-        sparseArray.put(17, ro7Var18);
-        sparseArray.put(18, ro7Var19);
-        sparseArray.put(19, ro7Var20);
+    public static String a() {
+        String str = "mips";
+        String str2 = "armeabi";
+        try {
+            String str3 = Build.CPU_ABI;
+            if (str3.equalsIgnoreCase("x86_64")) {
+                str = "x86_64";
+            } else if (str3.equalsIgnoreCase("arm64-v8a")) {
+                str = "arm64-v8a";
+            } else if (str3.equalsIgnoreCase("armeabi-v7a")) {
+                str = "armeabi-v7a";
+            } else {
+                if (!str3.equalsIgnoreCase("armeabi")) {
+                    if (str3.equalsIgnoreCase("x86")) {
+                        str = "x86";
+                    } else if (!str3.equalsIgnoreCase("mips")) {
+                        if (d21.a) {
+                            ve4.d("Unsupported arch: ".concat(str3));
+                        }
+                    }
+                }
+                str = "armeabi";
+            }
+            str2 = str;
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+        String property = System.getProperty("os.arch");
+        if (property != null && property.contains("686")) {
+            return "x86";
+        }
+        return str2;
     }
 
-    ro7(int i) {
+    public static void b(int i, d38 d38Var) {
+        d38Var.K(7);
+        byte[] bArr = d38Var.a;
+        bArr[0] = -84;
+        bArr[1] = 64;
+        bArr[2] = -1;
+        bArr[3] = -1;
+        bArr[4] = (byte) ((i >> 16) & 255);
+        bArr[5] = (byte) ((i >> 8) & 255);
+        bArr[6] = (byte) (i & 255);
+    }
+
+    public static synchronized void c(android.content.Context r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ro7.c(android.content.Context):void");
+    }
+
+    public static boolean d(android.content.Context r6, java.io.File r7, java.io.File r8, java.lang.String r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ro7.d(android.content.Context, java.io.File, java.io.File, java.lang.String):boolean");
+    }
+
+    public static defpackage.j4 e(defpackage.ze1 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ro7.e(ze1):j4");
+    }
+
+    public static void f(ze1 ze1Var, i4 i4Var) {
+        int f = ze1Var.f(5);
+        ze1Var.n(2);
+        if (ze1Var.e()) {
+            ze1Var.n(5);
+        }
+        if (f >= 7 && f <= 10) {
+            ze1Var.m();
+        }
+        if (ze1Var.e()) {
+            int f2 = ze1Var.f(3);
+            if (i4Var.b == -1 && f >= 0 && f <= 15 && (f2 == 0 || f2 == 1)) {
+                i4Var.b = f;
+            }
+            if (ze1Var.e()) {
+                h(ze1Var);
+            }
+        }
+    }
+
+    public static void g(ze1 ze1Var, i4 i4Var) {
+        ze1Var.n(2);
+        boolean e = ze1Var.e();
+        int f = ze1Var.f(8);
+        for (int i = 0; i < f; i++) {
+            ze1Var.n(2);
+            if (ze1Var.e()) {
+                ze1Var.n(5);
+            }
+            if (e) {
+                ze1Var.n(24);
+            } else {
+                if (ze1Var.e()) {
+                    if (!ze1Var.e()) {
+                        ze1Var.n(4);
+                    }
+                    i4Var.c = ze1Var.f(6) + 1;
+                }
+                ze1Var.n(4);
+            }
+        }
+        if (ze1Var.e()) {
+            ze1Var.n(3);
+            if (ze1Var.e()) {
+                h(ze1Var);
+            }
+        }
+    }
+
+    public static void h(ze1 ze1Var) {
+        int f = ze1Var.f(6);
+        if (f >= 2 && f <= 42) {
+            ze1Var.n(f << 3);
+            return;
+        }
+        throw g38.d(String.format("Invalid language tag bytes number: %d. Must be between 2 and 42.", Integer.valueOf(f)));
     }
 }

@@ -1,25 +1,64 @@
 package defpackage;
 
-import org.telegram.messenger.voip.Instance;
-public final class vu9 implements Instance.OnStateUpdatedListener {
-    public final xu9 a;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class vu9 extends Drawable {
+    public static Paint c;
+    public final byte a;
+    public Paint b;
 
-    public vu9(xu9 xu9Var) {
-        this.a = xu9Var;
+    public vu9(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void onStateUpdated(int i, boolean z) {
-        zd4.b("[LivePlayer] connectionState = " + i);
-        xu9 xu9Var = this.a;
-        boolean z2 = true;
-        if (i != 3 && i != 1 && i != 2) {
-            z2 = false;
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                canvas.drawCircle(getBounds().centerX(), getBounds().centerY() - ol.M(1.0f), (getBounds().width() - ol.M(8.0f)) / 2.0f, this.b);
+                return;
+            default:
+                Rect bounds = getBounds();
+                canvas.drawCircle(bounds.centerX(), bounds.centerY(), Math.max(bounds.width(), bounds.height()) / 2, this.b);
+                return;
         }
-        if (xu9Var.G == z2) {
-            return;
+    }
+
+    @Override
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return 0;
+            default:
+                return -2;
         }
-        xu9Var.G = z2;
-        gl.d3(new ad6(xu9Var, (byte) 3));
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                this.b.setAlpha(i);
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
     }
 }

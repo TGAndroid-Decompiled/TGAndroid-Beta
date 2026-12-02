@@ -1,37 +1,36 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class kd4 implements Runnable {
-    public final byte a;
-    public final ud4 b;
-    public final String c;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class kd4 extends c4 {
+    public static final Parcelable.Creator<kd4> CREATOR = new frf((byte) 11);
+    public final String a;
 
-    public kd4(ud4 ud4Var, String str, byte b) {
-        this.a = b;
-        this.b = ud4Var;
-        this.c = str;
+    public kd4(String str) {
+        v2f.h(str);
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof kd4)) {
+            return false;
+        }
+        return this.a.equals(((kd4) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    public final String toString() {
+        return z00.k(new StringBuilder("FidoAppIdExtension{appid='"), this.a, "'}");
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ud4 ud4Var = this.b;
-                ed4 ed4Var = (ed4) ud4Var.w.remove(this.c);
-                if (ed4Var != null && ((ArrayList) ed4Var.e1.d).remove(ed4Var)) {
-                    Utilities.d.c(new uc4(ed4Var, (byte) 7));
-                    return;
-                }
-                return;
-            default:
-                ud4 ud4Var2 = this.b;
-                ed4 ed4Var2 = (ed4) ud4Var2.w.remove(this.c);
-                if (ed4Var2 != null && ((ArrayList) ed4Var2.e1.d).remove(ed4Var2)) {
-                    Utilities.d.c(new uc4(ed4Var2, (byte) 7));
-                    return;
-                }
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.l(parcel, 2, this.a);
+        w4f.s(parcel, r);
     }
 }

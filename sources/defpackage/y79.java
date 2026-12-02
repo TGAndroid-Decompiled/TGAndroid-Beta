@@ -1,23 +1,27 @@
 package defpackage;
+public final class y79 implements Runnable {
+    public final byte a;
+    public final gp0 b;
+    public final o79 c;
 
-import android.content.Context;
-import android.view.View;
-public final class y79 extends ub9 {
-    public final g89 f3;
-
-    public y79(g89 g89Var, Context context, atb atbVar) {
-        super(context, atbVar);
-        this.f3 = g89Var;
+    public y79(gp0 gp0Var, o79 o79Var, byte b) {
+        this.a = b;
+        this.b = gp0Var;
+        this.c = o79Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        g89 g89Var = this.f3;
-        u67 u67Var = g89Var.K;
-        if (u67Var != null) {
-            u67Var.measure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 0));
+    public final void run() {
+        byte b = this.a;
+        o79 o79Var = this.c;
+        gp0 gp0Var = this.b;
+        switch (b) {
+            case 0:
+                ol.d3(new y79(gp0Var, o79Var, (byte) 1));
+                return;
+            default:
+                gp0Var.removeView(o79Var);
+                return;
         }
-        super.onMeasure(i, i2);
-        g89Var.f();
     }
 }

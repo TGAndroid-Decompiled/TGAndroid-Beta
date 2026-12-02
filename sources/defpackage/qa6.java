@@ -1,124 +1,115 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.ContextWrapper;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.WindowManager;
-import android.widget.AdapterView;
-import androidx.appcompat.view.menu.ExpandedMenuView;
-public final class qa6 implements d67, AdapterView.OnItemClickListener {
-    public Context a;
-    public LayoutInflater b;
-    public j57 c;
-    public ExpandedMenuView d;
-    public c67 e;
-    public pa6 f;
+import android.graphics.PointF;
+import android.view.ViewGroup;
+public final class qa6 extends j64 {
+    public final fa6 s0;
+    public int t0;
+    public int u0;
+    public boolean v0;
+    public ea6 w0;
 
-    public qa6(ContextWrapper contextWrapper) {
-        this.a = contextWrapper;
-        this.b = LayoutInflater.from(contextWrapper);
+    public qa6(Context context, PointF pointF, int i, ea6 ea6Var, float f, int i2) {
+        super(context, pointF);
+        fa6 fa6Var = new fa6(context, f);
+        this.s0 = fa6Var;
+        fa6Var.setMaxWidth(i2);
+        this.w0 = ea6Var;
+        fa6Var.b(i, ea6Var, false);
+        m();
+        this.u0 = 3;
+        fa6Var.c(3, this.t0);
+        addView(fa6Var, tye.e(-2, -2, 51));
+        setClipChildren(false);
+        setClipToPadding(false);
+        k();
     }
 
     @Override
-    public final boolean b(djb djbVar) {
-        boolean hasVisibleItems = djbVar.hasVisibleItems();
-        Context context = djbVar.a;
-        if (!hasVisibleItems) {
-            return false;
+    public final i64 a() {
+        return new pa6(this, getContext());
+    }
+
+    public int getColor() {
+        return this.t0;
+    }
+
+    @Override
+    public float getMaxScale() {
+        return 1.5f;
+    }
+
+    public int getNextType() {
+        int i = this.u0 + 1;
+        if (i == 4) {
+            return !this.v0 ? 1 : 0;
         }
-        ?? obj = new Object();
-        obj.a = djbVar;
-        dd ddVar = new dd(context, (byte) 0);
-        pc pcVar = (pc) ddVar.c;
-        qa6 qa6Var = new qa6(pcVar.a);
-        obj.c = qa6Var;
-        qa6Var.e = obj;
-        djbVar.b(qa6Var, context);
-        qa6 qa6Var2 = obj.c;
-        pa6 pa6Var = qa6Var2.f;
-        if (pa6Var == null) {
-            pa6Var = new pa6(qa6Var2);
-            qa6Var2.f = pa6Var;
+        return i;
+    }
+
+    @Override
+    public jb9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new Object();
         }
-        pcVar.i = pa6Var;
-        pcVar.j = obj;
-        View view = djbVar.o;
-        if (view != null) {
-            pcVar.e = view;
-        } else {
-            pcVar.c = djbVar.n;
-            pcVar.d = djbVar.m;
-        }
-        pcVar.h = obj;
-        id b0 = ddVar.b0();
-        obj.b = b0;
-        b0.setOnDismissListener(obj);
-        WindowManager.LayoutParams attributes = obj.b.getWindow().getAttributes();
-        attributes.type = 1003;
-        attributes.flags |= 131072;
-        obj.b.show();
-        c67 c67Var = this.e;
-        if (c67Var != null) {
-            c67Var.L(djbVar);
-            return true;
-        }
-        return true;
+        float scaleX = viewGroup.getScaleX();
+        float scale = getScale();
+        float M = (ol.M(64.0f) / scaleX) + (scale * getMeasuredWidth());
+        float scale2 = getScale();
+        float M2 = (ol.M(64.0f) / scaleX) + (scale2 * getMeasuredHeight());
+        float e = dn9.e(M, 2.0f, getPositionX(), scaleX);
+        return new jb9(e, dn9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
     }
 
     @Override
-    public final boolean c() {
-        return false;
+    public float getStickyPaddingBottom() {
+        return this.s0.h;
     }
 
     @Override
-    public final boolean d(n57 n57Var) {
-        return false;
+    public float getStickyPaddingLeft() {
+        return this.s0.f;
     }
 
     @Override
-    public final void f(j57 j57Var, boolean z) {
-        c67 c67Var = this.e;
-        if (c67Var != null) {
-            c67Var.f(j57Var, z);
-        }
+    public float getStickyPaddingRight() {
+        return this.s0.f;
     }
 
     @Override
-    public final void g(c67 c67Var) {
-        throw null;
+    public float getStickyPaddingTop() {
+        return this.s0.h;
+    }
+
+    public int getType() {
+        return this.u0;
     }
 
     @Override
-    public final boolean i(n57 n57Var) {
-        return false;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
     }
 
     @Override
-    public final void j() {
-        pa6 pa6Var = this.f;
-        if (pa6Var != null) {
-            pa6Var.notifyDataSetChanged();
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        k();
     }
 
-    @Override
-    public final void k(Context context, j57 j57Var) {
-        if (this.a != null) {
-            this.a = context;
-            if (this.b == null) {
-                this.b = LayoutInflater.from(context);
-            }
-        }
-        this.c = j57Var;
-        pa6 pa6Var = this.f;
-        if (pa6Var != null) {
-            pa6Var.notifyDataSetChanged();
-        }
+    public void setColor(int i) {
+        this.v0 = true;
+        this.t0 = i;
     }
 
-    @Override
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        this.c.q(this.f.getItem(i), this, 0);
+    public void setMaxWidth(int i) {
+        this.s0.setMaxWidth(i);
+    }
+
+    public void setType(int i) {
+        this.u0 = i;
+        this.s0.c(i, this.t0);
     }
 }

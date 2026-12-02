@@ -1,31 +1,58 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.LinearLayout;
-public final class fm3 extends LinearLayout {
-    Path a;
-    public Paint b;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class fm3 implements RequestDelegate {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final boolean d;
+    public final Object e;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int w0 = etb.w0(null, etb.d6, false);
-        Paint paint = this.b;
-        if (paint.getColor() != w0) {
-            paint.setColor(w0);
-        }
-        canvas.drawPath(this.a, paint);
-        super.onDraw(canvas);
+    public fm3(int i, String str, VoIPService voIPService, boolean z) {
+        this.a = (byte) 3;
+        this.e = voIPService;
+        this.b = i;
+        this.d = z;
+        this.c = str;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.rewind();
-        RectF rectF = gl.P;
-        rectF.set(gl.M(12.0f), gl.M(6.0f), getMeasuredWidth() - gl.M(12.0f), getMeasuredHeight() - gl.M(12.0f));
-        this.a.addRoundRect(rectF, gl.M(10.0f), gl.M(10.0f), Path.Direction.CW);
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.e;
+        switch (b) {
+            case 0:
+                ol.d3(new dm3((jm3) obj2, this.b, (TLRPC.TL_messages_searchGlobal) obj, this.d, tLObject, (byte) 0));
+                return;
+            case 1:
+                ol.d3(new dm3((lm3) obj2, this.b, (TLRPC.TL_messages_searchGlobal) obj, this.d, tLObject, (byte) 1));
+                return;
+            case 2:
+                ol.d3(new dm3((dda) obj2, tLObject, (pca) obj, this.d, this.b));
+                return;
+            default:
+                ((VoIPService) obj2).lambda$startConferenceGroupCall$57(this.b, this.d, (String) obj, tLObject, tL_error);
+                return;
+        }
+    }
+
+    public fm3(dda ddaVar, pca pcaVar, boolean z, int i) {
+        this.a = (byte) 2;
+        this.e = ddaVar;
+        this.c = pcaVar;
+        this.d = z;
+        this.b = i;
+    }
+
+    public fm3(lfc lfcVar, int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, byte b) {
+        this.a = b;
+        this.e = lfcVar;
+        this.b = i;
+        this.c = tL_messages_searchGlobal;
+        this.d = z;
     }
 }

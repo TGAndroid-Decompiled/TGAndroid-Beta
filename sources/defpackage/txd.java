@@ -1,15 +1,17 @@
 package defpackage;
+public final class txd implements xv7 {
+    public static final txd a = new Object();
 
-import java.lang.ref.PhantomReference;
-import java.lang.ref.ReferenceQueue;
-import java.util.Set;
-public final class txd extends PhantomReference {
-    public final Set a;
-    public final rv b;
+    static {
+        utb.y(utb.o(tjd.class, utb.s(utb.o(tjd.class, new mid(1)), 2)));
+    }
 
-    public txd(rj2 rj2Var, ReferenceQueue referenceQueue, Set set, rv rvVar) {
-        super(rj2Var, referenceQueue);
-        this.a = set;
-        this.b = rvVar;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

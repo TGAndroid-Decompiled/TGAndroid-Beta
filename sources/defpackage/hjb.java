@@ -1,47 +1,53 @@
 package defpackage;
-
-import java.util.Arrays;
-public final class hjb {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-
-    public hjb(u00 u00Var) {
-        this.a = u00Var.a;
-        this.b = u00Var.b;
-        this.c = u00Var.c;
-    }
-
-    public final wmf a() {
-        dn2 dn2Var = new dn2((byte) 22, false);
-        Boolean bool = Boolean.FALSE;
-        dn2Var.b = bool;
-        dn2Var.c = Boolean.valueOf(this.a);
-        dn2Var.d = Boolean.valueOf(this.b);
-        dn2Var.e = bool;
-        dn2Var.f = Boolean.valueOf(this.c);
-        return new wmf(dn2Var);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof hjb) {
-                hjb hjbVar = (hjb) obj;
-                if (this.a == hjbVar.a && this.b == hjbVar.b && this.c == hjbVar.c && s0f.a(null, null)) {
-                    return true;
+public abstract class hjb extends gjb {
+    public static Integer b(String str) {
+        boolean z;
+        int i;
+        int i2;
+        str.getClass();
+        int length = str.length();
+        if (length != 0) {
+            int i3 = 0;
+            char charAt = str.charAt(0);
+            int i4 = -2147483647;
+            if (pv5.b(charAt, 48) < 0) {
+                i = 1;
+                if (length != 1) {
+                    if (charAt != '+') {
+                        if (charAt == '-') {
+                            i4 = Integer.MIN_VALUE;
+                            z = true;
+                        } else {
+                            return null;
+                        }
+                    } else {
+                        z = false;
+                    }
+                } else {
+                    return null;
                 }
-                return false;
+            } else {
+                z = false;
+                i = 0;
             }
-            return false;
+            int i5 = -59652323;
+            while (i < length) {
+                int digit = Character.digit((int) str.charAt(i), 10);
+                if (digit >= 0) {
+                    if ((i3 < i5 && (i5 != -59652323 || i3 < (i5 = i4 / 10))) || (i2 = i3 * 10) < i4 + digit) {
+                        return null;
+                    }
+                    i3 = i2 - digit;
+                    i++;
+                } else {
+                    return null;
+                }
+            }
+            if (z) {
+                return Integer.valueOf(i3);
+            }
+            return Integer.valueOf(-i3);
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        Boolean valueOf = Boolean.valueOf(this.a);
-        Boolean valueOf2 = Boolean.valueOf(this.b);
-        Boolean valueOf3 = Boolean.valueOf(this.c);
-        Boolean bool = Boolean.FALSE;
-        return Arrays.hashCode(new Object[]{bool, valueOf, valueOf2, bool, valueOf3, null});
+        return null;
     }
 }

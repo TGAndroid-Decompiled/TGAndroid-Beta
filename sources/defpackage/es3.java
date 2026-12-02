@@ -1,31 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
+import android.view.ViewGroup;
 public final class es3 implements Runnable {
     public final byte a;
-    public final vhc b;
-    public final ArrayList c;
+    public final fs3 b;
 
-    public es3(vhc vhcVar, ArrayList arrayList, byte b) {
+    public es3(fs3 fs3Var, byte b) {
         this.a = b;
-        this.b = vhcVar;
-        this.c = arrayList;
+        this.b = fs3Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        ArrayList arrayList = this.c;
-        vhc vhcVar = this.b;
+        fs3 fs3Var = this.b;
         switch (b) {
             case 0:
-                vhcVar.a(arrayList);
-                return;
-            default:
-                if (vhcVar != null) {
-                    vhcVar.a(arrayList);
+                if (fs3Var.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) fs3Var.getParent()).removeView(fs3Var);
                     return;
                 }
+                return;
+            default:
+                fs3Var.a();
                 return;
         }
     }

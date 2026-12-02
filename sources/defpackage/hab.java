@@ -1,27 +1,31 @@
 package defpackage;
-public final class hab implements Runnable {
-    public final byte a;
-    public final ebb b;
 
-    public hab(ebb ebbVar, byte b) {
-        this.a = b;
-        this.b = ebbVar;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class hab extends FrameLayout implements ptb {
+    public stb a;
+    public ShapeDrawable b;
+    public View c;
+
+    @Override
+    public final void updateColors() {
+        try {
+            ShapeDrawable shapeDrawable = this.b;
+            if (shapeDrawable != null) {
+                xtb.A1(xtb.p1(0.12f, xtb.v0(xtb.Ef, this.a)), shapeDrawable);
+                View view = this.c;
+                if (view != null) {
+                    view.invalidate();
+                }
+            }
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ebb ebbVar = this.b;
-        switch (b) {
-            case 0:
-                ebbVar.s = true;
-                ebbVar.l.edit().putBoolean("read_loaded", true).apply();
-                return;
-            case 1:
-            default:
-                ebbVar.R = false;
-                ebbVar.S = null;
-                return;
-        }
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,37 +1,19 @@
 package defpackage;
 
-import java.util.Map;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
 public abstract class j7f {
-    public static wbc a(wbc wbcVar, String[] strArr, Map map) {
-        int i = 0;
-        if (wbcVar == null) {
-            if (strArr == null) {
-                return null;
-            }
-            if (strArr.length == 1) {
-                return (wbc) map.get(strArr[0]);
-            }
-            if (strArr.length > 1) {
-                wbc wbcVar2 = new wbc();
-                int length = strArr.length;
-                while (i < length) {
-                    wbcVar2.a((wbc) map.get(strArr[i]));
-                    i++;
-                }
-                return wbcVar2;
-            }
-        } else if (strArr != null) {
-            if (strArr.length == 1) {
-                wbcVar.a((wbc) map.get(strArr[0]));
-                return wbcVar;
-            } else if (strArr.length > 1) {
-                int length2 = strArr.length;
-                while (i < length2) {
-                    wbcVar.a((wbc) map.get(strArr[i]));
-                    i++;
-                }
-            }
-        }
-        return wbcVar;
+    public static int a(kqf kqfVar) {
+        kqfVar.getClass();
+        return Math.max(1, (int) Math.ceil(0.5f * ol.p)) + (((int) Math.ceil(1.9f * ol.p)) << 1);
+    }
+
+    public static void b(Canvas canvas, Bitmap bitmap, int i, float f, float f2, int i2, int i3, Paint paint) {
+        int min = Math.min(i, bitmap.getWidth());
+        int i4 = (int) f;
+        int i5 = (int) f2;
+        canvas.drawBitmap(bitmap, new Rect(0, i2, min, i2 + i3), new Rect(i4, i5, min + i4, i3 + i5), paint);
     }
 }

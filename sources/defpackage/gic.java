@@ -1,43 +1,58 @@
 package defpackage;
-public final class gic {
-    public float a;
-    public float b;
-    public float c;
+public abstract class gic {
+    public static final eic a;
 
-    public gic(float f) {
-        d(f);
-    }
-
-    public final boolean a(float f) {
-        float f2 = this.b;
-        float A = nf4.A(this.c, f2, f, f2);
-        if (this.a != A) {
-            this.a = A;
-            return true;
+    static {
+        eic eicVar;
+        if (dgc.e && dgc.d && !ek.a()) {
+            eicVar = new eic((byte) 1);
+        } else {
+            eicVar = new eic((byte) 0);
         }
-        return false;
+        a = eicVar;
     }
 
-    public final boolean b(float f) {
-        if (this.c != f) {
-            return true;
+    public static int a(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length && str.charAt(i) < 128) {
+            i++;
         }
-        return false;
-    }
-
-    public final void c(boolean z) {
-        if (z) {
-            float f = this.c;
-            this.a = f;
-            this.b = f;
-            return;
+        int i2 = length;
+        while (true) {
+            if (i >= length) {
+                break;
+            }
+            char charAt = str.charAt(i);
+            if (charAt < 2048) {
+                i2 += (127 - charAt) >>> 31;
+                i++;
+            } else {
+                int length2 = str.length();
+                int i3 = 0;
+                while (i < length2) {
+                    char charAt2 = str.charAt(i);
+                    if (charAt2 < 2048) {
+                        i3 += (127 - charAt2) >>> 31;
+                    } else {
+                        i3 += 2;
+                        if (55296 <= charAt2 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i) >= 65536) {
+                                i++;
+                            } else {
+                                throw new fic(i, length2);
+                            }
+                        }
+                    }
+                    i++;
+                }
+                i2 += i3;
+            }
         }
-        this.b = this.a;
-    }
-
-    public final void d(float f) {
-        this.b = f;
-        this.c = f;
-        this.a = f;
+        if (i2 >= length) {
+            return i2;
+        }
+        h7d.i(i2 + 4294967296L);
+        return 0;
     }
 }

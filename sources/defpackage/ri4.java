@@ -1,27 +1,28 @@
 package defpackage;
-public final class ri4 {
-    public long a;
-    public int b;
 
-    public ri4(int i, long j) {
-        this.a = j;
-        this.b = i;
+import android.animation.ValueAnimator;
+public final class ri4 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final yi4 b;
+
+    public ri4(yi4 yi4Var, byte b) {
+        this.a = b;
+        this.b = yi4Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        yi4 yi4Var = this.b;
+        switch (b) {
+            case 0:
+                yi4Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yi4Var.invalidate();
+                return;
+            default:
+                yi4Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yi4Var.invalidate();
+                return;
         }
-        if (obj != null && ri4.class == obj.getClass()) {
-            ri4 ri4Var = (ri4) obj;
-            if (this.a == ri4Var.a && this.b == ri4Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b;
     }
 }

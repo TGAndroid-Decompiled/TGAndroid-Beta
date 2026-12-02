@@ -8,7 +8,7 @@ import android.os.Parcel;
 import android.os.SystemClock;
 import android.util.Log;
 import java.nio.charset.StandardCharsets;
-public final class n extends Binder implements jo5 {
+public final class n extends Binder implements ep5 {
     public static final int b = 0;
     public final WidgetEngineService a;
 
@@ -28,20 +28,20 @@ public final class n extends Binder implements jo5 {
     }
 
     @Override
-    public final long G(byte[] bArr, byte[] bArr2, float f, float f2, int i, byte[] bArr3, byte[] bArr4, byte[] bArr5, byte[] bArr6, boolean z, lo5 lo5Var) {
+    public final long G(byte[] bArr, byte[] bArr2, float f, float f2, int i, byte[] bArr3, byte[] bArr4, byte[] bArr5, byte[] bArr6, boolean z, gp5 gp5Var) {
         if (!WidgetEngineService.e) {
             SystemClock.uptimeMillis();
-            String f3 = WidgetEngineService.f(new lyb(this.a.getAssets(), (byte) 22));
+            String f3 = WidgetEngineService.f(new ezb(this.a.getAssets(), (byte) 22));
             SystemClock.uptimeMillis();
-            long create = WidgetSandboxNative.create(f3.getBytes(StandardCharsets.UTF_8), bArr, bArr2, f, f2, i, bArr3, bArr4, bArr5, bArr6, z, new WidgetEngineBackend(lo5Var, f2));
-            Object obj = dod.a;
+            long create = WidgetSandboxNative.create(f3.getBytes(StandardCharsets.UTF_8), bArr, bArr2, f, f2, i, bArr3, bArr4, bArr5, bArr6, z, new WidgetEngineBackend(gp5Var, f2));
+            Object obj = dpd.a;
             synchronized (obj) {
-                dod.b++;
+                dpd.b++;
                 obj.notifyAll();
             }
             return create;
         }
-        rmb.g("Widget engine: no seccomp filter on this device");
+        knb.g("Widget engine: no seccomp filter on this device");
         return 0L;
     }
 
@@ -62,7 +62,7 @@ public final class n extends Binder implements jo5 {
         }
         SystemClock.uptimeMillis();
         try {
-            String f = WidgetEngineService.f(new lyb(this.a.getAssets(), (byte) 22));
+            String f = WidgetEngineService.f(new ezb(this.a.getAssets(), (byte) 22));
             SystemClock.uptimeMillis();
             WidgetEngineBackend.warmFonts(this.a.getResources().getDisplayMetrics().density);
             SystemClock.uptimeMillis();
@@ -90,7 +90,7 @@ public final class n extends Binder implements jo5 {
     @Override
     public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
         Parcel parcel3;
-        lo5 lo5Var;
+        gp5 gp5Var;
         boolean z;
         boolean z2;
         boolean z3;
@@ -123,18 +123,18 @@ public final class n extends Binder implements jo5 {
                 }
                 IBinder readStrongBinder = parcel.readStrongBinder();
                 if (readStrongBinder == null) {
-                    lo5Var = null;
+                    gp5Var = null;
                 } else {
                     IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("org.telegram.utils.twidget.IWidgetEngineCallback");
-                    if (queryLocalInterface != null && (queryLocalInterface instanceof lo5)) {
-                        lo5Var = (lo5) queryLocalInterface;
+                    if (queryLocalInterface != null && (queryLocalInterface instanceof gp5)) {
+                        gp5Var = (gp5) queryLocalInterface;
                     } else {
                         ?? obj = new Object();
                         obj.a = readStrongBinder;
-                        lo5Var = obj;
+                        gp5Var = obj;
                     }
                 }
-                long G = G(createByteArray, createByteArray2, readFloat, readFloat2, readInt, createByteArray3, createByteArray4, createByteArray5, createByteArray6, z6, lo5Var);
+                long G = G(createByteArray, createByteArray2, readFloat, readFloat2, readInt, createByteArray3, createByteArray4, createByteArray5, createByteArray6, z6, gp5Var);
                 parcel2.writeNoException();
                 parcel2.writeLong(G);
                 break;
@@ -235,8 +235,8 @@ public final class n extends Binder implements jo5 {
             @Override
             public final void run() {
                 WidgetSandboxNative.destroy(j);
-                synchronized (dod.a) {
-                    dod.b = Math.max(0, dod.b - 1);
+                synchronized (dpd.a) {
+                    dpd.b = Math.max(0, dpd.b - 1);
                 }
             }
         });

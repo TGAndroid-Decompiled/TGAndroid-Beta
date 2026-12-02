@@ -2,45 +2,87 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class l18 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
-    public float U;
-    public float V;
-    public final h51 W;
-    public boolean a0;
+import android.widget.FrameLayout;
+public final class l18 extends FrameLayout {
+    public final byte a;
+    public final sgb b;
 
-    public l18(m18 m18Var, Context context) {
-        super(context, m18Var.w1);
-        this.W = new h51(this);
-        this.a0 = true;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float a = this.W.a(0.05f);
-        int i = (a > 1.0f ? 1 : (a == 1.0f ? 0 : -1));
-        if (i < 0) {
-            canvas.save();
-            canvas.scale(a, a, this.U, this.V);
-        }
-        super.dispatchDraw(canvas);
-        if (i < 0) {
-            canvas.restore();
+    public l18(sgb sgbVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = sgbVar;
+                super(context);
+                return;
+            default:
+                this.b = sgbVar;
+                setWillNotDraw(false);
+                return;
         }
     }
 
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int action = motionEvent.getAction();
-        h51 h51Var = this.W;
-        if (action == 0) {
-            this.U = motionEvent.getX();
-            this.V = motionEvent.getY();
-            h51Var.c(this.a0);
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            h51Var.c(false);
+        switch (this.a) {
+            case 1:
+                if (this.b.k2) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return super.dispatchTouchEvent(motionEvent);
         }
-        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                super.onDraw(canvas);
+                sgb sgbVar = this.b;
+                Paint paint = sgbVar.l1;
+                l08 l08Var = sgbVar.f1;
+                paint.setAlpha((int) ((1.0f - sgbVar.n1) * l08Var.getAlpha() * 20.0f));
+                RectF rectF = ol.P;
+                l08Var.b(rectF);
+                y18 y18Var = sgbVar.N0;
+                int top = y18Var.getTop();
+                float translationY = l08Var.getTranslationY() + y18Var.getTranslationY() + l08Var.getTop() + top;
+                float f = rectF.left;
+                w08 w08Var = sgbVar.g1;
+                rectF.set(ol.S1(f, w08Var.getLeft(), sgbVar.n1), ol.S1(rectF.top + translationY, w08Var.getTop() - w08Var.getTranslationY(), sgbVar.n1), ol.S1(rectF.right, w08Var.getRight(), sgbVar.n1), ol.S1(translationY + rectF.bottom, w08Var.getBottom() - w08Var.getTranslationY(), sgbVar.n1));
+                float M = ol.M(ol.V1(sgbVar.n1, 32, 16));
+                Paint paint2 = sgbVar.m1;
+                int alpha = paint2.getAlpha();
+                paint2.setAlpha((int) (alpha * sgbVar.n1));
+                canvas.drawRoundRect(rectF, M, M, paint2);
+                paint2.setAlpha(alpha);
+                canvas.drawRoundRect(rectF, M, M, paint);
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                if (motionEvent.getActionMasked() == 0) {
+                    sgb sgbVar = this.b;
+                    if (sgbVar.o1) {
+                        sgbVar.Q0(false);
+                        return true;
+                    }
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return false;
+        }
     }
 }

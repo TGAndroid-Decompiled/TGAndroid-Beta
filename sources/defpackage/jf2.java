@@ -1,30 +1,66 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class jf2 implements tvb {
-    public final byte a;
-    public final kf2 b;
+import android.animation.ValueAnimator;
+import android.widget.FrameLayout;
+public abstract class jf2 extends FrameLayout {
+    public voc a;
+    public float b;
+    public boolean c;
+    public float d;
+    public ValueAnimator e;
 
-    public jf2(kf2 kf2Var, byte b) {
-        this.a = b;
-        this.b = kf2Var;
+    public abstract void a(boolean z);
+
+    public final void b(boolean z) {
+        float f;
+        this.c = z;
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            this.e = null;
+            valueAnimator.cancel();
+        }
+        if (z) {
+            setVisibility(0);
+        }
+        float f2 = this.d;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.e = ofFloat;
+        ofFloat.addUpdateListener(new gt1(this, (byte) 11));
+        this.e.setInterpolator(j63.h);
+        this.e.setDuration(320L);
+        this.e.addListener(new y7((byte) 19, this, z));
+        this.e.start();
+    }
+
+    public int getCurrentHeight() {
+        return (int) (getMeasuredHeight() * this.b);
     }
 
     @Override
-    public final void a(TLRPC.WallPaper wallPaper) {
-        byte b = this.a;
-        kf2 kf2Var = this.b;
-        switch (b) {
-            case 0:
-                rf2 rf2Var = kf2Var.a;
-                rf2Var.N1.d();
-                rf2Var.dismiss();
-                return;
-            default:
-                rf2 rf2Var2 = kf2Var.a;
-                rf2Var2.N1.d();
-                rf2Var2.dismiss();
-                return;
+    public final boolean isShown() {
+        return this.c;
+    }
+
+    public void setShown(float f) {
+        this.b = f;
+        voc vocVar = this.a;
+        if (vocVar != null) {
+            vocVar.setPivotX(vocVar.getWidth() / 2.0f);
+            this.a.setPivotY(0.0f);
+            this.a.setScaleX(ol.S1(0.8f, 1.0f, f));
+            this.a.setScaleY(ol.S1(0.8f, 1.0f, f));
         }
+        setAlpha(f);
+        invalidate();
+    }
+
+    public void setTabs(voc vocVar) {
+        this.a = vocVar;
+        addView(vocVar, tye.c(-1.0f, -1));
     }
 }

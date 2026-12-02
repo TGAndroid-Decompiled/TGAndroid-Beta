@@ -27,7 +27,7 @@ public class CameraEnumerationAndroid {
                 if (i2 < i3) {
                     return i2 * i4;
                 }
-                return pp1.h(i2, i3, i5, i4 * i3);
+                return cq1.h(i2, i3, i5, i4 * i3);
             }
 
             @Override
@@ -115,7 +115,7 @@ public class CameraEnumerationAndroid {
             if (i3 == 17) {
                 return (ImageFormat.getBitsPerPixel(i3) * (i * i2)) / 8;
             }
-            nic.f("Don't know how to calculate the frame size of non-NV21 image formats.");
+            rkc.e("Don't know how to calculate the frame size of non-NV21 image formats.");
             return 0;
         }
 

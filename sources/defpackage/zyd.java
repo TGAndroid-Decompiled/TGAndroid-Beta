@@ -1,17 +1,15 @@
 package defpackage;
-public final class zyd implements hv7 {
-    public static final zyd a = new Object();
 
-    static {
-        psb.z(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, new nhd(1)), 2)), 3)));
-    }
-
+import dalvik.system.PathClassLoader;
+public final class zyd extends PathClassLoader {
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
+    public final Class loadClass(String str, boolean z) {
+        if (!str.startsWith("java.") && !str.startsWith("android.")) {
+            try {
+                return findClass(str);
+            } catch (ClassNotFoundException unused) {
+            }
         }
-        throw new ClassCastException();
+        return super.loadClass(str, z);
     }
 }

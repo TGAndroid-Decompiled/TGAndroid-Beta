@@ -1,17 +1,8 @@
 package defpackage;
-public final class j9f implements hv7 {
-    public static final j9f a = new Object();
 
-    static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+import android.view.View;
+public abstract class j9f {
+    public static void a(View view, float f, float f2, float f3, float f4) {
+        view.setPadding(ol.M(f), ol.M(f2), ol.M(f3), ol.M(f4));
     }
 }

@@ -1,37 +1,43 @@
 package defpackage;
 
-import android.app.AlertDialog;
-import android.app.Dialog;
 import android.content.Context;
-import android.content.DialogInterface;
-public class tkb extends yg3 {
-    public AlertDialog B0;
-    public DialogInterface.OnCancelListener C0;
-    public AlertDialog D0;
+import android.view.MotionEvent;
+public final class tkb extends mc9 {
+    public boolean f3;
+    public boolean g3;
+    public final wkb h3;
 
-    @Override
-    public final Dialog P() {
-        AlertDialog alertDialog = this.B0;
-        if (alertDialog == null) {
-            this.s0 = false;
-            AlertDialog alertDialog2 = this.D0;
-            if (alertDialog2 == null) {
-                Context n = n();
-                x1f.h(n);
-                AlertDialog create = new AlertDialog.Builder(n).create();
-                this.D0 = create;
-                return create;
-            }
-            return alertDialog2;
-        }
-        return alertDialog;
+    public tkb(wkb wkbVar, Context context) {
+        super(context, null);
+        this.h3 = wkbVar;
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        DialogInterface.OnCancelListener onCancelListener = this.C0;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(dialogInterface);
+    public final void o0(int i) {
+        boolean canScrollHorizontally = canScrollHorizontally(-1);
+        boolean canScrollHorizontally2 = canScrollHorizontally(1);
+        if (this.f3 == canScrollHorizontally && this.g3 == canScrollHorizontally2) {
+            return;
         }
+        beb bebVar = this.h3.d;
+        if (bebVar != null) {
+            bebVar.invalidate();
+        }
+        this.f3 = canScrollHorizontally;
+        this.g3 = canScrollHorizontally2;
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        my2 previewDelegate;
+        oy2 e = oy2.e();
+        wkb wkbVar = this.h3;
+        tkb tkbVar = wkbVar.e;
+        previewDelegate = wkbVar.getPreviewDelegate();
+        boolean h = e.h(motionEvent, tkbVar, previewDelegate, this.o2);
+        if (!super.onInterceptTouchEvent(motionEvent) && !h) {
+            return false;
+        }
+        return true;
     }
 }

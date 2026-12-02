@@ -1,25 +1,35 @@
 package defpackage;
 
-import android.location.Location;
-import android.location.LocationListener;
-import android.location.LocationManager;
-public final class cr0 implements LocationListener {
-    public final LocationManager a;
-    public final LocationListener[] b;
-    public final vhc c;
-    public final er0 d;
+import java.util.ArrayList;
+public final class cr0 {
+    public final ArrayList a = new ArrayList();
+    public int b;
 
-    public cr0(er0 er0Var, LocationManager locationManager, LocationListener[] locationListenerArr, vhc vhcVar) {
-        this.d = er0Var;
-        this.a = locationManager;
-        this.b = locationListenerArr;
-        this.c = vhcVar;
+    public final void a() {
+        this.a.add(new dr0[]{new fr0(4, 2131753050, 0)});
     }
 
-    @Override
-    public final void onLocationChanged(Location location) {
-        this.a.removeUpdates(this.b[0]);
-        this.d.getClass();
-        this.c.a(er0.g(location));
+    public final void b(ld ldVar) {
+        if (ldVar != null) {
+            dr0[][] dr0VarArr = (dr0[][]) ldVar.c;
+            int length = dr0VarArr.length;
+            for (int i = 0; i < length; i++) {
+                int length2 = dr0VarArr[i].length;
+                dr0[] dr0VarArr2 = new dr0[length2];
+                for (int i2 = 0; i2 < length2; i2++) {
+                    dr0VarArr2[i2] = dr0VarArr[i][i2];
+                }
+                ArrayList arrayList = this.a;
+                arrayList.add(dr0VarArr2);
+                if ((ldVar.b & (1 << i)) != 0 && !arrayList.isEmpty()) {
+                    this.b |= 1 << (arrayList.size() - 1);
+                }
+            }
+        }
+    }
+
+    public final ld c() {
+        ArrayList arrayList = this.a;
+        return new ld((dr0[][]) arrayList.toArray(new dr0[arrayList.size()]), this.b, (byte) 2);
     }
 }

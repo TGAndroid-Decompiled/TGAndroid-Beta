@@ -1,58 +1,65 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class wl4 {
-    public long a;
-    public long b;
-    public long c;
-    public long d;
-    public long e;
-    public long f;
-    public final boolean[] g = new boolean[15];
-    public int h;
+import android.os.Bundle;
+import com.google.android.gms.tasks.CancellationToken;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.CancellationException;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class wl4 implements e43 {
+    public final CancellationToken a;
+    public final TaskCompletionSource b;
+    public final x96 c;
+    public final int d;
+    public final Runnable[] e;
 
-    public final boolean a() {
-        if (this.d > 15 && this.h == 0) {
-            return true;
-        }
-        return false;
+    public wl4(CancellationToken cancellationToken, TaskCompletionSource taskCompletionSource, x96 x96Var, int i, Runnable[] runnableArr) {
+        this.a = cancellationToken;
+        this.b = taskCompletionSource;
+        this.c = x96Var;
+        this.d = i;
+        this.e = runnableArr;
     }
 
-    public final void b(long j) {
-        long j2 = this.d;
-        if (j2 == 0) {
-            this.a = j;
-        } else if (j2 == 1) {
-            long j3 = j - this.a;
-            this.b = j3;
-            this.f = j3;
-            this.e = 1L;
+    @Override
+    public final void a(Object obj) {
+        hy4 hy4Var = (hy4) obj;
+        if (this.a.isCancellationRequested()) {
+            return;
+        }
+        boolean z = hy4Var instanceof jr7;
+        TaskCompletionSource taskCompletionSource = this.b;
+        if (z) {
+            taskCompletionSource.trySetException(new Exception("EMPTY"));
+        } else if (!(hy4Var instanceof ey4) && !(hy4Var instanceof iy4)) {
+            taskCompletionSource.trySetException(hy4Var);
         } else {
-            long j4 = j - this.c;
-            int i = (int) (j2 % 15);
-            int i2 = (Math.abs(j4 - this.b) > 1000000L ? 1 : (Math.abs(j4 - this.b) == 1000000L ? 0 : -1));
-            boolean[] zArr = this.g;
-            if (i2 <= 0) {
-                this.e++;
-                this.f += j4;
-                if (zArr[i]) {
-                    zArr[i] = false;
-                    this.h--;
+            taskCompletionSource.trySetException(new CancellationException());
+        }
+    }
+
+    @Override
+    public final void onResult(Object obj) {
+        ky4 ky4Var = (ky4) obj;
+        TaskCompletionSource taskCompletionSource = this.b;
+        CancellationToken cancellationToken = this.a;
+        if (!cancellationToken.isCancellationRequested()) {
+            try {
+                String string = new JSONObject(((Bundle) ky4Var.a.a).getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON")).getJSONObject("data").getJSONObject("vp_token").getJSONArray("firebase").getString(0);
+                this.c.run();
+                TLRPC.TL_auth_finishFirebasePnvLogin tL_auth_finishFirebasePnvLogin = new TLRPC.TL_auth_finishFirebasePnvLogin();
+                tL_auth_finishFirebasePnvLogin.google_token = string;
+                int i = this.d;
+                vu2 vu2Var = new vu2(i, ConnectionsManager.getInstance(i).sendRequestTyped(tL_auth_finishFirebasePnvLogin, new pc((byte) 0), new gg2(cancellationToken, taskCompletionSource, (byte) 13), 8), (byte) 3);
+                Runnable[] runnableArr = this.e;
+                runnableArr[0] = vu2Var;
+                if (cancellationToken.isCancellationRequested()) {
+                    runnableArr[0].run();
                 }
-            } else if (!zArr[i]) {
-                zArr[i] = true;
-                this.h++;
+            } catch (Exception e) {
+                taskCompletionSource.trySetException(e);
             }
         }
-        this.d++;
-        this.c = j;
-    }
-
-    public final void c() {
-        this.d = 0L;
-        this.e = 0L;
-        this.f = 0L;
-        this.h = 0;
-        Arrays.fill(this.g, false);
     }
 }

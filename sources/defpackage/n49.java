@@ -1,20 +1,46 @@
 package defpackage;
-public final class n49 {
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final long f;
-    public final boolean g;
 
-    public n49(String str, String str2, boolean z, boolean z2, boolean z3, long j, boolean z4) {
-        this.a = str;
-        this.b = str2;
-        this.c = z;
-        this.d = z2;
-        this.e = z3;
-        this.f = j;
-        this.g = z4;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class n49 implements as7 {
+    public final int a;
+    public final TLRPC.Document b;
+    public final int c;
+    public final u65 d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
+
+    public n49(int i, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, int i2, u65 u65Var) {
+        this.a = i;
+        this.b = document;
+        this.c = i2;
+        this.d = u65Var;
+        es7.f(i).a(this, es7.Y1);
+        qe4.H(i);
+        if (!qe4.L(document, null, true, true).exists()) {
+            qe4.H(i).Z(document, tL_starGiftUnique, 3, 1);
+        }
+        a();
+    }
+
+    public final void a() {
+        if (!this.e && !this.f) {
+            qe4.H(this.a);
+            if (qe4.L(this.b, null, true, true).exists()) {
+                this.f = true;
+                es7.f(this.a).n(this, es7.Y1);
+                qe4.H(this.a);
+                Utilities.e.c(new ns8(this, qe4.L(this.b, null, true, true), (byte) 27));
+            }
+        }
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == es7.Y1) {
+            a();
+        }
     }
 }

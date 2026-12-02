@@ -1,15 +1,15 @@
 package defpackage;
+public final class hc8 implements ap7, oj {
+    public final rc8 a;
 
-import android.view.View;
-public final class hc8 extends View {
-    public int a;
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(zo8.E(2.0f, this.a, 1073741824), zo8.E(2.0f, this.a, 1073741824));
+    public hc8(rc8 rc8Var) {
+        this.a = rc8Var;
     }
 
-    public void setItemSize(int i) {
-        this.a = i;
+    @Override
+    public final void y(int i, int i2, boolean z) {
+        rc8 rc8Var = this.a;
+        rc8Var.A1.b(rc8Var.D1, z, i, 0L);
+        rc8Var.dismiss();
     }
 }

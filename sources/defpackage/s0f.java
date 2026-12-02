@@ -1,12 +1,11 @@
 package defpackage;
-public abstract class s0f {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == obj2) {
-            return true;
-        }
-        if (obj != null && obj.equals(obj2)) {
-            return true;
-        }
-        return false;
-    }
+
+import java.util.List;
+import java.util.RandomAccess;
+public interface s0f extends List, RandomAccess {
+    s0f zza(int i);
+
+    boolean zza();
+
+    void zzb();
 }

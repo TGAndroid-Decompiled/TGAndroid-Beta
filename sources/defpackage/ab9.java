@@ -1,50 +1,46 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class ab9 extends Drawable {
-    public final Paint a = new Paint(1);
-    public final View b;
-    final Path c;
-    public final RectF d;
-    public final ub9 e;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class ab9 {
+    public final int a;
+    public final TLRPC.InputPeer b;
+    public final int c;
+    public final byte[] d;
+    public final ua9 e;
+    public final qic f;
+    public String g;
+    public boolean h;
+    public boolean i;
+    public final ArrayList j = new ArrayList();
 
-    public ab9(ub9 ub9Var, View view, Path path, RectF rectF) {
-        this.e = ub9Var;
-        this.b = view;
-        this.c = path;
-        this.d = rectF;
+    public ab9(int i, TLRPC.InputPeer inputPeer, int i2, byte[] bArr, ua9 ua9Var, qic qicVar) {
+        this.a = i;
+        this.b = inputPeer;
+        this.c = i2;
+        this.d = bArr;
+        this.e = ua9Var;
+        this.f = qicVar;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        View view = this.b;
-        canvas.translate(-view.getX(), -view.getY());
-        canvas.clipPath(this.c);
-        int v0 = etb.v0(etb.d6, this.e.o2);
-        Paint paint = this.a;
-        paint.setColor(yn2.o(v0, paint.getAlpha()));
-        canvas.drawRect(this.d, paint);
-        canvas.restore();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void a() {
+        int i;
+        if (!this.h && !this.i) {
+            this.i = true;
+            TLRPC.TL_messages_getPollVotes tL_messages_getPollVotes = new TLRPC.TL_messages_getPollVotes();
+            String str = this.g;
+            if (str != null) {
+                i = 10;
+            } else {
+                i = 15;
+            }
+            tL_messages_getPollVotes.limit = i;
+            tL_messages_getPollVotes.peer = this.b;
+            tL_messages_getPollVotes.id = this.c;
+            tL_messages_getPollVotes.option = this.d;
+            tL_messages_getPollVotes.offset = str;
+            ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_getPollVotes, new pc((byte) 0), new va9(this, (byte) 1));
+        }
     }
 }

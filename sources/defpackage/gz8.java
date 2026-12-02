@@ -1,8 +1,28 @@
 package defpackage;
+public final class gz8 extends yd3 {
+    public final rla F;
 
-import android.view.Choreographer;
-public abstract class gz8 {
-    public static void a(Runnable runnable) {
-        Choreographer.getInstance().postFrameCallback(new ht4(runnable, (byte) 2));
+    public gz8(rla rlaVar) {
+        this.F = rlaVar;
+    }
+
+    @Override
+    public final void M() {
+        this.F.p();
+    }
+
+    @Override
+    public final void O() {
+        this.F.p();
+    }
+
+    @Override
+    public final void P(pd9 pd9Var) {
+        this.F.p();
+    }
+
+    @Override
+    public final void Q() {
+        this.F.p();
     }
 }

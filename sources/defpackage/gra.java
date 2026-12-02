@@ -1,86 +1,71 @@
 package defpackage;
 
-import android.net.Uri;
-public final class gra extends exb {
-    public static final Object r = new Object();
-    public final long e;
-    public final long f;
-    public final long g = -9223372036854775807L;
-    public final long h;
-    public final long i;
-    public final long j;
-    public final long k;
-    public final boolean l;
-    public final boolean m;
-    public final boolean n;
-    public final rcf o;
-    public final iw6 p;
-    public final cw6 q;
+import android.view.View;
+public final class gra implements xa6, ug3 {
+    public final View a;
+    public boolean b;
+    public float c = 1.0f;
+    public float d = 1.0f;
+    public float e = 1.0f;
 
-    static {
-        vv6 vv6Var = new vv6();
-        vv6Var.a = "SinglePeriodTimeline";
-        vv6Var.b = Uri.EMPTY;
-        vv6Var.a();
-    }
-
-    public gra(long j, long j2, long j3, long j4, long j5, long j6, boolean z, boolean z2, boolean z3, rcf rcfVar, iw6 iw6Var, cw6 cw6Var) {
-        this.e = j;
-        this.f = j2;
-        this.h = j3;
-        this.i = j4;
-        this.j = j5;
-        this.k = j6;
-        this.l = z;
-        this.m = z2;
-        this.n = z3;
-        this.o = rcfVar;
-        iw6Var.getClass();
-        this.p = iw6Var;
-        this.q = cw6Var;
+    public gra(View view) {
+        this.a = view;
     }
 
     @Override
-    public final int b(Object obj) {
-        if (r != obj) {
-            return -1;
+    public final void a() {
+        View view = this.a;
+        if (!hra.g(view)) {
+            if (view instanceof ira) {
+                ((ira) view).X();
+            } else {
+                view.setVisibility(8);
+            }
+            c(1.0f, 1.0f);
         }
+    }
+
+    @Override
+    public final int b(boolean z) {
         return 0;
     }
 
-    @Override
-    public final bxb f(int i, bxb bxbVar, boolean z) {
-        Object obj;
-        y1f.j(i, 1);
-        if (z) {
-            obj = r;
-        } else {
-            obj = null;
+    public final void c(float f, float f2) {
+        float f3 = this.c;
+        if (f3 == f && this.d == f2) {
+            return;
         }
-        Object obj2 = obj;
-        da daVar = da.c;
-        bxbVar.h(null, obj2, 0, this.h, -this.j, false);
-        return bxbVar;
+        int i = (f3 > 1.0f ? 1 : (f3 == 1.0f ? 0 : -1));
+        View view = this.a;
+        if (i == 0) {
+            this.e = view.getAlpha();
+        }
+        this.c = f;
+        this.d = f2;
+        view.setAlpha(this.e * f);
+        float min = Math.min(ol.S1(0.6f, 1.0f, f), f2);
+        view.setScaleX(min);
+        view.setScaleY(min);
+    }
+
+    public final boolean equals(Object obj) {
+        if ((obj instanceof gra) && ((gra) obj).a == this.a) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final int h() {
-        return 1;
+    public final int getHeight() {
+        return this.a.getMeasuredHeight();
     }
 
     @Override
-    public final Object l(int i) {
-        y1f.j(i, 1);
-        return r;
+    public final int getWidth() {
+        return hra.e(this.a);
     }
 
-    @Override
-    public final defpackage.dxb m(int r25, defpackage.dxb r26, long r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gra.m(int, dxb, long):dxb");
-    }
-
-    @Override
-    public final int o() {
-        return 1;
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

@@ -1,28 +1,31 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class o2c extends x1 {
-    public static final Parcelable.Creator<o2c> CREATOR = new w1((byte) 3);
-    public int c;
-    public boolean d;
-
-    public o2c(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        boolean z;
-        this.c = parcel.readInt();
-        if (parcel.readInt() != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.d = z;
+public enum o2c extends q2c {
+    public o2c() {
+        super("TagOpen", 7);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeInt(this.d ? 1 : 0);
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        char i = jl1Var.i();
+        if (i != '!') {
+            if (i != '/') {
+                if (i != '?') {
+                    if (jl1Var.o()) {
+                        a0cVar.d(true);
+                        a0cVar.c = q2c.r;
+                        return;
+                    }
+                    a0cVar.m(this);
+                    a0cVar.f('<');
+                    a0cVar.c = q2c.a;
+                    return;
+                }
+                a0cVar.a(q2c.g0);
+                return;
+            }
+            a0cVar.a(q2c.n);
+            return;
+        }
+        a0cVar.a(q2c.h0);
     }
 }

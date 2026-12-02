@@ -1,71 +1,49 @@
 package defpackage;
 
-import android.media.MediaFormat;
-import j$.util.DesugarCollections;
-import java.nio.ByteBuffer;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.Set;
-public final class sl2 {
-    public static final sl2 b = new sl2(new HashMap());
-    public final Map a;
+import java.util.ArrayList;
+import org.telegram.messenger.support.LongSparseIntArray;
+public final class sl2 implements Runnable {
+    public final byte a = 0;
+    public final boolean b;
+    public final int c;
+    public final long d;
+    public final int e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    public sl2(HashMap hashMap) {
-        this.a = DesugarCollections.unmodifiableMap(hashMap);
+    public sl2(bm2 bm2Var, long j, yl2 yl2Var, int i, int i2, boolean z, tp4 tp4Var) {
+        this.f = bm2Var;
+        this.d = j;
+        this.h = yl2Var;
+        this.c = i;
+        this.e = i2;
+        this.b = z;
+        this.n = tp4Var;
     }
 
-    public static vr9 a(MediaFormat mediaFormat, Set set) {
-        vr9 vr9Var = new vr9((byte) 22);
-        HashMap hashMap = (HashMap) vr9Var.b;
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            String str = (String) it.next();
-            if (mediaFormat.containsKey(str)) {
-                int valueTypeForKey = mediaFormat.getValueTypeForKey(str);
-                if (valueTypeForKey != 1) {
-                    if (valueTypeForKey != 2) {
-                        if (valueTypeForKey != 3) {
-                            if (valueTypeForKey != 4) {
-                                if (valueTypeForKey == 5) {
-                                    ByteBuffer byteBuffer = mediaFormat.getByteBuffer(str);
-                                    if (byteBuffer == null) {
-                                        hashMap.put(str, null);
-                                    } else {
-                                        ByteBuffer allocate = ByteBuffer.allocate(byteBuffer.remaining());
-                                        allocate.put(byteBuffer.duplicate());
-                                        allocate.flip();
-                                        hashMap.put(str, allocate);
-                                    }
-                                }
-                            } else {
-                                hashMap.put(str, mediaFormat.getString(str));
-                            }
-                        } else {
-                            hashMap.put(str, Float.valueOf(mediaFormat.getFloat(str)));
-                        }
-                    } else {
-                        hashMap.put(str, Long.valueOf(mediaFormat.getLong(str)));
-                    }
-                } else {
-                    hashMap.put(str, Integer.valueOf(mediaFormat.getInteger(str)));
-                }
-            }
-        }
-        return vr9Var;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sl2.run():void");
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof sl2)) {
-            return false;
-        }
-        return this.a.equals(((sl2) obj).a);
+    public sl2(hw6 hw6Var, boolean z, ArrayList arrayList, int i, long j, int i2, Runnable runnable) {
+        this.f = hw6Var;
+        this.b = z;
+        this.h = arrayList;
+        this.c = i;
+        this.d = j;
+        this.e = i2;
+        this.n = runnable;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    public sl2(fu7 fu7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, long j, int i, int i2, boolean z) {
+        this.f = fu7Var;
+        this.h = longSparseIntArray;
+        this.n = arrayList;
+        this.d = j;
+        this.c = i;
+        this.e = i2;
+        this.b = z;
     }
 }

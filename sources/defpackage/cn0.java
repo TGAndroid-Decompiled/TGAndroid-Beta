@@ -1,180 +1,85 @@
 package defpackage;
 
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.scilab.forge.jlatexmath.ParseException;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.voip.CallAudioDevice;
-import org.webrtc.CallSessionFileRotatingLogSink;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.audio.JavaAudioDeviceModule;
-public final class cn0 implements lu7, ed, uhc, zqa, ara, xz0, yra, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, ye9, vpa, coc, hb9, yl0, gj, nq5 {
-    public final byte a;
+import android.view.animation.Interpolator;
+public final class cn0 implements ta4 {
+    public final int a;
+    public final ta4 b;
+    public Interpolator c;
+    public long d;
+    public float e;
+    public boolean f;
+    public ua4 h;
 
-    public static RenderNode g(Object obj) {
-        return (RenderNode) obj;
-    }
-
-    public static Shader.TileMode h() {
-        return Shader.TileMode.DECAL;
-    }
-
-    public static void j(String str) {
-        throw new ParseException(str);
-    }
-
-    @Override
-    public final void a(View view, RectF rectF) {
-        view.invalidate();
+    public cn0(int i, ta4 ta4Var, Interpolator interpolator, long j, boolean z) {
+        float f;
+        this.a = i;
+        this.b = ta4Var;
+        this.c = interpolator;
+        this.d = j;
+        this.f = z;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        this.e = f;
     }
 
     @Override
-    public final float b(RecyclerView recyclerView) {
-        return xpa.j(recyclerView);
-    }
-
-    @Override
-    public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        Drawable t = imageReceiver.t();
-        if (t instanceof t69) {
-            t69 t69Var = (t69) t;
-            t69Var.K(0);
-            t69Var.stop();
-            t69Var.O(false, 0.0f);
+    public final void D(int i, float f, float f2, ua4 ua4Var) {
+        if (this.e != f) {
+            this.e = f;
+            this.b.D(this.a, f, -1.0f, null);
         }
     }
 
     @Override
-    public final String c(int i) {
-        return String.format("%02d", Integer.valueOf(i * 5));
+    public final void G(float f, int i) {
+        this.b.G(f, this.a);
     }
 
-    @Override
-    public final void mo25call() {
-        throw null;
-    }
-
-    @Override
-    public final void d(Object obj, float f) {
-        ix0 ix0Var = (ix0) obj;
-        ix0Var.c = f;
-        ix0Var.f.invalidate();
-        ix0Var.Y.setAlpha(f);
-        ix0Var.J();
-        ix0Var.H();
-    }
-
-    @Override
-    public final void dispose(long j) {
-        CallSessionFileRotatingLogSink.lambda$dispose$0(j);
-    }
-
-    @Override
-    public final Boolean e(hdc hdcVar, View view, Integer num, Float f, Float f2) {
-        byte b = this.a;
-        return Boolean.FALSE;
-    }
-
-    @Override
-    public final float get(Object obj) {
-        return ((ix0) obj).c;
-    }
-
-    @Override
-    public final RecyclerView i(View view) {
-        return ((qj1) view).a;
-    }
-
-    @Override
-    public final void l(int i) {
-        if (i == 0) {
-            wja.z(3);
-        } else if (i == 1) {
-            wja.z(0);
-        } else if (i == 2) {
-            wja.z(1);
-        } else if (i == 3) {
-            wja.z(2);
+    public final void a(boolean z, boolean z2) {
+        float f;
+        if (this.f != z || !z2) {
+            this.f = z;
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            ua4 ua4Var = this.h;
+            if (z2) {
+                if (ua4Var == null) {
+                    ua4 ua4Var2 = new ua4(0, this, this.c, this.d, this.e);
+                    this.h = ua4Var2;
+                    ua4Var = ua4Var2;
+                }
+                ua4Var.a(f);
+                return;
+            }
+            if (ua4Var != null) {
+                ua4Var.c(f);
+            }
+            float f2 = this.e;
+            if (f2 != f) {
+                int i = (f2 > f ? 1 : (f2 == f ? 0 : -1));
+                int i2 = this.a;
+                ta4 ta4Var = this.b;
+                if (i != 0) {
+                    this.e = f;
+                    ta4Var.D(i2, f, -1.0f, null);
+                }
+                ta4Var.G(f, i2);
+            }
         }
     }
 
-    @Override
-    public final int m(atb atbVar, boolean z) {
-        return Integer.MIN_VALUE;
+    public cn0(int i, ta4 ta4Var, j63 j63Var, long j) {
+        this(i, ta4Var, j63Var, j, false);
     }
 
-    @Override
-    public final void onWebRtcAudioRecordSamplesReady(JavaAudioDeviceModule.AudioSamples audioSamples) {
-        CallAudioDevice.lambda$createJavaModule$0(audioSamples);
-    }
-
-    @Override
-    public final void p(RecyclerView recyclerView) {
-        nm9.d(recyclerView);
-    }
-
-    @Override
-    public final void r(hd hdVar, int i) {
-        switch (this.a) {
-            case 1:
-                hdVar.dismiss();
-                return;
-            case 2:
-                hdVar.dismiss();
-                return;
-            case 6:
-                hdVar.dismiss();
-                return;
-            case 7:
-                hdVar.dismiss();
-                return;
-            case 14:
-                hdVar.dismiss();
-                return;
-            default:
-                hdVar.dismiss();
-                return;
-        }
-    }
-
-    @Override
-    public final void y(int i, int i2, boolean z) {
-        switch (this.a) {
-            case 27:
-                MediaController.z().F0(1, i, z, false);
-                return;
-            default:
-                MediaController.z().F0(1, i, z, false);
-                return;
-        }
-    }
-
-    public cn0(byte b) {
-        this.a = b;
-    }
-
-    public cn0(Object obj, byte b) {
-        this.a = b;
-    }
-
-    @Override
-    public final void cancel() {
-    }
-
-    @Override
-    public final void n() {
-    }
-
-    @Override
-    public final void L(ImageReceiver imageReceiver) {
-    }
-
-    @Override
-    public final void B0(int i, Drawable drawable) {
+    public cn0(long j, View view, Interpolator interpolator) {
+        this(0, new bn0(view), interpolator, j, false);
     }
 }

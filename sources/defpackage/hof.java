@@ -1,17 +1,26 @@
 package defpackage;
-public abstract class hof {
-    public static g9f a;
+public final class hof extends dnf implements Runnable {
+    public final Runnable n;
 
-    public static synchronized pnf a(smf smfVar) {
-        pnf pnfVar;
-        synchronized (hof.class) {
-            g9f g9fVar = a;
-            if (g9fVar == null) {
-                g9fVar = new g9f((byte) 3);
-                a = g9fVar;
+    public hof(Runnable runnable) {
+        runnable.getClass();
+        this.n = runnable;
+    }
+
+    @Override
+    public final String a() {
+        return jg4.y("task=[", this.n.toString(), "]");
+    }
+
+    @Override
+    public final void run() {
+        try {
+            this.n.run();
+        } catch (Error | RuntimeException e) {
+            if (dnf.f.f(this, null, new wmf(e))) {
+                dnf.g(this);
             }
-            pnfVar = (pnf) g9fVar.c(smfVar);
+            throw e;
         }
-        return pnfVar;
     }
 }

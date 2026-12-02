@@ -1,94 +1,108 @@
 package defpackage;
 
-import java.util.List;
-import org.json.JSONObject;
-public final class wi1 extends blb implements gu4 {
-    public final byte a;
-    public boolean b;
-    public Object c;
-    public final Object d;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.util.SparseIntArray;
+public final class wi1 implements stb {
+    public final xi1 a;
 
-    public wi1(Object obj, Object obj2, dy2 dy2Var, byte b) {
-        super(2, dy2Var);
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
+    public wi1(xi1 xi1Var) {
+        this.a = xi1Var;
     }
 
     @Override
-    public final dy2 create(Object obj, dy2 dy2Var) {
-        byte b = this.a;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                wi1 wi1Var = new wi1((xi1) obj2, dy2Var, (byte) 0);
-                wi1Var.c = obj;
-                return wi1Var;
-            case 1:
-                wi1 wi1Var2 = new wi1((xi1) obj2, dy2Var, (byte) 1);
-                wi1Var2.c = obj;
-                return wi1Var2;
-            case 2:
-                wi1 wi1Var3 = new wi1((k9a) obj2, dy2Var, (byte) 2);
-                wi1Var3.c = obj;
-                return wi1Var3;
-            case 3:
-                wi1 wi1Var4 = new wi1((List) obj2, dy2Var, (byte) 3);
-                wi1Var4.c = obj;
-                return wi1Var4;
-            case 4:
-                return new wi1((gu4) this.c, (q73) obj2, dy2Var, (byte) 4);
-            case 5:
-                wi1 wi1Var5 = new wi1((u93) obj2, dy2Var, (byte) 5);
-                wi1Var5.c = obj;
-                return wi1Var5;
-            case 6:
-                return new wi1((cy5) this.c, (st4) obj2, dy2Var, (byte) 6);
-            case 7:
-                wi1 wi1Var6 = new wi1((ue9) obj2, dy2Var, (byte) 7);
-                wi1Var6.c = obj;
-                return wi1Var6;
-            default:
-                wi1 wi1Var7 = new wi1((mo4) obj2, dy2Var, (byte) 8);
-                wi1Var7.c = obj;
-                return wi1Var7;
+    public final boolean b() {
+        return this.a.K;
+    }
+
+    @Override
+    public final void c(float f, float f2, int i, int i2) {
+        xtb.q(f, f2, i, i2);
+    }
+
+    @Override
+    public final ColorFilter d() {
+        return xtb.v3;
+    }
+
+    @Override
+    public final Paint e(String str) {
+        if (str.equals("paintDivider")) {
+            return this.a.z0;
+        }
+        return xtb.T0(str);
+    }
+
+    @Override
+    public final boolean f() {
+        return mka.C0;
+    }
+
+    @Override
+    public final int g(int i) {
+        return i(i);
+    }
+
+    @Override
+    public final Drawable getDrawable(String str) {
+        xi1 xi1Var = this.a;
+        Drawable drawable = xi1Var.y0;
+        Drawable drawable2 = xi1Var.x0;
+        if (str.equals("drawableMsgIn")) {
+            return xi1Var.t0;
+        }
+        if (str.equals("drawableMsgInSelected")) {
+            return xi1Var.u0;
+        }
+        if (str.equals("drawableMsgOut")) {
+            return xi1Var.v0;
+        }
+        if (str.equals("drawableMsgOutSelected")) {
+            return xi1Var.w0;
+        }
+        if (str.equals("drawableMsgOutCheckRead")) {
+            drawable2.setColorFilter(i(xtb.Cb), PorterDuff.Mode.MULTIPLY);
+            return drawable2;
+        } else if (str.equals("drawableMsgOutHalfCheck")) {
+            drawable.setColorFilter(i(xtb.Cb), PorterDuff.Mode.MULTIPLY);
+            return drawable;
+        } else {
+            stb stbVar = xi1Var.r0;
+            if (stbVar != null) {
+                return stbVar.getDrawable(str);
+            }
+            return xtb.P0(str);
         }
     }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        lec lecVar = lec.a;
-        switch (b) {
-            case 0:
-                return ((wi1) create((lt8) obj, (dy2) obj2)).invokeSuspend(lecVar);
-            case 1:
-                return ((wi1) create((mo4) obj, (dy2) obj2)).invokeSuspend(lecVar);
-            case 2:
-                return ((wi1) create((yy2) obj, (dy2) obj2)).invokeSuspend(lecVar);
-            case 3:
-                return ((wi1) create((x83) obj, (dy2) obj2)).invokeSuspend(lecVar);
-            case 4:
-                return ((wi1) create((yy2) obj, (dy2) obj2)).invokeSuspend(lecVar);
-            case 5:
-                return ((wi1) create((o67) obj, (dy2) obj2)).invokeSuspend(lecVar);
-            case 6:
-                return ((wi1) create((yy2) obj, (dy2) obj2)).invokeSuspend(lecVar);
-            case 7:
-                return ((wi1) create((JSONObject) obj, (dy2) obj2)).invokeSuspend(lecVar);
-            default:
-                return ((wi1) create(obj, (dy2) obj2)).invokeSuspend(lecVar);
-        }
+    public final boolean h() {
+        return false;
     }
 
     @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wi1.invokeSuspend(java.lang.Object):java.lang.Object");
+    public final int i(int i) {
+        xi1 xi1Var = this.a;
+        SparseIntArray sparseIntArray = xi1Var.s0;
+        int indexOfKey = sparseIntArray.indexOfKey(i);
+        if (indexOfKey >= 0) {
+            return sparseIntArray.valueAt(indexOfKey);
+        }
+        stb stbVar = xi1Var.r0;
+        if (stbVar != null) {
+            return stbVar.i(i);
+        }
+        return xtb.w0(null, i, false);
     }
 
-    public wi1(Object obj, dy2 dy2Var, byte b) {
-        super(2, dy2Var);
-        this.a = b;
-        this.d = obj;
+    @Override
+    public final int k(int i) {
+        return i(i);
+    }
+
+    @Override
+    public final void j(int i, int i2) {
     }
 }

@@ -1,27 +1,15 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.TextView;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
 public abstract class v5f {
-    public static t96 a(Context context, float f, int i, boolean z, atb atbVar) {
-        int i2 = etb.Xc;
-        t96 t96Var = new t96(context, null);
-        t96Var.setTextSize(1, f);
-        cub.X(t96Var, i, atbVar);
-        cub.G(t96Var, i2, atbVar);
-        if (z) {
-            t96Var.setTypeface(gl.o());
+    public static ArrayList a(wub wubVar, int... iArr) {
+        ArrayList arrayList = new ArrayList(iArr.length);
+        for (int i : iArr) {
+            arrayList.add(new xub((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, wubVar, i));
         }
-        return t96Var;
-    }
-
-    public static TextView b(Context context, float f, int i, boolean z, atb atbVar) {
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, f);
-        cub.X(textView, i, atbVar);
-        if (z) {
-            textView.setTypeface(gl.o());
-        }
-        return textView;
+        return arrayList;
     }
 }

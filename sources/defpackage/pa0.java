@@ -1,49 +1,49 @@
 package defpackage;
-public final class pa0 extends to7 {
-    public final so7 a;
-    public final ro7 b;
+public final class pa0 {
+    public static final pa0 f = new pa0(10485760, 200, 10000, 81920, 604800000);
+    public final long a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final int e;
 
-    public pa0(so7 so7Var, ro7 ro7Var) {
-        this.a = so7Var;
-        this.b = ro7Var;
+    public pa0(long j, int i, int i2, int i3, long j2) {
+        this.a = j;
+        this.b = i;
+        this.c = i2;
+        this.d = j2;
+        this.e = i3;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof to7) {
-            to7 to7Var = (to7) obj;
-            so7 so7Var = this.a;
-            if (so7Var != null ? so7Var.equals(((pa0) to7Var).a) : ((pa0) to7Var).a == null) {
-                ro7 ro7Var = this.b;
-                pa0 pa0Var = (pa0) to7Var;
-                if (ro7Var != null ? ro7Var.equals(pa0Var.b) : pa0Var.b == null) {
-                    return true;
-                }
+        if (obj instanceof pa0) {
+            pa0 pa0Var = (pa0) obj;
+            if (this.a == pa0Var.a && this.b == pa0Var.b && this.c == pa0Var.c && this.d == pa0Var.d && this.e == pa0Var.e) {
+                return true;
             }
         }
         return false;
     }
 
     public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        so7 so7Var = this.a;
-        if (so7Var == null) {
-            hashCode = 0;
-        } else {
-            hashCode = so7Var.hashCode();
-        }
-        int i2 = (hashCode ^ 1000003) * 1000003;
-        ro7 ro7Var = this.b;
-        if (ro7Var != null) {
-            i = ro7Var.hashCode();
-        }
-        return i2 ^ i;
+        long j = this.a;
+        long j2 = this.d;
+        return ((((((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.e;
     }
 
     public final String toString() {
-        return "NetworkConnectionInfo{networkType=" + this.a + ", mobileSubtype=" + this.b + "}";
+        StringBuilder sb = new StringBuilder("EventStoreConfig{maxStorageSizeInBytes=");
+        sb.append(this.a);
+        sb.append(", loadBatchSize=");
+        sb.append(this.b);
+        sb.append(", criticalSectionEnterTimeoutMs=");
+        sb.append(this.c);
+        sb.append(", eventCleanUpAge=");
+        sb.append(this.d);
+        sb.append(", maxBlobByteSizePerRow=");
+        return dn9.l(sb, this.e, "}");
     }
 }

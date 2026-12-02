@@ -1,64 +1,84 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class zv5 extends FrameLayout implements xsb {
-    public final ImageView a;
-    public final TextView b;
-    public final TextView c;
-    public int d;
-    public int e;
-    public final cw5 f;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class zv5 implements Runnable {
+    public final byte a;
+    public final f03 b;
+    public final String c;
 
-    public zv5(cw5 cw5Var, Context context) {
-        super(context);
-        this.f = cw5Var;
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setBackground(etb.L(46, etb.w0(null, etb.R7, false), etb.w0(null, etb.Y7, false)));
-        imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        imageView.setImageResource(2131231616);
-        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        addView(imageView, vxe.d(46, 46.0f, 19, 13.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        et2.s(textView, 1, 16.0f);
-        cub.X(textView, etb.G6, null);
-        addView(textView, vxe.d(-1, -2.0f, 51, 72.0f, 9.0f, 0.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        textView2.setTextSize(1, 14.0f);
-        cub.X(textView2, etb.y6, null);
-        addView(textView2, vxe.d(-1, -2.0f, 51, 72.0f, 32.0f, 0.0f, 0.0f));
+    public zv5(f03 f03Var, String str, byte b) {
+        this.a = b;
+        this.b = f03Var;
+        this.c = str;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(58.0f), 1073741824));
-    }
-
-    @Override
-    public final void updateColors() {
-        int w0 = etb.w0(null, etb.R7, false);
-        int w02 = etb.w0(null, etb.Y7, false);
-        ImageView imageView = this.a;
-        if (imageView != null) {
-            if (w0 != this.d || w02 != this.e) {
-                this.d = w0;
-                this.e = w02;
-                imageView.setBackground(etb.L(46, w0, w02));
-                invalidate();
-            }
+    public final void run() {
+        int i;
+        switch (this.a) {
+            case 0:
+                Utilities.g.c(new zv5(this.b, this.c, (byte) 1));
+                return;
+            default:
+                f03 f03Var = this.b;
+                String str = this.c;
+                aw5 aw5Var = (aw5) f03Var.c;
+                String lowerCase = str.trim().toLowerCase();
+                if (lowerCase.isEmpty()) {
+                    ArrayList arrayList = new ArrayList();
+                    ArrayList arrayList2 = new ArrayList();
+                    aw5Var.getClass();
+                    ol.d3(new ph4(aw5Var, arrayList, arrayList2, (byte) 28));
+                    return;
+                }
+                ?? r5 = 0;
+                String S0 = pf6.D0().S0(lowerCase, true, false);
+                if (lowerCase.equals(S0) || S0.isEmpty()) {
+                    S0 = null;
+                }
+                if (S0 != null) {
+                    i = 1;
+                } else {
+                    i = 0;
+                }
+                int i2 = i + 1;
+                String[] strArr = new String[i2];
+                strArr[0] = lowerCase;
+                if (S0 != null) {
+                    strArr[1] = S0;
+                }
+                ArrayList arrayList3 = new ArrayList();
+                ArrayList arrayList4 = new ArrayList();
+                int i3 = 0;
+                while (i3 < aw5Var.n.w.size()) {
+                    fx2 fx2Var = (fx2) aw5Var.n.w.get(i3);
+                    String lowerCase2 = ix2.m(r5, fx2Var.i, fx2Var.j).toLowerCase();
+                    String S02 = pf6.D0().S0(lowerCase2, true, r5);
+                    if (lowerCase2.equals(S02)) {
+                        S02 = null;
+                    }
+                    int i4 = r5;
+                    int i5 = i4;
+                    while (true) {
+                        if (i4 < i2) {
+                            String str2 = strArr[i4];
+                            if (lowerCase2.startsWith(str2) || dn9.t(" ", str2, lowerCase2) || (S02 != null && (S02.startsWith(str2) || dn9.t(" ", str2, S02)))) {
+                                i5 = 1;
+                            }
+                            if (i5 != 0) {
+                                arrayList4.add(ol.s0(fx2Var.i, fx2Var.j, str2));
+                                arrayList3.add(fx2Var);
+                            } else {
+                                i4++;
+                            }
+                        }
+                    }
+                    i3++;
+                    r5 = 0;
+                }
+                ol.d3(new ph4(aw5Var, arrayList3, arrayList4, (byte) 28));
+                return;
         }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

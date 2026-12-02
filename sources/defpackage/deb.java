@@ -1,15 +1,17 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class deb extends pc9 {
-    public final feb a;
+import android.content.Context;
+public final class deb extends fa6 {
+    public final feb u0;
 
-    public deb(feb febVar) {
-        this.a = febVar;
+    public deb(feb febVar, Context context, float f) {
+        super(context, f);
+        this.u0 = febVar;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        this.a.b.invalidate();
+    public final void invalidate() {
+        this.u0.d.invalidate();
+        super.invalidate();
     }
 }

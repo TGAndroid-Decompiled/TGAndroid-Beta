@@ -1,29 +1,23 @@
 package defpackage;
-public final class wi0 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public long d = 0;
-    public long e;
-    public long f;
-    public long g;
-    public long h;
 
-    public wi0(long j, long j2, long j3, long j4, long j5, long j6) {
-        this.a = j;
-        this.b = j2;
-        this.e = j3;
-        this.f = j4;
-        this.g = j5;
-        this.c = j6;
-        this.h = a(j2, 0L, j3, j4, j5, j6);
+import java.util.List;
+public final class wi0 implements zi0, r39 {
+    public final byte a;
+    public final aj0 b;
+
+    public wi0(aj0 aj0Var, byte b) {
+        this.a = b;
+        this.b = aj0Var;
     }
 
-    public static long a(long j, long j2, long j3, long j4, long j5, long j6) {
-        if (j4 + 1 < j5 && j2 + 1 < j3) {
-            long j7 = ((float) (j - j2)) * (((float) (j5 - j4)) / ((float) (j3 - j2)));
-            return mhc.j(((j7 + j4) - j6) - (j7 / 20), j4, j5 - 1);
-        }
-        return j4;
+    @Override
+    public final void a(ej0 ej0Var, List list) {
+        this.b.m(ej0Var, list, null);
+    }
+
+    @Override
+    public final void f(ej0 ej0Var, List list) {
+        byte b = this.a;
+        this.b.n(ej0Var, list);
     }
 }

@@ -1,31 +1,25 @@
 package defpackage;
-public final class v11 implements Runnable {
-    public final byte a;
-    public final l21 b;
+public final class v11 {
+    public static final v11 a;
+    public static final v11 b;
+    public static final v11 c;
+    public static final v11[] d;
 
-    public v11(l21 l21Var, byte b) {
-        this.a = b;
-        this.b = l21Var;
+    static {
+        ?? r0 = new Enum("SUSPEND", 0);
+        a = r0;
+        ?? r1 = new Enum("DROP_OLDEST", 1);
+        b = r1;
+        ?? r3 = new Enum("DROP_LATEST", 2);
+        c = r3;
+        d = new v11[]{r0, r1, r3};
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        l21 l21Var = this.b;
-        switch (b) {
-            case 0:
-                l21Var.onExitTransitionStart();
-                return;
-            case 1:
-                l21Var.onEnterTransitionStart();
-                return;
-            default:
-                try {
-                    l21Var.performHapticFeedback(3, 2);
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
-        }
+    public static v11 valueOf(String str) {
+        return (v11) Enum.valueOf(v11.class, str);
+    }
+
+    public static v11[] values() {
+        return (v11[]) d.clone();
     }
 }

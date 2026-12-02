@@ -1,22 +1,22 @@
 package defpackage;
-public final class eib implements i06 {
-    public static final eib a = new Object();
-    public static final gr8 b = new gr8("kotlin.String", fr8.f);
 
-    @Override
-    public final void b(m30 m30Var, Object obj) {
-        String str = (String) obj;
-        str.getClass();
-        m30Var.k(str);
-    }
-
-    @Override
-    public final Object c(qqf qqfVar) {
-        return qqfVar.m();
-    }
-
-    @Override
-    public final mda d() {
-        return b;
-    }
+import android.graphics.Paint;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+public final class eib {
+    public View a;
+    public ImageReceiver b;
+    public ImageReceiver c;
+    public q79 d;
+    public cib e;
+    public bib f;
+    public View g;
+    public float h;
+    public float i;
+    public Paint j;
+    public float k;
+    public ImageReceiver l;
+    public kcb m;
+    public boolean n;
+    public int o;
 }

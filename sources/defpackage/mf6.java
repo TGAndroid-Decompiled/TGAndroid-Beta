@@ -1,99 +1,141 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class mf6 implements RequestDelegate {
-    public final byte a;
-    public final zf6 b;
+import android.text.TextUtils;
+import java.io.File;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+public final class mf6 {
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public boolean g;
+    public int h;
+    public int i;
+    public boolean j;
+    public int k;
 
-    public mf6(zf6 zf6Var, byte b) {
-        this.a = b;
-        this.b = zf6Var;
+    public static mf6 a(String str) {
+        String str2;
+        String str3;
+        mf6 mf6Var = null;
+        mf6Var = null;
+        mf6Var = null;
+        if (str != null && str.length() != 0) {
+            String[] split = str.split("\\|");
+            if (split.length >= 4) {
+                ?? obj = new Object();
+                boolean z = false;
+                obj.a = split[0];
+                obj.b = split[1];
+                obj.c = split[2].toLowerCase();
+                obj.d = split[3];
+                if (split.length >= 5) {
+                    obj.h = Utilities.z(split[4]).intValue();
+                }
+                if (split.length >= 6) {
+                    str2 = split[5];
+                } else {
+                    str2 = "";
+                }
+                obj.e = str2;
+                if (split.length >= 7) {
+                    str3 = split[6];
+                } else {
+                    str3 = obj.c;
+                }
+                obj.f = str3;
+                if (split.length >= 8) {
+                    if (Utilities.z(split[7]).intValue() == 1) {
+                        z = true;
+                    }
+                    obj.g = z;
+                }
+                if (split.length >= 9) {
+                    obj.i = Utilities.z(split[8]).intValue();
+                }
+                if (split.length >= 10) {
+                    obj.k = Utilities.z(split[9]).intValue();
+                } else {
+                    obj.k = Integer.MAX_VALUE;
+                }
+                boolean isEmpty = TextUtils.isEmpty(obj.e);
+                mf6Var = obj;
+                if (!isEmpty) {
+                    obj.e = obj.e.replace("-", "_");
+                    mf6Var = obj;
+                }
+            }
+        }
+        return mf6Var;
     }
 
-    @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final zf6 zf6Var = this.b;
-        switch (b) {
-            case 0:
-                zf6Var.getClass();
-                gl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        zf6 zf6Var2 = zf6Var;
-                        switch (b2) {
-                            case 0:
-                                zf6Var2.b.b(false);
-                                if (tL_error2 != null) {
-                                    p31.e0(tL_error2);
-                                    return;
-                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                    psb.y(null, 2131743521, p31.b0(zf6Var2), null);
-                                    return;
-                                } else {
-                                    zf6Var2.finishFragment();
-                                    return;
-                                }
-                            default:
-                                if (tL_error2 != null) {
-                                    zf6Var2.b.b(false);
-                                    p31.e0(tL_error2);
-                                    return;
-                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                    zf6Var2.b.b(false);
-                                    psb.y(null, 2131743521, p31.b0(zf6Var2), null);
-                                    return;
-                                } else {
-                                    zf6Var2.finishFragment();
-                                    return;
-                                }
-                        }
-                    }
-                });
-                return;
-            default:
-                gl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        zf6 zf6Var2 = zf6Var;
-                        switch (b2) {
-                            case 0:
-                                zf6Var2.b.b(false);
-                                if (tL_error2 != null) {
-                                    p31.e0(tL_error2);
-                                    return;
-                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                    psb.y(null, 2131743521, p31.b0(zf6Var2), null);
-                                    return;
-                                } else {
-                                    zf6Var2.finishFragment();
-                                    return;
-                                }
-                            default:
-                                if (tL_error2 != null) {
-                                    zf6Var2.b.b(false);
-                                    p31.e0(tL_error2);
-                                    return;
-                                } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
-                                    zf6Var2.b.b(false);
-                                    psb.y(null, 2131743521, p31.b0(zf6Var2), null);
-                                    return;
-                                } else {
-                                    zf6Var2.finishFragment();
-                                    return;
-                                }
-                        }
-                    }
-                });
-                return;
+    public final String b() {
+        if (this.d != null && !i() && !j()) {
+            return "local_" + this.c;
         }
+        boolean j = j();
+        String str = this.c;
+        if (j) {
+            return z00.i("unofficial_", str);
+        }
+        return str;
+    }
+
+    public final String c() {
+        return this.c.replace("_", "-");
+    }
+
+    public final File d() {
+        if (j()) {
+            return new File(a.h(), z00.k(new StringBuilder("unofficial_base_"), this.c, ".xml"));
+        }
+        return null;
+    }
+
+    public final File e() {
+        if (i()) {
+            return new File(a.h(), z00.k(new StringBuilder("remote_"), this.c, ".xml"));
+        }
+        if (j()) {
+            return new File(a.h(), z00.k(new StringBuilder("unofficial_"), this.c, ".xml"));
+        }
+        if (!TextUtils.isEmpty(this.d)) {
+            return new File(this.d);
+        }
+        return null;
+    }
+
+    public final String f() {
+        String str = this.e;
+        if (str == null) {
+            str = "";
+        }
+        TextUtils.isEmpty(this.f);
+        return this.a + "|" + this.b + "|" + this.c + "|" + this.d + "|" + this.h + "|" + str + "|" + this.f + "|" + (this.g ? 1 : 0) + "|" + this.i + "|" + this.k;
+    }
+
+    public final boolean g() {
+        if (j() && !TextUtils.isEmpty(this.e) && !this.e.equals(this.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean h() {
+        if (!TextUtils.isEmpty(this.d) && !i() && !j()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean i() {
+        return "remote".equals(this.d);
+    }
+
+    public final boolean j() {
+        return "unofficial".equals(this.d);
     }
 }

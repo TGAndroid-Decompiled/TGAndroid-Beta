@@ -1,17 +1,21 @@
 package defpackage;
-public final class bp5 extends s25 {
-    @Override
-    public final ga4[] f() {
-        return bpd.c;
+
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+public abstract class bp5 extends mad {
+    public bp5() {
+        super("com.google.android.gms.common.api.internal.IStatusCallback", (byte) 1);
     }
 
-    @Override
-    public final boolean p() {
-        return true;
-    }
+    public abstract void T(Status status);
 
     @Override
-    public final boolean x() {
-        return true;
+    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
+        if (i == 1) {
+            ndd.d(parcel);
+            T((Status) ndd.a(parcel, Status.CREATOR));
+            return true;
+        }
+        return false;
     }
 }

@@ -1,65 +1,80 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
+import android.animation.ValueAnimator;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-public final class tp0 extends Drawable {
-    public final Paint a = new Paint(1);
-    public final RectF b = new RectF();
-    public final int c;
-    private final Path d;
-    public boolean e;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class tp0 {
+    public final Runnable a;
+    public boolean b;
+    public float c;
+    public int d;
+    public float e;
     public int f;
-    public final lm g;
-    public final lm h;
+    public int g;
+    public nqb h;
+    public TL_keyboard.KeyboardInlineButton i;
+    public fr0 j;
+    public dr0 k;
+    public boolean l;
+    public boolean m;
+    private final Path n = new Path();
+    public final Paint o = new Paint(1);
+    public final RectF p = new RectF();
+    public final float[] q = new float[8];
+    public ve6 r;
+    public eg0 s;
+    public Drawable t;
+    public dm u;
+    public boolean v;
+    public float w;
+    public ValueAnimator x;
 
-    public tp0(int i) {
-        Path path = new Path();
-        this.d = path;
-        rz rzVar = new rz(this, (byte) 20);
-        q53 q53Var = q53.h;
-        this.g = new lm(rzVar, 320L, q53Var, 0);
-        this.h = new lm(new rz(this, (byte) 20), 320L, q53Var, 0);
-        this.c = i;
-        path.moveTo(-gl.M(6.5f), 0.0f);
-        path.lineTo(gl.M(6.5f), 0.0f);
-        path.lineTo(0.0f, -gl.M(6.16f));
-        path.close();
+    public tp0(Runnable runnable) {
+        this.a = runnable;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        rectF.inset(gl.M(8.0f), gl.M(8.0f));
-        float f = this.c;
-        Paint paint = this.a;
-        canvas.drawRoundRect(rectF, f, f, paint);
-        float d = this.g.d(this.e);
-        float M = (rectF.right + gl.M(8.0f)) - this.h.e(false, this.f);
-        if (d > 0.0f) {
-            canvas.save();
-            canvas.translate(M, nf4.A(1.0f, d, gl.M(6.16f), gl.M(8.0f)));
-            canvas.drawPath(this.d, paint);
-            canvas.restore();
+    public final boolean a(android.graphics.Canvas r18, android.graphics.RectF r19, boolean r20, boolean r21, boolean r22, defpackage.stb r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tp0.a(android.graphics.Canvas, android.graphics.RectF, boolean, boolean, boolean, stb):boolean");
+    }
+
+    public final float b() {
+        if (this.v) {
+            float f = this.w;
+            if (f != 1.0f) {
+                float min = (Math.min(40.0f, 1000.0f / ol.r) / 100.0f) + f;
+                this.w = min;
+                this.w = Utilities.i(min, 1.0f, 0.0f);
+                this.a.run();
+            }
         }
+        return jg4.A(1.0f, this.w, 0.04f, 0.96f);
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void c(boolean z) {
+        ValueAnimator valueAnimator;
+        if (this.v != z) {
+            this.v = z;
+            this.a.run();
+            if (z && (valueAnimator = this.x) != null) {
+                valueAnimator.removeAllListeners();
+                this.x.cancel();
+            }
+            if (!z) {
+                float f = this.w;
+                if (f != 0.0f) {
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                    this.x = ofFloat;
+                    ofFloat.addUpdateListener(new g0(this, (byte) 17));
+                    this.x.addListener(new h0(this, (byte) 24));
+                    z00.o(2.0f, this.x);
+                    this.x.setDuration(350L);
+                    this.x.start();
+                }
+            }
+        }
     }
 }

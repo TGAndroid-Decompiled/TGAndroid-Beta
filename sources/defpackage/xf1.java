@@ -1,5 +1,5 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public final class xf1 extends TLRPC.ChannelParticipant {
+public final class xf1 {
+    public static final xf1 a = new Object();
+    public static final int b = (int) m6f.a("kotlinx.coroutines.channels.defaultBuffer", 64, 1, 2147483646);
 }

@@ -1,67 +1,93 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class b48 implements Runnable {
-    public final byte a;
-    public final l58 b;
+import android.content.Context;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class b48 extends FrameLayout {
+    public final ImageView a;
+    public final TextView b;
+    public final TextView c;
 
-    public b48(l58 l58Var, byte b) {
-        this.a = b;
-        this.b = l58Var;
+    public b48(Context context) {
+        super(context);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131231195);
+        addView(imageView, tye.e(-1, -1, 119));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTypeface(ol.o());
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 26.0f);
+        textView.setGravity(17);
+        addView(textView, tye.d(-1, -2.0f, 17, 0.0f, -5.33f, 0.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        textView2.setTypeface(ol.o());
+        textView2.setTextSize(1, 10.0f);
+        textView2.setTextColor(Integer.MAX_VALUE);
+        textView2.setGravity(17);
+        addView(textView2, tye.d(-1, -2.0f, 17, 0.0f, 14.0f, 0.0f, 0.0f));
     }
 
     @Override
-    public final void run() {
-        ViewGroup viewGroup;
-        byte b = this.a;
-        int i = 0;
-        l58 l58Var = this.b;
-        switch (b) {
-            case 0:
-                ViewGroup[] viewGroupArr = l58Var.a0;
-                if (viewGroupArr != null && (viewGroup = viewGroupArr[0]) != null && viewGroup.getVisibility() == 0) {
-                    l58Var.Z[0].requestFocus();
-                    gl.F3(l58Var.Z[0]);
-                    return;
-                }
-                return;
-            case 1:
-                l58Var.presentFragment(l58Var.i1, true);
-                l58Var.i1 = null;
-                return;
-            case 2:
-                EditTextBoldCursor[] editTextBoldCursorArr = l58Var.b0;
-                if (editTextBoldCursorArr != null) {
-                    l58Var.L1(editTextBoldCursorArr[0]);
-                    return;
-                }
-                return;
-            case 3:
-                gl.F3(l58Var.Z[2]);
-                return;
-            case 4:
-                l58Var.A1();
-                return;
-            case 5:
-                break;
-            default:
-                l58Var.finishFragment();
-                return;
-        }
-        while (i < l58Var.d0.getChildCount()) {
-            View childAt = l58Var.d0.getChildAt(i);
-            if (childAt instanceof k58) {
-                l58Var.d0.removeView(childAt);
-                i--;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Button");
+    }
+
+    public void setImage(int i) {
+        ImageView imageView = this.a;
+        imageView.setVisibility(0);
+        this.b.setVisibility(8);
+        this.c.setVisibility(8);
+        imageView.setImageResource(i);
+    }
+
+    public void setNum(int i) {
+        String str;
+        this.a.setVisibility(8);
+        TextView textView = this.b;
+        textView.setVisibility(0);
+        TextView textView2 = this.c;
+        textView2.setVisibility(0);
+        textView.setText(String.valueOf(i));
+        if (i != 0) {
+            switch (i) {
+                case 2:
+                    str = "ABC";
+                    break;
+                case 3:
+                    str = "DEF";
+                    break;
+                case 4:
+                    str = "GHI";
+                    break;
+                case 5:
+                    str = "JKL";
+                    break;
+                case 6:
+                    str = "MNO";
+                    break;
+                case 7:
+                    str = "PQRS";
+                    break;
+                case 8:
+                    str = "TUV";
+                    break;
+                case 9:
+                    str = "WXYZ";
+                    break;
+                default:
+                    str = "";
+                    break;
             }
-            i++;
+        } else {
+            str = "+";
         }
-        l58Var.A1();
-        l58Var.r1.clear();
-        l58Var.q1.clear();
-        l58Var.E.values.clear();
-        l58Var.U1();
+        textView2.setText(str);
     }
 }

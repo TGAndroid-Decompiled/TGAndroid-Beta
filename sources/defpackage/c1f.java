@@ -1,79 +1,17 @@
 package defpackage;
-public abstract class c1f {
-    public static boolean a(int i, CharSequence charSequence) {
-        if (i < charSequence.length()) {
-            char charAt = charSequence.charAt(i);
-            switch (charAt) {
-                case '!':
-                case '\"':
-                case '#':
-                case '$':
-                case '%':
-                case '&':
-                case '\'':
-                case '(':
-                case ')':
-                case '*':
-                case '+':
-                case ',':
-                case '-':
-                case '.':
-                case '/':
-                    return true;
-                default:
-                    switch (charAt) {
-                        case ':':
-                        case ';':
-                        case '<':
-                        case '=':
-                        case '>':
-                        case '?':
-                        case '@':
-                            return true;
-                        default:
-                            switch (charAt) {
-                                case '[':
-                                case '\\':
-                                case ']':
-                                case '^':
-                                case '_':
-                                case '`':
-                                    return true;
-                                default:
-                                    switch (charAt) {
-                                        case '{':
-                                        case '|':
-                                        case '}':
-                                        case '~':
-                                            return true;
-                                        default:
-                                            return false;
-                                    }
-                            }
-                    }
-            }
-        }
-        return false;
+public final class c1f implements xv7 {
+    public static final c1f a = new Object();
+
+    static {
+        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 4)), 5)), 6)));
     }
 
-    public static int b(char c, String str, int i, int i2) {
-        while (i < i2) {
-            if (str.charAt(i) != c) {
-                return i;
-            }
-            i++;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-        return i2;
-    }
-
-    public static int c(int i, int i2, CharSequence charSequence) {
-        while (i < i2) {
-            char charAt = charSequence.charAt(i);
-            if (charAt != '\t' && charAt != ' ') {
-                return i;
-            }
-            i++;
-        }
-        return i2;
+        throw new ClassCastException();
     }
 }

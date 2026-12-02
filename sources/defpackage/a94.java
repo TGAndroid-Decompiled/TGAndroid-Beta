@@ -1,14 +1,24 @@
 package defpackage;
-public abstract class a94 {
-    public static final Class a;
+public final class a94 {
+    public boolean a;
+    public tk8 b;
+    public int c;
+    public boolean d;
+    public byte e;
 
-    static {
-        Class<?> cls;
-        try {
-            cls = Class.forName("androidx.datastore.preferences.protobuf.ExtensionRegistry");
-        } catch (ClassNotFoundException unused) {
-            cls = null;
+    public a94(tk8 tk8Var) {
+        this.b = tk8Var;
+    }
+
+    public final void a(int i) {
+        boolean z;
+        boolean z2 = this.a;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        a = cls;
+        this.a = z2 | z;
+        this.c += i;
     }
 }

@@ -1,110 +1,117 @@
 package defpackage;
 
-import android.app.Activity;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-public abstract class di5 extends qec {
-    public final int Q;
-    public final ArrayList R;
-    public boolean S;
-    public sab T;
-    public boolean U;
-    public boolean V;
-    public int W;
-    public int X;
-    public boolean Y;
-    public int Z;
-    public String a0;
-    public String b0;
-    public int c0;
-    public j95 d0;
-    public final boolean[] e0;
+import j$.util.DesugarCollections;
+import java.io.UnsupportedEncodingException;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
+public final class di5 extends h2 {
+    public static final gj4 E;
+    public static final gj4 F;
+    public static final gj4 G;
+    public static final gj4 x;
+    public static final gj4 y;
+    public String e;
+    public String f;
+    public long h;
+    public long n;
+    public long r;
+    public boolean s;
+    public long w;
 
-    public di5(ub9 ub9Var, Activity activity, int i) {
-        super(ub9Var, activity, i, 0, false, null, null);
-        this.R = new ArrayList();
-        this.W = 0;
-        this.X = -1;
-        this.e0 = new boolean[1];
-        this.w = new ew4(this, (byte) 12);
-        this.Q = i;
+    static {
+        va4 va4Var = new va4(di5.class, "HandlerBox.java");
+        x = va4Var.e(va4Var.d("getHandlerType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        y = va4Var.e(va4Var.d("setName", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "name", "void"));
+        E = va4Var.e(va4Var.d("setHandlerType", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "handlerType", "void"));
+        F = va4Var.e(va4Var.d("getName", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        va4Var.e(va4Var.d("getHumanReadableTrackType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        G = va4Var.e(va4Var.d("toString", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        HashMap hashMap = new HashMap();
+        hashMap.put("odsm", "ObjectDescriptorStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("crsm", "ClockReferenceStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("sdsm", "SceneDescriptionStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("m7sm", "MPEG7Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("ocsm", "ObjectContentInfoStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("ipsm", "IPMP Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("mjsm", "MPEG-J Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("mdir", "Apple Meta Data iTunes Reader");
+        hashMap.put("mp7b", "MPEG-7 binary XML");
+        hashMap.put("mp7t", "MPEG-7 XML");
+        hashMap.put("vide", "Video Track");
+        hashMap.put("soun", "Sound Track");
+        hashMap.put("hint", "Hint Track");
+        hashMap.put("appl", "Apple specific");
+        hashMap.put("meta", "Timed Metadata track - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        DesugarCollections.unmodifiableMap(hashMap);
     }
 
-    public static String Y(String str, boolean[] zArr) {
-        boolean z;
-        if (zArr != null) {
-            zArr[0] = false;
-        }
-        if (str != null && !str.isEmpty()) {
-            String trim = str.trim();
-            if (trim.length() > 1) {
-                if ((trim.charAt(0) == '#' || trim.charAt(0) == '$') && trim.indexOf(64) < 0) {
-                    if (zArr != null) {
-                        if (trim.charAt(0) == '$') {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        zArr[0] = z;
-                    }
-                    return trim.substring(1);
-                }
-                return null;
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public final void W() {
-        sab sabVar = this.T;
-        if (sabVar != null && sabVar.I != 0) {
-            ConnectionsManager.getInstance(sabVar.c).cancelRequest(sabVar.I, true);
-            sabVar.I = 0;
-        }
-        this.S = false;
-        if (this.X >= 0) {
-            ConnectionsManager.getInstance(this.Q).cancelRequest(this.X, true);
-            this.X = -1;
-        }
-        gl.r(this.d0);
-        this.W++;
-        this.V = false;
-    }
-
-    public final void X() {
-        ub9 ub9Var;
-        if (!TextUtils.isEmpty(this.a0) && !this.Y && !this.V && (ub9Var = this.d) != null) {
-            for (int i = 0; i < ub9Var.getChildCount(); i++) {
-                if (ub9Var.getChildAt(i) instanceof rm4) {
-                    Z(this.a0);
+    @Override
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.w = vwe.g(byteBuffer);
+        this.e = vwe.b(byteBuffer);
+        this.h = vwe.g(byteBuffer);
+        this.n = vwe.g(byteBuffer);
+        this.r = vwe.g(byteBuffer);
+        if (byteBuffer.remaining() > 0) {
+            byte[] bArr = new byte[byteBuffer.remaining()];
+            byteBuffer.get(bArr);
+            try {
+                String str = new String(bArr, "UTF-8");
+                this.f = str;
+                if (str.endsWith("\u0000")) {
+                    this.f = wt2.n(1, 0, this.f);
+                    this.s = true;
                     return;
                 }
+                this.s = false;
+                return;
+            } catch (UnsupportedEncodingException e) {
+                throw new Error(e);
             }
+        }
+        this.s = false;
+    }
+
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt((int) this.w);
+        byteBuffer.put(mx5.d(this.e));
+        byteBuffer.putInt((int) this.h);
+        byteBuffer.putInt((int) this.n);
+        byteBuffer.putInt((int) this.r);
+        String str = this.f;
+        if (str != null) {
+            byteBuffer.put(f9f.a(str));
+        }
+        if (this.s) {
+            byteBuffer.put((byte) 0);
         }
     }
 
-    public final void Z(String str) {
-        this.a0 = str;
-        String Y = Y(str, this.e0);
-        if (!TextUtils.equals(this.b0, Y)) {
-            this.R.clear();
-            this.Y = false;
-            this.Z = 0;
-            W();
-        } else if (this.V) {
-            return;
+    @Override
+    public final long getContentSize() {
+        int b;
+        boolean z = this.s;
+        String str = this.f;
+        if (z) {
+            b = f9f.b(str) + 25;
+        } else {
+            b = f9f.b(str) + 24;
         }
-        int i = this.W + 1;
-        this.W = i;
-        if (Y == null) {
-            return;
-        }
-        this.V = true;
-        O(true);
-        j95 j95Var = new j95(this, i, Y, (byte) 2);
-        this.d0 = j95Var;
-        gl.e3(j95Var, 300L);
+        return b;
+    }
+
+    public final String toString() {
+        d5d b = va4.b(G, this, this);
+        kh9.a().getClass();
+        kh9.b(b);
+        StringBuilder sb = new StringBuilder("HandlerBox[handlerType=");
+        cq1.r(va4.b(x, this, this));
+        sb.append(this.e);
+        sb.append(";name=");
+        cq1.r(va4.b(F, this, this));
+        return z00.k(sb, this.f, "]");
     }
 }

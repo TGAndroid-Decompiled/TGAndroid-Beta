@@ -1,19 +1,31 @@
 package defpackage;
-public final class qq extends xl6 {
-    public final rq f;
 
-    public qq(rq rqVar) {
-        super(rqVar, (byte) 5);
-        this.f = rqVar;
-    }
+import android.graphics.drawable.Drawable;
+import android.widget.ListAdapter;
+public interface qq {
+    boolean a();
 
-    @Override
-    public final void Z(int i) {
-        super/*android.widget.TextView*/.setLastBaselineToBottomHeight(i);
-    }
+    int b();
 
-    @Override
-    public final void p0(int i) {
-        super/*android.widget.TextView*/.setFirstBaselineToTopHeight(i);
-    }
+    void c(int i);
+
+    CharSequence d();
+
+    void dismiss();
+
+    Drawable f();
+
+    void i(CharSequence charSequence);
+
+    void j(Drawable drawable);
+
+    void k(int i);
+
+    void l(int i);
+
+    void m(int i, int i2);
+
+    int n();
+
+    void p(ListAdapter listAdapter);
 }

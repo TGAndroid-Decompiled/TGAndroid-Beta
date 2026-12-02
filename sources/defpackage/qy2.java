@@ -1,10 +1,15 @@
 package defpackage;
-public interface qy2 {
-    Object fold(Object obj, gu4 gu4Var);
+public final class qy2 implements Runnable {
+    public final boolean a;
+    public final sy2 b;
 
-    oy2 get(py2 py2Var);
+    public qy2(sy2 sy2Var, boolean z) {
+        this.b = sy2Var;
+        this.a = z;
+    }
 
-    qy2 minusKey(py2 py2Var);
-
-    qy2 plus(qy2 qy2Var);
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qy2.run():void");
+    }
 }

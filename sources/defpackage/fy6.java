@@ -1,51 +1,57 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.content.res.Configuration;
-public class fy6 extends yg3 {
-    public boolean B0 = false;
-    public cp C0;
-    public gz6 D0;
+import android.media.MediaRouter2$RouteCallback;
+import java.util.List;
+public final class fy6 extends MediaRouter2$RouteCallback {
+    public final byte a;
+    public final hy6 b;
 
-    public fy6() {
-        this.r0 = true;
-        Dialog dialog = this.w0;
-        if (dialog != null) {
-            dialog.setCancelable(true);
+    public fy6(hy6 hy6Var, byte b) {
+        this.a = b;
+        this.b = hy6Var;
+    }
+
+    public final void onRoutesAdded(List list) {
+        switch (this.a) {
+            case 0:
+                this.b.q();
+                return;
+            default:
+                super.onRoutesAdded(list);
+                return;
         }
     }
 
-    @Override
-    public final void I() {
-        super.I();
-        cp cpVar = this.C0;
-        if (cpVar != null && !this.B0) {
-            ((ey6) cpVar).i(false);
+    public final void onRoutesChanged(List list) {
+        switch (this.a) {
+            case 0:
+                this.b.q();
+                return;
+            default:
+                super.onRoutesChanged(list);
+                return;
         }
     }
 
-    @Override
-    public final Dialog P() {
-        if (this.B0) {
-            zy6 zy6Var = new zy6(n());
-            this.C0 = zy6Var;
-            zy6Var.i(this.D0);
-        } else {
-            this.C0 = new ey6(n());
+    public final void onRoutesRemoved(List list) {
+        switch (this.a) {
+            case 0:
+                this.b.q();
+                return;
+            default:
+                super.onRoutesRemoved(list);
+                return;
         }
-        return this.C0;
     }
 
-    @Override
-    public final void onConfigurationChanged(Configuration configuration) {
-        this.V = true;
-        cp cpVar = this.C0;
-        if (cpVar != null) {
-            if (this.B0) {
-                ((zy6) cpVar).j();
-            } else {
-                ((ey6) cpVar).s();
-            }
+    public final void onRoutesUpdated(List list) {
+        switch (this.a) {
+            case 1:
+                this.b.q();
+                return;
+            default:
+                super.onRoutesUpdated(list);
+                return;
         }
     }
 }

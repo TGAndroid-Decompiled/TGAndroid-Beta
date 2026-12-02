@@ -1,12 +1,12 @@
 package defpackage;
-
-import java.util.List;
-public interface o1f extends List {
-    Object d(int i);
-
-    void e(bte bteVar);
-
-    List zzd();
-
-    o1f zze();
+public abstract class o1f {
+    public static boolean a(Object obj, Object obj2) {
+        if (obj != obj2) {
+            if (obj == null || !obj.equals(obj2)) {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
 }

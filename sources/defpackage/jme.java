@@ -1,30 +1,20 @@
 package defpackage;
-public enum jme implements lye {
-    UNRECOGNIZED(0),
-    CODE_128(1),
-    CODE_39(2),
-    CODE_93(3),
-    CODABAR(4),
-    DATA_MATRIX(5),
-    EAN_13(6),
-    EAN_8(7),
-    ITF(8),
-    QR_CODE(9),
-    UPC_A(10),
-    UPC_E(11),
-    PDF417(12),
-    AZTEC(13),
-    DATABAR(14),
-    TEZ_CODE(16);
-    
-    public final byte a;
+public interface jme {
+    void a(Object obj, byte[] bArr, int i, int i2, op6 op6Var);
 
-    jme(int i) {
-        this.a = i;
-    }
+    boolean b(lde ldeVar, lde ldeVar2);
 
-    @Override
-    public final String toString() {
-        return "<" + jme.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
-    }
+    int c(lde ldeVar);
+
+    boolean d(Object obj);
+
+    int e(lde ldeVar);
+
+    void f(Object obj, hxd hxdVar);
+
+    lde zze();
+
+    void zzf(Object obj);
+
+    void zzg(Object obj, Object obj2);
 }

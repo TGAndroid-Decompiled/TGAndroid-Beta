@@ -1,272 +1,233 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class of7 {
-    public final long a;
-    public boolean e;
-    public final fg7 h;
-    public final ArrayList b = new ArrayList();
-    public boolean c = true;
-    public boolean d = false;
-    public int f = -1;
-    public int g = -1;
+import android.content.Context;
+import android.graphics.RectF;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.telephony.TelephonyManager;
+import android.text.TextUtils;
+import android.view.ViewGroup;
+import java.util.Locale;
+import org.telegram.messenger.MusicPlayerService;
+import org.telegram.messenger.a;
+import org.telegram.messenger.video.OldVideoPlayerRewinder;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.NotificationsSettingsActivity;
+import org.telegram.ui.PasscodeActivity;
+import org.telegram.ui.PasskeysActivity;
+public final class of7 implements Runnable {
+    public final byte a;
+    public final Object b;
 
-    public of7(fg7 fg7Var, long j) {
-        this.h = fg7Var;
-        this.a = j;
+    public of7(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a(final int i, final int i2) {
-        if (!this.e && i2 > 0 && i >= 0) {
-            if (i2 != this.g || i != this.f) {
-                this.e = true;
-                this.f = i;
-                this.g = i2;
-                long j = this.a;
-                int i3 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                fg7 fg7Var = this.h;
-                if (i3 >= 0) {
-                    TLRPC.User X1 = fg7Var.X1(Long.valueOf(j));
-                    if (X1 == null) {
-                        this.e = false;
-                        return;
-                    }
-                    TLRPC.TL_photos_getUserPhotos tL_photos_getUserPhotos = new TLRPC.TL_photos_getUserPhotos();
-                    tL_photos_getUserPhotos.offset = i;
-                    tL_photos_getUserPhotos.limit = i2;
-                    tL_photos_getUserPhotos.max_id = 0L;
-                    tL_photos_getUserPhotos.user_id = fg7Var.q1(X1);
-                    fg7Var.getConnectionsManager().sendRequest(tL_photos_getUserPhotos, new RequestDelegate(this) {
-                        public final of7 b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override
-                        public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                            switch (r4) {
-                                case 0:
-                                    if (tL_error == null) {
-                                        TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) tLObject;
-                                        of7 of7Var = this.b;
-                                        of7Var.h.getMessagesStorage().n1(photos_photos.users, null, true, true);
-                                        gl.d3(new oq1(of7Var, photos_photos, i, i2, (byte) 8));
-                                        return;
-                                    }
-                                    return;
-                                default:
-                                    if (tL_error == null) {
-                                        TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                                        of7 of7Var2 = this.b;
-                                        of7Var2.h.getMessagesStorage().n1(messages_messages.users, messages_messages.chats, true, true);
-                                        gl.d3(new oq1(of7Var2, messages_messages, i, i2, (byte) 9));
-                                        return;
-                                    }
-                                    return;
-                            }
-                        }
-                    });
+    @Override
+    public final void run() {
+        int i;
+        String d;
+        TelephonyManager telephonyManager;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((ho1) obj).run();
+                return;
+            case 1:
+                lbb lbbVar = ((dh7) obj).E;
+                if (lbbVar != null) {
+                    lbbVar.p(3, true);
                     return;
                 }
-                TLRPC.TL_messages_search tL_messages_search = new TLRPC.TL_messages_search();
-                tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterChatPhotos();
-                tL_messages_search.add_offset = i;
-                tL_messages_search.limit = i2;
-                tL_messages_search.offset_id = 0;
-                tL_messages_search.q = "";
-                tL_messages_search.peer = fg7Var.j1(j);
-                fg7Var.getConnectionsManager().sendRequest(tL_messages_search, new RequestDelegate(this) {
-                    public final of7 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        switch (r4) {
-                            case 0:
-                                if (tL_error == null) {
-                                    TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) tLObject;
-                                    of7 of7Var = this.b;
-                                    of7Var.h.getMessagesStorage().n1(photos_photos.users, null, true, true);
-                                    gl.d3(new oq1(of7Var, photos_photos, i, i2, (byte) 8));
+                return;
+            case 2:
+                ((jg2) obj).a(null);
+                return;
+            case 3:
+                ((pl7) obj).invalidateSelf();
+                return;
+            case 4:
+                kgb kgbVar = (kgb) obj;
+                if (kgbVar.J) {
+                    kgbVar.J = false;
+                    kgbVar.invalidate();
+                    return;
+                }
+                return;
+            case 5:
+                ((MusicPlayerService) obj).stopSelf();
+                return;
+            case 6:
+                ((wn7) obj).invalidateSelf();
+                return;
+            case 7:
+                lp7 lp7Var = (lp7) obj;
+                jc3 jc3Var = (jc3) lp7Var.a.get();
+                if (jc3Var != null) {
+                    int h = lp7Var.c.h();
+                    kc3 kc3Var = jc3Var.a;
+                    synchronized (kc3Var) {
+                        int i2 = kc3Var.n;
+                        if (i2 == 0 || kc3Var.e) {
+                            if (i2 != h || kc3Var.o == null) {
+                                kc3Var.n = h;
+                                if (h != 1 && h != 0 && h != 8) {
+                                    if (kc3Var.o == null) {
+                                        Context context = kc3Var.a;
+                                        String str = hic.a;
+                                        if (context != null && (telephonyManager = (TelephonyManager) context.getSystemService("phone")) != null) {
+                                            String networkCountryIso = telephonyManager.getNetworkCountryIso();
+                                            if (!TextUtils.isEmpty(networkCountryIso)) {
+                                                d = hyd.d(networkCountryIso);
+                                                kc3Var.o = d;
+                                            }
+                                        }
+                                        d = hyd.d(Locale.getDefault().getCountry());
+                                        kc3Var.o = d;
+                                    }
+                                    kc3Var.l = kc3Var.c(h);
+                                    kc3Var.d.getClass();
+                                    long elapsedRealtime = SystemClock.elapsedRealtime();
+                                    if (kc3Var.g > 0) {
+                                        i = (int) (elapsedRealtime - kc3Var.h);
+                                    } else {
+                                        i = 0;
+                                    }
+                                    kc3Var.e(kc3Var.i, i, kc3Var.l);
+                                    kc3Var.h = elapsedRealtime;
+                                    kc3Var.i = 0L;
+                                    kc3Var.k = 0L;
+                                    kc3Var.j = 0L;
+                                    ata ataVar = kc3Var.f;
+                                    ataVar.a.clear();
+                                    ataVar.c = -1;
+                                    ataVar.d = 0;
+                                    ataVar.e = 0;
                                     return;
                                 }
                                 return;
-                            default:
-                                if (tL_error == null) {
-                                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                                    of7 of7Var2 = this.b;
-                                    of7Var2.h.getMessagesStorage().n1(messages_messages.users, messages_messages.chats, true, true);
-                                    gl.d3(new oq1(of7Var2, messages_messages, i, i2, (byte) 9));
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-            }
-        }
-    }
-
-    public final void b(int i, boolean z) {
-        ArrayList arrayList = this.b;
-        int i2 = 0;
-        if (arrayList.isEmpty()) {
-            a(0, 80);
-            return;
-        }
-        if (i < 0) {
-            i += arrayList.size();
-        }
-        if (i >= arrayList.size()) {
-            i -= arrayList.size();
-        }
-        if (i >= 0 && i < arrayList.size()) {
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                if (arrayList.get(i3) == null) {
-                    if (z) {
-                        while (arrayList.get(i) != null) {
-                            i++;
-                            if (i >= arrayList.size()) {
-                                i = 0;
                             }
-                        }
-                        while (i2 <= 80) {
-                            int i4 = i + i2;
-                            if (i4 >= arrayList.size() || arrayList.get(i4) != null) {
-                                break;
-                            }
-                            i2++;
-                        }
-                        if (i2 > 0) {
-                            a(i, i2);
                             return;
                         }
                         return;
                     }
-                    while (arrayList.get(i) != null) {
-                        i--;
-                        if (i < 0) {
-                            i = arrayList.size() - 1;
-                        }
-                    }
-                    while (i2 <= 80) {
-                        int i5 = i - i2;
-                        if (i5 < 0 || arrayList.get(i5) != null) {
-                            break;
-                        }
-                        i2++;
-                    }
-                    if (i2 > 0) {
-                        a(i - i2, i2);
-                        return;
-                    }
+                }
+                return;
+            case 8:
+                ol.F3(((up7) ((nz3) obj).b).F1);
+                return;
+            case 9:
+                ((ViewGroup) obj).setVisibility(8);
+                return;
+            case 10:
+                ((uq7) obj).k.setVisibility(8);
+                return;
+            case 11:
+                ((el3) obj).jumpDrawablesToCurrentState();
+                return;
+            case 12:
+                ((cr7) obj).a(Boolean.FALSE);
+                return;
+            case 13:
+                ((na6) obj).setLoading(null);
+                return;
+            case 14:
+                try {
+                    a.b.getContentResolver().call(Uri.parse("content://com.huawei.android.launcher.settings/badge/"), "change_badge", (String) null, (Bundle) obj);
+                    return;
+                } catch (Exception e) {
+                    ve4.g(e, true);
                     return;
                 }
-            }
-        }
-    }
-
-    public final void c(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                arrayList.add(0, (TLRPC.Photo) arrayList.remove(i));
-                g();
-                this.h.getNotificationCenter().k(or7.f3, this);
-            }
-        }
-    }
-
-    public final void d(int i, int i2, TLRPC.photos_Photos photos_photos) {
-        boolean z;
-        TLRPC.Photo photo;
-        boolean z2 = this.d;
-        this.e = false;
-        this.d = true;
-        this.c = false;
-        int max = Math.max(photos_photos.count, photos_photos.photos.size());
-        photos_photos.count = max;
-        ArrayList arrayList = this.b;
-        if (max == arrayList.size() && i + i2 <= arrayList.size()) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (!z) {
-            int i3 = 0;
-            while (true) {
-                if (i3 >= photos_photos.photos.size()) {
-                    break;
+            case 15:
+                ((NotificationsSettingsActivity) obj).A0();
+                return;
+            case 16:
+                es7.f(((uu7) obj).a).k(43, new Object[0]);
+                return;
+            case 17:
+                OldVideoPlayerRewinder.a((OldVideoPlayerRewinder) obj);
+                return;
+            case 18:
+                ((jy7) obj).run();
+                return;
+            case 19:
+                EditTextBoldCursor editTextBoldCursor = ((ny7) obj).j1;
+                editTextBoldCursor.requestFocus();
+                ol.F3(editTextBoldCursor);
+                return;
+            case 20:
+                ty7 ty7Var = (ty7) obj;
+                ty7Var.a.g3.O(true);
+                ty7Var.a0(true);
+                return;
+            case 21:
+                ((wz7) obj).c();
+                return;
+            case 22:
+                yt8 yt8Var = ((l28) obj).b.a;
+                if (yt8Var != null) {
+                    yt8Var.Z();
+                    return;
                 }
-                int i4 = i + i3;
-                if (arrayList.get(i4) != null && ((TLRPC.Photo) arrayList.get(i4)).id != photos_photos.photos.get(i3).id) {
-                    z = true;
-                    break;
+                return;
+            case 23:
+                m28 m28Var = ((l28) obj).b;
+                if (m28Var.d == null) {
+                    m28Var.L = null;
+                    return;
                 }
-                i3++;
-            }
-        }
-        if (z) {
-            arrayList.clear();
-            for (int i5 = 0; i5 < photos_photos.count; i5++) {
-                int i6 = i5 - i;
-                if (i6 >= 0 && i6 < photos_photos.photos.size()) {
-                    photo = photos_photos.photos.get(i6);
-                } else {
-                    photo = null;
+                int currentColor = m28Var.f.getCurrentColor();
+                m28Var.l(m28Var.b, false, false);
+                dy d2 = m28Var.d(m28Var.b, currentColor, new RectF(m28Var.h));
+                m28Var.b();
+                hia hiaVar = m28Var.d;
+                RectF rectF = new RectF();
+                m28Var.h = rectF;
+                hiaVar.a(rectF);
+                m28Var.p(m28Var.e(hiaVar, currentColor, new RectF(m28Var.h)), false);
+                m28Var.p(d2, false);
+                m28Var.e(hiaVar, currentColor, null);
+                m28Var.d = null;
+                m28Var.J = 0.0f;
+                m28Var.L = null;
+                return;
+            case 24:
+                ((PasscodeActivity) ((dj6) obj).n).v0();
+                return;
+            case 25:
+                try {
+                    ((x38) obj).d.N.performHapticFeedback(3, 2);
+                    return;
+                } catch (Exception unused) {
+                    return;
                 }
-                arrayList.add(photo);
-            }
-        } else {
-            for (int i7 = 0; i7 < photos_photos.photos.size(); i7++) {
-                arrayList.set(i + i7, photos_photos.photos.get(i7));
-            }
+            case 26:
+                ((PasskeysActivity) obj).a0();
+                return;
+            case 27:
+                ((l58) obj).a.finishFragment();
+                return;
+            case 28:
+                qj.u0(((q58) obj).e.getParentActivity(), pf6.M0(2131743461, null), true);
+                return;
+            default:
+                double currentTimeMillis = System.currentTimeMillis();
+                x58 x58Var = (x58) ((yy3) obj).b;
+                double d3 = currentTimeMillis - x58Var.H;
+                x58Var.H = currentTimeMillis;
+                int i3 = (int) (x58Var.F - d3);
+                x58Var.F = i3;
+                if (i3 <= 1000) {
+                    x58Var.r.setVisibility(0);
+                    x58Var.n.setVisibility(8);
+                    x58Var.q();
+                    return;
+                }
+                return;
         }
-        g();
-        this.h.getNotificationCenter().k(or7.f3, this);
-        if (!z2 && i == 0 && i2 < arrayList.size() && arrayList.size() - i2 > 80) {
-            a(arrayList.size() - 80, 80);
-        }
-    }
-
-    public final void e(long j) {
-        int i = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            TLRPC.Photo photo = (TLRPC.Photo) arrayList.get(i);
-            if (photo != null && photo.id == j) {
-                arrayList.remove(i);
-                i--;
-                z = true;
-            }
-            i++;
-        }
-        if (z) {
-            g();
-            this.h.getNotificationCenter().k(or7.f3, this);
-        }
-    }
-
-    public final void f() {
-        this.b.clear();
-        this.f = -1;
-        this.g = -1;
-        this.c = true;
-        g();
-    }
-
-    public final void g() {
-        this.h.getMessagesStorage().a.c(new mf7(this, (byte) 1));
     }
 }

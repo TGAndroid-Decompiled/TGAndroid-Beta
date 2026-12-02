@@ -1,38 +1,11 @@
 package defpackage;
-public enum u0c extends x1c {
+public enum u0c extends q2c {
     public u0c() {
-        super("CommentStart", 44);
+        super("ScriptDataDoubleEscapeStart", 27);
     }
 
     @Override
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        xyb xybVar = hzbVar.n;
-        char d = wk1Var.d();
-        w0c w0cVar = x1c.k0;
-        if (d != 0) {
-            if (d != '-') {
-                szb szbVar = x1c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        xybVar.e.append(d);
-                        hzbVar.c = w0cVar;
-                        return;
-                    }
-                    hzbVar.l(this);
-                    hzbVar.i();
-                    hzbVar.c = szbVar;
-                    return;
-                }
-                hzbVar.m(this);
-                hzbVar.i();
-                hzbVar.c = szbVar;
-                return;
-            }
-            hzbVar.c = x1c.j0;
-            return;
-        }
-        hzbVar.m(this);
-        xybVar.e.append((char) 65533);
-        hzbVar.c = w0cVar;
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        q2c.a(a0cVar, jl1Var, q2c.S, q2c.L);
     }
 }

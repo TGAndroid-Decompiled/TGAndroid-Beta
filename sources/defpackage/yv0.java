@@ -1,466 +1,486 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
+import android.content.Intent;
+import android.net.Uri;
+import android.net.http.SslError;
+import android.os.Build;
 import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.View;
-import android.webkit.CookieManager;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.SslErrorHandler;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 import org.telegram.messenger.Utilities;
-import org.telegram.ui.m;
-public final class yv0 extends WebView {
-    public static final int W = 0;
-    public String E;
-    public boolean F;
-    public yx0 G;
-    public int H;
-    public int I;
-    public Runnable J;
-    public boolean K;
-    public String L;
-    public String M;
-    public boolean N;
-    public boolean O;
-    public Bitmap P;
-    public final HashMap Q;
-    public cw0 R;
-    public boolean S;
-    public bc9 T;
-    public bw0 U;
-    public Runnable V;
-    public final int a;
-    public boolean b;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class yv0 extends WebViewClient {
+    public boolean a = true;
+    public final xv0 b = new xv0(this, (byte) 0);
     public final boolean c;
-    public String d;
-    public z01 e;
-    public yv0 f;
-    public boolean h;
-    public String n;
-    public String r;
-    public boolean s;
-    public boolean w;
-    public int x;
-    public int y;
+    public final Context d;
+    public final kw0 e;
 
-    public yv0(Context context, boolean z, long j) {
-        super(context);
-        int i = cw0.S0;
-        cw0.S0 = i + 1;
-        this.a = i;
-        this.E = "about:blank";
-        this.Q = new HashMap();
+    public yv0(kw0 kw0Var, boolean z, Context context) {
+        this.e = kw0Var;
         this.c = z;
-        b("created new webview " + this);
-        setOnLongClickListener(new kv0(this));
-        setWebViewClient(new mv0(this, z, context));
-        setWebChromeClient(new vv0(this, context, z, j));
-        setFindListener(new wv0(this));
+        this.d = context;
+    }
+
+    @Override
+    public final void doUpdateVisitedHistory(WebView webView, String str, boolean z) {
+        l11 l11Var;
+        boolean z2 = this.c;
+        kw0 kw0Var = this.e;
+        if (!z2 && ((l11Var = kw0Var.e) == null || !TextUtils.equals(l11Var.c, str))) {
+            ?? tLObject = new TLObject();
+            kw0Var.e = tLObject;
+            tLObject.a = Utilities.c.nextLong();
+            kw0Var.e.b = System.currentTimeMillis();
+            kw0Var.e.c = ow0.r(kw0Var.getUrl());
+            kw0Var.e.d = o4d.a(kw0Var);
+            y0e.c(kw0Var.e);
+        }
+        kw0Var.b("doUpdateVisitedHistory " + str + " " + z);
+        ow0 ow0Var = kw0Var.R;
+        if (ow0Var != null) {
+            ow0Var.G(!kw0Var.canGoBack(), !kw0Var.canGoForward());
+        }
+        super.doUpdateVisitedHistory(webView, str, z);
+    }
+
+    @Override
+    public final void onPageCommitVisible(WebView webView, String str) {
+        ow0 ow0Var;
+        kw0 kw0Var = this.e;
+        kw0Var.b("onPageCommitVisible " + str);
+        boolean z = this.c;
+        if (z && !t5d.a("DOCUMENT_START_SCRIPT") && (ow0Var = kw0Var.R) != null) {
+            boolean z2 = ow0.R0;
+            if (ow0Var.o()) {
+                kw0Var.c("window.TelegramWebviewProxy={postEvent:function(eventType,eventData){window.TelegramWebviewProxyMessage.postMessage(JSON.stringify({eventType:eventType,eventData:eventData}));}};");
+            }
+        }
         if (!z) {
-            setDownloadListener(new xv0(this));
-        }
-    }
-
-    public final void a(p3d p3dVar) {
-        gv0 gv0Var;
-        if (p3dVar != null) {
-            cw0 cw0Var = this.R;
-            boolean z = false;
-            if (cw0Var != null && (gv0Var = cw0Var.c) != null) {
-                int i = p3dVar.e;
-                if (i != 0) {
-                    gv0Var.o(i, true);
-                    this.s = true;
-                }
-                int i2 = p3dVar.f;
-                if (i2 != 0) {
-                    this.R.c.o(i2, false);
-                    this.w = true;
-                } else {
-                    i2 = -1;
-                }
-                Bitmap bitmap = p3dVar.i;
-                if (bitmap != null) {
-                    cw0 cw0Var2 = this.R;
-                    this.P = bitmap;
-                    cw0Var2.getClass();
-                    this.N = true;
-                }
-                if (!TextUtils.isEmpty(p3dVar.d)) {
-                    String str = p3dVar.d;
-                    this.r = str;
-                    cw0 cw0Var3 = this.R;
-                    this.L = str;
-                    cw0Var3.F();
-                    z = true;
-                }
-                if (wja.s0) {
-                    setBackgroundColor(i2);
-                }
-            }
-            if (!z) {
-                setTitle(null);
-                cw0 cw0Var4 = this.R;
-                if (cw0Var4 != null) {
-                    cw0Var4.F();
-                }
-            }
-        }
-    }
-
-    public final void b(String str) {
-        zd4.b("[webview] #" + this.a + " " + str);
-    }
-
-    public final void c(String str) {
-        evaluateJavascript(str, new Object());
-    }
-
-    @Override
-    public final void clearHistory() {
-        b("clearHistory");
-        super.clearHistory();
-    }
-
-    public final void d(String str, p3d p3dVar) {
-        yx0 yx0Var = this.G;
-        if (yx0Var != null) {
-            yx0Var.dismiss();
-            this.G = null;
-        }
-        a(p3dVar);
-        this.d = str;
-        String X = cw0.X(str);
-        b("loadUrl " + X + " with cached meta");
-        super.loadUrl(X);
-        cw0 cw0Var = this.R;
-        if (cw0Var != null) {
-            cw0Var.G(!super.canGoBack(), !canGoForward());
-        }
-    }
-
-    @Override
-    public final void destroy() {
-        b("destroy");
-        super.destroy();
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        return super.drawChild(canvas, view, j);
-    }
-
-    public final void e() {
-        if (!this.c) {
-            p3d a = p3d.a(this);
-            p94 c = p94.c();
-            if (a == null) {
-                c.getClass();
-            } else {
-                if (((HashMap) c.d) == null) {
-                    c.d = new HashMap();
-                }
-                if (!TextUtils.isEmpty(a.b)) {
-                    ((HashMap) c.d).put(a.b, a);
-                    c.d();
-                    c.e();
-                }
-            }
-            z01 z01Var = this.e;
-            if (z01Var != null && a != null) {
-                z01Var.d = a;
-                yzd.c(z01Var);
-            }
-        }
-    }
-
-    public final void f(cw0 cw0Var, bw0 bw0Var) {
-        boolean z;
-        b("setContainers(" + cw0Var + ", " + bw0Var + ")");
-        if (this.R == null && cw0Var != null) {
-            z = true;
+            kw0Var.O = true;
+            String w2 = ol.w2(null, 2131624359);
+            boolean z3 = d21.a;
+            kw0Var.c(w2.replace("$DEBUG$", "true"));
+            kw0Var.c(ol.w2(null, 2131624360));
         } else {
-            z = false;
+            kw0Var.O = true;
+            String w22 = ol.w2(null, 2131624358);
+            boolean z4 = d21.a;
+            kw0Var.c(w22.replace("$DEBUG$", "true"));
         }
-        this.R = cw0Var;
-        this.U = bw0Var;
-        if (z && !this.c) {
-            c("window.__tg__postBackgroundChange && window.__tg__postBackgroundChange()");
+        super.onPageCommitVisible(webView, str);
+    }
+
+    @Override
+    public final void onPageFinished(WebView webView, String str) {
+        ow0 ow0Var;
+        kw0 kw0Var = this.e;
+        kw0Var.b = true;
+        kw0Var.b("onPageFinished");
+        boolean z = this.c;
+        if (z && !t5d.a("DOCUMENT_START_SCRIPT") && (ow0Var = kw0Var.R) != null) {
+            boolean z2 = ow0.R0;
+            if (ow0Var.o()) {
+                kw0Var.c("window.TelegramWebviewProxy={postEvent:function(eventType,eventData){window.TelegramWebviewProxyMessage.postMessage(JSON.stringify({eventType:eventType,eventData:eventData}));}};");
+            }
         }
-    }
-
-    @Override
-    public Bitmap getFavicon() {
-        if (this.h) {
-            return null;
+        ow0 ow0Var2 = kw0Var.R;
+        if (ow0Var2 != null) {
+            ow0Var2.S(str, true);
+        } else {
+            kw0Var.b("onPageFinished: no container");
         }
-        return this.P;
-    }
-
-    public String getOpenURL() {
-        return this.d;
-    }
-
-    public float getScrollProgress() {
-        float max = Math.max(1, computeVerticalScrollRange() - computeVerticalScrollExtent());
-        if (max <= getHeight()) {
-            return 0.0f;
+        if (!z) {
+            kw0Var.O = true;
+            String w2 = ol.w2(null, 2131624359);
+            boolean z3 = d21.a;
+            kw0Var.c(w2.replace("$DEBUG$", "true"));
+            kw0Var.c(ol.w2(null, 2131624360));
+        } else {
+            kw0Var.O = true;
+            String w22 = ol.w2(null, 2131624358);
+            boolean z4 = d21.a;
+            kw0Var.c(w22.replace("$DEBUG$", "true"));
         }
-        return Utilities.l(getScrollY() / max);
-    }
-
-    public int getSearchCount() {
-        return this.I;
-    }
-
-    public int getSearchIndex() {
-        return this.H;
-    }
-
-    @Override
-    public String getTitle() {
-        return this.L;
-    }
-
-    @Override
-    public String getUrl() {
-        if (this.F) {
-            return this.E;
-        }
-        return super.getUrl();
-    }
-
-    @Override
-    public final void goBack() {
-        b("goBack");
-        super.goBack();
-    }
-
-    @Override
-    public final void goForward() {
-        b("goForward");
-        super.goForward();
-    }
-
-    @Override
-    public final void loadData(String str, String str2, String str3) {
-        this.d = null;
-        StringBuilder m = psb.m("loadData ", str, " ", str2, " ");
-        m.append(str3);
-        b(m.toString());
-        super.loadData(str, str2, str3);
-    }
-
-    @Override
-    public final void loadDataWithBaseURL(String str, String str2, String str3, String str4, String str5) {
-        this.d = null;
-        StringBuilder m = psb.m("loadDataWithBaseURL ", str, " ", str2, " ");
-        rw6.v(m, str3, " ", str4, " ");
-        m.append(str5);
-        b(m.toString());
-        super.loadDataWithBaseURL(str, str2, str3, str4, str5);
-    }
-
-    @Override
-    public final void loadUrl(String str, Map map) {
-        yx0 yx0Var = this.G;
-        if (yx0Var != null) {
-            yx0Var.dismiss();
-            this.G = null;
-        }
-        if (!this.c) {
-            a(p94.c().b(gl.K0(str, true)));
-        }
-        this.d = str;
-        String X = cw0.X(str);
-        b("loadUrl " + X + " " + map);
-        super.loadUrl(X, map);
-        cw0 cw0Var = this.R;
-        if (cw0Var != null) {
-            cw0Var.G(!super.canGoBack(), !canGoForward());
+        kw0Var.e();
+        ow0 ow0Var3 = kw0Var.R;
+        if (ow0Var3 != null) {
+            if (!kw0Var.F) {
+                kw0Var.getUrl();
+            }
+            ow0Var3.G(!kw0Var.canGoBack(), !kw0Var.canGoForward());
         }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        b("attached");
-        gl.u(getContext(), true);
-        super.onAttachedToWindow();
+    public final void onPageStarted(android.webkit.WebView r7, java.lang.String r8, android.graphics.Bitmap r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yv0.onPageStarted(android.webkit.WebView, java.lang.String, android.graphics.Bitmap):void");
     }
 
     @Override
-    public final boolean onCheckIsTextEditor() {
-        cw0 cw0Var = this.R;
-        if (cw0Var == null) {
-            b("onCheckIsTextEditor: no container");
+    public final void onReceivedError(WebView webView, WebResourceRequest webResourceRequest, WebResourceError webResourceError) {
+        String url;
+        kw0 kw0Var = this.e;
+        kw0Var.b("onReceivedError: " + webResourceError.getErrorCode() + " " + ((Object) webResourceError.getDescription()));
+        if (kw0Var.R != null && (webResourceRequest == null || webResourceRequest.isForMainFrame())) {
+            ol.r(this.b);
+            String str = null;
+            kw0Var.r = null;
+            kw0Var.s = false;
+            kw0Var.w = false;
+            kw0Var.N = false;
+            kw0Var.K = false;
+            if (webResourceRequest != null && webResourceRequest.getUrl() != null) {
+                url = webResourceRequest.getUrl().toString();
+            } else {
+                url = kw0Var.getUrl();
+            }
+            kw0Var.n = url;
+            ow0 ow0Var = kw0Var.R;
+            kw0Var.L = null;
+            ow0Var.F();
+            ow0 ow0Var2 = kw0Var.R;
+            kw0Var.P = null;
+            ow0Var2.getClass();
+            ow0 ow0Var3 = kw0Var.R;
+            kw0Var.h = true;
+            webResourceError.getErrorCode();
+            if (webResourceError.getDescription() != null) {
+                str = webResourceError.getDescription().toString();
+            }
+            ow0Var3.B(true, str);
+        }
+        super.onReceivedError(webView, webResourceRequest, webResourceError);
+    }
+
+    @Override
+    public final void onReceivedHttpError(WebView webView, WebResourceRequest webResourceRequest, WebResourceResponse webResourceResponse) {
+        Integer valueOf;
+        Uri url;
+        String url2;
+        super.onReceivedHttpError(webView, webResourceRequest, webResourceResponse);
+        StringBuilder sb = new StringBuilder("onReceivedHttpError: statusCode=");
+        if (webResourceResponse == null) {
+            valueOf = null;
+        } else {
+            valueOf = Integer.valueOf(webResourceResponse.getStatusCode());
+        }
+        sb.append(valueOf);
+        sb.append(" request=");
+        if (webResourceRequest == null) {
+            url = null;
+        } else {
+            url = webResourceRequest.getUrl();
+        }
+        sb.append(url);
+        String sb2 = sb.toString();
+        kw0 kw0Var = this.e;
+        kw0Var.b(sb2);
+        if (kw0Var.R != null) {
+            if ((webResourceRequest == null || webResourceRequest.isForMainFrame()) && webResourceResponse != null && TextUtils.isEmpty(webResourceResponse.getMimeType())) {
+                ol.r(this.b);
+                kw0Var.r = null;
+                kw0Var.s = false;
+                kw0Var.w = false;
+                kw0Var.N = false;
+                kw0Var.K = false;
+                if (webResourceRequest != null && webResourceRequest.getUrl() != null) {
+                    url2 = webResourceRequest.getUrl().toString();
+                } else {
+                    url2 = kw0Var.getUrl();
+                }
+                kw0Var.n = url2;
+                ow0 ow0Var = kw0Var.R;
+                kw0Var.L = null;
+                ow0Var.F();
+                ow0 ow0Var2 = kw0Var.R;
+                kw0Var.P = null;
+                ow0Var2.getClass();
+                ow0 ow0Var3 = kw0Var.R;
+                kw0Var.h = true;
+                webResourceResponse.getStatusCode();
+                ow0Var3.B(true, webResourceResponse.getReasonPhrase());
+            }
+        }
+    }
+
+    @Override
+    public final void onReceivedSslError(WebView webView, SslErrorHandler sslErrorHandler, SslError sslError) {
+        String url;
+        StringBuilder sb = new StringBuilder("onReceivedSslError: error=");
+        sb.append(sslError);
+        sb.append(" url=");
+        if (sslError == null) {
+            url = null;
+        } else {
+            url = sslError.getUrl();
+        }
+        sb.append(url);
+        this.e.b(sb.toString());
+        sslErrorHandler.cancel();
+        super.onReceivedSslError(webView, sslErrorHandler, sslError);
+    }
+
+    @Override
+    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
+        stb stbVar;
+        Integer valueOf;
+        Boolean valueOf2;
+        int i = Build.VERSION.SDK_INT;
+        kw0 kw0Var = this.e;
+        if (i >= 26) {
+            StringBuilder sb = new StringBuilder("onRenderProcessGone priority=");
+            if (renderProcessGoneDetail == null) {
+                valueOf = null;
+            } else {
+                valueOf = Integer.valueOf(renderProcessGoneDetail.rendererPriorityAtExit());
+            }
+            sb.append(valueOf);
+            sb.append(" didCrash=");
+            if (renderProcessGoneDetail == null) {
+                valueOf2 = null;
+            } else {
+                valueOf2 = Boolean.valueOf(renderProcessGoneDetail.didCrash());
+            }
+            sb.append(valueOf2);
+            kw0Var.b(sb.toString());
+        } else {
+            kw0Var.b("onRenderProcessGone");
+        }
+        try {
+            if (!ol.L1(kw0Var.getContext())) {
+                return true;
+            }
+            Context context = kw0Var.getContext();
+            ow0 ow0Var = kw0Var.R;
+            if (ow0Var == null) {
+                stbVar = null;
+            } else {
+                stbVar = ow0Var.e;
+            }
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar, context);
+            pd pdVar = alertDialog$Builder.a;
+            pdVar.S = pf6.M0(2131752061, null);
+            pdVar.U = ol.O2(pf6.M0(2131752062, null), -1, 0, new xv0(this, (byte) 2), null);
+            alertDialog$Builder.j(pf6.M0(2131747545, null), null);
+            pdVar.setOnDismissListener(new o1(this, (byte) 7));
+            alertDialog$Builder.o();
+            return true;
+        } catch (Exception e) {
+            ve4.g(e, true);
             return false;
         }
-        boolean isFocusable = cw0Var.isFocusable();
-        b("onCheckIsTextEditor: " + isFocusable);
-        return isFocusable;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        b("detached");
-        gl.u(getContext(), false);
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
-    }
-
-    @Override
-    public final void onPause() {
-        b("onPause");
-        super.onPause();
-    }
-
-    @Override
-    public final void onResume() {
-        b("onResume");
-        super.onResume();
-    }
-
-    @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        bw0 bw0Var = this.U;
-        if (bw0Var != null) {
-            getScrollX();
-            getScrollY();
-            ((m) ((vr9) bw0Var).b).M.d0();
+    public final WebResourceResponse shouldInterceptRequest(WebView webView, WebResourceRequest webResourceRequest) {
+        Uri url;
+        HttpURLConnection httpURLConnection;
+        StringBuilder sb = new StringBuilder("shouldInterceptRequest ");
+        HttpURLConnection httpURLConnection2 = null;
+        if (webResourceRequest == null) {
+            url = null;
+        } else {
+            url = webResourceRequest.getUrl();
         }
-        getScrollX();
-        getScrollY();
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.R != null && motionEvent.getAction() == 0) {
-            this.R.Q = System.currentTimeMillis();
-            if (this.R.Q0 == null) {
-                getSettings().setMediaPlaybackRequiresUserGesture(false);
+        sb.append(url);
+        String sb2 = sb.toString();
+        kw0 kw0Var = this.e;
+        kw0Var.b(sb2);
+        if (webResourceRequest != null && ow0.n(webResourceRequest.getUrl())) {
+            kw0Var.b("proxying ton");
+            this.a = false;
+            return ow0.K(webResourceRequest.getMethod(), webResourceRequest.getUrl().toString(), webResourceRequest.getRequestHeaders());
+        }
+        if (!this.c && kw0Var.f != null && this.a) {
+            try {
+                httpURLConnection = (HttpURLConnection) new URL(webResourceRequest.getUrl().toString()).openConnection();
+            } catch (Exception e) {
+                e = e;
+            }
+            try {
+                httpURLConnection.setRequestMethod(webResourceRequest.getMethod());
+                if (webResourceRequest.getRequestHeaders() != null) {
+                    for (Map.Entry<String, String> entry : webResourceRequest.getRequestHeaders().entrySet()) {
+                        httpURLConnection.setRequestProperty(entry.getKey(), entry.getValue());
+                    }
+                }
+                httpURLConnection.connect();
+                HashMap hashMap = new HashMap();
+                for (Map.Entry<String, List<String>> entry2 : httpURLConnection.getHeaderFields().entrySet()) {
+                    String key = entry2.getKey();
+                    if (key != null) {
+                        hashMap.put(key, TextUtils.join(", ", entry2.getValue()));
+                        if (!kw0Var.F && ("cross-origin-resource-policy".equals(key.toLowerCase()) || "cross-origin-embedder-policy".equals(key.toLowerCase()))) {
+                            Iterator<String> it = entry2.getValue().iterator();
+                            while (true) {
+                                if (!it.hasNext()) {
+                                    break;
+                                }
+                                String next = it.next();
+                                if (next != null && !"unsafe-none".equals(next.toLowerCase()) && !"same-site".equals(next.toLowerCase())) {
+                                    kw0Var.b("<!> dangerous header CORS policy: " + key + ": " + next + " from " + webResourceRequest.getMethod() + " " + webResourceRequest.getUrl());
+                                    kw0Var.F = true;
+                                    ol.d3(new xv0(this, (byte) 1));
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+                String contentType = httpURLConnection.getContentType();
+                String contentEncoding = httpURLConnection.getContentEncoding();
+                if (contentType.indexOf("; ") >= 0) {
+                    String[] split = contentType.split("; ");
+                    if (!TextUtils.isEmpty(split[0])) {
+                        contentType = split[0];
+                    }
+                    for (int i = 1; i < split.length; i++) {
+                        if (split[i].startsWith("charset=")) {
+                            contentEncoding = split[i].substring(8);
+                        }
+                    }
+                }
+                this.a = false;
+                return new WebResourceResponse(contentType, contentEncoding, httpURLConnection.getResponseCode(), httpURLConnection.getResponseMessage(), hashMap, httpURLConnection.getInputStream());
+            } catch (Exception e2) {
+                e = e2;
+                httpURLConnection2 = httpURLConnection;
+                ve4.g(e, true);
+                if (httpURLConnection2 != null) {
+                    httpURLConnection2.disconnect();
+                }
+                this.a = false;
+                return super.shouldInterceptRequest(webView, webResourceRequest);
             }
         }
-        return super.onTouchEvent(motionEvent);
+        this.a = false;
+        return super.shouldInterceptRequest(webView, webResourceRequest);
     }
 
     @Override
-    public final void pauseTimers() {
-        b("pauseTimers");
-        super.pauseTimers();
-    }
-
-    @Override
-    public final void postUrl(String str, byte[] bArr) {
-        b("postUrl " + str + " " + bArr);
-        super.postUrl(str, bArr);
-    }
-
-    @Override
-    public final void reload() {
-        CookieManager.getInstance().flush();
-        b("reload");
-        super.reload();
-    }
-
-    @Override
-    public final void resumeTimers() {
-        b("resumeTimers");
-        super.resumeTimers();
-    }
-
-    public void setCloseListener(Runnable runnable) {
-        this.V = runnable;
-    }
-
-    @Override
-    public void setFocusable(int i) {
-        b("setFocusable " + i);
-        super.setFocusable(i);
-    }
-
-    @Override
-    public void setFocusableInTouchMode(boolean z) {
-        b("setFocusableInTouchMode " + z);
-        super.setFocusableInTouchMode(z);
-    }
-
-    @Override
-    public void setFocusedByDefault(boolean z) {
-        b("setFocusedByDefault " + z);
-        super.setFocusedByDefault(z);
-    }
-
-    public void setScrollProgress(float f) {
-        setScrollY((int) (f * Math.max(1, computeVerticalScrollRange() - computeVerticalScrollExtent())));
-    }
-
-    @Override
-    public void setScrollX(int i) {
-        super.setScrollX(i);
-    }
-
-    @Override
-    public void setScrollY(int i) {
-        super.setScrollY(i);
-    }
-
-    public void setTitle(String str) {
-        this.L = str;
-    }
-
-    @Override
-    public final void stopLoading() {
-        b("stopLoading");
-        super.stopLoading();
-    }
-
-    @Override
-    public final void stopNestedScroll() {
-        b("stopNestedScroll");
-        super.stopNestedScroll();
-    }
-
-    @Override
-    public void setFocusable(boolean z) {
-        b("setFocusable " + z);
-        super.setFocusable(z);
-    }
-
-    @Override
-    public final void loadUrl(String str) {
-        yx0 yx0Var = this.G;
-        if (yx0Var != null) {
-            yx0Var.dismiss();
-            this.G = null;
+    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
+        sv0 sv0Var;
+        if (str != null && !str.trim().startsWith("sms:")) {
+            boolean startsWith = str.trim().startsWith("tel:");
+            Context context = this.d;
+            kw0 kw0Var = this.e;
+            if (startsWith) {
+                if (kw0Var.f != null) {
+                    sv0 sv0Var2 = kw0Var.R.c;
+                    if (sv0Var2 != null) {
+                        sv0Var2.j();
+                    } else {
+                        Runnable runnable = kw0Var.V;
+                        if (runnable != null) {
+                            runnable.run();
+                            kw0Var.V = null;
+                        }
+                    }
+                }
+                k11.u(context, str);
+                return true;
+            }
+            Uri parse = Uri.parse(str);
+            boolean z = this.c;
+            if (!z) {
+                if (k11.n(context, str, true)) {
+                    kw0Var.b("shouldOverrideUrlLoading(" + str + ") = true (openInExternalBrowser)");
+                    if (!kw0Var.b && !kw0Var.canGoBack()) {
+                        sv0 sv0Var3 = kw0Var.R.c;
+                        if (sv0Var3 != null) {
+                            sv0Var3.j();
+                            return true;
+                        }
+                        Runnable runnable2 = kw0Var.V;
+                        if (runnable2 != null) {
+                            runnable2.run();
+                            kw0Var.V = null;
+                        }
+                    }
+                    return true;
+                }
+                if (str.startsWith("intent://") || (parse != null && parse.getScheme() != null && parse.getScheme().equalsIgnoreCase("intent"))) {
+                    try {
+                        String stringExtra = Intent.parseUri(parse.toString(), 1).getStringExtra("browser_fallback_url");
+                        if (!TextUtils.isEmpty(stringExtra)) {
+                            kw0Var.loadUrl(stringExtra);
+                            return true;
+                        }
+                    } catch (Exception e) {
+                        ve4.g(e, true);
+                    }
+                }
+                if (parse != null && parse.getScheme() != null && !"https".equals(parse.getScheme()) && !"http".equals(parse.getScheme()) && !"tonsite".equals(parse.getScheme())) {
+                    kw0Var.b("shouldOverrideUrlLoading(" + str + ") = true (browser open)");
+                    k11.r(kw0Var.getContext(), parse, true, true);
+                    return true;
+                }
+            }
+            if (kw0Var.R != null && k11.g(parse, false, null)) {
+                if (z || !"1".equals(parse.getQueryParameter("embed")) || !"t.me".equals(parse.getAuthority())) {
+                    if (zg7.s1(kw0Var.R.N).K3 != null && zg7.s1(kw0Var.R.N).K3.contains(parse.getScheme())) {
+                        ow0 ow0Var = kw0Var.R;
+                        if (kw0Var.f != null) {
+                            sv0 sv0Var4 = ow0Var.c;
+                            if (sv0Var4 != null) {
+                                sv0Var4.j();
+                            } else {
+                                Runnable runnable3 = kw0Var.V;
+                                if (runnable3 != null) {
+                                    runnable3.run();
+                                    kw0Var.V = null;
+                                }
+                            }
+                            ow0 ow0Var2 = kw0Var.f.R;
+                            if (ow0Var2 != null && (sv0Var = ow0Var2.c) != null) {
+                                sv0Var.b();
+                            }
+                        }
+                        ow0Var.E(parse, null, !ow0Var.p0, false, false);
+                    }
+                    kw0Var.b("shouldOverrideUrlLoading(" + str + ") = true");
+                    return true;
+                }
+            } else {
+                if (parse != null) {
+                    parse.toString();
+                }
+                kw0Var.b("shouldOverrideUrlLoading(" + str + ") = false");
+                return false;
+            }
         }
-        if (!this.c) {
-            a(p94.c().b(gl.K0(str, true)));
+        return false;
+    }
+
+    @Override
+    public final void onReceivedError(WebView webView, int i, String str, String str2) {
+        this.e.b("onReceivedError: " + i + " " + str + " url=" + str2);
+        super.onReceivedError(webView, i, str, str2);
+    }
+
+    @Override
+    public final WebResourceResponse shouldInterceptRequest(WebView webView, String str) {
+        kw0 kw0Var = this.e;
+        kw0Var.b("shouldInterceptRequest " + str);
+        boolean z = ow0.R0;
+        if (str != null && ow0.n(Uri.parse(str))) {
+            kw0Var.b("proxying ton");
+            return ow0.K("GET", str, null);
         }
-        this.d = str;
-        String X = cw0.X(str);
-        b("loadUrl " + X);
-        super.loadUrl(X);
-        cw0 cw0Var = this.R;
-        if (cw0Var != null) {
-            cw0Var.G(!super.canGoBack(), !canGoForward());
-        }
+        return super.shouldInterceptRequest(webView, str);
     }
 }

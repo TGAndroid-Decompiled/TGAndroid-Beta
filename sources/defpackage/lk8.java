@@ -1,12 +1,37 @@
 package defpackage;
-public final class lk8 {
-    public final kk8 a = new Object();
 
-    public final void a() {
-        try {
-            ((lk8) Class.forName("androidx.media3.effect.SingleInputVideoGraph$Factory").getConstructor(kk8.class).newInstance(this.a)).a();
-        } catch (Exception e) {
-            wka.k(e);
+import java.lang.reflect.Method;
+public abstract class lk8 {
+    public static final Method a;
+
+    static {
+        Method method;
+        Method[] methods = Throwable.class.getMethods();
+        methods.getClass();
+        int length = methods.length;
+        int i = 0;
+        while (true) {
+            method = null;
+            if (i >= length) {
+                break;
+            }
+            Method method2 = methods[i];
+            if (pv5.a(method2.getName(), "addSuppressed")) {
+                Class<?>[] parameterTypes = method2.getParameterTypes();
+                parameterTypes.getClass();
+                if (parameterTypes.length == 1) {
+                    method = parameterTypes[0];
+                }
+                if (pv5.a(method, Throwable.class)) {
+                    method = method2;
+                    break;
+                }
+            }
+            i++;
+        }
+        a = method;
+        int length2 = methods.length;
+        for (int i2 = 0; i2 < length2 && !pv5.a(methods[i2].getName(), "getSuppressed"); i2++) {
         }
     }
 }

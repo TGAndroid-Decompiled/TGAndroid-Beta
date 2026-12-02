@@ -1,114 +1,71 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class e98 implements Runnable {
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
+public final class e98 extends ReplacementSpan {
     public final byte a;
-    public final ya8 b;
+    public int b;
+    public final Object c;
 
-    public e98(ya8 ya8Var, byte b) {
-        this.a = b;
-        this.b = ya8Var;
+    public e98(int i) {
+        this.a = (byte) 1;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.b = i;
+        paint.setColor(xtb.p1(0.3f, xtb.w0(null, xtb.ee, false)));
+    }
+
+    public final void a(int i) {
+        b98 b98Var = (b98) this.c;
+        if (b98Var != null) {
+            b98Var.a = i / 2.0f;
+            b98Var.d();
+            this.b = i;
+        }
     }
 
     @Override
-    public final void run() {
-        float f;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
         byte b = this.a;
-        boolean z = false;
-        ya8 ya8Var = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                ya8Var.h0(true);
-                return;
-            case 1:
-                ya8Var.X0(false);
-                fg7.e1().edit().putInt("taptostorysoundhint", fg7.e1().getInt("taptostorysoundhint", 0) + 1).apply();
-                return;
-            case 2:
-                ya8Var.Z1.setVisibility(8);
-                return;
-            case 3:
-                if (!ya8Var.z0.H0) {
-                    ya8Var.p3 = null;
-                    if (ya8Var.x0 == null) {
-                        kj5 kj5Var = new kj5(ya8Var.getContext(), 3);
-                        kj5Var.o(1.0f, -22.0f);
-                        ya8Var.x0 = kj5Var;
-                        kj5Var.i(yn2.o(yn2.f(0.13f, -16777216, -1), 240));
-                        kj5 kj5Var2 = ya8Var.x0;
-                        kj5Var2.V = false;
-                        kj5Var2.u(ue6.M0(2131746113, null));
-                        ya8Var.x0.setPadding(gl.M(8.0f), 0, gl.M(8.0f), gl.M(1.0f));
-                        da8 da8Var = ya8Var.S0;
-                        kj5 kj5Var3 = ya8Var.x0;
-                        if (ya8Var.n2) {
-                            f = 0.0f;
-                        } else {
-                            f = 56.0f;
-                        }
-                        da8Var.addView(kj5Var3, vxe.d(-1, -2.0f, 85, 0.0f, 0.0f, 0.0f, f));
-                    }
-                    ya8Var.x0.w();
-                    wja.G(true);
-                    return;
-                }
-                return;
-            case 4:
-                ya8Var.K0();
-                return;
-            case 5:
-                ((fhb) ya8Var.G1).b(true);
-                return;
-            case 6:
-                ya8Var.H0();
-                return;
-            case 7:
-                ya8Var.A3 = 0L;
-                q98 q98Var = ya8Var.R1;
-                if (q98Var != null) {
-                    q98Var.Q(true);
-                    ya8Var.R1.K2();
-                    ya8Var.h0(true);
-                    return;
-                }
-                return;
-            case 8:
-                Activity X = gl.X(ya8Var.getContext());
-                if (X != null) {
-                    n68 n68Var = new n68(ya8Var, X, (byte) 5);
-                    ohb ohbVar = ((fhb) ya8Var.G1).d;
-                    nhb nhbVar = ohbVar.A0;
-                    if (nhbVar != null) {
-                        z = nhbVar.release(n68Var);
-                        ohbVar.A0 = null;
-                    }
-                    if (!z) {
-                        gl.e3(n68Var, 80L);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 9:
-                ohb ohbVar2 = ((fhb) ya8Var.G1).d;
-                ohbVar2.i1 = false;
-                ohbVar2.U();
-                return;
-            case 10:
-                ya8Var.E0(null);
-                return;
-            case 11:
-                ohb ohbVar3 = ya8Var.z0;
-                if (ohbVar3 != null) {
-                    ohbVar3.L(new PremiumPreviewFragment(0, "noncontacts"));
+                b98 b98Var = (b98) obj;
+                if (b98Var != null) {
+                    int i6 = (i3 + i5) / 2;
+                    int i7 = this.b;
+                    b98Var.setBounds((int) (ol.M(3.0f) + f), i6 - this.b, (int) (f + ol.M(5.0f) + i7), i6 + i7);
+                    b98Var.draw(canvas);
                     return;
                 }
                 return;
             default:
-                ya8Var.J3 = true;
-                ya8Var.setActive(false);
+                float M = ((i3 + i5) / 2.0f) + ol.M(1.33f);
+                RectF rectF = ol.P;
+                float M2 = ol.M(6.66f) / 2.0f;
+                rectF.set(f, M - M2, this.b + f, M + M2);
+                Paint paint2 = (Paint) obj;
+                paint2.setColor(xtb.p1(0.3f, xtb.w0(null, xtb.ee, false)));
+                canvas.drawRoundRect(rectF, M2, M2, paint2);
                 return;
         }
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return ol.M(3.0f) + ol.M(3.0f) + this.b;
+            default:
+                return this.b;
+        }
+    }
+
+    public e98(boolean z, int i, int i2) {
+        this.a = (byte) 0;
+        this.b = ol.M(21.0f);
+        this.c = z ? b98.c(i, i2) : b98.a(i, i2);
     }
 }

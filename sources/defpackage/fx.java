@@ -1,3 +1,7 @@
 package defpackage;
-public interface fx {
+
+import org.telegram.tgnet.tl.TL_iv;
+public final class fx extends TL_iv.PageBlock {
+    public TL_iv.PageBlock a;
+    public TL_iv.PageBlock b;
 }

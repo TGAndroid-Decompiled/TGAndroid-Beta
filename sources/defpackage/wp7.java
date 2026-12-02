@@ -1,22 +1,16 @@
 package defpackage;
+public abstract class wp7 {
+    public static final vp7 a;
+    public static final vp7 b;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class wp7 extends tb4 {
-    public final int F;
-    public final mn0 G;
-
-    public wp7(mn0 mn0Var, Context context, dq7 dq7Var, atb atbVar, xh7 xh7Var, int i) {
-        super(context, dq7Var, atbVar, xh7Var);
-        this.G = mn0Var;
-        this.F = i;
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (!((hq7) this.G.c).E0(this.F) && super.onInterceptTouchEvent(motionEvent)) {
-            return true;
+    static {
+        y19 y19Var = y19.c;
+        vp7 vp7Var = null;
+        try {
+            vp7Var = (vp7) Class.forName("androidx.datastore.preferences.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        return false;
+        a = vp7Var;
+        b = new Object();
     }
 }

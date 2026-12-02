@@ -1,23 +1,16 @@
 package defpackage;
+public final class x4a extends y4a {
+    public final long d;
+    public final long e;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class x4a extends e6a {
-    public final View R;
-    public final TL_stars.TL_starGiftUnique S;
-    public final y4a T;
-
-    public x4a(y4a y4aVar, Context context, x5a x5aVar, View view, r5a r5aVar, atb atbVar, View view2, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        super(y4aVar.e, context, x5aVar, view, r5aVar, atbVar);
-        this.T = y4aVar;
-        this.R = view2;
-        this.S = tL_starGiftUnique;
+    public x4a(x79 x79Var, long j, long j2, long j3, long j4) {
+        super(x79Var, j, j2);
+        this.d = j3;
+        this.e = j4;
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.T.e.Y0 = null;
+    public final y4a a() {
+        return new x4a(this.a, this.b, 0L, this.d, this.e);
     }
 }

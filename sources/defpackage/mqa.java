@@ -1,22 +1,8 @@
 package defpackage;
-public final class mqa {
-    public static final mqa a;
-    public static final mqa b;
-    public static final mqa[] c;
 
-    static {
-        ?? r0 = new Enum("ICON", 0);
-        a = r0;
-        ?? r1 = new Enum("TEXT", 1);
-        b = r1;
-        c = new mqa[]{r0, r1};
-    }
-
-    public static mqa valueOf(String str) {
-        return (mqa) Enum.valueOf(mqa.class, str);
-    }
-
-    public static mqa[] values() {
-        return (mqa[]) c.clone();
-    }
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import androidx.recyclerview.widget.RecyclerView;
+public interface mqa {
+    void d(Canvas canvas, RectF rectF, RecyclerView recyclerView);
 }

@@ -1,44 +1,38 @@
 package defpackage;
+public final class bqf implements lrf {
+    public static final bqf b = new bqf((byte) 0);
+    public final byte a;
 
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class bqf extends c4 {
-    public static final Parcelable.Creator<bqf> CREATOR = new laf((byte) 29);
-    public final ArrayList a;
-    public final float[] b;
-    public final Bitmap c;
-    public final ArrayList d;
-
-    public bqf(ArrayList arrayList, float[] fArr, Bitmap bitmap, ArrayList arrayList2) {
-        this.a = arrayList;
-        this.b = fArr;
-        this.c = bitmap;
-        this.d = arrayList2;
+    public bqf(byte b2) {
+        this.a = b2;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.p(parcel, 1, this.a);
-        float[] fArr = this.b;
-        if (fArr != null) {
-            int r2 = y3f.r(parcel, 2);
-            parcel.writeFloatArray(fArr);
-            y3f.s(parcel, r2);
+    public final asf zzb(Class cls) {
+        switch (this.a) {
+            case 0:
+                if (dqf.class.isAssignableFrom(cls)) {
+                    try {
+                        return (asf) dqf.k(cls.asSubclass(dqf.class)).h(3, null);
+                    } catch (Exception e) {
+                        rkc.f("Unable to get message info for ".concat(cls.getName()), e);
+                        return null;
+                    }
+                }
+                of6.i("Unsupported message type: ".concat(cls.getName()));
+                return null;
+            default:
+                throw new IllegalStateException("This should never be called.");
         }
-        y3f.k(parcel, 3, this.c, i);
-        ArrayList arrayList = this.d;
-        if (arrayList != null) {
-            int r3 = y3f.r(parcel, 4);
-            int size = arrayList.size();
-            parcel.writeInt(size);
-            for (int i2 = 0; i2 < size; i2++) {
-                parcel.writeFloat(((Float) arrayList.get(i2)).floatValue());
-            }
-            y3f.s(parcel, r3);
+    }
+
+    @Override
+    public final boolean zzc(Class cls) {
+        switch (this.a) {
+            case 0:
+                return dqf.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
-        y3f.s(parcel, r);
     }
 }

@@ -1,48 +1,33 @@
 package defpackage;
+public final class idc implements Runnable {
+    public final byte a;
+    public final pdc b;
+    public final byte[] c;
 
-import android.text.TextPaint;
-public final class idc extends ldc {
-    public static boolean h = true;
-    public final int e;
-    public final wrb f;
-
-    public idc(String str, int i, wrb wrbVar) {
-        super(str, (wrb) null);
-        this.e = i;
-        this.f = wrbVar;
+    public idc(pdc pdcVar, byte[] bArr, byte b) {
+        this.a = b;
+        this.b = pdcVar;
+        this.c = bArr;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        int i;
-        int i2;
-        super.updateDrawState(textPaint);
-        int i3 = this.e;
-        if (i3 == 2) {
-            textPaint.setColor(-1);
-        } else {
-            boolean z = h;
-            if (i3 == 1) {
-                if (z) {
-                    i2 = etb.Yc;
-                } else {
-                    i2 = etb.Wc;
-                }
-                textPaint.setColor(etb.w0(null, i2, false));
-            } else {
-                if (z) {
-                    i = etb.Xc;
-                } else {
-                    i = etb.Vc;
-                }
-                textPaint.setColor(etb.w0(null, i, false));
-            }
-        }
-        wrb wrbVar = this.f;
-        if (wrbVar != null) {
-            wrbVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
+    public final void run() {
+        byte b = this.a;
+        byte[] bArr = this.c;
+        pdc pdcVar = this.b;
+        switch (b) {
+            case 0:
+                pdcVar.s0(bArr);
+                return;
+            default:
+                pdcVar.B0();
+                pdcVar.W = bArr;
+                pdcVar.getMessagesController().u4(0L, "VALIDATE_PASSWORD");
+                pdc pdcVar2 = new pdc(9, pdcVar.V);
+                pdcVar2.I = pdcVar.I;
+                pdcVar2.H = pdcVar.H;
+                pdcVar.presentFragment(pdcVar2, true);
+                return;
         }
     }
 }

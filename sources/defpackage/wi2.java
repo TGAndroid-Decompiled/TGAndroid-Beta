@@ -1,78 +1,290 @@
 package defpackage;
 
-import java.math.RoundingMode;
-public final class wi2 {
-    public final ed0 a;
-    public final c7c b;
-    public final int c;
-    public final int d;
-    public final long e;
-    public final boolean f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public long m;
-    public long[] n;
-    public int[] o;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+public final class wi2 extends w7b {
+    public final byte a;
+    public boolean b;
+    public long c;
+    public boolean d;
+    public float e;
+    public int f;
+    public final Paint g;
+    public final Object h;
 
-    public wi2(int i, ed0 ed0Var, c7c c7cVar, boolean z) {
-        int i2;
-        int i3;
-        int i4 = ed0Var.d;
-        this.a = ed0Var;
-        this.f = z;
-        int a = ed0Var.a();
-        boolean z2 = true;
-        if (a != 1 && a != 2) {
-            z2 = false;
+    public wi2(boolean z) {
+        this.a = (byte) 1;
+        this.b = false;
+        this.c = 0L;
+        this.d = false;
+        this.h = new RectF();
+        this.f = 255;
+        if (z) {
+            Paint paint = new Paint(1);
+            this.g = paint;
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeWidth(ol.M(2.0f));
         }
-        y1f.f(z2);
-        if (a == 2) {
-            i2 = 1667497984;
-        } else {
-            i2 = 1651965952;
-        }
-        int i5 = (((i % 10) + 48) << 8) | ((i / 10) + 48);
-        this.c = i2 | i5;
-        long j = ed0Var.c;
-        String str = mhc.a;
-        this.e = mhc.b0(i4, ed0Var.b * 1000000, j, RoundingMode.DOWN);
-        this.b = c7cVar;
-        if (a == 2) {
-            i3 = i5 | 1650720768;
-        } else {
-            i3 = -1;
-        }
-        this.d = i3;
-        this.m = -1L;
-        this.n = new long[512];
-        this.o = new int[512];
-        this.g = i4;
     }
 
-    public final w3a a(int i) {
-        return new w3a((this.e / this.g) * this.o[i], this.n[i]);
+    @Override
+    public final void b(int i) {
+        byte b = this.a;
+        Paint paint = this.g;
+        switch (b) {
+            case 0:
+                if (this.f != i) {
+                    ((Paint) this.h).setColor(i);
+                    paint.setColor(i);
+                }
+                this.f = i;
+                return;
+            default:
+                if (paint != null) {
+                    paint.setColor(i);
+                    return;
+                }
+                return;
+        }
     }
 
-    public final t3a b(long j) {
-        if (this.l == 0) {
-            w3a w3aVar = new w3a(0L, this.m);
-            return new t3a(w3aVar, w3aVar);
+    @Override
+    public final void c(boolean z) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                this.b = z;
+                return;
         }
-        int i = (int) (j / (this.e / this.g));
-        int e = mhc.e(this.o, i, true, true);
-        if (this.o[e] == i) {
-            w3a a = a(e);
-            return new t3a(a, a);
+    }
+
+    @Override
+    public final void d() {
+        switch (this.a) {
+            case 0:
+                this.c = System.currentTimeMillis();
+                this.b = true;
+                invalidateSelf();
+                return;
+            default:
+                this.c = System.currentTimeMillis();
+                this.d = true;
+                invalidateSelf();
+                return;
         }
-        w3a a2 = a(e);
-        int i2 = e + 1;
-        if (i2 < this.n.length) {
-            return new t3a(a2, a(i2));
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        float f;
+        float f2;
+        float M;
+        float O;
+        long j;
+        byte b = this.a;
+        long j2 = 50;
+        Paint paint = this.g;
+        float f3 = 2.0f;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                float min = Math.min(this.e, 1.0f);
+                j63 j63Var = j63.i;
+                int i = (min > 0.3f ? 1 : (min == 0.3f ? 0 : -1));
+                if (i < 0) {
+                    f = min / 0.3f;
+                } else {
+                    f = 1.0f;
+                }
+                float interpolation = j63Var.getInterpolation(f);
+                j63 j63Var2 = j63.g;
+                if (i < 0) {
+                    f2 = 0.0f;
+                } else {
+                    f2 = (min - 0.3f) / 0.7f;
+                }
+                float interpolation2 = j63Var2.getInterpolation(f2);
+                if (this.d) {
+                    M = jg4.A(1.0f, interpolation, ol.M(7.0f) - ol.M(2.1f), ol.M(2.1f) * interpolation);
+                    O = (1.0f - j63Var2.getInterpolation(this.e / 2.0f)) * ol.O(1.5f);
+                } else {
+                    M = ((ol.M(7.0f) - ol.M(2.1f)) * interpolation) + ((1.0f - interpolation) * ol.M(2.1f));
+                    O = ol.O(1.5f) * j63.h.getInterpolation(this.e / 2.0f);
+                }
+                float M2 = ol.M(11.0f) / 2.0f;
+                float O2 = ol.O(2.0f);
+                float O3 = (ol.O(0.5f) * interpolation) - (ol.O(0.5f) * interpolation2);
+                if (paint == null) {
+                    paint = xtb.d2;
+                }
+                Paint paint2 = (Paint) obj;
+                if (paint2 == null) {
+                    paint2 = xtb.c2;
+                }
+                if (paint.getStrokeWidth() != ol.M(0.8f)) {
+                    paint.setStrokeWidth(ol.M(0.8f));
+                }
+                int i2 = 0;
+                for (int i3 = 2; i2 < i3; i3 = 2) {
+                    canvas.save();
+                    canvas.translate(ol.O(0.2f) + (paint.getStrokeWidth() / 2.0f) + O + (ol.M(9.0f) * i2) + getBounds().left, ol.O(2.0f) + (paint.getStrokeWidth() / 2.0f) + getBounds().top);
+                    RectF rectF = ol.P;
+                    rectF.set(0.0f, O3, ol.M(7.0f), ol.M(11.0f) - O3);
+                    canvas.drawOval(rectF, paint);
+                    canvas.drawCircle(M, M2, O2, paint2);
+                    canvas.restore();
+                    i2++;
+                }
+                if (this.b) {
+                    long currentTimeMillis = System.currentTimeMillis();
+                    long j3 = currentTimeMillis - this.c;
+                    this.c = currentTimeMillis;
+                    if (j3 > 50) {
+                        j = 50;
+                    } else {
+                        j = j3;
+                    }
+                    float f4 = (((float) j) / 500.0f) + this.e;
+                    this.e = f4;
+                    if (f4 >= 2.0f) {
+                        this.e = 0.0f;
+                        this.d = !this.d;
+                    }
+                    a();
+                    return;
+                }
+                return;
+            default:
+                RectF rectF2 = (RectF) obj;
+                if (paint == null) {
+                    paint = xtb.d2;
+                }
+                if (paint.getStrokeWidth() != ol.M(2.0f)) {
+                    paint.setStrokeWidth(ol.M(2.0f));
+                }
+                canvas.save();
+                int M3 = ol.M(14.0f) / 2;
+                if (this.b) {
+                    f3 = 1.0f;
+                }
+                canvas.translate(0.0f, ol.M(f3) + M3);
+                for (int i4 = 0; i4 < 4; i4++) {
+                    int i5 = this.f;
+                    if (i4 == 0) {
+                        paint.setAlpha((int) (i5 * this.e));
+                    } else if (i4 == 3) {
+                        paint.setAlpha((int) ((1.0f - this.e) * i5));
+                    } else {
+                        paint.setAlpha(i5);
+                    }
+                    float M4 = (ol.M(4.0f) * this.e) + (ol.M(4.0f) * i4);
+                    float f5 = -M4;
+                    rectF2.set(f5, f5, M4, M4);
+                    canvas.drawArc(rectF2, -15.0f, 30.0f, false, paint);
+                }
+                canvas.restore();
+                if (this.d) {
+                    long currentTimeMillis2 = System.currentTimeMillis();
+                    long j4 = currentTimeMillis2 - this.c;
+                    this.c = currentTimeMillis2;
+                    if (j4 <= 50) {
+                        j2 = j4;
+                    }
+                    this.e = (((float) j2) / 800.0f) + this.e;
+                    while (true) {
+                        float f6 = this.e;
+                        if (f6 > 1.0f) {
+                            this.e = f6 - 1.0f;
+                        } else {
+                            a();
+                            return;
+                        }
+                    }
+                } else {
+                    return;
+                }
         }
-        return new t3a(a2, a2);
+    }
+
+    @Override
+    public final void e() {
+        switch (this.a) {
+            case 0:
+                this.b = false;
+                return;
+            default:
+                this.d = false;
+                return;
+        }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 0:
+                return ol.M(18.0f);
+            default:
+                return ol.M(14.0f);
+        }
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 0:
+                return ol.M(20.0f);
+            default:
+                return ol.M(18.0f);
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        byte b = this.a;
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                return;
+            default:
+                this.f = i;
+                return;
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    private final void f(int i) {
+    }
+
+    private final void g(ColorFilter colorFilter) {
+    }
+
+    private final void h(ColorFilter colorFilter) {
+    }
+
+    private final void i(boolean z) {
+    }
+
+    public wi2() {
+        this.a = (byte) 0;
+        this.c = 0L;
+        this.b = false;
+        this.d = true;
+        Paint paint = new Paint(1);
+        this.g = paint;
+        this.h = new Paint(1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(ol.O(1.2f));
     }
 }

@@ -1,28 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class ty1 extends View {
+import org.telegram.ui.Wallet.c;
+public final class ty1 implements qic {
     public final byte a;
-    public final tsc b;
+    public final Object b;
+    public final Object c;
 
-    public ty1(Context context, tsc tscVar, byte b) {
-        super(context);
-        this.a = b;
-        this.b = tscVar;
+    public ty1(c cVar, j65 j65Var, jzc jzcVar) {
+        this.a = (byte) 28;
+        this.b = j65Var;
+        this.c = jzcVar;
     }
 
     @Override
-    public final void setAlpha(float f) {
-        switch (this.a) {
-            case 0:
-                super.setAlpha(f);
-                this.b.setLanguagePillAlpha(f);
-                return;
-            default:
-                super.setAlpha(f);
-                this.b.setPillAlpha(f);
-                return;
-        }
+    public final void a(java.lang.Object r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ty1.a(java.lang.Object):void");
+    }
+
+    public ty1(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

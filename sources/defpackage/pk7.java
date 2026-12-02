@@ -1,44 +1,74 @@
 package defpackage;
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class pk7 extends mk7 implements ScheduledExecutorService {
-    public final ScheduledExecutorService b;
+import android.content.Context;
+import com.google.mlkit.common.internal.MlKitComponentDiscoveryService;
+import java.util.ArrayList;
+import java.util.concurrent.Executor;
+public final class pk7 {
+    public static final Object b = new Object();
+    public static pk7 c;
+    public ns2 a;
 
-    public pk7(ScheduledExecutorService scheduledExecutorService) {
-        super(scheduledExecutorService);
-        this.b = scheduledExecutorService;
+    public static pk7 c() {
+        boolean z;
+        pk7 pk7Var;
+        synchronized (b) {
+            if (c != null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            v2f.j("MlKitContext has not been initialized", z);
+            pk7Var = c;
+            v2f.h(pk7Var);
+        }
+        return pk7Var;
     }
 
-    @Override
-    public final void close() {
-        a3.g(this);
+    public static pk7 d(Context context, Executor executor) {
+        boolean z;
+        pk7 pk7Var;
+        synchronized (b) {
+            if (c == null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            v2f.j("MlKitContext is already initialized", z);
+            ?? obj = new Object();
+            c = obj;
+            Context applicationContext = context.getApplicationContext();
+            if (applicationContext != null) {
+                context = applicationContext;
+            }
+            ArrayList C = new n17(context, new ls9(MlKitComponentDiscoveryService.class, (byte) 22), false, (byte) 16).C();
+            ArrayList arrayList = new ArrayList();
+            ArrayList arrayList2 = new ArrayList();
+            k32 k32Var = ks2.q;
+            arrayList.addAll(C);
+            arrayList2.add(vr2.c(context, Context.class, new Class[0]));
+            arrayList2.add(vr2.c(obj, pk7.class, new Class[0]));
+            ns2 ns2Var = new ns2(executor, arrayList, arrayList2, k32Var);
+            obj.a = ns2Var;
+            ns2Var.l(true);
+            pk7Var = c;
+        }
+        return pk7Var;
     }
 
-    @Override
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        nbc nbcVar = new nbc(Executors.callable(runnable, null));
-        return new nk7(nbcVar, this.b.schedule(nbcVar, j, timeUnit));
+    public final Object a(Class cls) {
+        boolean z;
+        if (c == this) {
+            z = true;
+        } else {
+            z = false;
+        }
+        v2f.j("MlKitContext has been deleted", z);
+        v2f.h(this.a);
+        return this.a.b(cls);
     }
 
-    @Override
-    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        ok7 ok7Var = new ok7(runnable);
-        return new nk7(ok7Var, this.b.scheduleAtFixedRate(ok7Var, j, j2, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        ok7 ok7Var = new ok7(runnable);
-        return new nk7(ok7Var, this.b.scheduleWithFixedDelay(ok7Var, j, j2, timeUnit));
-    }
-
-    @Override
-    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        nbc nbcVar = new nbc(callable);
-        return new nk7(nbcVar, this.b.schedule(nbcVar, j, timeUnit));
+    public final Context b() {
+        return (Context) a(Context.class);
     }
 }

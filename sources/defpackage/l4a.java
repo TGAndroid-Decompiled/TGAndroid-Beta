@@ -1,61 +1,100 @@
 package defpackage;
+public final class l4a {
+    public static final l4a c;
+    public static final l4a d;
+    public static final l4a e;
+    public static final l4a f;
+    public final long a;
+    public final long b;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.concurrent.CountDownLatch;
-public final class l4a implements Runnable {
-    public final byte a;
-    public final i6a b;
-
-    public l4a(i6a i6aVar, byte b) {
-        this.a = b;
-        this.b = i6aVar;
+    static {
+        l4a l4aVar = new l4a(0L, 0L);
+        c = l4aVar;
+        d = new l4a(Long.MAX_VALUE, Long.MAX_VALUE);
+        e = new l4a(Long.MAX_VALUE, 0L);
+        new l4a(0L, Long.MAX_VALUE);
+        f = l4aVar;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        i6a i6aVar = this.b;
-        switch (b) {
-            case 0:
-                i6aVar.getClass();
-                HashSet hashSet = rl5.a;
-                wx2 wx2Var = hq5.z().p;
-                if (((CountDownLatch) wx2Var.c) == null) {
-                    wx2Var.c = new CountDownLatch(1);
-                }
-                rl5.b = true;
-                rl5.e = false;
-                rl5.g = false;
-                gl.e3(new l4a(i6aVar, (byte) 2), 0L);
-                return;
-            case 1:
-                ArrayList arrayList = i6aVar.C1;
-                if (arrayList != null) {
-                    arrayList.clear();
-                }
-                ArrayList arrayList2 = i6aVar.D1;
-                if (arrayList2 != null) {
-                    arrayList2.clear();
-                }
-                ArrayList arrayList3 = i6aVar.F1;
-                if (arrayList3 != null) {
-                    arrayList3.clear();
-                }
-                i6aVar.r0.E(true);
-                return;
-            case 2:
-                i6aVar.W1.start();
-                return;
-            case 3:
-                i6aVar.B(true, true, true);
-                return;
-            default:
-                or7 e = or7.e();
-                l4a l4aVar = i6aVar.T1;
-                e.e.remove(l4aVar);
-                or7.e().d(l4aVar);
-                return;
+    public l4a(long j, long j2) {
+        boolean z;
+        if (j >= 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        w2f.f(z);
+        w2f.f(j2 >= 0);
+        this.a = j;
+        this.b = j2;
+    }
+
+    public final long a(long j, long j2, long j3) {
+        boolean z;
+        boolean z2;
+        long j4;
+        boolean z3;
+        long j5 = this.a;
+        int i = (j5 > 0L ? 1 : (j5 == 0L ? 0 : -1));
+        long j6 = this.b;
+        if (i == 0 && j6 == 0) {
+            return j;
+        }
+        String str = hic.a;
+        long j7 = j - j5;
+        int i2 = ((j5 ^ j) > 0L ? 1 : ((j5 ^ j) == 0L ? 0 : -1));
+        boolean z4 = true;
+        if (i2 >= 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if ((j ^ j7) >= 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z | z2) {
+            j4 = j7;
+        } else {
+            j4 = ((j7 >>> 63) ^ 1) + Long.MAX_VALUE;
+        }
+        if ((j4 == Long.MIN_VALUE && j7 != Long.MIN_VALUE) || (j4 == Long.MAX_VALUE && j7 != Long.MAX_VALUE)) {
+            j4 = Long.MIN_VALUE;
+        }
+        long a = hic.a(j, j6);
+        if (j4 <= j2 && j2 <= a) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        if (j4 > j3 || j3 > a) {
+            z4 = false;
+        }
+        if (z3) {
+            if (!z4 || Math.abs(j2 - j) <= Math.abs(j3 - j)) {
+                return j2;
+            }
+        } else if (!z4) {
+            return j4;
+        }
+        return j3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && l4a.class == obj.getClass()) {
+            l4a l4aVar = (l4a) obj;
+            if (this.a == l4aVar.a && this.b == l4aVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

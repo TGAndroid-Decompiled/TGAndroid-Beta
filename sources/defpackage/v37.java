@@ -1,3 +1,7 @@
 package defpackage;
-public interface v37 {
+
+import android.os.Handler;
+public final class v37 {
+    public Handler a;
+    public w37 b;
 }

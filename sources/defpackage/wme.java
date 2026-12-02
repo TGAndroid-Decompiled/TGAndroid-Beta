@@ -1,20 +1,17 @@
 package defpackage;
+public final class wme implements xv7 {
+    public static final wme a = new Object();
 
-import android.net.Uri;
-import java.util.Collections;
-import java.util.Map;
-public abstract class wme {
-    public static t83 a(pg9 pg9Var, String str, f79 f79Var, int i) {
-        Map map = Collections.EMPTY_MAP;
-        Uri d = a8f.d(str, f79Var.c);
-        long j = f79Var.a;
-        long j2 = f79Var.b;
-        String a = pg9Var.a();
-        if (a == null) {
-            a = a8f.d(((hh0) pg9Var.b.get(0)).a, f79Var.c).toString();
+    static {
+        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-        String str2 = a;
-        y1f.l(d, "The uri must be set.");
-        return new t83(d, 1, null, ie9.h, j, j2, str2, i);
+        throw new ClassCastException();
     }
 }

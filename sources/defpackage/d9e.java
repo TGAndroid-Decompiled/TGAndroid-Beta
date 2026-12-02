@@ -1,20 +1,17 @@
 package defpackage;
+public final class d9e implements xv7 {
+    public static final d9e a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class d9e extends c4 {
-    public static final Parcelable.Creator<d9e> CREATOR = new a9e((byte) 11);
-    public final int a;
-
-    public d9e(int i) {
-        this.a = i;
+    static {
+        utb.y(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, new mid(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        y3f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

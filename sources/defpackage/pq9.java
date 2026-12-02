@@ -1,87 +1,62 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
 import android.view.View;
-import j$.util.Objects;
-import java.util.LinkedHashSet;
-import org.telegram.tgnet.tl.TL_iv;
-public final class pq9 extends gdc {
-    public static final int b = 0;
+import java.util.ArrayList;
+public final class pq9 implements Runnable {
+    public final byte a = 0;
+    public final qq9 b;
+    public final rq9 c;
+    public final View d;
 
-    static {
-        gdc.h(new gdc());
+    public pq9(qq9 qq9Var, rq9 rq9Var, View view) {
+        this.b = qq9Var;
+        this.c = rq9Var;
+        this.d = view;
     }
 
     @Override
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        boolean z2;
-        rq9 rq9Var = (rq9) view;
-        xk0 xk0Var = (xk0) hdcVar.H;
-        qm9 qm9Var = (qm9) hdcVar.I;
-        tq9 tq9Var = rq9Var.w;
-        boolean z3 = true;
-        if (rq9Var.a != xk0Var) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        rq9Var.a = xk0Var;
-        rq9Var.F = qm9Var;
-        rq9Var.E = ue6.a0;
-        rq9Var.c(xk0Var);
-        TL_iv.PageBlock pageBlock = xk0Var.b;
-        if (!(pageBlock instanceof TL_iv.pageBlockTable)) {
-            return;
-        }
-        eob eobVar = new eob((TL_iv.pageBlockTable) pageBlock);
-        rq9Var.G = eobVar;
-        tq9Var.setModel(eobVar);
-        LinkedHashSet linkedHashSet = rq9Var.I;
-        Objects.requireNonNull(linkedHashSet);
-        tq9Var.setSelectionProvider(new tj9(linkedHashSet, (byte) 9));
-        rq9Var.A();
-        xk9 xk9Var = rq9Var.r;
-        xk0 xk0Var2 = rq9Var.a;
-        if (xk0Var2 != null) {
-            TL_iv.PageBlock pageBlock2 = xk0Var2.b;
-            if (pageBlock2 instanceof TL_iv.pageBlockTable) {
-                TL_iv.pageBlockTable pageblocktable = (TL_iv.pageBlockTable) pageBlock2;
-                TL_iv.RichText richText = pageblocktable.title;
-                if (richText == null) {
-                    richText = new TL_iv.textEmpty();
-                    pageblocktable.title = richText;
+    public final void run() {
+        byte b = this.a;
+        View view = this.d;
+        rq9 rq9Var = this.c;
+        qq9 qq9Var = this.b;
+        switch (b) {
+            case 0:
+                qq9Var.getClass();
+                if (view != null) {
+                    view.post(new pq9(qq9Var, rq9Var, view));
+                    return;
                 }
-                String l = gr9.l(richText);
-                SpannableStringBuilder r = gr9.r(pageblocktable.title, null, true);
-                xk0 xk0Var3 = rq9Var.a;
-                if (!xk0Var3.s) {
-                    xk0Var3.s = true;
-                    if (r.length() != 0 && (gr9.q(0, r.length(), r) & 1) == 0) {
-                        z3 = false;
+                return;
+            default:
+                if (rq9Var != null) {
+                    qq9Var.getClass();
+                    t87 t87Var = rq9Var.b;
+                    if (t87Var != null) {
+                        t87Var.N0 = true;
                     }
-                    xk0Var3.r = z3;
+                    ArrayList arrayList = rq9Var.n;
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        jsb jsbVar = (jsb) obj;
+                        if (jsbVar instanceof qq9) {
+                            ((qq9) jsbVar).x.clear();
+                        }
+                    }
+                } else {
+                    qq9Var.x.clear();
                 }
-                xk9Var.setAutoBold(rq9Var.a.r);
-                if (z2 || !String.valueOf(xk9Var.getText()).equals(l)) {
-                    xk9Var.setTextSilently(yw3.m(r, xk9Var.getPaint().getFontMetricsInt(), false, null, 0));
-                    xk9Var.f();
-                }
-            }
+                view.invalidate();
+                return;
         }
-        rq9Var.updateColors();
-        rq9Var.x.requestLayout();
     }
 
-    @Override
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        rq9 rq9Var = new rq9(context, atbVar);
-        rq9Var.setBackground(new ol9(etb.v0(etb.d6, atbVar)));
-        return rq9Var;
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+    public pq9(qq9 qq9Var, View view, rq9 rq9Var) {
+        this.b = qq9Var;
+        this.d = view;
+        this.c = rq9Var;
     }
 }

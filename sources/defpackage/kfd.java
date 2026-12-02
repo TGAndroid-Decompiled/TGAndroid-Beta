@@ -1,3 +1,3 @@
 package defpackage;
-public final class kfd extends jk4 {
+public final class kfd extends nad {
 }

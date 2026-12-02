@@ -1,4 +1,6 @@
 package defpackage;
-public interface to5 {
-    boolean b(int i, int i2, int i3, int i4, int i5);
+
+import android.os.Binder;
+public abstract class to5 extends Binder implements uo5 {
+    public static final int a = 0;
 }

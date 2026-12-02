@@ -1,25 +1,15 @@
 package defpackage;
-
-import java.util.Map;
 public abstract class wye {
-    public static int a(int i) {
-        if (i < 3) {
-            f2e.b(i, "expectedSize");
-            return i + 1;
-        } else if (i < 1073741824) {
-            return (int) Math.ceil(i / 0.75d);
-        } else {
-            return Integer.MAX_VALUE;
-        }
+    public static e66 a(ku4 ku4Var) {
+        kj5 kj5Var = kj5.d;
+        ?? obj = new Object();
+        obj.a = ku4Var;
+        obj.b = kj5Var;
+        return obj;
     }
 
-    public static boolean b(Map map, Object obj) {
-        if (map == obj) {
-            return true;
-        }
-        if (obj instanceof Map) {
-            return map.entrySet().equals(((Map) obj).entrySet());
-        }
-        return false;
+    public static pmb b(ku4 ku4Var) {
+        ku4Var.getClass();
+        return new pmb(ku4Var);
     }
 }

@@ -1,45 +1,59 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-public final class w2d implements View.OnClickListener {
-    public final byte a;
-    public final Object b;
+import java.util.List;
+public final class w2d implements fa4 {
+    public ha4 a;
+    public v7c b;
+    public byte c;
+    public long d;
+    public u2d e;
+    public int f;
+    public long g;
 
-    public w2d(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override
+    public final int b(defpackage.ga4 r26, defpackage.t21 r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w2d.b(ga4, t21):int");
     }
 
     @Override
-    public final void onClick(View view) {
-        float f;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                x2d x2dVar = (x2d) obj;
-                vh2 vh2Var = x2dVar.a;
-                vh2Var.c(!vh2Var.b(), true);
-                x2dVar.c.setEnabled(x2dVar.a.b());
-                ViewPropertyAnimator animate = x2dVar.c.animate();
-                if (x2dVar.a.b()) {
-                    f = 1.0f;
-                } else {
-                    f = 0.5f;
-                }
-                animate.alpha(f).start();
-                return;
-            default:
-                z71 z71Var = (z71) obj;
-                switch (z71Var.f) {
-                    case 0:
-                        ((a81) z71Var.h).r.G.m(null, (o71) z71Var.getTag(), true);
-                        return;
-                    default:
-                        ((f81) z71Var.h).n.G.m(null, (o71) z71Var.getTag(), true);
-                        return;
-                }
+    public final boolean c(ga4 ga4Var) {
+        return bpd.a((bd3) ga4Var);
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        byte b;
+        if (j == 0) {
+            b = 0;
+        } else {
+            b = 4;
         }
+        this.c = b;
+        u2d u2dVar = this.e;
+        if (u2dVar != null) {
+            u2dVar.b(j2);
+        }
+    }
+
+    @Override
+    public final List e() {
+        hs5 hs5Var = js5.b;
+        return te9.e;
+    }
+
+    @Override
+    public final void f(ha4 ha4Var) {
+        this.a = ha4Var;
+        this.b = ha4Var.e0(0, 1);
+        ha4Var.B();
+    }
+
+    @Override
+    public final fa4 a() {
+        return this;
+    }
+
+    @Override
+    public final void release() {
     }
 }

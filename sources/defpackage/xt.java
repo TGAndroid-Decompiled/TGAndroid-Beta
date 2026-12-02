@@ -1,47 +1,35 @@
 package defpackage;
 
-import org.telegram.ui.o;
-public final class xt extends w5f {
-    public final byte a;
-    public final o b;
+import android.view.View;
+public final class xt implements Runnable {
+    public final byte a = 0;
+    public final nw b;
+    public final View c;
 
-    public xt(o oVar, byte b) {
-        this.a = b;
-        this.b = oVar;
+    public xt(nw nwVar, View view) {
+        this.b = nwVar;
+        this.c = view;
     }
 
     @Override
-    public final void a(boolean z) {
+    public final void run() {
         byte b = this.a;
-        o oVar = this.b;
+        View view = this.c;
+        nw nwVar = this.b;
         switch (b) {
             case 0:
-                if (z) {
-                    oVar.i0.h(false);
-                    return;
-                }
+                view.post(new xt(nwVar, view));
                 return;
             default:
-                yx0 yx0Var = oVar.J;
-                if (yx0Var != null) {
-                    yx0Var.C0 = z;
-                    return;
-                }
+                nwVar.J.clear();
+                nwVar.L.set(null);
+                view.invalidate();
                 return;
         }
     }
 
-    @Override
-    public final void b() {
-        switch (this.a) {
-            case 0:
-                if (gl.D3()) {
-                    new p31(this.b.h0, null).i(ue6.M0(2131743834, null)).j();
-                    return;
-                }
-                return;
-            default:
-                return;
-        }
+    public xt(View view, nw nwVar) {
+        this.c = view;
+        this.b = nwVar;
     }
 }

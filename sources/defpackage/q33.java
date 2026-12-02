@@ -1,42 +1,8 @@
 package defpackage;
+public final class q33 extends y23 {
+    public final String d;
 
-import android.os.Bundle;
-import android.os.ResultReceiver;
-public final class q33 {
-    public static z13 a(String str, String str2) {
-        if (uu5.a(str, "CREATE_CANCELED")) {
-            return new x13(str2);
-        }
-        if (uu5.a(str, "CREATE_INTERRUPTED")) {
-            return new b23(str2);
-        }
-        return new y13(str2, (byte) 2);
-    }
-
-    public static mx4 b(String str, String str2) {
-        if (str != null) {
-            int hashCode = str.hashCode();
-            if (hashCode != -1567968963) {
-                if (hashCode != -154594663) {
-                    if (hashCode == 1996705159 && str.equals("GET_NO_CREDENTIALS")) {
-                        return new tq7(str2);
-                    }
-                } else if (str.equals("GET_INTERRUPTED")) {
-                    return new nx4(str2);
-                }
-            } else if (str.equals("GET_CANCELED_TAG")) {
-                return new jx4(str2);
-            }
-        }
-        return new lx4(str2, (byte) 2);
-    }
-
-    public static void c(ResultReceiver resultReceiver, String str, String str2) {
-        resultReceiver.getClass();
-        Bundle bundle = new Bundle();
-        bundle.putBoolean("FAILURE_RESPONSE", true);
-        bundle.putString("EXCEPTION_TYPE", str);
-        bundle.putString("EXCEPTION_MESSAGE", str2);
-        resultReceiver.send(Integer.MAX_VALUE, bundle);
+    public q33(java.lang.String r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q33.<init>(java.lang.String):void");
     }
 }

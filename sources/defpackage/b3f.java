@@ -1,15 +1,6 @@
 package defpackage;
-
-import java.lang.ref.Reference;
-import java.util.ArrayList;
 public abstract class b3f {
-    public static void a(ArrayList arrayList, Object obj) {
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            Object obj2 = ((Reference) arrayList.get(size)).get();
-            if (obj2 == null || obj2 == obj) {
-                arrayList.remove(size);
-                return;
-            }
-        }
+    public static final java.lang.Object a(defpackage.bu8 r4, defpackage.tf4 r5, defpackage.xy2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b3f.a(bu8, tf4, xy2):java.lang.Object");
     }
 }

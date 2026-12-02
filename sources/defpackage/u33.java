@@ -1,72 +1,37 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-public final class u33 implements qt4 {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+public final class u33 extends bec {
+    public static final int b = 0;
 
-    public u33(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    static {
+        bec.h(new bec());
     }
 
     @Override
-    public final Object invoke() {
-        Object obj;
-        String[] names;
-        String str;
-        byte b = this.a;
-        lec lecVar = lec.a;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                ((st4) obj3).invoke(((jd9) obj2).a);
-                return lecVar;
-            case 1:
-                ((st4) obj3).invoke(((jd9) obj2).a);
-                return lecVar;
-            default:
-                mda mdaVar = (mda) obj3;
-                LinkedHashMap linkedHashMap = new LinkedHashMap();
-                xkd.a((rz5) obj2, mdaVar);
-                int f = mdaVar.f();
-                for (int i = 0; i < f; i++) {
-                    ArrayList arrayList = new ArrayList();
-                    for (Object obj4 : mdaVar.h(i)) {
-                        if (obj4 instanceof a06) {
-                            arrayList.add(obj4);
-                        }
-                    }
-                    if (arrayList.size() == 1) {
-                        obj = arrayList.get(0);
-                    } else {
-                        obj = null;
-                    }
-                    a06 a06Var = (a06) obj;
-                    if (a06Var != null && (names = a06Var.names()) != null) {
-                        for (String str2 : names) {
-                            if (uu5.a(mdaVar.e(), oda.c)) {
-                                str = "enum value";
-                            } else {
-                                str = "property";
-                            }
-                            if (!linkedHashMap.containsKey(str2)) {
-                                linkedHashMap.put(str2, Integer.valueOf(i));
-                            } else {
-                                throw new IllegalArgumentException("The suggested name '" + str2 + "' for " + str + ' ' + mdaVar.g(i) + " is already one of the names for " + str + ' ' + mdaVar.g(((Number) ao6.a(linkedHashMap, str2)).intValue()) + " in " + mdaVar);
-                            }
-                        }
-                        continue;
-                    }
-                }
-                if (linkedHashMap.isEmpty()) {
-                    return g44.a;
-                }
-                return linkedHashMap;
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        arb arbVar = (arb) view;
+        arbVar.c(cecVar.m, cecVar.o, !cecVar.j);
+        lva lvaVar = arbVar.a;
+        if (cecVar.m instanceof SpannableStringBuilder) {
+            lvaVar.setTextSize(1, 13.0f);
+            lvaVar.setTranslationY(ol.M(2.0f));
+            lvaVar.setTypeface(ol.o1("fonts/rmono.ttf"));
         }
+    }
+
+    @Override
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        arb arbVar = new arb(stbVar, context, true);
+        vub.h(xtb.d6, stbVar, arbVar);
+        Drawable mutate = context.getDrawable(2131232111).mutate();
+        vub.x(arbVar, mutate, xtb.L6, stbVar, PorterDuff.Mode.MULTIPLY);
+        arbVar.setImage(mutate);
+        arbVar.setImageClickListener(new rc1(this, context, arbVar));
+        return arbVar;
     }
 }

@@ -1,116 +1,159 @@
 package defpackage;
 
-import j$.util.Map;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Map;
-import java.util.Set;
-import java.util.function.BiConsumer;
-import java.util.function.BiFunction;
-import java.util.function.Function;
-public final class os extends vqa implements Map, j$.util.Map {
-    public ks d;
-    public ms e;
-    public is f;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+public final class os extends e implements as7 {
+    public mc9 a;
+    public ns b;
+    public boolean c;
+    public TLRPC.GlobalPrivacySettings d;
+    public int e;
+    public final ArrayList f;
+    public final ArrayList h;
 
-    @Override
-    public final Object compute(Object obj, BiFunction biFunction) {
-        return Map.CC.$default$compute(this, obj, biFunction);
+    public os() {
+        super(null);
+        this.c = false;
+        this.e = -3;
+        this.f = new ArrayList();
+        this.h = new ArrayList();
     }
 
-    @Override
-    public final Object computeIfAbsent(Object obj, Function function) {
-        return Map.CC.$default$computeIfAbsent(this, obj, function);
-    }
-
-    @Override
-    public final Object computeIfPresent(Object obj, BiFunction biFunction) {
-        return Map.CC.$default$computeIfPresent(this, obj, biFunction);
-    }
-
-    @Override
-    public final Set entrySet() {
-        ks ksVar = this.d;
-        if (ksVar == null) {
-            ks ksVar2 = new ks(this, (byte) 0);
-            this.d = ksVar2;
-            return ksVar2;
+    public final void Z(boolean z) {
+        ArrayList arrayList = this.f;
+        arrayList.clear();
+        ArrayList arrayList2 = this.h;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        arrayList2.add(new ms(0, 0, pf6.N0("ArchiveSettingUnmutedFolders")));
+        arrayList2.add(new ms(1, 1, pf6.N0("ArchiveSettingUnmutedFoldersCheck")));
+        arrayList2.add(new ms(2, 2, pf6.N0("ArchiveSettingUnmutedFoldersInfo")));
+        if (getMessagesController().T0().size() > 1) {
+            arrayList2.add(new ms(0, 3, pf6.N0("ArchiveSettingUnmutedChats")));
+            arrayList2.add(new ms(1, 4, pf6.N0("ArchiveSettingUnmutedChatsCheck")));
+            arrayList2.add(new ms(2, 5, pf6.N0("ArchiveSettingUnmutedChatsInfo")));
         }
-        return ksVar;
+        arrayList2.add(new ms(0, 6, pf6.N0("NewChatsFromNonContacts")));
+        arrayList2.add(new ms(1, 7, pf6.N0("NewChatsFromNonContactsCheck")));
+        arrayList2.add(new ms(2, 8, pf6.N0("ArchiveAndMuteInfo")));
+        ns nsVar = this.b;
+        if (nsVar == null) {
+            return;
+        }
+        if (z) {
+            nsVar.E(arrayList, arrayList2);
+        } else {
+            nsVar.f();
+        }
     }
 
     @Override
-    public final void forEach(BiConsumer biConsumer) {
-        Map.CC.$default$forEach(this, biConsumer);
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231246);
+        this.simpleActionBar.setTitle(pf6.M0(2131754128, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 1));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        mc9 mc9Var = new mc9(context, null);
+        this.a = mc9Var;
+        mc9Var.y1();
+        this.a.setLayoutManager(new ls((byte) 0, 1, false));
+        this.a.setVerticalScrollBarEnabled(false);
+        this.a.setSectionsDrawBackground(true);
+        this.a.setLayoutAnimation(null);
+        mc9 mc9Var2 = this.a;
+        ns nsVar = new ns(this);
+        this.b = nsVar;
+        mc9Var2.setAdapter(nsVar);
+        yd3 yd3Var = new yd3();
+        yd3Var.n(350L);
+        yd3Var.o(j63.h);
+        yd3Var.C = false;
+        yd3Var.m = false;
+        this.a.setItemAnimator(yd3Var);
+        frameLayout.addView(this.a, tye.c(-1.0f, -1));
+        this.a.setOnItemClickListener(new u(this, (byte) 3));
+        getContactsController().B();
+        TLRPC.GlobalPrivacySettings globalPrivacySettings = getContactsController().Y;
+        this.d = globalPrivacySettings;
+        if (globalPrivacySettings == null) {
+            this.d = new TLRPC.TL_globalPrivacySettings();
+        }
+        Z(false);
+        return this.fragmentView;
     }
 
-    public final boolean j(Collection collection) {
-        for (Object obj : collection) {
-            if (!super.containsKey(obj)) {
-                return false;
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == es7.k0) {
+            TLRPC.GlobalPrivacySettings globalPrivacySettings = getContactsController().Y;
+            this.d = globalPrivacySettings;
+            if (globalPrivacySettings == null) {
+                this.d = new TLRPC.TL_globalPrivacySettings();
             }
+            if (this.a != null) {
+                for (int i3 = 0; i3 < this.a.getChildCount(); i3++) {
+                    View childAt = this.a.getChildAt(i3);
+                    this.a.getClass();
+                    int S = RecyclerView.S(childAt);
+                    if (S >= 0) {
+                        ArrayList arrayList = this.h;
+                        if (S < arrayList.size()) {
+                            byte b = ((ms) arrayList.get(S)).d;
+                            if (b == 1) {
+                                ((uqb) childAt).setChecked(this.d.keep_archived_unmuted);
+                            } else if (b == 4) {
+                                ((uqb) childAt).setChecked(this.d.keep_archived_folders);
+                            } else if (b == 7) {
+                                ((uqb) childAt).setChecked(this.d.archive_and_mute_new_noncontact_peers);
+                            }
+                        }
+                    }
+                }
+            }
+            this.c = false;
+        } else if (i == es7.N2) {
+            Z(true);
         }
+    }
+
+    @Override
+    public final mc9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
         return true;
     }
 
-    public final boolean k(Collection collection) {
-        int i = this.c;
-        for (Object obj : collection) {
-            super.remove(obj);
-        }
-        if (i != this.c) {
-            return true;
-        }
-        return false;
+    @Override
+    public final boolean onFragmentCreate() {
+        getNotificationCenter().b(this, es7.k0);
+        return super.onFragmentCreate();
     }
 
     @Override
-    public final Set keySet() {
-        ms msVar = this.e;
-        if (msVar == null) {
-            ms msVar2 = new ms(this);
-            this.e = msVar2;
-            return msVar2;
+    public final void onFragmentDestroy() {
+        getNotificationCenter().n(this, es7.k0);
+        super.onFragmentDestroy();
+        if (this.c) {
+            TL_account.setGlobalPrivacySettings setglobalprivacysettings = new TL_account.setGlobalPrivacySettings();
+            setglobalprivacysettings.settings = this.d;
+            getConnectionsManager().sendRequest(setglobalprivacysettings, new ng2((byte) 0));
+            this.c = false;
         }
-        return msVar;
     }
 
     @Override
-    public final Object merge(Object obj, Object obj2, BiFunction biFunction) {
-        return Map.CC.$default$merge(this, obj, obj2, biFunction);
-    }
-
-    @Override
-    public final void putAll(java.util.Map map) {
-        int size = map.size() + this.c;
-        int i = this.c;
-        int[] iArr = this.a;
-        if (iArr.length < size) {
-            this.a = Arrays.copyOf(iArr, size);
-            this.b = Arrays.copyOf(this.b, size << 1);
-        }
-        if (this.c == i) {
-            for (Map.Entry entry : map.entrySet()) {
-                put(entry.getKey(), entry.getValue());
-            }
-            return;
-        }
-        ag.b();
-    }
-
-    @Override
-    public final void replaceAll(BiFunction biFunction) {
-        Map.CC.$default$replaceAll(this, biFunction);
-    }
-
-    @Override
-    public final Collection values() {
-        is isVar = this.f;
-        if (isVar == null) {
-            is isVar2 = new is(this);
-            this.f = isVar2;
-            return isVar2;
-        }
-        return isVar;
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

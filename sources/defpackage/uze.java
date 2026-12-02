@@ -1,11 +1,25 @@
 package defpackage;
 
-import java.util.List;
-import java.util.RandomAccess;
-public interface uze extends List, RandomAccess {
-    uze zza(int i);
+import java.util.Map;
+public abstract class uze {
+    public static int a(int i) {
+        if (i < 3) {
+            f3e.b(i, "expectedSize");
+            return i + 1;
+        } else if (i < 1073741824) {
+            return (int) Math.ceil(i / 0.75d);
+        } else {
+            return Integer.MAX_VALUE;
+        }
+    }
 
-    boolean zza();
-
-    void zzb();
+    public static boolean b(Map map, Object obj) {
+        if (map == obj) {
+            return true;
+        }
+        if (obj instanceof Map) {
+            return map.entrySet().equals(((Map) obj).entrySet());
+        }
+        return false;
+    }
 }

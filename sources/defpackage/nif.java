@@ -1,18 +1,19 @@
 package defpackage;
-public final class nif extends dpf {
+public final class nif extends dqf {
     private static final nif zzb;
     private int zzd;
-    private String zze = "";
-    private String zzf = "";
+    private int zze;
+    private int zzf;
+    private int zzg;
 
     static {
-        nif nifVar = new nif();
-        zzb = nifVar;
-        dpf.e(nif.class, nifVar);
+        ?? dqfVar = new dqf();
+        zzb = dqfVar;
+        dqf.e(nif.class, dqfVar);
     }
 
     @Override
-    public final Object h(int i, dpf dpfVar) {
+    public final Object h(int i, dqf dqfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -23,11 +24,11 @@ public final class nif extends dpf {
                         }
                         return zzb;
                     }
-                    return new cpf(zzb);
+                    return new cqf(zzb);
                 }
-                return new nif();
+                return new dqf();
             }
-            return new arf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
+            return new asf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", rdf.s, "zzf", "zzg"});
         }
         return (byte) 1;
     }

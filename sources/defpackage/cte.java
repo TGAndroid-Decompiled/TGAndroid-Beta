@@ -1,8 +1,10 @@
 package defpackage;
+public final class cte extends mad {
+    public final jne b;
 
-import android.view.View;
-public abstract class cte {
-    public abstract View b(int i);
-
-    public abstract boolean c();
+    public cte(jne jneVar) {
+        super((byte) 5, false);
+        this.b = jneVar;
+        attachInterface(this, "com.google.android.gms.clearcut.internal.IClearcutLoggerCallbacks");
+    }
 }

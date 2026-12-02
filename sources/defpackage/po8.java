@@ -1,31 +1,24 @@
 package defpackage;
+public final class po8 implements Runnable {
+    public final byte a;
+    public final so8 b;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-public final class po8 extends c26 implements qt4 {
-    public final byte b;
-    public final Context c;
-    public final Object d;
-
-    public po8(byte b, Context context, Object obj) {
-        super(0);
-        this.b = b;
-        this.c = context;
-        this.d = obj;
+    public po8(so8 so8Var, byte b) {
+        this.a = b;
+        this.b = so8Var;
     }
 
     @Override
-    public final Object invoke() {
-        byte b = this.b;
-        Object obj = this.d;
-        Context context = this.c;
+    public final void run() {
+        byte b = this.a;
+        so8 so8Var = this.b;
         switch (b) {
             case 0:
-                return jne.a(context, ((String) ((l56) obj).a).concat(".preferences_pb"));
+                so8Var.a(true);
+                return;
             default:
-                SharedPreferences sharedPreferences = context.getSharedPreferences((String) obj, 0);
-                sharedPreferences.getClass();
-                return sharedPreferences;
+                so8Var.d();
+                return;
         }
     }
 }

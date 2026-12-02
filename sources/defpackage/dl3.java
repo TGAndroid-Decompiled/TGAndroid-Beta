@@ -1,352 +1,353 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.view.TextureView;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class dl3 implements vhc {
-    public final byte a;
-    public final Object b;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
+public final class dl3 extends FrameLayout {
+    public final byte a = 2;
+    public Object b;
+    public boolean c;
+    public final Object d;
 
-    public dl3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public dl3(Context context) {
+        super(context);
+        LinearLayout j = dn9.j(context, 1);
+        addView(j, tye.e(-2, -2, 17));
+        af0 af0Var = new af0(context);
+        this.b = af0Var;
+        j.addView(af0Var, tye.r(130, 130, 1));
+        TextView textView = new TextView(context);
+        textView.setTextColor(-1);
+        textView.setText(pf6.M0(2131748565, null));
+        textView.setTextSize(1, 20.0f);
+        textView.setTypeface(ol.o());
+        j.addView(textView, tye.t(-2, -2, 1, 0, 8, 0, 0));
+        a61 a61Var = new a61(null, context, true);
+        this.d = a61Var;
+        a61Var.i(pf6.M0(2131748564, null), false, true);
+        j.addView(a61Var, tye.t((int) ((a61Var.d.e() + ol.M(24.0f)) / ol.p), 38, 1, 0, 18, 0, 0));
+        a61Var.setOnClickListener(new v10((byte) 1));
+        setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{-16777216, -11184811}));
     }
 
     @Override
-    public final void a(Object obj) {
-        int i;
-        boolean z;
-        TLRPC.User user;
-        atb atbVar;
-        atb atbVar2;
-        String str;
+    public final void dispatchDraw(Canvas canvas) {
         byte b = this.a;
-        boolean z2 = false;
-        boolean z3 = false;
-        int i2 = 0;
-        boolean z4 = false;
-        Object obj2 = this.b;
+        Object obj = this.d;
         switch (b) {
             case 0:
-                ((jl3) obj2).M((TLRPC.User) obj);
-                return;
-            case 1:
-                fg7.s1(((ql3) obj2).Q).G3(null, (TLRPC.User) obj, null, 0, null, false, false);
-                return;
-            case 2:
-                TLRPC.User user2 = (TLRPC.User) obj;
-                c2a c2aVar = (c2a) ((xm3) obj2);
-                fk3 fk3Var = c2aVar.L0;
-                if (user2 != null) {
-                    yk3 yk3Var = fk3Var.M0;
-                    if (yk3Var != null) {
-                        yk3Var.g3();
-                    }
-                    fg7.s1(fk3Var.K0).G3(null, user2, null, 0, null, false, false);
-                    c2aVar.Q(user2.id, user2);
-                    return;
+                Paint paint = (Paint) this.b;
+                if (this.c) {
+                    paint.setStyle(Paint.Style.STROKE);
+                    paint.setStrokeWidth(ol.M(1.33f));
+                    paint.setColor(((rl3) obj).getThemedColor(xtb.Fi));
+                    canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, ol.M(16.0f), paint);
                 }
+                super.dispatchDraw(canvas);
                 return;
             case 3:
-                ho3 ho3Var = (ho3) obj2;
-                CharSequence charSequence = (CharSequence) obj;
-                if (charSequence != null) {
-                    if (ho3Var.r == 3) {
-                        String charSequence2 = charSequence.toString();
-                        if (!charSequence2.equals(ho3Var.B())) {
-                            if (ho3Var.J == null) {
-                                ho3Var.J = ho3Var.B();
-                            }
-                            ho3Var.G(false);
-                            ho3Var.y(charSequence2);
-                            ho3Var.w.setRevert(true);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
+                Paint paint2 = (Paint) this.b;
+                if (this.c) {
+                    paint2.setStyle(Paint.Style.STROKE);
+                    paint2.setStrokeWidth(ol.M(1.33f));
+                    paint2.setColor(((fn6) obj).getThemedColor(xtb.Fi));
+                    canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, ol.M(16.0f), paint2);
                 }
-                ho3Var.getClass();
-                return;
-            case 4:
-                jr3 jr3Var = (jr3) obj2;
-                vjc vjcVar = (vjc) obj;
-                z77 z77Var = jr3Var.c;
-                if (z77Var != null) {
-                    z77Var.r0 = vjcVar;
-                    MediaController.z().j0(jr3Var.c, false, true, false);
-                    return;
-                }
+                super.dispatchDraw(canvas);
                 return;
             case 5:
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
-                ((Runnable) obj2).run();
-                return;
-            case 6:
-                zw3 zw3Var = (zw3) obj2;
-                ArrayList arrayList = (ArrayList) obj;
-                if (zw3Var != null) {
-                    zw3Var.run();
+                p5a p5aVar = (p5a) obj;
+                if (!this.c && p5aVar.r > 0.0f) {
+                    if (((Paint) this.b) == null) {
+                        Paint paint3 = new Paint();
+                        this.b = paint3;
+                        paint3.setShader(new LinearGradient(0.0f, 0.0f, ol.M(18.0f), 0.0f, new int[]{-1, 0}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+                        ((Paint) this.b).setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+                    }
+                    canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), 255, 31);
+                    super.dispatchDraw(canvas);
+                    ((Paint) this.b).setAlpha((int) (p5aVar.r * 255.0f));
+                    canvas.drawRect(0.0f, 0.0f, ol.M(18.0f), getMeasuredHeight(), (Paint) this.b);
+                    canvas.restore();
                     return;
                 }
+                super.dispatchDraw(canvas);
                 return;
-            case 7:
-                p44 p44Var = (p44) obj2;
-                int intValue = ((Integer) obj).intValue();
-                if (p44Var.e) {
-                    i = 2;
-                } else if (p44Var.d) {
-                    i = 0;
-                } else {
-                    i = 1;
-                }
-                if (intValue != i) {
-                    if (intValue == 0) {
+            default:
+                super.dispatchDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        boolean z;
+        switch (this.a) {
+            case 1:
+                boolean z2 = this.c;
+                LimitPreviewView limitPreviewView = (LimitPreviewView) this.d;
+                if (view instanceof TextView) {
+                    boolean drawChild = super.drawChild(canvas, view, j);
+                    float f = limitPreviewView.a;
+                    boolean z3 = false;
+                    if (f != 0.0f && f <= 1.0f && z2) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    p44Var.d = z;
-                    if (intValue == 2) {
-                        z2 = true;
+                    if (f == 1.0f && !z2) {
+                        z3 = true;
                     }
-                    p44Var.e = z2;
-                    bp0 bp0Var = p44Var.h;
-                    if (bp0Var != null) {
-                        bp0Var.a(Boolean.valueOf(p44Var.c), Boolean.valueOf(p44Var.d), Boolean.valueOf(p44Var.e));
+                    if ((z || z3) && limitPreviewView.e()) {
+                        canvas.saveLayer(view.getLeft(), view.getTop(), view.getRight(), view.getBottom(), (Paint) this.b, 31);
+                        q76 q76Var = limitPreviewView.f0;
+                        canvas.drawRect(view.getLeft(), view.getTop(), view.getRight(), view.getBottom(), ((ip0) ((ah0) q76Var).b).v0(getX() + ((ViewGroup) getParent()).getX(), getY() + ((ViewGroup) getParent()).getY()));
+                        canvas.restore();
+                        invalidate();
+                        return drawChild;
                     }
-                    if (p44Var.d && p44Var.getParentLayout() != null) {
-                        for (e eVar : p44Var.getParentLayout().getFragmentStack()) {
-                            if (eVar instanceof yk3) {
-                                qj3 qj3Var = ((yk3) eVar).H3;
-                                if (qj3Var.c()) {
-                                    qj3Var.a();
-                                }
-                            }
-                        }
-                        return;
-                    }
-                    return;
+                    return drawChild;
                 }
-                return;
-            case 8:
-                Boolean bool = (Boolean) obj;
-                ((ij4) obj2).e.g0(true);
-                return;
-            case 9:
-                pm4 pm4Var = (pm4) obj2;
-                pm4Var.h(-1.0f);
-                gl.e3(new nh4(pm4Var, (Runnable) obj, (byte) 5), 80L);
-                return;
-            case 10:
-                ((yv4) obj2).s.animate().translationY(((-((Integer) obj).intValue()) / 2.0f) + gl.M(80.0f)).setDuration(250L).setInterpolator(gb.w).start();
-                return;
-            case 11:
-                ((fy4) obj2).F((TLObject) obj);
-                return;
-            case 12:
-                Boolean bool2 = (Boolean) obj;
-                ((l05) obj2).a();
-                return;
-            case 13:
-                ra raVar = (ra) obj2;
-                if (((String) obj) == null) {
-                    z4 = true;
+                return super.drawChild(canvas, view, j);
+            default:
+                return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        int i;
+        switch (this.a) {
+            case 4:
+                RectF rectF = (RectF) this.b;
+                int M = ol.M(13.0f);
+                bo8 bo8Var = (bo8) this.d;
+                Drawable drawable = bo8Var.j1;
+                int i2 = (bo8Var.u1 - bo8Var.r0) - M;
+                if (bo8Var.z0 == 1) {
+                    i2 = (int) (bo8Var.h1.getTranslationY() + i2);
                 }
-                raVar.a(Boolean.valueOf(z4));
-                return;
-            case 14:
-                String str2 = (String) obj;
-                x75.m("approve session", str2);
-                ((l75) obj2).a(str2);
-                return;
-            case 15:
-                o85 o85Var = (o85) obj2;
-                o85Var.w = o85Var.d[((Integer) obj).intValue()];
-                o85Var.Z(true);
-                return;
-            case 16:
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) obj;
-                ((yb5) obj2).c();
-                return;
-            case 17:
-                Object[] objArr = (Object[]) obj;
-                ((ej5) obj2).c(true);
-                return;
-            case 18:
-                nj5 nj5Var = (nj5) obj2;
-                nj5Var.f = (ArrayList) obj;
-                va vaVar = nj5Var.a;
-                if (vaVar.H) {
-                    vaVar.g3.O(true);
-                    return;
-                }
-                return;
-            case 19:
-                at5 at5Var = (at5) obj2;
-                rha rhaVar = (rha) obj;
-                jf9 jf9Var = at5Var.a;
-                if (rhaVar != null) {
-                    float currentWeight = jf9Var.getCurrentWeight();
-                    rhaVar.f = currentWeight;
-                    double d = at5Var.p;
-                    if (d > 0.0d) {
-                        rhaVar.f = (float) ((d / at5Var.q) * currentWeight);
-                    }
-                    if (rhaVar.a.n() == 4) {
-                        rhaVar.k *= rhaVar.f;
-                    }
-                }
-                w18 painting = jf9Var.getPainting();
-                if (painting.L == null) {
-                    painting.f.f(new s18(painting, rhaVar, (byte) 1));
-                    return;
-                }
-                return;
-            case 20:
-                Boolean bool3 = (Boolean) obj;
-                String str3 = LaunchActivity.C1;
-                ((y36) obj2).run();
-                return;
-            case 21:
-                ((o76) obj2).k1((HashMap) obj);
-                return;
-            case 22:
-                i96 i96Var = (i96) obj2;
-                Long l = (Long) obj;
-                int i3 = i96Var.b;
-                i96Var.c();
-                if (l != null && l.longValue() > 0) {
-                    user = fg7.s1(i3).X1(l);
+                int M2 = ol.M(20.0f) + i2;
+                int M3 = ol.M(15.0f) + getMeasuredHeight();
+                int i3 = bo8Var.r0;
+                int i4 = M3 + i3;
+                if (i3 + i2 < a.getCurrentActionBarHeight()) {
+                    float M4 = ol.M(4.0f) + M;
+                    float min = Math.min(1.0f, ((a.getCurrentActionBarHeight() - i2) - bo8Var.r0) / M4);
+                    int currentActionBarHeight = (int) ((a.getCurrentActionBarHeight() - M4) * min);
+                    i2 -= currentActionBarHeight;
+                    M2 -= currentActionBarHeight;
+                    i4 += currentActionBarHeight;
+                    f = 1.0f - min;
                 } else {
-                    user = null;
+                    f = 1.0f;
                 }
-                if (user != null && user.bot) {
-                    vq0.a(LaunchActivity.S(), i3, user);
-                    return;
-                } else {
-                    psb.y(null, 2131747852, i96.d(), null);
-                    return;
+                int i5 = ol.m;
+                int i6 = M2 + i5;
+                drawable.setBounds(0, i2 + i5, getMeasuredWidth(), i4);
+                drawable.draw(canvas);
+                if (f != 1.0f) {
+                    xtb.s0.setColor(xtb.w0(null, xtb.h5, false));
+                    rectF.set(bo8Var.s0, bo8Var.r0 + i, getMeasuredWidth() - bo8Var.s0, ol.M(24.0f) + bo8Var.r0 + i);
+                    canvas.drawRoundRect(rectF, ol.M(12.0f) * f, ol.M(12.0f) * f, xtb.s0);
                 }
-            case 23:
-                Boolean bool4 = (Boolean) obj;
-                ((ub6) obj2).d0();
-                return;
-            case 24:
-                fk6 fk6Var = (fk6) obj2;
-                String str4 = (String) obj;
-                zd4.b("LoginBilling purchased done " + str4);
-                if ("CANCELLED".equalsIgnoreCase(str4)) {
-                    fk6Var.b.setLoading(false);
-                    return;
+                if (f != 0.0f) {
+                    int M5 = ol.M(36.0f);
+                    rectF.set((getMeasuredWidth() - M5) / 2, i6, (getMeasuredWidth() + M5) / 2, ol.M(4.0f) + i6);
+                    int w0 = xtb.w0(null, xtb.zj, false);
+                    int alpha = Color.alpha(w0);
+                    xtb.s0.setColor(w0);
+                    xtb.s0.setAlpha((int) (alpha * 1.0f * f));
+                    canvas.drawRoundRect(rectF, ol.M(2.0f), ol.M(2.0f), xtb.s0);
                 }
-                return;
-            case 25:
-                wk6 wk6Var = (wk6) obj2;
-                List list = (List) obj;
-                if (wk6Var.o()) {
-                    if (list != null && !list.isEmpty()) {
-                        Context context = wk6Var.getContext();
-                        wh0 a = cl4.a(context, (cjc) list.get(0));
-                        xk6 xk6Var = wk6Var.h0;
-                        atbVar = ((e) xk6Var).resourceProvider;
-                        lob lobVar = new lob(context, atbVar);
-                        if (a.b != null) {
-                            lobVar.g(ue6.M0(2131750480, null), a.b, null, null);
-                        }
-                        if (a.a >= 0) {
-                            lobVar.g(ue6.M0(2131750477, null), ue6.a0(null, null, 2131750476, Integer.valueOf(a.a + 1)), null, null);
-                        }
-                        if (a.c != null) {
-                            String M0 = ue6.M0(2131750478, null);
-                            if (a.c.startsWith("+")) {
-                                str = pb8.f().e(a.c);
-                            } else {
-                                str = a.c;
-                            }
-                            lobVar.g(M0, str, null, null);
-                        }
-                        FrameLayout frameLayout = new FrameLayout(context);
-                        frameLayout.addView(lobVar, vxe.d(-1, -2.0f, 55, 24.0f, 4.0f, 24.0f, 4.0f));
-                        boolean[] zArr = new boolean[1];
-                        atbVar2 = ((e) xk6Var).resourceProvider;
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar2, context);
-                        String M02 = ue6.M0(2131750474, null);
-                        hd hdVar = alertDialog$Builder.a;
-                        hdVar.S = M02;
-                        hdVar.U = ue6.M0(2131750475, null);
-                        alertDialog$Builder.n(frameLayout);
-                        alertDialog$Builder.j(ue6.M0(2131750479, null), new c54(wk6Var, zArr, (byte) 27));
-                        alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-                        hdVar.setOnDismissListener(new bf(wk6Var, hdVar, zArr, (byte) 6));
-                        wk6Var.d0 = hdVar;
-                        hdVar.show();
-                        return;
-                    }
-                    wk6Var.t(false);
-                    return;
-                }
-                return;
-            case 26:
-                d18 d18Var = (d18) obj2;
-                TextureView textureView = (TextureView) obj;
-                d18Var.y0 = textureView;
-                if (textureView != null) {
-                    d18Var.s0.addView(textureView, 0);
-                    return;
-                }
-                return;
-            case 27:
-                b97 b97Var = (b97) obj2;
-                Integer num = (Integer) obj;
-                ArrayList arrayList2 = b97Var.e.a;
-                g87 g87Var = b97Var.f;
-                if (((y87) arrayList2.get(g87Var.getCurrentPosition())).a != num.intValue()) {
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 < arrayList2.size()) {
-                            if (((y87) arrayList2.get(i4)).a == num.intValue()) {
-                                i2 = i4;
-                            } else {
-                                i4++;
-                            }
-                        }
-                    }
-                    if (g87Var.getCurrentPosition() != i2) {
-                        g87Var.E(i2);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 28:
-                v87 v87Var = (v87) obj2;
-                v87Var.n.y(v87Var.f.U((View) obj));
+                int w02 = xtb.w0(null, xtb.h5, false);
+                xtb.s0.setColor(Color.argb((int) (bo8Var.l1.getAlpha() * 255.0f), Color.red(w02), Color.green(w02), Color.blue(w02)));
+                canvas.drawRect(bo8Var.s0, 0.0f, getMeasuredWidth() - bo8Var.s0, ol.m, xtb.s0);
                 return;
             default:
-                z97 z97Var = (z97) obj2;
-                Integer num2 = (Integer) obj;
-                z97Var.getClass();
-                if (num2.intValue() - z97Var.d.d > gl.M(20.0f)) {
-                    z3 = true;
-                }
-                z97Var.b0 = z3;
-                float f = z97Var.c0;
-                if (z3) {
-                    f = Math.min(f, (z97Var.F.getHeight() - num2.intValue()) - z97Var.d0.getMeasuredHeight());
-                }
-                z97Var.d0.animate().translationY(f - z97Var.d0.getTop()).setDuration(250L).setInterpolator(gb.w).start();
+                super.onDraw(canvas);
                 return;
         }
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 4:
+                bo8 bo8Var = (bo8) this.d;
+                if (motionEvent.getAction() == 0 && bo8Var.u1 != 0) {
+                    if (motionEvent.getY() < ol.M(12.0f) + bo8Var.u1 && bo8Var.l1.getAlpha() == 0.0f) {
+                        bo8Var.dismiss();
+                        return true;
+                    }
+                }
+                return super.onInterceptTouchEvent(motionEvent);
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 4:
+                super.onLayout(z, i, i2, i3, i4);
+                ((bo8) this.d).B0();
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int M;
+        switch (this.a) {
+            case 4:
+                int size = View.MeasureSpec.getSize(i2);
+                bo8 bo8Var = (bo8) this.d;
+                nm nmVar = bo8Var.t1;
+                xn8 xn8Var = bo8Var.i1;
+                vn8 vn8Var = bo8Var.h1;
+                if (!bo8Var.V) {
+                    this.c = true;
+                    int i4 = bo8Var.s0;
+                    setPadding(i4, ol.m, i4, 0);
+                    this.c = false;
+                }
+                int paddingTop = size - getPaddingTop();
+                ((FrameLayout.LayoutParams) vn8Var.getLayoutParams()).topMargin = a.getCurrentActionBarHeight();
+                ((FrameLayout.LayoutParams) bo8Var.k1.getLayoutParams()).topMargin = a.getCurrentActionBarHeight();
+                int M2 = ol.M(15.0f) + bo8Var.r0 + ol.m;
+                int R = xn8Var.R();
+                for (int i5 = 0; i5 < R; i5++) {
+                    if (i5 == 0) {
+                        nmVar.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i - (bo8Var.s0 << 1)), 1073741824), i2);
+                        M = nmVar.getMeasuredHeight();
+                    } else {
+                        M = ((xn8Var.M(i5) - 1) * ol.M(50.0f)) + ol.M(32.0f);
+                    }
+                    M2 = M + M2;
+                }
+                if (M2 < paddingTop) {
+                    i3 = paddingTop - M2;
+                } else {
+                    i3 = paddingTop - ((paddingTop / 5) * 3);
+                }
+                int M3 = ol.M(8.0f) + i3;
+                if (vn8Var.getPaddingTop() != M3) {
+                    this.c = true;
+                    vn8Var.setPinnedSectionOffsetY(-M3);
+                    vn8Var.setPadding(0, M3, 0, ol.n);
+                    this.c = false;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 4:
+                if (!((bo8) this.d).I && super.onTouchEvent(motionEvent)) {
+                    return true;
+                }
+                return false;
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void requestLayout() {
+        switch (this.a) {
+            case 4:
+                if (!this.c) {
+                    super.requestLayout();
+                    return;
+                }
+                return;
+            default:
+                super.requestLayout();
+                return;
+        }
+    }
+
+    @Override
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 2:
+                super.setVisibility(i);
+                if (i == 0 && !this.c) {
+                    ((af0) this.b).setImageDrawable(new l79(2131624318, ol.M(130.0f), ol.M(130.0f)));
+                    this.c = true;
+                    return;
+                }
+                return;
+            default:
+                super.setVisibility(i);
+                return;
+        }
+    }
+
+    public dl3(bo8 bo8Var, Context context) {
+        super(context);
+        this.d = bo8Var;
+        this.c = false;
+        this.b = new RectF();
+    }
+
+    public dl3(fn6 fn6Var, Activity activity, boolean z) {
+        super(activity);
+        this.d = fn6Var;
+        this.c = z;
+        this.b = new Paint(1);
+    }
+
+    public dl3(LimitPreviewView limitPreviewView, Context context, boolean z) {
+        super(context);
+        this.d = limitPreviewView;
+        Paint paint = new Paint();
+        this.b = paint;
+        setLayerType(2, null);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+        this.c = z;
+    }
+
+    public dl3(p5a p5aVar, Context context, boolean z) {
+        super(context);
+        this.d = p5aVar;
+        this.c = z;
+    }
+
+    public dl3(rl3 rl3Var, Activity activity, boolean z) {
+        super(activity);
+        this.d = rl3Var;
+        this.c = z;
+        this.b = new Paint(1);
     }
 }

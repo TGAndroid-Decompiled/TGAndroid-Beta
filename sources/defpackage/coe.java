@@ -1,17 +1,13 @@
 package defpackage;
-public final class coe implements hv7 {
-    public static final coe a = new Object();
 
-    static {
-        psb.z(psb.r(vud.class, new ntd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
+import java.io.IOException;
+public abstract class coe {
+    public static void a(g93 g93Var) {
+        if (g93Var != null) {
+            try {
+                g93Var.close();
+            } catch (IOException unused) {
+            }
         }
-        throw new ClassCastException();
     }
 }

@@ -1,21 +1,23 @@
 package defpackage;
-public final class ze4 extends ey2 {
-    public bf4 a;
-    public ie4 b;
-    public boolean c;
-    public Object d;
-    public final bf4 e;
-    public int f;
+public final class ze4 implements Runnable {
+    public final bf4 a;
+    public final long b;
+    public final int c;
+    public final byte d;
+    public final String e;
+    public final boolean f;
 
-    public ze4(bf4 bf4Var, ey2 ey2Var) {
-        super(ey2Var);
-        this.e = bf4Var;
+    public ze4(bf4 bf4Var, long j, int i, int i2, String str, int i3) {
+        this.a = bf4Var;
+        this.b = j;
+        this.c = i;
+        this.d = i2;
+        this.e = str;
+        this.f = i3;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= Integer.MIN_VALUE;
-        return this.e.a(null, this);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ze4.run():void");
     }
 }

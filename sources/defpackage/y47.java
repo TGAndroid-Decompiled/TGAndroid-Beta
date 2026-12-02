@@ -1,103 +1,11 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class y47 extends w84 {
-    public final qra X;
-    public final f57 Y;
-
-    public y47(f57 f57Var) {
-        super(100, false);
-        this.Y = f57Var;
-        this.X = new Object();
-    }
-
+import android.graphics.Canvas;
+public final class y47 extends pc0 {
     @Override
-    public final qra B1(int i) {
-        f57 f57Var;
-        TLRPC.PhotoSize x;
-        float f;
-        v47 v47Var = this.Y.f;
-        qra qraVar = this.X;
-        int i2 = 0;
-        qraVar.c = false;
-        if (i == 0) {
-            qraVar.a = this.m;
-            qraVar.b = f57Var.e.h;
-            qraVar.c = true;
-            return qraVar;
+    public final void onDraw(Canvas canvas) {
+        if (this.Q.getRealCount() > 1) {
+            super.onDraw(canvas);
         }
-        int i3 = i - 1;
-        if (v47Var.I() == null && v47Var.V == null) {
-            i = i3;
-        }
-        qraVar.a = 0.0f;
-        qraVar.b = 0.0f;
-        Object J = v47Var.J(i);
-        if (J instanceof TLRPC.BotInlineResult) {
-            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) J;
-            TLRPC.Document document = botInlineResult.document;
-            if (document != null) {
-                TLRPC.PhotoSize x2 = ud4.x(document.thumbs, 90, false, null, false);
-                float f2 = 100.0f;
-                if (x2 != null) {
-                    f = x2.w;
-                } else {
-                    f = 100.0f;
-                }
-                qraVar.a = f;
-                if (x2 != null) {
-                    f2 = x2.h;
-                }
-                qraVar.b = f2;
-                while (i2 < botInlineResult.document.attributes.size()) {
-                    TLRPC.DocumentAttribute documentAttribute = botInlineResult.document.attributes.get(i2);
-                    if (!(documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) && !(documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                        i2++;
-                    } else {
-                        qraVar.a = documentAttribute.w;
-                        qraVar.b = documentAttribute.h;
-                        return qraVar;
-                    }
-                }
-            } else if (botInlineResult.content != null) {
-                while (i2 < botInlineResult.content.attributes.size()) {
-                    TLRPC.DocumentAttribute documentAttribute2 = botInlineResult.content.attributes.get(i2);
-                    if (!(documentAttribute2 instanceof TLRPC.TL_documentAttributeImageSize) && !(documentAttribute2 instanceof TLRPC.TL_documentAttributeVideo)) {
-                        i2++;
-                    } else {
-                        qraVar.a = documentAttribute2.w;
-                        qraVar.b = documentAttribute2.h;
-                        return qraVar;
-                    }
-                }
-            } else if (botInlineResult.thumb != null) {
-                while (i2 < botInlineResult.thumb.attributes.size()) {
-                    TLRPC.DocumentAttribute documentAttribute3 = botInlineResult.thumb.attributes.get(i2);
-                    if (!(documentAttribute3 instanceof TLRPC.TL_documentAttributeImageSize) && !(documentAttribute3 instanceof TLRPC.TL_documentAttributeVideo)) {
-                        i2++;
-                    } else {
-                        qraVar.a = documentAttribute3.w;
-                        qraVar.b = documentAttribute3.h;
-                        return qraVar;
-                    }
-                }
-            } else {
-                TLRPC.Photo photo = botInlineResult.photo;
-                if (photo != null && (x = ud4.x(photo.sizes, gl.Z0(false), false, null, false)) != null) {
-                    qraVar.a = x.w;
-                    qraVar.b = x.h;
-                }
-            }
-        }
-        return qraVar;
-    }
-
-    @Override
-    public final int z() {
-        v47 v47Var = this.Y.f;
-        if (v47Var.I() == null && v47Var.V == null) {
-            return A();
-        }
-        return A() - 1;
     }
 }

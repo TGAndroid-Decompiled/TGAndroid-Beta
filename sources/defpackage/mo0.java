@@ -1,45 +1,79 @@
 package defpackage;
 
-import java.util.concurrent.CountDownLatch;
-public final class mo0 implements Runnable {
-    public final byte a;
-    public final wo0 b;
+import android.content.Context;
+public class mo0 extends fg0 {
+    public static final int w = 0;
+    public byte s;
 
-    public mo0(wo0 wo0Var, byte b) {
-        this.a = b;
-        this.b = wo0Var;
+    public mo0(Context context, stb stbVar) {
+        super(context, stbVar);
+        this.d.setTypeface(ol.o());
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        wo0 wo0Var = this.b;
-        switch (b) {
-            case 0:
-                wo0Var.h0 = false;
-                wo0Var.J0(true);
-                return;
-            case 1:
-                CountDownLatch countDownLatch = new CountDownLatch(2);
-                wo0Var.F0(countDownLatch, null);
-                wo0Var.G0(countDownLatch, null);
-                try {
-                    countDownLatch.await();
-                } catch (InterruptedException unused) {
-                }
-                or7.f(wo0Var.T).d(new mo0(wo0Var, (byte) 4));
-                return;
-            case 2:
-                wo0Var.h0 = false;
-                wo0Var.J0(true);
-                return;
-            case 3:
-                wo0Var.h0 = false;
-                wo0Var.J0(true);
-                return;
-            default:
-                gl.d3(new mo0(wo0Var, (byte) 0));
-                return;
+    public final boolean b() {
+        return !(this instanceof no0);
+    }
+
+    @Override
+    public void d() {
+        int i;
+        int i2;
+        float f;
+        float f2;
+        int i3;
+        float f3;
+        float f4;
+        int i4 = 3;
+        if (pf6.a0) {
+            i = 5;
+        } else {
+            i = 3;
         }
+        this.c.setLayoutParams(tye.d(40, 40.0f, i | 16, 57.0f, 0.0f, 57.0f, 0.0f));
+        boolean z = pf6.a0;
+        if (z) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        int i5 = i2 | 16;
+        if (z) {
+            f = 20.0f;
+        } else {
+            f = 109.0f;
+        }
+        if (z) {
+            f2 = 109.0f;
+        } else {
+            f2 = 20.0f;
+        }
+        this.d.setLayoutParams(tye.d(-1, -2.0f, i5, f, 0.0f, f2, 0.0f));
+        boolean z2 = pf6.a0;
+        if (z2) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        int i6 = i3 | 16;
+        if (z2) {
+            f3 = 20.0f;
+        } else {
+            f3 = 109.0f;
+        }
+        if (z2) {
+            f4 = 109.0f;
+        } else {
+            f4 = 20.0f;
+        }
+        this.e.setLayoutParams(tye.d(-1, -2.0f, i6, f3, 0.0f, f4, 0.0f));
+        if (pf6.a0) {
+            i4 = 5;
+        }
+        this.f.setLayoutParams(tye.d(22, 22.0f, i4 | 16, 16.0f, 0.0f, 15.0f, 0.0f));
+    }
+
+    public int getSelectedType() {
+        return this.s;
     }
 }

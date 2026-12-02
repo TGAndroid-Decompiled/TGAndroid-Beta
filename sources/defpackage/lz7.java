@@ -1,33 +1,46 @@
 package defpackage;
+public final class lz7 implements av3 {
+    public final byte a = 0;
+    public String b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-public final class lz7 extends View {
-    public final Paint a;
-    public float b;
-
-    public lz7(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(gl.M(2.0f));
+    public lz7(String str) {
+        this.b = str;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        Paint paint = this.a;
-        canvas.drawLine((getWidth() / 2.0f) + gl.M(gl.S1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + gl.M(gl.S1(5.33f, 0.0f, this.b)), (getWidth() / 2.0f) + gl.M(gl.S1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + gl.M(gl.S1(-5.33f, -7.0f, this.b)), paint);
-        canvas.drawLine((getWidth() / 2.0f) + gl.M(gl.S1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + gl.M(gl.S1(5.33f, 7.0f, this.b)), (getWidth() / 2.0f) + gl.M(gl.S1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + gl.M(gl.S1(-5.33f, 0.0f, this.b)), paint);
+    public final int a(int i) {
+        return -1;
     }
 
-    public void setProgress(float f) {
-        this.b = f;
-        invalidate();
+    @Override
+    public final boolean b(int i) {
+        return false;
+    }
+
+    @Override
+    public final char charAt(int i) {
+        return this.b.charAt(i);
+    }
+
+    @Override
+    public final int length() {
+        return this.b.length();
+    }
+
+    @Override
+    public final CharSequence subSequence(int i, int i2) {
+        return this.b.subSequence(i, i2);
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                return this.b;
+            default:
+                return super.toString();
+        }
+    }
+
+    public lz7() {
     }
 }

@@ -1,5 +1,17 @@
 package defpackage;
+public final class j7e implements xv7 {
+    public static final j7e a = new Object();
 
-import java.util.RandomAccess;
-public abstract class j7e extends l2e implements RandomAccess {
+    static {
+        utb.y(utb.q(uvd.class, utb.u(utb.q(uvd.class, utb.u(utb.q(uvd.class, new mud(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

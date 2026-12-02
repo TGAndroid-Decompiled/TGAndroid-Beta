@@ -1,8 +1,8 @@
 package defpackage;
-
-import org.telegram.tgnet.TLObject;
 public final class wm3 {
-    public TLObject a;
+    public pd9 a;
     public int b;
-    public long c;
+    public int c;
+    public int d;
+    public int e;
 }

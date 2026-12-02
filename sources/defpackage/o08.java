@@ -1,1094 +1,268 @@
 package defpackage;
 
-import android.graphics.PointF;
-import android.text.TextUtils;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class o08 implements Runnable {
-    public final byte a;
-    public final m18 b;
-    public final o54 c;
+import java.util.List;
+public final class o08 extends LinearLayout {
+    public final o79[] a;
+    public n08 b;
+    public final Paint c;
+    public final int d;
+    public boolean e;
+    public int f;
+    public int h;
+    public float n;
+    public ValueAnimator r;
 
-    public o08(m18 m18Var, o54 o54Var, byte b) {
-        this.a = b;
-        this.b = m18Var;
-        this.c = o54Var;
+    public o08(Context context, boolean z) {
+        super(context);
+        Object[] objArr;
+        Object[] objArr2;
+        float f;
+        float f2;
+        List list = t11.a;
+        this.a = new o79[list.size() + 2];
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.f = 1;
+        this.h = -1;
+        this.n = 0.0f;
+        setOrientation(0);
+        setGravity(16);
+        setWillNotDraw(false);
+        setClipToPadding(false);
+        paint.setColor(822083583);
+        this.d = list.size() - (!z ? 1 : 0);
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            List list2 = t11.a;
+            if (i < list2.size() + 2) {
+                o79[] o79VarArr = this.a;
+                if (i == 0) {
+                    objArr = 1;
+                } else {
+                    objArr = null;
+                }
+                if (i == list2.size() + 1) {
+                    objArr2 = 1;
+                } else {
+                    objArr2 = null;
+                }
+                ImageView imageView = new ImageView(getContext());
+                if (objArr != null) {
+                    f = 0.0f;
+                } else {
+                    f = 8.0f;
+                }
+                int M = ol.M(f);
+                int M2 = ol.M(8.0f);
+                if (objArr2 != null) {
+                    f2 = 0.0f;
+                } else {
+                    f2 = 8.0f;
+                }
+                imageView.setPadding(M, M2, ol.M(f2), ol.M(8.0f));
+                imageView.setLayoutParams(tye.l(1.0f, 0, 40));
+                imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+                o79VarArr[i2] = imageView;
+                if (i == 0) {
+                    this.a[i2].setOnClickListener(new View.OnClickListener(this) {
+                        public final o08 b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override
+                        public final void onClick(View view) {
+                            byte b = r2;
+                            o08 o08Var = this.b;
+                            switch (b) {
+                                case 0:
+                                    o08Var.b.a();
+                                    return;
+                                default:
+                                    o08Var.b.z();
+                                    return;
+                            }
+                        }
+                    });
+                } else if (i > 0 && i <= list2.size()) {
+                    t11 t11Var = (t11) list2.get(i - 1);
+                    if (z || !(t11Var instanceof n11)) {
+                        this.a[i2].f(t11Var.d(), 28, 28, null);
+                        this.a[i2].setOnClickListener(new he(this, i2, t11Var, (byte) 11));
+                    } else {
+                        i++;
+                    }
+                } else if (i == list2.size() + 1) {
+                    this.a[i2].setImageResource(2131232050);
+                    this.a[i2].setOnClickListener(new View.OnClickListener(this) {
+                        public final o08 b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override
+                        public final void onClick(View view) {
+                            byte b = r2;
+                            o08 o08Var = this.b;
+                            switch (b) {
+                                case 0:
+                                    o08Var.b.a();
+                                    return;
+                                default:
+                                    o08Var.b.z();
+                                    return;
+                            }
+                        }
+                    });
+                }
+                addView(this.a[i2]);
+                i2++;
+                i++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    public final void a(int i) {
+        if (i >= 0) {
+            o79[] o79VarArr = this.a;
+            if (i < o79VarArr.length) {
+                if (this.r == null || this.h != i) {
+                    o79 o79Var = o79VarArr[i];
+                    if (o79Var != null) {
+                        Drawable drawable = o79Var.getDrawable();
+                        if (drawable instanceof l79) {
+                            l79 l79Var = (l79) drawable;
+                            l79Var.H(0);
+                            l79Var.start();
+                        }
+                    }
+                    ValueAnimator valueAnimator = this.r;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                    }
+                    if (this.f != i) {
+                        if (this.e) {
+                            this.e = false;
+                            ol.M3(o79VarArr[this.d + 1], 2131232050);
+                        }
+                        this.h = i;
+                        this.n = 0.0f;
+                        ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(250L);
+                        this.r = duration;
+                        duration.setInterpolator(j63.f);
+                        this.r.addUpdateListener(new mt7(this, (byte) 2));
+                        this.r.addListener(new ae5(this, (byte) 23));
+                        this.r.start();
+                    }
+                }
+            }
+        }
+    }
+
+    public final void b(int i) {
+        a(i);
+        this.b.w().i(i - 1, true);
     }
 
     @Override
-    public final void run() {
-        int i;
-        int i2;
-        int i3;
-        byte b = this.a;
-        final o54 o54Var = this.c;
-        final m18 m18Var = this.b;
-        switch (b) {
-            case 0:
-                m18Var.B0(o54Var);
-                return;
-            default:
-                h18 h18Var = m18Var.H0;
-                x08 x08Var = m18Var.E1;
-                un5 un5Var = m18Var.w1;
-                LinearLayout linearLayout = new LinearLayout(m18Var.getContext());
-                linearLayout.setOrientation(0);
-                boolean z = o54Var instanceof j77;
-                if (!z) {
-                    TextView textView = new TextView(m18Var.getContext());
-                    cub.X(textView, etb.E8, un5Var);
-                    textView.setGravity(16);
-                    textView.setLines(1);
-                    textView.setSingleLine();
-                    textView.setEllipsize(TextUtils.TruncateAt.END);
-                    textView.setTypeface(gl.o());
-                    textView.setPadding(gl.M(14.0f), 0, gl.M(14.0f), 0);
-                    textView.setTextSize(1, 14.0f);
-                    textView.setTag(0);
-                    textView.setText(ue6.M0(2131747386, "PaintDelete"));
-                    textView.setOnClickListener(new View.OnClickListener() {
-                        @Override
-                        public final void onClick(View view) {
-                            xqb xqbVar;
-                            byte b2 = r3;
-                            o54 o54Var2 = o54Var;
-                            m18 m18Var2 = m18Var;
-                            switch (b2) {
-                                case 0:
-                                    if (o54Var2 instanceof ju9) {
-                                        lgb lgbVar = ((zfb) m18Var2).u2.d1;
-                                        if (lgbVar != null) {
-                                            lgbVar.B();
-                                        }
-                                    } else {
-                                        m18Var2.B0(o54Var2);
-                                    }
-                                    m8 m8Var = m18Var2.x1;
-                                    if (m8Var != null && m8Var.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 1:
-                                    try {
-                                        ((xqb) o54Var2).getEditText().onTextContextMenuItem(16908337);
-                                    } catch (Exception e) {
-                                        zd4.g(e, true);
-                                    }
-                                    m8 m8Var2 = m18Var2.x1;
-                                    if (m8Var2 != null && m8Var2.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 2:
-                                    m18Var2.C0(o54Var2, true);
-                                    m18Var2.o0();
-                                    m8 m8Var3 = m18Var2.x1;
-                                    if (m8Var3 != null && m8Var3.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 3:
-                                    m18Var2.C0(null, true);
-                                    m18Var2.K0((zg6) o54Var2, new td7(m18Var2, o54Var2, (byte) 5));
-                                    m8 m8Var4 = m18Var2.x1;
-                                    if (m8Var4 != null && m8Var4.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 4:
-                                    m18Var2.C0(null, true);
-                                    m18Var2.J0((w96) o54Var2);
-                                    m8 m8Var5 = m18Var2.x1;
-                                    if (m8Var5 != null && m8Var5.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 5:
-                                    if (o54Var2 instanceof x8b) {
-                                        ((x8b) o54Var2).r(true);
-                                    } else if (o54Var2 instanceof k89) {
-                                        ((k89) o54Var2).r(true);
-                                    } else if (o54Var2 instanceof ju9) {
-                                        ju9 ju9Var = (ju9) o54Var2;
-                                        ju9Var.t0 = !ju9Var.t0;
-                                        ju9Var.invalidate();
-                                    } else {
-                                        ((ge8) o54Var2).r(true);
-                                    }
-                                    m8 m8Var6 = m18Var2.x1;
-                                    if (m8Var6 != null && m8Var6.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 6:
-                                    o54Var2.bringToFront();
-                                    m8 m8Var7 = m18Var2.x1;
-                                    if (m8Var7 != null && m8Var7.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                default:
-                                    h18 h18Var2 = m18Var2.H0;
-                                    if (o54Var2 != null) {
-                                        PointF P0 = m18Var2.P0(o54Var2);
-                                        if (o54Var2 instanceof x8b) {
-                                            o54 x8bVar = new x8b(m18Var2.getContext(), (x8b) o54Var2, P0);
-                                            x8bVar.setDelegate(m18Var2);
-                                            h18Var2.addView(x8bVar);
-                                            m18Var2.c0();
-                                            xqbVar = x8bVar;
-                                        } else if (o54Var2 instanceof xqb) {
-                                            xqb xqbVar2 = new xqb(m18Var2.getContext(), (xqb) o54Var2, P0);
-                                            xqbVar2.setDelegate(m18Var2);
-                                            xqbVar2.setMaxWidth(m18Var2.H1 - gl.M(32.0f));
-                                            h18Var2.addView(xqbVar2, vxe.c(-2.0f, -2));
-                                            m18Var2.c0();
-                                            xqbVar = xqbVar2;
-                                        }
-                                        m18Var2.A0(xqbVar);
-                                        m18Var2.C0(null, true);
-                                        m18Var2.a0(xqbVar);
-                                    }
-                                    m8 m8Var8 = m18Var2.x1;
-                                    if (m8Var8 != null && m8Var8.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                            }
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2 || motionEvent.getAction() == 1) {
+            float x = motionEvent.getX();
+            motionEvent.getY();
+            for (int i = 1; i < getChildCount() - 1; i++) {
+                View childAt = getChildAt(i);
+                if (x >= childAt.getLeft() && x <= childAt.getRight()) {
+                    if (this.r != null) {
+                        if (this.h != i) {
+                            a(i);
+                            post(new cd(childAt, (byte) 3));
+                            return true;
                         }
-                    });
-                    linearLayout.addView(textView, vxe.o(-2, 44));
-                }
-                if (o54Var instanceof xqb) {
-                    TextView textView2 = new TextView(m18Var.getContext());
-                    cub.X(textView2, etb.E8, un5Var);
-                    textView2.setGravity(16);
-                    textView2.setLines(1);
-                    textView2.setSingleLine();
-                    textView2.setEllipsize(TextUtils.TruncateAt.END);
-                    textView2.setTypeface(gl.o());
-                    textView2.setPadding(gl.M(14.0f), 0, gl.M(14.0f), 0);
-                    textView2.setTextSize(1, 14.0f);
-                    if ((x08Var.c() && !x08Var.d) || m18Var.n2 > 0) {
-                        textView2.setTag(3);
-                        textView2.setText(ue6.M0(2131747149, null));
-                        textView2.setOnClickListener(new View.OnClickListener() {
-                            @Override
-                            public final void onClick(View view) {
-                                xqb xqbVar;
-                                byte b2 = r3;
-                                o54 o54Var2 = o54Var;
-                                m18 m18Var2 = m18Var;
-                                switch (b2) {
-                                    case 0:
-                                        if (o54Var2 instanceof ju9) {
-                                            lgb lgbVar = ((zfb) m18Var2).u2.d1;
-                                            if (lgbVar != null) {
-                                                lgbVar.B();
-                                            }
-                                        } else {
-                                            m18Var2.B0(o54Var2);
-                                        }
-                                        m8 m8Var = m18Var2.x1;
-                                        if (m8Var != null && m8Var.isShowing()) {
-                                            m18Var2.x1.d(true);
-                                            return;
-                                        }
-                                        return;
-                                    case 1:
-                                        try {
-                                            ((xqb) o54Var2).getEditText().onTextContextMenuItem(16908337);
-                                        } catch (Exception e) {
-                                            zd4.g(e, true);
-                                        }
-                                        m8 m8Var2 = m18Var2.x1;
-                                        if (m8Var2 != null && m8Var2.isShowing()) {
-                                            m18Var2.x1.d(true);
-                                            return;
-                                        }
-                                        return;
-                                    case 2:
-                                        m18Var2.C0(o54Var2, true);
-                                        m18Var2.o0();
-                                        m8 m8Var3 = m18Var2.x1;
-                                        if (m8Var3 != null && m8Var3.isShowing()) {
-                                            m18Var2.x1.d(true);
-                                            return;
-                                        }
-                                        return;
-                                    case 3:
-                                        m18Var2.C0(null, true);
-                                        m18Var2.K0((zg6) o54Var2, new td7(m18Var2, o54Var2, (byte) 5));
-                                        m8 m8Var4 = m18Var2.x1;
-                                        if (m8Var4 != null && m8Var4.isShowing()) {
-                                            m18Var2.x1.d(true);
-                                            return;
-                                        }
-                                        return;
-                                    case 4:
-                                        m18Var2.C0(null, true);
-                                        m18Var2.J0((w96) o54Var2);
-                                        m8 m8Var5 = m18Var2.x1;
-                                        if (m8Var5 != null && m8Var5.isShowing()) {
-                                            m18Var2.x1.d(true);
-                                            return;
-                                        }
-                                        return;
-                                    case 5:
-                                        if (o54Var2 instanceof x8b) {
-                                            ((x8b) o54Var2).r(true);
-                                        } else if (o54Var2 instanceof k89) {
-                                            ((k89) o54Var2).r(true);
-                                        } else if (o54Var2 instanceof ju9) {
-                                            ju9 ju9Var = (ju9) o54Var2;
-                                            ju9Var.t0 = !ju9Var.t0;
-                                            ju9Var.invalidate();
-                                        } else {
-                                            ((ge8) o54Var2).r(true);
-                                        }
-                                        m8 m8Var6 = m18Var2.x1;
-                                        if (m8Var6 != null && m8Var6.isShowing()) {
-                                            m18Var2.x1.d(true);
-                                            return;
-                                        }
-                                        return;
-                                    case 6:
-                                        o54Var2.bringToFront();
-                                        m8 m8Var7 = m18Var2.x1;
-                                        if (m8Var7 != null && m8Var7.isShowing()) {
-                                            m18Var2.x1.d(true);
-                                            return;
-                                        }
-                                        return;
-                                    default:
-                                        h18 h18Var2 = m18Var2.H0;
-                                        if (o54Var2 != null) {
-                                            PointF P0 = m18Var2.P0(o54Var2);
-                                            if (o54Var2 instanceof x8b) {
-                                                o54 x8bVar = new x8b(m18Var2.getContext(), (x8b) o54Var2, P0);
-                                                x8bVar.setDelegate(m18Var2);
-                                                h18Var2.addView(x8bVar);
-                                                m18Var2.c0();
-                                                xqbVar = x8bVar;
-                                            } else if (o54Var2 instanceof xqb) {
-                                                xqb xqbVar2 = new xqb(m18Var2.getContext(), (xqb) o54Var2, P0);
-                                                xqbVar2.setDelegate(m18Var2);
-                                                xqbVar2.setMaxWidth(m18Var2.H1 - gl.M(32.0f));
-                                                h18Var2.addView(xqbVar2, vxe.c(-2.0f, -2));
-                                                m18Var2.c0();
-                                                xqbVar = xqbVar2;
-                                            }
-                                            m18Var2.A0(xqbVar);
-                                            m18Var2.C0(null, true);
-                                            m18Var2.a0(xqbVar);
-                                        }
-                                        m8 m8Var8 = m18Var2.x1;
-                                        if (m8Var8 != null && m8Var8.isShowing()) {
-                                            m18Var2.x1.d(true);
-                                            return;
-                                        }
-                                        return;
-                                }
-                            }
-                        });
-                    } else {
-                        textView2.setTag(1);
-                        textView2.setText(ue6.M0(2131747384, null));
-                        textView2.setOnClickListener(new View.OnClickListener() {
-                            @Override
-                            public final void onClick(View view) {
-                                xqb xqbVar;
-                                byte b2 = r3;
-                                o54 o54Var2 = o54Var;
-                                m18 m18Var2 = m18Var;
-                                switch (b2) {
-                                    case 0:
-                                        if (o54Var2 instanceof ju9) {
-                                            lgb lgbVar = ((zfb) m18Var2).u2.d1;
-                                            if (lgbVar != null) {
-                                                lgbVar.B();
-                                            }
-                                        } else {
-                                            m18Var2.B0(o54Var2);
-                                        }
-                                        m8 m8Var = m18Var2.x1;
-                                        if (m8Var != null && m8Var.isShowing()) {
-                                            m18Var2.x1.d(true);
-                                            return;
-                                        }
-                                        return;
-                                    case 1:
-                                        try {
-                                            ((xqb) o54Var2).getEditText().onTextContextMenuItem(16908337);
-                                        } catch (Exception e) {
-                                            zd4.g(e, true);
-                                        }
-                                        m8 m8Var2 = m18Var2.x1;
-                                        if (m8Var2 != null && m8Var2.isShowing()) {
-                                            m18Var2.x1.d(true);
-                                            return;
-                                        }
-                                        return;
-                                    case 2:
-                                        m18Var2.C0(o54Var2, true);
-                                        m18Var2.o0();
-                                        m8 m8Var3 = m18Var2.x1;
-                                        if (m8Var3 != null && m8Var3.isShowing()) {
-                                            m18Var2.x1.d(true);
-                                            return;
-                                        }
-                                        return;
-                                    case 3:
-                                        m18Var2.C0(null, true);
-                                        m18Var2.K0((zg6) o54Var2, new td7(m18Var2, o54Var2, (byte) 5));
-                                        m8 m8Var4 = m18Var2.x1;
-                                        if (m8Var4 != null && m8Var4.isShowing()) {
-                                            m18Var2.x1.d(true);
-                                            return;
-                                        }
-                                        return;
-                                    case 4:
-                                        m18Var2.C0(null, true);
-                                        m18Var2.J0((w96) o54Var2);
-                                        m8 m8Var5 = m18Var2.x1;
-                                        if (m8Var5 != null && m8Var5.isShowing()) {
-                                            m18Var2.x1.d(true);
-                                            return;
-                                        }
-                                        return;
-                                    case 5:
-                                        if (o54Var2 instanceof x8b) {
-                                            ((x8b) o54Var2).r(true);
-                                        } else if (o54Var2 instanceof k89) {
-                                            ((k89) o54Var2).r(true);
-                                        } else if (o54Var2 instanceof ju9) {
-                                            ju9 ju9Var = (ju9) o54Var2;
-                                            ju9Var.t0 = !ju9Var.t0;
-                                            ju9Var.invalidate();
-                                        } else {
-                                            ((ge8) o54Var2).r(true);
-                                        }
-                                        m8 m8Var6 = m18Var2.x1;
-                                        if (m8Var6 != null && m8Var6.isShowing()) {
-                                            m18Var2.x1.d(true);
-                                            return;
-                                        }
-                                        return;
-                                    case 6:
-                                        o54Var2.bringToFront();
-                                        m8 m8Var7 = m18Var2.x1;
-                                        if (m8Var7 != null && m8Var7.isShowing()) {
-                                            m18Var2.x1.d(true);
-                                            return;
-                                        }
-                                        return;
-                                    default:
-                                        h18 h18Var2 = m18Var2.H0;
-                                        if (o54Var2 != null) {
-                                            PointF P0 = m18Var2.P0(o54Var2);
-                                            if (o54Var2 instanceof x8b) {
-                                                o54 x8bVar = new x8b(m18Var2.getContext(), (x8b) o54Var2, P0);
-                                                x8bVar.setDelegate(m18Var2);
-                                                h18Var2.addView(x8bVar);
-                                                m18Var2.c0();
-                                                xqbVar = x8bVar;
-                                            } else if (o54Var2 instanceof xqb) {
-                                                xqb xqbVar2 = new xqb(m18Var2.getContext(), (xqb) o54Var2, P0);
-                                                xqbVar2.setDelegate(m18Var2);
-                                                xqbVar2.setMaxWidth(m18Var2.H1 - gl.M(32.0f));
-                                                h18Var2.addView(xqbVar2, vxe.c(-2.0f, -2));
-                                                m18Var2.c0();
-                                                xqbVar = xqbVar2;
-                                            }
-                                            m18Var2.A0(xqbVar);
-                                            m18Var2.C0(null, true);
-                                            m18Var2.a0(xqbVar);
-                                        }
-                                        m8 m8Var8 = m18Var2.x1;
-                                        if (m8Var8 != null && m8Var8.isShowing()) {
-                                            m18Var2.x1.d(true);
-                                            return;
-                                        }
-                                        return;
-                                }
-                            }
-                        });
+                    } else if (this.f != i) {
+                        a(i);
+                        post(new cd(childAt, (byte) 3));
+                        return true;
                     }
-                    linearLayout.addView(textView2, vxe.o(-2, 44));
-                } else if (o54Var instanceof zg6) {
-                    TextView d0 = m18Var.d0(1, ue6.M0(2131747384, null));
-                    d0.setOnClickListener(new View.OnClickListener() {
-                        @Override
-                        public final void onClick(View view) {
-                            xqb xqbVar;
-                            byte b2 = r3;
-                            o54 o54Var2 = o54Var;
-                            m18 m18Var2 = m18Var;
-                            switch (b2) {
-                                case 0:
-                                    if (o54Var2 instanceof ju9) {
-                                        lgb lgbVar = ((zfb) m18Var2).u2.d1;
-                                        if (lgbVar != null) {
-                                            lgbVar.B();
-                                        }
-                                    } else {
-                                        m18Var2.B0(o54Var2);
-                                    }
-                                    m8 m8Var = m18Var2.x1;
-                                    if (m8Var != null && m8Var.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 1:
-                                    try {
-                                        ((xqb) o54Var2).getEditText().onTextContextMenuItem(16908337);
-                                    } catch (Exception e) {
-                                        zd4.g(e, true);
-                                    }
-                                    m8 m8Var2 = m18Var2.x1;
-                                    if (m8Var2 != null && m8Var2.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 2:
-                                    m18Var2.C0(o54Var2, true);
-                                    m18Var2.o0();
-                                    m8 m8Var3 = m18Var2.x1;
-                                    if (m8Var3 != null && m8Var3.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 3:
-                                    m18Var2.C0(null, true);
-                                    m18Var2.K0((zg6) o54Var2, new td7(m18Var2, o54Var2, (byte) 5));
-                                    m8 m8Var4 = m18Var2.x1;
-                                    if (m8Var4 != null && m8Var4.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 4:
-                                    m18Var2.C0(null, true);
-                                    m18Var2.J0((w96) o54Var2);
-                                    m8 m8Var5 = m18Var2.x1;
-                                    if (m8Var5 != null && m8Var5.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 5:
-                                    if (o54Var2 instanceof x8b) {
-                                        ((x8b) o54Var2).r(true);
-                                    } else if (o54Var2 instanceof k89) {
-                                        ((k89) o54Var2).r(true);
-                                    } else if (o54Var2 instanceof ju9) {
-                                        ju9 ju9Var = (ju9) o54Var2;
-                                        ju9Var.t0 = !ju9Var.t0;
-                                        ju9Var.invalidate();
-                                    } else {
-                                        ((ge8) o54Var2).r(true);
-                                    }
-                                    m8 m8Var6 = m18Var2.x1;
-                                    if (m8Var6 != null && m8Var6.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 6:
-                                    o54Var2.bringToFront();
-                                    m8 m8Var7 = m18Var2.x1;
-                                    if (m8Var7 != null && m8Var7.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                default:
-                                    h18 h18Var2 = m18Var2.H0;
-                                    if (o54Var2 != null) {
-                                        PointF P0 = m18Var2.P0(o54Var2);
-                                        if (o54Var2 instanceof x8b) {
-                                            o54 x8bVar = new x8b(m18Var2.getContext(), (x8b) o54Var2, P0);
-                                            x8bVar.setDelegate(m18Var2);
-                                            h18Var2.addView(x8bVar);
-                                            m18Var2.c0();
-                                            xqbVar = x8bVar;
-                                        } else if (o54Var2 instanceof xqb) {
-                                            xqb xqbVar2 = new xqb(m18Var2.getContext(), (xqb) o54Var2, P0);
-                                            xqbVar2.setDelegate(m18Var2);
-                                            xqbVar2.setMaxWidth(m18Var2.H1 - gl.M(32.0f));
-                                            h18Var2.addView(xqbVar2, vxe.c(-2.0f, -2));
-                                            m18Var2.c0();
-                                            xqbVar = xqbVar2;
-                                        }
-                                        m18Var2.A0(xqbVar);
-                                        m18Var2.C0(null, true);
-                                        m18Var2.a0(xqbVar);
-                                    }
-                                    m8 m8Var8 = m18Var2.x1;
-                                    if (m8Var8 != null && m8Var8.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                            }
-                        }
-                    });
-                    linearLayout.addView(d0, vxe.o(-2, 44));
-                } else if (o54Var instanceof w96) {
-                    TextView d02 = m18Var.d0(1, ue6.M0(2131747384, null));
-                    d02.setOnClickListener(new View.OnClickListener() {
-                        @Override
-                        public final void onClick(View view) {
-                            xqb xqbVar;
-                            byte b2 = r3;
-                            o54 o54Var2 = o54Var;
-                            m18 m18Var2 = m18Var;
-                            switch (b2) {
-                                case 0:
-                                    if (o54Var2 instanceof ju9) {
-                                        lgb lgbVar = ((zfb) m18Var2).u2.d1;
-                                        if (lgbVar != null) {
-                                            lgbVar.B();
-                                        }
-                                    } else {
-                                        m18Var2.B0(o54Var2);
-                                    }
-                                    m8 m8Var = m18Var2.x1;
-                                    if (m8Var != null && m8Var.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 1:
-                                    try {
-                                        ((xqb) o54Var2).getEditText().onTextContextMenuItem(16908337);
-                                    } catch (Exception e) {
-                                        zd4.g(e, true);
-                                    }
-                                    m8 m8Var2 = m18Var2.x1;
-                                    if (m8Var2 != null && m8Var2.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 2:
-                                    m18Var2.C0(o54Var2, true);
-                                    m18Var2.o0();
-                                    m8 m8Var3 = m18Var2.x1;
-                                    if (m8Var3 != null && m8Var3.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 3:
-                                    m18Var2.C0(null, true);
-                                    m18Var2.K0((zg6) o54Var2, new td7(m18Var2, o54Var2, (byte) 5));
-                                    m8 m8Var4 = m18Var2.x1;
-                                    if (m8Var4 != null && m8Var4.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 4:
-                                    m18Var2.C0(null, true);
-                                    m18Var2.J0((w96) o54Var2);
-                                    m8 m8Var5 = m18Var2.x1;
-                                    if (m8Var5 != null && m8Var5.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 5:
-                                    if (o54Var2 instanceof x8b) {
-                                        ((x8b) o54Var2).r(true);
-                                    } else if (o54Var2 instanceof k89) {
-                                        ((k89) o54Var2).r(true);
-                                    } else if (o54Var2 instanceof ju9) {
-                                        ju9 ju9Var = (ju9) o54Var2;
-                                        ju9Var.t0 = !ju9Var.t0;
-                                        ju9Var.invalidate();
-                                    } else {
-                                        ((ge8) o54Var2).r(true);
-                                    }
-                                    m8 m8Var6 = m18Var2.x1;
-                                    if (m8Var6 != null && m8Var6.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 6:
-                                    o54Var2.bringToFront();
-                                    m8 m8Var7 = m18Var2.x1;
-                                    if (m8Var7 != null && m8Var7.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                default:
-                                    h18 h18Var2 = m18Var2.H0;
-                                    if (o54Var2 != null) {
-                                        PointF P0 = m18Var2.P0(o54Var2);
-                                        if (o54Var2 instanceof x8b) {
-                                            o54 x8bVar = new x8b(m18Var2.getContext(), (x8b) o54Var2, P0);
-                                            x8bVar.setDelegate(m18Var2);
-                                            h18Var2.addView(x8bVar);
-                                            m18Var2.c0();
-                                            xqbVar = x8bVar;
-                                        } else if (o54Var2 instanceof xqb) {
-                                            xqb xqbVar2 = new xqb(m18Var2.getContext(), (xqb) o54Var2, P0);
-                                            xqbVar2.setDelegate(m18Var2);
-                                            xqbVar2.setMaxWidth(m18Var2.H1 - gl.M(32.0f));
-                                            h18Var2.addView(xqbVar2, vxe.c(-2.0f, -2));
-                                            m18Var2.c0();
-                                            xqbVar = xqbVar2;
-                                        }
-                                        m18Var2.A0(xqbVar);
-                                        m18Var2.C0(null, true);
-                                        m18Var2.a0(xqbVar);
-                                    }
-                                    m8 m8Var8 = m18Var2.x1;
-                                    if (m8Var8 != null && m8Var8.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                            }
-                        }
-                    });
-                    linearLayout.addView(d02, vxe.o(-2, 44));
                 }
-                if ((o54Var instanceof x8b) || (o54Var instanceof ju9) || (o54Var instanceof ge8) || (o54Var instanceof k89)) {
-                    TextView d03 = m18Var.d0(4, ue6.M0(2131750642, null));
-                    d03.setOnClickListener(new View.OnClickListener() {
-                        @Override
-                        public final void onClick(View view) {
-                            xqb xqbVar;
-                            byte b2 = r3;
-                            o54 o54Var2 = o54Var;
-                            m18 m18Var2 = m18Var;
-                            switch (b2) {
-                                case 0:
-                                    if (o54Var2 instanceof ju9) {
-                                        lgb lgbVar = ((zfb) m18Var2).u2.d1;
-                                        if (lgbVar != null) {
-                                            lgbVar.B();
-                                        }
-                                    } else {
-                                        m18Var2.B0(o54Var2);
-                                    }
-                                    m8 m8Var = m18Var2.x1;
-                                    if (m8Var != null && m8Var.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 1:
-                                    try {
-                                        ((xqb) o54Var2).getEditText().onTextContextMenuItem(16908337);
-                                    } catch (Exception e) {
-                                        zd4.g(e, true);
-                                    }
-                                    m8 m8Var2 = m18Var2.x1;
-                                    if (m8Var2 != null && m8Var2.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 2:
-                                    m18Var2.C0(o54Var2, true);
-                                    m18Var2.o0();
-                                    m8 m8Var3 = m18Var2.x1;
-                                    if (m8Var3 != null && m8Var3.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 3:
-                                    m18Var2.C0(null, true);
-                                    m18Var2.K0((zg6) o54Var2, new td7(m18Var2, o54Var2, (byte) 5));
-                                    m8 m8Var4 = m18Var2.x1;
-                                    if (m8Var4 != null && m8Var4.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 4:
-                                    m18Var2.C0(null, true);
-                                    m18Var2.J0((w96) o54Var2);
-                                    m8 m8Var5 = m18Var2.x1;
-                                    if (m8Var5 != null && m8Var5.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 5:
-                                    if (o54Var2 instanceof x8b) {
-                                        ((x8b) o54Var2).r(true);
-                                    } else if (o54Var2 instanceof k89) {
-                                        ((k89) o54Var2).r(true);
-                                    } else if (o54Var2 instanceof ju9) {
-                                        ju9 ju9Var = (ju9) o54Var2;
-                                        ju9Var.t0 = !ju9Var.t0;
-                                        ju9Var.invalidate();
-                                    } else {
-                                        ((ge8) o54Var2).r(true);
-                                    }
-                                    m8 m8Var6 = m18Var2.x1;
-                                    if (m8Var6 != null && m8Var6.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 6:
-                                    o54Var2.bringToFront();
-                                    m8 m8Var7 = m18Var2.x1;
-                                    if (m8Var7 != null && m8Var7.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                default:
-                                    h18 h18Var2 = m18Var2.H0;
-                                    if (o54Var2 != null) {
-                                        PointF P0 = m18Var2.P0(o54Var2);
-                                        if (o54Var2 instanceof x8b) {
-                                            o54 x8bVar = new x8b(m18Var2.getContext(), (x8b) o54Var2, P0);
-                                            x8bVar.setDelegate(m18Var2);
-                                            h18Var2.addView(x8bVar);
-                                            m18Var2.c0();
-                                            xqbVar = x8bVar;
-                                        } else if (o54Var2 instanceof xqb) {
-                                            xqb xqbVar2 = new xqb(m18Var2.getContext(), (xqb) o54Var2, P0);
-                                            xqbVar2.setDelegate(m18Var2);
-                                            xqbVar2.setMaxWidth(m18Var2.H1 - gl.M(32.0f));
-                                            h18Var2.addView(xqbVar2, vxe.c(-2.0f, -2));
-                                            m18Var2.c0();
-                                            xqbVar = xqbVar2;
-                                        }
-                                        m18Var2.A0(xqbVar);
-                                        m18Var2.C0(null, true);
-                                        m18Var2.a0(xqbVar);
-                                    }
-                                    m8 m8Var8 = m18Var2.x1;
-                                    if (m8Var8 != null && m8Var8.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                            }
-                        }
-                    });
-                    linearLayout.addView(d03, vxe.o(-2, 44));
-                }
-                boolean z2 = o54Var instanceof ge8;
-                if (h18Var.indexOfChild(o54Var) != h18Var.getChildCount() - 1 && !(o54Var instanceof k89)) {
-                    TextView textView3 = new TextView(m18Var.getContext());
-                    cub.X(textView3, etb.E8, un5Var);
-                    textView3.setLines(1);
-                    textView3.setSingleLine();
-                    textView3.setEllipsize(TextUtils.TruncateAt.END);
-                    textView3.setGravity(16);
-                    textView3.setTypeface(gl.o());
-                    textView3.setPadding(gl.M(14.0f), 0, gl.M(14.0f), 0);
-                    textView3.setTextSize(1, 14.0f);
-                    textView3.setTag(2);
-                    textView3.setText(ue6.M0(2131747389, null));
-                    textView3.setOnClickListener(new View.OnClickListener() {
-                        @Override
-                        public final void onClick(View view) {
-                            xqb xqbVar;
-                            byte b2 = r3;
-                            o54 o54Var2 = o54Var;
-                            m18 m18Var2 = m18Var;
-                            switch (b2) {
-                                case 0:
-                                    if (o54Var2 instanceof ju9) {
-                                        lgb lgbVar = ((zfb) m18Var2).u2.d1;
-                                        if (lgbVar != null) {
-                                            lgbVar.B();
-                                        }
-                                    } else {
-                                        m18Var2.B0(o54Var2);
-                                    }
-                                    m8 m8Var = m18Var2.x1;
-                                    if (m8Var != null && m8Var.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 1:
-                                    try {
-                                        ((xqb) o54Var2).getEditText().onTextContextMenuItem(16908337);
-                                    } catch (Exception e) {
-                                        zd4.g(e, true);
-                                    }
-                                    m8 m8Var2 = m18Var2.x1;
-                                    if (m8Var2 != null && m8Var2.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 2:
-                                    m18Var2.C0(o54Var2, true);
-                                    m18Var2.o0();
-                                    m8 m8Var3 = m18Var2.x1;
-                                    if (m8Var3 != null && m8Var3.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 3:
-                                    m18Var2.C0(null, true);
-                                    m18Var2.K0((zg6) o54Var2, new td7(m18Var2, o54Var2, (byte) 5));
-                                    m8 m8Var4 = m18Var2.x1;
-                                    if (m8Var4 != null && m8Var4.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 4:
-                                    m18Var2.C0(null, true);
-                                    m18Var2.J0((w96) o54Var2);
-                                    m8 m8Var5 = m18Var2.x1;
-                                    if (m8Var5 != null && m8Var5.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 5:
-                                    if (o54Var2 instanceof x8b) {
-                                        ((x8b) o54Var2).r(true);
-                                    } else if (o54Var2 instanceof k89) {
-                                        ((k89) o54Var2).r(true);
-                                    } else if (o54Var2 instanceof ju9) {
-                                        ju9 ju9Var = (ju9) o54Var2;
-                                        ju9Var.t0 = !ju9Var.t0;
-                                        ju9Var.invalidate();
-                                    } else {
-                                        ((ge8) o54Var2).r(true);
-                                    }
-                                    m8 m8Var6 = m18Var2.x1;
-                                    if (m8Var6 != null && m8Var6.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 6:
-                                    o54Var2.bringToFront();
-                                    m8 m8Var7 = m18Var2.x1;
-                                    if (m8Var7 != null && m8Var7.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                default:
-                                    h18 h18Var2 = m18Var2.H0;
-                                    if (o54Var2 != null) {
-                                        PointF P0 = m18Var2.P0(o54Var2);
-                                        if (o54Var2 instanceof x8b) {
-                                            o54 x8bVar = new x8b(m18Var2.getContext(), (x8b) o54Var2, P0);
-                                            x8bVar.setDelegate(m18Var2);
-                                            h18Var2.addView(x8bVar);
-                                            m18Var2.c0();
-                                            xqbVar = x8bVar;
-                                        } else if (o54Var2 instanceof xqb) {
-                                            xqb xqbVar2 = new xqb(m18Var2.getContext(), (xqb) o54Var2, P0);
-                                            xqbVar2.setDelegate(m18Var2);
-                                            xqbVar2.setMaxWidth(m18Var2.H1 - gl.M(32.0f));
-                                            h18Var2.addView(xqbVar2, vxe.c(-2.0f, -2));
-                                            m18Var2.c0();
-                                            xqbVar = xqbVar2;
-                                        }
-                                        m18Var2.A0(xqbVar);
-                                        m18Var2.C0(null, true);
-                                        m18Var2.a0(xqbVar);
-                                    }
-                                    m8 m8Var8 = m18Var2.x1;
-                                    if (m8Var8 != null && m8Var8.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                            }
-                        }
-                    });
-                    linearLayout.addView(textView3, vxe.o(-2, 44));
-                } else if (!(o54Var instanceof yc1) && !z2 && !z && !(o54Var instanceof ju9) && !(o54Var instanceof zg6) && !(o54Var instanceof n2d) && !(o54Var instanceof w96) && !(o54Var instanceof k89)) {
-                    TextView textView4 = new TextView(m18Var.getContext());
-                    cub.X(textView4, etb.E8, un5Var);
-                    textView4.setLines(1);
-                    textView4.setSingleLine();
-                    textView4.setEllipsize(TextUtils.TruncateAt.END);
-                    textView4.setGravity(16);
-                    textView4.setTypeface(gl.o());
-                    textView4.setPadding(gl.M(14.0f), 0, gl.M(14.0f), 0);
-                    textView4.setTextSize(1, 14.0f);
-                    textView4.setTag(2);
-                    textView4.setText(ue6.M0(2131747385, "PaintDuplicate"));
-                    textView4.setOnClickListener(new View.OnClickListener() {
-                        @Override
-                        public final void onClick(View view) {
-                            xqb xqbVar;
-                            byte b2 = r3;
-                            o54 o54Var2 = o54Var;
-                            m18 m18Var2 = m18Var;
-                            switch (b2) {
-                                case 0:
-                                    if (o54Var2 instanceof ju9) {
-                                        lgb lgbVar = ((zfb) m18Var2).u2.d1;
-                                        if (lgbVar != null) {
-                                            lgbVar.B();
-                                        }
-                                    } else {
-                                        m18Var2.B0(o54Var2);
-                                    }
-                                    m8 m8Var = m18Var2.x1;
-                                    if (m8Var != null && m8Var.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 1:
-                                    try {
-                                        ((xqb) o54Var2).getEditText().onTextContextMenuItem(16908337);
-                                    } catch (Exception e) {
-                                        zd4.g(e, true);
-                                    }
-                                    m8 m8Var2 = m18Var2.x1;
-                                    if (m8Var2 != null && m8Var2.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 2:
-                                    m18Var2.C0(o54Var2, true);
-                                    m18Var2.o0();
-                                    m8 m8Var3 = m18Var2.x1;
-                                    if (m8Var3 != null && m8Var3.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 3:
-                                    m18Var2.C0(null, true);
-                                    m18Var2.K0((zg6) o54Var2, new td7(m18Var2, o54Var2, (byte) 5));
-                                    m8 m8Var4 = m18Var2.x1;
-                                    if (m8Var4 != null && m8Var4.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 4:
-                                    m18Var2.C0(null, true);
-                                    m18Var2.J0((w96) o54Var2);
-                                    m8 m8Var5 = m18Var2.x1;
-                                    if (m8Var5 != null && m8Var5.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 5:
-                                    if (o54Var2 instanceof x8b) {
-                                        ((x8b) o54Var2).r(true);
-                                    } else if (o54Var2 instanceof k89) {
-                                        ((k89) o54Var2).r(true);
-                                    } else if (o54Var2 instanceof ju9) {
-                                        ju9 ju9Var = (ju9) o54Var2;
-                                        ju9Var.t0 = !ju9Var.t0;
-                                        ju9Var.invalidate();
-                                    } else {
-                                        ((ge8) o54Var2).r(true);
-                                    }
-                                    m8 m8Var6 = m18Var2.x1;
-                                    if (m8Var6 != null && m8Var6.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                case 6:
-                                    o54Var2.bringToFront();
-                                    m8 m8Var7 = m18Var2.x1;
-                                    if (m8Var7 != null && m8Var7.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                                default:
-                                    h18 h18Var2 = m18Var2.H0;
-                                    if (o54Var2 != null) {
-                                        PointF P0 = m18Var2.P0(o54Var2);
-                                        if (o54Var2 instanceof x8b) {
-                                            o54 x8bVar = new x8b(m18Var2.getContext(), (x8b) o54Var2, P0);
-                                            x8bVar.setDelegate(m18Var2);
-                                            h18Var2.addView(x8bVar);
-                                            m18Var2.c0();
-                                            xqbVar = x8bVar;
-                                        } else if (o54Var2 instanceof xqb) {
-                                            xqb xqbVar2 = new xqb(m18Var2.getContext(), (xqb) o54Var2, P0);
-                                            xqbVar2.setDelegate(m18Var2);
-                                            xqbVar2.setMaxWidth(m18Var2.H1 - gl.M(32.0f));
-                                            h18Var2.addView(xqbVar2, vxe.c(-2.0f, -2));
-                                            m18Var2.c0();
-                                            xqbVar = xqbVar2;
-                                        }
-                                        m18Var2.A0(xqbVar);
-                                        m18Var2.C0(null, true);
-                                        m18Var2.a0(xqbVar);
-                                    }
-                                    m8 m8Var8 = m18Var2.x1;
-                                    if (m8Var8 != null && m8Var8.isShowing()) {
-                                        m18Var2.x1.d(true);
-                                        return;
-                                    }
-                                    return;
-                            }
-                        }
-                    });
-                    linearLayout.addView(textView4, vxe.o(-2, 44));
-                }
-                for (int i4 = 0; i4 < linearLayout.getChildCount(); i4++) {
-                    View childAt = linearLayout.getChildAt(i4);
-                    int i5 = etb.i6;
-                    int v0 = etb.v0(i5, un5Var);
-                    int i6 = 8;
-                    if (i4 == 0) {
-                        i = 8;
-                    } else {
-                        i = 0;
-                    }
-                    if (i4 == linearLayout.getChildCount() - 1) {
-                        i2 = 8;
-                    } else {
-                        i2 = 0;
-                    }
-                    if (i4 == linearLayout.getChildCount() - 1) {
-                        i3 = 8;
-                    } else {
-                        i3 = 0;
-                    }
-                    if (i4 != 0) {
-                        i6 = 0;
-                    }
-                    cub.R(childAt, etb.a0(v0, i, i2, i3, i6), null, cub.M(i5), un5Var);
-                }
-                m18Var.y1.addView(linearLayout);
-                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) linearLayout.getLayoutParams();
-                layoutParams.width = -2;
-                layoutParams.height = -2;
-                linearLayout.setLayoutParams(layoutParams);
-                return;
+            }
         }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        o79 o79Var;
+        float f;
+        float f2;
+        float f3;
+        super.onDraw(canvas);
+        int i = this.f;
+        o79[] o79VarArr = this.a;
+        o79 o79Var2 = o79VarArr[i];
+        int i2 = this.h;
+        if (i2 != -1) {
+            o79Var = o79VarArr[i2];
+        } else {
+            o79Var = null;
+        }
+        float f4 = 0.0f;
+        if (o79Var != null) {
+            f = this.n;
+        } else {
+            f = 0.0f;
+        }
+        float f5 = 1.0f;
+        if (f > 0.25f && f < 0.75f) {
+            f5 = (f <= 0.25f || f >= 0.5f) ? jg4.x(0.75f, f, 0.25f, 1.0f) : (0.5f - f) / 0.25f;
+        }
+        float M = (ol.M(3.0f) * f5) + (Math.min((o79Var2.getWidth() - o79Var2.getPaddingLeft()) - o79Var2.getPaddingRight(), (o79Var2.getHeight() - o79Var2.getPaddingTop()) - o79Var2.getPaddingBottom()) / 2.0f) + ol.M(3.0f);
+        float width = (o79Var2.getWidth() / 2.0f) + o79Var2.getX();
+        int i3 = this.f;
+        int i4 = this.d;
+        if (i3 == i4 + 1) {
+            f2 = ol.M(4.0f);
+        } else {
+            f2 = 0.0f;
+        }
+        float f6 = f2 + width;
+        if (o79Var != null) {
+            f3 = (o79Var.getWidth() / 2.0f) + o79Var.getX();
+        } else {
+            f3 = 0.0f;
+        }
+        int i5 = this.h;
+        if (i5 != -1 && i5 == i4 + 1) {
+            f4 = ol.M(4.0f);
+        }
+        canvas.drawCircle(ol.S1(f6, f3 + f4, f), (o79Var2.getHeight() / 2.0f) + o79Var2.getY(), M, this.c);
+    }
+
+    public void setDelegate(n08 n08Var) {
+        this.b = n08Var;
+    }
+
+    public void setSelectedIndex(int i) {
+        this.f = i;
+        if (this.e) {
+            this.e = false;
+            ol.M3(this.a[this.d + 1], 2131232050);
+        }
+        invalidate();
     }
 }

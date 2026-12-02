@@ -1,79 +1,46 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class lmb implements Vector.TLDeserializer {
-    public final byte a;
+import java.nio.ByteBuffer;
+public final class lmb extends h2 {
+    public static final gj4 f;
+    public static final gj4 h;
+    public long[] e;
 
-    public lmb(byte b) {
-        this.a = b;
+    static {
+        va4 va4Var = new va4(lmb.class, "SyncSampleBox.java");
+        va4Var.e(va4Var.d("getSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "[J"));
+        f = va4Var.e(va4Var.d("toString", "com.coremedia.iso.boxes.SyncSampleBox", "", "", "java.lang.String"));
+        h = va4Var.e(va4Var.d("setSampleNumber", "com.coremedia.iso.boxes.SyncSampleBox", "[J", "sampleNumber", "void"));
     }
 
     @Override
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        switch (this.a) {
-            case 0:
-                return TLRPC.InputDocument.TLdeserialize(inputSerializedData, i, z);
-            case 1:
-                return TLRPC.InputUser.TLdeserialize(inputSerializedData, i, z);
-            case 2:
-                return TLRPC.InputSecureFile.TLdeserialize(inputSerializedData, i, z);
-            case 3:
-                return TLRPC.TL_labeledPrice.TLdeserialize(inputSerializedData, i, z);
-            case 4:
-                return TLRPC.JSONValue.TLdeserialize(inputSerializedData, i, z);
-            case 5:
-                return TLRPC.TL_jsonObjectValue.TLdeserialize(inputSerializedData, i, z);
-            case 6:
-                return TLRPC.LangPackString.TLdeserialize(inputSerializedData, i, z);
-            case 7:
-                return TLRPC.TL_langPackLanguage.TLdeserialize(inputSerializedData, i, z);
-            case 8:
-                return TLRPC.SecureValueType.TLdeserialize(inputSerializedData, i, z);
-            case 9:
-                return TLRPC.TodoItem.TLdeserialize(inputSerializedData, i, z);
-            case 10:
-                return TLRPC.MessageExtendedMedia.TLdeserialize(inputSerializedData, i, z);
-            case 11:
-                return TLRPC.TodoCompletion.TLdeserialize(inputSerializedData, i, z);
-            case 12:
-                return TLRPC.ReactionCount.TLdeserialize(inputSerializedData, i, z);
-            case 13:
-                return TLRPC.MessagePeerReaction.TLdeserialize(inputSerializedData, i, z);
-            case 14:
-                return TLRPC.MessageReactor.TLdeserialize(inputSerializedData, i, z);
-            case 15:
-                return TLRPC.StickerSet.TLdeserialize(inputSerializedData, i, z);
-            case 16:
-                return TLRPC.StickerSetCovered.TLdeserialize(inputSerializedData, i, z);
-            case 17:
-                return TLRPC.TL_availableEffect.TLdeserialize(inputSerializedData, i, z);
-            case 18:
-                return TLRPC.TL_availableReaction.TLdeserialize(inputSerializedData, i, z);
-            case 19:
-                return TLRPC.BotInlineResult.TLdeserialize(inputSerializedData, i, z);
-            case 20:
-                return TLRPC.Message.TLdeserialize(inputSerializedData, i, z);
-            case 21:
-                return TLRPC.TL_forumTopic.TLdeserialize(inputSerializedData, i, z);
-            case 22:
-                return TLRPC.TL_chatAdminWithInvites.TLdeserialize(inputSerializedData, i, z);
-            case 23:
-                return TLRPC.TL_chatInviteImporter.TLdeserialize(inputSerializedData, i, z);
-            case 24:
-                return TLRPC.DialogFilter.TLdeserialize(inputSerializedData, i, z);
-            case 25:
-                return TLRPC.ForumTopic.TLdeserialize(inputSerializedData, i, z);
-            case 26:
-                return TLRPC.Dialog.TLdeserialize(inputSerializedData, i, z);
-            case 27:
-                return TLRPC.EmojiGroup.TLdeserialize(inputSerializedData, i, z);
-            case 28:
-                return TLRPC.ExportedChatInvite.TLdeserialize(inputSerializedData, i, z);
-            default:
-                return TLRPC.TL_stickerPack.TLdeserialize(inputSerializedData, i, z);
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = f2e.a(vwe.g(byteBuffer));
+        this.e = new long[a];
+        for (int i = 0; i < a; i++) {
+            this.e[i] = vwe.g(byteBuffer);
         }
+    }
+
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.length);
+        for (long j : this.e) {
+            byteBuffer.putInt((int) j);
+        }
+    }
+
+    @Override
+    public final long getContentSize() {
+        return (this.e.length << 2) + 8;
+    }
+
+    public final String toString() {
+        d5d b = va4.b(f, this, this);
+        kh9.a().getClass();
+        kh9.b(b);
+        return dn9.l(new StringBuilder("SyncSampleBox[entryCount="), this.e.length, "]");
     }
 }

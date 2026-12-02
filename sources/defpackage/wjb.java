@@ -1,124 +1,121 @@
 package defpackage;
 
-import java.io.EOFException;
-public final class wjb implements c7c {
-    public final c7c a;
-    public final tjb b;
-    public vjb g;
-    public jq4 h;
-    public boolean i;
-    public int d = 0;
-    public int e = 0;
-    public byte[] f = mhc.b;
-    public final n28 c = new n28();
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.MenuItem;
+import android.view.SubMenu;
+import android.view.View;
+public final class wjb extends d67 implements SubMenu {
+    public final h67 A;
+    public final d67 z;
 
-    public wjb(c7c c7cVar, tjb tjbVar) {
-        this.a = c7cVar;
-        this.b = tjbVar;
+    public wjb(Context context, d67 d67Var, h67 h67Var) {
+        super(context);
+        this.z = d67Var;
+        this.A = h67Var;
     }
 
     @Override
-    public final void a(long r6, int r8, int r9, int r10, defpackage.b7c r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wjb.a(long, int, int, int, b7c):void");
+    public final boolean d(h67 h67Var) {
+        return this.z.d(h67Var);
     }
 
     @Override
-    public final void b(n28 n28Var, int i, int i2) {
-        if (this.g == null) {
-            this.a.b(n28Var, i, i2);
-            return;
+    public final boolean e(d67 d67Var, MenuItem menuItem) {
+        if (!super.e(d67Var, menuItem) && !this.z.e(d67Var, menuItem)) {
+            return false;
         }
-        h(i);
-        n28Var.k(this.e, i, this.f);
-        this.e += i;
+        return true;
     }
 
     @Override
-    public final int c(f83 f83Var, int i, boolean z) {
-        if (this.g == null) {
-            return this.a.c(f83Var, i, z);
-        }
-        h(i);
-        int read = f83Var.read(this.f, this.e, i);
-        if (read == -1) {
-            if (z) {
-                return -1;
-            }
-            throw new EOFException();
-        }
-        this.e += read;
-        return read;
+    public final boolean f(h67 h67Var) {
+        return this.z.f(h67Var);
     }
 
     @Override
-    public final void e(int i, n28 n28Var) {
-        psb.b(this, n28Var, i);
+    public final MenuItem getItem() {
+        return this.A;
     }
 
     @Override
-    public final int f(f83 f83Var, int i, boolean z) {
-        return c(f83Var, i, z);
+    public final String j() {
+        int i = this.A.a;
+        if (i == 0) {
+            return null;
+        }
+        return dn9.k(i, "android:menu:actionviewstates:");
     }
 
     @Override
-    public final void g(jq4 jq4Var) {
-        boolean z;
-        vjb vjbVar;
-        jq4Var.t.getClass();
-        String str = jq4Var.t;
-        if (pj7.h(str) == 3) {
-            z = true;
-        } else {
-            z = false;
-        }
-        y1f.f(z);
-        boolean equals = jq4Var.equals(this.h);
-        tjb tjbVar = this.b;
-        if (!equals) {
-            this.h = jq4Var;
-            if (tjbVar.i(jq4Var)) {
-                vjbVar = tjbVar.v(jq4Var);
-            } else {
-                vjbVar = null;
-            }
-            this.g = vjbVar;
-        }
-        vjb vjbVar2 = this.g;
-        c7c c7cVar = this.a;
-        if (vjbVar2 == null) {
-            c7cVar.g(jq4Var);
-            return;
-        }
-        iq4 a = jq4Var.a();
-        a.s = pj7.n("application/x-media3-cues");
-        a.k = str;
-        a.x = Long.MAX_VALUE;
-        a.T = tjbVar.B(jq4Var);
-        psb.w(a, c7cVar);
-    }
-
-    public final void h(int i) {
-        byte[] bArr;
-        int length = this.f.length;
-        int i2 = this.e;
-        if (length - i2 >= i) {
-            return;
-        }
-        int i3 = i2 - this.d;
-        int max = Math.max(i3 << 1, i + i3);
-        byte[] bArr2 = this.f;
-        if (max <= bArr2.length) {
-            bArr = bArr2;
-        } else {
-            bArr = new byte[max];
-        }
-        System.arraycopy(bArr2, this.d, bArr, 0, i3);
-        this.d = 0;
-        this.e = i3;
-        this.f = bArr;
+    public final d67 k() {
+        return this.z.k();
     }
 
     @Override
-    public final void d(long j) {
+    public final boolean m() {
+        return this.z.m();
+    }
+
+    @Override
+    public final boolean n() {
+        return this.z.n();
+    }
+
+    @Override
+    public final boolean o() {
+        return this.z.o();
+    }
+
+    @Override
+    public final void setGroupDividerEnabled(boolean z) {
+        this.z.setGroupDividerEnabled(z);
+    }
+
+    @Override
+    public final SubMenu setHeaderIcon(Drawable drawable) {
+        u(0, null, 0, drawable, null);
+        return this;
+    }
+
+    @Override
+    public final SubMenu setHeaderTitle(CharSequence charSequence) {
+        u(0, charSequence, 0, null, null);
+        return this;
+    }
+
+    @Override
+    public final SubMenu setHeaderView(View view) {
+        u(0, null, 0, null, view);
+        return this;
+    }
+
+    @Override
+    public final SubMenu setIcon(Drawable drawable) {
+        this.A.setIcon(drawable);
+        return this;
+    }
+
+    @Override
+    public final void setQwertyMode(boolean z) {
+        this.z.setQwertyMode(z);
+    }
+
+    @Override
+    public final SubMenu setIcon(int i) {
+        this.A.setIcon(i);
+        return this;
+    }
+
+    @Override
+    public final SubMenu setHeaderIcon(int i) {
+        u(0, null, i, null, null);
+        return this;
+    }
+
+    @Override
+    public final SubMenu setHeaderTitle(int i) {
+        u(i, null, 0, null, null);
+        return this;
     }
 }

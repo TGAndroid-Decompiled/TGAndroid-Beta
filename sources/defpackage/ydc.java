@@ -1,69 +1,64 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class ydc implements Runnable {
-    public final byte a;
-    public final zdc b;
-    public final TLObject c;
-    public final u61 d;
-    public final TLRPC.TL_error e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Typeface;
+import android.text.style.ReplacementSpan;
+public final class ydc extends ReplacementSpan {
+    public final tz3 b;
+    public final Paint.FontMetricsInt a = new Paint.FontMetricsInt();
+    public float c = 1.0f;
 
-    public ydc(zdc zdcVar, TLObject tLObject, u61 u61Var, TLRPC.TL_error tL_error) {
-        this.a = (byte) 1;
-        this.b = zdcVar;
-        this.c = tLObject;
-        this.d = u61Var;
-        this.e = tL_error;
+    public ydc(tz3 tz3Var) {
+        a3f.a(tz3Var, "metadata cannot be null");
+        this.b = tz3Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = true;
-        TLRPC.TL_error tL_error = this.e;
-        TLObject tLObject = this.c;
-        u61 u61Var = this.d;
-        zdc zdcVar = this.b;
-        switch (b) {
-            case 0:
-                aec aecVar = zdcVar.i;
-                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
-                    aecVar.getClass();
-                    z = false;
-                }
-                u61Var.a(Boolean.valueOf(z));
-                aecVar.getClass();
-                return;
-            case 1:
-                aec aecVar2 = zdcVar.i;
-                boolean z2 = tLObject instanceof TLRPC.Updates;
-                if (z2) {
-                    fg7.s1(aecVar2.a).Y3((TLRPC.Updates) tLObject, false);
-                }
-                k41.a(aecVar2.a).b();
-                if (!z2 || tL_error != null) {
-                    z = false;
-                }
-                u61Var.a(Boolean.valueOf(z));
-                return;
-            default:
-                aec aecVar3 = zdcVar.i;
-                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
-                    aecVar3.getClass();
-                    z = false;
-                }
-                u61Var.a(Boolean.valueOf(z));
-                aecVar3.getClass();
-                return;
-        }
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        jz3.a().getClass();
+        tz3 tz3Var = this.b;
+        hea heaVar = tz3Var.b;
+        Typeface typeface = paint.getTypeface();
+        paint.setTypeface((Typeface) heaVar.d);
+        int i6 = tz3Var.a << 1;
+        canvas.drawText((char[]) heaVar.b, i6, 2, f, i4, paint);
+        paint.setTypeface(typeface);
     }
 
-    public ydc(zdc zdcVar, u61 u61Var, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = zdcVar;
-        this.d = u61Var;
-        this.c = tLObject;
-        this.e = tL_error;
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        short s;
+        Paint.FontMetricsInt fontMetricsInt2 = this.a;
+        paint.getFontMetricsInt(fontMetricsInt2);
+        float abs = Math.abs(fontMetricsInt2.descent - fontMetricsInt2.ascent) * 1.0f;
+        tz3 tz3Var = this.b;
+        dk7 b = tz3Var.b();
+        int a = b.a(14);
+        short s2 = 0;
+        if (a != 0) {
+            s = b.b.getShort(a + b.a);
+        } else {
+            s = 0;
+        }
+        this.c = abs / s;
+        dk7 b2 = tz3Var.b();
+        int a2 = b2.a(14);
+        if (a2 != 0) {
+            b2.b.getShort(a2 + b2.a);
+        }
+        dk7 b3 = tz3Var.b();
+        int a3 = b3.a(12);
+        if (a3 != 0) {
+            s2 = b3.b.getShort(a3 + b3.a);
+        }
+        short s3 = (short) (s2 * this.c);
+        if (fontMetricsInt != null) {
+            fontMetricsInt.ascent = fontMetricsInt2.ascent;
+            fontMetricsInt.descent = fontMetricsInt2.descent;
+            fontMetricsInt.top = fontMetricsInt2.top;
+            fontMetricsInt.bottom = fontMetricsInt2.bottom;
+        }
+        return s3;
     }
 }

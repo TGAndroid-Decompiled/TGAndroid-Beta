@@ -1,69 +1,91 @@
 package defpackage;
 
-import android.content.Context;
+import android.app.Activity;
 import android.graphics.SurfaceTexture;
-import android.os.Build;
-import android.view.Surface;
-public final class tj8 extends Surface {
-    public static int d;
-    public static boolean e;
-    public final boolean a;
-    public final sj8 b;
-    public boolean c;
+import android.view.TextureView;
+public final class tj8 extends TextureView implements TextureView.SurfaceTextureListener {
+    public SurfaceTexture a;
+    public TextureView.SurfaceTextureListener b;
+    public Runnable c;
+    public long d;
 
-    public tj8(sj8 sj8Var, SurfaceTexture surfaceTexture, boolean z) {
-        super(surfaceTexture);
-        this.b = sj8Var;
-        this.a = z;
-    }
-
-    public static int a(Context context) {
-        boolean z;
-        try {
-            int i = Build.VERSION.SDK_INT;
-            if (i < 24 || (i < 26 && ("samsung".equals(Build.MANUFACTURER) || "XT1650".equals(Build.MODEL) || !context.getPackageManager().hasSystemFeature("android.hardware.vr.high_performance")))) {
-                z = false;
-            } else {
-                z = lte.b("EGL_EXT_protected_content");
-            }
-            if (!z) {
-                return 0;
-            }
-            if (lte.b("EGL_KHR_surfaceless_context")) {
-                return 1;
-            }
-            return 2;
-        } catch (u05 e2) {
-            bld.c("PlaceholderSurface", "Failed to determine secure mode due to GL error: " + e2.getMessage());
-            return 0;
-        }
-    }
-
-    public static synchronized boolean b(Context context) {
-        boolean z;
-        synchronized (tj8.class) {
-            z = true;
-            if (!e) {
-                d = a(context);
-                e = true;
-            }
-            if (d == 0) {
-                z = false;
-            }
-        }
-        return z;
+    public tj8(Activity activity) {
+        super(activity);
+        setOpaque(false);
+        super.setSurfaceTextureListener(this);
     }
 
     @Override
-    public final void release() {
-        super.release();
-        synchronized (this.b) {
-            if (!this.c) {
-                sj8 sj8Var = this.b;
-                sj8Var.b.getClass();
-                sj8Var.b.sendEmptyMessage(2);
-                this.c = true;
+    public final void onAttachedToWindow() {
+        if (this.a != null) {
+            SurfaceTexture surfaceTexture = getSurfaceTexture();
+            SurfaceTexture surfaceTexture2 = this.a;
+            if (surfaceTexture != surfaceTexture2) {
+                setSurfaceTexture(surfaceTexture2);
             }
         }
+        super.onAttachedToWindow();
+    }
+
+    @Override
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        this.a = surfaceTexture;
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
+        }
+    }
+
+    @Override
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        if (surfaceTexture == this.a) {
+            post(new d78(this, surfaceTexture, (byte) 19));
+            return false;
+        }
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
+        if (surfaceTextureListener != null && !surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture)) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
+        }
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
+        }
+        if (this.c != null) {
+            if (this.d == 0 || surfaceTexture.getTimestamp() != this.d) {
+                Runnable runnable = this.c;
+                this.c = null;
+                runnable.run();
+            }
+        }
+    }
+
+    public void setFirstFrameCallback(Runnable runnable) {
+        long j;
+        this.c = runnable;
+        SurfaceTexture surfaceTexture = this.a;
+        if (surfaceTexture != null) {
+            j = surfaceTexture.getTimestamp();
+        } else {
+            j = 0;
+        }
+        this.d = j;
+    }
+
+    @Override
+    public void setSurfaceTextureListener(TextureView.SurfaceTextureListener surfaceTextureListener) {
+        this.b = surfaceTextureListener;
     }
 }

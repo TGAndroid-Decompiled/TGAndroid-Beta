@@ -1,14 +1,11 @@
 package defpackage;
-public final class mr5 extends v2 {
-    public final or5 d;
+public final class mr5 {
+    public static final mr5 c = new mr5(-9223372036854775807L, -9223372036854775807L);
+    public final long a;
+    public final long b;
 
-    public mr5(or5 or5Var, int i) {
-        super(or5Var.size(), i);
-        this.d = or5Var;
-    }
-
-    @Override
-    public final Object a(int i) {
-        return this.d.get(i);
+    public mr5(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 }

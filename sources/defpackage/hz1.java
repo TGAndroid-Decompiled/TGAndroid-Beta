@@ -1,7 +1,12 @@
 package defpackage;
+public final class hz1 extends t87 {
+    @Override
+    public final boolean O3() {
+        return true;
+    }
 
-import java.util.ArrayList;
-public final class hz1 {
-    public String a;
-    public ArrayList b;
+    @Override
+    public final boolean o5() {
+        return false;
+    }
 }

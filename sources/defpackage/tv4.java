@@ -1,45 +1,52 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.util.LruCache;
-public final class tv4 extends LruCache {
+import android.animation.ValueAnimator;
+public final class tv4 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final Object e;
 
-    public tv4(int i, byte b) {
-        super(i);
+    public tv4(Object obj, float f, float f2, float f3, byte b) {
         this.a = b;
+        this.e = obj;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
     }
 
     @Override
-    public final void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
-        switch (this.a) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.d;
+        float f2 = this.c;
+        float f3 = this.b;
+        Object obj = this.e;
+        switch (b) {
             case 0:
-                String str = (String) obj;
-                Bitmap bitmap = (Bitmap) obj2;
-                Bitmap bitmap2 = (Bitmap) obj3;
-                if (!bitmap.isRecycled() && !uv4.f0.containsKey(str)) {
-                    bitmap.recycle();
-                    return;
-                }
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qv4 qv4Var = ((aw4) obj).b;
+                qv4Var.d = f3 * floatValue;
+                qv4Var.e = f2 * floatValue;
+                qv4Var.i = floatValue * f;
                 return;
-            default:
-                super.entryRemoved(z, obj, obj2, obj3);
-                return;
-        }
-    }
-
-    @Override
-    public final int sizeOf(Object obj, Object obj2) {
-        switch (this.a) {
             case 1:
-                Long l = (Long) obj;
-                return ((x15) obj2).d;
-            case 2:
-                Long l2 = (Long) obj;
-                gj8 gj8Var = (gj8) obj2;
-                return Math.max(1, lj8.a(gj8Var.q) + lj8.a(gj8Var.o) + lj8.a(gj8Var.n) + lj8.a(gj8Var.m) + lj8.a(gj8Var.l) + lj8.a(gj8Var.k) + lj8.a(gj8Var.j));
+                hf5 hf5Var = (hf5) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hf5Var.z0 = jg4.A(1.0f, floatValue2, 1.0f, f3 * floatValue2);
+                hf5Var.s0 = f2 * floatValue2;
+                hf5Var.t0 = f * floatValue2;
+                hf5Var.invalidate();
+                return;
             default:
-                return super.sizeOf(obj, obj2);
+                qqc qqcVar = (qqc) obj;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qqcVar.f1 = jg4.A(1.0f, floatValue3, 1.0f, f3 * floatValue3);
+                qqcVar.Y0 = f2 * floatValue3;
+                qqcVar.Z0 = f * floatValue3;
+                qqcVar.s.invalidate();
+                return;
         }
     }
 }

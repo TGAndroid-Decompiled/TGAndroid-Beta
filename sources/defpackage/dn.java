@@ -1,73 +1,105 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.animation.ObjectAnimator;
+import android.text.Layout;
 import android.text.StaticLayout;
 import android.text.TextPaint;
-import android.view.View;
+import java.util.ArrayList;
+import java.util.Locale;
 public final class dn {
-    public final cm a;
-    public final StaticLayout b;
-    public final float c;
-    public final int d;
-    public final float e;
-    public final float f;
-    public final float g;
-    public final float h;
-    public final gn i;
+    public static final cn h = new cn("progress", (byte) 0);
+    public final TextPaint c;
+    public ObjectAnimator d;
+    public final ld2 g;
+    public final ArrayList a = new ArrayList();
+    public final ArrayList b = new ArrayList();
+    public float e = 0.0f;
+    public int f = 1;
 
-    public dn(gn gnVar, StaticLayout staticLayout, float f, int i) {
-        float f2;
-        float f3;
-        float f4;
-        this.i = gnVar;
-        this.b = staticLayout;
-        this.d = i;
-        this.c = f;
-        if (staticLayout != null && staticLayout.getLineCount() > 0) {
-            f2 = staticLayout.getLineLeft(0);
-        } else {
-            f2 = 0.0f;
-        }
-        this.e = f2;
-        if (staticLayout != null && staticLayout.getLineCount() > 0) {
-            f3 = staticLayout.getLineWidth(0);
-        } else {
-            f3 = 0.0f;
-        }
-        this.f = f3;
-        if (staticLayout != null && staticLayout.getLineCount() > 0) {
-            f4 = staticLayout.getLineBaseline(0);
-        } else {
-            f4 = 0.0f;
-        }
-        this.g = f4;
-        this.h = staticLayout != null ? staticLayout.getHeight() - this.g : 0.0f;
-        if (gnVar.getCallback() instanceof View) {
-            this.a = gm.update(gnVar.p, (View) gnVar.getCallback(), this.a, staticLayout);
-        }
+    public dn(ld2 ld2Var, TextPaint textPaint) {
+        this.c = textPaint;
+        this.g = ld2Var;
     }
 
-    public final void a(Canvas canvas, float f) {
-        int i;
-        gn gnVar = this.i;
-        int i2 = gnVar.C;
-        TextPaint textPaint = gnVar.a;
-        int max = Math.max(0, Math.min(255, (int) (i2 * f)));
-        if (max != 0) {
-            textPaint.setAlpha(255);
-            if (gnVar.V) {
-                textPaint.setShadowLayer(gnVar.W, 0.0f, gnVar.X, gnVar.Y);
-            }
-            if (max < 255) {
-                i = canvas.saveLayerAlpha(null, max, 31);
-            } else {
-                i = -1;
-            }
-            this.b.draw(canvas);
-            gm.drawAnimatedEmojis(canvas, this.b, this.a, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, gnVar.b0);
-            if (i != -1) {
-                canvas.restoreToCount(i);
-            }
+    public final int a() {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        float f = 0.0f;
+        for (int i = 0; i < size; i++) {
+            f += ((StaticLayout) arrayList.get(i)).getLineWidth(0);
         }
+        return (int) Math.ceil(f);
+    }
+
+    public final void b(int i, boolean z) {
+        boolean z2;
+        float f;
+        String str;
+        TextPaint textPaint;
+        float f2;
+        ArrayList arrayList;
+        int i2 = this.f;
+        ArrayList arrayList2 = this.a;
+        if (i2 == i && !arrayList2.isEmpty()) {
+            return;
+        }
+        ObjectAnimator objectAnimator = this.d;
+        if (objectAnimator != null) {
+            objectAnimator.cancel();
+            this.d = null;
+        }
+        ArrayList arrayList3 = this.b;
+        arrayList3.clear();
+        arrayList3.addAll(arrayList2);
+        arrayList2.clear();
+        Locale locale = Locale.US;
+        String valueOf = String.valueOf(this.f);
+        String valueOf2 = String.valueOf(i);
+        if (i > this.f) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        this.f = i;
+        float f3 = 0.0f;
+        this.e = 0.0f;
+        int i3 = 0;
+        while (i3 < valueOf2.length()) {
+            int i4 = i3 + 1;
+            String substring = valueOf2.substring(i3, i4);
+            if (!arrayList3.isEmpty() && i3 < valueOf.length()) {
+                str = valueOf.substring(i3, i4);
+            } else {
+                str = null;
+            }
+            if (str != null && str.equals(substring)) {
+                arrayList2.add((StaticLayout) arrayList3.get(i3));
+                arrayList3.set(i3, null);
+                f2 = f3;
+                arrayList = arrayList3;
+            } else {
+                f2 = f3;
+                arrayList = arrayList3;
+                arrayList2.add(new StaticLayout(substring, this.c, (int) Math.ceil(textPaint.measureText(substring)), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false));
+            }
+            f3 = f2;
+            i3 = i4;
+            arrayList3 = arrayList;
+        }
+        float f4 = f3;
+        ArrayList arrayList4 = arrayList3;
+        if (z && !arrayList4.isEmpty()) {
+            if (z2) {
+                f = -1.0f;
+            } else {
+                f = 1.0f;
+            }
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, h, f, f4);
+            this.d = ofFloat;
+            ofFloat.setDuration(150L);
+            this.d.addListener(new h0(this, (byte) 7));
+            this.d.start();
+        }
+        this.g.invalidate();
     }
 }

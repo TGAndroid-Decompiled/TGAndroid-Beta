@@ -1,12 +1,34 @@
 package defpackage;
 
-import android.text.PrecomputedText;
-public final class bfc extends dk7 {
-    @Override
-    public final boolean c(CharSequence charSequence) {
-        if (!(charSequence instanceof PrecomputedText)) {
-            return false;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.UUID;
+public final class bfc {
+    public afc a;
+    public final HashMap b = new HashMap();
+    public final ArrayList c = new ArrayList();
+
+    public final boolean a() {
+        return !this.c.isEmpty();
+    }
+
+    public final void b(UUID uuid, Runnable runnable) {
+        this.b.put(uuid, runnable);
+        this.c.add(uuid);
+        ol.d3(new dyb(this, (byte) 12));
+    }
+
+    public final void c() {
+        ArrayList arrayList = this.c;
+        if (arrayList.size() == 0) {
+            return;
         }
-        return true;
+        int size = arrayList.size() - 1;
+        UUID uuid = (UUID) arrayList.get(size);
+        HashMap hashMap = this.b;
+        hashMap.remove(uuid);
+        arrayList.remove(size);
+        ((Runnable) hashMap.get(uuid)).run();
+        ol.d3(new dyb(this, (byte) 12));
     }
 }

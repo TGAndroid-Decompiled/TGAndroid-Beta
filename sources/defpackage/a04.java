@@ -1,18 +1,11 @@
 package defpackage;
-public final class a04 extends tp8 {
-    @Override
-    public final void invalidate() {
-        if (rl5.b(this)) {
-            return;
-        }
-        super.invalidate();
-    }
 
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (rl5.b(this)) {
-            return;
-        }
-        super.invalidate(i, i2, i3, i4);
+import java.util.ArrayList;
+public final class a04 extends m04 {
+    public final o04 h;
+
+    public a04(o04 o04Var, int i, ArrayList arrayList) {
+        super(o04Var, i, arrayList);
+        this.h = o04Var;
     }
 }

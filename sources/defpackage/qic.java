@@ -1,3 +1,4 @@
 package defpackage;
-public final class qic extends uic {
+public interface qic {
+    void a(Object obj);
 }

@@ -1,43 +1,53 @@
 package defpackage;
-public final class k93 extends blb implements gu4 {
-    public final byte a;
-    public byte b;
-    public final u93 c;
 
-    public k93(u93 u93Var, dy2 dy2Var, byte b) {
-        super(2, dy2Var);
-        this.a = b;
-        this.c = u93Var;
+import java.io.InputStream;
+public final class k93 extends InputStream {
+    public final g93 a;
+    public final m93 b;
+    public boolean d = false;
+    public boolean e = false;
+    public final byte[] c = new byte[1];
+
+    public k93(g93 g93Var, m93 m93Var) {
+        this.a = g93Var;
+        this.b = m93Var;
     }
 
     @Override
-    public final dy2 create(Object obj, dy2 dy2Var) {
-        byte b = this.a;
-        u93 u93Var = this.c;
-        switch (b) {
-            case 0:
-                return new k93(u93Var, dy2Var, (byte) 0);
-            default:
-                return new k93(u93Var, dy2Var, (byte) 1);
+    public final void close() {
+        if (!this.e) {
+            this.a.close();
+            this.e = true;
         }
     }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        lec lecVar = lec.a;
-        yy2 yy2Var = (yy2) obj;
-        dy2 dy2Var = (dy2) obj2;
-        switch (b) {
-            case 0:
-                return ((k93) create(yy2Var, dy2Var)).invokeSuspend(lecVar);
-            default:
-                return ((k93) create(yy2Var, dy2Var)).invokeSuspend(lecVar);
+    public final int read(byte[] bArr, int i, int i2) {
+        w2f.p(!this.e);
+        boolean z = this.d;
+        g93 g93Var = this.a;
+        if (!z) {
+            g93Var.open(this.b);
+            this.d = true;
         }
+        int read = g93Var.read(bArr, i, i2);
+        if (read == -1) {
+            return -1;
+        }
+        return read;
     }
 
     @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k93.invokeSuspend(java.lang.Object):java.lang.Object");
+    public final int read(byte[] bArr) {
+        return read(bArr, 0, bArr.length);
+    }
+
+    @Override
+    public final int read() {
+        byte[] bArr = this.c;
+        if (read(bArr, 0, bArr.length) == -1) {
+            return -1;
+        }
+        return bArr[0] & 255;
     }
 }

@@ -1,47 +1,86 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class ar1 implements oi7 {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.r;
+public final class ar1 extends AnimatorListenerAdapter {
     public final byte a;
-    public final boolean b;
-    public final Object c;
+    public final bw1 b;
 
-    public ar1(byte b, Object obj, boolean z) {
+    public ar1(bw1 bw1Var, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = z;
+        this.b = bw1Var;
     }
 
     @Override
-    public final void a(int i) {
-        o31 o31Var;
+    public final void onAnimationEnd(Animator animator) {
+        wr1 wr1Var;
         byte b = this.a;
-        Object obj = this.c;
+        bw1 bw1Var = this.b;
         switch (b) {
             case 0:
-                ov1 ov1Var = ((cr1) obj).b;
-                if (i > 0 && ov1Var.getParentActivity() != null) {
-                    p31 b0 = p31.b0(ov1Var);
-                    if (this.b) {
-                        o31Var = o31.H;
-                    } else {
-                        o31Var = o31.J;
-                    }
-                    b0.m(o31Var, i, 0, 0, ov1Var.Da).j();
+                r rVar = bw1Var.q3;
+                if (rVar != null) {
+                    rVar.setIsMessageTransition(false);
+                    bw1Var.q3.m();
+                    bw1Var.q3.setVisibility(4);
                     return;
                 }
                 return;
-            default:
-                br1 br1Var = (br1) obj;
-                ov1 ov1Var2 = br1Var.b.b;
-                if (i >= 50) {
-                    TLRPC.Chat chat = ov1Var2.e;
-                    TLRPC.User user = ov1Var2.f;
-                    boolean z = this.b;
-                    ij.r(ov1Var2, true, chat, user, false, false, false, z, new fe1(br1Var, z));
+            case 1:
+                bw1Var.Z9 = ol.M(30.0f);
+                bw1Var.N7();
+                return;
+            case 2:
+                if (bw1Var.fragmentView != null && (wr1Var = bw1Var.A0) != null) {
+                    wr1Var.invalidate();
+                    bw1Var.fragmentView.invalidate();
                     return;
                 }
-                ov1Var2.Ha(ov1Var2.s4, true);
+                return;
+            case 3:
+                bw1Var.R.setVisibility(4);
+                return;
+            case 4:
+                if (animator.equals(bw1Var.v3)) {
+                    bw1Var.v3 = null;
+                    return;
+                }
+                return;
+            case 5:
+                if (animator.equals(bw1Var.v3)) {
+                    bw1Var.v3 = null;
+                    return;
+                }
+                return;
+            case 6:
+                if (animator.equals(bw1Var.w3)) {
+                    bw1Var.x3 = 1.0f;
+                    bw1Var.Tc();
+                    bw1Var.w3 = null;
+                    return;
+                }
+                return;
+            case 7:
+                if (animator.equals(bw1Var.w3)) {
+                    bw1Var.x3 = 0.0f;
+                    bw1Var.Tc();
+                    bw1Var.w3 = null;
+                    return;
+                }
+                return;
+            case 8:
+                bw1Var.h5 = null;
+                return;
+            case 9:
+                bw1Var.db = 1.0f;
+                bw1Var.a0.setVisibility(4);
+                bw1Var.d1.setVisibility(4);
+                bw1Var.N7();
+                return;
+            default:
+                bw1Var.db = 0.0f;
+                bw1Var.N7();
                 return;
         }
     }

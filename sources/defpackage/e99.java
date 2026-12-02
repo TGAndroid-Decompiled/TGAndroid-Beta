@@ -1,70 +1,59 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class e99 extends FrameLayout {
-    public final tl a;
-    public final f99 b;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+public final class e99 implements qic {
+    public final byte a;
+    public final r99 b;
 
-    public e99(f99 f99Var, Context context) {
-        super(context);
-        this.b = f99Var;
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 16.0f);
-        cub.X(textView, etb.G6, f99Var.getResourceProvider());
-        textView.setText(ue6.M0(2131751307, null));
-        addView(textView, vxe.d(-1, -2.0f, 23, 20.0f, 0.0f, 48.0f, 0.0f));
-        this.a = new tl(gl.M(24.0f), this);
+    public e99(r99 r99Var, byte b) {
+        this.a = b;
+        this.b = r99Var;
     }
 
-    public final void a(boolean z) {
-        f99 f99Var = this.b;
-        String S = nv6.d0(f99.c0(f99Var)).S();
-        tl tlVar = this.a;
-        if (S != null && S.startsWith("animated_")) {
-            try {
-                tlVar.j(Long.parseLong(S.substring(9)), z);
+    @Override
+    public final void a(Object obj) {
+        float f;
+        byte b = this.a;
+        r99 r99Var = this.b;
+        View view = (View) obj;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = r99Var.d;
+                r99Var.b.getClass();
+                int S = RecyclerView.S(view);
+                if (S >= 0 && S < arrayList.size() && (view instanceof p99)) {
+                    ((p99) view).f(((i99) arrayList.get(S)).c, true);
+                    return;
+                }
                 return;
-            } catch (Exception unused) {
-            }
+            default:
+                if (view instanceof p99) {
+                    p99 p99Var = (p99) view;
+                    o99 o99Var = p99Var.b;
+                    p99Var.O = false;
+                    float f2 = 1.0f;
+                    o99Var.setAlpha(1.0f);
+                    if (r99Var.O0) {
+                        float f3 = p99Var.J;
+                        if (p99Var.x) {
+                            f = 0.76f;
+                        } else {
+                            f = 1.0f;
+                        }
+                        o99Var.setScaleX(f3 * f);
+                        float f4 = p99Var.J;
+                        if (p99Var.x) {
+                            f2 = 0.76f;
+                        }
+                        o99Var.setScaleY(f4 * f2);
+                        return;
+                    }
+                    p99Var.c();
+                    return;
+                }
+                return;
         }
-        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) nv6.d0(f99.d0(f99Var)).r.get(S);
-        if (tL_availableReaction != null) {
-            tlVar.i(tL_availableReaction.static_icon, z);
-        }
-    }
-
-    public final void b() {
-        int width = getWidth();
-        tl tlVar = this.a;
-        tlVar.setBounds((width - tlVar.s) - gl.M(21.0f), (getHeight() - tlVar.s) / 2, getWidth() - gl.M(21.0f), (getHeight() + tlVar.s) / 2);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        b();
-        this.a.draw(canvas);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(50.0f), 1073741824));
     }
 }

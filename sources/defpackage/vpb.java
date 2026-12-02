@@ -1,18 +1,34 @@
 package defpackage;
-public final class vpb extends em6 {
-    public String g;
+public final class vpb extends spb {
+    public final Runnable c;
 
-    public vpb(String str) {
-        this.g = str;
+    public vpb(long j, boolean z, Runnable runnable) {
+        super(j, z);
+        this.c = runnable;
     }
 
     @Override
-    public final void a(cwd cwdVar) {
-        cwdVar.o(this);
+    public final void run() {
+        this.c.run();
     }
 
-    @Override
-    public final String f() {
-        return "literal=" + this.g;
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("Task[");
+        Runnable runnable = this.c;
+        sb.append(runnable.getClass().getSimpleName());
+        sb.append('@');
+        sb.append(kb3.a(runnable));
+        sb.append(", ");
+        sb.append(this.a);
+        sb.append(", ");
+        if (this.b) {
+            str = "Blocking";
+        } else {
+            str = "Non-blocking";
+        }
+        sb.append(str);
+        sb.append(']');
+        return sb.toString();
     }
 }

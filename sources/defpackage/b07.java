@@ -1,32 +1,39 @@
 package defpackage;
+public abstract class b07 {
+    public abstract void e(g07 g07Var);
 
-import java.util.List;
-public final class b07 {
-    public final or5 a;
-    public final int b;
-    public final long c;
-
-    public b07(List list, int i, long j) {
-        this.a = or5.q(list);
-        this.b = i;
-        this.c = j;
+    public void h(i07 i07Var, g07 g07Var, int i) {
+        g(g07Var);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof b07)) {
-            return false;
-        }
-        b07 b07Var = (b07) obj;
-        if (this.a.equals(b07Var.a) && this.b == b07Var.b && this.c == b07Var.c) {
-            return true;
-        }
-        return false;
+    public void j(i07 i07Var, g07 g07Var, int i) {
+        i();
     }
 
-    public final int hashCode() {
-        return tye.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
+    public void a() {
+    }
+
+    public void b() {
+    }
+
+    public void c() {
+    }
+
+    public void i() {
+    }
+
+    public void d(g07 g07Var) {
+    }
+
+    public void f(g07 g07Var) {
+    }
+
+    public void g(g07 g07Var) {
+    }
+
+    public void k(g07 g07Var) {
+    }
+
+    public void l(k07 k07Var) {
     }
 }

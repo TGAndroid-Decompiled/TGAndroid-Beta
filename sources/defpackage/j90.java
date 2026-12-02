@@ -1,39 +1,48 @@
 package defpackage;
-public final class j90 extends q03 {
-    public final String a;
-    public final String b;
-    public final long c;
 
-    public j90(long j, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
-    }
+import java.util.List;
+public final class j90 {
+    public String a;
+    public String b;
+    public String c;
+    public long d;
+    public Long e;
+    public boolean f;
+    public l90 g;
+    public ka0 h;
+    public ja0 i;
+    public o90 j;
+    public List k;
+    public int l;
+    public byte m;
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final k90 a() {
+        String str;
+        String str2;
+        l90 l90Var;
+        if (this.m == 7 && (str = this.a) != null && (str2 = this.b) != null && (l90Var = this.g) != null) {
+            return new k90(str, str2, this.c, this.d, this.e, this.f, l90Var, this.h, this.i, this.j, this.k, this.l);
         }
-        if (obj instanceof q03) {
-            j90 j90Var = (j90) ((q03) obj);
-            if (this.a.equals(j90Var.a) && this.b.equals(j90Var.b) && this.c == j90Var.c) {
-                return true;
-            }
+        StringBuilder sb = new StringBuilder();
+        if (this.a == null) {
+            sb.append(" generator");
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        long j = this.c;
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ ((int) ((j >>> 32) ^ j));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Signal{name=");
-        sb.append(this.a);
-        sb.append(", code=");
-        sb.append(this.b);
-        sb.append(", address=");
-        return rw6.q(sb, this.c, "}");
+        if (this.b == null) {
+            sb.append(" identifier");
+        }
+        if ((this.m & 1) == 0) {
+            sb.append(" startedAt");
+        }
+        if ((this.m & 2) == 0) {
+            sb.append(" crashed");
+        }
+        if (this.g == null) {
+            sb.append(" app");
+        }
+        if ((this.m & 4) == 0) {
+            sb.append(" generatorType");
+        }
+        knb.g(wt2.o("Missing required properties:", sb));
+        return null;
     }
 }

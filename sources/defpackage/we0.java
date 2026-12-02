@@ -1,27 +1,35 @@
 package defpackage;
+public final class we0 implements Runnable {
+    public final byte a;
+    public final jx4 b;
+    public final Object c;
 
-import android.graphics.Paint;
-public final class we0 extends r76 {
-    public final atb q;
-    public final Paint r;
-    public int s;
-
-    public we0(bl1 bl1Var, atb atbVar) {
-        super(bl1Var, false, null);
-        Paint paint = new Paint();
-        this.r = paint;
-        this.s = 0;
-        this.q = atbVar;
-        Paint paint2 = this.c;
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        paint.setStyle(style);
-        this.c.setAntiAlias(false);
+    public we0(jx4 jx4Var, Object obj, byte b) {
+        this.a = b;
+        this.b = jx4Var;
+        this.c = obj;
     }
 
     @Override
-    public final void a() {
-        super.a();
-        this.s = yn2.f(0.3f, etb.v0(etb.d6, this.q), this.m);
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.c;
+        jx4 jx4Var = this.b;
+        switch (b) {
+            case 0:
+                if (jx4Var.a == 0) {
+                    jx4Var.t(obj);
+                    return;
+                }
+                return;
+            default:
+                int i = jx4Var.a - 1;
+                jx4Var.a = i;
+                if (i == 0) {
+                    jx4Var.t(obj);
+                    return;
+                }
+                return;
+        }
     }
 }

@@ -1,288 +1,171 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.res.ColorStateList;
-import android.content.res.Resources;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.drawable.Animatable;
-import android.graphics.drawable.AnimatedVectorDrawable;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.util.AttributeSet;
-import org.xmlpull.v1.XmlPullParser;
-public final class ln extends uq2 implements Animatable {
-    public final Context d;
-    public final in e = new in(this, (byte) 0);
-    public final jn c = new Drawable.ConstantState();
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class ln extends View {
+    public final byte a;
+    public final byte b;
+    public final byte c;
+    public int d;
+    public final ArrayList e;
+    public float f;
+    public float h;
+    public Integer n;
 
     public ln(Context context) {
-        this.d = context;
+        super(context);
+        this.e = new ArrayList();
+        this.a = (byte) 20;
+        this.b = (byte) 60;
+        this.c = (byte) 60;
     }
 
-    @Override
-    public final void applyTheme(Resources.Theme theme) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.applyTheme(theme);
-        }
-    }
-
-    @Override
-    public final boolean canApplyTheme() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            return drawable.canApplyTheme();
-        }
-        return false;
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.draw(canvas);
-            return;
-        }
-        jn jnVar = this.c;
-        jnVar.a.draw(canvas);
-        if (jnVar.b.isStarted()) {
-            invalidateSelf();
-        }
-    }
-
-    @Override
-    public final int getAlpha() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            return drawable.getAlpha();
-        }
-        return this.c.a.getAlpha();
-    }
-
-    @Override
-    public final int getChangingConfigurations() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            return drawable.getChangingConfigurations();
-        }
-        int changingConfigurations = super.getChangingConfigurations();
-        this.c.getClass();
-        return changingConfigurations;
-    }
-
-    @Override
-    public final ColorFilter getColorFilter() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            return drawable.getColorFilter();
-        }
-        return this.c.a.getColorFilter();
-    }
-
-    @Override
-    public final Drawable.ConstantState getConstantState() {
-        if (((Drawable) this.b) != null && Build.VERSION.SDK_INT >= 24) {
-            return new kn(((Drawable) this.b).getConstantState());
-        }
-        return null;
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            return drawable.getIntrinsicHeight();
-        }
-        return this.c.a.getIntrinsicHeight();
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            return drawable.getIntrinsicWidth();
-        }
-        return this.c.a.getIntrinsicWidth();
-    }
-
-    @Override
-    public final int getOpacity() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            return drawable.getOpacity();
-        }
-        return this.c.a.getOpacity();
-    }
-
-    @Override
-    public final void inflate(android.content.res.Resources r21, org.xmlpull.v1.XmlPullParser r22, android.util.AttributeSet r23, android.content.res.Resources.Theme r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ln.inflate(android.content.res.Resources, org.xmlpull.v1.XmlPullParser, android.util.AttributeSet, android.content.res.Resources$Theme):void");
-    }
-
-    @Override
-    public final boolean isAutoMirrored() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            return drawable.isAutoMirrored();
-        }
-        return this.c.a.isAutoMirrored();
-    }
-
-    @Override
-    public final boolean isRunning() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            return ((AnimatedVectorDrawable) drawable).isRunning();
-        }
-        return this.c.b.isRunning();
-    }
-
-    @Override
-    public final boolean isStateful() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            return drawable.isStateful();
-        }
-        return this.c.a.isStateful();
-    }
-
-    @Override
-    public final Drawable mutate() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.mutate();
-        }
-        return this;
-    }
-
-    @Override
-    public final void onBoundsChange(Rect rect) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setBounds(rect);
+    public final void a(fa9 fa9Var) {
+        TLRPC.TL_availableReaction tL_availableReaction;
+        TLRPC.TL_availableReaction tL_availableReaction2;
+        TLRPC.Document document;
+        dm l;
+        String V;
+        if (fa9Var.f != null) {
+            tL_availableReaction = (TLRPC.TL_availableReaction) hw6.d0(ygc.t0).r.get(fa9Var.f);
         } else {
-            this.c.a.setBounds(rect);
+            tL_availableReaction = null;
         }
-    }
-
-    @Override
-    public final boolean onLevelChange(int i) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            return drawable.setLevel(i);
-        }
-        return this.c.a.setLevel(i);
-    }
-
-    @Override
-    public final boolean onStateChange(int[] iArr) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            return drawable.setState(iArr);
-        }
-        return this.c.a.setState(iArr);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setAlpha(i);
+        if (tL_availableReaction == null) {
+            document = dm.e(ygc.t0, fa9Var.g);
+            if (document != null && (V = t87.V(document, null, null)) != null) {
+                tL_availableReaction = (TLRPC.TL_availableReaction) hw6.d0(ygc.t0).r.get(V);
+            }
+            tL_availableReaction2 = tL_availableReaction;
         } else {
-            this.c.a.setAlpha(i);
+            tL_availableReaction2 = tL_availableReaction;
+            document = null;
         }
-    }
-
-    @Override
-    public final void setAutoMirrored(boolean z) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setAutoMirrored(z);
+        ArrayList arrayList = this.e;
+        if (document == null) {
+            if (tL_availableReaction2 != null) {
+                ImageReceiver imageReceiver = new ImageReceiver(null);
+                imageReceiver.p0(this);
+                int i = this.d;
+                this.d = i + 1;
+                imageReceiver.w1 = Integer.toString(i);
+                dr5 b = dr5.b(tL_availableReaction2.around_animation);
+                StringBuilder sb = new StringBuilder();
+                byte b2 = this.b;
+                sb.append((int) b2);
+                sb.append("_");
+                sb.append((int) b2);
+                sb.append("_nolimit");
+                imageReceiver.d0(b, sb.toString(), null, "tgs", tL_availableReaction2, 1);
+                imageReceiver.M(0);
+                imageReceiver.I();
+                arrayList.add(imageReceiver);
+                invalidate();
+                return;
+            }
+            l = dm.m(2, fa9Var.g, null, ygc.t0);
         } else {
-            this.c.a.setAutoMirrored(z);
+            l = dm.l(2, ygc.t0, document);
+        }
+        if (this.n != null) {
+            l.setColorFilter(new PorterDuffColorFilter(this.n.intValue(), PorterDuff.Mode.MULTIPLY));
+        }
+        fm a = fm.a(l, false, !l.c());
+        a.f(this);
+        arrayList.add(a);
+        invalidate();
+    }
+
+    public final void b(float f, float f2) {
+        setTranslationX(f - (getMeasuredWidth() / 2.0f));
+        float measuredHeight = f2 - (getMeasuredHeight() / 2.0f);
+        this.f = measuredHeight;
+        setTranslationY(measuredHeight + this.h);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        int M = ol.M(this.c);
+        int M2 = ol.M(this.b);
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i < arrayList.size()) {
+                Object obj = arrayList.get(i);
+                if (obj instanceof ImageReceiver) {
+                    ImageReceiver imageReceiver = (ImageReceiver) obj;
+                    float f = M2;
+                    imageReceiver.i0((getMeasuredWidth() - M2) / 2.0f, (getMeasuredHeight() - M2) / 2.0f, f, f);
+                    imageReceiver.h(canvas, null);
+                } else if (obj instanceof fm) {
+                    fm fmVar = (fm) obj;
+                    fmVar.e((int) ((getMeasuredWidth() - M) / 2.0f), (int) ((getMeasuredHeight() - M) / 2.0f), (int) ((getMeasuredWidth() + M) / 2.0f), (int) ((getMeasuredHeight() + M) / 2.0f));
+                    fmVar.b(canvas);
+                    if (fmVar.c()) {
+                        fmVar.d(this);
+                        arrayList.remove(fmVar);
+                    }
+                }
+                i++;
+            } else {
+                return;
+            }
         }
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setColorFilter(colorFilter);
-        } else {
-            this.c.a.setColorFilter(colorFilter);
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ArrayList arrayList = this.e;
+        if (!arrayList.isEmpty()) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                if (obj instanceof ImageReceiver) {
+                    ((ImageReceiver) obj).K();
+                } else if (obj instanceof fm) {
+                    ((fm) obj).d(this);
+                }
+            }
         }
+        arrayList.clear();
     }
 
     @Override
-    public final void setTint(int i) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setTint(i);
-        } else {
-            this.c.a.setTint(i);
-        }
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        byte b2 = this.b;
+        int max = Math.max((int) b, (int) b2);
+        byte b3 = this.c;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(ol.M(Math.max((int) b3, max)), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(Math.max((int) b3, Math.max((int) b, (int) b2))), 1073741824));
     }
 
-    @Override
-    public final void setTintList(ColorStateList colorStateList) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setTintList(colorStateList);
-        } else {
-            this.c.a.setTintList(colorStateList);
+    public void setColor(int i) {
+        this.n = Integer.valueOf(i);
+        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY);
+        PorterDuffColorFilter porterDuffColorFilter2 = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i2 < arrayList.size()) {
+                Object obj = arrayList.get(i2);
+                if (obj instanceof ImageReceiver) {
+                    ((ImageReceiver) obj).p1 = porterDuffColorFilter;
+                } else if (obj instanceof fm) {
+                    ((fm) obj).a.setColorFilter(porterDuffColorFilter2);
+                }
+                i2++;
+            } else {
+                return;
+            }
         }
-    }
-
-    @Override
-    public final void setTintMode(PorterDuff.Mode mode) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            drawable.setTintMode(mode);
-        } else {
-            this.c.a.setTintMode(mode);
-        }
-    }
-
-    @Override
-    public final boolean setVisible(boolean z, boolean z2) {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            return drawable.setVisible(z, z2);
-        }
-        this.c.a.setVisible(z, z2);
-        return super.setVisible(z, z2);
-    }
-
-    @Override
-    public final void start() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            ((AnimatedVectorDrawable) drawable).start();
-            return;
-        }
-        jn jnVar = this.c;
-        if (jnVar.b.isStarted()) {
-            return;
-        }
-        jnVar.b.start();
-        invalidateSelf();
-    }
-
-    @Override
-    public final void stop() {
-        Drawable drawable = (Drawable) this.b;
-        if (drawable != null) {
-            ((AnimatedVectorDrawable) drawable).stop();
-        } else {
-            this.c.b.end();
-        }
-    }
-
-    @Override
-    public final void inflate(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet) {
-        inflate(resources, xmlPullParser, attributeSet, null);
     }
 }

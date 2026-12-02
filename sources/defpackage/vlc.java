@@ -1,67 +1,41 @@
 package defpackage;
+public final class vlc implements Runnable {
+    public final byte a = 0;
+    public final qib b;
+    public final long c;
+    public final int d;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.os.AsyncTask;
-public final class vlc extends AsyncTask {
-    public int a = 0;
-    public final ylc b;
-
-    public vlc(ylc ylcVar) {
-        this.b = ylcVar;
+    public vlc(qib qibVar, int i, long j) {
+        this.b = qibVar;
+        this.d = i;
+        this.c = j;
     }
 
     @Override
-    public final Object doInBackground(Object[] objArr) {
-        Bitmap frameAtTime;
-        ylc ylcVar = this.b;
-        this.a = ((Integer[]) objArr)[0].intValue();
-        Bitmap bitmap = null;
-        if (!isCancelled()) {
-            try {
-                frameAtTime = ylcVar.r.getFrameAtTime(ylcVar.y * this.a * 1000, 2);
-            } catch (Exception e) {
-                e = e;
-            }
-            try {
-                if (!isCancelled()) {
-                    if (frameAtTime != null) {
-                        Bitmap createBitmap = Bitmap.createBitmap(ylcVar.E, ylcVar.F, frameAtTime.getConfig());
-                        Canvas canvas = new Canvas(createBitmap);
-                        float max = Math.max(ylcVar.E / frameAtTime.getWidth(), ylcVar.F / frameAtTime.getHeight());
-                        int width = (int) (frameAtTime.getWidth() * max);
-                        int height = (int) (frameAtTime.getHeight() * max);
-                        canvas.drawBitmap(frameAtTime, new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight()), new Rect((ylcVar.E - width) / 2, (ylcVar.F - height) / 2, width, height), (Paint) null);
-                        frameAtTime.recycle();
-                        return createBitmap;
-                    }
-                    return frameAtTime;
-                }
-            } catch (Exception e2) {
-                e = e2;
-                bitmap = frameAtTime;
-                zd4.g(e, true);
-                return bitmap;
-            }
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        qib qibVar = this.b;
+        switch (b) {
+            case 0:
+                String str = hic.a;
+                dc3 dc3Var = ((o84) ((xlc) qibVar.c)).a.s;
+                bk R = dc3Var.R((s37) dc3Var.d.e);
+                dc3Var.V(R, 1018, new zb3(R, i, j));
+                return;
+            default:
+                String str2 = hic.a;
+                dc3 dc3Var2 = ((o84) ((xlc) qibVar.c)).a.s;
+                bk R2 = dc3Var2.R((s37) dc3Var2.d.e);
+                dc3Var2.V(R2, 1021, new zb3(R2, j, i));
+                return;
         }
-        return null;
     }
 
-    @Override
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        if (!isCancelled()) {
-            ylc ylcVar = this.b;
-            ylcVar.w.add(bitmap);
-            ylcVar.invalidate();
-            int i = this.a;
-            if (i < ylcVar.G) {
-                ylcVar.b(i + 1);
-            } else {
-                ylcVar.P = true;
-            }
-        }
+    public vlc(qib qibVar, long j, int i) {
+        this.b = qibVar;
+        this.c = j;
+        this.d = i;
     }
 }

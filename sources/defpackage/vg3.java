@@ -1,20 +1,35 @@
 package defpackage;
+public final class vg3 {
+    public static final vg3 c = new vg3(new xk7((byte) 18));
+    public static final String d;
+    public static final String e;
+    public final int a = 0;
+    public final int b = 0;
 
-import android.app.Dialog;
-import android.content.DialogInterface;
-public final class vg3 implements DialogInterface.OnCancelListener {
-    public final yg3 a;
-
-    public vg3(yg3 yg3Var) {
-        this.a = yg3Var;
+    static {
+        String str = hic.a;
+        d = "1";
+        e = "2";
     }
 
-    @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        yg3 yg3Var = this.a;
-        Dialog dialog = yg3Var.w0;
-        if (dialog != null) {
-            yg3Var.onCancel(dialog);
+    public vg3(xk7 xk7Var) {
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof vg3) {
+                vg3 vg3Var = (vg3) obj;
+                if (this.a == vg3Var.a && this.b == vg3Var.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return (((16337 + this.a) * 31) + this.b) * 31;
     }
 }

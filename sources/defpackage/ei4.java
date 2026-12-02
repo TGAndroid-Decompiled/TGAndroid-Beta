@@ -1,247 +1,400 @@
 package defpackage;
 
-import android.util.SparseIntArray;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.PorterDuff;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.ViewGroup;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.ui.FiltersSetupActivity;
-public final class ei4 extends kx5 {
-    public final byte e;
-    public final Runnable f;
-    public final Object g;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class ei4 extends la {
+    public final Context d;
+    public final hi4 e;
 
-    public ei4(fi4 fi4Var) {
-        this.e = (byte) 0;
-        this.g = fi4Var;
-        this.f = new zw3(this, (byte) 25);
+    public ei4(hi4 hi4Var, Context context) {
+        this.e = hi4Var;
+        this.d = context;
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, zc9 zc9Var) {
-        switch (this.e) {
-            case 0:
-                super.a(recyclerView, zc9Var);
-                View view = zc9Var.a;
-                view.setPressed(false);
-                view.setBackground(null);
-                view.setTag(2131296421, null);
-                return;
-            default:
-                super.a(recyclerView, zc9Var);
-                View view2 = zc9Var.a;
-                view2.setPressed(false);
-                view2.setTag(2131296421, null);
-                if (view2 instanceof ej4) {
-                    ((ej4) view2).setDragging(false);
+    public final boolean D(pd9 pd9Var) {
+        int i = pd9Var.f;
+        if (i != 3 && i != 0 && i != 2 && i != 5 && i != 9 && i != 11) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int b() {
+        return this.e.Q.size();
+    }
+
+    @Override
+    public final int d(int i) {
+        xh4 xh4Var = (xh4) this.e.Q.get(i);
+        if (xh4Var == null) {
+            return 3;
+        }
+        return xh4Var.a;
+    }
+
+    @Override
+    public final void t(pd9 pd9Var, int i) {
+        boolean z;
+        String M0;
+        String M02;
+        int i2;
+        int i3;
+        int i4;
+        hi4 hi4Var = this.e;
+        ArrayList arrayList = hi4Var.Q;
+        xh4 xh4Var = (xh4) arrayList.get(i);
+        if (xh4Var != null) {
+            int i5 = i + 1;
+            boolean z2 = false;
+            if (i5 < arrayList.size() && (i4 = ((xh4) arrayList.get(i5)).a) != 3 && i4 != 6) {
+                z = true;
+            } else {
+                z = false;
+            }
+            int i6 = pd9Var.f;
+            View view = pd9Var.a;
+            if (i6 != 0) {
+                if (i6 != 1) {
+                    int i7 = -1;
+                    if (i6 != 4) {
+                        switch (i6) {
+                            case 6:
+                                ((grb) view).setText(xh4Var.d);
+                                return;
+                            case 7:
+                                ((bi4) view).e(xh4Var.m, z);
+                                return;
+                            case 8:
+                                oh4 oh4Var = (oh4) view;
+                                if (oh4Var.c != z) {
+                                    oh4Var.c = z;
+                                    oh4Var.setWillNotDraw(!z);
+                                    return;
+                                }
+                                return;
+                            case 9:
+                                vh4 vh4Var = (vh4) view;
+                                hi4Var.J = vh4Var;
+                                vh4Var.e(om.cloneSpans(hi4Var.x, -1, vh4Var.s.getPaint().getFontMetricsInt(), 0.5f), false);
+                                vh4 vh4Var2 = hi4Var.J;
+                                if (hi4Var.getUserConfig().p()) {
+                                    i7 = hi4Var.F;
+                                }
+                                vh4Var2.d(i7, false);
+                                hi4Var.J.setText(pf6.M0(2131750574, null));
+                                return;
+                            case 10:
+                                d98 d98Var = (d98) view;
+                                d98Var.setCloseAsLock(!hi4Var.getUserConfig().p());
+                                if (hi4Var.getUserConfig().p()) {
+                                    i7 = hi4Var.F;
+                                }
+                                d98Var.a(i7, false);
+                                d98Var.setOnColorClick(new ty1(this, d98Var, (byte) 21));
+                                return;
+                            case 11:
+                                wh4 wh4Var = (wh4) view;
+                                hi4Var.K = wh4Var;
+                                wh4Var.setText(xh4Var.d);
+                                zi ziVar = wh4Var.r;
+                                ziVar.setText(xh4Var.e);
+                                ziVar.setOnClickListener(xh4Var.c);
+                                return;
+                            default:
+                                return;
+                        }
+                    }
+                    mh4 mh4Var = (mh4) view;
+                    boolean z3 = xh4Var.l;
+                    ImageView imageView = mh4Var.a;
+                    TextView textView = mh4Var.b;
+                    if (z3) {
+                        i2 = xtb.q7;
+                    } else {
+                        i2 = xtb.o6;
+                    }
+                    vub.s(imageView, i2, null, PorterDuff.Mode.MULTIPLY);
+                    if (z3) {
+                        i3 = xtb.p7;
+                    } else {
+                        i3 = xtb.q6;
+                    }
+                    vub.X(textView, i3, null);
+                    int i8 = xh4Var.k;
+                    String str = xh4Var.d;
+                    ImageView imageView2 = mh4Var.a;
+                    if (!pf6.a0) {
+                        i7 = 1;
+                    }
+                    if (i8 == 0) {
+                        imageView2.setVisibility(8);
+                    } else {
+                        imageView2.setVisibility(0);
+                        imageView2.setImageResource(i8);
+                    }
+                    float f = 72.0f;
+                    if (pf6.a0) {
+                        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) textView.getLayoutParams();
+                        if (i8 == 0) {
+                            f = 24.0f;
+                        }
+                        marginLayoutParams.rightMargin = ol.M(f);
+                    } else {
+                        ViewGroup.MarginLayoutParams marginLayoutParams2 = (ViewGroup.MarginLayoutParams) textView.getLayoutParams();
+                        if (i8 == 0) {
+                            f = 24.0f;
+                        }
+                        marginLayoutParams2.leftMargin = ol.M(f);
+                    }
+                    textView.setText(str);
+                    if (!z && i8 != 0) {
+                        z2 = true;
+                    }
+                    Boolean bool = mh4Var.e;
+                    if (bool == null || bool.booleanValue() != z2) {
+                        mh4Var.e = Boolean.valueOf(z2);
+                        float f2 = 0.0f;
+                        if (mh4Var.c == i8) {
+                            textView.clearAnimation();
+                            ViewPropertyAnimator animate = textView.animate();
+                            if (z2) {
+                                f2 = ol.M(i7 * (-7));
+                            }
+                            animate.translationX(f2).setDuration(180L).setInterpolator(j63.h).start();
+                        } else {
+                            if (z2) {
+                                f2 = ol.M(i7 * (-7));
+                            }
+                            textView.setTranslationX(f2);
+                        }
+                    }
+                    mh4Var.d = z;
+                    mh4Var.setWillNotDraw(!z);
+                    mh4Var.c = i8;
                     return;
                 }
-                return;
-        }
-    }
-
-    @Override
-    public final int f(RecyclerView recyclerView, zc9 zc9Var) {
-        switch (this.e) {
-            case 0:
-                fi4 fi4Var = (fi4) this.g;
-                if (fg7.s1(dgc.t0).M3() && (!fi4Var.n || (zc9Var.b() == 0 && ((bi4) fi4Var.h.get(0)).e && !dgc.h(dgc.t0).p()))) {
-                    return kx5.m(0, 0);
-                }
-                return kx5.m(12, 0);
-            default:
-                if (zc9Var.f != 2) {
-                    return kx5.m(0, 0);
-                }
-                return kx5.m(3, 0);
-        }
-    }
-
-    @Override
-    public final boolean l() {
-        switch (this.e) {
-            case 0:
-                return ((fi4) this.g).n;
-            default:
-                return true;
-        }
-    }
-
-    @Override
-    public final boolean o(RecyclerView recyclerView, zc9 zc9Var, zc9 zc9Var2) {
-        lf7 lf7Var;
-        lf7 lf7Var2;
-        byte b = this.e;
-        Object obj = this.g;
-        switch (b) {
-            case 0:
-                if (fg7.s1(dgc.t0).M3() && ((zc9Var.b() == 0 || zc9Var2.b() == 0) && !dgc.h(dgc.t0).p())) {
-                    return false;
-                }
-                c30 c30Var = ((fi4) obj).J;
-                int b2 = zc9Var.b();
-                int b3 = zc9Var2.b();
-                fi4 fi4Var = (fi4) c30Var.e;
-                ArrayList arrayList = fi4Var.h;
-                SparseIntArray sparseIntArray = fi4Var.m0;
-                int size = arrayList.size();
-                if (b2 >= 0 && b3 >= 0 && b2 < size && b3 < size) {
-                    ArrayList T0 = fg7.s1(dgc.t0).T0();
-                    lf7 lf7Var3 = (lf7) T0.get(b2);
-                    lf7 lf7Var4 = (lf7) T0.get(b3);
-                    int i = lf7Var3.f;
-                    lf7Var3.f = lf7Var4.f;
-                    lf7Var4.f = i;
-                    T0.set(b2, lf7Var4);
-                    T0.set(b3, lf7Var3);
-                    bi4 bi4Var = (bi4) arrayList.get(b2);
-                    bi4 bi4Var2 = (bi4) arrayList.get(b3);
-                    int i2 = bi4Var.a;
-                    bi4Var.a = bi4Var2.a;
-                    bi4Var2.a = i2;
-                    int i3 = sparseIntArray.get(b2);
-                    sparseIntArray.put(b2, sparseIntArray.get(b3));
-                    sparseIntArray.put(b3, i3);
-                    fi4Var.K.s(bi4Var2.a, bi4Var.a);
-                    int i4 = fi4Var.L;
-                    if (i4 == b2) {
-                        fi4Var.L = b3;
-                        fi4Var.M = bi4Var.a;
-                    } else if (i4 == b3) {
-                        fi4Var.L = b2;
-                        fi4Var.M = bi4Var2.a;
-                    }
-                    int i5 = fi4Var.s0;
-                    if (i5 == b2) {
-                        fi4Var.s0 = b3;
-                        fi4Var.t0 = bi4Var.a;
-                    } else if (i5 == b3) {
-                        fi4Var.s0 = b2;
-                        fi4Var.t0 = bi4Var2.a;
-                    }
-                    arrayList.set(b2, bi4Var2);
-                    arrayList.set(b3, bi4Var);
-                    fi4Var.o();
-                    fi4Var.E = true;
-                    fi4Var.G.setItemAnimator(fi4Var.u0);
-                    c30Var.j(b2, b3);
-                }
-                return true;
-            default:
-                if (zc9Var.f != zc9Var2.f) {
-                    return false;
-                }
-                ij4 ij4Var = ((FiltersSetupActivity) obj).b;
-                int b4 = zc9Var.b();
-                int b5 = zc9Var2.b();
-                FiltersSetupActivity filtersSetupActivity = ij4Var.e;
-                int i6 = filtersSetupActivity.r;
-                ArrayList arrayList2 = filtersSetupActivity.n;
-                if (b4 >= i6 && b5 >= i6) {
-                    gj4 gj4Var = (gj4) arrayList2.get(b4);
-                    gj4 gj4Var2 = (gj4) arrayList2.get(b5);
-                    if (gj4Var != null && gj4Var2 != null && (lf7Var = gj4Var.d) != null && (lf7Var2 = gj4Var2.d) != null) {
-                        int i7 = lf7Var.f;
-                        lf7Var.f = lf7Var2.f;
-                        lf7Var2.f = i7;
-                        ArrayList arrayList3 = filtersSetupActivity.getMessagesController().G0;
-                        try {
-                            arrayList3.set(b4 - filtersSetupActivity.r, gj4Var2.d);
-                            arrayList3.set(b5 - filtersSetupActivity.r, gj4Var.d);
-                        } catch (Exception unused) {
-                        }
-                        filtersSetupActivity.e = true;
-                        filtersSetupActivity.g0(true);
-                    }
-                }
-                return true;
-        }
-    }
-
-    @Override
-    public final void p(RecyclerView recyclerView, zc9 zc9Var, zc9 zc9Var2, int i, int i2, int i3) {
-        switch (this.e) {
-            case 1:
-                return;
-            default:
-                super.p(recyclerView, zc9Var, zc9Var2, i, i2, i3);
-                return;
-        }
-    }
-
-    @Override
-    public final void q(zc9 zc9Var, int i) {
-        byte b = this.e;
-        Boolean bool = null;
-        Object obj = this.g;
-        boolean z = false;
-        Runnable runnable = this.f;
-        switch (b) {
-            case 0:
-                zw3 zw3Var = (zw3) runnable;
-                fi4 fi4Var = (fi4) obj;
-                if (i != 0) {
-                    fi4Var.G.M0(false);
-                    zc9Var.a.setPressed(true);
-                    cub.h(fi4Var.d0, fi4Var.a, zc9Var.a);
-                } else {
-                    gl.r(zw3Var);
-                    gl.e3(zw3Var, 320L);
-                }
-                if (zc9Var != null) {
-                    View view = zc9Var.a;
-                    if (i == 2) {
-                        bool = Boolean.TRUE;
-                    }
-                    view.setTag(2131296421, bool);
+                vgc vgcVar = (vgc) view;
+                String str2 = xh4Var.i;
+                if (str2 != null) {
+                    vgcVar.d(str2, xh4Var.d, null, z);
                     return;
                 }
-                return;
-            default:
-                lj4 lj4Var = (lj4) runnable;
-                if (i != 0) {
-                    ((FiltersSetupActivity) obj).a.M0(false);
-                    zc9Var.a.setPressed(true);
-                } else {
-                    gl.r(lj4Var);
-                    gl.e3(lj4Var, 320L);
-                }
-                if (zc9Var != null) {
-                    View view2 = zc9Var.a;
-                    if (i == 2) {
-                        bool = Boolean.TRUE;
-                    }
-                    view2.setTag(2131296421, bool);
-                    if (view2 instanceof ej4) {
-                        ej4 ej4Var = (ej4) view2;
-                        if (i == 2) {
-                            z = true;
+                long j = xh4Var.h;
+                if (j > 0) {
+                    TLRPC.User X1 = hi4Var.getMessagesController().X1(Long.valueOf(j));
+                    if (X1 != null) {
+                        if (X1.bot) {
+                            M02 = pf6.M0(2131753141, null);
+                        } else if (X1.contact) {
+                            M02 = pf6.M0(2131750749, null);
+                        } else {
+                            M02 = pf6.M0(2131750676, null);
                         }
-                        ej4Var.setDragging(z);
+                        vgcVar.d(X1, null, M02, z);
                         return;
                     }
                     return;
                 }
+                TLRPC.Chat M03 = hi4Var.getMessagesController().M0(Long.valueOf(-j));
+                if (M03 != null) {
+                    if (ne2.Y(M03)) {
+                        M0 = pf6.M0(2131751947, null);
+                    } else if (M03.participants_count != 0) {
+                        boolean V = ne2.V(M03);
+                        int i9 = M03.participants_count;
+                        if (V) {
+                            M0 = pf6.H(',', "Subscribers", i9);
+                        } else {
+                            M0 = pf6.H(',', "Members", i9);
+                        }
+                    } else if (!ne2.t0(M03)) {
+                        if (ne2.T(M03) && !M03.megagroup) {
+                            M0 = pf6.M0(2131752291, null);
+                        } else {
+                            M0 = pf6.M0(2131748384, null);
+                        }
+                    } else if (ne2.T(M03) && !M03.megagroup) {
+                        M0 = pf6.M0(2131752280, null);
+                    } else {
+                        M0 = pf6.M0(2131748381, null);
+                    }
+                    vgcVar.d(M03, null, M0, z);
+                    return;
+                }
                 return;
+            }
+            gj5 gj5Var = (gj5) view;
+            boolean z4 = xh4Var.f;
+            String str3 = xh4Var.d;
+            if (z4) {
+                gj5Var.setText(hi4.E0(0, str3, false));
+            } else {
+                gj5Var.setText(str3);
+            }
         }
     }
 
     @Override
-    public final void r(zc9 zc9Var) {
-        byte b = this.e;
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        stb stbVar;
+        int i2;
+        vgc vgcVar;
+        int i3;
+        int i4;
+        float f;
+        float f2;
+        View view;
+        int i5;
+        int i6;
+        stb stbVar2;
+        stb stbVar3;
+        Context context = this.d;
+        hi4 hi4Var = this.e;
+        switch (i) {
+            case 0:
+                view = new gj5(context, 22);
+                vgcVar = view;
+                break;
+            case 1:
+                vgc vgcVar2 = new vgc(context, 6, 0, false);
+                vgcVar2.setSelfAsSavedMessages(true);
+                vgcVar = vgcVar2;
+                break;
+            case 2:
+                String M0 = pf6.M0(2131750689, null);
+                stbVar = ((e) hi4Var).resourceProvider;
+                ?? qv3Var = new qv3(this.d, (psa) hi4Var.fragmentView, M0, false, 12, stbVar);
+                hi4Var.L = qv3Var;
+                qv3Var.r = false;
+                qv3Var.s = true;
+                nv3 nv3Var = qv3Var.b;
+                nv3Var.getEditText().setEmojiColor(Integer.valueOf(hi4Var.getThemedColor(xtb.Fi)));
+                nv3Var.setEmojiViewCacheType(25);
+                nv3Var.setText(hi4Var.x);
+                i2 = ((e) hi4Var).currentAccount;
+                dm.r(i2, hi4Var.y);
+                zv3 editText = nv3Var.getEditText();
+                editText.addTextChangedListener(new ni());
+                editText.addTextChangedListener(new b7(this, (byte) 23));
+                editText.setPadding(ol.M(7.0f), editText.getPaddingTop(), editText.getPaddingRight(), editText.getPaddingBottom());
+                nv3Var.getEditText().setImeOptions(268435462);
+                vgcVar = qv3Var;
+                break;
+            case 3:
+                vgcVar = new fia(context, (dn9) null);
+                break;
+            case 4:
+                ?? frameLayout = new FrameLayout(context);
+                frameLayout.d = true;
+                frameLayout.e = null;
+                ImageView imageView = new ImageView(context);
+                frameLayout.a = imageView;
+                imageView.setScaleType(ImageView.ScaleType.CENTER);
+                int i7 = 3;
+                if (pf6.a0) {
+                    i3 = 5;
+                } else {
+                    i3 = 3;
+                }
+                frameLayout.addView(imageView, tye.d(24, 24.0f, i3 | 16, 24.0f, 0.0f, 24.0f, 0.0f));
+                TextView textView = new TextView(context);
+                frameLayout.b = textView;
+                textView.setTextSize(1, 16.0f);
+                textView.setLines(1);
+                textView.setSingleLine();
+                int i8 = 24;
+                if (pf6.a0) {
+                    i4 = 24;
+                    i8 = 0;
+                } else {
+                    i4 = 0;
+                }
+                textView.setPadding(i4, 0, i8, 0);
+                if (pf6.a0) {
+                    i7 = 5;
+                }
+                textView.setGravity(i7);
+                boolean z = pf6.a0;
+                if (z) {
+                    f = 0.0f;
+                } else {
+                    f = 72.0f;
+                }
+                if (z) {
+                    f2 = 72.0f;
+                } else {
+                    f2 = 0.0f;
+                }
+                frameLayout.addView(textView, tye.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
+                vgcVar = frameLayout;
+                break;
+            case 5:
+                gd gdVar = new gd(context, (byte) 22);
+                ?? imageView2 = new ImageView(context);
+                gdVar.b = imageView2;
+                imageView2.f(2131624016, 100, 100, null);
+                imageView2.setScaleType(ImageView.ScaleType.CENTER);
+                imageView2.d();
+                gdVar.addView((View) imageView2, tye.d(100, 100.0f, 17, 0.0f, 0.0f, 0.0f, 0.0f));
+                imageView2.setOnClickListener(new kj3(gdVar, (byte) 13));
+                view = gdVar;
+                vgcVar = view;
+                break;
+            case 6:
+            default:
+                vgcVar = new grb(context);
+                break;
+            case 7:
+                i5 = ((e) hi4Var).currentAccount;
+                vgcVar = new di4(this, this.d, hi4Var, i5, hi4Var.r.a);
+                break;
+            case 8:
+                vgcVar = new oh4(context);
+                break;
+            case 9:
+                vgcVar = new vh4(hi4Var, context);
+                break;
+            case 10:
+                Activity parentActivity = hi4Var.getParentActivity();
+                i6 = ((e) hi4Var).currentAccount;
+                stbVar2 = ((e) hi4Var).resourceProvider;
+                vgcVar = new d98(2, i6, stbVar2, parentActivity);
+                break;
+            case 11:
+                stbVar3 = ((e) hi4Var).resourceProvider;
+                vgcVar = new wh4(context, stbVar3);
+                break;
+        }
+        return new pd9(vgcVar);
     }
 
-    public ei4(FiltersSetupActivity filtersSetupActivity) {
-        this.e = (byte) 1;
-        this.g = filtersSetupActivity;
-        this.f = new lj4(this, (byte) 0);
+    @Override
+    public final void y(pd9 pd9Var) {
+        int i = pd9Var.f;
+        if (i != 2 && i == 9) {
+            hi4 hi4Var = this.e;
+            ((vh4) pd9Var.a).e(om.cloneSpans(hi4Var.x, -1, hi4Var.J.s.getPaint().getFontMetricsInt(), 0.5f), true);
+        }
     }
 
-    private final void v(zc9 zc9Var) {
-    }
-
-    private final void w(zc9 zc9Var) {
-    }
-
-    private final void u(RecyclerView recyclerView, zc9 zc9Var, zc9 zc9Var2, int i, int i2, int i3) {
+    @Override
+    public final void z(pd9 pd9Var) {
+        if (pd9Var.f == 2) {
+            qv3 qv3Var = (qv3) pd9Var.a;
+            qv3Var.b.m(true);
+            qv3Var.b.l();
+        }
     }
 }

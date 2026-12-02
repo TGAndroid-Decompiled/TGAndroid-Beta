@@ -1,25 +1,64 @@
 package defpackage;
 
 import java.util.ArrayList;
+import org.telegram.SQLite.SQLitePreparedStatement;
 public final class ii7 implements Runnable {
-    public final vi7 a;
-    public final int b;
+    public final byte a;
+    public final pj7 b;
     public final ArrayList c;
-    public final boolean d;
-    public final int e;
-    public final int f;
+    public final ArrayList d;
 
-    public ii7(vi7 vi7Var, int i, ArrayList arrayList, int i2, int i3, int i4) {
-        this.a = vi7Var;
-        this.b = i;
+    public ii7(pj7 pj7Var, ArrayList arrayList, ArrayList arrayList2, byte b) {
+        this.a = b;
+        this.b = pj7Var;
         this.c = arrayList;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
+        this.d = arrayList2;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ii7.run():void");
+        byte b = this.a;
+        ArrayList arrayList = this.d;
+        ArrayList arrayList2 = this.c;
+        pj7 pj7Var = this.b;
+        switch (b) {
+            case 0:
+                if (!arrayList2.isEmpty()) {
+                    pj7Var.getMessagesController().i4(arrayList2, true);
+                }
+                if (!arrayList.isEmpty()) {
+                    pj7Var.getMessagesController().b4(arrayList, true);
+                    return;
+                }
+                return;
+            default:
+                SQLitePreparedStatement sQLitePreparedStatement = null;
+                try {
+                    try {
+                        sQLitePreparedStatement = pj7Var.b.executeFast("UPDATE dialogs SET pinned = ? WHERE did = ?");
+                        int size = arrayList2.size();
+                        for (int i = 0; i < size; i++) {
+                            sQLitePreparedStatement.requery();
+                            sQLitePreparedStatement.bindInteger(1, ((Integer) arrayList.get(i)).intValue());
+                            sQLitePreparedStatement.bindLong(2, ((Long) arrayList2.get(i)).longValue());
+                            sQLitePreparedStatement.step();
+                        }
+                        sQLitePreparedStatement.dispose();
+                        return;
+                    } catch (Exception e) {
+                        pj7Var.p(e, true);
+                        if (sQLitePreparedStatement != null) {
+                            sQLitePreparedStatement.dispose();
+                            return;
+                        }
+                        return;
+                    }
+                } catch (Throwable th) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th;
+                }
+        }
     }
 }

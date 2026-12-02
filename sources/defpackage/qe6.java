@@ -1,18 +1,8 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class qe6 {
-    public boolean a;
-    public long b;
-    public int c;
-    public int d;
-    public ArrayList e;
-
-    public final void a() {
-        ArrayList arrayList = this.e;
-        this.e = new ArrayList();
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((Runnable) arrayList.get(i)).run();
-        }
+import java.io.IOException;
+public final class qe6 extends IOException {
+    public qe6(java.lang.Throwable r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qe6.<init>(java.lang.Throwable):void");
     }
 }

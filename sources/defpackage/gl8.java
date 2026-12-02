@@ -1,27 +1,22 @@
 package defpackage;
-public final class gl8 extends wq4 {
-    public final dxb f;
+public final class gl8 {
+    public final dn4 a;
 
-    public gl8(exb exbVar) {
-        super(exbVar);
-        this.f = new dxb();
+    public gl8(dn4 dn4Var) {
+        this.a = dn4Var;
     }
 
-    @Override
-    public final bxb f(int i, bxb bxbVar, boolean z) {
-        exb exbVar = this.e;
-        bxb f = exbVar.f(i, bxbVar, z);
-        if (exbVar.m(f.c, this.f, 0L).a()) {
-            Object obj = bxbVar.a;
-            Object obj2 = bxbVar.b;
-            int i2 = bxbVar.c;
-            long j = bxbVar.d;
-            long j2 = bxbVar.e;
-            da daVar = da.c;
-            f.h(obj, obj2, i2, j, j2, true);
-            return f;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        f.f = true;
-        return f;
+        if (!(obj instanceof gl8)) {
+            return false;
+        }
+        return this.a.equals(((gl8) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

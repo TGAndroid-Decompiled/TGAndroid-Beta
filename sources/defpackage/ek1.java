@@ -1,56 +1,73 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
-public final class ek1 extends c4a {
-    public final l11 g;
-    public final AtomicReferenceArray h;
+import android.app.Activity;
+import android.view.View;
+import java.util.ArrayList;
+public final class ek1 extends ooc {
+    public final Activity a;
+    public final int b;
+    public final int c;
+    public final stb d;
+    public final ArrayList e = new ArrayList();
+    public final fk1 f;
 
-    public ek1(long j, ek1 ek1Var, l11 l11Var, int i) {
-        super(j, ek1Var, i);
-        this.g = l11Var;
-        this.h = new AtomicReferenceArray(n11.b << 1);
-    }
-
-    @Override
-    public final int g() {
-        return n11.b;
-    }
-
-    @Override
-    public final void h(int r5, defpackage.qy2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ek1.h(int, qy2):void");
-    }
-
-    public final boolean k(int i, Object obj, Object obj2) {
-        AtomicReferenceArray atomicReferenceArray;
-        int i2 = (i << 1) + 1;
-        do {
-            atomicReferenceArray = this.h;
-            if (atomicReferenceArray.compareAndSet(i2, obj, obj2)) {
-                return true;
-            }
-        } while (atomicReferenceArray.get(i2) == obj);
-        return false;
-    }
-
-    public final Object l(int i) {
-        return this.h.get((i << 1) + 1);
-    }
-
-    public final void m(int i, boolean z) {
-        if (z) {
-            l11 l11Var = this.g;
-            l11Var.getClass();
-            l11Var.F((this.d * n11.b) + i);
-        }
+    public ek1(fk1 fk1Var, Activity activity, int i, long j, int i2, stb stbVar) {
+        this.f = fk1Var;
+        this.a = activity;
+        this.b = i;
+        this.c = i2;
+        this.d = stbVar;
         i();
     }
 
-    public final void n(int i, Object obj) {
-        this.h.set(i << 1, obj);
+    @Override
+    public final void b(View view, int i, int i2) {
+        this.f.b.K(view);
     }
 
-    public final void o(int i, yd3 yd3Var) {
-        this.h.set((i << 1) + 1, yd3Var);
+    @Override
+    public final View d(int i) {
+        return new dk1(this.f, this.a, i, this.b, this.c, new ge(this, i, (byte) 13), this.d);
+    }
+
+    @Override
+    public final int e() {
+        return this.e.size();
+    }
+
+    @Override
+    public final CharSequence g(int i) {
+        int h = h(i);
+        if (h != 0) {
+            if (h != 1) {
+                return "";
+            }
+            return pf6.M0(2131748095, null);
+        }
+        return pf6.M0(2131748096, null);
+    }
+
+    @Override
+    public final int h(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.e;
+            if (i < arrayList.size()) {
+                return ((cec) arrayList.get(i)).A;
+            }
+            return 1;
+        }
+        return 1;
+    }
+
+    public final void i() {
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        fk1 fk1Var = this.f;
+        if (!fk1Var.n.isEmpty()) {
+            arrayList.add(cec.E(1));
+        }
+        if (!fk1Var.r.isEmpty()) {
+            arrayList.add(cec.E(0));
+        }
     }
 }

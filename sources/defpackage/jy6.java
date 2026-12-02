@@ -1,67 +1,57 @@
 package defpackage;
 
-import android.os.Bundle;
-public final class jy6 {
-    public final Bundle a;
-    public gz6 b;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import java.util.ArrayList;
+public final class jy6 extends ArrayAdapter implements AdapterView.OnItemClickListener {
+    public final LayoutInflater a;
+    public final Drawable b;
+    public final Drawable c;
+    public final Drawable d;
+    public final Drawable e;
 
-    public jy6(gz6 gz6Var, boolean z) {
-        if (gz6Var != null) {
-            Bundle bundle = new Bundle();
-            this.a = bundle;
-            this.b = gz6Var;
-            bundle.putBundle("selector", gz6Var.a);
-            bundle.putBoolean("activeScan", z);
-            return;
-        }
-        te6.i("selector must not be null");
-        throw null;
+    public jy6(Context context, ArrayList arrayList) {
+        super(context, 0, arrayList);
+        this.a = LayoutInflater.from(context);
+        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{2130968868, 2130968877, 2130968874, 2130968873});
+        this.b = wxd.a(context, obtainStyledAttributes.getResourceId(0, 0));
+        this.c = wxd.a(context, obtainStyledAttributes.getResourceId(1, 0));
+        this.d = wxd.a(context, obtainStyledAttributes.getResourceId(2, 0));
+        this.e = wxd.a(context, obtainStyledAttributes.getResourceId(3, 0));
+        obtainStyledAttributes.recycle();
     }
 
-    public final void a() {
-        if (this.b == null) {
-            gz6 b = gz6.b(this.a.getBundle("selector"));
-            this.b = b;
-            if (b == null) {
-                this.b = gz6.c;
-            }
-        }
-    }
-
-    public final boolean b() {
-        return this.a.getBoolean("activeScan");
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof jy6) {
-            jy6 jy6Var = (jy6) obj;
-            a();
-            gz6 gz6Var = this.b;
-            jy6Var.a();
-            if (gz6Var.equals(jy6Var.b) && b() == jy6Var.b()) {
-                return true;
-            }
-        }
+    @Override
+    public final boolean areAllItemsEnabled() {
         return false;
     }
 
-    public final int hashCode() {
-        a();
-        return this.b.hashCode() ^ b();
+    @Override
+    public final android.view.View getView(int r7, android.view.View r8, android.view.ViewGroup r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jy6.getView(int, android.view.View, android.view.ViewGroup):android.view.View");
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("DiscoveryRequest{ selector=");
-        a();
-        sb.append(this.b);
-        sb.append(", activeScan=");
-        sb.append(b());
-        sb.append(", isValid=");
-        a();
-        gz6 gz6Var = this.b;
-        gz6Var.a();
-        sb.append(!gz6Var.b.contains(null));
-        sb.append(" }");
-        return sb.toString();
+    @Override
+    public final boolean isEnabled(int i) {
+        return ((g07) getItem(i)).g;
+    }
+
+    @Override
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        g07 g07Var = (g07) getItem(i);
+        ImageView imageView = (ImageView) view.findViewById(2131296543);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(2131296545);
+        if (imageView != null && progressBar != null) {
+            imageView.setVisibility(8);
+            progressBar.setVisibility(0);
+        }
+        g07Var.l();
     }
 }

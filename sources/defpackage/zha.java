@@ -1,25 +1,27 @@
 package defpackage;
-public abstract class zha {
-    public final boolean a;
-    public boolean b;
-    public boolean c;
-    public float d;
-    public float e;
+public final class zha implements Runnable {
+    public final byte a;
+    public final aia b;
 
-    public zha(int i) {
-        this.b = true;
-        this.c = true;
-        this.a = true;
-        a();
+    public zha(aia aiaVar, byte b) {
+        this.a = b;
+        this.b = aiaVar;
     }
 
-    public abstract void a();
-
-    public abstract void b(float f, float f2);
-
-    public zha() {
-        this.b = true;
-        this.c = true;
-        a();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        aia aiaVar = this.b;
+        switch (b) {
+            case 0:
+                if (aiaVar.x) {
+                    aiaVar.d();
+                    return;
+                }
+                return;
+            default:
+                aiaVar.invalidateSelf();
+                return;
+        }
     }
 }

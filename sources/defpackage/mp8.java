@@ -1,94 +1,100 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ScrollView;
-public final class mp8 extends FrameLayout {
-    private final Path a;
-    public final ScrollView b;
-    public final Drawable c;
-    public final op8 d;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Set;
+public final class mp8 extends sx4 {
+    private static final mp8 DEFAULT_INSTANCE;
+    private static volatile f38 PARSER = null;
+    public static final int STRINGS_FIELD_NUMBER = 1;
+    private jv5 strings_ = z19.d;
 
-    public mp8(op8 op8Var, Context context, ScrollView scrollView, Drawable drawable) {
-        super(context);
-        this.d = op8Var;
-        this.b = scrollView;
-        this.c = drawable;
-        this.a = new Path();
+    static {
+        mp8 mp8Var = new mp8();
+        DEFAULT_INSTANCE = mp8Var;
+        sx4.j(mp8.class, mp8Var);
+    }
+
+    public static mp8 m() {
+        return DEFAULT_INSTANCE;
+    }
+
+    public static lp8 o() {
+        return (lp8) ((qx4) DEFAULT_INSTANCE.c(5));
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        op8 op8Var = this.d;
-        op8Var.q0.setBounds(0, m00.A(2.0f, op8Var.C1 + op8Var.r0, 1), getMeasuredWidth(), getMeasuredHeight());
-        op8Var.q0.draw(canvas);
-        super.dispatchDraw(canvas);
-        h20 h20Var = op8Var.D1;
-        if (h20Var != null && h20Var.getVisibility() == 0 && op8Var.D1.getAlpha() != 0.0f) {
-            int bottom = op8Var.D1.getBottom();
-            int measuredWidth = getMeasuredWidth();
-            int bottom2 = op8Var.D1.getBottom();
-            Drawable drawable = this.c;
-            drawable.setBounds(0, bottom, measuredWidth, drawable.getIntrinsicHeight() + bottom2);
-            drawable.setAlpha((int) (op8Var.D1.getAlpha() * 255.0f));
-            drawable.draw(canvas);
+    public final Object c(int i) {
+        f38 f38Var;
+        switch (op8.F(i)) {
+            case 0:
+                return (byte) 1;
+            case 1:
+                return null;
+            case 2:
+                return new f89(DEFAULT_INSTANCE, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001a", new Object[]{"strings_"});
+            case 3:
+                return new mp8();
+            case 4:
+                return new qx4(DEFAULT_INSTANCE);
+            case 5:
+                return DEFAULT_INSTANCE;
+            case 6:
+                f38 f38Var2 = PARSER;
+                if (f38Var2 == null) {
+                    synchronized (mp8.class) {
+                        f38 f38Var3 = PARSER;
+                        f38Var = f38Var3;
+                        if (f38Var3 == null) {
+                            ?? obj = new Object();
+                            PARSER = obj;
+                            f38Var = obj;
+                        }
+                    }
+                    return f38Var;
+                }
+                return f38Var2;
+            default:
+                h7d.b();
+                return null;
         }
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            op8 op8Var = this.d;
-            if (y < gl.M(2.0f) + (op8Var.C1 - op8Var.r0)) {
-                op8Var.dismiss();
+    public final void l(Set set) {
+        int i;
+        jv5 jv5Var = this.strings_;
+        boolean z = ((t3) jv5Var).a;
+        z19 z19Var = jv5Var;
+        if (!z) {
+            int size = jv5Var.size();
+            if (size == 0) {
+                i = 10;
+            } else {
+                i = size << 1;
             }
+            z19 j = ((z19) jv5Var).j(i);
+            this.strings_ = j;
+            z19Var = j;
         }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.b) {
-            canvas.save();
-            this.a.rewind();
-            RectF rectF = gl.P;
-            rectF.set(getPaddingLeft(), gl.M(18.0f) + this.d.C1, getMeasuredWidth() - getPaddingRight(), getMeasuredHeight());
-            this.a.addRoundRect(rectF, gl.M(18.0f), gl.M(18.0f), Path.Direction.CW);
-            canvas.clipPath(this.a);
-            super.drawChild(canvas, view, j);
-            canvas.restore();
-            return true;
+        Charset charset = kv5.a;
+        if (z19Var instanceof ArrayList) {
+            ((ArrayList) z19Var).ensureCapacity(set.size() + z19Var.size());
         }
-        return super.drawChild(canvas, view, j);
+        int size2 = z19Var.size();
+        for (Object obj : set) {
+            if (obj == null) {
+                String str = "Element at index " + (z19Var.size() - size2) + " is null.";
+                for (int size3 = z19Var.size() - 1; size3 >= size2; size3--) {
+                    z19Var.remove(size3);
+                }
+                h7d.j(str);
+                return;
+            }
+            z19Var.add(obj);
+        }
     }
 
-    @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        op8 op8Var = this.d;
-        op8Var.B1 = 0;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), Integer.MIN_VALUE);
-        ScrollView scrollView = this.b;
-        scrollView.measure(i, makeMeasureSpec);
-        op8Var.B1 = (View.MeasureSpec.getSize(i2) - scrollView.getMeasuredHeight()) + op8Var.r0;
-        super.onMeasure(i, i2);
-        op8Var.y0();
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        this.d.a0(f);
+    public final jv5 n() {
+        return this.strings_;
     }
 }

@@ -1,34 +1,50 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import android.os.Bundle;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 public final class a46 implements Runnable {
-    public final byte a;
-    public final ov1 b;
-    public final long c;
-    public final TLRPC.Chat d;
+    public final byte a = 1;
+    public final LaunchActivity b;
+    public final byte[] c;
+    public final int d;
+    public final Integer e;
+    public final String f;
+    public final int h;
+    public final long n;
+    public final Object r;
+    public final Object s;
+    public final Object w;
 
-    public a46(ov1 ov1Var, long j, TLRPC.Chat chat, byte b) {
-        this.a = b;
-        this.b = ov1Var;
-        this.c = j;
-        this.d = chat;
+    public a46(LaunchActivity launchActivity, Bundle bundle, byte[] bArr, int i, Integer num, String str, int i2, long j, hu huVar, e eVar) {
+        this.b = launchActivity;
+        this.r = bundle;
+        this.c = bArr;
+        this.d = i;
+        this.e = num;
+        this.f = str;
+        this.h = i2;
+        this.n = j;
+        this.s = huVar;
+        this.w = eVar;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        TLRPC.Chat chat = this.d;
-        long j = this.c;
-        ov1 ov1Var = this.b;
-        switch (b) {
-            case 0:
-                String str = LaunchActivity.C1;
-                p31.b0(ov1Var).I(2131624222, ue6.M0(2131744638, null), gl.T2(ue6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
-                return;
-            default:
-                p31.b0(ov1Var).I(2131624222, ue6.M0(2131744638, null), gl.T2(ue6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a46.run():void");
+    }
+
+    public a46(LaunchActivity launchActivity, TLObject tLObject, Integer num, Integer num2, byte[] bArr, long j, Runnable runnable, String str, int i, int i2) {
+        this.b = launchActivity;
+        this.r = tLObject;
+        this.e = num;
+        this.s = num2;
+        this.c = bArr;
+        this.n = j;
+        this.w = runnable;
+        this.f = str;
+        this.d = i;
+        this.h = i2;
     }
 }

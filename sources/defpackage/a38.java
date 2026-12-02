@@ -1,46 +1,43 @@
 package defpackage;
-
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
-public final class a38 implements ActionMode.Callback {
-    public final byte a;
+public final class a38 extends y1 {
+    public final z28 a = new ym6();
+    public final ha6 b = new ha6();
 
     @Override
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        byte b = this.a;
-        return false;
+    public final void a(java.lang.CharSequence r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a38.a(java.lang.CharSequence):void");
     }
 
     @Override
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        return false;
+    public final boolean c() {
+        return true;
     }
 
     @Override
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        byte b = this.a;
+    public final void d() {
+        if (this.b.b.length() == 0) {
+            this.a.g();
+        }
     }
 
     @Override
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        return false;
+    public final el0 e() {
+        return this.a;
     }
 
-    private final void a(ActionMode actionMode) {
+    @Override
+    public final void g(nt5 nt5Var) {
+        StringBuilder sb = this.b.b;
+        if (sb.length() > 0) {
+            nt5Var.a(sb.toString(), this.a);
+        }
     }
 
-    private final void b(ActionMode actionMode) {
-    }
-
-    private final void c(ActionMode actionMode) {
-    }
-
-    private final void d(ActionMode actionMode) {
-    }
-
-    private final void e(ActionMode actionMode) {
+    @Override
+    public final hm2 h(nr3 nr3Var) {
+        if (!nr3Var.h) {
+            return hm2.a(nr3Var.b);
+        }
+        return null;
     }
 }

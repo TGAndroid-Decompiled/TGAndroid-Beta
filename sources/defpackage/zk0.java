@@ -1,3 +1,10 @@
 package defpackage;
-public @interface zk0 {
+
+import android.graphics.Bitmap;
+public interface zk0 {
+    int a(Bitmap bitmap);
+
+    void b();
+
+    void c();
 }

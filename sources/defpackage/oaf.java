@@ -1,139 +1,57 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class oaf extends hfc {
-    public final byte b;
-
-    public oaf(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
-    }
-
-    @Override
-    public final byte j(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (saf.g) {
-                    return saf.n(j, obj);
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public abstract class oaf {
+    public static String a(String str, Object... objArr) {
+        int length;
+        int length2;
+        int indexOf;
+        String j;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            length = objArr.length;
+            if (i2 >= length) {
+                break;
+            }
+            Object obj = objArr[i2];
+            if (obj == null) {
+                j = "null";
+            } else {
+                try {
+                    j = obj.toString();
+                } catch (Exception e) {
+                    String y = jg4.y(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
+                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(y), (Throwable) e);
+                    j = z00.j("<", y, " threw ", e.getClass().getName(), ">");
                 }
-                return saf.o(j, obj);
-            default:
-                if (saf.g) {
-                    return saf.n(j, obj);
-                }
-                return saf.o(j, obj);
+            }
+            objArr[i2] = j;
+            i2++;
         }
-    }
-
-    @Override
-    public final void l(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (saf.g) {
-                    saf.h(j, obj, b);
-                    return;
-                } else {
-                    saf.j(obj, j, b);
-                    return;
-                }
-            default:
-                if (saf.g) {
-                    saf.h(j, obj, b);
-                    return;
-                } else {
-                    saf.j(obj, j, b);
-                    return;
-                }
+        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
+        int i3 = 0;
+        while (true) {
+            length2 = objArr.length;
+            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
+                break;
+            }
+            sb.append((CharSequence) str, i3, indexOf);
+            sb.append(objArr[i]);
+            i++;
+            i3 = indexOf + 2;
         }
-    }
-
-    @Override
-    public final void m(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
+        sb.append((CharSequence) str, i3, str.length());
+        if (i < length2) {
+            sb.append(" [");
+            sb.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb.append(", ");
+                sb.append(objArr[i4]);
+            }
+            sb.append(']');
         }
-    }
-
-    @Override
-    public final void n(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
-    }
-
-    @Override
-    public final void o(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (saf.g) {
-                    saf.h(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    saf.j(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (saf.g) {
-                    saf.h(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    saf.j(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final boolean q(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (saf.g) {
-                    if (saf.n(j, obj) == 0) {
-                        return false;
-                    }
-                } else if (saf.o(j, obj) == 0) {
-                    return false;
-                }
-                return true;
-            default:
-                if (saf.g) {
-                    if (saf.n(j, obj) == 0) {
-                        return false;
-                    }
-                } else if (saf.o(j, obj) == 0) {
-                    return false;
-                }
-                return true;
-        }
-    }
-
-    @Override
-    public final float r(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-        }
-    }
-
-    @Override
-    public final double t(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-        }
+        return sb.toString();
     }
 }

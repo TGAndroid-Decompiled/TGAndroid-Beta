@@ -1,35 +1,47 @@
 package defpackage;
 
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.VideoEncodingService;
-public final class wjc implements Runnable {
-    public final byte a;
-    public final VideoEncodingService b;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class wjc extends c4 {
+    public static final Parcelable.Creator<wjc> CREATOR = new j17((byte) 23);
+    public final int a;
+    public final String b;
+    public final int c;
 
-    public wjc(VideoEncodingService videoEncodingService, byte b) {
-        this.a = b;
-        this.b = videoEncodingService;
+    public wjc(int i, int i2, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
+        this.c = i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof wjc)) {
+            return false;
+        }
+        wjc wjcVar = (wjc) obj;
+        if (this.a == wjcVar.a && pv5.a(this.b, wjcVar.b) && this.c == wjcVar.c) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return wt2.j(this.a * 31, 31, this.b) + this.c;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        VideoEncodingService videoEncodingService = this.b;
-        switch (b) {
-            case 0:
-                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
-                videoEncodingService.b();
-                return;
-            default:
-                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
-                wr6 wr6Var = MediaController.z().b0;
-                if (wr6Var != null) {
-                    videoEncodingService.a(wr6Var);
-                    return;
-                } else {
-                    videoEncodingService.stopSelf();
-                    return;
-                }
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        w4f.l(parcel, 2, this.b);
+        w4f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        w4f.s(parcel, r);
     }
 }

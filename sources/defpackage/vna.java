@@ -1,100 +1,229 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.util.SparseArray;
-import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.HashSet;
-public abstract class vna extends yma {
-    public final HashSet k3;
-    public final ArrayList l3;
-    public final ArrayList m3;
-    public final ArrayList n3;
-    public TextPaint o3;
-    public StaticLayout p3;
-    public float q3;
-    public float r3;
-    public ngc s3;
-    public int t3;
-    public final ArrayList u3;
+import org.telegram.tgnet.TLRPC;
+public final class vna implements my2 {
+    public final TLRPC.TL_messageMediaPoll a;
+    public final TLRPC.PollAnswer b;
+    public final ld2 c;
+    public final aoa d;
 
-    public vna(Context context) {
-        super(context, null);
-        this.k3 = new HashSet();
-        this.l3 = new ArrayList();
-        this.m3 = new ArrayList();
-        this.n3 = new ArrayList();
-        this.u3 = new ArrayList();
-    }
-
-    public abstract boolean G1();
-
-    public boolean H1() {
-        return true;
-    }
-
-    public boolean I1() {
-        return true;
+    public vna(aoa aoaVar, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, TLRPC.PollAnswer pollAnswer, ld2 ld2Var) {
+        this.d = aoaVar;
+        this.a = tL_messageMediaPoll;
+        this.b = pollAnswer;
+        this.c = ld2Var;
     }
 
     @Override
-    public void dispatchDraw(android.graphics.Canvas r33) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vna.dispatchDraw(android.graphics.Canvas):void");
+    public final boolean A() {
+        return false;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        cb9 movingAdapter = getMovingAdapter();
-        if (I1() && getAdapter() == movingAdapter && G1() && (view instanceof joa)) {
-            return true;
+    public final boolean B(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final String D(boolean z) {
+        return null;
+    }
+
+    @Override
+    public final boolean H() {
+        return false;
+    }
+
+    @Override
+    public final cy5 J(ViewGroup viewGroup) {
+        return null;
+    }
+
+    @Override
+    public final boolean M() {
+        return false;
+    }
+
+    @Override
+    public final void N() {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(this.b);
+        dda.B(this.d.a).v0(this.c.getMessageObject(), arrayList, null);
+    }
+
+    @Override
+    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+        aoa aoaVar = this.d;
+        coa coaVar = aoaVar.c;
+        if (inputStickerSet != null && coaVar.s.getContext() != null) {
+            TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
+            tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
+            tL_inputStickerSetID.id = inputStickerSet.id;
+            nab nabVar = new nab(coaVar.s.getContext(), coaVar.s.y1, tL_inputStickerSetID, null, null, aoaVar.b);
+            nabVar.g0 = true;
+            nabVar.h = true;
+            nabVar.Y1 = z;
+            nabVar.show();
         }
-        return super.drawChild(canvas, view, j);
     }
 
-    public int getAnimateToColumnsCount() {
-        return 3;
+    @Override
+    public final boolean R(TLRPC.Document document) {
+        return false;
     }
 
-    public float getChangeColumnsProgress() {
-        return 0.0f;
-    }
-
-    public int getColumnsCount() {
-        return 3;
-    }
-
-    public SparseArray<Float> getMessageAlphaEnter() {
+    @Override
+    public final Boolean T(TLRPC.Document document) {
         return null;
     }
 
-    public cb9 getMovingAdapter() {
-        return null;
+    @Override
+    public final boolean U() {
+        return true;
     }
 
-    public int getPinchCenterPosition() {
-        return 0;
+    @Override
+    public final long a() {
+        return this.d.c.s.m1;
     }
 
-    public cb9 getSupportingAdapter() {
-        return null;
+    @Override
+    public final boolean b() {
+        return false;
     }
 
-    public yma getSupportingListView() {
-        return null;
+    @Override
+    public final boolean c() {
+        return false;
     }
 
-    public void F1(joa joaVar) {
+    @Override
+    public final TLRPC.TL_messageMediaPoll d() {
+        return this.a;
     }
 
-    public vna(Context context, atb atbVar) {
-        super(context, atbVar);
-        this.k3 = new HashSet();
-        this.l3 = new ArrayList();
-        this.m3 = new ArrayList();
-        this.n3 = new ArrayList();
-        this.u3 = new ArrayList();
+    @Override
+    public final boolean e(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
+    }
+
+    @Override
+    public final TLRPC.PollAnswer g() {
+        return this.b;
+    }
+
+    @Override
+    public final boolean h() {
+        return true;
+    }
+
+    @Override
+    public final boolean i() {
+        return false;
+    }
+
+    @Override
+    public final boolean j(int i) {
+        return false;
+    }
+
+    @Override
+    public final boolean n() {
+        return false;
+    }
+
+    @Override
+    public final void p() {
+        dda.B(this.d.a).v0(this.c.getMessageObject(), null, null);
+    }
+
+    @Override
+    public final boolean t() {
+        return true;
+    }
+
+    @Override
+    public final t87 x() {
+        return this.c.getMessageObject();
+    }
+
+    @Override
+    public final boolean y() {
+        return false;
+    }
+
+    @Override
+    public final void C(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void G(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void K(wca wcaVar) {
+    }
+
+    @Override
+    public final void P() {
+    }
+
+    @Override
+    public final void S(String str) {
+    }
+
+    @Override
+    public final void l(String str) {
+    }
+
+    @Override
+    public final void m(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void o(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void q() {
+    }
+
+    @Override
+    public final void r(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void v(String str) {
+    }
+
+    @Override
+    public final void z(TLRPC.Document document) {
+    }
+
+    @Override
+    public final void L(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void s(TLRPC.StickerSet stickerSet, String str) {
+    }
+
+    @Override
+    public final void E(CharSequence charSequence, String str, ty1 ty1Var) {
+    }
+
+    @Override
+    public final void u(Object obj, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
     }
 }

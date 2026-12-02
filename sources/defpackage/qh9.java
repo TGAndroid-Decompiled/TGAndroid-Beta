@@ -1,36 +1,54 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class qh9 extends LinearLayout {
-    public final TextView a;
+import java.util.Comparator;
+import org.telegram.tgnet.tl.TL_stars;
+public final class qh9 implements Comparator {
+    public final byte a;
+    public final yi9 b;
 
-    public qh9(Context context, atb atbVar) {
-        super(context);
-        setOrientation(1);
-        ne0 ne0Var = new ne0(context);
-        ne0Var.setImageDrawable(new t69(2131624317, gl.M(130.0f), gl.M(130.0f)));
-        addView(ne0Var, vxe.t(64, 64, 17, 0, 32, 0, 0));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        cub.X(textView, etb.A6, atbVar);
-        textView.setTextSize(1, 14.0f);
-        textView.setGravity(17);
-        addView(textView, vxe.t(-1, -2, 7, 12, 12, 12, 24));
+    public qh9(yi9 yi9Var, byte b) {
+        this.a = b;
+        this.b = yi9Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = gl.M(250.0f);
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        yi9 yi9Var = this.b;
+        switch (b) {
+            case 0:
+                pi9 pi9Var = yi9Var.e;
+                Integer num = (Integer) pi9Var.o.get(Integer.valueOf(((TL_stars.starGiftAttributeBackdrop) obj).backdrop_id));
+                Integer num2 = (Integer) pi9Var.o.get(Integer.valueOf(((TL_stars.starGiftAttributeBackdrop) obj2).backdrop_id));
+                if (num == null) {
+                    return 1;
+                }
+                if (num2 == null) {
+                    return -1;
+                }
+                return num2.intValue() - num.intValue();
+            case 1:
+                pi9 pi9Var2 = yi9Var.e;
+                Integer num3 = (Integer) pi9Var2.n.get(Long.valueOf(((TL_stars.starGiftAttributeModel) obj).document.id));
+                Integer num4 = (Integer) pi9Var2.n.get(Long.valueOf(((TL_stars.starGiftAttributeModel) obj2).document.id));
+                if (num3 == null) {
+                    return 1;
+                }
+                if (num4 == null) {
+                    return -1;
+                }
+                return num4.intValue() - num3.intValue();
+            default:
+                pi9 pi9Var3 = yi9Var.e;
+                Integer num5 = (Integer) pi9Var3.p.get(Long.valueOf(((TL_stars.starGiftAttributePattern) obj).document.id));
+                Integer num6 = (Integer) pi9Var3.p.get(Long.valueOf(((TL_stars.starGiftAttributePattern) obj2).document.id));
+                if (num5 == null) {
+                    return 1;
+                }
+                if (num6 == null) {
+                    return -1;
+                }
+                return num6.intValue() - num5.intValue();
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
-    }
-
-    public void set(CharSequence charSequence) {
-        this.a.setText(charSequence);
     }
 }

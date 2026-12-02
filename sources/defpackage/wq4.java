@@ -1,58 +1,18 @@
 package defpackage;
-public abstract class wq4 extends exb {
-    public final exb e;
+public final class wq4 {
+    public final String a;
+    public final int b;
+    public final boolean c;
+    public final String d;
+    public final int e;
+    public final int f;
 
-    public wq4(exb exbVar) {
-        this.e = exbVar;
-    }
-
-    @Override
-    public final int a(boolean z) {
-        return this.e.a(z);
-    }
-
-    @Override
-    public int b(Object obj) {
-        return this.e.b(obj);
-    }
-
-    @Override
-    public final int c(boolean z) {
-        return this.e.c(z);
-    }
-
-    @Override
-    public int e(int i, int i2, boolean z) {
-        return this.e.e(i, i2, z);
-    }
-
-    @Override
-    public bxb f(int i, bxb bxbVar, boolean z) {
-        return this.e.f(i, bxbVar, z);
-    }
-
-    @Override
-    public final int h() {
-        return this.e.h();
-    }
-
-    @Override
-    public int k(int i, int i2, boolean z) {
-        return this.e.k(i, i2, z);
-    }
-
-    @Override
-    public Object l(int i) {
-        return this.e.l(i);
-    }
-
-    @Override
-    public dxb m(int i, dxb dxbVar, long j) {
-        return this.e.m(i, dxbVar, j);
-    }
-
-    @Override
-    public final int o() {
-        return this.e.o();
+    public wq4(String str, int i, boolean z, String str2, int i2, int i3) {
+        this.a = str;
+        this.b = i;
+        this.c = z;
+        this.d = str2;
+        this.e = i2;
+        this.f = i3;
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public interface fu4 extends hu4 {
+public final class fu4 extends Exception {
 }

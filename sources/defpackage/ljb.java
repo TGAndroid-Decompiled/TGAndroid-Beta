@@ -1,12 +1,10 @@
 package defpackage;
+public final class ljb {
+    public final String a;
+    public final String b;
 
-import java.util.List;
-public interface ljb {
-    int h(long j);
-
-    long u(int i);
-
-    List w(long j);
-
-    int y();
+    public ljb(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
 }

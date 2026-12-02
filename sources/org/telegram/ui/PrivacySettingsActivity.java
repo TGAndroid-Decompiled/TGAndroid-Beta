@@ -18,7 +18,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e implements kr7 {
+public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e implements as7 {
     public int E;
     public int F;
     public int G;
@@ -41,15 +41,15 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
     public boolean X;
     public boolean Y;
     public boolean Z;
-    public ks8 a;
+    public zs8 a;
     public final boolean[] a0;
     private int autoDeleteMesages;
-    public ub9 b;
+    public mc9 b;
     public SessionsActivity b0;
     private int bioRow;
     private int birthdayRow;
     private int blockedRow;
-    public hd c;
+    public pd c;
     public SessionsActivity c0;
     private int callsRow;
     private int contactsDeleteRow;
@@ -100,9 +100,9 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
         int i6;
         TLRPC.DisallowedGiftsSettings disallowedGiftsSettings;
         TLRPC.DisallowedGiftsSettings disallowedGiftsSettings2;
-        ArrayList v = pw2.r(k5Var.a).v(i);
+        ArrayList v = ix2.r(k5Var.a).v(i);
         int i7 = k5Var.a;
-        TLRPC.GlobalPrivacySettings globalPrivacySettings = pw2.r(i7).Y;
+        TLRPC.GlobalPrivacySettings globalPrivacySettings = ix2.r(i7).Y;
         if (v != null && v.size() != 0) {
             boolean z = true;
             int i8 = 0;
@@ -115,7 +115,7 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
                     TLRPC.TL_privacyValueAllowChatParticipants tL_privacyValueAllowChatParticipants = (TLRPC.TL_privacyValueAllowChatParticipants) privacyRule;
                     int size = tL_privacyValueAllowChatParticipants.chats.size();
                     for (int i11 = 0; i11 < size; i11++) {
-                        TLRPC.Chat M0 = fg7.s1(i7).M0(tL_privacyValueAllowChatParticipants.chats.get(i11));
+                        TLRPC.Chat M0 = zg7.s1(i7).M0(tL_privacyValueAllowChatParticipants.chats.get(i11));
                         if (M0 != null) {
                             i8 += M0.participants_count;
                         }
@@ -124,7 +124,7 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
                     TLRPC.TL_privacyValueDisallowChatParticipants tL_privacyValueDisallowChatParticipants = (TLRPC.TL_privacyValueDisallowChatParticipants) privacyRule;
                     int size2 = tL_privacyValueDisallowChatParticipants.chats.size();
                     for (int i12 = 0; i12 < size2; i12++) {
-                        TLRPC.Chat M02 = fg7.s1(i7).M0(tL_privacyValueDisallowChatParticipants.chats.get(i12));
+                        TLRPC.Chat M02 = zg7.s1(i7).M0(tL_privacyValueDisallowChatParticipants.chats.get(i12));
                         if (M02 != null) {
                             i9 += M02.participants_count;
                         }
@@ -150,10 +150,10 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
                 }
             }
             if (i == 12 && globalPrivacySettings != null && (disallowedGiftsSettings2 = globalPrivacySettings.disallowed_stargifts) != null && disallowedGiftsSettings2.disallow_unique_stargifts && disallowedGiftsSettings2.disallow_unlimited_stargifts && disallowedGiftsSettings2.disallow_limited_stargifts && !disallowedGiftsSettings2.disallow_premium_gifts) {
-                return ue6.M0(2131746476, null);
+                return pf6.M0(2131746476, null);
             }
             if (i == 12 && globalPrivacySettings != null && (disallowedGiftsSettings = globalPrivacySettings.disallowed_stargifts) != null && disallowedGiftsSettings.disallow_unique_stargifts && disallowedGiftsSettings.disallow_unlimited_stargifts && disallowedGiftsSettings.disallow_limited_stargifts && disallowedGiftsSettings.disallow_premium_gifts) {
-                return ue6.M0(2131746477, null);
+                return pf6.M0(2131746477, null);
             }
             if (z) {
                 if (z && i9 > 0) {
@@ -162,50 +162,50 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
                 } else if (!z && (!z || i9 <= 0 || i8 <= 0)) {
                     if (!z && i8 <= 0) {
                         if (bool != null && bool.booleanValue()) {
-                            return ue6.M0(2131746475, null);
+                            return pf6.M0(2131746475, null);
                         }
                         return "unknown";
                     } else if (i == 3) {
                         if (i8 == 0) {
-                            return ue6.M0(2131747465, null);
+                            return pf6.M0(2131747465, null);
                         }
-                        return ue6.a0(null, null, 2131747464, Integer.valueOf(i8));
+                        return pf6.a0(null, null, 2131747464, Integer.valueOf(i8));
                     } else if (i8 == 0) {
                         if (z2) {
-                            return ue6.M0(2131748757, null);
+                            return pf6.M0(2131748757, null);
                         }
                         if (bool != null && bool.booleanValue()) {
-                            return ue6.M0(2131746475, null);
+                            return pf6.M0(2131746475, null);
                         }
-                        return ue6.M0(2131748759, null);
+                        return pf6.M0(2131748759, null);
                     } else {
                         if (z2) {
                             i6 = 2131748756;
                         } else {
                             i6 = 2131748758;
                         }
-                        return ue6.a0(null, null, i6, Integer.valueOf(i8));
+                        return pf6.a0(null, null, i6, Integer.valueOf(i8));
                     }
                 } else if (i == 3) {
                     if (i8 == 0) {
                         if (i9 == 0) {
-                            return ue6.M0(2131747472, "P2PContacts");
+                            return pf6.M0(2131747472, "P2PContacts");
                         }
-                        return ue6.a0(null, null, 2131747471, Integer.valueOf(i9));
+                        return pf6.a0(null, null, 2131747471, Integer.valueOf(i9));
                     } else if (i9 != 0) {
-                        return ue6.a0(null, null, 2131747470, Integer.valueOf(i9), Integer.valueOf(i8));
+                        return pf6.a0(null, null, 2131747470, Integer.valueOf(i9), Integer.valueOf(i8));
                     } else {
-                        return ue6.a0(null, null, 2131747469, Integer.valueOf(i8));
+                        return pf6.a0(null, null, 2131747469, Integer.valueOf(i8));
                     }
                 } else if (i8 == 0) {
                     if (i9 == 0) {
                         if (z2) {
-                            return ue6.M0(2131748768, null);
+                            return pf6.M0(2131748768, null);
                         }
                         if (bool != null && bool.booleanValue()) {
-                            return ue6.M0(2131746561, null);
+                            return pf6.M0(2131746561, null);
                         }
-                        return ue6.M0(2131748772, null);
+                        return pf6.M0(2131748772, null);
                     }
                     if (bool != null && bool.booleanValue()) {
                         i5 = 2131746560;
@@ -214,7 +214,7 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
                     } else {
                         i5 = 2131748771;
                     }
-                    return ue6.a0(null, null, i5, Integer.valueOf(i9));
+                    return pf6.a0(null, null, i5, Integer.valueOf(i9));
                 } else if (i9 != 0) {
                     if (bool != null && bool.booleanValue()) {
                         i4 = 2131746559;
@@ -223,7 +223,7 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
                     } else {
                         i4 = 2131748770;
                     }
-                    return ue6.a0(null, null, i4, Integer.valueOf(i9), Integer.valueOf(i8));
+                    return pf6.a0(null, null, i4, Integer.valueOf(i9), Integer.valueOf(i8));
                 } else {
                     if (bool != null && bool.booleanValue()) {
                         i3 = 2131746558;
@@ -232,7 +232,7 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
                     } else {
                         i3 = 2131748769;
                     }
-                    return ue6.a0(null, null, i3, Integer.valueOf(i8));
+                    return pf6.a0(null, null, i3, Integer.valueOf(i8));
                 }
             } else {
                 str = null;
@@ -240,9 +240,9 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
             }
             if (i == i2) {
                 if (i9 == 0) {
-                    return ue6.M0(2131747467, str);
+                    return pf6.M0(2131747467, str);
                 }
-                return ue6.a0(str, str, 2131747466, Integer.valueOf(i9));
+                return pf6.a0(str, str, 2131747466, Integer.valueOf(i9));
             }
             int i13 = 2131748761;
             int i14 = 2131748762;
@@ -251,21 +251,21 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
                     if (bool != null && !bool.booleanValue()) {
                         i14 = 2131746479;
                     }
-                    return ue6.M0(i14, null);
+                    return pf6.M0(i14, null);
                 }
                 if (bool != null && !bool.booleanValue()) {
                     i13 = 2131746478;
                 }
-                return ue6.a0(null, null, i13, Integer.valueOf(i9));
+                return pf6.a0(null, null, i13, Integer.valueOf(i9));
             } else if (i9 == 0) {
-                return ue6.M0(2131748762, null);
+                return pf6.M0(2131748762, null);
             } else {
-                return ue6.a0(null, null, 2131748761, Integer.valueOf(i9));
+                return pf6.a0(null, null, 2131748761, Integer.valueOf(i9));
             }
         } else if (i == 3) {
-            return ue6.M0(2131747465, null);
+            return pf6.M0(2131747465, null);
         } else {
-            return ue6.M0(2131748759, null);
+            return pf6.M0(2131748759, null);
         }
     }
 
@@ -293,19 +293,19 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
             }
             if (z || z2) {
                 F0(false);
-                ks8 ks8Var = this.a;
-                if (ks8Var != null) {
+                zs8 zs8Var = this.a;
+                if (zs8Var != null) {
                     if (z) {
-                        ks8Var.i(this.emailLoginRow);
+                        zs8Var.i(this.emailLoginRow);
                     } else {
-                        ks8Var.s(i);
+                        zs8Var.s(i);
                     }
                 }
             }
         }
-        ks8 ks8Var2 = this.a;
-        if (ks8Var2 != null) {
-            ks8Var2.g(this.passwordRow);
+        zs8 zs8Var2 = this.a;
+        if (zs8Var2 != null) {
+            zs8Var2.g(this.passwordRow);
         }
     }
 
@@ -316,10 +316,10 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
         if (view.isEnabled()) {
             if (i == this.autoDeleteMesages) {
                 if (getUserConfig().q0 >= 0) {
-                    presentFragment(new g70());
+                    presentFragment(new t70());
                 }
             } else if (i == this.blockedRow) {
-                presentFragment(new os8());
+                presentFragment(new dt8());
             } else if (i == this.s) {
                 this.b0.resetFragment();
                 presentFragment(this.b0);
@@ -347,30 +347,30 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
                             }
                         }
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                        String M02 = ue6.M0(2131751551, "DeleteAccountTitle");
-                        hd hdVar = alertDialog$Builder.a;
-                        hdVar.S = M02;
-                        String[] strArr = {ue6.G(1, "Months", new Object[0]), ue6.G(3, "Months", new Object[0]), ue6.G(6, "Months", new Object[0]), ue6.G(12, "Months", new Object[0]), ue6.G(18, "Months", new Object[0]), ue6.G(24, "Months", new Object[0])};
+                        String M02 = pf6.M0(2131751551, "DeleteAccountTitle");
+                        pd pdVar = alertDialog$Builder.a;
+                        pdVar.S = M02;
+                        String[] strArr = {pf6.G(1, "Months", new Object[0]), pf6.G(3, "Months", new Object[0]), pf6.G(6, "Months", new Object[0]), pf6.G(12, "Months", new Object[0]), pf6.G(18, "Months", new Object[0]), pf6.G(24, "Months", new Object[0])};
                         LinearLayout linearLayout = new LinearLayout(getParentActivity());
                         linearLayout.setOrientation(1);
                         alertDialog$Builder.n(linearLayout);
                         for (int i5 = 0; i5 < 6; i5++) {
-                            b79 b79Var = new b79(getParentActivity(), null);
-                            b79Var.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
-                            b79Var.setTag(Integer.valueOf(i5));
-                            b79Var.a(etb.w0(null, etb.g7, false), etb.w0(null, etb.E5, false));
+                            t79 t79Var = new t79(getParentActivity(), null);
+                            t79Var.setPadding(ol.M(4.0f), 0, ol.M(4.0f), 0);
+                            t79Var.setTag(Integer.valueOf(i5));
+                            t79Var.a(xtb.w0(null, xtb.g7, false), xtb.w0(null, xtb.E5, false));
                             String str2 = strArr[i5];
                             if (i2 == i5) {
                                 z = true;
                             } else {
                                 z = false;
                             }
-                            b79Var.b(str2, z);
-                            linearLayout.addView(b79Var);
-                            b79Var.setOnClickListener(new wy5(this, alertDialog$Builder, (byte) 25));
+                            t79Var.b(str2, z);
+                            linearLayout.addView(t79Var);
+                            t79Var.setOnClickListener(new rz5(this, alertDialog$Builder, (byte) 25));
                         }
-                        alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-                        showDialog(hdVar);
+                        alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+                        showDialog(pdVar);
                     }
                 } else if (i == this.lastSeenRow) {
                     presentFragment(new PrivacyControlActivity(0, false));
@@ -408,21 +408,21 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
                             obj.b = indexOf;
                             int i6 = lastIndexOf + 1;
                             obj.c = i6;
-                            valueOf.setSpan(new xrb(obj, 0), indexOf, i6, 0);
+                            valueOf.setSpan(new qsb(obj, 0), indexOf, i6, 0);
                         }
                         AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(context);
-                        hd hdVar2 = alertDialog$Builder2.a;
-                        hdVar2.S = valueOf;
-                        hdVar2.U = ue6.M0(2131751158, null);
-                        alertDialog$Builder2.j(ue6.M0(2131752521, null), new js8(this, (byte) 4));
-                        alertDialog$Builder2.g(ue6.M0(2131752562, null), null);
+                        pd pdVar2 = alertDialog$Builder2.a;
+                        pdVar2.S = valueOf;
+                        pdVar2.U = pf6.M0(2131751158, null);
+                        alertDialog$Builder2.j(pf6.M0(2131752521, null), new ys8(this, (byte) 4));
+                        alertDialog$Builder2.g(pf6.M0(2131752562, null), null);
                         alertDialog$Builder2.o();
                     }
                 } else if (i == this.passwordRow) {
                     TL_account.Password password2 = this.d;
                     if (password2 != null) {
                         if (!TwoStepVerificationActivity.b0(password2, false)) {
-                            ij.u0(getParentActivity(), ue6.M0(2131743462, "UpdateAppAlert"), true);
+                            qj.u0(getParentActivity(), pf6.M0(2131743461, "UpdateAppAlert"), true);
                         }
                         TL_account.Password password3 = this.d;
                         if (password3.has_password) {
@@ -435,10 +435,10 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
                         if (TextUtils.isEmpty(password3.email_unconfirmed_pattern)) {
                             i3 = 6;
                         }
-                        presentFragment(new ucc(i3, this.d));
+                        presentFragment(new pdc(i3, this.d));
                     }
                 } else if (i == this.passkeysRow) {
-                    if (Build.VERSION.SDK_INT >= 28 && r11.i) {
+                    if (Build.VERSION.SDK_INT >= 28 && d21.i) {
                         ArrayList arrayList = this.e;
                         if (arrayList != null && arrayList.size() > 0) {
                             presentFragment(new PasskeysActivity(this.e));
@@ -454,99 +454,99 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
                     } else {
                         getMessagesController().z2 = 1;
                     }
-                    fg7.e1().edit().putInt("secretWebpage2", getMessagesController().z2).commit();
-                    if (view instanceof bqb) {
-                        bqb bqbVar = (bqb) view;
+                    zg7.e1().edit().putInt("secretWebpage2", getMessagesController().z2).commit();
+                    if (view instanceof uqb) {
+                        uqb uqbVar = (uqb) view;
                         if (getMessagesController().z2 != 1) {
                             z2 = false;
                         }
-                        bqbVar.setChecked(z2);
+                        uqbVar.setChecked(z2);
                     }
                 } else if (i == this.contactsDeleteRow) {
                     if (getParentActivity() != null) {
                         AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(getParentActivity());
-                        String M03 = ue6.M0(2131743934, "SyncContactsDeleteTitle");
-                        hd hdVar3 = alertDialog$Builder3.a;
-                        hdVar3.S = M03;
-                        hdVar3.U = gl.T2(ue6.M0(2131743935, "SyncContactsDeleteText"));
-                        alertDialog$Builder3.g(ue6.M0(2131752562, "Cancel"), null);
-                        alertDialog$Builder3.j(ue6.M0(2131751555, "Delete"), new js8(this, (byte) 5));
-                        showDialog(hdVar3);
-                        TextView textView = (TextView) hdVar3.c(-1);
+                        String M03 = pf6.M0(2131743933, "SyncContactsDeleteTitle");
+                        pd pdVar3 = alertDialog$Builder3.a;
+                        pdVar3.S = M03;
+                        pdVar3.U = ol.T2(pf6.M0(2131743934, "SyncContactsDeleteText"));
+                        alertDialog$Builder3.g(pf6.M0(2131752562, "Cancel"), null);
+                        alertDialog$Builder3.j(pf6.M0(2131751555, "Delete"), new ys8(this, (byte) 5));
+                        showDialog(pdVar3);
+                        TextView textView = (TextView) pdVar3.c(-1);
                         if (textView != null) {
-                            cub.X(textView, etb.q7, null);
+                            vub.X(textView, xtb.q7, null);
                         }
                     }
                 } else if (i == this.contactsSuggestRow) {
-                    bqb bqbVar2 = (bqb) view;
+                    uqb uqbVar2 = (uqb) view;
                     if (this.W) {
                         AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(getParentActivity());
-                        String M04 = ue6.M0(2131744049, "SuggestContactsTitle");
-                        hd hdVar4 = alertDialog$Builder4.a;
-                        hdVar4.S = M04;
-                        hdVar4.U = ue6.M0(2131744051, "SuggestContactsAlert");
-                        alertDialog$Builder4.j(ue6.M0(2131748056, "MuteDisable"), new wc8(this, bqbVar2, (byte) 11));
-                        alertDialog$Builder4.g(ue6.M0(2131752562, "Cancel"), null);
-                        showDialog(hdVar4);
-                        TextView textView2 = (TextView) hdVar4.c(-1);
+                        String M04 = pf6.M0(2131744048, "SuggestContactsTitle");
+                        pd pdVar4 = alertDialog$Builder4.a;
+                        pdVar4.S = M04;
+                        pdVar4.U = pf6.M0(2131744050, "SuggestContactsAlert");
+                        alertDialog$Builder4.j(pf6.M0(2131748056, "MuteDisable"), new md8(this, uqbVar2, (byte) 11));
+                        alertDialog$Builder4.g(pf6.M0(2131752562, "Cancel"), null);
+                        showDialog(pdVar4);
+                        TextView textView2 = (TextView) pdVar4.c(-1);
                         if (textView2 != null) {
-                            cub.X(textView2, etb.q7, null);
+                            vub.X(textView2, xtb.q7, null);
                             return;
                         }
                         return;
                     }
                     this.W = true;
-                    bqbVar2.setChecked(true);
+                    uqbVar2.setChecked(true);
                 } else if (i == this.newChatsRow) {
                     boolean z3 = !this.X;
                     this.X = z3;
-                    ((bqb) view).setChecked(z3);
+                    ((uqb) view).setChecked(z3);
                 } else if (i == this.contactsSyncRow) {
                     boolean z4 = !this.U;
                     this.U = z4;
-                    if (view instanceof bqb) {
-                        ((bqb) view).setChecked(z4);
+                    if (view instanceof uqb) {
+                        ((uqb) view).setChecked(z4);
                     }
                 } else if (i == this.secretMapRow) {
-                    ij.p0(getParentActivity(), this.currentAccount, new hs8(this, (byte) 0), false, null);
+                    qj.p0(getParentActivity(), this.currentAccount, new ws8(this, (byte) 0), false, null);
                 } else if (i == this.paymentsClearRow) {
                     AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(getParentActivity());
-                    String M05 = ue6.M0(2131746510, "PrivacyPaymentsClearAlertTitle");
-                    hd hdVar5 = alertDialog$Builder5.a;
-                    hdVar5.S = M05;
-                    hdVar5.U = ue6.M0(2131746511, "PrivacyPaymentsClearAlertText");
+                    String M05 = pf6.M0(2131746510, "PrivacyPaymentsClearAlertTitle");
+                    pd pdVar5 = alertDialog$Builder5.a;
+                    pdVar5.S = M05;
+                    pdVar5.U = pf6.M0(2131746511, "PrivacyPaymentsClearAlertText");
                     LinearLayout linearLayout2 = new LinearLayout(getParentActivity());
                     linearLayout2.setOrientation(1);
                     alertDialog$Builder5.n(linearLayout2);
                     for (int i7 = 0; i7 < 2; i7++) {
                         if (i7 == 0) {
-                            M0 = ue6.M0(2131746562, "PrivacyClearShipping");
+                            M0 = pf6.M0(2131746562, "PrivacyClearShipping");
                         } else {
-                            M0 = ue6.M0(2131746563, "PrivacyClearPayment");
+                            M0 = pf6.M0(2131746563, "PrivacyClearPayment");
                         }
                         String str3 = M0;
                         this.a0[i7] = true;
-                        vh2 vh2Var = new vh2(getParentActivity(), 1, 21, false, null);
-                        vh2Var.setTag(Integer.valueOf(i7));
-                        vh2Var.setBackgroundDrawable(etb.L0(false));
-                        vh2Var.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
-                        linearLayout2.addView(vh2Var, vxe.o(-1, 50));
-                        vh2Var.e(str3, null, true, false, false);
-                        vh2Var.setTextColor(etb.w0(null, etb.j5, false));
-                        vh2Var.setOnClickListener(new is8(this, (byte) 0));
+                        ii2 ii2Var = new ii2(getParentActivity(), 1, 21, false, null);
+                        ii2Var.setTag(Integer.valueOf(i7));
+                        ii2Var.setBackgroundDrawable(xtb.L0(false));
+                        ii2Var.setPadding(ol.M(4.0f), 0, ol.M(4.0f), 0);
+                        linearLayout2.addView(ii2Var, tye.o(-1, 50));
+                        ii2Var.e(str3, null, true, false, false);
+                        ii2Var.setTextColor(xtb.w0(null, xtb.j5, false));
+                        ii2Var.setOnClickListener(new xs8(this, (byte) 0));
                     }
-                    alertDialog$Builder5.j(ue6.M0(2131752056, "ClearButton"), new js8(this, (byte) 0));
-                    alertDialog$Builder5.g(ue6.M0(2131752562, "Cancel"), null);
-                    showDialog(hdVar5);
-                    showDialog(hdVar5);
-                    TextView textView3 = (TextView) hdVar5.c(-1);
+                    alertDialog$Builder5.j(pf6.M0(2131752056, "ClearButton"), new ys8(this, (byte) 0));
+                    alertDialog$Builder5.g(pf6.M0(2131752562, "Cancel"), null);
+                    showDialog(pdVar5);
+                    showDialog(pdVar5);
+                    TextView textView3 = (TextView) pdVar5.c(-1);
                     if (textView3 != null) {
-                        cub.X(textView3, etb.q7, null);
+                        vub.X(textView3, xtb.q7, null);
                     }
                 } else if (i == this.H) {
-                    presentFragment(new l58(5, 0L, "", "", (String) null, (String) null, (String) null, (TL_account.authorizationForm) null, (TL_account.Password) null));
+                    presentFragment(new b68(5, 0L, "", "", (String) null, (String) null, (String) null, (TL_account.authorizationForm) null, (TL_account.Password) null));
                 } else if (i == this.I) {
-                    presentFragment(new gp0());
+                    presentFragment(new sp0());
                 }
             }
         }
@@ -562,7 +562,7 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
     }
 
     public final void E0() {
-        getConnectionsManager().sendRequest(new TL_account.getPassword(), new l45(this, (byte) 21), 10);
+        getConnectionsManager().sendRequest(new TL_account.getPassword(), new g55(this, (byte) 21), 10);
     }
 
     public final void F0(boolean z) {
@@ -573,13 +573,13 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
         this.autoDeleteMesages = 2;
         this.P = 4;
         this.passcodeRow = 3;
-        if (getMessagesController().l4.G.f && Build.VERSION.SDK_INT >= 28 && r11.i) {
+        if (getMessagesController().l4.G.f && Build.VERSION.SDK_INT >= 28 && d21.i) {
             int i2 = this.P;
             this.P = i2 + 1;
             this.passkeysRow = i2;
         }
         TL_account.Password password = this.d;
-        if (password == null ? wja.i1 : password.login_email_pattern != null) {
+        if (password == null ? mka.h1 : password.login_email_pattern != null) {
             int i3 = this.P;
             this.P = i3 + 1;
             this.emailLoginRow = i3;
@@ -593,9 +593,9 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
             if (password.login_email_pattern == null) {
                 z2 = false;
             }
-            if (wja.i1 != z2) {
-                wja.i1 = z2;
-                wja.x();
+            if (mka.h1 != z2) {
+                mka.h1 = z2;
+                mka.x();
             }
         }
         int i5 = this.P;
@@ -609,7 +609,7 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
         this.P = i5 + 8;
         this.callsRow = i5 + 7;
         this.r = -1;
-        if (getMessagesController().M3() && !getUserConfig().p()) {
+        if (getMessagesController().L3() && !getUserConfig().p()) {
             this.voicesRow = -1;
             this.noncontactsRow = -1;
         } else {
@@ -687,62 +687,62 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
         this.secretWebpageRow = i + 7;
         this.P = i + 9;
         this.O = i + 8;
-        ks8 ks8Var = this.a;
-        if (ks8Var != null && z) {
-            ks8Var.f();
+        zs8 zs8Var = this.a;
+        if (zs8Var != null && z) {
+            zs8Var.f();
         }
     }
 
     @Override
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(etb.z6));
-        hashSet.add(Integer.valueOf(etb.G6));
-        hashSet.add(Integer.valueOf(etb.B6));
-        hashSet.add(Integer.valueOf(etb.b7));
-        hashSet.add(Integer.valueOf(etb.L6));
-        hashSet.add(Integer.valueOf(etb.I6));
-        hashSet.add(Integer.valueOf(etb.d7));
-        hashSet.add(Integer.valueOf(etb.i6));
-        hashSet.add(Integer.valueOf(etb.t8));
-        hashSet.add(Integer.valueOf(etb.A8));
-        hashSet.add(Integer.valueOf(etb.v8));
-        hashSet.add(Integer.valueOf(etb.s8));
+        hashSet.add(Integer.valueOf(xtb.z6));
+        hashSet.add(Integer.valueOf(xtb.G6));
+        hashSet.add(Integer.valueOf(xtb.B6));
+        hashSet.add(Integer.valueOf(xtb.b7));
+        hashSet.add(Integer.valueOf(xtb.L6));
+        hashSet.add(Integer.valueOf(xtb.I6));
+        hashSet.add(Integer.valueOf(xtb.d7));
+        hashSet.add(Integer.valueOf(xtb.i6));
+        hashSet.add(Integer.valueOf(xtb.t8));
+        hashSet.add(Integer.valueOf(xtb.A8));
+        hashSet.add(Integer.valueOf(xtb.v8));
+        hashSet.add(Integer.valueOf(xtb.s8));
     }
 
     @Override
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(ue6.M0(2131746487, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new dv5(this, (byte) 29));
-        wn5 wn5Var = this.parentLayout;
-        if (wn5Var != null && ((ActionBarLayout) wn5Var).U0) {
+        this.simpleActionBar.setTitle(pf6.M0(2131746487, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new yv5(this, (byte) 29));
+        ro5 ro5Var = this.parentLayout;
+        if (ro5Var != null && ((ActionBarLayout) ro5Var).U0) {
             this.simpleActionBar.setBackButtonImage(2131231247);
         }
-        this.a = new ks8(this, context);
+        this.a = new zs8(this, context);
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
-        ub9 ub9Var = new ub9(context, null);
-        this.b = ub9Var;
-        ub9Var.x1();
+        mc9 mc9Var = new mc9(context, null);
+        this.b = mc9Var;
+        mc9Var.y1();
         this.b.setSectionsDrawBackground(true);
-        this.b.setLayoutManager(new yr((byte) 13, 1, false));
+        this.b.setLayoutManager(new ls((byte) 13, 1, false));
         this.b.setVerticalScrollBarEnabled(false);
         this.b.setLayoutAnimation(null);
         this.b.setItemAnimator(null);
-        frameLayout.addView(this.b, vxe.c(-1.0f, -1));
+        frameLayout.addView(this.b, tye.c(-1.0f, -1));
         this.b.setAdapter(this.a);
         this.b.setOnItemClickListener(new l0(this, context, (byte) 19));
-        fp0.c(getParentActivity(), this.currentAccount, new vl7(this, (byte) 19));
+        rp0.c(getParentActivity(), this.currentAccount, new lm7(this, (byte) 19));
         return this.fragmentView;
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ks8 ks8Var;
+        zs8 zs8Var;
         boolean z = false;
-        if (i == or7.k0) {
+        if (i == es7.k0) {
             TLRPC.GlobalPrivacySettings globalPrivacySettings = getContactsController().Y;
             if (globalPrivacySettings != null) {
                 this.X = globalPrivacySettings.archive_and_mute_new_noncontact_peers;
@@ -752,18 +752,18 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
                 }
                 this.Z = z;
             }
-            ks8 ks8Var2 = this.a;
-            if (ks8Var2 != null) {
-                ks8Var2.f();
+            zs8 zs8Var2 = this.a;
+            if (zs8Var2 != null) {
+                zs8Var2.f();
             }
-        } else if (i == or7.g0) {
+        } else if (i == es7.g0) {
             this.a.g(this.blockedRow);
-        } else if (i == or7.q0) {
+        } else if (i == es7.q0) {
             if (objArr.length > 0) {
                 this.d = (TL_account.Password) objArr[0];
-                ks8 ks8Var3 = this.a;
-                if (ks8Var3 != null) {
-                    ks8Var3.g(this.passwordRow);
+                zs8 zs8Var3 = this.a;
+                if (zs8Var3 != null) {
+                    zs8Var3.g(this.passwordRow);
                 }
             } else {
                 this.d = null;
@@ -771,22 +771,22 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
                 F0(true);
             }
         }
-        if (i == or7.v5 && (ks8Var = this.a) != null) {
-            ks8Var.g(this.autoDeleteMesages);
+        if (i == es7.v5 && (zs8Var = this.a) != null) {
+            zs8Var.g(this.autoDeleteMesages);
         }
     }
 
     @Override
-    public final ub9 getListViewForSimpleGlass() {
+    public final mc9 getListViewForSimpleGlass() {
         return this.b;
     }
 
     @Override
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new eub(this.b, 16, new Class[]{vrb.class, li5.class, bqb.class}, (Paint) null, (Drawable[]) null, (dub) null, etb.d6));
-        arrayList.add(new eub(this.b, 0, new Class[]{bqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (dub) null, etb.M6));
-        arrayList.add(new eub(this.b, 0, new Class[]{bqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (dub) null, etb.N6));
+        arrayList.add(new xub(this.b, 16, new Class[]{osb.class, gj5.class, uqb.class}, (Paint) null, (Drawable[]) null, (wub) null, xtb.d6));
+        arrayList.add(new xub(this.b, 0, new Class[]{uqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (wub) null, xtb.M6));
+        arrayList.add(new xub(this.b, 0, new Class[]{uqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (wub) null, xtb.N6));
         return arrayList;
     }
 
@@ -820,19 +820,19 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
         }
         F0(true);
         E0();
-        getConnectionsManager().sendRequestTyped(new TL_account.getPasskeys(), new hc((byte) 0), new cn8(this, (byte) 3));
-        getNotificationCenter().b(this, or7.k0);
-        getNotificationCenter().b(this, or7.g0);
-        getNotificationCenter().b(this, or7.q0);
-        getNotificationCenter().b(this, or7.v5);
+        getConnectionsManager().sendRequestTyped(new TL_account.getPasskeys(), new pc((byte) 0), new rn8(this, (byte) 3));
+        getNotificationCenter().b(this, es7.k0);
+        getNotificationCenter().b(this, es7.g0);
+        getNotificationCenter().b(this, es7.q0);
+        getNotificationCenter().b(this, es7.v5);
         getUserConfig().s();
         SessionsActivity sessionsActivity = new SessionsActivity(0);
         this.b0 = sessionsActivity;
-        sessionsActivity.Y = new js8(this, (byte) 2);
+        sessionsActivity.Y = new ys8(this, (byte) 2);
         sessionsActivity.p0(false);
         SessionsActivity sessionsActivity2 = new SessionsActivity(1);
         this.c0 = sessionsActivity2;
-        sessionsActivity2.Y = new js8(this, (byte) 3);
+        sessionsActivity2.Y = new ys8(this, (byte) 3);
         sessionsActivity2.p0(false);
         return true;
     }
@@ -845,9 +845,9 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
     @Override
     public final void onResume() {
         super.onResume();
-        ks8 ks8Var = this.a;
-        if (ks8Var != null) {
-            ks8Var.f();
+        zs8 zs8Var = this.a;
+        if (zs8Var != null) {
+            zs8Var.f();
         }
     }
 
@@ -859,9 +859,9 @@ public class PrivacySettingsActivity extends org.telegram.ui.ActionBar.e impleme
     public final SpannableStringBuilder z0(String str) {
         if (this.d0 == null) {
             this.d0 = new SpannableString("★");
-            ul ulVar = new ul(gl.M(18.0f), gl.M(18.0f), sp8.d().f);
-            ulVar.setBounds(0, 0, gl.M(18.0f), gl.M(18.0f));
-            this.d0.setSpan(new ImageSpan(ulVar, 2), 0, this.d0.length(), 17);
+            cm cmVar = new cm(ol.M(18.0f), ol.M(18.0f), hq8.d().f);
+            cmVar.setBounds(0, 0, ol.M(18.0f), ol.M(18.0f));
+            this.d0.setSpan(new ImageSpan(cmVar, 2), 0, this.d0.length(), 17);
         }
         return new SpannableStringBuilder(str).append((CharSequence) " \u2009").append((CharSequence) this.d0);
     }

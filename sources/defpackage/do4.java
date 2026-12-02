@@ -1,21 +1,62 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.ImageButton;
-public final class do4 extends ImageButton {
-    public final io4 a;
+import android.graphics.Canvas;
+import android.os.Bundle;
+import android.text.TextPaint;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.Locale;
+public final class do4 extends FrameLayout {
+    public f4a a;
+    public float b;
+    public float c;
+    public float d;
+    public eo e;
+    public String f;
+    public TextPaint h;
+    public int n;
 
-    public do4(io4 io4Var, Context context) {
-        super(context);
-        this.a = io4Var;
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.a.N) {
+    public final void onDraw(Canvas canvas) {
+        TextPaint textPaint = this.h;
+        textPaint.setColor(xtb.w0(null, xtb.G6, false));
+        canvas.drawText(this.f, ol.M(24.0f), ol.M(24.0f), textPaint);
+        textPaint.setColor(xtb.w0(null, xtb.I6, false));
+        String format = String.format(Locale.ROOT, "%.2f", Float.valueOf(this.d));
+        canvas.drawText(format, (getMeasuredWidth() - ol.M(8.0f)) - textPaint.measureText(format), this.a.getY() + ol.M(23.0f), textPaint);
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.a.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int size = View.MeasureSpec.getSize(i);
+        if (this.n != size) {
+            f4a f4aVar = this.a;
+            float floatValue = ((Float) this.e.get(null)).floatValue();
+            float f = this.b;
+            f4aVar.setProgress((floatValue - f) / (this.c - f));
+            this.n = size;
+        }
+    }
+
+    @Override
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        if (!super.performAccessibilityAction(i, bundle) && !this.a.getSeekBarAccessibilityDelegate().g(this, i, bundle)) {
             return false;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        return true;
     }
 }

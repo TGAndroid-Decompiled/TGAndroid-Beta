@@ -1,40 +1,41 @@
 package defpackage;
 
+import android.media.MediaCodec;
 import android.os.Build;
-public final class ay extends p8d {
-    public final byte J;
-    public final Object K;
+import android.os.Handler;
+import android.os.Message;
+public final class ay implements MediaCodec.OnFrameRenderedListener {
+    public final byte a;
+    public final zq6 b;
 
-    public ay(Object obj, Runnable runnable, byte b) {
-        super(runnable);
-        this.J = b;
-        this.K = obj;
+    public ay(iq6 iq6Var, zq6 zq6Var, byte b) {
+        this.a = b;
+        this.b = zq6Var;
     }
 
     @Override
-    public final f8d b(f8d f8dVar) {
-        v7d r7dVar;
-        byte b = this.J;
-        Object obj = this.K;
+    public final void onFrameRendered(MediaCodec mediaCodec, long j, long j2) {
+        byte b = this.a;
+        zq6 zq6Var = this.b;
         switch (b) {
             case 0:
-                if (f8dVar != null && !((jy) obj).i(f8dVar)) {
-                    int i = Build.VERSION.SDK_INT;
-                    if (i >= 34) {
-                        r7dVar = new u7d(f8dVar);
-                    } else if (i >= 30) {
-                        r7dVar = new t7d(f8dVar);
-                    } else if (i >= 29) {
-                        r7dVar = new s7d(f8dVar);
-                    } else {
-                        r7dVar = new r7d(f8dVar);
-                    }
-                    r7dVar.c(8, kt5.e);
-                    return r7dVar.b();
+                Handler handler = zq6Var.a;
+                if (Build.VERSION.SDK_INT < 30) {
+                    handler.sendMessageAtFrontOfQueue(Message.obtain(handler, 0, (int) (j >> 32), (int) j));
+                    return;
+                } else {
+                    zq6Var.a(j);
+                    return;
                 }
-                return f8dVar;
             default:
-                return ((ov1) obj).Q6(f8dVar);
+                Handler handler2 = zq6Var.a;
+                if (Build.VERSION.SDK_INT < 30) {
+                    handler2.sendMessageAtFrontOfQueue(Message.obtain(handler2, 0, (int) (j >> 32), (int) j));
+                    return;
+                } else {
+                    zq6Var.a(j);
+                    return;
+                }
         }
     }
 }

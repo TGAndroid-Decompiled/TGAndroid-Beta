@@ -1,63 +1,45 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.ObjectAnimator;
-import android.transition.Fade;
-import android.transition.TransitionValues;
-import android.view.View;
-import android.view.ViewGroup;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.PhotoViewer;
-public final class wg8 extends Fade {
-    public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final PhotoViewer d;
+public final class wg8 extends zja {
+    public final FrameLayout Q2;
+    public final boolean R2;
+    public final PhotoViewer S2;
 
-    public wg8(PhotoViewer photoViewer, boolean z, boolean z2, byte b) {
-        super(1);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.d = photoViewer;
-                this.b = z;
-                this.c = z2;
-                super(2);
-                return;
-            default:
-                this.d = photoViewer;
-                this.b = z;
-                this.c = z2;
-                return;
+    public wg8(PhotoViewer photoViewer, Context context, bw1 bw1Var, ArrayList arrayList, String str, Integer num, FrameLayout frameLayout, boolean z) {
+        super(context, bw1Var, arrayList, null, null, false, str, null, false, true, false, num, null);
+        this.S2 = photoViewer;
+        this.Q2 = frameLayout;
+        this.R2 = z;
+    }
+
+    @Override
+    public final void E() {
+        super.E();
+        if (this.R2) {
+            ol.e3(new v58(this, (byte) 17), 50L);
+        }
+        Drawable[] drawableArr = PhotoViewer.e9;
+        PhotoViewer photoViewer = this.S2;
+        photoViewer.e0.softInputMode = 272;
+        try {
+            ((WindowManager) photoViewer.E.getSystemService("window")).updateViewLayout(photoViewer.h0, photoViewer.e0);
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
     }
 
     @Override
-    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 0:
-                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
-                if (this.b && !this.c && view == this.d.R1) {
-                    onAppear.addListener(new ua8(this, (byte) 9));
-                    ((ObjectAnimator) onAppear).addUpdateListener(new ws7(this, (byte) 7));
-                }
-                return onAppear;
-            default:
-                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+    public final void G0(am6 am6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (!z) {
+            return;
         }
-    }
-
-    @Override
-    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 1:
-                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
-                if (!this.b && this.c && view == this.d.R1) {
-                    onDisappear.addListener(new ua8(this, (byte) 10));
-                    ((ObjectAnimator) onDisappear).addUpdateListener(new ws7(this, (byte) 8));
-                }
-                return onDisappear;
-            default:
-                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
-        }
+        ol.e3(new v76(this, this.Q2, am6Var, i, (byte) 20), 250L);
     }
 }

@@ -1,6 +1,21 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_wallet;
-public interface b65 {
-    long a(TL_wallet.walletStakingPrepared walletstakingprepared);
+import org.telegram.ui.PasscodeActivity;
+public final class b65 extends PasscodeActivity {
+    public final boolean[] X;
+    public final qic Y;
+
+    public b65(boolean[] zArr, qic qicVar) {
+        super(3);
+        this.X = zArr;
+        this.Y = qicVar;
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        if (!this.X[0]) {
+            this.Y.a("PASSCODE_FAILED");
+        }
+    }
 }

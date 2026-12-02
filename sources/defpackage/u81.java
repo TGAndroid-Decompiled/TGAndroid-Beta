@@ -1,205 +1,322 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.util.SparseArray;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-public final class u81 extends FrameLayout {
-    public static final int E = 0;
-    public final era a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
-    public SparseArray n;
-    public SparseArray r;
-    public final sq3 s;
-    public final SparseArray w;
-    public final SparseArray x;
-    public final x81 y;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PhotoViewer;
+public abstract class u81 extends FrameLayout implements ptb, fp7 {
+    public static final int H = 0;
+    public boolean E;
+    public final gb F;
+    public j81 G;
+    public final de0 a;
+    public final ArrayList b;
+    public final FrameLayout c;
+    public final voc d;
+    public final e e;
+    public final ArrayList f;
+    public b81 h;
+    public final woc n;
+    public final s81[] r;
+    public i81 s;
+    public int w;
+    public final nqa x;
+    public int y;
 
-    public u81(x81 x81Var, Context context) {
+    public u81(Context context, e eVar, e25 e25Var, nqa nqaVar) {
         super(context);
-        this.y = x81Var;
-        this.n = new SparseArray();
-        this.r = new SparseArray();
-        this.w = new SparseArray();
-        this.x = new SparseArray();
-        setWillNotDraw(false);
-        era eraVar = new era(context);
-        this.a = eraVar;
-        if (x81Var.f0 == 0 && x81Var.e0) {
-            eraVar.setOnLongClickListener(new xs(this, (byte) 1));
-            eraVar.setOnClickListener(new g6(this, (byte) 2));
-        }
-        int i = etb.i6;
-        rf0 f0 = etb.f0(etb.w0(null, i, false), 2, -1);
-        ytb M = cub.M(i);
-        eraVar.setBackground(f0);
-        cub.j(eraVar, f0, null, M, null);
-        eraVar.setTextSize(15);
-        eraVar.setTypeface(gl.o());
-        eraVar.setGravity(17);
-        cub.W(eraVar, etb.G6, null);
-        addView(eraVar, vxe.d(-1, 28.0f, 0, 0.0f, 12.0f, 0.0f, 4.0f));
-        sq3 sq3Var = new sq3(context, new s81(this, context));
-        this.s = sq3Var;
-        ((GestureDetector) sq3Var.a).setIsLongpressEnabled(x81Var.f0 == 0);
-    }
-
-    public final void a(int i, int i2, int i3, boolean z, boolean z2) {
+        woc qc9Var;
         float f;
-        float f2;
-        final float f3;
-        float f4;
-        final float f5;
-        SparseArray sparseArray = this.w;
-        ValueAnimator valueAnimator = (ValueAnimator) sparseArray.get(i);
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+        this.b = new ArrayList();
+        this.f = new ArrayList();
+        s81[] s81VarArr = new s81[5];
+        this.r = s81VarArr;
+        this.F = new gb(this, (byte) 1);
+        this.e = eVar;
+        this.x = nqaVar;
+        if (nqaVar != null) {
+            setClipChildren(false);
+            setClipToPadding(false);
         }
-        float measuredWidth = getMeasuredWidth() / 7.0f;
-        SparseArray sparseArray2 = this.x;
-        w81 w81Var = (w81) sparseArray2.get(i);
-        float f6 = 0.0f;
-        if (w81Var != null) {
-            float f7 = w81Var.a;
-            f2 = w81Var.b;
-            f3 = w81Var.c;
-            f = f7;
+        s81VarArr[0] = new s81(pf6.M0(2131750753, null), 0, new k81(this));
+        s81VarArr[1] = new s81(pf6.M0(2131748394, null), 1, new p81(this));
+        s81VarArr[2] = new s81(pf6.M0(2131745129, null), 2, new m81(this));
+        s81VarArr[3] = new s81(pf6.M0(2131748062, null), 3, new r81(this));
+        int i = 0;
+        while (true) {
+            s81[] s81VarArr2 = this.r;
+            if (i >= s81VarArr2.length) {
+                break;
+            }
+            s81 s81Var = s81VarArr2[i];
+            if (s81Var != null) {
+                this.f.add(i, s81Var);
+            }
+            i++;
+        }
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        if (nqaVar == null) {
+            qc9Var = new woc(getContext(), null);
         } else {
-            f = (measuredWidth / 2.0f) + (i2 * measuredWidth);
-            f2 = f;
-            f3 = 0.0f;
+            qc9Var = new qc9(context, eVar.getResourceProvider(), nqaVar);
         }
-        if (z) {
-            float f8 = measuredWidth / 2.0f;
-            f4 = (i2 * measuredWidth) + f8;
-            float f9 = (measuredWidth * i3) + f8;
-            f6 = 1.0f;
-            f5 = f9;
+        this.n = qc9Var;
+        qc9Var.setAllowDisallowInterceptTouch(false);
+        if (e25Var != null) {
+            e25Var.c(qc9Var);
+        }
+        if (e25Var == null && nqaVar == null) {
+            f = 48.0f;
         } else {
-            f4 = f;
-            f5 = f2;
+            f = 0.0f;
         }
-        final ?? obj = new Object();
-        obj.a = f;
-        obj.b = f2;
-        sparseArray2.put(i, obj);
-        if (z2) {
-            ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(300L);
-            duration.setInterpolator(lu3.e);
-            final float f10 = f4;
-            final float f11 = f;
-            final float f12 = f2;
-            final float f13 = f6;
-            duration.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
-                @Override
-                public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                    float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                    float f14 = f10;
-                    float f15 = f11;
-                    float A = nf4.A(f14, f15, floatValue, f15);
-                    w81 w81Var2 = obj;
-                    w81Var2.a = A;
-                    float f16 = f5;
-                    float f17 = f12;
-                    w81Var2.b = nf4.A(f16, f17, floatValue, f17);
-                    float f18 = f13;
-                    float f19 = f3;
-                    w81Var2.c = nf4.A(f18, f19, floatValue, f19);
-                    u81.this.invalidate();
-                }
-            });
-            duration.addListener(new t81(this, obj, f10, f5, f13, i, z));
-            duration.start();
-            sparseArray.put(i, duration);
-            return;
+        addView(qc9Var, tye.d(-1, -1.0f, 48, 0.0f, f, 0.0f, 0.0f));
+        voc k = qc9Var.k(e25Var != null ? -2 : 3, true);
+        this.d = k;
+        frameLayout.addView(k, tye.c(48.0f, -1));
+        if (e25Var != null) {
+            frameLayout.setPadding(ol.M(4.0f), ol.M(4.0f), ol.M(4.0f), ol.M(4.0f));
         }
-        obj.a = f4;
-        obj.b = f5;
-        obj.c = f6;
-        invalidate();
-    }
+        addView(frameLayout, tye.d(-1, -2.0f, 48, -4.0f, 0.0f, -4.0f, 0.0f));
+        qc9Var.setAdapter(new f81(this, context, e25Var, eVar, nqaVar));
+        LinearLayout linearLayout = new LinearLayout(context);
+        vub.h(xtb.d6, null, linearLayout);
+        linearLayout.setAlpha(0.0f);
+        linearLayout.setClickable(true);
+        addView(linearLayout, tye.c(48.0f, -1));
+        ol.U3(linearLayout, false, 1.0f, true, false);
+        ImageView imageView = new ImageView(context);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        de0 de0Var = new de0(true);
+        this.a = de0Var;
+        imageView.setImageDrawable(de0Var);
+        int i2 = xtb.y8;
+        de0Var.a(xtb.w0(null, i2, false));
+        int i3 = xtb.z8;
+        eg0 f0 = xtb.f0(xtb.w0(null, i3, false), 1, -1);
+        rub M = vub.M(i3);
+        imageView.setBackground(f0);
+        vub.j(imageView, f0, null, M, null);
+        imageView.setContentDescription(pf6.M0(2131751998, null));
+        linearLayout.addView(imageView, new LinearLayout.LayoutParams(ol.M(54.0f), -1));
+        this.b.add(imageView);
+        imageView.setOnClickListener(new View.OnClickListener(this) {
+            public final u81 b;
 
-    public final void b(float f) {
-        if (this.n != null) {
-            for (int i = 0; i < this.d; i++) {
-                v81 v81Var = (v81) this.n.get(i, null);
-                if (v81Var != null) {
-                    float f2 = v81Var.m;
-                    v81Var.l = nf4.A(v81Var.n, f2, f, f2);
-                    float f3 = v81Var.j;
-                    v81Var.i = nf4.A(v81Var.k, f3, f, f3);
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                u81 u81Var = this.b;
+                switch (b) {
+                    case 0:
+                        u81Var.G.w();
+                        return;
+                    default:
+                        u81Var.G.clear();
+                        return;
                 }
             }
+        });
+        un unVar = new un(context, true, true, true);
+        unVar.setTextSize(ol.M(18.0f));
+        unVar.setTypeface(ol.o());
+        vub.U(unVar, i2, null);
+        linearLayout.addView(unVar, tye.m(1.0f, 0, -1, 18, 0, 0));
+        this.b.add(unVar);
+        r7 r7Var = new r7(context, null, xtb.w0(null, i3, false), xtb.w0(null, i2, false), false, null);
+        r7Var.setIcon(2131232100);
+        if (r7Var.getBackground() != null) {
+            Drawable background = r7Var.getBackground();
+            rub M2 = vub.M(i3);
+            r7Var.setBackground(background);
+            vub.j(r7Var, background, null, M2, null);
         }
-        invalidate();
-    }
+        if (r7Var.getIconView() != null) {
+            vub.s(r7Var.getIconView(), i2, null, PorterDuff.Mode.SRC_IN);
+        }
+        r7Var.setContentDescription(pf6.M0(2131751555, null));
+        r7Var.setDuplicateParentStateEnabled(false);
+        linearLayout.addView(r7Var, new LinearLayout.LayoutParams(ol.M(54.0f), -1));
+        this.b.add(r7Var);
+        r7Var.setOnClickListener(new View.OnClickListener(this) {
+            public final u81 b;
 
-    public final void c(int i, int i2) {
-        float f;
-        if (this.n != null) {
-            for (int i3 = 0; i3 < this.d; i3++) {
-                v81 v81Var = (v81) this.n.get(i3, null);
-                if (v81Var != null) {
-                    v81Var.m = v81Var.l;
-                    int i4 = v81Var.h;
-                    if (i4 >= i && i4 <= i2) {
-                        f = 1.0f;
-                    } else {
-                        f = 0.0f;
-                    }
-                    v81Var.n = f;
-                    v81Var.j = v81Var.i;
-                    if (i4 != i && i4 != i2) {
-                        v81Var.k = 0.0f;
-                    } else {
-                        v81Var.k = 1.0f;
-                    }
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                byte b = r2;
+                u81 u81Var = this.b;
+                switch (b) {
+                    case 0:
+                        u81Var.G.w();
+                        return;
+                    default:
+                        u81Var.G.clear();
+                        return;
                 }
             }
+        });
+    }
+
+    public final mc9 a(View view) {
+        if (view == null) {
+            return null;
         }
+        if (view instanceof t81) {
+            return ((t81) view).a;
+        }
+        return (mc9) view;
+    }
+
+    public final void b(a81 a81Var, l81 l81Var) {
+        boolean z;
+        mc9 listView = getListView();
+        if (l81Var.e == 2) {
+            if (listView.getAdapter() instanceof m81) {
+                m81 m81Var = (m81) listView.getAdapter();
+                PhotoViewer r0 = PhotoViewer.r0();
+                e eVar = this.e;
+                r0.T1(null, eVar, null);
+                i81 i81Var = this.s;
+                if (i81Var == null) {
+                    i81Var = new i81(this);
+                    this.s = i81Var;
+                }
+                i81Var.a = listView;
+                File file = a81Var.a;
+                File file2 = a81Var.a;
+                String lowerCase = file.getName().toLowerCase();
+                if (!file.getName().endsWith("mp4") && !file.getName().endsWith(".jpg") && !lowerCase.endsWith(".jpeg") && !lowerCase.endsWith(".png") && !lowerCase.endsWith(".gif")) {
+                    ol.t2(file2, file2.getName(), null, eVar.getParentActivity(), null, false);
+                } else {
+                    ArrayList arrayList = new ArrayList();
+                    String path = file2.getPath();
+                    if (a81Var.d == 1) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    arrayList.add(new ls6(0, path, 0, z, 0, 0));
+                    PhotoViewer.r0().o1(arrayList, 0, -1, false, this.s, null);
+                }
+            } else {
+                return;
+            }
+        }
+        if (l81Var.e == 3) {
+            if (MediaController.y().G(a81Var.f)) {
+                if (!MediaController.y().F()) {
+                    MediaController.y().T(a81Var.f, true);
+                    return;
+                } else {
+                    MediaController.y().U(a81Var.f);
+                    return;
+                }
+            }
+            MediaController.y().U(a81Var.f);
+        }
+    }
+
+    public final void c(n81 n81Var, p81 p81Var, mc9 mc9Var) {
+        ArrayList arrayList = p81Var.e;
+        PhotoViewer.r0().T1(null, this.e, null);
+        i81 i81Var = this.s;
+        if (i81Var == null) {
+            i81Var = new i81(this);
+            this.s = i81Var;
+        }
+        i81Var.a = mc9Var;
+        if (arrayList.indexOf(n81Var) >= 0) {
+            PhotoViewer.r0().o1(p81Var.r, arrayList.indexOf(n81Var), -1, false, this.s, null);
+        }
+    }
+
+    public final void d() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u81.d():void");
+    }
+
+    public final void e() {
+        int i = 0;
+        while (true) {
+            woc wocVar = this.n;
+            if (i < wocVar.getViewPages().length) {
+                mc9 a = a(wocVar.getViewPages()[i]);
+                if (a != null) {
+                    ol.W3(a);
+                }
+                i++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    public mc9 getListView() {
+        return a(this.n.getCurrentView());
+    }
+
+    public woc getViewPager() {
+        return this.n;
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        if (this.r != null) {
-            for (int i = 0; i < this.r.size(); i++) {
-                ((ImageReceiver) this.r.valueAt(i)).I();
-            }
-        }
+        getViewTreeObserver().addOnPreDrawListener(this.F);
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        if (this.r != null) {
-            for (int i = 0; i < this.r.size(); i++) {
-                ((ImageReceiver) this.r.valueAt(i)).K();
-            }
+        getViewTreeObserver().removeOnPreDrawListener(this.F);
+    }
+
+    @Override
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
+    }
+
+    public void setCacheModel(b81 b81Var) {
+        this.h = b81Var;
+        d();
+    }
+
+    public void setDelegate(j81 j81Var) {
+        this.G = j81Var;
+    }
+
+    public void setTargetTabsPosition(int i) {
+        this.y = i;
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.a.a(xtb.w0(null, xtb.y8, false));
+            invalidate();
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
     }
 
     @Override
-    public final void onDraw(android.graphics.Canvas r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.u81.onDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M((this.f * 52) + 44), 1073741824));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return ((GestureDetector) this.s.a).onTouchEvent(motionEvent);
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

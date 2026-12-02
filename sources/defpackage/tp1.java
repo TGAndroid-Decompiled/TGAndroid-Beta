@@ -1,45 +1,58 @@
 package defpackage;
 
-import android.view.View;
-public final class tp1 implements View.OnAttachStateChangeListener {
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class tp1 implements Runnable {
     public final byte a;
-    public final tl b;
+    public final bw1 b;
+    public final int c;
+    public final TLObject d;
+    public final TLRPC.TL_error e;
+    public final int f;
+    public final t87 h;
+    public final TLRPC.TL_messages_getDiscussionMessage n;
+    public final TLRPC.Chat r;
+    public final int s;
+    public final t87 w;
 
-    public tp1(tl tlVar, byte b) {
+    public tp1(bw1 bw1Var, int i, TLObject tLObject, TLRPC.TL_error tL_error, int i2, t87 t87Var, TLRPC.TL_messages_getDiscussionMessage tL_messages_getDiscussionMessage, TLRPC.Chat chat, int i3, t87 t87Var2, byte b) {
         this.a = b;
-        this.b = tlVar;
+        this.b = bw1Var;
+        this.c = i;
+        this.d = tLObject;
+        this.e = tL_error;
+        this.f = i2;
+        this.h = t87Var;
+        this.n = tL_messages_getDiscussionMessage;
+        this.r = chat;
+        this.s = i3;
+        this.w = t87Var2;
     }
 
     @Override
-    public final void onViewAttachedToWindow(View view) {
-        byte b = this.a;
-        tl tlVar = this.b;
-        switch (b) {
+    public final void run() {
+        switch (this.a) {
             case 0:
-                tlVar.a();
-                return;
-            case 1:
-                tlVar.a();
+                bw1 bw1Var = this.b;
+                bw1Var.z6(new tp1(bw1Var, this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 1));
                 return;
             default:
-                tlVar.a();
-                return;
-        }
-    }
-
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-        byte b = this.a;
-        tl tlVar = this.b;
-        switch (b) {
-            case 0:
-                tlVar.b();
-                return;
-            case 1:
-                tlVar.b();
-                return;
-            default:
-                tlVar.b();
+                bw1 bw1Var2 = this.b;
+                if (this.c == bw1Var2.ed) {
+                    bw1Var2.gd = -1;
+                    TLObject tLObject = this.d;
+                    if (tLObject != null) {
+                        bw1Var2.ld = (TLRPC.messages_Messages) tLObject;
+                    } else if ("CHANNEL_PRIVATE".equals(this.e.text)) {
+                        zg7.e5(pf6.M0(2131752411, null), bw1Var2);
+                        bw1Var2.hd = 0;
+                        bw1Var2.id = false;
+                        bw1Var2.A0.m1();
+                        return;
+                    }
+                    bw1Var2.Pa(bw1Var2.kd, bw1Var2.ld, this.f, this.h, this.n, this.r, this.s, this.w);
+                    return;
+                }
                 return;
         }
     }

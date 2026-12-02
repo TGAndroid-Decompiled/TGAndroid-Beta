@@ -1,152 +1,80 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.view.animation.DecelerateInterpolator;
-public final class fdc extends d7b {
-    public final int a = dgc.t0;
-    public boolean b = false;
-    public final float[] c = new float[3];
-    public final float[] d = {0.0f, 150.0f, 300.0f};
-    public final float[] e = {0.0f, 0.0f, 0.0f};
-    public long f = 0;
-    public boolean g = false;
-    public final DecelerateInterpolator h = new DecelerateInterpolator();
-    public boolean i;
-    public final Paint j;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class fdc implements Runnable {
+    public final byte a;
+    public final pdc b;
 
-    public fdc(boolean z) {
-        if (z) {
-            this.j = new Paint(1);
-        }
+    public fdc(pdc pdcVar, byte b) {
+        this.a = b;
+        this.b = pdcVar;
     }
 
     @Override
-    public final void b(int i) {
-        Paint paint = this.j;
-        if (paint != null) {
-            paint.setColor(i);
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        pdc pdcVar = this.b;
+        switch (b) {
+            case 0:
+                break;
+            case 1:
+                EditTextBoldCursor editTextBoldCursor = pdcVar.n;
+                if (editTextBoldCursor != null) {
+                    if (editTextBoldCursor.length() != 0) {
+                        pdcVar.g0[2].K(49);
+                        pdcVar.g0[2].O(false, 0.0f);
+                        pdcVar.a.d();
+                        return;
+                    }
+                    pdcVar.K0(true);
+                    return;
+                }
+                return;
+            case 2:
+                EditTextBoldCursor editTextBoldCursor2 = pdcVar.n;
+                if (editTextBoldCursor2 != null && editTextBoldCursor2.getVisibility() == 0) {
+                    pdcVar.n.requestFocus();
+                    ol.F3(pdcVar.n);
+                    return;
+                }
+                return;
+            case 3:
+                dj6 dj6Var = pdcVar.x;
+                if (dj6Var != null && dj6Var.getVisibility() == 0) {
+                    pdcVar.x.f[0].requestFocus();
+                    return;
+                }
+                return;
+            case 4:
+                if (pdcVar.h0 != null) {
+                    pdcVar.K0(false);
+                    return;
+                }
+                return;
+            case 5:
+                pdcVar.v0();
+                return;
+            case 6:
+                ol.e3(new fdc(pdcVar, (byte) 7), 150L);
+                return;
+            default:
+                em2[] em2VarArr = pdcVar.x.f;
+                int length = em2VarArr.length;
+                while (i < length) {
+                    em2VarArr[i].B(0.0f);
+                    i++;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final void c(boolean z) {
-        this.b = z;
-    }
-
-    @Override
-    public final void d() {
-        this.f = System.currentTimeMillis();
-        this.g = true;
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        int M;
-        int i;
-        int i2 = getBounds().left;
-        if (this.b) {
-            M = gl.M(8.5f);
-            i = getBounds().top;
-        } else {
-            M = gl.M(9.3f);
-            i = getBounds().top;
-        }
-        int i3 = M + i;
-        Paint paint = this.j;
-        if (paint == null) {
-            paint = etb.c2;
-            paint.setAlpha(255);
-        }
-        float f = i3;
-        float[] fArr = this.c;
-        canvas.drawCircle(gl.M(3.0f) + i2, f, fArr[0] * gl.p, paint);
-        canvas.drawCircle(gl.M(9.0f) + i2, f, fArr[1] * gl.p, paint);
-        canvas.drawCircle(gl.M(15.0f) + i2, f, fArr[2] * gl.p, paint);
-        f();
-    }
-
-    @Override
-    public final void e() {
-        for (int i = 0; i < 3; i++) {
-            this.e[i] = 0.0f;
-            this.c[i] = 1.33f;
-        }
-        float[] fArr = this.d;
-        fArr[0] = 0.0f;
-        fArr[1] = 150.0f;
-        fArr[2] = 300.0f;
-        this.g = false;
-    }
-
-    public final void f() {
-        if (this.g) {
-            if (or7.f(this.a).g() && !this.i) {
-                gl.e3(new hxb(this, (byte) 13), 100L);
+        while (true) {
+            em2[] em2VarArr2 = pdcVar.x.f;
+            if (i < em2VarArr2.length) {
+                em2VarArr2[i].B(0.0f);
+                i++;
+            } else {
                 return;
             }
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.f;
-            this.f = currentTimeMillis;
-            if (j > 50) {
-                j = 50;
-            }
-            for (int i = 0; i < 3; i++) {
-                float[] fArr = this.e;
-                float f = fArr[i] + ((float) j);
-                fArr[i] = f;
-                float[] fArr2 = this.d;
-                float f2 = f - fArr2[i];
-                int i2 = (f2 > 0.0f ? 1 : (f2 == 0.0f ? 0 : -1));
-                float[] fArr3 = this.c;
-                if (i2 > 0) {
-                    int i3 = (f2 > 320.0f ? 1 : (f2 == 320.0f ? 0 : -1));
-                    DecelerateInterpolator decelerateInterpolator = this.h;
-                    if (i3 <= 0) {
-                        fArr3[i] = decelerateInterpolator.getInterpolation(f2 / 320.0f) + 1.33f;
-                    } else if (f2 <= 640.0f) {
-                        fArr3[i] = (1.0f - decelerateInterpolator.getInterpolation((f2 - 320.0f) / 320.0f)) + 1.33f;
-                    } else if (f2 >= 800.0f) {
-                        fArr[i] = 0.0f;
-                        fArr2[i] = 0.0f;
-                        fArr3[i] = 1.33f;
-                    } else {
-                        fArr3[i] = 1.33f;
-                    }
-                } else {
-                    fArr3[i] = 1.33f;
-                }
-            }
-            a();
         }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return gl.M(18.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return gl.M(18.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        Paint paint = this.j;
-        if (paint != null) {
-            paint.setColorFilter(colorFilter);
-        }
-    }
-
-    @Override
-    public final void setAlpha(int i) {
     }
 }

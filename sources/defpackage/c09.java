@@ -1,10 +1,6 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-public abstract class c09 {
-    public static PackageInfo a(PackageManager packageManager, Context context) {
-        return packageManager.getPackageInfo(context.getPackageName(), PackageManager.PackageInfoFlags.of(0L));
-    }
+import android.view.View;
+public abstract class c09 extends View {
+    public static final vq3 a = new vq3("profileBlurQueue", true);
 }

@@ -1,97 +1,55 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class cf7 implements RequestDelegate {
+public final class cf7 implements Runnable {
     public final byte a;
-    public final m71 b;
+    public final zg7 b;
+    public final TLRPC.Dialog c;
 
-    public cf7(m71 m71Var, byte b) {
+    public cf7(zg7 zg7Var, TLRPC.Dialog dialog, byte b) {
         this.a = b;
-        this.b = m71Var;
+        this.b = zg7Var;
+        this.c = dialog;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int i;
-        TLRPC.TL_help_appConfig tL_help_appConfig;
-        int i2;
-        TLRPC.TL_messages_availableEffects tL_messages_availableEffects;
-        TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups;
+    public final void run() {
         byte b = this.a;
-        boolean z = true;
-        String str = "";
-        m71 m71Var = this.b;
+        TLRPC.Dialog dialog = this.c;
+        zg7 zg7Var = this.b;
         switch (b) {
             case 0:
-                if (tLObject instanceof TLRPC.TL_help_appConfigNotModified) {
-                    Boolean bool = Boolean.TRUE;
-                    m71Var.a(bool, null, 0L, bool);
-                    return;
-                } else if (tLObject instanceof TLRPC.TL_help_appConfig) {
-                    m71Var.a(Boolean.FALSE, (TLRPC.TL_help_appConfig) tLObject, Long.valueOf(tL_help_appConfig.hash), Boolean.TRUE);
-                    return;
-                } else {
-                    if (tL_error != null) {
-                        str = tL_error.code + " " + tL_error.text;
+                if (d21.a) {
+                    ve4.b("checkLastDialogMessage for " + dialog.id + " has not message");
+                }
+                if (zg7Var.getMediaDataController().T(dialog.id, 0L) == null) {
+                    TLRPC.Dialog dialog2 = (TLRPC.Dialog) zg7Var.R.f(dialog.id);
+                    if (dialog2 == null) {
+                        if (d21.a) {
+                            ve4.b("checkLastDialogMessage for " + dialog.id + " current dialog not found");
+                        }
+                        pj7 messagesStorage = zg7Var.getMessagesStorage();
+                        messagesStorage.a.c(new zt6(messagesStorage, dialog.id, new cf7(zg7Var, dialog, (byte) 2), (byte) 19));
+                        return;
                     }
-                    zd4.d("getting appconfig error ".concat(str));
-                    Boolean bool2 = Boolean.FALSE;
-                    if (tL_error != null && ((i = tL_error.code) == -2000 || i == -2001)) {
-                        z = false;
+                    if (d21.a) {
+                        StringBuilder sb = new StringBuilder("checkLastDialogMessage for ");
+                        sb.append(dialog.id);
+                        sb.append(" current dialog top message ");
+                        z00.q(dialog2.top_message, sb);
                     }
-                    m71Var.a(bool2, null, 0L, Boolean.valueOf(z));
+                    if (dialog2.top_message == 0) {
+                        zg7Var.V(3, dialog.id, false);
+                        return;
+                    }
                     return;
                 }
+                return;
             case 1:
-                if (tLObject instanceof TLRPC.TL_messages_availableEffectsNotModified) {
-                    Boolean bool3 = Boolean.TRUE;
-                    m71Var.a(bool3, null, 0L, bool3);
-                    return;
-                } else if (tLObject instanceof TLRPC.TL_messages_availableEffects) {
-                    m71Var.a(Boolean.FALSE, (TLRPC.TL_messages_availableEffects) tLObject, Long.valueOf(tL_messages_availableEffects.hash), Boolean.TRUE);
-                    return;
-                } else {
-                    if (tL_error != null) {
-                        str = tL_error.code + " " + tL_error.text;
-                    }
-                    zd4.d("getting available effects error ".concat(str));
-                    Boolean bool4 = Boolean.FALSE;
-                    if (tL_error != null && ((i2 = tL_error.code) == -2000 || i2 == -2001)) {
-                        z = false;
-                    }
-                    m71Var.a(bool4, null, 0L, Boolean.valueOf(z));
-                    return;
-                }
-            case 2:
-                if (tLObject instanceof TLRPC.TL_messages_emojiGroupsNotModified) {
-                    Boolean bool5 = Boolean.TRUE;
-                    m71Var.a(bool5, null, 0L, bool5);
-                    return;
-                }
-                boolean z2 = tLObject instanceof TLRPC.TL_messages_emojiGroups;
-                Boolean bool6 = Boolean.FALSE;
-                if (z2) {
-                    m71Var.a(bool6, (TLRPC.TL_messages_emojiGroups) tLObject, Long.valueOf(tL_messages_emojiGroups.hash), Boolean.TRUE);
-                    return;
-                }
-                m71Var.a(bool6, null, 0L, Boolean.TRUE);
+                zg7Var.U0.e(dialog.id);
                 return;
             default:
-                if (tLObject instanceof TLRPC.TL_emojiListNotModified) {
-                    Boolean bool7 = Boolean.TRUE;
-                    m71Var.a(bool7, null, 0L, bool7);
-                    return;
-                }
-                boolean z3 = tLObject instanceof TLRPC.TL_emojiList;
-                Boolean bool8 = Boolean.FALSE;
-                if (z3) {
-                    TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) tLObject;
-                    m71Var.a(bool8, tL_emojiList, Long.valueOf(tL_emojiList.hash), Boolean.TRUE);
-                    return;
-                }
-                m71Var.a(bool8, null, 0L, Boolean.TRUE);
+                zg7Var.V(3, dialog.id, false);
                 return;
         }
     }

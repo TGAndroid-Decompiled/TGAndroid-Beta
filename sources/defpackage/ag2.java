@@ -1,65 +1,34 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.widget.Toast;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class ag2 implements RequestDelegate {
-    public final byte a;
+public final class ag2 implements ResultCallback {
+    public final qg2 a;
+    public final eg2 b;
 
-    public ag2(byte b) {
-        this.a = b;
+    public ag2(eg2 eg2Var, qg2 qg2Var) {
+        this.b = eg2Var;
+        this.a = qg2Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                return;
-            case 1:
-                gl.d3(new jc((byte) 10));
-                return;
-            case 2:
-                gl.d3(new hj1(tL_error, (byte) 1));
-                return;
-            case 3:
-                gl.d3(new nb7(tLObject, (byte) 1));
-                return;
-            case 4:
-                RectF rectF = ProfileActivity.Z6;
-                return;
-            case 5:
-                gl.d3(new jc((byte) 10));
-                return;
-            case 6:
-                gl.d3(new jc((byte) 10));
-                return;
-            case 7:
-                gl.d3(new jc((byte) 10));
-                return;
-            case 8:
-                gl.d3(new jc((byte) 10));
-                return;
-            case 9:
-                gl.d3(new jc((byte) 10));
-                return;
-            case 10:
-                gl.d3(new jc((byte) 10));
-                return;
-            case 11:
-                gl.d3(new jc((byte) 10));
-                return;
-            case 12:
-                VoIPService.lambda$createGroupInstance$71(tLObject, tL_error);
-                return;
-            default:
-                VoIPService.lambda$callFailed$111(tLObject, tL_error);
-                return;
-        }
+    public final void onComplete(Object obj) {
+        List list = (List) obj;
+        ArrayList d = this.a.d(7);
+        eg2 eg2Var = this.b;
+        es7.f(eg2Var.a).d(new xb2(this, d, (byte) 8));
+        eg2Var.Q1 = false;
     }
 
-    private final void a(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override
+    public final void onError(TLRPC.TL_error tL_error) {
+        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
+    }
+
+    @Override
+    public final void onError(Throwable th) {
     }
 }

@@ -1,189 +1,107 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import org.telegram.tgnet.TLRPC;
-public final class dd2 {
-    public final yc2 a;
-    public sc0 b;
-    public upb c;
-    public int d;
-    public Drawable e;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+public final class dd2 extends jd2 {
+    public final boolean d;
+    public final ld2 e;
 
-    public dd2(yc2 yc2Var) {
-        this.a = yc2Var;
+    public dd2(ld2 ld2Var, int i) {
+        this.e = ld2Var;
+        this.d = i;
     }
 
-    public final void a(Canvas canvas) {
-        Drawable drawable;
-        Drawable drawable2;
-        String str;
-        int i;
-        int M;
-        int i2;
-        StaticLayout staticLayout;
+    @Override
+    public final void a() {
         float f;
-        int i3;
-        int i4;
-        int i5;
-        yc2 yc2Var = this.a;
-        boolean I4 = yc2Var.Q5.I4();
-        z77 z77Var = yc2Var.Q5;
-        if (z77Var.k.action instanceof TLRPC.TL_messageActionConferenceCall) {
-            if (z77Var.O3()) {
-                drawable = etb.O4;
-            } else {
-                drawable = etb.P4;
-            }
-            if (this.e == null) {
-                Resources resources = yc2Var.getContext().getResources();
-                if (yc2Var.Q5.I4()) {
-                    i5 = 2131231189;
+        boolean z;
+        l87 l87Var;
+        rd2 rd2Var;
+        int i;
+        int i2;
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
+        this.c.rewind();
+        ld2 ld2Var = this.e;
+        int[] iArr = ld2Var.L2;
+        boolean z2 = this.d;
+        int i3 = iArr[z2 ? 1 : 0];
+        if (i3 != 3 && i3 != 4) {
+            float f2 = 0.0f;
+            if (i3 == 2) {
+                t87 t87Var = ld2Var.T5;
+                if (t87Var != null && t87Var.O3()) {
+                    z = true;
                 } else {
-                    i5 = 2131231096;
+                    z = false;
                 }
-                this.e = resources.getDrawable(i5).mutate();
-            }
-            if (yc2Var.Q5.O3()) {
-                i4 = etb.Mb;
-            } else {
-                i4 = etb.ud;
-            }
-            int v0 = etb.v0(i4, yc2Var.dc);
-            if (this.d != v0) {
-                Drawable drawable3 = this.e;
-                this.d = v0;
-                drawable3.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-            }
-            drawable2 = this.e;
-        } else if (z77Var.O3()) {
-            drawable = etb.O4;
-            if (yc2Var.Q5.I4()) {
-                yc2Var.A2();
-                drawable2 = yc2Var.b2("drawableMsgOutCallVideo");
-            } else {
-                if (yc2Var.A2()) {
-                    str = "drawableMsgOutCallAudioSelected";
+                for (int i4 = 0; i4 < 4; i4++) {
+                    if (!ld2Var.E2) {
+                        if (z) {
+                            i = 3;
+                        } else {
+                            i = 2;
+                        }
+                        if (i4 == i) {
+                            float[] fArr = ld2.Md;
+                            int i5 = i4 << 1;
+                            float M = ol.M(mka.T0);
+                            fArr[i5 + 1] = M;
+                            fArr[i5] = M;
+                        } else if (((ld2Var.F6 && ld2Var.M == null) || ld2Var.G) && (i4 == 2 || i4 == 3)) {
+                            float[] fArr2 = ld2.Md;
+                            int i6 = i4 << 1;
+                            int i7 = i6 + 1;
+                            if (ld2Var.G) {
+                                i2 = Math.min(5, mka.T0);
+                            } else {
+                                i2 = mka.T0;
+                            }
+                            float M2 = ol.M(i2);
+                            fArr2[i7] = M2;
+                            fArr2[i6] = M2;
+                        }
+                    }
+                    float[] fArr3 = ld2.Md;
+                    int i8 = i4 << 1;
+                    fArr3[i8 + 1] = 0.0f;
+                    fArr3[i8] = 0.0f;
+                }
+                if (!z && !ld2Var.K && (l87Var = ld2Var.M) == null && (l87Var == null || ((rd2Var = ld2Var.x2) != null && rd2Var.b))) {
+                    this.c.moveTo(rectF.left + ol.M(6.0f), rectF.top);
+                    this.c.lineTo(rectF.left + ol.M(6.0f), (rectF.bottom - ol.M(6.0f)) - ol.M(5.0f));
+                    RectF rectF2 = ol.P;
+                    rectF2.set(rectF.left + ol.M(-7.0f), rectF.bottom - ol.M(23.0f), rectF.left + ol.M(6.0f), rectF.bottom);
+                    this.c.arcTo(rectF2, 0.0f, 83.0f, false);
+                    float f3 = rectF.right;
+                    float[] fArr4 = ld2.Md;
+                    float f4 = rectF.bottom;
+                    rectF2.set(f3 - (fArr4[4] * 2.0f), f4 - (fArr4[5] * 2.0f), f3, f4);
+                    this.c.arcTo(rectF2, 90.0f, -90.0f, false);
+                    this.c.lineTo(rectF.right, rectF.top);
+                    this.c.close();
                 } else {
-                    str = "drawableMsgOutCallAudio";
+                    this.c.addRoundRect(rectF, ld2.Md, Path.Direction.CW);
                 }
-                drawable2 = yc2Var.b2(str);
+                this.c.close();
+                return;
             }
+            if (i3 == 0) {
+                f2 = ol.M(6.0f);
+            }
+            this.c.addRoundRect(rectF, f2, f2, Path.Direction.CW);
+            return;
+        }
+        Path path = this.c;
+        float centerX = rectF.centerX();
+        float centerY = rectF.centerY();
+        if (iArr[z2 ? 1 : 0] == 3) {
+            f = 16.0f;
         } else {
-            TLRPC.PhoneCallDiscardReason phoneCallDiscardReason = yc2Var.Q5.k.action.reason;
-            if (!(phoneCallDiscardReason instanceof TLRPC.TL_phoneCallDiscardReasonMissed) && !(phoneCallDiscardReason instanceof TLRPC.TL_phoneCallDiscardReasonBusy)) {
-                drawable = etb.Q4;
-            } else {
-                drawable = etb.P4;
-            }
-            if (yc2Var.A2()) {
-                drawable2 = etb.H4[I4 ? 1 : 0];
-            } else {
-                drawable2 = etb.G4[I4 ? 1 : 0];
-            }
+            f = 20.0f;
         }
-        Drawable drawable4 = drawable;
-        Drawable drawable5 = drawable2;
-        if (yc2Var.Q5.O3()) {
-            etb.O2.setColor(etb.v0(etb.Wc, yc2Var.dc));
-            TextPaint textPaint = etb.S2;
-            if (yc2Var.A2()) {
-                i3 = etb.ec;
-            } else {
-                i3 = etb.jc;
-            }
-            textPaint.setColor(etb.v0(i3, yc2Var.dc));
-        } else {
-            etb.O2.setColor(etb.v0(etb.Vc, yc2Var.dc));
-            TextPaint textPaint2 = etb.S2;
-            if (yc2Var.A2()) {
-                i = etb.fe;
-            } else {
-                i = etb.ee;
-            }
-            textPaint2.setColor(etb.v0(i, yc2Var.dc));
-        }
-        yc2Var.T9 = true;
-        if (yc2Var.Q5.O3()) {
-            M = gl.M(16.0f) + (yc2Var.d7 - yc2Var.b7);
-        } else if (yc2Var.b3()) {
-            M = gl.M(74.0f);
-        } else {
-            M = gl.M(25.0f);
-        }
-        yc2Var.S3 = M;
-        if (ue6.a0) {
-            M = nm9.v(12.0f, drawable5.getIntrinsicWidth(), M);
-        }
-        int i6 = M;
-        if (yc2Var.o2 != null) {
-            canvas.save();
-            canvas.translate(i6, gl.M(12.0f) + yc2Var.hb);
-            yc2Var.o2.draw(canvas);
-            canvas.restore();
-        }
-        float f2 = -19.0f;
-        if (yc2Var.e3 != null) {
-            canvas.save();
-            if (ue6.a0) {
-                f = -19.0f;
-            } else {
-                f = 19.0f;
-            }
-            canvas.translate(gl.M(f) + i6, gl.M(37.0f) + yc2Var.hb);
-            yc2Var.e3.draw(canvas);
-            canvas.restore();
-        }
-        if (this.c != null && this.b != null) {
-            canvas.save();
-            if (!ue6.a0) {
-                f2 = 19.0f;
-            }
-            canvas.translate(gl.M(6.0f) + gl.M(f2) + i6 + yc2Var.f3, gl.M(36.0f) + yc2Var.hb);
-            this.b.g(canvas);
-            canvas.translate(this.b.A + gl.M(5.0f), gl.M(8.0f));
-            this.c.c(0.0f, 0.0f, 1.0f, etb.S2.getColor(), canvas);
-            canvas.restore();
-        }
-        int i7 = 0;
-        if (ue6.a0 && (staticLayout = yc2Var.e3) != null) {
-            i2 = staticLayout.getWidth() - drawable4.getIntrinsicWidth();
-        } else {
-            i2 = 0;
-        }
-        tf0.s((i6 + i2) - gl.M(1.0f), gl.M(37.0f) + yc2Var.hb, drawable4);
-        drawable4.draw(canvas);
-        Drawable drawable6 = yc2Var.J2[0];
-        if (drawable6 != null && yc2Var.L2[0] == 4) {
-            drawable6.draw(canvas);
-        }
-        boolean z = yc2Var.G;
-        boolean z2 = yc2Var.F;
-        if (!z) {
-            if (!z2) {
-                yc2Var.T3 = gl.M(18.5f);
-            } else {
-                yc2Var.T3 = gl.M(17.0f);
-            }
-        } else if (z2) {
-            yc2Var.T3 = gl.M(18.0f);
-        } else {
-            yc2Var.T3 = gl.M(19.0f);
-        }
-        int i8 = yc2Var.S3;
-        if (!ue6.a0) {
-            i7 = yc2Var.b7 - gl.M(70.0f);
-        }
-        tf0.s(gl.M(!I4 ? 1 : 0) + i8 + i7, yc2Var.T3, drawable5);
-        drawable5.draw(canvas);
-    }
-
-    public final void b(defpackage.z77 r31, boolean r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dd2.b(z77, boolean):void");
+        path.addCircle(centerX, centerY, ol.M(f), Path.Direction.CW);
     }
 }

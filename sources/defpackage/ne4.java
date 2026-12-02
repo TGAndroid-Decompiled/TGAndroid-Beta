@@ -1,33 +1,18 @@
 package defpackage;
+public final class ne4 {
+    public final boolean a;
+    public final String b;
+    public final boolean c;
+    public final qe4 d;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class ne4 implements Runnable {
-    public final byte a;
-    public final ue4 b;
-    public final TLRPC.TL_messages_sendMedia c;
-    public final Object[] d;
-
-    public ne4(ue4 ue4Var, TLRPC.TL_messages_sendMedia tL_messages_sendMedia, Object[] objArr, byte b) {
-        this.a = b;
-        this.b = ue4Var;
-        this.c = tL_messages_sendMedia;
-        this.d = objArr;
+    public ne4(qe4 qe4Var, boolean z, String str, boolean z2) {
+        this.d = qe4Var;
+        this.a = z;
+        this.b = str;
+        this.c = z2;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Object[] objArr = this.d;
-        ue4 ue4Var = this.b;
-        switch (b) {
-            case 0:
-                boolean booleanValue = ((Boolean) objArr[5]).booleanValue();
-                ue4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (aca) objArr[4], booleanValue);
-                return;
-            default:
-                ue4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (aca) objArr[4], ((Boolean) objArr[5]).booleanValue());
-                return;
-        }
+    public final void a() {
+        qe4.K.c(new bb1(this, this.a, this.b, this.c, (byte) 2));
     }
 }

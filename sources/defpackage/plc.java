@@ -1,15 +1,32 @@
 package defpackage;
-public final class plc extends i33 {
-    public final n28 b;
-    public final n28 c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public int g;
 
-    public plc(c7c c7cVar) {
-        super(c7cVar);
-        this.b = new n28(lld.a);
-        this.c = new n28(4);
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+public final class plc implements Runnable {
+    public final byte a;
+    public final VideoPlayerHolderBase b;
+    public final float c;
+
+    public plc(VideoPlayerHolderBase videoPlayerHolderBase, float f, byte b) {
+        this.a = b;
+        this.b = videoPlayerHolderBase;
+        this.c = f;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        float f = this.c;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
+        switch (b) {
+            case 0:
+                videoPlayerHolderBase.lambda$setSpeed$5(f);
+                return;
+            case 1:
+                videoPlayerHolderBase.lambda$play$7(f);
+                return;
+            default:
+                videoPlayerHolderBase.lambda$setVolume$10(f);
+                return;
+        }
     }
 }

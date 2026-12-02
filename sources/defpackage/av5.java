@@ -1,3 +1,5 @@
 package defpackage;
-public final class av5 extends bv5 {
+
+import java.util.RandomAccess;
+public abstract class av5 extends t3 implements RandomAccess {
 }

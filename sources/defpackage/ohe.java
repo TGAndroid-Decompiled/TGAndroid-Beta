@@ -1,17 +1,24 @@
 package defpackage;
-public final class ohe implements hv7 {
-    public static final ohe a = new Object();
 
-    static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)));
+import android.os.Bundle;
+public final class ohe extends xfd {
+    public final fh0 g;
+
+    public ohe(fh0 fh0Var, int i, Bundle bundle) {
+        super(fh0Var, i, bundle);
+        this.g = fh0Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final boolean a() {
+        this.g.o.a(ru2.f);
+        return true;
+    }
+
+    @Override
+    public final void b(ru2 ru2Var) {
+        fh0 fh0Var = this.g;
+        fh0Var.o.a(ru2Var);
+        fh0Var.s(ru2Var);
     }
 }

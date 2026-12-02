@@ -1,39 +1,61 @@
 package defpackage;
+public final class hhb extends jhb {
+    public final byte g;
+    public final Object h;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class hhb extends AnimatorListenerAdapter {
-    public final byte a;
-    public final xgb b;
-
-    public hhb(xgb xgbVar, byte b) {
-        this.a = b;
-        this.b = xgbVar;
+    public hhb(Object obj, byte b) {
+        this.g = b;
+        this.h = obj;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        xgb xgbVar = this.b;
+    public final void e() {
+        byte b = this.g;
+        Object obj = this.h;
         switch (b) {
             case 0:
-                super.onAnimationEnd(animator);
-                ohb ohbVar = xgbVar.b;
-                mj9 mj9Var = ohbVar.u1;
-                if (mj9Var != null) {
-                    mj9Var.b();
-                    ohbVar.w.removeView(ohbVar.u1);
-                }
-                ohbVar.u1 = null;
-                ohbVar.U();
+                rv8 rv8Var = (rv8) obj;
+                rv8Var.R = false;
+                rv8Var.invalidate();
                 return;
-            default:
-                super.onAnimationEnd(animator);
-                mj9 mj9Var2 = xgbVar.b.u1;
-                if (mj9Var2 != null) {
-                    mj9Var2.a(true);
+            case 1:
+                ob8 x = ((hib) obj).x();
+                if (x != null) {
+                    x.e0(true);
                     return;
                 }
+                return;
+            default:
+                af0 af0Var = (af0) obj;
+                af0Var.post(new ocb(af0Var, (byte) 10));
+                return;
+        }
+    }
+
+    @Override
+    public final void f(boolean z) {
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                rv8 rv8Var = (rv8) obj;
+                rv8Var.R = true;
+                rv8Var.invalidate();
+                return;
+            case 1:
+                ob8 x = ((hib) obj).x();
+                if (x != null) {
+                    x.e0(false);
+                }
+                ta8 ta8Var = this.f;
+                if (ta8Var != null) {
+                    ta8Var.setTranslationX(0.0f);
+                    this.f.setTranslationY(0.0f);
+                    return;
+                }
+                return;
+            default:
+                ((af0) obj).setVisibility(0);
                 return;
         }
     }

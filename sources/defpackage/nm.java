@@ -1,48 +1,85 @@
 package defpackage;
 
-import android.view.View;
-public final class nm implements da6, bg3 {
-    public final View a;
-    public boolean b;
-    public boolean c;
-    public byte d;
-    public int e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.TextView;
+public class nm extends TextView {
+    public int a;
+    public PorterDuffColorFilter b;
+    public km c;
 
-    public nm(View view) {
-        this.a = view;
+    public nm(Context context) {
+        super(context);
+        this.a = 0;
     }
 
     @Override
-    public final void a() {
-        if (!this.b) {
-            this.a.setVisibility(8);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c = om.update(this.a, this, this.c, getLayout());
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        om.release(this, this.c);
+    }
+
+    @Override
+    public void onDraw(Canvas canvas) {
+        float f;
+        int paddingLeft;
+        Canvas canvas2;
+        super.onDraw(canvas);
+        if ((getGravity() & 16) != 0 && getLayout() != null) {
+            f = ((((getHeight() - getPaddingTop()) - getPaddingBottom()) - getLayout().getHeight()) / 2.0f) + getPaddingTop();
+        } else {
+            f = 0.0f;
         }
-        this.c = false;
-    }
-
-    @Override
-    public final int b(boolean z) {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof nm) {
-            return this.a.equals(((nm) obj).a);
+        if (pf6.a0) {
+            paddingLeft = getPaddingRight();
+        } else {
+            paddingLeft = getPaddingLeft();
         }
-        return false;
+        float f2 = paddingLeft;
+        int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
+        if (i == 0 && f2 == 0.0f) {
+            canvas2 = canvas;
+        } else {
+            canvas.save();
+            canvas2 = canvas;
+            canvas2.translate(f2, f);
+        }
+        om.drawAnimatedEmojis(canvas2, getLayout(), this.c, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, this.b);
+        if (i == 0 && f2 == 0.0f) {
+            return;
+        }
+        canvas.restore();
     }
 
     @Override
-    public final int getHeight() {
-        return this.a.getMeasuredHeight();
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.c = om.update(this.a, this, this.c, getLayout());
+    }
+
+    public void setCacheType(int i) {
+        if (this.a == i) {
+            return;
+        }
+        this.a = i;
+        this.c = om.update(i, this, this.c, getLayout());
+    }
+
+    public void setEmojiColor(int i) {
+        this.b = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
     }
 
     @Override
-    public final int getWidth() {
-        return this.a.getMeasuredWidth();
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(charSequence, bufferType);
+        this.c = om.update(this.a, this, this.c, getLayout());
     }
 }

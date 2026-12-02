@@ -1,13 +1,17 @@
 package defpackage;
-public abstract class tvd {
-    public static void a(int i, int i2, int i3) {
-        if (i >= 0 && i2 <= i3) {
-            if (i <= i2) {
-                return;
-            }
-            te6.i(m00.h(i, i2, "fromIndex: ", " > toIndex: "));
-            return;
+public final class tvd implements xv7 {
+    public static final tvd a = new Object();
+
+    static {
+        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-        te6.g(i3, et2.o("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
+        throw new ClassCastException();
     }
 }

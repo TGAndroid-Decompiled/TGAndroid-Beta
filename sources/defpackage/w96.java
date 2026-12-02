@@ -1,115 +1,183 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.ViewGroup;
-public final class w96 extends o54 {
-    public final l96 s0;
-    public int t0;
-    public int u0;
-    public boolean v0;
-    public k96 w0;
+import android.graphics.RectF;
+import android.os.Bundle;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.UserInfoActivity;
+public final class w96 implements Runnable {
+    public final byte a;
+    public final ProfileActivity b;
 
-    public w96(Context context, PointF pointF, int i, k96 k96Var, float f, int i2) {
-        super(context, pointF);
-        l96 l96Var = new l96(context, f);
-        this.s0 = l96Var;
-        l96Var.setMaxWidth(i2);
-        this.w0 = k96Var;
-        l96Var.b(i, k96Var, false);
-        m();
-        this.u0 = 3;
-        l96Var.c(3, this.t0);
-        addView(l96Var, vxe.e(-2, -2, 51));
-        setClipChildren(false);
-        setClipToPadding(false);
-        k();
+    public w96(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
     @Override
-    public final n54 a() {
-        return new v96(this, getContext());
-    }
-
-    public int getColor() {
-        return this.t0;
-    }
-
-    @Override
-    public float getMaxScale() {
-        return 1.5f;
-    }
-
-    public int getNextType() {
-        int i = this.u0 + 1;
-        if (i == 4) {
-            return !this.v0 ? 1 : 0;
+    public final void run() {
+        gx8 gx8Var;
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                qw8 qw8Var = profileActivity.O;
+                if (qw8Var != null) {
+                    qw8Var.f1(14);
+                    profileActivity.k3(false);
+                    return;
+                }
+                return;
+            case 1:
+                qw8 qw8Var2 = profileActivity.O;
+                if (qw8Var2 != null) {
+                    qw8Var2.f1(14);
+                    profileActivity.k3(false);
+                    return;
+                }
+                return;
+            case 2:
+                ol.e3(new w96(profileActivity, (byte) 0), 200L);
+                return;
+            case 3:
+                ol.e3(new w96(profileActivity, (byte) 1), 200L);
+                return;
+            case 4:
+                RectF rectF = ProfileActivity.Z6;
+                TLRPC.UserFull userFull = profileActivity.w2;
+                if (userFull != null) {
+                    ol.g(t87.h0(userFull.note, false));
+                    b41.b0(profileActivity).i(pf6.M0(2131743833, null)).j();
+                    return;
+                }
+                return;
+            case 5:
+                RectF rectF2 = ProfileActivity.Z6;
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", profileActivity.e1);
+                bundle.putBoolean("focus_notes", true);
+                profileActivity.presentFragment(new yv2(bundle, profileActivity.A0));
+                return;
+            case 6:
+                RectF rectF3 = ProfileActivity.Z6;
+                profileActivity.d3(false);
+                return;
+            case 7:
+                RectF rectF4 = ProfileActivity.Z6;
+                profileActivity.presentFragment(new UserInfoActivity());
+                return;
+            case 8:
+                RectF rectF5 = ProfileActivity.Z6;
+                profileActivity.d3(true);
+                return;
+            case 9:
+                RectF rectF6 = ProfileActivity.Z6;
+                profileActivity.presentFragment(new ty7());
+                return;
+            case 10:
+                RectF rectF7 = ProfileActivity.Z6;
+                profileActivity.presentFragment(new ug6());
+                return;
+            case 11:
+                RectF rectF8 = ProfileActivity.Z6;
+                profileActivity.presentFragment(new wf1(null));
+                return;
+            case 12:
+                RectF rectF9 = ProfileActivity.Z6;
+                profileActivity.presentFragment(new UserInfoActivity());
+                return;
+            case 13:
+                RectF rectF10 = ProfileActivity.Z6;
+                profileActivity.presentFragment(new u8(3));
+                return;
+            case 14:
+                RectF rectF11 = ProfileActivity.Z6;
+                ?? obj = new Object();
+                obj.a = true;
+                profileActivity.showAsSheet(new PrivacyControlActivity(11, false), obj);
+                return;
+            case 15:
+                RectF rectF12 = ProfileActivity.Z6;
+                profileActivity.O2(true);
+                if (profileActivity.k2.isRunning()) {
+                    profileActivity.k2.cancel();
+                }
+                profileActivity.o3(1.0f);
+                return;
+            case 16:
+                RectF rectF13 = ProfileActivity.Z6;
+                profileActivity.E5.setVisibility(8);
+                return;
+            case 17:
+                RectF rectF14 = ProfileActivity.Z6;
+                profileActivity.Z3(false, false);
+                return;
+            case 18:
+                RectF rectF15 = ProfileActivity.Z6;
+                profileActivity.N1();
+                return;
+            case 19:
+                RectF rectF16 = ProfileActivity.Z6;
+                qw8 qw8Var3 = profileActivity.O;
+                if (qw8Var3 != null) {
+                    qw8Var3.N1(true);
+                    profileActivity.O.C1();
+                    return;
+                }
+                return;
+            case 20:
+                RectF rectF17 = ProfileActivity.Z6;
+                if (!profileActivity.a.e0() && (gx8Var = profileActivity.d) != null) {
+                    gx8Var.f();
+                    return;
+                }
+                return;
+            case 21:
+                RectF rectF18 = ProfileActivity.Z6;
+                profileActivity.z1();
+                return;
+            case 22:
+                RectF rectF19 = ProfileActivity.Z6;
+                profileActivity.Z3(false, false);
+                return;
+            case 23:
+                RectF rectF20 = ProfileActivity.Z6;
+                zg7 messagesController = profileActivity.getMessagesController();
+                long a = profileActivity.a();
+                messagesController.getClass();
+                TLRPC.TL_users_getUsers tL_users_getUsers = new TLRPC.TL_users_getUsers();
+                tL_users_getUsers.id.add(messagesController.o1(a));
+                ConnectionsManager.getInstance(messagesController.currentAccount).sendRequest(tL_users_getUsers, new kb7(messagesController, (byte) 3));
+                return;
+            case 24:
+                RectF rectF21 = ProfileActivity.Z6;
+                profileActivity.G2();
+                return;
+            case 25:
+                RectF rectF22 = ProfileActivity.Z6;
+                profileActivity.getSendMessagesHelper().q0(bda.b("/start", profileActivity.e1, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                return;
+            case 26:
+                RectF rectF23 = ProfileActivity.Z6;
+                profileActivity.getClass();
+                Bundle bundle2 = new Bundle();
+                bundle2.putLong("chat_id", profileActivity.f1);
+                bundle2.putLong("user_id", profileActivity.e1);
+                profileActivity.presentFragment(new c59(bundle2));
+                return;
+            case 27:
+                RectF rectF24 = ProfileActivity.Z6;
+                profileActivity.getClass();
+                profileActivity.presentFragment(new wf1(null));
+                return;
+            case 28:
+                profileActivity.k3(true);
+                return;
+            default:
+                profileActivity.k3(true);
+                return;
         }
-        return i;
-    }
-
-    @Override
-    public ra9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new Object();
-        }
-        float scaleX = viewGroup.getScaleX();
-        float scale = getScale();
-        float M = (gl.M(64.0f) / scaleX) + (scale * getMeasuredWidth());
-        float scale2 = getScale();
-        float M2 = (gl.M(64.0f) / scaleX) + (scale2 * getMeasuredHeight());
-        float e = nm9.e(M, 2.0f, getPositionX(), scaleX);
-        return new ra9(e, nm9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
-    }
-
-    @Override
-    public float getStickyPaddingBottom() {
-        return this.s0.h;
-    }
-
-    @Override
-    public float getStickyPaddingLeft() {
-        return this.s0.f;
-    }
-
-    @Override
-    public float getStickyPaddingRight() {
-        return this.s0.f;
-    }
-
-    @Override
-    public float getStickyPaddingTop() {
-        return this.s0.h;
-    }
-
-    public int getType() {
-        return this.u0;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        k();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        k();
-    }
-
-    public void setColor(int i) {
-        this.v0 = true;
-        this.t0 = i;
-    }
-
-    public void setMaxWidth(int i) {
-        this.s0.setMaxWidth(i);
-    }
-
-    public void setType(int i) {
-        this.u0 = i;
-        this.s0.c(i, this.t0);
     }
 }

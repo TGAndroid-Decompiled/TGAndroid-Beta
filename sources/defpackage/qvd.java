@@ -1,9 +1,30 @@
 package defpackage;
-public abstract class qvd {
-    public static final byte a(char c) {
-        if (c < '~') {
-            return lk1.b[c];
+public final class qvd extends vfc {
+    public static final Object c = new Object();
+    public Object b;
+
+    public qvd(Object obj) {
+        super((byte) 10);
+        this.b = obj;
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.b != c) {
+            return true;
         }
-        return (byte) 0;
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        Object obj = this.b;
+        Object obj2 = c;
+        if (obj != obj2) {
+            this.b = obj2;
+            return obj;
+        }
+        v95.m();
+        return null;
     }
 }

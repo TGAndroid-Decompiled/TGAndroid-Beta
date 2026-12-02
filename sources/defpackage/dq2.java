@@ -1,44 +1,42 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class dq2 implements pi7, mi7 {
-    public final int a;
-    public final long b;
-    public final boolean c;
-    public final kr7 d;
-    public final Object e;
+import android.os.Bundle;
+public final class dq2 implements Runnable {
+    public final byte a;
+    public final nq2 b;
 
-    public dq2(hd hdVar, e eVar, int i, long j, boolean z) {
-        this.d = hdVar;
-        this.e = eVar;
-        this.a = i;
-        this.b = j;
-        this.c = z;
+    public dq2(nq2 nq2Var, byte b) {
+        this.a = b;
+        this.b = nq2Var;
     }
 
     @Override
-    public final void i(boolean z) {
-        long j = this.b;
-        boolean z2 = this.c;
-        ((yk3) this.d).Z3(this.a, j, (TLRPC.Chat) this.e, z2, z);
-    }
-
-    @Override
-    public final void run(long j) {
-        e eVar = (e) this.e;
-        ((hd) this.d).dismiss();
-        if (j == 0) {
-            return;
+    public final void run() {
+        byte b = this.a;
+        nq2 nq2Var = this.b;
+        switch (b) {
+            case 0:
+                nq2Var.q1.d.f3.g1(1, nq2Var.K1.b);
+                nq2Var.h1.a(false, true);
+                nq2Var.p0 = true;
+                jt4 jt4Var = nq2Var.t1;
+                ol.u1(jt4Var.r);
+                jt4Var.r.clearFocus();
+                return;
+            case 1:
+                nq2Var.s1.d.f3.g1(1, nq2Var.K1.b);
+                nq2Var.i1.a(false, true);
+                nq2Var.p0 = true;
+                jt4 jt4Var2 = nq2Var.u1;
+                ol.u1(jt4Var2.r);
+                jt4Var2.r.clearFocus();
+                return;
+            default:
+                Bundle bundle = new Bundle();
+                bundle.putLong("community_id", nq2Var.k1);
+                nq2Var.p1.presentFragment(new np2(bundle));
+                nq2Var.dismiss();
+                return;
         }
-        fg7.s1(this.a).Z2(-j, this.b, false, this.c, new vy(eVar, j, (byte) 1));
-    }
-
-    public dq2(yk3 yk3Var, int i, TLRPC.Chat chat, long j, boolean z) {
-        this.d = yk3Var;
-        this.a = i;
-        this.e = chat;
-        this.b = j;
-        this.c = z;
     }
 }

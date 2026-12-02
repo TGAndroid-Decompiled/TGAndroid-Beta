@@ -1,32 +1,52 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-public final class i39 {
-    public static final i39[] f = new i39[4];
-    public final int a;
-    public TLRPC.TL_shareThemeBackdrops b;
-    public boolean c;
-    public boolean d;
-    public final ArrayList e = new ArrayList();
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class i39 extends c4 {
+    public static final Parcelable.Creator<i39> CREATOR = new egd((byte) 28);
+    public final l39 a;
+    public final r61 b;
 
-    public i39(int i) {
-        this.a = i;
-        String string = fg7.s1(i).Y3.getString("qrBackdrops", null);
-        if (!TextUtils.isEmpty(string)) {
+    public i39(String str, int i) {
+        v2f.h(str);
+        try {
+            this.a = l39.a(str);
             try {
-                SerializedData serializedData = new SerializedData(Utilities.v(string));
-                TLRPC.ShareThemeBackdrops TLdeserialize = TLRPC.ShareThemeBackdrops.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-                if (TLdeserialize instanceof TLRPC.TL_shareThemeBackdrops) {
-                    this.b = (TLRPC.TL_shareThemeBackdrops) TLdeserialize;
-                }
-                serializedData.cleanup();
-            } catch (Exception e) {
-                zd4.g(e, true);
+                this.b = r61.a(i);
+            } catch (q61 e) {
+                throw new IllegalArgumentException(e);
             }
+        } catch (k39 e2) {
+            throw new IllegalArgumentException(e2);
         }
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof i39) {
+            i39 i39Var = (i39) obj;
+            if (this.a.equals(i39Var.a) && this.b.equals(i39Var.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    public final String toString() {
+        return z00.j("PublicKeyCredentialParameters{\n type=", String.valueOf(this.a), ", \n algorithm=", String.valueOf(this.b), "\n }");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        this.a.getClass();
+        w4f.l(parcel, 2, "public-key");
+        w4f.i(parcel, 3, Integer.valueOf(this.b.a.a()));
+        w4f.s(parcel, r);
     }
 }

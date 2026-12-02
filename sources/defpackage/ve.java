@@ -1,26 +1,67 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.widget.EditText;
-public final class ve implements DialogInterface.OnDismissListener {
+import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+public final class ve implements md {
     public final byte a;
-    public final EditText b;
+    public final Activity b;
 
-    public ve(EditText editText, byte b) {
+    public ve(Activity activity, byte b) {
         this.a = b;
-        this.b = editText;
+        this.b = activity;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void n(pd pdVar, int i) {
         byte b = this.a;
-        EditText editText = this.b;
+        Activity activity = this.b;
         switch (b) {
             case 0:
-                gl.u1(editText);
-                return;
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    activity.startActivity(intent);
+                    return;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                    return;
+                }
+            case 1:
+                try {
+                    Intent intent2 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent2.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    activity.startActivity(intent2);
+                    return;
+                } catch (Exception e2) {
+                    ve4.g(e2, true);
+                    return;
+                }
+            case 2:
+                try {
+                    Intent intent3 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent3.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    activity.startActivity(intent3);
+                    return;
+                } catch (Exception e3) {
+                    ve4.g(e3, true);
+                    return;
+                }
+            case 3:
+                try {
+                    Intent intent4 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent4.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    activity.startActivity(intent4);
+                    return;
+                } catch (Exception e4) {
+                    ve4.g(e4, true);
+                    return;
+                }
             default:
-                gl.u1(editText);
+                Intent intent5 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                intent5.setData(Uri.fromParts("package", activity.getPackageName(), null));
+                activity.startActivity(intent5);
                 return;
         }
     }

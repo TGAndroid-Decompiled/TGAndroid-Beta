@@ -1,19 +1,26 @@
 package defpackage;
-public final class oy5 extends ky5 {
-    public final uy5 e;
+public abstract class oy5 {
+    public static final Integer a;
 
-    public oy5(uy5 uy5Var) {
-        this.e = uy5Var;
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final void l(Throwable th) {
-        this.e.v();
-        throw null;
+    static {
+        Integer num;
+        Object obj;
+        Integer num2 = null;
+        try {
+            obj = Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
+        } catch (Throwable unused) {
+        }
+        if (obj instanceof Integer) {
+            num = (Integer) obj;
+            if (num != null && num.intValue() > 0) {
+                num2 = num;
+            }
+            a = num2;
+        }
+        num = null;
+        if (num != null) {
+            num2 = num;
+        }
+        a = num2;
     }
 }

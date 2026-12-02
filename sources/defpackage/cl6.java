@@ -1,43 +1,29 @@
 package defpackage;
 
-import java.math.RoundingMode;
-public abstract class cl6 {
-    public static final int[] a;
+import android.view.View;
+public final class cl6 implements View.OnClickListener {
+    public final byte a = 0;
+    public final fl6 b;
 
-    static {
-        int[] iArr = new int[RoundingMode.values().length];
-        a = iArr;
-        try {
-            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+    public cl6(fl6 fl6Var) {
+        this.b = fl6Var;
+    }
+
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        fl6 fl6Var = this.b;
+        switch (b) {
+            case 0:
+                fl6Var.a();
+                return;
+            default:
+                fl6Var.a();
+                return;
         }
-        try {
-            a[RoundingMode.DOWN.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[RoundingMode.FLOOR.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[RoundingMode.UP.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[RoundingMode.CEILING.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[RoundingMode.HALF_DOWN.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[RoundingMode.HALF_UP.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        try {
-            a[RoundingMode.HALF_EVEN.ordinal()] = 8;
-        } catch (NoSuchFieldError unused8) {
-        }
+    }
+
+    public cl6(fl6 fl6Var, nz3 nz3Var) {
+        this.b = fl6Var;
     }
 }

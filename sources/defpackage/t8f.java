@@ -1,82 +1,24 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Point;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import java.io.FileOutputStream;
-import org.telegram.messenger.a;
-public abstract class t8f {
-    public static volatile File a;
+import java.util.Arrays;
+public final class t8f {
+    public final Float a;
 
-    public static File a(String str) {
-        File file = a;
-        if (file == null) {
-            file = new File(a.b.getCacheDir(), "wallpaper/image");
-            a = file;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        if (!file.exists()) {
-            file.mkdirs();
+        if (!(obj instanceof t8f)) {
+            return false;
         }
-        return new File(file, str);
+        t8f t8fVar = (t8f) obj;
+        if (q1f.a(null, null) && q1f.a(this.a, t8fVar.a) && q1f.a(null, null)) {
+            return true;
+        }
+        return false;
     }
 
-    public static Bitmap b(String str) {
-        File a2 = a(str);
-        Bitmap bitmap = null;
-        if (!a2.exists()) {
-            return null;
-        }
-        try {
-            bitmap = BitmapFactory.decodeFile(a2.getAbsolutePath());
-        } catch (Throwable th) {
-            zd4.g(th, true);
-        }
-        if (bitmap == null) {
-            a2.delete();
-        }
-        return bitmap;
-    }
-
-    public static String c(long j) {
-        StringBuilder o = zo8.o(j, "photo_", "_w");
-        ConcurrentHashMap concurrentHashMap = e1d.a;
-        Point point = gl.q;
-        o.append(Math.min(1440, Math.min(point.x, point.y)));
-        return o.toString();
-    }
-
-    public static void d(String str, Bitmap bitmap) {
-        boolean compress;
-        if (bitmap != null && !bitmap.isRecycled()) {
-            File a2 = a(str);
-            File parentFile = a2.getParentFile();
-            StringBuilder l = m00.l(str, ".");
-            l.append(Thread.currentThread().getId());
-            l.append(".tmp");
-            File file = new File(parentFile, l.toString());
-            try {
-                FileOutputStream fileOutputStream = new FileOutputStream(file);
-                if (bitmap.hasAlpha()) {
-                    compress = bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream);
-                } else {
-                    compress = bitmap.compress(Bitmap.CompressFormat.JPEG, 92, fileOutputStream);
-                }
-                if (!compress) {
-                    fileOutputStream.close();
-                } else {
-                    fileOutputStream.flush();
-                    fileOutputStream.getFD().sync();
-                    fileOutputStream.close();
-                    if (file.renameTo(a2)) {
-                    }
-                }
-            } finally {
-                try {
-                } finally {
-                }
-            }
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, this.a, null});
     }
 }

@@ -1,80 +1,578 @@
 package defpackage;
 
+import android.content.ContentProviderOperation;
+import android.content.Context;
+import android.content.OperationApplicationException;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.os.RemoteException;
+import android.provider.ContactsContract;
+import android.telephony.TelephonyManager;
+import android.text.TextUtils;
 import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.AdapterView;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-public final class up7 extends lh8 {
-    public final int a;
-    public final z77 b;
-    public final hq7 c;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.LaunchActivity;
+public final class up7 extends ky0 implements AdapterView.OnItemSelectedListener {
+    public String A1;
+    public final e B1;
+    public final int C1;
+    public final tp7 D1;
+    public final View E1;
+    public final tp7 F1;
+    public final ImageView G1;
+    public final di2 H1;
+    public final TextView I1;
+    public final LinearLayout J1;
+    public int K1;
+    public final cy0 L1;
+    public final TextView M1;
+    public final RadialProgressView N1;
+    public final FrameLayout O1;
+    public final TextView P1;
+    public String Q1;
+    public int R1;
+    public int S1;
+    public boolean T1;
+    public final LinearLayout h1;
+    public final hz7 i1;
+    public final hz7 j1;
+    public final FrameLayout k1;
+    public final View l1;
+    public final a61 m1;
+    public final hz7 n1;
+    public final iz7 o1;
+    public final na6 p1;
+    public final ArrayList q1;
+    public final HashMap r1;
+    public final HashMap s1;
+    public boolean t1;
+    public boolean u1;
+    public boolean v1;
+    public boolean w1;
+    public String x1;
+    public boolean y1;
+    public String z1;
 
-    public up7(hq7 hq7Var, int i, z77 z77Var) {
-        this.c = hq7Var;
-        this.a = i;
-        this.b = z77Var;
+    public up7(org.telegram.ui.ActionBar.e r25, android.content.Context r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.up7.<init>(org.telegram.ui.ActionBar.e, android.content.Context):void");
     }
 
-    @Override
-    public final sh8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ne0 ne0Var;
-        if (z77Var != null) {
-            hq7 hq7Var = this.c;
-            eq7[] eq7VarArr = hq7Var.b;
-            int length = eq7VarArr.length;
-            int i2 = 0;
+    public static String z0(LaunchActivity launchActivity, TLRPC.User user, String str) {
+        HashMap hashMap = new HashMap();
+        try {
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(launchActivity.getResources().getAssets().open("countries.txt")));
             while (true) {
-                if (i2 >= length) {
+                String readLine = bufferedReader.readLine();
+                if (readLine == null) {
                     break;
                 }
-                dq7 dq7Var = eq7VarArr[i2].g;
-                if (dq7Var != null && dq7Var.H) {
-                    for (int i3 = 0; i3 < dq7Var.getChildCount(); i3++) {
-                        View childAt = dq7Var.getChildAt(i3);
-                        if (childAt instanceof mb4) {
-                            mb4 mb4Var = (mb4) childAt;
-                            ArrayList<z77> media = mb4Var.getMedia();
-                            for (int i4 = 0; i4 < media.size(); i4++) {
-                                z77 z77Var2 = media.get(i4);
-                                if (z77Var2.e1() == z77Var.e1() && z77.B0(z77Var2.k) == z77.B0(z77Var.k)) {
-                                    ArrayList arrayList = mb4Var.G;
-                                    if (i4 >= 0 && i4 < arrayList.size()) {
-                                        ne0Var = (ne0) arrayList.get(i4);
-                                    } else {
-                                        ne0Var = null;
-                                    }
-                                    if (ne0Var != null && ne0Var.isAttachedToWindow() && ne0Var.getAlpha() > 0.0f) {
-                                        int[] iArr = new int[2];
-                                        ne0Var.getLocationInWindow(iArr);
-                                        sh8 sh8Var = new sh8();
-                                        sh8Var.b = iArr[0];
-                                        sh8Var.c = iArr[1];
-                                        sh8Var.d = dq7Var;
-                                        dq7Var.getLocationInWindow(iArr);
-                                        sh8Var.n = -iArr[1];
-                                        ImageReceiver imageReceiver = ne0Var.getImageReceiver();
-                                        sh8Var.a = imageReceiver;
-                                        sh8Var.e = imageReceiver.p();
-                                        sh8Var.h = sh8Var.a.z();
-                                        sh8Var.f = z77.B0(z77Var.k);
-                                        sh8Var.j = hq7Var.x0();
-                                        return sh8Var;
-                                    }
-                                }
-                            }
-                            continue;
-                        }
+                String[] split = readLine.split(";");
+                hashMap.put(split[0], split[2]);
+            }
+            bufferedReader.close();
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+        if (!str.startsWith("+")) {
+            if (user != null && !TextUtils.isEmpty(user.phone)) {
+                String str2 = user.phone;
+                for (int i = 4; i >= 1; i--) {
+                    String substring = str2.substring(0, i);
+                    if (((String) hashMap.get(substring)) != null) {
+                        return jg4.y("+", substring, str);
                     }
-                    continue;
                 }
-                i2++;
+            } else {
+                return "+".concat(str);
             }
         }
-        return null;
+        return str;
+    }
+
+    public final void A0(CharSequence charSequence) {
+        boolean isEmpty = TextUtils.isEmpty(charSequence);
+        cy0 cy0Var = this.L1;
+        if (isEmpty) {
+            ViewPropertyAnimator animate = cy0Var.animate();
+            j63 j63Var = j63.f;
+            animate.setInterpolator(j63Var).translationY(ol.M(30.0f)).setDuration(150L);
+            this.P1.animate().setInterpolator(j63Var).translationX(-ol.M(30.0f)).setDuration(150L);
+            this.D1.animate().setInterpolator(j63Var).translationX(-ol.M(30.0f)).setDuration(150L);
+            return;
+        }
+        cy0Var.animate().setInterpolator(ol.H).translationY(0.0f).setDuration(350L).start();
+        ViewPropertyAnimator animate2 = this.P1.animate();
+        j63 j63Var2 = j63.f;
+        animate2.setInterpolator(j63Var2).translationX(0.0f).setDuration(150L);
+        this.D1.animate().setInterpolator(j63Var2).translationX(0.0f).setDuration(150L);
+        this.L1.setText(charSequence);
+    }
+
+    public final void B0(java.lang.String r13, defpackage.d03 r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.up7.B0(java.lang.String, d03):void");
+    }
+
+    public final void C0(String str, boolean z) {
+        String country;
+        this.x1 = str;
+        this.y1 = z;
+        if (!TextUtils.isEmpty(str)) {
+            TLRPC.User f = ygc.h(this.a).f();
+            if (this.x1.startsWith("+")) {
+                this.D1.setText(this.x1.substring(1));
+            } else if (!this.y1 && f != null && !TextUtils.isEmpty(f.phone)) {
+                String str2 = f.phone;
+                int i = 4;
+                while (true) {
+                    if (i >= 1) {
+                        List list = (List) this.r1.get(str2.substring(0, i));
+                        if (list != null && list.size() > 0) {
+                            String str3 = ((d03) list.get(0)).c;
+                            this.D1.setText(str3);
+                            if (str3.endsWith("0") && this.x1.startsWith("0")) {
+                                this.x1 = this.x1.substring(1);
+                            }
+                        } else {
+                            i--;
+                        }
+                    } else {
+                        Context context = a.b;
+                        if (context != null) {
+                            country = ((TelephonyManager) context.getSystemService(TelephonyManager.class)).getSimCountryIso().toUpperCase(Locale.US);
+                        } else {
+                            country = Locale.getDefault().getCountry();
+                        }
+                        this.D1.setText(country);
+                        if (country.endsWith("0") && this.x1.startsWith("0")) {
+                            this.x1 = this.x1.substring(1);
+                        }
+                    }
+                }
+                this.F1.setText(this.x1);
+            } else {
+                this.D1.setText(this.x1);
+            }
+            this.x1 = null;
+        }
+    }
+
+    public final void D0(boolean z) {
+        float f;
+        ViewPropertyAnimator animate = this.J1.animate();
+        float f2 = 0.0f;
+        if (z) {
+            f = -ol.M(21.33f);
+        } else {
+            f = 0.0f;
+        }
+        ViewPropertyAnimator translationY = animate.translationY(f);
+        j63 j63Var = j63.h;
+        op8.t(translationY, j63Var, 420L);
+        ViewPropertyAnimator animate2 = this.k1.animate();
+        if (z) {
+            f2 = -ol.M(10.665f);
+        }
+        animate2.translationY(f2).setInterpolator(j63Var).setDuration(420L).start();
+    }
+
+    public final void E0(boolean z) {
+        int i;
+        float f;
+        int i2;
+        float f2;
+        float f3;
+        float f4;
+        boolean z2 = this.H1.a.q;
+        final boolean z3 = !z2;
+        float f5 = 0.0f;
+        int i3 = 0;
+        a61 a61Var = this.m1;
+        if (z) {
+            a61Var.setVisibility(0);
+            ViewPropertyAnimator animate = this.m1.animate();
+            if (!z2) {
+                f3 = 1.0f;
+            } else {
+                f3 = 0.0f;
+            }
+            ViewPropertyAnimator alpha = animate.alpha(f3);
+            j63 j63Var = j63.h;
+            alpha.setInterpolator(j63Var).setDuration(420L).withEndAction(new Runnable(this) {
+                public final up7 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    byte b = r3;
+                    boolean z4 = z3;
+                    up7 up7Var = this.b;
+                    switch (b) {
+                        case 0:
+                            if (!z4) {
+                                up7Var.m1.setVisibility(4);
+                                return;
+                            }
+                            return;
+                        case 1:
+                            if (!z4) {
+                                up7Var.l1.setVisibility(4);
+                                return;
+                            }
+                            return;
+                        default:
+                            if (z4) {
+                                up7Var.n1.setVisibility(4);
+                                return;
+                            }
+                            return;
+                    }
+                }
+            }).start();
+            this.l1.setVisibility(0);
+            ViewPropertyAnimator animate2 = this.l1.animate();
+            if (!z2) {
+                f4 = 1.0f;
+            } else {
+                f4 = 0.0f;
+            }
+            animate2.alpha(f4).setInterpolator(j63Var).setDuration(420L).withEndAction(new Runnable(this) {
+                public final up7 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    byte b = r3;
+                    boolean z4 = z3;
+                    up7 up7Var = this.b;
+                    switch (b) {
+                        case 0:
+                            if (!z4) {
+                                up7Var.m1.setVisibility(4);
+                                return;
+                            }
+                            return;
+                        case 1:
+                            if (!z4) {
+                                up7Var.l1.setVisibility(4);
+                                return;
+                            }
+                            return;
+                        default:
+                            if (z4) {
+                                up7Var.n1.setVisibility(4);
+                                return;
+                            }
+                            return;
+                    }
+                }
+            }).start();
+            this.n1.setVisibility(0);
+            ViewPropertyAnimator animate3 = this.n1.animate();
+            if (z2) {
+                f5 = 1.0f;
+            }
+            animate3.alpha(f5).setInterpolator(j63Var).setDuration(420L).withEndAction(new Runnable(this) {
+                public final up7 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override
+                public final void run() {
+                    byte b = r3;
+                    boolean z4 = z3;
+                    up7 up7Var = this.b;
+                    switch (b) {
+                        case 0:
+                            if (!z4) {
+                                up7Var.m1.setVisibility(4);
+                                return;
+                            }
+                            return;
+                        case 1:
+                            if (!z4) {
+                                up7Var.l1.setVisibility(4);
+                                return;
+                            }
+                            return;
+                        default:
+                            if (z4) {
+                                up7Var.n1.setVisibility(4);
+                                return;
+                            }
+                            return;
+                    }
+                }
+            }).start();
+            return;
+        }
+        a61Var.animate().cancel();
+        if (!z2) {
+            i = 0;
+        } else {
+            i = 4;
+        }
+        this.m1.setVisibility(i);
+        if (!z2) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        this.m1.setAlpha(f);
+        this.l1.animate().cancel();
+        if (!z2) {
+            i2 = 0;
+        } else {
+            i2 = 8;
+        }
+        this.l1.setVisibility(i2);
+        if (!z2) {
+            f2 = 1.0f;
+        } else {
+            f2 = 0.0f;
+        }
+        this.l1.setAlpha(f2);
+        this.n1.animate().cancel();
+        if (!z2) {
+            i3 = 4;
+        }
+        this.n1.setVisibility(i3);
+        if (z2) {
+            f5 = 1.0f;
+        }
+        this.n1.setAlpha(f5);
+    }
+
+    public final void F0(String str) {
+        if (this.R1 >= 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.R1, true);
+            this.R1 = -1;
+        }
+        boolean isEmpty = TextUtils.isEmpty(str);
+        na6 na6Var = this.p1;
+        ImageView imageView = this.G1;
+        if (isEmpty) {
+            op8.t(imageView.animate().scaleX(0.5f).scaleY(0.5f).alpha(0.0f), j63.h, 420L);
+            na6Var.setText("");
+            D0(true);
+            return;
+        }
+        op8.t(imageView.animate().scaleX(1.0f).scaleY(1.0f).alpha(1.0f), j63.h, 420L);
+        imageView.setImageDrawable(new sj2(ol.M(30.0f), ol.M(3.0f), xtb.v0(xtb.m5, this.H0)));
+        na6Var.setText("");
+        D0(true);
+        u65 u65Var = new u65(this, str, (byte) 11);
+        TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) ix2.r(this.a).l0.get(fc8.h(str, false));
+        if (tL_contact != null) {
+            TLRPC.User X1 = zg7.s1(this.a).X1(Long.valueOf(tL_contact.user_id));
+            if (X1 != null) {
+                u65Var.a(X1);
+                return;
+            } else {
+                pj7.a0(this.a).a.c(new uh7(this, tL_contact, u65Var, (byte) 8));
+                return;
+            }
+        }
+        TLRPC.TL_contacts_resolvePhone tL_contacts_resolvePhone = new TLRPC.TL_contacts_resolvePhone();
+        tL_contacts_resolvePhone.phone = fc8.h(str, false);
+        this.R1 = ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_resolvePhone, new rp7(this, u65Var, (byte) 0));
+    }
+
+    public final void G0() {
+        String replaceAll = (this.D1.getText().toString() + this.F1.getText().toString()).replaceAll("[^\\d]+", "");
+        boolean z = false;
+        for (int min = Math.min(3, replaceAll.length()); min >= 0; min--) {
+            String substring = replaceAll.substring(0, min);
+            List list = (List) this.r1.get(substring);
+            if (list != null && !list.isEmpty()) {
+                List list2 = (List) this.s1.get(substring);
+                if (list2 != null && !list2.isEmpty()) {
+                    Iterator it = list2.iterator();
+                    while (true) {
+                        if (!it.hasNext()) {
+                            break;
+                        }
+                        if (replaceAll.length() - min >= ((String) it.next()).replace(" ", "").length()) {
+                            z = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (z) {
+                break;
+            }
+        }
+        String str = this.Q1;
+        if (!z) {
+            if (!TextUtils.isEmpty(str)) {
+                this.Q1 = null;
+                F0(null);
+            }
+        } else if (!TextUtils.equals(str, replaceAll)) {
+            this.Q1 = replaceAll;
+            F0(replaceAll);
+        }
     }
 
     @Override
-    public final void Y(ov1 ov1Var) {
-        this.c.b1(ov1Var, this.a, this.b);
+    public final ArrayList P() {
+        ArrayList arrayList = new ArrayList();
+        int i = xtb.G6;
+        arrayList.add(new xub(this.i1, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, i));
+        arrayList.add(new xub(this.j1, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, i));
+        int i2 = xtb.k6;
+        arrayList.add(new xub(this.D1, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, i2));
+        int i3 = xtb.l6;
+        arrayList.add(new xub(this.D1, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, i3));
+        arrayList.add(new xub(this.F1, 8388608, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, xtb.H6));
+        arrayList.add(new xub(this.F1, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, i2));
+        arrayList.add(new xub(this.F1, 65568, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, i3));
+        return arrayList;
+    }
+
+    @Override
+    public final void dismiss() {
+        super.dismiss();
+        ol.e3(new np7(this, (byte) 0), 50L);
+    }
+
+    @Override
+    public final void l0() {
+        int themedColor;
+        super.l0();
+        try {
+            RadialProgressView radialProgressView = this.N1;
+            e eVar = this.B1;
+            if (radialProgressView != null && eVar != null) {
+                radialProgressView.setProgressColor(eVar.getThemedColor(xtb.Ji));
+            }
+            FrameLayout frameLayout = this.O1;
+            if (frameLayout != null && eVar != null && ((themedColor = eVar.getThemedColor(xtb.Fi)) != this.S1 || this.T1 != xtb.I.o())) {
+                this.T1 = xtb.I.o();
+                this.S1 = themedColor;
+                xtb.F1(frameLayout.getBackground(), themedColor, false);
+                xtb.F1(frameLayout.getBackground(), otb.b(themedColor), true);
+                frameLayout.invalidate();
+            }
+            ImageView imageView = this.G1;
+            if (imageView != null && (imageView.getDrawable() instanceof sj2)) {
+                ((sj2) imageView.getDrawable()).b(xtb.v0(xtb.m5, this.H0));
+                imageView.invalidate();
+            }
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void onItemSelected(AdapterView adapterView, View view, int i, long j) {
+        if (this.v1) {
+            this.v1 = false;
+            return;
+        }
+        this.t1 = true;
+        this.D1.setText(((d03) this.q1.get(i)).c);
+        this.t1 = false;
+    }
+
+    @Override
+    public final void show() {
+        super.show();
+        this.i1.getEditText().requestFocus();
+        this.i1.getEditText().setSelection(this.i1.getEditText().length());
+        ol.e3(new np7(this, (byte) 1), 50L);
+    }
+
+    @Override
+    public final void x(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(xtb.E7));
+        hashSet.add(Integer.valueOf(xtb.D7));
+        hashSet.add(Integer.valueOf(xtb.l6));
+        hashSet.add(Integer.valueOf(xtb.H6));
+    }
+
+    public final void y0() {
+        String str;
+        this.w1 = true;
+        ol.U3(this.M1, false, 0.5f, true, true);
+        ol.U3(this.N1, true, 0.5f, true, true);
+        String str2 = "+" + this.D1.getText().toString() + this.F1.getText().toString();
+        String obj = this.i1.getEditText().getText().toString();
+        String obj2 = this.j1.getEditText().getText().toString();
+        hz7 hz7Var = this.n1;
+        if (hz7Var.getVisibility() == 0) {
+            str = hz7Var.getEditText().getText().toString();
+        } else {
+            str = "";
+        }
+        TLRPC.TL_contacts_importContacts tL_contacts_importContacts = new TLRPC.TL_contacts_importContacts();
+        TLRPC.TL_inputPhoneContact tL_inputPhoneContact = new TLRPC.TL_inputPhoneContact();
+        tL_inputPhoneContact.first_name = obj;
+        tL_inputPhoneContact.last_name = obj2;
+        tL_inputPhoneContact.phone = str2;
+        if (!TextUtils.isEmpty(str)) {
+            tL_inputPhoneContact.flags |= 1;
+            TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+            tL_inputPhoneContact.note = tL_textWithEntities;
+            tL_textWithEntities.text = str;
+        }
+        tL_contacts_importContacts.contacts.add(tL_inputPhoneContact);
+        ConnectionsManager.getInstance(this.a).bindRequestToGuid(ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_importContacts, new fa5(this, tL_inputPhoneContact, tL_contacts_importContacts, (byte) 23), 2), this.C1);
+        if (this.H1.a.q) {
+            Context context = getContext();
+            ArrayList<ContentProviderOperation> arrayList = new ArrayList<>();
+            ContentProviderOperation.Builder newInsert = ContentProviderOperation.newInsert(ContactsContract.RawContacts.CONTENT_URI);
+            newInsert.withValue("account_type", null);
+            newInsert.withValue("account_name", null);
+            arrayList.add(newInsert.build());
+            Uri uri = ContactsContract.Data.CONTENT_URI;
+            ContentProviderOperation.Builder withValue = ContentProviderOperation.newInsert(uri).withValueBackReference("raw_contact_id", 0).withValue("mimetype", "vnd.android.cursor.item/name");
+            if (!TextUtils.isEmpty(obj)) {
+                withValue = withValue.withValue("data2", obj);
+            }
+            if (!TextUtils.isEmpty(obj2)) {
+                withValue = withValue.withValue("data2", obj2);
+            }
+            arrayList.add(withValue.build());
+            if (!str2.isEmpty()) {
+                arrayList.add(ContentProviderOperation.newInsert(uri).withValueBackReference("raw_contact_id", 0).withValue("mimetype", "vnd.android.cursor.item/phone_v2").withValue("data1", str2).withValue("data2", 2).build());
+            }
+            try {
+                context.getContentResolver().applyBatch("com.android.contacts", arrayList);
+            } catch (OperationApplicationException | RemoteException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    @Override
+    public final void onNothingSelected(AdapterView adapterView) {
     }
 }

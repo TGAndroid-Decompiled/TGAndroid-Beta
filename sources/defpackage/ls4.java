@@ -1,127 +1,66 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-public final class ls4 extends umc {
-    public static final nge h = new Object();
-    public final boolean e;
-    public final HashMap b = new HashMap();
-    public final HashMap c = new HashMap();
-    public final HashMap d = new HashMap();
-    public boolean f = false;
-    public boolean g = false;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.ui.Components.FragmentContextView;
+public final class ls4 extends z20 {
+    public final byte E;
+    public final Context F;
+    public final FragmentContextView G;
 
-    public ls4(boolean z) {
-        this.e = z;
+    public ls4(FragmentContextView fragmentContextView, Context context, Context context2, byte b) {
+        super(context);
+        this.E = b;
+        this.G = fragmentContextView;
+        this.F = context2;
     }
 
     @Override
-    public final void b() {
-        if (is4.K(3)) {
-            Log.d("FragmentManager", "onCleared called for " + this);
-        }
-        this.f = true;
-    }
-
-    public final void c(fr4 fr4Var, boolean z) {
-        if (is4.K(3)) {
-            Log.d("FragmentManager", "Clearing non-config state for " + fr4Var);
-        }
-        e(fr4Var.e, z);
-    }
-
-    public final void d(String str, boolean z) {
-        if (is4.K(3)) {
-            Log.d("FragmentManager", "Clearing non-config state for saved state of Fragment " + str);
-        }
-        e(str, z);
-    }
-
-    public final void e(String str, boolean z) {
-        HashMap hashMap = this.c;
-        ls4 ls4Var = (ls4) hashMap.get(str);
-        if (ls4Var != null) {
-            if (z) {
-                ArrayList arrayList = new ArrayList();
-                arrayList.addAll(ls4Var.c.keySet());
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ls4Var.d((String) obj, true);
+    public final TextView a() {
+        byte b = this.E;
+        FragmentContextView fragmentContextView = this.G;
+        Context context = this.F;
+        switch (b) {
+            case 0:
+                TextView textView = new TextView(context);
+                textView.setMaxLines(1);
+                textView.setLines(1);
+                textView.setSingleLine(true);
+                textView.setEllipsize(TextUtils.TruncateAt.END);
+                textView.setTextSize(1, 15.0f);
+                textView.setGravity(19);
+                stb stbVar = fragmentContextView.q0;
+                int i = fragmentContextView.U;
+                if (i != 0 && i != 2) {
+                    if (i == 4) {
+                        textView.setGravity(51);
+                        vub.X(textView, xtb.t7, stbVar);
+                        textView.setTypeface(ol.o());
+                        textView.setTextSize(1, 15.0f);
+                    } else if (i == 1 || i == 3) {
+                        textView.setGravity(19);
+                        vub.X(textView, xtb.A7, stbVar);
+                        textView.setTypeface(ol.o());
+                        textView.setTextSize(1, 14.0f);
+                    }
+                } else {
+                    textView.setGravity(19);
+                    textView.setTypeface(Typeface.DEFAULT);
+                    textView.setTextSize(1, 15.0f);
                 }
-            }
-            ls4Var.b();
-            hashMap.remove(str);
+                return textView;
+            default:
+                TextView textView2 = new TextView(context);
+                textView2.setMaxLines(1);
+                textView2.setLines(1);
+                textView2.setSingleLine(true);
+                textView2.setEllipsize(TextUtils.TruncateAt.END);
+                textView2.setGravity(3);
+                textView2.setTextSize(1, 13.0f);
+                vub.X(textView2, xtb.x7, fragmentContextView.q0);
+                return textView2;
         }
-        HashMap hashMap2 = this.d;
-        ymc ymcVar = (ymc) hashMap2.get(str);
-        if (ymcVar != null) {
-            ymcVar.a();
-            hashMap2.remove(str);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && ls4.class == obj.getClass()) {
-                ls4 ls4Var = (ls4) obj;
-                if (this.b.equals(ls4Var.b) && this.c.equals(ls4Var.c) && this.d.equals(ls4Var.d)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final void f(fr4 fr4Var) {
-        if (this.g) {
-            if (is4.K(2)) {
-                Log.v("FragmentManager", "Ignoring removeRetainedFragment as the state is already saved");
-            }
-        } else if (this.b.remove(fr4Var.e) != null && is4.K(2)) {
-            Log.v("FragmentManager", "Updating retained Fragments: Removed " + fr4Var);
-        }
-    }
-
-    public final int hashCode() {
-        int hashCode = this.c.hashCode();
-        return this.d.hashCode() + ((hashCode + (this.b.hashCode() * 31)) * 31);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("FragmentManagerViewModel{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append("} Fragments (");
-        Iterator it = this.b.values().iterator();
-        while (it.hasNext()) {
-            sb.append(it.next());
-            if (it.hasNext()) {
-                sb.append(", ");
-            }
-        }
-        sb.append(") Child Non Config (");
-        Iterator it2 = this.c.keySet().iterator();
-        while (it2.hasNext()) {
-            sb.append((String) it2.next());
-            if (it2.hasNext()) {
-                sb.append(", ");
-            }
-        }
-        sb.append(") ViewModelStores (");
-        Iterator it3 = this.d.keySet().iterator();
-        while (it3.hasNext()) {
-            sb.append((String) it3.next());
-            if (it3.hasNext()) {
-                sb.append(", ");
-            }
-        }
-        sb.append(')');
-        return sb.toString();
     }
 }

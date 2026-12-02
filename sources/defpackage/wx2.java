@@ -1,47 +1,36 @@
 package defpackage;
 
-import java.util.concurrent.CopyOnWriteArraySet;
-public final class wx2 implements bae {
-    public final byte a;
-    public Object b;
-    public volatile Object c;
+import android.content.ClipData;
+import android.view.ContentInfo;
+public final class wx2 implements xx2 {
+    public final ContentInfo a;
 
-    public wx2() {
-        this.a = (byte) 0;
-        this.b = new CopyOnWriteArraySet();
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 2:
-                Object obj = (bae) this.c;
-                if (obj == tk2.f) {
-                    obj = rw6.o("<supplier that returned ", String.valueOf(this.b), ">");
-                }
-                return rw6.o("Suppliers.memoize(", String.valueOf(obj), ")");
-            default:
-                return super.toString();
-        }
+    public wx2(ContentInfo contentInfo) {
+        contentInfo.getClass();
+        this.a = contentInfo;
     }
 
     @Override
-    public final Object zza() {
-        bae baeVar = (bae) this.c;
-        tk2 tk2Var = tk2.f;
-        if (baeVar != tk2Var) {
-            synchronized (this) {
-                if (((bae) this.c) != tk2Var) {
-                    Object zza = ((bae) this.c).zza();
-                    this.b = zza;
-                    this.c = tk2Var;
-                    return zza;
-                }
-            }
-        }
-        return this.b;
+    public final int a() {
+        return this.a.getFlags();
     }
 
-    public wx2(byte b) {
-        this.a = b;
+    @Override
+    public final ClipData b() {
+        return this.a.getClip();
+    }
+
+    @Override
+    public final ContentInfo e() {
+        return this.a;
+    }
+
+    @Override
+    public final int f() {
+        return this.a.getSource();
+    }
+
+    public final String toString() {
+        return "ContentInfoCompat{" + this.a + "}";
     }
 }

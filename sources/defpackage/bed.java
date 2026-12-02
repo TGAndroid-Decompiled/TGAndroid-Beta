@@ -1,62 +1,135 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-public final class bed extends s25 {
-    public final Bundle F;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class bed extends ldd {
+    public final TaskCompletionSource b;
+    public final byte c;
+    public final Object d;
 
-    public bed(df4 df4Var, z25 z25Var, a35 a35Var, Context context, Looper looper) {
-        super(212, df4Var, z25Var, a35Var, context, looper);
-        this.F = new Bundle();
+    public bed(wb6 wb6Var, TaskCompletionSource taskCompletionSource) {
+        this(4, taskCompletionSource);
+        this.c = (byte) 1;
+        this.d = wb6Var;
     }
 
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void a(Status status) {
+        this.b.trySetException(new no(status));
+    }
+
+    @Override
+    public final void b(RuntimeException runtimeException) {
+        this.b.trySetException(runtimeException);
+    }
+
+    @Override
+    public final void c(qib qibVar, boolean z) {
+        byte b = this.c;
+    }
+
+    @Override
+    public final void d(ddd dddVar) {
+        try {
+            k(dddVar);
+        } catch (DeadObjectException e) {
+            a(ged.e(e));
+            throw e;
+        } catch (RemoteException e2) {
+            a(ged.e(e2));
+        } catch (RuntimeException e3) {
+            this.b.trySetException(e3);
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.identity.internal.ISignInService");
-        if (queryLocalInterface instanceof ved) {
-            return (ved) queryLocalInterface;
+    }
+
+    @Override
+    public final bb4[] f(ddd dddVar) {
+        byte b = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                return ((pdd) obj).a.b;
+            default:
+                pdd pddVar = (pdd) dddVar.f.get((wb6) obj);
+                if (pddVar == null) {
+                    return null;
+                }
+                return pddVar.a.b;
         }
-        return new o9d(iBinder, "com.google.android.gms.auth.api.identity.internal.ISignInService", (byte) 2);
     }
 
     @Override
-    public final ga4[] f() {
-        return pod.b;
+    public final boolean g(ddd dddVar) {
+        byte b = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                return ((pdd) obj).a.c;
+            default:
+                pdd pddVar = (pdd) dddVar.f.get((wb6) obj);
+                if (pddVar != null && pddVar.a.c) {
+                    return true;
+                }
+                return false;
+        }
     }
 
     @Override
-    public final Bundle h() {
-        return this.F;
+    public final int h(ddd dddVar) {
+        byte b = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                return ((pdd) obj).a.d;
+            default:
+                pdd pddVar = (pdd) dddVar.f.get((wb6) obj);
+                if (pddVar != null) {
+                    return pddVar.a.d;
+                }
+                return -1;
+        }
     }
 
-    @Override
-    public final int i() {
-        return 17895000;
+    public final void k(ddd dddVar) {
+        switch (this.c) {
+            case 0:
+                pdd pddVar = (pdd) this.d;
+                qdd qddVar = pddVar.a;
+                qddVar.e.a.accept(dddVar.b, this.b);
+                wb6 wb6Var = qddVar.a.b;
+                if (wb6Var != null) {
+                    dddVar.f.put(wb6Var, pddVar);
+                    return;
+                }
+                return;
+            default:
+                pdd pddVar2 = (pdd) dddVar.f.remove((wb6) this.d);
+                if (pddVar2 != null) {
+                    ((qe9) pddVar2.b.c).b.accept(dddVar.b, this.b);
+                    pddVar2.a.a.b = null;
+                    return;
+                }
+                this.b.trySetResult(Boolean.FALSE);
+                return;
+        }
     }
 
-    @Override
-    public final String l() {
-        return "com.google.android.gms.auth.api.identity.internal.ISignInService";
+    public bed(int i, TaskCompletionSource taskCompletionSource) {
+        super(i);
+        this.b = taskCompletionSource;
     }
 
-    @Override
-    public final String n() {
-        return "com.google.android.gms.auth.api.identity.service.signin.START";
+    public bed(pdd pddVar, TaskCompletionSource taskCompletionSource) {
+        this(3, taskCompletionSource);
+        this.c = (byte) 0;
+        this.d = pddVar;
     }
 
-    @Override
-    public final boolean p() {
-        return true;
+    private final void i(qib qibVar, boolean z) {
     }
 
-    @Override
-    public final boolean x() {
-        return true;
+    private final void j(qib qibVar, boolean z) {
     }
 }

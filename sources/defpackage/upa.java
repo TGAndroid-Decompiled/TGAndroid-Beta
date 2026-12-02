@@ -1,8 +1,16 @@
 package defpackage;
-public interface upa {
-    float c0();
 
-    int h0();
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class upa extends c4 {
+    public static final Parcelable.Creator<upa> CREATOR = new egd((byte) 22);
+    public ArrayList a;
 
-    void s(boolean z);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.n(parcel, 1, this.a);
+        w4f.s(parcel, r);
+    }
 }

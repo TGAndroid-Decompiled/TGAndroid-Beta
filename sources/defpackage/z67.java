@@ -1,6 +1,6 @@
 package defpackage;
-
-import android.graphics.Canvas;
 public interface z67 {
-    void a(Canvas canvas);
+    void a(h67 h67Var);
+
+    h67 getItemData();
 }

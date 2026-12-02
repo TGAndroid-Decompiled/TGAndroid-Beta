@@ -1,61 +1,35 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-import android.graphics.Rect;
-import android.graphics.drawable.NinePatchDrawable;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import org.telegram.messenger.a;
 public abstract class k0f {
-    public static NinePatchDrawable a(Bitmap bitmap, Rect rect, int i, int i2) {
-        if (bitmap != null) {
-            if (!bitmap.isRecycled()) {
-                if (i >= 0 && i < bitmap.getWidth() && i2 >= 0 && i2 < bitmap.getHeight()) {
-                    return new NinePatchDrawable(a.b.getResources(), bitmap, c(i, i + 1, i2, i2 + 1, rect.left, rect.top, rect.right, rect.bottom, bitmap.getPixel(i, i2)).array(), rect, null);
+    public static fl8 a(fl8 fl8Var, fl8 fl8Var2) {
+        if (fl8Var != null) {
+            dn4 dn4Var = fl8Var.a;
+            if (fl8Var2 != null) {
+                el8 el8Var = new el8();
+                for (int i = 0; i < dn4Var.a.size(); i++) {
+                    if (fl8Var2.a(dn4Var.a(i))) {
+                        el8Var.a.b(dn4Var.a(i));
+                    }
                 }
-                StringBuilder o = et2.o("center pixel is outside bitmap: (", i, ", ", i2, ") for ");
-                o.append(bitmap.getWidth());
-                o.append("x");
-                u5d.h(bitmap.getHeight(), o);
-                return null;
+                return el8Var.b();
             }
-            te6.i("bitmap is recycled");
-            return null;
         }
-        te6.i("bitmap == null");
-        return null;
+        return fl8.b;
     }
 
-    public static android.graphics.drawable.NinePatchDrawable b(android.graphics.Bitmap[] r39, int r40, float[] r41, float r42, int r43, float r44, int r45) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k0f.b(android.graphics.Bitmap[], int, float[], float, int, float, int):android.graphics.drawable.NinePatchDrawable");
-    }
-
-    public static ByteBuffer c(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {
-        ByteBuffer order = ByteBuffer.allocate(84).order(ByteOrder.nativeOrder());
-        order.put((byte) 1);
-        order.put((byte) 2);
-        order.put((byte) 2);
-        order.put((byte) 9);
-        order.putInt(0);
-        order.putInt(0);
-        order.putInt(i5);
-        order.putInt(i7);
-        order.putInt(i6);
-        order.putInt(i8);
-        order.putInt(0);
-        order.putInt(i);
-        order.putInt(i2);
-        order.putInt(i3);
-        order.putInt(i4);
-        order.putInt(1);
-        order.putInt(1);
-        order.putInt(1);
-        order.putInt(1);
-        order.putInt(i9);
-        order.putInt(1);
-        order.putInt(1);
-        order.putInt(1);
-        order.putInt(1);
-        return order;
+    public static void b(jl8 jl8Var, v07 v07Var) {
+        int i = v07Var.b;
+        long j = v07Var.c;
+        js5 js5Var = v07Var.a;
+        if (i == -1) {
+            if (jl8Var.m0(20)) {
+                jl8Var.N0(js5Var);
+            } else if (!js5Var.isEmpty()) {
+                jl8Var.D0((cx6) js5Var.get(0));
+            }
+        } else if (jl8Var.m0(20)) {
+            jl8Var.T(js5Var, v07Var.b, j);
+        } else if (!js5Var.isEmpty()) {
+            jl8Var.r((cx6) js5Var.get(0), j);
+        }
     }
 }

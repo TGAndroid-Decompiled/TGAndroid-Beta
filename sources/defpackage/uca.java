@@ -1,38 +1,76 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import androidx.recyclerview.widget.RecyclerView;
-public final class uca extends pc9 {
-    public final xx1 a;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import org.telegram.tgnet.TLRPC;
+public final class uca {
+    public String a;
+    public TLRPC.InputPeer g;
+    public long h;
+    public long i;
+    public long j;
+    public long k;
+    public int l;
+    public double m;
+    public long n;
+    public long o;
+    public final dda q;
+    public ArrayList b = new ArrayList();
+    public final HashSet c = new HashSet();
+    public final HashMap d = new HashMap();
+    public final HashMap e = new HashMap();
+    public final ArrayList f = new ArrayList();
+    public int p = Integer.MAX_VALUE;
 
-    public uca(xx1 xx1Var) {
-        this.a = xx1Var;
+    public uca(dda ddaVar) {
+        this.q = ddaVar;
     }
 
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        boolean z;
-        float f;
-        xx1 xx1Var = this.a;
-        View view = xx1Var.u;
-        if (xx1Var.w.H0() != 0) {
-            z = true;
-        } else {
-            z = false;
+    public final void a(String str, long j, float f) {
+        this.d.put(str, Float.valueOf(f));
+        Long valueOf = Long.valueOf(j);
+        HashMap hashMap = this.e;
+        hashMap.put(str, valueOf);
+        this.i = 0L;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            this.i = ((Long) entry.getValue()).longValue() + this.i;
         }
-        Boolean bool = xx1Var.x;
-        if (bool != null && z == bool.booleanValue()) {
-            return;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (!str.equals(this.a)) {
+            long j2 = this.i;
+            long j3 = this.o;
+            if (j2 != j3) {
+                long j4 = this.n;
+                if (elapsedRealtime != j4) {
+                    double d = (j2 - j3) / ((elapsedRealtime - j4) / 1000.0d);
+                    double d2 = this.m;
+                    if (d2 == 0.0d) {
+                        this.m = d;
+                    } else {
+                        d = (d * 0.01d) + (0.99d * d2);
+                        this.m = d;
+                    }
+                    this.p = (int) (((this.h - j2) * 1000) / d);
+                    this.o = j2;
+                    this.n = elapsedRealtime;
+                }
+            }
         }
-        view.animate().cancel();
-        ViewPropertyAnimator animate = view.animate();
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
+        int i = (int) ((((float) this.i) / ((float) this.h)) * 100.0f);
+        if (this.l != i) {
+            this.l = i;
+            this.q.getNotificationCenter().k(es7.v1, Long.valueOf(this.j));
         }
-        animate.alpha(f).setDuration(150L).start();
-        xx1Var.x = Boolean.valueOf(z);
+    }
+
+    public final void b(int i) {
+        dda ddaVar = this.q;
+        if (i == 100) {
+            ddaVar.E.l(this.j);
+        }
+        ddaVar.getNotificationCenter().k(es7.v1, Long.valueOf(this.j));
     }
 }

@@ -1,18 +1,35 @@
 package defpackage;
-public final class pw5 extends ky5 {
-    public final st4 e;
 
-    public pw5(st4 st4Var) {
-        this.e = st4Var;
+import org.telegram.tgnet.TLRPC;
+public final class pw5 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+
+    public pw5(TLRPC.TL_error tL_error, bw1 bw1Var, TLRPC.User user) {
+        this.a = (byte) 3;
+        this.b = tL_error;
+        this.d = bw1Var;
+        this.c = user;
     }
 
     @Override
-    public final boolean k() {
-        return false;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pw5.run():void");
     }
 
-    @Override
-    public final void l(Throwable th) {
-        this.e.invoke(th);
+    public pw5(Object obj, Object obj2, Object obj3, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = obj2;
+        this.b = obj3;
+    }
+
+    public pw5(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 }

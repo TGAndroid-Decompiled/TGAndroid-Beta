@@ -1,45 +1,121 @@
 package defpackage;
 
-import android.graphics.PointF;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class zua {
-    public static final Pattern a = Pattern.compile("\\{([^}]*)\\}");
-    public static final Pattern b;
-    public static final Pattern c;
-    public static final Pattern d;
+import java.util.Iterator;
+public final class zua implements Iterator {
+    public String b;
+    public final CharSequence c;
+    public final al1 d;
+    public final v59 h;
+    public int a = 2;
+    public int e = 0;
+    public int f = Integer.MAX_VALUE;
 
-    static {
-        String str = mhc.a;
-        Locale locale = Locale.US;
-        b = Pattern.compile(String.format(locale, "\\\\pos\\((%1$s),(%1$s)\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        c = Pattern.compile(String.format(locale, "\\\\move\\(%1$s,%1$s,(%1$s),(%1$s)(?:,%1$s,%1$s)?\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        d = Pattern.compile("\\\\an(\\d+)");
+    public zua(v59 v59Var, tp4 tp4Var, CharSequence charSequence) {
+        this.h = v59Var;
+        this.d = (al1) tp4Var.b;
+        this.c = charSequence;
     }
 
-    public static PointF a(String str) {
-        String group;
-        String group2;
-        Matcher matcher = b.matcher(str);
-        Matcher matcher2 = c.matcher(str);
-        boolean find = matcher.find();
-        boolean find2 = matcher2.find();
-        if (find) {
-            if (find2) {
-                bld.e("SsaStyle.Overrides", "Override has both \\pos(x,y) and \\move(x1,y1,x2,y2); using \\pos values. override='" + str + "'");
-            }
-            group = matcher.group(1);
-            group2 = matcher.group(2);
-        } else if (find2) {
-            group = matcher2.group(1);
-            group2 = matcher2.group(2);
+    @Override
+    public final boolean hasNext() {
+        boolean z;
+        String str;
+        int i;
+        if (this.a != 4) {
+            z = true;
         } else {
-            return null;
+            z = false;
         }
-        group.getClass();
-        float parseFloat = Float.parseFloat(group.trim());
-        group2.getClass();
-        return new PointF(parseFloat, Float.parseFloat(group2.trim()));
+        w2f.p(z);
+        int F = op8.F(this.a);
+        if (F == 0) {
+            return true;
+        }
+        if (F != 2) {
+            this.a = 4;
+            int i2 = this.e;
+            while (true) {
+                int i3 = this.e;
+                if (i3 != -1) {
+                    dl1 dl1Var = (dl1) this.h.b;
+                    CharSequence charSequence = this.c;
+                    int length = charSequence.length();
+                    w2f.m(i3, length);
+                    while (true) {
+                        if (i3 < length) {
+                            if (dl1Var.b(charSequence.charAt(i3))) {
+                                break;
+                            }
+                            i3++;
+                        } else {
+                            i3 = -1;
+                            break;
+                        }
+                    }
+                    if (i3 == -1) {
+                        i3 = charSequence.length();
+                        this.e = -1;
+                        i = -1;
+                    } else {
+                        i = i3 + 1;
+                        this.e = i;
+                    }
+                    if (i == i2) {
+                        int i4 = i + 1;
+                        this.e = i4;
+                        if (i4 > charSequence.length()) {
+                            this.e = -1;
+                        }
+                    } else {
+                        al1 al1Var = this.d;
+                        if (i2 < i3) {
+                            charSequence.charAt(i2);
+                            al1Var.getClass();
+                            charSequence.charAt(i3 - 1);
+                            al1Var.getClass();
+                        }
+                        int i5 = this.f;
+                        if (i5 == 1) {
+                            i3 = charSequence.length();
+                            this.e = -1;
+                            if (i3 > i2) {
+                                charSequence.charAt(i3 - 1);
+                                al1Var.getClass();
+                            }
+                        } else {
+                            this.f = i5 - 1;
+                        }
+                        str = charSequence.subSequence(i2, i3).toString();
+                    }
+                } else {
+                    this.a = 3;
+                    str = null;
+                    break;
+                }
+            }
+            this.b = str;
+            if (this.a != 3) {
+                this.a = 1;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            this.a = 2;
+            String str = this.b;
+            this.b = null;
+            return str;
+        }
+        v95.m();
+        return null;
+    }
+
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException();
     }
 }

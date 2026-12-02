@@ -1,15 +1,11 @@
 package defpackage;
 
-import java.net.Socket;
-public final class i4d {
-    public final int a;
-    public final Socket b;
-    public long c = 4194304;
-    public long d = 4194304;
-    public boolean e;
-
-    public i4d(int i, Socket socket) {
-        this.a = i;
-        this.b = socket;
-    }
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public final class i4d extends TLRPC.Photo {
+    public j4d a;
+    public String b;
+    public final HashSet c = new HashSet();
+    public int d;
+    public int e;
 }

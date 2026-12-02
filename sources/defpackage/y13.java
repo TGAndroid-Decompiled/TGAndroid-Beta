@@ -1,25 +1,6 @@
 package defpackage;
-public final class y13 extends z13 {
-    public y13(CharSequence charSequence, byte b) {
-        super(charSequence, "androidx.credentials.TYPE_CREATE_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
-        switch (b) {
-            case 2:
-                super(charSequence, "android.credentials.CreateCredentialException.TYPE_UNKNOWN");
-                return;
-            case 3:
-                super(charSequence, "androidx.credentials.TYPE_CREATE_CREDENTIAL_UNSUPPORTED_EXCEPTION");
-                return;
-            default:
-                return;
-        }
-    }
 
-    public y13(CharSequence charSequence, String str) {
-        super(charSequence, str);
-        if (str.length() > 0) {
-            return;
-        }
-        te6.i("type must not be empty");
-        throw null;
-    }
+import java.nio.charset.Charset;
+public abstract class y13 {
+    public static final Charset a = Charset.forName("UTF-8");
 }

@@ -1,9 +1,8 @@
 package defpackage;
 
-import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_chatlists;
 public final class cg7 {
-    public ArrayList a;
-    public Integer b;
-    public long c;
-    public boolean d;
+    public boolean a;
+    public long b;
+    public TL_chatlists.TL_chatlists_chatlistUpdates c;
 }

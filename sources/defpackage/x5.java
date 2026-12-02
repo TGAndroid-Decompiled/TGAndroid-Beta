@@ -24,10 +24,10 @@ public final class x5 extends AnimatorListenerAdapter {
     @Override
     public final void onAnimationEnd(Animator animator) {
         float f;
-        iy1 iy1Var;
-        yc2 yc2Var;
+        vy1 vy1Var;
+        ld2 ld2Var;
         ViewGroup viewGroup;
-        q97 q97Var;
+        ka7 ka7Var;
         byte b = this.a;
         boolean z = this.c;
         boolean z2 = this.b;
@@ -37,7 +37,7 @@ public final class x5 extends AnimatorListenerAdapter {
             case 0:
                 ArrayList arrayList = (ArrayList) obj;
                 a aVar = (a) callback;
-                era[] eraVarArr = aVar.n;
+                ura[] uraVarArr = aVar.n;
                 for (int i = 0; i < arrayList.size(); i++) {
                     View view = (View) arrayList.get(i);
                     if (z2) {
@@ -48,72 +48,72 @@ public final class x5 extends AnimatorListenerAdapter {
                     }
                 }
                 if (z2 && !z) {
-                    era eraVar = eraVarArr[0];
-                    if (eraVar != null) {
-                        eraVar.setVisibility(8);
+                    ura uraVar = uraVarArr[0];
+                    if (uraVar != null) {
+                        uraVar.setVisibility(8);
                     }
-                    era eraVar2 = eraVarArr[1];
-                    if (eraVar2 != null) {
-                        eraVar2.setVisibility(8);
+                    ura uraVar2 = uraVarArr[1];
+                    if (uraVar2 != null) {
+                        uraVar2.setVisibility(8);
                     }
                 }
-                ne0 ne0Var = aVar.f;
-                if (ne0Var != null && !z2) {
-                    ne0Var.setVisibility(8);
+                af0 af0Var = aVar.f;
+                if (af0Var != null && !z2) {
+                    af0Var.setVisibility(8);
                     return;
                 }
                 return;
             default:
                 Runnable runnable = (Runnable) obj;
-                z97 z97Var = (z97) callback;
-                v97 v97Var = z97Var.K;
+                ta7 ta7Var = (ta7) callback;
+                pa7 pa7Var = ta7Var.K;
                 if (z2) {
                     f = 1.0f;
                 } else {
                     f = 0.0f;
                 }
-                z97Var.E = f;
-                z97Var.x = false;
-                z97Var.y = false;
-                z97Var.H.setAlpha(f);
+                ta7Var.E = f;
+                ta7Var.x = false;
+                ta7Var.y = false;
+                ta7Var.H.setAlpha(f);
                 if (z2) {
-                    z97Var.w = false;
-                    z97Var.s = false;
+                    ta7Var.w = false;
+                    ta7Var.s = false;
                 }
-                iy1 iy1Var2 = z97Var.S;
-                if (iy1Var2 != null) {
-                    iy1Var2.setAlpha(1.0f);
+                vy1 vy1Var2 = ta7Var.S;
+                if (vy1Var2 != null) {
+                    vy1Var2.setAlpha(1.0f);
                 }
-                wj4 wj4Var = z97Var.m0;
-                if (wj4Var != null && !z2) {
-                    wj4Var.I(false);
+                qk4 qk4Var = ta7Var.m0;
+                if (qk4Var != null && !z2) {
+                    qk4Var.I(false);
                 }
-                yc2 yc2Var2 = z97Var.v0;
-                if (yc2Var2 != null) {
-                    yc2Var2.setVisibility(0);
+                ld2 ld2Var2 = ta7Var.v0;
+                if (ld2Var2 != null) {
+                    ld2Var2.setVisibility(0);
                 }
-                if (!z97Var.r) {
-                    z97Var.o(false, 1.0f);
+                if (!ta7Var.r) {
+                    ta7Var.o(false, 1.0f);
                 }
-                if (!z2 && (q97Var = z97Var.X) != null) {
-                    q97Var.setAlpha(0.0f);
+                if (!z2 && (ka7Var = ta7Var.X) != null) {
+                    ka7Var.setAlpha(0.0f);
                 }
-                if (!z && (viewGroup = z97Var.Z) != null) {
-                    viewGroup.setAlpha(z97Var.E);
+                if (!z && (viewGroup = ta7Var.Z) != null) {
+                    viewGroup.setAlpha(ta7Var.E);
                 }
-                v97Var.invalidate();
-                v97Var.setAlpha(z97Var.E);
-                z97Var.F.invalidate();
-                z97Var.G.invalidate();
+                pa7Var.invalidate();
+                pa7Var.setAlpha(ta7Var.E);
+                ta7Var.F.invalidate();
+                ta7Var.G.invalidate();
                 if (runnable != null) {
-                    if (!z2 && (yc2Var = z97Var.v0) != null && yc2Var.isAttachedToWindow()) {
-                        z97Var.v0.post(runnable);
+                    if (!z2 && (ld2Var = ta7Var.v0) != null && ld2Var.isAttachedToWindow()) {
+                        ta7Var.v0.post(runnable);
                         return;
-                    } else if (!z2 && (iy1Var = z97Var.S) != null && iy1Var.isAttachedToWindow()) {
-                        z97Var.S.post(runnable);
+                    } else if (!z2 && (vy1Var = ta7Var.S) != null && vy1Var.isAttachedToWindow()) {
+                        ta7Var.S.post(runnable);
                         return;
                     } else {
-                        gl.d3(runnable);
+                        ol.d3(runnable);
                         return;
                     }
                 }
@@ -121,8 +121,8 @@ public final class x5 extends AnimatorListenerAdapter {
         }
     }
 
-    public x5(z97 z97Var, boolean z, boolean z2, Runnable runnable) {
-        this.e = z97Var;
+    public x5(ta7 ta7Var, boolean z, boolean z2, Runnable runnable) {
+        this.e = ta7Var;
         this.b = z;
         this.c = z2;
         this.d = runnable;

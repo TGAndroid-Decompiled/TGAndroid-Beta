@@ -1,4 +1,7 @@
 package defpackage;
-public interface lx {
-    bb6 apply(Object obj);
+
+import org.telegram.tgnet.tl.TL_iv;
+public final class lx extends TL_iv.PageBlock {
+    public TL_iv.pageBlockRelatedArticles a;
+    public int b;
 }

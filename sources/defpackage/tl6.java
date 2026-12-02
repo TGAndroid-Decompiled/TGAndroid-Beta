@@ -1,37 +1,71 @@
 package defpackage;
 
-import android.util.Base64InputStream;
-import java.io.BufferedInputStream;
-import java.io.File;
-import java.io.FilterInputStream;
-import java.util.HashMap;
-public final class tl6 {
-    public final HashMap a = new HashMap();
-    public File b;
-    public long c;
-    public long d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.text.TextPaint;
+import android.view.View;
+import java.util.HashSet;
+public final class tl6 extends View implements ptb {
+    public final TextPaint a;
+    public final Paint b;
+    public final String c;
+    public final Rect d;
+    public View e;
 
-    public final FilterInputStream a() {
-        String str;
-        BufferedInputStream bufferedInputStream = new BufferedInputStream(new sl6(this.c, this.d, this.b));
-        HashMap hashMap = this.a;
-        ul6 ul6Var = (ul6) hashMap.get("content-transfer-encoding");
-        String str2 = null;
-        if (ul6Var == null) {
-            str = null;
+    public tl6(Context context) {
+        super(context);
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        this.b = new Paint(1);
+        this.d = new Rect();
+        this.c = pf6.M0(2131748470, null);
+        textPaint.setTextSize(ol.M(14.0f));
+        updateColors();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        super.onDraw(canvas);
+        View view = this.e;
+        Rect rect = this.d;
+        if (view != null) {
+            M = ((((getWidth() - rect.width()) - ol.M(8.0f)) - this.e.getPaddingLeft()) - this.e.getPaddingRight()) / 2.0f;
         } else {
-            str = ul6Var.a;
+            M = ol.M(64.0f);
         }
-        if ("base64".equals(str)) {
-            return new Base64InputStream(bufferedInputStream, 0);
+        Paint paint = this.b;
+        canvas.drawLine((((getWidth() - rect.width()) / 2.0f) - ol.M(8.0f)) - M, getHeight() / 2.0f, ((getWidth() - rect.width()) / 2.0f) - ol.M(8.0f), getHeight() / 2.0f, paint);
+        canvas.drawLine(((rect.width() + getWidth()) / 2.0f) + ol.M(8.0f), getHeight() / 2.0f, ((rect.width() + getWidth()) / 2.0f) + ol.M(8.0f) + M, getHeight() / 2.0f, paint);
+        int height = getHeight();
+        canvas.drawText(this.c, (getWidth() - rect.width()) / 2.0f, (rect.height() + height) / 2.0f, this.a);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        View view = this.e;
+        if (view != null) {
+            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(view.getMeasuredWidth()), 1073741824);
         }
-        ul6 ul6Var2 = (ul6) hashMap.get("content-transfer-encoding");
-        if (ul6Var2 != null) {
-            str2 = ul6Var2.a;
-        }
-        if ("quoted-printable".equalsIgnoreCase(str2)) {
-            return new vl6(bufferedInputStream, (byte) 0);
-        }
-        return bufferedInputStream;
+        super.onMeasure(i, i2);
+        String str = this.c;
+        this.a.getTextBounds(str, 0, str.length(), this.d);
+    }
+
+    public void setMeasureAfter(View view) {
+        this.e = view;
+    }
+
+    @Override
+    public final void updateColors() {
+        this.a.setColor(xtb.w0(null, xtb.y6, false));
+        this.b.setColor(xtb.w0(null, xtb.zj, false));
+        invalidate();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

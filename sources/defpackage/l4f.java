@@ -1,19 +1,51 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.RemoteException;
 public abstract class l4f {
-    public static void a(gn5 gn5Var) {
-        if (gn5Var != null) {
-            try {
-                fn5 fn5Var = (fn5) gn5Var;
-                Parcel obtain = Parcel.obtain();
-                obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-                obtain.writeInt(0);
-                fn5Var.a.transact(3006, obtain, null, 1);
-                obtain.recycle();
-            } catch (RemoteException unused) {
-            }
+    public static void a(kg9 kg9Var, stb stbVar) {
+        boolean o;
+        if (stbVar != null) {
+            o = stbVar.b();
+        } else {
+            o = xtb.I.o();
         }
+        kg9Var.p(xtb.v0(xtb.Fi, stbVar), o);
+    }
+
+    public static int b(jl0 jl0Var) {
+        int i = 0;
+        if (jl0Var == null) {
+            return 0;
+        }
+        int c = c(jl0Var);
+        int max = Math.max(0, jl0Var.c);
+        if (max > 0) {
+            i = ol.M(cq1.h(max, 1, 24, 28));
+        }
+        return c + i;
+    }
+
+    public static int c(jl0 jl0Var) {
+        int size;
+        if (jl0Var == null) {
+            size = 0;
+        } else {
+            size = jl0Var.k.size();
+        }
+        if (size <= 0) {
+            return 0;
+        }
+        return ol.M(((size - 1) << 4) + 12);
+    }
+
+    public static int d(jl0 jl0Var) {
+        int size;
+        if (jl0Var == null) {
+            size = 0;
+        } else {
+            size = jl0Var.k.size();
+        }
+        if (size <= 0) {
+            return 0;
+        }
+        return ol.M(((size - 1) << 4) + 8);
     }
 }

@@ -1,42 +1,33 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class fy9 implements Runnable {
-    public final byte a;
-    public final hy9 b;
-
-    public fy9(hy9 hy9Var, byte b) {
-        this.a = b;
-        this.b = hy9Var;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
+public final class fy9 extends b2 {
+    public fy9() {
+        super("stsd");
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        hy9 hy9Var = this.b;
-        switch (b) {
-            case 0:
-                hy9Var.o = false;
-                hy9Var.l = false;
-                return;
-            case 1:
-                hy9Var.o = false;
-                return;
-            case 2:
-                hy9Var.k();
-                return;
-            case 3:
-                hy9Var.g(false);
-                return;
-            default:
-                if (!hy9Var.o) {
-                    hy9Var.o = true;
-                    ArrayList arrayList = new ArrayList(hy9Var.j);
-                    vi7 a0 = vi7.a0(hy9Var.a);
-                    a0.a.c(new sr9(hy9Var, a0, arrayList, (byte) 7));
-                    return;
-                }
-                return;
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        writableByteChannel.write(d());
+        ByteBuffer allocate = ByteBuffer.allocate(8);
+        xwe.f(0, allocate);
+        xwe.e(0, allocate);
+        allocate.putInt(this.b.size());
+        writableByteChannel.write((ByteBuffer) allocate.rewind());
+        c(writableByteChannel);
+    }
+
+    @Override
+    public final long getSize() {
+        int i;
+        long b = b();
+        long j = 8 + b;
+        if (b + 16 >= 4294967296L) {
+            i = 16;
+        } else {
+            i = 8;
         }
+        return j + i;
     }
 }

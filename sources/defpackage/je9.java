@@ -1,40 +1,76 @@
 package defpackage;
-public final class je9 extends yr5 {
-    public static final je9 n;
-    public final transient ev7 e;
-    public final transient int f;
-    public transient xr5 h;
 
-    static {
-        ?? obj = new Object();
-        obj.d(3);
-        n = new je9(obj);
+import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.IBinder;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import android.util.SparseArray;
+public final class je9 implements IBinder.DeathRecipient {
+    public final Messenger a;
+    public final yc b;
+    public final Messenger c;
+    public int f;
+    public int h;
+    public final pe9 r;
+    public int d = 1;
+    public int e = 1;
+    public final SparseArray n = new SparseArray();
+
+    public je9(pe9 pe9Var, Messenger messenger) {
+        this.r = pe9Var;
+        this.a = messenger;
+        yc ycVar = new yc(this);
+        this.b = ycVar;
+        this.c = new Messenger(ycVar);
     }
 
-    public je9(ev7 ev7Var) {
-        this.e = ev7Var;
-        long j = 0;
-        int i = 0;
-        while (true) {
-            int i2 = ev7Var.c;
-            if (i < i2) {
-                y1f.j(i, i2);
-                j += ev7Var.b[i];
-                i++;
-            } else {
-                this.f = wve.d(j);
-                return;
+    public final void a(int i) {
+        int i2 = this.d;
+        this.d = i2 + 1;
+        b(5, i2, i, null, null);
+    }
+
+    public final boolean b(int i, int i2, int i3, Object obj, Bundle bundle) {
+        Message obtain = Message.obtain();
+        obtain.what = i;
+        obtain.arg1 = i2;
+        obtain.arg2 = i3;
+        obtain.obj = obj;
+        obtain.setData(bundle);
+        obtain.replyTo = this.c;
+        try {
+            this.a.send(obtain);
+            return true;
+        } catch (DeadObjectException unused) {
+            return false;
+        } catch (RemoteException e) {
+            if (i != 2) {
+                Log.e("MediaRouteProviderProxy", "Could not send message to service.", e);
+                return false;
             }
+            return false;
         }
     }
 
     @Override
-    public final boolean m() {
-        throw null;
+    public final void binderDied() {
+        this.r.s.post(new ie9(this, (byte) 1));
     }
 
-    @Override
-    public final int size() {
-        return this.f;
+    public final void c(int i, int i2) {
+        Bundle j = ny6.j(i2, "volume");
+        int i3 = this.d;
+        this.d = i3 + 1;
+        b(7, i3, i, null, j);
+    }
+
+    public final void d(int i, int i2) {
+        Bundle j = ny6.j(i2, "volume");
+        int i3 = this.d;
+        this.d = i3 + 1;
+        b(8, i3, i, null, j);
     }
 }

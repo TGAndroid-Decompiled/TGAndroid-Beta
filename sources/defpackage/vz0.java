@@ -1,17 +1,18 @@
 package defpackage;
+public final class vz0 {
+    public final int a;
+    public final int b;
+    public final short c;
+    public final boolean d;
+    public final int e;
+    public final int f;
 
-import java.util.Comparator;
-public final class vz0 implements Comparator {
-    public final byte a;
-    public final Object b;
-
-    public vz0(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final int compare(java.lang.Object r13, java.lang.Object r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vz0.compare(java.lang.Object, java.lang.Object):int");
+    public vz0(int i, long j, int i2, int i3, boolean z, int i4, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = z;
+        this.e = i4;
+        this.f = i5;
     }
 }

@@ -1,20 +1,24 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public final class i54 extends vs5 {
-    public static final Pattern e = Pattern.compile("^&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
+import android.content.Context;
+import android.view.View;
+public final class i54 extends bec {
+    public static final int b = 0;
 
-    @Override
-    public final em6 b() {
-        String a = a(e);
-        if (a != null) {
-            return e(dl5.a(a));
-        }
-        return null;
+    static {
+        bec.h(new bec());
     }
 
     @Override
-    public final char c() {
-        return '&';
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        j54 j54Var = (j54) view;
+        j54Var.n = (qic) cecVar.H;
+        j54Var.r = cecVar;
+        j54Var.b(cecVar.A, false);
+    }
+
+    @Override
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new j54(context, stbVar);
     }
 }

@@ -1,31 +1,12 @@
 package defpackage;
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class m2f extends xgd {
-    public final byte c;
-    public final TaskCompletionSource d;
+import java.util.List;
+public interface m2f extends List {
+    Object d(int i);
 
-    public m2f(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 0);
-        this.c = b;
-        this.d = taskCompletionSource;
-    }
+    void e(aue aueVar);
 
-    @Override
-    public final void U(Bundle bundle) {
-        byte b = this.c;
-        TaskCompletionSource taskCompletionSource = this.d;
-        switch (b) {
-            case 0:
-                taskCompletionSource.setResult(bundle);
-                return;
-            case 1:
-                taskCompletionSource.setResult(bundle);
-                return;
-            default:
-                taskCompletionSource.setResult(bundle);
-                return;
-        }
-    }
+    List zzd();
+
+    m2f zze();
 }

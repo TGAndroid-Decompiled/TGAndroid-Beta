@@ -1,13 +1,20 @@
 package defpackage;
-public final class dyc implements Runnable {
-    public final iyc a;
 
-    public dyc(iyc iycVar) {
-        this.a = iycVar;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class dyc extends wn3 {
+    public final fyc M;
+
+    public dyc(fyc fycVar, Context context) {
+        super(context);
+        this.M = fycVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.dyc.run():void");
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.M.y && super.onTouchEvent(motionEvent)) {
+            return true;
+        }
+        return false;
     }
 }

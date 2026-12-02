@@ -1,45 +1,34 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class aba implements RequestDelegate {
+import java.util.ArrayList;
+public final class aba implements Runnable {
     public final byte a;
-    public final oca b;
-    public final TLRPC.InputMedia c;
-    public final aca d;
+    public final dda b;
+    public final long c;
+    public final ArrayList d;
 
-    public aba(oca ocaVar, TLRPC.InputMedia inputMedia, aca acaVar, byte b) {
+    public aba(dda ddaVar, long j, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = ocaVar;
-        this.c = inputMedia;
-        this.d = acaVar;
+        this.b = ddaVar;
+        this.c = j;
+        this.d = arrayList;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.d;
+        long j = this.c;
+        dda ddaVar = this.b;
+        switch (b) {
             case 0:
-                final oca ocaVar = this.b;
-                final TLRPC.InputMedia inputMedia = this.c;
-                final aca acaVar = this.d;
-                gl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        throw new UnsupportedOperationException("Method not decompiled: defpackage.oba.run():void");
-                    }
-                });
+                ddaVar.getMessagesController().s3(arrayList, j);
+                return;
+            case 1:
+                ddaVar.getMessagesController().s3(arrayList, j);
                 return;
             default:
-                final oca ocaVar2 = this.b;
-                final TLRPC.InputMedia inputMedia2 = this.c;
-                final aca acaVar2 = this.d;
-                gl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        throw new UnsupportedOperationException("Method not decompiled: defpackage.oba.run():void");
-                    }
-                });
+                ddaVar.getMessagesController().s3(arrayList, j);
                 return;
         }
     }

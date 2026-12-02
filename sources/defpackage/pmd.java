@@ -1,77 +1,60 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class pmd implements Iterator {
-    public final byte a;
-    public Iterator b;
-
-    public pmd(Iterator it, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                it.getClass();
-                this.b = it;
-                return;
-            default:
-                it.getClass();
-                this.b = it;
-                return;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public abstract class pmd extends Binder implements IInterface {
+    @Override
+    public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i > 16777215) {
+            if (super.onTransact(i, parcel, parcel2, i2)) {
+                return true;
+            }
+        } else {
+            parcel.enforceInterface(getInterfaceDescriptor());
         }
+        azd azdVar = (azd) this;
+        if (i != 1) {
+            boolean z = false;
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        if (i != 5) {
+                            return false;
+                        }
+                        String stringFlagValue = azdVar.getStringFlagValue(parcel.readString(), parcel.readString(), parcel.readInt());
+                        parcel2.writeNoException();
+                        parcel2.writeString(stringFlagValue);
+                        return true;
+                    }
+                    long longFlagValue = azdVar.getLongFlagValue(parcel.readString(), parcel.readLong(), parcel.readInt());
+                    parcel2.writeNoException();
+                    parcel2.writeLong(longFlagValue);
+                    return true;
+                }
+                int intFlagValue = azdVar.getIntFlagValue(parcel.readString(), parcel.readInt(), parcel.readInt());
+                parcel2.writeNoException();
+                parcel2.writeInt(intFlagValue);
+                return true;
+            }
+            String readString = parcel.readString();
+            int i3 = yrd.a;
+            if (parcel.readInt() != 0) {
+                z = true;
+            }
+            boolean booleanFlagValue = azdVar.getBooleanFlagValue(readString, z, parcel.readInt());
+            parcel2.writeNoException();
+            parcel2.writeInt(booleanFlagValue ? 1 : 0);
+            return true;
+        }
+        azdVar.init(zv7.T(parcel.readStrongBinder()));
+        parcel2.writeNoException();
+        return true;
     }
 
     @Override
-    public final boolean hasNext() {
-        switch (this.a) {
-            case 0:
-                return this.b.hasNext();
-            case 1:
-                return this.b.hasNext();
-            case 2:
-                return this.b.hasNext();
-            case 3:
-                return this.b.hasNext();
-            default:
-                return this.b.hasNext();
-        }
-    }
-
-    @Override
-    public final Object next() {
-        switch (this.a) {
-            case 0:
-                return ((Map.Entry) this.b.next()).getValue();
-            case 1:
-                return ((Map.Entry) this.b.next()).getValue();
-            case 2:
-                return (String) this.b.next();
-            case 3:
-                return (String) this.b.next();
-            default:
-                return (String) this.b.next();
-        }
-    }
-
-    @Override
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                this.b.remove();
-                return;
-            case 1:
-                this.b.remove();
-                return;
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    public pmd(mrf mrfVar) {
-        this.a = (byte) 4;
-        this.b = mrfVar.a.iterator();
+    public IBinder asBinder() {
+        return this;
     }
 }

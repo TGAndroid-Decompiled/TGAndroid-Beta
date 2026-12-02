@@ -1,19 +1,12 @@
 package defpackage;
-public final class s6b {
-    public String a;
-    public String b;
-    public String c;
-    public boolean d;
-    public String e;
-    public String f;
-    public String g;
-    public boolean h;
-    public String i;
-    public String j;
-    public String k;
-    public boolean l;
-    public String m;
-    public String n;
-    public String o;
-    public boolean p;
+
+import android.graphics.Canvas;
+public final class s6b extends s7b {
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (getTranslationY() != 0.0f) {
+            canvas.drawColor(xtb.w0(null, xtb.d6, false));
+        }
+        super.onDraw(canvas);
+    }
 }

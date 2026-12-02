@@ -1,20 +1,17 @@
 package defpackage;
+public final class ka5 extends yd3 {
+    public final ed5 F;
 
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
-public final class ka5 extends View {
-    public final jc5 a;
-
-    public ka5(jc5 jc5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.a = jc5Var;
+    public ka5(ed5 ed5Var) {
+        this.F = ed5Var;
     }
 
     @Override
-    public final void setAlpha(float f) {
-        if (getAlpha() != f) {
-            super.setAlpha(f);
-            this.a.D0();
-        }
+    public final void P(pd9 pd9Var) {
+        ed5 ed5Var = this.F;
+        ed5Var.F1.invalidate();
+        ed5Var.P3.invalidate();
+        ed5Var.b.invalidate();
+        ed5Var.A1();
     }
 }

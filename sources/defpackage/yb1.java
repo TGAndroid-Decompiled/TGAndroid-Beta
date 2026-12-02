@@ -1,107 +1,225 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-public final class yb1 implements TextWatcher {
-    public int a;
-    public boolean b;
-    public final dc1 c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class yb1 extends Drawable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public yb1(dc1 dc1Var) {
-        this.c = dc1Var;
-    }
-
-    @Override
-    public final void afterTextChanged(Editable editable) {
-        String str;
-        int i;
-        boolean z;
-        dc1 dc1Var = this.c;
-        vb1 vb1Var = dc1Var.d0;
-        hn hnVar = dc1Var.w;
-        dc1Var.x = Character.codePointCount(editable, 0, editable.length());
-        int captionLimit = dc1Var.getCaptionLimit();
-        int i2 = dc1Var.x;
-        if (i2 + 25 > captionLimit) {
-            str = String.valueOf(captionLimit - i2);
-        } else {
-            str = null;
-        }
-        hnVar.a();
-        hnVar.setText(str);
-        if (dc1Var.x >= captionLimit) {
-            i = -1280137;
-        } else {
-            i = -1;
-        }
-        hnVar.setTextColor(i);
-        if (dc1Var.x > captionLimit && !dgc.h(dc1Var.V).p() && dc1Var.x < dc1Var.getCaptionPremiumLimit() && dc1Var.x > this.a && (dc1Var.e() || fg7.s1(dc1Var.V).M3())) {
-            int i3 = -dc1Var.O;
-            dc1Var.O = i3;
-            gl.B3(i3, hnVar, null);
-            jx0.APP_ERROR.a();
-        }
-        int i4 = dc1Var.x;
-        this.a = i4;
-        if (i4 > captionLimit) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z != this.b) {
-            dc1Var.q(z);
-        }
-        this.b = z;
-        if (!dc1Var.W) {
-            gl.r(vb1Var);
-            gl.e3(vb1Var, 1500L);
-        }
-        dc1Var.W = false;
-        gl.d3(new gs0(this, (byte) 20));
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        dc1 dc1Var = this.c;
-        ObjectAnimator objectAnimator = dc1Var.g0;
-        if (objectAnimator != null && objectAnimator.isRunning()) {
+    public yb1(boolean z) {
+        this.a = (byte) 2;
+        Paint paint = new Paint();
+        this.b = paint;
+        Paint paint2 = new Paint();
+        this.c = paint2;
+        paint2.setStrokeWidth(ol.M(1.0f));
+        if (z) {
+            paint.setColor(-14865331);
+            paint2.setColor(-15854042);
             return;
         }
-        dc1Var.b0 = dc1Var.f.getEditText().getScrollY();
-        dc1Var.a0 = true;
+        paint.setColor(-2172970);
+        paint2.setColor(-3752002);
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        dc1 dc1Var = this.c;
-        xb1 xb1Var = dc1Var.f;
-        if (!xb1Var.getEditText().h) {
-            if (dc1Var.N == null) {
-                zb1 zb1Var = new zb1(dc1Var, dc1Var.getContext(), dc1Var.y, LaunchActivity.Q(), new d73(), (byte) 0);
-                dc1Var.N = zb1Var;
-                dc1Var.U = new im0(dc1Var.P, zb1Var, 0, false);
-                dc1Var.N.p(new xl6(dc1Var, (byte) 14));
-                wl0 wl0Var = dc1Var.h0;
-                if (wl0Var != null) {
-                    zb1 zb1Var2 = dc1Var.N;
-                    ul0 c = wl0Var.c(zb1Var2, null, false);
-                    c.q(izd.i(dc1Var.a));
-                    zb1Var2.setBackgroundDrawable(c);
+    public final void draw(Canvas canvas) {
+        float offsetY;
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                zb1 zb1Var = (zb1) obj;
+                if (zb1Var.c > 1) {
+                    zb1Var.c(canvas, zb1Var.o);
+                    return;
+                } else {
+                    zb1Var.c(canvas, (Paint) obj2);
+                    return;
                 }
-                dc1Var.b.addView(dc1Var.N, vxe.e(-1, -1, 83));
-                dc1Var.w();
-            }
-            if (dc1Var.N.getAdapter() != null) {
-                v47 adapter = dc1Var.N.getAdapter();
-                fg7.s1(dc1Var.V).X1(Long.valueOf(dc1Var.y));
-                TLRPC.Chat M0 = fg7.s1(dc1Var.V).M0(Long.valueOf(-dc1Var.y));
-                adapter.getClass();
-                adapter.m0 = M0;
-                dc1Var.N.getAdapter().U(charSequence, xb1Var.getEditText().getSelectionStart(), null, false, false);
-            }
+            case 1:
+                Paint paint = (Paint) obj2;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                if (chatActivityEnterView.V0 != null) {
+                    paint.setAlpha(Math.round(chatActivityEnterView.r4 * 102.0f));
+                    float width = chatActivityEnterView.getWidth();
+                    float y = (chatActivityEnterView.V0.getY() - chatActivityEnterView.getHeight()) + xtb.i3.getIntrinsicHeight();
+                    vy1 vy1Var = chatActivityEnterView.F0;
+                    if (vy1Var == null) {
+                        offsetY = 0.0f;
+                    } else {
+                        offsetY = vy1Var.getOffsetY();
+                    }
+                    canvas.drawRect(0.0f, 0.0f, width, y + offsetY, paint);
+                    return;
+                }
+                return;
+            case 2:
+                Paint paint2 = (Paint) obj;
+                canvas.drawRect(getBounds(), (Paint) obj2);
+                int M = ol.M(9.0f);
+                int width2 = getBounds().width() / M;
+                int height = getBounds().height() / M;
+                int i = getBounds().left;
+                int i2 = getBounds().top;
+                int i3 = 0;
+                int i4 = 0;
+                while (i4 < width2) {
+                    int i5 = i4 + 1;
+                    float f = (M * i5) + i;
+                    canvas.drawLine(f, i2, f, getBounds().height() + i2, paint2);
+                    i4 = i5;
+                }
+                while (i3 < height) {
+                    i3++;
+                    float f2 = (M * i3) + i2;
+                    canvas.drawLine(i, f2, getBounds().width() + i, f2, paint2);
+                }
+                return;
+            case 3:
+                nqb nqbVar = (nqb) obj2;
+                nqbVar.c(getBounds().centerX() - (nqbVar.c / 2.0f), getBounds().centerY(), 1.0f, xtb.v0(xtb.G6, (stb) obj), canvas);
+                return;
+            default:
+                ImageReceiver imageReceiver = (ImageReceiver) obj2;
+                imageReceiver.h(canvas, null);
+                Drawable drawable = (Drawable) obj;
+                int intrinsicWidth = (int) (drawable.getIntrinsicWidth() * 0.8f);
+                int intrinsicHeight = (int) (drawable.getIntrinsicHeight() * 0.8f);
+                int z = (int) cq1.z(imageReceiver.N0, intrinsicWidth, 2.0f, imageReceiver.L0);
+                int interpolation = (int) ((((imageReceiver.O0 / 2.0f) - intrinsicHeight) + imageReceiver.M0) - ((1.0f - j63.k.getInterpolation(imageReceiver.i1)) * ol.M(16.0f)));
+                drawable.setAlpha((int) (imageReceiver.getAlpha() * Math.min(1.0f, imageReceiver.i1 * 5.0f) * 255.0f));
+                drawable.setBounds(z, interpolation, intrinsicWidth + z, intrinsicHeight + interpolation);
+                drawable.draw(canvas);
+                return;
         }
+    }
+
+    @Override
+    public final int getAlpha() {
+        switch (this.a) {
+            case 4:
+                return (int) (((ImageReceiver) this.b).getAlpha() * 255.0f);
+            default:
+                return super.getAlpha();
+        }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 2:
+                return 0;
+            default:
+                return super.getIntrinsicHeight();
+        }
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 2:
+                return 0;
+            default:
+                return super.getIntrinsicWidth();
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 3:
+                return -2;
+            case 2:
+            default:
+                return 0;
+        }
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        switch (this.a) {
+            case 4:
+                ((ImageReceiver) this.b).i0(ol.M(2.0f) + rect.left, ol.M(2.0f) + rect.top, op8.B(2.0f, rect.left, rect.right - ol.M(2.0f)), op8.B(2.0f, rect.top, rect.bottom - ol.M(2.0f)));
+                return;
+            default:
+                super.onBoundsChange(rect);
+                return;
+        }
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                return;
+            default:
+                ((ImageReceiver) this.b).setAlpha(i / 255.0f);
+                return;
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(int i) {
+    }
+
+    private final void c(int i) {
+    }
+
+    private final void d(int i) {
+    }
+
+    private final void e(ColorFilter colorFilter) {
+    }
+
+    private final void f(ColorFilter colorFilter) {
+    }
+
+    private final void g(ColorFilter colorFilter) {
+    }
+
+    private final void h(ColorFilter colorFilter) {
+    }
+
+    private final void i(ColorFilter colorFilter) {
+    }
+
+    public yb1(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
+
+    public yb1(zb1 zb1Var, Paint paint) {
+        this.a = (byte) 0;
+        this.c = zb1Var;
+        this.b = paint;
+    }
+
+    public yb1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = (byte) 1;
+        this.c = chatActivityEnterView;
+        Paint paint = new Paint();
+        this.b = paint;
+        paint.setColor(0);
     }
 }

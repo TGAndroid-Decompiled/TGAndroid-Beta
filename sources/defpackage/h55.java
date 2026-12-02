@@ -1,30 +1,76 @@
 package defpackage;
 
-import org.telegram.ui.Wallet.c;
+import org.telegram.SQLite.SQLitePreparedStatement;
 public final class h55 implements Runnable {
-    public volatile boolean a;
-    public Runnable b;
-    public final String c;
-    public final long d;
-    public final String e;
-    public final byte[] f;
-    public final ohc h;
-    public final c n;
+    public final byte a;
+    public final long b;
+    public final long c;
+    public final int d;
+    public final int e;
+    public final Object f;
 
-    public h55(c cVar, String str, long j, String str2, byte[] bArr, ohc ohcVar) {
-        this.n = cVar;
-        this.c = str;
-        this.d = j;
-        this.e = str2;
-        this.f = bArr;
-        this.h = ohcVar;
+    public h55(int i, long j, long j2, int i2, pq2 pq2Var) {
+        this.a = (byte) 0;
+        this.d = i;
+        this.b = j;
+        this.c = j2;
+        this.e = i2;
+        this.f = pq2Var;
     }
 
     @Override
-    public final synchronized void run() {
-        if (this.a) {
-            return;
+    public final void run() {
+        SQLitePreparedStatement executeFast;
+        int i;
+        byte b = this.a;
+        int i2 = this.e;
+        long j = this.b;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                j55.a(this.d, this.b, this.c, i2 + 1, (pq2) obj);
+                return;
+            case 1:
+                hw6 hw6Var = (hw6) obj;
+                long j2 = this.c;
+                int i3 = this.d;
+                int i4 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                try {
+                    if (i4 != 0) {
+                        executeFast = hw6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_counts_topics VALUES(?, ?, ?, ?, ?)");
+                    } else {
+                        executeFast = hw6Var.getMessagesStorage().b.executeFast("REPLACE INTO media_counts_v2 VALUES(?, ?, ?, ?)");
+                    }
+                    executeFast.requery();
+                    executeFast.bindLong(1, j2);
+                    if (i4 != 0) {
+                        executeFast.bindLong(2, j);
+                        i = 3;
+                    } else {
+                        i = 2;
+                    }
+                    executeFast.bindInteger(i, i3);
+                    executeFast.bindInteger(i + 1, i2);
+                    executeFast.bindInteger(i + 2, 0);
+                    executeFast.step();
+                    executeFast.dispose();
+                    return;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                    return;
+                }
+            default:
+                ((pj7) obj).g2(this.d, this.e, -j, this.c);
+                return;
         }
-        this.b = this.n.b.emulateSend(this.c, this.d, this.e, this.f, new tf2(this, this.h, (byte) 20));
+    }
+
+    public h55(og0 og0Var, long j, long j2, int i, int i2, byte b) {
+        this.a = b;
+        this.f = og0Var;
+        this.b = j;
+        this.c = j2;
+        this.d = i;
+        this.e = i2;
     }
 }

@@ -1,106 +1,203 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.graphics.Paint;
-import android.os.Build;
-import android.os.Bundle;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowInsets;
-import android.view.WindowManager;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class ey0 extends Dialog {
-    public final py0 a;
-    public final dy0 b;
-    public final cy0 c;
-    public final Paint d;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class ey0 extends FrameLayout {
+    public final nm a;
+    public final ImageView b;
+    public final ImageView c;
+    public final byte d;
     public boolean e;
+    public boolean f;
 
-    public ey0(py0 py0Var) {
-        super(py0Var.mo22d().getContext(), 2131755352);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.a = py0Var;
-        qy0 mo22d = py0Var.mo22d();
-        cy0 cy0Var = new cy0(this, getContext());
-        this.c = cy0Var;
-        paint.setColor(etb.w0(null, etb.a7, false));
-        dy0 dy0Var = new dy0(mo22d);
-        this.b = dy0Var;
-        setContentView(dy0Var, new ViewGroup.LayoutParams(-1, -1));
-        dy0Var.addView(cy0Var, vxe.e(-1, -2, 80));
-        dy0Var.setClipToPadding(false);
-    }
-
-    public static void a(py0 py0Var) {
-        e S = LaunchActivity.S();
-        if (S != null) {
-            if (gl.P1() || py0Var.h() || gl.t1(S)) {
-                ey0 ey0Var = new ey0(py0Var);
-                if (py0Var.k(ey0Var)) {
-                    dy0 dy0Var = ey0Var.b;
-                    View view = (View) dy0Var.a;
-                    gl.C2(view);
-                    dy0Var.addView(view, vxe.e(-1, -1, 119));
-                }
+    public ey0(int i, stb stbVar, Context context) {
+        super(context);
+        int i2;
+        int i3;
+        this.f = false;
+        this.d = i;
+        if (i != 4) {
+            setBackgroundDrawable(xtb.K0(stbVar, false));
+        }
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        vub.s(imageView, xtb.J5, stbVar, PorterDuff.Mode.MULTIPLY);
+        if (pf6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        addView(imageView, tye.e(56, 48, i2 | 16));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        imageView2.setScaleType(scaleType);
+        vub.s(imageView2, xtb.h7, stbVar, PorterDuff.Mode.SRC_IN);
+        if (pf6.a0) {
+            i3 = 3;
+        } else {
+            i3 = 5;
+        }
+        addView(imageView2, tye.e(56, 48, i3 | 16));
+        nm nmVar = new nm(context);
+        this.a = nmVar;
+        nmVar.setLines(1);
+        nmVar.setSingleLine(true);
+        nmVar.setGravity(1);
+        nmVar.setEllipsize(TextUtils.TruncateAt.END);
+        if (i != 0 && i != 4) {
+            if (i == 1) {
+                nmVar.setGravity(17);
+                vub.X(nmVar, xtb.j5, stbVar);
+                nmVar.setTextSize(1, 14.0f);
+                nmVar.setTypeface(ol.o());
+                addView(nmVar, tye.c(-1.0f, -1));
+                return;
+            } else if (i == 2) {
+                nmVar.setGravity(17);
+                vub.X(nmVar, xtb.Ji, stbVar);
+                nmVar.setTextSize(1, 14.0f);
+                nmVar.setTypeface(ol.o());
+                nmVar.setBackground(otb.e(xtb.v0(xtb.Fi, stbVar), 6.0f));
+                addView(nmVar, tye.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+                return;
+            } else {
+                return;
             }
         }
+        vub.X(nmVar, xtb.j5, stbVar);
+        nmVar.setTextSize(1, 16.0f);
+        addView(nmVar, tye.e(-2, -2, (pf6.a0 ? 5 : 3) | 16));
     }
 
-    public static WindowInsets c(View view, WindowInsets windowInsets) {
-        WindowInsets windowInsets2;
-        view.setPadding(0, 0, 0, windowInsets.getSystemWindowInsetBottom());
-        if (Build.VERSION.SDK_INT >= 30) {
-            windowInsets2 = WindowInsets.CONSUMED;
-            return windowInsets2;
-        }
-        return windowInsets.consumeSystemWindowInsets();
-    }
-
-    public final void b() {
-        this.a.k(null);
-        if (!this.e) {
+    public final void a(CharSequence charSequence, int i, Drawable drawable, boolean z) {
+        float f;
+        float f2;
+        int M;
+        int i2;
+        float f3;
+        nm nmVar = this.a;
+        nmVar.setText(charSequence);
+        float f4 = 16.0f;
+        float f5 = 21.0f;
+        ImageView imageView = this.b;
+        if (i == 0 && drawable == null) {
+            imageView.setVisibility(4);
+            if (z) {
+                f3 = 21.0f;
+            } else {
+                f3 = 16.0f;
+            }
+            int M2 = ol.M(f3);
+            if (z) {
+                f4 = 21.0f;
+            }
+            nmVar.setPadding(M2, 0, ol.M(f4), 0);
             return;
         }
-        this.e = false;
-        try {
-            super.dismiss();
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void dismiss() {
-        this.a.a(false);
-    }
-
-    @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Window window = getWindow();
-        if (Build.VERSION.SDK_INT >= 30) {
-            window.addFlags(-2147483392);
+        if (drawable != null) {
+            imageView.setImageDrawable(drawable);
         } else {
-            window.addFlags(-2147417856);
+            imageView.setImageResource(i);
         }
-        window.setWindowAnimations(2131755178);
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = -1;
-        attributes.gravity = 51;
-        attributes.dimAmount = 0.0f;
-        attributes.flags &= -3;
-        attributes.softInputMode = 16;
-        attributes.height = -1;
-        gl.m(attributes);
-        window.setAttributes(attributes);
-        window.setStatusBarColor(0);
-        dy0 dy0Var = this.b;
-        dy0Var.setFitsSystemWindows(true);
-        dy0Var.setSystemUiVisibility(1792);
-        dy0Var.setPadding(0, 0, 0, 0);
-        dy0Var.setOnApplyWindowInsetsListener(new ss((byte) 1));
+        imageView.setVisibility(0);
+        boolean z2 = pf6.a0;
+        if (z) {
+            if (z2) {
+                f2 = 21.0f;
+            } else {
+                f2 = 72.0f;
+            }
+            int M3 = ol.M(f2);
+            if (pf6.a0) {
+                f5 = 72.0f;
+            }
+            nmVar.setPadding(M3, 0, ol.M(f5), 0);
+            if (pf6.a0) {
+                M = 0;
+            } else {
+                M = ol.M(5.0f);
+            }
+            if (pf6.a0) {
+                i2 = ol.M(5.0f);
+            } else {
+                i2 = 5;
+            }
+            imageView.setPadding(M, 0, i2, 0);
+            return;
+        }
+        if (z2) {
+            f = 16.0f;
+        } else {
+            f = 72.0f;
+        }
+        int M4 = ol.M(f);
+        if (pf6.a0) {
+            f4 = 72.0f;
+        }
+        nmVar.setPadding(M4, 0, ol.M(f4), 0);
+        imageView.setPadding(0, 0, 0, 0);
+    }
+
+    public ImageView getImageView() {
+        return this.b;
+    }
+
+    public nm getTextView() {
+        return this.a;
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (this.f) {
+            accessibilityNodeInfo.setSelected(true);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        byte b = this.d;
+        if (b == 2) {
+            i3 = 80;
+        } else {
+            i3 = 48;
+        }
+        if (b == 0) {
+            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(i3), 1073741824));
+    }
+
+    public void setChecked(boolean z) {
+        int i;
+        this.e = z;
+        if (z) {
+            i = 2131231009;
+        } else {
+            i = 0;
+        }
+        this.c.setImageResource(i);
+    }
+
+    public void setGravity(int i) {
+        this.a.setGravity(i);
+    }
+
+    public void setIconColor(int i) {
+        this.b.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
     }
 }

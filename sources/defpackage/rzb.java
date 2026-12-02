@@ -1,11 +1,21 @@
 package defpackage;
-public enum rzb extends x1c {
+public final class rzb extends fy5 {
+    public final StringBuilder e;
+    public final StringBuilder f;
+    public final StringBuilder g;
+
     public rzb() {
-        super("ScriptDataEndTagName", 18);
+        super(1, (byte) 2);
+        this.e = new StringBuilder();
+        this.f = new StringBuilder();
+        this.g = new StringBuilder();
     }
 
     @Override
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        x1c.b(hzbVar, wk1Var, x1c.f);
+    public final fy5 s() {
+        fy5.t(this.e);
+        fy5.t(this.f);
+        fy5.t(this.g);
+        return this;
     }
 }

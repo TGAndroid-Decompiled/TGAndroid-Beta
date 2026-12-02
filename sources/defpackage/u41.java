@@ -1,42 +1,39 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.view.View;
-public final class u41 implements DialogInterface.OnDismissListener {
+import android.content.SharedPreferences;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
+public final class u41 implements Runnable {
     public final byte a;
-    public final View b;
+    public final v41 b;
 
-    public u41(View view, byte b) {
+    public u41(v41 v41Var, byte b) {
         this.a = b;
-        this.b = view;
+        this.b = v41Var;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        View view = this.b;
+        v41 v41Var = this.b;
         switch (b) {
             case 0:
-                z41.e = null;
-                if (view != null) {
-                    view.requestFocus();
-                    return;
-                }
+                v41Var.b();
                 return;
             case 1:
-                w94.i = null;
-                view.requestFocus();
-                return;
-            case 2:
-                p59.f = null;
-                if (view != null) {
-                    view.requestFocus();
-                    return;
-                }
+                TL_account.disablePeerConnectedBot disablepeerconnectedbot = new TL_account.disablePeerConnectedBot();
+                int i = v41Var.a;
+                disablepeerconnectedbot.peer = zg7.s1(i).j1(v41Var.s);
+                ConnectionsManager.getInstance(i).sendRequest(disablepeerconnectedbot, null);
+                SharedPreferences.Editor edit = zg7.s1(i).X3.edit();
+                SharedPreferences.Editor remove = edit.remove("dialog_botid" + v41Var.s);
+                SharedPreferences.Editor remove2 = remove.remove("dialog_boturl" + v41Var.s);
+                remove2.remove("dialog_botflags" + v41Var.s).apply();
+                es7.f(i).k(80, Long.valueOf(v41Var.s));
+                w41.a(i).f = false;
                 return;
             default:
-                k1a.I = null;
-                view.requestFocus();
+                k11.u(v41Var.getContext(), v41Var.y);
                 return;
         }
     }

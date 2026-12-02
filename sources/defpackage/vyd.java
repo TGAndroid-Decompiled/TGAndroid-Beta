@@ -1,17 +1,7 @@
 package defpackage;
-public final class vyd implements hv7 {
-    public static final vyd a = new Object();
-
-    static {
-        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)));
-    }
-
+public final class vyd extends uk7 implements zjb {
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final bb4[] a() {
+        return new bb4[]{xy7.c};
     }
 }

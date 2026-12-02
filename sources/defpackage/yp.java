@@ -1,113 +1,186 @@
 package defpackage;
 
-import android.database.DataSetObserver;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ListAdapter;
-import android.widget.SpinnerAdapter;
-public final class yp implements ListAdapter, SpinnerAdapter {
-    public SpinnerAdapter a;
-    public ListAdapter b;
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.content.res.TypedArray;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.method.KeyListener;
+import android.text.method.NumberKeyListener;
+import android.util.AttributeSet;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.widget.MultiAutoCompleteTextView;
+public final class yp extends MultiAutoCompleteTextView implements yyb {
+    public static final int[] d = {16843126};
+    public final jx4 a;
+    public final br b;
+    public final n17 c;
 
-    @Override
-    public final boolean areAllItemsEnabled() {
-        ListAdapter listAdapter = this.b;
-        if (listAdapter != null) {
-            return listAdapter.areAllItemsEnabled();
+    public yp(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet, 2130968624);
+        wyb.a(context);
+        zwb.a(getContext(), this);
+        ys9 v = ys9.v(getContext(), attributeSet, d, 2130968624);
+        if (((TypedArray) v.c).hasValue(0)) {
+            setDropDownBackgroundDrawable(v.o(0));
         }
-        return true;
-    }
-
-    @Override
-    public final int getCount() {
-        SpinnerAdapter spinnerAdapter = this.a;
-        if (spinnerAdapter == null) {
-            return 0;
-        }
-        return spinnerAdapter.getCount();
-    }
-
-    @Override
-    public final View getDropDownView(int i, View view, ViewGroup viewGroup) {
-        SpinnerAdapter spinnerAdapter = this.a;
-        if (spinnerAdapter == null) {
-            return null;
-        }
-        return spinnerAdapter.getDropDownView(i, view, viewGroup);
-    }
-
-    @Override
-    public final Object getItem(int i) {
-        SpinnerAdapter spinnerAdapter = this.a;
-        if (spinnerAdapter == null) {
-            return null;
-        }
-        return spinnerAdapter.getItem(i);
-    }
-
-    @Override
-    public final long getItemId(int i) {
-        SpinnerAdapter spinnerAdapter = this.a;
-        if (spinnerAdapter == null) {
-            return -1L;
-        }
-        return spinnerAdapter.getItemId(i);
-    }
-
-    @Override
-    public final int getItemViewType(int i) {
-        return 0;
-    }
-
-    @Override
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        return getDropDownView(i, view, viewGroup);
-    }
-
-    @Override
-    public final int getViewTypeCount() {
-        return 1;
-    }
-
-    @Override
-    public final boolean hasStableIds() {
-        SpinnerAdapter spinnerAdapter = this.a;
-        if (spinnerAdapter != null && spinnerAdapter.hasStableIds()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        if (getCount() == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean isEnabled(int i) {
-        ListAdapter listAdapter = this.b;
-        if (listAdapter != null) {
-            return listAdapter.isEnabled(i);
-        }
-        return true;
-    }
-
-    @Override
-    public final void registerDataSetObserver(DataSetObserver dataSetObserver) {
-        SpinnerAdapter spinnerAdapter = this.a;
-        if (spinnerAdapter != null) {
-            spinnerAdapter.registerDataSetObserver(dataSetObserver);
+        v.y();
+        jx4 jx4Var = new jx4(this);
+        this.a = jx4Var;
+        jx4Var.h(attributeSet, 2130968624);
+        br brVar = new br(this);
+        this.b = brVar;
+        brVar.f(attributeSet, 2130968624);
+        brVar.b();
+        n17 n17Var = new n17(this, (byte) 4);
+        this.c = n17Var;
+        n17Var.G(attributeSet, 2130968624);
+        KeyListener keyListener = getKeyListener();
+        if (!(keyListener instanceof NumberKeyListener)) {
+            boolean isFocusable = isFocusable();
+            boolean isClickable = isClickable();
+            boolean isLongClickable = isLongClickable();
+            int inputType = getInputType();
+            KeyListener F = n17Var.F(keyListener);
+            if (F != keyListener) {
+                super.setKeyListener(F);
+                setRawInputType(inputType);
+                setFocusable(isFocusable);
+                setClickable(isClickable);
+                setLongClickable(isLongClickable);
+            }
         }
     }
 
     @Override
-    public final void unregisterDataSetObserver(DataSetObserver dataSetObserver) {
-        SpinnerAdapter spinnerAdapter = this.a;
-        if (spinnerAdapter != null) {
-            spinnerAdapter.unregisterDataSetObserver(dataSetObserver);
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            jx4Var.b();
+        }
+        br brVar = this.b;
+        if (brVar != null) {
+            brVar.b();
+        }
+    }
+
+    public ColorStateList getSupportBackgroundTintList() {
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            return jx4Var.f();
+        }
+        return null;
+    }
+
+    public PorterDuff.Mode getSupportBackgroundTintMode() {
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            return jx4Var.g();
+        }
+        return null;
+    }
+
+    public ColorStateList getSupportCompoundDrawablesTintList() {
+        return this.b.d();
+    }
+
+    public PorterDuff.Mode getSupportCompoundDrawablesTintMode() {
+        return this.b.e();
+    }
+
+    @Override
+    public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
+        InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
+        vxd.a(editorInfo, onCreateInputConnection, this);
+        return this.c.H(onCreateInputConnection, editorInfo);
+    }
+
+    @Override
+    public void setBackgroundDrawable(Drawable drawable) {
+        super.setBackgroundDrawable(drawable);
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            jx4Var.i();
+        }
+    }
+
+    @Override
+    public void setBackgroundResource(int i) {
+        super.setBackgroundResource(i);
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            jx4Var.j(i);
+        }
+    }
+
+    @Override
+    public final void setCompoundDrawables(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
+        br brVar = this.b;
+        if (brVar != null) {
+            brVar.b();
+        }
+    }
+
+    @Override
+    public final void setCompoundDrawablesRelative(Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
+        br brVar = this.b;
+        if (brVar != null) {
+            brVar.b();
+        }
+    }
+
+    @Override
+    public void setDropDownBackgroundResource(int i) {
+        setDropDownBackgroundDrawable(wxd.a(getContext(), i));
+    }
+
+    public void setEmojiCompatEnabled(boolean z) {
+        this.c.R(z);
+    }
+
+    @Override
+    public void setKeyListener(KeyListener keyListener) {
+        super.setKeyListener(this.c.F(keyListener));
+    }
+
+    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            jx4Var.p(colorStateList);
+        }
+    }
+
+    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            jx4Var.q(mode);
+        }
+    }
+
+    @Override
+    public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
+        br brVar = this.b;
+        brVar.l(colorStateList);
+        brVar.b();
+    }
+
+    @Override
+    public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
+        br brVar = this.b;
+        brVar.m(mode);
+        brVar.b();
+    }
+
+    @Override
+    public final void setTextAppearance(Context context, int i) {
+        super.setTextAppearance(context, i);
+        br brVar = this.b;
+        if (brVar != null) {
+            brVar.g(context, i);
         }
     }
 }

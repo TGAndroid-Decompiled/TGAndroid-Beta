@@ -1,31 +1,26 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class cl9 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final rl9 b;
+import android.content.Context;
+import android.view.View;
+public final class cl9 extends bec {
+    public static final int b = 0;
 
-    public cl9(rl9 rl9Var, byte b) {
-        this.a = b;
-        this.b = rl9Var;
+    static {
+        bec.h(new bec());
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        rl9 rl9Var = this.b;
-        switch (b) {
-            case 0:
-                rl9Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rl9Var.A0();
-                rl9Var.Q.setTranslationX(gl.V1(rl9Var.J, rl9Var.H[0] - rl9Var.I[0], 0));
-                rl9Var.Q.setTranslationY(gl.V1(rl9Var.J, rl9Var.H[1] - rl9Var.I[1], 0));
-                rl9Var.P.invalidate();
-                return;
-            default:
-                rl9Var.R0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rl9Var.c0();
-                return;
-        }
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        ((dl9) view).c = (jl0) cecVar.H;
+    }
+
+    @Override
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new dl9(context, stbVar);
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

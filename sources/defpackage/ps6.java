@@ -1,42 +1,64 @@
 package defpackage;
 
-import org.telegram.SQLite.SQLiteDatabase;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-public final class ps6 implements Runnable {
-    public final byte a;
-    public final nv6 b;
-    public final TLRPC.Document c;
-
-    public ps6(nv6 nv6Var, TLRPC.Document document, byte b) {
-        this.a = b;
-        this.b = nv6Var;
-        this.c = document;
-    }
+public final class ps6 extends es6 {
+    public String B;
+    public String C;
+    public String D;
+    public int E;
+    public int F;
+    public int G;
+    public boolean H;
+    public CharSequence I;
+    public TLRPC.Document J;
+    public TLRPC.Photo K;
+    public TLRPC.PhotoSize L;
+    public TLRPC.PhotoSize M;
+    public TLRPC.BotInlineResult N;
+    public HashMap O;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.Document document = this.c;
-        nv6 nv6Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    SQLiteDatabase sQLiteDatabase = nv6Var.getMessagesStorage().b;
-                    sQLiteDatabase.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
-                    return;
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                    return;
-                }
-            default:
-                try {
-                    SQLiteDatabase sQLiteDatabase2 = nv6Var.getMessagesStorage().b;
-                    sQLiteDatabase2.executeFast("DELETE FROM web_recent_v3 WHERE id = '" + document.id + "' AND type = 2").stepThis().dispose();
-                    return;
-                } catch (Exception e2) {
-                    zd4.g(e2, true);
-                    return;
-                }
+    public final String a() {
+        if (this.L != null) {
+            qe4.H(ygc.t0);
+            return qe4.L(this.L, null, true, true).getAbsolutePath();
+        } else if (this.J != null) {
+            qe4.H(ygc.t0);
+            return qe4.L(this.J, null, true, true).getAbsolutePath();
+        } else {
+            return cr5.w(this.C).getAbsolutePath();
+        }
+    }
+
+    public final ps6 clone() {
+        ?? obj = new Object();
+        obj.B = this.B;
+        obj.C = this.C;
+        obj.D = this.D;
+        obj.E = this.E;
+        obj.F = this.F;
+        obj.G = this.G;
+        obj.H = this.H;
+        obj.I = this.I;
+        obj.J = this.J;
+        obj.K = this.K;
+        obj.L = this.L;
+        obj.M = this.M;
+        obj.N = this.N;
+        obj.O = this.O;
+        return obj;
+    }
+
+    public final String g() {
+        if (this.L != null) {
+            qe4.H(ygc.t0);
+            return qe4.L(this.L, null, true, true).getAbsolutePath();
+        } else if (this.J != null) {
+            qe4.H(ygc.t0);
+            return qe4.L(this.J, null, true, true).getAbsolutePath();
+        } else {
+            return this.C;
         }
     }
 }

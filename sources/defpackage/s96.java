@@ -1,6 +1,11 @@
 package defpackage;
 
-import android.text.style.ClickableSpan;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 public interface s96 {
-    void a(ClickableSpan clickableSpan);
+    void a(TLRPC.TL_chatInviteExported tL_chatInviteExported);
+
+    void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject);
+
+    void c(TLObject tLObject);
 }

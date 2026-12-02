@@ -1,10 +1,15 @@
 package defpackage;
 
 import android.graphics.Canvas;
-public final class f25 implements b25 {
-    public static final f25 a = new Object();
+import android.graphics.RectF;
+public interface f25 {
+    int a();
 
-    @Override
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-    }
+    void d(float f, float f2, int i, Canvas canvas, RectF rectF);
+
+    int f();
+
+    int g();
+
+    boolean h();
 }

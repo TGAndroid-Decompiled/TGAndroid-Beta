@@ -1,26 +1,46 @@
 package defpackage;
 
-import android.content.Context;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 import java.util.ArrayList;
-public final class fbf implements xaf {
-    public final ArrayList a;
+import java.util.Arrays;
+public final class fbf extends c4 {
+    public static final Parcelable.Creator<fbf> CREATOR = new lbf((byte) 6);
+    public final int a;
+    public final Bundle b;
 
-    public fbf(Context context, taf tafVar) {
+    public fbf(int i, Bundle bundle) {
+        this.a = i;
+        this.b = bundle;
+    }
+
+    public final boolean equals(java.lang.Object r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fbf.equals(java.lang.Object):boolean");
+    }
+
+    public final int hashCode() {
         ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        tafVar.getClass();
-        arrayList.add(new ccf(context, tafVar));
+        arrayList.add(Integer.valueOf(this.a));
+        Bundle bundle = this.b;
+        if (bundle != null) {
+            for (String str : bundle.keySet()) {
+                arrayList.add(str);
+                String string = bundle.getString(str);
+                if (string != null) {
+                    arrayList.add(string);
+                }
+            }
+        }
+        return Arrays.hashCode(arrayList.toArray(new Object[0]));
     }
 
     @Override
-    public final void a(qob qobVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((xaf) obj).a(qobVar);
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        w4f.b(parcel, 2, this.b);
+        w4f.s(parcel, r);
     }
 }

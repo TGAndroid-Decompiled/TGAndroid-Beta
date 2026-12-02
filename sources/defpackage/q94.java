@@ -1,102 +1,14 @@
 package defpackage;
 
 import android.graphics.Bitmap;
-import android.graphics.Color;
-import android.util.Log;
-import android.util.SparseArray;
-import java.nio.ByteBuffer;
-import java.util.HashSet;
-public final class q94 extends i33 {
-    public final ni2 b;
-    public final vld c;
-    public final Object d;
-    public boolean e;
+import android.graphics.drawable.BitmapDrawable;
+public final class q94 extends BitmapDrawable {
+    public final int a;
+    public final int b;
 
-    public q94(vld vldVar) {
-        super((byte) 2);
-        this.b = new ni2((byte) 3);
-        this.d = new Object();
-        this.e = true;
-        this.c = vldVar;
-    }
-
-    @Override
-    public final void d() {
-        super.d();
-        synchronized (this.d) {
-            if (!this.e) {
-                return;
-            }
-            this.c.l();
-            this.e = false;
-        }
-    }
-
-    public final void finalize() {
-        try {
-            synchronized (this.d) {
-                if (this.e) {
-                    Log.w("FaceDetector", "FaceDetector was not released with FaceDetector.release()");
-                    d();
-                }
-            }
-        } finally {
-            super.finalize();
-        }
-    }
-
-    public final SparseArray h(un3 un3Var) {
-        ByteBuffer w;
-        o94[] n;
-        Bitmap bitmap = (Bitmap) un3Var.d;
-        if (bitmap != null) {
-            int width = bitmap.getWidth();
-            int height = bitmap.getHeight();
-            int i = width * height;
-            w = ByteBuffer.allocateDirect(((((height + 1) / 2) * ((width + 1) / 2)) << 1) + i);
-            int i2 = i;
-            for (int i3 = 0; i3 < i; i3++) {
-                int i4 = i3 % width;
-                int i5 = i3 / width;
-                int pixel = bitmap.getPixel(i4, i5);
-                float red = Color.red(pixel);
-                float green = Color.green(pixel);
-                float blue = Color.blue(pixel);
-                w.put(i3, (byte) ((0.114f * blue) + (0.587f * green) + (0.299f * red)));
-                if (i5 % 2 == 0 && i4 % 2 == 0) {
-                    float i6 = et2.i(blue, 0.5f, ((-0.331f) * green) + ((-0.169f) * red), 128.0f);
-                    float i7 = et2.i(blue, -0.081f, (green * (-0.419f)) + (red * 0.5f), 128.0f);
-                    int i8 = i2 + 1;
-                    w.put(i2, (byte) i6);
-                    i2 += 2;
-                    w.put(i8, (byte) i7);
-                }
-            }
-        } else {
-            w = un3Var.w();
-        }
-        synchronized (this.d) {
-            if (this.e) {
-                vld vldVar = this.c;
-                x1f.h(w);
-                n = vldVar.n(w, dnf.b(un3Var));
-            } else {
-                throw new IllegalStateException("Cannot use detector after release()");
-            }
-        }
-        HashSet hashSet = new HashSet();
-        SparseArray sparseArray = new SparseArray(n.length);
-        int i9 = 0;
-        for (o94 o94Var : n) {
-            int i10 = o94Var.a;
-            i9 = Math.max(i9, i10);
-            if (hashSet.contains(Integer.valueOf(i10))) {
-                i10 = i9 + 1;
-                i9 = i10;
-            }
-            hashSet.add(Integer.valueOf(i10));
-            sparseArray.append(this.b.U(i10), o94Var);
-        }
-        return sparseArray;
+    public q94(Bitmap bitmap, int i, int i2) {
+        super(bitmap);
+        this.a = i2;
+        this.b = i;
     }
 }

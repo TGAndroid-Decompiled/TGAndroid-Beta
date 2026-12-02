@@ -1,225 +1,227 @@
 package defpackage;
-public final class dza implements Runnable {
-    public final byte a;
-    public final jza b;
 
-    public dza(jza jzaVar, byte b) {
-        this.a = b;
-        this.b = jzaVar;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.Utilities;
+public final class dza extends FrameLayout {
+    public final RectF a;
+    public final Paint b;
+    private final Path c;
+    public final q0b d;
+
+    public dza(q0b q0bVar, Context context) {
+        super(context);
+        this.d = q0bVar;
+        this.a = new RectF();
+        this.b = new Paint(1);
+        this.c = new Path();
+        setWillNotDraw(false);
+        setClipChildren(false);
+        setClipToPadding(false);
+    }
+
+    public final float a() {
+        q0b q0bVar = this.d;
+        return (q0bVar.S2.a(3) * q0bVar.u2.getMeasuredHeight()) + (q0bVar.S2.a(2) * q0bVar.s2.getMeasuredHeight()) + (q0bVar.S2.a(1) * q0bVar.j2.getMeasuredHeight()) + (q0bVar.S2.a(0) * q0bVar.X1.getMeasuredHeight()) + q0bVar.W1.getRealHeight() + 0.0f;
+    }
+
+    public final float b() {
+        sza szaVar;
+        float max = Math.max(0.0f, getHeight() - a());
+        q0b q0bVar = this.d;
+        mc9 mc9Var = q0bVar.j1;
+        int childCount = mc9Var.getChildCount() - 1;
+        while (true) {
+            if (childCount < 0) {
+                break;
+            }
+            View childAt = mc9Var.getChildAt(childCount);
+            mc9Var.getClass();
+            int S = RecyclerView.S(childAt);
+            if (S >= 0) {
+                if (S == 2) {
+                    max = childAt.getHeight() + childAt.getTranslationY() + childAt.getTop();
+                    break;
+                } else if (S == 1) {
+                    max = childAt.getY();
+                    break;
+                } else if (S == 0) {
+                    max = childAt.getY() - q0bVar.W1.getRealHeight();
+                    break;
+                }
+            }
+            childCount--;
+        }
+        float a = (q0bVar.S2.a(4) * q0bVar.K()) + max;
+        Float f = q0bVar.R2;
+        if (f != null && (szaVar = q0bVar.S2) != null && szaVar.c < 1.0f) {
+            return ol.S1(f.floatValue(), a, q0bVar.S2.c);
+        }
+        return a;
+    }
+
+    public final void c() {
+        float b = b();
+        q0b q0bVar = this.d;
+        bza bzaVar = q0bVar.V1;
+        bzaVar.setTranslationY(b - bzaVar.getHeight());
+        float l = Utilities.l(ol.y1(b - bzaVar.getHeight(), 0.0f, ol.M(32.0f)));
+        bzaVar.setAlpha(q0bVar.S2.a(0) * l);
+        bzaVar.setScaleX(ol.S1(0.5f, 1.0f, l));
+        bzaVar.setScaleY(ol.S1(0.5f, 1.0f, l));
+        m0b m0bVar = q0bVar.W1;
+        m0bVar.setTranslationY(b);
+        q0bVar.X1.setTranslationY(m0bVar.getRealHeight() + b);
+        q0bVar.j2.setTranslationY(m0bVar.getRealHeight() + b);
+        q0bVar.s2.setTranslationY(m0bVar.getRealHeight() + b);
+        q0bVar.u2.setTranslationY(m0bVar.getRealHeight() + b);
+        FrameLayout frameLayout = q0bVar.E;
+        if (frameLayout != null) {
+            frameLayout.setTranslationY((getTranslationY() - a()) - ol.n);
+        }
+        ol.S3(q0bVar.f2, q0bVar.j1.canScrollVertically(1));
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        boolean z7;
-        boolean z8;
-        boolean z9;
-        boolean z10;
-        boolean z11;
-        boolean z12;
-        boolean z13;
-        boolean z14;
-        byte b = this.a;
-        jza jzaVar = this.b;
-        switch (b) {
-            case 0:
-                jzaVar.b();
-                return;
-            case 1:
-                tza tzaVar = jzaVar.a;
-                if (!jzaVar.u) {
-                    jzaVar.v = false;
-                    if (jzaVar.o) {
-                        boolean z15 = true;
-                        jzaVar.u = true;
-                        long currentTimeMillis = System.currentTimeMillis();
-                        float min = Math.min(((float) (currentTimeMillis - jzaVar.m)) / 1000.0f, 0.25f);
-                        float f = jzaVar.n + min;
-                        jzaVar.n = f;
-                        fza fzaVar = jzaVar.j;
-                        if (f > gl.S1(0.1f, 1.0f, jzaVar.t)) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        float f2 = fzaVar.f(z, min);
-                        fza fzaVar2 = jzaVar.k;
-                        if (jzaVar.n > gl.S1(0.1f, 1.0f, jzaVar.t)) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        float f3 = fzaVar2.f(z2, min);
-                        float f4 = jzaVar.i.f(jzaVar.j.b(0.5f), min);
-                        fza fzaVar3 = jzaVar.h;
-                        if (jzaVar.j.b(0.5f) && jzaVar.i.b(0.5f)) {
-                            z3 = true;
-                        } else {
-                            z3 = false;
-                        }
-                        float f5 = fzaVar3.f(z3, min);
-                        jzaVar.m = currentTimeMillis;
-                        if (jzaVar.j.c() && jzaVar.i.c() && jzaVar.h.c() && !jzaVar.p) {
-                            jzaVar.p = true;
-                            gl.d3(new dza(jzaVar, (byte) 2));
-                        }
-                        if (jzaVar.j.c() && jzaVar.i.c() && jzaVar.h.b(0.25f) && !jzaVar.q) {
-                            jzaVar.q = true;
-                            gl.d3(new dza(jzaVar, (byte) 3));
-                        }
-                        oza ozaVar = jzaVar.b;
-                        if (ozaVar != null) {
-                            fza fzaVar4 = jzaVar.h;
-                            eza ezaVar = fzaVar4.b;
-                            float f6 = fzaVar4.e - f5;
-                            float f7 = f6 - 1.0f;
-                            eza ezaVar2 = fzaVar4.i;
-                            if (ezaVar == ezaVar2) {
-                                z12 = true;
-                            } else {
-                                z12 = false;
-                            }
-                            eza ezaVar3 = fzaVar4.c;
-                            if (ezaVar3 == ezaVar2) {
-                                z13 = true;
-                            } else {
-                                z13 = false;
-                            }
-                            eza ezaVar4 = fzaVar4.d;
-                            float f8 = f6 + 1.0f;
-                            if (ezaVar4 == ezaVar2) {
-                                z14 = true;
-                            } else {
-                                z14 = false;
-                            }
-                            ozaVar.a(ezaVar, f7, z12, ezaVar3, f6, z13, ezaVar4, f8, z14);
-                        }
-                        oza ozaVar2 = jzaVar.c;
-                        if (ozaVar2 != null) {
-                            fza fzaVar5 = jzaVar.i;
-                            eza ezaVar5 = fzaVar5.b;
-                            float f9 = fzaVar5.e - f4;
-                            float f10 = f9 - 1.0f;
-                            eza ezaVar6 = fzaVar5.i;
-                            if (ezaVar5 == ezaVar6) {
-                                z9 = true;
-                            } else {
-                                z9 = false;
-                            }
-                            eza ezaVar7 = fzaVar5.c;
-                            if (ezaVar7 == ezaVar6) {
-                                z10 = true;
-                            } else {
-                                z10 = false;
-                            }
-                            eza ezaVar8 = fzaVar5.d;
-                            float f11 = f9 + 1.0f;
-                            if (ezaVar8 == ezaVar6) {
-                                z11 = true;
-                            } else {
-                                z11 = false;
-                            }
-                            ozaVar2.a(ezaVar5, f10, z9, ezaVar7, f9, z10, ezaVar8, f11, z11);
-                        }
-                        oza ozaVar3 = jzaVar.d;
-                        if (ozaVar3 != null) {
-                            fza fzaVar6 = jzaVar.k;
-                            eza ezaVar9 = fzaVar6.b;
-                            float f12 = fzaVar6.e - f3;
-                            float f13 = f12 - 1.0f;
-                            eza ezaVar10 = fzaVar6.i;
-                            if (ezaVar9 == ezaVar10) {
-                                z6 = true;
-                            } else {
-                                z6 = false;
-                            }
-                            eza ezaVar11 = fzaVar6.c;
-                            if (ezaVar11 == ezaVar10) {
-                                z7 = true;
-                            } else {
-                                z7 = false;
-                            }
-                            eza ezaVar12 = fzaVar6.d;
-                            float f14 = f12 + 1.0f;
-                            if (ezaVar12 == ezaVar10) {
-                                z8 = true;
-                            } else {
-                                z8 = false;
-                            }
-                            ozaVar3.a(ezaVar9, f13, z6, ezaVar11, f12, z7, ezaVar12, f14, z8);
-                        }
-                        tzaVar.g(0, ((iza) jzaVar.i.c).c, true);
-                        mza mzaVar = tzaVar.c;
-                        fza fzaVar7 = jzaVar.h;
-                        eza ezaVar13 = fzaVar7.b;
-                        hza hzaVar = (hza) ezaVar13;
-                        float f15 = fzaVar7.e - f5;
-                        float f16 = f15 - 1.0f;
-                        eza ezaVar14 = fzaVar7.i;
-                        if (ezaVar13 == ezaVar14) {
-                            z4 = true;
-                        } else {
-                            z4 = false;
-                        }
-                        eza ezaVar15 = fzaVar7.c;
-                        hza hzaVar2 = (hza) ezaVar15;
-                        if (ezaVar15 == ezaVar14) {
-                            z5 = true;
-                        } else {
-                            z5 = false;
-                        }
-                        eza ezaVar16 = fzaVar7.d;
-                        hza hzaVar3 = (hza) ezaVar16;
-                        float f17 = f15 + 1.0f;
-                        if (ezaVar16 != ezaVar14) {
-                            z15 = false;
-                        }
-                        fza fzaVar8 = jzaVar.j;
-                        float f18 = fzaVar8.e - f2;
-                        mzaVar.a = hzaVar;
-                        mzaVar.b = hzaVar2;
-                        mzaVar.c = hzaVar3;
-                        mzaVar.d = f16;
-                        mzaVar.e = f15;
-                        mzaVar.f = f17;
-                        mzaVar.h = z4;
-                        mzaVar.n = z5;
-                        mzaVar.r = z15;
-                        mzaVar.s = (gza) fzaVar8.b;
-                        mzaVar.w = (gza) fzaVar8.c;
-                        mzaVar.x = (gza) fzaVar8.d;
-                        mzaVar.y = f18 - 1.0f;
-                        mzaVar.E = f18;
-                        mzaVar.F = f18 + 1.0f;
-                        mzaVar.invalidate();
-                        jzaVar.u = false;
-                        jzaVar.b();
-                        return;
-                    }
-                    return;
+    public final void dispatchDraw(Canvas canvas) {
+        q0b q0bVar = this.d;
+        hz0 hz0Var = q0bVar.k1;
+        FrameLayout frameLayout = q0bVar.c2;
+        q0bVar.M0(canvas, this);
+        canvas.save();
+        float b = b();
+        float M = ol.M(12.0f);
+        RectF rectF = this.a;
+        rectF.set(q0bVar.s0, b, getWidth() - q0bVar.s0, getHeight() + M);
+        int v0 = xtb.v0(xtb.h5, q0bVar.H0);
+        Paint paint = this.b;
+        paint.setColor(v0);
+        this.c.rewind();
+        this.c.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.drawPath(this.c, paint);
+        super.dispatchDraw(canvas);
+        if (getPaddingBottom() > 0 && frameLayout.getVisibility() == 0 && frameLayout.getAlpha() > 0.0f) {
+            paint.setAlpha((int) (frameLayout.getAlpha() * 255.0f));
+            canvas.drawRect(q0bVar.s0, getHeight() - getPaddingBottom(), getWidth() - q0bVar.s0, getHeight(), paint);
+            paint.setAlpha(255);
+        }
+        c();
+        canvas.restore();
+        if (hz0Var != null && hz0Var.getVisibility() == 0 && hz0Var.getAlpha() > 0.0f) {
+            if (hz0Var.getAlpha() < 1.0f) {
+                canvas.saveLayerAlpha(hz0Var.getX(), hz0Var.getY(), hz0Var.getMeasuredWidth() + hz0Var.getX(), hz0Var.getMeasuredHeight() + hz0Var.getY(), (int) (hz0Var.getAlpha() * 255.0f), 31);
+            } else {
+                canvas.save();
+                canvas.clipRect(hz0Var.getX(), hz0Var.getY(), hz0Var.getX() + hz0Var.getMeasuredWidth(), hz0Var.getY() + hz0Var.getMeasuredHeight());
+            }
+            canvas.translate(hz0Var.getX(), hz0Var.getY());
+            hz0Var.draw(canvas);
+            canvas.restore();
+        }
+        q0bVar.L0(canvas, this);
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && motionEvent.getY() < b()) {
+            q0b q0bVar = this.d;
+            if (q0bVar.b.isAttachedToWindow()) {
+                q0bVar.dismiss();
+                return true;
+            }
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        q0b q0bVar = this.d;
+        if (view == q0bVar.k1) {
+            return false;
+        }
+        if (view != q0bVar.V1) {
+            canvas.save();
+            canvas.clipPath(this.c);
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        super.onLayout(z, i, i2, i3, i4);
+        q0b q0bVar = this.d;
+        FrameLayout frameLayout = q0bVar.e2;
+        ly0 ly0Var = q0bVar.K2;
+        if (ly0Var != null) {
+            int finalHeight = q0bVar.W1.getFinalHeight();
+            int k1 = q0bVar.k1();
+            if (q0bVar.S2.d(1) && frameLayout.getVisibility() == 0) {
+                i5 = frameLayout.getMeasuredHeight();
+            } else {
+                i5 = 0;
+            }
+            ly0Var.H(finalHeight, k1 + i5);
+        }
+        q0bVar.J1();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        q0b q0bVar = this.d;
+        FrameLayout frameLayout = q0bVar.e2;
+        int K = q0bVar.K();
+        int i4 = 0;
+        setPadding(0, 0, 0, K);
+        m0b m0bVar = q0bVar.W1;
+        m0bVar.N.setPadding(0, 0, 0, K);
+        int size = View.MeasureSpec.getSize(i2);
+        q0bVar.m1 = size;
+        int size2 = View.MeasureSpec.getSize(i);
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt instanceof fk5) {
+                childAt.measure(i, View.MeasureSpec.makeMeasureSpec(ol.M(100.0f), 1073741824));
+            } else if (childAt == q0bVar.j1) {
+                childAt.measure(i, View.MeasureSpec.makeMeasureSpec(size - K, 1073741824));
+            } else {
+                if (childAt.getLayoutParams() != null && childAt.getLayoutParams().height == -1) {
+                    i3 = size;
+                } else {
+                    i3 = 9999;
                 }
-                return;
-            case 2:
-                jzaVar.o = false;
-                jzaVar.a.c.c();
-                iwa iwaVar = jzaVar.r;
-                if (iwaVar != null) {
-                    iwaVar.run();
-                    return;
-                }
-                return;
-            default:
-                iwa iwaVar2 = jzaVar.s;
-                if (iwaVar2 != null) {
-                    iwaVar2.run();
-                    return;
-                }
-                return;
+                childAt.measure(i, View.MeasureSpec.makeMeasureSpec(i3, Integer.MIN_VALUE));
+            }
+        }
+        setMeasuredDimension(size2, size);
+        ly0 ly0Var = q0bVar.K2;
+        if (ly0Var != null) {
+            int finalHeight = m0bVar.getFinalHeight();
+            int k1 = q0bVar.k1();
+            if (q0bVar.S2.d(1) && frameLayout.getVisibility() == 0) {
+                i4 = frameLayout.getMeasuredHeight();
+            }
+            ly0Var.H(finalHeight, k1 + i4);
+        }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        FrameLayout frameLayout = this.d.E;
+        if (frameLayout != null) {
+            frameLayout.setTranslationY((getTranslationY() - a()) - ol.n);
         }
     }
 }

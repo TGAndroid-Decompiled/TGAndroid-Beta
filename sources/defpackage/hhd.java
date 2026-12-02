@@ -1,17 +1,9 @@
 package defpackage;
 public final class hhd {
-    public final Object a;
-    public final Object b;
-    public final Object c;
+    public static final ji6 b = new ji6("DiscoveryManager", null);
+    public final bkd a;
 
-    public hhd(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
-    }
-
-    public final IllegalArgumentException a() {
-        Object obj = this.a;
-        return new IllegalArgumentException(rw6.p(String.valueOf(obj), "=", String.valueOf(this.c), psb.m("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
+    public hhd(bkd bkdVar) {
+        this.a = bkdVar;
     }
 }

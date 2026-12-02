@@ -1,29 +1,19 @@
 package defpackage;
+public final class xpd extends qid {
+    public final transient Object[] e;
 
-import java.util.AbstractMap;
-public final class xpd extends zmd {
-    public final bqd h;
-
-    public xpd(bqd bqdVar) {
+    public xpd(Object[] objArr) {
         super((byte) 1);
-        this.h = bqdVar;
+        this.e = objArr;
     }
 
     @Override
-    public final Object get(int i) {
-        bqd bqdVar = this.h;
-        aff.a(i, bqdVar.r ? 1 : 0);
-        int i2 = i << 1;
-        Object[] objArr = bqdVar.n;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    public final java.lang.Object get(java.lang.Object r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xpd.get(java.lang.Object):java.lang.Object");
     }
 
     @Override
     public final int size() {
-        return this.h.r ? 1 : 0;
+        return 1;
     }
 }

@@ -1,3 +1,4 @@
 package defpackage;
-public final class old extends o9d {
+public abstract class old extends mad implements sld {
+    public static final int b = 0;
 }

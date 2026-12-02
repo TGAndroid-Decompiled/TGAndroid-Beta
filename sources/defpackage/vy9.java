@@ -1,36 +1,42 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class vy9 extends wy9 {
-    public final TLRPC.Chat b;
+import java.util.ArrayList;
+public final class vy9 implements Runnable {
+    public final byte a;
+    public final xy9 b;
 
-    public vy9(String str, TLRPC.Chat chat) {
-        super(str);
-        this.b = chat;
+    public vy9(xy9 xy9Var, byte b) {
+        this.a = b;
+        this.b = xy9Var;
     }
 
     @Override
-    public final String a() {
-        return ue6.M0(2131754814, null);
-    }
-
-    @Override
-    public final String b() {
-        return this.b.title;
-    }
-
-    @Override
-    public final void c(e eVar) {
-        eVar.presentFragment(ov1.ga(-this.b.id));
-    }
-
-    @Override
-    public final void d(ImageReceiver imageReceiver) {
-        bc0 bc0Var = new bc0((atb) null);
-        TLRPC.Chat chat = this.b;
-        bc0Var.p(chat);
-        imageReceiver.U(chat, bc0Var, null);
+    public final void run() {
+        byte b = this.a;
+        xy9 xy9Var = this.b;
+        switch (b) {
+            case 0:
+                xy9Var.o = false;
+                xy9Var.l = false;
+                return;
+            case 1:
+                xy9Var.o = false;
+                return;
+            case 2:
+                xy9Var.k();
+                return;
+            case 3:
+                xy9Var.g(false);
+                return;
+            default:
+                if (!xy9Var.o) {
+                    xy9Var.o = true;
+                    ArrayList arrayList = new ArrayList(xy9Var.j);
+                    pj7 a0 = pj7.a0(xy9Var.a);
+                    a0.a.c(new is9(xy9Var, a0, arrayList, (byte) 7));
+                    return;
+                }
+                return;
+        }
     }
 }

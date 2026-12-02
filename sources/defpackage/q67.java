@@ -1,64 +1,91 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
+import android.content.Context;
+import android.graphics.Point;
 import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class q67 extends Drawable {
-    public Paint a;
-    public Paint b;
-    public long c;
-    public float d;
-    public boolean e;
-    public boolean f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public long l;
-    public yc2 m;
+import android.view.Display;
+import android.view.Gravity;
+import android.view.View;
+import android.view.WindowManager;
+import java.util.WeakHashMap;
+public class q67 {
+    public final Context a;
+    public final d67 b;
+    public final boolean c;
+    public final int d;
+    public View e;
+    public boolean g;
+    public w67 h;
+    public n67 i;
+    public o67 j;
+    public int f = 8388611;
+    public final o67 k = new o67(this);
 
-    public final void a() {
-        int i;
-        int i2;
-        Rect bounds = getBounds();
-        float centerX = bounds.centerX();
-        float centerY = bounds.centerY();
-        float f = bounds.left - centerX;
-        float f2 = bounds.top - centerY;
-        this.g = (float) Math.ceil(Math.sqrt(nf4.A(i2, centerY, f2, f * (i - centerX))));
+    public q67(Context context, d67 d67Var, View view, boolean z, int i, int i2) {
+        this.a = context;
+        this.b = d67Var;
+        this.e = view;
+        this.c = z;
+        this.d = i;
     }
 
-    @Override
-    public final void draw(android.graphics.Canvas r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q67.draw(android.graphics.Canvas):void");
+    public final n67 a() {
+        n67 n67Var = this.i;
+        if (n67Var == null) {
+            Context context = this.a;
+            Display defaultDisplay = ((WindowManager) context.getSystemService("window")).getDefaultDisplay();
+            Point point = new Point();
+            p67.a(defaultDisplay, point);
+            int min = Math.min(point.x, point.y);
+            int dimensionPixelSize = context.getResources().getDimensionPixelSize(2131165206);
+            Context context2 = this.a;
+            if (min >= dimensionPixelSize) {
+                n67Var = new fe1(context2, this.e, this.d, this.c);
+            } else {
+                n67Var = new nwa(context2, this.b, this.e, this.d, this.c);
+            }
+            n67Var.l(this.b);
+            n67Var.r(this.k);
+            n67Var.n(this.e);
+            n67Var.g(this.h);
+            n67Var.o(this.g);
+            n67Var.p(this.f);
+            this.i = n67Var;
+        }
+        return n67Var;
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
+    public final boolean b() {
+        n67 n67Var = this.i;
+        if (n67Var != null && n67Var.a()) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
+    public void c() {
+        this.i = null;
+        o67 o67Var = this.j;
+        if (o67Var != null) {
+            o67Var.onDismiss();
+        }
     }
 
-    @Override
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        super.setBounds(i, i2, i3, i4);
-        a();
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-    }
-
-    @Override
-    public final void setBounds(Rect rect) {
-        super.setBounds(rect);
-        a();
+    public final void d(int i, int i2, boolean z, boolean z2) {
+        n67 a = a();
+        a.s(z2);
+        if (z) {
+            int i3 = this.f;
+            View view = this.e;
+            WeakHashMap weakHashMap = knc.a;
+            if ((Gravity.getAbsoluteGravity(i3, view.getLayoutDirection()) & 7) == 5) {
+                i -= this.e.getWidth();
+            }
+            a.q(i);
+            a.t(i2);
+            int i4 = (int) ((this.a.getResources().getDisplayMetrics().density * 48.0f) / 2.0f);
+            a.a = new Rect(i - i4, i2 - i4, i + i4, i2 + i4);
+        }
+        a.h();
     }
 }

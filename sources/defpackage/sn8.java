@@ -1,227 +1,66 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.PopupNotificationActivity;
-public final class sn8 implements mz1 {
-    public final PopupNotificationActivity a;
+import android.app.Activity;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stats;
+public final class sn8 extends lz0 {
+    public lfc O1;
+    public final b7b P1;
+    public boolean Q1;
+    public int R1;
 
-    public sn8(PopupNotificationActivity popupNotificationActivity) {
-        this.a = popupNotificationActivity;
+    public sn8(Activity activity, stb stbVar, TL_stats.TL_statsPollStats tL_statsPollStats) {
+        super(activity, null, true, false, 2, stbVar);
+        o0(xtb.v0(xtb.a7, stbVar));
+        this.w = true;
+        this.h = false;
+        this.B1 = false;
+        this.A1 = ol.M(12.0f);
+        this.P1 = p7b.g0(tL_statsPollStats.votes_graph, pf6.M0(2131746833, null), 2, false);
+        mc9 mc9Var = this.j1;
+        int i = this.s0;
+        mc9Var.setPadding(i, 0, i, ol.n);
+        this.j1.setClipToPadding(false);
+        this.j1.setSections(true);
+        r6 w = this.k1.w();
+        w.a(-1, 2131231275);
+        w.setTranslationX(-ol.M(5.0f));
+        this.O1.O(false);
+    }
+
+    public static int T0(int i, long j, int i2, y0 y0Var) {
+        TL_stats.TL_statsGetPollStats tL_statsGetPollStats = new TL_stats.TL_statsGetPollStats();
+        tL_statsGetPollStats.peer = zg7.s1(i).j1(j);
+        tL_statsGetPollStats.msg_id = i2;
+        return ConnectionsManager.getInstance(i).sendRequestTyped(tL_statsGetPollStats, new pc((byte) 0), new rn8(y0Var, (byte) 0));
     }
 
     @Override
-    public final int B0() {
-        return 0;
+    public final lc9 B0(mc9 mc9Var) {
+        lfc lfcVar = new lfc(mc9Var, getContext(), this.a, 0, true, new zw4(this, (byte) 29), this.H0);
+        this.O1 = lfcVar;
+        lfcVar.r = false;
+        return lfcVar;
     }
 
     @Override
-    public final TL_stories.StoryItem C0() {
-        return null;
+    public final CharSequence E0() {
+        return pf6.M0(2131746834, null);
     }
 
     @Override
-    public final boolean E0(long j) {
-        return false;
-    }
-
-    @Override
-    public final boolean G0() {
-        return false;
-    }
-
-    @Override
-    public final dv1 J() {
-        return null;
-    }
-
-    @Override
-    public final boolean K0() {
-        return false;
-    }
-
-    @Override
-    public final boolean b0() {
-        return true;
-    }
-
-    @Override
-    public final boolean d1() {
-        return false;
-    }
-
-    @Override
-    public final boolean i() {
-        return false;
-    }
-
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final void j1() {
-        PopupNotificationActivity popupNotificationActivity = this.a;
-        z77 z77Var = popupNotificationActivity.R;
-        if (z77Var != null) {
-            fg7.s1(z77Var.K1).P4(0, popupNotificationActivity.L, z77.B0(popupNotificationActivity.R.k), 0L, null);
+    public final void l0() {
+        super.l0();
+        try {
+            int v0 = xtb.v0(xtb.a7, this.H0);
+            if (this.Q1 && v0 == this.R1) {
+                return;
+            }
+            this.Q1 = true;
+            this.R1 = v0;
+            o0(v0);
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
-    }
-
-    @Override
-    public final TLRPC.Peer k() {
-        return null;
-    }
-
-    @Override
-    public final void w(CharSequence charSequence, boolean z, int i, int i2, long j) {
-        PopupNotificationActivity popupNotificationActivity = this.a;
-        ArrayList arrayList = popupNotificationActivity.b0;
-        if (popupNotificationActivity.R == null) {
-            return;
-        }
-        int i3 = popupNotificationActivity.T;
-        if (i3 >= 0 && i3 < arrayList.size()) {
-            arrayList.remove(popupNotificationActivity.T);
-        }
-        fg7.s1(popupNotificationActivity.R.K1).r3(z77.B0(popupNotificationActivity.R.k), popupNotificationActivity.R.e1(), Math.max(0, popupNotificationActivity.R.e1()), popupNotificationActivity.R.k.date, true, 0L, 0, true, 0);
-        popupNotificationActivity.R = null;
-        popupNotificationActivity.f();
-    }
-
-    @Override
-    public final TLRPC.TL_channels_sendAsPeers x() {
-        return null;
-    }
-
-    @Override
-    public final void A1() {
-    }
-
-    @Override
-    public final void B() {
-    }
-
-    @Override
-    public final void G1() {
-    }
-
-    @Override
-    public final void H1() {
-    }
-
-    @Override
-    public final void I() {
-    }
-
-    @Override
-    public final void I0() {
-    }
-
-    @Override
-    public final void L() {
-    }
-
-    @Override
-    public final void O0() {
-    }
-
-    @Override
-    public final void R1() {
-    }
-
-    @Override
-    public final void W0() {
-    }
-
-    @Override
-    public final void Y0() {
-    }
-
-    @Override
-    public final void a() {
-    }
-
-    @Override
-    public final void c0() {
-    }
-
-    @Override
-    public final void e() {
-    }
-
-    @Override
-    public final void e1() {
-    }
-
-    @Override
-    public final void f0() {
-    }
-
-    @Override
-    public final void n() {
-    }
-
-    @Override
-    public final void n0() {
-    }
-
-    @Override
-    public final void r() {
-    }
-
-    @Override
-    public final void s1() {
-    }
-
-    @Override
-    public final void v() {
-    }
-
-    @Override
-    public final void C(boolean z) {
-    }
-
-    @Override
-    public final void E1(boolean z) {
-    }
-
-    @Override
-    public final void c1(CharSequence charSequence) {
-    }
-
-    @Override
-    public final void o(float f) {
-    }
-
-    @Override
-    public final void p(boolean z) {
-    }
-
-    @Override
-    public final void v1(int i) {
-    }
-
-    @Override
-    public final void z0(int i) {
-    }
-
-    @Override
-    public final void y(float f, int i) {
-    }
-
-    @Override
-    public final void H0(CharSequence charSequence, boolean z, boolean z2) {
-    }
-
-    @Override
-    public final void a1(View view, CharSequence charSequence, boolean z) {
-    }
-
-    @Override
-    public final void F1(int i, int i2, int i3, long j, long j2, boolean z) {
     }
 }

@@ -1,9 +1,40 @@
 package defpackage;
-public final class w23 extends z13 {
-    public static final int b = 0;
-    public static final int c = 0;
+public final class w23 {
+    public final byte a;
+    public final String b;
+    public final String c;
 
-    public w23(defpackage.i1 r2, java.lang.String r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w23.<init>(i1, java.lang.String):void");
+    public w23(String str, String str2, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                v2f.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
+                this.b = str;
+                this.c = (str2 == null || str2.length() <= 0) ? null : str2;
+                return;
+            default:
+                this.b = str;
+                this.c = str2;
+                if (str.length() > 0) {
+                    return;
+                }
+                of6.i("userId should not be empty");
+                throw null;
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 3:
+                return this.b + ", " + this.c;
+            default:
+                return super.toString();
+        }
+    }
+
+    public w23(String str, String str2, byte b, boolean z) {
+        this.a = b;
+        this.b = str;
+        this.c = str2;
     }
 }

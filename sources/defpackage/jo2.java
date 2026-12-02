@@ -1,38 +1,169 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class jo2 {
-    public static final jo2 a;
-    public static final HashMap b;
-    public static final jo2[] c;
-    jo2 EF0;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class jo2 extends ky0 {
+    public static final int p1 = 0;
+    public final hi2 h1;
+    public final ImageView i1;
+    public final bo2 j1;
+    private Path k1;
+    public int l1;
+    public lv2 m1;
+    public dy n1;
+    public boolean o1;
 
-    static {
-        Enum r0 = new Enum("X86_32", 0);
-        Enum r1 = new Enum("X86_64", 1);
-        Enum r3 = new Enum("ARM_UNKNOWN", 2);
-        Enum r5 = new Enum("PPC", 3);
-        Enum r7 = new Enum("PPC64", 4);
-        Enum r9 = new Enum("ARMV6", 5);
-        Enum r11 = new Enum("ARMV7", 6);
-        ?? r13 = new Enum("UNKNOWN", 7);
-        a = r13;
-        Enum r15 = new Enum("ARMV7S", 8);
-        Enum r2 = new Enum("ARM64", 9);
-        c = new jo2[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r2};
-        HashMap hashMap = new HashMap(4);
-        b = hashMap;
-        hashMap.put("armeabi-v7a", r11);
-        hashMap.put("armeabi", r9);
-        hashMap.put("arm64-v8a", r2);
-        hashMap.put("x86", r0);
+    public jo2(Context context, stb stbVar) {
+        super(1, stbVar, context, true);
+        this.k1 = new Path();
+        H(-14342875);
+        Drawable mutate = context.getResources().getDrawable(2131232748).mutate();
+        this.q0 = mutate;
+        mutate.setColorFilter(new PorterDuffColorFilter(-14342875, PorterDuff.Mode.MULTIPLY));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setPadding(0, ol.M(16.0f), 0, 0);
+        ImageView imageView = new ImageView(context);
+        this.i1 = imageView;
+        imageView.setImageResource(2131232558);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        imageView.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        imageView.setBackground(xtb.f0(1090519039, 1, -1));
+        imageView.setOnClickListener(new rc1(this, context, (byte) 22));
+        ImageView imageView2 = new ImageView(context);
+        imageView2.setImageResource(2131231248);
+        imageView2.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        imageView2.setBackground(xtb.f0(1090519039, 1, -1));
+        imageView2.setOnClickListener(new r91(this, (byte) 16));
+        bo2 bo2Var = new bo2(this, context);
+        this.j1 = bo2Var;
+        bo2Var.c = 1.0f;
+        bo2Var.a();
+        bo2Var.invalidate();
+        hi2 hi2Var = new hi2(context, (byte) 2);
+        hi2Var.setOrientation(1);
+        go2 go2Var = new go2(this, context);
+        hi2Var.b = go2Var;
+        go2Var.a(this.l1);
+        hi2Var.c = new fo2(this, context);
+        hi2Var.d = new io2(this, context);
+        woc wocVar = new woc(context, this.H0);
+        wocVar.setAdapter(new do2(hi2Var, (byte) 0));
+        hi2Var.addView(wocVar, tye.l(1.0f, -1, 0));
+        hi2Var.addView(bo2Var, tye.k(12.0f, 0.0f, 12.0f, 0.0f, -1, 48));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        linearLayout2.setOrientation(0);
+        linearLayout2.setGravity(16);
+        linearLayout2.addView(imageView, tye.o(28, 28));
+        linearLayout2.addView(wocVar.k(8, false), tye.q(-1, 40, 1.0f, 16, 12, 0, 12, 0));
+        linearLayout2.addView(imageView2, tye.o(28, 28));
+        hi2Var.addView(linearLayout2, tye.k(14.0f, 0.0f, 14.0f, 0.0f, -1, 48));
+        this.h1 = hi2Var;
+        linearLayout.addView(hi2Var, tye.o(-1, 0));
+        ao2 ao2Var = new ao2(this, context, linearLayout);
+        ao2Var.addView(linearLayout);
+        this.N = ao2Var;
     }
 
-    public static jo2 valueOf(String str) {
-        return (jo2) Enum.valueOf(jo2.class, str);
+    @Override
+    public final void dismiss() {
+        super.dismiss();
+        lv2 lv2Var = this.m1;
+        if (lv2Var != null) {
+            lv2Var.accept(Integer.valueOf(this.l1));
+        }
     }
 
-    public static jo2[] values() {
-        return (jo2[]) c.clone();
+    @Override
+    public final void show() {
+        dy dyVar = this.n1;
+        boolean z = false;
+        switch (dyVar.a) {
+            case 6:
+                if (((Bitmap) dyVar.c) != null) {
+                    z = true;
+                    break;
+                }
+                break;
+        }
+        if (!z) {
+            this.i1.setVisibility(8);
+        }
+        super.show();
+    }
+
+    public final void z0(int i, int i2) {
+        boolean z;
+        float B;
+        View findFocus;
+        if (!this.o1) {
+            if (i2 != 2) {
+                return;
+            }
+            this.o1 = true;
+        }
+        hi2 hi2Var = this.h1;
+        if (i2 != 5 && (findFocus = hi2Var.findFocus()) != null) {
+            findFocus.clearFocus();
+            ol.u1(findFocus);
+        }
+        if (i2 != 3) {
+            ((go2) hi2Var.b).a(i);
+        }
+        if (i2 != 0) {
+            fo2 fo2Var = (fo2) hi2Var.c;
+            if (i2 != 1) {
+                z = true;
+            } else {
+                z = false;
+            }
+            fo2Var.n.l1 = i;
+            float[] fArr = fo2Var.h;
+            Color.colorToHSV(i, fArr);
+            if (z) {
+                float f = (fArr[1] * 0.5f) + 1.0f;
+                float f2 = fArr[2];
+                if (f2 <= 0.5f) {
+                    B = 1.0f - (((1.0f - f2) * 0.22000003f) + 0.78f);
+                } else {
+                    B = ny6.B(1.0f, f2, 0.22f, 1.0f);
+                }
+                fo2Var.d = f - B;
+                fo2Var.e = fArr[0] / 360.0f;
+            }
+            fo2Var.invalidate();
+        }
+        if (i2 != 1) {
+            bo2 bo2Var = this.j1;
+            bo2Var.c = Color.alpha(i) / 255.0f;
+            bo2Var.a();
+            bo2Var.invalidate();
+        }
+        io2 io2Var = (io2) hi2Var.d;
+        io2Var.e = true;
+        io2Var.a.b();
+        io2Var.b.b();
+        io2Var.c.b();
+        EditTextBoldCursor editTextBoldCursor = io2Var.d;
+        if (!editTextBoldCursor.isFocused()) {
+            int selectionStart = editTextBoldCursor.getSelectionStart();
+            int selectionEnd = editTextBoldCursor.getSelectionEnd();
+            StringBuilder sb = new StringBuilder(Integer.toHexString(io2Var.f.l1));
+            while (sb.length() < 8) {
+                sb.insert(0, "0");
+            }
+            editTextBoldCursor.setText(sb.toString().toUpperCase().substring(2));
+            editTextBoldCursor.setSelection(selectionStart, selectionEnd);
+        }
+        io2Var.e = false;
     }
 }

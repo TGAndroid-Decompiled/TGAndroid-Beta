@@ -1,3 +1,50 @@
 package defpackage;
-public final class uq7 extends l4d {
+
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_feed;
+public final class uq7 {
+    public boolean A;
+    public boolean B;
+    public boolean C;
+    public boolean D;
+    public long E;
+    public TL_feed.FeedPosition F;
+    public TL_feed.FeedPosition G;
+    public eq7 H;
+    public tq7 g;
+    public e07 h;
+    public mq7 i;
+    public FrameLayout j;
+    public sw8 k;
+    public LinearLayout l;
+    public ImageView m;
+    public TextView n;
+    public Boolean o;
+    public ViewGroup p;
+    public ln4 q;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public boolean w;
+    public boolean x;
+    public boolean y;
+    public boolean z;
+    public final ArrayList a = new ArrayList();
+    public final HashSet b = new HashSet();
+    public final IdentityHashMap c = new IdentityHashMap();
+    public final HashMap d = new HashMap();
+    public final HashMap e = new HashMap();
+    public final HashSet f = new HashSet();
+    public int r = Utilities.b.nextInt(3);
+    public final HashMap I = new HashMap();
 }

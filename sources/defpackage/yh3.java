@@ -1,37 +1,31 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class yh3 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final yk3 b;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class yh3 extends FrameLayout {
+    public e a;
+    public FrameLayout b;
+    public a c;
+    public mc9 d;
+    public s1a e;
+    public int f;
+    public final zh3 h;
 
-    public yh3(yk3 yk3Var, byte b) {
-        this.a = b;
-        this.b = yk3Var;
+    public yh3(zh3 zh3Var, Context context) {
+        super(context);
+        this.h = zh3Var;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        yk3 yk3Var = this.b;
-        switch (b) {
-            case 0:
-                yk3Var.X3();
-                return;
-            case 1:
-                if (yk3Var.Y3 != null) {
-                    yk3Var.getMessagesController().v4(0L, yk3Var.Y3);
-                    yk3Var.Y3 = null;
-                    yk3Var.g5();
-                    return;
-                }
-                return;
-            case 2:
-                yk3Var.A3(true);
-                return;
-            default:
-                yk3Var.A3(true);
-                return;
+    public final void setTranslationX(float f) {
+        yh3 yh3Var;
+        super.setTranslationX(f);
+        zh3 zh3Var = this.h;
+        yh3[] yh3VarArr = zh3Var.f;
+        if (zh3Var.n && (yh3Var = yh3VarArr[0]) == this) {
+            zh3Var.e.i(Math.abs(yh3Var.getTranslationX()) / yh3VarArr[0].getMeasuredWidth(), yh3VarArr[1].f);
         }
     }
 }

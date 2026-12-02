@@ -1,36 +1,20 @@
 package defpackage;
+public interface pfa {
+    void a(iea ieaVar, int i);
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.ui.SessionsActivity;
-public final class pfa implements ed {
-    public final byte a;
-    public final SessionsActivity b;
+    void b(iea ieaVar);
 
-    public pfa(SessionsActivity sessionsActivity, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
-    }
+    void c(iea ieaVar, int i);
 
-    @Override
-    public final void r(hd hdVar, int i) {
-        byte b = this.a;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    sessionsActivity.getParentActivity().startActivity(intent);
-                    return;
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                    return;
-                }
-            default:
-                sessionsActivity.j0();
-                return;
-        }
-    }
+    void d(iea ieaVar);
+
+    void f(iea ieaVar, boolean z);
+
+    void j(iea ieaVar, int i);
+
+    void k(iea ieaVar, int i);
+
+    void m(iea ieaVar, String str);
+
+    void o(iea ieaVar, String str);
 }

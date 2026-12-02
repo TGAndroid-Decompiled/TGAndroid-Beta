@@ -1,56 +1,51 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class ql implements Runnable {
-    public final byte a;
-    public final rl b;
-    public final ArrayList c;
-    public final TLObject d;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
+public final class ql extends FrameLayout {
+    public boolean a;
+    public int b;
+    public un c;
+    public un d;
 
-    public ql(rl rlVar, ArrayList arrayList, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = rlVar;
-        this.c = arrayList;
-        this.d = tLObject;
+    public un getSubtitleTextView() {
+        return this.d;
+    }
+
+    public un getTitle() {
+        return this.c;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        TLObject tLObject = this.d;
-        ArrayList arrayList = this.c;
-        rl rlVar = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new ql(rlVar, arrayList, tLObject, (byte) 1));
-                return;
-            default:
-                int i = rlVar.e;
-                HashSet hashSet = new HashSet(arrayList);
-                if (tLObject instanceof Vector) {
-                    ArrayList arrayList2 = ((Vector) tLObject).objects;
-                    vi7.a0(i).a.c(new nl(rlVar, arrayList2, (byte) 1));
-                    rlVar.d(arrayList2);
-                    for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                        if (arrayList2.get(i2) instanceof TLRPC.Document) {
-                            hashSet.remove(Long.valueOf(((TLRPC.Document) arrayList2.get(i2)).id));
-                        }
-                    }
-                    if (!hashSet.isEmpty()) {
-                        ArrayList<Long> arrayList3 = new ArrayList<>(hashSet);
-                        TLRPC.TL_messages_getCustomEmojiDocuments tL_messages_getCustomEmojiDocuments = new TLRPC.TL_messages_getCustomEmojiDocuments();
-                        tL_messages_getCustomEmojiDocuments.document_id = arrayList3;
-                        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getCustomEmojiDocuments, new pl(rlVar, arrayList3, (byte) 0));
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        un unVar = this.d;
+        un unVar2 = this.c;
+        int D = op8.D(42.0f, a.getCurrentActionBarHeight(), 2);
+        if (this.a) {
+            i5 = ol.m;
+        } else {
+            i5 = 0;
         }
+        int i6 = D + i5;
+        int i7 = this.b;
+        if (unVar.getVisibility() != 8) {
+            unVar2.layout(i7, (ol.M(1.0f) + i6) - unVar2.getPaddingTop(), unVar2.getMeasuredWidth() + i7, unVar2.getPaddingBottom() + ((ol.M(1.3f) + (unVar2.getTextHeight() + i6)) - unVar2.getPaddingTop()));
+        } else {
+            unVar2.layout(i7, (ol.M(11.0f) + i6) - unVar2.getPaddingTop(), unVar2.getMeasuredWidth() + i7, unVar2.getPaddingBottom() + ((ol.M(11.0f) + (unVar2.getTextHeight() + i6)) - unVar2.getPaddingTop()));
+        }
+        unVar.layout(i7, ol.M(20.0f) + i6, unVar.getMeasuredWidth() + i7, ol.M(24.0f) + unVar.getTextHeight() + i6);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        un unVar = this.c;
+        int paddingRight = unVar.getPaddingRight() + size;
+        int M = paddingRight - ol.M(16.0f);
+        unVar.measure(View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(unVar.getPaddingRight() + ol.M(32.0f), Integer.MIN_VALUE));
+        this.d.measure(View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(ol.M(20.0f), Integer.MIN_VALUE));
+        setMeasuredDimension(paddingRight, View.MeasureSpec.getSize(i2));
     }
 }

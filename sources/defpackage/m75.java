@@ -1,111 +1,450 @@
 package defpackage;
 
+import android.os.SystemClock;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tgnet.tl.TL_toncenter;
 import org.telegram.ui.Wallet.c;
-public final class m75 implements ohc {
-    public final byte a;
-    public final x75 b;
-    public final long c;
-    public final int d;
-    public final Object e;
+public final class m75 {
+    public final int a;
+    public final String b;
+    public final c c;
+    public boolean d;
+    public boolean e;
+    public String f;
+    public int g;
+    public int h;
+    public int j;
+    public i5d k;
+    public long l;
+    public int i = -1;
+    public final j75 m = new Runnable(this) {
+        public final m75 b;
 
-    public m75(x75 x75Var, Object obj, long j, int i, byte b) {
-        this.a = b;
-        this.b = x75Var;
-        this.e = obj;
-        this.c = j;
-        this.d = i;
-    }
+        {
+            this.b = this;
+        }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        final long j;
-        final int i;
-        final TL_wallet.tonConnectRequest tonconnectrequest;
-        TL_wallet.tonConnectSession tonconnectsession;
-        byte b = this.a;
-        Object obj3 = this.e;
-        switch (b) {
-            case 0:
-                final d75 d75Var = (d75) obj3;
-                final TL_wallet.tonConnectPending tonconnectpending = (TL_wallet.tonConnectPending) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                final x75 x75Var = this.b;
-                c cVar = x75Var.b;
-                byte[] bArr = null;
-                if (tL_error == null && tonconnectpending != null) {
-                    ArrayList<TL_wallet.tonConnectRequest> arrayList = tonconnectpending.requests;
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (true) {
-                        j = this.c;
-                        i = this.d;
-                        if (i2 < size) {
-                            TL_wallet.tonConnectRequest tonconnectrequest2 = arrayList.get(i2);
-                            i2++;
-                            TL_wallet.tonConnectRequest tonconnectrequest3 = tonconnectrequest2;
-                            if (tonconnectrequest3.session_id == j && tonconnectrequest3.msg_id == i) {
-                                tonconnectrequest = tonconnectrequest3;
-                            }
-                        } else {
-                            tonconnectrequest = null;
-                        }
-                    }
-                    if (tonconnectrequest != null && (tonconnectsession = tonconnectpending.session) != null && tonconnectsession.id == j && tonconnectrequest.expires > x75Var.f.getCurrentTime()) {
-                        final String y = cVar.y();
-                        if (cVar.E() != null) {
-                            bArr = (byte[]) cVar.E().clone();
-                        }
-                        final byte[] bArr2 = bArr;
-                        cVar.F(true, false, false, new ohc() {
-                            @Override
-                            public final void a(Object obj4, Object obj5) {
-                                x75 x75Var2 = x75.this;
-                                d75 d75Var2 = d75Var;
-                                TL_wallet.tonConnectPending tonconnectpending2 = tonconnectpending;
-                                TL_wallet.tonConnectRequest tonconnectrequest4 = tonconnectrequest;
-                                String str = y;
-                                byte[] bArr3 = bArr2;
-                                long j2 = j;
-                                int i3 = i;
-                                r55 r55Var = (r55) obj4;
-                                String str2 = (String) obj5;
-                                x75Var2.getClass();
-                                if (r55Var != null && str2 == null) {
-                                    r55 b2 = r55Var.b();
-                                    Utilities.e.c(new ps0(x75Var2, tonconnectpending2, tonconnectrequest4, b2, str, bArr3, new tf2(b2, d75Var2, (byte) 24), j2, i3));
-                                    return;
-                                }
-                                x75Var2.h = false;
-                                if (str2 == null) {
-                                    str2 = "Recovery phrase is unavailable";
-                                }
-                                d75Var2.a(null, str2);
-                            }
-                        });
+        @Override
+        public final void run() {
+            byte b = r2;
+            m75 m75Var = this.b;
+            switch (b) {
+                case 0:
+                    m75Var.e();
+                    return;
+                case 1:
+                    if (m75Var.d) {
+                        m75Var.d("URL expired; renewing connection");
+                        m75Var.a();
+                        m75Var.e();
                         return;
                     }
-                    x75Var.h = false;
-                    d75Var.a(null, "This request has expired or has already been answered");
                     return;
-                }
-                x75Var.h = false;
-                d75Var.a(null, x75.z(tL_error, "getPending"));
-                return;
-            default:
-                vhc vhcVar = (vhc) obj3;
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (tL_error2 == null && (bool instanceof TLRPC.TL_boolTrue)) {
-                    this.b.d(this.d, this.c, vhcVar);
+                default:
+                    m75Var.f("connection or subscription timed out");
                     return;
-                } else {
-                    vhcVar.a(x75.z(tL_error2, "closeSession"));
-                    return;
-                }
+            }
         }
+    };
+    public final j75 n = new Runnable(this) {
+        public final m75 b;
+
+        {
+            this.b = this;
+        }
+
+        @Override
+        public final void run() {
+            byte b = r2;
+            m75 m75Var = this.b;
+            switch (b) {
+                case 0:
+                    m75Var.e();
+                    return;
+                case 1:
+                    if (m75Var.d) {
+                        m75Var.d("URL expired; renewing connection");
+                        m75Var.a();
+                        m75Var.e();
+                        return;
+                    }
+                    return;
+                default:
+                    m75Var.f("connection or subscription timed out");
+                    return;
+            }
+        }
+    };
+    public final j75 o = new Runnable(this) {
+        public final m75 b;
+
+        {
+            this.b = this;
+        }
+
+        @Override
+        public final void run() {
+            byte b = r2;
+            m75 m75Var = this.b;
+            switch (b) {
+                case 0:
+                    m75Var.e();
+                    return;
+                case 1:
+                    if (m75Var.d) {
+                        m75Var.d("URL expired; renewing connection");
+                        m75Var.a();
+                        m75Var.e();
+                        return;
+                    }
+                    return;
+                default:
+                    m75Var.f("connection or subscription timed out");
+                    return;
+            }
+        }
+    };
+    public final fw3 p = new fw3(this, (byte) 12);
+
+    public m75(int i, String str, c cVar) {
+        this.a = i;
+        this.b = str;
+        this.c = cVar;
+    }
+
+    public static String b(j5d j5dVar) {
+        String str;
+        km5 km5Var;
+        switch (j5dVar.a) {
+            case 1:
+                str = "NOT_IN_CREATED_STATE";
+                break;
+            case 2:
+                str = "SOCKET_INPUT_STREAM_FAILURE";
+                break;
+            case 3:
+                str = "SOCKET_OUTPUT_STREAM_FAILURE";
+                break;
+            case 4:
+                str = "OPENING_HAHDSHAKE_REQUEST_FAILURE";
+                break;
+            case 5:
+                str = "OPENING_HANDSHAKE_RESPONSE_FAILURE";
+                break;
+            case 6:
+                str = "STATUS_LINE_EMPTY";
+                break;
+            case 7:
+                str = "STATUS_LINE_BAD_FORMAT";
+                break;
+            case 8:
+                str = "NOT_SWITCHING_PROTOCOLS";
+                break;
+            case 9:
+                str = "HTTP_HEADER_FAILURE";
+                break;
+            case 10:
+                str = "NO_UPGRADE_HEADER";
+                break;
+            case 11:
+                str = "NO_WEBSOCKET_IN_UPGRADE_HEADER";
+                break;
+            case 12:
+                str = "NO_CONNECTION_HEADER";
+                break;
+            case 13:
+                str = "NO_UPGRADE_IN_CONNECTION_HEADER";
+                break;
+            case 14:
+                str = "NO_SEC_WEBSOCKET_ACCEPT_HEADER";
+                break;
+            case 15:
+                str = "UNEXPECTED_SEC_WEBSOCKET_ACCEPT_HEADER";
+                break;
+            case 16:
+                str = "EXTENSION_PARSE_ERROR";
+                break;
+            case 17:
+                str = "UNSUPPORTED_EXTENSION";
+                break;
+            case 18:
+                str = "EXTENSIONS_CONFLICT";
+                break;
+            case 19:
+                str = "UNSUPPORTED_PROTOCOL";
+                break;
+            case 20:
+                str = "INSUFFICENT_DATA";
+                break;
+            case 21:
+                str = "INVALID_PAYLOAD_LENGTH";
+                break;
+            case 22:
+                str = "TOO_LONG_PAYLOAD";
+                break;
+            case 23:
+                str = "INSUFFICIENT_MEMORY_FOR_PAYLOAD";
+                break;
+            case 24:
+                str = "INTERRUPTED_IN_READING";
+                break;
+            case 25:
+                str = "IO_ERROR_IN_READING";
+                break;
+            case 26:
+                str = "IO_ERROR_IN_WRITING";
+                break;
+            case 27:
+                str = "FLUSH_ERROR";
+                break;
+            case 28:
+                str = "NON_ZERO_RESERVED_BITS";
+                break;
+            case 29:
+                str = "UNEXPECTED_RESERVED_BIT";
+                break;
+            case 30:
+                str = "FRAME_MASKED";
+                break;
+            case 31:
+                str = "UNKNOWN_OPCODE";
+                break;
+            case 32:
+                str = "FRAGMENTED_CONTROL_FRAME";
+                break;
+            case 33:
+                str = "UNEXPECTED_CONTINUATION_FRAME";
+                break;
+            case 34:
+                str = "CONTINUATION_NOT_CLOSED";
+                break;
+            case 35:
+                str = "TOO_LONG_CONTROL_FRAME_PAYLOAD";
+                break;
+            case 36:
+                str = "MESSAGE_CONSTRUCTION_ERROR";
+                break;
+            case 37:
+                str = "TEXT_MESSAGE_CONSTRUCTION_ERROR";
+                break;
+            case 38:
+                str = "UNEXPECTED_ERROR_IN_READING_THREAD";
+                break;
+            case 39:
+                str = "UNEXPECTED_ERROR_IN_WRITING_THREAD";
+                break;
+            case 40:
+                str = "PERMESSAGE_DEFLATE_UNSUPPORTED_PARAMETER";
+                break;
+            case 41:
+                str = "PERMESSAGE_DEFLATE_INVALID_MAX_WINDOW_BITS";
+                break;
+            case 42:
+                str = "COMPRESSION_ERROR";
+                break;
+            case 43:
+                str = "DECOMPRESSION_ERROR";
+                break;
+            case 44:
+                str = "SOCKET_CONNECT_ERROR";
+                break;
+            case 45:
+                str = "PROXY_HANDSHAKE_ERROR";
+                break;
+            case 46:
+                str = "SOCKET_OVERLAY_ERROR";
+                break;
+            case 47:
+                str = "SSL_HANDSHAKE_ERROR";
+                break;
+            case 48:
+                str = "NO_MORE_FRAME";
+                break;
+            case 49:
+                str = "HOSTNAME_UNVERIFIED";
+                break;
+            default:
+                str = "null";
+                break;
+        }
+        if ((j5dVar instanceof ry7) && (km5Var = ((ry7) j5dVar).b) != null) {
+            StringBuilder l = z00.l(str, ", HTTP ");
+            l.append(km5Var.b);
+            return l.toString();
+        }
+        return str;
+    }
+
+    public final void a() {
+        boolean z;
+        StringBuilder sb = new StringBuilder("disconnecting; socket=");
+        if (this.k != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        sb.append(z);
+        sb.append(", subscribed=");
+        sb.append(this.e);
+        sb.append(", URL request=");
+        sb.append(this.i);
+        d(sb.toString());
+        this.h++;
+        this.e = false;
+        ol.r(this.m);
+        ol.r(this.n);
+        ol.r(this.o);
+        ol.r(this.p);
+        if (this.i >= 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.i, true);
+            this.i = -1;
+        }
+        i5d i5dVar = this.k;
+        this.k = null;
+        if (i5dVar != null) {
+            i5dVar.c();
+        }
+    }
+
+    public final boolean c(i5d i5dVar, int i) {
+        if (this.d && this.k == i5dVar && this.h == i) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void d(String str) {
+        ve4.b("[gram-wallet-streaming] account=" + this.a + " generation=" + this.h + " " + str);
+    }
+
+    public final void e() {
+        if (!this.d) {
+            return;
+        }
+        ol.r(this.m);
+        final int i = this.h + 1;
+        this.h = i;
+        final long elapsedRealtime = SystemClock.elapsedRealtime();
+        d("requesting streaming URL; retry=" + this.j);
+        ol.e3(this.o, 30000L);
+        this.i = ConnectionsManager.getInstance(this.a).sendRequestTyped(new TL_toncenter.getStreamingUrl(), new pc((byte) 0), new jic() {
+            @Override
+            public final void a(Object obj, Object obj2) {
+                Object valueOf;
+                m75 m75Var = m75.this;
+                int i2 = i;
+                long j = elapsedRealtime;
+                TL_toncenter.streamingUrl streamingurl = (TL_toncenter.streamingUrl) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (m75Var.d && m75Var.h == i2) {
+                    StringBuilder sb = new StringBuilder("URL response after ");
+                    sb.append(SystemClock.elapsedRealtime() - j);
+                    sb.append(" ms; errorCode=");
+                    if (tL_error == null) {
+                        valueOf = "none";
+                    } else {
+                        valueOf = Integer.valueOf(tL_error.code);
+                    }
+                    sb.append(valueOf);
+                    m75Var.d(sb.toString());
+                    m75Var.i = -1;
+                    ol.r(m75Var.o);
+                    if (streamingurl != null && !TextUtils.isEmpty(streamingurl.url)) {
+                        long currentTime = (streamingurl.expires - ConnectionsManager.getInstance(m75Var.a).getCurrentTime()) * 1000;
+                        m75Var.d("URL expires=" + streamingurl.expires + ", remaining=" + currentTime + " ms");
+                        if (currentTime <= 0) {
+                            m75Var.f("received expired streaming URL");
+                            return;
+                        }
+                        ol.e3(m75Var.n, currentTime);
+                        String str = streamingurl.url;
+                        long elapsedRealtime2 = SystemClock.elapsedRealtime();
+                        m75Var.d("opening websocket; attempt=" + i2);
+                        try {
+                            l5d l5dVar = new l5d();
+                            l5dVar.b = (short) 10000;
+                            i5d a = l5dVar.a(str);
+                            m75Var.k = a;
+                            l75 l75Var = new l75(m75Var, i2, elapsedRealtime2);
+                            qk4 qk4Var = a.d;
+                            synchronized (((ArrayList) qk4Var.c)) {
+                                ((ArrayList) qk4Var.c).add(l75Var);
+                                qk4Var.a = true;
+                            }
+                            ol.e3(m75Var.o, 30000L);
+                            i5d i5dVar = m75Var.k;
+                            i5dVar.getClass();
+                            int i3 = 0;
+                            lu2 lu2Var = new lu2("ConnectThread", i5dVar, 3, (byte) 0);
+                            qk4 qk4Var2 = i5dVar.d;
+                            if (qk4Var2 != null) {
+                                ArrayList arrayList = (ArrayList) qk4Var2.u();
+                                int size = arrayList.size();
+                                while (i3 < size) {
+                                    Object obj3 = arrayList.get(i3);
+                                    i3++;
+                                    l75 l75Var2 = (l75) obj3;
+                                    try {
+                                        try {
+                                            l75Var2.getClass();
+                                        } catch (Throwable unused) {
+                                            l75Var2.getClass();
+                                        }
+                                    } catch (Throwable unused2) {
+                                    }
+                                }
+                            }
+                            lu2Var.start();
+                            return;
+                        } catch (Exception e) {
+                            m75Var.f("could not open websocket: ".concat(e.getClass().getSimpleName()));
+                            return;
+                        }
+                    }
+                    m75Var.f("could not obtain streaming URL");
+                    return;
+                }
+                m75Var.d("ignoring stale URL response; attempt=" + i2);
+            }
+        });
+    }
+
+    public final void f(String str) {
+        if (!this.d) {
+            return;
+        }
+        a();
+        int i = this.j;
+        this.j = i + 1;
+        long min = Math.min(30000L, 1000 << Math.min(i, 5)) + ((long) (Math.random() * 500.0d));
+        d(str + "; retrying in " + min + " ms");
+        ol.e3(this.m, min);
+    }
+
+    public final void g(String str) {
+        d("send -> " + str);
+        i5d i5dVar = this.k;
+        i5dVar.getClass();
+        ?? obj = new Object();
+        obj.a = true;
+        obj.e = 1;
+        if (str != null && str.length() != 0) {
+            obj.c(nk7.a(str));
+        } else {
+            obj.g = null;
+        }
+        i5dVar.g(obj);
+    }
+
+    public final void h() {
+        if (!this.d) {
+            return;
+        }
+        d("stopping");
+        this.d = false;
+        a();
     }
 }

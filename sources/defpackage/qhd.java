@@ -1,40 +1,53 @@
 package defpackage;
 
 import android.content.Context;
-import j$.util.DesugarCollections;
-import java.util.List;
-public final class qhd {
-    public final Context a;
-    public final String b;
-    public final dgd c;
-    public final zd1 d;
-    public final bnd e;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import java.io.IOException;
+public final class qhd implements Continuation, xb6, js2, wse {
+    public static final qhd b = new qhd((byte) 0);
+    public final byte a;
 
-    public qhd(Context context, zd1 zd1Var, bnd bndVar) {
-        String s;
-        boolean isEmpty = DesugarCollections.unmodifiableList(zd1Var.b).isEmpty();
-        String str = zd1Var.a;
-        if (isEmpty) {
-            s = c1e.a(str);
-        } else {
-            List unmodifiableList = DesugarCollections.unmodifiableList(zd1Var.b);
-            if (str != null) {
-                if (unmodifiableList != null) {
-                    s = xhb.s(new xhb(str, unmodifiableList));
-                } else {
-                    te6.i("namespaces cannot be null");
-                    throw null;
+    public qhd(byte b2) {
+        this.a = b2;
+    }
+
+    @Override
+    public final void R(Object obj) {
+        ((b45) obj).getClass();
+    }
+
+    @Override
+    public final Object X(rn2 rn2Var) {
+        switch (this.a) {
+            case 2:
+                pk7 pk7Var = (pk7) rn2Var.b(pk7.class);
+                synchronized (hpf.class) {
+                    hpf.a(new Object());
                 }
-            } else {
-                te6.i("applicationId cannot be null");
-                throw null;
-            }
+                return new Object();
+            default:
+                return new apa((Context) rn2Var.b(Context.class));
         }
-        this.c = new dgd(this);
-        this.a = context.getApplicationContext();
-        x1f.f(s);
-        this.b = s;
-        this.d = zd1Var;
-        this.e = bndVar;
+    }
+
+    @Override
+    public final byte[] a(int i, int i2, byte[] bArr) {
+        byte[] bArr2 = new byte[i2];
+        System.arraycopy(bArr, i, bArr2, 0, i2);
+        return bArr2;
+    }
+
+    @Override
+    public final Object then(Task task) {
+        if (task.isSuccessful()) {
+            return (Bundle) task.getResult();
+        }
+        if (Log.isLoggable("Rpc", 3)) {
+            Log.d("Rpc", "Error making request: ".concat(String.valueOf(task.getException())));
+        }
+        throw new IOException("SERVICE_NOT_AVAILABLE", task.getException());
     }
 }

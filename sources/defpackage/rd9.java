@@ -1,48 +1,67 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class rd9 extends c4 {
-    public static final Parcelable.Creator<rd9> CREATOR = new fqf((byte) 10);
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public int f;
-    public final String h;
+import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
+import androidx.recyclerview.widget.RecyclerView;
+public final class rd9 extends r4 {
+    public final RecyclerView d;
+    public final qd9 e = new qd9(this);
 
-    public rd9(String str, String str2, String str3, String str4, String str5) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = str5;
-        this.h = "fcm-25.1.3";
+    public rd9(RecyclerView recyclerView) {
+        this.d = recyclerView;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.l(parcel, 1, this.a);
-        y3f.l(parcel, 2, this.b);
-        y3f.l(parcel, 3, this.c);
-        y3f.l(parcel, 4, this.d);
-        y3f.l(parcel, 5, this.e);
-        int i2 = this.f;
-        y3f.q(parcel, 6, 4);
-        parcel.writeInt(i2);
-        y3f.l(parcel, 7, this.h);
-        y3f.s(parcel, r);
+    public final void b(View view, AccessibilityEvent accessibilityEvent) {
+        super.b(view, accessibilityEvent);
+        if ((view instanceof RecyclerView) && !e()) {
+            RecyclerView recyclerView = (RecyclerView) view;
+            if (recyclerView.getLayoutManager() != null) {
+                v86 v86Var = (v86) recyclerView.getLayoutManager();
+                RecyclerView recyclerView2 = v86Var.b;
+                dj2 dj2Var = recyclerView2.b;
+                if (accessibilityEvent != null) {
+                    boolean z = true;
+                    if (!recyclerView2.canScrollVertically(1) && !v86Var.b.canScrollVertically(-1) && !v86Var.b.canScrollHorizontally(-1) && !v86Var.b.canScrollHorizontally(1)) {
+                        z = false;
+                    }
+                    accessibilityEvent.setScrollable(z);
+                    sc9 sc9Var = v86Var.b.x;
+                    if (sc9Var != null) {
+                        accessibilityEvent.setItemCount(sc9Var.b());
+                    }
+                }
+                if (v86Var.r() > 0) {
+                    accessibilityEvent.setFromIndex(v86Var.K0());
+                    accessibilityEvent.setToIndex(v86Var.M0());
+                }
+            }
+        }
     }
 
-    public rd9(String str, String str2, String str3, String str4, String str5, int i, String str6) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = str5;
-        this.f = i;
-        this.h = str6;
+    @Override
+    public final void c(View view, v4 v4Var) {
+        this.a.onInitializeAccessibilityNodeInfo(view, v4Var.a);
+        if (!e()) {
+            RecyclerView recyclerView = this.d;
+            if (recyclerView.getLayoutManager() != null) {
+                ad9 layoutManager = recyclerView.getLayoutManager();
+                RecyclerView recyclerView2 = layoutManager.b;
+                layoutManager.R(recyclerView2.b, recyclerView2.v0, v4Var);
+            }
+        }
+    }
+
+    @Override
+    public final boolean d(android.view.View r3, int r4, android.os.Bundle r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rd9.d(android.view.View, int, android.os.Bundle):boolean");
+    }
+
+    public final boolean e() {
+        RecyclerView recyclerView = this.d;
+        if (!recyclerView.b0() && !recyclerView.v0.g) {
+            return false;
+        }
+        return true;
     }
 }

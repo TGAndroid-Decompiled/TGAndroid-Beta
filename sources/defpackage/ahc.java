@@ -1,41 +1,46 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public enum ahc implements Parcelable {
-    USER_VERIFICATION_REQUIRED("required"),
-    USER_VERIFICATION_PREFERRED("preferred"),
-    USER_VERIFICATION_DISCOURAGED("discouraged");
-    
-    public static final Parcelable.Creator<ahc> CREATOR = new vjd((byte) 21);
-    public final String a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.UserInfoActivity;
+public final class ahc implements qic {
+    public final byte a;
+    public final UserInfoActivity b;
 
-    ahc(String str) {
-        this.a = str;
+    public ahc(UserInfoActivity userInfoActivity, byte b) {
+        this.a = b;
+        this.b = userInfoActivity;
     }
 
-    public static ahc a(String str) {
-        ahc[] values;
-        for (ahc ahcVar : values()) {
-            if (str.equals(ahcVar.a)) {
-                return ahcVar;
-            }
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        UserInfoActivity userInfoActivity = this.b;
+        switch (b) {
+            case 0:
+                userInfoActivity.K = (TL_account.TL_birthday) obj;
+                wa waVar = userInfoActivity.y;
+                if (waVar != null) {
+                    waVar.g3.O(true);
+                }
+                userInfoActivity.f0(true);
+                return;
+            default:
+                TLRPC.Chat chat = (TLRPC.Chat) obj;
+                if (userInfoActivity.L != chat) {
+                    userInfoActivity.L = chat;
+                    if (chat != null) {
+                        wt2.v(null, 2131751190, b41.b0(userInfoActivity), 2131623990, 36);
+                    }
+                    userInfoActivity.f0(true);
+                    wa waVar2 = userInfoActivity.y;
+                    if (waVar2 != null) {
+                        waVar2.g3.O(true);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        throw new Exception(rw6.o("User verification requirement ", str, " not supported"));
-    }
-
-    @Override
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
     }
 }

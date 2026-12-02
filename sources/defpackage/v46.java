@@ -1,39 +1,33 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 public final class v46 implements Runnable {
     public final byte a;
-    public final w46 b;
-    public final k5 c;
-    public final long d;
-    public final e e;
+    public final bw1 b;
+    public final long c;
+    public final TLRPC.Chat d;
 
-    public v46(w46 w46Var, k5 k5Var, long j, e eVar, byte b) {
+    public v46(bw1 bw1Var, long j, TLRPC.Chat chat, byte b) {
         this.a = b;
-        this.b = w46Var;
-        this.c = k5Var;
-        this.d = j;
-        this.e = eVar;
+        this.b = bw1Var;
+        this.c = j;
+        this.d = chat;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        TLRPC.Chat chat = this.d;
+        long j = this.c;
+        bw1 bw1Var = this.b;
+        switch (b) {
             case 0:
-                gl.d3(new v46(this.b, this.c, this.d, this.e, (byte) 1));
+                String str = LaunchActivity.C1;
+                b41.b0(bw1Var).I(2131624222, pf6.M0(2131744637, null), ol.T2(pf6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
                 return;
             default:
-                k5 k5Var = this.c;
-                int i = k5Var.a;
-                fg7 s1 = fg7.s1(i);
-                long j = this.d;
-                long j2 = -j;
-                boolean z = false;
-                yd2 g1 = s1.g1(j2, false, null);
-                TLRPC.Chat M0 = fg7.s1(i).M0(Long.valueOf(j2));
-                fg7.s1(i).j1(j);
-                gqc.l(M0, null, false, Boolean.valueOf((g1 == null || !g1.b.rtmp_stream) ? true : true), this.b.h, this.e, k5Var);
+                b41.b0(bw1Var).I(2131624222, pf6.M0(2131744637, null), ol.T2(pf6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
                 return;
         }
     }

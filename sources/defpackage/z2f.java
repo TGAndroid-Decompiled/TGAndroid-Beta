@@ -1,16 +1,5 @@
 package defpackage;
 
-import java.util.AbstractCollection;
-public final class z2f {
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public Boolean f;
-    public Boolean g;
-    public Boolean h;
-    public Integer i;
-    public Integer j;
-    public AbstractCollection k;
+import java.util.RandomAccess;
+public abstract class z2f extends wpe implements g7f, RandomAccess {
 }

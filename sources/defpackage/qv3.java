@@ -1,209 +1,180 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.view.KeyEvent;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.Editable;
+import android.text.TextUtils;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-public final class qv3 implements x24 {
-    public final tv3 a;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public abstract class qv3 extends FrameLayout implements ptb {
+    public boolean E;
+    public boolean a;
+    public final nv3 b;
+    public final stb c;
+    public final int d;
+    public boolean e;
+    public int f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+    public final sl w;
+    public int x;
+    public final tn y;
 
-    public qv3(tv3 tv3Var) {
-        this.a = tv3Var;
-    }
-
-    @Override
-    public final boolean A() {
-        return false;
-    }
-
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final int f() {
-        return 0;
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final void j(int i) {
-        boolean z;
-        tv3 tv3Var = this.a;
-        if (tv3Var.b()) {
-            if (i != 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            tv3Var.y = z;
-            tv3Var.C();
-            wra wraVar = tv3Var.f;
-            if (wraVar != null) {
-                wraVar.R();
-            }
-        }
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final boolean l() {
-        mv3 mv3Var = this.a.a;
-        if (mv3Var.length() == 0) {
-            return false;
-        }
-        mv3Var.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override
-    public final void m(String str) {
-        mv3 mv3Var = this.a.a;
-        int selectionEnd = mv3Var.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            CharSequence m = yw3.m(str, mv3Var.getPaint().getFontMetricsInt(), false, null, 0);
-            mv3Var.setText(mv3Var.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            mv3Var.setSelection(length, length);
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void n() {
-        tv3 tv3Var = this.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, tv3Var.M, tv3Var.getContext());
-        String M0 = ue6.M0(2131752025, null);
-        hd hdVar = alertDialog$Builder.a;
-        hdVar.S = M0;
-        hdVar.U = ue6.M0(2131752026, null);
-        alertDialog$Builder.j(ue6.M0(2131752056, null), new ov3(this, (byte) 0));
-        alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-        e eVar = tv3Var.h;
-        if (eVar != null) {
-            eVar.showDialog(hdVar);
+    public qv3(Context context, psa psaVar, String str, boolean z, int i, stb stbVar) {
+        super(context);
+        int i2;
+        this.f = -1;
+        this.r = true;
+        tn tnVar = new tn(false, true, true);
+        this.y = tnVar;
+        tnVar.n(0.2f, 160L, j63.h);
+        tnVar.w(ol.M(15.33f));
+        tnVar.b = 5;
+        this.d = i;
+        nv3 nv3Var = new nv3(this, context, psaVar, stbVar, z);
+        this.b = nv3Var;
+        zv3 editText = nv3Var.getEditText();
+        editText.setDelegate(new n17(this, editText, (byte) 23));
+        nv3Var.setWillNotDraw(false);
+        this.w = new sl(nv3Var);
+        tnVar.setCallback(nv3Var);
+        editText.setTextSize(1, 17.0f);
+        vub.D(editText, xtb.H6, stbVar);
+        int i3 = xtb.G6;
+        vub.X(editText, i3, stbVar);
+        editText.setBackground(null);
+        if (z) {
+            editText.setMaxLines(5);
+            editText.setSingleLine(false);
         } else {
-            alertDialog$Builder.o();
+            editText.setMaxLines(1);
+            editText.setSingleLine(true);
         }
-    }
-
-    @Override
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void p() {
-        e eVar = this.a.h;
-        if (eVar == null) {
-            new op8((e) new cv0(this, (byte) 2), 11, false).show();
+        editText.setPadding(editText.getPaddingLeft(), editText.getPaddingTop(), ol.M(0.0f), editText.getPaddingBottom());
+        editText.setGravity((pf6.a0 ? 5 : 3) | 48);
+        if (z) {
+            i2 = 131072;
         } else {
-            eVar.showDialog(new op8(eVar, 11, false));
+            i2 = 0;
         }
+        editText.setInputType(i2 | 573441);
+        editText.setRawInputType(573441);
+        editText.setHint(str);
+        vub.l(editText, 30, i3, stbVar);
+        this.c = stbVar;
+        editText.setCursorSize(ol.M(19.0f));
+        editText.setCursorWidth(1.5f);
+        editText.addTextChangedListener(new ov3(this, i, editText, z));
+        editText.setOnFocusChangeListener(new pv3(this, (byte) 0));
+        addView(nv3Var, tye.e(-1, -1, 48));
+        c();
     }
 
-    @Override
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        gm gmVar;
-        tv3 tv3Var = this.a;
-        mv3 mv3Var = tv3Var.a;
-        int selectionEnd = mv3Var.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            if (document != null) {
-                gmVar = new gm(document, mv3Var.getPaint().getFontMetricsInt());
+    public int a() {
+        return dm.f();
+    }
+
+    public final void c() {
+        int i;
+        String valueOf;
+        nv3 nv3Var = this.b;
+        if (nv3Var != null && nv3Var.getEditText() != null) {
+            this.x = this.d - getText().length();
+            if ((TextUtils.isEmpty(getText()) && !this.e) || ((this.h && !this.n) || ((i = this.f) != -1 && this.x > i))) {
+                valueOf = "";
             } else {
-                gmVar = new gm(j, mv3Var.getPaint().getFontMetricsInt());
+                valueOf = String.valueOf(this.x);
             }
-            gmVar.cacheType = tv3Var.d.c;
-            spannableString.setSpan(gmVar, 0, spannableString.length(), 33);
-            mv3Var.setText(mv3Var.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            mv3Var.setSelection(length, length);
-        } catch (Exception e) {
-            zd4.g(e, true);
+            this.y.t(valueOf, true, true);
+        }
+    }
+
+    public CharSequence getText() {
+        return this.b.getText();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        super.onDraw(canvas);
+        if (this.E) {
+            if (pf6.a0) {
+                M = 0.0f;
+            } else {
+                M = ol.M(22.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (pf6.a0) {
+                i = ol.M(22.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, xtb.j0);
         }
     }
 
     @Override
-    public final boolean z() {
-        return this.a.y;
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
+
+    public void setDivider(boolean z) {
+        this.E = z;
+        setWillNotDraw(!z);
+    }
+
+    public void setEmojiViewCacheType(int i) {
+        this.b.setEmojiViewCacheType(i);
+    }
+
+    public void setShowLimitOnFocus(boolean z) {
+        this.h = z;
+    }
+
+    public void setShowLimitWhenEmpty(boolean z) {
+        this.e = z;
+        if (z) {
+            c();
+        }
+    }
+
+    public void setShowLimitWhenNear(int i) {
+        this.f = i;
+        c();
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.a = true;
+        nv3 nv3Var = this.b;
+        nv3Var.setText(charSequence);
+        nv3Var.setSelection(nv3Var.getText().length());
+        this.a = false;
     }
 
     @Override
-    public final void t() {
+    public final void updateColors() {
+        nv3 nv3Var = this.b;
+        if (nv3Var != null) {
+            try {
+                if (nv3Var.getEditText() != null) {
+                    nv3Var.getEditText().setCursorColor(xtb.v0(xtb.G6, this.c));
+                }
+            } catch (Exception e) {
+                ve4.g(e, true);
+            }
+        }
     }
 
     @Override
-    public final void v() {
+    public final void addColorKeys(HashSet hashSet) {
     }
 
-    @Override
-    public final void g(ibc ibcVar) {
-    }
-
-    @Override
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void r(int i) {
-    }
-
-    @Override
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override
-    public final void y(long j) {
-    }
-
-    @Override
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, v77 v77Var, boolean z, int i) {
+    public void b(Editable editable) {
     }
 }

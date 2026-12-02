@@ -1,28 +1,58 @@
 package defpackage;
-public final class ke3 extends qe3 implements Comparable {
-    public final int e;
-    public final int f;
+public final class ke3 implements jw7 {
+    public final iw7 a;
+    public final long b;
+    public final long c;
+    public final rib d;
+    public byte e;
+    public long f;
+    public long h;
+    public long n;
+    public long r;
+    public long s;
+    public long w;
+    public long x;
 
-    public ke3(int i, y6c y6cVar, int i2, ne3 ne3Var, int i3) {
-        super(i, y6cVar, i2);
-        int i4;
-        this.e = rw6.c(i3, ne3Var.B0) ? 1 : 0;
-        jq4 jq4Var = this.d;
-        int i5 = jq4Var.A;
-        int i6 = -1;
-        if (i5 != -1 && (i4 = jq4Var.B) != -1) {
-            i6 = i5 * i4;
+    public ke3(rib ribVar, long j, long j2, long j3, long j4, boolean z) {
+        boolean z2;
+        if (j >= 0 && j2 > j) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        this.f = i6;
+        w2f.f(z2);
+        this.d = ribVar;
+        this.b = j;
+        this.c = j2;
+        if (j3 != j2 - j && !z) {
+            this.e = (byte) 0;
+        } else {
+            this.f = j4;
+            this.e = (byte) 4;
+        }
+        this.a = new iw7();
     }
 
     @Override
-    public final int a() {
-        return this.e;
+    public final k4a D() {
+        if (this.f != 0) {
+            return new je3(this);
+        }
+        return null;
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.f, ((ke3) obj).f);
+    public final long o(defpackage.bd3 r31) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ke3.o(bd3):long");
+    }
+
+    @Override
+    public final void p0(long j) {
+        this.n = hic.j(j, 0L, this.f - 1);
+        this.e = (byte) 2;
+        this.r = this.b;
+        this.s = this.c;
+        this.w = 0L;
+        this.x = this.f;
     }
 }

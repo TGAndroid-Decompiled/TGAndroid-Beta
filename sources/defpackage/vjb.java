@@ -1,10 +1,27 @@
 package defpackage;
-public interface vjb {
-    void B(byte[] bArr, int i, int i2, ujb ujbVar, ru2 ru2Var);
+public final class vjb extends IllegalStateException {
+    public final byte a;
+    public final int b;
 
-    int L();
+    public vjb(int r3, int r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vjb.<init>(int, int):void");
+    }
 
-    void reset();
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && vjb.class == obj.getClass()) {
+                vjb vjbVar = (vjb) obj;
+                if (this.a == vjbVar.a && this.b == vjbVar.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
 
-    ljb s(int i, int i2, byte[] bArr);
+    public final int hashCode() {
+        return ((527 + this.a) * 31) + this.b;
+    }
 }

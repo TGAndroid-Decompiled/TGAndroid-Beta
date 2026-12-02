@@ -1,174 +1,291 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
+import android.text.Editable;
+import android.text.SpannableStringBuilder;
+import java.lang.reflect.Array;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-public final class cua extends v4f {
-    public final n28 a = new n28();
-    public final ne1 b = new ne1();
-    public zxb c;
+public final class cua extends SpannableStringBuilder {
+    public final Class a;
+    public final ArrayList b;
+
+    public cua(Class cls, CharSequence charSequence) {
+        super(charSequence);
+        this.b = new ArrayList();
+        a3f.a(cls, "watcherClass cannot be null");
+        this.a = cls;
+    }
+
+    public final void a() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                ((bua) arrayList.get(i)).b.incrementAndGet();
+                i++;
+            } else {
+                return;
+            }
+        }
+    }
 
     @Override
-    public final gj7 b(ij7 ij7Var, ByteBuffer byteBuffer) {
-        Object obj;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        long j;
-        boolean z5;
-        boolean z6;
-        boolean z7;
-        long j2;
-        long j3;
-        zxb zxbVar = this.c;
-        if (zxbVar == null || ij7Var.r != zxbVar.e()) {
-            zxb zxbVar2 = new zxb(ij7Var.e);
-            this.c = zxbVar2;
-            zxbVar2.a(ij7Var.e - ij7Var.r);
-        }
-        byte[] array = byteBuffer.array();
-        int limit = byteBuffer.limit();
-        n28 n28Var = this.a;
-        n28Var.L(limit, array);
-        ne1 ne1Var = this.b;
-        ne1Var.j(limit, array);
-        ne1Var.n(39);
-        long f = (ne1Var.f(1) << 32) | ne1Var.f(32);
-        ne1Var.n(20);
-        int f2 = ne1Var.f(12);
-        int f3 = ne1Var.f(8);
-        n28Var.O(14);
-        if (f3 != 0) {
-            if (f3 != 255) {
-                if (f3 != 4) {
-                    if (f3 != 5) {
-                        if (f3 != 6) {
-                            obj = null;
-                        } else {
-                            zxb zxbVar3 = this.c;
-                            long d = ps8.d(f, n28Var);
-                            obj = new ps8(d, zxbVar3.b(d), (byte) 1);
-                        }
-                    } else {
-                        zxb zxbVar4 = this.c;
-                        n28Var.C();
-                        if ((n28Var.A() & 128) != 0) {
-                            z4 = true;
-                        } else {
-                            z4 = false;
-                        }
-                        List list = Collections.EMPTY_LIST;
-                        if (!z4) {
-                            int A = n28Var.A();
-                            if ((A & 64) != 0) {
-                                z5 = true;
-                            } else {
-                                z5 = false;
-                            }
-                            if ((A & 32) != 0) {
-                                z6 = true;
-                            } else {
-                                z6 = false;
-                            }
-                            if ((A & 16) != 0) {
-                                z7 = true;
-                            } else {
-                                z7 = false;
-                            }
-                            if (z5 && !z7) {
-                                j2 = ps8.d(f, n28Var);
-                            } else {
-                                j2 = -9223372036854775807L;
-                            }
-                            if (!z5) {
-                                int A2 = n28Var.A();
-                                ArrayList arrayList = new ArrayList(A2);
-                                for (int i = 0; i < A2; i++) {
-                                    n28Var.A();
-                                    if (!z7) {
-                                        j3 = ps8.d(f, n28Var);
-                                    } else {
-                                        j3 = -9223372036854775807L;
-                                    }
-                                    zxbVar4.b(j3);
-                                    arrayList.add(new Object());
-                                }
-                                list = arrayList;
-                            }
-                            if (z6) {
-                                n28Var.A();
-                                n28Var.C();
-                            }
-                            n28Var.H();
-                            n28Var.A();
-                            n28Var.A();
-                            j = j2;
-                        } else {
-                            j = -9223372036854775807L;
-                        }
-                        obj = new dua(j, zxbVar4.b(j), list);
-                    }
-                } else {
-                    int A3 = n28Var.A();
-                    ArrayList arrayList2 = new ArrayList(A3);
-                    for (int i2 = 0; i2 < A3; i2++) {
-                        n28Var.C();
-                        if ((n28Var.A() & 128) != 0) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        ArrayList arrayList3 = new ArrayList();
-                        if (!z) {
-                            int A4 = n28Var.A();
-                            if ((A4 & 64) != 0) {
-                                z2 = true;
-                            } else {
-                                z2 = false;
-                            }
-                            if ((A4 & 32) != 0) {
-                                z3 = true;
-                            } else {
-                                z3 = false;
-                            }
-                            if (z2) {
-                                n28Var.C();
-                            } else {
-                                int A5 = n28Var.A();
-                                ArrayList arrayList4 = new ArrayList(A5);
-                                for (int i3 = 0; i3 < A5; i3++) {
-                                    n28Var.A();
-                                    n28Var.C();
-                                    arrayList4.add(new r9f((byte) 26));
-                                }
-                                arrayList3 = arrayList4;
-                            }
-                            if (z3) {
-                                n28Var.A();
-                                n28Var.C();
-                            }
-                            n28Var.H();
-                            n28Var.A();
-                            n28Var.A();
-                        }
-                        arrayList2.add(new bc9(arrayList3));
-                    }
-                    obj = new fua(arrayList2);
-                }
+    public final Editable append(CharSequence charSequence) {
+        super.append(charSequence);
+        return this;
+    }
+
+    public final void b() {
+        e();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                ((bua) arrayList.get(i)).onTextChanged(this, 0, length(), length());
+                i++;
             } else {
-                long C = n28Var.C();
-                int i4 = f2 - 4;
-                n28Var.k(0, i4, new byte[i4]);
-                obj = new ps8(C, f, (byte) 0);
+                return;
+            }
+        }
+    }
+
+    public final bua c(Object obj) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                bua buaVar = (bua) arrayList.get(i);
+                if (buaVar.a == obj) {
+                    return buaVar;
+                }
+                i++;
+            } else {
+                return null;
+            }
+        }
+    }
+
+    public final boolean d(Object obj) {
+        if (obj != null) {
+            if (this.a == obj.getClass()) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final Editable delete(int i, int i2) {
+        super.delete(i, i2);
+        return this;
+    }
+
+    public final void e() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                ((bua) arrayList.get(i)).b.decrementAndGet();
+                i++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final int getSpanEnd(Object obj) {
+        bua c;
+        if (d(obj) && (c = c(obj)) != null) {
+            obj = c;
+        }
+        return super.getSpanEnd(obj);
+    }
+
+    @Override
+    public final int getSpanFlags(Object obj) {
+        bua c;
+        if (d(obj) && (c = c(obj)) != null) {
+            obj = c;
+        }
+        return super.getSpanFlags(obj);
+    }
+
+    @Override
+    public final int getSpanStart(Object obj) {
+        bua c;
+        if (d(obj) && (c = c(obj)) != null) {
+            obj = c;
+        }
+        return super.getSpanStart(obj);
+    }
+
+    @Override
+    public final Object[] getSpans(int i, int i2, Class cls) {
+        if (this.a == cls) {
+            bua[] buaVarArr = (bua[]) super.getSpans(i, i2, bua.class);
+            Object[] objArr = (Object[]) Array.newInstance(cls, buaVarArr.length);
+            for (int i3 = 0; i3 < buaVarArr.length; i3++) {
+                objArr[i3] = buaVarArr[i3].a;
+            }
+            return objArr;
+        }
+        return super.getSpans(i, i2, cls);
+    }
+
+    @Override
+    public final Editable insert(int i, CharSequence charSequence) {
+        super.insert(i, charSequence);
+        return this;
+    }
+
+    @Override
+    public final int nextSpanTransition(int i, int i2, Class cls) {
+        return super.nextSpanTransition(i, i2, (cls == null || this.a == cls) ? bua.class : bua.class);
+    }
+
+    @Override
+    public final void removeSpan(Object obj) {
+        bua buaVar;
+        if (d(obj)) {
+            buaVar = c(obj);
+            if (buaVar != null) {
+                obj = buaVar;
             }
         } else {
-            obj = new Object();
+            buaVar = null;
         }
-        if (obj == null) {
-            return new gj7(new ej7[0]);
+        super.removeSpan(obj);
+        if (buaVar != null) {
+            this.b.remove(buaVar);
         }
-        return new gj7(obj);
+    }
+
+    @Override
+    public final SpannableStringBuilder replace(int i, int i2, CharSequence charSequence) {
+        a();
+        super.replace(i, i2, charSequence);
+        e();
+        return this;
+    }
+
+    @Override
+    public final void setSpan(Object obj, int i, int i2, int i3) {
+        if (d(obj)) {
+            bua buaVar = new bua(obj);
+            this.b.add(buaVar);
+            obj = buaVar;
+        }
+        super.setSpan(obj, i, i2, i3);
+    }
+
+    @Override
+    public final CharSequence subSequence(int i, int i2) {
+        return new cua(this.a, this, i, i2);
+    }
+
+    @Override
+    public final SpannableStringBuilder append(CharSequence charSequence) {
+        super.append(charSequence);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder delete(int i, int i2) {
+        super.delete(i, i2);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder insert(int i, CharSequence charSequence) {
+        super.insert(i, charSequence);
+        return this;
+    }
+
+    @Override
+    public final Appendable append(CharSequence charSequence) {
+        super.append(charSequence);
+        return this;
+    }
+
+    @Override
+    public final Editable insert(int i, CharSequence charSequence, int i2, int i3) {
+        super.insert(i, charSequence, i2, i3);
+        return this;
+    }
+
+    @Override
+    public final Editable append(char c) {
+        super.append(c);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder insert(int i, CharSequence charSequence, int i2, int i3) {
+        super.insert(i, charSequence, i2, i3);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder append(char c) {
+        super.append(c);
+        return this;
+    }
+
+    @Override
+    public final Appendable append(char c) {
+        super.append(c);
+        return this;
+    }
+
+    @Override
+    public final Editable append(CharSequence charSequence, int i, int i2) {
+        super.append(charSequence, i, i2);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder append(CharSequence charSequence, int i, int i2) {
+        super.append(charSequence, i, i2);
+        return this;
+    }
+
+    @Override
+    public final Editable replace(int i, int i2, CharSequence charSequence, int i3, int i4) {
+        replace(i, i2, charSequence, i3, i4);
+        return this;
+    }
+
+    @Override
+    public final Appendable append(CharSequence charSequence, int i, int i2) {
+        super.append(charSequence, i, i2);
+        return this;
+    }
+
+    @Override
+    public final Editable replace(int i, int i2, CharSequence charSequence) {
+        replace(i, i2, charSequence);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder append(CharSequence charSequence, Object obj, int i) {
+        super.append(charSequence, obj, i);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder replace(int i, int i2, CharSequence charSequence, int i3, int i4) {
+        a();
+        super.replace(i, i2, charSequence, i3, i4);
+        e();
+        return this;
+    }
+
+    public cua(Class cls, cua cuaVar, int i, int i2) {
+        super(cuaVar, i, i2);
+        this.b = new ArrayList();
+        a3f.a(cls, "watcherClass cannot be null");
+        this.a = cls;
     }
 }

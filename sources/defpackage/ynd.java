@@ -1,7 +1,4 @@
 package defpackage;
-
-import java.util.Collection;
-import java.util.Set;
-public interface ynd extends Collection {
-    Set zza();
+public abstract class ynd implements p54 {
+    public static final o06 a = new o06((byte) 2);
 }

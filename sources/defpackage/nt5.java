@@ -1,4 +1,4 @@
 package defpackage;
-public final class nt5 {
-    public String a;
+public interface nt5 {
+    void a(String str, ym6 ym6Var);
 }

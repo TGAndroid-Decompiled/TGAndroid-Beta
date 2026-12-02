@@ -1,111 +1,260 @@
 package defpackage;
+public final class yta {
+    public final int a;
+    public final int b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final wta i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
+    public int o;
+    public int p;
+    public double q;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.TextUtils;
-public final class yta extends Drawable implements Drawable.Callback {
-    public final gn a;
-    public final Paint b;
-
-    public yta() {
-        gn gnVar = new gn(false, true, true);
-        this.a = gnVar;
-        gnVar.setCallback(this);
-        gnVar.n(0.3f, 165L, q53.h);
-        gnVar.b = 1;
-        gnVar.x(gl.o());
-        gnVar.w(gl.M(10.0f));
-        Paint.Style style = Paint.Style.FILL_AND_STROKE;
-        TextPaint textPaint = gnVar.a;
-        textPaint.setStyle(style);
-        textPaint.setStrokeWidth(gl.O(0.6f));
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStyle(Paint.Style.STROKE);
-    }
-
-    public static String a(float f) {
-        float round = Math.round(f * 10.0f) / 10.0f;
-        long j = round;
-        if (round == ((float) j)) {
-            return String.valueOf(j);
+    public yta(int i, int i2, float f, float f2, int i3, boolean z) {
+        wta xtaVar;
+        this.a = i;
+        this.b = i2;
+        this.c = f;
+        this.d = f2;
+        this.e = i / i3;
+        this.f = i / 400;
+        int i4 = i / 65;
+        this.g = i4;
+        this.h = i4 << 1;
+        if (z) {
+            xtaVar = new vta(this);
+        } else {
+            xtaVar = new xta(this);
         }
-        return String.valueOf(round);
+        this.i = xtaVar;
     }
 
-    public final void b(boolean z, float f) {
-        String concat = a(f).concat("X");
-        gn gnVar = this.a;
-        if (z && TextUtils.equals(gnVar.i, concat)) {
-            return;
+    public final void a(int i, int i2) {
+        wta wtaVar = this.i;
+        wtaVar.i(i2);
+        Object g = wtaVar.g();
+        int i3 = this.b;
+        System.arraycopy(g, i * i3, wtaVar.h(), this.k * i3, i3 * i2);
+        this.k += i2;
+    }
+
+    public final void b() {
+        int i;
+        float f;
+        int i2;
+        int i3;
+        double d;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        long j;
+        long j2;
+        int i11;
+        boolean z;
+        int i12 = this.k;
+        float f2 = this.c;
+        float f3 = this.d;
+        double d2 = f2 / f3;
+        float f4 = this.e * f3;
+        int i13 = (d2 > 1.0000100135803223d ? 1 : (d2 == 1.0000100135803223d ? 0 : -1));
+        int i14 = this.a;
+        int i15 = 1;
+        wta wtaVar = this.i;
+        int i16 = this.b;
+        if (i13 <= 0 && d2 >= 0.9999899864196777d) {
+            a(0, this.j);
+            this.j = 0;
+        } else {
+            int i17 = this.j;
+            int i18 = this.h;
+            if (i17 >= i18) {
+                int i19 = 0;
+                while (true) {
+                    int i20 = this.o;
+                    if (i20 > 0) {
+                        int min = Math.min(i18, i20);
+                        a(i19, min);
+                        this.o -= min;
+                        i19 += min;
+                        f = f4;
+                        d = d2;
+                        i6 = i15;
+                        i4 = i18;
+                    } else {
+                        if (i14 > 4000) {
+                            i = i14 / 4000;
+                        } else {
+                            i = i15;
+                        }
+                        int i21 = this.g;
+                        int i22 = this.f;
+                        if (i16 == i15 && i == i15) {
+                            i2 = wtaVar.e(i19, i22, i21);
+                            f = f4;
+                        } else {
+                            wtaVar.d(i19, i);
+                            f = f4;
+                            int q = wtaVar.q(i22 / i, i21 / i);
+                            if (i != i15) {
+                                int i23 = q * i;
+                                int i24 = i << 2;
+                                int i25 = i23 - i24;
+                                int i26 = i23 + i24;
+                                if (i25 >= i22) {
+                                    i22 = i25;
+                                }
+                                if (i26 <= i21) {
+                                    i21 = i26;
+                                }
+                                if (i16 == i15) {
+                                    i2 = wtaVar.e(i19, i22, i21);
+                                } else {
+                                    wtaVar.d(i19, i15);
+                                    i2 = wtaVar.q(i22, i21);
+                                }
+                            } else {
+                                i2 = q;
+                            }
+                        }
+                        if (wtaVar.j()) {
+                            i3 = this.p;
+                        } else {
+                            i3 = i2;
+                        }
+                        wtaVar.f();
+                        this.p = i2;
+                        int i27 = (d2 > 1.0d ? 1 : (d2 == 1.0d ? 0 : -1));
+                        double d3 = this.q;
+                        if (i27 > 0) {
+                            if (d2 >= 2.0d) {
+                                i7 = i15;
+                                double d4 = (i3 / (d2 - 1.0d)) + d3;
+                                i8 = (int) Math.round(d4);
+                                d = d2;
+                                this.q = d4 - i8;
+                                wtaVar = wtaVar;
+                            } else {
+                                d = d2;
+                                i7 = i15;
+                                double d5 = (((2.0d - d) * i3) / (d - 1.0d)) + d3;
+                                int round = (int) Math.round(d5);
+                                this.o = round;
+                                this.q = d5 - round;
+                                i8 = i3;
+                            }
+                            wtaVar.i(i8);
+                            int i28 = i18;
+                            int i29 = i8;
+                            wtaVar.m(i29, this.b, this.k, i19, i19 + i3);
+                            this.k += i29;
+                            i19 = i3 + i29 + i19;
+                            i4 = i28;
+                            i6 = i7;
+                        } else {
+                            d = d2;
+                            int i30 = i15;
+                            i4 = i18;
+                            if (d < 0.5d) {
+                                double d6 = ((i3 * d) / (1.0d - d)) + d3;
+                                i5 = (int) Math.round(d6);
+                                this.q = d6 - i5;
+                            } else {
+                                double d7 = ((((2.0d * d) - 1.0d) * i3) / (1.0d - d)) + d3;
+                                int round2 = (int) Math.round(d7);
+                                this.o = round2;
+                                this.q = d7 - round2;
+                                i5 = i3;
+                            }
+                            int i31 = i3 + i5;
+                            wtaVar.i(i31);
+                            i6 = i30;
+                            System.arraycopy(wtaVar.g(), i19 * i16, wtaVar.h(), this.k * i16, i3 * i16);
+                            int i32 = i19;
+                            wtaVar.m(i5, this.b, this.k + i3, i3 + i19, i32);
+                            this.k += i31;
+                            i19 = i32 + i5;
+                        }
+                    }
+                    if (i19 + i4 > i17) {
+                        break;
+                    }
+                    i18 = i4;
+                    f4 = f;
+                    i15 = i6;
+                    d2 = d;
+                }
+                int i33 = this.j - i19;
+                System.arraycopy(wtaVar.g(), i19 * i16, wtaVar.g(), 0, i33 * i16);
+                this.j = i33;
+                if (f == 1.0f && this.k != i12) {
+                    long j3 = i14 / f;
+                    long j4 = i14;
+                    while (j3 != 0 && j4 != 0 && j3 % 2 == 0 && j4 % 2 == 0) {
+                        j3 /= 2;
+                        j4 /= 2;
+                    }
+                    int i34 = this.k - i12;
+                    wtaVar.n(i34);
+                    System.arraycopy(wtaVar.h(), i12 * i16, wtaVar.l(), this.l * i16, i34 * i16);
+                    this.k = i12;
+                    this.l += i34;
+                    int i35 = 0;
+                    while (true) {
+                        i9 = this.l - 1;
+                        if (i35 >= i9) {
+                            break;
+                        }
+                        while (true) {
+                            i10 = this.m + 1;
+                            j = i10;
+                            j2 = this.n;
+                            i11 = i6;
+                            if (j * j3 <= j2 * j4) {
+                                break;
+                            }
+                            wtaVar.i(i11);
+                            wtaVar.k(j4, i35, j3);
+                            this.n += i11;
+                            this.k += i11;
+                        }
+                        this.m = i10;
+                        if (j == j4) {
+                            this.m = 0;
+                            if (j2 == j3) {
+                                z = i11;
+                            } else {
+                                z = 0;
+                            }
+                            w2f.p(z);
+                            this.n = 0;
+                        }
+                        i35++;
+                        i6 = i11;
+                    }
+                    if (i9 != 0) {
+                        System.arraycopy(wtaVar.l(), i9 * i16, wtaVar.l(), 0, (this.l - i9) * i16);
+                        this.l -= i9;
+                        return;
+                    }
+                    return;
+                }
+            }
         }
-        gnVar.a();
-        gnVar.t(concat, z, true);
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        gn gnVar = this.a;
-        Paint paint = this.b;
-        if (paint != null) {
-            paint.setStrokeWidth(gl.O(1.6f));
-            RectF rectF = gl.P;
-            float M = ((gl.M(24.0f) - gnVar.c()) / 2.0f) - gl.O(3.0f);
-            float O = gl.O(0.2f) + ((gl.M(24.0f) - gnVar.e) / 2.0f);
-            float c = gnVar.c();
-            rectF.set(M, O, gl.O(3.0f) + ((c + gl.M(24.0f)) / 2.0f), (gl.M(24.0f) + gnVar.e) / 2.0f);
-            canvas.drawRoundRect(rectF, gl.O(3.0f), gl.O(3.0f), paint);
+        f = f4;
+        i6 = 1;
+        if (f == 1.0f) {
         }
-        gnVar.a.setStrokeWidth(gl.O(0.3f));
-        gnVar.setBounds(0, (int) ((gl.M(24.0f) - gnVar.e) / 2.0f), gl.M(24.0f), (int) ((gl.M(24.0f) + gnVar.e) / 2.0f));
-        gnVar.draw(canvas);
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return gl.M(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return gl.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.C = i;
-        Paint paint = this.b;
-        if (paint != null) {
-            paint.setAlpha(i);
-        }
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

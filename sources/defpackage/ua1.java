@@ -1,20 +1,17 @@
 package defpackage;
-public final class ua1 extends za1 {
-    public final va1 i0;
+public final class ua1 extends b4 {
+    public final va1 n;
 
-    public ua1(va1 va1Var, int i) {
-        super(i);
-        this.i0 = va1Var;
+    public ua1(va1 va1Var) {
+        this.n = va1Var;
     }
 
     @Override
-    public final void finishFragment() {
-        setFinishing(true);
-        this.i0.dismiss();
-    }
-
-    @Override
-    public final void removeSelfFromStack() {
-        this.i0.dismiss();
+    public final String i() {
+        ta1 ta1Var = (ta1) this.n.a.get();
+        if (ta1Var == null) {
+            return "Completer object has been garbage collected, future will fail soon";
+        }
+        return "tag=[" + ta1Var.a + "]";
     }
 }

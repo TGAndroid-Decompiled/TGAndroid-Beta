@@ -1,50 +1,6 @@
 package defpackage;
+public @interface qtd {
+    int zza();
 
-import java.util.Iterator;
-import java.util.Map;
-public final class qtd extends xsd {
-    public final ytd s;
-
-    public qtd(ytd ytdVar) {
-        super((byte) 4);
-        this.s = ytdVar;
-    }
-
-    @Override
-    public final hsd B() {
-        return new ktd(this);
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object obj2 = this.s.get(entry.getKey());
-            if (obj2 != null && obj2.equals(entry.getValue())) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        return qbf.a(this.s.entrySet());
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return A().listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.s.d.size();
-    }
-
-    @Override
-    public final afc u() {
-        return A().listIterator(0);
-    }
+    ktd zzb() default ktd.a;
 }

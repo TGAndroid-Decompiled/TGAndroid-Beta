@@ -1,93 +1,42 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class fk3 extends j2a {
-    public final c45 b1;
-    public final c45 c1;
-    public final yk3 d1;
+import android.view.View;
+public final class fk3 {
+    public final byte a;
+    public final gk3 b;
+    public final View c;
 
-    public fk3(yk3 yk3Var, Activity activity, yk3 yk3Var2, int i, int i2, int i3, long j, l25 l25Var) {
-        super(activity, yk3Var2, i, i2, i3, j, l25Var);
-        this.d1 = yk3Var;
-        this.b1 = new c45(2);
-        this.c1 = new c45(8);
+    public fk3(gk3 gk3Var, View view, byte b) {
+        this.a = b;
+        this.b = gk3Var;
+        this.c = view;
     }
 
-    public final void T() {
-        j15 j15Var;
-        j15Var = ((e) this.d1).glassEngine;
-        j15Var.g++;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        a aVar;
-        int i;
-        int i2;
-        super.dispatchDraw(canvas);
-        yk3 yk3Var = this.d1;
-        if (yk3Var.b0 != null || yk3Var.a3 != 0) {
-            int M = gl.M(54.0f);
-            aVar = ((e) yk3Var).actionBar;
-            int M2 = (gl.M(yk3Var.a) + aVar.getMeasuredHeight()) - gl.M(2.0f);
-            if (yk3Var.a3 != 0) {
-                i = M;
-            } else {
-                i = 0;
-            }
-            int i3 = M2 - i;
-            bl3 bl3Var = yk3Var.L1;
-            if (bl3Var != null) {
-                i2 = (int) bl3Var.c(gl.M(7.0f));
-            } else {
-                i2 = 0;
-            }
-            int i4 = i3 + i2;
-            int p1 = etb.p1(0.7f, yk3Var.getThemedColor(etb.d6));
-            c45 c45Var = this.b1;
-            c45Var.b(p1);
-            c45Var.c(i4, 0);
-            c45Var.setBounds(0, 0, getMeasuredWidth(), i4 + M);
-            c45Var.draw(canvas);
+    public final void a(boolean z) {
+        byte b = this.a;
+        View view = this.c;
+        gk3 gk3Var = this.b;
+        switch (b) {
+            case 0:
+                if (view instanceof mi3) {
+                    gk3Var.P0.F0.i((mi3) view, false);
+                    if (z) {
+                        ol.e3(new rc((byte) 28), 500L);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                if (view instanceof mi3) {
+                    gk3Var.P0.F0.i((mi3) view, false);
+                    if (z) {
+                        ol.e3(new rc((byte) 28), 500L);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        if (yk3Var.m4 > gl.M(32.0f)) {
-            int p12 = etb.p1(0.9f, yk3Var.getThemedColor(etb.d6));
-            c45 c45Var2 = this.c1;
-            c45Var2.b(p12);
-            c45Var2.setBounds(0, getMeasuredHeight() - yk3Var.m4, getMeasuredWidth(), getMeasuredHeight());
-            c45Var2.draw(canvas);
-        }
-    }
-
-    @Override
-    public final void setAlpha(float f) {
-        j15 j15Var;
-        super.setAlpha(f);
-        j15Var = ((e) this.d1).glassEngine;
-        j15Var.g();
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        z0a z0aVar = this.d1.a0;
-        if (z0aVar != null) {
-            z0aVar.setTranslationY(f);
-        }
-    }
-
-    @Override
-    public final void y(int i) {
-        boolean z;
-        mn0 mn0Var = this.W;
-        if (mn0Var != null && mn0Var.h(i) == 2) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.d1.A5(z);
     }
 }

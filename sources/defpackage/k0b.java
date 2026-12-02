@@ -1,40 +1,41 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class k0b implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.FrameLayout;
+public final class k0b extends AnimatorListenerAdapter {
     public final byte a;
-    public final l0b b;
+    public final m0b b;
 
-    public k0b(l0b l0bVar, byte b) {
+    public k0b(m0b m0bVar, byte b) {
         this.a = b;
-        this.b = l0bVar;
+        this.b = m0bVar;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        int i = 0;
-        l0b l0bVar = this.b;
+        m0b m0bVar = this.b;
         switch (b) {
             case 0:
-                l0bVar.r = false;
-                l0bVar.invalidate();
-                l0bVar.a();
-                l0bVar.c();
+                m0bVar.k0 = false;
                 return;
             case 1:
-                l0bVar.invalidate();
+                m0bVar.k0 = false;
+                return;
+            case 2:
+                m0bVar.P.setVisibility(4);
+                return;
+            case 3:
+                m0bVar.z0 = m0bVar.y0;
+                m0bVar.d(m0bVar.b0);
                 return;
             default:
-                l0bVar.setMessageCell(null);
-                ArrayList arrayList = l0bVar.K;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((t69) obj).x(true);
-                }
-                arrayList.clear();
+                m0bVar.A0 = 1.0f;
+                FrameLayout frameLayout = m0bVar.b;
+                frameLayout.setScaleX(1.0f);
+                frameLayout.setScaleY(m0bVar.A0);
+                m0bVar.invalidate();
                 return;
         }
     }

@@ -1,145 +1,209 @@
 package defpackage;
 
-import android.app.AlertDialog;
-import android.app.KeyguardManager;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.fingerprint.FingerprintManager;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.ui.LaunchActivity;
-public final class n65 {
-    public final CountDownLatch a = new CountDownLatch(1);
-    public volatile boolean b;
-    public String c;
-    public String d;
-    public LaunchActivity e;
-    public boolean f;
-    public int g;
-    public CancellationSignal h;
-    public AlertDialog i;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.b;
+import org.telegram.ui.Wallet.c;
+public final class n65 implements jic {
+    public final byte a;
+    public final b b;
+    public final TL_wallet.getTransactions c;
 
-    public final void a() {
-        if (!this.f && f()) {
-            this.f = true;
-            e();
-            try {
-                KeyguardManager keyguardManager = (KeyguardManager) this.e.getSystemService("keyguard");
-                Intent intent = null;
-                if (keyguardManager != null) {
-                    intent = keyguardManager.createConfirmDeviceCredentialIntent(ue6.M0(2131742529, null), null);
+    public n65(b bVar, TL_wallet.getTransactions gettransactions, byte b) {
+        this.a = b;
+        this.b = bVar;
+        this.c = gettransactions;
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        byte b = this.a;
+        TL_wallet.getTransactions gettransactions = this.c;
+        b bVar = this.b;
+        switch (b) {
+            case 0:
+                TL_wallet.walletTransactions wallettransactions = (TL_wallet.walletTransactions) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                int i = bVar.n.a;
+                bVar.m = -1;
+                int i2 = 0;
+                bVar.l = false;
+                if (wallettransactions != null) {
+                    zg7.s1(i).i4(wallettransactions.users, false);
+                    zg7.s1(i).b4(wallettransactions.chats, false);
+                    int size = wallettransactions.transactions.size();
+                    c.o(wallettransactions.transactions);
+                    ArrayList<TL_wallet.walletTransaction> arrayList = wallettransactions.transactions;
+                    int size2 = arrayList.size();
+                    while (i2 < size2) {
+                        TL_wallet.walletTransaction wallettransaction = arrayList.get(i2);
+                        i2++;
+                        TL_wallet.walletTransaction wallettransaction2 = wallettransaction;
+                        if (wallettransaction2 != null) {
+                            TL_wallet.walletTransaction c = bVar.c(wallettransaction2);
+                            bVar.e(wallettransaction2);
+                            if (c != null) {
+                                c.set(wallettransaction2);
+                                if (!TextUtils.equals(c.id, wallettransaction2.id)) {
+                                    c.id = wallettransaction2.id;
+                                }
+                            } else {
+                                bVar.b.add(wallettransaction2);
+                            }
+                        }
+                    }
+                    String str = wallettransactions.next_offset;
+                    bVar.h = str;
+                    if (size < gettransactions.limit || TextUtils.isEmpty(str)) {
+                        bVar.i = true;
+                    }
+                } else {
+                    bVar.i = true;
                 }
-                if (intent == null) {
-                    c("AUTH_UNAVAILABLE");
+                bVar.l();
+                bVar.j();
+                return;
+            default:
+                HashMap hashMap = bVar.f;
+                HashSet hashSet = bVar.d;
+                TL_wallet.walletTransactions wallettransactions2 = (TL_wallet.walletTransactions) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                ArrayList arrayList2 = bVar.b;
+                c cVar = bVar.n;
+                int i3 = cVar.a;
+                k55 k55Var = cVar.I;
+                bVar.k = -1;
+                bVar.j = false;
+                if (wallettransactions2 != null) {
+                    zg7.s1(i3).i4(wallettransactions2.users, false);
+                    zg7.s1(i3).b4(wallettransactions2.chats, false);
+                    int size3 = wallettransactions2.transactions.size();
+                    c.o(wallettransactions2.transactions);
+                    ArrayList<TL_wallet.walletTransaction> arrayList3 = wallettransactions2.transactions;
+                    int size4 = arrayList3.size();
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 < size4) {
+                            TL_wallet.walletTransaction wallettransaction3 = arrayList3.get(i4);
+                            i4++;
+                            if (bVar.c(wallettransaction3) != null) {
+                                boolean z4 = false;
+                                for (int size5 = wallettransactions2.transactions.size() - 1; size5 >= 0; size5--) {
+                                    TL_wallet.walletTransaction wallettransaction4 = wallettransactions2.transactions.get(size5);
+                                    TL_wallet.walletTransaction c2 = bVar.c(wallettransaction4);
+                                    bVar.e(wallettransaction4);
+                                    if (c2 != null) {
+                                        boolean w0 = c.w0(c2);
+                                        boolean z5 = c2.set(wallettransaction4);
+                                        if (!TextUtils.equals(c2.id, wallettransaction4.id)) {
+                                            c2.id = wallettransaction4.id;
+                                            z5 = true;
+                                        }
+                                        if (z5) {
+                                            z4 = true;
+                                        }
+                                        if (!w0 && c.w0(c2)) {
+                                            ol.r(k55Var);
+                                            ol.e3(k55Var, 300L);
+                                        }
+                                    } else {
+                                        arrayList2.add(0, wallettransaction4);
+                                        if (c.w0(wallettransaction4)) {
+                                            ol.r(k55Var);
+                                            ol.e3(k55Var, 300L);
+                                        }
+                                        z4 = true;
+                                    }
+                                }
+                                z = z4;
+                            }
+                        } else {
+                            if (arrayList2.isEmpty() && !bVar.i) {
+                                z2 = false;
+                            } else {
+                                z2 = true;
+                            }
+                            boolean z6 = bVar.l;
+                            if (z6) {
+                                bVar.a();
+                            }
+                            ArrayList arrayList4 = new ArrayList();
+                            int size6 = arrayList2.size();
+                            int i5 = 0;
+                            while (i5 < size6) {
+                                Object obj3 = arrayList2.get(i5);
+                                i5++;
+                                TL_wallet.walletTransaction wallettransaction5 = (TL_wallet.walletTransaction) obj3;
+                                Iterator it = hashSet.iterator();
+                                while (true) {
+                                    if (!it.hasNext()) {
+                                        break;
+                                    } else if (hashMap.get((String) it.next()) == wallettransaction5) {
+                                        arrayList4.add(wallettransaction5);
+                                    }
+                                }
+                            }
+                            ArrayList<TL_wallet.walletTransaction> arrayList5 = wallettransactions2.transactions;
+                            int size7 = arrayList5.size();
+                            int i6 = 0;
+                            while (i6 < size7) {
+                                TL_wallet.walletTransaction wallettransaction6 = arrayList5.get(i6);
+                                i6++;
+                                TL_wallet.walletTransaction wallettransaction7 = wallettransaction6;
+                                bVar.e(wallettransaction7);
+                                if (z2 && c.w0(wallettransaction7)) {
+                                    ol.r(k55Var);
+                                    ol.e3(k55Var, 300L);
+                                }
+                            }
+                            arrayList2.clear();
+                            arrayList2.addAll(wallettransactions2.transactions);
+                            int size8 = arrayList4.size();
+                            int i7 = 0;
+                            while (i7 < size8) {
+                                Object obj4 = arrayList4.get(i7);
+                                i7++;
+                                TL_wallet.walletTransaction wallettransaction8 = (TL_wallet.walletTransaction) obj4;
+                                Iterator it2 = hashSet.iterator();
+                                while (true) {
+                                    if (!it2.hasNext()) {
+                                        break;
+                                    } else if (hashMap.get((String) it2.next()) == wallettransaction8) {
+                                        bVar.g(wallettransaction8);
+                                    }
+                                }
+                            }
+                            String str2 = wallettransactions2.next_offset;
+                            bVar.h = str2;
+                            if (size3 >= gettransactions.limit && !TextUtils.isEmpty(str2)) {
+                                z3 = false;
+                            } else {
+                                z3 = true;
+                            }
+                            bVar.i = z3;
+                            if (z6) {
+                                bVar.i();
+                            }
+                            z = true;
+                        }
+                    }
+                } else {
+                    z = false;
+                }
+                if (z) {
+                    bVar.l();
+                    bVar.j();
                     return;
                 }
-                int i = aue.a;
-                int i2 = i + 1;
-                aue.a = i2;
-                this.g = i;
-                if (i2 > 22399) {
-                    aue.a = 22336;
-                }
-                this.e.startActivityForResult(intent, i);
-            } catch (Exception e) {
-                zd4.g(e, true);
-                c("AUTH_UNAVAILABLE");
-            }
+                return;
         }
-    }
-
-    public final void b() {
-        FingerprintManager fingerprintManager = (FingerprintManager) this.e.getSystemService("fingerprint");
-        if (fingerprintManager != null && fingerprintManager.isHardwareDetected() && fingerprintManager.hasEnrolledFingerprints()) {
-            this.h = new CancellationSignal();
-            this.i = new AlertDialog.Builder(this.e).setTitle(ue6.M0(2131742529, null)).setMessage(ue6.M0(2131742548, null)).setNegativeButton(ue6.M0(2131752562, null), new DialogInterface.OnClickListener(this) {
-                public final n65 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onClick(DialogInterface dialogInterface, int i) {
-                    byte b = r2;
-                    n65 n65Var = this.b;
-                    switch (b) {
-                        case 0:
-                            n65Var.c("AUTH_CANCELED");
-                            return;
-                        default:
-                            n65Var.a();
-                            return;
-                    }
-                }
-            }).setPositiveButton(ue6.M0(2131742510, null), new DialogInterface.OnClickListener(this) {
-                public final n65 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onClick(DialogInterface dialogInterface, int i) {
-                    byte b = r2;
-                    n65 n65Var = this.b;
-                    switch (b) {
-                        case 0:
-                            n65Var.c("AUTH_CANCELED");
-                            return;
-                        default:
-                            n65Var.a();
-                            return;
-                    }
-                }
-            }).setOnCancelListener(new os0(this, (byte) 10)).show();
-            fingerprintManager.authenticate(null, this.h, 0, new m65(this), new Handler(Looper.getMainLooper()));
-            return;
-        }
-        a();
-    }
-
-    public final void c(String str) {
-        CountDownLatch countDownLatch = this.a;
-        if (countDownLatch.getCount() == 0) {
-            return;
-        }
-        this.c = str;
-        countDownLatch.countDown();
-    }
-
-    public final void d() {
-        this.h = new CancellationSignal();
-        new BiometricPrompt.Builder(this.e).setTitle(ue6.M0(2131742529, null)).setAllowedAuthenticators(32783).build().authenticate(this.h, this.e.getMainExecutor(), new l65(this));
-    }
-
-    public final void e() {
-        try {
-            CancellationSignal cancellationSignal = this.h;
-            if (cancellationSignal != null) {
-                cancellationSignal.cancel();
-            }
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
-        try {
-            AlertDialog alertDialog = this.i;
-            if (alertDialog != null) {
-                alertDialog.dismiss();
-            }
-        } catch (Exception e2) {
-            zd4.g(e2, true);
-        }
-        this.i = null;
-    }
-
-    public final boolean f() {
-        if (!this.b && this.a.getCount() != 0) {
-            return true;
-        }
-        return false;
     }
 }

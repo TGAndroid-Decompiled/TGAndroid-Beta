@@ -1,8 +1,51 @@
 package defpackage;
 
-import android.graphics.drawable.BitmapDrawable;
-public final class vvb extends BitmapDrawable {
-    public vvb(java.io.File r31, defpackage.qq3 r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vvb.<init>(java.io.File, qq3):void");
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.FrameLayout;
+public final class vvb extends AnimatorListenerAdapter {
+    public final boolean a;
+    public final boolean b;
+    public final int c;
+    public final boolean d;
+    public final nwb e;
+
+    public vvb(nwb nwbVar, boolean z, int i, int i2, boolean z2) {
+        this.e = nwbVar;
+        this.a = z;
+        this.b = i;
+        this.c = i2;
+        this.d = z2;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        nwb nwbVar = this.e;
+        nwbVar.t1 = null;
+        FrameLayout[] frameLayoutArr = nwbVar.N0;
+        int i = this.c;
+        boolean z = this.b;
+        if (this.a) {
+            if (frameLayoutArr[z ? 1 : 0].getVisibility() == 0) {
+                frameLayoutArr[z ? 1 : 0].setAlpha(1.0f);
+                frameLayoutArr[z ? 1 : 0].setVisibility(4);
+            }
+        } else {
+            frameLayoutArr[i].setVisibility(4);
+        }
+        byte b = nwbVar.b;
+        char c = 2;
+        if (b != 1 && b != 2) {
+            if (i == 1) {
+                frameLayoutArr[z ? 1 : 0].setAlpha(0.0f);
+                return;
+            }
+            return;
+        }
+        r1d[] r1dVarArr = nwbVar.L0;
+        if (this.d) {
+            c = 0;
+        }
+        r1dVarArr[c].setVisibility(4);
     }
 }

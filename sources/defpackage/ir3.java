@@ -1,53 +1,40 @@
 package defpackage;
 
-import android.net.Uri;
-public final class ir3 implements vhc {
-    public final byte a;
-    public final mr3 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+public final class ir3 extends View {
+    public boolean a;
+    public final Paint b;
+    public final stb c;
 
-    public ir3(mr3 mr3Var, byte b) {
-        this.a = b;
-        this.b = mr3Var;
+    public ir3(Context context, stb stbVar) {
+        super(context);
+        this.b = new Paint();
+        this.c = stbVar;
+        setPadding(0, ol.M(8.0f), 0, ol.M(8.0f));
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        mr3 mr3Var = this.b;
-        switch (b) {
-            case 0:
-                Float f = (Float) obj;
-                lr3 lr3Var = mr3Var.n;
-                if (lr3Var != null) {
-                    lr3Var.setProgress(f.floatValue());
-                    return;
-                }
-                return;
-            case 1:
-                Uri uri = (Uri) obj;
-                if (mr3Var.c && mr3Var.r != null) {
-                    mr3Var.n.b(2131624056, 3500, ue6.N0("VideoSavedHint"));
-                    mr3Var.c = false;
-                    mr3Var.d();
-                    mr3Var.w = uri;
-                    return;
-                }
-                return;
-            default:
-                Uri uri2 = (Uri) obj;
-                mr3Var.c = false;
-                mr3Var.d();
-                lr3 lr3Var2 = mr3Var.n;
-                if (lr3Var2 != null) {
-                    lr3Var2.a();
-                    mr3Var.n = null;
-                }
-                lr3 lr3Var3 = new lr3(mr3Var.getContext());
-                mr3Var.n = lr3Var3;
-                lr3Var3.b(2131624056, 2500, ue6.N0("PhotoSavedHint"));
-                mr3Var.b.addView(mr3Var.n);
-                mr3Var.w = uri2;
-                return;
+    public final void onDraw(Canvas canvas) {
+        boolean z = this.a;
+        stb stbVar = this.c;
+        Paint paint = this.b;
+        if (z) {
+            paint.setColor(lo2.f(0.2f, -16777216, xtb.v0(xtb.lh, stbVar)));
+        } else {
+            paint.setColor(xtb.v0(xtb.d7, stbVar));
         }
+        canvas.drawLine(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getPaddingTop(), paint);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), getPaddingBottom() + getPaddingTop() + 1);
+    }
+
+    public void setForceDarkTheme(boolean z) {
+        this.a = z;
     }
 }

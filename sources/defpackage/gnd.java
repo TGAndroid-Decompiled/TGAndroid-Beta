@@ -1,102 +1,65 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Log;
-public final class gnd extends c4 {
-    public static final Parcelable.Creator<gnd> CREATOR = new vjd((byte) 24);
-    public final zod a;
-    public final int b;
-    public final int c;
-    public final int d;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class gnd extends zod {
+    public final byte r;
+    public final double s;
+    public final ff9 t;
 
-    public gnd(zod zodVar, int i, int i2, int i3) {
-        this.a = zodVar;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-    }
-
-    public final void b(ch1 ch1Var) {
-        zod zodVar = this.a;
-        int i = this.b;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        Log.w("ChannelEventParcelable", "Unknown type: " + i);
-                        return;
-                    }
-                    ch1Var.d(zodVar);
-                    return;
-                }
-                ch1Var.c(zodVar);
-                return;
-            }
-            ch1Var.b(zodVar);
-            return;
-        }
-        ch1Var.a(zodVar);
-    }
-
-    public final String toString() {
-        String str;
-        String str2;
-        String valueOf = String.valueOf(this.a);
-        int i = this.b;
-        if (i != 1) {
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        str = Integer.toString(i);
-                    } else {
-                        str = "OUTPUT_CLOSED";
-                    }
-                } else {
-                    str = "INPUT_CLOSED";
-                }
-            } else {
-                str = "CHANNEL_CLOSED";
-            }
-        } else {
-            str = "CHANNEL_OPENED";
-        }
-        int i2 = this.c;
-        if (i2 != 0) {
-            if (i2 != 1) {
-                if (i2 != 2) {
-                    if (i2 != 3) {
-                        str2 = Integer.toString(i2);
-                    } else {
-                        str2 = "CLOSE_REASON_LOCAL_CLOSE";
-                    }
-                } else {
-                    str2 = "CLOSE_REASON_REMOTE_CLOSE";
-                }
-            } else {
-                str2 = "CLOSE_REASON_DISCONNECTED";
-            }
-        } else {
-            str2 = "CLOSE_REASON_NORMAL";
-        }
-        StringBuilder m = psb.m("ChannelEventParcelable[, channel=", valueOf, ", type=", str, ", closeReason=");
-        m.append(str2);
-        m.append(", appErrorCode=");
-        m.append(this.d);
-        m.append("]");
-        return m.toString();
+    public gnd(ff9 ff9Var, double d, byte b) {
+        super(ff9Var, false);
+        this.r = b;
+        this.t = ff9Var;
+        this.s = d;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.k(parcel, 2, this.a, i);
-        y3f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        y3f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        y3f.q(parcel, 5, 4);
-        parcel.writeInt(this.d);
-        y3f.s(parcel, r);
+    public final void n() {
+        byte b = this.r;
+        double d = this.s;
+        ff9 ff9Var = this.t;
+        switch (b) {
+            case 0:
+                kkd kkdVar = ff9Var.c;
+                rkd o = o();
+                kkdVar.getClass();
+                if (!Double.isInfinite(d) && !Double.isNaN(d)) {
+                    JSONObject jSONObject = new JSONObject();
+                    long l = kkdVar.l();
+                    try {
+                        jSONObject.put("requestId", l);
+                        jSONObject.put("type", "SET_VOLUME");
+                        jSONObject.put("mediaSessionId", kkdVar.p());
+                        JSONObject jSONObject2 = new JSONObject();
+                        jSONObject2.put("level", d);
+                        jSONObject.put("volume", jSONObject2);
+                    } catch (JSONException unused) {
+                    }
+                    kkdVar.n(l, jSONObject.toString());
+                    kkdVar.n.a(l, o);
+                    return;
+                }
+                throw new IllegalArgumentException("Volume cannot be " + d);
+            default:
+                kkd kkdVar2 = ff9Var.c;
+                rkd o2 = o();
+                if (kkdVar2.f != null) {
+                    JSONObject jSONObject3 = new JSONObject();
+                    long l2 = kkdVar2.l();
+                    try {
+                        jSONObject3.put("requestId", l2);
+                        jSONObject3.put("type", "SET_PLAYBACK_RATE");
+                        jSONObject3.put("playbackRate", d);
+                        v2f.i(kkdVar2.f, "mediaStatus should not be null");
+                        jSONObject3.put("mediaSessionId", kkdVar2.f.b);
+                    } catch (JSONException unused2) {
+                    }
+                    kkdVar2.n(l2, jSONObject3.toString());
+                    kkdVar2.u.a(l2, o2);
+                    return;
+                }
+                throw new Exception();
+        }
     }
 }

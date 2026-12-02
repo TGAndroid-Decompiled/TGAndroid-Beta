@@ -1,71 +1,48 @@
 package defpackage;
+public final class ng9 implements Runnable {
+    public final byte a;
+    public final boolean[] b;
+    public final qic c;
 
-import java.util.ArrayList;
-public final class ng9 extends pg9 implements p73 {
-    public final d4a f;
-
-    public ng9(jq4 jq4Var, or5 or5Var, d4a d4aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        super(jq4Var, or5Var, d4aVar, arrayList, arrayList2, arrayList3);
-        this.f = d4aVar;
+    public ng9(c3b c3bVar, boolean[] zArr, qic qicVar) {
+        this.a = (byte) 2;
+        this.b = zArr;
+        this.c = qicVar;
     }
 
     @Override
-    public final f79 A(long j) {
-        return this.f.i(this, j);
-    }
-
-    @Override
-    public final long K(long j, long j2) {
-        return this.f.g(j, j2);
-    }
-
-    @Override
-    public final boolean U() {
-        return this.f.j();
-    }
-
-    @Override
-    public final long Z() {
-        return this.f.d;
-    }
-
-    @Override
-    public final long b0(long j) {
-        return this.f.e(j);
-    }
-
-    @Override
-    public final long f(long j) {
-        return this.f.h(j);
-    }
-
-    @Override
-    public final long g0(long j, long j2) {
-        return this.f.c(j, j2);
-    }
-
-    @Override
-    public final long j(long j, long j2) {
-        return this.f.f(j, j2);
-    }
-
-    @Override
-    public final long l(long j, long j2) {
-        return this.f.d(j, j2);
-    }
-
-    @Override
-    public final long v(long j, long j2) {
-        d4a d4aVar = this.f;
-        if (d4aVar.f != null) {
-            return -9223372036854775807L;
+    public final void run() {
+        byte b = this.a;
+        qic qicVar = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0] && qicVar != null) {
+                    zArr[0] = true;
+                    qicVar.a(Boolean.FALSE);
+                    return;
+                }
+                return;
+            case 1:
+                if (!zArr[0] && qicVar != null) {
+                    zArr[0] = true;
+                    qicVar.a(Boolean.TRUE);
+                }
+                ol.e3(new rk6((byte) 19), 220L);
+                return;
+            default:
+                if (!zArr[0] && qicVar != null) {
+                    qicVar.a("cancelled");
+                    zArr[0] = true;
+                    return;
+                }
+                return;
         }
-        long c = d4aVar.c(j, j2) + d4aVar.d(j, j2);
-        return (d4aVar.f(c, j) + d4aVar.h(c)) - d4aVar.i;
     }
 
-    @Override
-    public final p73 b() {
-        return this;
+    public ng9(byte b, qic qicVar, boolean[] zArr) {
+        this.a = b;
+        this.b = zArr;
+        this.c = qicVar;
     }
 }

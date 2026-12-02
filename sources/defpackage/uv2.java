@@ -1,104 +1,75 @@
 package defpackage;
 
-import android.content.ContentValues;
-import android.net.Uri;
-import java.io.OutputStreamWriter;
-import org.telegram.messenger.GcmPushListenerService;
-import org.telegram.messenger.PushListenerController;
-import org.telegram.messenger.SmsReceiver;
-import org.telegram.messenger.a;
-import org.telegram.ui.LaunchActivity;
-public final class uv2 implements Runnable {
-    public final byte a;
-    public final String b;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class uv2 extends d6 {
+    public final yv2 a;
 
-    public uv2(n5d n5dVar, String str) {
-        this.a = (byte) 9;
-        this.b = str;
+    public uv2(yv2 yv2Var) {
+        this.a = yv2Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                Uri parse = Uri.parse(this.b);
-                ContentValues contentValues = new ContentValues();
-                contentValues.put("last_time_contacted", Long.valueOf(System.currentTimeMillis()));
-                a.b.getContentResolver().update(parse, contentValues, null, null);
-                return;
-            case 1:
-                bc4.h(this.b).d(0L);
-                return;
-            case 2:
-                String str = this.b;
-                try {
-                    OutputStreamWriter outputStreamWriter = zd4.j().a;
-                    outputStreamWriter.write(zd4.j().b.format(System.currentTimeMillis()) + " W/tmessages: " + str + "\n");
-                    zd4.j().a.flush();
-                    return;
-                } catch (Exception e) {
-                    e.printStackTrace();
-                    return;
+    public final void b(int i) {
+        boolean z;
+        int i2;
+        int i3;
+        yv2 yv2Var = this.a;
+        if (i == -1) {
+            yv2Var.finishFragment();
+        } else if (i == 1 && yv2Var.b.getText().length() != 0) {
+            TLRPC.User X1 = yv2Var.getMessagesController().X1(Long.valueOf(yv2Var.I));
+            TLRPC.UserFull Y1 = yv2Var.getMessagesController().Y1(yv2Var.I);
+            X1.first_name = yv2Var.b.getText().toString();
+            X1.last_name = yv2Var.c.getText().toString();
+            X1.contact = true;
+            TLRPC.TL_textWithEntities textWithEntities = yv2Var.d.getTextWithEntities();
+            yv2Var.getMessagesController().h4(X1, false, false);
+            ix2 contactsController = yv2Var.getContactsController();
+            if (yv2Var.L && yv2Var.Y) {
+                z = true;
+            } else {
+                z = false;
+            }
+            contactsController.getClass();
+            TLRPC.TL_contacts_addContact tL_contacts_addContact = new TLRPC.TL_contacts_addContact();
+            tL_contacts_addContact.id = contactsController.getMessagesController().q1(X1);
+            tL_contacts_addContact.first_name = X1.first_name;
+            tL_contacts_addContact.last_name = X1.last_name;
+            String str = X1.phone;
+            tL_contacts_addContact.phone = str;
+            tL_contacts_addContact.add_phone_privacy_exception = z;
+            if (str == null) {
+                tL_contacts_addContact.phone = "";
+            } else if (str.length() > 0 && !tL_contacts_addContact.phone.startsWith("+")) {
+                tL_contacts_addContact.phone = "+" + tL_contacts_addContact.phone;
+            }
+            if (textWithEntities != null) {
+                tL_contacts_addContact.flags |= 2;
+                tL_contacts_addContact.note = textWithEntities;
+            }
+            contactsController.getConnectionsManager().sendRequest(tL_contacts_addContact, new xl(contactsController, X1, (byte) 27), 6);
+            i2 = ((e) yv2Var).currentAccount;
+            zg7.s1(i2).X3.edit().putInt("dialog_bar_vis3" + yv2Var.I, 3).commit();
+            yv2Var.getNotificationCenter().k(2, 1);
+            yv2Var.getNotificationCenter().k(es7.Q0, Long.valueOf(yv2Var.I));
+            if (Y1 != null) {
+                if (textWithEntities != null && textWithEntities.text.length() > 0) {
+                    Y1.flags2 |= 4194304;
+                    Y1.note = textWithEntities;
+                } else {
+                    Y1.flags2 &= -4194305;
+                    Y1.note = null;
                 }
-            case 3:
-                String str2 = this.b;
-                try {
-                    OutputStreamWriter outputStreamWriter2 = zd4.j().a;
-                    outputStreamWriter2.write(zd4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + str2 + "\n");
-                    zd4.j().a.flush();
-                    return;
-                } catch (Exception e2) {
-                    e2.printStackTrace();
-                    return;
-                }
-            case 4:
-                String str3 = this.b;
-                try {
-                    OutputStreamWriter outputStreamWriter3 = zd4.j().a;
-                    outputStreamWriter3.write(zd4.j().b.format(System.currentTimeMillis()) + " D/tmessages: " + str3 + "\n");
-                    zd4.j().a.flush();
-                    return;
-                } catch (Exception e3) {
-                    e3.printStackTrace();
-                    if (gl.E1(e3)) {
-                        LaunchActivity.E(1);
-                        return;
-                    }
-                    return;
-                }
-            case 5:
-                String str4 = this.b;
-                int i = GcmPushListenerService.n;
-                if (r11.a) {
-                    zd4.b("Refreshed FCM token: " + str4);
-                }
-                a.v();
-                PushListenerController.sendRegistrationToServer(2, str4);
-                return;
-            case 6:
-                String str5 = this.b;
-                n65 n65Var = aue.b;
-                if (n65Var != null && str5.equals(n65Var.d)) {
-                    aue.b.c("STORAGE_CANCELED");
-                    aue.b.e();
-                    return;
-                }
-                return;
-            case 7:
-                String str6 = this.b;
-                int i2 = SmsReceiver.a;
-                or7.e().k(261, str6);
-                return;
-            case 8:
-                gl.g(this.b);
-                return;
-            default:
-                throw null;
+                i3 = ((e) yv2Var).currentAccount;
+                pj7.a0(i3).l2(Y1, true);
+                yv2Var.getNotificationCenter().k(es7.E0, Long.valueOf(Y1.id), Y1);
+            }
+            yv2Var.finishFragment();
+            xv2 xv2Var = yv2Var.P;
+            if (xv2Var != null) {
+                xv2Var.a();
+            }
         }
-    }
-
-    public uv2(String str, byte b) {
-        this.a = b;
-        this.b = str;
     }
 }

@@ -1,17 +1,52 @@
 package defpackage;
-public final class e0f implements hv7 {
-    public static final e0f a = new Object();
-
-    static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 4)), 5)), 6)));
+public abstract class e0f {
+    public static Integer a(String str) {
+        if (str != null) {
+            switch (str.hashCode()) {
+                case -1118317585:
+                    if (str.equals("REPEAT_ALL_AND_SHUFFLE")) {
+                        return 3;
+                    }
+                    return null;
+                case -962896020:
+                    if (str.equals("REPEAT_SINGLE")) {
+                        return 2;
+                    }
+                    return null;
+                case 1645938909:
+                    if (str.equals("REPEAT_ALL")) {
+                        return 1;
+                    }
+                    return null;
+                case 1645952171:
+                    if (str.equals("REPEAT_OFF")) {
+                        return 0;
+                    }
+                    return null;
+                default:
+                    return null;
+            }
+        }
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
+    public static String b(Integer num) {
+        if (num != null) {
+            int intValue = num.intValue();
+            if (intValue != 0) {
+                if (intValue != 1) {
+                    if (intValue != 2) {
+                        if (intValue != 3) {
+                            return null;
+                        }
+                        return "REPEAT_ALL_AND_SHUFFLE";
+                    }
+                    return "REPEAT_SINGLE";
+                }
+                return "REPEAT_ALL";
+            }
+            return "REPEAT_OFF";
         }
-        throw new ClassCastException();
+        return null;
     }
 }

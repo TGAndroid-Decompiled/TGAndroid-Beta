@@ -1,11 +1,11 @@
 package defpackage;
-public enum b0c extends x1c {
+public enum b0c extends q2c {
     public b0c() {
-        super("ScriptDataDoubleEscapeStart", 27);
+        super("TagName", 9);
     }
 
     @Override
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        x1c.a(hzbVar, wk1Var, x1c.S, x1c.L);
+    public final void c(defpackage.a0c r13, defpackage.jl1 r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b0c.c(a0c, jl1):void");
     }
 }

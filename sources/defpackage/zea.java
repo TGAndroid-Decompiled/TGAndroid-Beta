@@ -1,68 +1,85 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-public final class zea {
-    public static final oh6 c = new oh6("SessionManager", null);
-    public final zkd a;
-    public final Context b;
+import java.util.Map;
+public final class zea implements tx4 {
+    public static final zea a;
+    private static final bea descriptor;
 
-    public zea(zkd zkdVar, Context context) {
-        this.a = zkdVar;
-        this.b = context;
+    static {
+        ?? obj = new Object();
+        a = obj;
+        am8 am8Var = new am8("com.google.firebase.sessions.SessionData", obj, 3);
+        am8Var.j("sessionDetails", false);
+        am8Var.j("backgroundTime", true);
+        am8Var.j("processDataMap", true);
+        descriptor = am8Var;
     }
 
-    public final void a(afa afaVar) {
-        x1f.e("Must be called from the main thread.");
-        try {
-            zkd zkdVar = this.a;
-            und undVar = new und(afaVar);
-            Parcel R = zkdVar.R();
-            tqd.d(R, undVar);
-            zkdVar.V(R, 2);
-        } catch (RemoteException e) {
-            c.a(e, "Unable to call %s on %s.", "addSessionManagerListener", zkd.class.getSimpleName());
-        }
+    @Override
+    public final d16[] a() {
+        return new d16[]{dfa.a, l1e.a(jxb.a), l1e.a((d16) bfa.d[2].getValue())};
     }
 
-    public final void b(boolean z) {
-        oh6 oh6Var = c;
-        x1f.e("Must be called from the main thread.");
-        try {
-            Log.i(oh6Var.a, oh6Var.d("End session for %s", this.b.getPackageName()));
-            zkd zkdVar = this.a;
-            Parcel R = zkdVar.R();
-            int i = tqd.a;
-            R.writeInt(1);
-            R.writeInt(z ? 1 : 0);
-            zkdVar.V(R, 6);
-        } catch (RemoteException e) {
-            oh6Var.a(e, "Unable to call %s on %s.", "endCurrentSession", zkd.class.getSimpleName());
+    @Override
+    public final void b(z30 z30Var, Object obj) {
+        bfa bfaVar = (bfa) obj;
+        bfaVar.getClass();
+        bea beaVar = descriptor;
+        z30 a2 = z30Var.a(beaVar);
+        e66[] e66VarArr = bfa.d;
+        dfa dfaVar = dfa.a;
+        ffa ffaVar = bfaVar.a;
+        Map map = bfaVar.c;
+        lxb lxbVar = bfaVar.b;
+        a2.i(beaVar, 0, dfaVar, ffaVar);
+        if (a2.p(beaVar) || lxbVar != null) {
+            a2.h(beaVar, 1, jxb.a, lxbVar);
         }
+        if (a2.p(beaVar) || map != null) {
+            a2.h(beaVar, 2, (d16) e66VarArr[2].getValue(), map);
+        }
+        a2.l(beaVar);
     }
 
-    public final ae1 c() {
-        x1f.e("Must be called from the main thread.");
-        tda d = d();
-        if (d != null && (d instanceof ae1)) {
-            return (ae1) d;
+    @Override
+    public final Object c(qrf qrfVar) {
+        bea beaVar = descriptor;
+        qrf a2 = qrfVar.a(beaVar);
+        e66[] e66VarArr = bfa.d;
+        ffa ffaVar = null;
+        boolean z = true;
+        int i = 0;
+        lxb lxbVar = null;
+        Map map = null;
+        while (z) {
+            int b = a2.b(beaVar);
+            if (b != -1) {
+                if (b != 0) {
+                    if (b != 1) {
+                        if (b == 2) {
+                            map = (Map) a2.j(beaVar, 2, (d16) e66VarArr[2].getValue(), map);
+                            i |= 4;
+                        } else {
+                            throw new u06(b);
+                        }
+                    } else {
+                        lxbVar = (lxb) a2.j(beaVar, 1, jxb.a, lxbVar);
+                        i |= 2;
+                    }
+                } else {
+                    ffaVar = (ffa) a2.k(beaVar, 0, dfa.a, ffaVar);
+                    i |= 1;
+                }
+            } else {
+                z = false;
+            }
         }
-        return null;
+        a2.o(beaVar);
+        return new bfa(i, ffaVar, lxbVar, map);
     }
 
-    public final tda d() {
-        x1f.e("Must be called from the main thread.");
-        try {
-            zkd zkdVar = this.a;
-            Parcel T = zkdVar.T(zkdVar.R(), 1);
-            ao5 T2 = jv7.T(T.readStrongBinder());
-            T.recycle();
-            return (tda) jv7.U(T2);
-        } catch (RemoteException e) {
-            c.a(e, "Unable to call %s on %s.", "getWrappedCurrentSession", zkd.class.getSimpleName());
-            return null;
-        }
+    @Override
+    public final bea d() {
+        return descriptor;
     }
 }

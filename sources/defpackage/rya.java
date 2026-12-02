@@ -1,50 +1,105 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-public final class rya extends View {
-    public final Paint a;
-    public final lm b;
-    public final lm c;
-    public float d;
-    public float e;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class rya implements RequestDelegate {
+    public final byte a;
+    public final q0b b;
 
-    public rya(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        ona onaVar = new ona(this, (byte) 13);
-        q53 q53Var = q53.h;
-        this.b = new lm(onaVar, 420L, q53Var, 0);
-        this.c = new lm(new ona(this, (byte) 13), 420L, q53Var, 0);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
+    public rya(q0b q0bVar, byte b) {
+        this.a = b;
+        this.b = q0bVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z = false;
-        float e = this.b.e(false, this.d);
-        if (this.d > 0.0f) {
-            z = true;
-        }
-        float d = this.c.d(z);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float f = this.e;
-        RectF rectF = gl.P;
-        rectF.set(width - f, height - f, width + f, height + f);
-        int p1 = etb.p1(0.25f, -1);
-        Paint paint = this.a;
-        paint.setColor(p1);
-        canvas.drawArc(rectF, 135.0f, 270.0f, false, paint);
-        if (d > 0.0f) {
-            paint.setColor(etb.p1(d, -1));
-            canvas.drawArc(rectF, 135.0f, e * 270.0f, false, paint);
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final q0b q0bVar = this.b;
+        switch (b) {
+            case 0:
+                q0bVar.getClass();
+                ol.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TLObject tLObject2 = tLObject;
+                        q0b q0bVar2 = q0bVar;
+                        switch (b2) {
+                            case 0:
+                                bxa bxaVar = q0bVar2.o3;
+                                q0bVar2.l3 = false;
+                                if (tLObject2 instanceof TLRPC.PaymentForm) {
+                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
+                                    zg7.s1(q0bVar2.a).i4(paymentForm.users, false);
+                                    q0bVar2.m3 = paymentForm;
+                                    ol.r(bxaVar);
+                                    ol.d3(bxaVar);
+                                    return;
+                                }
+                                t31 Z = q0bVar2.j().Z(tL_error2);
+                                Z.u = true;
+                                Z.j();
+                                return;
+                            default:
+                                q0bVar2.l3 = false;
+                                if (tLObject2 instanceof TLRPC.PaymentForm) {
+                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
+                                    zg7.s1(q0bVar2.a).i4(paymentForm2.users, false);
+                                    q0bVar2.m3 = paymentForm2;
+                                    q0bVar2.Z1();
+                                    return;
+                                }
+                                t31 Z2 = q0bVar2.j().Z(tL_error2);
+                                Z2.u = true;
+                                Z2.j();
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                ol.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        TLObject tLObject2 = tLObject;
+                        q0b q0bVar2 = q0bVar;
+                        switch (b2) {
+                            case 0:
+                                bxa bxaVar = q0bVar2.o3;
+                                q0bVar2.l3 = false;
+                                if (tLObject2 instanceof TLRPC.PaymentForm) {
+                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
+                                    zg7.s1(q0bVar2.a).i4(paymentForm.users, false);
+                                    q0bVar2.m3 = paymentForm;
+                                    ol.r(bxaVar);
+                                    ol.d3(bxaVar);
+                                    return;
+                                }
+                                t31 Z = q0bVar2.j().Z(tL_error2);
+                                Z.u = true;
+                                Z.j();
+                                return;
+                            default:
+                                q0bVar2.l3 = false;
+                                if (tLObject2 instanceof TLRPC.PaymentForm) {
+                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
+                                    zg7.s1(q0bVar2.a).i4(paymentForm2.users, false);
+                                    q0bVar2.m3 = paymentForm2;
+                                    q0bVar2.Z1();
+                                    return;
+                                }
+                                t31 Z2 = q0bVar2.j().Z(tL_error2);
+                                Z2.u = true;
+                                Z2.j();
+                                return;
+                        }
+                    }
+                });
+                return;
         }
     }
 }

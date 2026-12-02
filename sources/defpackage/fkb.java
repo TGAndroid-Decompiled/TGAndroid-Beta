@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class fkb {
+public interface fkb extends mb3 {
+    void b(long j);
 }

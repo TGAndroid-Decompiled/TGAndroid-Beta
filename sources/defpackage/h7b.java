@@ -1,32 +1,35 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class h7b {
-    public final String a;
-    public final String b;
-    public final i7b c;
+import org.telegram.tgnet.TLRPC;
+public final class h7b implements df2 {
+    public final TLRPC.TL_chatChannelParticipant a;
+    public final boolean b;
+    public final boolean[] c;
 
-    public h7b(String str, String str2, i7b i7bVar) {
-        this.a = str;
-        this.b = str2;
-        this.c = i7bVar;
+    public h7b(TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant, boolean z, boolean[] zArr) {
+        this.a = tL_chatChannelParticipant;
+        this.b = z;
+        this.c = zArr;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof h7b) {
-                h7b h7bVar = (h7b) obj;
-                if (this.a.equals(h7bVar.a) && this.b.equals(h7bVar.b) && this.c.equals(h7bVar.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    @Override
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = this.a;
+        if (i == 0) {
+            TLRPC.ChannelParticipant channelParticipant = tL_chatChannelParticipant.channelParticipant;
+            channelParticipant.admin_rights = null;
+            channelParticipant.rank = "";
+            return;
         }
-        return true;
+        TLRPC.ChannelParticipant channelParticipant2 = tL_chatChannelParticipant.channelParticipant;
+        channelParticipant2.admin_rights = tL_chatAdminRights;
+        channelParticipant2.rank = str;
+        if (this.b) {
+            this.c[0] = true;
+        }
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c);
+    @Override
+    public final void a(TLRPC.User user) {
     }
 }

@@ -1,22 +1,58 @@
 package defpackage;
-public final class wt9 {
-    public static final wt9 a;
-    public static final wt9 b;
-    public static final wt9[] c;
 
-    static {
-        ?? r0 = new Enum("FRONT", 0);
-        a = r0;
-        ?? r1 = new Enum("BACK", 1);
-        b = r1;
-        c = new wt9[]{r0, r1};
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class wt9 extends FrameLayout {
+    public final Paint a;
+    public final qv8 b;
+    public final RectF c;
+    public final float d;
+    public float e;
+
+    public wt9(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        qv8 qv8Var = new qv8(this, (byte) 1);
+        this.b = qv8Var;
+        this.c = new RectF();
+        this.d = (ol.M(3.0f) * 0.5f) + ol.M(5.0f);
+        a(paint, 0.2f);
+        a(qv8Var, 1.0f);
+        setWillNotDraw(false);
     }
 
-    public static wt9 valueOf(String str) {
-        return (wt9) Enum.valueOf(wt9.class, str);
+    public static void a(Paint paint, float f) {
+        paint.setColor(-1);
+        paint.setAlpha(Math.round(f * 255.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(ol.M(3.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 
-    public static wt9[] values() {
-        return (wt9[]) c.clone();
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float f = this.d;
+        RectF rectF = this.c;
+        rectF.set(f, f, getWidth() - f, getHeight() - f);
+        canvas.drawOval(rectF, this.a);
+        canvas.drawArc(rectF, -90.0f, this.e * 360.0f, false, this.b);
+    }
+
+    public Paint getPaint() {
+        return this.b;
+    }
+
+    public void setProgress(float f) {
+        float max = Math.max(0.0f, Math.min(1.0f, f));
+        if (this.e == max) {
+            return;
+        }
+        this.e = max;
+        invalidate();
     }
 }

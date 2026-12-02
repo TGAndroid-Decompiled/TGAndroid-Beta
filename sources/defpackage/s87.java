@@ -1,32 +1,29 @@
 package defpackage;
+public final class s87 {
+    public final int a;
+    public final int b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final String f;
 
-import android.view.View;
-public final class s87 implements ib9 {
-    public final v87 a;
-
-    public s87(v87 v87Var) {
-        this.a = v87Var;
+    public s87(int i, int i2, boolean z, boolean z2, boolean z3, String str) {
+        boolean z4;
+        this.a = i;
+        this.b = i2;
+        this.c = z;
+        this.d = z2;
+        if (z && z3) {
+            z4 = true;
+        } else {
+            z4 = false;
+        }
+        this.e = z4;
+        this.f = str;
     }
 
-    @Override
-    public final void c(int i, View view) {
-        v87 v87Var = this.a;
-        if (v87Var.a == 1 && v87Var.r.f.size() > 1) {
-            int e1 = ((z77) v87Var.r.f.get(i)).e1();
-            boolean z = v87Var.r.g.get(e1, false);
-            boolean z2 = !z;
-            if (v87Var.r.g.size() != 1 || !z) {
-                b87 b87Var = v87Var.r;
-                if (z) {
-                    b87Var.g.delete(e1);
-                } else {
-                    b87Var.g.put(e1, z2);
-                }
-                if (view instanceof yc2) {
-                    ((yc2) view).o3(z2, z2, true);
-                }
-                v87Var.l(true);
-            }
-        }
+    public s87(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 }

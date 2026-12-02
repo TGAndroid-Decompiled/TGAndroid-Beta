@@ -1,50 +1,35 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-import org.telegram.ui.ActionBar.e;
-public final class xf6 implements TextureView.SurfaceTextureListener {
-    public final TextureView.SurfaceTextureListener a;
-    public final ag6 b;
+import android.net.Uri;
+import j$.util.Objects;
+public final class xf6 {
+    public final Uri a;
+    public final String b;
 
-    public xf6(ag6 ag6Var, TextureView.SurfaceTextureListener surfaceTextureListener) {
-        this.b = ag6Var;
-        this.a = surfaceTextureListener;
+    public xf6(Uri uri) {
+        this(uri, uri.toString());
     }
 
-    @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null && !surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture)) {
+        if (!(obj instanceof xf6)) {
             return false;
         }
-        return true;
+        xf6 xf6Var = (xf6) obj;
+        if (Objects.equals(this.a, xf6Var.a) && Objects.equals(this.b, xf6Var.b)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
-        }
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b);
     }
 
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        j15 j15Var;
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
-        }
-        j15Var = ((e) this.b).glassEngine;
-        j15Var.g();
+    public xf6(Uri uri, String str) {
+        this.a = uri;
+        this.b = str;
     }
 }

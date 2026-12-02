@@ -1,4 +1,9 @@
 package defpackage;
-public abstract class p0f {
-    public static String[] a;
+public final class p0f {
+    public Long a;
+    public Long b;
+    public Long c;
+    public Long d;
+    public Long e;
+    public Long f;
 }

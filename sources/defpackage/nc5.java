@@ -1,67 +1,53 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.LinearGradient;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Shader;
 import android.view.View;
-public final class nc5 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final View f;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.a;
+public final class nc5 extends fd9 {
+    public final ed5 a;
 
-    public nc5(View view, int i, int i2, int i3, int i4, byte b) {
-        this.a = b;
-        this.f = view;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
+    public nc5(ed5 ed5Var) {
+        this.a = ed5Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        int i = this.e;
-        int i2 = this.d;
-        int i3 = this.c;
-        int i4 = this.b;
-        View view = this.f;
-        switch (b) {
-            case 0:
-                oc5 oc5Var = (oc5) view;
-                oc5Var.M = yn2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i4, i3);
-                oc5Var.N = yn2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
-                oc5Var.G.setColorFilter(new PorterDuffColorFilter(oc5Var.M, PorterDuff.Mode.MULTIPLY));
-                oc5Var.F.setColor(oc5Var.M);
-                oc5Var.r.setColor(oc5Var.N);
-                oc5Var.K.d(yn2.o(oc5Var.N, 38));
-                oc5Var.invalidate();
-                return;
-            case 1:
-                kd5 kd5Var = (kd5) view;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kd5Var.B0 = yn2.f(floatValue, i4, i3);
-                int f = yn2.f(floatValue, i2, i);
-                kd5Var.D0 = f;
-                kd5Var.T.setColor(f);
-                if (kd5Var.S > 0.0f) {
-                    kd5Var.invalidate();
+    public final void a(RecyclerView recyclerView, int i) {
+        wb9 wb9Var;
+        ed5 ed5Var = this.a;
+        mc5 mc5Var = ed5Var.F1;
+        if (i == 0) {
+            int M = ol.M(74.0f);
+            mc5Var.getChildAt(0);
+            if ((ed5Var.o2 - M) + ed5Var.r0 < a.getCurrentActionBarHeight() && mc5Var.canScrollVertically(1) && (wb9Var = (wb9) mc5Var.L(0)) != null) {
+                View view = wb9Var.a;
+                if (view.getTop() > 0) {
+                    mc5Var.A0(0, view.getTop(), null);
                     return;
                 }
                 return;
-            default:
-                a5b a5bVar = (a5b) view;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                a5bVar.r = yn2.f(floatValue2, i4, i3);
-                a5bVar.s = yn2.f(floatValue2, i2, i);
-                a5bVar.E = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{a5bVar.r, a5bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                a5bVar.invalidate();
-                return;
+            }
+            return;
+        }
+        gk5 gk5Var = ed5Var.b2;
+        if (gk5Var != null) {
+            gk5Var.a();
+        }
+        gk5 gk5Var2 = ed5Var.c2;
+        if (gk5Var2 != null) {
+            gk5Var2.a();
+        }
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        le2 le2Var;
+        ed5 ed5Var = this.a;
+        if (ed5Var.F1.getChildCount() > 0 && (le2Var = ed5Var.P2) != null) {
+            if (!le2Var.u && !le2Var.t && ed5Var.N1.M0() > ed5Var.E1.G - 5) {
+                ed5Var.P2.l(false);
+            }
+            ed5Var.A1();
+            ed5Var.b.invalidate();
         }
     }
 }

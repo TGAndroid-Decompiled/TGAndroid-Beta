@@ -1,17 +1,23 @@
 package defpackage;
 
 import android.content.Context;
-import java.util.ArrayList;
-public final class yp8 extends tz3 {
-    public final bq8 M1;
+import android.widget.Scroller;
+public final class yp8 extends Scroller {
+    public final zp8 a;
 
-    public yp8(bq8 bq8Var, cv0 cv0Var, Context context, atb atbVar, ArrayList arrayList) {
-        super(cv0Var, context, atbVar, arrayList);
-        this.M1 = bq8Var;
+    public yp8(zp8 zp8Var, Context context) {
+        super(context);
+        this.a = zp8Var;
     }
 
     @Override
-    public final void B0() {
-        this.M1.dismiss();
+    public final void startScroll(int i, int i2, int i3, int i4, int i5) {
+        int i6;
+        if (this.a.y0) {
+            i6 = 3;
+        } else {
+            i6 = 1;
+        }
+        super.startScroll(i, i2, i3, i4, i5 * i6);
     }
 }

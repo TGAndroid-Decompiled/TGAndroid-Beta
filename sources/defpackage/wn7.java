@@ -1,138 +1,97 @@
 package defpackage;
 
-import java.io.BufferedInputStream;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.InetAddress;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.StringTokenizer;
-import java.util.logging.Level;
-public final class wn7 {
-    public final si2 a;
-    public final OutputStream b;
-    public final BufferedInputStream c;
-    public int d;
-    public int e;
-    public String f;
-    public int g;
-    public HashMap h;
-    public final HashMap i;
-    public vn7 j;
-    public final String k;
-    public String l;
-    public final ao7 m;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class wn7 extends Drawable {
+    public final Drawable a;
+    public final Paint b;
+    public final Paint c;
+    public final tm d;
+    public boolean e;
 
-    public wn7(ao7 ao7Var, si2 si2Var, InputStream inputStream, OutputStream outputStream, InetAddress inetAddress) {
-        String str;
-        this.m = ao7Var;
-        this.a = si2Var;
-        this.c = new BufferedInputStream(inputStream, 8192);
-        this.b = outputStream;
-        if (!inetAddress.isLoopbackAddress() && !inetAddress.isAnyLocalAddress()) {
-            str = inetAddress.getHostAddress().toString();
-        } else {
-            str = "127.0.0.1";
-        }
-        this.k = str;
-        if (!inetAddress.isLoopbackAddress() && !inetAddress.isAnyLocalAddress()) {
-            inetAddress.getHostName().getClass();
-        }
-        this.i = new HashMap();
+    public wn7(Context context) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        this.d = new tm(new of7(this, (byte) 6), 200L, j63.g, 0);
+        this.a = z00.e(context, 2131231176);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(ol.O(1.566f));
+        paint.setColor(-1);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        Paint.Join join = Paint.Join.ROUND;
+        paint.setStrokeJoin(join);
+        paint2.setStyle(style);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        paint2.setStrokeWidth(ol.O(4.5f));
+        paint2.setColor(-65536);
+        paint2.setStrokeCap(cap);
+        paint2.setStrokeJoin(join);
     }
 
-    public static void b(String str, HashMap hashMap) {
-        String trim;
-        String str2;
-        StringTokenizer stringTokenizer = new StringTokenizer(str, "&");
-        while (stringTokenizer.hasMoreTokens()) {
-            String nextToken = stringTokenizer.nextToken();
-            int indexOf = nextToken.indexOf(61);
-            if (indexOf >= 0) {
-                trim = ao7.a(nextToken.substring(0, indexOf)).trim();
-                str2 = ao7.a(nextToken.substring(indexOf + 1));
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, 255, 31);
+        Drawable drawable = this.a;
+        drawable.setBounds(bounds);
+        drawable.draw(canvas);
+        float d = this.d.d(this.e);
+        if (d > 0.0f) {
+            float O = ol.O(0.783f);
+            float centerX = (bounds.centerX() - ol.M(9.0f)) + O;
+            float centerY = (bounds.centerY() - ol.M(9.0f)) + O;
+            float M = (ol.M(9.0f) + bounds.centerX()) - O;
+            float M2 = (ol.M(9.0f) + bounds.centerY()) - O;
+            if (this.e) {
+                centerX = ol.S1(M, centerX, d);
+                centerY = ol.S1(M2, centerY, d);
             } else {
-                trim = ao7.a(nextToken).trim();
-                str2 = "";
+                M = ol.S1(centerX, M, d);
+                M2 = ol.S1(centerY, M2, d);
             }
-            List list = (List) hashMap.get(trim);
-            if (list == null) {
-                list = new ArrayList();
-                hashMap.put(trim, list);
-            }
-            list.add(str2);
+            float f = M2;
+            float f2 = centerX;
+            float f3 = centerY;
+            float f4 = M;
+            canvas.drawLine(f2, f3, f4, f, this.c);
+            Paint paint = this.b;
+            paint.setAlpha((int) (Math.min(1.0f, d * 10.0f) * 255.0f));
+            canvas.drawLine(f2, f3, f4, f, paint);
         }
+        canvas.restore();
     }
 
-    public static int d(int i, byte[] bArr) {
-        int i2;
-        int i3 = 0;
-        while (true) {
-            int i4 = i3 + 1;
-            if (i4 >= i) {
-                return 0;
-            }
-            byte b = bArr[i3];
-            if (b == 13 && bArr[i4] == 10 && (i2 = i3 + 3) < i && bArr[i3 + 2] == 13 && bArr[i2] == 10) {
-                return i3 + 4;
-            }
-            if (b == 10 && bArr[i4] == 10) {
-                return i3 + 2;
-            }
-            i3 = i4;
-        }
+    @Override
+    public final int getIntrinsicHeight() {
+        return ol.M(24.0f);
     }
 
-    public final void a(BufferedReader bufferedReader, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
-        String a;
-        try {
-            String readLine = bufferedReader.readLine();
-            if (readLine == null) {
-                return;
-            }
-            StringTokenizer stringTokenizer = new StringTokenizer(readLine);
-            if (stringTokenizer.hasMoreTokens()) {
-                hashMap.put("method", stringTokenizer.nextToken());
-                if (stringTokenizer.hasMoreTokens()) {
-                    String nextToken = stringTokenizer.nextToken();
-                    int indexOf = nextToken.indexOf(63);
-                    if (indexOf >= 0) {
-                        b(nextToken.substring(indexOf + 1), hashMap2);
-                        a = ao7.a(nextToken.substring(0, indexOf));
-                    } else {
-                        a = ao7.a(nextToken);
-                    }
-                    if (stringTokenizer.hasMoreTokens()) {
-                        this.l = stringTokenizer.nextToken();
-                    } else {
-                        this.l = "HTTP/1.1";
-                        ao7.d.log(Level.FINE, "no protocol version specified, strange. Assuming HTTP/1.1.");
-                    }
-                    String readLine2 = bufferedReader.readLine();
-                    while (readLine2 != null && !readLine2.trim().isEmpty()) {
-                        int indexOf2 = readLine2.indexOf(58);
-                        if (indexOf2 >= 0) {
-                            hashMap3.put(readLine2.substring(0, indexOf2).trim().toLowerCase(Locale.US), readLine2.substring(indexOf2 + 1).trim());
-                        }
-                        readLine2 = bufferedReader.readLine();
-                    }
-                    hashMap.put("uri", a);
-                    return;
-                }
-                throw new zn7("BAD REQUEST: Missing URI. Usage: GET /example/file.html");
-            }
-            throw new zn7("BAD REQUEST: Syntax error. Usage: GET /example/file.html");
-        } catch (IOException e) {
-            String message = e.getMessage();
-            throw new zn7("SERVER INTERNAL ERROR: IOException: " + message, e);
-        }
+    @Override
+    public final int getIntrinsicWidth() {
+        return ol.M(24.0f);
     }
 
-    public final void c() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wn7.c():void");
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

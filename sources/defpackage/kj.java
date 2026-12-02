@@ -1,9 +1,9 @@
 package defpackage;
-public final class kj extends fj9 {
-    public final float c;
 
-    public kj(float f, float f2, float f3) {
-        super(f, f2);
-        this.c = f3;
+import android.widget.TextView;
+public final class kj extends na6 {
+    @Override
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(sx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
     }
 }

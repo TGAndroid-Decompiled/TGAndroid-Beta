@@ -1,22 +1,34 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class wpb extends FrameLayout {
-    public TextView a;
+import java.util.concurrent.TimeUnit;
+public abstract class wpb {
+    public static final String a;
+    public static final long b;
+    public static final int c;
+    public static final int d;
+    public static final long e;
+    public static final rdf f;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
+    static {
+        String str;
+        int i = ymb.a;
+        try {
+            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
+        } catch (SecurityException unused) {
+            str = null;
+        }
+        if (str == null) {
+            str = "DefaultDispatcher";
+        }
+        a = str;
+        b = m6f.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
+        int i2 = ymb.a;
+        if (i2 < 2) {
+            i2 = 2;
+        }
+        c = m6f.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
+        d = m6f.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
+        e = TimeUnit.SECONDS.toNanos(m6f.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
+        f = rdf.d;
     }
 }

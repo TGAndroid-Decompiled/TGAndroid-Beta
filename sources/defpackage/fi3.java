@@ -1,40 +1,46 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class fi3 implements Runnable {
-    public final byte a = 0;
-    public final yk3 b;
-    public final ArrayList c;
-    public final int d;
-    public final boolean e;
-    public final HashSet f;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+public final class fi3 extends po2 {
+    public int E;
+    public final Drawable F;
+    public final Drawable G;
+    public final gk3 H;
 
-    public fi3(yk3 yk3Var, int i, ArrayList arrayList, boolean z, HashSet hashSet) {
-        this.b = yk3Var;
-        this.d = i;
-        this.c = arrayList;
-        this.e = z;
-        this.f = hashSet;
+    public fi3(gk3 gk3Var, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super(drawable, drawable2);
+        this.H = gk3Var;
+        this.F = drawable3;
+        this.G = drawable4;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.Y3(this.d, this.c, this.e, this.f);
-                return;
-            default:
-                this.b.K4(this.c, this.d, false, this.e, this.f);
-                return;
+    public final void draw(Canvas canvas) {
+        int i;
+        int i2;
+        gk3 gk3Var = this.H;
+        int i3 = gk3Var.b;
+        if (i3 == 0) {
+            i = xtb.s8;
+        } else {
+            i = xtb.M8;
         }
-    }
-
-    public fi3(yk3 yk3Var, ArrayList arrayList, int i, boolean z, HashSet hashSet) {
-        this.b = yk3Var;
-        this.c = arrayList;
-        this.d = i;
-        this.e = z;
-        this.f = hashSet;
+        int f = gk3Var.f(i);
+        if (this.E != f) {
+            this.E = f;
+            if (i3 == 0) {
+                i2 = xtb.A8;
+            } else {
+                i2 = xtb.P8;
+            }
+            int f2 = lo2.f(0.1f, gk3Var.f(i2), f);
+            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+            this.F.setColorFilter(new PorterDuffColorFilter(f2, mode));
+            this.G.setColorFilter(new PorterDuffColorFilter(f, mode));
+        }
+        super.draw(canvas);
     }
 }

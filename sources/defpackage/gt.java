@@ -1,67 +1,76 @@
 package defpackage;
 
+import android.net.Uri;
+import android.text.TextUtils;
+import org.telegram.ui.m;
 import org.telegram.ui.o;
-import org.telegram.ui.web.HttpGetFileTask;
-public final class gt implements Runnable {
+public final class gt implements qic {
     public final byte a;
-    public final float b;
-    public final Object c;
+    public final o b;
 
-    public gt(Object obj, float f, byte b) {
+    public gt(o oVar, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = f;
+        this.b = oVar;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        float f = this.b;
-        Object obj = this.c;
+        o oVar = this.b;
         switch (b) {
             case 0:
-                ((o) obj).i0.N.c(true, f);
+                b6 b6Var = oVar.r0;
+                float f = -((Integer) obj).intValue();
+                oVar.q0 = f;
+                b6Var.setTranslationY(((1.0f - oVar.a1) * ol.M(51.0f)) + f);
                 return;
             case 1:
-                x11 x11Var = (x11) obj;
-                if (x11Var.a.getTranslationX() == f) {
-                    x11Var.E.b();
+                String str = (String) obj;
+                if (!TextUtils.isEmpty(str)) {
+                    oVar.i0.c0.setText(str);
+                    vt0 vt0Var = oVar.i0.c0;
+                    vt0Var.setSelection(vt0Var.getText().length());
+                    ol.F3(oVar.i0.c0);
                     return;
                 }
                 return;
             case 2:
-                HttpGetFileTask.a((HttpGetFileTask) obj, f);
-                return;
-            case 3:
-                vs8 vs8Var = (vs8) obj;
-                int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-                ppc ppcVar = vs8Var.c;
-                int i2 = ppcVar.x;
-                if (i > 0) {
-                    if (i2 < 2) {
-                        ppcVar.c(i2 + 1, true);
+                String str2 = (String) obj;
+                if (oVar.M != null && str2 != null) {
+                    oVar.i0.k(false);
+                    if (k11.g(Uri.parse(str2), false, null)) {
+                        ex exVar = oVar.L;
+                        if (exVar != null) {
+                            exVar.a(true);
+                        }
+                        k11.m(oVar.M, str2, false, false, null);
+                        return;
+                    } else if (!k11.n(oVar.M, str2, false)) {
+                        m mVar = oVar.v0[0];
+                        if (mVar != null && mVar.getWebView() != null) {
+                            oVar.v0[0].getWebView().loadUrl(str2);
+                            return;
+                        } else {
+                            k11.p(str2);
+                            return;
+                        }
+                    } else {
+                        return;
                     }
-                } else if (i2 > 0) {
-                    ppcVar.c(i2 - 1, true);
-                }
-                vs8Var.b = false;
-                return;
-            case 4:
-                yv9 yv9Var = ((nv9) obj).a;
-                if (yv9Var.t0 != f) {
-                    yv9Var.t0 = f;
-                    yv9Var.r();
-                    yv9Var.f.requestLayout();
-                    return;
                 }
                 return;
             default:
-                mw9 mw9Var = (mw9) obj;
-                mw9Var.i = f;
-                y74 y74Var = mw9Var.f;
-                if (y74Var != null) {
-                    y74Var.R(f);
-                    return;
+                l11 l11Var = (l11) obj;
+                if (oVar.M != null && l11Var != null) {
+                    oVar.i0.k(false);
+                    m mVar2 = oVar.v0[0];
+                    if (mVar2 != null && mVar2.getWebView() != null) {
+                        oVar.v0[0].getWebView().d(l11Var.c, l11Var.d);
+                        return;
+                    } else {
+                        k11.p(l11Var.c);
+                        return;
+                    }
                 }
                 return;
         }

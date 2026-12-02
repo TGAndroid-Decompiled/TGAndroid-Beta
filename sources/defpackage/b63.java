@@ -1,135 +1,92 @@
 package defpackage;
 
-import android.database.Cursor;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.BaseAdapter;
-import android.widget.Filter;
-import android.widget.Filterable;
-import android.widget.ImageView;
-public abstract class b63 extends BaseAdapter implements Filterable {
-    public boolean a;
-    public boolean b;
-    public Cursor c;
-    public int d;
-    public z53 e;
-    public a63 f;
-    public c63 h;
+import android.content.Context;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class b63 extends Drawable {
+    public final Drawable a;
+    public final RectF b = new RectF();
+    public final Paint c;
+    public final Paint d;
+    public int e;
+    public final int f;
+    public float g;
+    public boolean h;
+    public float i;
+    public float j;
+    public float k;
 
-    public abstract void a(View view, Cursor cursor);
+    public b63(Context context, int i, int i2) {
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.a = context.getDrawable(i);
+        this.f = i2;
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(ol.O(1.7f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setColor(-16777216);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        paint2.setStyle(style);
+        paint2.setStrokeWidth(ol.O(2.5f));
+    }
 
-    public void b(Cursor cursor) {
-        Cursor cursor2 = this.c;
-        if (cursor == cursor2) {
-            cursor2 = null;
-        } else {
-            if (cursor2 != null) {
-                z53 z53Var = this.e;
-                if (z53Var != null) {
-                    cursor2.unregisterContentObserver(z53Var);
+    public final void a(boolean z, boolean z2) {
+        if (this.h != z) {
+            this.h = z;
+            float f = 0.0f;
+            if (!z2) {
+                if (z) {
+                    f = 1.0f;
                 }
-                a63 a63Var = this.f;
-                if (a63Var != null) {
-                    cursor2.unregisterDataSetObserver(a63Var);
-                }
-            }
-            this.c = cursor;
-            if (cursor != null) {
-                z53 z53Var2 = this.e;
-                if (z53Var2 != null) {
-                    cursor.registerContentObserver(z53Var2);
-                }
-                a63 a63Var2 = this.f;
-                if (a63Var2 != null) {
-                    cursor.registerDataSetObserver(a63Var2);
-                }
-                this.d = cursor.getColumnIndexOrThrow("_id");
-                this.a = true;
-                notifyDataSetChanged();
+                this.g = f;
             } else {
-                this.d = -1;
-                this.a = false;
-                notifyDataSetInvalidated();
-            }
-        }
-        if (cursor2 != null) {
-            cursor2.close();
-        }
-    }
-
-    public abstract String c(Cursor cursor);
-
-    @Override
-    public final int getCount() {
-        Cursor cursor;
-        if (this.a && (cursor = this.c) != null) {
-            return cursor.getCount();
-        }
-        return 0;
-    }
-
-    @Override
-    public View getDropDownView(int i, View view, ViewGroup viewGroup) {
-        if (this.a) {
-            this.c.moveToPosition(i);
-            if (view == null) {
-                jkb jkbVar = (jkb) this;
-                view = jkbVar.s.inflate(jkbVar.r, viewGroup, false);
-            }
-            a(view, this.c);
-            return view;
-        }
-        return null;
-    }
-
-    @Override
-    public final Filter getFilter() {
-        c63 c63Var = this.h;
-        if (c63Var == null) {
-            ?? filter = new Filter();
-            filter.a = this;
-            this.h = filter;
-            return filter;
-        }
-        return c63Var;
-    }
-
-    @Override
-    public final Object getItem(int i) {
-        Cursor cursor;
-        if (this.a && (cursor = this.c) != null) {
-            cursor.moveToPosition(i);
-            return this.c;
-        }
-        return null;
-    }
-
-    @Override
-    public final long getItemId(int i) {
-        Cursor cursor;
-        if (!this.a || (cursor = this.c) == null || !cursor.moveToPosition(i)) {
-            return 0L;
-        }
-        return this.c.getLong(this.d);
-    }
-
-    @Override
-    public View getView(int i, View view, ViewGroup viewGroup) {
-        if (this.a) {
-            if (this.c.moveToPosition(i)) {
-                if (view == null) {
-                    jkb jkbVar = (jkb) this;
-                    view = jkbVar.s.inflate(jkbVar.n, viewGroup, false);
-                    view.setTag(new ikb(view));
-                    ((ImageView) view.findViewById(2131296422)).setImageResource(jkbVar.F);
+                if (!z) {
+                    f = 1.0f;
                 }
-                a(view, this.c);
-                return view;
+                this.g = f;
             }
-            rmb.g(nm9.j(i, "couldn't move cursor to position "));
-            return null;
+            invalidateSelf();
         }
-        rmb.g("this should only be called when the cursor is valid");
-        return null;
+    }
+
+    @Override
+    public final void draw(android.graphics.Canvas r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b63.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return this.a.getIntrinsicHeight();
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.a.getIntrinsicWidth();
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        this.a.setBounds(i, i2, i3, i4);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

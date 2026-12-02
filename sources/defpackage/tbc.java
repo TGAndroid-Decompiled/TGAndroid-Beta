@@ -1,12 +1,30 @@
 package defpackage;
-public final class tbc {
-    public final float a;
-    public final int b;
-    public final int c;
 
-    public tbc(float f, int i, int i2) {
-        this.a = f;
-        this.b = i;
-        this.c = i2;
+import android.util.SparseArray;
+import org.telegram.tgnet.TLRPC;
+public final class tbc extends kp {
+    public final bcc c;
+
+    public tbc(bcc bccVar) {
+        this.c = bccVar;
+    }
+
+    @Override
+    public final int i(int i) {
+        bcc bccVar = this.c;
+        sc9 adapter = bccVar.n.getAdapter();
+        acc accVar = bccVar.s;
+        if (adapter == accVar) {
+            if ((accVar.d.get(i) instanceof Integer) || i >= accVar.x) {
+                return accVar.w;
+            }
+            return 1;
+        }
+        uab uabVar = bccVar.w;
+        SparseArray sparseArray = uabVar.s;
+        if (i != uabVar.E && (sparseArray.get(i) == null || (sparseArray.get(i) instanceof TLRPC.Document))) {
+            return 1;
+        }
+        return uabVar.e.a();
     }
 }

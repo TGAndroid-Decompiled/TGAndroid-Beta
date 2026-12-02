@@ -1,40 +1,19 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.PasscodeActivity;
-public final class ii6 extends dl2 {
-    public final byte h;
-    public final Object n;
-
-    public ii6(byte b, Context context, Object obj) {
-        super(context);
-        this.h = b;
-        this.n = obj;
-    }
-
-    @Override
-    public final void a() {
-        byte b = this.h;
-        Object obj = this.n;
-        switch (b) {
-            case 0:
-                ((ki6) obj).h(null);
-                return;
-            case 1:
-                ((cj6) obj).h(null);
-                return;
-            case 2:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (!passcodeActivity.F) {
-                    postDelayed(new ja7(this, (byte) 25), 260L);
-                    return;
-                } else {
-                    passcodeActivity.u0();
-                    return;
-                }
-            default:
-                ((ucc) obj).H0();
-                return;
+import java.util.logging.Logger;
+public abstract class ii6 {
+    public static ii6 a(Class cls) {
+        if (System.getProperty("java.vm.name").equalsIgnoreCase("Dalvik")) {
+            String simpleName = cls.getSimpleName();
+            mk mkVar = new mk((byte) 0);
+            mkVar.b = simpleName;
+            return mkVar;
         }
+        String simpleName2 = cls.getSimpleName();
+        mk mkVar2 = new mk((byte) 1);
+        mkVar2.b = Logger.getLogger(simpleName2);
+        return mkVar2;
     }
+
+    public abstract void b(String str);
 }

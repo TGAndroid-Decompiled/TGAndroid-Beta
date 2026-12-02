@@ -1,38 +1,19 @@
 package defpackage;
 
-import android.view.View;
-public final class zxa implements View.OnClickListener {
+import org.telegram.tgnet.RequestDelegate;
+public final class zxa implements RequestDelegate {
     public final byte a;
-    public final xza b;
+    public final Object b;
+    public final Object c;
 
-    public zxa(xza xzaVar, byte b) {
+    public zxa(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = xzaVar;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        xza xzaVar = this.b;
-        switch (b) {
-            case 0:
-                xzaVar.Y1();
-                return;
-            case 1:
-                xzaVar.onBackPressed();
-                return;
-            case 2:
-                xzaVar.O1(false);
-                return;
-            case 3:
-                xzaVar.a2();
-                return;
-            case 4:
-                xzaVar.onBackPressed();
-                return;
-            default:
-                xzaVar.S1();
-                return;
-        }
+    public final void run(org.telegram.tgnet.TLObject r14, org.telegram.tgnet.TLRPC.TL_error r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zxa.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 }

@@ -1,41 +1,59 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Message;
-public final class nx implements MediaCodec.OnFrameRenderedListener {
-    public final byte a;
-    public final fq6 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.ui.o;
+public final class nx extends FrameLayout {
+    public final f4a a;
+    public final byte b;
+    public final byte c;
+    public int d;
+    public final TextPaint e;
+    public final o f;
 
-    public nx(op6 op6Var, fq6 fq6Var, byte b) {
-        this.a = b;
-        this.b = fq6Var;
+    public nx(o oVar, Context context) {
+        super(context);
+        this.f = oVar;
+        this.b = (byte) 12;
+        this.c = (byte) 30;
+        setWillNotDraw(false);
+        TextPaint textPaint = new TextPaint(1);
+        this.e = textPaint;
+        textPaint.setTextSize(ol.M(16.0f));
+        f4a f4aVar = new f4a(null, context, false);
+        this.a = f4aVar;
+        f4aVar.setReportChanges(true);
+        f4aVar.setSeparatorsCount(19);
+        f4aVar.setDelegate(new uu2(this));
+        addView(f4aVar, tye.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
     }
 
     @Override
-    public final void onFrameRendered(MediaCodec mediaCodec, long j, long j2) {
-        byte b = this.a;
-        fq6 fq6Var = this.b;
-        switch (b) {
-            case 0:
-                Handler handler = fq6Var.a;
-                if (Build.VERSION.SDK_INT < 30) {
-                    handler.sendMessageAtFrontOfQueue(Message.obtain(handler, 0, (int) (j >> 32), (int) j));
-                    return;
-                } else {
-                    fq6Var.a(j);
-                    return;
-                }
-            default:
-                Handler handler2 = fq6Var.a;
-                if (Build.VERSION.SDK_INT < 30) {
-                    handler2.sendMessageAtFrontOfQueue(Message.obtain(handler2, 0, (int) (j >> 32), (int) j));
-                    return;
-                } else {
-                    fq6Var.a(j);
-                    return;
-                }
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int w0 = xtb.w0(null, xtb.I6, false);
+        TextPaint textPaint = this.e;
+        textPaint.setColor(w0);
+        canvas.drawText(String.valueOf(mka.U0), getMeasuredWidth() - ol.M(39.0f), ol.M(28.0f), textPaint);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int size = View.MeasureSpec.getSize(i);
+        if (this.d != size) {
+            int i3 = mka.U0;
+            byte b = this.b;
+            this.a.setProgress((i3 - b) / (this.c - b));
+            this.d = size;
         }
     }
 }

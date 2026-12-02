@@ -1,26 +1,39 @@
 package defpackage;
-public final class ta0 {
-    public final Integer a;
 
-    public ta0(Integer num) {
-        this.a = num;
+import java.util.ArrayList;
+public final class ta0 {
+    public final String a;
+    public final ArrayList b;
+
+    public ta0(String str, ArrayList arrayList) {
+        if (str != null) {
+            this.a = str;
+            this.b = arrayList;
+            return;
+        }
+        h7d.j("Null userAgent");
+        throw null;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        if (obj != this) {
+            if (obj instanceof ta0) {
+                ta0 ta0Var = (ta0) obj;
+                if (this.a.equals(ta0Var.a) && this.b.equals(ta0Var.b)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        if (obj instanceof ta0) {
-            return this.a.equals(((ta0) obj).a);
-        }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
     }
 
     public final String toString() {
-        return "ProductData{productId=" + this.a + "}";
+        return "HeartBeatResult{userAgent=" + this.a + ", usedDates=" + this.b + "}";
     }
 }

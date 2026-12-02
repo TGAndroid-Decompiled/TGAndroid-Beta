@@ -1,31 +1,42 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class qe implements Runnable {
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
+public final class qe implements View.OnClickListener {
     public final byte a;
-    public final hj b;
-    public final hd c;
-    public final e d;
+    public final ii2[] b;
 
-    public qe(hj hjVar, hd hdVar, e eVar, byte b) {
+    public qe(ii2[] ii2VarArr, byte b) {
         this.a = b;
-        this.b = hjVar;
-        this.c = hdVar;
-        this.d = eVar;
+        this.b = ii2VarArr;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        e eVar = this.d;
-        hd hdVar = this.c;
-        hj hjVar = this.b;
+        ii2[] ii2VarArr = this.b;
         switch (b) {
             case 0:
-                gl.d3(new qe(hjVar, hdVar, eVar, (byte) 1));
+                Integer num = (Integer) view.getTag();
+                ii2VarArr[num.intValue()].c(!ii2VarArr[num.intValue()].b(), true);
+                return;
+            case 1:
+                Integer num2 = (Integer) view.getTag();
+                ii2VarArr[num2.intValue()].c(!ii2VarArr[num2.intValue()].b(), true);
+                return;
+            case 2:
+                Integer num3 = (Integer) view.getTag();
+                ii2VarArr[num3.intValue()].c(!ii2VarArr[num3.intValue()].b(), true);
+                return;
+            case 3:
+                ii2 ii2Var = ii2VarArr[0];
+                ii2Var.c(!ii2Var.b(), true);
                 return;
             default:
-                ij.b0(hjVar, hdVar, eVar);
+                RectF rectF = ProfileActivity.Z6;
+                ii2 ii2Var2 = ii2VarArr[0];
+                ii2Var2.c(!ii2Var2.b(), true);
                 return;
         }
     }

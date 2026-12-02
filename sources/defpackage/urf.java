@@ -1,81 +1,75 @@
 package defpackage;
+public final class urf implements bsf {
+    public final rof a;
+    public final lsf b;
 
-import android.text.TextUtils;
-import com.google.android.gms.cast.CastDevice;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-public final class urf {
-    public static final oh6 n = new oh6("SessionFlowSummary", null);
-    public static final String o = "21.4.0";
-    public static long p = System.currentTimeMillis();
-    public final wx2 a;
-    public final List b;
-    public final List c;
-    public final List d;
-    public final Map e;
-    public final qge f;
-    public final String g;
-    public final long h;
-    public final long i;
-    public ae1 j;
-    public String k;
-    public String l;
-    public String m;
-
-    public urf(qge qgeVar, String str) {
-        r9f r9fVar = r9f.F;
-        wx2 wx2Var = new wx2((byte) 2);
-        wx2Var.c = r9fVar;
-        this.a = wx2Var;
-        this.b = DesugarCollections.synchronizedList(new ArrayList());
-        this.c = DesugarCollections.synchronizedList(new ArrayList());
-        this.d = DesugarCollections.synchronizedList(new ArrayList());
-        this.e = DesugarCollections.synchronizedMap(new HashMap());
-        this.f = qgeVar;
-        this.g = str;
-        this.h = System.currentTimeMillis();
-        long j = p;
-        p = 1 + j;
-        this.i = j;
+    public urf(lsf lsfVar, wpf wpfVar, rof rofVar) {
+        this.b = lsfVar;
+        this.a = rofVar;
     }
 
-    public final void a(ae1 ae1Var) {
-        if (ae1Var == null) {
-            b(2);
-            return;
+    @Override
+    public final void a(Object obj) {
+        this.b.getClass();
+        ksf ksfVar = ((dqf) obj).zzc;
+        if (ksfVar.d) {
+            ksfVar.d = false;
         }
-        x1f.e("Must be called from the main thread.");
-        CastDevice castDevice = ae1Var.k;
-        if (castDevice == null) {
-            b(3);
-            return;
-        }
-        this.j = ae1Var;
-        String str = this.l;
-        String str2 = castDevice.x;
-        if (str == null) {
-            this.l = str2;
-            this.m = castDevice.e;
-            ae1Var.e();
-        } else if (!TextUtils.equals(str, str2)) {
-            b(5);
-        }
+        obj.getClass();
+        throw new ClassCastException();
     }
 
-    public final void b(int i) {
-        Integer valueOf = Integer.valueOf(i - 1);
-        Map map = this.e;
-        mgd mgdVar = (mgd) map.get(valueOf);
-        if (mgdVar == null) {
-            mgd mgdVar2 = new mgd(new o00(i));
-            mgdVar2.c = this.h;
-            map.put(valueOf, mgdVar2);
-            return;
+    @Override
+    public final boolean b(dqf dqfVar, dqf dqfVar2) {
+        this.b.getClass();
+        if (!dqfVar.zzc.equals(dqfVar2.zzc)) {
+            return false;
         }
-        mgdVar.d.incrementAndGet();
-        mgdVar.b = System.currentTimeMillis();
+        return true;
+    }
+
+    @Override
+    public final void c(Object obj, Object obj2) {
+        csf.o(this.b, obj, obj2);
+    }
+
+    @Override
+    public final int d(dqf dqfVar) {
+        this.b.getClass();
+        ksf ksfVar = dqfVar.zzc;
+        int i = ksfVar.c;
+        if (i == -1) {
+            ksfVar.c = 0;
+            return 0;
+        }
+        return i;
+    }
+
+    @Override
+    public final int e(dqf dqfVar) {
+        this.b.getClass();
+        dqfVar.zzc.getClass();
+        return 506991;
+    }
+
+    @Override
+    public final boolean f(Object obj) {
+        wt2.u(obj);
+        throw null;
+    }
+
+    @Override
+    public final void g(Object obj, hxd hxdVar) {
+        wt2.u(obj);
+        throw null;
+    }
+
+    @Override
+    public final dqf zzc() {
+        rof rofVar = this.a;
+        if (rofVar instanceof dqf) {
+            return (dqf) ((dqf) rofVar).h(4, null);
+        }
+        return ((cqf) ((dqf) rofVar).h(5, null)).b();
     }
 }

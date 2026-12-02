@@ -1,156 +1,169 @@
 package defpackage;
 
+import android.accounts.Account;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.net.Uri;
 import android.text.TextUtils;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Scope;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class vab implements Runnable {
-    public final byte a;
-    public final xab b;
-    public final vi7 c;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.concurrent.locks.ReentrantLock;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class vab {
+    public static final ReentrantLock c = new ReentrantLock();
+    public static vab d;
+    public final ReentrantLock a = new ReentrantLock();
+    public final SharedPreferences b;
 
-    public vab(xab xabVar, vi7 vi7Var, byte b) {
-        this.a = b;
-        this.b = xabVar;
-        this.c = vi7Var;
+    public vab(Context context) {
+        this.b = context.getSharedPreferences("com.google.android.gms.signin", 0);
     }
 
-    @Override
-    public final void run() {
-        xab xabVar;
-        long j;
-        long j2;
-        TLRPC.Peer peer;
-        byte b = this.a;
-        boolean z = true;
-        vi7 vi7Var = this.c;
-        switch (b) {
-            case 0:
-                xab xabVar2 = this.b;
-                long j3 = xabVar2.d;
-                ArrayList arrayList = new ArrayList();
-                HashSet hashSet = new HashSet();
-                HashSet hashSet2 = new HashSet();
-                HashSet hashSet3 = new HashSet();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                SQLiteCursor sQLiteCursor = null;
-                try {
-                    sQLiteCursor = vi7Var.y(xabVar2.f, xabVar2.e, j3);
-                    while (sQLiteCursor.next()) {
-                        NativeByteBuffer byteBufferValue = sQLiteCursor.byteBufferValue(0);
-                        if (byteBufferValue != null) {
-                            TL_stories.StoryItem TLdeserialize = TL_stories.StoryItem.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(z), z);
-                            TLdeserialize.dialogId = j3;
-                            TLdeserialize.messageId = TLdeserialize.id;
-                            z77 z77Var = new z77(xabVar2.c, TLdeserialize);
-                            ArrayList<TLRPC.PrivacyRule> arrayList5 = TLdeserialize.privacy;
-                            xabVar = xabVar2;
-                            try {
-                                int size = arrayList5.size();
-                                j = j3;
-                                int i = 0;
-                                while (i < size) {
-                                    TLRPC.PrivacyRule privacyRule = arrayList5.get(i);
-                                    i++;
-                                    TLRPC.PrivacyRule privacyRule2 = privacyRule;
-                                    int i2 = size;
-                                    if (privacyRule2 instanceof TLRPC.TL_privacyValueDisallowUsers) {
-                                        hashSet2.addAll(((TLRPC.TL_privacyValueDisallowUsers) privacyRule2).users);
-                                    } else if (privacyRule2 instanceof TLRPC.TL_privacyValueAllowUsers) {
-                                        hashSet2.addAll(((TLRPC.TL_privacyValueAllowUsers) privacyRule2).users);
-                                    }
-                                    size = i2;
-                                }
-                                TL_stories.StoryFwdHeader storyFwdHeader = TLdeserialize.fwd_from;
-                                if (storyFwdHeader != null && (peer = storyFwdHeader.from) != null) {
-                                    j2 = 0;
-                                    long n = bh3.n(peer);
-                                    if (n >= 0) {
-                                        hashSet2.add(Long.valueOf(n));
-                                    } else {
-                                        hashSet3.add(Long.valueOf(-n));
-                                    }
-                                } else {
-                                    j2 = 0;
-                                }
-                                for (int i3 = 0; i3 < TLdeserialize.media_areas.size(); i3++) {
-                                    if (TLdeserialize.media_areas.get(i3) instanceof TL_stories.TL_mediaAreaChannelPost) {
-                                        hashSet3.add(Long.valueOf(((TL_stories.TL_mediaAreaChannelPost) TLdeserialize.media_areas.get(i3)).channel_id));
-                                    }
-                                }
-                                TLRPC.Peer peer2 = TLdeserialize.from_id;
-                                if (peer2 != null) {
-                                    long n2 = bh3.n(peer2);
-                                    if (n2 >= j2) {
-                                        hashSet2.add(Long.valueOf(n2));
-                                    } else {
-                                        hashSet3.add(Long.valueOf(-n2));
-                                    }
-                                }
-                                z77Var.r0(false);
-                                arrayList2.add(z77Var);
-                                byteBufferValue.reuse();
-                                if (sQLiteCursor.intValue(1) == 1) {
-                                    hashSet.add(Integer.valueOf(TLdeserialize.id));
-                                }
-                                int intValue = sQLiteCursor.intValue(2);
-                                if (intValue > 0) {
-                                    arrayList.add(Utilities.j(intValue, arrayList.size() - 1, 0), Integer.valueOf(TLdeserialize.id));
-                                }
-                            } catch (Throwable th) {
-                                th = th;
-                                try {
-                                    vi7Var.p(th, true);
-                                    break;
-                                } finally {
-                                    if (sQLiteCursor != null) {
-                                        sQLiteCursor.dispose();
-                                    }
-                                }
-                            }
-                        } else {
-                            xabVar = xabVar2;
-                            j = j3;
-                        }
-                        xabVar2 = xabVar;
-                        j3 = j;
-                        z = true;
-                    }
-                    xabVar = xabVar2;
-                    sQLiteCursor.dispose();
-                    if (!hashSet2.isEmpty()) {
-                        vi7Var.n0(arrayList3, hashSet2);
-                    }
-                    if (!hashSet3.isEmpty()) {
-                        vi7Var.R(TextUtils.join(",", hashSet3), arrayList4);
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    xabVar = xabVar2;
+    public static vab a(Context context) {
+        v2f.h(context);
+        ReentrantLock reentrantLock = c;
+        reentrantLock.lock();
+        try {
+            vab vabVar = d;
+            if (vabVar == null) {
+                vabVar = new vab(context.getApplicationContext());
+                d = vabVar;
+            }
+            return vabVar;
+        } finally {
+            reentrantLock.unlock();
+        }
+    }
+
+    public static final String f(String str, String str2) {
+        return ny6.o(str, ":", str2, new StringBuilder(str.length() + 1 + String.valueOf(str2).length()));
+    }
+
+    public final GoogleSignInAccount b() {
+        String e;
+        String e2 = e("defaultGoogleSignInAccount");
+        if (!TextUtils.isEmpty(e2) && (e = e(f("googleSignInAccount", e2))) != null) {
+            try {
+                return GoogleSignInAccount.b(e);
+            } catch (JSONException unused) {
+            }
+        }
+        return null;
+    }
+
+    public final void c(GoogleSignInAccount googleSignInAccount, GoogleSignInOptions googleSignInOptions) {
+        v2f.h(googleSignInAccount);
+        v2f.h(googleSignInOptions);
+        String str = googleSignInAccount.n;
+        d("defaultGoogleSignInAccount", str);
+        String f = f("googleSignInAccount", str);
+        JSONObject jSONObject = new JSONObject();
+        try {
+            String str2 = googleSignInAccount.a;
+            if (str2 != null) {
+                jSONObject.put("id", str2);
+            }
+            String str3 = googleSignInAccount.b;
+            if (str3 != null) {
+                jSONObject.put("tokenId", str3);
+            }
+            String str4 = googleSignInAccount.c;
+            if (str4 != null) {
+                jSONObject.put("email", str4);
+            }
+            String str5 = googleSignInAccount.d;
+            if (str5 != null) {
+                jSONObject.put("displayName", str5);
+            }
+            String str6 = googleSignInAccount.s;
+            if (str6 != null) {
+                jSONObject.put("givenName", str6);
+            }
+            String str7 = googleSignInAccount.w;
+            if (str7 != null) {
+                jSONObject.put("familyName", str7);
+            }
+            Uri uri = googleSignInAccount.e;
+            if (uri != null) {
+                jSONObject.put("photoUrl", uri.toString());
+            }
+            String str8 = googleSignInAccount.f;
+            if (str8 != null) {
+                jSONObject.put("serverAuthCode", str8);
+            }
+            jSONObject.put("expirationTime", googleSignInAccount.h);
+            jSONObject.put("obfuscatedIdentifier", str);
+            JSONArray jSONArray = new JSONArray();
+            ArrayList arrayList = googleSignInAccount.r;
+            Scope[] scopeArr = (Scope[]) arrayList.toArray(new Scope[arrayList.size()]);
+            Arrays.sort(scopeArr, ky6.f);
+            int i = 0;
+            for (Scope scope : scopeArr) {
+                jSONArray.put(scope.b);
+            }
+            jSONObject.put("grantedScopes", jSONArray);
+            jSONObject.remove("serverAuthCode");
+            d(f, jSONObject.toString());
+            String f2 = f("googleSignInOptions", str);
+            String str9 = googleSignInOptions.n;
+            String str10 = googleSignInOptions.h;
+            JSONObject jSONObject2 = new JSONObject();
+            try {
+                JSONArray jSONArray2 = new JSONArray();
+                ArrayList arrayList2 = googleSignInOptions.b;
+                Collections.sort(arrayList2, GoogleSignInOptions.G);
+                int size = arrayList2.size();
+                while (i < size) {
+                    Object obj = arrayList2.get(i);
+                    i++;
+                    jSONArray2.put(((Scope) obj).b);
                 }
-                gl.d3(new n6a(xabVar, arrayList2, arrayList, arrayList3, arrayList4, hashSet, (byte) 12));
-                return;
-            default:
-                xab xabVar3 = this.b;
-                try {
-                    SQLiteDatabase sQLiteDatabase = vi7Var.b;
-                    Locale locale = Locale.US;
-                    long j4 = xabVar3.d;
-                    byte b2 = xabVar3.e;
-                    sQLiteDatabase.executeFast("DELETE FROM profile_stories WHERE dialog_id = " + j4 + " AND type = " + ((int) b2)).stepThis().dispose();
-                } catch (Throwable th3) {
-                    vi7Var.p(th3, true);
+                jSONObject2.put("scopes", jSONArray2);
+                Account account = googleSignInOptions.c;
+                if (account != null) {
+                    jSONObject2.put("accountName", account.name);
                 }
-                gl.d3(new uab(xabVar3, (byte) 2));
-                return;
+                jSONObject2.put("idTokenRequested", googleSignInOptions.d);
+                jSONObject2.put("forceCodeForRefreshToken", googleSignInOptions.f);
+                jSONObject2.put("serverAuthRequested", googleSignInOptions.e);
+                if (!TextUtils.isEmpty(str10)) {
+                    jSONObject2.put("serverClientId", str10);
+                }
+                if (!TextUtils.isEmpty(str9)) {
+                    jSONObject2.put("hostedDomain", str9);
+                }
+                d(f2, jSONObject2.toString());
+            } catch (JSONException e) {
+                knb.h(e);
+            }
+        } catch (JSONException e2) {
+            knb.h(e2);
+        }
+    }
+
+    public final void d(String str, String str2) {
+        ReentrantLock reentrantLock = this.a;
+        reentrantLock.lock();
+        try {
+            this.b.edit().putString(str, str2).apply();
+        } finally {
+            reentrantLock.unlock();
+        }
+    }
+
+    public final String e(String str) {
+        ReentrantLock reentrantLock = this.a;
+        reentrantLock.lock();
+        try {
+            return this.b.getString(str, null);
+        } finally {
+            reentrantLock.unlock();
         }
     }
 }

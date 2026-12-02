@@ -1,125 +1,100 @@
 package defpackage;
 
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.os.Build;
 import android.view.View;
-import j$.util.Objects;
+import android.view.animation.PathInterpolator;
+import android.widget.FrameLayout;
+import java.util.Iterator;
+import java.util.List;
+import java.util.WeakHashMap;
 public class c8d {
-    public static final f8d b;
-    public final f8d a;
+    public static final RectF e = new RectF();
+    public static final Rect f = new Rect();
+    public e9d a;
+    public final FrameLayout b;
+    public int c;
+    public final be9 d = new be9(0, false);
 
-    static {
-        v7d r7dVar;
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 34) {
-            r7dVar = new u7d();
-        } else if (i >= 30) {
-            r7dVar = new t7d();
-        } else if (i >= 29) {
-            r7dVar = new s7d();
-        } else {
-            r7dVar = new r7d();
+    public c8d(FrameLayout frameLayout) {
+        this.b = frameLayout;
+        WeakHashMap weakHashMap = knc.a;
+        if (Build.VERSION.SDK_INT >= 30) {
+            n8d.g(frameLayout, this);
+            return;
         }
-        b = r7dVar.b().a.a().a.b().a.c();
+        PathInterpolator pathInterpolator = l8d.e;
+        View.OnApplyWindowInsetsListener k8dVar = new k8d(frameLayout, this);
+        frameLayout.setTag(2131296700, k8dVar);
+        if (frameLayout.getTag(2131296688) == null && frameLayout.getTag(2131296689) == null) {
+            frameLayout.setOnApplyWindowInsetsListener(k8dVar);
+        }
     }
 
-    public c8d(f8d f8dVar) {
-        this.a = f8dVar;
-    }
-
-    public f8d a() {
-        return this.a;
-    }
-
-    public f8d b() {
-        return this.a;
-    }
-
-    public f8d c() {
-        return this.a;
-    }
-
-    public iq3 e() {
+    public static e9d a(e9d e9dVar, View view, View view2) {
+        if (view != null && view2 != null && e9dVar != null) {
+            RectF rectF = e;
+            if (zoc.c(view, view2, rectF)) {
+                Rect rect = f;
+                rectF.round(rect);
+                int i = rect.left;
+                int i2 = rect.top;
+                int width = view2.getWidth() - rect.right;
+                int height = view2.getHeight() - rect.bottom;
+                if (i == 0 && i2 == 0 && width == 0 && height == 0) {
+                    return e9dVar;
+                }
+                return e9dVar.a.m(Math.max(0, i), Math.max(0, i2), Math.max(0, width), Math.max(0, height));
+            }
+            return null;
+        }
         return null;
     }
 
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public void b(p8d p8dVar) {
+        int i = this.c;
+        if (i != 0) {
+            int i2 = i - 1;
+            this.c = i2;
+            if (i2 == 0) {
+                Iterator it = this.d.iterator();
+                while (it.hasNext()) {
+                    ((b8d) it.next()).Q();
+                }
+            }
         }
-        if (!(obj instanceof c8d)) {
-            return false;
+    }
+
+    public final void d(e9d e9dVar, List list) {
+        Iterator it = list.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            i |= ((p8d) it.next()).a.c();
         }
-        c8d c8dVar = (c8d) obj;
-        if (o() == c8dVar.o() && n() == c8dVar.n() && Objects.equals(k(), c8dVar.k()) && Objects.equals(i(), c8dVar.i()) && Objects.equals(e(), c8dVar.e())) {
-            return true;
+        if (b0e.a(i, 8)) {
+            Iterator it2 = this.d.iterator();
+            while (it2.hasNext()) {
+                b8d b8dVar = (b8d) it2.next();
+                e9d a = a(e9dVar, b8dVar.S(), this.b);
+                if (a != null) {
+                    b8dVar.p(a);
+                }
+            }
         }
-        return false;
     }
 
-    public kt5 f(int i) {
-        return kt5.e;
-    }
-
-    public kt5 g(int i) {
-        if ((i & 8) == 0) {
-            return kt5.e;
+    public jpb e(p8d p8dVar, jpb jpbVar) {
+        if (this.c == 0) {
+            Iterator it = this.d.iterator();
+            while (it.hasNext()) {
+                ((b8d) it.next()).w();
+            }
         }
-        te6.i("Unable to query the maximum insets for IME");
-        return null;
+        this.c++;
+        return jpbVar;
     }
 
-    public kt5 h() {
-        return k();
-    }
-
-    public int hashCode() {
-        return Objects.hash(Boolean.valueOf(o()), Boolean.valueOf(n()), k(), i(), e());
-    }
-
-    public kt5 i() {
-        return kt5.e;
-    }
-
-    public kt5 j() {
-        return k();
-    }
-
-    public kt5 k() {
-        return kt5.e;
-    }
-
-    public kt5 l() {
-        return k();
-    }
-
-    public f8d m(int i, int i2, int i3, int i4) {
-        return b;
-    }
-
-    public boolean n() {
-        return false;
-    }
-
-    public boolean o() {
-        return false;
-    }
-
-    public boolean p(int i) {
-        return true;
-    }
-
-    public void d(View view) {
-    }
-
-    public void q(kt5[] kt5VarArr) {
-    }
-
-    public void r(f8d f8dVar) {
-    }
-
-    public void s(kt5 kt5Var) {
-    }
-
-    public void t(int i) {
+    public void c(p8d p8dVar) {
     }
 }

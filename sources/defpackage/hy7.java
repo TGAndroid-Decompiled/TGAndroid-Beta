@@ -1,115 +1,139 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
+import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.ArrayList;
-public abstract class hy7 {
-    public static final ga4[] a = new ga4[0];
-    public static final ga4 b;
-    public static final ga4 c;
-    public static final hjd d;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class hy7 {
+    public final byte a;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final long h;
+    public long i;
+    public final int j;
+    public boolean k;
+    public final String l;
+    public final int m;
 
-    static {
-        ga4 ga4Var = new ga4("vision.barcode", 1L);
-        ga4 ga4Var2 = new ga4("vision.custom.ica", 1L);
-        ga4 ga4Var3 = new ga4("vision.face", 1L);
-        ga4 ga4Var4 = new ga4("vision.ica", 1L);
-        ga4 ga4Var5 = new ga4("vision.ocr", 1L);
-        ga4 ga4Var6 = new ga4("mlkit.langid", 1L);
-        b = ga4Var6;
-        ga4 ga4Var7 = new ga4("mlkit.nlclassifier", 1L);
-        ga4 ga4Var8 = new ga4("tflite_dynamite", 1L);
-        ga4 ga4Var9 = new ga4("mlkit.barcode.ui", 1L);
-        ga4 ga4Var10 = new ga4("mlkit.smartreply", 1L);
-        c = new ga4("mlkit.segmentation.subject", 1L);
-        jp jpVar = new jp((byte) 18);
-        jpVar.C("barcode", ga4Var);
-        jpVar.C("custom_ica", ga4Var2);
-        jpVar.C("face", ga4Var3);
-        jpVar.C("ica", ga4Var4);
-        jpVar.C("ocr", ga4Var5);
-        jpVar.C("langid", ga4Var6);
-        jpVar.C("nlclassifier", ga4Var7);
-        jpVar.C("tflite_dynamite", ga4Var8);
-        jpVar.C("barcode_ui", ga4Var9);
-        jpVar.C("smart_reply", ga4Var10);
-        hhd hhdVar = (hhd) jpVar.d;
-        if (hhdVar == null) {
-            hjd c2 = hjd.c(jpVar.b, (Object[]) jpVar.c, jpVar);
-            hhd hhdVar2 = (hhd) jpVar.d;
-            if (hhdVar2 == null) {
-                d = c2;
-                jp jpVar2 = new jp((byte) 18);
-                jpVar2.C("com.google.android.gms.vision.barcode", ga4Var);
-                jpVar2.C("com.google.android.gms.vision.custom.ica", ga4Var2);
-                jpVar2.C("com.google.android.gms.vision.face", ga4Var3);
-                jpVar2.C("com.google.android.gms.vision.ica", ga4Var4);
-                jpVar2.C("com.google.android.gms.vision.ocr", ga4Var5);
-                jpVar2.C("com.google.android.gms.mlkit.langid", ga4Var6);
-                jpVar2.C("com.google.android.gms.mlkit.nlclassifier", ga4Var7);
-                jpVar2.C("com.google.android.gms.tflite_dynamite", ga4Var8);
-                jpVar2.C("com.google.android.gms.mlkit_smartreply", ga4Var10);
-                hhd hhdVar3 = (hhd) jpVar2.d;
-                if (hhdVar3 == null) {
-                    hjd.c(jpVar2.b, (Object[]) jpVar2.c, jpVar2);
-                    hhd hhdVar4 = (hhd) jpVar2.d;
-                    if (hhdVar4 == null) {
-                        return;
-                    }
-                    throw hhdVar4.a();
-                }
-                throw hhdVar3.a();
-            }
-            throw hhdVar2.a();
-        }
-        throw hhdVar.a();
+    public hy7(int i, int i2, boolean z, int i3, long j, long j2, long j3, long j4, int i4, String str, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = z;
+        this.d = i3;
+        this.e = j;
+        this.f = j2;
+        this.g = j3;
+        this.h = j4;
+        this.j = i4;
+        this.l = TextUtils.isEmpty(str) ? null : str;
+        this.m = i5;
     }
 
-    public static void a(Context context) {
-        ngd ngdVar = dhd.n;
-        Object[] objArr = {"ica"};
-        x9f.a(1, objArr);
-        nid nidVar = new nid(1, objArr);
-        y25.b.getClass();
-        if (r35.a(context) >= 221500000) {
-            int i = nidVar.s;
-            ga4[] ga4VarArr = new ga4[i];
-            for (int i2 = 0; i2 < i; i2++) {
-                ga4 ga4Var = (ga4) d.get(nidVar.get(i2));
-                x1f.h(ga4Var);
-                ga4VarArr[i2] = ga4Var;
-            }
-            b(context, ga4VarArr);
-            return;
+    public static String a(TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction) {
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCreate) {
+            return ((TL_wallet.walletOnchainGiftActionOfferCreate) walletOnchainGiftAction).counterparty_address;
         }
-        Intent intent = new Intent();
-        intent.setClassName("com.google.android.gms", "com.google.android.gms.vision.DependencyBroadcastReceiverProxy");
-        intent.setAction("com.google.android.gms.vision.DEPENDENCY");
-        intent.putExtra("com.google.android.gms.vision.DEPENDENCIES", TextUtils.join(",", nidVar));
-        intent.putExtra("requester_app_package", context.getApplicationInfo().packageName);
-        context.sendBroadcast(intent);
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferAccept) {
+            return ((TL_wallet.walletOnchainGiftActionOfferAccept) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCancel) {
+            return ((TL_wallet.walletOnchainGiftActionOfferCancel) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferDecline) {
+            return ((TL_wallet.walletOnchainGiftActionOfferDecline) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferExpire) {
+            return ((TL_wallet.walletOnchainGiftActionOfferExpire) walletOnchainGiftAction).counterparty_address;
+        }
+        return null;
     }
 
-    public static void b(Context context, ga4[] ga4VarArr) {
-        Task e;
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(new mff(ga4VarArr, (byte) 0));
-        x1f.a("APIs must not be empty.", !arrayList.isEmpty());
-        w25 w25Var = new w25(context, nc4.p, vn.g, v25.c);
-        eo b2 = eo.b(arrayList, true);
-        if (b2.a.isEmpty()) {
-            e = Tasks.forResult(new jk7(0, false));
+    public static defpackage.hy7 c(org.telegram.tgnet.tl.TL_wallet.walletTransaction r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hy7.c(org.telegram.tgnet.tl.TL_wallet$walletTransaction):hy7");
+    }
+
+    public static hy7 d(int i, TL_wallet.walletTransaction wallettransaction, long j, long j2, long j3, String str) {
+        long j4;
+        long j5 = wallettransaction.amount;
+        if (j5 != 0) {
+            j4 = Math.abs(j5);
         } else {
-            apb b3 = bpb.b();
-            b3.c = new ga4[]{mod.a};
-            b3.b = true;
-            b3.d = (char) 27304;
-            b3.a = new xhb(w25Var, b2, false, (byte) 10);
-            e = w25Var.e(0, b3.a());
+            j4 = j;
         }
-        e.addOnFailureListener(new lfd((byte) 4));
+        return new hy7(i, 2131232870, true, 0, j4, j2, 0L, j3, 0, str, 2131742657);
+    }
+
+    public static SpannableStringBuilder f(int i, long j) {
+        return f5b.b1(true, pf6.a0(null, null, i, "⭐️ " + c.s(j, false)), 0.7f, null);
+    }
+
+    public final CharSequence b() {
+        byte b = this.a;
+        long j = this.e;
+        long j2 = this.f;
+        switch (b) {
+            case 0:
+                if (j2 == 0) {
+                    j2 = Math.abs(j);
+                }
+                return f(2131742697, j2);
+            case 1:
+                if (j != 0) {
+                    j2 = Math.abs(j);
+                }
+                return f(2131742686, j2);
+            case 2:
+                return f(2131742696, Math.abs(j));
+            case 3:
+                if (j2 != 0) {
+                    return f(2131742690, j2);
+                }
+                return pf6.M0(2131742691, null);
+            case 4:
+                return pf6.M0(2131742689, null);
+            case 5:
+                return pf6.M0(2131742692, null);
+            case 6:
+                return pf6.M0(2131742695, null);
+            case 7:
+                return pf6.M0(2131742694, null);
+            case 8:
+                return pf6.M0(2131742693, null);
+            case 9:
+                return f(2131742688, j2);
+            default:
+                return "";
+        }
+    }
+
+    public final String e() {
+        switch (this.a) {
+            case 0:
+                return pf6.M0(2131742683, null);
+            case 1:
+                return pf6.M0(2131742680, null);
+            case 2:
+                return pf6.M0(2131742685, null);
+            case 3:
+                return pf6.M0(2131742682, null);
+            case 4:
+                return pf6.M0(2131742681, null);
+            case 5:
+                return pf6.M0(2131742692, null);
+            case 6:
+                return pf6.M0(2131742695, null);
+            case 7:
+                return pf6.M0(2131742694, null);
+            case 8:
+                return pf6.M0(2131742693, null);
+            case 9:
+                return pf6.M0(2131742684, null);
+            default:
+                return "";
+        }
     }
 }

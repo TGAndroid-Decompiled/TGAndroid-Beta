@@ -1,12 +1,22 @@
 package defpackage;
+
+import android.graphics.SurfaceTexture;
 public interface klc {
-    public static final kpf C = new kpf((byte) 28);
+    void onError(mlc mlcVar, Exception exc);
 
-    void a(nlc nlcVar);
+    void onRenderedFirstFrame();
 
-    void onFirstFrameRendered();
+    void onRenderedFirstFrame(bk bkVar);
 
-    void q();
+    void onSeekFinished(bk bkVar);
 
-    void t();
+    void onSeekStarted(bk bkVar);
+
+    void onStateChanged(boolean z, int i);
+
+    boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture);
+
+    void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture);
+
+    void onVideoSizeChanged(int i, int i2, int i3, float f);
 }

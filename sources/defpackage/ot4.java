@@ -1,208 +1,164 @@
 package defpackage;
 
-import android.media.MediaCrypto;
-import android.media.MediaCryptoException;
-import android.media.MediaDrm;
-import android.os.Build;
-import j$.util.Objects;
-import java.nio.charset.StandardCharsets;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.UUID;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-public final class ot4 implements j74 {
-    public static final kk4 d = new kk4((byte) 17);
-    public final UUID a;
-    public final MediaDrm b;
-    public int c;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ot4 implements Parcelable {
+    public static final Parcelable.Creator<ot4> CREATOR = new e41((byte) 20);
+    public final int E;
+    public final boolean F;
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public final boolean d;
+    public final int e;
+    public final int f;
+    public final String h;
+    public final boolean n;
+    public final boolean r;
+    public final boolean s;
+    public final boolean w;
+    public final int x;
+    public final String y;
 
-    public ot4(UUID uuid) {
-        UUID uuid2;
-        uuid.getClass();
-        y1f.e("Use C.CLEARKEY_UUID instead", !a61.c.equals(uuid));
-        this.a = uuid;
-        MediaDrm mediaDrm = new MediaDrm((Build.VERSION.SDK_INT >= 27 || !uuid.equals(a61.d)) ? uuid : uuid2);
-        this.b = mediaDrm;
-        this.c = 1;
-        if (a61.e.equals(uuid)) {
-            HashSet hashSet = jw6.a;
-            if ("ASUS_Z00AD".equals(Build.MODEL)) {
-                mediaDrm.setPropertyString("securityLevel", "L3");
-            }
+    public ot4(Parcel parcel) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        boolean z6;
+        this.a = parcel.readString();
+        this.b = parcel.readString();
+        if (parcel.readInt() != 0) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    @Override
-    public final Map b(byte[] bArr) {
-        return this.b.queryKeyStatus(bArr);
-    }
-
-    @Override
-    public final i74 d() {
-        MediaDrm.ProvisionRequest provisionRequest = this.b.getProvisionRequest();
-        return new i74(provisionRequest.getDefaultUrl(), provisionRequest.getData());
-    }
-
-    @Override
-    public final mt4 g(byte[] bArr) {
-        int i = Build.VERSION.SDK_INT;
-        UUID uuid = this.a;
-        if (i < 27 && Objects.equals(uuid, a61.d)) {
-            uuid = a61.c;
+        this.c = z;
+        if (parcel.readInt() != 0) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        return new mt4(uuid, bArr);
-    }
-
-    @Override
-    public final byte[] h() {
-        return this.b.openSession();
-    }
-
-    @Override
-    public final void j(byte[] bArr, byte[] bArr2) {
-        this.b.restoreKeys(bArr, bArr2);
-    }
-
-    @Override
-    public final void l(byte[] bArr) {
-        this.b.closeSession(bArr);
-    }
-
-    @Override
-    public final void m(final sed sedVar) {
-        this.b.setOnEventListener(new MediaDrm.OnEventListener(this) {
-            @Override
-            public final void onEvent(MediaDrm mediaDrm, byte[] bArr, int i, int i2, byte[] bArr2) {
-                d1 d1Var = ((cc3) sedVar.a).N;
-                d1Var.getClass();
-                d1Var.obtainMessage(i, bArr).sendToTarget();
-            }
-        });
-    }
-
-    @Override
-    public final byte[] n(byte[] bArr, byte[] bArr2) {
-        if (a61.d.equals(this.a) && Build.VERSION.SDK_INT < 27) {
-            try {
-                JSONObject jSONObject = new JSONObject(mhc.r(bArr2));
-                StringBuilder sb = new StringBuilder("{\"keys\":[");
-                JSONArray jSONArray = jSONObject.getJSONArray("keys");
-                for (int i = 0; i < jSONArray.length(); i++) {
-                    if (i != 0) {
-                        sb.append(",");
-                    }
-                    JSONObject jSONObject2 = jSONArray.getJSONObject(i);
-                    sb.append("{\"k\":\"");
-                    sb.append(jSONObject2.getString("k").replace('-', '+').replace('_', '/'));
-                    sb.append("\",\"kid\":\"");
-                    sb.append(jSONObject2.getString("kid").replace('-', '+').replace('_', '/'));
-                    sb.append("\",\"kty\":\"");
-                    sb.append(jSONObject2.getString("kty"));
-                    sb.append("\"}");
-                }
-                sb.append("]}");
-                bArr2 = sb.toString().getBytes(StandardCharsets.UTF_8);
-            } catch (JSONException e) {
-                bld.d("ClearKeyUtil", "Failed to adjust response data: ".concat(mhc.r(bArr2)), e);
-            }
+        this.d = z2;
+        this.e = parcel.readInt();
+        this.f = parcel.readInt();
+        this.h = parcel.readString();
+        if (parcel.readInt() != 0) {
+            z3 = true;
+        } else {
+            z3 = false;
         }
-        return this.b.provideKeyResponse(bArr, bArr2);
-    }
-
-    @Override
-    public final void r(byte[] bArr) {
-        this.b.provideProvisionResponse(bArr);
-    }
-
-    @Override
-    public final synchronized void release() {
-        int i = this.c - 1;
-        this.c = i;
-        if (i == 0) {
-            this.b.release();
+        this.n = z3;
+        if (parcel.readInt() != 0) {
+            z4 = true;
+        } else {
+            z4 = false;
         }
+        this.r = z4;
+        if (parcel.readInt() != 0) {
+            z5 = true;
+        } else {
+            z5 = false;
+        }
+        this.s = z5;
+        if (parcel.readInt() != 0) {
+            z6 = true;
+        } else {
+            z6 = false;
+        }
+        this.w = z6;
+        this.x = parcel.readInt();
+        this.y = parcel.readString();
+        this.E = parcel.readInt();
+        this.F = parcel.readInt() != 0;
     }
 
     @Override
-    public final defpackage.h74 u(byte[] r18, java.util.List r19, int r20, java.util.HashMap r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ot4.u(byte[], java.util.List, int, java.util.HashMap):h74");
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(128);
+        sb.append("FragmentState{");
+        sb.append(this.a);
+        sb.append(" (");
+        sb.append(this.b);
+        sb.append(")}:");
+        if (this.c) {
+            sb.append(" fromLayout");
+        }
+        if (this.d) {
+            sb.append(" dynamicContainer");
+        }
+        int i = this.f;
+        if (i != 0) {
+            sb.append(" id=0x");
+            sb.append(Integer.toHexString(i));
+        }
+        String str = this.h;
+        if (str != null && !str.isEmpty()) {
+            sb.append(" tag=");
+            sb.append(str);
+        }
+        if (this.n) {
+            sb.append(" retainInstance");
+        }
+        if (this.r) {
+            sb.append(" removing");
+        }
+        if (this.s) {
+            sb.append(" detached");
+        }
+        if (this.w) {
+            sb.append(" hidden");
+        }
+        String str2 = this.y;
+        if (str2 != null) {
+            op8.z(" targetWho=", str2, " targetRequestCode=", sb);
+            sb.append(this.E);
+        }
+        if (this.F) {
+            sb.append(" userVisibleHint");
+        }
+        return sb.toString();
     }
 
     @Override
-    public final int w() {
-        return 2;
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
+        parcel.writeString(this.b);
+        parcel.writeInt(this.c ? 1 : 0);
+        parcel.writeInt(this.d ? 1 : 0);
+        parcel.writeInt(this.e);
+        parcel.writeInt(this.f);
+        parcel.writeString(this.h);
+        parcel.writeInt(this.n ? 1 : 0);
+        parcel.writeInt(this.r ? 1 : 0);
+        parcel.writeInt(this.s ? 1 : 0);
+        parcel.writeInt(this.w ? 1 : 0);
+        parcel.writeInt(this.x);
+        parcel.writeString(this.y);
+        parcel.writeInt(this.E);
+        parcel.writeInt(this.F ? 1 : 0);
     }
 
-    @Override
-    public final void y(byte[] bArr, yk8 yk8Var) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            try {
-                hy.z(this.b, bArr, yk8Var);
-            } catch (UnsupportedOperationException unused) {
-                bld.f("FrameworkMediaDrm", "setLogSessionId failed.");
-            }
-        }
-    }
-
-    @Override
-    public final boolean z(String str, byte[] bArr) {
-        MediaCrypto mediaCrypto;
-        UUID uuid;
-        boolean equals;
-        int i = Build.VERSION.SDK_INT;
-        UUID uuid2 = this.a;
-        if (i >= 31) {
-            boolean equals2 = uuid2.equals(a61.e);
-            MediaDrm mediaDrm = this.b;
-            if (equals2) {
-                if (i < 37) {
-                    String propertyString = mediaDrm.getPropertyString("version");
-                    if (propertyString.startsWith("v5.") || propertyString.startsWith("14.") || propertyString.startsWith("15.") || propertyString.startsWith("16.0")) {
-                        equals = false;
-                    }
-                }
-                equals = true;
-            } else {
-                equals = uuid2.equals(a61.d);
-            }
-            if (equals) {
-                return hy.s(mediaDrm, str, mediaDrm.getSecurityLevel(bArr));
-            }
-        }
-        MediaCrypto mediaCrypto2 = null;
-        try {
-            try {
-                if (i < 27 && Objects.equals(uuid2, a61.d)) {
-                    uuid = a61.c;
-                } else {
-                    uuid = uuid2;
-                }
-                mediaCrypto = new MediaCrypto(uuid, bArr);
-            } catch (Throwable th) {
-                th = th;
-            }
-        } catch (MediaCryptoException unused) {
-        }
-        try {
-            boolean requiresSecureDecoderComponent = mediaCrypto.requiresSecureDecoderComponent(str);
-            mediaCrypto.release();
-            return requiresSecureDecoderComponent;
-        } catch (MediaCryptoException unused2) {
-            mediaCrypto2 = mediaCrypto;
-            boolean z = !uuid2.equals(a61.d);
-            if (mediaCrypto2 != null) {
-                mediaCrypto2.release();
-            }
-            return z;
-        } catch (Throwable th2) {
-            th = th2;
-            mediaCrypto2 = mediaCrypto;
-            if (mediaCrypto2 != null) {
-                mediaCrypto2.release();
-            }
-            throw th;
-        }
+    public ot4(zr4 zr4Var) {
+        this.a = zr4Var.getClass().getName();
+        this.b = zr4Var.e;
+        this.c = zr4Var.E;
+        this.d = zr4Var.G;
+        this.e = zr4Var.O;
+        this.f = zr4Var.P;
+        this.h = zr4Var.Q;
+        this.n = zr4Var.T;
+        this.r = zr4Var.x;
+        this.s = zr4Var.S;
+        this.w = zr4Var.R;
+        this.x = zr4Var.d0.ordinal();
+        this.y = zr4Var.n;
+        this.E = zr4Var.r;
+        this.F = zr4Var.Y;
     }
 }

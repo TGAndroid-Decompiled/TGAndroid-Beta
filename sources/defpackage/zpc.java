@@ -1,93 +1,88 @@
 package defpackage;
 
-import android.app.Activity;
+import android.view.View;
+import android.view.WindowInsets;
+import android.widget.FrameLayout;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class zpc implements bz5, ed {
-    public final TLRPC.User a;
-    public final TLRPC.Chat b;
-    public final String c;
-    public final boolean d;
-    public final boolean e;
-    public final boolean f;
-    public final Activity h;
-    public final e n;
-    public final k5 r;
+public final class zpc implements md, wpc, lw7, ftc {
+    public final byte a;
+    public final qqc b;
 
-    public zpc(TLRPC.User user, TLRPC.Chat chat, String str, boolean z, boolean z2, boolean z3, Activity activity, e eVar, k5 k5Var) {
-        this.a = user;
-        this.b = chat;
-        this.c = str;
-        this.d = z;
-        this.e = z2;
-        this.f = z3;
-        this.h = activity;
-        this.n = eVar;
-        this.r = k5Var;
+    public zpc(qqc qqcVar, byte b) {
+        this.a = b;
+        this.b = qqcVar;
     }
 
     @Override
-    public final void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3) {
-        boolean z4 = this.d;
-        Activity activity = this.h;
-        k5 k5Var = this.r;
-        TLRPC.Chat chat = this.b;
-        String str = this.c;
-        if (z4 && z2) {
-            jc5.N0((LaunchActivity) activity, k5Var, chat, inputPeer, z, str);
-            return;
-        }
-        TLRPC.User user = this.a;
-        boolean z5 = this.e;
-        boolean z6 = this.f;
-        e eVar = this.n;
-        if (!z && str != null) {
-            fqc fqcVar = new fqc(activity, chat, user, chat, str, inputPeer, z5, z6, z4, activity, eVar, k5Var, z3);
-            if (eVar != null) {
-                eVar.showDialog(fqcVar);
-                return;
-            }
-            return;
-        }
-        gqc.b(user, chat, str, inputPeer, z, z5, z6, z4, activity, eVar, k5Var, false, true, z3);
-    }
-
-    @Override
-    public final void r(hd hdVar, int i) {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        final TLRPC.User user = this.a;
-        final TLRPC.Chat chat = this.b;
-        final String str = this.c;
-        final boolean z = this.d;
-        final boolean z2 = this.e;
-        final boolean z3 = this.f;
-        final Activity activity = this.h;
-        final e eVar = this.n;
-        final k5 k5Var = this.r;
-        if (sharedInstance != null) {
-            VoIPService.getSharedInstance().hangUp(new Runnable() {
-                @Override
-                public final void run() {
-                    gqc.a = 0L;
-                    gqc.b(TLRPC.User.this, chat, str, null, false, z, z2, z3, activity, eVar, k5Var, true, true, false);
+    public final void c(gtc gtcVar) {
+        int i;
+        byte b = this.a;
+        qqc qqcVar = this.b;
+        switch (b) {
+            case 4:
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null) {
+                    ol.r(qqcVar.S0);
+                    qqcVar.R0 = false;
+                    boolean isMicMute = sharedInstance.isMicMute();
+                    boolean z = !isMicMute;
+                    if (qqcVar.w0.isTouchExplorationEnabled()) {
+                        if (!isMicMute) {
+                            i = 2131754724;
+                        } else {
+                            i = 2131754723;
+                        }
+                        gtcVar.announceForAccessibility(pf6.M0(i, null));
+                    }
+                    sharedInstance.setMicMute(z, false, true);
+                    qqcVar.q0 = qqcVar.p0;
+                    qqcVar.y();
+                    return;
                 }
-            });
-        } else {
-            gqc.b(user, chat, str, null, false, z, z2, z3, activity, eVar, k5Var, true, true, false);
+                return;
+            default:
+                ol.r(qqcVar.S0);
+                qqcVar.R0 = false;
+                if (qqcVar.b.checkSelfPermission("android.permission.CAMERA") != 0) {
+                    qqcVar.b.requestPermissions(new String[]{"android.permission.CAMERA"}, 102);
+                    return;
+                } else {
+                    qqcVar.t();
+                    return;
+                }
         }
     }
 
-    public zpc(boolean z, Activity activity, k5 k5Var, TLRPC.Chat chat, String str, TLRPC.User user, boolean z2, boolean z3, e eVar) {
-        this.d = z;
-        this.h = activity;
-        this.r = k5Var;
-        this.b = chat;
-        this.c = str;
-        this.a = user;
-        this.e = z2;
-        this.f = z3;
-        this.n = eVar;
+    @Override
+    public final void n(pd pdVar, int i) {
+        this.b.u0.b();
+    }
+
+    @Override
+    public final e9d p0(View view, e9d e9dVar) {
+        WindowInsets g = e9dVar.g();
+        qqc qqcVar = this.b;
+        qqcVar.r0 = g;
+        ((FrameLayout.LayoutParams) qqcVar.j0.getLayoutParams()).bottomMargin = qqcVar.r0.getSystemWindowInsetBottom();
+        ((FrameLayout.LayoutParams) qqcVar.f0.getLayoutParams()).bottomMargin = qqcVar.r0.getSystemWindowInsetBottom();
+        ((FrameLayout.LayoutParams) qqcVar.I.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop();
+        ((FrameLayout.LayoutParams) qqcVar.J.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop();
+        ((FrameLayout.LayoutParams) qqcVar.L.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop() + ol.M(56.0f);
+        ((FrameLayout.LayoutParams) qqcVar.Y.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop() + ol.M(135.0f);
+        ((FrameLayout.LayoutParams) qqcVar.O.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop() + ol.M(17.0f);
+        ((FrameLayout.LayoutParams) qqcVar.E.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop() + ol.M(93.0f);
+        ((FrameLayout.LayoutParams) qqcVar.P.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop();
+        ((FrameLayout.LayoutParams) qqcVar.S.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop() + ol.M(118.0f);
+        ((FrameLayout.LayoutParams) qqcVar.R.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop() + ol.M(380.0f);
+        ((FrameLayout.LayoutParams) qqcVar.a0.getLayoutParams()).bottomMargin = qqcVar.r0.getSystemWindowInsetBottom();
+        ((FrameLayout.LayoutParams) qqcVar.M0.getLayoutParams()).bottomMargin = qqcVar.r0.getSystemWindowInsetBottom();
+        qqcVar.Z.setInsets(qqcVar.r0);
+        qqcVar.a0.setInsets(qqcVar.r0);
+        qqcVar.s.requestLayout();
+        kqc kqcVar = qqcVar.o0;
+        if (kqcVar != null) {
+            kqcVar.setBottomPadding(qqcVar.r0.getSystemWindowInsetBottom());
+        }
+        return e9d.b;
     }
 }

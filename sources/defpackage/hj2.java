@@ -1,95 +1,59 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class hj2 implements jnc {
-    public final byte a;
-    public int b;
-    public final View c;
+import java.util.Arrays;
+public final class hj2 implements k4a {
+    public final int a;
+    public final int[] b;
+    public final long[] c;
+    public final long[] d;
+    public final long[] e;
+    public final long f;
 
-    public hj2(View view, byte b) {
-        this.a = b;
-        this.c = view;
+    public hj2(int[] iArr, long[] jArr, long[] jArr2, long[] jArr3) {
+        this.b = iArr;
+        this.c = jArr;
+        this.d = jArr2;
+        this.e = jArr3;
+        int length = iArr.length;
+        this.a = length;
+        if (length > 0) {
+            int i = length - 1;
+            this.f = jArr2[i] + jArr3[i];
+            return;
+        }
+        this.f = 0L;
     }
 
     @Override
-    public final void a(int i) {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                rw8 rw8Var = (rw8) this.c;
-                ProfileActivity profileActivity = rw8Var.n;
-                int k = profileActivity.o0.E0.k(i);
-                if (this.b != k) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                rw8Var.a(z);
-                this.b = k;
-                if (profileActivity.r0 != null) {
-                    if (profileActivity.T0.y()) {
-                        gl.e3(new bj8(rw8Var, (byte) 15), 500L);
-                        return;
-                    } else {
-                        rw8Var.c();
-                        return;
-                    }
-                }
-                return;
-        }
+    public final boolean c() {
+        return true;
     }
 
     @Override
-    public final void b(float f, int i, int i2) {
-        j15 j15Var;
-        byte b = this.a;
-        View view = this.c;
-        switch (b) {
-            case 0:
-                if (i == ((xx8) view).getCurrentItem() && f == 0.0f && this.b == 1) {
-                    d();
-                    return;
-                }
-                return;
-            default:
-                j15Var = ((e) ((rw8) view).n).glassEngine;
-                j15Var.g();
-                return;
-        }
+    public final boolean d() {
+        return false;
     }
 
     @Override
-    public final void c(int i) {
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    d();
-                }
-                this.b = i;
-                return;
-            default:
-                return;
+    public final j4a e(long j) {
+        long[] jArr = this.e;
+        int f = hic.f(jArr, j, true);
+        long j2 = jArr[f];
+        long[] jArr2 = this.c;
+        m4a m4aVar = new m4a(j2, jArr2[f]);
+        if (j2 < j && f != this.a - 1) {
+            int i = f + 1;
+            return new j4a(m4aVar, new m4a(jArr[i], jArr2[i]));
         }
+        return new j4a(m4aVar, m4aVar);
     }
 
-    public final void d() {
-        xx8 xx8Var = (xx8) this.c;
-        if (xx8Var.x0 != null) {
-            int currentItem = xx8Var.getCurrentItem();
-            int k = xx8Var.x0.k(currentItem) + xx8Var.x0.j();
-            if (currentItem != k) {
-                xx8Var.x(k, false);
-            }
-        }
+    @Override
+    public final long h() {
+        return this.f;
     }
 
-    private final void e(int i) {
-    }
-
-    private final void f(int i) {
+    public final String toString() {
+        return "ChunkIndex(length=" + this.a + ", sizes=" + Arrays.toString(this.b) + ", offsets=" + Arrays.toString(this.c) + ", timeUs=" + Arrays.toString(this.e) + ", durationsUs=" + Arrays.toString(this.d) + ")";
     }
 }

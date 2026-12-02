@@ -1,68 +1,33 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.style.ImageSpan;
-public final class f97 {
-    public SpannableStringBuilder a;
-    public int b;
-    public Drawable c;
-    public float d;
-    public final int e;
-    public final int f;
-    public int g = -1;
-    public int h = -1;
-    public float i = 4.66f;
+public final class f97 implements Runnable {
+    public final byte a;
+    public final p97 b;
+    public final Context c;
 
-    public f97(int i, int i2) {
-        this.e = i;
-        this.f = i2;
+    public f97(p97 p97Var, Context context, byte b) {
+        this.a = b;
+        this.b = p97Var;
+        this.c = context;
     }
 
-    public final CharSequence a(Context context, atb atbVar) {
-        int M;
-        int M2;
-        SpannableStringBuilder spannableStringBuilder = this.a;
-        int i = this.f;
-        if (spannableStringBuilder != null && this.c != null && gl.p == this.d) {
-            if (this.b != etb.v0(i, atbVar)) {
-                Drawable drawable = this.c;
-                int v0 = etb.v0(i, atbVar);
-                this.b = v0;
-                drawable.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-            }
-            return this.a;
-        } else if (context == null) {
-            return null;
-        } else {
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("v ");
-            this.d = gl.p;
-            Drawable mutate = context.getResources().getDrawable(this.e).mutate();
-            this.c = mutate;
-            int v02 = etb.v0(i, atbVar);
-            this.b = v02;
-            mutate.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN));
-            int i2 = this.g;
-            if (i2 <= 0) {
-                M = this.c.getIntrinsicWidth();
-            } else {
-                M = gl.M(i2);
-            }
-            int i3 = this.h;
-            if (i3 <= 0) {
-                M2 = this.c.getIntrinsicHeight();
-            } else {
-                M2 = gl.M(i3);
-            }
-            int M3 = gl.M(this.i);
-            this.c.setBounds(0, M3, M, M2 + M3);
-            spannableStringBuilder2.setSpan(new ImageSpan(this.c, 2), 0, 1, 33);
-            spannableStringBuilder2.setSpan(new rg3(gl.M(2.0f)), 1, 2, 33);
-            this.a = spannableStringBuilder2;
-            return spannableStringBuilder2;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Context context = this.c;
+        p97 p97Var = this.b;
+        switch (b) {
+            case 0:
+                p97Var.d0.a(false);
+                ol.d3(new f97(p97Var, context, (byte) 1));
+                return;
+            default:
+                if (ol.D1(context)) {
+                    new dq8(43, p97Var.d0.G, context).show();
+                    return;
+                }
+                return;
         }
     }
 }

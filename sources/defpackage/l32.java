@@ -1,82 +1,85 @@
 package defpackage;
 
-import android.graphics.Rect;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class l32 extends qf4 {
-    public final byte U;
-    public final x12 V;
+import java.util.HashSet;
+public class l32 extends View implements ptb {
+    public final rra a;
+    public final Paint b;
+    public float c;
+    public nva d;
+    public final stb e;
 
-    public l32(p52 p52Var, eu euVar) {
-        super(0, 0, euVar);
-        this.U = (byte) 2;
-        this.V = p52Var;
+    public l32(Context context, stb stbVar) {
+        super(context);
+        rra rraVar = new rra(new k32((byte) 0), new k32((byte) 1));
+        rraVar.c = 100.0f;
+        this.a = rraVar;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.e = stbVar;
+        paint.setColor(xtb.v0(xtb.Fi, stbVar));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(ol.M(2.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
     }
 
     @Override
-    public final int[] t(View view, Rect rect) {
-        switch (this.U) {
-            case 3:
-                int B = this.n - B();
-                int top = (view.getTop() + rect.top) - view.getScrollY();
-                int min = Math.min(0, top);
-                int max = Math.max(0, (rect.height() + top) - B);
-                if (min == 0) {
-                    min = Math.min(top, max);
-                }
-                return new int[]{0, min};
-            default:
-                return super.t(view, rect);
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        if (this.c > 0.0f) {
+            Paint paint = this.b;
+            float height = getHeight() - (paint.getStrokeWidth() / 2.0f);
+            canvas.drawLine(0.0f, height, getWidth() * this.c, height, paint);
         }
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, wc9 wc9Var, int i) {
-        switch (this.U) {
-            case 0:
-                k32 k32Var = new k32(this, recyclerView.getContext());
-                k32Var.a = i;
-                v0(k32Var);
-                return;
-            case 1:
-                e42 e42Var = new e42(this, recyclerView.getContext());
-                e42Var.a = i;
-                v0(e42Var);
-                return;
-            case 2:
-                k52 k52Var = new k52(this, recyclerView.getContext());
-                k52Var.a = i;
-                v0(k52Var);
-                return;
-            case 3:
-                s72 s72Var = new s72(this, recyclerView.getContext());
-                s72Var.a = i;
-                v0(s72Var);
-                return;
-            default:
-                c82 c82Var = new c82(this, recyclerView.getContext());
-                c82Var.a = i;
-                v0(c82Var);
-                return;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        nva nvaVar = new nva(this, this.a);
+        ova ovaVar = new ova();
+        ovaVar.b(400.0f);
+        ovaVar.a(1.0f);
+        nvaVar.m = ovaVar;
+        this.d = nvaVar;
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.d.d();
+        this.d = null;
+    }
+
+    public void setLoadProgress(float f) {
+        this.c = f;
+        invalidate();
+    }
+
+    public void setLoadProgressAnimated(float f) {
+        nva nvaVar = this.d;
+        if (nvaVar == null) {
+            setLoadProgress(f);
+            return;
+        }
+        nvaVar.m.i = f * 100.0f;
+        nvaVar.h();
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.b.setColor(xtb.v0(xtb.Fi, this.e));
+            invalidate();
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
     }
 
     @Override
-    public final void y0(wc9 wc9Var, int[] iArr) {
-        switch (this.U) {
-            case 2:
-                super.y0(wc9Var, iArr);
-                iArr[1] = Math.max(iArr[1], ((p52) this.V).g0.getHeight());
-                return;
-            default:
-                super.y0(wc9Var, iArr);
-                return;
-        }
-    }
-
-    public l32(x12 x12Var, int i, ub9 ub9Var, byte b) {
-        super(i, 0, ub9Var);
-        this.U = b;
-        this.V = x12Var;
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

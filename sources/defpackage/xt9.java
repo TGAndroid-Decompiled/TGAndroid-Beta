@@ -1,25 +1,31 @@
 package defpackage;
-public final class xt9 {
-    public static final xt9 a;
-    public static final xt9 b;
-    public static final xt9 c;
-    public static final xt9[] d;
+public final class xt9 implements Runnable {
+    public final byte a;
+    public final au9 b;
 
-    static {
-        ?? r0 = new Enum("HIGH", 0);
-        a = r0;
-        ?? r1 = new Enum("MEDIUM", 1);
-        b = r1;
-        ?? r3 = new Enum("LOW", 2);
-        c = r3;
-        d = new xt9[]{r0, r1, r3};
+    public xt9(au9 au9Var, byte b) {
+        this.a = b;
+        this.b = au9Var;
     }
 
-    public static xt9 valueOf(String str) {
-        return (xt9) Enum.valueOf(xt9.class, str);
-    }
-
-    public static xt9[] values() {
-        return (xt9[]) d.clone();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        au9 au9Var = this.b;
+        switch (b) {
+            case 0:
+                au9Var.c();
+                return;
+            default:
+                au9Var.a.animate().scaleX(1.0f).scaleY(1.0f).setInterpolator(j63.h).setDuration(280L).start();
+                au9Var.c = System.currentTimeMillis();
+                au9Var.invalidate();
+                try {
+                    au9Var.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+                ol.e3(au9Var.h, 59500L);
+                return;
+        }
     }
 }

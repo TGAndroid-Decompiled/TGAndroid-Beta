@@ -1,31 +1,37 @@
 package defpackage;
-public final class or implements ej7 {
-    public final int a;
-    public final String b;
 
-    public or(int i, String str) {
-        this.a = i;
-        this.b = str;
-    }
+import android.content.Context;
+import android.util.AttributeSet;
+import android.view.View;
+import java.lang.reflect.Constructor;
+public final class or {
+    public static final Class[] b = {Context.class, AttributeSet.class};
+    public static final int[] c = {16843375};
+    public static final int[] d = {16844160};
+    public static final int[] e = {16844156};
+    public static final int[] f = {16844148};
+    public static final String[] g = {"android.widget.", "android.view.", "android.webkit."};
+    public static final lra h = new lra(0);
+    public final Object[] a = new Object[2];
 
-    @Override
-    public final jq4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Ait(controlCode=");
-        sb.append(this.a);
-        sb.append(",url=");
-        return m00.k(sb, this.b, ")");
-    }
-
-    @Override
-    public final void b(ow6 ow6Var) {
+    public final View a(Context context, String str, String str2) {
+        String concat;
+        lra lraVar = h;
+        Constructor constructor = (Constructor) lraVar.get(str);
+        if (constructor == null) {
+            if (str2 != null) {
+                try {
+                    concat = str2.concat(str);
+                } catch (Exception unused) {
+                    return null;
+                }
+            } else {
+                concat = str;
+            }
+            constructor = Class.forName(concat, false, context.getClassLoader()).asSubclass(View.class).getConstructor(b);
+            lraVar.put(str, constructor);
+        }
+        constructor.setAccessible(true);
+        return (View) constructor.newInstance(this.a);
     }
 }

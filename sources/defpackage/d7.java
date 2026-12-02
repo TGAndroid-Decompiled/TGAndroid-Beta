@@ -1,15 +1,15 @@
 package defpackage;
 
 import android.widget.FrameLayout;
-public final class d7 extends uk2 {
+public final class d7 extends hl2 {
     public final byte h;
     public final Object i;
 
-    public d7(k34 k34Var) {
+    public d7(f44 f44Var) {
         super(1.25f);
         this.h = (byte) 2;
-        this.i = k34Var;
-        this.f = gl.M(7.0f);
+        this.i = f44Var;
+        this.f = ol.M(7.0f);
     }
 
     @Override
@@ -20,13 +20,13 @@ public final class d7 extends uk2 {
             case 0:
                 return ((r7) obj).c.b.s0;
             case 1:
-                return etb.v0(etb.Bf, (atb) obj);
+                return xtb.v0(xtb.Bf, (stb) obj);
             case 2:
-                return etb.v0(etb.Bf, ((k34) obj).H.a2);
+                return xtb.v0(xtb.Bf, ((f44) obj).H.a2);
             case 3:
-                return etb.v0(etb.Q5, ((x0a) obj).e);
+                return xtb.v0(xtb.Q5, ((n1a) obj).e);
             default:
-                return etb.v0(etb.Bf, ((z4a) obj).G.a1);
+                return xtb.v0(xtb.Bf, ((p5a) obj).G.a1);
         }
     }
 
@@ -35,17 +35,17 @@ public final class d7 extends uk2 {
         this.i = frameLayout;
     }
 
-    public d7(atb atbVar) {
+    public d7(stb stbVar) {
         super(1.25f);
         this.h = (byte) 1;
-        this.i = atbVar;
-        this.f = gl.M(7.0f);
+        this.i = stbVar;
+        this.f = ol.M(7.0f);
     }
 
-    public d7(z4a z4aVar) {
+    public d7(p5a p5aVar) {
         super(1.25f);
         this.h = (byte) 4;
-        this.i = z4aVar;
-        this.f = gl.M(7.0f);
+        this.i = p5aVar;
+        this.f = ol.M(7.0f);
     }
 }

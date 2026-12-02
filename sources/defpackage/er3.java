@@ -1,15 +1,19 @@
 package defpackage;
-public final class er3 {
-    public final String a;
-    public final String b;
-    public final int c;
-    public final int d;
-    public int e;
 
-    public er3(int i, int i2, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = i2;
+import java.util.concurrent.ScheduledFuture;
+public final class er3 implements fr3 {
+    public final ScheduledFuture a;
+
+    public er3(ScheduledFuture scheduledFuture) {
+        this.a = scheduledFuture;
+    }
+
+    @Override
+    public final void dispose() {
+        this.a.cancel(false);
+    }
+
+    public final String toString() {
+        return "DisposableFutureHandle[" + this.a + ']';
     }
 }

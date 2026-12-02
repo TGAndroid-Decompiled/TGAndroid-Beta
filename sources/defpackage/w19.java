@@ -1,26 +1,19 @@
 package defpackage;
+public final class w19 {
+    public static final w19 a;
+    public static final w19[] b;
 
-import android.view.View;
-import org.telegram.ui.ProxyListActivity;
-public final class w19 implements kb9, ed {
-    public final ProxyListActivity a;
-
-    public w19(ProxyListActivity proxyListActivity) {
-        this.a = proxyListActivity;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new w19[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final boolean c(int i, View view) {
-        ProxyListActivity proxyListActivity = this.a;
-        if (i >= proxyListActivity.n && i < proxyListActivity.r) {
-            proxyListActivity.a.P(i);
-            return true;
-        }
-        return false;
+    public static w19 valueOf(String str) {
+        return (w19) Enum.valueOf(w19.class, str);
     }
 
-    @Override
-    public final void r(hd hdVar, int i) {
-        this.a.f0();
+    public static w19[] values() {
+        return (w19[]) b.clone();
     }
 }

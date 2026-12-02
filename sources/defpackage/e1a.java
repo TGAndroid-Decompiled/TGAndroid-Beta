@@ -1,71 +1,77 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class e1a extends EditTextBoldCursor {
-    public final kl N1;
-    public int O1;
-    public final gn P1;
-    public final atb Q1;
+import java.util.ArrayList;
+public final class e1a implements Runnable {
+    public final byte a = 1;
+    public final l1a b;
+    public final String c;
+    public final ArrayList d;
+    public final ArrayList e;
 
-    public e1a(Context context, atb atbVar) {
-        super(context);
-        this.Q1 = atbVar;
-        this.N1 = new kl(this);
-        gn gnVar = new gn(false, true, true);
-        this.P1 = gnVar;
-        gnVar.n(0.2f, 160L, q53.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.setCallback(this);
-        gnVar.b = 5;
+    public e1a(l1a l1aVar, String str, ArrayList arrayList, ArrayList arrayList2) {
+        this.b = l1aVar;
+        this.c = str;
+        this.d = arrayList;
+        this.e = arrayList2;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        super.dispatchDraw(canvas);
-        if (this.O1 < 0) {
-            i = etb.p7;
-        } else {
-            i = etb.P5;
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.e;
+        ArrayList arrayList2 = this.d;
+        String str = this.c;
+        l1a l1aVar = this.b;
+        switch (b) {
+            case 0:
+                int i = l1aVar.d;
+                ArrayList arrayList3 = new ArrayList();
+                ArrayList arrayList4 = new ArrayList();
+                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                    String C = qe4.C(((t87) arrayList2.get(i2)).F0());
+                    if (C != null && C.toLowerCase().contains(str)) {
+                        t87 t87Var = new t87(i, ((t87) arrayList2.get(i2)).k, false, false);
+                        t87Var.z0 = ((t87) arrayList2.get(i2)).z0;
+                        t87Var.K5(l1aVar.L, true);
+                        arrayList3.add(t87Var);
+                    }
+                }
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    String C2 = qe4.C(((t87) arrayList.get(i3)).F0());
+                    if (C2 != null && C2.toLowerCase().contains(str)) {
+                        t87 t87Var2 = new t87(i, ((t87) arrayList.get(i3)).k, false, false);
+                        t87Var2.z0 = ((t87) arrayList.get(i3)).z0;
+                        t87Var2.K5(l1aVar.L, true);
+                        arrayList4.add(t87Var2);
+                    }
+                }
+                ol.d3(new e1a(l1aVar, str, arrayList3, arrayList4));
+                return;
+            default:
+                t8b t8bVar = l1aVar.a;
+                if (str.equals(l1aVar.M)) {
+                    if (l1aVar.r == 0) {
+                        l1aVar.O.b(0);
+                    }
+                    l1aVar.e(arrayList2, arrayList, true);
+                    if (l1aVar.r == 0) {
+                        t8bVar.e(false, true);
+                        na6 na6Var = t8bVar.e;
+                        t8bVar.d.setText(pf6.M0(2131745515, null));
+                        na6Var.setVisibility(0);
+                        na6Var.setText(pf6.M0(2131745522, null));
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        int a = this.N1.a(etb.v0(i, this.Q1), false);
-        gn gnVar = this.P1;
-        gnVar.u(a);
-        gnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        gnVar.draw(canvas);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(36.0f), 1073741824));
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        String valueOf;
-        super.onTextChanged(charSequence, i, i2, i3);
-        gn gnVar = this.P1;
-        if (gnVar != null) {
-            this.O1 = 12 - charSequence.length();
-            gnVar.a();
-            if (this.O1 > 4) {
-                valueOf = "";
-            } else {
-                valueOf = String.valueOf(this.O1);
-            }
-            gnVar.t(valueOf, true, true);
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.P1 && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
+    public e1a(l1a l1aVar, ArrayList arrayList, String str, ArrayList arrayList2) {
+        this.b = l1aVar;
+        this.d = arrayList;
+        this.c = str;
+        this.e = arrayList2;
     }
 }

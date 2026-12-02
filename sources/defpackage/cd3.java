@@ -1,74 +1,138 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-public final class cd3 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final dd3 b;
-    public final ViewPropertyAnimator c;
-    public final View d;
-    public final fd3 e;
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+public final class cd3 implements ia4 {
+    public static final int[] e = {5, 4, 12, 8, 3, 10, 9, 11, 6, 2, 0, 1, 7, 16, 15, 14, 17, 18, 19, 20, 21};
+    public static final n17 f = new n17(new cc3((byte) 12));
+    public static final n17 h = new n17(new cc3((byte) 13));
+    public te9 a;
+    public mpf b = new mpf((byte) 17);
+    public boolean c;
+    public boolean d;
 
-    public cd3(fd3 fd3Var, dd3 dd3Var, ViewPropertyAnimator viewPropertyAnimator, View view, byte b) {
-        this.a = b;
-        this.e = fd3Var;
-        this.b = dd3Var;
-        this.c = viewPropertyAnimator;
-        this.d = view;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        fd3 fd3Var = this.e;
-        View view = this.d;
-        ViewPropertyAnimator viewPropertyAnimator = this.c;
-        dd3 dd3Var = this.b;
-        switch (b) {
+    public final void a(int i, ArrayList arrayList) {
+        switch (i) {
             case 0:
-                viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                if (fd3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                zc9 zc9Var = dd3Var.a;
-                fd3Var.O();
-                fd3Var.d(dd3Var.a);
-                fd3Var.B.remove(dd3Var.a);
-                fd3Var.G();
+                arrayList.add(new f4());
                 return;
-            default:
-                viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                if (fd3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
+            case 1:
+                arrayList.add(new h4());
+                return;
+            case 2:
+                arrayList.add(new lb(1));
+                return;
+            case 3:
+                arrayList.add(new xj(1));
+                return;
+            case 4:
+                fa4 E = f.E(0);
+                if (E != null) {
+                    arrayList.add(E);
+                    return;
+                } else {
+                    arrayList.add(new xm4());
+                    return;
                 }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                zc9 zc9Var2 = dd3Var.b;
-                fd3Var.O();
-                fd3Var.d(dd3Var.b);
-                fd3Var.B.remove(dd3Var.b);
-                fd3Var.G();
+            case 5:
+                arrayList.add(new zp4());
+                return;
+            case 6:
+                arrayList.add(new up6(this.b, 0));
+                return;
+            case 7:
+                arrayList.add(new tl7(1));
+                return;
+            case 8:
+                mpf mpfVar = this.b;
+                int g = 512 | zt4.g(3);
+                hs5 hs5Var = js5.b;
+                arrayList.add(new zt4(mpfVar, g, null, te9.e, null));
+                arrayList.add(new bm7(this.b, 160));
+                return;
+            case 9:
+                arrayList.add(new Object());
+                return;
+            case 10:
+                arrayList.add(new c39());
+                return;
+            case 11:
+                if (this.a == null) {
+                    hs5 hs5Var2 = js5.b;
+                    this.a = te9.e;
+                }
+                arrayList.add(new hcc(1, 0, this.b, new syb(0L), new ld(0, this.a, (byte) 6)));
+                return;
+            case 12:
+                ?? obj = new Object();
+                obj.c = (byte) 0;
+                obj.d = -1L;
+                obj.f = -1;
+                obj.g = -1L;
+                arrayList.add(obj);
+                return;
+            case 13:
+            default:
+                return;
+            case 14:
+                arrayList.add(new rj5(this.c ? 1 : 0, (byte) 1));
+                return;
+            case 15:
+                fa4 E2 = h.E(new Object[0]);
+                if (E2 != null) {
+                    arrayList.add(E2);
+                    return;
+                }
+                return;
+            case 16:
+                arrayList.add(new pd0(0, this.b));
+                return;
+            case 17:
+                arrayList.add(new wm0((byte) 1));
+                return;
+            case 18:
+                arrayList.add(new sd0((byte) 1));
+                return;
+            case 19:
+                arrayList.add(new wm0((byte) 0));
+                return;
+            case 20:
+                arrayList.add(new rj5(this.d ? 1 : 0, (byte) 0));
+                return;
+            case 21:
+                arrayList.add(new sd0((byte) 0));
                 return;
         }
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                zc9 zc9Var = this.b.a;
-                return;
-            default:
-                zc9 zc9Var2 = this.b.b;
-                return;
+    public final synchronized fa4[] f(Uri uri, Map map) {
+        ArrayList arrayList;
+        String str;
+        int[] iArr = e;
+        arrayList = new ArrayList(21);
+        List list = (List) map.get("Content-Type");
+        if (list != null && !list.isEmpty()) {
+            str = (String) list.get(0);
+        } else {
+            str = null;
         }
+        int a = cse.a(str);
+        if (a != -1) {
+            a(a, arrayList);
+        }
+        int b = cse.b(uri);
+        if (b != -1 && b != a) {
+            a(b, arrayList);
+        }
+        for (int i = 0; i < 21; i++) {
+            int i2 = iArr[i];
+            if (i2 != a && i2 != b) {
+                a(i2, arrayList);
+            }
+        }
+        return (fa4[]) arrayList.toArray(new fa4[0]);
     }
 }

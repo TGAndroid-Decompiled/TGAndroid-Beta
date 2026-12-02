@@ -1,6 +1,10 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class fa1 implements Serializable {
-    public static final fa1 a = new Object();
+import java.util.ArrayList;
+public final class fa1 {
+    public long a;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public byte d;
+    public boolean e;
 }

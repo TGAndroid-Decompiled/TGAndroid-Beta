@@ -1,14 +1,26 @@
 package defpackage;
+public final class fq extends nr4 {
+    public final oq s;
+    public final rq w;
 
-import android.view.textclassifier.TextClassificationManager;
-import android.view.textclassifier.TextClassifier;
-import android.widget.TextView;
-public abstract class fq {
-    public static TextClassifier a(TextView textView) {
-        TextClassificationManager textClassificationManager = (TextClassificationManager) textView.getContext().getSystemService(TextClassificationManager.class);
-        if (textClassificationManager != null) {
-            return textClassificationManager.getTextClassifier();
+    public fq(rq rqVar, rq rqVar2, oq oqVar) {
+        super(rqVar2);
+        this.w = rqVar;
+        this.s = oqVar;
+    }
+
+    @Override
+    public final fqa b() {
+        return this.s;
+    }
+
+    @Override
+    public final boolean c() {
+        rq rqVar = this.w;
+        if (!rqVar.getInternalPopup().a()) {
+            rqVar.f.m(iq.b(rqVar), iq.a(rqVar));
+            return true;
         }
-        return TextClassifier.NO_OP;
+        return true;
     }
 }

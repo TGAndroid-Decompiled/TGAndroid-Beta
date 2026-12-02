@@ -1,158 +1,253 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.content.Context;
 import android.graphics.Paint;
-import android.text.TextPaint;
-import android.text.style.ImageSpan;
-import j$.util.Objects;
-public final class vw3 extends ImageSpan {
-    public Paint.FontMetricsInt a;
-    public float b;
-    public int c;
-    public String d;
-    public boolean e;
-    public int f;
+import android.graphics.Point;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class vw3 extends e {
+    public rw3 E;
+    public sw3 a;
+    public mc9 b;
+    public iy5 c;
+    public ImageView d;
+    public final ArrayList e;
+    public uw3 f;
     public boolean h;
-    public float n;
-    public float r;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
+    public final int x;
+    public final int y;
 
-    public static void a(Paint.FontMetricsInt fontMetricsInt, int i) {
-        int i2 = fontMetricsInt.descent;
-        int i3 = fontMetricsInt.ascent;
-        int i4 = i2 - i3;
-        if (i <= i4) {
-            return;
-        }
-        int i5 = i - i4;
-        int i6 = (i5 + 1) / 2;
-        int i7 = i3 - i6;
-        fontMetricsInt.ascent = i7;
-        fontMetricsInt.descent = i2 + (i5 - i6);
-        fontMetricsInt.top = Math.min(fontMetricsInt.top, i7);
-        fontMetricsInt.bottom = Math.max(fontMetricsInt.bottom, fontMetricsInt.descent);
+    public vw3(int i, int i2) {
+        super(null);
+        ArrayList arrayList = new ArrayList();
+        this.e = arrayList;
+        this.x = i;
+        this.y = i2;
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList arrayList3 = new ArrayList();
+        getMessagesStorage().p0(i2, i, arrayList, arrayList2, arrayList3, true);
+        getMessagesController().i4(arrayList2, true);
+        getMessagesController().b4(arrayList3, true);
+        e0();
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        boolean z;
-        this.n = rw6.d(this.b, this.c, 2.0f, f);
-        this.r = ((i5 - i3) / 2.0f) + i3;
-        boolean z2 = true;
-        this.h = true;
-        if (paint.getAlpha() != 255 && yw3.n) {
-            getDrawable().setAlpha(paint.getAlpha());
-            z = true;
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(xtb.B6));
+        hashSet.add(Integer.valueOf(xtb.b7));
+        hashSet.add(Integer.valueOf(xtb.d7));
+        hashSet.add(Integer.valueOf(xtb.i6));
+        hashSet.add(Integer.valueOf(xtb.t8));
+        hashSet.add(Integer.valueOf(xtb.A8));
+        hashSet.add(Integer.valueOf(xtb.v8));
+        hashSet.add(Integer.valueOf(xtb.s8));
+        hashSet.add(Integer.valueOf(xtb.d6));
+    }
+
+    public final void c0() {
+        if (getParentActivity() == null) {
+            return;
+        }
+        getParentActivity().finish();
+        ol.e3(new bf3(this, (byte) 22), 1000L);
+    }
+
+    @Override
+    public final View createView(Context context) {
+        this.actionBar.setBackButtonImage(2131231246);
+        this.actionBar.setAllowOverlayTitle(false);
+        ro5 ro5Var = this.parentLayout;
+        if (ro5Var != null && ((ActionBarLayout) ro5Var).T0) {
+            this.actionBar.setOccupyStatusBar(false);
+        }
+        a aVar = this.actionBar;
+        if (this.x == 0) {
+            aVar.setTitle(pf6.M0(2131742421, null));
         } else {
-            z = false;
+            aVar.setTitle(pf6.M0(2131742412, null));
         }
-        float f2 = yw3.m;
-        int i6 = this.c;
-        float f3 = f2 - ((i6 - (this.b * i6)) / 2.0f);
-        if (f3 != 0.0f) {
-            canvas.save();
-            canvas.translate(0.0f, f3);
-        } else {
-            z2 = false;
-        }
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-        if (z2) {
-            canvas.restore();
-        }
-        if (z) {
-            getDrawable().setAlpha(255);
+        this.actionBar.w().e(1, pf6.M0(2131751311, null).toUpperCase());
+        this.actionBar.setActionBarMenuOnItemClick(new ep2(this, (byte) 13));
+        this.a = new sw3(this, context);
+        FrameLayout frameLayout = new FrameLayout(context);
+        vub.h(xtb.a7, null, frameLayout);
+        this.fragmentView = frameLayout;
+        mc9 mc9Var = new mc9(context, null);
+        this.b = mc9Var;
+        mc9Var.setLayoutManager(new v86(1, false));
+        this.b.setVerticalScrollBarEnabled(false);
+        this.b.setAdapter(this.a);
+        ((yd3) this.b.getItemAnimator()).C = false;
+        frameLayout.addView(this.b, tye.c(-1.0f, -1));
+        iy5 iy5Var = new iy5(new tw3(this));
+        this.c = iy5Var;
+        iy5Var.h(this.b);
+        this.b.setOnItemClickListener(new l0(this, context, (byte) 12));
+        this.b.setOnItemLongClickListener(new aj2(this));
+        return this.fragmentView;
+    }
+
+    public final void d0(Context context, int i) {
+        gx5 gx5Var;
+        int i2;
+        int d;
+        Object X1;
+        if (i == this.h) {
+            hx5 hx5Var = new hx5(context, this.currentAccount, null, 0L, this, null);
+            boolean z = true;
+            hx5Var.c2 = new iw3(this, (byte) 1);
+            es7.f(hx5Var.a).b(hx5Var, es7.r);
+            hx5Var.d2 = new ArrayList(zg7.s1(hx5Var.a).F);
+            hx5Var.J0();
+            ArrayList arrayList = this.e;
+            int size = arrayList.size();
+            int i3 = 0;
+            int i4 = 0;
+            while (true) {
+                gx5Var = hx5Var.K1;
+                if (i4 >= size) {
+                    break;
+                }
+                Long l = (Long) arrayList.get(i4);
+                long longValue = l.longValue();
+                boolean y = uh3.y(longValue);
+                int i5 = hx5Var.a;
+                if (y) {
+                    X1 = zg7.s1(i5).M0(Long.valueOf(-longValue));
+                } else {
+                    X1 = zg7.s1(i5).X1(l);
+                }
+                ug5 ug5Var = new ug5(gx5Var.getContext(), X1);
+                gx5Var.a(ug5Var, false);
+                ug5Var.setOnClickListener(hx5Var.h2);
+                i4++;
+            }
+            hx5Var.I0(false);
+            int childCount = gx5Var.getChildCount();
+            Point point = ol.q;
+            if (point.x >= point.y) {
+                z = false;
+            }
+            if (!ol.P1() && !z) {
+                hx5Var.i2 = ol.M(56.0f);
+            } else {
+                hx5Var.i2 = ol.M(144.0f);
+            }
+            boolean P1 = ol.P1();
+            int i6 = point.x;
+            if (P1) {
+                i2 = (int) (Math.min(i6, point.y) * 0.8f);
+            } else {
+                if (!z) {
+                    i6 = (int) Math.max(i6 * 0.8f, Math.min(ol.M(480.0f), point.x));
+                }
+                i2 = i6;
+            }
+            int M = i2 - ol.M(26.0f);
+            int M2 = ol.M(10.0f);
+            int i7 = 0;
+            for (int i8 = 0; i8 < childCount; i8++) {
+                View childAt = gx5Var.getChildAt(i8);
+                if (childAt instanceof ug5) {
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(i2, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(ol.M(32.0f), 1073741824));
+                    if (childAt.getMeasuredWidth() + i7 > M) {
+                        M2 = dn9.w(8.0f, childAt.getMeasuredHeight(), M2);
+                        i7 = 0;
+                    }
+                    i7 = dn9.w(9.0f, childAt.getMeasuredWidth(), i7);
+                }
+            }
+            int M3 = ol.M(42.0f) + M2;
+            if (hx5Var.c2 != null) {
+                if (hx5Var.W1) {
+                    d = Math.min(hx5Var.i2, M3);
+                } else {
+                    d = 0;
+                }
+            } else {
+                d = z00.d(52.0f, Math.min(hx5Var.i2, M3), 0);
+            }
+            int i9 = hx5Var.k2;
+            if (hx5Var.V1.m() > 0) {
+                i3 = ol.M(56.0f);
+            }
+            hx5Var.k2 = i3;
+            if (d != hx5Var.e2 || i9 != i3) {
+                hx5Var.e2 = d;
+            }
+            showDialog(hx5Var);
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void e0() {
+        this.w = 2;
+        this.h = true;
+        ArrayList arrayList = this.e;
+        if (arrayList.isEmpty()) {
+            this.n = -1;
+            this.r = -1;
+        } else {
+            int i = this.w;
+            this.n = i;
+            int size = arrayList.size() + i;
+            this.w = size;
+            this.r = size;
         }
-        if (obj != null && vw3.class == obj.getClass()) {
-            vw3 vw3Var = (vw3) obj;
-            if (Float.compare(this.b, vw3Var.b) == 0 && this.c == vw3Var.c && Objects.equals(this.d, vw3Var.d)) {
-                return true;
-            }
+        int i2 = this.w;
+        this.w = i2 + 1;
+        this.s = i2;
+        sw3 sw3Var = this.a;
+        if (sw3Var != null) {
+            sw3Var.f();
         }
+    }
+
+    @Override
+    public final ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(new xub(this.actionBar, Integer.MIN_VALUE, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, xtb.G8));
+        arrayList.add(new xub(this.actionBar, 1073741824, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, xtb.E8));
+        arrayList.add(new xub(this.actionBar, 1073741832, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, xtb.F8));
+        int i = xtb.q6;
+        arrayList.add(new xub(this.b, 0, new Class[]{qqb.class}, new String[]{"textView"}, (Drawable[]) null, (wub) null, i));
+        arrayList.add(new xub(this.b, 0, new Class[]{qqb.class}, new String[]{"imageView"}, (Drawable[]) null, (wub) null, i));
+        return arrayList;
+    }
+
+    @Override
+    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
         return false;
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        boolean z;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        Paint.FontMetricsInt fontMetricsInt2 = fontMetricsInt;
-        if (this.e && fontMetricsInt2 != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            i3 = fontMetricsInt2.top;
-            i4 = fontMetricsInt2.ascent;
-            i5 = fontMetricsInt2.descent;
-            i6 = fontMetricsInt2.bottom;
-            i7 = fontMetricsInt2.leading;
-        } else {
-            i3 = 0;
-            i4 = 0;
-            i5 = 0;
-            i6 = 0;
-            i7 = 0;
-        }
-        if (fontMetricsInt2 == null) {
-            fontMetricsInt2 = new Paint.FontMetricsInt();
-        }
-        Paint.FontMetricsInt fontMetricsInt3 = fontMetricsInt2;
-        int i8 = (int) (this.b * this.c);
-        Paint.FontMetricsInt fontMetricsInt4 = this.a;
-        if (fontMetricsInt4 == null) {
-            int size = super.getSize(paint, charSequence, i, i2, fontMetricsInt3);
-            int M = gl.M(8.0f);
-            int M2 = gl.M(10.0f);
-            int i9 = (-M2) - M;
-            fontMetricsInt3.top = i9;
-            int i10 = M2 - M;
-            fontMetricsInt3.bottom = i10;
-            fontMetricsInt3.ascent = i9;
-            fontMetricsInt3.leading = 0;
-            fontMetricsInt3.descent = i10;
+    public final boolean onBackPressed(boolean z) {
+        if (this.E == null) {
             if (z) {
-                fontMetricsInt3.top = i3;
-                fontMetricsInt3.ascent = i4;
-                fontMetricsInt3.descent = i5;
-                fontMetricsInt3.bottom = i6;
-                fontMetricsInt3.leading = i7;
-                a(fontMetricsInt3, this.f);
+                c0();
+                return false;
             }
-            return size;
+            return false;
         }
-        fontMetricsInt3.ascent = fontMetricsInt4.ascent;
-        fontMetricsInt3.descent = fontMetricsInt4.descent;
-        fontMetricsInt3.top = fontMetricsInt4.top;
-        fontMetricsInt3.bottom = fontMetricsInt4.bottom;
-        if (getDrawable() != null) {
-            getDrawable().setBounds(0, 0, i8, i8);
-        }
-        if (z) {
-            fontMetricsInt3.top = i3;
-            fontMetricsInt3.ascent = i4;
-            fontMetricsInt3.descent = i5;
-            fontMetricsInt3.bottom = i6;
-            fontMetricsInt3.leading = i7;
-            a(fontMetricsInt3, this.f);
-        }
-        return i8;
+        return super.onBackPressed(z);
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        if (getDrawable() instanceof uw3) {
-            ((uw3) getDrawable()).b = textPaint.getColor() & 285212671;
-        }
-        super.updateDrawState(textPaint);
+    public final boolean onFragmentCreate() {
+        rl3.x4(k5.a(this.currentAccount));
+        getMediaDataController().P0(true);
+        return super.onFragmentCreate();
     }
 }

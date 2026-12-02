@@ -1,44 +1,90 @@
 package defpackage;
-public final class qgf extends dpf {
-    private static final qgf zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
 
-    static {
-        qgf qgfVar = new qgf();
-        zzb = qgfVar;
-        dpf.e(qgf.class, qgfVar);
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Build;
+import android.os.IBinder;
+import android.os.StrictMode;
+import java.util.HashMap;
+public final class qgf implements ServiceConnection {
+    public final HashMap a = new HashMap();
+    public byte b = 2;
+    public boolean c;
+    public IBinder d;
+    public final gef e;
+    public ComponentName f;
+    public final skf h;
+
+    public qgf(skf skfVar, gef gefVar) {
+        this.h = skfVar;
+        this.e = gefVar;
     }
 
-    public static ogf l() {
-        return (ogf) zzb.j();
-    }
-
-    public static void m(qgf qgfVar, String str) {
-        str.getClass();
-        qgfVar.zzd |= 1;
-        qgfVar.zze = str;
+    public final ru2 a(String str) {
+        try {
+            Intent a = kid.a(this.h.b, this.e);
+            this.b = (byte) 3;
+            StrictMode.VmPolicy vmPolicy = StrictMode.getVmPolicy();
+            if (Build.VERSION.SDK_INT >= 31) {
+                StrictMode.setVmPolicy(rsd.a(new StrictMode.VmPolicy.Builder(vmPolicy)).build());
+            }
+            try {
+                skf skfVar = this.h;
+                uu2 uu2Var = skfVar.d;
+                Context context = skfVar.b;
+                gef gefVar = this.e;
+                boolean N = uu2Var.N(context, str, a, this, 4225);
+                this.c = N;
+                if (N) {
+                    skfVar.c.sendMessageDelayed(skfVar.c.obtainMessage(1, gefVar), skfVar.f);
+                    return ru2.f;
+                }
+                this.b = (byte) 2;
+                try {
+                    skfVar.d.L(skfVar.b, this);
+                } catch (IllegalArgumentException unused) {
+                }
+                return new ru2(16, null, null);
+            } finally {
+                StrictMode.setVmPolicy(vmPolicy);
+            }
+        } catch (zhd e) {
+            return e.a;
+        }
     }
 
     @Override
-    public final Object h(int i, dpf dpfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new cpf(zzb);
-                }
-                return new qgf();
+    public final void onBindingDied(ComponentName componentName) {
+        onServiceDisconnected(componentName);
+    }
+
+    @Override
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        skf skfVar = this.h;
+        synchronized (skfVar.a) {
+            skfVar.c.removeMessages(1, this.e);
+            this.d = iBinder;
+            this.f = componentName;
+            for (ServiceConnection serviceConnection : this.a.values()) {
+                serviceConnection.onServiceConnected(componentName, iBinder);
             }
-            return new arf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
+            this.b = (byte) 1;
         }
-        return (byte) 1;
+    }
+
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+        skf skfVar = this.h;
+        synchronized (skfVar.a) {
+            skfVar.c.removeMessages(1, this.e);
+            this.d = null;
+            this.f = componentName;
+            for (ServiceConnection serviceConnection : this.a.values()) {
+                serviceConnection.onServiceDisconnected(componentName);
+            }
+            this.b = (byte) 2;
+        }
     }
 }

@@ -1,3 +1,4 @@
 package defpackage;
-public final class jj7 extends cnb {
+public interface jj7 {
+    void run(long j);
 }

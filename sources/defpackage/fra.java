@@ -1,21 +1,45 @@
 package defpackage;
-public final class fra extends dzb {
-    public final short c;
-    public final short d;
+public final class fra implements va6, m7 {
+    public final hra a;
 
-    public fra(dzb dzbVar, int i, int i2) {
-        super(dzbVar);
-        this.c = (short) i;
-        this.d = (short) i2;
+    public fra(hra hraVar) {
+        this.a = hraVar;
     }
 
     @Override
-    public final void a(bk0 bk0Var, byte[] bArr) {
-        bk0Var.b(this.c, this.d);
+    public final void K() {
+        hra hraVar = this.a;
+        hraVar.d();
+        hraVar.a.invalidate();
     }
 
-    public final String toString() {
-        short s = this.d;
-        return "<" + Integer.toBinaryString((this.c & ((1 << s) - 1)) | (1 << s) | (1 << s)).substring(1) + '>';
+    @Override
+    public final void k(int i) {
+        d6 d6Var = this.a.a.k0;
+        if (d6Var != null) {
+            d6Var.b(i);
+        }
+    }
+
+    @Override
+    public final boolean q() {
+        return false;
+    }
+
+    @Override
+    public final boolean r(float f) {
+        return false;
+    }
+
+    @Override
+    public final void d() {
+    }
+
+    @Override
+    public final void l(boolean z) {
+    }
+
+    @Override
+    public final void u() {
     }
 }

@@ -1,22 +1,55 @@
 package defpackage;
-public final class ry5 extends su4 implements iu4 {
-    public static final ry5 a = new su4(3, uy5.class, "onAwaitInternalRegFunc", "onAwaitInternalRegFunc(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
+public final class ry5 extends y1 {
+    public final qy5 a = new ym6();
+    public final StringBuilder b = new StringBuilder();
+    public final int c;
+
+    public ry5(int i) {
+        this.c = i;
+    }
 
     @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        Object v;
-        uy5 uy5Var = (uy5) obj;
-        if (obj2 == null) {
-            int i = uy5.c;
-            do {
-                v = uy5Var.v();
-                if (!(v instanceof gs5)) {
-                    throw null;
+    public final void a(CharSequence charSequence) {
+        StringBuilder sb = this.b;
+        sb.append(charSequence);
+        sb.append('\n');
+    }
+
+    @Override
+    public final void d() {
+        this.a.g = this.b.toString();
+    }
+
+    @Override
+    public final el0 e() {
+        return this.a;
+    }
+
+    @Override
+    public final hm2 h(nr3 nr3Var) {
+        int i;
+        int i2 = nr3Var.e;
+        String str = nr3Var.a;
+        int length = str.length();
+        if (nr3Var.g < 4) {
+            int i3 = i2;
+            while (true) {
+                if (i3 < length) {
+                    if ('$' != str.charAt(i3)) {
+                        i = i3 - i2;
+                        break;
+                    }
+                    i3++;
+                } else {
+                    i = length - i2;
+                    break;
                 }
-            } while (uy5Var.K(v) < 0);
-            fwe.c(uy5Var, true, new oy5(uy5Var));
-            throw null;
+            }
+            int i4 = this.c;
+            if (i == i4 && a2f.b(' ', str, i2 + i4, length) == length) {
+                return new hm2(-1, -1, true);
+            }
         }
-        throw new ClassCastException();
+        return hm2.a(nr3Var.b);
     }
 }

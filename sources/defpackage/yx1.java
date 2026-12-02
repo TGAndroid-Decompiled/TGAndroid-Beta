@@ -1,18 +1,26 @@
 package defpackage;
 
-import android.view.ViewTreeObserver;
-public final class yx1 implements ViewTreeObserver.OnDrawListener {
-    public final wqa a;
-    public final xca b;
-
-    public yx1(wqa wqaVar, xca xcaVar) {
-        this.a = wqaVar;
-        this.b = xcaVar;
-    }
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class yx1 extends View.AccessibilityDelegate {
+    public final byte a = 1;
 
     @Override
-    public final void onDraw() {
-        wqa wqaVar = this.a;
-        wqaVar.post(new co1(this, wqaVar, this.b, (byte) 10));
+    public final void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 0:
+                super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
+                accessibilityNodeInfo.setClassName("android.widget.ImageButton");
+                accessibilityNodeInfo.setClickable(true);
+                accessibilityNodeInfo.setLongClickable(true);
+                return;
+            default:
+                super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
+                if (view.isEnabled()) {
+                    accessibilityNodeInfo.addAction(16);
+                    return;
+                }
+                return;
+        }
     }
 }

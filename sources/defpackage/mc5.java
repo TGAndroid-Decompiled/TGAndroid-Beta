@@ -1,69 +1,83 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class mc5 extends toe {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final pc5 c;
+import android.graphics.Canvas;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.ui.LaunchActivity;
+public final class mc5 extends mc9 {
+    public final LongSparseIntArray f3;
+    public final ed5 g3;
 
-    public mc5(pc5 pc5Var, ArrayList arrayList, ArrayList arrayList2) {
-        this.c = pc5Var;
-        this.a = arrayList;
-        this.b = arrayList2;
+    public mc5(ed5 ed5Var, LaunchActivity launchActivity) {
+        super(launchActivity, null);
+        this.g3 = ed5Var;
+        this.f3 = new LongSparseIntArray();
     }
 
     @Override
-    public final boolean a(int i, int i2) {
-        return true;
+    public final void dispatchDraw(android.graphics.Canvas r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mc5.dispatchDraw(android.graphics.Canvas):void");
     }
 
     @Override
-    public final boolean b(int i, int i2) {
-        TLRPC.GroupCallParticipant groupCallParticipant;
-        TLRPC.GroupCallParticipant groupCallParticipant2;
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        pc5 pc5Var = this.c;
-        if (i < size && i2 < pc5Var.e.size()) {
-            return ((zd2) arrayList.get(i)).equals(pc5Var.e.get(i2));
-        }
-        int size2 = i - arrayList.size();
-        ArrayList arrayList2 = pc5Var.e;
-        ArrayList arrayList3 = pc5Var.e;
-        ArrayList arrayList4 = pc5Var.f;
-        int size3 = i2 - arrayList2.size();
-        ArrayList arrayList5 = this.b;
-        if (size3 >= 0 && size3 < arrayList4.size() && size2 >= 0 && size2 < arrayList5.size()) {
-            if (z77.B1(((TLRPC.GroupCallParticipant) arrayList5.get(size2)).peer) == z77.B1(((TLRPC.GroupCallParticipant) arrayList4.get(size3)).peer)) {
-                return true;
-            }
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.g3.I4) {
             return false;
         }
-        if (i < arrayList.size()) {
-            groupCallParticipant = ((zd2) arrayList.get(i)).a;
-        } else {
-            groupCallParticipant = (TLRPC.GroupCallParticipant) arrayList5.get(size2);
-        }
-        if (i2 < arrayList3.size()) {
-            groupCallParticipant2 = ((zd2) arrayList3.get(i2)).a;
-        } else {
-            groupCallParticipant2 = (TLRPC.GroupCallParticipant) arrayList4.get(size3);
-        }
-        if (z77.B1(groupCallParticipant.peer) == z77.B1(groupCallParticipant2.peer)) {
-            return true;
-        }
-        return false;
+        return super.drawChild(canvas, view, j);
     }
 
     @Override
-    public final int c() {
-        pc5 pc5Var = this.c;
-        return pc5Var.f.size() + pc5Var.e.size();
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        super.onLayout(z, i, i2, i3, i4);
+        uc5 uc5Var = this.g3.M1;
+        HashSet hashSet = uc5Var.I;
+        ed5 ed5Var = uc5Var.L;
+        HashSet hashSet2 = uc5Var.H;
+        if (uc5Var.G == null) {
+            hashSet2.clear();
+            hashSet2.addAll(uc5Var.q);
+            hashSet.clear();
+            hashSet.addAll(uc5Var.p);
+            uc5Var.J = 0.0f;
+            uc5Var.K = Float.MAX_VALUE;
+            if (hashSet2.isEmpty() && hashSet.isEmpty()) {
+                return;
+            }
+            mc5 mc5Var = ed5Var.F1;
+            int childCount = mc5Var.getChildCount();
+            for (int i6 = 0; i6 < childCount; i6++) {
+                View childAt = mc5Var.getChildAt(i6);
+                pd9 H = mc5Var.H(childAt);
+                if (H != null && (i5 = H.f) != 3 && i5 != 4 && i5 != 5 && i5 != 7 && !hashSet2.contains(H)) {
+                    uc5Var.J = Math.max(uc5Var.J, childAt.getY() + childAt.getMeasuredHeight());
+                    uc5Var.K = Math.min(uc5Var.K, Math.max(0.0f, childAt.getY()));
+                }
+            }
+            uc5Var.F = 0.0f;
+            mc5Var.invalidate();
+        }
     }
 
     @Override
-    public final int d() {
-        return this.b.size() + this.a.size();
+    public final void setVisibility(int i) {
+        boolean z;
+        if (getVisibility() != i) {
+            for (int i2 = 0; i2 < getChildCount(); i2++) {
+                View childAt = getChildAt(i2);
+                if (childAt instanceof ld5) {
+                    ld5 ld5Var = (ld5) childAt;
+                    if (childAt.isAttachedToWindow() && i == 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    this.g3.z0(ld5Var, z);
+                }
+            }
+        }
+        super.setVisibility(i);
     }
 }

@@ -1,10 +1,12 @@
 package defpackage;
-public final class ws2 extends ys2 {
-    public boolean d;
+public final class ws2 {
+    public final ph0 a;
+    public final us2 b;
+    public final vs2 c;
 
-    public final xs2 u(mt2 mt2Var) {
-        xs2 xs2Var = new xs2(this.a, s(), this.d);
-        q(mt2Var, xs2Var);
-        return xs2Var;
+    public ws2(ph0 ph0Var, us2 us2Var, vs2 vs2Var) {
+        this.a = ph0Var;
+        this.b = us2Var;
+        this.c = vs2Var;
     }
 }

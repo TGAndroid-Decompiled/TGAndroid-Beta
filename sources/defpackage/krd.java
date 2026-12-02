@@ -1,18 +1,26 @@
 package defpackage;
+public final class krd extends znd {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class krd {
-    public static final int a = 0;
-
-    static {
-        krd.class.getClassLoader();
+    public krd(int i, Object[] objArr) {
+        super((byte) 1);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    @Override
+    public final Object get(int i) {
+        agf.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

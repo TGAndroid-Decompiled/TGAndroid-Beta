@@ -1,39 +1,43 @@
 package defpackage;
 
-import android.os.Handler;
-import j$.util.Objects;
-public final class as9 implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class as9 extends AnimatorListenerAdapter {
     public final byte a;
-    public final ks9 b;
-    public final wt9 c;
-    public final long d;
+    public final bs9 b;
 
-    public as9(ks9 ks9Var, wt9 wt9Var, long j, byte b) {
+    public as9(bs9 bs9Var, byte b) {
         this.a = b;
-        this.b = ks9Var;
-        this.c = wt9Var;
-        this.d = j;
+        this.b = bs9Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        bs9 bs9Var = this.b;
+        switch (b) {
             case 0:
-                ks9 ks9Var = this.b;
-                ks9Var.c.post(new as9(ks9Var, this.c, this.d, (byte) 1));
+                if (bs9Var.h != null) {
+                    bs9Var.h = null;
+                    bs9Var.e = 0.0f;
+                    bs9Var.g();
+                    bs9Var.n.e();
+                    qk3 qk3Var = bs9Var.a;
+                    if (qk3Var != null) {
+                        qk3Var.onPause();
+                        bs9Var.a.onFragmentDestroy();
+                        bs9Var.removeAllViews();
+                        bs9Var.a = null;
+                        es7.e().k(272, new Object[0]);
+                    }
+                    bs9Var.d(false);
+                    return;
+                }
                 return;
             default:
-                ks9 ks9Var2 = this.b;
-                wt9 wt9Var = this.c;
-                long j = this.d;
-                if (ks9Var2.U && ks9Var2.F == wt9Var) {
-                    os9 os9Var = ks9Var2.j;
-                    os9Var.b("camera switch first preview frame: path=DUAL_ACTIVE, totalElapsedMs=" + ks9.x(j));
-                    du9 du9Var = (du9) ks9Var2.k.b;
-                    Handler handler = du9Var.i;
-                    th4 th4Var = du9Var.d;
-                    Objects.requireNonNull(th4Var);
-                    handler.post(new v89(th4Var, (byte) 22));
+                if (bs9Var.h != null) {
+                    bs9Var.h = null;
+                    bs9Var.d(true);
                     return;
                 }
                 return;

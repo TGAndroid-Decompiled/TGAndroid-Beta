@@ -1,18 +1,28 @@
 package defpackage;
 
-import java.util.List;
-public interface k94 {
-    k94 a();
+import android.content.Context;
+import android.view.View;
+public final class k94 extends bec {
+    static {
+        bec.h(new bec());
+    }
 
-    int b(l94 l94Var, h21 h21Var);
+    public static cec i(String str, CharSequence charSequence, int i) {
+        cec L = cec.L(k94.class);
+        L.b = false;
+        L.A = i;
+        L.m = str;
+        L.n = charSequence;
+        return L;
+    }
 
-    boolean c(l94 l94Var);
+    @Override
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        ((l94) view).a(cecVar.A, cecVar.m, cecVar.n);
+    }
 
-    void d(long j, long j2);
-
-    List e();
-
-    void f(m94 m94Var);
-
-    void release();
+    @Override
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new l94(0, stbVar, context);
+    }
 }

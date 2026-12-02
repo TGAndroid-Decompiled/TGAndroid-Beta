@@ -1,116 +1,159 @@
 package defpackage;
 
-import android.view.KeyEvent;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.GradientDrawable;
+import android.view.View;
 import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class lr0 extends r85 {
-    public final byte Q;
-    public final KeyEvent.Callback R;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import java.util.ArrayList;
+import java.util.Iterator;
+import org.telegram.tgnet.TLRPC;
+public abstract class lr0 extends LinearLayout implements zs5, gg9 {
+    public final stb a;
+    public final FrameLayout b;
+    public TLRPC.TL_replyKeyboardMarkup c;
+    public ir0 d;
+    public int e;
+    public boolean f;
+    public int h;
+    public final ArrayList n;
+    public final ScrollView r;
+    public int s;
+    public final GradientDrawable w;
+    public int x;
+    public final hg9 y;
 
-    public lr0(u9b u9bVar) {
-        super(5);
-        this.Q = (byte) 4;
-        this.R = u9bVar;
+    public lr0(Context context, stb stbVar) {
+        super(context);
+        this.n = new ArrayList();
+        this.w = new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, null);
+        this.y = new hg9(this, j63.h, 320L);
+        this.a = stbVar;
+        setOrientation(1);
+        ScrollView scrollView = new ScrollView(context);
+        this.r = scrollView;
+        scrollView.setClipToPadding(false);
+        addView(scrollView);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.b = frameLayout;
+        scrollView.addView(frameLayout);
+        c();
     }
 
     @Override
-    public final boolean X0() {
-        switch (this.Q) {
-            case 4:
-                if (((u9b) this.R).M1 != null && ue6.a0) {
-                    return true;
+    public final void a(int i) {
+        if (this.s == i) {
+            return;
+        }
+        this.s = i;
+        ScrollView scrollView = this.r;
+        if (scrollView.getPaddingBottom() != i) {
+            scrollView.setPadding(0, 0, 0, i);
+        }
+        invalidate();
+    }
+
+    public final void c() {
+        ol.v3(this.r, xtb.v0(xtb.zf, this.a));
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.n;
+            if (i < arrayList.size()) {
+                ((jr0) arrayList.get(i)).a();
+                i++;
+            } else {
+                invalidate();
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float R0 = ol.R0(this.s);
+        if (R0 > 0.0f) {
+            int p1 = xtb.p1(R0, xtb.v0(xtb.zf, this.a));
+            int i = this.x;
+            GradientDrawable gradientDrawable = this.w;
+            if (i != p1) {
+                gradientDrawable.setColors(new int[]{p1, xtb.p1(0.66f, p1), lo2.o(p1, 0)});
+                this.x = p1;
+            }
+            gradientDrawable.setBounds(0, getMeasuredHeight() - this.s, getMeasuredWidth(), getMeasuredHeight());
+            gradientDrawable.draw(canvas);
+        }
+    }
+
+    @Override
+    public final void e(hg9 hg9Var) {
+        Iterator it = this.y.iterator();
+        while (it.hasNext()) {
+            wa6 wa6Var = (wa6) it.next();
+            float c = wa6Var.c();
+            Object obj = wa6Var.a;
+            float S1 = ol.S1(0.7f, 1.0f, c);
+            ((kr0) obj).setAlpha(c);
+            ((kr0) obj).setScaleX(S1);
+            ((kr0) obj).setScaleY(S1);
+        }
+    }
+
+    public int getKeyboardHeight() {
+        TLRPC.TL_replyKeyboardMarkup tL_replyKeyboardMarkup = this.c;
+        if (tL_replyKeyboardMarkup == null) {
+            return 0;
+        }
+        if (this.f) {
+            return this.e;
+        }
+        int M = ol.M(this.h) * tL_replyKeyboardMarkup.rows.size();
+        return dn9.y(4.0f, this.c.rows.size() - 1, ol.M(16.0f) + M);
+    }
+
+    public void setButtons(org.telegram.tgnet.TLRPC.TL_replyKeyboardMarkup r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lr0.setButtons(org.telegram.tgnet.TLRPC$TL_replyKeyboardMarkup):void");
+    }
+
+    public void setDelegate(ir0 ir0Var) {
+        this.d = ir0Var;
+    }
+
+    public void setPanelHeight(int i) {
+        TLRPC.TL_replyKeyboardMarkup tL_replyKeyboardMarkup;
+        int max;
+        this.e = i;
+        if (this.f && (tL_replyKeyboardMarkup = this.c) != null && !tL_replyKeyboardMarkup.rows.isEmpty()) {
+            if (!this.f) {
+                max = 44;
+            } else {
+                max = (int) Math.max(44.0f, (((this.e - ol.M(16.0f)) - (ol.M(4.0f) * (this.c.rows.size() - 1))) / this.c.rows.size()) / ol.p);
+            }
+            this.h = max;
+            int M = ol.M(max);
+            Iterator it = this.y.iterator();
+            while (it.hasNext()) {
+                wa6 wa6Var = (wa6) it.next();
+                int childCount = ((kr0) wa6Var.a).getChildCount();
+                for (int i2 = 0; i2 < childCount; i2++) {
+                    View childAt = ((kr0) wa6Var.a).getChildAt(i2);
+                    LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) childAt.getLayoutParams();
+                    if (layoutParams.height != M) {
+                        layoutParams.height = M;
+                        childAt.setLayoutParams(layoutParams);
+                    }
                 }
-                return false;
-            default:
-                return super.X0();
+            }
         }
     }
 
     @Override
-    public final void a0(qi2 qi2Var, wc9 wc9Var) {
-        switch (this.Q) {
-            case 3:
-                super.a0(qi2Var, wc9Var);
-                yv4 yv4Var = (yv4) this.R;
-                if (yv4Var.V) {
-                    yv4Var.V = false;
-                    yv4Var.a();
-                    return;
-                }
-                return;
-            default:
-                super.a0(qi2Var, wc9Var);
-                return;
-        }
+    public final void b(float f) {
     }
 
     @Override
-    public final boolean e() {
-        switch (this.Q) {
-            case 2:
-                if (!((ChatAttachAlertPhotoLayout) this.R).b1 && super.e()) {
-                    return true;
-                }
-                return false;
-            default:
-                return super.e();
-        }
-    }
-
-    @Override
-    public final int n0(int i, qi2 qi2Var, wc9 wc9Var) {
-        switch (this.Q) {
-            case 0:
-                if (((rr0) this.R).b) {
-                    i = 0;
-                }
-                return super.n0(i, qi2Var, wc9Var);
-            default:
-                return super.n0(i, qi2Var, wc9Var);
-        }
-    }
-
-    @Override
-    public final void u0(RecyclerView recyclerView, wc9 wc9Var, int i) {
-        switch (this.Q) {
-            case 1:
-                f32 f32Var = new f32(this, recyclerView.getContext());
-                f32Var.a = i;
-                v0(f32Var);
-                return;
-            case 2:
-                m62 m62Var = new m62(this, recyclerView.getContext());
-                m62Var.a = i;
-                v0(m62Var);
-                return;
-            default:
-                super.u0(recyclerView, wc9Var, i);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean x0() {
-        switch (this.Q) {
-            case 0:
-            case 1:
-            case 2:
-                return false;
-            default:
-                return super.x0();
-        }
-    }
-
-    public lr0(FrameLayout frameLayout, byte b) {
-        super(3);
-        this.Q = b;
-        this.R = frameLayout;
-    }
-
-    public lr0(x12 x12Var, int i, byte b) {
-        super(i);
-        this.Q = b;
-        this.R = x12Var;
+    public final void d() {
     }
 }

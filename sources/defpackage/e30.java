@@ -1,107 +1,174 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
-import java.io.File;
-import java.util.HashMap;
-import java.util.HashSet;
-public final class e30 {
-    public final r30 b;
-    public boolean g;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
+public final class e30 extends lc9 {
+    public final Activity c;
+    public ArrayList d = new ArrayList();
+    public String e;
+    public c30 f;
     public boolean h;
-    public boolean i;
-    public final Handler a = new Handler(Looper.getMainLooper());
-    public final Object c = new Object();
-    public final HashMap d = new HashMap();
-    public final HashSet e = new HashSet();
-    public int f = 1;
+    public final f30 n;
 
-    public e30(Context context, File file, xq6 xq6Var) {
-        m30 m30Var = new m30(context, (byte) 0);
-        m30Var.c = file;
-        o30 o30Var = (o30) lnd.c.a();
-        if (o30Var != null) {
-            m30Var.d = o30Var;
-            m30Var.a = false;
-            m30Var.e = new t07(this, xq6Var, (byte) 5);
-            m30Var.f = new ni2(this, xq6Var, false, (byte) 6);
-            m30Var.g = new kpf((byte) 13);
-            this.b = new r30(m30Var);
-            return;
-        }
-        te6.i("Noise suppression mode is required");
-        throw null;
+    public e30(f30 f30Var, Activity activity) {
+        this.n = f30Var;
+        this.c = activity;
     }
 
-    public final boolean a() {
-        r30 r30Var = this.b;
-        r30Var.getClass();
-        r30.q();
-        w20 w20Var = null;
-        byte[] bArr = null;
-        w20Var = null;
-        w20Var = null;
-        w20Var = null;
-        w20Var = null;
-        if (r30Var.G == 5 && r30Var.z != null && r30Var.r == 0 && r30Var.s == r30Var.j()) {
-            r30Var.p();
-            p30 p30Var = r30Var.z;
-            long j = r30Var.j();
-            long length = p30Var.b.length();
-            r30Var.a(p30Var, length);
-            synchronized (r30Var.l) {
-                if (p30Var.d && !p30Var.e) {
-                    p30Var.e = true;
-                    r30Var.k.execute(new f30(r30Var, p30Var, length, j, (byte) 0));
-                    File file = p30Var.b;
-                    byte[] bArr2 = r30Var.B;
-                    if (bArr2 != null) {
-                        bArr = (byte[]) bArr2.clone();
-                    }
-                    r30Var.C = new w20(file, j, bArr);
-                    r30Var.s(8);
-                    r30Var.c();
-                    r30Var.t();
-                    r30Var.l("detached_preview");
-                    w20Var = r30Var.C;
-                }
-            }
-        }
-        if (w20Var == null) {
+    @Override
+    public final boolean D(pd9 pd9Var) {
+        if (this.n.k2 && pd9Var.b() == 0) {
             return false;
         }
-        this.b.o();
-        this.h = true;
         return true;
     }
 
-    public final boolean b() {
-        r30 r30Var = this.b;
-        r30Var.getClass();
-        r30.q();
-        if (r30Var.e().a == 5) {
-            return true;
+    public final void E(String str) {
+        if (this.f != null) {
+            Utilities.g.a(this.f);
+            this.f = null;
         }
-        return false;
+        if (str == null) {
+            this.e = null;
+            this.d.clear();
+            f();
+            return;
+        }
+        uq3 uq3Var = Utilities.g;
+        c30 c30Var = new c30(this, str, (byte) 0);
+        this.f = c30Var;
+        uq3Var.d(c30Var, 300L);
     }
 
-    public final boolean c() {
-        r30 r30Var = this.b;
-        r30Var.getClass();
-        r30.q();
-        if (r30Var.G != 1) {
-            return false;
+    @Override
+    public final int b() {
+        int size;
+        f30 f30Var = this.n;
+        boolean z = f30Var.k2;
+        if (f30Var.l1) {
+            size = this.d.size();
+        } else if (f30Var.m2.size() > 1) {
+            size = f30Var.m2.size();
+        } else {
+            return 0;
         }
-        File file = r30Var.b;
-        if ((file.isDirectory() || file.mkdirs()) && file.canWrite()) {
-            r30Var.h.b("start requested");
-            r30Var.d();
-            r30Var.s(2);
-            r30Var.u(0L, -1L, null);
-            return true;
+        return size + (z ? 1 : 0);
+    }
+
+    @Override
+    public final int d(int i) {
+        if (this.n.k2 && i == 0) {
+            return 1;
         }
-        r30Var.g(new IllegalStateException("Output directory is not writable: " + file));
-        return false;
+        return 0;
+    }
+
+    @Override
+    public final void f() {
+        boolean z;
+        boolean z2;
+        super.f();
+        f30 f30Var = this.n;
+        View view = f30Var.k1;
+        n20 n20Var = f30Var.n1;
+        int i = 0;
+        if (f30Var.m2.size() > 1) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z != this.h) {
+            if (f30Var.m2.size() > 1) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            this.h = z2;
+            if (z2) {
+                n20Var.setVisibility(0);
+                n20Var.setTranslationY(ol.q.y);
+                n20Var.animate().translationY(0.0f).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                    public final e30 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                        byte b = r2;
+                        e30 e30Var = this.b;
+                        switch (b) {
+                            case 0:
+                                e30Var.n.b.invalidate();
+                                return;
+                            default:
+                                e30Var.n.b.invalidate();
+                                return;
+                        }
+                    }
+                }).setDuration(420L).setInterpolator(j63.h).start();
+            } else {
+                n20Var.animate().translationY(ol.q.y).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
+                    public final e30 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                        byte b = r2;
+                        e30 e30Var = this.b;
+                        switch (b) {
+                            case 0:
+                                e30Var.n.b.invalidate();
+                                return;
+                            default:
+                                e30Var.n.b.invalidate();
+                                return;
+                        }
+                    }
+                }).setDuration(420L).setInterpolator(j63.h).withEndAction(new e00(this, (byte) 4)).start();
+            }
+        }
+        int size = f30Var.m2.size();
+        i20 i20Var = f30Var.t1;
+        if (size > 1) {
+            vub.h(xtb.Ij, f30Var.H0, i20Var);
+            view.setVisibility(0);
+            n20Var.setPadding(0, n20Var.getPaddingTop(), 0, ol.M(231.0f));
+        } else {
+            vub.h(xtb.Ij, f30Var.H0, i20Var);
+            view.setVisibility(0);
+            n20Var.setPadding(0, n20Var.getPaddingTop(), 0, 0);
+        }
+        f30Var.q1.setVisibility((f30Var.m1 && f30Var.p1.b() == 0) ? 8 : 8);
+        f30Var.O0();
+    }
+
+    @Override
+    public final void t(defpackage.pd9 r10, int r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e30.t(pd9, int):void");
+    }
+
+    @Override
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        Activity activity = this.c;
+        int i2 = 1;
+        if (i == 1) {
+            h82 h82Var = new h82(activity, (byte) 3);
+            h82Var.setTag(-33024);
+            return new pd9(h82Var);
+        }
+        if (MediaController.y().D0 == null) {
+            i2 = 0;
+        }
+        return new pd9(new g30(i2, this.n.H0, activity));
     }
 }

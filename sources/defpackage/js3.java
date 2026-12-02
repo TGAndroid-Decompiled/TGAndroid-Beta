@@ -1,45 +1,21 @@
 package defpackage;
 
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-public abstract class js3 {
-    public static final int[] a = {16842912};
-    public static final int[] b = new int[0];
+import org.telegram.tgnet.TLRPC;
+public final class js3 implements Runnable {
+    public final byte a;
+    public final ms3 b;
+    public final TLRPC.Document c;
+    public final t87 d;
 
-    public static void a(Drawable drawable) {
-        String name = drawable.getClass().getName();
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 29 && i < 31 && "android.graphics.drawable.ColorStateListDrawable".equals(name)) {
-            int[] state = drawable.getState();
-            if (state != null && state.length != 0) {
-                drawable.setState(b);
-            } else {
-                drawable.setState(a);
-            }
-            drawable.setState(state);
-        }
+    public js3(ms3 ms3Var, TLRPC.Document document, t87 t87Var, byte b) {
+        this.a = b;
+        this.b = ms3Var;
+        this.c = document;
+        this.d = t87Var;
     }
 
-    public static PorterDuff.Mode b(int i, PorterDuff.Mode mode) {
-        if (i != 3) {
-            if (i != 5) {
-                if (i != 9) {
-                    switch (i) {
-                        case 14:
-                            return PorterDuff.Mode.MULTIPLY;
-                        case 15:
-                            return PorterDuff.Mode.SCREEN;
-                        case 16:
-                            return PorterDuff.Mode.ADD;
-                        default:
-                            return mode;
-                    }
-                }
-                return PorterDuff.Mode.SRC_ATOP;
-            }
-            return PorterDuff.Mode.SRC_IN;
-        }
-        return PorterDuff.Mode.SRC_OVER;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.js3.run():void");
     }
 }

@@ -1,4 +1,3 @@
 package defpackage;
-public interface s27 {
-    Object m(b17 b17Var, a07 a07Var, int i);
+public final class s27 extends t27 {
 }

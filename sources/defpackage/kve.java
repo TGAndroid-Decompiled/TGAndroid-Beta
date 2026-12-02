@@ -1,7 +1,17 @@
 package defpackage;
-public final class kve extends oae {
-    public final void c() {
-        b();
-        vve.s((vve) this.b);
+public final class kve implements xv7 {
+    public static final kve a = new Object();
+
+    static {
+        utb.y(utb.p(qtd.class, new lrd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

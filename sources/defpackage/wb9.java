@@ -1,6 +1,3 @@
 package defpackage;
-public interface wb9 {
-    float getX();
-
-    float getY();
+public final class wb9 extends pd9 {
 }

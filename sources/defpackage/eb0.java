@@ -1,7 +1,29 @@
 package defpackage;
+public final class eb0 {
+    public String a;
+    public int b;
+    public String c;
+    public String d;
+    public long e;
+    public long f;
+    public String g;
+    public byte h;
 
-import java.util.regex.Pattern;
-public final class eb0 extends vs5 {
-    public static final Pattern e = Pattern.compile("^<([a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*)>");
-    public static final Pattern f = Pattern.compile("^<[a-zA-Z][a-zA-Z0-9.+-]{1,31}:[^<>\u0000- ]*>");
+    public final fb0 a() {
+        if (this.h == 3 && this.b != 0) {
+            return new fb0(this.a, this.b, this.c, this.d, this.e, this.f, this.g);
+        }
+        StringBuilder sb = new StringBuilder();
+        if (this.b == 0) {
+            sb.append(" registrationStatus");
+        }
+        if ((this.h & 1) == 0) {
+            sb.append(" expiresInSecs");
+        }
+        if ((this.h & 2) == 0) {
+            sb.append(" tokenCreationEpochInSecs");
+        }
+        knb.g(wt2.o("Missing required properties:", sb));
+        return null;
+    }
 }

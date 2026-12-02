@@ -1,48 +1,62 @@
 package defpackage;
-public final class ux implements g19 {
-    public final byte a;
 
-    public ux(int i) {
-        this.a = i;
+import android.content.Context;
+import android.graphics.Matrix;
+import android.widget.FrameLayout;
+public class ux extends FrameLayout {
+    public final tx a;
+    public float b;
+    public int c;
+    public boolean d;
+    public int e;
+    public final Matrix f;
+
+    public ux(Context context) {
+        super(context);
+        this.f = new Matrix();
+        this.c = 0;
+        this.a = new tx(this, (byte) 0);
     }
 
-    @Override
-    public final Class annotationType() {
-        return g19.class;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof g19) {
-                g19 g19Var = (g19) obj;
-                if (this.a == g19Var.tag() && f19.a.equals(g19Var.intEncoding())) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final void a(float f, int i) {
+        if (this.b != f) {
+            this.b = f;
+            this.e = i;
+            requestLayout();
         }
-        return true;
+    }
+
+    public float getAspectRatio() {
+        return this.b;
+    }
+
+    public int getResizeMode() {
+        return this.c;
+    }
+
+    public int getVideoRotation() {
+        return this.e;
     }
 
     @Override
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (f19.a.hashCode() ^ 2041407134);
+    public void onMeasure(int r11, int r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ux.onMeasure(int, int):void");
     }
 
-    @Override
-    public final f19 intEncoding() {
-        return f19.a;
+    public void setDrawingReady(boolean z) {
+        if (this.d == z) {
+            return;
+        }
+        this.d = z;
     }
 
-    @Override
-    public final int tag() {
-        return this.a;
+    public void setResizeMode(int i) {
+        if (this.c != i) {
+            this.c = i;
+            requestLayout();
+        }
     }
 
-    @Override
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + f19.a + ')';
+    public void setAspectRatioListener(sx sxVar) {
     }
 }

@@ -1,35 +1,75 @@
 package defpackage;
 
+import android.content.IntentFilter;
+import android.os.Bundle;
+import android.os.Parcelable;
 import java.util.ArrayList;
-public final class az6 implements Runnable {
-    public final byte a;
-    public final eo3 b;
-    public final hy6 c;
-    public final ArrayList d;
-    public final cz6 e;
+import java.util.HashSet;
+public final class az6 {
+    public final Bundle a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final HashSet d;
 
-    public az6(cz6 cz6Var, eo3 eo3Var, hy6 hy6Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.e = cz6Var;
-        this.b = eo3Var;
-        this.c = hy6Var;
-        this.d = arrayList;
+    public az6(String str, String str2) {
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = new HashSet();
+        Bundle bundle = new Bundle();
+        this.a = bundle;
+        if (str != null) {
+            bundle.putString("id", str);
+            if (str2 != null) {
+                bundle.putString("name", str2);
+                return;
+            } else {
+                h7d.j("name must not be null");
+                throw null;
+            }
+        }
+        h7d.j("id must not be null");
+        throw null;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        hy6 hy6Var = this.c;
-        cz6 cz6Var = this.e;
-        eo3 eo3Var = this.b;
-        switch (b) {
-            case 0:
-                eo3Var.N(cz6Var, hy6Var, arrayList);
+    public final void a(ArrayList arrayList) {
+        if (arrayList != null) {
+            if (!arrayList.isEmpty()) {
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    IntentFilter intentFilter = (IntentFilter) obj;
+                    if (intentFilter != null) {
+                        ArrayList arrayList2 = this.c;
+                        if (!arrayList2.contains(intentFilter)) {
+                            arrayList2.add(intentFilter);
+                        }
+                    }
+                }
                 return;
-            default:
-                eo3Var.N(cz6Var, hy6Var, arrayList);
-                return;
+            }
+            return;
         }
+        of6.i("filters must not be null");
+    }
+
+    public final bz6 b() {
+        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(this.c);
+        Bundle bundle = this.a;
+        bundle.putParcelableArrayList("controlFilters", arrayList);
+        bundle.putStringArrayList("groupMemberIds", new ArrayList<>(this.b));
+        bundle.putStringArrayList("allowedPackages", new ArrayList<>(this.d));
+        return new bz6(bundle);
+    }
+
+    public az6(bz6 bz6Var) {
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = new HashSet();
+        this.a = new Bundle(bz6Var.a);
+        this.b = bz6Var.c();
+        this.c = bz6Var.b();
+        this.d = bz6Var.a();
     }
 }

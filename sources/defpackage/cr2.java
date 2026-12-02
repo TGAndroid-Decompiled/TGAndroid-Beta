@@ -1,10 +1,34 @@
 package defpackage;
-public class cr2 extends RuntimeException {
-    public cr2(java.lang.String r5, android.os.Parcel r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cr2.<init>(java.lang.String, android.os.Parcel):void");
+
+import java.io.Serializable;
+public final class cr2 extends cz7 implements Serializable {
+    public final b23 a;
+
+    public cr2(b23 b23Var) {
+        this.a = b23Var;
     }
 
-    public cr2() {
-        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if ((obj instanceof cr2) && this.a == ((cr2) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

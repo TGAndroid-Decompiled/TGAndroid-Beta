@@ -1,46 +1,97 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class uk1 implements Iterator {
-    public final int a;
-    public boolean b;
-    public int c;
+import j$.util.Objects;
+public final class uk1 implements sk1 {
+    public final long a;
+    public final long b;
+    public final boolean c;
+    public final u26 d;
 
-    public uk1(char c, char c2) {
-        boolean z;
-        this.a = c2;
-        if (uu5.b(c, c2) <= 0) {
-            z = true;
+    public uk1(long j, long j2, boolean z, u26 u26Var) {
+        boolean z2;
+        if (j != -9223372036854775807L && j2 != -9223372036854775807L && j > j2) {
+            z2 = false;
         } else {
-            z = false;
+            z2 = true;
         }
-        this.b = z;
-        this.c = z ? c : c2;
+        w2f.f(z2);
+        this.a = j;
+        this.b = j2;
+        this.c = z;
+        this.d = u26Var;
     }
 
     @Override
-    public final boolean hasNext() {
-        return this.b;
+    public final dr4 a() {
+        return null;
     }
 
     @Override
-    public final Object next() {
-        int i = this.c;
-        if (i == this.a) {
-            if (this.b) {
-                this.b = false;
-            } else {
-                a95.m();
-                return null;
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && uk1.class == obj.getClass()) {
+                uk1 uk1Var = (uk1) obj;
+                if (this.a == uk1Var.a && this.b == uk1Var.b && this.c == uk1Var.c && Objects.equals(this.d, uk1Var.d)) {
+                    return true;
+                }
+                return false;
             }
-        } else {
-            this.c = i + 1;
+            return false;
         }
-        return Character.valueOf((char) i);
+        return true;
+    }
+
+    public final int hashCode() {
+        int i;
+        int b = (((rze.b(this.b) + ((rze.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
+        u26 u26Var = this.d;
+        if (u26Var != null) {
+            i = u26Var.hashCode();
+        } else {
+            i = 0;
+        }
+        return b + i;
+    }
+
+    public final String toString() {
+        Object valueOf;
+        String n;
+        String str;
+        StringBuilder sb = new StringBuilder("Chapter: startTimeMs=");
+        long j = this.a;
+        if (j == -9223372036854775807L) {
+            valueOf = "UNSET";
+        } else {
+            valueOf = Long.valueOf(j);
+        }
+        sb.append(valueOf);
+        long j2 = this.b;
+        String str2 = "";
+        if (j2 == -9223372036854775807L) {
+            n = "";
+        } else {
+            n = ny6.n(j2, ", endTimeMs=");
+        }
+        sb.append(n);
+        if (!this.c) {
+            str = "";
+        } else {
+            str = ", hidden";
+        }
+        sb.append(str);
+        u26 u26Var = this.d;
+        if (u26Var != null) {
+            str2 = ", title=" + u26Var;
+        }
+        sb.append(str2);
+        return sb.toString();
     }
 
     @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public final void b(ix6 ix6Var) {
     }
 }

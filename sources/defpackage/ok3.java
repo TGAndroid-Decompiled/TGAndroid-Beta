@@ -1,100 +1,190 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class ok3 extends Drawable {
-    public final byte a;
-    public Paint b;
-    public RectF c;
+import android.os.Bundle;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class ok3 implements rg5 {
+    public final pd a;
+    public final rl3 b;
 
-    public ok3(byte b) {
-        this.a = b;
-        switch (b) {
-            case 2:
-                this.c = new RectF();
-                this.b = new Paint(1);
-                return;
-            default:
-                return;
-        }
+    public ok3(rl3 rl3Var, pd pdVar) {
+        this.b = rl3Var;
+        this.a = pdVar;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                RectF rectF = this.c;
-                rectF.set(getBounds());
-                rectF.inset(0.0f, (rectF.height() - gl.M(28.0f)) / 2.0f);
-                canvas.drawRoundRect(rectF, gl.M(14.0f), gl.M(14.0f), this.b);
-                return;
-            case 1:
-                RectF rectF2 = this.c;
-                rectF2.set(0.0f, 0.0f, gl.M(30.0f), gl.M(30.0f));
-                canvas.drawRoundRect(rectF2, gl.O(8.0f), gl.O(8.0f), this.b);
-                return;
-            default:
-                RectF rectF3 = this.c;
-                rectF3.set(getBounds());
-                float height = rectF3.height() * 0.2f;
-                canvas.drawRoundRect(rectF3, height, height, this.b);
-                return;
-        }
-    }
+    public final void a(sg5 sg5Var, final long j) {
+        final e[] eVarArr = {sg5Var, null};
+        qic qicVar = new qic(this) {
+            public final ok3 b;
 
-    @Override
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return -2;
-            case 1:
-            default:
-                return -3;
-        }
-    }
+            {
+                this.b = this;
+            }
 
-    @Override
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(i);
-                return;
-            case 1:
-                this.b.setAlpha(i);
-                return;
-            default:
-                this.b.setAlpha(i);
-                return;
-        }
-    }
+            @Override
+            public final void a(Object obj) {
+                byte b = r5;
+                e[] eVarArr2 = eVarArr;
+                long j2 = j;
+                ok3 ok3Var = this.b;
+                Runnable runnable = (Runnable) obj;
+                switch (b) {
+                    case 0:
+                        rl3 rl3Var = ok3Var.b;
+                        Boolean bool = rl3Var.H.has_username;
+                        if (bool != null && bool.booleanValue()) {
+                            Bundle bundle = new Bundle();
+                            bundle.putInt("step", 1);
+                            bundle.putLong("chat_id", j2);
+                            bundle.putBoolean("forcePublic", rl3Var.H.has_username.booleanValue());
+                            hj1 hj1Var = new hj1(bundle);
+                            hj1Var.v0 = new ba2(runnable, (byte) 18);
+                            rl3Var.presentFragment(hj1Var);
+                            eVarArr2[1] = hj1Var;
+                            return;
+                        }
+                        runnable.run();
+                        return;
+                    default:
+                        rl3 rl3Var2 = ok3Var.b;
+                        rl3Var2.m5(rl3Var2.getMessagesController().M0(Long.valueOf(j2)), runnable, new ui3(ok3Var, eVarArr2, (byte) 4));
+                        return;
+                }
+            }
+        };
+        qic qicVar2 = new qic(this) {
+            public final ok3 b;
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return;
-            default:
-                this.b.setColorFilter(colorFilter);
-                return;
-        }
-    }
+            {
+                this.b = this;
+            }
 
-    private final void a(ColorFilter colorFilter) {
-    }
+            @Override
+            public final void a(Object obj) {
+                byte b = r5;
+                e[] eVarArr2 = eVarArr;
+                long j2 = j;
+                ok3 ok3Var = this.b;
+                Runnable runnable = (Runnable) obj;
+                switch (b) {
+                    case 0:
+                        rl3 rl3Var = ok3Var.b;
+                        Boolean bool = rl3Var.H.has_username;
+                        if (bool != null && bool.booleanValue()) {
+                            Bundle bundle = new Bundle();
+                            bundle.putInt("step", 1);
+                            bundle.putLong("chat_id", j2);
+                            bundle.putBoolean("forcePublic", rl3Var.H.has_username.booleanValue());
+                            hj1 hj1Var = new hj1(bundle);
+                            hj1Var.v0 = new ba2(runnable, (byte) 18);
+                            rl3Var.presentFragment(hj1Var);
+                            eVarArr2[1] = hj1Var;
+                            return;
+                        }
+                        runnable.run();
+                        return;
+                    default:
+                        rl3 rl3Var2 = ok3Var.b;
+                        rl3Var2.m5(rl3Var2.getMessagesController().M0(Long.valueOf(j2)), runnable, new ui3(ok3Var, eVarArr2, (byte) 4));
+                        return;
+                }
+            }
+        };
+        pd pdVar = this.a;
+        Utilities.u(0, qicVar, qicVar2, new oac(this, pdVar, j, (byte) 2), new qic(this) {
+            public final ok3 b;
 
-    private final void b(ColorFilter colorFilter) {
-    }
+            {
+                this.b = this;
+            }
 
-    public ok3(int i) {
-        this.a = (byte) 1;
-        Paint paint = new Paint();
-        this.b = paint;
-        this.c = new RectF();
-        paint.setAlpha(45);
-        paint.setColor(i);
+            @Override
+            public final void a(Object obj) {
+                boolean z;
+                byte b = r4;
+                ok3 ok3Var = this.b;
+                switch (b) {
+                    case 0:
+                        Runnable runnable = (Runnable) obj;
+                        rl3 rl3Var = ok3Var.b;
+                        if (rl3Var.H.bot_admin_rights != null) {
+                            TLRPC.User X1 = rl3Var.getMessagesController().X1(Long.valueOf(rl3Var.I));
+                            zg7 messagesController = rl3Var.getMessagesController();
+                            TLRPC.RequestPeerType requestPeerType = rl3Var.H;
+                            TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.bot_admin_rights;
+                            Boolean bool = requestPeerType.bot_participant;
+                            if (bool != null && bool.booleanValue()) {
+                                z = false;
+                            } else {
+                                z = true;
+                            }
+                            boolean z2 = z;
+                            messagesController.c5(j, X1, tL_chatAdminRights, null, false, rl3Var, z2, true, null, runnable, new ae(runnable, (byte) 14));
+                            return;
+                        }
+                        runnable.run();
+                        return;
+                    default:
+                        Runnable runnable2 = (Runnable) obj;
+                        rl3 rl3Var2 = ok3Var.b;
+                        if (rl3Var2.H.user_admin_rights != null) {
+                            zg7 messagesController2 = rl3Var2.getMessagesController();
+                            long j2 = j;
+                            rl3Var2.getMessagesController().c5(j2, ygc.h(rl3Var2.getAccountInstance().a).f(), gf2.p0(messagesController2.M0(Long.valueOf(j2)).admin_rights, rl3Var2.H.user_admin_rights), null, false, rl3Var2, false, true, null, runnable2, new ae(runnable2, (byte) 13));
+                            return;
+                        }
+                        runnable2.run();
+                        return;
+                }
+            }
+        }, new qic(this) {
+            public final ok3 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(Object obj) {
+                boolean z;
+                byte b = r4;
+                ok3 ok3Var = this.b;
+                switch (b) {
+                    case 0:
+                        Runnable runnable = (Runnable) obj;
+                        rl3 rl3Var = ok3Var.b;
+                        if (rl3Var.H.bot_admin_rights != null) {
+                            TLRPC.User X1 = rl3Var.getMessagesController().X1(Long.valueOf(rl3Var.I));
+                            zg7 messagesController = rl3Var.getMessagesController();
+                            TLRPC.RequestPeerType requestPeerType = rl3Var.H;
+                            TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.bot_admin_rights;
+                            Boolean bool = requestPeerType.bot_participant;
+                            if (bool != null && bool.booleanValue()) {
+                                z = false;
+                            } else {
+                                z = true;
+                            }
+                            boolean z2 = z;
+                            messagesController.c5(j, X1, tL_chatAdminRights, null, false, rl3Var, z2, true, null, runnable, new ae(runnable, (byte) 14));
+                            return;
+                        }
+                        runnable.run();
+                        return;
+                    default:
+                        Runnable runnable2 = (Runnable) obj;
+                        rl3 rl3Var2 = ok3Var.b;
+                        if (rl3Var2.H.user_admin_rights != null) {
+                            zg7 messagesController2 = rl3Var2.getMessagesController();
+                            long j2 = j;
+                            rl3Var2.getMessagesController().c5(j2, ygc.h(rl3Var2.getAccountInstance().a).f(), gf2.p0(messagesController2.M0(Long.valueOf(j2)).admin_rights, rl3Var2.H.user_admin_rights), null, false, rl3Var2, false, true, null, runnable2, new ae(runnable2, (byte) 13));
+                            return;
+                        }
+                        runnable2.run();
+                        return;
+                }
+            }
+        }, new qac(this, pdVar, j, eVarArr, (byte) 3));
     }
 }

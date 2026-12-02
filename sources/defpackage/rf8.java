@@ -1,22 +1,16 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.Drawable;
 import org.telegram.ui.PhotoViewer;
-public final class rf8 extends u9b {
-    public final sf8 m2;
-
-    public rf8(sf8 sf8Var, Context context, Object obj, TLObject tLObject, atb atbVar) {
-        super(context, obj, tLObject, atbVar);
-        this.m2 = sf8Var;
-    }
-
+public final class rf8 implements ValueAnimator.AnimatorUpdateListener {
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        PhotoViewer photoViewer = this.m2.b;
-        if (photoViewer.U3 == this) {
-            photoViewer.U3 = null;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        x21 x21Var;
+        Drawable[] drawableArr = PhotoViewer.e9;
+        t31 t31Var = t31.x;
+        if (t31Var != null && (x21Var = t31Var.e) != null) {
+            x21Var.updatePosition();
         }
     }
 }

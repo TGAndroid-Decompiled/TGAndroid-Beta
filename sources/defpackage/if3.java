@@ -1,6 +1,4 @@
 package defpackage;
-
-import java.util.concurrent.ScheduledFuture;
 public interface if3 {
-    ScheduledFuture a(l25 l25Var);
+    te9 l(int i, r7c r7cVar, int[] iArr);
 }

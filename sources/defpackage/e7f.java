@@ -1,44 +1,23 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import java.util.Date;
+import org.json.JSONObject;
 public abstract class e7f {
-    public static long a;
-    public static Method b;
-
-    public static void a(String str) {
-        if (str.length() > 127) {
-            str = str.substring(0, 127);
+    public static ys9 a(String str) {
+        String str2;
+        JSONObject jSONObject = new JSONObject(str);
+        String a = d6f.a(jSONObject.getString("id"));
+        long j = jSONObject.getLong("created");
+        jSONObject.getBoolean("livemode");
+        if ("card".equals(d6f.a(jSONObject.getString("type")))) {
+            str2 = "card";
+        } else {
+            str2 = null;
         }
-        Trace.beginSection(str);
-    }
-
-    public static boolean b() {
-        if (Build.VERSION.SDK_INT >= 29) {
-            return r6c.a();
-        }
-        try {
-            Method method = b;
-            if (method == null) {
-                a = Trace.class.getField("TRACE_TAG_APP").getLong(null);
-                method = Trace.class.getMethod("isTagEnabled", Long.TYPE);
-                b = method;
-            }
-            return ((Boolean) method.invoke(null, Long.valueOf(a))).booleanValue();
-        } catch (Exception e) {
-            if (e instanceof InvocationTargetException) {
-                Throwable cause = e.getCause();
-                if (!(cause instanceof RuntimeException)) {
-                    rmb.h(cause);
-                    return false;
-                }
-                throw ((RuntimeException) cause);
-            }
-            Log.v("Trace", "Unable to call isTagEnabled via reflection", e);
-            return false;
-        }
+        Boolean valueOf = Boolean.valueOf(jSONObject.getBoolean("used"));
+        JSONObject jSONObject2 = jSONObject.getJSONObject("card");
+        zd1 zd1Var = new zd1(null, Integer.valueOf(jSONObject2.getInt("exp_month")), Integer.valueOf(jSONObject2.getInt("exp_year")), null, d6f.a(jSONObject2.optString("name")), d6f.a(jSONObject2.optString("address_line1")), d6f.a(jSONObject2.optString("address_line2")), d6f.a(jSONObject2.optString("address_city")), d6f.a(jSONObject2.optString("address_state")), d6f.a(jSONObject2.optString("address_zip")), d6f.a(jSONObject2.optString("address_country")), h6f.a(d6f.a(jSONObject2.optString("brand"))), d6f.a(jSONObject2.optString("last4")), d6f.a(jSONObject2.optString("fingerprint")), h6f.b(d6f.a(jSONObject2.optString("funding"))), d6f.a(jSONObject2.optString("country")), d6f.a(jSONObject2.optString("currency")));
+        new Date(j * 1000);
+        return new ys9(a, valueOf, zd1Var, str2);
     }
 }

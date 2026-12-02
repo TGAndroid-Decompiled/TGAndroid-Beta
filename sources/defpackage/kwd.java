@@ -1,17 +1,27 @@
 package defpackage;
-public final class kwd implements hv7 {
-    public static final kwd a = new Object();
+
+import java.util.concurrent.Executor;
+public final class kwd implements Executor {
+    public static final kwd a;
+    public static final kwd[] b;
 
     static {
-        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)), 4)), 5)));
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        b = new kwd[]{r0};
+    }
+
+    public static kwd[] values() {
+        return (kwd[]) b.clone();
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void execute(Runnable runnable) {
+        runnable.run();
+    }
+
+    @Override
+    public final String toString() {
+        return "MoreExecutors.directExecutor()";
     }
 }

@@ -1,73 +1,38 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-import java.util.ArrayList;
-public final class rj1 extends tnc {
-    public final Activity a;
-    public final int b;
-    public final int c;
-    public final atb d;
-    public final ArrayList e = new ArrayList();
-    public final sj1 f;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class rj1 implements Runnable {
+    public final byte a;
+    public final jk1 b;
+    public final p7b c;
+    public final TwoStepVerificationActivity d;
 
-    public rj1(sj1 sj1Var, Activity activity, int i, long j, int i2, atb atbVar) {
-        this.f = sj1Var;
-        this.a = activity;
-        this.b = i;
-        this.c = i2;
-        this.d = atbVar;
-        i();
+    public rj1(jk1 jk1Var, p7b p7bVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = jk1Var;
+        this.c = p7bVar;
+        this.d = twoStepVerificationActivity;
     }
 
     @Override
-    public final void b(View view, int i, int i2) {
-        this.f.b.L(view);
-    }
-
-    @Override
-    public final View d(int i) {
-        return new qj1(this.f, this.a, i, this.b, this.c, new yd(this, i, (byte) 13), this.d);
-    }
-
-    @Override
-    public final int e() {
-        return this.e.size();
-    }
-
-    @Override
-    public final CharSequence g(int i) {
-        int h = h(i);
-        if (h != 0) {
-            if (h != 1) {
-                return "";
-            }
-            return ue6.M0(2131748095, null);
-        }
-        return ue6.M0(2131748096, null);
-    }
-
-    @Override
-    public final int h(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.e;
-            if (i < arrayList.size()) {
-                return ((hdc) arrayList.get(i)).A;
-            }
-            return 1;
-        }
-        return 1;
-    }
-
-    public final void i() {
-        ArrayList arrayList = this.e;
-        arrayList.clear();
-        sj1 sj1Var = this.f;
-        if (!sj1Var.n.isEmpty()) {
-            arrayList.add(hdc.E(1));
-        }
-        if (!sj1Var.r.isEmpty()) {
-            arrayList.add(hdc.E(0));
+    public final void run() {
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        p7b p7bVar = this.c;
+        jk1 jk1Var = this.b;
+        switch (b) {
+            case 0:
+                jk1Var.A0.setLoading(false);
+                p7bVar.presentFragment(twoStepVerificationActivity);
+                return;
+            case 1:
+                jk1Var.G0.setLoading(false);
+                p7bVar.presentFragment(twoStepVerificationActivity);
+                return;
+            default:
+                jk1Var.G0.setLoading(false);
+                p7bVar.presentFragment(twoStepVerificationActivity);
+                return;
         }
     }
 }

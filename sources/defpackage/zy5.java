@@ -1,19 +1,10 @@
 package defpackage;
 
-import android.content.Context;
-public final class zy5 extends ub9 {
-    public final dz5 f3;
+import org.chromium.support_lib_boundary.JsReplyProxyBoundaryInterface;
+public final class zy5 {
+    public final JsReplyProxyBoundaryInterface a;
 
-    public zy5(dz5 dz5Var, Context context) {
-        super(context, null);
-        this.f3 = dz5Var;
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.f3.p1) {
-            return;
-        }
-        super.requestLayout();
+    public zy5(JsReplyProxyBoundaryInterface jsReplyProxyBoundaryInterface) {
+        this.a = jsReplyProxyBoundaryInterface;
     }
 }

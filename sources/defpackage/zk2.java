@@ -1,78 +1,92 @@
 package defpackage;
+public final class zk2 implements ky9 {
+    public final ky9 a;
+    public final boolean b;
+    public boolean c;
+    public final al2 d;
 
-import java.util.ArrayList;
-import java.util.regex.Pattern;
-public final class zk2 implements f9d {
-    static {
-        Pattern.compile("[0-9]+");
-    }
-
-    public static int a(int i, CharSequence charSequence) {
-        char charAt;
-        int length = charSequence.length();
-        if (i < length) {
-            char charAt2 = charSequence.charAt(i);
-            if (charAt2 == 241) {
-                return 4;
-            }
-            if (charAt2 >= '0' && charAt2 <= '9') {
-                int i2 = i + 1;
-                if (i2 < length && (charAt = charSequence.charAt(i2)) >= '0' && charAt <= '9') {
-                    return 3;
-                }
-                return 2;
-            }
-        }
-        return 1;
-    }
-
-    public static boolean[] b(int i, ArrayList arrayList) {
-        int[] iArr;
-        int i2 = i % 103;
-        if (i2 >= 0) {
-            int[][] iArr2 = x73.a;
-            arrayList.add(iArr2[i2]);
-            arrayList.add(iArr2[106]);
-            int size = arrayList.size();
-            int i3 = 0;
-            int i4 = 0;
-            while (i4 < size) {
-                Object obj = arrayList.get(i4);
-                i4++;
-                for (int i5 : (int[]) obj) {
-                    i3 += i5;
-                }
-            }
-            boolean[] zArr = new boolean[i3];
-            int size2 = arrayList.size();
-            int i6 = 0;
-            int i7 = 0;
-            while (i7 < size2) {
-                Object obj2 = arrayList.get(i7);
-                i7++;
-                boolean z = true;
-                int i8 = 0;
-                int i9 = i6;
-                for (int i10 : (int[]) obj2) {
-                    int i11 = 0;
-                    while (i11 < i10) {
-                        zArr[i9] = z;
-                        i11++;
-                        i9++;
-                    }
-                    i8 += i10;
-                    z = !z;
-                }
-                i6 += i8;
-            }
-            return zArr;
-        }
-        te6.i("Unable to compute a valid input checksum");
-        return null;
+    public zk2(al2 al2Var, ky9 ky9Var, boolean z) {
+        this.d = al2Var;
+        this.a = ky9Var;
+        this.b = z;
     }
 
     @Override
-    public final defpackage.ck0 p(java.lang.String r28, defpackage.lf0 r29, java.util.EnumMap r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zk2.p(java.lang.String, lf0, java.util.EnumMap):ck0");
+    public final int a() {
+        int a = this.a.a();
+        if (this.d.r != Long.MIN_VALUE) {
+            a |= 1;
+        }
+        if (this.b) {
+            return (a & (-3)) | 4;
+        }
+        return a;
+    }
+
+    @Override
+    public final void g() {
+        this.a.g();
+    }
+
+    @Override
+    public final boolean i() {
+        if (!this.d.b() && this.a.i()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int m(long j) {
+        if (this.d.b()) {
+            return -3;
+        }
+        return this.a.m(j);
+    }
+
+    @Override
+    public final int p(em4 em4Var, rb3 rb3Var, int i) {
+        al2 al2Var = this.d;
+        if (al2Var.b()) {
+            return -3;
+        }
+        if (this.c) {
+            rb3Var.setFlags(4);
+            return -4;
+        }
+        long s = al2Var.s();
+        int p = this.a.p(em4Var, rb3Var, i);
+        if (al2Var.h != -9223372036854775807L && p != -3) {
+            al2Var.h = -9223372036854775807L;
+        }
+        if (p == -5) {
+            long j = al2Var.n;
+            long j2 = al2Var.r;
+            dr4 dr4Var = (dr4) em4Var.c;
+            dr4Var.getClass();
+            int i2 = dr4Var.S;
+            int i3 = dr4Var.R;
+            if (i3 != 0 || i2 != 0) {
+                if (j != 0) {
+                    i3 = 0;
+                }
+                if (j2 != Long.MIN_VALUE) {
+                    i2 = 0;
+                }
+                cr4 a = dr4Var.a();
+                a.Q = i3;
+                a.R = i2;
+                em4Var.c = new dr4(a);
+            }
+            return -5;
+        }
+        long j3 = al2Var.r;
+        if (j3 != Long.MIN_VALUE && ((p == -4 && rb3Var.e >= j3) || (p == -3 && s == Long.MIN_VALUE && !rb3Var.d))) {
+            rb3Var.clear();
+            rb3Var.setFlags(4);
+            this.c = true;
+            return -4;
+        }
+        return p;
     }
 }

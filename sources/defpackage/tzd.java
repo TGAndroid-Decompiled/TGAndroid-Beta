@@ -1,76 +1,35 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
-import android.util.Log;
-import com.google.android.gms.wearable.internal.DataItemAssetParcelable;
-import java.util.HashMap;
-import java.util.Map;
+import com.google.android.gms.location.LocationRequest;
 public final class tzd extends c4 {
-    public static final Parcelable.Creator<tzd> CREATOR = new a0e((byte) 0);
-    public final Uri a;
-    public final HashMap b;
-    public final byte[] c;
+    public static final Parcelable.Creator<tzd> CREATOR = new srd((byte) 28);
+    public final LocationRequest a;
 
-    public tzd(Uri uri, Bundle bundle, byte[] bArr) {
-        this.a = uri;
-        HashMap hashMap = new HashMap();
-        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
-        x1f.h(classLoader);
-        bundle.setClassLoader(classLoader);
-        for (String str : bundle.keySet()) {
-            Parcelable parcelable = bundle.getParcelable(str);
-            x1f.h(parcelable);
-            hashMap.put(str, (DataItemAssetParcelable) parcelable);
+    public tzd(com.google.android.gms.location.LocationRequest r26, java.util.ArrayList r27, boolean r28, boolean r29, java.lang.String r30, boolean r31, boolean r32, java.lang.String r33, long r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tzd.<init>(com.google.android.gms.location.LocationRequest, java.util.ArrayList, boolean, boolean, java.lang.String, boolean, boolean, java.lang.String, long):void");
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof tzd) {
+            return q1f.a(this.a, ((tzd) obj).a);
         }
-        this.b = hashMap;
-        this.c = bArr;
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
     public final String toString() {
-        Object valueOf;
-        boolean isLoggable = Log.isLoggable("DataItem", 3);
-        StringBuilder sb = new StringBuilder("DataItemParcelable[@");
-        sb.append(Integer.toHexString(hashCode()));
-        byte[] bArr = this.c;
-        if (bArr == null) {
-            valueOf = "null";
-        } else {
-            valueOf = Integer.valueOf(bArr.length);
-        }
-        sb.append(",dataSz=".concat(valueOf.toString()));
-        HashMap hashMap = this.b;
-        int size = hashMap.size();
-        sb.append(", numAssets=" + size);
-        sb.append(", uri=".concat(String.valueOf(this.a)));
-        if (!isLoggable) {
-            sb.append("]");
-            return sb.toString();
-        }
-        sb.append("]\n  assets: ");
-        for (String str : hashMap.keySet()) {
-            String valueOf2 = String.valueOf(hashMap.get(str));
-            sb.append("\n    " + str + ": " + valueOf2);
-        }
-        sb.append("\n  ]");
-        return sb.toString();
+        return this.a.toString();
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.k(parcel, 2, this.a, i);
-        Bundle bundle = new Bundle();
-        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
-        x1f.h(classLoader);
-        bundle.setClassLoader(classLoader);
-        for (Map.Entry entry : this.b.entrySet()) {
-            bundle.putParcelable((String) entry.getKey(), new DataItemAssetParcelable((DataItemAssetParcelable) entry.getValue()));
-        }
-        y3f.b(parcel, 4, bundle);
-        y3f.c(parcel, 5, this.c);
-        y3f.s(parcel, r);
+        int r = w4f.r(parcel, 20293);
+        w4f.k(parcel, 1, this.a, i);
+        w4f.s(parcel, r);
     }
 }

@@ -1,227 +1,217 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.util.LongSparseArray;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.HashMap;
-import java.util.Map;
-public final class sn2 extends View {
-    public final Paint a;
-    public final int[] b;
-    public final Paint c;
-    public final LongSparseArray d;
-    public long e;
-    private Path f;
-    public final float[] h;
-    public final HashMap n;
-    public final vn2 r;
+import java.util.Arrays;
+public final class sn2 {
+    public static final sn2 h = new sn2(1, 2, 3, null, -1, -1);
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final byte[] d;
+    public final int e;
+    public final int f;
+    public int g;
 
-    public sn2(vn2 vn2Var, Context context) {
-        super(context);
-        int f;
-        this.r = vn2Var;
-        this.a = new Paint(1);
-        this.b = new int[]{-16735784, -16752387, -11788361, -6804548, -4707235, -180718, -38656, -152832, -211200, -198077, -2495689, -8996289};
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = new LongSparseArray();
-        this.e = Long.MIN_VALUE;
-        this.f = new Path();
-        this.h = new float[8];
-        this.n = new HashMap();
-        setPadding(gl.M(14.0f), gl.M(3.0f), gl.M(14.0f), gl.M(3.0f));
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        for (int i = 0; i < 12; i++) {
-            for (int i2 = 0; i2 < 10; i2++) {
-                if (i2 == 0) {
-                    this.n.put(Long.valueOf((i << 16) + i2), Integer.valueOf(yn2.f(i / 11.0f, -1, -16777216)));
-                } else {
-                    int[] iArr = this.b;
-                    if (i2 < 6) {
-                        f = yn2.f(((5 - i2) / 4.0f) * 0.5f, iArr[i], -16777216);
-                    } else {
-                        f = yn2.f(nm9.x(9 - i2, 5.0f, 0.5f, 0.5f), iArr[i], -1);
+    static {
+        String str = hic.a;
+        i = "0";
+        j = "1";
+        k = "2";
+        l = "3";
+        m = "4";
+        n = "5";
+    }
+
+    public sn2(int i2, int i3, int i4, byte[] bArr, int i5, int i6) {
+        this.a = i2;
+        this.b = i3;
+        this.c = i4;
+        this.d = bArr;
+        this.e = i5;
+        this.f = i6;
+    }
+
+    public static String a(int i2) {
+        if (i2 != -1) {
+            if (i2 != 1) {
+                if (i2 != 2) {
+                    return dn9.k(i2, "Undefined color range ");
+                }
+                return "Limited range";
+            }
+            return "Full range";
+        }
+        return "Unset color range";
+    }
+
+    public static String b(int i2) {
+        if (i2 != -1) {
+            if (i2 != 6) {
+                if (i2 != 1) {
+                    if (i2 != 2) {
+                        return dn9.k(i2, "Undefined color space ");
                     }
-                    this.n.put(Long.valueOf((i << 16) + i2), Integer.valueOf(f));
+                    return "BT601";
                 }
+                return "BT709";
             }
+            return "BT2020";
         }
+        return "Unset color space";
     }
 
-    public final void a(int i) {
-        for (Map.Entry entry : this.n.entrySet()) {
-            if (((Integer) entry.getValue()).intValue() == i) {
-                long longValue = ((Long) entry.getKey()).longValue();
-                int i2 = (int) (longValue >> 16);
-                b(i2, (int) (longValue - (i2 << 16)));
-                return;
-            }
-        }
-        this.e = Long.MIN_VALUE;
-        invalidate();
-    }
-
-    public final void b(int i, int i2) {
-        long j = (i << 16) + i2;
-        this.e = j;
-        LongSparseArray longSparseArray = this.d;
-        if (longSparseArray.get(j) == null) {
-            longSparseArray.put(this.e, Float.valueOf(0.0f));
-        }
-        invalidate();
-    }
-
-    public final void c(MotionEvent motionEvent) {
-        int x = (int) ((motionEvent.getX() - getPaddingLeft()) / (((getWidth() - getPaddingLeft()) - getPaddingRight()) / 12));
-        int y = (int) (motionEvent.getY() / (((getHeight() - getPaddingTop()) - getPaddingBottom()) / 10));
-        Integer num = (Integer) this.n.get(Long.valueOf((x << 16) + y));
-        if (num != null) {
-            int intValue = num.intValue();
-            int i = vn2.p1;
-            this.r.z0(intValue, 3);
-            b(x, y);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Path path;
-        Path path2;
-        Path path3;
-        HashMap hashMap;
-        float max;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        int i;
-        super.onDraw(canvas);
-        RectF rectF = gl.P;
-        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        canvas.save();
-        vn2 vn2Var = this.r;
-        path = vn2Var.k1;
-        path.rewind();
-        path2 = vn2Var.k1;
-        float f5 = 10.0f;
-        path2.addRoundRect(rectF, gl.M(10.0f), gl.M(10.0f), Path.Direction.CW);
-        path3 = vn2Var.k1;
-        canvas.clipPath(path3);
-        float width = ((getWidth() - getPaddingLeft()) - getPaddingRight()) / 12.0f;
-        float height = ((getHeight() - getPaddingTop()) - getPaddingBottom()) / 10.0f;
-        int i2 = 0;
-        while (true) {
-            hashMap = this.n;
-            if (i2 >= 12) {
-                break;
-            }
-            for (int i3 = 0; i3 < 10; i3++) {
-                Integer num = (Integer) hashMap.get(Long.valueOf((i2 << 16) + i3));
-                if (num != null) {
-                    int intValue = num.intValue();
-                    Paint paint = this.a;
-                    paint.setColor(intValue);
-                    RectF rectF2 = gl.P;
-                    rectF2.set((i2 * width) + getPaddingLeft(), (i3 * height) + getPaddingTop(), ((i2 + 1) * width) + getPaddingLeft(), ((i3 + 1) * height) + getPaddingTop());
-                    canvas.drawRect(rectF2, paint);
-                }
-            }
-            i2++;
-        }
-        canvas.restore();
-        int i4 = 0;
-        while (true) {
-            LongSparseArray longSparseArray = this.d;
-            if (i4 < longSparseArray.size()) {
-                long keyAt = longSparseArray.keyAt(i4);
-                float floatValue = ((Float) longSparseArray.valueAt(i4)).floatValue();
-                if (this.e == keyAt) {
-                    max = Math.min(1.0f, floatValue + 0.045714285f);
-                } else {
-                    max = Math.max(0.0f, floatValue - 0.10666667f);
-                }
-                float f6 = f5;
-                int i5 = (int) (keyAt >> 16);
-                int i6 = (int) (keyAt - (i5 << 16));
-                Integer num2 = (Integer) hashMap.get(Long.valueOf(keyAt));
-                Paint paint2 = this.c;
-                if (num2 != null) {
-                    if (gl.B(num2.intValue()) > 0.721f) {
-                        i = -15658735;
-                    } else {
-                        i = -1;
+    public static String c(int i2) {
+        if (i2 != -1) {
+            if (i2 != 10) {
+                if (i2 != 1) {
+                    if (i2 != 2) {
+                        if (i2 != 3) {
+                            if (i2 != 6) {
+                                if (i2 != 7) {
+                                    return dn9.k(i2, "Undefined color transfer ");
+                                }
+                                return "HLG";
+                            }
+                            return "ST2084 PQ";
+                        }
+                        return "SDR SMPTE 170M";
                     }
-                    paint2.setColor(i);
+                    return "sRGB";
                 }
-                paint2.setStrokeWidth(q53.h.getInterpolation(max) * gl.M(3.0f));
-                this.f.rewind();
-                RectF rectF3 = gl.P;
-                float f7 = width;
-                float f8 = height;
-                HashMap hashMap2 = hashMap;
-                rectF3.set((i5 * width) + getPaddingLeft(), (i6 * height) + getPaddingTop(), ((i5 + 1) * f7) + getPaddingLeft(), ((i6 + 1) * f8) + getPaddingTop());
-                if (i5 == 0 && i6 == 0) {
-                    f = gl.M(f6);
-                } else {
-                    f = 0.0f;
-                }
-                float[] fArr = this.h;
-                fArr[1] = f;
-                fArr[0] = f;
-                if (i5 == 11 && i6 == 0) {
-                    f2 = gl.M(f6);
-                } else {
-                    f2 = 0.0f;
-                }
-                fArr[3] = f2;
-                fArr[2] = f2;
-                if (i5 == 11 && i6 == 9) {
-                    f3 = gl.M(f6);
-                } else {
-                    f3 = 0.0f;
-                }
-                fArr[5] = f3;
-                fArr[4] = f3;
-                if (i5 == 0 && i6 == 9) {
-                    f4 = gl.M(f6);
-                } else {
-                    f4 = 0.0f;
-                }
-                fArr[7] = f4;
-                fArr[6] = f4;
-                this.f.addRoundRect(rectF3, fArr, Path.Direction.CW);
-                canvas.drawPath(this.f, paint2);
-                if (max <= 0.0f && this.e != keyAt) {
-                    longSparseArray.removeAt(i4);
-                    i4--;
-                    invalidate();
-                } else {
-                    if (max < 1.0f) {
-                        invalidate();
-                    }
-                    longSparseArray.setValueAt(i4, Float.valueOf(max));
-                }
-                i4++;
-                f5 = f6;
-                width = f7;
-                height = f8;
-                hashMap = hashMap2;
-            } else {
-                return;
+                return "Linear";
             }
+            return "Gamma 2.2";
         }
+        return "Unset color transfer";
     }
 
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sn2.onTouchEvent(android.view.MotionEvent):boolean");
+    public static boolean e(sn2 sn2Var) {
+        if (sn2Var == null) {
+            return true;
+        }
+        int i2 = sn2Var.a;
+        if (i2 == -1 || i2 == 1 || i2 == 2) {
+            int i3 = sn2Var.b;
+            if (i3 == -1 || i3 == 2) {
+                int i4 = sn2Var.c;
+                if ((i4 == -1 || i4 == 3) && sn2Var.d == null) {
+                    int i5 = sn2Var.f;
+                    if (i5 == -1 || i5 == 8) {
+                        int i6 = sn2Var.e;
+                        if (i6 == -1 || i6 == 8) {
+                            return true;
+                        }
+                        return false;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public static int f(int i2) {
+        if (i2 == 1) {
+            return 1;
+        }
+        if (i2 == 9) {
+            return 6;
+        }
+        if (i2 != 4 && i2 != 5 && i2 != 6 && i2 != 7) {
+            return -1;
+        }
+        return 2;
+    }
+
+    public static int g(int i2) {
+        if (i2 != 1) {
+            if (i2 != 4) {
+                if (i2 != 13) {
+                    if (i2 == 16) {
+                        return 6;
+                    }
+                    if (i2 == 18) {
+                        return 7;
+                    }
+                    if (i2 != 6 && i2 != 7) {
+                        return -1;
+                    }
+                    return 3;
+                }
+                return 2;
+            }
+            return 10;
+        }
+        return 3;
+    }
+
+    public final boolean d() {
+        if (this.a != -1 && this.b != -1 && this.c != -1) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && sn2.class == obj.getClass()) {
+            sn2 sn2Var = (sn2) obj;
+            if (this.a == sn2Var.a && this.b == sn2Var.b && this.c == sn2Var.c && Arrays.equals(this.d, sn2Var.d) && this.e == sn2Var.e && this.f == sn2Var.f) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i2 = this.g;
+        if (i2 == 0) {
+            int hashCode = ((((Arrays.hashCode(this.d) + ((((((527 + this.a) * 31) + this.b) * 31) + this.c) * 31)) * 31) + this.e) * 31) + this.f;
+            this.g = hashCode;
+            return hashCode;
+        }
+        return i2;
+    }
+
+    public final String toString() {
+        boolean z;
+        String str;
+        StringBuilder sb = new StringBuilder("ColorInfo(");
+        sb.append(b(this.a));
+        sb.append(", ");
+        sb.append(a(this.b));
+        sb.append(", ");
+        sb.append(c(this.c));
+        sb.append(", ");
+        if (this.d != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        sb.append(z);
+        sb.append(", ");
+        String str2 = "NA";
+        int i2 = this.e;
+        if (i2 == -1) {
+            str = "NA";
+        } else {
+            str = cq1.n(i2, "bit Luma");
+        }
+        sb.append(str);
+        sb.append(", ");
+        int i3 = this.f;
+        if (i3 != -1) {
+            str2 = cq1.n(i3, "bit Chroma");
+        }
+        return z00.k(sb, str2, ")");
     }
 }

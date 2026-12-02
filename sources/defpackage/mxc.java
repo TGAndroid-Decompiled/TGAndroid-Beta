@@ -1,38 +1,25 @@
 package defpackage;
 
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.os.SystemClock;
+import j$.util.Collection;
+import java.util.WeakHashMap;
 public final class mxc implements Runnable {
-    public final byte a;
-    public final WalletEngine2 b;
-    public final byte[] c;
-    public final w75 d;
-    public final String e;
-    public final ohc f;
+    public final nxc a;
 
-    public mxc(WalletEngine2 walletEngine2, byte[] bArr, w75 w75Var, String str, ohc ohcVar, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = bArr;
-        this.d = w75Var;
-        this.e = str;
-        this.f = ohcVar;
+    public mxc(nxc nxcVar) {
+        this.a = nxcVar;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        ohc ohcVar = this.f;
-        String str = this.e;
-        w75 w75Var = this.d;
-        byte[] bArr = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$signMessage$14(bArr, w75Var, str, ohcVar);
-                return;
-            default:
-                walletEngine2.lambda$prepareTonConnectTransfer$5(bArr, w75Var, str, ohcVar);
-                return;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        nxc nxcVar = this.a;
+        WeakHashMap weakHashMap = nxcVar.e;
+        Collection.EL.removeIf(weakHashMap.entrySet(), new oh((byte) 3, uptimeMillis));
+        if (weakHashMap.isEmpty()) {
+            nxcVar.a();
+        } else {
+            nxcVar.d.postDelayed(this, 250L);
         }
     }
 }

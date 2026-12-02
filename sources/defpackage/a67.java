@@ -1,97 +1,114 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.widget.HeaderViewListAdapter;
-import android.widget.ListAdapter;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
 import androidx.appcompat.view.menu.ListMenuItemView;
-public final class a67 extends ct3 {
-    public final byte E;
-    public m57 F;
-    public n57 G;
-    public final byte y;
+import java.util.ArrayList;
+public final class a67 extends BaseAdapter {
+    public final d67 a;
+    public int b = -1;
+    public boolean c;
+    public final boolean d;
+    public final LayoutInflater e;
+    public final int f;
 
-    public a67(Context context, boolean z) {
-        super(context, z);
-        if (1 == z57.a(context.getResources().getConfiguration())) {
-            this.y = (byte) 21;
-            this.E = (byte) 22;
-            return;
+    public a67(d67 d67Var, LayoutInflater layoutInflater, boolean z, int i) {
+        this.d = z;
+        this.e = layoutInflater;
+        this.a = d67Var;
+        this.f = i;
+        a();
+    }
+
+    public final void a() {
+        d67 d67Var = this.a;
+        h67 h67Var = d67Var.v;
+        if (h67Var != null) {
+            d67Var.i();
+            ArrayList arrayList = d67Var.j;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                if (((h67) arrayList.get(i)) == h67Var) {
+                    this.b = i;
+                    return;
+                }
+            }
         }
-        this.y = (byte) 22;
-        this.E = (byte) 21;
+        this.b = -1;
     }
 
     @Override
-    public final boolean onHoverEvent(MotionEvent motionEvent) {
-        g57 g57Var;
-        int i;
-        n57 n57Var;
-        int pointToPosition;
+    public final h67 getItem(int i) {
+        ArrayList l;
+        boolean z = this.d;
+        d67 d67Var = this.a;
+        if (z) {
+            d67Var.i();
+            l = d67Var.j;
+        } else {
+            l = d67Var.l();
+        }
+        int i2 = this.b;
+        if (i2 >= 0 && i >= i2) {
+            i++;
+        }
+        return (h67) l.get(i);
+    }
+
+    @Override
+    public final int getCount() {
+        ArrayList l;
+        boolean z = this.d;
+        d67 d67Var = this.a;
+        if (z) {
+            d67Var.i();
+            l = d67Var.j;
+        } else {
+            l = d67Var.l();
+        }
+        if (this.b < 0) {
+            return l.size();
+        }
+        return l.size() - 1;
+    }
+
+    @Override
+    public final long getItemId(int i) {
+        return i;
+    }
+
+    @Override
+    public final View getView(int i, View view, ViewGroup viewGroup) {
         int i2;
-        if (this.F != null) {
-            ListAdapter adapter = getAdapter();
-            if (adapter instanceof HeaderViewListAdapter) {
-                HeaderViewListAdapter headerViewListAdapter = (HeaderViewListAdapter) adapter;
-                i = headerViewListAdapter.getHeadersCount();
-                g57Var = (g57) headerViewListAdapter.getWrappedAdapter();
-            } else {
-                g57Var = (g57) adapter;
-                i = 0;
-            }
-            if (motionEvent.getAction() != 10 && (pointToPosition = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY())) != -1 && (i2 = pointToPosition - i) >= 0 && i2 < g57Var.getCount()) {
-                n57Var = g57Var.getItem(i2);
-            } else {
-                n57Var = null;
-            }
-            n57 n57Var2 = this.G;
-            if (n57Var2 != n57Var) {
-                j57 j57Var = g57Var.a;
-                if (n57Var2 != null) {
-                    this.F.g(j57Var, n57Var2);
-                }
-                this.G = n57Var;
-                if (n57Var != null) {
-                    this.F.o(j57Var, n57Var);
-                }
-            }
+        boolean z = false;
+        if (view == null) {
+            view = this.e.inflate(this.f, viewGroup, false);
         }
-        return super.onHoverEvent(motionEvent);
+        int i3 = getItem(i).b;
+        int i4 = i - 1;
+        if (i4 >= 0) {
+            i2 = getItem(i4).b;
+        } else {
+            i2 = i3;
+        }
+        ListMenuItemView listMenuItemView = (ListMenuItemView) view;
+        if (this.a.m() && i3 != i2) {
+            z = true;
+        }
+        listMenuItemView.setGroupDividerEnabled(z);
+        z67 z67Var = (z67) view;
+        if (this.c) {
+            listMenuItemView.setForceShowIcon(true);
+        }
+        z67Var.a(getItem(i));
+        return view;
     }
 
     @Override
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        g57 g57Var;
-        ListMenuItemView listMenuItemView = (ListMenuItemView) getSelectedView();
-        if (listMenuItemView != null) {
-            if (i == this.y) {
-                if (listMenuItemView.isEnabled() && listMenuItemView.getItemData().hasSubMenu()) {
-                    performItemClick(listMenuItemView, getSelectedItemPosition(), getSelectedItemId());
-                }
-                return true;
-            } else if (i == this.E) {
-                setSelection(-1);
-                ListAdapter adapter = getAdapter();
-                if (adapter instanceof HeaderViewListAdapter) {
-                    g57Var = (g57) ((HeaderViewListAdapter) adapter).getWrappedAdapter();
-                } else {
-                    g57Var = (g57) adapter;
-                }
-                g57Var.a.c(false);
-                return true;
-            }
-        }
-        return super.onKeyDown(i, keyEvent);
-    }
-
-    public void setHoverListener(m57 m57Var) {
-        this.F = m57Var;
-    }
-
-    @Override
-    public void setSelector(Drawable drawable) {
-        super.setSelector(drawable);
+    public final void notifyDataSetChanged() {
+        a();
+        super.notifyDataSetChanged();
     }
 }

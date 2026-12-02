@@ -1,19 +1,23 @@
 package defpackage;
-public final class v83 extends ey2 {
-    public sda a;
-    public Object b;
-    public final sda c;
-    public int d;
 
-    public v83(sda sdaVar, ey2 ey2Var) {
-        super(ey2Var);
-        this.c = sdaVar;
+import java.io.Serializable;
+import java.util.Iterator;
+public final class v83 extends xy2 {
+    public Serializable a;
+    public Iterator b;
+    public Object c;
+    public final kqf d;
+    public int e;
+
+    public v83(kqf kqfVar, xy2 xy2Var) {
+        super(xy2Var);
+        this.d = kqfVar;
     }
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= Integer.MIN_VALUE;
-        return this.c.i(this);
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.P(null, null, this);
     }
 }

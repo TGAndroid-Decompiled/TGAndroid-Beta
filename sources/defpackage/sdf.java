@@ -1,50 +1,22 @@
 package defpackage;
-public final class sdf extends dpf {
-    private static final sdf zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
-
-    static {
-        sdf sdfVar = new sdf();
-        zzb = sdfVar;
-        dpf.e(sdf.class, sdfVar);
-    }
-
-    public static pdf l() {
-        return (pdf) zzb.j();
-    }
-
-    public static void m(sdf sdfVar, String str) {
-        str.getClass();
-        sdfVar.zzd |= 1;
-        sdfVar.zze = str;
-    }
-
-    public static void n(sdf sdfVar, String str) {
-        str.getClass();
-        sdfVar.zzd |= 2;
-        sdfVar.zzf = str;
-    }
-
-    @Override
-    public final Object h(int i, dpf dpfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new cpf(zzb);
-                }
-                return new sdf();
+public abstract class sdf {
+    public static byte[] a(byte[]... bArr) {
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            if (i >= bArr.length) {
+                break;
             }
-            return new arf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
+            i2 += bArr[i].length;
+            i++;
         }
-        return (byte) 1;
+        byte[] bArr2 = new byte[i2];
+        int i3 = 0;
+        for (byte[] bArr3 : bArr) {
+            int length = bArr3.length;
+            System.arraycopy(bArr3, 0, bArr2, i3, length);
+            i3 += length;
+        }
+        return bArr2;
     }
 }

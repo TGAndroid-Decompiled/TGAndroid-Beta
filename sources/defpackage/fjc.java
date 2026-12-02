@@ -1,149 +1,67 @@
 package defpackage;
+public final class fjc implements p4a {
+    public final long[] a;
+    public final long[] b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final int f;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-public abstract class fjc {
-    public final os a;
-    public final os b;
-    public final os c;
-
-    public fjc(os osVar, os osVar2, os osVar3) {
-        this.a = osVar;
-        this.b = osVar2;
-        this.c = osVar3;
+    public fjc(long[] jArr, long[] jArr2, long j, long j2, long j3) {
+        this.a = jArr;
+        this.b = jArr2;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
+        this.f = z0f.a(j3 - j2, j);
     }
 
-    public abstract gjc a();
-
-    public final Class b(Class cls) {
-        String name = cls.getName();
-        os osVar = this.c;
-        Class cls2 = (Class) osVar.get(name);
-        if (cls2 == null) {
-            String name2 = cls.getPackage().getName();
-            String simpleName = cls.getSimpleName();
-            Class<?> cls3 = Class.forName(name2 + "." + simpleName + "Parcelizer", false, cls.getClassLoader());
-            osVar.put(cls.getName(), cls3);
-            return cls3;
-        }
-        return cls2;
+    @Override
+    public final long a() {
+        return this.e;
     }
 
-    public final Method c(String str) {
-        os osVar = this.a;
-        Method method = (Method) osVar.get(str);
-        if (method == null) {
-            System.currentTimeMillis();
-            Method declaredMethod = Class.forName(str, true, fjc.class.getClassLoader()).getDeclaredMethod("read", fjc.class);
-            osVar.put(str, declaredMethod);
-            return declaredMethod;
-        }
-        return method;
+    @Override
+    public final long b() {
+        return this.d;
     }
 
-    public final Method d(Class cls) {
-        String name = cls.getName();
-        os osVar = this.b;
-        Method method = (Method) osVar.get(name);
-        if (method == null) {
-            Class b = b(cls);
-            System.currentTimeMillis();
-            Method declaredMethod = b.getDeclaredMethod("write", cls, fjc.class);
-            osVar.put(cls.getName(), declaredMethod);
-            return declaredMethod;
-        }
-        return method;
+    @Override
+    public final boolean c() {
+        return true;
     }
 
-    public abstract boolean e(int i);
-
-    public final int f(int i, int i2) {
-        if (!e(i2)) {
-            return i;
-        }
-        return ((gjc) this).e.readInt();
+    @Override
+    public final boolean d() {
+        return false;
     }
 
-    public final Parcelable g(Parcelable parcelable, int i) {
-        if (!e(i)) {
-            return parcelable;
+    @Override
+    public final j4a e(long j) {
+        long[] jArr = this.a;
+        int f = hic.f(jArr, j, true);
+        long j2 = jArr[f];
+        long[] jArr2 = this.b;
+        m4a m4aVar = new m4a(j2, jArr2[f]);
+        if (j2 < j && f != jArr.length - 1) {
+            int i = f + 1;
+            return new j4a(m4aVar, new m4a(jArr[i], jArr2[i]));
         }
-        return ((gjc) this).e.readParcelable(gjc.class.getClassLoader());
+        return new j4a(m4aVar, m4aVar);
     }
 
-    public final hjc h() {
-        String readString = ((gjc) this).e.readString();
-        if (readString == null) {
-            return null;
-        }
-        try {
-            return (hjc) c(readString).invoke(null, a());
-        } catch (ClassNotFoundException e) {
-            nic.g("VersionedParcel encountered ClassNotFoundException", e);
-            return null;
-        } catch (IllegalAccessException e2) {
-            nic.g("VersionedParcel encountered IllegalAccessException", e2);
-            return null;
-        } catch (NoSuchMethodException e3) {
-            nic.g("VersionedParcel encountered NoSuchMethodException", e3);
-            return null;
-        } catch (InvocationTargetException e4) {
-            if (!(e4.getCause() instanceof RuntimeException)) {
-                nic.g("VersionedParcel encountered InvocationTargetException", e4);
-                return null;
-            }
-            throw ((RuntimeException) e4.getCause());
-        }
+    @Override
+    public final long f(long j) {
+        return this.a[hic.f(this.b, j, true)];
     }
 
-    public abstract void i(int i);
-
-    public final void j(int i, int i2) {
-        i(i2);
-        ((gjc) this).e.writeInt(i);
+    @Override
+    public final int g() {
+        return this.f;
     }
 
-    public final void k(Parcelable parcelable, int i) {
-        i(i);
-        ((gjc) this).e.writeParcelable(parcelable, 0);
-    }
-
-    public final void l(hjc hjcVar) {
-        if (hjcVar == null) {
-            ((gjc) this).e.writeString(null);
-            return;
-        }
-        try {
-            ((gjc) this).e.writeString(b(hjcVar.getClass()).getName());
-            gjc a = a();
-            try {
-                d(hjcVar.getClass()).invoke(null, hjcVar, a);
-                Parcel parcel = a.e;
-                int i = a.i;
-                if (i >= 0) {
-                    int i2 = a.d.get(i);
-                    int dataPosition = parcel.dataPosition();
-                    parcel.setDataPosition(i2);
-                    parcel.writeInt(dataPosition - i2);
-                    parcel.setDataPosition(dataPosition);
-                }
-            } catch (ClassNotFoundException e) {
-                nic.g("VersionedParcel encountered ClassNotFoundException", e);
-            } catch (IllegalAccessException e2) {
-                nic.g("VersionedParcel encountered IllegalAccessException", e2);
-            } catch (NoSuchMethodException e3) {
-                nic.g("VersionedParcel encountered NoSuchMethodException", e3);
-            } catch (InvocationTargetException e4) {
-                if (!(e4.getCause() instanceof RuntimeException)) {
-                    nic.g("VersionedParcel encountered InvocationTargetException", e4);
-                    return;
-                }
-                throw ((RuntimeException) e4.getCause());
-            }
-        } catch (ClassNotFoundException e5) {
-            nic.g(hjcVar.getClass().getSimpleName().concat(" does not have a Parcelizer"), e5);
-        }
+    @Override
+    public final long h() {
+        return this.c;
     }
 }

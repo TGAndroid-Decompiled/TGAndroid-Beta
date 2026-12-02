@@ -1,57 +1,28 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class xrb extends MetricAffectingSpan {
-    public final int a;
-    public final wrb b;
+import android.view.Menu;
+public final class xrb implements b36, a36 {
+    public final wv3 a;
+    public final Menu b;
 
-    public xrb(wrb wrbVar, int i) {
-        this.b = wrbVar;
-        if (i > 0) {
-            this.a = i;
-        }
-    }
-
-    public final void a(TextPaint textPaint) {
-        wrb wrbVar = this.b;
-        if (bzd.a(wrbVar.a, 49152)) {
-            float textSize = textPaint.getTextSize();
-            textPaint.setTextSize(0.75f * textSize);
-            if (bzd.a(wrbVar.a, 32768)) {
-                textPaint.baselineShift -= (int) (textSize * 0.35f);
-            } else if (bzd.a(wrbVar.a, 16384)) {
-                textPaint.baselineShift += (int) (textSize * 0.12f);
-            }
-        }
-    }
-
-    public final boolean b() {
-        if ((this.b.a & 256) > 0) {
-            return true;
-        }
-        return false;
+    public xrb(wv3 wv3Var, Menu menu) {
+        this.a = wv3Var;
+        this.b = menu;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
-        }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
+    public final void a(String str) {
+        wv3 wv3Var = this.a;
+        wv3Var.b = str;
+        wv3Var.b(this.b);
     }
 
     @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
-        }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
+    public final void l(Exception exc) {
+        ve4.d("mlkit: failed to detect language in selection");
+        ve4.g(exc, true);
+        wv3 wv3Var = this.a;
+        wv3Var.b = null;
+        wv3Var.b(this.b);
     }
 }

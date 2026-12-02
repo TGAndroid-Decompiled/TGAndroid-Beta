@@ -1,46 +1,12 @@
 package defpackage;
-public final class w9d extends x9d {
-    public final transient int r;
-    public final transient int s;
-    public final x9d w;
 
-    public w9d(x9d x9dVar, int i, int i2) {
-        super((byte) 0);
-        this.w = x9dVar;
-        this.r = i;
-        this.s = i2;
-    }
+import android.content.Intent;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class w9d {
+    public final Intent a;
+    public final TaskCompletionSource b = new TaskCompletionSource();
 
-    @Override
-    public final Object get(int i) {
-        h9f.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final int i() {
-        return this.w.j() + this.r + this.s;
-    }
-
-    @Override
-    public final int j() {
-        return this.w.j() + this.r;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.w.k();
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final x9d subList(int i, int i2) {
-        h9f.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public w9d(Intent intent) {
+        this.a = intent;
     }
 }

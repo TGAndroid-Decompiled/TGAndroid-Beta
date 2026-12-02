@@ -1,37 +1,15 @@
 package defpackage;
-public enum l1c extends x1c {
+public enum l1c extends q2c {
     public l1c() {
-        super("BetweenDoctypePublicAndSystemIdentifiers", 59);
+        super("BogusComment", 42);
     }
 
     @Override
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        char d = wk1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    szb szbVar = x1c.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            hzbVar.m(this);
-                            hzbVar.c = x1c.D0;
-                            return;
-                        }
-                        hzbVar.l(this);
-                        hzbVar.j();
-                        hzbVar.c = szbVar;
-                        return;
-                    }
-                    hzbVar.j();
-                    hzbVar.c = szbVar;
-                    return;
-                }
-                hzbVar.m(this);
-                hzbVar.c = x1c.B0;
-                return;
-            }
-            hzbVar.m(this);
-            hzbVar.c = x1c.A0;
-        }
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        jl1Var.q();
+        qzb qzbVar = new qzb();
+        qzbVar.e.append(jl1Var.f('>'));
+        a0cVar.g(qzbVar);
+        a0cVar.a(q2c.a);
     }
 }

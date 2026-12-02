@@ -1,20 +1,101 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import java.nio.ByteBuffer;
+import java.util.UUID;
 public abstract class q3f {
-    public static StaticLayout a;
-
-    public static vj9 a(int i, int i2, int i3, int i4) {
-        Rect rect = new Rect(i, i2, i3, i4);
-        StaticLayout staticLayout = a;
-        if (staticLayout == null) {
-            StaticLayout staticLayout2 = new StaticLayout(" ", new TextPaint(), 1, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            a = staticLayout2;
-            staticLayout = staticLayout2;
+    public static byte[] a(UUID uuid, UUID[] uuidArr, byte[] bArr) {
+        int i;
+        int i2;
+        if (bArr != null) {
+            i = bArr.length;
+        } else {
+            i = 0;
         }
-        return new vj9(staticLayout, rect);
+        int i3 = i + 32;
+        if (uuidArr != null) {
+            i3 += (uuidArr.length << 4) + 4;
+        }
+        ByteBuffer allocate = ByteBuffer.allocate(i3);
+        allocate.putInt(i3);
+        allocate.putInt(1886614376);
+        if (uuidArr != null) {
+            i2 = 16777216;
+        } else {
+            i2 = 0;
+        }
+        allocate.putInt(i2);
+        allocate.putLong(uuid.getMostSignificantBits());
+        allocate.putLong(uuid.getLeastSignificantBits());
+        if (uuidArr != null) {
+            allocate.putInt(uuidArr.length);
+            for (UUID uuid2 : uuidArr) {
+                allocate.putLong(uuid2.getMostSignificantBits());
+                allocate.putLong(uuid2.getLeastSignificantBits());
+            }
+        }
+        if (bArr != null && bArr.length != 0) {
+            allocate.putInt(bArr.length);
+            allocate.put(bArr);
+        } else {
+            allocate.putInt(0);
+        }
+        return allocate.array();
+    }
+
+    public static d39 b(byte[] bArr) {
+        UUID[] uuidArr;
+        d38 d38Var = new d38(bArr);
+        if (d38Var.c < 32) {
+            return null;
+        }
+        d38Var.N(0);
+        int a = d38Var.a();
+        int m = d38Var.m();
+        if (m != a) {
+            bmd.f("PsshAtomUtil", "Advertised atom size (" + m + ") does not match buffer size: " + a);
+            return null;
+        }
+        int m2 = d38Var.m();
+        if (m2 != 1886614376) {
+            z00.p(m2, "Atom type is not pssh: ", "PsshAtomUtil");
+            return null;
+        }
+        int e = xz0.e(d38Var.m());
+        if (e > 1) {
+            z00.p(e, "Unsupported pssh version: ", "PsshAtomUtil");
+            return null;
+        }
+        UUID uuid = new UUID(d38Var.u(), d38Var.u());
+        if (e == 1) {
+            int E = d38Var.E();
+            uuidArr = new UUID[E];
+            for (int i = 0; i < E; i++) {
+                uuidArr[i] = new UUID(d38Var.u(), d38Var.u());
+            }
+        } else {
+            uuidArr = null;
+        }
+        int E2 = d38Var.E();
+        int a2 = d38Var.a();
+        if (E2 != a2) {
+            bmd.f("PsshAtomUtil", "Atom data size (" + E2 + ") does not match the bytes left: " + a2);
+            return null;
+        }
+        byte[] bArr2 = new byte[E2];
+        d38Var.k(0, E2, bArr2);
+        return new d39(uuid, e, bArr2, uuidArr);
+    }
+
+    public static byte[] c(UUID uuid, byte[] bArr) {
+        d39 b = b(bArr);
+        if (b == null) {
+            return null;
+        }
+        UUID uuid2 = (UUID) b.c;
+        if (!uuid.equals(uuid2)) {
+            bmd.f("PsshAtomUtil", "UUID mismatch. Expected: " + uuid + ", got: " + uuid2 + ".");
+            return null;
+        }
+        return b.b;
     }
 }

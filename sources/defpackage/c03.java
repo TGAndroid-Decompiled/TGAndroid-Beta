@@ -1,27 +1,48 @@
 package defpackage;
-public final class c03 implements Runnable {
-    public final byte a;
-    public final nd1 b;
-    public final uc1 c;
 
-    public c03(nd1 nd1Var, uc1 uc1Var, byte b) {
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class c03 extends ReplacementSpan {
+    public final byte a;
+
+    public c03(byte b) {
         this.a = b;
-        this.b = nd1Var;
-        this.c = uc1Var;
     }
 
     @Override
-    public final void run() {
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
         byte b = this.a;
-        uc1 uc1Var = this.c;
-        nd1 nd1Var = this.b;
-        switch (b) {
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
             case 0:
-                nd1Var.a(uc1Var);
-                return;
+                return ol.M(16.0f);
+            case 1:
+                return (int) paint.measureText(charSequence, i, i2);
+            case 2:
+                return ol.M(12.0f);
+            case 3:
+                return ol.M(12.0f);
             default:
-                nd1Var.a(uc1Var);
-                return;
+                return ol.M(16.0f);
         }
+    }
+
+    private final void a(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    }
+
+    private final void b(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    }
+
+    private final void c(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    }
+
+    private final void d(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    }
+
+    private final void e(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

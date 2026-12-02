@@ -1,26 +1,59 @@
 package defpackage;
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicReference;
-public final class hk4 extends BroadcastReceiver {
-    public static final AtomicReference b = new AtomicReference();
-    public final Context a;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class hk4 extends spe {
+    public final mk4 a;
 
-    public hk4(Context context) {
-        this.a = context;
+    public hk4(mk4 mk4Var) {
+        this.a = mk4Var;
     }
 
     @Override
-    public final void onReceive(Context context, Intent intent) {
-        synchronized (ik4.k) {
-            Iterator it = ((is) ik4.l.values()).iterator();
-            while (it.hasNext()) {
-                ((ik4) it.next()).e();
+    public final boolean b(int i, int i2) {
+        mk4 mk4Var = this.a;
+        kk4 kk4Var = (kk4) mk4Var.g3.get(i);
+        kk4 kk4Var2 = (kk4) mk4Var.f3.get(i2);
+        if (kk4Var.b(kk4Var2)) {
+            byte b = kk4Var.d;
+            if (b == 4) {
+                TLObject tLObject = kk4Var.f;
+                if (tLObject instanceof TLRPC.User) {
+                    TLObject tLObject2 = kk4Var2.f;
+                    if (tLObject2 instanceof TLRPC.User) {
+                        if (((TLRPC.User) tLObject).id == ((TLRPC.User) tLObject2).id) {
+                            return true;
+                        }
+                        return false;
+                    }
+                }
+                if (tLObject instanceof TLRPC.Chat) {
+                    TLObject tLObject3 = kk4Var2.f;
+                    if ((tLObject3 instanceof TLRPC.Chat) && ((TLRPC.Chat) tLObject).id == ((TLRPC.Chat) tLObject3).id) {
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            } else if (b == 6) {
+                return kk4Var.c.equals(kk4Var2.c);
+            } else {
+                if (b == 7) {
+                    return true;
+                }
+                return false;
             }
         }
-        this.a.unregisterReceiver(this);
+        return false;
+    }
+
+    @Override
+    public final int c() {
+        return this.a.f3.size();
+    }
+
+    @Override
+    public final int d() {
+        return this.a.g3.size();
     }
 }

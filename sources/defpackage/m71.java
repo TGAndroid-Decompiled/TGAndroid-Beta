@@ -1,51 +1,127 @@
 package defpackage;
 
-import android.util.Pair;
-import java.util.HashMap;
-public final class m71 implements shc {
-    public final n71 a;
-    public final Pair b;
-    public final Object c;
-    public final int d;
-    public final Object e;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public class m71 extends FrameLayout implements ptb {
+    public final gd a;
+    public final tn b;
+    public final tn c;
 
-    public m71(n71 n71Var, Pair pair, Object obj, int i, Object obj2) {
-        this.a = n71Var;
-        this.b = pair;
-        this.c = obj;
-        this.d = i;
-        this.e = obj2;
+    public m71(Context context) {
+        super(context);
+        gd gdVar = new gd((byte) 6, context, this);
+        this.a = gdVar;
+        int i = xtb.Fi;
+        gdVar.setBackground(otb.f(i, 24.0f));
+        gdVar.setImportantForAccessibility(1);
+        e5f.b(gdVar, 0.02f, 1.2f);
+        if (pf6.a0) {
+            TextView textView = new TextView(context);
+            textView.setText(pf6.M0(2131752055, null));
+            textView.setGravity(17);
+            wt2.t(textView, 1, 14.0f);
+            vub.X(textView, xtb.Ji, null);
+            gdVar.addView(textView, tye.e(-2, -1, 17));
+        }
+        tn tnVar = new tn(true, true, true);
+        this.b = tnVar;
+        j63 j63Var = j63.h;
+        tnVar.n(0.25f, 300L, j63Var);
+        tnVar.setCallback(gdVar);
+        tnVar.w(ol.M(14.0f));
+        tnVar.t(pf6.M0(2131752055, null), true, true);
+        tnVar.b = 5;
+        tnVar.x(ol.o());
+        int i2 = xtb.Ji;
+        tnVar.u(xtb.w0(null, i2, false));
+        tn tnVar2 = new tn(true, true, true);
+        this.c = tnVar2;
+        tnVar2.n(0.25f, 300L, j63Var);
+        tnVar2.setCallback(gdVar);
+        tnVar2.w(ol.M(14.0f));
+        tnVar2.x(ol.o());
+        tnVar2.u(xtb.v(xtb.w0(null, i, false), xtb.p1(0.7f, xtb.w0(null, i2, false))));
+        tnVar2.t("", true, true);
+        gdVar.setContentDescription(TextUtils.concat(tnVar.i, "\t", tnVar2.i));
+        addView(gdVar, tye.d(-1, 48.0f, 119, 16.0f, 16.0f, 16.0f, 16.0f));
+    }
+
+    public final void a(long j, boolean z) {
+        String M0;
+        String j0;
+        boolean z2;
+        if (z) {
+            M0 = pf6.M0(2131752055, null);
+        } else {
+            M0 = pf6.M0(2131752007, null);
+        }
+        tn tnVar = this.b;
+        tnVar.t(M0, true, true);
+        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        if (i <= 0) {
+            j0 = "";
+        } else {
+            j0 = ol.j0(j, false, false);
+        }
+        tn tnVar2 = this.c;
+        tnVar2.t(j0, true, true);
+        if (i <= 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        setDisabled(z2);
+        gd gdVar = this.a;
+        gdVar.invalidate();
+        gdVar.setContentDescription(TextUtils.concat(tnVar.i, "\t", tnVar2.i));
     }
 
     @Override
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        Boolean bool = (Boolean) obj;
-        Long l = (Long) obj3;
-        n71 n71Var = this.a;
-        n71Var.getClass();
-        boolean booleanValue = ((Boolean) obj4).booleanValue();
-        Pair pair = this.b;
-        if (booleanValue) {
-            if (n71Var.d == null) {
-                n71Var.d = new HashMap();
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(xtb.Fi));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
+
+    public void setDisabled(boolean z) {
+        float f;
+        gd gdVar = this.a;
+        gdVar.animate().cancel();
+        ViewPropertyAnimator animate = gdVar.animate();
+        if (z) {
+            f = 0.65f;
+        } else {
+            f = 1.0f;
+        }
+        animate.alpha(f).start();
+        gdVar.setClickable(!z);
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            tn tnVar = this.b;
+            if (tnVar != null) {
+                tnVar.u(xtb.w0(null, xtb.Ji, false));
             }
-            long currentTimeMillis = System.currentTimeMillis();
-            n71Var.d.put(pair, Long.valueOf(currentTimeMillis));
-            if (n71Var instanceof ff7) {
-                n71Var.h(pair.hashCode(), currentTimeMillis);
+            tn tnVar2 = this.c;
+            if (tnVar2 != null) {
+                tnVar2.u(xtb.v(xtb.w0(null, xtb.Fi, false), xtb.p1(0.7f, xtb.w0(null, xtb.Ji, false))));
             }
+            gd gdVar = this.a;
+            if (gdVar != null) {
+                gdVar.invalidate();
+            }
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
-        if (bool.booleanValue()) {
-            Object obj5 = this.c;
-            n71Var.a(pair, obj5);
-            gl.d3(new kg((Object) n71Var, (Object) pair, obj5, true, (byte) 2));
-            return;
-        }
-        if (obj2 != null) {
-            l.getClass();
-            n71Var.g(this.d, this.e, obj2);
-            n71Var.a(pair, obj2);
-        }
-        gl.d3(new kg((Object) n71Var, (Object) pair, obj2, true, (byte) 2));
     }
 }

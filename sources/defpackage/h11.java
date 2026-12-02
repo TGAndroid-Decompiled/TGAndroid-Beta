@@ -1,60 +1,42 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.List;
-public abstract class h11 {
-    public static final List a = Arrays.asList(new Object(), new Object(), new Object(), new Object(), new Object(), new Object());
+import android.content.DialogInterface;
+import java.util.Iterator;
+import java.util.Map;
+import org.telegram.tgnet.ConnectionsManager;
+public final class h11 implements DialogInterface.OnCancelListener {
+    public final byte a;
+    public final int b;
 
-    public float a() {
-        return 0.85f;
+    public h11(int i, byte b) {
+        this.a = b;
+        this.b = i;
     }
 
-    public int b() {
-        return -16777216;
-    }
-
-    public float c() {
-        return 0.25f;
-    }
-
-    public int d() {
-        return 2131624128;
-    }
-
-    public float e() {
-        return 1.0f;
-    }
-
-    public float f() {
-        return 0.4f;
-    }
-
-    public float g() {
-        return 1.0f;
-    }
-
-    public String h(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    return null;
+    @Override
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                ConnectionsManager.getInstance(ygc.t0).cancelRequest(i, true);
+                return;
+            default:
+                pf6 D0 = pf6.D0();
+                if (i != 0) {
+                    Iterator it = D0.T.entrySet().iterator();
+                    while (it.hasNext()) {
+                        lf6 lf6Var = (lf6) ((Map.Entry) it.next()).getValue();
+                        if (lf6Var.c == i) {
+                            ConnectionsManager.getInstance(lf6Var.d).cancelRequest(i, true);
+                            it.remove();
+                            lf6Var.a();
+                            return;
+                        }
+                    }
+                    return;
                 }
-                return "brush";
-            }
-            return "compositeWithMask";
+                return;
         }
-        return "blitWithMask";
-    }
-
-    public float i() {
-        return 1.0f;
-    }
-
-    public float j() {
-        return 0.15f;
-    }
-
-    public int k() {
-        return 2131232531;
     }
 }

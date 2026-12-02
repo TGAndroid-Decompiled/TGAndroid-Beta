@@ -1,30 +1,17 @@
 package defpackage;
+public final class fbe implements xv7 {
+    public static final fbe a = new Object();
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.ref.Reference;
-import java.lang.ref.ReferenceQueue;
-import java.util.List;
-public final class fbe extends hcf {
-    public final xhb a = new xhb((byte) 16);
+    static {
+        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
 
     @Override
-    public final void a(Exception exc) {
-        exc.printStackTrace();
-        xhb xhbVar = this.a;
-        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) xhbVar.b;
-        ReferenceQueue referenceQueue = (ReferenceQueue) xhbVar.c;
-        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
-            concurrentHashMap.remove(poll);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-        List<Throwable> list = (List) concurrentHashMap.get(new uae(exc));
-        if (list == null) {
-            return;
-        }
-        synchronized (list) {
-            for (Throwable th : list) {
-                System.err.print("Suppressed: ");
-                th.printStackTrace();
-            }
-        }
+        throw new ClassCastException();
     }
 }

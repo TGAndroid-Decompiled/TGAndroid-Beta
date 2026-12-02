@@ -1,88 +1,68 @@
 package defpackage;
 
+import android.text.StaticLayout;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-public final class kd2 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+public final class kd2 {
+    public StaticLayout A;
+    public km B;
+    public int C;
+    public int D;
+    public final ld2 E;
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public float e;
+    public int f;
+    public float g;
+    public float h;
+    public boolean i;
+    public int j;
+    public boolean k;
+    public boolean l;
+    public float m;
+    public float n;
+    public boolean o;
+    public StaticLayout p;
+    public nqb q;
+    public km r;
+    public TLRPC.PollAnswer s;
+    public TLRPC.TodoItem t;
+    public boolean u;
+    public int v;
+    public eg0 w;
+    public qm8 x;
+    public oc0 y;
+    public ImageReceiver z;
 
-    public kd2(hx5 hx5Var, int i, long j, long j2, ov1 ov1Var, atb atbVar) {
-        this.a = (byte) 0;
-        this.e = hx5Var;
-        this.b = i;
-        this.c = j;
-        this.d = j2;
-        this.f = ov1Var;
-        this.h = atbVar;
+    public kd2(ld2 ld2Var) {
+        this.E = ld2Var;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kd2.run():void");
+    public final void a() {
+        ImageReceiver imageReceiver = this.z;
+        if (imageReceiver != null) {
+            imageReceiver.I();
+        }
+        qm8 qm8Var = this.x;
+        if (qm8Var != null) {
+            qm8Var.b.a();
+            qm8Var.c.I();
+            qm8Var.F.e();
+        }
     }
 
-    public kd2(int i, Object obj, long j, long j2, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = i;
-        this.e = obj;
-        this.c = j;
-        this.d = j2;
-        this.f = obj2;
-        this.h = obj3;
-    }
-
-    public kd2(uc6 uc6Var, int i, TLRPC.TL_error tL_error, long j, long j2, TLRPC.TL_textWithEntities tL_textWithEntities) {
-        this.a = (byte) 1;
-        this.e = uc6Var;
-        this.b = i;
-        this.f = tL_error;
-        this.c = j;
-        this.d = j2;
-        this.h = tL_textWithEntities;
-    }
-
-    public kd2(nv6 nv6Var, long j, long j2, TL_bots.BotInfo botInfo, mc7 mc7Var, int i) {
-        this.a = (byte) 2;
-        this.e = nv6Var;
-        this.c = j;
-        this.d = j2;
-        this.f = botInfo;
-        this.h = mc7Var;
-        this.b = i;
-    }
-
-    public kd2(fg7 fg7Var, long j, long j2, TLRPC.InputPeer inputPeer, int i, int[] iArr) {
-        this.a = (byte) 3;
-        this.e = fg7Var;
-        this.c = j;
-        this.d = j2;
-        this.f = inputPeer;
-        this.b = i;
-        this.h = iArr;
-    }
-
-    public kd2(vi7 vi7Var, int i, long j, String str, long j2, String str2) {
-        this.a = (byte) 5;
-        this.e = vi7Var;
-        this.b = i;
-        this.c = j;
-        this.f = str;
-        this.d = j2;
-        this.h = str2;
-    }
-
-    public kd2(vi7 vi7Var, long j, String str, long j2, int i, ux7 ux7Var) {
-        this.a = (byte) 4;
-        this.e = vi7Var;
-        this.c = j;
-        this.f = str;
-        this.d = j2;
-        this.b = i;
-        this.h = ux7Var;
+    public final void b() {
+        ImageReceiver imageReceiver = this.z;
+        if (imageReceiver != null) {
+            imageReceiver.K();
+        }
+        qm8 qm8Var = this.x;
+        if (qm8Var != null) {
+            qm8Var.b.b();
+            qm8Var.c.K();
+            qm8Var.F.f();
+        }
     }
 }

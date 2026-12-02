@@ -1,17 +1,18 @@
 package defpackage;
 
-import org.telegram.ui.PremiumPreviewFragment;
-public final class fq8 extends y5a {
-    public final PremiumPreviewFragment e;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+public final class fq8 extends BitmapDrawable {
+    public int[] a;
+    public Drawable b;
 
-    public fq8(PremiumPreviewFragment premiumPreviewFragment, eq8 eq8Var) {
-        super(eq8Var);
-        this.e = premiumPreviewFragment;
+    @Override
+    public final void setColorFilter(int i, PorterDuff.Mode mode) {
     }
 
     @Override
-    public final void dismiss() {
-        super.dismiss();
-        this.e.v0 = null;
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

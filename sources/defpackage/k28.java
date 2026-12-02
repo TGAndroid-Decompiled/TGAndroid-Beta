@@ -1,43 +1,27 @@
 package defpackage;
-public final class k28 extends y1 {
-    public final j28 a = new em6();
-    public final n96 b = new n96();
+public final class k28 implements Runnable {
+    public final byte a;
+    public final m28 b;
+    public final dy c;
 
-    @Override
-    public final void a(java.lang.CharSequence r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.k28.a(java.lang.CharSequence):void");
+    public k28(m28 m28Var, dy dyVar, byte b) {
+        this.a = b;
+        this.b = m28Var;
+        this.c = dyVar;
     }
 
     @Override
-    public final boolean c() {
-        return true;
-    }
-
-    @Override
-    public final void d() {
-        if (this.b.b.length() == 0) {
-            this.a.g();
+    public final void run() {
+        byte b = this.a;
+        dy dyVar = this.c;
+        m28 m28Var = this.b;
+        switch (b) {
+            case 0:
+                m28Var.p(dyVar, true);
+                return;
+            default:
+                m28Var.f.f(new k28(m28Var, dyVar, (byte) 0));
+                return;
         }
-    }
-
-    @Override
-    public final sk0 e() {
-        return this.a;
-    }
-
-    @Override
-    public final void g(ss5 ss5Var) {
-        StringBuilder sb = this.b.b;
-        if (sb.length() > 0) {
-            ss5Var.a(sb.toString(), this.a);
-        }
-    }
-
-    @Override
-    public final tl2 h(tq3 tq3Var) {
-        if (!tq3Var.h) {
-            return tl2.a(tq3Var.b);
-        }
-        return null;
     }
 }

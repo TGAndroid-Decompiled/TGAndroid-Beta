@@ -1,26 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-public final class jb5 extends jja {
-    public final jc5 Q2;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class jb5 extends nw3 {
+    public final ed5 d0;
 
-    public jb5(jc5 jc5Var, Context context, String str, String str2, String str3, String str4) {
-        super(context, null, str, str2, false, str3, str4, true);
-        this.Q2 = jc5Var;
+    public jb5(ed5 ed5Var, LaunchActivity launchActivity, kc5 kc5Var, e eVar, stb stbVar) {
+        super(launchActivity, kc5Var, eVar, 5, true, stbVar);
+        this.d0 = ed5Var;
     }
 
     @Override
-    public final void G0(fl6 fl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
-            return;
+    public final void C() {
+        this.d0.b.requestApplyInsets();
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == getEditText()) {
+            canvas.save();
+            ed5 ed5Var = this.d0;
+            ed5Var.w1.getEditText().setTranslationY(view.getMeasuredHeight() - ed5Var.m5.f);
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
         }
-        int m = fl6Var.m();
-        jc5 jc5Var = this.Q2;
-        if (m == 1) {
-            jc5Var.X0().m(((TLRPC.Dialog) fl6Var.n(0)).id, Integer.valueOf(i), 41);
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final void g() {
+        super.g();
+        r44 emojiView = getEmojiView();
+        if (emojiView != null) {
+            emojiView.x0 = false;
+            emojiView.x2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(this.d0.b.getPaddingBottom());
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        ua4 ua4Var = this.d0.m5;
+        if (ua4Var.f == 0.0f) {
+            ua4Var.c(getMeasuredHeight());
         } else {
-            jc5Var.X0().k(0L, 41, Integer.valueOf(i), Integer.valueOf(fl6Var.m()), null, null);
+            ua4Var.a(getMeasuredHeight());
+        }
+    }
+
+    @Override
+    public final void r() {
+        int i;
+        if (this.e) {
+            i = Math.max(0, getEmojiPadding());
+        } else if (this.N) {
+            i = Math.max(0, getKeyboardHeight());
+        } else {
+            i = 0;
+        }
+        o9d o9dVar = this.d0.s3;
+        if (i > 0) {
+            o9dVar.g(i);
+        } else {
+            o9dVar.i(false);
         }
     }
 }

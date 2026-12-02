@@ -1,51 +1,38 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public class c68 extends c4 {
-    public static final Parcelable.Creator<c68> CREATOR = new ase((byte) 7);
-    public final int a;
-    public final Float b;
+import org.telegram.tgnet.TLRPC;
+public final class c68 implements bdc {
+    public final byte a;
+    public final int b;
+    public final ric c;
+    public final lv0 d;
+    public final h68 e;
+    public final lic f;
+    public final boolean h;
+    public final boolean n;
+    public final f54 r;
 
-    public c68(int i, Float f) {
-        boolean z = true;
-        if (i != 1 && (f == null || f.floatValue() < 0.0f)) {
-            z = false;
-        }
-        x1f.a("Invalid PatternItem: type=" + i + " length=" + f, z);
-        this.a = i;
-        this.b = f;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof c68)) {
-            return false;
-        }
-        c68 c68Var = (c68) obj;
-        if (this.a == c68Var.a && s0f.a(this.b, c68Var.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b});
-    }
-
-    public String toString() {
-        return "[PatternItem: type=" + this.a + " length=" + this.b + "]";
+    public c68(int i, ric ricVar, lv0 lv0Var, h68 h68Var, lic licVar, boolean z, boolean z2, f54 f54Var, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = ricVar;
+        this.d = lv0Var;
+        this.e = h68Var;
+        this.f = licVar;
+        this.h = z;
+        this.n = z2;
+        this.r = f54Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        y3f.e(parcel, 3, this.b);
-        y3f.s(parcel, r);
+    public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+        switch (this.a) {
+            case 0:
+                i68.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
+                return;
+            default:
+                i68.a(this.b, this.c, this.d, tL_inputCheckPasswordSRP, this.e, this.f, this.h, this.n, this.r);
+                return;
+        }
     }
 }

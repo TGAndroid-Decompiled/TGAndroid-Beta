@@ -1,28 +1,23 @@
 package defpackage;
 
-import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
 public final class ph7 implements Runnable {
     public final byte a;
-    public final vi7 b;
-    public final int c;
-    public final ArrayList d;
+    public final pj7 b;
+    public final long c;
+    public final boolean[] d;
+    public final CountDownLatch e;
 
-    public ph7(vi7 vi7Var, ArrayList arrayList, int i) {
-        this.a = (byte) 2;
-        this.b = vi7Var;
-        this.d = arrayList;
-        this.c = i;
+    public ph7(pj7 pj7Var, long j, boolean[] zArr, CountDownLatch countDownLatch, byte b) {
+        this.a = b;
+        this.b = pj7Var;
+        this.c = j;
+        this.d = zArr;
+        this.e = countDownLatch;
     }
 
     @Override
     public final void run() {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ph7.run():void");
-    }
-
-    public ph7(vi7 vi7Var, int i, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = vi7Var;
-        this.c = i;
-        this.d = arrayList;
     }
 }

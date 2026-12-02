@@ -1,20 +1,34 @@
 package defpackage;
+public final class rt2 extends qt2 {
+    public double d;
+    public double e;
+    public double f;
+    public double g;
 
-import java.util.concurrent.TimeUnit;
-import java.util.function.LongSupplier;
-public final class rt2 extends gl6 {
-    public final TimeUnit j;
-
-    public rt2(String str, LongSupplier longSupplier, TimeUnit timeUnit, int i) {
-        super(str, longSupplier, 0L, Long.MAX_VALUE, i);
-        this.j = timeUnit;
+    public final st2 u(eu2 eu2Var) {
+        boolean z;
+        double d = this.d;
+        if (d >= this.e && d <= this.f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        r(z, Double.valueOf(d));
+        st2 st2Var = new st2(s(), this.d, this.e, this.f, this.g, this.a);
+        q(eu2Var, st2Var);
+        return st2Var;
     }
 
-    public final long g(TimeUnit timeUnit) {
-        return timeUnit.convert(f(), this.j);
+    public final void v(double d) {
+        if (d >= 0.0d) {
+            this.g = d;
+            return;
+        }
+        throw new IllegalArgumentException("precision " + d);
     }
 
-    public final String toString() {
-        return this.a + "=" + f() + " " + this.j;
+    public final void w() {
+        this.e = 0.0d;
+        this.f = Double.MAX_VALUE;
     }
 }

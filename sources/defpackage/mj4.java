@@ -1,41 +1,27 @@
 package defpackage;
+public final class mj4 {
+    public long a;
+    public int b;
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-public final class mj4 extends fd3 {
-    @Override
-    public final void D(zc9 zc9Var) {
-        View view = zc9Var.a;
-        ViewPropertyAnimator animate = view.animate();
-        this.A.add(zc9Var);
-        animate.setDuration(this.d).alpha(0.0f).scaleX(0.0f).scaleY(0.0f).setListener(new o12(this, zc9Var, animate, view, (byte) 3)).start();
+    public mj4(int i, long j) {
+        this.a = j;
+        this.b = i;
     }
 
-    @Override
-    public final long K(long j, long j2, long j3) {
-        return 0L;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && mj4.class == obj.getClass()) {
+            mj4 mj4Var = (mj4) obj;
+            if (this.a == mj4Var.a && this.b == mj4Var.b) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override
-    public final long L() {
-        return 0L;
-    }
-
-    @Override
-    public final long h() {
-        return 220L;
-    }
-
-    @Override
-    public final long j() {
-        return 220L;
-    }
-
-    @Override
-    public final void p(zc9 zc9Var) {
-        super.p(zc9Var);
-        View view = zc9Var.a;
-        view.setScaleX(0.0f);
-        view.setScaleY(0.0f);
+    public final int hashCode() {
+        return this.b;
     }
 }

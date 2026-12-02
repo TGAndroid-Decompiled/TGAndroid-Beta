@@ -1,24 +1,19 @@
 package defpackage;
-public final class gz implements Runnable {
-    public final byte a;
-    public final qz b;
+public final class gz implements ta4, xz2 {
+    public final sz a;
 
-    public gz(qz qzVar, byte b) {
-        this.a = b;
-        this.b = qzVar;
+    @Override
+    public final void D(int i, float f, float f2, ua4 ua4Var) {
+        this.a.Z0();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        qz qzVar = this.b;
-        switch (b) {
-            case 0:
-                qzVar.onBackPressed();
-                return;
-            default:
-                qzVar.V0();
-                return;
-        }
+    public final void k(long j) {
+        sz szVar = this.a;
+        szVar.a1(j, szVar.n2);
+    }
+
+    @Override
+    public final void G(float f, int i) {
     }
 }

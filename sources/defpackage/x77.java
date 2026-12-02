@@ -1,72 +1,64 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class x77 {
-    public final CharSequence a;
-    public final int b;
-    public final int c;
-    public final float d;
-    public final ArrayList e = new ArrayList();
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final boolean i;
-    public final boolean j;
-    public final boolean k;
+import android.content.Context;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.text.TextPaint;
+public final class x77 extends em1 {
+    public final TextPaint A2;
+    public final z77 B2;
+    public final um0 z2;
 
-    public x77(defpackage.z77 r37, java.lang.CharSequence r38, android.text.TextPaint r39, int r40) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x77.<init>(z77, java.lang.CharSequence, android.text.TextPaint, int):void");
+    public x77(z77 z77Var, Context context, b87 b87Var) {
+        super(b87Var, context, false);
+        this.B2 = z77Var;
+        this.z2 = new um0(z77Var.d, this, 10, false);
+        TextPaint textPaint = new TextPaint(1);
+        this.A2 = textPaint;
+        textPaint.setTypeface(ol.o());
+        textPaint.setTextSize(ol.M(Math.max(16, mka.R0) - 2));
+        textPaint.setColor(-1);
     }
 
-    public final void a(x77 x77Var) {
-        if (x77Var != null) {
-            ArrayList arrayList = x77Var.e;
-            int i = 0;
-            while (true) {
-                ArrayList arrayList2 = this.e;
-                if (i < Math.min(arrayList2.size(), arrayList.size())) {
-                    ((w77) arrayList2.get(i)).H = ((w77) arrayList.get(i)).H;
-                    i++;
-                } else {
-                    return;
+    @Override
+    public final Paint R(String str) {
+        float f;
+        float f2;
+        if (!"paintChatActionText".equals(str) && !"paintChatActionText2".equals(str)) {
+            if ("paintChatActionBackground".equals(str)) {
+                t18 t18Var = this.B2.h;
+                t18Var.x0 = true;
+                boolean z = t18Var.D0;
+                um0 um0Var = this.z2;
+                if (um0Var.r != z) {
+                    um0Var.r = z;
+                    if (um0Var.i == 10) {
+                        ColorMatrix colorMatrix = new ColorMatrix();
+                        colorMatrix.setSaturation(1.6f);
+                        if (um0Var.r) {
+                            f = 0.97f;
+                        } else {
+                            f = 0.92f;
+                        }
+                        ol.m2(colorMatrix, f);
+                        if (um0Var.r) {
+                            f2 = 0.12f;
+                        } else {
+                            f2 = -0.06f;
+                        }
+                        ol.h(colorMatrix, f2);
+                        um0Var.h.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                        um0Var.g.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                    }
+                }
+                Paint c = um0Var.c(1.0f);
+                if (c != null) {
+                    return c;
                 }
             }
+            return super.R(str);
         }
-    }
-
-    public final int b() {
-        int i;
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i2 < arrayList.size()) {
-                int i4 = ((w77) arrayList.get(i2)).f;
-                w77 w77Var = (w77) arrayList.get(i2);
-                if (w77Var.K && w77Var.h()) {
-                    i = w77Var.G;
-                } else {
-                    i = w77Var.w;
-                }
-                i3 += i + i4 + ((w77) arrayList.get(i2)).h;
-                i2++;
-            } else {
-                return i3;
-            }
-        }
-    }
-
-    public final int c(fd2 fd2Var) {
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i < arrayList.size()) {
-                i2 += ((w77) arrayList.get(i)).l(fd2Var) + ((w77) arrayList.get(i)).f + ((w77) arrayList.get(i)).h;
-                i++;
-            } else {
-                return i2;
-            }
-        }
+        return this.A2;
     }
 }

@@ -1,21 +1,25 @@
 package defpackage;
 
-import android.widget.TextView;
-public final class ii8 extends s56 {
-    public TextView N;
-    public TextView O;
-
-    @Override
-    public final void b() {
-        TextView textView = this.N;
-        if (textView == null) {
-            return;
-        }
-        super.b();
-        cub.X(textView, etb.j5, null);
-    }
-
-    @Override
-    public void setSize(int i) {
-    }
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+public final class ii8 {
+    public ImageReceiver a;
+    public int b;
+    public int c;
+    public View d;
+    public gr5 e;
+    public long f;
+    public long g;
+    public int[] h;
+    public int i;
+    public int j;
+    public boolean l;
+    public hma m;
+    public int n;
+    public boolean p;
+    public int q;
+    public boolean r;
+    public boolean s;
+    public float k = 1.0f;
+    public boolean o = true;
 }

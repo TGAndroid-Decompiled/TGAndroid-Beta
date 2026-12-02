@@ -1,359 +1,199 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class fl6 implements Cloneable {
-    public boolean a;
-    public long[] b;
-    public Object[] c;
-    public int d;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PointF;
+import android.graphics.Typeface;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class fl6 extends FrameLayout {
+    public static final int G = 0;
+    public final PointF E;
+    public int F;
+    public final nz3 a;
+    public final ViewGroup b;
+    public final View c;
+    public final View d;
+    public final View e;
+    public final u8c f;
+    public final rs4 h;
+    public final TextView n;
+    public final TextView r;
+    public final TextView s;
+    public final TextView w;
+    public final FrameLayout x;
+    public boolean y;
 
-    public fl6(int i) {
-        if (i == 0) {
-            this.b = wr3.d;
-            this.c = wr3.e;
-            return;
-        }
-        int i2 = i << 3;
-        int i3 = 4;
-        while (true) {
-            if (i3 >= 32) {
-                break;
+    public fl6(Context context, ViewGroup viewGroup, View view, String str, final nz3 nz3Var) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        PointF pointF = new PointF();
+        this.E = pointF;
+        this.b = viewGroup;
+        this.c = view;
+        this.a = nz3Var;
+        View view2 = new View(getContext());
+        this.d = view2;
+        view2.setOnClickListener(new cl6(this));
+        addView(view2, tye.c(-1.0f, -1));
+        View view3 = new View(getContext());
+        this.e = view3;
+        view3.setBackgroundColor(1073741824);
+        view3.setAlpha(0.0f);
+        addView(view3, tye.c(-1.0f, -1));
+        u8c u8cVar = new u8c(getContext());
+        this.f = u8cVar;
+        u8cVar.setTransformType(1);
+        u8cVar.setDrawBackground(false);
+        rs4 rs4Var = new rs4(null, context, false);
+        this.h = rs4Var;
+        rs4Var.addView(u8cVar, tye.e(56, 56, 17));
+        rs4Var.a(u8cVar);
+        rs4Var.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view4) {
+                byte b = r1;
+                nz3 nz3Var2 = nz3Var;
+                fl6 fl6Var = this;
+                switch (b) {
+                    case 0:
+                        nz3Var2.F(fl6Var);
+                        return;
+                    default:
+                        nz3Var2.F(fl6Var);
+                        return;
+                }
             }
-            int i4 = (1 << i3) - 12;
-            if (i2 <= i4) {
-                i2 = i4;
-                break;
-            }
-            i3++;
+        });
+        rs4Var.setContentDescription(pf6.M0(2131751311, null));
+        addView(rs4Var, tye.e(56, 56, 51));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.x = frameLayout;
+        addView(frameLayout, tye.d(-1, 140.0f, 49, 24.0f, 0.0f, 24.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.n = textView;
+        textView.setText(pf6.M0(2131751773, null));
+        textView.setTextSize(1, 14.0f);
+        textView.setSingleLine();
+        if (pf6.a0) {
+            i = 5;
+        } else {
+            i = 3;
         }
-        int i5 = i2 / 8;
-        this.b = new long[i5];
-        this.c = new Object[i5];
+        TextView l = op8.l(frameLayout, textView, tye.d(-1, -2.0f, i, 24.0f, 20.0f, 24.0f, 0.0f), context);
+        this.r = l;
+        l.setText(str);
+        l.setTextSize(1, 18.0f);
+        l.setTypeface(ol.o());
+        l.setSingleLine();
+        if (pf6.a0) {
+            i2 = 5;
+        } else {
+            i2 = 3;
+        }
+        frameLayout.addView(l, tye.d(-1, -2.0f, i2, 24.0f, 48.0f, 24.0f, 0.0f));
+        int M = ol.M(16.0f);
+        TextView textView2 = new TextView(context);
+        this.s = textView2;
+        textView2.setText(pf6.M0(2131751292, null));
+        textView2.setSingleLine();
+        textView2.setTextSize(1, 16.0f);
+        int M2 = ol.M(6.0f);
+        int i5 = xtb.Ni;
+        textView2.setBackground(xtb.H0(M2, xtb.w0(null, i5, false)));
+        textView2.setOnClickListener(new cl6(this, nz3Var));
+        Typeface typeface = Typeface.DEFAULT_BOLD;
+        textView2.setTypeface(typeface);
+        int i6 = M / 2;
+        textView2.setPadding(M, i6, M, i6);
+        if (pf6.a0) {
+            i3 = 5;
+        } else {
+            i3 = 3;
+        }
+        TextView l2 = op8.l(frameLayout, textView2, tye.d(-2, -2.0f, i3 | 80, 8.0f, 8.0f, 8.0f, 8.0f), context);
+        this.w = l2;
+        l2.setText(pf6.M0(2131752109, null));
+        l2.setSingleLine();
+        l2.setTextSize(1, 16.0f);
+        l2.setBackground(xtb.H0(ol.M(6.0f), xtb.w0(null, i5, false)));
+        l2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view4) {
+                byte b = r1;
+                nz3 nz3Var2 = nz3Var;
+                fl6 fl6Var = this;
+                switch (b) {
+                    case 0:
+                        nz3Var2.F(fl6Var);
+                        return;
+                    default:
+                        nz3Var2.F(fl6Var);
+                        return;
+                }
+            }
+        });
+        l2.setTypeface(typeface);
+        l2.setPadding(M, i6, M, i6);
+        if (pf6.a0) {
+            i4 = 3;
+        } else {
+            i4 = 5;
+        }
+        frameLayout.addView(l2, tye.d(-2, -2.0f, i4 | 80, 8.0f, 8.0f, 8.0f, 8.0f));
+        zoc.b(view, viewGroup, pointF);
+        rs4Var.setTranslationX(pointF.x);
+        rs4Var.setTranslationY(pointF.y);
+        requestLayout();
+        b();
     }
 
-    public final void a(long j, Long l) {
-        int i = this.d;
-        if (i != 0 && j <= this.b[i - 1]) {
-            k(j, l);
+    public final void a() {
+        if (this.y) {
             return;
         }
-        if (this.a) {
-            long[] jArr = this.b;
-            if (i >= jArr.length) {
-                Object[] objArr = this.c;
-                int i2 = 0;
-                for (int i3 = 0; i3 < i; i3++) {
-                    Object obj = objArr[i3];
-                    if (obj != cld.a) {
-                        if (i3 != i2) {
-                            jArr[i2] = jArr[i3];
-                            objArr[i2] = obj;
-                            objArr[i3] = null;
-                        }
-                        i2++;
-                    }
-                }
-                this.a = false;
-                this.d = i2;
-                i = i2;
-            }
-        }
-        if (i >= this.b.length) {
-            int i4 = (i + 1) << 3;
-            int i5 = 4;
-            while (true) {
-                if (i5 >= 32) {
-                    break;
-                }
-                int i6 = (1 << i5) - 12;
-                if (i4 <= i6) {
-                    i4 = i6;
-                    break;
-                }
-                i5++;
-            }
-            int i7 = i4 / 8;
-            this.b = Arrays.copyOf(this.b, i7);
-            this.c = Arrays.copyOf(this.c, i7);
-        }
-        this.b[i] = j;
-        this.c[i] = l;
-        this.d = i + 1;
+        this.y = true;
+        ((rl6) this.a.b).h0.c0 = null;
+        ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(250L);
+        duration.addListener(new el6(this, (byte) 1));
+        duration.addUpdateListener(new bl6(this, (byte) 0));
+        duration.setInterpolator(j63.f);
+        duration.start();
     }
 
     public final void b() {
-        int i = this.d;
-        Object[] objArr = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            objArr[i2] = null;
+        int w0 = xtb.w0(null, xtb.O9, false);
+        u8c u8cVar = this.f;
+        u8cVar.setColor(w0);
+        u8cVar.setBackgroundColor(xtb.w0(null, xtb.P9, false));
+        int w02 = xtb.w0(null, xtb.h5, false);
+        FrameLayout frameLayout = this.x;
+        if (frameLayout.getBackground() == null) {
+            frameLayout.setBackground(xtb.b0(ol.M(12.0f), w02));
+        } else if (w02 != this.F) {
+            xtb.A1(w02, frameLayout.getBackground());
+            frameLayout.invalidate();
         }
-        this.d = 0;
-        this.a = false;
+        this.F = w02;
+        this.n.setTextColor(xtb.w0(null, xtb.q5, false));
+        this.r.setTextColor(xtb.w0(null, xtb.j5, false));
+        int i = xtb.Ni;
+        this.s.setTextColor(xtb.w0(null, i, false));
+        this.w.setTextColor(xtb.w0(null, i, false));
+        this.h.updateColors();
     }
 
-    public final fl6 clone() {
-        Object clone = super.clone();
-        clone.getClass();
-        fl6 fl6Var = (fl6) clone;
-        fl6Var.b = (long[]) this.b.clone();
-        fl6Var.c = (Object[]) this.c.clone();
-        return fl6Var;
-    }
-
-    public final boolean d(long j) {
-        if (h(j) >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void e(long j) {
-        int b = wr3.b(this.b, this.d, j);
-        if (b >= 0) {
-            Object[] objArr = this.c;
-            Object obj = objArr[b];
-            Object obj2 = cld.a;
-            if (obj != obj2) {
-                objArr[b] = obj2;
-                this.a = true;
-            }
-        }
-    }
-
-    public final Object f(long j) {
-        Object obj;
-        int b = wr3.b(this.b, this.d, j);
-        if (b >= 0 && (obj = this.c[b]) != cld.a) {
-            return obj;
-        }
-        return null;
-    }
-
-    public final Object g(long j, Object obj) {
-        Object obj2;
-        int b = wr3.b(this.b, this.d, j);
-        if (b >= 0 && (obj2 = this.c[b]) != cld.a) {
-            return obj2;
-        }
-        return obj;
-    }
-
-    public final int h(long j) {
-        if (this.a) {
-            int i = this.d;
-            long[] jArr = this.b;
-            Object[] objArr = this.c;
-            int i2 = 0;
-            for (int i3 = 0; i3 < i; i3++) {
-                Object obj = objArr[i3];
-                if (obj != cld.a) {
-                    if (i3 != i2) {
-                        jArr[i2] = jArr[i3];
-                        objArr[i2] = obj;
-                        objArr[i3] = null;
-                    }
-                    i2++;
-                }
-            }
-            this.a = false;
-            this.d = i2;
-        }
-        return wr3.b(this.b, this.d, j);
-    }
-
-    public final boolean i() {
-        if (m() == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final long j(int i) {
-        int i2;
-        if (i >= 0 && i < (i2 = this.d)) {
-            if (this.a) {
-                long[] jArr = this.b;
-                Object[] objArr = this.c;
-                int i3 = 0;
-                for (int i4 = 0; i4 < i2; i4++) {
-                    Object obj = objArr[i4];
-                    if (obj != cld.a) {
-                        if (i4 != i3) {
-                            jArr[i3] = jArr[i4];
-                            objArr[i3] = obj;
-                            objArr[i4] = null;
-                        }
-                        i3++;
-                    }
-                }
-                this.a = false;
-                this.d = i3;
-            }
-            return this.b[i];
-        }
-        wka.h(nm9.j(i, "Expected index to be within 0..size()-1, but was "));
-        return 0L;
-    }
-
-    public final void k(long j, Object obj) {
-        int b = wr3.b(this.b, this.d, j);
-        if (b >= 0) {
-            this.c[b] = obj;
-            return;
-        }
-        int i = ~b;
-        int i2 = this.d;
-        Object obj2 = cld.a;
-        if (i < i2) {
-            Object[] objArr = this.c;
-            if (objArr[i] == obj2) {
-                this.b[i] = j;
-                objArr[i] = obj;
-                return;
-            }
-        }
-        if (this.a) {
-            long[] jArr = this.b;
-            if (i2 >= jArr.length) {
-                Object[] objArr2 = this.c;
-                int i3 = 0;
-                for (int i4 = 0; i4 < i2; i4++) {
-                    Object obj3 = objArr2[i4];
-                    if (obj3 != obj2) {
-                        if (i4 != i3) {
-                            jArr[i3] = jArr[i4];
-                            objArr2[i3] = obj3;
-                            objArr2[i4] = null;
-                        }
-                        i3++;
-                    }
-                }
-                this.a = false;
-                this.d = i3;
-                i = ~wr3.b(this.b, i3, j);
-            }
-        }
-        int i5 = this.d;
-        if (i5 >= this.b.length) {
-            int i6 = (i5 + 1) << 3;
-            int i7 = 4;
-            while (true) {
-                if (i7 >= 32) {
-                    break;
-                }
-                int i8 = (1 << i7) - 12;
-                if (i6 <= i8) {
-                    i6 = i8;
-                    break;
-                }
-                i7++;
-            }
-            int i9 = i6 / 8;
-            this.b = Arrays.copyOf(this.b, i9);
-            this.c = Arrays.copyOf(this.c, i9);
-        }
-        int i10 = this.d - i;
-        if (i10 != 0) {
-            long[] jArr2 = this.b;
-            int i11 = i + 1;
-            jArr2.getClass();
-            System.arraycopy(jArr2, i, jArr2, i11, i10);
-            Object[] objArr3 = this.c;
-            rs.c(i11, i, this.d, objArr3, objArr3);
-        }
-        this.b[i] = j;
-        this.c[i] = obj;
-        this.d++;
-    }
-
-    public final void l(long j) {
-        int b = wr3.b(this.b, this.d, j);
-        if (b >= 0) {
-            Object[] objArr = this.c;
-            Object obj = objArr[b];
-            Object obj2 = cld.a;
-            if (obj != obj2) {
-                objArr[b] = obj2;
-                this.a = true;
-            }
-        }
-    }
-
-    public final int m() {
-        if (this.a) {
-            int i = this.d;
-            long[] jArr = this.b;
-            Object[] objArr = this.c;
-            int i2 = 0;
-            for (int i3 = 0; i3 < i; i3++) {
-                Object obj = objArr[i3];
-                if (obj != cld.a) {
-                    if (i3 != i2) {
-                        jArr[i2] = jArr[i3];
-                        objArr[i2] = obj;
-                        objArr[i3] = null;
-                    }
-                    i2++;
-                }
-            }
-            this.a = false;
-            this.d = i2;
-        }
-        return this.d;
-    }
-
-    public final Object n(int i) {
-        int i2;
-        if (i >= 0 && i < (i2 = this.d)) {
-            if (this.a) {
-                long[] jArr = this.b;
-                Object[] objArr = this.c;
-                int i3 = 0;
-                for (int i4 = 0; i4 < i2; i4++) {
-                    Object obj = objArr[i4];
-                    if (obj != cld.a) {
-                        if (i4 != i3) {
-                            jArr[i3] = jArr[i4];
-                            objArr[i3] = obj;
-                            objArr[i4] = null;
-                        }
-                        i3++;
-                    }
-                }
-                this.a = false;
-                this.d = i3;
-            }
-            return this.c[i];
-        }
-        wka.h(nm9.j(i, "Expected index to be within 0..size()-1, but was "));
-        return null;
-    }
-
-    public final String toString() {
-        if (m() <= 0) {
-            return "{}";
-        }
-        StringBuilder sb = new StringBuilder(this.d * 28);
-        sb.append('{');
-        int i = this.d;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (i2 > 0) {
-                sb.append(", ");
-            }
-            sb.append(j(i2));
-            sb.append('=');
-            Object n = n(i2);
-            if (n != sb) {
-                sb.append(n);
-            } else {
-                sb.append("(this Map)");
-            }
-        }
-        sb.append('}');
-        return sb.toString();
-    }
-
-    public fl6() {
-        this(10);
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        FrameLayout frameLayout = this.x;
+        int measuredHeight = frameLayout.getMeasuredHeight();
+        int translationY = (int) (this.h.getTranslationY() - ol.M(32.0f));
+        frameLayout.layout(frameLayout.getLeft(), translationY - measuredHeight, frameLayout.getRight(), translationY);
     }
 }

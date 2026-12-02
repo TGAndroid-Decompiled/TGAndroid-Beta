@@ -1,8 +1,18 @@
 package defpackage;
 
-import java.util.HashSet;
-public interface xsb {
-    void addColorKeys(HashSet hashSet);
+import org.telegram.messenger.voip.OrientationHelper;
+public final class xsb extends OrientationHelper {
+    public final zsb a;
 
-    void updateColors();
+    public xsb(zsb zsbVar) {
+        this.a = zsbVar;
+    }
+
+    @Override
+    public final void onOrientationUpdate(int i) {
+        zsb zsbVar = this.a;
+        if (!zsbVar.x) {
+            zsbVar.f();
+        }
+    }
 }

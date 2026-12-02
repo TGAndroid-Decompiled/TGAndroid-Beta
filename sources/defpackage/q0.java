@@ -4,19 +4,19 @@ import android.content.Context;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-public final class q0 extends i6a {
-    public final y5a[] f2;
+public final class q0 extends y6a {
+    public final o6a[] f2;
     public final s0 g2;
 
-    public q0(s0 s0Var, Context context, Integer num, atb atbVar, y5a[] y5aVarArr) {
-        super(null, context, true, num, 15, atbVar);
+    public q0(s0 s0Var, Context context, Integer num, stb stbVar, o6a[] o6aVarArr) {
+        super(null, context, true, num, 15, stbVar);
         this.g2 = s0Var;
-        this.f2 = y5aVarArr;
+        this.f2 = o6aVarArr;
     }
 
     @Override
     public final boolean F(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        if (tL_starGiftUnique != null && j2b.v(this.g2.a, false).k(tL_starGiftUnique.id) != null && fg7.e1().getInt("statusgiftpage", 0) < 2) {
+        if (tL_starGiftUnique != null && c3b.v(this.g2.a, false).k(tL_starGiftUnique.id) != null && zg7.e1().getInt("statusgiftpage", 0) < 2) {
             return false;
         }
         return true;
@@ -28,10 +28,10 @@ public final class q0 extends i6a {
         s0Var.Y1 = l;
         s0Var.V0();
         s0Var.U0();
-        y5a y5aVar = this.f2[0];
-        if (y5aVar != null) {
+        o6a o6aVar = this.f2[0];
+        if (o6aVar != null) {
             s0Var.Z1 = null;
-            y5aVar.dismiss();
+            o6aVar.dismiss();
         }
     }
 }

@@ -1,205 +1,193 @@
 package defpackage;
 
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class d02 {
-    public final e a;
-    public final TLRPC.Chat b;
-    public final int c;
-    public FrameLayout d;
-    public a02 e;
-    public LinearLayout f;
-    public TextView g;
-    public ImageView h;
-    public b02 i;
-    public TLRPC.ChatFull j;
-    public int k;
-    public int l = -1;
-    public c02 m;
+import org.telegram.ui.Components.Switch;
+public final class d02 extends FrameLayout {
+    public final byte a = 0;
+    public boolean b;
+    public final View c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public d02(e eVar, TLRPC.Chat chat) {
-        this.a = eVar;
-        this.b = chat;
-        this.c = eVar.getCurrentAccount();
+    public d02(Activity activity, boolean z) {
+        super(activity);
+        int i;
+        int i2;
+        this.b = false;
+        ImageView imageView = new ImageView(activity);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, tye.d(32, 32.0f, 0, 12.0f, 4.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, tye.d(-1, -2.0f, 0, 64.0f, 4.0f, 0.0f, 4.0f));
+        TextView textView = new TextView(activity);
+        this.d = textView;
+        textView.setTextSize(2, 16.0f);
+        textView.setGravity(3);
+        vub.X(textView, xtb.G6, null);
+        if (z) {
+            i = 64;
+        } else {
+            i = 0;
+        }
+        linearLayout.addView(textView, tye.t(-1, -2, 0, 0, 0, i, 0));
+        TextView textView2 = new TextView(activity);
+        this.e = textView2;
+        textView2.setTextSize(2, 13.0f);
+        textView2.setGravity(3);
+        vub.X(textView2, xtb.y6, null);
+        if (z) {
+            i2 = 64;
+        } else {
+            i2 = 0;
+        }
+        linearLayout.addView(textView2, tye.t(-1, -2, 0, 0, 4, i2, 0));
+        setPadding(0, ol.M(4.0f), 0, ol.M(4.0f));
+        if (z) {
+            Switch r3 = new Switch(activity, null);
+            this.f = r3;
+            r3.setDrawIconType(1);
+            addView(r3, tye.d(37, 40.0f, 21, 21.0f, 0.0f, 21.0f, 0.0f));
+        }
     }
 
-    public final void a(boolean z, boolean z2) {
-        boolean z3;
-        if (this.d.getVisibility() == 0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        if (z != z3) {
-            if (z) {
-                int i = this.l;
-                e eVar = this.a;
-                TLRPC.Chat chat = this.b;
-                if (i == -1 && chat != null) {
-                    fg7 messagesController = eVar.getMessagesController();
-                    long j = chat.id;
-                    i = messagesController.Y3.getInt("chatPendingRequests" + j, 0);
-                    this.l = i;
-                }
-                if (this.k != i) {
-                    if (i != 0 && chat != null) {
-                        eVar.getMessagesController().R4(0, chat.id);
-                    }
-                } else {
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                super.dispatchDraw(canvas);
+                if (this.b) {
+                    canvas.drawRect(ol.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), xtb.j0);
                     return;
                 }
-            }
-            c02 c02Var = this.m;
-            if (c02Var != null) {
-                c02Var.e(z, z2);
-            }
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
         }
     }
 
-    public final FrameLayout b() {
-        if (this.d == null) {
-            e eVar = this.a;
-            FrameLayout frameLayout = new FrameLayout(eVar.getParentActivity());
-            this.d = frameLayout;
-            frameLayout.setBackground(etb.L0(false));
-            this.d.setOnClickListener(new View.OnClickListener(this) {
-                public final d02 b;
-
-                {
-                    this.b = this;
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
+            case 0:
+                if ((view instanceof ura) && this.b) {
+                    ura uraVar = (ura) view;
+                    canvas.save();
+                    canvas.scale(0.8f, 0.8f);
+                    canvas.translate(-ol.M(12.0f), ol.M(6.0f));
+                    int color = uraVar.getTextPaint().getColor();
+                    uraVar.getTextPaint().setColor(-1);
+                    boolean drawChild = super.drawChild(canvas, view, j);
+                    uraVar.getTextPaint().setColor(color);
+                    canvas.restore();
+                    return drawChild;
                 }
-
-                @Override
-                public final void onClick(View view) {
-                    byte b = r2;
-                    d02 d02Var = this.b;
-                    switch (b) {
-                        case 0:
-                            e eVar2 = d02Var.a;
-                            b02 b02Var = d02Var.i;
-                            if (b02Var == null) {
-                                b02Var = new b02(d02Var, eVar2, d02Var.b.id);
-                                d02Var.i = b02Var;
-                            }
-                            eVar2.showDialog(b02Var);
-                            return;
-                        default:
-                            d02Var.a.getMessagesController().R4(d02Var.k, d02Var.b.id);
-                            d02Var.l = d02Var.k;
-                            d02Var.a(false, true);
-                            return;
-                    }
-                }
-            });
-            LinearLayout linearLayout = new LinearLayout(eVar.getParentActivity());
-            this.f = linearLayout;
-            linearLayout.setOrientation(0);
-            this.d.addView(this.f, vxe.d(-1, -1.0f, 48, 0.0f, 0.0f, 100.0f, 0.0f));
-            a02 a02Var = new a02((byte) 0, eVar.getParentActivity(), false);
-            this.e = a02Var;
-            a02Var.setAvatarsTextSize(gl.M(18.0f));
-            sc0 sc0Var = this.e.a;
-            for (int i = 0; i < sc0Var.c.length; i++) {
-                sc0Var.j(0, 0, null);
-            }
-            this.f.addView(this.e, vxe.d(-2, -1.0f, 48, 8.0f, 0.0f, 10.0f, 0.0f));
-            TextView textView = new TextView(eVar.getParentActivity());
-            this.g = textView;
-            textView.setEllipsize(TextUtils.TruncateAt.END);
-            this.g.setGravity(16);
-            this.g.setSingleLine();
-            this.g.setText((CharSequence) null);
-            cub.X(this.g, etb.We, eVar.getResourceProvider());
-            this.g.setTypeface(gl.o());
-            this.f.addView(this.g, vxe.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
-            this.h = new ImageView(eVar.getParentActivity());
-            int i2 = etb.x7;
-            int themedColor = eVar.getThemedColor(i2);
-            rf0 f0 = etb.f0(436207615 & themedColor, 1, gl.M(14.0f));
-            int i3 = themedColor >>> 24;
-            ImageView imageView = this.h;
-            if (i3 == 255) {
-                cub.R(imageView, f0, null, cub.g(i2, 25), eVar.getResourceProvider());
-            } else {
-                imageView.setBackground(f0);
-            }
-            cub.s(this.h, etb.Ue, eVar.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
-            this.h.setContentDescription(ue6.M0(2131751998, null));
-            this.h.setImageResource(2131231990);
-            this.h.setScaleType(ImageView.ScaleType.CENTER);
-            this.h.setOnClickListener(new View.OnClickListener(this) {
-                public final d02 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void onClick(View view) {
-                    byte b = r2;
-                    d02 d02Var = this.b;
-                    switch (b) {
-                        case 0:
-                            e eVar2 = d02Var.a;
-                            b02 b02Var = d02Var.i;
-                            if (b02Var == null) {
-                                b02Var = new b02(d02Var, eVar2, d02Var.b.id);
-                                d02Var.i = b02Var;
-                            }
-                            eVar2.showDialog(b02Var);
-                            return;
-                        default:
-                            d02Var.a.getMessagesController().R4(d02Var.k, d02Var.b.id);
-                            d02Var.l = d02Var.k;
-                            d02Var.a(false, true);
-                            return;
-                    }
-                }
-            });
-            this.d.addView(this.h, vxe.d(36, -1.0f, 53, 0.0f, 0.0f, 4.0f, 0.0f));
-            TLRPC.ChatFull chatFull = this.j;
-            if (chatFull != null) {
-                c(chatFull.requests_pending, chatFull.recent_requesters, false);
-            }
+                return super.drawChild(canvas, view, j);
+            default:
+                return super.drawChild(canvas, view, j);
         }
-        return this.d;
     }
 
-    public final void c(int i, List list, boolean z) {
-        if (this.d != null) {
-            e eVar = this.a;
-            if (i <= 0) {
-                TLRPC.Chat chat = this.b;
-                if (chat != null) {
-                    eVar.getMessagesController().R4(0, chat.id);
-                    this.l = 0;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                Drawable drawable = (Drawable) this.f;
+                RectF rectF = (RectF) this.d;
+                if (this.b) {
+                    canvas.save();
+                    int M = ol.M(26.0f);
+                    canvas.translate(ol.M(5.0f), (getMeasuredHeight() - M) / 2.0f);
+                    float f = M;
+                    rectF.set(-ol.M(5.0f), 0.0f, getMeasuredWidth() - getPaddingEnd(), f);
+                    float f2 = f / 2.0f;
+                    canvas.drawRoundRect(rectF, f2, f2, (Paint) this.e);
+                    canvas.translate(((getMeasuredWidth() - getPaddingEnd()) - ol.M(6.0f)) - drawable.getIntrinsicWidth(), ol.M(5.0f));
+                    drawable.draw(canvas);
+                    canvas.restore();
+                    return;
                 }
-                a(false, z);
-                this.k = 0;
-            } else if (this.k != i) {
-                this.k = i;
-                this.g.setText(ue6.G(i, "JoinUsersRequests", new Object[0]));
-                a(true, z);
-                if (list != null && !list.isEmpty()) {
-                    int min = Math.min(3, list.size());
-                    for (int i2 = 0; i2 < min; i2++) {
-                        TLRPC.User X1 = eVar.getMessagesController().X1((Long) list.get(i2));
-                        if (X1 != null) {
-                            this.e.b(i2, this.c, X1);
-                        }
-                    }
-                    this.e.setCount(min);
-                    this.e.a(true);
-                }
-            }
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
         }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        int i;
+        switch (this.a) {
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                Switch r0 = (Switch) this.f;
+                if (r0 != null) {
+                    accessibilityNodeInfo.setClassName("android.widget.Switch");
+                    accessibilityNodeInfo.setCheckable(true);
+                    accessibilityNodeInfo.setChecked(r0.h);
+                    StringBuilder sb = new StringBuilder();
+                    sb.append((Object) ((TextView) this.d).getText());
+                    sb.append("\n");
+                    sb.append((Object) ((TextView) this.e).getText());
+                    sb.append("\n");
+                    if (r0.h) {
+                        i = 2131747606;
+                    } else {
+                        i = 2131747608;
+                    }
+                    sb.append(pf6.M0(i, null));
+                    accessibilityNodeInfo.setText(sb.toString());
+                    return;
+                }
+                return;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                super.onLayout(z, i, i2, i3, i4);
+                ((Paint) this.e).setShader(new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{-9071617, -5999873}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    public d02(Activity activity) {
+        super(activity);
+        this.d = new RectF();
+        this.e = new Paint(1);
+        this.b = false;
+        ura uraVar = new ura(activity);
+        this.c = uraVar;
+        addView(uraVar, tye.c(-1.0f, -1));
+        setWillNotDraw(false);
+        Drawable drawable = activity.getDrawable(2131232243);
+        this.f = drawable;
+        drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
+        setClipToPadding(false);
+        setClipChildren(false);
+        e5f.a(this);
     }
 }

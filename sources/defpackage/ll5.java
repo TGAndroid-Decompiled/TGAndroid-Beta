@@ -1,45 +1,34 @@
 package defpackage;
 
-import java.io.IOException;
-import java.io.InterruptedIOException;
-import java.net.SocketTimeoutException;
-public class ll5 extends q83 {
-    public final byte b;
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class ll5 {
+    public final kl5 a;
+    public final HashMap b;
+    public final ArrayList c;
+    public String d;
 
-    public ll5(java.io.IOException r2, int r3, int r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ll5.<init>(java.io.IOException, int, int):void");
-    }
-
-    public static ll5 a(IOException iOException, int i) {
-        int i2;
-        String message = iOException.getMessage();
-        if (iOException instanceof SocketTimeoutException) {
-            i2 = 2002;
-        } else if (iOException instanceof InterruptedIOException) {
-            i2 = 1004;
-        } else if (message != null && hxd.c(message).matches("cleartext.*not permitted.*")) {
-            i2 = 2007;
-        } else {
-            i2 = 2001;
+    public ll5(kl5 kl5Var, String str, Uri uri, int i) {
+        this.a = kl5Var;
+        HashMap hashMap = new HashMap();
+        this.b = hashMap;
+        hashMap.put(str, uri);
+        this.d = str;
+        ArrayList arrayList = new ArrayList();
+        this.c = arrayList;
+        if (i != -1) {
+            arrayList.add(Integer.valueOf(i));
         }
-        if (i2 == 2007) {
-            return new ll5("Cleartext HTTP traffic not permitted. See https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted", iOException, 2007);
-        }
-        return new ll5(iOException, i2, i);
     }
 
-    public ll5(String str, int i) {
-        super(str, i == 2000 ? 2001 : i);
-        this.b = (byte) 1;
+    public final vs5 a() {
+        return vs5.q(this.b.keySet());
     }
 
-    public ll5() {
-        super(2008);
-        this.b = (byte) 1;
-    }
-
-    public ll5(String str, IOException iOException, int i) {
-        super(str, iOException, i == 2000 ? 2001 : i);
-        this.b = (byte) 1;
+    public final Uri b() {
+        Uri uri = (Uri) this.b.get(this.d);
+        uri.getClass();
+        return uri;
     }
 }

@@ -1,76 +1,59 @@
 package defpackage;
 
-import android.content.Context;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class q78 implements vhc {
-    public final byte a = 1;
-    public final Object b;
-    public final Object c;
-    public final long d;
-    public final Object e;
-    public final Object f;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.p;
+public final class q78 implements z78 {
+    public final Runnable a;
+    public final p b;
 
-    public q78(r88 r88Var, oj ojVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, o78 o78Var) {
-        this.e = r88Var;
-        this.b = ojVar;
-        this.c = tL_starGiftUnique;
-        this.d = j;
-        this.f = o78Var;
+    public q78(p pVar, Runnable runnable) {
+        this.b = pVar;
+        this.a = runnable;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.f;
-        Object obj3 = this.c;
-        Object obj4 = this.b;
-        Object obj5 = this.e;
-        switch (b) {
-            case 0:
-                ((r88) obj5).G0((oj) obj4, (TL_stars.TL_starGiftUnique) obj3, this.d, (o78) obj2, (TLRPC.TL_payments_paymentFormStarGift) obj);
-                return;
-            case 1:
-                hi9 hi9Var = (hi9) obj5;
-                oj ojVar = (oj) obj4;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
-                TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift = (TLRPC.TL_payments_paymentFormStarGift) obj;
-                ((hd) obj2).dismiss();
-                if (tL_payments_paymentFormStarGift != null) {
-                    aza azaVar = new aza(ojVar, tL_payments_paymentFormStarGift);
-                    Context context = hi9Var.getContext();
-                    atb atbVar = hi9Var.H0;
-                    int i = hi9Var.a;
-                    StringBuilder sb = new StringBuilder();
-                    sb.append(tL_starGiftUnique.title);
-                    sb.append(" #");
-                    String m = rw6.m(tL_starGiftUnique.num, ',', sb);
-                    long j = this.d;
-                    new cza(context, atbVar, tL_starGiftUnique, azaVar, i, j, m, true, new wx4(hi9Var, tL_starGiftUnique, j, (byte) 5)).b();
-                    return;
-                }
-                return;
-            default:
-                long longValue = ((Long) obj3).longValue();
-                long j2 = this.d;
-                ((xza) obj5).e1(j2, (TL_stars.starGiftDepositPayload) obj4, longValue, (x01) obj, (pz4) obj2);
-                return;
+    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
+        String str3;
+        p pVar = this.b;
+        pVar.z0 = tL_paymentSavedCredentialsCard;
+        pVar.x0 = str;
+        pVar.V0 = z;
+        pVar.y0 = str2;
+        pVar.K0 = tL_inputPaymentCredentialsGooglePay;
+        brb[] brbVarArr = pVar.Z;
+        brb brbVar = brbVarArr[0];
+        if (brbVar != null) {
+            brbVar.setVisibility(0);
+            brb brbVar2 = brbVarArr[0];
+            String str4 = pVar.y0;
+            if (str4 != null && str4.length() > 1) {
+                str3 = pVar.y0.substring(0, 1).toUpperCase() + pVar.y0.substring(1);
+            } else {
+                str3 = pVar.y0;
+            }
+            brbVar2.b(2131232281, str3, pf6.M0(2131747128, null), true);
+            brb brbVar3 = brbVarArr[1];
+            if (brbVar3 != null) {
+                brbVar3.setVisibility(0);
+            }
         }
+        Runnable runnable = this.a;
+        if (runnable != null) {
+            runnable.run();
+        }
+        return false;
     }
 
-    public q78(hi9 hi9Var, hd hdVar, oj ojVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j) {
-        this.e = hi9Var;
-        this.f = hdVar;
-        this.b = ojVar;
-        this.c = tL_starGiftUnique;
-        this.d = j;
+    @Override
+    public final void a(TL_account.Password password) {
     }
 
-    public q78(xza xzaVar, long j, TL_stars.starGiftDepositPayload stargiftdepositpayload, Long l, pz4 pz4Var) {
-        this.e = xzaVar;
-        this.d = j;
-        this.b = stargiftdepositpayload;
-        this.c = l;
-        this.f = pz4Var;
+    @Override
+    public final void b() {
+    }
+
+    @Override
+    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
     }
 }

@@ -1,30 +1,25 @@
 package defpackage;
-public final class iqf implements lqf {
-    public final lqf[] a;
+public abstract class iqf {
+    public static gaf a;
 
-    public iqf(lqf... lqfVarArr) {
-        this.a = lqfVarArr;
+    public static synchronized aqf a(opf opfVar) {
+        aqf aqfVar;
+        synchronized (iqf.class) {
+            gaf gafVar = a;
+            if (gafVar == null) {
+                gafVar = new gaf((byte) 4);
+                a = gafVar;
+            }
+            aqfVar = (aqf) gafVar.c(opfVar);
+        }
+        return aqfVar;
     }
 
-    @Override
-    public final arf zzb(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            lqf lqfVar = this.a[i];
-            if (lqfVar.zzc(cls)) {
-                return lqfVar.zzb(cls);
-            }
+    public static synchronized aqf b() {
+        aqf a2;
+        synchronized (iqf.class) {
+            a2 = a(new Object());
         }
-        nic.f("No factory is available for message type: ".concat(cls.getName()));
-        return null;
-    }
-
-    @Override
-    public final boolean zzc(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            if (this.a[i].zzc(cls)) {
-                return true;
-            }
-        }
-        return false;
+        return a2;
     }
 }

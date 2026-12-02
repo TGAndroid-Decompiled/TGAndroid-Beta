@@ -1,36 +1,12 @@
 package defpackage;
 
-import android.util.SparseArray;
-public final class sd9 implements Runnable {
-    public final byte a;
-    public final td9 b;
+import android.view.View;
+public interface sd9 {
+    void k0(View view, boolean z);
 
-    public sd9(td9 td9Var, byte b) {
-        this.a = b;
-        this.b = td9Var;
-    }
+    void q(boolean z);
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        td9 td9Var = this.b;
-        switch (b) {
-            case 0:
-                SparseArray sparseArray = td9Var.n;
-                int size = sparseArray.size();
-                for (int i = 0; i < size; i++) {
-                    ((wd9) sparseArray.valueAt(i)).getClass();
-                    wd9.a(null, null);
-                }
-                sparseArray.clear();
-                return;
-            default:
-                zd9 zd9Var = td9Var.r;
-                if (zd9Var.E == td9Var) {
-                    zd9Var.p();
-                    return;
-                }
-                return;
-        }
-    }
+    boolean s0(int i);
+
+    boolean v(int i);
 }

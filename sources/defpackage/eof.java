@@ -1,3 +1,16 @@
 package defpackage;
-public abstract class eof {
+
+import android.os.IBinder;
+import android.os.IInterface;
+public final class eof implements IInterface {
+    public final IBinder a;
+
+    public eof(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

@@ -1,3 +1,5 @@
 package defpackage;
-public final class pjd extends o9d implements lkd {
+
+import android.os.IInterface;
+public interface pjd extends IInterface {
 }

@@ -1,44 +1,194 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class xp6 {
-    public final String a;
-    public final boolean b;
-    public final boolean c;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.view.animation.DecelerateInterpolator;
+public final class xp6 extends Drawable {
+    public bn0 A;
+    public s77 B;
+    public LinearGradient C;
+    public Matrix D;
+    public boolean E;
+    public final TextPaint a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public final Paint e;
+    public final RectF f;
+    public PorterDuffColorFilter g;
+    public float h;
+    public final DecelerateInterpolator i;
+    public boolean j;
+    public float k;
+    public int l;
+    public String m;
+    public int n;
+    public float o;
+    public int p;
+    public int q;
+    public float r;
+    public float s;
+    public long t;
+    public boolean u;
+    public float v;
+    public float w;
+    public float x;
+    public float y;
+    public float z;
 
-    public xp6(String str, boolean z, boolean z2) {
-        this.a = str;
-        this.b = z;
-        this.c = z2;
+    public xp6() {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new Paint(1);
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        Paint paint3 = new Paint(1);
+        this.e = paint3;
+        this.f = new RectF();
+        this.h = 1.0f;
+        this.i = new DecelerateInterpolator();
+        this.k = 400.0f;
+        this.l = -1;
+        this.o = 1.0f;
+        this.r = 1.0f;
+        paint.setColor(-1);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(ol.M(3.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint3.setColor(-1);
+        textPaint.setTypeface(ol.o());
+        textPaint.setTextSize(ol.M(13.0f));
+        textPaint.setColor(-1);
+        paint2.setColor(-1);
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && obj.getClass() == xp6.class) {
-                xp6 xp6Var = (xp6) obj;
-                if (TextUtils.equals(this.a, xp6Var.a) && this.b == xp6Var.b && this.c == xp6Var.c) {
-                    return true;
-                }
-                return false;
+    public final void a(boolean z) {
+        s77 s77Var = this.B;
+        if (s77Var != null && s77Var.l() && !this.E) {
+            Rect bounds = getBounds();
+            s77 s77Var2 = this.B;
+            Shader shader = s77Var2.a;
+            Matrix matrix = s77Var2.k;
+            matrix.reset();
+            this.B.a();
+            if (z) {
+                matrix.postTranslate(-bounds.centerX(), (-this.B.r) + bounds.top);
+            } else {
+                matrix.postTranslate(0.0f, -this.B.r);
             }
-            return false;
+            shader.setLocalMatrix(matrix);
         }
-        return true;
     }
 
-    public final int hashCode() {
-        int i;
-        int j = et2.j(31, 31, this.a);
-        int i2 = 1237;
-        if (this.b) {
-            i = 1231;
+    public final float b() {
+        if (this.u) {
+            return this.r;
+        }
+        return 1.0f;
+    }
+
+    public final void c(int i) {
+        int i2 = (-16777216) | i;
+        this.b.setColor(i2);
+        this.d.setColor(i2);
+        this.e.setColor(i2);
+        this.a.setColor(i2);
+        this.g = new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY);
+    }
+
+    public final void d(int r8, boolean r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xp6.d(int, boolean):void");
+    }
+
+    @Override
+    public final void draw(android.graphics.Canvas r40) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xp6.draw(android.graphics.Canvas):void");
+    }
+
+    public final void e(boolean z, float f) {
+        if (this.w == f) {
+            return;
+        }
+        if (!z) {
+            this.x = f;
+            this.y = f;
         } else {
-            i = 1237;
+            float f2 = this.x;
+            if (f2 > f) {
+                this.x = f;
+                f2 = f;
+            }
+            this.y = f2;
         }
-        int i3 = (j + i) * 31;
-        if (this.c) {
-            i2 = 1231;
+        this.w = f;
+        this.z = 0.0f;
+        invalidateSelf();
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return ol.M(48.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return ol.M(48.0f);
+    }
+
+    @Override
+    public final int getMinimumHeight() {
+        return ol.M(48.0f);
+    }
+
+    @Override
+    public final int getMinimumWidth() {
+        return ol.M(48.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        bn0 bn0Var = this.A;
+        if (bn0Var != null) {
+            bn0Var.a.invalidate();
         }
-        return i3 + i2;
+    }
+
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        float M = (i3 - i) / ol.M(48.0f);
+        this.h = M;
+        if (M < 0.7f) {
+            this.b.setStrokeWidth(ol.M(2.0f));
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+        this.d.setColorFilter(colorFilter);
+        this.e.setColorFilter(colorFilter);
+        this.a.setColorFilter(colorFilter);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
     }
 }

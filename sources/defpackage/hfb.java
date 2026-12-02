@@ -1,35 +1,50 @@
 package defpackage;
-public final class hfb implements Runnable {
-    public final byte a;
-    public final vgb b;
-    public final boolean c;
+public final class hfb extends yd3 {
+    public final nfb F;
 
-    public hfb(vgb vgbVar, boolean z, byte b) {
-        this.a = b;
-        this.b = vgbVar;
-        this.c = z;
+    public hfb(nfb nfbVar) {
+        this.F = nfbVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        vgb vgbVar = this.b;
-        switch (b) {
-            case 0:
-                vgbVar.S = null;
-                vgbVar.e = false;
-                vgbVar.p(z);
-                return;
-            case 1:
-                vgbVar.d(z);
-                return;
-            default:
-                if (!z) {
-                    vgbVar.K0.b(false, false);
-                    return;
-                }
-                return;
-        }
+    public final void M() {
+        nfb nfbVar = this.F;
+        sfb sfbVar = nfbVar.a0;
+        int i = sfb.T1;
+        sfbVar.b.invalidate();
+        nfbVar.e.invalidate();
+    }
+
+    @Override
+    public final void O() {
+        nfb nfbVar = this.F;
+        sfb sfbVar = nfbVar.a0;
+        int i = sfb.T1;
+        sfbVar.b.invalidate();
+        nfbVar.e.invalidate();
+    }
+
+    @Override
+    public final void P(pd9 pd9Var) {
+        nfb nfbVar = this.F;
+        sfb sfbVar = nfbVar.a0;
+        int i = sfb.T1;
+        sfbVar.b.invalidate();
+        nfbVar.e.invalidate();
+        nfbVar.f.invalidate();
+    }
+
+    @Override
+    public final void Q() {
+        nfb nfbVar = this.F;
+        sfb sfbVar = nfbVar.a0;
+        int i = sfb.T1;
+        sfbVar.b.invalidate();
+        nfbVar.e.invalidate();
+    }
+
+    @Override
+    public final boolean t(pd9 pd9Var) {
+        return true;
     }
 }

@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class g03 {
+public interface g03 {
+    void k(d03 d03Var);
 }

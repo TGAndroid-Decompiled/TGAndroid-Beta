@@ -1,26 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.Components.RadialProgressView;
-public final class zd6 extends FrameLayout {
-    public final int a;
+import android.provider.Settings;
+import org.telegram.ui.LaunchActivity;
+public final class zd6 implements Runnable {
+    public final byte a;
+    public final be6 b;
 
-    public zd6(Context context, int i, int i2) {
-        super(context);
-        this.a = i2;
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        radialProgressView.setSize(i);
-        addView(radialProgressView, vxe.e(-2, -2, 17));
+    public zd6(be6 be6Var, byte b) {
+        this.a = b;
+        this.b = be6Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
-    }
-
-    public zd6(Context context) {
-        this(context, gl.M(40.0f), gl.M(54.0f));
+    public final void run() {
+        sj8 sj8Var;
+        LaunchActivity launchActivity;
+        byte b = this.a;
+        be6 be6Var = this.b;
+        switch (b) {
+            case 0:
+                sj8 sj8Var2 = be6Var.a;
+                if (sj8Var2 != null) {
+                    sj8Var2.e();
+                    return;
+                }
+                return;
+            default:
+                hib hibVar = be6Var.c;
+                if (hibVar != null && be6Var.N() && (sj8Var = be6Var.a) != null && sj8Var.c == 0 && (launchActivity = LaunchActivity.H1) != null && Settings.canDrawOverlays(launchActivity)) {
+                    hibVar.S();
+                    return;
+                }
+                return;
+        }
     }
 }

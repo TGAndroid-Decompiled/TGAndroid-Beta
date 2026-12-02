@@ -1,32 +1,33 @@
 package defpackage;
-public final class ta1 implements yt3 {
-    public final byte a;
-    public final za1 b;
 
-    public ta1(za1 za1Var, byte b) {
-        this.a = b;
-        this.b = za1Var;
+import java.io.Serializable;
+public final class ta1 {
+    public Serializable a;
+    public va1 b;
+    public dj9 c;
+    public boolean d;
+
+    public final void a() {
+        this.d = true;
+        va1 va1Var = this.b;
+        if (va1Var != null && va1Var.b.k(null)) {
+            this.a = null;
+            this.b = null;
+            this.c = null;
+        }
     }
 
-    @Override
-    public final void a(uua uuaVar, float f, float f2) {
-        float f3;
-        byte b = this.a;
-        za1 za1Var = this.b;
-        switch (b) {
-            case 0:
-                if (za1Var.P) {
-                    f3 = f / 500.0f;
-                } else {
-                    f3 = 1.0f - (f / 500.0f);
-                }
-                za1Var.d0 = f3;
-                za1Var.fragmentView.invalidate();
-                return;
-            default:
-                za1Var.G = f / 500.0f;
-                za1Var.fragmentView.invalidate();
-                return;
+    public final void finalize() {
+        dj9 dj9Var;
+        va1 va1Var = this.b;
+        if (va1Var != null) {
+            ua1 ua1Var = va1Var.b;
+            if (!ua1Var.isDone()) {
+                ua1Var.l(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: " + this.a, (byte) 2));
+            }
+        }
+        if (!this.d && (dj9Var = this.c) != null) {
+            dj9Var.k(null);
         }
     }
 }

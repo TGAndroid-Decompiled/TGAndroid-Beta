@@ -1,10 +1,18 @@
 package defpackage;
+public final class t3c extends psa {
+    public boolean q0;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class t3c implements RequestDelegate {
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void onMeasure(int i, int i2) {
+        R();
+        if (getKeyboardHeight() == 0 && !this.q0) {
+            int i3 = zg7.d1().getInt("kbd_height", ol.M(200.0f));
+            this.f = i3;
+            setPadding(0, 0, 0, i3);
+        } else {
+            this.q0 = true;
+            setPadding(0, 0, 0, 0);
+        }
+        super.onMeasure(i, i2);
     }
 }

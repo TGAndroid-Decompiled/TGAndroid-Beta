@@ -1,29 +1,67 @@
 package defpackage;
-
-import android.view.ViewGroup;
-public final class kr3 implements Runnable {
+public final class kr3 extends y1 {
     public final byte a;
-    public final lr3 b;
+    public final el0 b;
 
-    public kr3(lr3 lr3Var, byte b) {
+    public kr3(byte b) {
         this.a = b;
-        this.b = lr3Var;
+        switch (b) {
+            case 1:
+                this.b = new ym6();
+                return;
+            default:
+                this.b = new ym6();
+                return;
+        }
     }
 
     @Override
-    public final void run() {
+    public final void a(CharSequence charSequence) {
         byte b = this.a;
-        lr3 lr3Var = this.b;
+    }
+
+    @Override
+    public final boolean b(el0 el0Var) {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.b(el0Var);
+        }
+    }
+
+    @Override
+    public final el0 e() {
+        byte b = this.a;
+        el0 el0Var = this.b;
         switch (b) {
             case 0:
-                if (lr3Var.getParent() instanceof ViewGroup) {
-                    ((ViewGroup) lr3Var.getParent()).removeView(lr3Var);
-                    return;
-                }
-                return;
+                return (jr3) el0Var;
             default:
-                lr3Var.a();
-                return;
+                return (gtb) el0Var;
         }
+    }
+
+    @Override
+    public final boolean f() {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.f();
+        }
+    }
+
+    @Override
+    public final hm2 h(nr3 nr3Var) {
+        switch (this.a) {
+            case 0:
+                return hm2.a(nr3Var.b);
+            default:
+                return null;
+        }
+    }
+
+    private final void i(CharSequence charSequence) {
     }
 }

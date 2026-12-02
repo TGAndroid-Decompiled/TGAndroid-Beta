@@ -1,222 +1,152 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.Build;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class x4b {
-    public final byte a;
-    public final ArrayList b;
-    public final Bitmap d;
-    public int e;
-    public int j;
-    public i7c l;
-    public final Paint m;
-    public long n;
-    public long o;
-    public final RectF c = new RectF();
-    public final Paint f = new Paint(3);
-    public final Rect g = new Rect();
-    public float h = 1.0f;
-    public final float i = 1.0f;
-    public boolean k = true;
+import android.content.Context;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class x4b extends bec {
+    public static final int b = 0;
 
-    public x4b(int i, int i2) {
-        this.a = i;
-        this.j = i2;
-        this.b = new ArrayList(i2);
-        for (int i3 = 0; i3 < i2; i3++) {
-            this.b.add(new w4b(this));
-        }
-        int M = gl.M(10.0f);
-        Bitmap createBitmap = Bitmap.createBitmap(M, M, Bitmap.Config.ARGB_8888);
-        this.d = createBitmap;
-        Path path = new Path();
-        float f = M >> 1;
-        int i4 = (int) (0.85f * f);
-        path.moveTo(0.0f, f);
-        float f2 = i4;
-        path.lineTo(f2, f2);
-        path.lineTo(f, 0.0f);
-        float f3 = M - i4;
-        path.lineTo(f3, f2);
-        float f4 = M;
-        path.lineTo(f4, f);
-        path.lineTo(f3, f3);
-        path.lineTo(f, f4);
-        path.lineTo(f2, f3);
-        path.lineTo(0.0f, f);
-        path.close();
-        Canvas canvas = new Canvas(createBitmap);
-        Paint paint = new Paint();
-        paint.setColor(etb.p1(0.75f, -1));
-        canvas.drawPath(path, paint);
-        if (Build.VERSION.SDK_INT >= 29) {
-            i7c i7cVar = new i7c(i2);
-            this.l = i7cVar;
-            float width = createBitmap.getWidth();
-            float height = createBitmap.getHeight();
-            for (int i5 = 0; i5 < i7cVar.b; i5++) {
-                i7c.d((float[]) i7cVar.d, i5, 0.0f, 0.0f, width, height);
-            }
-            this.m = t4.a(createBitmap);
-            return;
-        }
-        this.l = null;
-        this.m = null;
+    static {
+        bec.h(new bec());
     }
 
-    public final void a(Canvas canvas, int i) {
-        b(canvas, i, 1.0f);
-    }
-
-    public final void b(Canvas canvas, int i, float f) {
-        if (!mb6.e(131072)) {
-            return;
-        }
-        int i2 = this.j;
-        ArrayList arrayList = this.b;
-        int min = Math.min(i2, arrayList.size());
-        float f2 = 2.0f;
-        if (this.l != null) {
-            Bitmap bitmap = this.d;
-            float width = bitmap.getWidth();
-            float height = bitmap.getHeight();
-            for (int i3 = 0; i3 < min; i3++) {
-                w4b w4bVar = (w4b) arrayList.get(i3);
-                float f3 = w4bVar.i * w4bVar.e * f;
-                float f4 = (width / 2.0f) * f3;
-                float f5 = (height / 2.0f) * f3;
-                i7c i7cVar = this.l;
-                float f6 = w4bVar.a;
-                float f7 = w4bVar.b;
-                i7c.d((float[]) i7cVar.c, i3, f6 - f4, f7 - f5, f6 + f4, f7 + f5);
-                this.l.s(i3, yn2.o(i, (int) (Utilities.l(w4bVar.h * f) * 255.0f)));
-            }
-            t4.b(canvas, this.l, min, this.m);
-        } else {
-            if (this.e != i) {
-                this.e = i;
-                this.f.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-            }
-            int i4 = 0;
-            while (i4 < min) {
-                w4b w4bVar2 = (w4b) arrayList.get(i4);
-                float f8 = w4bVar2.h * f;
-                x4b x4bVar = w4bVar2.j;
-                Paint paint = x4bVar.f;
-                Rect rect = x4bVar.g;
-                Bitmap bitmap2 = x4bVar.d;
-                paint.setAlpha((int) (f8 * 255.0f));
-                float f9 = f2;
-                rect.set((int) pp1.v((bitmap2.getWidth() / f2) * w4bVar2.i, w4bVar2.e, f8, w4bVar2.a), (int) pp1.v((bitmap2.getHeight() / f2) * w4bVar2.i, w4bVar2.e, f8, w4bVar2.b), (int) m00.x((bitmap2.getWidth() / f2) * w4bVar2.i, w4bVar2.e, f8, w4bVar2.a), (int) m00.x((bitmap2.getHeight() / f9) * w4bVar2.i, w4bVar2.e, f8, w4bVar2.b));
-                canvas.drawBitmap(bitmap2, (Rect) null, rect, paint);
-                i4++;
-                f2 = f9;
-            }
-        }
-        this.k = false;
-    }
-
-    public final void c(w4b w4bVar, long j, boolean z) {
-        long j2;
-        w4bVar.f = j;
-        i9d i9dVar = Utilities.c;
-        w4bVar.g = gl.V1(i9dVar.nextFloat(), 500, 2500) * this.i;
-        if (z) {
-            w4bVar.f -= Utilities.l(i9dVar.nextFloat()) * ((float) j2);
-        }
-        RectF rectF = this.c;
-        w4bVar.a = gl.S1(rectF.left, rectF.right, i9dVar.nextFloat());
-        w4bVar.b = gl.S1(rectF.top, rectF.bottom, i9dVar.nextFloat());
-        if (this.a == 0) {
-            w4bVar.c = gl.M(gl.S1(-7.0f, -18.0f, i9dVar.nextFloat()));
-            w4bVar.d = gl.M(gl.S1(-2.0f, 2.0f, i9dVar.nextFloat()));
-        } else {
-            w4bVar.c = rectF.centerX() - w4bVar.a;
-            w4bVar.d = rectF.centerY() - w4bVar.b;
-            float f = w4bVar.c;
-            float f2 = w4bVar.d;
-            float M = gl.M(gl.S1(1.0f, 4.0f, i9dVar.nextFloat())) / ((float) Math.sqrt((f2 * f2) + (f * f)));
-            w4bVar.c *= M;
-            w4bVar.d *= M;
-        }
-        w4bVar.i = gl.S1(0.4f, 1.0f, i9dVar.nextFloat());
-        w4bVar.e = gl.S1(0.8f, 1.2f, i9dVar.nextFloat()) * 0.7f;
-    }
-
-    public final boolean d() {
+    @Override
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        String r;
+        boolean z2;
+        boolean z3;
+        long j;
         float f;
-        if (mb6.e(131072)) {
-            long currentTimeMillis = System.currentTimeMillis();
-            float min = (((float) Math.min(this.o - currentTimeMillis, 16L)) / 1000.0f) * this.h;
-            int i = 0;
-            while (true) {
-                int i2 = this.j;
-                ArrayList arrayList = this.b;
-                if (i >= Math.min(i2, arrayList.size())) {
-                    break;
+        int i;
+        y4b y4bVar = (y4b) view;
+        TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) cecVar.H;
+        ura uraVar = y4bVar.d;
+        af0 af0Var = y4bVar.c;
+        stb stbVar = y4bVar.b;
+        TextView textView = y4bVar.f;
+        TextView textView2 = y4bVar.e;
+        TextView textView3 = y4bVar.h;
+        TextView textView4 = y4bVar.n;
+        long n = uh3.n(starsSubscription.peer);
+        y4bVar.r = !TextUtils.isEmpty(starsSubscription.title);
+        int i2 = (n > 0L ? 1 : (n == 0L ? 0 : -1));
+        int i3 = y4bVar.a;
+        if (i2 < 0) {
+            TLRPC.Chat M0 = zg7.s1(i3).M0(Long.valueOf(-n));
+            oc0 oc0Var = new oc0((stb) null);
+            oc0Var.p(M0);
+            af0Var.g(M0, oc0Var);
+            if (M0 != null) {
+                r = M0.title;
+            } else {
+                r = null;
+            }
+            z2 = false;
+        } else {
+            TLRPC.User X1 = zg7.s1(i3).X1(Long.valueOf(n));
+            oc0 oc0Var2 = new oc0((stb) null);
+            oc0Var2.q(X1);
+            af0Var.g(X1, oc0Var2);
+            r = mhc.r(X1);
+            z2 = !mhc.v(X1);
+        }
+        long currentTime = ConnectionsManager.getInstance(i3).getCurrentTime();
+        uraVar.l(z00.f(uraVar, r, false, null, 0), false);
+        if (!TextUtils.isEmpty(starsSubscription.title)) {
+            textView2.setVisibility(0);
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            if (starsSubscription.photo != null) {
+                lr5 lr5Var = new lr5(14.0f, i3, textView2);
+                lr5Var.a(4.0f);
+                lr5Var.f = false;
+                SpannableString spannableString = new SpannableString("x");
+                z3 = z2;
+                j = currentTime;
+                spannableString.setSpan(lr5Var, 0, 1, 33);
+                lr5Var.b.d0(dr5.p(b4d.c(starsSubscription.photo)), "14_14", null, null, 0, 0);
+                spannableStringBuilder.append((CharSequence) spannableString).append((CharSequence) " ");
+            } else {
+                z3 = z2;
+                j = currentTime;
+            }
+            spannableStringBuilder.append(z00.f(uraVar, starsSubscription.title, false, null, 0));
+            textView2.setText(spannableStringBuilder);
+        } else {
+            z3 = z2;
+            j = currentTime;
+            textView2.setVisibility(8);
+        }
+        if (y4bVar.r) {
+            f = 13.0f;
+        } else {
+            f = 14.0f;
+        }
+        textView.setTextSize(1, f);
+        int i4 = 2131744633;
+        if (!starsSubscription.canceled && !starsSubscription.bot_canceled) {
+            long j2 = starsSubscription.until_date;
+            if (j2 < j) {
+                textView.setText(pf6.a0(null, null, 2131744633, pf6.u(j2, false)));
+                textView3.setVisibility(8);
+                op8.x(textView4, xtb.nk, stbVar, null, 2131744615);
+            } else {
+                textView.setText(pf6.a0(null, null, 2131744620, pf6.u(j2, false)));
+                textView3.setVisibility(0);
+                textView3.setText(f5b.b1(false, "⭐️ " + Long.toString(starsSubscription.pricing.amount), 0.8f, null));
+                vub.X(textView4, xtb.z6, stbVar);
+                int i5 = starsSubscription.pricing.period;
+                if (i5 == 2592000) {
+                    textView4.setText(pf6.M0(2131744699, null));
+                } else if (i5 == 60) {
+                    textView4.setText("per minute");
+                } else if (i5 == 300) {
+                    textView4.setText("per 5 minutes");
                 }
-                w4b w4bVar = (w4b) arrayList.get(i);
-                long j = w4bVar.g;
-                if (j <= 0) {
-                    f = 2.0f;
+            }
+        } else {
+            long j3 = starsSubscription.until_date;
+            if (j3 >= j) {
+                i4 = 2131744627;
+            }
+            textView.setText(pf6.a0(null, null, i4, pf6.u(j3, false)));
+            textView3.setVisibility(8);
+            vub.X(textView4, xtb.nk, stbVar);
+            if (starsSubscription.bot_canceled) {
+                if (z3) {
+                    i = 2131744618;
                 } else {
-                    f = ((float) (currentTimeMillis - w4bVar.f)) / ((float) j);
+                    i = 2131744617;
                 }
-                if (f > 1.0f) {
-                    c(w4bVar, currentTimeMillis, this.k);
-                    f = 0.0f;
-                }
-                w4bVar.a = (w4bVar.c * min) + w4bVar.a;
-                w4bVar.b = (w4bVar.d * min) + w4bVar.b;
-                float f2 = 4.0f * f;
-                w4bVar.h = f2 - (f * f2);
-                i++;
+            } else {
+                i = 2131744616;
             }
-            this.o = currentTimeMillis;
-            long j2 = this.n;
-            if (j2 == 0 || j2 - currentTimeMillis >= 66) {
-                this.n = currentTimeMillis;
-                return true;
+            textView4.setText(pf6.M0(i, null));
+        }
+        y4bVar.s = z;
+        y4bVar.setWillNotDraw(!z);
+    }
+
+    @Override
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new y4b(i, stbVar, context);
+    }
+
+    @Override
+    public final boolean e(cec cecVar, cec cecVar2) {
+        Object obj = cecVar.H;
+        if (obj instanceof TL_stars.StarsSubscription) {
+            Object obj2 = cecVar2.H;
+            if (obj2 instanceof TL_stars.StarsSubscription) {
+                return TextUtils.equals(((TL_stars.StarsSubscription) obj).id, ((TL_stars.StarsSubscription) obj2).id);
             }
+            return false;
         }
         return false;
-    }
-
-    public final void e() {
-        if (this.a == 2) {
-            long currentTimeMillis = System.currentTimeMillis();
-            int i = 0;
-            while (true) {
-                ArrayList arrayList = this.b;
-                if (i < arrayList.size()) {
-                    w4b w4bVar = (w4b) arrayList.get(i);
-                    if (!this.c.contains((int) w4bVar.a, (int) w4bVar.b)) {
-                        c(w4bVar, currentTimeMillis, this.k);
-                    }
-                    i++;
-                } else {
-                    return;
-                }
-            }
-        }
-    }
-
-    public final void f(int i, int i2, int i3, int i4) {
-        this.c.set(i, i2, i3, i4);
-        e();
-    }
-
-    public final void g(RectF rectF) {
-        this.c.set(rectF);
-        e();
     }
 }

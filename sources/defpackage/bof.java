@@ -1,23 +1,41 @@
 package defpackage;
-public final class bof extends fof {
+
+import java.util.Set;
+public abstract class bof extends jkd implements Set {
+    public transient oif f;
+
     @Override
-    public final byte h(int i) {
-        if (((47 - (i + 1)) | i) < 0) {
-            if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(nm9.j(i, "Index < 0: "));
-            }
-            throw new ArrayIndexOutOfBoundsException(nf4.o(i, "Index > length: ", ", 47"));
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
         }
-        return this.b[i];
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
     }
 
     @Override
-    public final byte i(int i) {
-        return this.b[i];
-    }
-
-    @Override
-    public final int j() {
-        return 47;
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        for (Object obj : this) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i2 += i;
+        }
+        return i2;
     }
 }

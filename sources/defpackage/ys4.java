@@ -1,28 +1,20 @@
 package defpackage;
-public final class ys4 {
-    public int a;
-    public fr4 b;
-    public boolean c = false;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public b66 h;
-    public b66 i;
 
-    public ys4(int i, fr4 fr4Var) {
-        this.a = i;
-        this.b = fr4Var;
-        b66 b66Var = b66.e;
-        this.h = b66Var;
-        this.i = b66Var;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ys4 implements Parcelable {
+    public static final Parcelable.Creator<ys4> CREATOR = new e41((byte) 18);
+    public String a;
+    public int b;
+
+    @Override
+    public final int describeContents() {
+        return 0;
     }
 
-    public ys4(int i, fr4 fr4Var, int i2) {
-        this.a = i;
-        this.b = fr4Var;
-        b66 b66Var = b66.e;
-        this.h = b66Var;
-        this.i = b66Var;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
+        parcel.writeInt(this.b);
     }
 }

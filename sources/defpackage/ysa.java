@@ -1,91 +1,15 @@
 package defpackage;
 
-import java.io.IOException;
-import java.net.InetSocketAddress;
-import java.net.Socket;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
-import javax.net.SocketFactory;
-public final class ysa extends Thread {
-    public final sda a;
-    public final SocketFactory b;
-    public final InetSocketAddress c;
-    public final short d;
-    public final dd e;
-    public final dd f;
+import java.util.Comparator;
+public final class ysa implements Comparator {
+    public final byte a;
 
-    public ysa(sda sdaVar, SocketFactory socketFactory, InetSocketAddress inetSocketAddress, int i, dd ddVar, dd ddVar2) {
-        this.a = sdaVar;
-        this.b = socketFactory;
-        this.c = inetSocketAddress;
-        this.d = i;
-        this.e = ddVar;
-        this.f = ddVar2;
-    }
-
-    public final void a(Exception exc) {
-        boolean z;
-        synchronized (this.a) {
-            if (((CountDownLatch) this.f.c).getCount() == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (z) {
-                return;
-            }
-            this.a.G(exc);
-            ((CountDownLatch) this.f.c).countDown();
-        }
-    }
-
-    public final void b(Socket socket) {
-        boolean z;
-        synchronized (this.a) {
-            if (((CountDownLatch) this.f.c).getCount() == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (z) {
-                return;
-            }
-            this.a.I(this, socket);
-            ((CountDownLatch) this.f.c).countDown();
-        }
+    public ysa(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        Socket socket = null;
-        try {
-            dd ddVar = this.e;
-            if (ddVar != null) {
-                ((CountDownLatch) ddVar.c).await(ddVar.b, TimeUnit.MILLISECONDS);
-            }
-            sda sdaVar = this.a;
-            synchronized (sdaVar) {
-                if (((Socket) sdaVar.c) != null) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-            }
-            if (!z) {
-                socket = this.b.createSocket();
-                int i = uw9.a;
-                socket.connect(this.c, this.d);
-                b(socket);
-            }
-        } catch (Exception e) {
-            a(e);
-            if (socket != null) {
-                try {
-                    socket.close();
-                } catch (IOException unused) {
-                }
-            }
-        }
+    public final int compare(java.lang.Object r6, java.lang.Object r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ysa.compare(java.lang.Object, java.lang.Object):int");
     }
 }

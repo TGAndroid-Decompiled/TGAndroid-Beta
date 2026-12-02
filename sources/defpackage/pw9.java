@@ -1,23 +1,17 @@
 package defpackage;
+public final class pw9 implements qic {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-import java.util.List;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtpSender;
-import org.webrtc.RtpTransceiver;
-public final class pw9 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable {
-    public final List a;
-
-    public pw9(List list) {
-        this.a = list;
+    public pw9(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final Object call(long j) {
-        return RtpTransceiver.d(j, this.a);
-    }
-
-    @Override
-    public final void run(long j) {
-        RtpSender.c(j, this.a);
+    public final void a(java.lang.Object r30) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pw9.a(java.lang.Object):void");
     }
 }

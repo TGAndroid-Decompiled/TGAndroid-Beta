@@ -1,60 +1,54 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class zod extends c4 implements Parcelable {
-    public static final Parcelable.Creator<zod> CREATOR = new vjd((byte) 25);
-    public final String a;
-    public final String b;
-    public final String c;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import java.util.Iterator;
+public abstract class zod extends BasePendingResult {
+    public v59 o;
+    public final boolean p;
+    public final ff9 q;
 
-    public zod(String str, String str2, String str3) {
-        x1f.h(str);
-        this.a = str;
-        x1f.h(str2);
-        this.b = str2;
-        x1f.h(str3);
-        this.c = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof zod)) {
-            return false;
-        }
-        zod zodVar = (zod) obj;
-        if (this.a.equals(zodVar.a) && s0f.a(zodVar.b, this.b) && s0f.a(zodVar.c, this.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        String str = this.a;
-        int i = 0;
-        for (char c : str.toCharArray()) {
-            i += c;
-        }
-        String trim = str.trim();
-        int length = trim.length();
-        if (length > 25) {
-            trim = trim.substring(0, 10) + "..." + trim.substring(length - 10, length) + "::" + i;
-        }
-        return m00.k(psb.m("Channel{token=", trim, ", nodeId=", this.b, ", path="), this.c, "}");
+    public zod(ff9 ff9Var, boolean z) {
+        super(null);
+        this.q = ff9Var;
+        this.p = z;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.l(parcel, 2, this.a);
-        y3f.l(parcel, 3, this.b);
-        y3f.l(parcel, 4, this.c);
-        y3f.s(parcel, r);
+    public final tj9 d(Status status) {
+        return new iod(status, (byte) 1);
+    }
+
+    public abstract void n();
+
+    public final rkd o() {
+        v59 v59Var = this.o;
+        if (v59Var == null) {
+            v59 v59Var2 = new v59(this, (byte) 26);
+            this.o = v59Var2;
+            return v59Var2;
+        }
+        return v59Var;
+    }
+
+    public final void p() {
+        if (!this.p) {
+            Iterator it = this.q.h.iterator();
+            if (!it.hasNext()) {
+                Iterator it2 = this.q.i.iterator();
+                while (it2.hasNext()) {
+                    ((ef9) it2.next()).f();
+                }
+            } else {
+                throw ny6.l(it);
+            }
+        }
+        try {
+            synchronized (this.q.a) {
+                n();
+            }
+        } catch (xjd unused) {
+            a(new iod(new Status(2100, null, null, null), (byte) 1));
+        }
     }
 }

@@ -1,17 +1,33 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-public final class hf2 extends uvb {
-    public final byte m2;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+public final class hf2 implements lo8 {
+    public final byte a;
+    public final ViewGroup b;
 
-    public hf2(Object obj, Bitmap bitmap, boolean z, byte b) {
-        super(obj, bitmap, z);
-        this.m2 = b;
+    public hf2(ViewGroup viewGroup, byte b) {
+        this.a = b;
+        this.b = viewGroup;
     }
 
     @Override
-    public final boolean W0() {
-        byte b = this.m2;
-        return true;
+    public final void a(float f, float f2) {
+        byte b = this.a;
+        ViewGroup viewGroup = this.b;
+        switch (b) {
+            case 0:
+                if2 if2Var = (if2) viewGroup;
+                FrameLayout frameLayout = if2Var.c;
+                if (frameLayout != null) {
+                    frameLayout.setAlpha(1.0f - f2);
+                }
+                if2Var.f = f2;
+                if2Var.b();
+                return;
+            default:
+                ((kra) viewGroup).invalidate();
+                return;
+        }
     }
 }

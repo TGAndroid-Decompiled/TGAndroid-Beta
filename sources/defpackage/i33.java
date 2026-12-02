@@ -1,70 +1,36 @@
 package defpackage;
+public final class i33 implements Runnable {
+    public final byte a;
+    public final o33 b;
 
-import android.os.Bundle;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-public abstract class i33 {
-    public Object a;
+    public i33(o33 o33Var, byte b) {
+        this.a = b;
+        this.b = o33Var;
+    }
 
-    public i33(byte b) {
+    @Override
+    public final void run() {
+        byte b = this.a;
+        o33 o33Var = this.b;
         switch (b) {
-            case 2:
-                this.a = new Object();
-                return;
-            case 3:
+            case 0:
+                e43 e43Var = o33Var.f;
+                if (e43Var != null) {
+                    e43Var.a(new r23("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
+                    return;
+                } else {
+                    pv5.e("callback");
+                    throw null;
+                }
             default:
-                this.a = new LinkedHashMap();
-                return;
-            case 4:
-                this.a = new HashMap();
-                return;
+                e43 e43Var2 = o33Var.f;
+                if (e43Var2 != null) {
+                    e43Var2.a(new r23("No provider data returned.", (byte) 2));
+                    return;
+                } else {
+                    pv5.e("callback");
+                    throw null;
+                }
         }
-    }
-
-    public abstract Object a(Object obj);
-
-    public Object b(h33 h33Var) {
-        return null;
-    }
-
-    public final Object c(Object obj) {
-        synchronized (((HashMap) this.a)) {
-            if (((HashMap) this.a).containsKey(obj)) {
-                return ((HashMap) this.a).get(obj);
-            }
-            Object a = a(obj);
-            ((HashMap) this.a).put(obj, a);
-            return a;
-        }
-    }
-
-    public void d() {
-        synchronized (this.a) {
-        }
-    }
-
-    public final void e() {
-        synchronized (this) {
-        }
-    }
-
-    public final void f() {
-        synchronized (this) {
-        }
-        e();
-    }
-
-    public final void g() {
-        synchronized (this) {
-        }
-    }
-
-    public i33(String str, Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
-    }
-
-    public i33(k4d k4dVar, String str, pi5 pi5Var) {
-        this.a = k4dVar;
     }
 }

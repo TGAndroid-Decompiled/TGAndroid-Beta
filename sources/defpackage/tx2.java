@@ -1,91 +1,33 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
-public interface tx2 {
-    boolean A();
+import android.content.ClipData;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.ContentInfo;
+public final class tx2 implements ux2 {
+    public final ContentInfo.Builder a;
 
-    boolean B(TLRPC.Document document);
+    public tx2(ClipData clipData, int i) {
+        this.a = sx2.a(clipData, i);
+    }
 
-    void C(TLRPC.Document document);
+    @Override
+    public final yx2 build() {
+        return new yx2(new wx2(this.a.build()));
+    }
 
-    String D(boolean z);
+    @Override
+    public final void c(Uri uri) {
+        this.a.setLinkUri(uri);
+    }
 
-    void E(CharSequence charSequence, String str, gy1 gy1Var);
+    @Override
+    public final void d(int i) {
+        this.a.setFlags(i);
+    }
 
-    void F(TLRPC.Document document);
-
-    boolean H();
-
-    hx5 J(ViewGroup viewGroup);
-
-    void K(hca hcaVar);
-
-    void L(Object obj, Object obj2);
-
-    boolean M();
-
-    void N();
-
-    void P();
-
-    void Q(TLRPC.InputStickerSet inputStickerSet, boolean z);
-
-    boolean R(TLRPC.Document document);
-
-    void S(String str);
-
-    Boolean T(TLRPC.Document document);
-
-    boolean U();
-
-    long a();
-
-    boolean b();
-
-    boolean c();
-
-    TLRPC.TL_messageMediaPoll d();
-
-    boolean e(TLRPC.Document document);
-
-    boolean f();
-
-    TLRPC.PollAnswer g();
-
-    boolean h();
-
-    boolean i();
-
-    boolean j(int i);
-
-    void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2);
-
-    void l(String str);
-
-    void m(TLRPC.Document document);
-
-    boolean n();
-
-    void o(TLRPC.Document document);
-
-    void p();
-
-    void q();
-
-    void r(TLRPC.Document document);
-
-    void s(TLRPC.StickerSet stickerSet, String str);
-
-    boolean t();
-
-    void u(Object obj, Object obj2, boolean z, int i, int i2);
-
-    void w(String str);
-
-    z77 x();
-
-    boolean y();
-
-    void z(TLRPC.Document document);
+    @Override
+    public final void setExtras(Bundle bundle) {
+        this.a.setExtras(bundle);
+    }
 }

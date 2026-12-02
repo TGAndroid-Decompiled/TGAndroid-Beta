@@ -1,26 +1,22 @@
 package defpackage;
-public enum r0c extends x1c {
+public enum r0c extends q2c {
     public r0c() {
-        super("SelfClosingStartTag", 41);
+        super("ScriptDataEscapedLessthanSign", 24);
     }
 
     @Override
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        char d = wk1Var.d();
-        szb szbVar = x1c.a;
-        if (d != '>') {
-            if (d != 65535) {
-                hzbVar.m(this);
-                wk1Var.q();
-                hzbVar.c = x1c.X;
-                return;
-            }
-            hzbVar.l(this);
-            hzbVar.c = szbVar;
-            return;
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        if (jl1Var.o()) {
+            a0cVar.e();
+            a0cVar.h.append(jl1Var.i());
+            a0cVar.h("<" + jl1Var.i());
+            a0cVar.a(q2c.R);
+        } else if (jl1Var.m('/')) {
+            a0cVar.e();
+            a0cVar.a(q2c.P);
+        } else {
+            a0cVar.f('<');
+            a0cVar.c = q2c.L;
         }
-        hzbVar.i.l = true;
-        hzbVar.k();
-        hzbVar.c = szbVar;
     }
 }

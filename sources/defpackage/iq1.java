@@ -1,22 +1,46 @@
 package defpackage;
 
-import android.app.Activity;
 import org.telegram.tgnet.TLRPC;
-public final class iq1 extends ab2 {
-    public final ov1 N;
+import org.telegram.ui.Components.UndoView;
+public final class iq1 implements w70 {
+    public final bw1 a;
 
-    public iq1(ov1 ov1Var, Activity activity, int i, TLRPC.Document document, atb atbVar) {
-        super(activity, i, document, atbVar);
-        this.N = ov1Var;
+    public iq1(bw1 bw1Var) {
+        this.a = bw1Var;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        float y = getY();
-        ov1 ov1Var = this.N;
-        float y2 = ov1Var.g1.getY() + y;
-        this.K = ov1Var.m1.getBackgroundSizeY();
-        this.J = y2;
+    public final void N(int i, int i2) {
+        int i3;
+        bw1 bw1Var = this.a;
+        bw1Var.getMessagesController().U4(i, bw1Var.l6);
+        if (bw1Var.t8 != null || bw1Var.s8 != null) {
+            bw1Var.i6();
+            UndoView undoView = bw1Var.N3;
+            if (undoView == null) {
+                return;
+            }
+            long j = bw1Var.l6;
+            TLRPC.User user = bw1Var.f;
+            TLRPC.UserFull userFull = bw1Var.t8;
+            if (userFull != null) {
+                i3 = userFull.ttl_period;
+            } else {
+                i3 = bw1Var.s8.ttl_period;
+            }
+            undoView.k(j, i2, user, Integer.valueOf(i3), null, null);
+        }
+    }
+
+    @Override
+    public final void dismiss() {
+        m8 m8Var = this.a.i9;
+        if (m8Var != null) {
+            m8Var.dismiss();
+        }
+    }
+
+    @Override
+    public final void Q() {
     }
 }

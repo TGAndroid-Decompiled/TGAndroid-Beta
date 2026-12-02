@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class jmf {
+
+import android.os.IInterface;
+public interface jmf extends IInterface {
 }

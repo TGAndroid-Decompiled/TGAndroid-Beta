@@ -1,43 +1,18 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-public final class q99 implements Runnable {
-    public final byte a = 1;
-    public final long b;
-    public final e c;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+public interface q99 {
+    void k(View view, fa9 fa9Var, boolean z, boolean z2);
 
-    public q99(long j, e eVar) {
-        this.b = j;
-        this.c = eVar;
-    }
+    boolean l();
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        e eVar = this.c;
-        long j = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(w6b.e0(eVar.getMessagesController().M0(Long.valueOf(-j)), true));
-                return;
-            default:
-                Bundle bundle = new Bundle();
-                if (j >= 0) {
-                    bundle.putLong("user_id", j);
-                } else {
-                    bundle.putLong("chat_id", -j);
-                }
-                bundle.putBoolean("my_profile", true);
-                bundle.putBoolean("open_gifts", true);
-                eVar.presentFragment(new ProfileActivity(bundle, null));
-                return;
-        }
-    }
+    boolean m();
 
-    public q99(e eVar, long j) {
-        this.c = eVar;
-        this.b = j;
-    }
+    void p(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z);
+
+    void r();
+
+    boolean u();
 }

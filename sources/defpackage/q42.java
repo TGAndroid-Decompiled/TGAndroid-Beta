@@ -1,145 +1,72 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-import android.widget.ImageView;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class q42 extends x12 {
-    public final w34 J;
-    public final ub9 K;
-    public final a86 L;
-    public final HorizontalScrollView M;
-    public final boolean N;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.MotionEvent;
+public final class q42 extends mc9 {
+    public final byte f3;
+    public final Paint g3;
+    public final c52 h3;
 
-    public q42(j22 j22Var, Context context, atb atbVar, boolean z) {
-        super(j22Var, atbVar, context);
-        this.N = z;
-        this.n = true;
-        e eVar = j22Var.k1;
-        boolean z2 = !z ? 1 : 0;
-        w34 w34Var = new w34(eVar, z2, z, false, getContext(), true, null, null, false, atbVar, false, true);
-        this.J = w34Var;
-        w34Var.x0 = false;
-        w34Var.I(z2, z, false, false);
-        w34Var.o2 = true;
-        m14 m14Var = w34Var.y;
-        if (m14Var != null) {
-            m14Var.setVisibility(8);
-        }
-        w34Var.p2 = true;
-        ImageView imageView = w34Var.E;
-        if (imageView != null) {
-            imageView.setVisibility(8);
-        }
-        w34Var.S2 = true;
-        addView(w34Var, vxe.c(-1.0f, -1));
-        HorizontalScrollView x = w34Var.x(z2 ? 1 : 0);
-        this.M = x;
-        ub9 w = w34Var.w(z2 ? 1 : 0);
-        this.K = w;
-        w.j(new y(this, (byte) 21));
-        this.L = (a86) w.getLayoutManager();
-        a(w);
-        x.setTranslationY(Math.max(0, getCurrentItemTop()));
-    }
-
-    @Override
-    public final void N(int i, int i2) {
-        int i3;
-        j22 j22Var = this.d;
-        ((FrameLayout.LayoutParams) getLayoutParams()).topMargin = j22Var.N0();
-        if (j22Var.l()) {
-            i3 = (int) (i2 / 3.5f);
-        } else {
-            i3 = (i2 / 5) << 1;
-        }
-        int M = i3 - gl.M(52.0f);
-        if (M < 0) {
-            M = 0;
-        }
-        int M2 = gl.M(36.0f) + M;
-        ub9 ub9Var = this.K;
-        if (ub9Var.getPaddingTop() != M2) {
-            ub9Var.setPadding(gl.M(6.0f), M2, gl.M(6.0f), gl.M(48.0f));
+    public q42(c52 c52Var, Context context, stb stbVar, byte b) {
+        super(context, stbVar);
+        this.f3 = b;
+        switch (b) {
+            case 1:
+                this.h3 = c52Var;
+                super(context, stbVar);
+                this.g3 = new Paint();
+                return;
+            default:
+                this.h3 = c52Var;
+                this.g3 = new Paint();
+                return;
         }
     }
 
     @Override
-    public final void T(x12 x12Var) {
-        int i;
-        try {
-            this.d.h2.getTitleTextView().setBuildFullLayout(true);
-        } catch (Exception unused) {
+    public final void dispatchDraw(Canvas canvas) {
+        byte b = this.f3;
+        Paint paint = this.g3;
+        float f = 2.1474836E9f;
+        c52 c52Var = this.h3;
+        switch (b) {
+            case 0:
+                if (c52Var.J == 2 && getChildCount() > 0) {
+                    for (int i = 0; i < getChildCount(); i++) {
+                        if (getChildAt(i).getY() < f) {
+                            f = getChildAt(i).getY();
+                        }
+                    }
+                    paint.setColor(xtb.w0(null, xtb.h5, false));
+                }
+                super.dispatchDraw(canvas);
+                return;
+            default:
+                if (c52Var.J == 1 && getChildCount() > 0) {
+                    for (int i2 = 0; i2 < getChildCount(); i2++) {
+                        if (getChildAt(i2).getY() < f) {
+                            f = getChildAt(i2).getY();
+                        }
+                    }
+                    paint.setColor(xtb.w0(null, xtb.h5, false));
+                }
+                super.dispatchDraw(canvas);
+                return;
         }
-        if (this.N) {
-            i = 2131745367;
-        } else {
-            i = 2131745373;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.f3) {
+            case 0:
+                if (this.h3.J != 0) {
+                    return false;
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
         }
-        setHeaderTitle(ue6.M0(i, null));
-        this.L.g1(0, 0);
-    }
-
-    @Override
-    public final void V() {
-        this.K.C0(0);
-    }
-
-    @Override
-    public int getCurrentItemTop() {
-        ub9 ub9Var = this.K;
-        if (ub9Var.getChildCount() <= 0) {
-            ub9Var.setTopGlowOffset(ub9Var.getPaddingTop());
-            return Integer.MAX_VALUE;
-        }
-        View childAt = ub9Var.getChildAt(0);
-        eb9 eb9Var = (eb9) ub9Var.H(childAt);
-        int top = childAt.getTop() - gl.M(36.0f);
-        int M = gl.M(7.0f);
-        if (top < gl.M(7.0f) || eb9Var == null || eb9Var.b() != 0) {
-            top = M;
-        }
-        ub9Var.setTopGlowOffset(top);
-        return top;
-    }
-
-    @Override
-    public int getFirstOffset() {
-        return gl.M(56.0f) + getListTopPadding();
-    }
-
-    @Override
-    public int getListTopPadding() {
-        return this.K.getPaddingTop();
-    }
-
-    @Override
-    public final void j(ArrayList arrayList) {
-        arrayList.add(this.J);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.M.setTranslationY(Math.max(0, getCurrentItemTop()));
-    }
-
-    @Override
-    public final int q() {
-        return 1;
-    }
-
-    public void setDelegate(x24 x24Var) {
-        this.J.setDelegate(x24Var);
-    }
-
-    @Override
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        this.d.d.invalidate();
-        invalidate();
     }
 }

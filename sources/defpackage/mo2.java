@@ -1,78 +1,121 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class mo2 extends zy0 {
-    public qec O1;
-    public boolean P1;
-    public final FrameLayout Q1;
-    public final boolean R1;
-    public final boolean S1;
-    public int T1;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.style.ReplacementSpan;
+import org.telegram.messenger.a;
+public class mo2 extends ReplacementSpan {
+    public int E;
+    public int F;
+    public final byte G;
+    public float H;
+    public float I;
+    public float J;
+    public boolean K;
+    public Paint.FontMetricsInt L;
+    public boolean a;
+    public int b;
+    public Drawable c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public int h;
+    public int n;
+    public float r;
+    public float s;
+    public float w;
+    public float x;
+    public int y;
 
-    public mo2(android.content.Context r17, org.telegram.tgnet.TLRPC.Chat r18, long r19, defpackage.vhc r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mo2.<init>(android.content.Context, org.telegram.tgnet.TLRPC$Chat, long, vhc):void");
+    public mo2(int i, Drawable drawable) {
+        this.a = true;
+        this.d = true;
+        this.e = true;
+        this.f = false;
+        this.n = 0;
+        this.x = 1.0f;
+        this.H = 1.0f;
+        this.I = 1.0f;
+        this.J = 1.0f;
+        this.c = drawable;
+        if (drawable != null) {
+            drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
+        }
+        this.G = i;
     }
 
-    @Override
-    public final tb9 B0(ub9 ub9Var) {
-        qec qecVar = new qec(this.j1, getContext(), this.a, 0, false, new o92(this, (byte) 7), this.H0);
-        this.O1 = qecVar;
-        qecVar.r = false;
-        return qecVar;
-    }
-
-    @Override
-    public final CharSequence E0() {
-        int i;
-        if (this.S1) {
-            i = 2131751939;
+    public final void a(int i) {
+        boolean z;
+        this.h = i;
+        if (i < 0) {
+            z = true;
         } else {
-            i = 2131751934;
+            z = false;
         }
-        return ue6.M0(i, null);
+        this.e = z;
     }
 
-    public final void T0(vhc vhcVar, boolean z, boolean z2) {
-        int i;
-        if (z2 && !z && !this.S1) {
-            Context context = getContext();
-            atb atbVar = this.H0;
-            String M0 = ue6.M0(2131751927, null);
-            if (this.R1) {
-                i = 2131751930;
-            } else {
-                i = 2131751929;
+    public final void b(Paint.FontMetricsInt fontMetricsInt) {
+        this.K = true;
+        this.L = fontMetricsInt;
+        if (fontMetricsInt != null) {
+            c(Math.abs(this.L.ascent) + Math.abs(fontMetricsInt.descent));
+            if (this.E == 0) {
+                c(ol.M(20.0f));
             }
-            ij.M(context, atbVar, M0, ue6.M0(i, null), ue6.M0(2131754479, null), new kd7(this, vhcVar, z, (byte) 15)).show();
-            return;
         }
-        vhcVar.a(Boolean.valueOf(z));
-        dismiss();
     }
 
-    public final void U0(boolean z) {
-        boolean z2;
-        if (this.P1 != z) {
-            this.P1 = z;
-            ub9 ub9Var = this.j1;
-            View Y0 = ub9Var.Y0(this.T1 + 1);
-            if (Y0 instanceof z69) {
-                ((z69) Y0).a(!z);
-                z2 = false;
-            } else {
-                z2 = true;
+    public final void c(int i) {
+        this.E = i;
+        this.c.setBounds(0, 0, i, i);
+    }
+
+    public final void d(float f) {
+        this.r = 0.0f;
+        this.s = f;
+    }
+
+    @Override
+    public void draw(android.graphics.Canvas r4, java.lang.CharSequence r5, int r6, int r7, float r8, int r9, int r10, int r11, android.graphics.Paint r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mo2.draw(android.graphics.Canvas, java.lang.CharSequence, int, int, float, int, int, int, android.graphics.Paint):void");
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (this.K && this.L != null) {
+            if (fontMetricsInt == null) {
+                fontMetricsInt = new Paint.FontMetricsInt();
             }
-            View Y02 = ub9Var.Y0(this.T1 + 2);
-            if (Y02 instanceof z69) {
-                ((z69) Y02).a(z);
-            } else {
-                z2 = true;
-            }
-            if (z2) {
-                this.O1.O(true);
-            }
+            Paint.FontMetricsInt fontMetricsInt2 = this.L;
+            fontMetricsInt.ascent = fontMetricsInt2.ascent;
+            fontMetricsInt.descent = fontMetricsInt2.descent;
+            fontMetricsInt.top = fontMetricsInt2.top;
+            fontMetricsInt.bottom = fontMetricsInt2.bottom;
+            return (int) (Math.abs(this.H) * Math.abs(this.I) * this.E);
         }
+        int i3 = this.F;
+        float f = this.I;
+        if (i3 != 0) {
+            return (int) (Math.abs(f) * this.F);
+        }
+        float abs = Math.abs(this.H) * Math.abs(f);
+        int i4 = this.E;
+        if (i4 == 0) {
+            i4 = this.c.getIntrinsicWidth();
+        }
+        return (int) (abs * i4);
+    }
+
+    public mo2(Drawable drawable) {
+        this(0, drawable);
+    }
+
+    public mo2(int i, int i2) {
+        this(i2, a.b.getDrawable(i).mutate());
+    }
+
+    public mo2(int i) {
+        this(i, 0);
     }
 }

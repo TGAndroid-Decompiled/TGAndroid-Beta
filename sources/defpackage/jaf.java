@@ -1,19 +1,17 @@
 package defpackage;
+public final class jaf implements xv7 {
+    public static final jaf a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class jaf extends c4 {
-    public static final Parcelable.Creator<jaf> CREATOR = new laf((byte) 4);
-    public final byte[] a;
-
-    public jaf(byte[] bArr) {
-        this.a = bArr;
+    static {
+        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.c(parcel, 1, this.a);
-        y3f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,36 +1,33 @@
 package defpackage;
-public final class ni9 extends b4 {
-    public final boolean m(bb6 bb6Var) {
-        v3 v3Var;
-        Object obj = this.a;
-        if (obj == null) {
-            if (bb6Var.isDone()) {
-                if (b4.f.b(this, null, b4.h(bb6Var))) {
-                    b4.e(this);
-                    return true;
-                }
-                return false;
-            }
-            y3 y3Var = new y3(this, bb6Var);
-            if (b4.f.b(this, null, y3Var)) {
-                try {
-                    bb6Var.b(y3Var, up3.a);
-                    return true;
-                } catch (Throwable th) {
-                    try {
-                        v3Var = new v3(th);
-                    } catch (Throwable unused) {
-                        v3Var = v3.b;
-                    }
-                    b4.f.b(this, y3Var, v3Var);
-                    return true;
-                }
-            }
-            obj = this.a;
+
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+public final class ni9 extends a8 {
+    public final int W;
+    public long a0;
+    public li9 b0;
+
+    public ni9(int i, stb stbVar, Context context) {
+        super(0, stbVar, context, false, false);
+        this.W = i;
+        setPadding(ol.M(18.0f), 0, ol.M(18.0f), 0);
+        int i2 = xtb.E8;
+        int i3 = xtb.F8;
+        c(i2, i3);
+        g(xtb.v0(i3, stbVar), PorterDuff.Mode.SRC_IN);
+        this.c.setTranslationX(ol.M(2.0f));
+        a(2);
+        setBackground(null);
+        this.c.addOnAttachStateChangeListener(new ed(this, (byte) 17));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = ol.M(250.0f);
         }
-        if (obj instanceof u3) {
-            bb6Var.cancel(((u3) obj).a);
-        }
-        return false;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
     }
 }

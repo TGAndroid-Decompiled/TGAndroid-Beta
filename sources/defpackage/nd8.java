@@ -1,64 +1,52 @@
 package defpackage;
 
-import android.view.KeyEvent;
+import android.animation.AnimatorSet;
 import android.view.View;
-public final class nd8 implements ed, gj, kb9, k8 {
-    public final byte a;
-    public final ud8 b;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class nd8 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public pd8 c;
+    public AnimatorSet d;
+    public z87 e;
 
-    public nd8(ud8 ud8Var, byte b) {
-        this.a = b;
-        this.b = ud8Var;
-    }
-
-    @Override
-    public final boolean c(int i, View view) {
-        ud8 ud8Var = this.b;
-        if (ud8Var.Z) {
-            ud8Var.f0(view, ud8Var.K.e.get(i));
-            return true;
-        } else if (view instanceof nc8) {
-            dd9 dd9Var = ud8Var.W;
-            boolean z = !((nc8) view).b();
-            ud8Var.Y = z;
-            dd9Var.d(i, view, z);
-            return false;
+    public final void a(String str, int i, float f) {
+        TextView textView = this.a;
+        TextView textView2 = this.b;
+        AnimatorSet animatorSet = this.d;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.d = null;
+        }
+        ol.r(this.e);
+        textView2.setTag(null);
+        textView.setText(str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase());
+        if (f > 0.0f) {
+            textView2.setText("+" + ((int) f));
         } else {
-            return false;
+            textView2.setText(String.valueOf((int) f));
         }
+        textView2.setAlpha(0.0f);
+        textView.setAlpha(1.0f);
+        pd8 pd8Var = this.c;
+        pd8Var.h = i;
+        pd8Var.n = (byte) 100;
+        pd8Var.a((int) f, false);
     }
 
     @Override
-    public final void m(KeyEvent keyEvent) {
-        ud8 ud8Var;
-        m8 m8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (ud8Var = this.b).n0) != null && m8Var.isShowing()) {
-            ud8Var.n0.d(true);
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(40.0f), 1073741824));
+    }
+
+    public void setSeekBarDelegate(od8 od8Var) {
+        this.c.setDelegate(new md8(this, od8Var, (byte) 0));
     }
 
     @Override
-    public final void r(hd hdVar, int i) {
-        ud8 ud8Var = this.b;
-        td8 td8Var = ud8Var.u0;
-        if (td8Var != null) {
-            td8Var.b();
-        } else {
-            ud8Var.c0();
-        }
-    }
-
-    @Override
-    public final void y(int i, int i2, boolean z) {
-        byte b = this.a;
-        ud8 ud8Var = this.b;
-        switch (b) {
-            case 1:
-                ud8Var.j0(i, z);
-                return;
-            default:
-                ud8Var.j0(i, z);
-                return;
-        }
+    public void setTag(Object obj) {
+        super.setTag(obj);
+        this.c.setTag(obj);
     }
 }

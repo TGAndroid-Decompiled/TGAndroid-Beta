@@ -1,40 +1,37 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.List;
+import android.widget.Toast;
+import java.util.ArrayList;
 import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
 public final class bg2 implements ResultCallback {
-    public final hub a;
-    public final sl1 b;
+    public final qg2 a;
+    public final eg2 b;
 
-    public bg2(hub hubVar, sl1 sl1Var) {
-        this.a = hubVar;
-        this.b = sl1Var;
+    public bg2(eg2 eg2Var, qg2 qg2Var) {
+        this.b = eg2Var;
+        this.a = qg2Var;
     }
 
     @Override
     public final void onComplete(Object obj) {
-        sl1 sl1Var;
-        m04 m04Var;
-        Iterator it = ((List) obj).iterator();
-        do {
-            boolean hasNext = it.hasNext();
-            sl1Var = this.b;
-            if (hasNext) {
-                m04Var = (m04) it.next();
-            } else {
-                sl1Var.onComplete(null);
-                return;
-            }
-        } while (!this.a.equals(m04Var.c));
-        m04Var.k();
-        sl1Var.onComplete(m04Var);
+        int i;
+        Void r6 = (Void) obj;
+        qg2 qg2Var = this.a;
+        if (qg2Var.f.c) {
+            i = 2;
+        } else {
+            i = 0;
+        }
+        ArrayList d = qg2Var.d(i | 5);
+        eg2 eg2Var = this.b;
+        es7.f(eg2Var.a).d(new xb2(this, d, (byte) 9));
+        eg2Var.Q1 = false;
     }
 
     @Override
     public final void onError(TLRPC.TL_error tL_error) {
-        this.b.onComplete(null);
+        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
     }
 
     @Override

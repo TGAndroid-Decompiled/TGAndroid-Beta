@@ -1,46 +1,85 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
-public final class vp1 implements j70 {
-    public final ov1 a;
+import android.content.Intent;
+import android.net.Uri;
+import android.view.View;
+import org.telegram.messenger.a;
+public final class vp1 implements gj8, lw7, md {
+    public final byte a;
+    public final bw1 b;
 
-    public vp1(ov1 ov1Var) {
-        this.a = ov1Var;
+    public vp1(bw1 bw1Var, byte b) {
+        this.a = b;
+        this.b = bw1Var;
     }
 
     @Override
-    public final void E(int i, int i2) {
-        int i3;
-        ov1 ov1Var = this.a;
-        ov1Var.getMessagesController().V4(i, ov1Var.l6);
-        if (ov1Var.t8 != null || ov1Var.s8 != null) {
-            ov1Var.i6();
-            UndoView undoView = ov1Var.N3;
-            if (undoView == null) {
+    public final void a(float[] fArr) {
+        bw1 bw1Var = this.b;
+        fArr[1] = bw1Var.A0.getBottom() - bw1Var.ab;
+        fArr[0] = (bw1Var.A0.getTop() + bw1Var.R9) - ol.M(4.0f);
+    }
+
+    @Override
+    public final void n(pd pdVar, int i) {
+        byte b = this.a;
+        bw1 bw1Var = this.b;
+        switch (b) {
+            case 2:
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    bw1Var.getParentActivity().startActivity(intent);
+                    return;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                    return;
+                }
+            case 3:
+                ss1 ss1Var = bw1Var.E0;
+                if (ss1Var != null) {
+                    ss1Var.callOnClick();
+                    return;
+                }
                 return;
-            }
-            long j = ov1Var.l6;
-            TLRPC.User user = ov1Var.f;
-            TLRPC.UserFull userFull = ov1Var.t8;
-            if (userFull != null) {
-                i3 = userFull.ttl_period;
-            } else {
-                i3 = ov1Var.s8.ttl_period;
-            }
-            undoView.k(j, i2, user, Integer.valueOf(i3), null, null);
+            case 4:
+                bw1Var.finishFragment();
+                return;
+            default:
+                bw1Var.presentFragment(new pdc(6, null));
+                return;
         }
     }
 
     @Override
-    public final void dismiss() {
-        m8 m8Var = this.a.i9;
-        if (m8Var != null) {
-            m8Var.dismiss();
+    public final e9d p0(View view, e9d e9dVar) {
+        bw1 bw1Var = this.b;
+        e9d Q6 = bw1Var.Q6(e9dVar);
+        fu5 I0 = ol.I0(Q6, false);
+        int i = I0.a;
+        int i2 = I0.c;
+        if (bw1Var.Gb != i || bw1Var.Hb != i2) {
+            bw1Var.Gb = i;
+            bw1Var.Hb = i2;
+            bw1Var.m1.requestLayout();
         }
-    }
-
-    @Override
-    public final void G() {
+        bw1Var.w.j(Q6);
+        gd gdVar = bw1Var.Z3;
+        if (gdVar != null) {
+            gdVar.setPadding(i, 0, i2, 0);
+        }
+        bw1Var.z5();
+        bw1Var.D5();
+        bw1Var.O7();
+        boolean p = Q6.a.p(8);
+        if (bw1Var.Fb != p) {
+            bw1Var.Fb = p;
+            bw1Var.m1.S();
+        }
+        is1 is1Var = bw1Var.F1;
+        if (is1Var != null) {
+            knc.b(is1Var, Q6);
+        }
+        return e9d.b;
     }
 }

@@ -1,13 +1,14 @@
 package defpackage;
-public final class rub extends fd3 {
-    public final uvb F;
+public final class rub {
+    public final int a;
+    public final int b;
+    public final byte c;
+    public final float d;
 
-    public rub(uvb uvbVar) {
-        this.F = uvbVar;
-    }
-
-    @Override
-    public final void P(zc9 zc9Var) {
-        this.F.w0.l1();
+    public rub(int i, int i2, float f, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = f;
     }
 }

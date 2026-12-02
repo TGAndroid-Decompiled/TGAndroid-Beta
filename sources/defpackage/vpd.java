@@ -1,17 +1,5 @@
 package defpackage;
-public final class vpd implements hv7 {
-    public static final vpd a = new Object();
-
-    static {
-        psb.z(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, new nhd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class vpd {
+    public static final Object a = new Object();
+    public static volatile s40 b;
 }

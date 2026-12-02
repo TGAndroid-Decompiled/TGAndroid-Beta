@@ -1,27 +1,37 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class ct0 implements ohc {
-    public final byte a;
-    public final mt0 b;
+public final class ct0 implements as7 {
+    public final long a;
+    public final as7[] b;
+    public final int c;
+    public final zs0 d;
 
-    public ct0(mt0 mt0Var, byte b) {
-        this.a = b;
-        this.b = mt0Var;
+    public ct0(long j, as7[] as7VarArr, int i, zs0 zs0Var) {
+        this.a = j;
+        this.b = as7VarArr;
+        this.c = i;
+        this.d = zs0Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                this.b.p0(false, 0L, (TLRPC.InputCheckPasswordSRP) obj, (TwoStepVerificationActivity) obj2);
-                return;
-            default:
-                qec qecVar = (qec) obj2;
-                this.b.o0((ArrayList) obj);
-                return;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        am6 am6Var;
+        int i3 = es7.w0;
+        if (i == i3 && (am6Var = (am6) objArr[0]) != null) {
+            long j = this.a;
+            if (am6Var.d(j)) {
+                TLRPC.WebPage webPage = (TLRPC.WebPage) am6Var.f(j);
+                as7[] as7VarArr = this.b;
+                if (as7VarArr[0] != null) {
+                    es7.f(this.c).n(as7VarArr[0], i3);
+                    as7VarArr[0] = null;
+                }
+                if (!(webPage instanceof TLRPC.TL_webPage)) {
+                    webPage = null;
+                }
+                this.d.a(webPage);
+            }
         }
     }
 }

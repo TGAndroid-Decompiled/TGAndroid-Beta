@@ -1,58 +1,27 @@
 package defpackage;
+public final class gt9 implements Runnable {
+    public final byte a;
+    public final jt9 b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class gt9 extends FrameLayout {
-    public final Paint a;
-    public final av8 b;
-    public final RectF c;
-    public final float d;
-    public float e;
-
-    public gt9(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        av8 av8Var = new av8(this, (byte) 1);
-        this.b = av8Var;
-        this.c = new RectF();
-        this.d = (gl.M(3.0f) * 0.5f) + gl.M(5.0f);
-        a(paint, 0.2f);
-        a(av8Var, 1.0f);
-        setWillNotDraw(false);
-    }
-
-    public static void a(Paint paint, float f) {
-        paint.setColor(-1);
-        paint.setAlpha(Math.round(f * 255.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(gl.M(3.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    public gt9(jt9 jt9Var, byte b) {
+        this.a = b;
+        this.b = jt9Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float f = this.d;
-        RectF rectF = this.c;
-        rectF.set(f, f, getWidth() - f, getHeight() - f);
-        canvas.drawOval(rectF, this.a);
-        canvas.drawArc(rectF, -90.0f, this.e * 360.0f, false, this.b);
-    }
-
-    public Paint getPaint() {
-        return this.b;
-    }
-
-    public void setProgress(float f) {
-        float max = Math.max(0.0f, Math.min(1.0f, f));
-        if (this.e == max) {
-            return;
+    public final void run() {
+        byte b = this.a;
+        jt9 jt9Var = this.b;
+        switch (b) {
+            case 0:
+                if (jt9Var.W != 0) {
+                    jt9Var.V = true;
+                    return;
+                }
+                return;
+            default:
+                jt9Var.c();
+                return;
         }
-        this.e = max;
-        invalidate();
     }
 }

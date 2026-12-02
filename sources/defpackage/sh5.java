@@ -1,53 +1,70 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class sh5 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final th5 c;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+public final class sh5 {
+    public static final byte[] e = {0, 0, 1};
+    public byte[] a;
+    public int b;
+    public int c;
+    public boolean d;
 
-    public sh5(th5 th5Var, boolean z, byte b) {
-        this.a = b;
-        this.c = th5Var;
-        this.b = z;
+    public final void a(int i, int i2, byte[] bArr) {
+        if (!this.d) {
+            return;
+        }
+        int i3 = i2 - i;
+        byte[] bArr2 = this.a;
+        int length = bArr2.length;
+        int i4 = this.b + i3;
+        if (length < i4) {
+            bArr2 = Arrays.copyOf(bArr2, i4 << 1);
+            this.a = bArr2;
+        }
+        System.arraycopy(bArr, i, bArr2, this.b, i3);
+        this.b += i3;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        vv1 vv1Var;
-        eu euVar;
-        byte b = this.a;
-        float f = 0.0f;
-        boolean z = this.b;
-        th5 th5Var = this.c;
-        switch (b) {
-            case 0:
-                if (z) {
-                    f = 1.0f;
-                }
-                th5Var.x = f;
-                th5Var.e.setTranslationY(f * gl.M(48.0f));
-                th5Var.e.setPadding(0, 0, 0, (int) (th5Var.x * gl.M(48.0f)));
-                return;
-            default:
-                if (z) {
-                    f = 1.0f;
-                }
-                th5Var.F = f;
-                th5Var.n.setScaleX(gl.S1(0.95f, 1.0f, f));
-                th5Var.n.setScaleY(gl.S1(0.95f, 1.0f, th5Var.F));
-                wr1 wr1Var = th5Var.f;
-                if (wr1Var != null && (vv1Var = wr1Var.a) != null && (euVar = vv1Var.a4) != null) {
-                    euVar.setScaleX(gl.S1(1.0f, 0.95f, th5Var.F));
-                    th5Var.f.a.a4.setScaleY(gl.S1(1.0f, 0.95f, th5Var.F));
-                }
-                th5Var.h.setAlpha(th5Var.F);
-                if (!z) {
-                    th5Var.h.setVisibility(8);
-                    return;
-                }
-                return;
+    public final int b() {
+        int i;
+        int i2;
+        if (!this.d && (i2 = (i = this.c) + 4) <= this.b) {
+            byte[] bArr = this.a;
+            int i3 = (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+            this.c = i2;
+            return i3;
         }
+        this.d = true;
+        return 0;
+    }
+
+    public final String c() {
+        int i;
+        int i2;
+        int i3;
+        if (!this.d && (i = this.c) < (i2 = this.b)) {
+            byte[] bArr = this.a;
+            int i4 = bArr[i] & 255;
+            if (i4 == 254) {
+                if (i + 4 > i2) {
+                    this.d = true;
+                    return null;
+                }
+                i4 = (bArr[i + 1] & 255) | ((bArr[i + 2] & 255) << 8) | ((bArr[i + 3] & 255) << 16);
+                i3 = 4;
+            } else {
+                i3 = 1;
+            }
+            int i5 = (i3 + i4 + 3) & (-4);
+            if (i + i5 > i2) {
+                this.d = true;
+                return null;
+            }
+            String str = new String(bArr, i + i3, i4, StandardCharsets.UTF_8);
+            this.c += i5;
+            return str;
+        }
+        this.d = true;
+        return null;
     }
 }

@@ -1,51 +1,74 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-public final class jd implements vv7, wpa {
+import android.view.ViewTreeObserver;
+import android.widget.PopupWindow;
+public final class jd implements ViewTreeObserver.OnScrollChangedListener {
     public final byte a;
-    public final FrameLayout b;
+    public final Object b;
 
-    public jd(FrameLayout frameLayout, byte b) {
+    public jd(Object obj, byte b) {
         this.a = b;
-        this.b = frameLayout;
+        this.b = obj;
     }
 
     @Override
-    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
+    public final void onScrollChanged() {
+        boolean z;
+        wx5 wx5Var;
         byte b = this.a;
-        FrameLayout frameLayout = this.b;
+        boolean z2 = false;
+        Object obj = this.b;
         switch (b) {
+            case 0:
+                pd pdVar = ((kd) obj).d;
+                if (pdVar.f != null && pdVar.w.getScrollY() > pdVar.x.getTop()) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                pdVar.i(0, z);
+                if (pdVar.u0 != null) {
+                    if (pdVar.w.getHeight() + pdVar.w.getScrollY() < pdVar.x.getBottom()) {
+                        z2 = true;
+                    }
+                }
+                pdVar.i(1, z2);
+                pdVar.w.invalidate();
+                return;
             case 1:
-                ub9 ub9Var = (ub9) recyclerView;
-                fl0.a(ub9Var, canvas, rectF, ub9Var, frameLayout);
+                ((ph4) obj).run();
+                return;
+            case 2:
+                cy5 cy5Var = (cy5) obj;
+                if (cy5Var.p0 != null && (wx5Var = cy5Var.m) != null && wx5Var.isShowing()) {
+                    int[] iArr = new int[2];
+                    cy5Var.p0.getLocationOnScreen(iArr);
+                    int i = iArr[0];
+                    int[] iArr2 = cy5Var.s0;
+                    if (i != iArr2[0] || iArr[1] != iArr2[1]) {
+                        iArr2[0] = i;
+                        iArr2[1] = iArr[1];
+                        cy5Var.R();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 3:
+                ezc ezcVar = (ezc) obj;
+                if (ezcVar.i1) {
+                    ezcVar.h0();
+                    return;
+                }
                 return;
             default:
-                ub9 ub9Var2 = (ub9) recyclerView;
-                fl0.a(ub9Var2, canvas, rectF, ub9Var2, frameLayout);
+                l1d l1dVar = (l1d) obj;
+                PopupWindow popupWindow = l1dVar.s;
+                if (popupWindow != null && popupWindow.isShowing()) {
+                    l1dVar.c();
+                    return;
+                }
                 return;
         }
-    }
-
-    @Override
-    public final f8d q0(View view, f8d f8dVar) {
-        Rect rect = new Rect();
-        int i = Build.VERSION.SDK_INT;
-        c8d c8dVar = f8dVar.a;
-        if (i >= 30) {
-            kt5 f = c8dVar.f(527);
-            rect.set(f.a, f.b, f.c, f.d);
-        } else {
-            rect.set(c8dVar.i().a, c8dVar.i().b, c8dVar.i().c, c8dVar.i().d);
-        }
-        FrameLayout frameLayout = this.b;
-        frameLayout.setPadding(rect.left, rect.top, rect.right, rect.bottom + gl.n);
-        frameLayout.requestLayout();
-        return f8dVar;
     }
 }

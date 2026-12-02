@@ -1,63 +1,29 @@
 package defpackage;
 
-import android.os.Process;
-import java.util.ArrayDeque;
-import java.util.Deque;
-public final class jx9 implements Runnable {
-    public final byte a;
-    public final Runnable b;
-
-    public jx9(Runnable runnable, byte b) {
-        this.a = b;
-        this.b = runnable;
-    }
+import java.nio.ByteBuffer;
+public final class jx9 extends qg0 {
+    public int d;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    runnable.run();
-                    return;
-                } catch (Exception e) {
-                    nye.b("Executor", "Background execution failure.", e);
-                    return;
-                }
-            case 1:
-                runnable.run();
-                return;
-            case 2:
-                Process.setThreadPriority(0);
-                runnable.run();
-                return;
-            case 3:
-                Deque deque = (Deque) xj7.b.get();
-                x1f.h(deque);
-                deque.add(runnable);
-                if (deque.size() <= 1) {
-                    do {
-                        runnable.run();
-                        deque.removeFirst();
-                        runnable = (Runnable) deque.peekFirst();
-                    } while (runnable != null);
-                    return;
-                }
-                return;
-            default:
-                xj7.b.set(new ArrayDeque());
-                runnable.run();
-                return;
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = vwe.a(byteBuffer.get());
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && jx9.class == obj.getClass() && this.d == ((jx9) obj).d) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.d;
     }
 
     public final String toString() {
-        switch (this.a) {
-            case 1:
-                return this.b.toString();
-            default:
-                return super.toString();
-        }
+        return "SLConfigDescriptor{predefined=" + this.d + '}';
     }
 }

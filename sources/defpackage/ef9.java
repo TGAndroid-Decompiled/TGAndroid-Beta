@@ -1,39 +1,50 @@
 package defpackage;
-public final class ef9 implements Runnable {
-    public final byte a;
-    public final ff9 b;
 
-    public ef9(ff9 ff9Var, byte b) {
-        this.a = b;
-        this.b = ff9Var;
+import com.google.android.gms.cast.MediaError;
+import java.util.ArrayList;
+public abstract class ef9 {
+    public void a() {
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ff9 ff9Var = this.b;
-        switch (b) {
-            case 0:
-                hf9 hf9Var = ff9Var.b.d;
-                if (hf9Var != null) {
-                    hf9Var.postRunnable(hf9Var.x);
-                    return;
-                }
-                return;
-            case 1:
-                hf9 hf9Var2 = ff9Var.b.d;
-                if (hf9Var2 != null) {
-                    hf9Var2.postRunnable(hf9Var2.x);
-                    return;
-                }
-                return;
-            default:
-                jf9 jf9Var = ff9Var.b;
-                hf9 hf9Var3 = jf9Var.d;
-                hf9Var3.getClass();
-                hf9Var3.postRunnable(new gf9(hf9Var3, (byte) 1));
-                jf9Var.d = null;
-                return;
-        }
+    public void c() {
+    }
+
+    public void d() {
+    }
+
+    public void e() {
+    }
+
+    public void f() {
+    }
+
+    public void g() {
+    }
+
+    public void o() {
+    }
+
+    public void b(MediaError mediaError) {
+    }
+
+    public void i(int[] iArr) {
+    }
+
+    public void k(by6[] by6VarArr) {
+    }
+
+    public void l(int[] iArr) {
+    }
+
+    public void n(int[] iArr) {
+    }
+
+    public void j(int[] iArr, int i) {
+    }
+
+    public void m(ArrayList arrayList, ArrayList arrayList2, int i) {
+    }
+
+    public void h(String str, long j, int i, long j2, long j3) {
     }
 }

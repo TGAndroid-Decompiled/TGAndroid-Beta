@@ -1,124 +1,177 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.HashMap;
-public final class pr8 {
-    public static final HashMap b;
-    public final int[] a;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.animation.LinearInterpolator;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+public final class pr8 extends FrameLayout {
+    public View a;
+    public ArrayList b;
+    public or8 c;
+    public String d;
+    public boolean e;
+    public qic f;
+    public boolean h;
+    public float n;
+    public boolean r;
+    public ValueAnimator s;
 
-    static {
-        HashMap hashMap = new HashMap();
-        a(hashMap, 1, "keyword");
-        a(hashMap, 2, "operator", "entity");
-        a(hashMap, 3, "constant", "boolean");
-        a(hashMap, 4, "string", "string-literal", "char", "template-string");
-        a(hashMap, 5, "number");
-        a(hashMap, 6, "comment", "block-comment", "comment-multiline", "prolog", "doctype", "cdata");
-        a(hashMap, 7, "function", "function-definition", "function-variable", "function-name");
-        a(hashMap, 8, "builtin", "type");
-        a(hashMap, 9, "class-name");
-        a(hashMap, 10, "property");
-        a(hashMap, 11, "attr-name");
-        a(hashMap, 12, "attr-value");
-        a(hashMap, 13, "selector");
-        a(hashMap, 14, "tag");
-        a(hashMap, 15, "symbol");
-        a(hashMap, 16, "regex");
-        a(hashMap, 17, "url");
-        a(hashMap, 18, "atrule");
-        a(hashMap, 19, "inserted");
-        a(hashMap, 20, "deleted");
-        a(hashMap, 21, "punctuation");
-        a(hashMap, 256, "bold");
-        a(hashMap, 512, "italic");
-        a(hashMap, 257, "important");
-        b = hashMap;
+    public final void a(int i, int i2, String str) {
+        nr8 nr8Var = new nr8(this, getContext(), i, i2);
+        nr8Var.setContentDescription(str);
+        this.b.add(nr8Var);
+        addView(nr8Var);
     }
 
-    public pr8(String[] strArr) {
-        this.a = new int[strArr.length];
-        for (int i = 0; i < strArr.length; i++) {
-            int i2 = 0;
-            for (String str : strArr[i].split("\\s+")) {
-                Integer num = (Integer) b.get(str);
-                if (num != null) {
-                    i2 = ((i2 & 255) == 0 ? i2 | (num.intValue() & 255) : i2) | (num.intValue() & (-256));
-                }
+    public final void b(boolean z, boolean z2) {
+        if (this.r == z) {
+            return;
+        }
+        ValueAnimator valueAnimator = this.s;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        this.r = z;
+        float f = 0.0f;
+        if (z2) {
+            float f2 = this.n;
+            if (z) {
+                f = 1.0f;
             }
-            this.a[i] = i2;
-        }
-    }
-
-    public static void a(HashMap hashMap, int i, String... strArr) {
-        for (String str : strArr) {
-            hashMap.put(str, Integer.valueOf(i));
-        }
-    }
-
-    public final int[] b(l56 l56Var) {
-        int i;
-        int[] iArr = (int[]) l56Var.b;
-        int length = iArr.length / 5;
-        if (length == 0) {
-            return new int[0];
-        }
-        int[] iArr2 = new int[length];
-        int[] iArr3 = new int[length];
-        int[] iArr4 = new int[length];
-        dd ddVar = new dd((byte) 13, false);
-        ddVar.c = new int[48];
-        int i2 = -1;
-        int i3 = 0;
-        int i4 = 0;
-        while (i3 < length) {
-            int i5 = i3 * 5;
-            int i6 = iArr[i5];
-            int i7 = iArr[i5 + 1];
-            while (true) {
-                if (i2 >= 0) {
-                    int i8 = iArr3[i2];
-                    if (i8 <= i6) {
-                        ddVar.X(i4, i8, iArr4[i2]);
-                        i4 = iArr3[i2];
-                        i2--;
-                    } else {
-                        ddVar.X(i4, i6, iArr4[i2]);
-                        break;
-                    }
-                } else {
-                    break;
-                }
-            }
-            int i9 = iArr[i5 + 4];
-            if (i9 < 0) {
-                i = 0;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+            this.s = ofFloat;
+            ofFloat.addUpdateListener(new mt7(this, (byte) 16));
+            boolean z3 = this.r;
+            ValueAnimator valueAnimator2 = this.s;
+            if (z3) {
+                valueAnimator2.setDuration(450L);
+                this.s.setInterpolator(new LinearInterpolator());
             } else {
-                i = iArr2[i9];
+                valueAnimator2.setDuration(350L);
+                this.s.setInterpolator(j63.h);
             }
-            int i10 = iArr[i5 + 2];
-            int[] iArr5 = this.a;
-            int i11 = iArr5[i10];
-            int i12 = iArr5[iArr[i5 + 3]];
-            int i13 = i12 & 255;
-            if (i13 == 0) {
-                i13 = i11 & 255;
-            }
-            if (i13 == 0) {
-                i13 = i & 255;
-            }
-            int i14 = i13 | ((i | i11 | i12) & (-256));
-            iArr2[i3] = i14;
-            i2++;
-            iArr3[i2] = i7;
-            iArr4[i2] = i14;
-            i3++;
-            i4 = i6;
+            this.s.start();
+            return;
         }
-        while (i2 >= 0) {
-            ddVar.X(i4, iArr3[i2], iArr4[i2]);
-            i4 = iArr3[i2];
-            i2--;
+        if (z) {
+            f = 1.0f;
         }
-        return Arrays.copyOf((int[]) ddVar.c, ddVar.b);
+        this.n = f;
+        e();
+    }
+
+    public final boolean c() {
+        ArrayList arrayList = this.b;
+        int i = 0;
+        while (true) {
+            if (i >= arrayList.size()) {
+                break;
+            }
+            nr8 nr8Var = (nr8) arrayList.get(i);
+            if (nr8Var.a == 4) {
+                if (nr8Var.getVisibility() == 0) {
+                    return true;
+                }
+            } else {
+                i++;
+            }
+        }
+        return false;
+    }
+
+    public final void d(int i, boolean z) {
+        int i2;
+        ArrayList arrayList = this.b;
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            nr8 nr8Var = (nr8) arrayList.get(i3);
+            if (nr8Var.a == i) {
+                if (z) {
+                    i2 = 0;
+                } else {
+                    i2 = 8;
+                }
+                nr8Var.setVisibility(i2);
+            }
+        }
+    }
+
+    public final void e() {
+        View view = this.a;
+        view.setAlpha(this.n);
+        view.setTranslationY((1.0f - this.n) * ol.M(16.0f));
+        for (int i = 1; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            float f = this.n;
+            if (this.r) {
+                f = j63.h.getInterpolation(ol.s(f, i - 1, getChildCount() - 1, 3.0f));
+            }
+            childAt.setAlpha(f);
+            childAt.setTranslationY((1.0f - f) * ol.M(24.0f));
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M;
+        float f;
+        int i5;
+        ArrayList arrayList = this.b;
+        int i6 = i3 - i;
+        int i7 = i4 - i2;
+        this.a.layout(0, 0, i6, i7);
+        or8 or8Var = this.c;
+        or8Var.layout(i6 - or8Var.getMeasuredWidth(), (i7 - this.c.getMeasuredHeight()) / 2, i6, (this.c.getMeasuredHeight() + i7) / 2);
+        int M2 = (i6 - ol.M(32.33f)) - this.c.getMeasuredWidth();
+        int i8 = 0;
+        for (int i9 = 0; i9 < arrayList.size(); i9++) {
+            if (((nr8) arrayList.get(i9)).getVisibility() == 0) {
+                i8++;
+            }
+        }
+        if (i8 < 2) {
+            M = 0;
+        } else {
+            M = (M2 - (ol.M(40.0f) * i8)) / (i8 - 1);
+        }
+        if (c()) {
+            f = 20.0f;
+        } else {
+            f = 30.0f;
+        }
+        int min = Math.min(ol.M(f), M);
+        int D = op8.D(40.0f, i7, 2);
+        int M3 = (ol.M(40.0f) + i7) / 2;
+        int M4 = ol.M(12.33f);
+        if (!c()) {
+            i5 = ((M2 - (ol.M(40.0f) * i8)) - ((i8 - 1) * min)) / 2;
+        } else {
+            i5 = 0;
+        }
+        int i10 = M4 + i5;
+        for (int i11 = 0; i11 < arrayList.size(); i11++) {
+            if (((nr8) arrayList.get(i11)).getVisibility() == 0) {
+                ((nr8) arrayList.get(i11)).layout(i10, D, ol.M(40.0f) + i10, M3);
+                i10 = dn9.w(40.0f, min, i10);
+            }
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(52.0f), 1073741824));
+    }
+
+    public void setOnClickListener(qic qicVar) {
+        this.f = qicVar;
+    }
+
+    public void setShareEnabled(boolean z) {
+        if (this.h != z) {
+            this.h = z;
+            or8 or8Var = this.c;
+            or8Var.s = z;
+            or8Var.invalidate();
+        }
     }
 }

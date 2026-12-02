@@ -1,26 +1,17 @@
 package defpackage;
+public final class fke implements xv7 {
+    public static final fke a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class fke extends c4 {
-    public static final Parcelable.Creator<fke> CREATOR = new a9e((byte) 15);
-    public final String a;
-    public final String b;
-    public final long c;
-
-    public fke(long j, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
+    static {
+        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.l(parcel, 2, this.a);
-        y3f.l(parcel, 3, this.b);
-        y3f.q(parcel, 4, 8);
-        parcel.writeLong(this.c);
-        y3f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

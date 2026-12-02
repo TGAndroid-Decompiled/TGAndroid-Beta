@@ -1,39 +1,39 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.Messenger;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class sxd implements Parcelable {
-    public static final Parcelable.Creator<sxd> CREATOR = new vjd((byte) 17);
-    public final Messenger a;
+import java.io.Serializable;
+public final class sxd extends uwd implements Serializable {
+    public final uwd a;
 
-    public sxd(IBinder iBinder) {
-        this.a = new Messenger(iBinder);
+    public sxd(uwd uwdVar) {
+        this.a = uwdVar;
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
+    public final uwd a() {
+        return this.a;
     }
 
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj2, obj);
+    }
+
+    @Override
     public final boolean equals(Object obj) {
-        if (obj != null) {
-            try {
-                return this.a.getBinder().equals(((sxd) obj).a.getBinder());
-            } catch (ClassCastException unused) {
-                return false;
-            }
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof sxd) {
+            return this.a.equals(((sxd) obj).a);
         }
         return false;
     }
 
     public final int hashCode() {
-        return this.a.getBinder().hashCode();
+        return -this.a.hashCode();
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeStrongBinder(this.a.getBinder());
+    public final String toString() {
+        return this.a.toString().concat(".reverse()");
     }
 }

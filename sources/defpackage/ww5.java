@@ -1,34 +1,30 @@
 package defpackage;
 
-import android.view.KeyEvent;
-public final class ww5 implements k8 {
-    public final byte a;
-    public final hx5 b;
+import android.content.Context;
+public final class ww5 extends grb {
+    public final xw5 E;
+    public final fw3 x;
+    public boolean y;
 
-    public ww5(hx5 hx5Var, byte b) {
-        this.a = b;
-        this.b = hx5Var;
+    public ww5(xw5 xw5Var, Context context) {
+        super(context);
+        this.E = xw5Var;
+        this.x = new fw3(this, (byte) 18);
     }
 
     @Override
-    public final void m(KeyEvent keyEvent) {
-        bx5 bx5Var;
-        bx5 bx5Var2;
-        byte b = this.a;
-        hx5 hx5Var = this.b;
-        switch (b) {
-            case 0:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (bx5Var = hx5Var.m) != null && bx5Var.isShowing()) {
-                    hx5Var.v();
-                    return;
-                }
-                return;
-            default:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (bx5Var2 = hx5Var.m) != null && bx5Var2.isShowing()) {
-                    hx5Var.v();
-                    return;
-                }
-                return;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        fw3 fw3Var = this.x;
+        ol.r(fw3Var);
+        if (this.y) {
+            ol.e3(fw3Var, 500L);
         }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ol.r(this.x);
     }
 }

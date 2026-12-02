@@ -1,104 +1,132 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.os.Message;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-import android.view.ViewStub;
-import android.view.Window;
-import android.widget.Button;
-import android.widget.ImageView;
-import android.widget.ListAdapter;
-import android.widget.TextView;
-import androidx.appcompat.app.AlertController$RecycleListView;
-import androidx.core.widget.NestedScrollView;
-import java.lang.ref.WeakReference;
-public final class sc {
-    public final Context a;
-    public final id b;
-    public final Window c;
-    public CharSequence d;
-    public AlertController$RecycleListView e;
-    public View f;
-    public Button h;
-    public Button i;
-    public CharSequence j;
-    public Message k;
-    public Button l;
-    public NestedScrollView m;
-    public Drawable n;
-    public ImageView o;
-    public TextView p;
-    public TextView q;
-    public View r;
-    public ListAdapter s;
-    public final int u;
-    public final int v;
-    public final int w;
-    public final int x;
-    public final boolean y;
-    public final qc z;
-    public boolean g = false;
-    public int t = -1;
-    public final g6 A = new g6(this, (byte) 1);
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+public final class sc extends View implements ptb {
+    public final ImageReceiver a;
+    public final String b;
+    public final String c;
+    public final TextPaint d;
+    public StaticLayout e;
+    public float f;
+    public float h;
+    public final TextPaint n;
+    public StaticLayout r;
+    public float s;
+    public float w;
+    public final stb x;
 
-    public sc(Context context, id idVar, Window window) {
-        this.a = context;
-        this.b = idVar;
-        this.c = window;
-        qc qcVar = new qc();
-        qcVar.b = new WeakReference(idVar);
-        this.z = qcVar;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(null, o69.e, 2130968614, 0);
-        this.u = obtainStyledAttributes.getResourceId(0, 0);
-        obtainStyledAttributes.getResourceId(2, 0);
-        this.v = obtainStyledAttributes.getResourceId(4, 0);
-        obtainStyledAttributes.getResourceId(5, 0);
-        this.w = obtainStyledAttributes.getResourceId(7, 0);
-        this.x = obtainStyledAttributes.getResourceId(3, 0);
-        this.y = obtainStyledAttributes.getBoolean(6, true);
-        obtainStyledAttributes.getDimensionPixelSize(1, 0);
-        obtainStyledAttributes.recycle();
-        idVar.c().c(1);
+    public sc(android.content.Context r9, defpackage.ls6 r10, java.lang.String r11, int r12, defpackage.stb r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sc.<init>(android.content.Context, ls6, java.lang.String, int, stb):void");
     }
 
-    public static boolean a(View view) {
-        if (view.onCheckIsTextEditor()) {
-            return true;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float paddingLeft = getPaddingLeft();
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(paddingLeft, (getMeasuredHeight() - ol.M(30.0f)) / 2.0f, ol.M(30.0f), ol.M(30.0f));
+        imageReceiver.h(canvas, null);
+        float M = paddingLeft + ol.M(30.0f) + ol.M(12.0f);
+        if (this.e != null) {
+            canvas.save();
+            canvas.translate(M - this.h, (getMeasuredHeight() - this.e.getHeight()) / 2.0f);
+            this.e.draw(canvas);
+            M = M + this.f + ol.M(6.0f);
+            canvas.restore();
         }
-        if (!(view instanceof ViewGroup)) {
-            return false;
+        if (this.r != null) {
+            canvas.save();
+            canvas.translate(M - this.w, ol.O(1.6f) + ((getMeasuredHeight() - this.r.getHeight()) / 2.0f));
+            this.r.draw(canvas);
+            canvas.restore();
         }
-        ViewGroup viewGroup = (ViewGroup) view;
-        int childCount = viewGroup.getChildCount();
-        while (childCount > 0) {
-            childCount--;
-            if (a(viewGroup.getChildAt(childCount))) {
-                return true;
-            }
-        }
-        return false;
     }
 
-    public static ViewGroup b(View view, View view2) {
-        if (view == null) {
-            if (view2 instanceof ViewStub) {
-                view2 = ((ViewStub) view2).inflate();
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.I();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.K();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        float f2;
+        float f3;
+        int size = (((View.MeasureSpec.getSize(i) - ol.M(30.0f)) - ol.M(12.0f)) - getPaddingLeft()) - getPaddingRight();
+        StaticLayout staticLayout = this.e;
+        if (staticLayout == null || staticLayout.getWidth() != size) {
+            TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+            String str = this.b;
+            TextPaint textPaint = this.d;
+            CharSequence ellipsize = TextUtils.ellipsize(str, textPaint, size, truncateAt);
+            int max = Math.max(0, size);
+            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
+            StaticLayout staticLayout2 = new StaticLayout(ellipsize, textPaint, max, alignment, 1.0f, 0.0f, false);
+            this.e = staticLayout2;
+            int lineCount = staticLayout2.getLineCount();
+            float f4 = 0.0f;
+            if (lineCount > 0) {
+                f = this.e.getLineLeft(0);
+            } else {
+                f = 0.0f;
             }
-            return (ViewGroup) view2;
-        }
-        if (view2 != null) {
-            ViewParent parent = view2.getParent();
-            if (parent instanceof ViewGroup) {
-                ((ViewGroup) parent).removeView(view2);
+            this.h = f;
+            if (this.e.getLineCount() > 0) {
+                f2 = this.e.getLineWidth(0);
+            } else {
+                f2 = 0.0f;
             }
+            this.f = f2;
+            int M = size - ((int) (f2 + ol.M(8.0f)));
+            TextPaint textPaint2 = this.n;
+            StaticLayout staticLayout3 = new StaticLayout(TextUtils.ellipsize(this.c, textPaint2, M, truncateAt), textPaint2, Math.max(0, M), alignment, 1.0f, 0.0f, false);
+            this.r = staticLayout3;
+            if (staticLayout3.getLineCount() > 0) {
+                f3 = this.r.getLineLeft(0);
+            } else {
+                f3 = 0.0f;
+            }
+            this.w = f3;
+            if (this.r.getLineCount() > 0) {
+                f4 = this.r.getLineWidth(0);
+            }
+            this.s = f4;
         }
-        if (view instanceof ViewStub) {
-            view = ((ViewStub) view).inflate();
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            setMeasuredDimension((int) Math.min(ol.M(12.0f) + ol.M(30.0f) + getPaddingLeft() + this.f + ol.M(8.0f) + this.s + getPaddingRight(), View.MeasureSpec.getSize(i)), ol.M(48.0f));
+        } else if (View.MeasureSpec.getMode(i) == 1073741824) {
+            setMeasuredDimension(View.MeasureSpec.getSize(i), ol.M(48.0f));
         }
-        return (ViewGroup) view;
+    }
+
+    @Override
+    public final void updateColors() {
+        TextPaint textPaint = this.n;
+        try {
+            int v0 = xtb.v0(xtb.E8, this.x);
+            this.d.setColor(v0);
+            textPaint.setColor(v0);
+            textPaint.setAlpha(102);
+            invalidate();
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

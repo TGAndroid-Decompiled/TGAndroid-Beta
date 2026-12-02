@@ -1,42 +1,34 @@
 package defpackage;
 
-import java.util.concurrent.ScheduledFuture;
-public final class eb1 implements fb1 {
+import android.animation.ValueAnimator;
+public final class eb1 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final Object b;
+    public final lb1 b;
 
-    public eb1(Object obj, byte b) {
+    public eb1(lb1 lb1Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = lb1Var;
     }
 
     @Override
-    public final void a(Throwable th) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        Object obj = this.b;
+        lb1 lb1Var = this.b;
         switch (b) {
             case 0:
-                ((ScheduledFuture) obj).cancel(false);
-                return;
-            case 1:
-                ((st4) obj).invoke(th);
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lb1Var.a0 = floatValue;
+                lb1Var.b.setAlpha(1.0f - floatValue);
+                if (lb1Var.Y == 3) {
+                    lb1Var.c.setAlpha(1.0f - lb1Var.a0);
+                }
+                lb1Var.w.setAlpha(1.0f - lb1Var.a0);
+                lb1Var.y = (lb1Var.a0 * 0.25f) + 0.5f;
+                lb1Var.fragmentView.invalidate();
                 return;
             default:
-                ((kq3) obj).dispose();
+                lb1Var.w.invalidate();
                 return;
-        }
-    }
-
-    public final String toString() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return "CancelFutureOnCancel[" + ((ScheduledFuture) obj) + ']';
-            case 1:
-                return "CancelHandler.UserSupplied[" + ((st4) obj).getClass().getSimpleName() + '@' + ra3.a(this) + ']';
-            default:
-                return "DisposeOnCancel[" + ((kq3) obj) + ']';
         }
     }
 }

@@ -1,49 +1,80 @@
 package defpackage;
 
-import android.os.Process;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.Date;
-import java.util.Locale;
-import java.util.UUID;
-import java.util.concurrent.atomic.AtomicLong;
-public final class d61 {
-    public static final String b = lo2.k(UUID.randomUUID().toString() + System.currentTimeMillis());
-    public static final AtomicLong c = new AtomicLong(0);
-    public final String a;
+import android.net.Uri;
+public final class d61 extends pg0 {
+    public final c61 a;
+    public Uri b;
+    public byte[] c;
+    public int d;
+    public int e;
+    public boolean f;
 
-    public d61() {
-        long time = new Date().getTime();
-        ByteBuffer allocate = ByteBuffer.allocate(4);
-        allocate.putInt((int) (time / 1000));
-        allocate.order(ByteOrder.BIG_ENDIAN);
-        allocate.position(0);
-        byte[] array = allocate.array();
-        byte b2 = array[0];
-        byte b3 = array[1];
-        byte b4 = array[2];
-        byte b5 = array[3];
-        byte[] a = a(time % 1000);
-        byte b6 = a[0];
-        byte b7 = a[1];
-        byte[] a2 = a(c.incrementAndGet());
-        byte b8 = a2[0];
-        byte b9 = a2[1];
-        byte[] a3 = a(Integer.valueOf(Process.myPid()).shortValue());
-        String g = lo2.g(new byte[]{b2, b3, b4, b5, b6, b7, b8, b9, a3[0], a3[1]});
-        Locale locale = Locale.US;
-        this.a = String.format(locale, "%s%s%s%s", g.substring(0, 12), g.substring(12, 16), g.subSequence(16, 20), b.substring(0, 12)).toUpperCase(locale);
+    public d61(byte[] bArr) {
+        super(false);
+        c61 c61Var = new c61(bArr);
+        this.a = c61Var;
+        w2f.f(bArr.length > 0);
     }
 
-    public static byte[] a(long j) {
-        ByteBuffer allocate = ByteBuffer.allocate(2);
-        allocate.putShort((short) j);
-        allocate.order(ByteOrder.BIG_ENDIAN);
-        allocate.position(0);
-        return allocate.array();
+    @Override
+    public final void close() {
+        if (this.f) {
+            this.f = false;
+            transferEnded();
+        }
+        this.b = null;
+        this.c = null;
     }
 
-    public final String toString() {
-        return this.a;
+    @Override
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    @Override
+    public final long open(m93 m93Var) {
+        transferInitializing(m93Var);
+        Uri uri = m93Var.a;
+        long j = m93Var.f;
+        this.b = uri;
+        byte[] bArr = this.a.a;
+        this.c = bArr;
+        long j2 = m93Var.e;
+        if (j2 <= bArr.length) {
+            int i = (int) j2;
+            this.d = i;
+            int length = bArr.length - i;
+            this.e = length;
+            int i2 = (j > (-1L) ? 1 : (j == (-1L) ? 0 : -1));
+            if (i2 != 0) {
+                this.e = (int) Math.min(length, j);
+            }
+            this.f = true;
+            transferStarted(m93Var);
+            if (i2 != 0) {
+                return j;
+            }
+            return this.e;
+        }
+        throw new j93(2008);
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        int i3 = this.e;
+        if (i3 == 0) {
+            return -1;
+        }
+        int min = Math.min(i2, i3);
+        byte[] bArr2 = this.c;
+        bArr2.getClass();
+        System.arraycopy(bArr2, this.d, bArr, i, min);
+        this.d += min;
+        this.e -= min;
+        bytesTransferred(min);
+        return min;
     }
 }

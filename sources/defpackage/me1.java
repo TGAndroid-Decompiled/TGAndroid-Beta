@@ -1,180 +1,195 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.style.BackgroundColorSpan;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.StyleSpan;
-import android.text.style.UnderlineSpan;
-import java.util.ArrayList;
-public final class me1 {
-    public static final boolean[] A;
-    public static final int[] B;
-    public static final int[] C;
-    public static final int[] D;
-    public static final int[] E;
-    public static final int v = c(2, 2, 2, 0);
-    public static final int w;
-    public static final int[] x;
-    public static final int[] y;
-    public static final int[] z;
-    public final ArrayList a = new ArrayList();
-    public final SpannableStringBuilder b = new SpannableStringBuilder();
-    public boolean c;
-    public boolean d;
-    public int e;
-    public boolean f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public int q;
-    public int r;
-    public int s;
-    public int t;
-    public int u;
+import android.content.Context;
+import android.media.session.MediaSession;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.support.v4.media.MediaMetadataCompat;
+import android.util.Log;
+import com.google.android.gms.cast.CastDevice;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.Task;
+import java.lang.reflect.Field;
+import java.util.HashSet;
+public final class me1 extends iea {
+    public static final ji6 m = new ji6("CastSession", null);
+    public final Context c;
+    public final HashSet d;
+    public final qjd e;
+    public final le1 f;
+    public final bod g;
+    public final srf h;
+    public lqd i;
+    public ff9 j;
+    public CastDevice k;
+    public nhe l;
 
-    static {
-        int c = c(0, 0, 0, 0);
-        w = c;
-        int c2 = c(0, 0, 0, 3);
-        x = new int[]{0, 0, 0, 0, 0, 2, 0};
-        y = new int[]{0, 0, 0, 0, 0, 0, 2};
-        z = new int[]{3, 3, 3, 3, 3, 3, 1};
-        A = new boolean[]{false, false, false, true, true, true, false};
-        B = new int[]{c, c2, c, c, c2, c, c};
-        C = new int[]{0, 1, 2, 3, 4, 3, 4};
-        D = new int[]{0, 0, 0, 0, 0, 3, 3};
-        E = new int[]{c, c, c, c, c, c2, c2};
+    public me1(Context context, String str, String str2, le1 le1Var, bod bodVar, srf srfVar) {
+        super(context, str, str2);
+        this.d = new HashSet();
+        this.c = context.getApplicationContext();
+        this.f = le1Var;
+        this.g = bodVar;
+        this.h = srfVar;
+        vo5 f = f();
+        chd chdVar = new chd(this);
+        ji6 ji6Var = eid.a;
+        qjd qjdVar = null;
+        if (f != null) {
+            try {
+                qjdVar = eid.b(context).Z(le1Var, f, chdVar);
+            } catch (RemoteException | el7 e) {
+                eid.a.a(e, "Unable to call %s on %s.", "newCastSessionImpl", zid.class.getSimpleName());
+            }
+        }
+        this.e = qjdVar;
     }
 
-    public me1() {
-        d();
+    public static void g(me1 me1Var, int i) {
+        srf srfVar = me1Var.h;
+        if (srfVar.q) {
+            srfVar.q = false;
+            ff9 ff9Var = srfVar.n;
+            if (ff9Var != null) {
+                kmf kmfVar = srfVar.m;
+                v2f.e("Must be called from the main thread.");
+                if (kmfVar != null) {
+                    ff9Var.i.remove(kmfVar);
+                }
+            }
+            srfVar.c.T(null);
+            rn2 rn2Var = srfVar.h;
+            if (rn2Var != null) {
+                rn2Var.K();
+                rn2Var.f = null;
+            }
+            rn2 rn2Var2 = srfVar.i;
+            if (rn2Var2 != null) {
+                rn2Var2.K();
+                rn2Var2.f = null;
+            }
+            o17 o17Var = srfVar.p;
+            if (o17Var != null) {
+                o17Var.q0(null, null);
+                srfVar.p.s0(new MediaMetadataCompat(new Bundle()));
+                srfVar.j(0, null);
+            }
+            o17 o17Var2 = srfVar.p;
+            if (o17Var2 != null) {
+                o17Var2.n0(false);
+                b17 b17Var = (b17) srfVar.p.b;
+                MediaSession mediaSession = b17Var.a;
+                b17Var.e.kill();
+                if (Build.VERSION.SDK_INT == 27) {
+                    try {
+                        Field declaredField = mediaSession.getClass().getDeclaredField("mCallback");
+                        declaredField.setAccessible(true);
+                        Handler handler = (Handler) declaredField.get(mediaSession);
+                        if (handler != null) {
+                            handler.removeCallbacksAndMessages(null);
+                        }
+                    } catch (Exception e) {
+                        Log.w("MediaSessionCompat", "Exception happened while accessing MediaSession.mCallback.", e);
+                    }
+                }
+                mediaSession.setCallback(null);
+                b17Var.b.a.set(null);
+                mediaSession.release();
+                srfVar.p = null;
+            }
+            srfVar.n = null;
+            srfVar.o = null;
+            srfVar.h();
+            if (i == 0) {
+                srfVar.i();
+            }
+        }
+        lqd lqdVar = me1Var.i;
+        if (lqdVar != null) {
+            tpb b = upb.b();
+            b.a = kj5.e;
+            b.d = (char) 8403;
+            lqdVar.e(1, b.a());
+            lqdVar.h();
+            wb6 wb6Var = zo3.C(lqdVar.g, lqdVar.l, "castDeviceControllerListenerKey").b;
+            v2f.i(wb6Var, "Key must not be null");
+            lqdVar.c(wb6Var, 8415);
+            me1Var.i = null;
+        }
+        me1Var.k = null;
+        ff9 ff9Var2 = me1Var.j;
+        if (ff9Var2 != null) {
+            ff9Var2.v(null);
+            me1Var.j = null;
+        }
     }
 
-    public static int c(int r4, int r5, int r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.me1.c(int, int, int, int):int");
-    }
-
-    public final void a(char c) {
-        SpannableStringBuilder spannableStringBuilder = this.b;
-        if (c == '\n') {
-            SpannableString b = b();
-            ArrayList arrayList = this.a;
-            arrayList.add(b);
-            spannableStringBuilder.clear();
-            if (this.o != -1) {
-                this.o = 0;
-            }
-            if (this.p != -1) {
-                this.p = 0;
-            }
-            if (this.q != -1) {
-                this.q = 0;
-            }
-            if (this.s != -1) {
-                this.s = 0;
-            }
-            while (true) {
-                if (arrayList.size() < this.j && arrayList.size() < 15) {
-                    this.u = arrayList.size();
+    public static void h(me1 me1Var, String str, Task task) {
+        ji6 ji6Var = m;
+        qjd qjdVar = me1Var.e;
+        if (qjdVar == null) {
+            return;
+        }
+        try {
+            if (task.isSuccessful()) {
+                rkf rkfVar = (rkf) task.getResult();
+                Status status = rkfVar.a;
+                if (status.b()) {
+                    ji6Var.b("%s() -> success result", str);
+                    ff9 ff9Var = new ff9(new kkd());
+                    me1Var.j = ff9Var;
+                    ff9Var.v(me1Var.i);
+                    me1Var.j.p(new kmf(me1Var, (byte) 0));
+                    me1Var.j.u();
+                    srf srfVar = me1Var.h;
+                    ff9 ff9Var2 = me1Var.j;
+                    v2f.e("Must be called from the main thread.");
+                    srfVar.a(ff9Var2, me1Var.k);
+                    is isVar = rkfVar.b;
+                    v2f.h(isVar);
+                    String str2 = rkfVar.c;
+                    String str3 = rkfVar.d;
+                    v2f.h(str3);
+                    boolean z = rkfVar.e;
+                    fjd fjdVar = (fjd) qjdVar;
+                    Parcel R = fjdVar.R();
+                    trd.c(R, isVar);
+                    R.writeString(str2);
+                    R.writeString(str3);
+                    R.writeInt(z ? 1 : 0);
+                    fjdVar.V(R, 4);
                     return;
                 }
-                arrayList.remove(0);
+                ji6Var.b("%s() -> failure result", str);
+                int i = status.a;
+                fjd fjdVar2 = (fjd) qjdVar;
+                Parcel R2 = fjdVar2.R();
+                R2.writeInt(i);
+                fjdVar2.V(R2, 5);
+                return;
             }
-        } else {
-            spannableStringBuilder.append(c);
+            Exception exception = task.getException();
+            if (exception instanceof no) {
+                int statusCode = ((no) exception).getStatusCode();
+                fjd fjdVar3 = (fjd) qjdVar;
+                Parcel R3 = fjdVar3.R();
+                R3.writeInt(statusCode);
+                fjdVar3.V(R3, 5);
+                return;
+            }
+            fjd fjdVar4 = (fjd) qjdVar;
+            Parcel R4 = fjdVar4.R();
+            R4.writeInt(2476);
+            fjdVar4.V(R4, 5);
+        } catch (RemoteException e) {
+            ji6Var.a(e, "Unable to call %s on %s.", "methods", qjd.class.getSimpleName());
         }
     }
 
-    public final SpannableString b() {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.b);
-        int length = spannableStringBuilder.length();
-        if (length > 0) {
-            if (this.o != -1) {
-                spannableStringBuilder.setSpan(new StyleSpan(2), this.o, length, 33);
-            }
-            if (this.p != -1) {
-                spannableStringBuilder.setSpan(new UnderlineSpan(), this.p, length, 33);
-            }
-            if (this.q != -1) {
-                spannableStringBuilder.setSpan(new ForegroundColorSpan(this.r), this.q, length, 33);
-            }
-            if (this.s != -1) {
-                spannableStringBuilder.setSpan(new BackgroundColorSpan(this.t), this.s, length, 33);
-            }
-        }
-        return new SpannableString(spannableStringBuilder);
-    }
-
-    public final void d() {
-        this.a.clear();
-        this.b.clear();
-        this.o = -1;
-        this.p = -1;
-        this.q = -1;
-        this.s = -1;
-        this.u = 0;
-        this.c = false;
-        this.d = false;
-        this.e = 4;
-        this.f = false;
-        this.g = 0;
-        this.h = 0;
-        this.i = 0;
-        this.j = 15;
-        this.k = 0;
-        this.l = 0;
-        this.m = 0;
-        int i = w;
-        this.n = i;
-        this.r = v;
-        this.t = i;
-    }
-
-    public final void e(boolean z2, boolean z3) {
-        int i = this.o;
-        SpannableStringBuilder spannableStringBuilder = this.b;
-        if (i != -1) {
-            if (!z2) {
-                spannableStringBuilder.setSpan(new StyleSpan(2), this.o, spannableStringBuilder.length(), 33);
-                this.o = -1;
-            }
-        } else if (z2) {
-            this.o = spannableStringBuilder.length();
-        }
-        if (this.p != -1) {
-            if (!z3) {
-                spannableStringBuilder.setSpan(new UnderlineSpan(), this.p, spannableStringBuilder.length(), 33);
-                this.p = -1;
-            }
-        } else if (z3) {
-            this.p = spannableStringBuilder.length();
-        }
-    }
-
-    public final void f(int i, int i2) {
-        int i3 = this.q;
-        SpannableStringBuilder spannableStringBuilder = this.b;
-        if (i3 != -1 && this.r != i) {
-            spannableStringBuilder.setSpan(new ForegroundColorSpan(this.r), this.q, spannableStringBuilder.length(), 33);
-        }
-        if (i != v) {
-            this.q = spannableStringBuilder.length();
-            this.r = i;
-        }
-        if (this.s != -1 && this.t != i2) {
-            spannableStringBuilder.setSpan(new BackgroundColorSpan(this.t), this.s, spannableStringBuilder.length(), 33);
-        }
-        if (i2 != w) {
-            this.s = spannableStringBuilder.length();
-            this.t = i2;
-        }
+    public final void i(android.os.Bundle r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.me1.i(android.os.Bundle):void");
     }
 }

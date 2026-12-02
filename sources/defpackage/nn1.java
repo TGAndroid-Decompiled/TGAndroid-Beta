@@ -1,103 +1,44 @@
 package defpackage;
-
-import android.content.DialogInterface;
 public final class nn1 implements Runnable {
     public final byte a;
-    public final ov1 b;
-    public final hd[] c;
-    public final int d;
+    public final bw1 b;
+    public final wz9 c;
+    public final String d;
 
-    public nn1(ov1 ov1Var, hd[] hdVarArr, int i, byte b) {
+    public nn1(bw1 bw1Var, wz9 wz9Var, String str, byte b) {
         this.a = b;
-        this.b = ov1Var;
-        this.c = hdVarArr;
-        this.d = i;
+        this.b = bw1Var;
+        this.c = wz9Var;
+        this.d = str;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        final int i = this.d;
-        hd[] hdVarArr = this.c;
-        final ov1 ov1Var = this.b;
+        String str = this.d;
+        wz9 wz9Var = this.c;
+        bw1 bw1Var = this.b;
         switch (b) {
             case 0:
-                hd hdVar = hdVarArr[0];
-                if (hdVar != null) {
-                    hdVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                        @Override
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b2 = r3;
-                            int i2 = i;
-                            ov1 ov1Var2 = ov1Var;
-                            switch (b2) {
-                                case 0:
-                                    ov1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    return;
-                                case 1:
-                                    ov1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    return;
-                                default:
-                                    ov1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    return;
-                            }
-                        }
-                    });
-                    ov1Var.showDialog(hdVarArr[0]);
-                    return;
-                }
+                wz9Var.dismiss();
+                ol.g(str);
+                b41.b0(bw1Var).i(pf6.M0(2131746049, null)).j();
                 return;
             case 1:
-                hd hdVar2 = hdVarArr[0];
-                if (hdVar2 != null) {
-                    hdVar2.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                        @Override
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b2 = r3;
-                            int i2 = i;
-                            ov1 ov1Var2 = ov1Var;
-                            switch (b2) {
-                                case 0:
-                                    ov1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    return;
-                                case 1:
-                                    ov1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    return;
-                                default:
-                                    ov1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    return;
-                            }
-                        }
-                    });
-                    ov1Var.showDialog(hdVarArr[0]);
-                    return;
-                }
+                bw1Var.getClass();
+                wz9Var.dismiss();
+                ol.g(str);
+                b41.b0(bw1Var).i(pf6.M0(2131742838, null)).j();
+                return;
+            case 2:
+                wz9Var.dismiss();
+                ol.g(str);
+                b41.b0(bw1Var).i(pf6.M0(2131752526, null)).j();
                 return;
             default:
-                hd hdVar3 = hdVarArr[0];
-                if (hdVar3 != null) {
-                    hdVar3.setOnCancelListener(new DialogInterface.OnCancelListener() {
-                        @Override
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b2 = r3;
-                            int i2 = i;
-                            ov1 ov1Var2 = ov1Var;
-                            switch (b2) {
-                                case 0:
-                                    ov1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    return;
-                                case 1:
-                                    ov1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    return;
-                                default:
-                                    ov1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    return;
-                            }
-                        }
-                    });
-                    ov1Var.showDialog(hdVarArr[0]);
-                    return;
-                }
+                wz9Var.dismiss();
+                ol.g("@".concat(str));
+                b41.b0(bw1Var).i(pf6.M0(2131743306, null)).j();
                 return;
         }
     }

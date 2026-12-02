@@ -1,37 +1,55 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Intent;
+import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_stories;
-public final class la8 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
+import org.telegram.ui.ActionBar.e;
+public final class la8 implements s42 {
+    public final ob8 a;
 
-    public la8(sa8 sa8Var, d73 d73Var, TL_stories.StoryItem storyItem) {
-        this.a = (byte) 1;
-        this.c = sa8Var;
-        this.d = d73Var;
-        this.b = storyItem;
+    public la8(ob8 ob8Var) {
+        this.a = ob8Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.la8.run():void");
+    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        k5 accountInstance;
+        boolean z3;
+        ob8 ob8Var = this.a;
+        TL_stories.StoryItem storyItem = ob8Var.I1.a;
+        if (storyItem != null && !(storyItem instanceof TL_stories.TL_storyItemSkipped)) {
+            accountInstance = ob8Var.getAccountInstance();
+            dda.U(i, ob8Var.v1, 0L, j2, 0L, accountInstance, null, null, null, null, null, null, null, null, str, null, arrayList, arrayList, null, null, null, null, storyItem, z, false);
+            if (j2 <= 0) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            ob8Var.c0(z3);
+        }
     }
 
-    public la8(gb8 gb8Var, TLRPC.TL_error tL_error, TLObject tLObject, boolean z) {
-        this.a = (byte) 2;
-        this.c = gb8Var;
-        this.b = tL_error;
-        this.d = tLObject;
+    @Override
+    public final void z() {
+        try {
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
+            intent.setType("*/*");
+            e eVar = this.a.D0.f;
+            if (eVar.getParentActivity() == null) {
+                return;
+            }
+            eVar.getParentActivity().startActivityForResult(intent, 21);
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
     }
 
-    public la8(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
-        this.d = obj3;
+    @Override
+    public final void T() {
+    }
+
+    @Override
+    public final void n(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

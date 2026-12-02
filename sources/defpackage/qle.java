@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class qle {
-    public static String a(int i) {
-        return nf4.o(i, "activity with result code: ", " indicating not RESULT_OK");
+public final class qle implements xv7 {
+    public static final qle a = new Object();
+
+    static {
+        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

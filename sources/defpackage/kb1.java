@@ -1,12 +1,12 @@
 package defpackage;
+public interface kb1 {
+    boolean I(String str, db1 db1Var);
 
-import android.os.CancellationSignal;
-public abstract class kb1 {
-    public static void a(CancellationSignal cancellationSignal) {
-        cancellationSignal.cancel();
-    }
+    String V();
 
-    public static CancellationSignal b() {
-        return new CancellationSignal();
-    }
+    void onDismiss();
+
+    void v0(hm7 hm7Var);
+
+    void w(String str);
 }

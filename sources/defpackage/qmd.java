@@ -1,3 +1,3 @@
 package defpackage;
-public final class qmd extends Exception {
+public final class qmd extends ys9 {
 }

@@ -1,29 +1,30 @@
 package defpackage;
-public final class yka implements vhc {
+public final class yka implements Runnable {
     public final byte a;
-    public final foa b;
+    public final ona b;
+    public final int c;
 
-    public yka(foa foaVar, byte b) {
+    public yka(ona onaVar, int i, byte b) {
         this.a = b;
-        this.b = foaVar;
+        this.b = onaVar;
+        this.c = i;
     }
 
     @Override
-    public final void a(Object obj) {
-        vba vbaVar;
+    public final void run() {
         byte b = this.a;
-        foa foaVar = this.b;
-        yab yabVar = (yab) obj;
+        int i = this.c;
+        ona onaVar = this.b;
         switch (b) {
             case 0:
-                foaVar.getClass();
-                vbaVar = new vba(foaVar, yabVar, (byte) 10);
-                break;
+                onaVar.h.scrollBy(0, i);
+                return;
+            case 1:
+                onaVar.h.scrollBy(0, i);
+                return;
             default:
-                int[] iArr = foa.t2;
-                vbaVar = new vba(foaVar, yabVar, (byte) 10);
-                break;
+                onaVar.h.scrollBy(0, i);
+                return;
         }
-        gl.e3(vbaVar, 100L);
     }
 }

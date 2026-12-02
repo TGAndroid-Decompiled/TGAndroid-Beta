@@ -1,33 +1,34 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class sqb extends MetricAffectingSpan {
-    public TextPaint a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class sqb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final int b;
+    public final uqb c;
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        if (textPaint2 != null) {
-            textPaint.setColor(textPaint2.getColor());
-            textPaint.setTypeface(textPaint2.getTypeface());
-            textPaint.setFlags(textPaint2.getFlags());
-            textPaint.setTextSize(textPaint2.getTextSize());
-            textPaint.baselineShift = textPaint2.baselineShift;
-            textPaint.bgColor = textPaint2.bgColor;
-        }
+    public sqb(uqb uqbVar, int i, byte b) {
+        this.a = b;
+        this.c = uqbVar;
+        this.b = i;
     }
 
     @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        TextPaint textPaint2 = this.a;
-        if (textPaint2 != null) {
-            textPaint.setColor(textPaint2.getColor());
-            textPaint.setTypeface(textPaint2.getTypeface());
-            textPaint.setFlags(textPaint2.getFlags());
-            textPaint.setTextSize(textPaint2.getTextSize());
-            textPaint.baselineShift = textPaint2.baselineShift;
-            textPaint.bgColor = textPaint2.bgColor;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        int i = this.b;
+        uqb uqbVar = this.c;
+        switch (b) {
+            case 0:
+                uqbVar.r = 0;
+                uqbVar.setBackgroundColor(i);
+                uqbVar.invalidate();
+                return;
+            default:
+                uqbVar.setBackgroundColor(i);
+                uqbVar.r = 0;
+                uqbVar.invalidate();
+                return;
         }
     }
 }

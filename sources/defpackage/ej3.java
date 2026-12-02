@@ -1,47 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.Components.FragmentContextView;
-public final class ej3 extends FragmentContextView {
-    public final byte X0;
-    public final yk3 Y0;
+import android.animation.ValueAnimator;
+public final class ej3 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final rl3 b;
+    public final float c;
 
-    public ej3(yk3 yk3Var, Context context, yk3 yk3Var2, byte b) {
-        super(context, yk3Var2, true);
-        this.X0 = b;
-        switch (b) {
-            case 1:
-                this.Y0 = yk3Var;
-                super(context, yk3Var2, false);
-                return;
-            default:
-                this.Y0 = yk3Var;
-                return;
-        }
+    public ej3(rl3 rl3Var, float f, byte b) {
+        this.a = b;
+        this.b = rl3Var;
+        this.c = f;
     }
 
     @Override
-    public final void setVisibility(int i) {
-        byte b = this.X0;
-        boolean z = false;
-        yk3 yk3Var = this.Y0;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.c;
+        rl3 rl3Var = this.b;
         switch (b) {
             case 0:
-                bl3 bl3Var = yk3Var.L1;
-                FrameLayout frameLayout = yk3Var.I1;
-                if (i == 0) {
-                    z = true;
-                }
-                bl3Var.j(frameLayout, z, true);
+                rl3Var.f4(f, valueAnimator);
                 return;
             default:
-                bl3 bl3Var2 = yk3Var.L1;
-                FrameLayout frameLayout2 = yk3Var.K1;
-                if (i == 0) {
-                    z = true;
-                }
-                bl3Var2.j(frameLayout2, z, true);
+                rl3Var.T3(f, valueAnimator);
                 return;
         }
     }

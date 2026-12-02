@@ -1,25 +1,34 @@
 package defpackage;
 
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-public final class lx1 extends View.AccessibilityDelegate {
-    public final byte a = 1;
+import android.graphics.Canvas;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class lx1 implements qic {
+    public final byte a;
+    public final ChatActivityEnterView b;
+
+    public lx1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
+    }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.a) {
+    public final void a(Object obj) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
             case 0:
-                super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-                accessibilityNodeInfo.setClassName("android.widget.ImageButton");
-                accessibilityNodeInfo.setClickable(true);
-                accessibilityNodeInfo.setLongClickable(true);
+                int i = ChatActivityEnterView.Y7;
+                chatActivityEnterView.x0((Canvas) obj, false);
+                return;
+            case 1:
+                chatActivityEnterView.C1((TL_iv.RichMessage) obj);
                 return;
             default:
-                super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-                if (view.isEnabled()) {
-                    accessibilityNodeInfo.addAction(16);
-                    return;
-                }
+                CharSequence charSequence = (CharSequence) obj;
+                int i2 = ChatActivityEnterView.Y7;
+                chatActivityEnterView.F0.setText(charSequence);
+                chatActivityEnterView.F0.setSelection(charSequence.length(), charSequence.length());
                 return;
         }
     }

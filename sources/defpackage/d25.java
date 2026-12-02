@@ -1,20 +1,20 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class d25 implements b25 {
-    public final Paint a = new Paint(1);
-    public int b;
+import android.graphics.RectF;
+import android.view.View;
+public final class d25 {
+    public final View a;
+    public final t15 b;
+    public final RectF c = new RectF();
+    public final RectF d = new RectF();
+    public final RectF e = new RectF();
+    public final RectF f = new RectF();
+    public final RectF g = new RectF();
+    public boolean h;
+    public boolean i;
 
-    public final void a(int i) {
-        if (this.b != i) {
-            this.b = i;
-            this.a.setColor(i);
-        }
-    }
-
-    @Override
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.drawRect(f, f2, f3, f4, this.a);
+    public d25(View view, t15 t15Var) {
+        this.a = view;
+        this.b = t15Var;
     }
 }

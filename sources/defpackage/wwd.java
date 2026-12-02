@@ -1,9 +1,17 @@
 package defpackage;
+public final class wwd implements xv7 {
+    public static final wwd a = new Object();
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-public abstract class wwd {
-    public static Drawable a(Context context, int i) {
-        return qi9.d().g(context, i);
+    static {
+        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

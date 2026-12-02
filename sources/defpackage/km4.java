@@ -1,28 +1,23 @@
 package defpackage;
-public final class km4 implements Runnable {
-    public final byte a;
-    public final pm4 b;
-    public final lm9 c;
 
-    public km4(pm4 pm4Var, lm9 lm9Var, byte b) {
-        this.a = b;
-        this.b = pm4Var;
-        this.c = lm9Var;
-    }
+import java.io.Serializable;
+public final class km4 {
+    public long a;
+    public Object b;
+    public Serializable c;
+    public Object d;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        lm9 lm9Var = this.c;
-        pm4 pm4Var = this.b;
-        pm4Var.getClass();
-        switch (b) {
-            case 0:
-                gl.e3(new km4(pm4Var, lm9Var, (byte) 1), 320L);
-                return;
-            default:
-                lm9Var.a(new dl3(pm4Var, (byte) 9));
-                return;
+    public final void a(o16 o16Var, boolean z) {
+        rc5 rc5Var = (rc5) this.d;
+        if (((o16) this.c) != o16Var) {
+            ol.r(rc5Var);
+            this.c = o16Var;
+            if (z) {
+                ((m9d) this.b).a(o16Var);
+            }
+            if (o16Var == o16.b || o16Var == o16.c) {
+                ol.e3(rc5Var, this.a);
+            }
         }
     }
 }

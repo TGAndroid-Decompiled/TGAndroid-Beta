@@ -1,53 +1,26 @@
 package defpackage;
 
-import android.view.Choreographer;
-import android.view.Display;
-public final class ekc extends dkc implements Choreographer.FrameCallback {
-    @Override
-    public final void a() {
-        long j;
-        this.b.registerDisplayListener(this, mhc.q(null));
-        this.a.removeFrameCallback(this);
-        this.a.postFrameCallback(this);
-        Display display = this.b.getDisplay(0);
-        if (display != null) {
-            j = (long) (1.0E9d / display.getRefreshRate());
-        } else {
-            bld.f("VideoFrameReleaseHelper", "Unable to query display refresh rate");
-            j = -9223372036854775807L;
-        }
-        this.d = j;
+import org.telegram.messenger.video.VideoAds;
+public final class ekc implements Runnable {
+    public final byte a;
+    public final VideoAds b;
+
+    public ekc(VideoAds videoAds, byte b) {
+        this.a = b;
+        this.b = videoAds;
     }
 
     @Override
-    public final void b() {
-        this.b.unregisterDisplayListener(this);
-        this.a.removeFrameCallback(this);
-        this.c = -9223372036854775807L;
-        this.d = -9223372036854775807L;
-    }
-
-    @Override
-    public final void doFrame(long j) {
-        this.c = j;
-        this.a.removeFrameCallback(this);
-        this.a.postFrameCallbackDelayed(this, 500L);
-    }
-
-    @Override
-    public final void onDisplayChanged(int i) {
-        long j;
-        if (i == 0) {
-            this.a.removeFrameCallback(this);
-            this.a.postFrameCallback(this);
-            Display display = this.b.getDisplay(0);
-            if (display != null) {
-                j = (long) (1.0E9d / display.getRefreshRate());
-            } else {
-                bld.f("VideoFrameReleaseHelper", "Unable to query display refresh rate");
-                j = -9223372036854775807L;
-            }
-            this.d = j;
+    public final void run() {
+        byte b = this.a;
+        VideoAds videoAds = this.b;
+        switch (b) {
+            case 0:
+                VideoAds.k(videoAds);
+                return;
+            default:
+                VideoAds.n(videoAds);
+                return;
         }
     }
 }

@@ -1,29 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Vibrator;
-import android.text.Spanned;
-import org.telegram.ui.Components.NumberTextView;
-public final class vh extends bm2 {
-    public final Context b;
-    public final NumberTextView c;
+import android.content.DialogInterface;
+import java.util.ArrayList;
+public final class vh implements DialogInterface.OnClickListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public vh(int i, Context context, NumberTextView numberTextView) {
-        super(i);
-        this.b = context;
-        this.c = numberTextView;
+    public vh(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        CharSequence filter = super.filter(charSequence, i, i2, spanned, i3, i4);
-        if (filter != null && charSequence != null && filter.length() != charSequence.length()) {
-            Vibrator vibrator = (Vibrator) this.b.getSystemService("vibrator");
-            if (vibrator != null) {
-                vibrator.vibrate(200L);
-            }
-            gl.A3(this.c);
-        }
-        return filter;
+    public final void onClick(android.content.DialogInterface r19, int r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vh.onClick(android.content.DialogInterface, int):void");
+    }
+
+    public vh(Object obj, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = arrayList;
     }
 }

@@ -1,9 +1,19 @@
 package defpackage;
 
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class ina extends z77 {
-    @Override
-    public final boolean s(TLRPC.Chat chat, boolean z) {
-        return false;
-    }
+public interface ina {
+    void K();
+
+    void W();
+
+    boolean Y();
+
+    mc9 e();
+
+    TLRPC.Chat f();
+
+    boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view);
+
+    boolean u();
 }

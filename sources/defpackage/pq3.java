@@ -1,67 +1,31 @@
 package defpackage;
-public final class pq3 extends y1 {
-    public final byte a;
-    public final sk0 b;
 
-    public pq3(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new em6();
-                return;
-            default:
-                this.b = new em6();
-                return;
-        }
+import java.util.concurrent.Executor;
+public final class pq3 implements Executor {
+    public static final pq3 a;
+    public static final pq3[] b;
+
+    static {
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        b = new pq3[]{r0};
+    }
+
+    public static pq3 valueOf(String str) {
+        return (pq3) Enum.valueOf(pq3.class, str);
+    }
+
+    public static pq3[] values() {
+        return (pq3[]) b.clone();
     }
 
     @Override
-    public final void a(CharSequence charSequence) {
-        byte b = this.a;
+    public final void execute(Runnable runnable) {
+        runnable.run();
     }
 
     @Override
-    public final boolean b(sk0 sk0Var) {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return super.b(sk0Var);
-        }
-    }
-
-    @Override
-    public final sk0 e() {
-        byte b = this.a;
-        sk0 sk0Var = this.b;
-        switch (b) {
-            case 0:
-                return (oq3) sk0Var;
-            default:
-                return (nsb) sk0Var;
-        }
-    }
-
-    @Override
-    public final boolean f() {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return super.f();
-        }
-    }
-
-    @Override
-    public final tl2 h(tq3 tq3Var) {
-        switch (this.a) {
-            case 0:
-                return tl2.a(tq3Var.b);
-            default:
-                return null;
-        }
-    }
-
-    private final void i(CharSequence charSequence) {
+    public final String toString() {
+        return "DirectExecutor";
     }
 }

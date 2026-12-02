@@ -1,8 +1,8 @@
 package defpackage;
 
-import android.view.View;
-public abstract class tq {
-    public static boolean a(View view) {
-        return view.isInLayout();
-    }
+import android.view.textclassifier.TextClassifier;
+import android.widget.TextView;
+public final class tq {
+    public TextView a;
+    public TextClassifier b;
 }

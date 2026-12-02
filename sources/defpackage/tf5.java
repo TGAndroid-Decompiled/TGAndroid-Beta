@@ -1,67 +1,151 @@
 package defpackage;
 
-import android.location.Location;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class tf5 implements jb9, wf6 {
-    public final xf5 a;
+public final class tf5 {
+    public float a;
+    public float b;
+    public float c;
+    public boolean e;
+    public final dl0 f;
+    public final dl0 g;
+    public boolean h;
+    public byte i;
+    public float d = 0.0f;
+    public float j = 0.0f;
 
-    public tf5(xf5 xf5Var) {
-        this.a = xf5Var;
+    public tf5(int i, int i2) {
+        dl0 dl0Var = new dl0(6);
+        this.f = dl0Var;
+        dl0 dl0Var2 = new dl0(8);
+        this.g = dl0Var2;
+        float f = i;
+        dl0Var.a = f;
+        float f2 = i2;
+        dl0Var.b = f2;
+        dl0Var2.a = f;
+        dl0Var2.b = f2;
+        dl0Var.b();
+        dl0Var2.b();
+        int i3 = xtb.hh;
+        dl0Var.d.setColor(lo2.o(xtb.w0(null, i3, false), 38));
+        dl0Var2.d.setColor(lo2.o(xtb.w0(null, i3, false), 38));
     }
 
-    @Override
-    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        xf5 xf5Var = this.a;
-        Location location = xf5Var.V;
-        location.setLatitude(messageMedia.geo.lat);
-        location.setLongitude(messageMedia.geo._long);
-        xf5Var.U = messageMedia.address;
+    public final void a(Canvas canvas, float f, float f2, View view) {
+        int i;
+        dl0 dl0Var = this.f;
+        Paint paint = dl0Var.d;
+        if (gc6.e(512)) {
+            float f3 = (this.a * 0.4f) + 0.8f;
+            if (this.e || this.d != 0.0f) {
+                canvas.save();
+                float interpolation = j63.f.getInterpolation(this.d) * f3;
+                canvas.scale(interpolation, interpolation, f, f2);
+                if (!this.h) {
+                    byte b = this.i;
+                    float f4 = this.j;
+                    if (b != 1) {
+                        if (f4 != 1.0f) {
+                            float f5 = f4 + 0.10666667f;
+                            this.j = f5;
+                            if (f5 > 1.0f) {
+                                this.j = 1.0f;
+                            }
+                        }
+                    } else if (f4 != 0.0f) {
+                        float f6 = f4 - 0.10666667f;
+                        this.j = f6;
+                        if (f6 < 0.0f) {
+                            this.j = 0.0f;
+                        }
+                    }
+                    int w0 = xtb.w0(null, xtb.hh, false);
+                    if (this.i == 2) {
+                        i = xtb.jh;
+                    } else {
+                        i = xtb.gh;
+                    }
+                    paint.setColor(lo2.o(lo2.f(this.j, w0, xtb.w0(null, i, false)), 38));
+                }
+                dl0Var.e(this.a, 1.0f);
+                dl0Var.a(f, f2, canvas, paint);
+                float f7 = this.a;
+                dl0 dl0Var2 = this.g;
+                dl0Var2.e(f7, 1.0f);
+                dl0Var2.a(f, f2, canvas, paint);
+                canvas.restore();
+            }
+            if (this.d != 0.0f) {
+                view.invalidate();
+            }
+        }
     }
 
-    @Override
-    public final boolean f0(View view) {
-        return false;
+    public final float b() {
+        float interpolation = j63.g.getInterpolation(this.d);
+        return jg4.A(1.0f, interpolation, 1.0f, ((this.a * 0.2f) + 0.9f) * interpolation);
     }
 
-    @Override
-    public final void h(float f, float f2, int i, View view) {
-        boolean z = view instanceof vrb;
-        xf5 xf5Var = this.a;
+    public final void c(double d) {
+        float f = ((float) d) / 80.0f;
+        float f2 = 0.0f;
+        if (!this.e) {
+            f = 0.0f;
+        }
+        if (f > 1.0f) {
+            f2 = 1.0f;
+        } else if (f >= 0.0f) {
+            f2 = f;
+        }
+        this.b = f2;
+        this.c = (f2 - this.a) / 200.0f;
+    }
+
+    public final void d(int i) {
+        this.h = true;
+        this.f.d.setColor(i);
+    }
+
+    public final void e(View view, boolean z) {
+        if (this.e != z) {
+            view.invalidate();
+        }
+        this.e = z;
+    }
+
+    public final void f() {
+        float f = this.b;
+        float f2 = this.a;
+        if (f != f2) {
+            float f3 = this.c;
+            float f4 = (16.0f * f3) + f2;
+            this.a = f4;
+            if (f3 > 0.0f) {
+                if (f4 > f) {
+                    this.a = f;
+                }
+            } else if (f4 < f) {
+                this.a = f;
+            }
+        }
+        boolean z = this.e;
+        float f5 = this.d;
         if (z) {
-            if (gl.I1(xf5Var)) {
-                ag6 ag6Var = new ag6(4);
-                ag6Var.m0 = 0L;
-                ag6Var.M0 = new tf5(xf5Var);
-                xf5Var.presentFragment(ag6Var);
-            } else {
-                return;
+            if (f5 != 1.0f) {
+                float f6 = f5 + 0.045714285f;
+                this.d = f6;
+                if (f6 > 1.0f) {
+                    this.d = 1.0f;
+                }
+            }
+        } else if (f5 != 0.0f) {
+            float f7 = f5 - 0.045714285f;
+            this.d = f7;
+            if (f7 < 0.0f) {
+                this.d = 0.0f;
             }
         }
-        if ((view instanceof xpb) && xf5Var.Q != 5) {
-            m8 m8Var = xf5Var.x;
-            if (m8Var == null || !m8Var.isShowing()) {
-                k70 k70Var = new k70(xf5Var.getParentActivity(), null, new li4(xf5Var, (byte) 7), true, 1, null);
-                k70Var.u(xf5Var.X);
-                m8 m8Var2 = new m8((ActionBarPopupWindow$ActionBarPopupWindowLayout) k70Var.b, -2, -2);
-                xf5Var.x = m8Var2;
-                m8Var2.e = true;
-                m8Var2.c = (short) 220;
-                m8Var2.setOutsideTouchable(true);
-                xf5Var.x.setClippingEnabled(true);
-                xf5Var.x.setAnimationStyle(2131755192);
-                xf5Var.x.setFocusable(true);
-                ((ActionBarPopupWindow$ActionBarPopupWindowLayout) k70Var.b).measure(View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), Integer.MIN_VALUE));
-                xf5Var.x.setInputMethodMode(2);
-                xf5Var.x.getContentView().setFocusableInTouchMode(true);
-                xf5Var.x.showAtLocation(xf5Var.getFragmentView(), 0, (int) (view.getX() + f), (int) ((((ActionBarPopupWindow$ActionBarPopupWindowLayout) k70Var.b).getMeasuredHeight() / 2.0f) + view.getY() + f2));
-                xf5Var.x.b();
-            }
-        }
-    }
-
-    @Override
-    public final void H(View view, float f, float f2) {
     }
 }

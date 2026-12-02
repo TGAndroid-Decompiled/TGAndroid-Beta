@@ -1,242 +1,168 @@
 package defpackage;
+public final class or4 implements hl8 {
+    public final hl8 a;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import org.telegram.ui.Components.FragmentContextView;
-public final class or4 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final FragmentContextView b;
-
-    public or4(FragmentContextView fragmentContextView, byte b) {
-        this.a = b;
-        this.b = fragmentContextView;
+    public or4(ul8 ul8Var, hl8 hl8Var) {
+        this.a = hl8Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        FragmentContextView fragmentContextView = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = fragmentContextView.f;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    fragmentContextView.f = null;
-                    return;
-                }
-                return;
-            case 1:
-                fragmentContextView.u0.e();
-                AnimatorSet animatorSet2 = fragmentContextView.f;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    fragmentContextView.setVisibility(8);
-                    vr4 vr4Var = fragmentContextView.p0;
-                    if (vr4Var != null) {
-                        ((gka) vr4Var).b(false);
-                    }
-                    fragmentContextView.f = null;
-                    if (fragmentContextView.x0) {
-                        fragmentContextView.e(false);
-                    } else if (fragmentContextView.w0) {
-                        fragmentContextView.a(false);
-                    } else if (fragmentContextView.y0) {
-                        fragmentContextView.g(false);
-                    } else if (fragmentContextView.z0) {
-                        fragmentContextView.c(false);
-                    }
-                    fragmentContextView.x0 = false;
-                    fragmentContextView.w0 = false;
-                    fragmentContextView.y0 = false;
-                    fragmentContextView.z0 = false;
-                    return;
-                }
-                return;
-            case 2:
-                fragmentContextView.u0.e();
-                AnimatorSet animatorSet3 = fragmentContextView.f;
-                if (animatorSet3 != null && animatorSet3.equals(animator)) {
-                    vr4 vr4Var2 = fragmentContextView.p0;
-                    if (vr4Var2 != null) {
-                        ((gka) vr4Var2).b(false);
-                    }
-                    fragmentContextView.f = null;
-                    if (fragmentContextView.x0) {
-                        fragmentContextView.e(false);
-                    } else if (fragmentContextView.w0) {
-                        fragmentContextView.a(false);
-                    } else if (fragmentContextView.y0) {
-                        fragmentContextView.g(false);
-                    } else if (fragmentContextView.z0) {
-                        fragmentContextView.c(false);
-                    }
-                    fragmentContextView.x0 = false;
-                    fragmentContextView.w0 = false;
-                    fragmentContextView.y0 = false;
-                    fragmentContextView.z0 = false;
-                    return;
-                }
-                return;
-            case 3:
-                fragmentContextView.u0.e();
-                AnimatorSet animatorSet4 = fragmentContextView.f;
-                if (animatorSet4 != null && animatorSet4.equals(animator)) {
-                    fragmentContextView.setVisibility(8);
-                    fragmentContextView.f = null;
-                    if (fragmentContextView.x0) {
-                        fragmentContextView.e(false);
-                    } else if (fragmentContextView.w0) {
-                        fragmentContextView.a(false);
-                    } else if (fragmentContextView.y0) {
-                        fragmentContextView.g(false);
-                    } else if (fragmentContextView.z0) {
-                        fragmentContextView.c(false);
-                    }
-                    fragmentContextView.x0 = false;
-                    fragmentContextView.w0 = false;
-                    fragmentContextView.y0 = false;
-                    fragmentContextView.z0 = false;
-                    return;
-                }
-                return;
-            case 4:
-                fragmentContextView.u0.e();
-                AnimatorSet animatorSet5 = fragmentContextView.f;
-                if (animatorSet5 != null && animatorSet5.equals(animator)) {
-                    vr4 vr4Var3 = fragmentContextView.p0;
-                    if (vr4Var3 != null) {
-                        ((gka) vr4Var3).b(false);
-                    }
-                    fragmentContextView.f = null;
-                    if (fragmentContextView.x0) {
-                        fragmentContextView.e(false);
-                    } else if (fragmentContextView.w0) {
-                        fragmentContextView.a(false);
-                    } else if (fragmentContextView.y0) {
-                        fragmentContextView.g(false);
-                    } else if (fragmentContextView.z0) {
-                        fragmentContextView.c(false);
-                    }
-                    fragmentContextView.x0 = false;
-                    fragmentContextView.w0 = false;
-                    fragmentContextView.y0 = false;
-                    fragmentContextView.z0 = false;
-                    return;
-                }
-                return;
-            case 5:
-                fragmentContextView.u0.e();
-                AnimatorSet animatorSet6 = fragmentContextView.f;
-                if (animatorSet6 != null && animatorSet6.equals(animator)) {
-                    fragmentContextView.setVisibility(8);
-                    fragmentContextView.f = null;
-                    if (fragmentContextView.x0) {
-                        fragmentContextView.e(false);
-                    } else if (fragmentContextView.w0) {
-                        fragmentContextView.a(false);
-                    } else if (fragmentContextView.y0) {
-                        fragmentContextView.g(false);
-                    } else if (fragmentContextView.z0) {
-                        fragmentContextView.c(false);
-                    }
-                    fragmentContextView.x0 = false;
-                    fragmentContextView.w0 = false;
-                    fragmentContextView.y0 = false;
-                    fragmentContextView.z0 = false;
-                    return;
-                }
-                return;
-            case 6:
-                fragmentContextView.u0.e();
-                AnimatorSet animatorSet7 = fragmentContextView.f;
-                if (animatorSet7 != null && animatorSet7.equals(animator)) {
-                    fragmentContextView.T = false;
-                    fragmentContextView.f = null;
-                    fragmentContextView.e(false);
-                    return;
-                }
-                return;
-            case 7:
-                fragmentContextView.v0.e();
-                AnimatorSet animatorSet8 = fragmentContextView.f;
-                if (animatorSet8 != null && animatorSet8.equals(animator)) {
-                    fragmentContextView.f = null;
-                }
-                if (fragmentContextView.x0) {
-                    fragmentContextView.e(false);
-                } else if (fragmentContextView.w0) {
-                    fragmentContextView.a(false);
-                } else if (fragmentContextView.y0) {
-                    fragmentContextView.g(false);
-                } else if (fragmentContextView.z0) {
-                    fragmentContextView.c(false);
-                }
-                fragmentContextView.x0 = false;
-                fragmentContextView.w0 = false;
-                fragmentContextView.y0 = false;
-                fragmentContextView.z0 = false;
-                fragmentContextView.n();
-                return;
-            case 8:
-                fragmentContextView.u0.e();
-                AnimatorSet animatorSet9 = fragmentContextView.f;
-                if (animatorSet9 != null && animatorSet9.equals(animator)) {
-                    fragmentContextView.setVisibility(8);
-                    fragmentContextView.f = null;
-                    if (fragmentContextView.x0) {
-                        fragmentContextView.e(false);
-                    } else if (fragmentContextView.w0) {
-                        fragmentContextView.a(false);
-                    } else if (fragmentContextView.y0) {
-                        fragmentContextView.g(false);
-                    } else if (fragmentContextView.z0) {
-                        fragmentContextView.c(false);
-                    }
-                    fragmentContextView.x0 = false;
-                    fragmentContextView.w0 = false;
-                    fragmentContextView.y0 = false;
-                    fragmentContextView.z0 = false;
-                    return;
-                }
-                return;
-            case 9:
-                fragmentContextView.u0.e();
-                AnimatorSet animatorSet10 = fragmentContextView.f;
-                if (animatorSet10 != null && animatorSet10.equals(animator)) {
-                    fragmentContextView.T = false;
-                    fragmentContextView.f = null;
-                    fragmentContextView.a(false);
-                    return;
-                }
-                return;
-            case 10:
-                fragmentContextView.v0.e();
-                AnimatorSet animatorSet11 = fragmentContextView.f;
-                if (animatorSet11 != null && animatorSet11.equals(animator)) {
-                    fragmentContextView.f = null;
-                }
-                if (fragmentContextView.x0) {
-                    fragmentContextView.e(false);
-                } else if (fragmentContextView.w0) {
-                    fragmentContextView.a(false);
-                } else if (fragmentContextView.y0) {
-                    fragmentContextView.g(false);
-                } else if (fragmentContextView.z0) {
-                    fragmentContextView.c(false);
-                }
-                fragmentContextView.x0 = false;
-                fragmentContextView.w0 = false;
-                fragmentContextView.y0 = false;
-                fragmentContextView.z0 = false;
-                fragmentContextView.n();
-                return;
-            default:
-                AnimatorSet animatorSet12 = fragmentContextView.f;
-                if (animatorSet12 != null && animatorSet12.equals(animator)) {
-                    fragmentContextView.setVisibility(8);
-                    fragmentContextView.f = null;
-                    return;
-                }
-                return;
-        }
+    public final void A(int i, il8 il8Var, il8 il8Var2) {
+        this.a.A(i, il8Var, il8Var2);
+    }
+
+    @Override
+    public final void B(kx6 kx6Var) {
+        this.a.B(kx6Var);
+    }
+
+    @Override
+    public final void C(kx6 kx6Var) {
+        this.a.C(kx6Var);
+    }
+
+    @Override
+    public final void D(xxb xxbVar, int i) {
+        this.a.D(xxbVar, i);
+    }
+
+    @Override
+    public final void E(f84 f84Var) {
+        this.a.E(f84Var);
+    }
+
+    @Override
+    public final void F(f84 f84Var) {
+        this.a.F(f84Var);
+    }
+
+    @Override
+    public final void G(te9 te9Var) {
+        this.a.G(te9Var);
+    }
+
+    @Override
+    public final void H(int i, boolean z) {
+        this.a.H(i, z);
+    }
+
+    @Override
+    public final void J(uk8 uk8Var) {
+        this.a.J(uk8Var);
+    }
+
+    @Override
+    public final void K(fl8 fl8Var) {
+        this.a.K(fl8Var);
+    }
+
+    @Override
+    public final void L(ak7 ak7Var) {
+        this.a.L(ak7Var);
+    }
+
+    @Override
+    public final void M(int i, int i2) {
+        this.a.M(i, i2);
+    }
+
+    @Override
+    public final void P(boolean z) {
+        this.a.P(z);
+    }
+
+    @Override
+    public final void a(imc imcVar) {
+        this.a.a(imcVar);
+    }
+
+    @Override
+    public final void b(int i) {
+        this.a.b(i);
+    }
+
+    @Override
+    public final void c(gl8 gl8Var) {
+        this.a.c(gl8Var);
+    }
+
+    @Override
+    public final void d(boolean z) {
+        this.a.o(z);
+    }
+
+    @Override
+    public final void e(int i) {
+        this.a.e(i);
+    }
+
+    @Override
+    public final void f(int i) {
+        this.a.f(i);
+    }
+
+    @Override
+    public final void g(int i) {
+        this.a.g(i);
+    }
+
+    @Override
+    public final void i(boolean z) {
+        this.a.i(z);
+    }
+
+    @Override
+    public final void l(n00 n00Var) {
+        this.a.l(n00Var);
+    }
+
+    @Override
+    public final void m(a8c a8cVar) {
+        this.a.m(a8cVar);
+    }
+
+    @Override
+    public final void o(boolean z) {
+        this.a.o(z);
+    }
+
+    @Override
+    public final void onRenderedFirstFrame() {
+        this.a.onRenderedFirstFrame();
+    }
+
+    @Override
+    public final void p(int i, boolean z) {
+        this.a.p(i, z);
+    }
+
+    @Override
+    public final void q(float f) {
+        this.a.q(f);
+    }
+
+    @Override
+    public final void r(int i, cx6 cx6Var) {
+        this.a.r(i, cx6Var);
+    }
+
+    @Override
+    public final void t(int i) {
+        this.a.t(i);
+    }
+
+    @Override
+    public final void v(boolean z) {
+        this.a.v(z);
+    }
+
+    @Override
+    public final void x(m63 m63Var) {
+        this.a.x(m63Var);
+    }
+
+    @Override
+    public final void z(d8c d8cVar) {
+        this.a.z(d8cVar);
     }
 }

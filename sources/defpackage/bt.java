@@ -1,47 +1,116 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.o;
-public final class bt implements Runnable {
-    public final byte a;
-    public final float b;
-    public final kr7 c;
-    public final Object d;
+import j$.util.Map;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+public final class bt extends lra implements Map, j$.util.Map {
+    public xs d;
+    public zs e;
+    public vs f;
 
-    public bt(kr7 kr7Var, Object obj, float f, byte b) {
-        this.a = b;
-        this.c = kr7Var;
-        this.d = obj;
-        this.b = f;
+    @Override
+    public final Object compute(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$compute(this, obj, biFunction);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        float f = this.b;
-        Object obj = this.d;
-        kr7 kr7Var = this.c;
-        switch (b) {
-            case 0:
-                o oVar = (o) kr7Var;
-                hx5 hx5Var = (hx5) obj;
-                oVar.i0.N.c(true, 0.0f);
-                hx5Var.p = new gt(oVar, f, (byte) 0);
-                hx5Var.c0();
-                return;
-            default:
-                MediaController mediaController = (MediaController) kr7Var;
-                z77 z77Var = (z77) obj;
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                if (mediaController.j0 != null && mediaController.v0 != null && !mediaController.h0) {
-                    if (mediaController.K(z77Var)) {
-                        mediaController.k0(mediaController.v0, f);
-                    }
-                    mediaController.j0.g0();
-                    return;
-                }
-                return;
+    public final Object computeIfAbsent(Object obj, Function function) {
+        return Map.CC.$default$computeIfAbsent(this, obj, function);
+    }
+
+    @Override
+    public final Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$computeIfPresent(this, obj, biFunction);
+    }
+
+    @Override
+    public final Set entrySet() {
+        xs xsVar = this.d;
+        if (xsVar == null) {
+            xs xsVar2 = new xs(this, (byte) 0);
+            this.d = xsVar2;
+            return xsVar2;
         }
+        return xsVar;
+    }
+
+    @Override
+    public final void forEach(BiConsumer biConsumer) {
+        Map.CC.$default$forEach(this, biConsumer);
+    }
+
+    public final boolean j(Collection collection) {
+        for (Object obj : collection) {
+            if (!super.containsKey(obj)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final boolean k(Collection collection) {
+        int i = this.c;
+        for (Object obj : collection) {
+            super.remove(obj);
+        }
+        if (i != this.c) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Set keySet() {
+        zs zsVar = this.e;
+        if (zsVar == null) {
+            zs zsVar2 = new zs(this);
+            this.e = zsVar2;
+            return zsVar2;
+        }
+        return zsVar;
+    }
+
+    @Override
+    public final Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.CC.$default$merge(this, obj, obj2, biFunction);
+    }
+
+    @Override
+    public final void putAll(java.util.Map map) {
+        int size = map.size() + this.c;
+        int i = this.c;
+        int[] iArr = this.a;
+        if (iArr.length < size) {
+            this.a = Arrays.copyOf(iArr, size);
+            this.b = Arrays.copyOf(this.b, size << 1);
+        }
+        if (this.c == i) {
+            for (Map.Entry entry : map.entrySet()) {
+                put(entry.getKey(), entry.getValue());
+            }
+            return;
+        }
+        ig.b();
+    }
+
+    @Override
+    public final void replaceAll(BiFunction biFunction) {
+        Map.CC.$default$replaceAll(this, biFunction);
+    }
+
+    @Override
+    public final Collection values() {
+        vs vsVar = this.f;
+        if (vsVar == null) {
+            vs vsVar2 = new vs(this);
+            this.f = vsVar2;
+            return vsVar2;
+        }
+        return vsVar;
     }
 }

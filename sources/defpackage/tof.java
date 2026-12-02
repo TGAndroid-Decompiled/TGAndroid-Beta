@@ -1,46 +1,104 @@
 package defpackage;
-public final class tof extends rpf {
-    public final transient int h;
-    public final transient int n;
-    public final rpf r;
 
-    public tof(rpf rpfVar, int i, int i2) {
-        super((byte) 3);
-        this.r = rpfVar;
-        this.h = i;
-        this.n = i2;
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+public abstract class tof extends AbstractList implements lqf {
+    public boolean a;
+
+    public tof(boolean z) {
+        this.a = z;
     }
 
     @Override
-    public final Object get(int i) {
-        odf.a(i, this.n);
-        return this.r.get(i + this.h);
+    public boolean add(Object obj) {
+        h();
+        return super.add(obj);
     }
 
     @Override
-    public final int i() {
-        return this.r.j() + this.h + this.n;
+    public boolean addAll(int i, Collection collection) {
+        h();
+        return super.addAll(i, collection);
     }
 
     @Override
-    public final int j() {
-        return this.r.j() + this.h;
+    public void clear() {
+        h();
+        super.clear();
     }
 
     @Override
-    public final Object[] k() {
-        return this.r.k();
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final void h() {
+        if (this.a) {
+            return;
+        }
+        h7d.b();
     }
 
     @Override
-    public final rpf subList(int i, int i2) {
-        odf.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
+    public int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
     }
 
     @Override
-    public final int size() {
-        return this.n;
+    public abstract Object remove(int i);
+
+    @Override
+    public final boolean remove(Object obj) {
+        h();
+        int indexOf = indexOf(obj);
+        if (indexOf == -1) {
+            return false;
+        }
+        remove(indexOf);
+        return true;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        h();
+        return super.removeAll(collection);
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        h();
+        return super.retainAll(collection);
+    }
+
+    @Override
+    public boolean addAll(Collection collection) {
+        h();
+        return super.addAll(collection);
     }
 }

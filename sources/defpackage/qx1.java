@@ -1,82 +1,119 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.Bitmap;
+import android.widget.ImageView;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class qx1 extends pz1 {
-    public final ChatActivityEnterView A0;
-    public final byte z0 = 0;
+public final class qx1 extends AnimatorListenerAdapter {
+    public final byte a;
+    public boolean b;
+    public final ChatActivityEnterView c;
 
-    public qx1(ChatActivityEnterView chatActivityEnterView, Context context, atb atbVar) {
-        super(2131231508, atbVar, context, true);
-        this.A0 = chatActivityEnterView;
+    public qx1(ChatActivityEnterView chatActivityEnterView, boolean z, byte b) {
+        this.a = b;
+        this.c = chatActivityEnterView;
+        this.b = z;
     }
 
     @Override
-    public final boolean b() {
-        switch (this.z0) {
-            case 0:
-                return this.A0.c();
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 2:
+                this.b = true;
+                return;
+            case 3:
+                ChatActivityEnterView chatActivityEnterView = this.c;
+                if (animator.equals(chatActivityEnterView.h3)) {
+                    chatActivityEnterView.h3 = null;
+                    return;
+                }
+                return;
             default:
-                return super.b();
+                super.onAnimationCancel(animator);
+                return;
         }
     }
 
     @Override
-    public final boolean c() {
-        byte b = this.z0;
-        ChatActivityEnterView chatActivityEnterView = this.A0;
+    public final void onAnimationEnd(Animator animator) {
+        ey1 ey1Var;
+        byte b = this.a;
+        int i = 0;
+        float f = 0.0f;
+        ChatActivityEnterView chatActivityEnterView = this.c;
         switch (b) {
             case 0:
-                if (!chatActivityEnterView.c() && chatActivityEnterView.H0 == Integer.MAX_VALUE) {
-                    return true;
+                if (this.b) {
+                    f = 1.0f;
                 }
-                return false;
-            default:
-                return !chatActivityEnterView.f4;
-        }
-    }
-
-    @Override
-    public final boolean d() {
-        switch (this.z0) {
-            case 0:
-                z97 z97Var = this.A0.M0;
-                if ((z97Var != null && !z97Var.u0) || this.w > 0) {
-                    return true;
+                chatActivityEnterView.x0 = f;
+                oz1 oz1Var = chatActivityEnterView.V0;
+                if (oz1Var != null) {
+                    oz1Var.Z();
+                    return;
                 }
-                return false;
-            default:
-                return true;
-        }
-    }
-
-    @Override
-    public final boolean j() {
-        switch (this.z0) {
-            case 0:
-                return this.A0.i6;
-            default:
-                return super.j();
-        }
-    }
-
-    @Override
-    public final void setAlpha(float f) {
-        switch (this.z0) {
-            case 0:
-                super.setAlpha(f);
-                int i = ChatActivityEnterView.X7;
-                this.A0.s2();
+                return;
+            case 1:
+                if (chatActivityEnterView.U7) {
+                    ImageView imageView = chatActivityEnterView.l2;
+                    if (!this.b) {
+                        i = 8;
+                    }
+                    imageView.setVisibility(i);
+                    return;
+                }
+                return;
+            case 2:
+                if (!this.b) {
+                    int i2 = ChatActivityEnterView.Y7;
+                    chatActivityEnterView.s(1.0f);
+                }
+                chatActivityEnterView.R0.setRotation(0.0f);
+                chatActivityEnterView.X5 = false;
+                f02 f02Var = chatActivityEnterView.Z0;
+                if (f02Var != null) {
+                    f02Var.setScaleX(1.0f);
+                    chatActivityEnterView.Z0.setScaleY(1.0f);
+                }
+                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.C2;
+                if (recordCircle != null) {
+                    recordCircle.P = false;
+                    recordCircle.invalidate();
+                }
+                f1b f1bVar = chatActivityEnterView.L5;
+                if (f1bVar != null) {
+                    f1bVar.a();
+                }
+                Bitmap bitmap = chatActivityEnterView.O5;
+                if (bitmap != null) {
+                    bitmap.recycle();
+                    chatActivityEnterView.O5 = null;
+                    return;
+                }
+                return;
+            case 3:
+                if (animator.equals(chatActivityEnterView.h3)) {
+                    chatActivityEnterView.e2.setVisibility(8);
+                    if (this.b && (ey1Var = chatActivityEnterView.y2) != null) {
+                        ey1Var.setVisibility(8);
+                    }
+                    chatActivityEnterView.h3 = null;
+                    return;
+                }
                 return;
             default:
-                super.setAlpha(f);
+                chatActivityEnterView.B2 = null;
+                if (!this.b) {
+                    chatActivityEnterView.y2.setVisibility(8);
+                    return;
+                }
                 return;
         }
     }
 
-    public qx1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, atb atbVar) {
-        super(i, atbVar, activity, true);
-        this.A0 = chatActivityEnterView;
+    public qx1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = (byte) 2;
+        this.c = chatActivityEnterView;
     }
 }

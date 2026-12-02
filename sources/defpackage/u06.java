@@ -1,13 +1,6 @@
 package defpackage;
-
-import android.app.KeyguardManager;
-import android.content.Context;
-public abstract class u06 {
-    public static KeyguardManager a(Context context) {
-        return (KeyguardManager) context.getSystemService(KeyguardManager.class);
-    }
-
-    public static boolean b(KeyguardManager keyguardManager) {
-        return keyguardManager.isDeviceSecure();
+public class u06 extends eea {
+    public u06(int i) {
+        super(dn9.k(i, "An unknown field for index "));
     }
 }

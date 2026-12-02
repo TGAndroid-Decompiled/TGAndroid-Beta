@@ -1,61 +1,57 @@
 package defpackage;
 
-import java.util.Calendar;
-import java.util.Locale;
-public final class cy7 {
-    public int a;
-    public int b;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class cy7 implements as7 {
+    public final String a;
+    public final int b;
+    public final long c;
+    public final yx7 d;
 
-    public cy7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public cy7(String str, int i, long j, yx7 yx7Var) {
+        this.a = str;
+        this.b = i;
+        this.c = j;
+        this.d = yx7Var;
     }
 
-    public static String a(int i) {
-        String str;
-        String str2;
-        int i2 = i % 60;
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(0, 0, 0, ((i - i2) / 60) % 24, i2);
-        ue6 D0 = ue6.D0();
-        if (D0.c == null) {
-            synchronized (D0) {
-                if (D0.c == null) {
-                    Locale locale = D0.y;
-                    if (locale == null) {
-                        locale = Locale.getDefault();
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
+        TLRPC.Message message;
+        if (i == 1 && objArr.length >= 2) {
+            Object obj = objArr[1];
+            if (obj instanceof ArrayList) {
+                ArrayList arrayList = (ArrayList) obj;
+                int size = arrayList.size();
+                int i3 = 0;
+                while (i3 < size) {
+                    Object obj2 = arrayList.get(i3);
+                    i3++;
+                    if ((obj2 instanceof t87) && (message = ((t87) obj2).k) != null) {
+                        TLRPC.MessageAction messageAction = message.action;
+                        if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
+                            TL_stars.StarGift starGift = ((TLRPC.TL_messageActionStarGiftUnique) messageAction).gift;
+                            if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                                String str = ((TL_stars.TL_starGiftUnique) starGift).slug;
+                                String str2 = this.a;
+                                if (TextUtils.equals(str2, str)) {
+                                    c3b v = c3b.v(this.b, false);
+                                    v.O(str2);
+                                    v.M(this.c);
+                                    this.d.run();
+                                    return;
+                                }
+                            } else {
+                                continue;
+                            }
+                        } else {
+                            continue;
+                        }
                     }
-                    String language = locale.getLanguage();
-                    if (language == null) {
-                        language = "en";
-                    }
-                    String lowerCase = language.toLowerCase();
-                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
-                        locale = Locale.US;
-                    }
-                    boolean z = ue6.c0;
-                    if (z) {
-                        str = "HH:mm";
-                    } else {
-                        str = "h:mm a";
-                    }
-                    if (z) {
-                        str2 = "HH:mm";
-                    } else {
-                        str2 = "h:mm a";
-                    }
-                    D0.c = ue6.k(str, str2, locale);
                 }
             }
         }
-        String format = D0.c.format(calendar.getTime());
-        if (i > 1440) {
-            return ue6.a0(null, null, 2131752721, format);
-        }
-        return format;
-    }
-
-    public final String toString() {
-        return a(this.a) + " - " + a(this.b);
     }
 }

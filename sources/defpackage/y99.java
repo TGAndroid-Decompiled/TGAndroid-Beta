@@ -1,52 +1,62 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.view.View;
 import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class y99 extends FrameLayout implements xsb {
-    public final ne0 a;
-    public final jv b;
-    public final Paint c;
-    public TLRPC.Chat d;
-    public final bc0 e;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class y99 extends FrameLayout {
+    public final e a;
+    public final View b;
+    public final boolean c;
+    public final t87 d;
+    public final bw1 e;
+    public final int f;
+    public final int h;
+    public final boolean n;
+    public final float r;
+    public final float s;
+    public final float w;
+    public final fa9 x;
+    public final ba9 y;
 
-    public y99(Context context) {
+    public y99(ba9 ba9Var, Context context, e eVar, View view, boolean z, t87 t87Var, bw1 bw1Var, int i, int i2, boolean z2, float f, float f2, float f3, fa9 fa9Var) {
         super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.e = new bc0((atb) null);
-        ne0 ne0Var = new ne0(getContext());
-        this.a = ne0Var;
-        ne0Var.setRoundRadius(gl.M(30.0f));
-        jv jvVar = new jv(context);
-        Paint paint2 = new Paint(1);
-        jvVar.b = paint2;
-        jvVar.c = jvVar.getContext().getDrawable(2131231939);
-        int i = etb.h5;
-        paint2.setColor(etb.w0(null, i, false));
-        this.b = jvVar;
-        jvVar.setAlpha(0.0f);
-        addView(ne0Var, vxe.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
-        addView(jvVar, vxe.d(28, 28.0f, 85, 0.0f, 0.0f, 0.0f, 3.0f));
-        paint.setColor(etb.w0(null, i, false));
+        this.y = ba9Var;
+        this.a = eVar;
+        this.b = view;
+        this.c = z;
+        this.d = t87Var;
+        this.e = bw1Var;
+        this.f = i;
+        this.h = i2;
+        this.n = z2;
+        this.r = f;
+        this.s = f2;
+        this.w = f3;
+        this.x = fa9Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - gl.M(2.0f), this.c);
-        super.dispatchDraw(canvas);
+    public final void dispatchDraw(android.graphics.Canvas r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y99.dispatchDraw(android.graphics.Canvas):void");
     }
 
     @Override
-    public final void updateColors() {
-        this.c.setColor(etb.w0(null, etb.h5, false));
-        invalidate();
+    public final void onAttachedToWindow() {
+        ArrayList arrayList = this.y.x;
+        super.onAttachedToWindow();
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((aa9) arrayList.get(i)).a.I();
+        }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void onDetachedFromWindow() {
+        ArrayList arrayList = this.y.x;
+        super.onDetachedFromWindow();
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((aa9) arrayList.get(i)).a.K();
+        }
     }
 }

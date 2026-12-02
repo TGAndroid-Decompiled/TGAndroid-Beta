@@ -1,11 +1,39 @@
 package defpackage;
-
-import android.os.Handler;
-import android.os.Looper;
 public final class ylb {
-    public static final ylb a = new Object();
+    public char a;
+    public String b;
+    public int c;
+    public int d;
 
-    public final amb a(Looper looper, Handler.Callback callback) {
-        return new amb(new Handler(looper, callback));
+    public static void c(char c) {
+        throw new RuntimeException("Unexpected char '" + c + "'.");
+    }
+
+    public final float a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ylb.a():float");
+    }
+
+    public final char b() {
+        int i = this.c;
+        int i2 = this.d;
+        if (i < i2) {
+            i++;
+            this.c = i;
+        }
+        if (i == i2) {
+            return (char) 0;
+        }
+        return this.b.charAt(i);
+    }
+
+    public final void d() {
+        while (true) {
+            int i = this.c;
+            if (i < this.d && Character.isWhitespace(this.b.charAt(i))) {
+                this.a = b();
+            } else {
+                return;
+            }
+        }
     }
 }

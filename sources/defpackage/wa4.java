@@ -1,25 +1,24 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class wa4 {
-    public boolean a = true;
-    public byte b = 0;
-    public String c = "Ad";
-    public boolean d = true;
+import java.util.Random;
+public final class wa4 extends ThreadLocal {
+    public final byte a;
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof wa4) {
-            wa4 wa4Var = (wa4) obj;
-            if (this.a == wa4Var.a && this.b == wa4Var.b && this.d == wa4Var.d && TextUtils.equals(this.c, wa4Var.c)) {
-                return true;
-            }
-            return false;
+    @Override
+    public final Object initialValue() {
+        switch (this.a) {
+            case 0:
+                return new Random();
+            case 1:
+                ?? obj = new Object();
+                obj.a = new byte[4096];
+                return obj;
+            case 2:
+                return Long.valueOf(System.currentTimeMillis() - 1000);
+            case 3:
+                return Boolean.FALSE;
+            default:
+                return 0L;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.b * 7;
-        return this.c.hashCode() + i + ((this.a ? 1 : 0) * 31) + (this.d ? 1 : 0) + 2;
     }
 }

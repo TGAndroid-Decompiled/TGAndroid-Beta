@@ -1,13 +1,19 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public final class kqc implements RendererCommon.RendererEvents {
-    @Override
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        gl.d3(new oxa((byte) 12));
+import android.content.Context;
+public final class kqc extends nt8 {
+    public final qqc W;
+
+    public kqc(qqc qqcVar, Context context, float f, float f2) {
+        super(context, f, f2);
+        this.W = qqcVar;
     }
 
     @Override
-    public final void onFirstFrameRendered() {
+    public final int[] getFloatingViewLocation() {
+        int[] iArr = new int[2];
+        qqc qqcVar = this.W;
+        qqcVar.Z.getLocationOnScreen(iArr);
+        return new int[]{iArr[0], iArr[1], qqcVar.Z.getMeasuredWidth()};
     }
 }

@@ -1,42 +1,7 @@
 package defpackage;
-public final class cib {
-    public static final cib e;
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
 
-    static {
-        ?? obj = new Object();
-        obj.a = true;
-        obj.b = true;
-        obj.c = false;
-        obj.d = false;
-        e = obj;
-        obj.a = true;
-        obj.b = true;
-        obj.c = false;
-        obj.d = false;
-    }
-
-    public static String a(String str, Class cls, boolean z) {
-        if (cls == null) {
-            return "ANONYMOUS";
-        }
-        if (cls.isArray()) {
-            Class<?> componentType = cls.getComponentType();
-            StringBuffer stringBuffer = new StringBuffer();
-            stringBuffer.append(a(componentType.getName(), componentType, z));
-            stringBuffer.append("[]");
-            return stringBuffer.toString();
-        } else if (z) {
-            int lastIndexOf = str.lastIndexOf(46);
-            if (lastIndexOf != -1) {
-                str = str.substring(lastIndexOf + 1);
-            }
-            return str.replace('$', '.');
-        } else {
-            return str.replace('$', '.');
-        }
-    }
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public interface cib {
+    void l(Canvas canvas, RectF rectF, float f);
 }

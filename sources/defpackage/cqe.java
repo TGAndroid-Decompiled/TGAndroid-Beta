@@ -1,63 +1,55 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.util.zip.Deflater;
-import java.util.zip.DeflaterOutputStream;
-public abstract class cqe {
-    public static byte[] a(byte[] bArr) {
-        Deflater deflater = new Deflater(1);
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        try {
-            DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
-            deflaterOutputStream.write(bArr);
-            deflaterOutputStream.close();
-            deflater.end();
-            return byteArrayOutputStream.toByteArray();
-        } catch (Throwable th) {
-            deflater.end();
-            throw th;
+import java.util.Arrays;
+public final class cqe extends are {
+    public final long a;
+
+    public cqe(long j) {
+        this.a = j;
+    }
+
+    @Override
+    public final int compareTo(Object obj) {
+        are areVar = (are) obj;
+        if (zza() != areVar.zza()) {
+            return zza() - areVar.zza();
         }
-    }
-
-    public static byte[] b(int i, InputStream inputStream) {
-        byte[] bArr = new byte[i];
-        int i2 = 0;
-        while (i2 < i) {
-            int read = inputStream.read(bArr, i2, i - i2);
-            if (read >= 0) {
-                i2 += read;
-            } else {
-                rmb.g(nm9.j(i, "Not enough bytes to read: "));
-                return null;
-            }
+        int i = (Math.abs(this.a) > Math.abs(((cqe) areVar).a) ? 1 : (Math.abs(this.a) == Math.abs(((cqe) areVar).a) ? 0 : -1));
+        if (i < 0) {
+            return -1;
         }
-        return bArr;
-    }
-
-    public static byte[] c(java.io.FileInputStream r8, int r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cqe.c(java.io.FileInputStream, int, int):byte[]");
-    }
-
-    public static long d(int i, InputStream inputStream) {
-        byte[] b = b(i, inputStream);
-        long j = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            j += (b[i2] & 255) << (i2 << 3);
+        if (i > 0) {
+            return 1;
         }
-        return j;
+        return 0;
     }
 
-    public static void e(OutputStream outputStream, long j, int i) {
-        byte[] bArr = new byte[i];
-        for (int i2 = 0; i2 < i; i2++) {
-            bArr[i2] = (byte) ((j >> (i2 << 3)) & 255);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        outputStream.write(bArr);
+        if (obj != null && cqe.class == obj.getClass() && this.a == ((cqe) obj).a) {
+            return true;
+        }
+        return false;
     }
 
-    public static void f(ByteArrayOutputStream byteArrayOutputStream, int i) {
-        e(byteArrayOutputStream, i, 2);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Long.toString(this.a);
+    }
+
+    @Override
+    public final int zza() {
+        byte b;
+        if (this.a >= 0) {
+            b = 0;
+        } else {
+            b = 32;
+        }
+        return are.c(b);
     }
 }

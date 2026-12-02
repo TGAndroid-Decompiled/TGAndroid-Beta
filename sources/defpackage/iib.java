@@ -1,22 +1,11 @@
 package defpackage;
+
+import android.graphics.Canvas;
+import android.view.View;
 public abstract class iib {
-    public static void a(StringBuilder sb, Object obj, st4 st4Var) {
-        boolean z;
-        if (st4Var != null) {
-            sb.append((CharSequence) st4Var.invoke(obj));
-            return;
-        }
-        if (obj == null) {
-            z = true;
-        } else {
-            z = obj instanceof CharSequence;
-        }
-        if (z) {
-            sb.append((CharSequence) obj);
-        } else if (obj instanceof Character) {
-            sb.append(((Character) obj).charValue());
-        } else {
-            sb.append((CharSequence) obj.toString());
-        }
-    }
+    public abstract void a(Canvas canvas, float f);
+
+    public abstract void b(boolean z);
+
+    public abstract void c(View view);
 }

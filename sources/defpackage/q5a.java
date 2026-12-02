@@ -2,20 +2,35 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class q5a extends tp8 {
-    public final r5a N;
+public final class q5a extends View {
+    public final byte a;
+    public final Integer b;
 
-    public q5a(r5a r5aVar, Context context) {
-        super(2, null, context);
-        this.N = r5aVar;
+    public q5a(Context context, Integer num, byte b) {
+        super(context);
+        this.a = b;
+        this.b = num;
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        r5a r5aVar = this.N;
-        if (r5aVar.getParent() instanceof View) {
-            ((View) r5aVar.getParent()).invalidate();
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        Integer num = this.b;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    return;
+                }
+                return;
+            default:
+                super.onMeasure(i, i2);
+                if (num != null) {
+                    setPivotX(num.intValue());
+                    return;
+                }
+                return;
         }
     }
 }

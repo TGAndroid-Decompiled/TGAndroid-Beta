@@ -1,26 +1,13 @@
 package defpackage;
-public final class nb4 implements Runnable {
-    public final byte a;
-    public final sb4 b;
 
-    public nb4(sb4 sb4Var, byte b) {
-        this.a = b;
-        this.b = sb4Var;
-    }
+import android.graphics.Bitmap;
+import java.util.ArrayList;
+public final class nb4 extends jh0 {
+    public final ArrayList d;
+    public final Bitmap e;
+    public final boolean f;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        sb4 sb4Var = this.b;
-        switch (b) {
-            case 0:
-                sb4Var.U = false;
-                sb4Var.T = true;
-                sb4Var.g();
-                return;
-            default:
-                sb4Var.post(new nb4(sb4Var, (byte) 0));
-                return;
-        }
+    public nb4(int r22, defpackage.stb r23, android.content.Context r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nb4.<init>(int, stb, android.content.Context):void");
     }
 }

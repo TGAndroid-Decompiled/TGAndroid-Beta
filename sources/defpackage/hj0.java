@@ -1,37 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.DialogInterface;
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
-import android.os.CancellationSignal;
-import java.util.concurrent.Executor;
-public abstract class hj0 {
-    public static void a(BiometricPrompt biometricPrompt, BiometricPrompt.CryptoObject cryptoObject, CancellationSignal cancellationSignal, Executor executor, BiometricPrompt$AuthenticationCallback biometricPrompt$AuthenticationCallback) {
-        biometricPrompt.authenticate(cryptoObject, cancellationSignal, executor, biometricPrompt$AuthenticationCallback);
+import java.util.Arrays;
+public final class hj0 extends rp5 {
+    public final byte[] b;
+
+    public hj0(String str, byte[] bArr) {
+        super(str);
+        this.b = bArr;
     }
 
-    public static void b(BiometricPrompt biometricPrompt, CancellationSignal cancellationSignal, Executor executor, BiometricPrompt$AuthenticationCallback biometricPrompt$AuthenticationCallback) {
-        biometricPrompt.authenticate(cancellationSignal, executor, biometricPrompt$AuthenticationCallback);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && hj0.class == obj.getClass()) {
+                hj0 hj0Var = (hj0) obj;
+                if (this.a.equals(hj0Var.a) && Arrays.equals(this.b, hj0Var.b)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
-    public static BiometricPrompt c(BiometricPrompt.Builder builder) {
-        return builder.build();
-    }
-
-    public static BiometricPrompt.Builder d(Context context) {
-        return new BiometricPrompt.Builder(context);
-    }
-
-    public static void e(BiometricPrompt.Builder builder, CharSequence charSequence) {
-        builder.setDescription(charSequence);
-    }
-
-    public static void f(BiometricPrompt.Builder builder, CharSequence charSequence, Executor executor, DialogInterface.OnClickListener onClickListener) {
-        builder.setNegativeButton(charSequence, executor, onClickListener);
-    }
-
-    public static void g(BiometricPrompt.Builder builder, CharSequence charSequence) {
-        builder.setTitle(charSequence);
+    public final int hashCode() {
+        return Arrays.hashCode(this.b) + wt2.j(527, 31, this.a);
     }
 }

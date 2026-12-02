@@ -1,7 +1,36 @@
 package defpackage;
-public final class z1c {
-    public int a;
-    public int b;
-    public byte[] c;
-    public int[] d;
+public enum z1c extends q2c {
+    public z1c() {
+        super("BeforeDoctypePublicIdentifier", 55);
+    }
+
+    @Override
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        char d = jl1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    l0c l0cVar = q2c.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            a0cVar.m(this);
+                            a0cVar.c = q2c.D0;
+                            return;
+                        }
+                        a0cVar.l(this);
+                        a0cVar.j();
+                        a0cVar.c = l0cVar;
+                        return;
+                    }
+                    a0cVar.m(this);
+                    a0cVar.j();
+                    a0cVar.c = l0cVar;
+                    return;
+                }
+                a0cVar.c = q2c.v0;
+                return;
+            }
+            a0cVar.c = q2c.u0;
+        }
+    }
 }

@@ -1,130 +1,114 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-public final class v97 extends ub9 {
-    public final ArrayList f3;
-    public final lm g3;
-    public final lm h3;
-    public final un3 i3;
-    public final z97 j3;
+import org.telegram.tgnet.TLRPC;
+public abstract class v97 extends FrameLayout {
+    public final z87 E;
+    public final ArrayList F;
+    public final r97 G;
+    public final im0 H;
+    public TLRPC.Peer a;
+    public final boolean b;
+    public final bw1 c;
+    public final x87 d;
+    public final t97 e;
+    public final a97 f;
+    public ValueAnimator h;
+    public final TLRPC.User n;
+    public final TLRPC.Chat r;
+    public boolean s;
+    public boolean w;
+    public final int x;
+    public boolean y;
 
-    public v97(z97 z97Var, Context context, atb atbVar) {
-        super(context, atbVar);
-        this.j3 = z97Var;
-        this.f3 = new ArrayList(10);
-        q53 q53Var = q53.h;
-        this.g3 = new lm(this, 0L, 360L, q53Var);
-        this.h3 = new lm(this, 0L, 360L, q53Var);
-        this.i3 = new un3((byte) 8);
-    }
-
-    @Override
-    public final void dispatchDraw(android.graphics.Canvas r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v97.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        yc2 yc2Var;
-        z97 z97Var = this.j3;
-        if (z97Var.w && ((view == (yc2Var = z97Var.Q) && yc2Var != null && yc2Var.getCurrentPosition() == null) || view == z97Var.X)) {
-            return false;
-        }
-        if (!(view instanceof yc2)) {
-            return true;
-        }
-        yc2 yc2Var2 = (yc2) view;
-        yc2Var2.setInvalidatesParent(true);
-        yc2Var2.S0(canvas);
-        canvas.save();
-        canvas.translate(yc2Var2.getX(), yc2Var2.getY());
-        canvas.scale(yc2Var2.getScaleX(), yc2Var2.getScaleY(), yc2Var2.getPivotX(), yc2Var2.getPivotY());
-        if (yc2Var2.L0() && yc2Var2.getCurrentPosition() == null) {
-            canvas.save();
-            canvas.translate(0.0f, yc2Var2.getPaddingTop());
-            yc2Var2.M0(canvas, true, false);
-            canvas.restore();
-        }
-        canvas.restore();
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.save();
-        canvas.translate(yc2Var2.getX(), yc2Var2.getY() + yc2Var2.getPaddingTop());
-        canvas.scale(yc2Var2.getScaleX(), yc2Var2.getScaleY(), yc2Var2.getPivotX(), yc2Var2.getPivotY());
-        if (yc2Var2.getCurrentPosition() != null && (((yc2Var2.getCurrentPosition().l & yc2Var2.E()) != 0 && (yc2Var2.getCurrentPosition().l & 1) != 0) || (yc2Var2.getCurrentMessagesGroup() != null && yc2Var2.getCurrentMessagesGroup().i))) {
-            yc2Var2.Q0(yc2Var2.getAlpha(), canvas, false);
-        }
-        if (yc2Var2.getCurrentPosition() != null && (((yc2Var2.getCurrentPosition().l & 8) != 0 && (yc2Var2.getCurrentPosition().l & 1) != 0) || (yc2Var2.getCurrentMessagesGroup() != null && yc2Var2.getCurrentMessagesGroup().i))) {
-            yc2Var2.q1(canvas, yc2Var2.getAlpha(), null);
-            yc2Var2.V0(canvas, yc2Var2.getAlpha());
-        }
-        if (yc2Var2.getCurrentPosition() != null) {
-            yc2Var2.h1(canvas, yc2Var2.getAlpha());
-        }
-        if (yc2Var2.getCurrentPosition() == null || yc2Var2.getCurrentPosition().h) {
-            yc2Var2.A1(yc2Var2.getAlpha(), canvas, true);
-        }
-        yc2Var2.i1(canvas);
-        yc2Var2.getTransitionParams().d();
-        canvas.restore();
-        yc2Var2.setInvalidatesParent(false);
-        return drawChild;
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        for (int i5 = 0; i5 < getChildCount(); i5++) {
-            View childAt = getChildAt(i5);
-            if (childAt.getTop() != 0 && (childAt instanceof y97)) {
-                y97 y97Var = (y97) childAt;
-                y97Var.Md = childAt.getTop();
-                y97Var.Nd = childAt.getBottom();
-                y97Var.Od = y97Var.getMessageObject().e1();
+    public v97(Context context, bw1 bw1Var, im0 im0Var, x87 x87Var, TLRPC.User user, TLRPC.Chat chat, int i, r97 r97Var, int i2, final boolean z) {
+        super(context);
+        this.E = new z87(this, (byte) 0);
+        this.F = new ArrayList(10);
+        this.b = z;
+        this.c = bw1Var;
+        this.x = i;
+        this.H = im0Var;
+        this.n = user;
+        this.r = chat;
+        this.d = x87Var;
+        this.G = r97Var;
+        this.f = new a97(this, context, r97Var);
+        t97 t97Var = new t97(context, r97Var);
+        this.e = t97Var;
+        gm0 c = im0Var.c(t97Var, null, false);
+        c.q(i0e.k(r97Var));
+        c.S.e = true;
+        c.r(ol.M(8.0f));
+        c.s(ol.M(16.0f));
+        t97Var.setBackground(c);
+        int i3 = 0;
+        for (int i4 = 0; i4 < 3; i4++) {
+            if (i4 == 0 && x87Var.a != null) {
+                this.e.a(0, pf6.M0(2131748290, null));
+            } else if (i4 == 1 && x87Var.b != null && !z) {
+                this.e.a(1, pf6.M0(2131748294, null));
+            } else {
+                if (i4 == 2 && x87Var.c != null && !z) {
+                    this.e.a(2, pf6.M0(2131748293, null));
+                }
+            }
+            if (i4 == i2) {
+                i3 = this.e.a.size() - 1;
             }
         }
-        super.onLayout(z, i, i2, i3, i4);
+        this.f.setAdapter(new b97(this, context));
+        this.f.setPosition(i3);
+        this.e.setSelectedTab(i3);
+        addView(this.e, tye.e(-1, 66, 87));
+        addView(this.f, tye.d(-1, -1.0f, 119, 0.0f, 0.0f, 0.0f, 66.0f));
+        this.e.setOnTabClick(new wl3(this, (byte) 27));
+        setOnTouchListener(new View.OnTouchListener() {
+            @Override
+            public final boolean onTouch(View view, MotionEvent motionEvent) {
+                if (motionEvent.getAction() == 1 && !z) {
+                    v97.this.a(true);
+                }
+                return true;
+            }
+        });
+        this.s = true;
+        setAlpha(0.0f);
+        setScaleX(0.95f);
+        setScaleY(0.95f);
+        animate().alpha(1.0f).scaleX(1.0f).setDuration(250L).setInterpolator(pc2.V).scaleY(1.0f);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        float f;
-        int measuredHeight;
-        int l;
-        int i3;
-        z97 z97Var = this.j3;
-        if (z97Var.N.isEmpty()) {
-            f = -6.0f;
-        } else {
-            f = 48.0f;
+    public final void a(boolean r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v97.a(boolean):void");
+    }
+
+    public abstract void b();
+
+    public abstract void c(boolean z);
+
+    public void setSendAsPeer(TLRPC.Peer peer) {
+        this.a = peer;
+        int i = 0;
+        while (true) {
+            View[] viewArr = this.f.e;
+            if (i < viewArr.length) {
+                View view = viewArr[i];
+                if (view != null) {
+                    p97 p97Var = (p97) view;
+                    if (p97Var.a == 1) {
+                        p97Var.i();
+                    }
+                }
+                i++;
+            } else {
+                return;
+            }
         }
-        int M = gl.M(f);
-        ViewGroup viewGroup = z97Var.Z;
-        if (viewGroup == null) {
-            measuredHeight = 0;
-        } else {
-            measuredHeight = viewGroup.getMeasuredHeight();
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, ((gl.q.y - (M + measuredHeight)) - gl.M(8.0f)) - z97Var.d.b), Integer.MIN_VALUE));
-        if (z97Var.p0) {
-            l = z97Var.Y;
-        } else {
-            l = z97Var.W.l();
-        }
-        int max = Math.max(gl.M(12.0f) + l, -((gl.M(7.0f) + z97Var.r0[0]) - getMeasuredWidth()));
-        int i4 = z97Var.O;
-        int measuredWidth = getMeasuredWidth() - max;
-        if (z97Var.P.i()) {
-            i3 = 0;
-        } else {
-            i3 = 40;
-        }
-        float max2 = Math.max(1, getMeasuredWidth() - max) / Math.max(1, ((getMeasuredWidth() - max) - gl.M(8.0f)) + Math.max(0, i4 - (measuredWidth - gl.M(i3 + 8))));
-        setPivotX(getMeasuredWidth());
-        setPivotY(getMeasuredHeight());
-        setScaleX(max2);
-        setScaleY(max2);
     }
 }

@@ -1,27 +1,18 @@
 package defpackage;
+public final class jha extends xy2 {
+    public Object a;
+    public final kha b;
+    public int c;
 
-import android.app.Activity;
-import android.content.Context;
-import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class jha extends e {
-    @Override
-    public final Context getContext() {
-        return gl.X(LaunchActivity.H1);
+    public jha(kha khaVar, xy2 xy2Var) {
+        super(xy2Var);
+        this.b = khaVar;
     }
 
     @Override
-    public final int getCurrentAccount() {
-        return this.currentAccount;
-    }
-
-    @Override
-    public final Activity getParentActivity() {
-        Activity X = gl.X(a.b);
-        if (X == null) {
-            return LaunchActivity.H1;
-        }
-        return X;
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= Integer.MIN_VALUE;
+        return this.b.c(null, this);
     }
 }

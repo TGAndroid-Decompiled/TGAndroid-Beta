@@ -1,116 +1,105 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.graphics.Typeface;
-import android.os.Build;
-import android.os.Trace;
 import java.util.List;
-import java.util.concurrent.LinkedBlockingDeque;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public abstract class zp4 {
-    public static final pl6 a = new pl6(16);
-    public static final ThreadPoolExecutor b;
-    public static final Object c;
-    public static final vqa d;
+public final class zp4 implements fa4 {
+    public final d38 a = new d38(4);
+    public final d38 b = new d38(9);
+    public final d38 c = new d38(11);
+    public final d38 d = new d38();
+    public final xz9 e;
+    public ha4 f;
+    public byte g;
+    public boolean h;
+    public long i;
+    public int j;
+    public short k;
+    public int l;
+    public long m;
+    public boolean n;
+    public w40 o;
+    public kmc p;
 
-    static {
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(0, 1, 10000L, TimeUnit.MILLISECONDS, new LinkedBlockingDeque(), (ThreadFactory) new Object());
-        threadPoolExecutor.allowCoreThreadTimeOut(true);
-        b = threadPoolExecutor;
-        c = new Object();
-        d = new vqa(0);
+    public zp4() {
+        ?? b43Var = new b43(new qq3());
+        b43Var.b = -9223372036854775807L;
+        b43Var.c = new long[0];
+        b43Var.d = new long[0];
+        this.e = b43Var;
+        this.g = (byte) 1;
     }
 
-    public static String a(int i, List list) {
-        StringBuilder sb = new StringBuilder();
-        for (int i2 = 0; i2 < list.size(); i2++) {
-            sb.append(((tp4) list.get(i2)).e);
-            sb.append("-");
-            sb.append(i);
-            if (i2 < list.size() - 1) {
-                sb.append(";");
-            }
-        }
-        return sb.toString();
+    @Override
+    public final int b(defpackage.ga4 r34, defpackage.t21 r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zp4.b(ga4, t21):int");
     }
 
-    public static yp4 b(String str, Context context, List list, int i) {
-        yp4 yp4Var;
-        int i2;
-        Typeface b2;
-        pl6 pl6Var = a;
-        e7f.a("getFontSync");
-        try {
-            Typeface typeface = (Typeface) pl6Var.a(str);
-            if (typeface != null) {
-                yp4Var = new yp4(typeface);
-            } else {
-                try {
-                    eq4 a2 = sp4.a(context, list);
-                    List list2 = a2.b;
-                    boolean z = a2.c;
-                    if (z) {
-                        if (z) {
-                            i2 = -2;
-                        }
-                        i2 = -3;
-                    } else {
-                        fq4[] fq4VarArr = (fq4[]) list2.get(0);
-                        if (fq4VarArr != null && fq4VarArr.length != 0) {
-                            int length = fq4VarArr.length;
-                            int i3 = 0;
-                            while (true) {
-                                if (i3 < length) {
-                                    int i4 = fq4VarArr[i3].e;
-                                    if (i4 != 0) {
-                                        if (i4 >= 0) {
-                                            i2 = i4;
-                                        }
-                                    } else {
-                                        i3++;
-                                    }
-                                } else {
-                                    i2 = 0;
-                                    break;
-                                }
-                            }
-                            i2 = -3;
-                        } else {
-                            i2 = 1;
-                        }
-                    }
-                    if (i2 != 0) {
-                        yp4Var = new yp4(i2);
-                    } else {
-                        if (list2.size() > 1 && Build.VERSION.SDK_INT >= 29) {
-                            p7f p7fVar = xcc.a;
-                            e7f.a("TypefaceCompat.createFromFontInfoWithFallback");
-                            b2 = xcc.a.c(context, list2, i);
-                            Trace.endSection();
-                        } else {
-                            fq4[] fq4VarArr2 = (fq4[]) list2.get(0);
-                            p7f p7fVar2 = xcc.a;
-                            e7f.a("TypefaceCompat.createFromFontInfo");
-                            b2 = xcc.a.b(context, fq4VarArr2, i);
-                            Trace.endSection();
-                        }
-                        if (b2 != null) {
-                            pl6Var.b(str, b2);
-                            yp4Var = new yp4(b2);
-                        } else {
-                            yp4Var = new yp4(-3);
-                        }
-                    }
-                } catch (PackageManager.NameNotFoundException unused) {
-                    yp4Var = new yp4(-1);
+    @Override
+    public final boolean c(ga4 ga4Var) {
+        d38 d38Var = this.a;
+        bd3 bd3Var = (bd3) ga4Var;
+        bd3Var.d(d38Var.a, 0, 3, false);
+        d38Var.N(0);
+        if (d38Var.D() == 4607062) {
+            bd3Var.d(d38Var.a, 0, 2, false);
+            d38Var.N(0);
+            if ((d38Var.H() & 250) == 0) {
+                bd3Var.d(d38Var.a, 0, 4, false);
+                d38Var.N(0);
+                int m = d38Var.m();
+                bd3Var.f = 0;
+                bd3Var.a(m, false);
+                bd3Var.d(d38Var.a, 0, 4, false);
+                d38Var.N(0);
+                if (d38Var.m() == 0) {
+                    return true;
                 }
             }
-            return yp4Var;
-        } finally {
-            Trace.endSection();
         }
+        return false;
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        if (j == 0) {
+            this.g = (byte) 1;
+            this.h = false;
+        } else {
+            this.g = (byte) 3;
+        }
+        this.j = 0;
+    }
+
+    @Override
+    public final List e() {
+        hs5 hs5Var = js5.b;
+        return te9.e;
+    }
+
+    @Override
+    public final void f(ha4 ha4Var) {
+        this.f = ha4Var;
+    }
+
+    public final d38 g(bd3 bd3Var) {
+        int i = this.l;
+        d38 d38Var = this.d;
+        byte[] bArr = d38Var.a;
+        if (i > bArr.length) {
+            d38Var.L(0, new byte[Math.max(bArr.length << 1, i)]);
+        } else {
+            d38Var.N(0);
+        }
+        d38Var.M(this.l);
+        bd3Var.c(d38Var.a, 0, this.l, false);
+        return d38Var;
+    }
+
+    @Override
+    public final fa4 a() {
+        return this;
+    }
+
+    @Override
+    public final void release() {
     }
 }

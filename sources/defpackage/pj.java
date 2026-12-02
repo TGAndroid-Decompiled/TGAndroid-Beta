@@ -1,159 +1,39 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.List;
-public final class pj implements k94 {
-    public static final int[] s = {13, 14, 16, 18, 20, 21, 27, 32, 6, 7, 6, 6, 1, 1, 1, 1};
-    public static final int[] t = {18, 24, 33, 37, 41, 47, 51, 59, 61, 6, 1, 1, 1, 1, 1, 1};
-    public static final byte[] u;
-    public static final byte[] v;
-    public final int b;
-    public final vp3 c;
-    public boolean d;
-    public long e;
-    public int f;
-    public int g;
-    public long h;
-    public int j;
-    public long k;
-    public m94 l;
-    public c7c m;
-    public c7c n;
-    public u3a o;
-    public boolean p;
-    public long q;
-    public boolean r;
-    public final byte[] a = new byte[1];
-    public int i = -1;
+import java.util.HashSet;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public class pj extends EditTextBoldCursor implements ptb {
+    public boolean N1;
+    public int O1;
+    public stb P1;
+    public int Q1;
 
-    static {
-        String str = mhc.a;
-        Charset charset = StandardCharsets.UTF_8;
-        u = "#!AMR\n".getBytes(charset);
-        v = "#!AMR-WB\n".getBytes(charset);
-    }
-
-    public pj(int i) {
-        this.b = i;
-        vp3 vp3Var = new vp3();
-        this.c = vp3Var;
-        this.n = vp3Var;
+    public final void B(int i, stb stbVar) {
+        this.N1 = true;
+        this.O1 = i;
+        this.P1 = stbVar;
+        int v0 = xtb.v0(i, stbVar);
+        this.Q1 = v0;
+        setCursorColor(v0);
     }
 
     @Override
-    public final int b(defpackage.l94 r28, defpackage.h21 r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pj.b(l94, h21):int");
-    }
-
-    @Override
-    public final boolean c(l94 l94Var) {
-        return h((ic3) l94Var);
-    }
-
-    @Override
-    public final void d(long j, long j2) {
-        long h0;
-        this.e = 0L;
-        this.f = 0;
-        this.g = 0;
-        this.q = j2;
-        u3a u3aVar = this.o;
-        if (u3aVar instanceof ks5) {
-            ks5 ks5Var = (ks5) u3aVar;
-            dd ddVar = ks5Var.b;
-            if (ddVar.b == 0) {
-                h0 = -9223372036854775807L;
-            } else {
-                h0 = ddVar.h0(mhc.c(ks5Var.a, j));
-            }
-            this.k = h0;
-            if (Math.abs(this.q - h0) < 20000) {
-                return;
-            }
-            this.p = true;
-            this.n = this.c;
-        } else if (j != 0 && (u3aVar instanceof mu2)) {
-            mu2 mu2Var = (mu2) u3aVar;
-            this.k = ((Math.max(0L, j - mu2Var.b) << 3) * 1000000) / mu2Var.e;
-        } else {
-            this.k = 0L;
+    public final void addColorKeys(HashSet hashSet) {
+        if (this.N1) {
+            hashSet.add(Integer.valueOf(this.O1));
         }
     }
 
     @Override
-    public final List e() {
-        mr5 mr5Var = or5.b;
-        return de9.e;
-    }
-
-    @Override
-    public final void f(m94 m94Var) {
-        this.l = m94Var;
-        c7c c0 = m94Var.c0(0, 1);
-        this.m = c0;
-        this.n = c0;
-        m94Var.B();
-    }
-
-    public final int g(ic3 ic3Var) {
-        String str;
-        boolean z;
-        ic3Var.f = 0;
-        byte[] bArr = this.a;
-        ic3Var.d(bArr, 0, 1, false);
-        byte b = bArr[0];
-        if ((b & 131) <= 0) {
-            int i = (b >> 3) & 15;
-            if (i >= 0 && i <= 15 && (!(z = this.d) ? i < 12 || i > 14 : i < 10 || i > 13)) {
-                if (z) {
-                    return t[i];
-                }
-                return s[i];
+    public final void updateColors() {
+        int v0;
+        try {
+            if (this.N1 && (v0 = xtb.v0(this.O1, this.P1)) != this.Q1) {
+                this.Q1 = v0;
+                setCursorColor(v0);
             }
-            StringBuilder sb = new StringBuilder("Illegal AMR ");
-            if (this.d) {
-                str = "WB";
-            } else {
-                str = "NB";
-            }
-            sb.append(str);
-            sb.append(" frame type ");
-            sb.append(i);
-            throw q28.a(sb.toString(), null);
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
-        throw q28.a("Invalid padding bits for frame header " + ((int) b), null);
-    }
-
-    public final boolean h(ic3 ic3Var) {
-        ic3Var.f = 0;
-        byte[] bArr = u;
-        byte[] bArr2 = new byte[bArr.length];
-        ic3Var.d(bArr2, 0, bArr.length, false);
-        if (Arrays.equals(bArr2, bArr)) {
-            this.d = false;
-            ic3Var.l(bArr.length, false);
-            return true;
-        }
-        ic3Var.f = 0;
-        byte[] bArr3 = v;
-        byte[] bArr4 = new byte[bArr3.length];
-        ic3Var.d(bArr4, 0, bArr3.length, false);
-        if (!Arrays.equals(bArr4, bArr3)) {
-            return false;
-        }
-        this.d = true;
-        ic3Var.l(bArr3.length, false);
-        return true;
-    }
-
-    @Override
-    public final k94 a() {
-        return this;
-    }
-
-    @Override
-    public final void release() {
     }
 }

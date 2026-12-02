@@ -1,28 +1,50 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class mjd extends n3 implements Serializable {
-    public final Object b;
-    public final m3 c;
+import j$.util.Objects;
+public final class mjd extends cid {
+    public static final mjd w = new mjd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    public mjd(Object obj, m3 m3Var) {
-        super((byte) 2, false);
-        this.b = obj;
-        this.c = m3Var;
+    public mjd(int i, Object[] objArr) {
+        super((byte) 2);
+        this.r = objArr;
+        this.s = i;
     }
 
     @Override
-    public final Object getKey() {
-        return this.b;
+    public final Object get(int i) {
+        cgf.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
     @Override
-    public final Object getValue() {
-        return this.c;
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 
     @Override
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
+    public final int q() {
+        return this.s;
+    }
+
+    @Override
+    public final int s() {
+        return 0;
+    }
+
+    @Override
+    public final int size() {
+        return this.s;
+    }
+
+    @Override
+    public final Object[] v() {
+        return this.r;
     }
 }

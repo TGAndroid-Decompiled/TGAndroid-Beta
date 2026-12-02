@@ -1,14 +1,20 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class b2d extends FrameLayout implements xsb {
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(etb.a7));
-    }
+import android.graphics.Bitmap;
+public final class b2d {
+    public final djc a;
+    public int b;
+    public Bitmap c;
 
-    @Override
-    public final void updateColors() {
+    public b2d(byte b) {
+        switch (b) {
+            case 1:
+                this.a = new Object();
+                return;
+            default:
+                this.a = new Object();
+                this.b = -1;
+                return;
+        }
     }
 }

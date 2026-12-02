@@ -1,357 +1,172 @@
 package defpackage;
 
-import android.content.Context;
-import android.media.AudioManager;
+import android.graphics.SurfaceTexture;
+import android.opengl.EGL14;
+import android.opengl.EGLConfig;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+import android.opengl.GLES20;
 import android.os.Handler;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.voip.CallAudioDevice;
-import org.telegram.messenger.voip.GroupCallEngine;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.messenger.voip.VoipAudioManager;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_stories;
-import org.webrtc.VideoSink;
-public final class xu9 extends cd6 implements AudioManager.OnAudioFocusChangeListener {
-    public boolean O;
-    public NativeInstance P;
-    public final uu9 Q;
-    public boolean R;
-    public long S;
-    public boolean T;
-    public final HashSet U;
-    public mw9 V;
-    public nw9 W;
-    public boolean X;
-    public s01 Y;
-    public volatile boolean Z;
-    public String a0;
-    public VideoSink b0;
+import android.os.HandlerThread;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.FloatBuffer;
+public final class xu9 {
+    public static final float[] n = {-1.0f, -1.0f, 0.0f, 0.0f, 1.0f, -1.0f, 1.0f, 0.0f, -1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f};
+    public final short a;
+    public final FloatBuffer d;
+    public final HandlerThread e;
+    public int i;
+    public int j;
+    public SurfaceTexture k;
+    public Surface l;
+    public boolean m;
+    public final Object b = new Object();
+    public final float[] c = new float[16];
+    public EGLDisplay f = EGL14.EGL_NO_DISPLAY;
+    public EGLContext g = EGL14.EGL_NO_CONTEXT;
+    public EGLSurface h = EGL14.EGL_NO_SURFACE;
 
-    public xu9(Context context, int i, TL_stories.StoryItem storyItem, long j, int i2, boolean z, TLRPC.InputGroupCall inputGroupCall, boolean z2, boolean z3) {
-        super(context, i, storyItem, j, i2, z, inputGroupCall, z2);
-        this.O = false;
-        this.U = new HashSet();
-        this.R = z3;
-        uu9 uu9Var = new uu9(this);
-        this.Q = uu9Var;
-        if (z2) {
-            this.S = NativeInstance.createVideoCapturer(uu9Var, z3 ? 1 : 0);
+    public xu9(Surface surface, int i) {
+        this.a = i;
+        FloatBuffer asFloatBuffer = ByteBuffer.allocateDirect(64).order(ByteOrder.nativeOrder()).asFloatBuffer();
+        this.d = asFloatBuffer;
+        asFloatBuffer.put(n).position(0);
+        HandlerThread handlerThread = new HandlerThread("RoundVideoTranscoderFrames");
+        this.e = handlerThread;
+        handlerThread.start();
+        try {
+            c(surface);
+            this.i = b();
+            int[] iArr = new int[1];
+            GLES20.glGenTextures(1, iArr, 0);
+            int i2 = iArr[0];
+            this.j = i2;
+            GLES20.glBindTexture(36197, i2);
+            GLES20.glTexParameteri(36197, 10241, 9729);
+            GLES20.glTexParameteri(36197, 10240, 9729);
+            GLES20.glTexParameteri(36197, 10242, 33071);
+            GLES20.glTexParameteri(36197, 10243, 33071);
+            SurfaceTexture surfaceTexture = new SurfaceTexture(this.j);
+            this.k = surfaceTexture;
+            surfaceTexture.setOnFrameAvailableListener(new pb1(this, (byte) 2), new Handler(handlerThread.getLooper()));
+            this.l = new Surface(this.k);
+        } catch (RuntimeException e) {
+            d();
+            throw e;
         }
-        I();
     }
 
-    public static NativeInstance.SsrcGroup[] J(TLRPC.TL_groupCallParticipantVideo tL_groupCallParticipantVideo) {
-        if (tL_groupCallParticipantVideo.source_groups.isEmpty()) {
-            return null;
+    public static int a(int i, String str) {
+        int glCreateShader = GLES20.glCreateShader(i);
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        int[] iArr = new int[1];
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] != 0) {
+            return glCreateShader;
         }
-        int size = tL_groupCallParticipantVideo.source_groups.size();
-        NativeInstance.SsrcGroup[] ssrcGroupArr = new NativeInstance.SsrcGroup[size];
-        for (int i = 0; i < size; i++) {
-            ssrcGroupArr[i] = new NativeInstance.SsrcGroup();
-            TLRPC.TL_groupCallParticipantVideoSourceGroup tL_groupCallParticipantVideoSourceGroup = tL_groupCallParticipantVideo.source_groups.get(i);
-            NativeInstance.SsrcGroup ssrcGroup = ssrcGroupArr[i];
-            ssrcGroup.semantics = tL_groupCallParticipantVideoSourceGroup.semantics;
-            ssrcGroup.ssrcs = new int[tL_groupCallParticipantVideoSourceGroup.sources.size()];
-            int i2 = 0;
-            while (true) {
-                int[] iArr = ssrcGroupArr[i].ssrcs;
-                if (i2 < iArr.length) {
-                    iArr[i2] = tL_groupCallParticipantVideoSourceGroup.sources.get(i2).intValue();
-                    i2++;
+        String glGetShaderInfoLog = GLES20.glGetShaderInfoLog(glCreateShader);
+        GLES20.glDeleteShader(glCreateShader);
+        knb.g(z00.i("Unable to compile shader: ", glGetShaderInfoLog));
+        return 0;
+    }
+
+    public static int b() {
+        int a = a(35633, "uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * aTextureCoord).xy;\n}\n");
+        int a2 = a(35632, "#extension GL_OES_EGL_image_external : require\nprecision mediump float;\nvarying vec2 vTextureCoord;\nuniform samplerExternalOES sTexture;\nvoid main() {\n    gl_FragColor = texture2D(sTexture, vTextureCoord);\n}\n");
+        int glCreateProgram = GLES20.glCreateProgram();
+        GLES20.glAttachShader(glCreateProgram, a);
+        GLES20.glAttachShader(glCreateProgram, a2);
+        GLES20.glLinkProgram(glCreateProgram);
+        GLES20.glDeleteShader(a);
+        GLES20.glDeleteShader(a2);
+        int[] iArr = new int[1];
+        GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
+        if (iArr[0] != 0) {
+            return glCreateProgram;
+        }
+        String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
+        GLES20.glDeleteProgram(glCreateProgram);
+        knb.g(z00.i("Unable to link program: ", glGetProgramInfoLog));
+        return 0;
+    }
+
+    public final void c(Surface surface) {
+        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
+        this.f = eglGetDisplay;
+        int[] iArr = new int[2];
+        if (eglGetDisplay != EGL14.EGL_NO_DISPLAY && EGL14.eglInitialize(eglGetDisplay, iArr, 0, iArr, 1)) {
+            EGLConfig[] eGLConfigArr = new EGLConfig[1];
+            int[] iArr2 = new int[1];
+            if (EGL14.eglChooseConfig(this.f, new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12352, 4, 12610, 1, 12344}, 0, eGLConfigArr, 0, 1, iArr2, 0) && iArr2[0] != 0) {
+                EGLContext eglCreateContext = EGL14.eglCreateContext(this.f, eGLConfigArr[0], EGL14.EGL_NO_CONTEXT, new int[]{12440, 2, 12344}, 0);
+                this.g = eglCreateContext;
+                if (eglCreateContext != EGL14.EGL_NO_CONTEXT) {
+                    EGLSurface eglCreateWindowSurface = EGL14.eglCreateWindowSurface(this.f, eGLConfigArr[0], surface, new int[]{12344}, 0);
+                    this.h = eglCreateWindowSurface;
+                    if (eglCreateWindowSurface != EGL14.EGL_NO_SURFACE) {
+                        if (EGL14.eglMakeCurrent(this.f, eglCreateWindowSurface, eglCreateWindowSurface, this.g)) {
+                            return;
+                        }
+                        knb.g("Unable to make EGL context current");
+                        return;
+                    }
+                    knb.g("Unable to create EGL surface");
+                    return;
                 }
+                knb.g("Unable to create EGL context");
+                return;
             }
-        }
-        return ssrcGroupArr;
-    }
-
-    @Override
-    public final void D(boolean z) {
-        if (this.n && this.O != z) {
-            this.O = z;
-            NativeInstance nativeInstance = this.P;
-            if (nativeInstance != null) {
-                nativeInstance.setMuteMicrophone(z);
-            }
-        }
-    }
-
-    @Override
-    public final void H() {
-        if (!this.n) {
+            knb.g("Unable to choose EGL config");
             return;
         }
-        long j = this.S;
-        boolean z = !this.R;
-        this.R = z;
-        NativeInstance.switchCameraCapturer(j, z);
+        knb.g("Unable to initialize EGL");
     }
 
-    public final void I() {
-        boolean z;
-        CallAudioDevice.setPlayoutUsage(1);
-        AudioManager audioManager = (AudioManager) this.d.getSystemService("audio");
-        if (this.h) {
-            audioManager.setMode(0);
-            audioManager.setBluetoothScoOn(false);
-        } else if (this.n) {
-            audioManager.setMode(3);
-            if (audioManager.requestAudioFocus(this, 0, 2) == 1) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.T = z;
-            VoipAudioManager voipAudioManager = VoipAudioManager.get();
-            audioManager.setBluetoothScoOn(false);
-            voipAudioManager.setSpeakerphoneOn(true);
-        }
-    }
-
-    public final void K(NativeInstance.SsrcGroup[] ssrcGroupArr) {
-        int length;
-        int i = 0;
-        while (true) {
-            if (ssrcGroupArr == null) {
-                length = 0;
-            } else {
-                length = ssrcGroupArr.length;
-            }
-            if (i >= length) {
-                break;
-            }
-            int i2 = 0;
-            while (true) {
-                int[] iArr = ssrcGroupArr[i].ssrcs;
-                if (i2 < iArr.length) {
-                    this.U.add(Integer.valueOf(iArr[i2]));
-                    i2++;
-                }
-            }
-            i++;
-        }
-        if (!this.w) {
-            a();
-        }
-    }
-
-    public final void L(VideoSink videoSink) {
-        if (this.b0 == videoSink) {
-            return;
-        }
-        this.b0 = videoSink;
-        this.Q.setTarget(videoSink);
-    }
-
-    public final void M() {
-        lpc lpcVar;
-        s01 s01Var = this.Y;
-        if (s01Var != null) {
-            s01Var.k();
-            this.Y = null;
-        }
-        this.Z = false;
-        if (this.P != null) {
-            zp3 zp3Var = Utilities.e;
-            NativeInstance nativeInstance = this.P;
-            Objects.requireNonNull(nativeInstance);
-            zp3Var.c(new pu9(nativeInstance, (byte) 0));
-            this.U.clear();
-            this.P = null;
-        }
-        mw9 mw9Var = this.V;
-        if (mw9Var != null) {
-            nw9 nw9Var = this.W;
-            if (nw9Var != null) {
-                lpcVar = new lpc(nw9Var, (byte) 7);
-            } else {
-                lpcVar = null;
-            }
-            if (!mw9Var.b.post(new fw9(mw9Var, lpcVar, (byte) 1)) && lpcVar != null) {
-                lpcVar.run();
-            }
-            this.V = null;
-            this.W = null;
-        }
-        this.X = false;
-    }
-
-    public final void N() {
-        if (this.Y == null) {
-            return;
-        }
-        ArrayList arrayList = new ArrayList();
-        String str = this.a0;
-        if (str != null) {
-            arrayList.add(new g01(str, 2));
-        }
-        s01 s01Var = this.Y;
-        s01Var.getClass();
-        s01Var.b.post(new j30(s01Var, new ArrayList(arrayList), (byte) 25));
-    }
-
-    @Override
-    public final void a() {
-        mw9 mw9Var = this.V;
-        if (mw9Var != null) {
-            mw9Var.b.post(new gt(mw9Var, this.H, (byte) 5));
-        }
-        if (this.P != null) {
-            Iterator it = this.U.iterator();
-            while (it.hasNext()) {
-                this.P.setVolume(((Integer) it.next()).intValue(), this.H);
-            }
-        }
-    }
-
-    @Override
-    public final boolean b() {
-        TLRPC.GroupCall groupCall;
-        if (!this.w && !this.n && this.r && cd6.N == null && (groupCall = this.s) != null && !groupCall.rtmp_stream && groupCall.creator) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean c() {
-        if (this.P != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
     public final void d() {
-        L(null);
-    }
-
-    @Override
-    public final void f() {
-        if (this.n) {
-            return;
-        }
-        String[] strArr = {"android.permission.CAMERA", "android.permission.RECORD_AUDIO"};
-        k1f.b(strArr, strArr, new lm9(this, (byte) 1));
-    }
-
-    @Override
-    public final void n() {
-        if (this.w) {
-            return;
-        }
-        NativeInstance makeGroup = NativeInstance.makeGroup(gqc.d("live_" + this.f.id), 0L, false, wja.E0, new tu9(this), new af8((byte) 29), new tu9(this), false, CallAudioDevice.getMediaMode(), GroupCallEngine.isReference(this.e), OpusDred.GroupSettings.NONE);
-        this.P = makeGroup;
-        makeGroup.setBroadcastStateCallback(new qu9(this, makeGroup));
-        this.P.setOnStateUpdatedListener(new vu9(this));
-        this.P.resetGroupInstance(false, false);
-    }
-
-    @Override
-    public final boolean r() {
-        if (this.n && this.O) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void t() {
-        if (this.n) {
-            this.Q.setTarget(null);
-            NativeInstance.destroyVideoCapturer(this.S);
-        }
-        M();
-        if (this.T) {
-            ((AudioManager) this.d.getSystemService("audio")).abandonAudioFocus(this);
-            this.T = false;
-        }
-        if (this.n) {
-            VoipAudioManager.get().setSpeakerphoneOn(false);
-        }
-    }
-
-    @Override
-    public final void u() {
-        if (this.Z) {
-            this.Z = false;
-            s01 s01Var = this.Y;
-            if (s01Var != null) {
-                Handler handler = s01Var.b;
-                j01 j01Var = s01Var.d;
-                Objects.requireNonNull(j01Var);
-                handler.post(new sz0(j01Var, (byte) 7));
+        EGLDisplay eGLDisplay = this.f;
+        if (eGLDisplay != EGL14.EGL_NO_DISPLAY) {
+            EGLSurface eGLSurface = this.h;
+            EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.g);
+            int i = this.i;
+            if (i != 0) {
+                GLES20.glDeleteProgram(i);
             }
-        }
-    }
-
-    @Override
-    public final void x() {
-        M();
-        n();
-    }
-
-    @Override
-    public final void y(TLRPC.TL_dataJSON tL_dataJSON, boolean z) {
-        if (tL_dataJSON != null && !tL_dataJSON.data.startsWith("{\"stream\":true")) {
-            NativeInstance nativeInstance = this.P;
-            if (nativeInstance != null) {
-                nativeInstance.setJoinResponsePayload(tL_dataJSON.data);
+            int i2 = this.j;
+            if (i2 != 0) {
+                GLES20.glDeleteTextures(1, new int[]{i2}, 0);
             }
-        } else {
-            NativeInstance nativeInstance2 = this.P;
-            if (nativeInstance2 != null) {
-                nativeInstance2.prepareForStream(z);
+            EGLDisplay eGLDisplay2 = this.f;
+            EGLSurface eGLSurface2 = EGL14.EGL_NO_SURFACE;
+            EGL14.eglMakeCurrent(eGLDisplay2, eGLSurface2, eGLSurface2, EGL14.EGL_NO_CONTEXT);
+            EGLSurface eGLSurface3 = this.h;
+            if (eGLSurface3 != EGL14.EGL_NO_SURFACE) {
+                EGL14.eglDestroySurface(this.f, eGLSurface3);
             }
-        }
-        if (this.n) {
-            this.P.setMuteMicrophone(this.O);
-            this.P.activateVideoCapturer(this.S);
-            this.P.setupOutgoingVideoCreated(this.S);
-        } else if (z) {
-            gl.d3(new ru9(this, (byte) 0));
-        } else if (!this.Z) {
-            TLRPC.GroupCallParticipant groupCallParticipant = this.y;
-            if (groupCallParticipant == null) {
-                TL_phone.getGroupCall getgroupcall = new TL_phone.getGroupCall();
-                getgroupcall.call = this.f;
-                getgroupcall.limit = 10;
-                ConnectionsManager.getInstance(this.e).sendRequest(getgroupcall, new su9(this, (byte) 0));
-                return;
+            EGLContext eGLContext = this.g;
+            if (eGLContext != EGL14.EGL_NO_CONTEXT) {
+                EGL14.eglDestroyContext(this.f, eGLContext);
             }
-            TLRPC.TL_groupCallParticipantVideo tL_groupCallParticipantVideo = groupCallParticipant.video;
-            if (tL_groupCallParticipantVideo != null) {
-                NativeInstance nativeInstance3 = this.P;
-                String str = tL_groupCallParticipantVideo.endpoint;
-                NativeInstance.SsrcGroup[] J = J(tL_groupCallParticipantVideo);
-                K(J);
-                nativeInstance3.addIncomingVideoOutput(2, str, J, this.Q, bh3.n(this.y.peer));
-                gl.d3(new ko9(this, this.y.video.endpoint, (byte) 12));
-                return;
-            }
-            gl.d3(new ru9(this, (byte) 1));
+            EGL14.eglReleaseThread();
         }
-    }
-
-    @Override
-    public final void z(boolean z) {
-        mw9 mw9Var = this.V;
-        if (mw9Var != null) {
-            mw9Var.k(z);
+        this.f = EGL14.EGL_NO_DISPLAY;
+        this.g = EGL14.EGL_NO_CONTEXT;
+        this.h = EGL14.EGL_NO_SURFACE;
+        this.i = 0;
+        this.j = 0;
+        Surface surface = this.l;
+        if (surface != null) {
+            surface.release();
+            this.l = null;
         }
-        s01 s01Var = this.Y;
-        if (s01Var != null) {
-            s01Var.b.post(new cgc((byte) 6, s01Var, z));
+        SurfaceTexture surfaceTexture = this.k;
+        if (surfaceTexture != null) {
+            surfaceTexture.release();
+            this.k = null;
         }
-    }
-
-    @Override
-    public final void onAudioFocusChange(int i) {
+        this.e.quitSafely();
     }
 }

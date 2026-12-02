@@ -1,187 +1,118 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-public final class m3d implements Runnable {
-    public final byte a;
-    public final p94 b;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.ViewGroup;
+public final class m3d extends j64 {
+    public final mh6 s0;
+    public boolean t0;
+    public int u0;
+    public int v0;
+    public final j3d w0;
 
-    public m3d(p94 p94Var, byte b) {
-        this.a = b;
-        this.b = p94Var;
+    public m3d(Context context, PointF pointF, int i, j3d j3dVar, float f, int i2) {
+        super(context, pointF);
+        mh6 mh6Var = new mh6(context, f);
+        this.s0 = mh6Var;
+        mh6Var.setMaxWidth(i2);
+        mh6Var.e(0, this.u0);
+        this.w0 = j3dVar;
+        String str = j3dVar.c;
+        String a = j3dVar.a();
+        mh6Var.d(i, str);
+        mh6Var.setText(a);
+        m();
+        addView(mh6Var, tye.e(-2, -2, 51));
+        setClipChildren(false);
+        setClipToPadding(false);
+        k();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        final p94 p94Var = this.b;
-        switch (b) {
-            case 0:
-                if (!p94Var.c) {
-                    p94Var.c = true;
-                    long currentTimeMillis = System.currentTimeMillis();
-                    final ArrayList arrayList = new ArrayList();
-                    for (p3d p3dVar : ((HashMap) p94Var.d).values()) {
-                        if (!TextUtils.isEmpty(p3dVar.b) && currentTimeMillis - p3dVar.a <= 604800000) {
-                            arrayList.add(0, p3dVar);
-                            if (arrayList.size() >= 100) {
-                                Utilities.e.c(new Runnable() {
-                                    @Override
-                                    public final void run() {
-                                        byte b2 = r3;
-                                        ArrayList arrayList2 = arrayList;
-                                        p94 p94Var2 = p94Var;
-                                        switch (b2) {
-                                            case 0:
-                                                for (int i = 0; i < arrayList2.size(); i++) {
-                                                    p3d p3dVar2 = (p3d) arrayList2.get(i);
-                                                    ((HashMap) p94Var2.d).put(p3dVar2.b, p3dVar2);
-                                                }
-                                                p94Var2.a = true;
-                                                p94Var2.b = false;
-                                                return;
-                                            default:
-                                                File file = new File(ud4.A(4), "webmetacache.dat");
-                                                if (!file.exists()) {
-                                                    try {
-                                                        file.createNewFile();
-                                                    } catch (Exception e) {
-                                                        zd4.g(e, true);
-                                                        p94Var2.c = false;
-                                                        return;
-                                                    }
-                                                }
-                                                o3d o3dVar = new o3d();
-                                                o3dVar.a.addAll(arrayList2);
-                                                SerializedData serializedData = new SerializedData(o3dVar.getObjectSize());
-                                                o3dVar.serializeToStream(serializedData);
-                                                try {
-                                                    FileOutputStream fileOutputStream = new FileOutputStream(file);
-                                                    fileOutputStream.write(serializedData.toByteArray());
-                                                    fileOutputStream.close();
-                                                } catch (Exception e2) {
-                                                    zd4.g(e2, true);
-                                                }
-                                                gl.d3(new m3d(p94Var2, (byte) 2));
-                                                return;
-                                        }
-                                    }
-                                });
-                                return;
-                            }
-                        }
-                    }
-                    Utilities.e.c(new Runnable() {
-                        @Override
-                        public final void run() {
-                            byte b2 = r3;
-                            ArrayList arrayList2 = arrayList;
-                            p94 p94Var2 = p94Var;
-                            switch (b2) {
-                                case 0:
-                                    for (int i = 0; i < arrayList2.size(); i++) {
-                                        p3d p3dVar2 = (p3d) arrayList2.get(i);
-                                        ((HashMap) p94Var2.d).put(p3dVar2.b, p3dVar2);
-                                    }
-                                    p94Var2.a = true;
-                                    p94Var2.b = false;
-                                    return;
-                                default:
-                                    File file = new File(ud4.A(4), "webmetacache.dat");
-                                    if (!file.exists()) {
-                                        try {
-                                            file.createNewFile();
-                                        } catch (Exception e) {
-                                            zd4.g(e, true);
-                                            p94Var2.c = false;
-                                            return;
-                                        }
-                                    }
-                                    o3d o3dVar = new o3d();
-                                    o3dVar.a.addAll(arrayList2);
-                                    SerializedData serializedData = new SerializedData(o3dVar.getObjectSize());
-                                    o3dVar.serializeToStream(serializedData);
-                                    try {
-                                        FileOutputStream fileOutputStream = new FileOutputStream(file);
-                                        fileOutputStream.write(serializedData.toByteArray());
-                                        fileOutputStream.close();
-                                    } catch (Exception e2) {
-                                        zd4.g(e2, true);
-                                    }
-                                    gl.d3(new m3d(p94Var2, (byte) 2));
-                                    return;
-                            }
-                        }
-                    });
-                    return;
-                }
-                return;
-            case 1:
-                File file = new File(ud4.A(4), "webmetacache.dat");
-                if (!file.exists()) {
-                    p94Var.a = true;
-                    return;
-                }
-                final ArrayList arrayList2 = new ArrayList();
-                try {
-                    SerializedData serializedData = new SerializedData(file);
-                    o3d o3dVar = new o3d();
-                    o3dVar.readParams(serializedData, true);
-                    arrayList2.addAll(o3dVar.a);
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                }
-                gl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        ArrayList arrayList22 = arrayList2;
-                        p94 p94Var2 = p94Var;
-                        switch (b2) {
-                            case 0:
-                                for (int i = 0; i < arrayList22.size(); i++) {
-                                    p3d p3dVar2 = (p3d) arrayList22.get(i);
-                                    ((HashMap) p94Var2.d).put(p3dVar2.b, p3dVar2);
-                                }
-                                p94Var2.a = true;
-                                p94Var2.b = false;
-                                return;
-                            default:
-                                File file2 = new File(ud4.A(4), "webmetacache.dat");
-                                if (!file2.exists()) {
-                                    try {
-                                        file2.createNewFile();
-                                    } catch (Exception e2) {
-                                        zd4.g(e2, true);
-                                        p94Var2.c = false;
-                                        return;
-                                    }
-                                }
-                                o3d o3dVar2 = new o3d();
-                                o3dVar2.a.addAll(arrayList22);
-                                SerializedData serializedData2 = new SerializedData(o3dVar2.getObjectSize());
-                                o3dVar2.serializeToStream(serializedData2);
-                                try {
-                                    FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                                    fileOutputStream.write(serializedData2.toByteArray());
-                                    fileOutputStream.close();
-                                } catch (Exception e22) {
-                                    zd4.g(e22, true);
-                                }
-                                gl.d3(new m3d(p94Var2, (byte) 2));
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                p94Var.c = false;
-                return;
+    public final i64 a() {
+        return new l3d(this, getContext());
+    }
+
+    public int getColor() {
+        return this.u0;
+    }
+
+    @Override
+    public float getMaxScale() {
+        return 1.5f;
+    }
+
+    @Override
+    public jb9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new Object();
         }
+        float scaleX = viewGroup.getScaleX();
+        float scale = getScale();
+        float M = (ol.M(64.0f) / scaleX) + (scale * getMeasuredWidth());
+        float scale2 = getScale();
+        float M2 = (ol.M(64.0f) / scaleX) + (scale2 * getMeasuredHeight());
+        float e = dn9.e(M, 2.0f, getPositionX(), scaleX);
+        return new jb9(e, dn9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
+    }
+
+    @Override
+    public float getStickyPaddingBottom() {
+        return this.s0.K;
+    }
+
+    @Override
+    public float getStickyPaddingLeft() {
+        return this.s0.J;
+    }
+
+    @Override
+    public float getStickyPaddingRight() {
+        return this.s0.J;
+    }
+
+    @Override
+    public float getStickyPaddingTop() {
+        return this.s0.K;
+    }
+
+    public int getType() {
+        return this.v0;
+    }
+
+    public int getTypesCount() {
+        return this.s0.getTypesCount() - (!this.t0 ? 1 : 0);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        k();
+    }
+
+    public void setColor(int i) {
+        this.t0 = true;
+        this.u0 = i;
+    }
+
+    @Override
+    public void setIsVideo(boolean z) {
+        this.s0.setIsVideo(true);
+    }
+
+    public void setMaxWidth(int i) {
+        this.s0.setMaxWidth(i);
+    }
+
+    public void setType(int i) {
+        this.v0 = i;
+        this.s0.e(i, this.u0);
     }
 }

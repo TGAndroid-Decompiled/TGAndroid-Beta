@@ -1,99 +1,28 @@
 package defpackage;
-public final class l19 implements fic {
-    public final byte a;
-    public boolean b = false;
-    public boolean c = false;
-    public pc4 d;
-    public final iv7 e;
+public final class l19 {
+    public final int a;
+    public final boolean b;
 
-    public l19(iv7 iv7Var, byte b) {
-        this.a = b;
-        this.e = iv7Var;
+    public l19(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
-    @Override
-    public final fic b(String str) {
-        byte b = this.a;
-        iv7 iv7Var = this.e;
-        switch (b) {
-            case 0:
-                if (!this.b) {
-                    this.b = true;
-                    ((j19) iv7Var).i(this.d, str, this.c);
-                    return this;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && l19.class == obj.getClass()) {
+                l19 l19Var = (l19) obj;
+                if (this.a == l19Var.a && this.b == l19Var.b) {
+                    return true;
                 }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 1:
-                if (!this.b) {
-                    this.b = true;
-                    ((kid) iv7Var).c(this.d, str, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 2:
-                if (!this.b) {
-                    this.b = true;
-                    ((ajd) iv7Var).c(this.d, str, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 3:
-                if (!this.b) {
-                    this.b = true;
-                    ((atd) iv7Var).c(this.d, str, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            default:
-                if (!this.b) {
-                    this.b = true;
-                    ((evd) iv7Var).c(this.d, str, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+                return false;
+            }
+            return false;
         }
+        return true;
     }
 
-    @Override
-    public final fic c(boolean z) {
-        byte b = this.a;
-        iv7 iv7Var = this.e;
-        switch (b) {
-            case 0:
-                if (!this.b) {
-                    this.b = true;
-                    ((j19) iv7Var).c(this.d, z ? 1 : 0, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 1:
-                if (!this.b) {
-                    this.b = true;
-                    ((kid) iv7Var).h(this.d, z ? 1 : 0, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 2:
-                if (!this.b) {
-                    this.b = true;
-                    ((ajd) iv7Var).h(this.d, z ? 1 : 0, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 3:
-                if (!this.b) {
-                    this.b = true;
-                    ((atd) iv7Var).h(this.d, z ? 1 : 0, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            default:
-                if (!this.b) {
-                    this.b = true;
-                    ((evd) iv7Var).h(this.d, z ? 1 : 0, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-        }
+    public final int hashCode() {
+        return (this.a * 31) + (this.b ? 1 : 0);
     }
 }

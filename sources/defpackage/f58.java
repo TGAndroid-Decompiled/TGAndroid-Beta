@@ -1,15 +1,8 @@
 package defpackage;
-public final class f58 implements Runnable {
-    public final byte a;
-    public final Object b;
 
-    public f58(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f58.run():void");
-    }
+import org.telegram.tgnet.TLRPC;
+public final class f58 {
+    public TLRPC.TL_secureValue a;
+    public boolean b;
+    public boolean c;
 }

@@ -1,29 +1,38 @@
 package defpackage;
 
-import java.util.concurrent.TimeUnit;
+import android.content.Context;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.ui.Dictation.DictationAsr;
 public abstract class npe {
-    public static final long a(long j) {
-        long j2 = (j << 1) + 1;
-        int i = jt3.d;
-        int i2 = lt3.a;
-        return j2;
-    }
-
-    public static final long b(long j) {
-        long j2 = j << 1;
-        int i = jt3.d;
-        int i2 = lt3.a;
-        return j2;
-    }
-
-    public static final long c(int i, nt3 nt3Var) {
-        if (nt3Var.compareTo(nt3.SECONDS) <= 0) {
-            return b(TimeUnit.NANOSECONDS.convert(i, nt3Var.a));
+    public static boolean a(Context context) {
+        if (context != null && DictationAsr.I()) {
+            ArrayList arrayList = new ArrayList();
+            ArrayList e = ip3.e(context);
+            int size = e.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = e.get(i);
+                i++;
+                String language = Locale.forLanguageTag((String) obj).getLanguage();
+                if (!TextUtils.isEmpty(language) && !arrayList.contains(language)) {
+                    arrayList.add(language);
+                }
+            }
+            if (arrayList.size() > 1) {
+                arrayList.remove("en");
+            }
+            int size2 = arrayList.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = arrayList.get(i2);
+                i2++;
+                if (DictationAsr.R((String) obj2) != null) {
+                    return true;
+                }
+            }
         }
-        return d(i, nt3Var);
-    }
-
-    public static final long d(long r5, defpackage.nt3 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.npe.d(long, nt3):long");
+        return false;
     }
 }

@@ -1,21 +1,15 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Intent;
 import android.os.Build;
-import android.os.Bundle;
-import org.telegram.messenger.GoogleVoiceClientService;
-public abstract class a0a extends Activity {
-    @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Intent intent = new Intent(this, GoogleVoiceClientService.class);
-        intent.putExtra("SearchActionVerificationClientExtraIntent", getIntent());
-        if (Build.VERSION.SDK_INT >= 26) {
-            startForegroundService(intent);
+import androidx.core.widget.NestedScrollView;
+public final class a0a {
+    public final zz9 a;
+
+    public a0a(NestedScrollView nestedScrollView) {
+        if (Build.VERSION.SDK_INT >= 35) {
+            this.a = new yz9(nestedScrollView);
         } else {
-            startService(intent);
+            this.a = new xgf((byte) 25);
         }
-        finish();
     }
 }

@@ -1,59 +1,26 @@
 package defpackage;
+public final class tja implements Runnable {
+    public final byte a;
+    public final wja b;
+    public final int c;
+    public final String d;
 
-import android.content.Context;
-import android.view.View;
-public final class tja extends gdc {
-    public static final int b = 0;
-
-    static {
-        gdc.h(new gdc());
-    }
-
-    public static hdc i(ir6 ir6Var, whc whcVar) {
-        hdc L = hdc.L(tja.class);
-        L.H = ir6Var;
-        L.I = whcVar;
-        return L;
+    public tja(wja wjaVar, int i, String str) {
+        this.a = (byte) 1;
+        this.b = wjaVar;
+        this.c = i;
+        this.d = str;
     }
 
     @Override
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        uja ujaVar = (uja) view;
-        Object obj = hdcVar.H;
-        if (obj instanceof z77) {
-            ujaVar.f((z77) obj, z);
-        } else if (obj instanceof ir6) {
-            ir6 ir6Var = (ir6) obj;
-            ujaVar.setTag(ir6Var);
-            ujaVar.f(ir6Var.e, z);
-        }
-        Object obj2 = hdcVar.I;
-        if (obj2 instanceof whc) {
-            ujaVar.setNeedPlayMessageListener((whc) obj2);
-        }
-        ujaVar.e(hdcVar.e, false);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tja.run():void");
     }
 
-    @Override
-    public final boolean c(hdc hdcVar, hdc hdcVar2) {
-        if (hdcVar.d == hdcVar2.d && hdcVar.H == hdcVar2.H) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        uja ujaVar = new uja(0, atbVar, context);
-        ujaVar.setCheckForButtonPress(true);
-        return ujaVar;
-    }
-
-    @Override
-    public final boolean e(hdc hdcVar, hdc hdcVar2) {
-        if (hdcVar.d == hdcVar2.d && hdcVar.H == hdcVar2.H) {
-            return true;
-        }
-        return false;
+    public tja(wja wjaVar, String str, int i, byte b) {
+        this.a = b;
+        this.b = wjaVar;
+        this.d = str;
+        this.c = i;
     }
 }

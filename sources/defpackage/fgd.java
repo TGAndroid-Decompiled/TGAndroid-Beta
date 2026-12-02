@@ -1,29 +1,24 @@
 package defpackage;
-public final class fgd extends mq2 {
-    public final byte f;
-    public final oq2 h;
 
-    public fgd(oq2 oq2Var, byte b) {
-        super(oq2Var, (byte) 0);
-        this.f = b;
-        this.h = oq2Var;
+import android.graphics.PointF;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class fgd extends c4 {
+    public static final Parcelable.Creator<fgd> CREATOR = new srd((byte) 4);
+    public final PointF[] a;
+    public final int b;
+
+    public fgd(PointF[] pointFArr, int i) {
+        this.a = pointFArr;
+        this.b = i;
     }
 
     @Override
-    public final Object b(int i) {
-        byte b = this.f;
-        oq2 oq2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = oq2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new whd(oq2Var, i);
-            default:
-                Object[] objArr2 = oq2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.o(parcel, 2, this.a, i);
+        w4f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        w4f.s(parcel, r);
     }
 }

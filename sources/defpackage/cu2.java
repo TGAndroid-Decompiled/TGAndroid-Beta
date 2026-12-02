@@ -1,47 +1,24 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.ConnectionsManager;
-public final class cu2 implements Runnable {
-    public final byte a;
-    public final int b;
-    public final int c;
+import java.util.Set;
+public final class cu2 extends qt2 {
+    public Object d;
 
-    public cu2(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
+    public final du2 u(eu2 eu2Var) {
+        du2 du2Var = new du2(s(), (Set) this.d, this.a);
+        q(eu2Var, du2Var);
+        return du2Var;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.lambda$onConnectionStateChanged$15(i2, i);
-                return;
-            case 1:
-                ConnectionsManager.lambda$onRequestNewServerIpAndPort$18(i2, i);
-                return;
-            case 2:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
-            case 3:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
-            case 4:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
-            case 5:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                or7.f(i2).k(157, Integer.valueOf(i));
-                return;
-            default:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                return;
-        }
+    public final fu2 v(eu2 eu2Var) {
+        fu2 fu2Var = new fu2(this.a, s(), (String) this.d);
+        q(eu2Var, fu2Var);
+        return fu2Var;
+    }
+
+    public final gu2 w(eu2 eu2Var) {
+        gu2 gu2Var = new gu2(s(), (Set) this.d, this.a);
+        q(eu2Var, gu2Var);
+        return gu2Var;
     }
 }

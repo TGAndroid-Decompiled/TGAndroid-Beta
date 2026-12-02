@@ -1,14 +1,10 @@
 package defpackage;
 
 import android.view.View;
-public final class h7a implements vhc {
-    public final boolean a;
-
+import android.widget.FrameLayout;
+public final class h7a extends FrameLayout {
     @Override
-    public final void a(Object obj) {
-        View view = (View) obj;
-        if (view instanceof a8a) {
-            ((a8a) view).g(this.a, true);
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(240.0f), 1073741824));
     }
 }

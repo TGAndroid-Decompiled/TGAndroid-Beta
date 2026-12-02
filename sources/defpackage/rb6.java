@@ -1,39 +1,27 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.TextView;
-public final class rb6 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final float b;
-    public final sb6 c;
+import androidx.car.app.model.Action;
+import androidx.car.app.model.ActionStrip;
+import androidx.car.app.model.CarText;
+import androidx.car.app.model.ItemList;
+import androidx.car.app.model.ListTemplate;
+import java.util.ArrayList;
+public final class rb6 {
+    public final boolean a;
+    public final ItemList b;
+    public final ArrayList c;
+    public final CarText d;
+    public final Action e;
+    public final ActionStrip f;
+    public final ArrayList g;
 
-    public rb6(sb6 sb6Var, float f, byte b) {
-        this.a = b;
-        this.c = sb6Var;
-        this.b = f;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        float f = this.b;
-        sb6 sb6Var = this.c;
-        switch (b) {
-            case 0:
-                TextView textView = sb6Var.f;
-                int w0 = etb.w0(null, etb.y6, false);
-                int w02 = etb.w0(null, etb.n6, false);
-                sb6Var.s = f;
-                textView.setTextColor(yn2.f(f, w0, w02));
-                return;
-            default:
-                TextView textView2 = sb6Var.d;
-                int w03 = etb.w0(null, etb.y6, false);
-                int w04 = etb.w0(null, etb.n6, false);
-                sb6Var.x = f;
-                textView2.setTextColor(yn2.f(f, w03, w04));
-                return;
-        }
+    public rb6(ListTemplate listTemplate) {
+        this.a = listTemplate.isLoading();
+        this.e = listTemplate.getHeaderAction();
+        this.d = listTemplate.getTitle();
+        this.b = listTemplate.getSingleList();
+        this.c = new ArrayList(listTemplate.getSectionedLists());
+        this.f = listTemplate.getActionStrip();
+        this.g = new ArrayList(listTemplate.getActions());
     }
 }

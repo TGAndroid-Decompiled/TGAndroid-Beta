@@ -1,32 +1,26 @@
 package defpackage;
+public final class e5d implements Runnable {
+    public final byte a;
+    public final h5d b;
 
-import java.util.Set;
-public final class e5d {
-    public String a;
-    public String b;
-    public Set c;
-    public String d;
-    public String e;
-    public int f;
-    public boolean g;
-    public int h;
-    public boolean i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public float o;
-    public int p;
-    public boolean q;
+    public e5d(h5d h5dVar, byte b) {
+        this.a = b;
+        this.b = h5dVar;
+    }
 
-    public static int a(int i, int i2, String str, String str2) {
-        if (!str.isEmpty() && i != -1) {
-            if (!str.equals(str2)) {
-                return -1;
+    private final void a() {
+        h5d h5dVar = this.b;
+        h5dVar.g();
+        synchronized (h5dVar.a) {
+            if (h5dVar.u) {
+                return;
             }
-            return i + i2;
+            ol.e3(new e5d(h5dVar, (byte) 2), 1000L);
         }
-        return i;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e5d.run():void");
     }
 }

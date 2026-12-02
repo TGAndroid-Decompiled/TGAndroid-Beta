@@ -1,84 +1,90 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-public final class lc1 extends Drawable {
-    public final Paint a;
-    public float b;
-    public float c;
-    public long d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public final t69 h;
-    public final lgb i;
-    public final lgb j;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.KeyEvent;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class lc1 extends z57 {
+    public final byte W;
+    public final KeyEvent.Callback a0;
 
-    public lc1(lgb lgbVar, lgb lgbVar2) {
-        this.j = lgbVar;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.c = 1.0f;
-        this.i = lgbVar2;
-        t69 t69Var = new t69(2131623976, gl.M(28.0f), gl.M(28.0f), false, null);
-        this.h = t69Var;
-        t69Var.p0 = true;
-        paint.setColor(-2406842);
-        t69Var.a0 = true;
-        t69Var.L(-2406842, "Cup Red");
-        t69Var.L(-2406842, "Box");
-        t69Var.j();
+    public lc1(KeyEvent.Callback callback, Context context, long j, e eVar, stb stbVar, byte b) {
+        super(context, j, 0L, eVar, stbVar);
+        this.W = b;
+        this.a0 = callback;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        boolean z = this.g;
-        t69 t69Var = this.h;
-        if (z) {
-            t69Var.setAlpha((int) (this.b * 255.0f * this.c));
+    public final void f(Canvas canvas, Rect rect, float f) {
+        switch (this.W) {
+            case 0:
+                pc1 pc1Var = (pc1) this.a0;
+                Paint paint = pc1Var.e;
+                RectF rectF = pc1Var.z0;
+                rectF.set(rect);
+                boolean g = pc1Var.g();
+                um0 um0Var = pc1Var.U;
+                if (g) {
+                    pc1Var.h(um0Var, canvas, pc1Var.z0, f, false, -pc1Var.N.getX(), -pc1Var.N.getY(), false);
+                    return;
+                }
+                Paint c = um0Var.c(1.0f);
+                if (c == null) {
+                    paint.setAlpha(128);
+                    canvas.drawRoundRect(rectF, f, f, paint);
+                    return;
+                }
+                canvas.drawRoundRect(rectF, f, f, c);
+                paint.setAlpha(80);
+                canvas.drawRoundRect(rectF, f, f, paint);
+                return;
+            default:
+                super.f(canvas, rect, f);
+                return;
         }
-        Paint paint = this.a;
-        paint.setAlpha((int) (this.b * 255.0f * this.c));
-        long currentTimeMillis = System.currentTimeMillis() - this.d;
-        if (!this.e && !this.g) {
-            float f = this.b - (((float) currentTimeMillis) / 600.0f);
-            this.b = f;
-            if (f <= 0.0f) {
-                this.b = 0.0f;
-                this.e = true;
-            }
-        } else {
-            float f2 = (((float) currentTimeMillis) / 600.0f) + this.b;
-            this.b = f2;
-            if (f2 >= 1.0f) {
-                this.b = 1.0f;
-                this.e = false;
-            }
-        }
-        this.d = System.currentTimeMillis();
-        t69Var.setBounds(getBounds());
-        if (this.g) {
-            t69Var.draw(canvas);
-        }
-        if (!this.g || !t69Var.p()) {
-            canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), gl.M(5.0f), paint);
-        }
-        this.j.invalidate();
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final boolean h() {
+        switch (this.W) {
+            case 0:
+                return true;
+            default:
+                return super.h();
+        }
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.c = i / 255.0f;
+    public final void i() {
+        switch (this.W) {
+            case 1:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((w22) this.a0).p1;
+                if (chatAttachAlertPhotoLayout != null) {
+                    chatAttachAlertPhotoLayout.k0();
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void n(boolean z) {
+        switch (this.W) {
+            case 1:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((w22) this.a0).p1;
+                if (chatAttachAlertPhotoLayout != null) {
+                    chatAttachAlertPhotoLayout.k0();
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
     }
 }

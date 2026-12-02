@@ -1,11 +1,17 @@
 package defpackage;
+public final class lee implements xv7 {
+    public static final lee a = new Object();
 
-import java.io.Serializable;
-public final class lee extends qee implements Serializable {
-    public final byte[] b;
+    static {
+        utb.y(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, new mid(1)), 2)), 3)));
+    }
 
-    public lee(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

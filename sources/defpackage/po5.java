@@ -1,107 +1,266 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.Map;
-public final class po5 implements n83 {
-    public final n83 a;
-    public final int b;
-    public final s09 c;
-    public final byte[] d;
-    public int e;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.util.SparseIntArray;
+public class po5 implements stb {
+    public final byte a;
+    public Object b;
+    public Object c;
 
-    public po5(n83 n83Var, int i, s09 s09Var) {
-        boolean z;
-        if (i > 0) {
-            z = true;
-        } else {
-            z = false;
+    public po5(stb stbVar) {
+        this.a = (byte) 2;
+        this.b = new SparseIntArray();
+        this.c = stbVar;
+        a();
+    }
+
+    @Override
+    public final boolean b() {
+        switch (this.a) {
+            case 0:
+            default:
+                return xtb.I.o();
+            case 1:
+                return true;
         }
-        y1f.f(z);
-        this.a = n83Var;
-        this.b = i;
-        this.c = s09Var;
-        this.d = new byte[1];
-        this.e = i;
     }
 
     @Override
-    public final void addTransferListener(a8c a8cVar) {
-        a8cVar.getClass();
-        this.a.addTransferListener(a8cVar);
+    public final void c(float f, float f2, int i, int i2) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                xtb.q(f, f2, i, i2);
+                return;
+            default:
+                stb stbVar = (stb) this.c;
+                if (stbVar == null) {
+                    xtb.q(f, f2, i, i2);
+                    return;
+                } else {
+                    stbVar.c(f, f2, i, i2);
+                    return;
+                }
+        }
     }
 
     @Override
-    public final void close() {
-        throw new UnsupportedOperationException();
+    public final ColorFilter d() {
+        switch (this.a) {
+            case 0:
+                return xtb.v3;
+            case 1:
+                PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) this.b;
+                if (porterDuffColorFilter == null) {
+                    PorterDuffColorFilter porterDuffColorFilter2 = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
+                    this.b = porterDuffColorFilter2;
+                    return porterDuffColorFilter2;
+                }
+                return porterDuffColorFilter;
+            default:
+                stb stbVar = (stb) this.c;
+                if (stbVar == null) {
+                    return xtb.v3;
+                }
+                return stbVar.d();
+        }
     }
 
     @Override
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
+    public final Paint e(String str) {
+        switch (this.a) {
+            case 0:
+                return xtb.T0(str);
+            case 1:
+                return ((w73) this.c).e(str);
+            default:
+                stb stbVar = (stb) this.c;
+                if (stbVar == null) {
+                    return xtb.T0(str);
+                }
+                return stbVar.e(str);
+        }
     }
 
     @Override
-    public final Uri getUri() {
-        return this.a.getUri();
+    public final boolean f() {
+        byte b = this.a;
+        return mka.C0;
     }
 
     @Override
-    public final long open(t83 t83Var) {
-        throw new UnsupportedOperationException();
+    public final int g(int i) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return i(i);
+            default:
+                stb stbVar = (stb) this.c;
+                if (stbVar == null) {
+                    return xtb.w0(null, i, false);
+                }
+                return stbVar.g(i);
+        }
     }
 
     @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        long max;
-        int i3 = this.e;
-        n83 n83Var = this.a;
-        if (i3 == 0) {
-            byte[] bArr2 = this.d;
-            int i4 = 0;
-            if (n83Var.read(bArr2, 0, 1) != -1) {
-                int i5 = (bArr2[0] & 255) << 4;
-                if (i5 != 0) {
-                    byte[] bArr3 = new byte[i5];
-                    int i6 = i5;
-                    while (i6 > 0) {
-                        int read = n83Var.read(bArr3, i4, i6);
-                        if (read != -1) {
-                            i4 += read;
-                            i6 -= read;
-                        }
+    public final Drawable getDrawable(String str) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return null;
+            default:
+                stb stbVar = (stb) this.c;
+                if (stbVar == null) {
+                    return xtb.P0(str);
+                }
+                return stbVar.getDrawable(str);
+        }
+    }
+
+    @Override
+    public final boolean h() {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return false;
+            default:
+                stb stbVar = (stb) this.c;
+                if (stbVar == null) {
+                    return xtb.b1();
+                }
+                return stbVar.h();
+        }
+    }
+
+    @Override
+    public final int i(int i) {
+        switch (this.a) {
+            case 0:
+                SparseIntArray sparseIntArray = (SparseIntArray) this.b;
+                int indexOfKey = sparseIntArray.indexOfKey(i);
+                if (indexOfKey >= 0) {
+                    return sparseIntArray.valueAt(indexOfKey);
+                }
+                return xtb.u0(i);
+            case 1:
+                if (i == xtb.G8) {
+                    return -14145495;
+                }
+                if (i != xtb.E8) {
+                    if (i == xtb.h5) {
+                        return -14737633;
                     }
-                    while (true) {
-                        if (i5 <= 0) {
-                            break;
-                        } else if (bArr3[i5 - 1] == 0) {
-                            i5--;
-                        } else {
-                            n28 n28Var = new n28(i5, bArr3);
-                            s09 s09Var = this.c;
-                            if (!s09Var.y) {
-                                max = s09Var.s;
-                            } else {
-                                max = Math.max(s09Var.E.m(true), s09Var.s);
+                    if (i == xtb.j5) {
+                        return -592138;
+                    }
+                    if (i == xtb.r5) {
+                        return -8553091;
+                    }
+                    if (i == xtb.zf) {
+                        return -16777216;
+                    }
+                    if (i == xtb.Cf) {
+                        return -1610612736;
+                    }
+                    if (i == xtb.Ff || i == xtb.Jf || i == xtb.Ef) {
+                        return -9539985;
+                    }
+                    if (i != xtb.G6) {
+                        int i2 = xtb.Di;
+                        if (i == i2) {
+                            return -11754001;
+                        }
+                        if (i == xtb.i6) {
+                            return 536870911;
+                        }
+                        if (i != xtb.wi && i != xtb.vi && i != xtb.xi) {
+                            if (i == xtb.yi) {
+                                return 352321535;
                             }
-                            long j = max;
-                            int a = n28Var.a();
-                            c7c c7cVar = s09Var.x;
-                            c7cVar.getClass();
-                            c7cVar.e(a, n28Var);
-                            c7cVar.a(j, 1, a, 0, null);
-                            s09Var.y = true;
+                            if (i != xtb.Bf && i != i2) {
+                                if (i == xtb.Af) {
+                                    return 780633991;
+                                }
+                                if (i == xtb.a7) {
+                                    return -15921907;
+                                }
+                                w73 w73Var = (w73) this.c;
+                                if (w73Var != null) {
+                                    return w73Var.i(i);
+                                }
+                                return xtb.w0(null, i, false);
+                            }
+                            return -7895161;
                         }
                     }
                 }
-                i3 = this.b;
-                this.e = i3;
-            }
-            return -1;
+                return -1;
+            default:
+                SparseIntArray sparseIntArray2 = (SparseIntArray) this.b;
+                int indexOfKey2 = sparseIntArray2.indexOfKey(i);
+                if (indexOfKey2 >= 0) {
+                    return sparseIntArray2.valueAt(indexOfKey2);
+                }
+                stb stbVar = (stb) this.c;
+                if (stbVar == null) {
+                    return xtb.w0(null, i, false);
+                }
+                return stbVar.i(i);
         }
-        int read2 = n83Var.read(bArr, i, Math.min(i3, i2));
-        if (read2 != -1) {
-            this.e -= read2;
+    }
+
+    @Override
+    public final void j(int i, int i2) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return;
+            default:
+                stb stbVar = (stb) this.c;
+                if (stbVar != null) {
+                    stbVar.j(i, i2);
+                    return;
+                }
+                return;
         }
-        return read2;
+    }
+
+    @Override
+    public final int k(int i) {
+        switch (this.a) {
+            case 0:
+                return ((SparseIntArray) this.b).get(i);
+            case 1:
+                return i(i);
+            default:
+                stb stbVar = (stb) this.c;
+                if (stbVar == null) {
+                    return xtb.w0(null, i, false);
+                }
+                return stbVar.k(i);
+        }
+    }
+
+    public po5() {
+        this.a = (byte) 0;
+    }
+
+    public po5(w73 w73Var) {
+        this.a = (byte) 1;
+        this.c = w73Var;
+    }
+
+    public void a() {
+    }
+
+    private final void l(int i, int i2) {
+    }
+
+    private final void m(int i, int i2) {
     }
 }

@@ -1,17 +1,10 @@
 package defpackage;
-public final class mne implements hv7 {
-    public static final mne a = new Object();
+
+import java.util.logging.Logger;
+public abstract class mne {
+    public static final int a = 0;
 
     static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        Logger.getLogger(mne.class.getName());
     }
 }

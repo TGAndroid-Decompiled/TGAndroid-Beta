@@ -1,27 +1,30 @@
 package defpackage;
-public final class i4b implements Runnable {
-    public final long a;
-    public final int b;
-    public final int c;
-    public final boolean d;
 
-    public i4b(int i, int i2, long j, boolean z) {
-        this.a = j;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class i4b extends ClickableSpan {
+    public final ky0[] a;
+    public final long b;
+
+    public i4b(ky0[] ky0VarArr, long j) {
+        this.a = ky0VarArr;
+        this.b = j;
     }
 
     @Override
-    public final void run() {
-        long j = this.a;
-        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        int i2 = this.b;
-        int i3 = this.c;
-        if (i != 0) {
-            wt0.g(i2).p(i3, j);
-        } else {
-            j2b.v(i2, this.d).W(i3);
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        e S = LaunchActivity.S();
+        if (S != null) {
+            S.presentFragment(bw1.ga(this.b));
         }
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

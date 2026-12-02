@@ -1,63 +1,134 @@
 package defpackage;
+public final class zc4 {
+    public final long a;
+    public final long b;
+    public final long c;
+    public final int d;
+    public final String e;
+    public final xc4 f;
+    public String g;
+    public String h;
+    public Integer i;
+    public final int j;
+    public long k;
+    public int l;
 
-import org.telegram.messenger.a;
-public final class zc4 implements Runnable {
-    public final byte a;
-    public final ed4 b;
-    public final boolean c;
-
-    public zc4(ed4 ed4Var, boolean z, byte b) {
-        this.a = b;
-        this.b = ed4Var;
-        this.c = z;
+    public zc4(long j, long j2, int i, String str, String str2, String str3, xc4 xc4Var, int i2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.d = i;
+        this.g = str;
+        this.h = str2;
+        this.e = str3;
+        this.f = xc4Var;
+        this.j = i2;
+        this.c = j3;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        ed4 ed4Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    ed4Var.i(0, z, false);
-                    return;
-                } catch (Exception unused) {
-                    ed4Var.h(0, false);
-                    return;
-                }
-            case 1:
-                String str = ed4Var.P0;
-                if (r11.a) {
-                    zd4.b("finished downloading file to " + ed4Var.L0 + " time = " + (System.currentTimeMillis() - ed4Var.d1) + " dc = " + ed4Var.T + " size = " + gl.j0(ed4Var.b0, false, false));
-                }
-                if (z) {
-                    int i = ed4Var.b1;
-                    if (i == 50331648) {
-                        a7b.c(ed4Var.R).g(a.f(), 3, 1);
-                    } else if (i == 33554432) {
-                        a7b.c(ed4Var.R).g(a.f(), 2, 1);
-                    } else if (i == 16777216) {
-                        a7b.c(ed4Var.R).g(a.f(), 4, 1);
-                    } else if (i == 67108864) {
-                        if (str != null && (str.toLowerCase().endsWith("mp3") || str.toLowerCase().endsWith("m4a"))) {
-                            a7b.c(ed4Var.R).g(a.f(), 7, 1);
-                        } else {
-                            a7b.c(ed4Var.R).g(a.f(), 5, 1);
-                        }
-                    }
-                }
-                ed4Var.g0.c(ed4Var, ed4Var.L0);
-                return;
-            default:
-                ed4Var.Q = 0L;
-                ed4Var.c(null, true, true);
-                ed4Var.y = z;
-                if (ed4Var.j0 != 0 && !ed4Var.e && !ed4Var.j && !ed4Var.r0) {
-                    ed4Var.r();
-                }
-                ed4Var.q(-1);
-                return;
+    public static zc4 a(String str) {
+        Long valueOf;
+        String str2;
+        xc4 xc4Var;
+        String[] split = str.split("\t");
+        Integer num = null;
+        if (split[6].equals("null")) {
+            valueOf = null;
+        } else {
+            valueOf = Long.valueOf(split[6]);
         }
+        long parseLong = Long.parseLong(split[0]);
+        long parseLong2 = Long.parseLong(split[1]);
+        int parseInt = Integer.parseInt(split[2]);
+        String str3 = split[3];
+        String str4 = split[4];
+        if (str4.equals("null")) {
+            str2 = null;
+        } else {
+            str2 = str4;
+        }
+        String str5 = split[5];
+        if (valueOf == null && split[8].equals("null")) {
+            xc4Var = null;
+        } else {
+            int parseInt2 = Integer.parseInt(split[7]);
+            String str6 = split[8];
+            if (str6.equals("null")) {
+                str6 = null;
+            }
+            xc4Var = new xc4(valueOf, parseInt2, str6);
+        }
+        zc4 zc4Var = new zc4(parseLong, parseLong2, parseInt, str3, str2, str5, xc4Var, Integer.parseInt(split[10]), Long.parseLong(split[11]));
+        if (!split[9].equals("null")) {
+            num = Integer.valueOf(split[9]);
+        }
+        zc4Var.i = num;
+        zc4Var.k = Long.parseLong(split[12]);
+        zc4Var.l = Integer.parseInt(split[13]);
+        return zc4Var;
+    }
+
+    public final String b() {
+        xc4 xc4Var;
+        String str;
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a);
+        sb.append("\t");
+        sb.append(this.b);
+        sb.append("\t");
+        sb.append(this.d);
+        sb.append("\t");
+        sb.append(this.g);
+        sb.append("\t");
+        sb.append(this.h);
+        sb.append("\t");
+        sb.append(this.e);
+        sb.append("\t");
+        if (this.f == null) {
+            str = "null\t0\tnull";
+        } else {
+            str = xc4Var.a + "\t" + xc4Var.b + "\t" + xc4Var.c;
+        }
+        sb.append(str);
+        sb.append("\t");
+        sb.append(this.i);
+        sb.append("\t");
+        sb.append(this.j);
+        sb.append("\t");
+        sb.append(this.c);
+        sb.append("\t");
+        sb.append(this.k);
+        sb.append("\t");
+        sb.append(this.l);
+        return sb.toString();
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.g);
+        String str2 = "";
+        if (this.h == null) {
+            str = "";
+        } else {
+            str = z00.k(new StringBuilder("("), this.h, ")");
+        }
+        sb.append(str);
+        sb.append(" ");
+        sb.append(-this.a);
+        sb.append(":");
+        sb.append(this.d);
+        sb.append(" ");
+        sb.append(this.e);
+        sb.append(" ");
+        Object obj = this.f;
+        if (obj == null) {
+            obj = "-#0 -";
+        }
+        sb.append(obj);
+        if (this.i != null) {
+            str2 = " " + this.i + "ms";
+        }
+        sb.append(str2);
+        return sb.toString();
     }
 }

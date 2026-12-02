@@ -1,18 +1,16 @@
 package defpackage;
+public abstract class mx5 extends wh0 {
+    static {
+        ii6.a(mx5.class);
+    }
 
-import androidx.recyclerview.widget.RecyclerView;
-public abstract class mx5 extends kx5 {
-    public byte e;
-
-    @Override
-    public final int f(RecyclerView recyclerView, zc9 zc9Var) {
-        byte b;
-        n9b n9bVar = (n9b) this;
-        if (zc9Var.f == 3) {
-            b = 0;
-        } else {
-            b = n9bVar.e;
+    public static byte[] d(String str) {
+        byte[] bArr = new byte[4];
+        if (str != null) {
+            for (int i = 0; i < Math.min(4, str.length()); i++) {
+                bArr[i] = (byte) str.charAt(i);
+            }
         }
-        return kx5.m(b, 0);
+        return bArr;
     }
 }

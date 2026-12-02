@@ -1,71 +1,66 @@
 package defpackage;
 
-import android.view.ViewTreeObserver;
-import android.widget.PopupWindow;
-public final class bd implements ViewTreeObserver.OnScrollChangedListener {
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class bd implements Runnable {
     public final byte a;
-    public final Object b;
+    public final pd b;
 
-    public bd(Object obj, byte b) {
+    public bd(pd pdVar, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = pdVar;
     }
 
     @Override
-    public final void onScrollChanged() {
-        boolean z;
-        bx5 bx5Var;
+    public final void run() {
         byte b = this.a;
-        boolean z2 = false;
-        Object obj = this.b;
+        pd pdVar = this.b;
         switch (b) {
             case 0:
-                hd hdVar = ((cd) obj).d;
-                if (hdVar.f != null && hdVar.w.getScrollY() > hdVar.x.getTop()) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                hdVar.i(0, z);
-                if (hdVar.u0 != null) {
-                    if (hdVar.w.getHeight() + hdVar.w.getScrollY() < hdVar.x.getBottom()) {
-                        z2 = true;
-                    }
-                }
-                hdVar.i(1, z2);
-                hdVar.w.invalidate();
+                pdVar.dismiss();
                 return;
             case 1:
-                ((tg4) obj).run();
-                return;
-            case 2:
-                hx5 hx5Var = (hx5) obj;
-                if (hx5Var.p0 != null && (bx5Var = hx5Var.m) != null && bx5Var.isShowing()) {
-                    int[] iArr = new int[2];
-                    hx5Var.p0.getLocationOnScreen(iArr);
-                    int i = iArr[0];
-                    int[] iArr2 = hx5Var.s0;
-                    if (i != iArr2[0] || iArr[1] != iArr2[1]) {
-                        iArr2[0] = i;
-                        iArr2[1] = iArr[1];
-                        hx5Var.R();
+                if (!pdVar.isShowing()) {
+                    try {
+                        pdVar.show();
+                        return;
+                    } catch (Exception unused) {
                         return;
                     }
-                    return;
                 }
                 return;
+            case 2:
+                try {
+                    pdVar.dismiss();
+                    return;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                    return;
+                }
             case 3:
-                iyc iycVar = (iyc) obj;
-                if (iycVar.i1) {
-                    iycVar.h0();
+                pdVar.dismiss();
+                return;
+            case 4:
+                pdVar.dismiss();
+                return;
+            case 5:
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                try {
+                    pdVar.dismiss();
+                    return;
+                } catch (Exception e2) {
+                    ve4.g(e2, true);
                     return;
                 }
-                return;
             default:
-                q0d q0dVar = (q0d) obj;
-                PopupWindow popupWindow = q0dVar.s;
-                if (popupWindow != null && popupWindow.isShowing()) {
-                    q0dVar.c();
+                pdVar.dismiss();
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    t31 Q = b41.b0(S).Q(2131624012, 36, pf6.M0(2131748295, null));
+                    Q.u = true;
+                    Q.j();
                     return;
                 }
                 return;

@@ -1,151 +1,109 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-public final class w51 implements Iterator {
-    public final byte a = 4;
-    public int b = 0;
-    public final int c;
-    public final Object d;
+import android.content.Context;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+public class w51 extends na6 {
+    private final Path M;
+    public final RectF N;
+    public x51 O;
+    public x51 P;
 
-    public w51(pnd pndVar) {
-        this.d = pndVar;
-        this.c = pndVar.size();
+    public w51(Context context) {
+        super(context, null);
+        this.M = new Path();
+        this.N = new RectF();
     }
 
     @Override
-    public final boolean hasNext() {
-        switch (this.a) {
-            case 0:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
-            case 1:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
-            case 2:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
-            case 3:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
-            case 4:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
-            default:
-                if (this.b < this.c) {
-                    return true;
-                }
-                return false;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.P != null && getMeasuredWidth() > 0) {
+            SpannableString spannableString = new SpannableString(" btn");
+            spannableString.setSpan(this.P, 1, spannableString.length(), 33);
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(TextUtils.ellipsize(getText(), getPaint(), (((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - this.P.a()) - ol.M(4.0f), TextUtils.TruncateAt.END));
+            spannableStringBuilder.append((CharSequence) spannableString);
+            setText(spannableStringBuilder);
+            this.P = null;
         }
     }
 
     @Override
-    public final Object next() {
-        byte b = this.a;
-        int i = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                int i2 = this.b;
-                if (i2 < i) {
-                    this.b = i2 + 1;
-                    return Byte.valueOf(((z51) obj).m(i2));
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        x51 x51Var;
+        Runnable runnable;
+        x51 x51Var2;
+        Layout layout;
+        int action = motionEvent.getAction();
+        float x = motionEvent.getX() - getPaddingLeft();
+        int y = ((int) motionEvent.getY()) - getPaddingTop();
+        if ((getText() instanceof Spanned) && (layout = getLayout()) != null && y >= 0 && y < layout.getHeight()) {
+            int lineForVertical = layout.getLineForVertical(y);
+            Spanned spanned = (Spanned) getText();
+            x51[] x51VarArr = (x51[]) spanned.getSpans(layout.getLineStart(lineForVertical), layout.getLineEnd(lineForVertical), x51.class);
+            for (int i = 0; i < x51VarArr.length; i++) {
+                x51Var = x51VarArr[i];
+                layout.getSelectionPath(spanned.getSpanStart(x51Var), spanned.getSpanEnd(x51Var), this.M);
+                Path path = this.M;
+                RectF rectF = this.N;
+                path.computeBounds(rectF, true);
+                if (rectF.contains(x, y)) {
+                    break;
                 }
-                a95.m();
-                return null;
-            case 1:
-                try {
-                    int i3 = this.b;
-                    this.b = i3 + 1;
-                    return Byte.valueOf(((pnd) obj).j(i3));
-                } catch (IndexOutOfBoundsException e) {
-                    throw new NoSuchElementException(e.getMessage());
-                }
-            case 2:
-                int i4 = this.b;
-                if (i4 < i) {
-                    this.b = i4 + 1;
-                    return Byte.valueOf(((j5e) obj).i(i4));
-                }
-                a95.m();
-                return null;
-            case 3:
-                int i5 = this.b;
-                if (i5 < i) {
-                    this.b = i5 + 1;
-                    return Byte.valueOf(((zke) obj).i(i5));
-                }
-                a95.m();
-                return null;
-            case 4:
-                int i6 = this.b;
-                if (i6 < i) {
-                    this.b = i6 + 1;
-                    return Byte.valueOf(((bte) obj).k(i6));
-                }
-                a95.m();
-                return null;
-            default:
-                int i7 = this.b;
-                if (i7 < i) {
-                    this.b = i7 + 1;
-                    return Byte.valueOf(((fof) obj).i(i7));
-                }
-                a95.m();
-                return null;
+            }
         }
-    }
-
-    @Override
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+        x51Var = null;
+        if (action == 0) {
+            this.O = x51Var;
+            if (x51Var != null) {
+                t51 t51Var = x51Var.e;
+                if (t51Var == null) {
+                    t51Var = new t51(this);
+                    x51Var.e = t51Var;
+                }
+                t51Var.c(true);
+                return true;
+            }
+        } else if (action != 1 && action != 3) {
+            if (action == 2 && (x51Var2 = this.O) != null && x51Var2 != x51Var) {
+                t51 t51Var2 = x51Var2.e;
+                if (t51Var2 == null) {
+                    t51Var2 = new t51(this);
+                    x51Var2.e = t51Var2;
+                }
+                t51Var2.c(false);
+                this.O = null;
+            }
+        } else {
+            x51 x51Var3 = this.O;
+            if (x51Var3 != null) {
+                t51 t51Var3 = x51Var3.e;
+                if (t51Var3 == null) {
+                    t51Var3 = new t51(this);
+                    x51Var3.e = t51Var3;
+                }
+                t51Var3.c(false);
+                if (action == 1 && (runnable = this.O.d) != null) {
+                    runnable.run();
+                }
+            }
+            this.O = null;
         }
+        if (this.O == null && !super.onTouchEvent(motionEvent)) {
+            return false;
+        }
+        return true;
     }
 
-    public w51(j5e j5eVar) {
-        this.d = j5eVar;
-        this.c = j5eVar.j();
-    }
-
-    public w51(zke zkeVar) {
-        this.d = zkeVar;
-        this.c = zkeVar.k();
-    }
-
-    public w51(fof fofVar) {
-        this.d = fofVar;
-        this.c = fofVar.j();
-    }
-
-    public w51(bte bteVar) {
-        this.d = bteVar;
-        this.c = bteVar.i();
-    }
-
-    public w51(z51 z51Var) {
-        this.d = z51Var;
-        this.c = z51Var.size();
+    public w51(Context context, stb stbVar) {
+        super(context, stbVar);
+        this.M = new Path();
+        this.N = new RectF();
     }
 }

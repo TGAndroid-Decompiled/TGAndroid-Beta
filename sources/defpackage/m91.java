@@ -1,47 +1,70 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
-public final class m91 extends FragmentContextView {
-    public final byte X0 = 0;
-    public final e Y0;
+import java.util.HashSet;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class m91 implements RequestDelegate {
+    public final byte a;
+    public final ia1 b;
+    public final pd c;
+    public final HashSet d;
+    public final TLRPC.TL_inputGroupCallInviteMessage e;
+    public final boolean f;
 
-    public m91(y4c y4cVar, Context context, y4c y4cVar2) {
-        super(context, y4cVar2, null, false, null);
-        this.Y0 = y4cVar;
+    public m91(ia1 ia1Var, pd pdVar, HashSet hashSet, TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage, boolean z, byte b) {
+        this.a = b;
+        this.b = ia1Var;
+        this.c = pdVar;
+        this.d = hashSet;
+        this.e = tL_inputGroupCallInviteMessage;
+        this.f = z;
     }
 
     @Override
-    public final void setVisibility(int i) {
-        byte b = this.X0;
-        boolean z = false;
-        e eVar = this.Y0;
-        switch (b) {
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        switch (this.a) {
             case 0:
-                w91 w91Var = (w91) eVar;
-                bl3 bl3Var = w91Var.I;
-                FrameLayout frameLayout = w91Var.J;
-                if (i == 0) {
-                    z = true;
-                }
-                bl3Var.j(frameLayout, z, true);
+                final ia1 ia1Var = this.b;
+                ia1Var.getClass();
+                final pd pdVar = this.c;
+                final HashSet hashSet = this.d;
+                final TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage = this.e;
+                final boolean z = this.f;
+                ol.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        switch (r8) {
+                            case 0:
+                                ia1Var.i0(pdVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
+                                return;
+                            default:
+                                ia1Var.h0(pdVar, tLObject, hashSet, tL_inputGroupCallInviteMessage, z, tL_error);
+                                return;
+                        }
+                    }
+                });
                 return;
             default:
-                y4c y4cVar = (y4c) eVar;
-                bl3 bl3Var2 = y4cVar.V0;
-                FrameLayout frameLayout2 = y4cVar.G0;
-                if (i == 0) {
-                    z = true;
-                }
-                bl3Var2.j(frameLayout2, z, true);
+                final ia1 ia1Var2 = this.b;
+                final pd pdVar2 = this.c;
+                final HashSet hashSet2 = this.d;
+                final TLRPC.TL_inputGroupCallInviteMessage tL_inputGroupCallInviteMessage2 = this.e;
+                final boolean z2 = this.f;
+                ol.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        switch (r8) {
+                            case 0:
+                                ia1Var2.i0(pdVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
+                                return;
+                            default:
+                                ia1Var2.h0(pdVar2, tLObject, hashSet2, tL_inputGroupCallInviteMessage2, z2, tL_error);
+                                return;
+                        }
+                    }
+                });
                 return;
         }
-    }
-
-    public m91(w91 w91Var, Context context, w91 w91Var2, k91 k91Var, atb atbVar) {
-        super(context, w91Var2, k91Var, false, atbVar);
-        this.Y0 = w91Var;
     }
 }

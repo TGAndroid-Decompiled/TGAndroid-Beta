@@ -1,19 +1,17 @@
 package defpackage;
-public final class h01 {
-    public final String a;
-    public int b;
-    public int c;
-    public xz0 d;
-    public xz0 e;
-    public int f;
-    public long g;
-    public boolean h;
-    public byte[] i;
-    public int j;
 
-    public h01(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
+import java.util.Comparator;
+public final class h01 implements Comparator {
+    public final byte a;
+    public final Object b;
+
+    public h01(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final int compare(java.lang.Object r13, java.lang.Object r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h01.compare(java.lang.Object, java.lang.Object):int");
     }
 }

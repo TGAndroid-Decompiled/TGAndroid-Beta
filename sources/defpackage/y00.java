@@ -1,33 +1,32 @@
 package defpackage;
 
-import android.view.TextureView;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-public final class y00 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public boolean d;
-    public int e;
-    public int f;
-    public boolean g;
+import android.content.Context;
+public final class y00 implements ilb {
+    public final byte a;
+    public final Context b;
 
-    public final void a(TextureView textureView) {
-        TextureView textureView2 = (TextureView) this.a;
-        if (textureView2 != textureView) {
-            if (textureView2 != null) {
-                ViewParent parent = textureView2.getParent();
-                if (parent instanceof ViewGroup) {
-                    ((ViewGroup) parent).removeView((TextureView) this.a);
-                }
-                this.a = null;
-            }
-            this.d = false;
-            this.a = textureView;
-            dl3 dl3Var = (dl3) this.b;
-            if (dl3Var != null) {
-                dl3Var.a(textureView);
-            }
+    public y00(Context context, byte b) {
+        this.a = b;
+        this.b = context;
+    }
+
+    @Override
+    public final Object get() {
+        byte b = this.a;
+        Context context = this.b;
+        switch (b) {
+            case 0:
+                return g10.e(context);
+            case 1:
+                return new ie3(context, new cd3());
+            case 2:
+                return new ne3(context);
+            case 3:
+                return new ie3(context, new cd3());
+            case 4:
+                return new lf3(context, new xgf((byte) 13));
+            default:
+                return kc3.d(context);
         }
     }
 }

@@ -1,16 +1,17 @@
 package defpackage;
+public final class wa5 extends yd3 {
+    public final ed5 F;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class wa5 extends AnimatorListenerAdapter {
-    public final jc5 a;
-
-    public wa5(jc5 jc5Var) {
-        this.a = jc5Var;
+    public wa5(ed5 ed5Var) {
+        this.F = ed5Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        this.a.M2 = null;
+    public final void P(pd9 pd9Var) {
+        ed5 ed5Var = this.F;
+        ed5Var.F1.invalidate();
+        ed5Var.P3.invalidate();
+        ed5Var.b.invalidate();
+        ed5Var.A1();
     }
 }

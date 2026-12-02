@@ -1,14 +1,14 @@
 package defpackage;
 
-import java.nio.channels.WritableByteChannel;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 public interface cz0 {
-    void getBox(WritableByteChannel writableByteChannel);
+    Context getContext();
 
-    uw2 getParent();
+    RectF getRect();
 
-    long getSize();
+    void setDrawingFromOverlay(boolean z);
 
-    String getType();
-
-    void setParent(uw2 uw2Var);
+    float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2);
 }

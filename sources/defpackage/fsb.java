@@ -1,80 +1,54 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-import java.util.concurrent.CountDownLatch;
-import org.webrtc.Logging;
-import org.webrtc.ThreadUtils;
-import org.webrtc.VideoFrame;
-public final class fsb extends yoc implements TextureView.SurfaceTextureListener {
-    public gsb M;
-    public final Object N;
-    public boolean O;
-    public boolean P;
-    public int Q;
-    public int R;
-    public int S;
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.util.ArrayList;
+public class fsb extends Path {
+    public static ArrayList d;
+    public float a;
+    public final ArrayList b;
+    public int c;
 
-    public fsb(String str) {
-        super(str);
-        this.N = new Object();
+    private fsb() {
+        this.a = 0.0f;
+        this.b = new ArrayList(1);
+        this.c = 0;
     }
 
     @Override
-    public final void g(float f) {
-        boolean z;
-        synchronized (this.N) {
-            if (f == 0.0f) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.O = z;
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        RectF rectF;
+        ArrayList arrayList = d;
+        if (arrayList != null && arrayList.size() > 0) {
+            rectF = (RectF) d.remove(0);
+        } else {
+            rectF = new RectF();
         }
-        super.g(f);
-    }
-
-    @Override
-    public final void onFrame(VideoFrame videoFrame) {
-        synchronized (this.N) {
-            if (!this.O) {
-                if (this.Q != videoFrame.getRotatedWidth() || this.R != videoFrame.getRotatedHeight() || this.S != videoFrame.getRotation()) {
-                    Logging.d("TextureEglRenderer", this.b + ": " + ("Reporting frame resolution changed to " + videoFrame.getBuffer().getWidth() + "x" + videoFrame.getBuffer().getHeight() + " with rotation " + videoFrame.getRotation()));
-                    gsb gsbVar = this.M;
-                    if (gsbVar != null) {
-                        gsbVar.onFrameResolutionChanged(videoFrame.getBuffer().getWidth(), videoFrame.getBuffer().getHeight(), videoFrame.getRotation());
-                    }
-                    this.Q = videoFrame.getRotatedWidth();
-                    this.R = videoFrame.getRotatedHeight();
-                    this.S = videoFrame.getRotation();
-                }
-            }
+        rectF.set(f, f2, f3, f4);
+        this.b.add(rectF);
+        this.c++;
+        super.addRect(f, f2, f3, f4, direction);
+        if (f4 > this.a) {
+            this.a = f4;
         }
-        super.onFrame(videoFrame);
     }
 
     @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        ThreadUtils.checkIsOnMainThread();
-        a(surfaceTexture, false);
+    public final void reset() {
+        super.reset();
+        ArrayList arrayList = d;
+        ArrayList arrayList2 = this.b;
+        if (arrayList == null) {
+            arrayList = new ArrayList(arrayList2.size());
+            d = arrayList;
+        }
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        this.c = 0;
+        this.a = 0.0f;
     }
 
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        ThreadUtils.checkIsOnMainThread();
-        CountDownLatch countDownLatch = new CountDownLatch(1);
-        f(new to3(countDownLatch, (byte) 1), false);
-        ThreadUtils.awaitUninterruptibly(countDownLatch);
-        return true;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        ThreadUtils.checkIsOnMainThread();
-        Logging.d("TextureEglRenderer", this.b + ": " + ("surfaceChanged: size: " + i + "x" + i2));
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    public fsb(int i) {
+        this();
     }
 }

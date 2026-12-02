@@ -1,17 +1,15 @@
 package defpackage;
-public final class e4e implements hv7 {
-    public static final e4e a = new Object();
+public abstract class e4e {
+    public static final x3e a;
+    public static final x3e b;
 
     static {
-        psb.z(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, new nhd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
+        x3e x3eVar = null;
+        try {
+            x3eVar = (x3e) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        a = x3eVar;
+        b = new Object();
     }
 }

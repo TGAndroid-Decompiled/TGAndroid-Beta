@@ -1,26 +1,27 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.util.Log;
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.content.res.XmlResourceParser;
+import android.util.AttributeSet;
+import android.util.Xml;
+import org.xmlpull.v1.XmlPullParserException;
 public abstract class ko2 {
-    public static final d23 a = new d23("CommonUtils", "", (byte) 1);
+    public static final ThreadLocal a = new ThreadLocal();
 
-    public static String a(Context context) {
-        try {
-            return String.valueOf(context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode);
-        } catch (PackageManager.NameNotFoundException e) {
-            String concat = "Exception thrown when trying to get app version ".concat(e.toString());
-            d23 d23Var = a;
-            if (Log.isLoggable(d23Var.b, 6)) {
-                String str = d23Var.c;
-                if (str != null) {
-                    concat = str.concat(concat);
-                }
-                Log.e("CommonUtils", concat);
-                return "";
+    public static ColorStateList a(Resources resources, XmlResourceParser xmlResourceParser, Resources.Theme theme) {
+        int next;
+        AttributeSet asAttributeSet = Xml.asAttributeSet(xmlResourceParser);
+        do {
+            next = xmlResourceParser.next();
+            if (next == 2) {
+                return b(resources, xmlResourceParser, asAttributeSet, theme);
             }
-            return "";
-        }
+        } while (next != 1);
+        throw new XmlPullParserException("No start tag found");
+    }
+
+    public static android.content.res.ColorStateList b(android.content.res.Resources r33, android.content.res.XmlResourceParser r34, android.util.AttributeSet r35, android.content.res.Resources.Theme r36) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ko2.b(android.content.res.Resources, android.content.res.XmlResourceParser, android.util.AttributeSet, android.content.res.Resources$Theme):android.content.res.ColorStateList");
     }
 }

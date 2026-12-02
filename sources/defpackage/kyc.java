@@ -1,27 +1,35 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
 public final class kyc implements Runnable {
     public final byte a;
-    public final myc b;
+    public final WalletEngine2 b;
+    public final jic c;
+    public final TL_wallet.walletTransaction d;
+    public final String e;
 
-    public kyc(myc mycVar, byte b) {
+    public kyc(WalletEngine2 walletEngine2, jic jicVar, TL_wallet.walletTransaction wallettransaction, String str, byte b) {
         this.a = b;
-        this.b = mycVar;
+        this.b = walletEngine2;
+        this.c = jicVar;
+        this.d = wallettransaction;
+        this.e = str;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        myc mycVar = this.b;
+        String str = this.e;
+        TL_wallet.walletTransaction wallettransaction = this.d;
+        jic jicVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, mycVar.getResourceProvider(), mycVar.getParentActivity());
-                alertDialog$Builder.a.U = ue6.M0(2131742762, null);
-                m00.u(null, 2131747545, alertDialog$Builder, null);
+                walletEngine2.lambda$emulateRotateKey$32(jicVar, wallettransaction, str);
                 return;
             default:
-                mycVar.d0();
+                walletEngine2.lambda$previewTonConnect$1(jicVar, wallettransaction, str);
                 return;
         }
     }

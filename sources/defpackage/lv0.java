@@ -1,38 +1,40 @@
 package defpackage;
-public final class lv0 implements Runnable {
-    public final byte a;
-    public final mv0 b;
 
-    public lv0(mv0 mv0Var, byte b) {
-        this.a = b;
-        this.b = mv0Var;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Wallet.c;
+public final class lv0 implements jic {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+
+    public lv0(s0d s0dVar, c cVar, TLRPC.User user, String str) {
+        this.a = (byte) 18;
+        this.b = s0dVar;
+        this.c = cVar;
+        this.e = user;
+        this.d = str;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        mv0 mv0Var = this.b;
-        switch (b) {
-            case 0:
-                yv0 yv0Var = mv0Var.e;
-                cw0 cw0Var = yv0Var.R;
-                if (cw0Var != null) {
-                    yv0Var.h = false;
-                    cw0Var.B(false, null);
-                    return;
-                }
-                return;
-            case 1:
-                yv0 yv0Var2 = mv0Var.e;
-                cw0 cw0Var2 = yv0Var2.R;
-                if (cw0Var2 != null) {
-                    cw0Var2.G(!yv0Var2.canGoBack(), !yv0Var2.canGoForward());
-                    return;
-                }
-                return;
-            default:
-                y01.u(mv0Var.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
-                return;
-        }
+    public final void a(java.lang.Object r25, java.lang.Object r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lv0.a(java.lang.Object, java.lang.Object):void");
+    }
+
+    public lv0(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+    }
+
+    public lv0(Object obj, String str, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = str;
+        this.c = obj2;
+        this.e = obj3;
     }
 }

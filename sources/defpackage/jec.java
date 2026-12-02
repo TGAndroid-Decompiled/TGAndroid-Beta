@@ -1,54 +1,34 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.json.JSONObject;
-public final class jec {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final int d;
+import android.text.TextPaint;
+public final class jec extends gec {
+    public final int e;
+    public final psb f;
 
-    public jec(String str) {
-        int i;
-        this.a = str;
-        JSONObject jSONObject = new JSONObject(str);
-        this.b = jSONObject.optString("productId");
-        String optString = jSONObject.optString("type");
-        this.c = optString;
-        if (jSONObject.has("statusCode")) {
-            i = jSONObject.optInt("statusCode");
+    public jec(String str, int i, psb psbVar) {
+        super(str, (psb) null);
+        this.e = i;
+        this.f = psbVar;
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        int i = this.e;
+        if (i == 3) {
+            textPaint.setColor(xtb.w0(null, xtb.J6, false));
+        } else if (i == 2) {
+            textPaint.setColor(-1);
+        } else if (i == 1) {
+            textPaint.setColor(xtb.w0(null, xtb.Yc, false));
         } else {
-            i = 0;
+            textPaint.setColor(xtb.w0(null, xtb.Xc, false));
         }
-        this.d = i;
-        if (!TextUtils.isEmpty(optString)) {
-            jSONObject.optString("serializedDocid");
+        psb psbVar = this.f;
+        if (psbVar != null) {
+            psbVar.a(textPaint);
         } else {
-            te6.i("Product type cannot be empty.");
-            throw null;
+            textPaint.setUnderlineText(false);
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof jec)) {
-            return false;
-        }
-        return TextUtils.equals(this.a, ((jec) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("UnfetchedProduct{productId='");
-        sb.append(this.b);
-        sb.append("', productType='");
-        sb.append(this.c);
-        sb.append("', statusCode=");
-        return nm9.k(sb, this.d, "}");
     }
 }

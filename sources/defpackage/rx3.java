@@ -1,109 +1,107 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import java.util.ArrayList;
-public final class rx3 extends sx3 implements kr7 {
-    public final eu b;
-    public final px3 c;
-    public final by3 d;
-    public final qx3 e;
-    public final ox3 f;
-    public final ArrayList h;
-    public final ArrayList n;
-    public final iy3 r;
-
-    public rx3(iy3 iy3Var, Context context) {
-        super(context);
-        this.r = iy3Var;
-        this.f = new Object();
-        this.h = new ArrayList();
-        this.n = new ArrayList();
-        eu euVar = new eu((byte) 15, context, this);
-        this.b = euVar;
-        px3 px3Var = new px3(this);
-        this.c = px3Var;
-        euVar.setAdapter(px3Var);
-        qx3 qx3Var = new qx3(this);
-        this.e = qx3Var;
-        euVar.setLayoutManager(qx3Var);
-        euVar.i(new jr(this, (byte) 3));
-        euVar.setClipToPadding(true);
-        euVar.setVerticalScrollBarEnabled(false);
-        u uVar = new u(this, (byte) 22);
-        euVar.setOnTouchListener(new f8(this, uVar, (byte) 3));
-        euVar.setOnItemClickListener(uVar);
-        euVar.setOnScrollListener(new tp2(this, (byte) 7));
-        addView(euVar, vxe.d(-1, -1.0f, 119, 0.0f, 58.0f, 0.0f, 40.0f));
-        int i = iy3.y1;
-        by3 by3Var = new by3(context, iy3Var.H0);
-        this.d = by3Var;
-        by3Var.x = new o92(this, (byte) 22);
-        by3Var.a(2, false);
-        addView(by3Var, vxe.e(-1, -2, 48));
-    }
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+public final class rx3 extends ox3 {
+    public static final Paint e = new Paint(2);
+    public static final Rect f = new Rect();
+    public nx3 c;
+    public boolean d;
 
     @Override
-    public final void a(int i) {
-        px3 px3Var = this.c;
-        px3Var.H(false);
-        if (this.n.isEmpty() && TextUtils.isEmpty(this.r.h1)) {
-            px3Var.F();
+    public final boolean a() {
+        Bitmap[][] bitmapArr = sx3.f;
+        nx3 nx3Var = this.c;
+        if (bitmapArr[nx3Var.a][nx3Var.b] != null) {
+            return true;
         }
-        px3Var.G(null);
+        return false;
     }
 
     @Override
-    public final float b() {
-        View childAt;
-        int i = 0;
-        while (true) {
-            eu euVar = this.b;
-            if (i < euVar.getChildCount()) {
-                Object tag = euVar.getChildAt(i).getTag();
-                if ((tag instanceof Integer) && ((Integer) tag).intValue() == 34) {
-                    return Math.max(0, childAt.getBottom());
-                }
-                i++;
+    public final void b() {
+        if (!a()) {
+            nx3 nx3Var = this.c;
+            sx3.i(nx3Var.a, nx3Var.b);
+        }
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        boolean z = this.d;
+        nx3 nx3Var = this.c;
+        if (!a()) {
+            sx3.i(nx3Var.a, nx3Var.b);
+            Paint paint = sx3.d;
+            paint.setColor(this.b);
+            Rect bounds2 = getBounds();
+            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
+            return;
+        }
+        if (this.a) {
+            Rect bounds3 = getBounds();
+            int centerX = bounds3.centerX();
+            int centerY = bounds3.centerY();
+            boolean z2 = this.a;
+            if (z2) {
+                i = sx3.c;
             } else {
-                return 0.0f;
+                i = sx3.b;
+            }
+            bounds = f;
+            bounds.left = centerX - (i / 2);
+            if (z2) {
+                i2 = sx3.c;
+            } else {
+                i2 = sx3.b;
+            }
+            bounds.right = (i2 / 2) + centerX;
+            if (z2) {
+                i3 = sx3.c;
+            } else {
+                i3 = sx3.b;
+            }
+            bounds.top = centerY - (i3 / 2);
+            if (z2) {
+                i4 = sx3.c;
+            } else {
+                i4 = sx3.b;
+            }
+            bounds.bottom = (i4 / 2) + centerY;
+        } else {
+            bounds = getBounds();
+        }
+        if (!canvas.quickReject(bounds.left, bounds.top, bounds.right, bounds.bottom, Canvas.EdgeType.AA)) {
+            if (z) {
+                canvas.save();
+                canvas.scale(-1.0f, 1.0f, bounds.centerX(), bounds.centerY());
+            }
+            canvas.drawBitmap(sx3.f[nx3Var.a][nx3Var.b], (Rect) null, bounds, e);
+            if (z) {
+                canvas.restore();
             }
         }
     }
 
     @Override
-    public final void c() {
-        float max = Math.max(0.0f, b());
-        this.d.setTranslationY(gl.M(10.0f) + max);
+    public final int getOpacity() {
+        return -2;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == or7.X0) {
-            this.c.H(true);
-        }
+    public final void setAlpha(int i) {
+        e.setAlpha(i);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        int i = iy3.y1;
-        or7.f(this.r.a).b(this, or7.X0);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        int i = iy3.y1;
-        or7.f(this.r.a).n(this, or7.X0);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3 = iy3.y1;
-        int i4 = this.r.s0;
-        setPadding(i4, 0, i4, gl.n);
-        super.onMeasure(i, i2);
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

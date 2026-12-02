@@ -1,6 +1,10 @@
 package defpackage;
-
-import java.util.Set;
 public interface j81 {
-    Set b();
+    void clear();
+
+    void dismiss();
+
+    void h(r71 r71Var, a81 a81Var, boolean z);
+
+    void w();
 }

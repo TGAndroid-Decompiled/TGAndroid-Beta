@@ -1,89 +1,35 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class of1 implements RequestDelegate {
-    public final byte a;
-    public final kg1 b;
+import android.app.Activity;
+import android.content.Context;
+public final class of1 extends sf1 {
+    public final byte K = 1;
+    public final lc9 L;
 
-    public of1(kg1 kg1Var, byte b) {
-        this.a = b;
-        this.b = kg1Var;
+    public of1(pf1 pf1Var, Activity activity, stb stbVar) {
+        super(activity, stbVar);
+        this.L = pf1Var;
+        this.a = true;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final kg1 kg1Var = this.b;
+    public final String getUsernameEditable() {
+        byte b = this.K;
+        lc9 lc9Var = this.L;
         switch (b) {
             case 0:
-                if (tLObject != null) {
-                    final TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults = (TLRPC.TL_channels_adminLogResults) tLObject;
-                    gl.d3(new Runnable() {
-                        @Override
-                        public final void run() {
-                            byte b2 = r3;
-                            TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults2 = tL_channels_adminLogResults;
-                            kg1 kg1Var2 = kg1Var;
-                            switch (b2) {
-                                case 0:
-                                    kg1Var2.V0(tL_channels_adminLogResults2);
-                                    return;
-                                default:
-                                    kg1Var2.W0(tL_channels_adminLogResults2);
-                                    return;
-                            }
-                        }
-                    });
-                    return;
-                }
-                return;
-            case 1:
-                kg1Var.getClass();
-                if (tLObject instanceof Vector) {
-                    ArrayList<T> arrayList = ((Vector) tLObject).objects;
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        if (arrayList.get(i) instanceof TLRPC.User) {
-                            arrayList2.add((TLRPC.User) arrayList.get(i));
-                        }
-                    }
-                    kg1Var.getMessagesController().j4(arrayList2, false);
-                    return;
-                }
-                return;
-            case 2:
-                kg1Var.getClass();
-                gl.d3(new l31(kg1Var, tLObject, (byte) 19));
-                return;
-            case 3:
-                if (tLObject != null) {
-                    final TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults2 = (TLRPC.TL_channels_adminLogResults) tLObject;
-                    gl.d3(new Runnable() {
-                        @Override
-                        public final void run() {
-                            byte b2 = r3;
-                            TLRPC.TL_channels_adminLogResults tL_channels_adminLogResults22 = tL_channels_adminLogResults2;
-                            kg1 kg1Var2 = kg1Var;
-                            switch (b2) {
-                                case 0:
-                                    kg1Var2.V0(tL_channels_adminLogResults22);
-                                    return;
-                                default:
-                                    kg1Var2.W0(tL_channels_adminLogResults22);
-                                    return;
-                            }
-                        }
-                    });
-                    return;
-                }
-                return;
+                return ((pf1) lc9Var).c.r;
             default:
-                gl.d3(new fv0(kg1Var, tL_error, tLObject, (byte) 16));
-                return;
+                l7 l7Var = ((hb2) lc9Var).c.i3.b;
+                if (l7Var == null) {
+                    return null;
+                }
+                return l7Var.getText().toString();
         }
+    }
+
+    public of1(hb2 hb2Var, Context context, stb stbVar) {
+        super(context, stbVar);
+        this.L = hb2Var;
     }
 }

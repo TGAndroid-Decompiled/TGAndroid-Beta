@@ -1,113 +1,69 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-public final class h32 extends x12 {
-    public eu J;
-    public int K;
-    public lr0 L;
-    public xy0 M;
-    public byte N;
-    public su2 O;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class h32 implements Runnable {
+    public final byte a;
+    public final r32 b;
+
+    public h32(r32 r32Var, byte b) {
+        this.a = b;
+        this.b = r32Var;
+    }
 
     @Override
-    public final void N(int i, int i2) {
-        int i3;
-        eu euVar = this.J;
-        xy0 xy0Var = this.M;
-        j22 j22Var = this.d;
-        if (j22Var.m()) {
-            this.N = (byte) 4;
-        } else if (j22Var.o()) {
-            this.N = (byte) 4;
-        } else {
-            this.N = (byte) 3;
+    public final void run() {
+        TLRPC.ChatFull N0;
+        TLRPC.Peer peer;
+        byte b = this.a;
+        r32 r32Var = this.b;
+        switch (b) {
+            case 0:
+                r32Var.J.O();
+                return;
+            case 1:
+                r32Var.d0();
+                return;
+            case 2:
+                if (!r32Var.g0) {
+                    TLRPC.TL_messages_prolongWebView tL_messages_prolongWebView = new TLRPC.TL_messages_prolongWebView();
+                    tL_messages_prolongWebView.bot = zg7.s1(r32Var.Q).o1(r32Var.L);
+                    tL_messages_prolongWebView.peer = zg7.s1(r32Var.Q).j1(r32Var.M);
+                    tL_messages_prolongWebView.query_id = r32Var.N;
+                    tL_messages_prolongWebView.silent = false;
+                    if (r32Var.O != 0) {
+                        dda.B(r32Var.Q);
+                        int i = r32Var.O;
+                        TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage = new TLRPC.TL_inputReplyToMessage();
+                        tL_inputReplyToMessage.reply_to_msg_id = i;
+                        tL_messages_prolongWebView.reply_to = tL_inputReplyToMessage;
+                        if (r32Var.P != 0) {
+                            tL_inputReplyToMessage.monoforum_peer_id = zg7.s1(r32Var.Q).j1(r32Var.P);
+                            tL_messages_prolongWebView.reply_to.flags |= 32;
+                        }
+                        tL_messages_prolongWebView.flags |= 1;
+                    } else if (r32Var.P != 0) {
+                        TLRPC.TL_inputReplyToMonoForum tL_inputReplyToMonoForum = new TLRPC.TL_inputReplyToMonoForum();
+                        tL_messages_prolongWebView.reply_to = tL_inputReplyToMonoForum;
+                        tL_inputReplyToMonoForum.monoforum_peer_id = zg7.s1(r32Var.Q).j1(r32Var.P);
+                        tL_messages_prolongWebView.flags |= 1;
+                    }
+                    if (r32Var.M < 0 && (N0 = zg7.s1(r32Var.Q).N0(-r32Var.M)) != null && (peer = N0.default_send_as) != null) {
+                        tL_messages_prolongWebView.send_as = zg7.s1(r32Var.Q).m1(peer);
+                        tL_messages_prolongWebView.flags |= 8192;
+                    }
+                    ConnectionsManager.getInstance(r32Var.Q).sendRequest(tL_messages_prolongWebView, new ff(r32Var, (byte) 11));
+                    return;
+                }
+                return;
+            case 3:
+                r32Var.d.q1(r32Var, 0);
+                r32Var.J.l(false, false);
+                System.currentTimeMillis();
+                return;
+            default:
+                r32Var.J.l(true, false);
+                return;
         }
-        ((FrameLayout.LayoutParams) getLayoutParams()).topMargin = j22Var.N0();
-        int M = ((i - gl.M(12.0f)) - gl.M(10.0f)) / this.N;
-        if (this.K != M) {
-            this.K = M;
-            xy0Var.f();
-        }
-        this.L.x1(Math.max(1, ((this.N - 1) * gl.M(5.0f)) + (M * this.N)));
-        ((ArrayList) xy0Var.e).size();
-        j22Var.N0();
-        if (j22Var.l()) {
-            i3 = (int) (i2 / 3.5f);
-        } else {
-            i3 = (i2 / 5) << 1;
-        }
-        int M2 = i3 - gl.M(52.0f);
-        if (M2 < 0) {
-            M2 = 0;
-        }
-        if (euVar.getPaddingTop() != M2) {
-            euVar.setPadding(gl.M(6.0f), M2, gl.M(6.0f), gl.M(48.0f));
-        }
-    }
-
-    @Override
-    public final void T(x12 x12Var) {
-        try {
-            this.d.h2.getTitleTextView().setBuildFullLayout(true);
-        } catch (Exception unused) {
-        }
-        setHeaderTitle(ue6.M0(2131745378, null));
-        this.L.g1(0, 0);
-    }
-
-    @Override
-    public final void V() {
-        this.J.C0(0);
-    }
-
-    @Override
-    public int getCurrentItemTop() {
-        eu euVar = this.J;
-        if (euVar.getChildCount() <= 0) {
-            euVar.setTopGlowOffset(euVar.getPaddingTop());
-            return Integer.MAX_VALUE;
-        }
-        View childAt = euVar.getChildAt(0);
-        eb9 eb9Var = (eb9) euVar.H(childAt);
-        int top = childAt.getTop();
-        int M = gl.M(7.0f);
-        if (top < gl.M(7.0f) || eb9Var == null || eb9Var.b() != 0) {
-            top = M;
-        }
-        euVar.setTopGlowOffset(top);
-        return top;
-    }
-
-    @Override
-    public int getFirstOffset() {
-        return gl.M(56.0f) + getListTopPadding();
-    }
-
-    @Override
-    public int getListTopPadding() {
-        return this.J.getPaddingTop();
-    }
-
-    @Override
-    public final void j(ArrayList arrayList) {
-        arrayList.add(this.J);
-    }
-
-    @Override
-    public final int q() {
-        return 1;
-    }
-
-    public void setDelegate(su2 su2Var) {
-        this.O = su2Var;
-    }
-
-    @Override
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        this.d.d.invalidate();
-        invalidate();
     }
 }

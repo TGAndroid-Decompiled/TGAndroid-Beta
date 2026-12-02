@@ -1,34 +1,29 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class fcd {
-    public final go a;
-    public final ga4 b;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class fcd extends bcd {
+    public final TaskCompletionSource h;
+    public final bcd n;
+    public final qad r;
 
-    public fcd(go goVar, ga4 ga4Var) {
-        this.a = goVar;
-        this.b = ga4Var;
+    public fcd(qad qadVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, bcd bcdVar) {
+        super(taskCompletionSource);
+        this.h = taskCompletionSource2;
+        this.n = bcdVar;
+        this.r = qadVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof fcd) {
-            fcd fcdVar = (fcd) obj;
-            if (s0f.a(this.a, fcdVar.a) && s0f.a(this.b, fcdVar.b)) {
-                return true;
+    @Override
+    public final void b() {
+        synchronized (this.r.f) {
+            qad qadVar = this.r;
+            TaskCompletionSource taskCompletionSource = this.h;
+            qadVar.e.add(taskCompletionSource);
+            taskCompletionSource.getTask().addOnCompleteListener(new jpb(qadVar, taskCompletionSource, false, (byte) 6));
+            if (this.r.l.getAndIncrement() > 0) {
+                this.r.b.b("Already connected to the service.", new Object[0]);
             }
-            return false;
+            qad.b(this.r, this.n);
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    public final String toString() {
-        zo4 zo4Var = new zo4(this);
-        zo4Var.a(this.a, "key");
-        zo4Var.a(this.b, "feature");
-        return zo4Var.toString();
     }
 }

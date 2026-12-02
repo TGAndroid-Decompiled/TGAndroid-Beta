@@ -1,20 +1,47 @@
 package defpackage;
-public final class agf {
-    public final jnf a;
-    public final yff b;
-    public final eff c;
-    public final glf d;
-    public final ulf e;
-    public final rlf f;
-    public final b3e g;
+public abstract class agf {
+    public static void a(int i, int i2) {
+        String a;
+        if (i >= 0 && i < i2) {
+            return;
+        }
+        if (i >= 0) {
+            if (i2 < 0) {
+                of6.i(dn9.k(i2, "negative size: "));
+                return;
+            }
+            a = ugf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        } else {
+            a = ugf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+        }
+        throw new IndexOutOfBoundsException(a);
+    }
 
-    public agf(df4 df4Var) {
-        this.a = (jnf) df4Var.a;
-        this.b = (yff) df4Var.b;
-        this.c = (eff) df4Var.c;
-        this.d = (glf) df4Var.d;
-        this.e = (ulf) df4Var.e;
-        this.f = (rlf) df4Var.f;
-        this.g = (b3e) df4Var.h;
+    public static void b(int i, int i2, int i3) {
+        String c;
+        if (i >= 0 && i2 >= i && i2 <= i3) {
+            return;
+        }
+        if (i >= 0 && i <= i3) {
+            if (i2 >= 0 && i2 <= i3) {
+                c = ugf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+            } else {
+                c = c(i2, i3, "end index");
+            }
+        } else {
+            c = c(i, i3, "start index");
+        }
+        throw new IndexOutOfBoundsException(c);
+    }
+
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return ugf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return ugf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        of6.i(dn9.k(i2, "negative size: "));
+        return null;
     }
 }

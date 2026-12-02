@@ -1,0 +1,91 @@
+package defpackage;
+
+import android.net.Uri;
+import j$.util.Objects;
+import java.util.Arrays;
+import java.util.UUID;
+public final class uw6 {
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final UUID a;
+    public final Uri b;
+    public final ns5 c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final js5 g;
+    public final byte[] h;
+
+    static {
+        String str = hic.a;
+        i = "0";
+        j = "1";
+        k = "2";
+        l = "3";
+        m = "4";
+        n = "5";
+        o = "6";
+        p = "7";
+    }
+
+    public uw6(tw6 tw6Var) {
+        boolean z;
+        byte[] bArr;
+        if (tw6Var.f && tw6Var.b == null) {
+            z = false;
+        } else {
+            z = true;
+        }
+        w2f.p(z);
+        UUID uuid = tw6Var.a;
+        uuid.getClass();
+        this.a = uuid;
+        this.b = tw6Var.b;
+        this.c = tw6Var.c;
+        this.d = tw6Var.d;
+        this.f = tw6Var.f;
+        this.e = tw6Var.e;
+        this.g = tw6Var.g;
+        byte[] bArr2 = tw6Var.h;
+        if (bArr2 != null) {
+            bArr = Arrays.copyOf(bArr2, bArr2.length);
+        } else {
+            bArr = null;
+        }
+        this.h = bArr;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof uw6)) {
+            return false;
+        }
+        uw6 uw6Var = (uw6) obj;
+        if (this.a.equals(uw6Var.a) && Objects.equals(this.b, uw6Var.b) && Objects.equals(this.c, uw6Var.c) && this.d == uw6Var.d && this.f == uw6Var.f && this.e == uw6Var.e && this.g.equals(uw6Var.g) && Arrays.equals(this.h, uw6Var.h)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i2;
+        int hashCode = this.a.hashCode() * 31;
+        Uri uri = this.b;
+        if (uri != null) {
+            i2 = uri.hashCode();
+        } else {
+            i2 = 0;
+        }
+        int hashCode2 = this.c.hashCode();
+        int hashCode3 = this.g.hashCode();
+        return Arrays.hashCode(this.h) + ((hashCode3 + ((((((((hashCode2 + ((hashCode + i2) * 31)) * 31) + (this.d ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.e ? 1 : 0)) * 31)) * 31);
+    }
+}

@@ -1,47 +1,102 @@
 package defpackage;
 
-import org.xmlpull.v1.XmlPullParser;
-public abstract class god {
-    public static final String[] a = {"Camera:MotionPhoto", "GCamera:MotionPhoto", "Camera:MicroVideo", "GCamera:MicroVideo"};
-    public static final String[] b = {"Camera:MotionPhotoPresentationTimestampUs", "GCamera:MotionPhotoPresentationTimestampUs", "Camera:MicroVideoPresentationTimestampUs", "GCamera:MicroVideoPresentationTimestampUs"};
-    public static final String[] c = {"Camera:MicroVideoOffset", "GCamera:MicroVideoOffset"};
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Log;
+public final class god extends c4 {
+    public static final Parcelable.Creator<god> CREATOR = new vkd((byte) 24);
+    public final zpd a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public static defpackage.bi2 a(java.lang.String r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.god.a(java.lang.String):bi2");
+    public god(zpd zpdVar, int i, int i2, int i3) {
+        this.a = zpdVar;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 
-    public static de9 b(XmlPullParser xmlPullParser, String str, String str2) {
-        long j;
-        lr5 p = or5.p();
-        String concat = str.concat(":Item");
-        String concat2 = str.concat(":Directory");
-        do {
-            xmlPullParser.next();
-            if (f9f.c(xmlPullParser, concat)) {
-                String concat3 = str2.concat(":Mime");
-                String concat4 = str2.concat(":Semantic");
-                String concat5 = str2.concat(":Length");
-                String concat6 = str2.concat(":Padding");
-                String a2 = f9f.a(xmlPullParser, concat3);
-                String a3 = f9f.a(xmlPullParser, concat4);
-                String a4 = f9f.a(xmlPullParser, concat5);
-                String a5 = f9f.a(xmlPullParser, concat6);
-                if (a2 != null && a3 != null) {
-                    long j2 = 0;
-                    if (a4 != null) {
-                        j = Long.parseLong(a4);
-                    } else {
-                        j = 0;
+    public final void b(ph1 ph1Var) {
+        zpd zpdVar = this.a;
+        int i = this.b;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        Log.w("ChannelEventParcelable", "Unknown type: " + i);
+                        return;
                     }
-                    if (a5 != null) {
-                        j2 = Long.parseLong(a5);
-                    }
-                    p.c(new yk7(a2, a3, j, j2));
-                } else {
-                    return de9.e;
+                    ph1Var.d(zpdVar);
+                    return;
                 }
+                ph1Var.c(zpdVar);
+                return;
             }
-        } while (!f9f.b(xmlPullParser, concat2));
-        return p.f();
+            ph1Var.b(zpdVar);
+            return;
+        }
+        ph1Var.a(zpdVar);
+    }
+
+    public final String toString() {
+        String str;
+        String str2;
+        String valueOf = String.valueOf(this.a);
+        int i = this.b;
+        if (i != 1) {
+            if (i != 2) {
+                if (i != 3) {
+                    if (i != 4) {
+                        str = Integer.toString(i);
+                    } else {
+                        str = "OUTPUT_CLOSED";
+                    }
+                } else {
+                    str = "INPUT_CLOSED";
+                }
+            } else {
+                str = "CHANNEL_CLOSED";
+            }
+        } else {
+            str = "CHANNEL_OPENED";
+        }
+        int i2 = this.c;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 != 2) {
+                    if (i2 != 3) {
+                        str2 = Integer.toString(i2);
+                    } else {
+                        str2 = "CLOSE_REASON_LOCAL_CLOSE";
+                    }
+                } else {
+                    str2 = "CLOSE_REASON_REMOTE_CLOSE";
+                }
+            } else {
+                str2 = "CLOSE_REASON_DISCONNECTED";
+            }
+        } else {
+            str2 = "CLOSE_REASON_NORMAL";
+        }
+        StringBuilder l = utb.l("ChannelEventParcelable[, channel=", valueOf, ", type=", str, ", closeReason=");
+        l.append(str2);
+        l.append(", appErrorCode=");
+        l.append(this.d);
+        l.append("]");
+        return l.toString();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.k(parcel, 2, this.a, i);
+        w4f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        w4f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        w4f.q(parcel, 5, 4);
+        parcel.writeInt(this.d);
+        w4f.s(parcel, r);
     }
 }

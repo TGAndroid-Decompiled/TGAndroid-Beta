@@ -1,64 +1,42 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class a02 extends tc0 {
-    public final byte e;
+import org.telegram.ui.Components.l;
+public final class a02 implements Runnable {
+    public final byte a;
+    public final l b;
+    public final e02 c;
 
-    public a02(byte b, Context context, boolean z) {
-        super(context, z);
-        this.e = b;
+    public a02(l lVar, e02 e02Var, byte b) {
+        this.a = b;
+        this.b = lVar;
+        this.c = e02Var;
     }
 
     @Override
-    public final void invalidate() {
-        switch (this.e) {
-            case 1:
-                if (sl5.c) {
-                    sl5.b.add(this);
-                    return;
-                } else {
-                    super.invalidate();
-                    return;
-                }
-            default:
-                super.invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int h;
-        switch (this.e) {
+    public final void run() {
+        byte b = this.a;
+        e02 e02Var = this.c;
+        l lVar = this.b;
+        switch (b) {
             case 0:
-                int i3 = this.a.n;
-                if (i3 == 0) {
-                    h = 0;
-                } else {
-                    h = pp1.h(i3, 1, 20, 24);
-                }
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(h), 1073741824), i2);
+                lVar.removeView(e02Var);
                 return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        switch (this.e) {
             case 1:
-                if (sl5.c) {
-                    sl5.b.add(this);
-                    return;
-                } else {
-                    super.invalidate(i, i2, i3, i4);
+                lVar.removeView(e02Var);
+                return;
+            case 2:
+                lVar.removeView(e02Var);
+                if (lVar.a == e02Var) {
+                    lVar.a = null;
                     return;
                 }
+                return;
             default:
-                super.invalidate(i, i2, i3, i4);
+                lVar.removeView(e02Var);
+                if (lVar.b == e02Var) {
+                    lVar.b = null;
+                    return;
+                }
                 return;
         }
     }

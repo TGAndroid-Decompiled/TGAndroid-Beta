@@ -1,92 +1,142 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-public final class i53 extends Drawable {
-    public final Drawable a;
-    public final RectF b = new RectF();
-    public final Paint c;
-    public final Paint d;
-    public int e;
-    public final int f;
-    public float g;
-    public boolean h;
-    public float i;
-    public float j;
-    public float k;
+import android.widget.FrameLayout;
+import org.telegram.ui.PhotoViewer;
+public final class i53 implements r53 {
+    public final byte a;
+    public final FrameLayout b;
 
-    public i53(Context context, int i, int i2) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.a = context.getDrawable(i);
-        this.f = i2;
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(gl.O(1.7f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setColor(-16777216);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        paint2.setStyle(style);
-        paint2.setStrokeWidth(gl.O(2.5f));
+    public i53(FrameLayout frameLayout, byte b) {
+        this.a = b;
+        this.b = frameLayout;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.h != z) {
-            this.h = z;
-            float f = 0.0f;
-            if (!z2) {
-                if (z) {
-                    f = 1.0f;
+    @Override
+    public final boolean a() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                k53 k53Var = (k53) frameLayout;
+                k53Var.d.invalidate();
+                return k53Var.f.j();
+            case 1:
+                p53 p53Var = (p53) frameLayout;
+                p53Var.e.invalidate();
+                return p53Var.h.j();
+            default:
+                jd8 jd8Var = ((kd8) frameLayout).a;
+                if (jd8Var != null) {
+                    PhotoViewer photoViewer = ((vf8) jd8Var).a;
+                    Drawable[] drawableArr = PhotoViewer.e9;
+                    return photoViewer.K();
                 }
-                this.g = f;
-            } else {
-                if (!z) {
-                    f = 1.0f;
-                }
-                this.g = f;
-            }
-            invalidateSelf();
+                return false;
         }
     }
 
     @Override
-    public final void draw(android.graphics.Canvas r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i53.draw(android.graphics.Canvas):void");
+    public final void b() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((k53) frameLayout).f.o();
+                return;
+            case 1:
+                ((p53) frameLayout).h.o();
+                return;
+            default:
+                ((kd8) frameLayout).b.o();
+                return;
+        }
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return this.a.getIntrinsicHeight();
+    public final void c() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((k53) frameLayout).f.a.g(1, true);
+                return;
+            case 1:
+                ((p53) frameLayout).h.a.g(1, true);
+                return;
+            default:
+                ((kd8) frameLayout).b.a.g(1, true);
+                return;
+        }
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return this.a.getIntrinsicWidth();
+    public final boolean d() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                k53 k53Var = (k53) frameLayout;
+                h53 h53Var = k53Var.f;
+                boolean m = h53Var.m(-90.0f);
+                h53Var.i();
+                k53Var.d.invalidate();
+                return m;
+            case 1:
+                p53 p53Var = (p53) frameLayout;
+                h53 h53Var2 = p53Var.h;
+                boolean m2 = h53Var2.m(-90.0f);
+                h53Var2.i();
+                p53Var.e.invalidate();
+                return m2;
+            default:
+                jd8 jd8Var = ((kd8) frameLayout).a;
+                if (jd8Var == null) {
+                    return false;
+                }
+                PhotoViewer photoViewer = ((vf8) jd8Var).a;
+                Drawable[] drawableArr = PhotoViewer.e9;
+                return photoViewer.L(-90.0f, false, null);
+        }
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final void e() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((k53) frameLayout).f.k();
+                return;
+            case 1:
+                ((p53) frameLayout).h.k();
+                return;
+            default:
+                ((kd8) frameLayout).b.k();
+                return;
+        }
     }
 
     @Override
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        super.setBounds(i, i2, i3, i4);
-        this.a.setBounds(i, i2, i3, i4);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void f(float f) {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((k53) frameLayout).f.setRotation(f);
+                return;
+            case 1:
+                ((p53) frameLayout).h.setRotation(f);
+                return;
+            default:
+                kd8 kd8Var = (kd8) frameLayout;
+                kd8Var.b.setRotation(f);
+                jd8 jd8Var = kd8Var.a;
+                if (jd8Var != null) {
+                    ((vf8) jd8Var).b(false);
+                    return;
+                }
+                return;
+        }
     }
 }

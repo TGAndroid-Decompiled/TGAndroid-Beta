@@ -1,41 +1,36 @@
 package defpackage;
 
-import android.util.SparseArray;
-import j$.util.Objects;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class ls2 {
-    public static final SparseArray e = new SparseArray();
-    public static final ArrayList f = new ArrayList();
-    public final int a;
-    public final boolean b;
-    public final int c;
-    public final boolean d;
+import android.os.StrictMode;
+import com.google.firebase.concurrent.ExecutorsRegistrar;
+import java.util.Collections;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+public final class ls2 implements f29 {
+    public final byte a;
 
-    public ls2(int i, int i2) {
-        if (i == -2) {
-            this.d = true;
-            i = -1;
-        }
-        this.a = i;
-        Integer valueOf = Integer.valueOf(i);
-        this.b = i2;
-        this.c = Objects.hash(0, valueOf, Integer.valueOf(i2));
+    public ls2(byte b) {
+        this.a = b;
     }
 
-    public final void a() {
-        if (e.indexOfKey(this.c) >= 0) {
-            return;
+    @Override
+    public final Object get() {
+        switch (this.a) {
+            case 0:
+                return Collections.EMPTY_SET;
+            case 1:
+                return ExecutorsRegistrar.a();
+            case 2:
+                f66 f66Var = ExecutorsRegistrar.a;
+                return new ag3(Executors.newFixedThreadPool(Math.max(2, Runtime.getRuntime().availableProcessors()), new p73("Firebase Lite", 0, new StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build())), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
+            case 3:
+                f66 f66Var2 = ExecutorsRegistrar.a;
+                return new ag3(Executors.newCachedThreadPool(new p73("Firebase Blocking", 11, null)), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
+            case 4:
+                f66 f66Var3 = ExecutorsRegistrar.a;
+                return Executors.newSingleThreadScheduledExecutor(new p73("Firebase Scheduler", 0, null));
+            case 5:
+            default:
+                return null;
         }
-        ArrayList arrayList = f;
-        if (arrayList.contains(Integer.valueOf(this.c))) {
-            return;
-        }
-        arrayList.add(Integer.valueOf(this.c));
-        Utilities.e.c(new od2(this, (byte) 16));
-    }
-
-    public final int hashCode() {
-        return this.c;
     }
 }

@@ -1,44 +1,64 @@
 package defpackage;
-public final class ic1 implements Runnable {
-    public final byte a;
-    public final lgb b;
+public final class ic1 extends zl0 {
+    public final byte s;
 
-    public ic1(lgb lgbVar, byte b) {
-        this.a = b;
-        this.b = lgbVar;
+    public ic1(int i, stb stbVar) {
+        super(i, stbVar);
+        this.s = (byte) 2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        lgb lgbVar = this.b;
-        switch (b) {
-            case 0:
-                lgbVar.n();
-                return;
-            case 1:
-                lgbVar.K0 = false;
-                lgbVar.L0 = Integer.MIN_VALUE;
-                lgbVar.invalidate();
-                lgbVar.S0.setVisibility(0);
-                lgbVar.T0.setVisibility(0);
-                return;
-            default:
-                vgb vgbVar = lgbVar.S1;
-                kgb kgbVar = vgbVar.Y0;
-                if (kgbVar != null) {
-                    kgbVar.P = false;
-                    kgbVar.b();
-                    kgb kgbVar2 = vgbVar.Y0;
-                    kgbVar2.m(0L);
-                    pxb pxbVar = kgbVar2.G;
-                    if (pxbVar != null) {
-                        pxbVar.setProgress(0L);
-                        return;
-                    }
-                    return;
+    public final int V() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 117440511;
                 }
-                return;
+                return 285212672;
+            default:
+                return super.V();
         }
+    }
+
+    @Override
+    public final boolean c() {
+        switch (this.s) {
+            case 0:
+            case 1:
+                return true;
+            default:
+                return super.c();
+        }
+    }
+
+    @Override
+    public final int v0() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 301989887;
+                }
+                return 536870912;
+            default:
+                return super.v0();
+        }
+    }
+
+    @Override
+    public final int x1() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 83886079;
+                }
+                return 536870912;
+            default:
+                return super.x1();
+        }
+    }
+
+    public ic1(stb stbVar, int i, float f, byte b) {
+        super(stbVar, i, f);
+        this.s = b;
     }
 }

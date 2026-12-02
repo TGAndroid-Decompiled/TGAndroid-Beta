@@ -1,85 +1,138 @@
 package defpackage;
 
-import android.graphics.Matrix;
-import android.graphics.Shader;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
-public final class ic5 {
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public Shader g;
-    public final byte i;
-    public float a = -1.0f;
-    public float b = -1.0f;
-    public final Matrix h = new Matrix();
+import org.telegram.tgnet.TLRPC;
+public final class ic5 extends spe {
+    public final ed5 a;
 
-    public ic5(int i) {
-        this.i = i;
+    public ic5(ed5 ed5Var) {
+        this.a = ed5Var;
     }
 
-    public final void a() {
-        byte b = this.i;
-        if (jc5.c1(b)) {
-            this.a = rw6.d(Utilities.b.nextInt(100), 0.2f, 100.0f, 0.85f);
-            this.b = 1.0f;
-        } else if (b == 1) {
-            SecureRandom secureRandom = Utilities.b;
-            this.a = rw6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.2f);
-            this.b = rw6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.7f);
-        } else {
-            SecureRandom secureRandom2 = Utilities.b;
-            this.a = m00.B(secureRandom2.nextInt(100), 100.0f, 0.2f, 0.8f);
-            this.b = secureRandom2.nextInt(100) / 100.0f;
-        }
+    @Override
+    public final boolean a(int i, int i2) {
+        return true;
     }
 
-    public final void b(int i, int i2, int i3, long j, float f) {
-        float f2;
-        if (this.g == null) {
-            return;
-        }
-        float f3 = this.e;
-        if (f3 == 0.0f || this.f >= f3) {
-            this.e = Utilities.b.nextInt(200) + 1500;
-            this.f = 0.0f;
-            if (this.a == -1.0f) {
-                a();
+    @Override
+    public final boolean b(int i, int i2) {
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        ed5 ed5Var = this.a;
+        zc5 zc5Var = ed5Var.E1;
+        int i8 = zc5Var.x;
+        if (i8 >= 0) {
+            if (i == ed5Var.S4) {
+                if (i2 != i8) {
+                    if (i2 != i8) {
+                        return false;
+                    }
+                }
+                return true;
+            } else if (i2 == i8) {
+                return false;
             }
-            this.c = this.a;
-            this.d = this.b;
-            a();
         }
-        float f4 = (float) j;
-        float f5 = 1.0f;
-        float f6 = (f4 * 0.02f * f) + (f4 * 1.0f) + this.f;
-        this.f = f6;
-        float f7 = this.e;
-        if (f6 > f7) {
-            this.f = f7;
-            f6 = f7;
+        int i9 = zc5Var.y;
+        if (i9 >= 0) {
+            if (i == ed5Var.f5) {
+                if (i2 != i9) {
+                    if (i2 != i9) {
+                        return false;
+                    }
+                }
+                return true;
+            } else if (i2 == i9) {
+                return false;
+            }
         }
-        float interpolation = q53.g.getInterpolation(f6 / f7);
-        float f8 = i3;
-        float f9 = this.c;
-        float f10 = (((((this.a - f9) * interpolation) + f9) * f8) + i2) - 200.0f;
-        float f11 = this.d;
-        float f12 = (((((this.b - f11) * interpolation) + f11) * f8) + i) - 200.0f;
-        byte b = this.i;
-        if (!jc5.c1(b)) {
-            if (b == 1) {
-                f2 = 4.0f;
+        int i10 = zc5Var.E;
+        if (i10 >= 0) {
+            if (i == ed5Var.g5) {
+                if (i2 != i10) {
+                    if (i2 != i10) {
+                        return false;
+                    }
+                }
+                return true;
+            } else if (i2 == i10) {
+                return false;
+            }
+        }
+        int i11 = zc5Var.L;
+        if (i11 >= 0) {
+            if (i == ed5Var.R4) {
+                if (i2 != i11) {
+                    if (i2 != i11) {
+                        return false;
+                    }
+                }
+                return true;
+            } else if (i2 == i11) {
+                return false;
+            }
+        }
+        int i12 = zc5Var.K;
+        if (i12 >= 0) {
+            if (i == ed5Var.e5) {
+                if (i2 != i12) {
+                    if (i2 != i12) {
+                        return false;
+                    }
+                }
+                return true;
+            } else if (i2 == i12) {
+                return false;
+            }
+        }
+        int i13 = zc5Var.J;
+        if (i13 < 0 || i13 != i2 || i != ed5Var.d5) {
+            int i14 = ed5Var.y2 - 1;
+            int i15 = zc5Var.G - 1;
+            if (i == i14) {
+                if (i2 != i15) {
+                    return false;
+                }
+            } else if (i2 != i15) {
+                if (i2 >= zc5Var.H && i2 < zc5Var.I && i >= (i7 = ed5Var.b5) && i < ed5Var.c5) {
+                    return ((me2) ed5Var.u2.get(i - i7)).equals((me2) ed5Var.f2.get(i2 - zc5Var.H));
+                }
+                if (i2 >= zc5Var.d && i2 < zc5Var.e && i >= (i6 = ed5Var.T4) && i < ed5Var.U4) {
+                    TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) ed5Var.t2.get(i - i6);
+                    if (t87.B1(groupCallParticipant.peer) == t87.B1(((TLRPC.GroupCallParticipant) ed5Var.P2.g.get(i2 - zc5Var.d)).peer)) {
+                        if (i != i2 && groupCallParticipant.lastActiveDate != groupCallParticipant.active_date) {
+                            return false;
+                        }
+                    } else {
+                        return false;
+                    }
+                } else if (i2 >= zc5Var.f && i2 < zc5Var.h && i >= (i5 = ed5Var.V4) && i < ed5Var.W4) {
+                    return ((Long) ed5Var.v2.get(i - i5)).equals((Long) ed5Var.P2.j.get(i2 - zc5Var.f));
+                } else {
+                    if (i2 >= zc5Var.n && i2 < zc5Var.r && i >= (i4 = ed5Var.X4) && i < ed5Var.Y4) {
+                        return ((Long) ed5Var.w2.get(i - i4)).equals((Long) ed5Var.P2.m.get(i2 - zc5Var.n));
+                    }
+                    if (i2 >= zc5Var.s && i2 < zc5Var.w && i >= (i3 = ed5Var.Z4) && i < ed5Var.a5) {
+                        return ((Long) ed5Var.x2.get(i - i3)).equals((Long) ed5Var.P2.l.get(i2 - zc5Var.s));
+                    }
+                    return false;
+                }
             } else {
-                f2 = 2.5f;
+                return false;
             }
-            f5 = f2;
         }
-        float M = (gl.M(122.0f) / 400.0f) * f5;
-        Matrix matrix = this.h;
-        matrix.reset();
-        matrix.postTranslate(f10, f12);
-        matrix.postScale(M, M, f10 + 200.0f, f12 + 200.0f);
-        this.g.setLocalMatrix(matrix);
+        return true;
+    }
+
+    @Override
+    public final int c() {
+        return this.a.E1.G;
+    }
+
+    @Override
+    public final int d() {
+        return this.a.y2;
     }
 }

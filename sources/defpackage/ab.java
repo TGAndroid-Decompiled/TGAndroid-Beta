@@ -1,38 +1,69 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-public final class ab extends gdc {
-    public static final int b = 0;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+public final class ab extends Drawable {
+    public final byte a;
+    public final nqb b;
+    public final cb c;
 
-    static {
-        gdc.h(new gdc());
-    }
-
-    @Override
-    public final void b(android.view.View r27, defpackage.hdc r28, boolean r29, defpackage.qec r30, defpackage.vec r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ab.b(android.view.View, hdc, boolean, qec, vec):void");
-    }
-
-    @Override
-    public final boolean c(hdc hdcVar, hdc hdcVar2) {
-        if (hdcVar.I == hdcVar2.I && TextUtils.equals(hdcVar.n, hdcVar2.n)) {
-            return true;
+    public ab(cb cbVar, String str, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.c = cbVar;
+                this.b = new nqb(str, 14.0f, ol.o());
+                return;
+            default:
+                this.c = cbVar;
+                this.b = new nqb(str, 14.0f, ol.o());
+                return;
         }
-        return false;
     }
 
     @Override
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        return new bb(context, atbVar);
-    }
-
-    @Override
-    public final boolean e(hdc hdcVar, hdc hdcVar2) {
-        if (hdcVar.I == hdcVar2.I && TextUtils.isEmpty(hdcVar.n) == TextUtils.isEmpty(hdcVar2.n)) {
-            return true;
+    public final void draw(Canvas canvas) {
+        byte b = this.a;
+        cb cbVar = this.c;
+        nqb nqbVar = this.b;
+        switch (b) {
+            case 0:
+                int i = cbVar.s;
+                this.b.c(getBounds().centerX() - (nqbVar.c / 2.0f), getBounds().centerY(), 1.0f, i, canvas);
+                return;
+            default:
+                int i2 = cbVar.s;
+                this.b.c(getBounds().centerX() - (nqbVar.c / 2.0f), getBounds().centerY(), 1.0f, i2, canvas);
+                return;
         }
-        return false;
+    }
+
+    @Override
+    public final int getOpacity() {
+        byte b = this.a;
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    private final void a(int i) {
+    }
+
+    private final void b(int i) {
+    }
+
+    private final void c(ColorFilter colorFilter) {
+    }
+
+    private final void d(ColorFilter colorFilter) {
     }
 }

@@ -1,33 +1,24 @@
 package defpackage;
-
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class np7 implements RequestDelegate {
+public final class np7 implements Runnable {
     public final byte a;
-    public final hq7 b;
+    public final up7 b;
 
-    public np7(hq7 hq7Var, byte b) {
+    public np7(up7 up7Var, byte b) {
         this.a = b;
-        this.b = hq7Var;
+        this.b = up7Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        hq7 hq7Var = this.b;
+        up7 up7Var = this.b;
         switch (b) {
             case 0:
-                gl.d3(new cp7(hq7Var, tLObject, (byte) 3));
+                ol.u1(up7Var.h1);
                 return;
             default:
-                if (tLObject instanceof TLRPC.Updates) {
-                    hq7Var.getMessagesController().Y3((TLRPC.Updates) tLObject, false);
-                    return;
-                } else {
-                    hq7Var.getClass();
-                    return;
-                }
+                ol.F3(up7Var.i1.getEditText());
+                return;
         }
     }
 }

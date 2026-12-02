@@ -1,5 +1,5 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface skd extends IInterface {
+public abstract class skd {
+    private static boolean zzey = false;
+    protected int zzex;
 }

@@ -1,31 +1,18 @@
 package defpackage;
-
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class bi6 implements RequestDelegate {
+public enum bi6 implements hv7 {
+    LOG_ENVIRONMENT_UNKNOWN(0),
+    LOG_ENVIRONMENT_AUTOPUSH(1),
+    LOG_ENVIRONMENT_STAGING(2),
+    LOG_ENVIRONMENT_PROD(3);
+    
     public final byte a;
-    public final ki6 b;
-    public final String c;
 
-    public bi6(ki6 ki6Var, String str, byte b) {
-        this.a = b;
-        this.b = ki6Var;
-        this.c = str;
+    bi6(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        String str = this.c;
-        ki6 ki6Var = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new di6(ki6Var, tL_error, str, tLObject));
-                return;
-            default:
-                gl.d3(new di6(ki6Var, tL_error, tLObject, str));
-                return;
-        }
+    public final int a() {
+        return this.a;
     }
 }

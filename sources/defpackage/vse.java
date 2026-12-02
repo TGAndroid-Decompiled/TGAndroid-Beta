@@ -1,3 +1,3 @@
 package defpackage;
-public final class vse extends oae {
+public final class vse extends nbe {
 }

@@ -1,15 +1,17 @@
 package defpackage;
 
-import android.webkit.JavascriptInterface;
-public final class b5d {
-    public final c5d a;
+import org.telegram.tgnet.RequestTimeDelegate;
+public final class b5d implements RequestTimeDelegate {
+    public final d5d a;
+    public final c5d b;
 
-    public b5d(c5d c5dVar) {
-        this.a = c5dVar;
+    public b5d(d5d d5dVar, c5d c5dVar) {
+        this.a = d5dVar;
+        this.b = c5dVar;
     }
 
-    @JavascriptInterface
-    public void postEvent(String str, String str2) {
-        gl.d3(new vyc(this, str, (byte) 15));
+    @Override
+    public final void run(long j) {
+        ol.d3(new ebb(this.a, this.b, j, (byte) 15));
     }
 }

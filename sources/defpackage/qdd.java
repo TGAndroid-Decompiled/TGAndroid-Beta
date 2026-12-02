@@ -1,37 +1,16 @@
 package defpackage;
+public final class qdd {
+    public final yb6 a;
+    public final bb4[] b;
+    public final boolean c;
+    public final short d;
+    public final qe9 e;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.TimeUnit;
-public final class qdd implements bb8 {
-    public final BasePendingResult a;
-    public final TaskCompletionSource b;
-    public final cb8 c;
-
-    public qdd(BasePendingResult basePendingResult, TaskCompletionSource taskCompletionSource, cb8 cb8Var) {
-        this.a = basePendingResult;
-        this.b = taskCompletionSource;
-        this.c = cb8Var;
-    }
-
-    @Override
-    public final void a(Status status) {
-        if (status.b()) {
-            BasePendingResult basePendingResult = this.a;
-            TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-            x1f.j("Result has already been consumed.", !basePendingResult.j);
-            try {
-                if (!basePendingResult.d.await(0L, timeUnit)) {
-                    basePendingResult.e(Status.n);
-                }
-            } catch (InterruptedException unused) {
-                basePendingResult.e(Status.f);
-            }
-            x1f.j("Result is not ready.", basePendingResult.g());
-            this.b.setResult(this.c.J(basePendingResult.j()));
-            return;
-        }
-        this.b.setException(rwd.a(status));
+    public qdd(qe9 qe9Var, yb6 yb6Var, bb4[] bb4VarArr, boolean z, int i) {
+        this.e = qe9Var;
+        this.a = yb6Var;
+        this.b = bb4VarArr;
+        this.c = z;
+        this.d = i;
     }
 }

@@ -1,24 +1,17 @@
 package defpackage;
-public final class d96 implements Runnable {
-    public final byte a;
-    public final i96 b;
 
-    public d96(i96 i96Var, byte b) {
-        this.a = b;
-        this.b = i96Var;
+import android.content.Context;
+public final class d96 extends u39 {
+    public final g96 p1;
+
+    public d96(g96 g96Var, Context context, String str, String str2, String str3) {
+        super(context, str, str2, str3, false);
+        this.p1 = g96Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        i96 i96Var = this.b;
-        switch (b) {
-            case 0:
-                i96Var.b();
-                return;
-            default:
-                i96Var.c();
-                return;
-        }
+    public final void dismiss() {
+        super.dismiss();
+        this.p1.F = null;
     }
 }

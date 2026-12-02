@@ -1,19 +1,17 @@
 package defpackage;
+public final class uy2 implements rz2 {
+    public final jz2 a;
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.ServiceConfigurationError;
-public abstract class uy2 {
-    public static final Collection a;
+    public uy2(jz2 jz2Var) {
+        this.a = jz2Var;
+    }
 
-    static {
-        try {
-            Iterator it = Arrays.asList(new dk()).iterator();
-            it.getClass();
-            a = ida.a(new ou2(new jda(it, (byte) 1)));
-        } catch (Throwable th) {
-            throw new ServiceConfigurationError(th.getMessage(), th);
-        }
+    @Override
+    public final jz2 c() {
+        return this.a;
+    }
+
+    public final String toString() {
+        return "CoroutineScope(coroutineContext=" + this.a + ')';
     }
 }

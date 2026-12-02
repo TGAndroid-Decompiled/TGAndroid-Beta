@@ -1,62 +1,49 @@
 package defpackage;
+public final class y2b implements Runnable {
+    public final byte a;
+    public final a3b b;
 
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class y2b implements View.OnClickListener {
-    public final byte a = 1;
-    public final boolean[] b;
-    public final ohc c;
-    public final o51 d;
-    public final EditTextBoldCursor e;
-    public final yx0[] f;
-
-    public y2b(boolean[] zArr, ohc ohcVar, o51 o51Var, EditTextBoldCursor editTextBoldCursor, yx0[] yx0VarArr) {
-        this.b = zArr;
-        this.c = ohcVar;
-        this.d = o51Var;
-        this.e = editTextBoldCursor;
-        this.f = yx0VarArr;
+    public y2b(a3b a3bVar, byte b) {
+        this.a = b;
+        this.b = a3bVar;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        long j = 0;
-        yx0[] yx0VarArr = this.f;
-        EditTextBoldCursor editTextBoldCursor = this.e;
-        o51 o51Var = this.d;
-        ohc ohcVar = this.c;
-        boolean[] zArr = this.b;
+        a3b a3bVar = this.b;
         switch (b) {
             case 0:
-                if (!zArr[0]) {
-                    String obj = editTextBoldCursor.getText().toString();
-                    zArr[0] = true;
-                    o51Var.setLoading(true);
-                    if (!TextUtils.isEmpty(obj)) {
-                        j = Long.parseLong(obj);
-                    }
-                    ohcVar.a(Long.valueOf(j), new a3b(editTextBoldCursor, yx0VarArr, (byte) 2));
-                    return;
-                }
+                a3bVar.b();
+                return;
+            case 1:
+                a3bVar.a();
                 return;
             default:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    o51Var.setLoading(true);
-                    ohcVar.a(0L, new qxa(zArr, editTextBoldCursor, yx0VarArr, (byte) 7));
-                    return;
+                t31 t31Var = a3bVar.d;
+                c3b c3bVar = a3bVar.q;
+                y2b y2bVar = a3bVar.p;
+                t87 t87Var = a3bVar.b;
+                if (!a3bVar.l) {
+                    a3bVar.l = true;
+                    t87Var.f((int) a3bVar.k, a3bVar.c(), true);
+                    long j = c3bVar.g;
+                    int i = c3bVar.a;
+                    c3bVar.g = j + a3bVar.k;
+                    es7.f(i).k(223, new Object[0]);
+                    a3bVar.k = 0L;
+                    es7.f(i).k(104, Long.valueOf(t87.B0(t87Var.k)), Integer.valueOf(t87Var.e1()), t87Var.k.reactions);
                 }
+                if (!a3bVar.m) {
+                    a3bVar.m = true;
+                    a3bVar.f.b = 5000L;
+                    ol.r(y2bVar);
+                    ol.e3(y2bVar, 5000L);
+                    t31Var.k(true);
+                    t31Var.w = y2bVar;
+                }
+                a3bVar.e.b.setText(a3bVar.d());
                 return;
         }
-    }
-
-    public y2b(boolean[] zArr, ohc ohcVar, EditTextBoldCursor editTextBoldCursor, o51 o51Var, yx0[] yx0VarArr) {
-        this.b = zArr;
-        this.c = ohcVar;
-        this.e = editTextBoldCursor;
-        this.d = o51Var;
-        this.f = yx0VarArr;
     }
 }

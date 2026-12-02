@@ -1,12 +1,18 @@
 package defpackage;
 
-import java.io.File;
-public final class yq6 extends File {
-    @Override
-    public final boolean delete() {
-        if (r11.a) {
-            zd4.d("delete voice file");
-        }
-        return super.delete();
+import android.content.Context;
+import android.os.Handler;
+public final class yq6 {
+    public final Context a;
+    public boolean b;
+    public f43 c;
+    public short d;
+    public Handler e;
+    public o84 f;
+    public byte g;
+
+    public yq6(Context context) {
+        this.a = context;
+        this.c = new f43(context, (byte) 1);
     }
 }

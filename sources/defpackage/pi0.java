@@ -1,61 +1,38 @@
 package defpackage;
-
-import android.os.Parcel;
 public final class pi0 {
-    public byte a;
-    public Object b;
+    public static final byte[] e = new byte[1792];
+    public final CharSequence a;
+    public final int b;
+    public int c;
+    public char d;
 
-    public pi0(int i, Object obj) {
-        this.a = i;
-        this.b = obj;
+    static {
+        for (int i = 0; i < 1792; i++) {
+            e[i] = Character.getDirectionality(i);
+        }
     }
 
-    public final String a(qhf qhfVar) {
-        String str;
-        wsd wsdVar = (wsd) this.b;
-        byte b = this.a;
-        try {
-            if (wsdVar.E != null) {
-                lkd lkdVar = wsdVar.E;
-                String packageName = wsdVar.C.getPackageName();
-                if (b != 2) {
-                    if (b != 3) {
-                        if (b != 4) {
-                            if (b != 5) {
-                                if (b != 6) {
-                                    str = "QUERY_PRODUCT_DETAILS_ASYNC";
-                                } else {
-                                    str = "START_CONNECTION";
-                                }
-                            } else {
-                                str = "IS_FEATURE_SUPPORTED";
-                            }
-                        } else {
-                            str = "CONSUME_ASYNC";
-                        }
-                    } else {
-                        str = "ACKNOWLEDGE_PURCHASE";
-                    }
-                } else {
-                    str = "LAUNCH_BILLING_FLOW";
-                }
-                fsd fsdVar = new fsd(qhfVar);
-                pjd pjdVar = (pjd) lkdVar;
-                Parcel X = pjdVar.X();
-                X.writeString(packageName);
-                X.writeString(str);
-                int i = njd.a;
-                X.writeStrongBinder(fsdVar);
-                pjdVar.b.transact(1, X, null, 1);
-                X.recycle();
-                return "billingOverrideService.getBillingOverride";
-            }
-            throw null;
-        } catch (Exception e) {
-            wsdVar.F(95, 28, bud.p);
-            hrd.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
-            qhfVar.a(0);
-            return "billingOverrideService.getBillingOverride";
+    public pi0(CharSequence charSequence) {
+        this.a = charSequence;
+        this.b = charSequence.length();
+    }
+
+    public final byte a() {
+        CharSequence charSequence = this.a;
+        char charAt = charSequence.charAt(this.c - 1);
+        this.d = charAt;
+        boolean isLowSurrogate = Character.isLowSurrogate(charAt);
+        int i = this.c;
+        if (isLowSurrogate) {
+            int codePointBefore = Character.codePointBefore(charSequence, i);
+            this.c -= Character.charCount(codePointBefore);
+            return Character.getDirectionality(codePointBefore);
         }
+        this.c = i - 1;
+        char c = this.d;
+        if (c < 1792) {
+            return e[c];
+        }
+        return Character.getDirectionality(c);
     }
 }

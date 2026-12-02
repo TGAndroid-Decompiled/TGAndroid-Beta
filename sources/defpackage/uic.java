@@ -1,45 +1,24 @@
 package defpackage;
-public abstract class uic extends tic {
-    public a68[] a;
-    public String b;
-    public int c;
 
-    public uic(uic uicVar) {
-        this.a = null;
-        this.c = 0;
-        this.b = uicVar.b;
-        this.a = g1f.e(uicVar.a);
+import android.text.TextUtils;
+import java.util.regex.Pattern;
+public final class uic {
+    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
+    public static uic c;
+    public final lhe a;
+
+    public uic(lhe lheVar) {
+        this.a = lheVar;
     }
 
-    public a68[] getPathData() {
-        return this.a;
-    }
-
-    public String getPathName() {
-        return this.b;
-    }
-
-    public void setPathData(a68[] a68VarArr) {
-        if (!g1f.a(this.a, a68VarArr)) {
-            this.a = g1f.e(a68VarArr);
-            return;
-        }
-        a68[] a68VarArr2 = this.a;
-        for (int i = 0; i < a68VarArr.length; i++) {
-            a68VarArr2[i].a = a68VarArr[i].a;
-            int i2 = 0;
-            while (true) {
-                float[] fArr = a68VarArr[i].b;
-                if (i2 < fArr.length) {
-                    a68VarArr2[i].b[i2] = fArr[i2];
-                    i2++;
-                }
+    public final boolean a(fb0 fb0Var) {
+        if (!TextUtils.isEmpty(fb0Var.c)) {
+            this.a.getClass();
+            if (fb0Var.f + fb0Var.e < (System.currentTimeMillis() / 1000) + 3600) {
+                return true;
             }
+            return false;
         }
-    }
-
-    public uic() {
-        this.a = null;
-        this.c = 0;
+        return true;
     }
 }

@@ -1,8 +1,12 @@
 package defpackage;
-public abstract class cad {
-    public static final int a = 0;
+public final class cad {
+    public final int a;
+    public final byte[] b;
+    public final boolean c;
 
-    static {
-        cad.class.getClassLoader();
+    public cad(int i, boolean z, byte[] bArr) {
+        this.a = i;
+        this.b = bArr;
+        this.c = z;
     }
 }

@@ -1,10 +1,10 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class g8c extends FrameLayout {
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+import org.telegram.tgnet.tl.TL_wallet;
+public final class g8c extends TL_wallet.walletTransaction {
+    public final TL_wallet.walletTransaction a;
+
+    public g8c(TL_wallet.walletTransaction wallettransaction) {
+        this.a = wallettransaction;
     }
 }

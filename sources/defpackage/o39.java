@@ -1,96 +1,97 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class o39 extends cc9 {
-    public final j49 c;
+import android.animation.ValueAnimator;
+public final class o39 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final q39 b;
 
-    public o39(j49 j49Var) {
-        this.c = j49Var;
+    public o39(q39 q39Var, byte b) {
+        this.a = b;
+        this.b = q39Var;
     }
 
     @Override
-    public final int b() {
-        return this.c.s;
-    }
-
-    @Override
-    public final int d(int i) {
-        j49 j49Var = this.c;
-        s39 s39Var = (s39) j49Var.n.get(j49Var.f(i));
-        if (s39Var.b != null && i == s39Var.d) {
-            return 0;
-        }
-        return 1;
-    }
-
-    @Override
-    public final void t(zc9 zc9Var, int i) {
-        String str;
-        int i2;
-        j49 j49Var = this.c;
-        s39 s39Var = (s39) j49Var.n.get(j49Var.f(i));
-        int i3 = zc9Var.f;
-        View view = zc9Var.a;
-        int i4 = 1;
-        int i5 = 0;
-        if (i3 == 0) {
-            r39 r39Var = (r39) view;
-            String str2 = s39Var.b;
-            if (j49Var.x || s39Var.a != 2) {
-                i4 = 0;
-            }
-            TextView textView = r39Var.b;
-            TextView textView2 = r39Var.a;
-            if (str2 != null) {
-                str = str2.replace('\n', ' ');
-            } else {
-                str = null;
-            }
-            textView2.setText(str);
-            textView2.setTextColor(r39Var.c.y);
-            if (i4 != 0) {
-                i2 = 0;
-            } else {
-                i2 = 8;
-            }
-            textView.setVisibility(i2);
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
-            int M = gl.M(15.0f);
-            if (i4 != 0) {
-                i5 = gl.M(6.0f) + gl.M(20.0f) + gl.M(12.0f) + ((int) Math.ceil(textView.getPaint().measureText(textView.getText().toString())));
-            }
-            int i6 = M + i5;
-            if (layoutParams.rightMargin != i6) {
-                layoutParams.rightMargin = i6;
-                textView2.setLayoutParams(layoutParams);
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        q39 q39Var = this.b;
+        switch (b) {
+            case 0:
+                q39Var.p = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mh3 mh3Var = q39Var.H;
+                if (mh3Var != null) {
+                    mh3Var.invalidate();
+                    return;
+                }
                 return;
-            }
-            return;
+            case 1:
+                q39Var.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mh3 mh3Var2 = q39Var.H;
+                if (mh3Var2 != null) {
+                    mh3Var2.invalidate();
+                    return;
+                }
+                return;
+            case 2:
+                q39Var.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mh3 mh3Var3 = q39Var.H;
+                if (mh3Var3 != null) {
+                    mh3Var3.invalidate();
+                    return;
+                }
+                return;
+            case 3:
+                q39Var.getClass();
+                q39Var.e(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                mh3 mh3Var4 = q39Var.H;
+                if (mh3Var4 != null) {
+                    mh3Var4.invalidate();
+                    return;
+                }
+                return;
+            case 4:
+                q39Var.getClass();
+                q39Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                q39Var.F = true;
+                mh3 mh3Var5 = q39Var.H;
+                if (mh3Var5 != null) {
+                    mh3Var5.invalidate();
+                    return;
+                }
+                return;
+            case 5:
+                q39Var.getClass();
+                q39Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                q39Var.F = false;
+                mh3 mh3Var6 = q39Var.H;
+                if (mh3Var6 != null) {
+                    mh3Var6.invalidate();
+                    return;
+                }
+                return;
+            case 6:
+                q39Var.v = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mh3 mh3Var7 = q39Var.H;
+                if (mh3Var7 != null) {
+                    mh3Var7.invalidate();
+                }
+                pm0 pm0Var = q39Var.I;
+                if (pm0Var != null) {
+                    pm0Var.invalidate();
+                    return;
+                }
+                return;
+            default:
+                q39Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mh3 mh3Var8 = q39Var.H;
+                if (mh3Var8 != null) {
+                    mh3Var8.invalidate();
+                }
+                pm0 pm0Var2 = q39Var.I;
+                if (pm0Var2 != null) {
+                    pm0Var2.invalidate();
+                    return;
+                }
+                return;
         }
-        ArrayList arrayList = s39Var.c;
-        int i7 = i - s39Var.d;
-        if (s39Var.b == null) {
-            i4 = 0;
-        }
-        ((p39) view).set((TLRPC.Document) arrayList.get(i7 - i4));
-    }
-
-    @Override
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        View p39Var;
-        j49 j49Var = this.c;
-        if (i == 0) {
-            p39Var = new r39(j49Var, viewGroup.getContext());
-            p39Var.setLayoutParams(new lc9(-1, gl.M(44.0f)));
-        } else {
-            p39Var = new p39(viewGroup.getContext(), j49Var.a);
-            p39Var.setLayoutParams(new lc9(-1, -2));
-        }
-        return new zc9(p39Var);
     }
 }

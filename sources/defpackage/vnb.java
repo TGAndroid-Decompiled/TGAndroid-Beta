@@ -1,19 +1,22 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-public interface vnb extends qrb {
-    int b();
+import java.nio.ByteBuffer;
+public abstract class vnb {
+    public int a;
+    public ByteBuffer b;
+    public int c;
+    public int d;
 
-    void d(Canvas canvas, View view);
+    public vnb() {
+        if (xgf.F == null) {
+            xgf.F = new xgf((byte) 28);
+        }
+    }
 
-    void h(View view);
-
-    void i(int i);
-
-    void j(int i);
-
-    void k(View view);
-
-    void l(int i);
+    public final int a(int i) {
+        if (i < this.d) {
+            return this.b.getShort(this.c + i);
+        }
+        return 0;
+    }
 }

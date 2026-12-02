@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class sif {
+public final class sif extends nad {
 }

@@ -1,58 +1,24 @@
 package defpackage;
-public enum i0c extends x1c {
+public enum i0c extends q2c {
     public i0c() {
-        super("BeforeAttributeName", 33);
+        super("ScriptDataLessthanSign", 16);
     }
 
     @Override
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        char d = wk1Var.d();
-        j0c j0cVar = x1c.Y;
-        if (d != 0) {
-            if (d != ' ') {
-                if (d != '\"' && d != '\'') {
-                    if (d != '/') {
-                        szb szbVar = x1c.a;
-                        if (d != 65535) {
-                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                                switch (d) {
-                                    case '<':
-                                    case '=':
-                                        break;
-                                    case '>':
-                                        hzbVar.k();
-                                        hzbVar.c = szbVar;
-                                        return;
-                                    default:
-                                        hzbVar.i.A();
-                                        wk1Var.q();
-                                        hzbVar.c = j0cVar;
-                                        return;
-                                }
-                            } else {
-                                return;
-                            }
-                        } else {
-                            hzbVar.l(this);
-                            hzbVar.c = szbVar;
-                            return;
-                        }
-                    } else {
-                        hzbVar.c = x1c.f0;
-                        return;
-                    }
-                }
-                hzbVar.m(this);
-                hzbVar.i.A();
-                hzbVar.i.u(d);
-                hzbVar.c = j0cVar;
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        char d = jl1Var.d();
+        if (d != '!') {
+            if (d != '/') {
+                a0cVar.h("<");
+                jl1Var.q();
+                a0cVar.c = q2c.f;
                 return;
             }
+            a0cVar.e();
+            a0cVar.c = q2c.H;
             return;
         }
-        hzbVar.m(this);
-        hzbVar.i.A();
-        wk1Var.q();
-        hzbVar.c = j0cVar;
+        a0cVar.h("<!");
+        a0cVar.c = q2c.J;
     }
 }

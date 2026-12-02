@@ -1,120 +1,74 @@
 package defpackage;
 
-import java.io.Closeable;
-import java.io.File;
-import java.io.IOException;
-import java.io.RandomAccessFile;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public final class h59 implements Closeable {
-    public static final Logger h = Logger.getLogger(h59.class.getName());
-    public final RandomAccessFile a;
-    public final int b;
+import android.graphics.Bitmap;
+import android.graphics.BlurMaskFilter;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import java.nio.ByteBuffer;
+public final class h59 implements Runnable {
+    public final byte a;
+    public final q59 b;
     public final int c;
-    public final e59 d;
-    public final e59 e;
-    public final byte[] f = new byte[16];
 
-    public h59(File file) {
-        if (!file.exists()) {
-            File file2 = new File(file.getPath() + ".tmp");
-            RandomAccessFile randomAccessFile = new RandomAccessFile(file2, "rwd");
-            try {
-                randomAccessFile.setLength(4096L);
-                randomAccessFile.seek(0L);
-                byte[] bArr = new byte[16];
-                int[] iArr = {4096, 0, 0, 0};
-                int i = 0;
-                for (int i2 = 0; i2 < 4; i2++) {
-                    int i3 = iArr[i2];
-                    bArr[i] = (byte) (i3 >> 24);
-                    bArr[i + 1] = (byte) (i3 >> 16);
-                    bArr[i + 2] = (byte) (i3 >> 8);
-                    bArr[i + 3] = (byte) i3;
-                    i += 4;
-                }
-                randomAccessFile.write(bArr);
-                randomAccessFile.close();
-                if (!file2.renameTo(file)) {
-                    dt3.e("Rename failed!");
-                    throw null;
-                }
-            } catch (Throwable th) {
-                randomAccessFile.close();
-                throw th;
-            }
-        }
-        RandomAccessFile randomAccessFile2 = new RandomAccessFile(file, "rwd");
-        this.a = randomAccessFile2;
-        randomAccessFile2.seek(0L);
-        byte[] bArr2 = this.f;
-        randomAccessFile2.readFully(bArr2);
-        int c = c(0, bArr2);
-        this.b = c;
-        if (c <= randomAccessFile2.length()) {
-            this.c = c(4, bArr2);
-            int c2 = c(8, bArr2);
-            int c3 = c(12, bArr2);
-            this.d = b(c2);
-            this.e = b(c3);
-            return;
-        }
-        throw new IOException("File is truncated. Expected length: " + this.b + ", Actual length: " + randomAccessFile2.length());
-    }
-
-    public static int c(int i, byte[] bArr) {
-        return ((bArr[i] & 255) << 24) + ((bArr[i + 1] & 255) << 16) + ((bArr[i + 2] & 255) << 8) + (bArr[i + 3] & 255);
-    }
-
-    public final synchronized void a(g59 g59Var) {
-        int i = this.d.b;
-        for (int i2 = 0; i2 < this.c; i2++) {
-            e59 b = b(i);
-            g59Var.a(new f59(this, b), b.c);
-            i = d(b.b + 4 + b.c);
-        }
-    }
-
-    public final e59 b(int i) {
-        if (i == 0) {
-            return e59.d;
-        }
-        RandomAccessFile randomAccessFile = this.a;
-        randomAccessFile.seek(i);
-        return new e59(i, randomAccessFile.readInt(), (byte) 0);
+    public h59(q59 q59Var, int i, byte b) {
+        this.a = b;
+        this.b = q59Var;
+        this.c = i;
     }
 
     @Override
-    public final synchronized void close() {
-        this.a.close();
-    }
-
-    public final int d(int i) {
-        int i2 = this.b;
-        if (i < i2) {
-            return i;
+    public final void run() {
+        float M;
+        byte[] bArr;
+        switch (this.a) {
+            case 0:
+                q59 q59Var = this.b;
+                int i = this.c;
+                synchronized (q59.class) {
+                    if (q59.N9 != null) {
+                        bArr = q59.N9;
+                    } else {
+                        float M2 = ol.M(30.0f) / 4.0f;
+                        int ceil = (int) Math.ceil(3.0f * M);
+                        int ceil2 = ((int) Math.ceil(M2)) + ceil + 1;
+                        int i2 = (ceil2 << 1) + 2;
+                        Bitmap createBitmap = Bitmap.createBitmap(i2, i2, Bitmap.Config.ARGB_8888);
+                        Paint paint = new Paint(1);
+                        paint.setMaskFilter(new BlurMaskFilter(cq1.f(((ol.M(24.0f) * 0.57735f) + 0.5f) / 4.0f, 0.5f, 0.57735f, 0.1f), BlurMaskFilter.Blur.NORMAL));
+                        float f = ceil;
+                        float f2 = i2 - ceil;
+                        new Canvas(createBitmap).drawRoundRect(f, f, f2, f2, M2, M2, paint);
+                        Bitmap extractAlpha = createBitmap.extractAlpha();
+                        createBitmap.recycle();
+                        int rowBytes = extractAlpha.getRowBytes();
+                        byte[] bArr2 = new byte[rowBytes * i2];
+                        byte[] bArr3 = new byte[i2 * i2];
+                        extractAlpha.copyPixelsToBuffer(ByteBuffer.wrap(bArr2));
+                        extractAlpha.recycle();
+                        for (int i3 = 0; i3 < i2; i3++) {
+                            System.arraycopy(bArr2, i3 * rowBytes, bArr3, i3 * i2, i2);
+                        }
+                        q59.O9 = i2;
+                        q59.P9 = ceil;
+                        q59.Q9 = ceil2;
+                        q59.N9 = bArr3;
+                        bArr = bArr3;
+                    }
+                }
+                int i4 = q59.O9;
+                Bitmap createBitmap2 = Bitmap.createBitmap(i4, i4, Bitmap.Config.ARGB_8888);
+                int[] iArr = new int[i4 * i4];
+                q59.s(iArr, bArr, i);
+                createBitmap2.setPixels(iArr, 0, i4, 0, 0, i4, i4);
+                createBitmap2.prepareToDraw();
+                ol.d3(new v76(q59Var, createBitmap2, iArr, i, (byte) 23));
+                return;
+            case 1:
+                this.b.F0(this.c);
+                return;
+            default:
+                this.b.F0(this.c);
+                return;
         }
-        return (i + 16) - i2;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(h59.class.getSimpleName());
-        sb.append("[fileLength=");
-        sb.append(this.b);
-        sb.append(", size=");
-        sb.append(this.c);
-        sb.append(", first=");
-        sb.append(this.d);
-        sb.append(", last=");
-        sb.append(this.e);
-        sb.append(", element lengths=[");
-        try {
-            a(new z31(sb, (byte) 10));
-        } catch (IOException e) {
-            h.log(Level.WARNING, "read error", (Throwable) e);
-        }
-        sb.append("]]");
-        return sb.toString();
     }
 }

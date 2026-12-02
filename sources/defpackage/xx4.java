@@ -1,42 +1,48 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class xx4 implements ohc {
-    public final byte a;
-    public final vhc b;
+import j$.util.Objects;
+import java.util.Arrays;
+public final class xx4 extends rp5 {
+    public final String b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
 
-    public xx4(vhc vhcVar, byte b) {
-        this.a = b;
-        this.b = vhcVar;
+    public xx4(String str, byte[] bArr, String str2, String str3) {
+        super("GEOB");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+        this.e = bArr;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && xx4.class == obj.getClass()) {
+                xx4 xx4Var = (xx4) obj;
+                if (Objects.equals(this.b, xx4Var.b) && this.c.equals(xx4Var.c) && this.d.equals(xx4Var.d) && Arrays.equals(this.e, xx4Var.e)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i;
+        String str = this.b;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        return Arrays.hashCode(this.e) + wt2.j(wt2.j((527 + i) * 31, 31, this.c), 31, this.d);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        vhc vhcVar = this.b;
-        switch (b) {
-            case 0:
-                TL_stars.starGiftUpgradeAttributes stargiftupgradeattributes = (TL_stars.starGiftUpgradeAttributes) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (stargiftupgradeattributes != null) {
-                    vhcVar.a(stargiftupgradeattributes.attributes);
-                    return;
-                } else {
-                    vhcVar.a(null);
-                    return;
-                }
-            default:
-                TLRPC.messages_FoundStickerSets messages_foundstickersets = (TLRPC.messages_FoundStickerSets) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (messages_foundstickersets instanceof TLRPC.TL_messages_foundStickerSets) {
-                    vhcVar.a(((TLRPC.TL_messages_foundStickerSets) messages_foundstickersets).sets);
-                    return;
-                } else {
-                    vhcVar.a(new ArrayList());
-                    return;
-                }
-        }
+    public final String toString() {
+        return this.a + ": mimeType=" + this.b + ", filename=" + this.c + ", description=" + this.d;
     }
 }

@@ -1,34 +1,80 @@
 package defpackage;
-public final class ae9 {
-    public me9 a;
-    public me9 b;
-    public eb6 c;
-    public ga4[] d;
-    public boolean e;
-    public short f;
 
-    public final zo4 a() {
-        boolean z;
-        boolean z2;
-        boolean z3 = false;
-        if (this.a != null) {
-            z = true;
-        } else {
-            z = false;
+import java.lang.ref.Reference;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.concurrent.Semaphore;
+public final class ae9 implements Iterator {
+    public int a;
+    public Object b;
+    public final be9 c;
+
+    public ae9(be9 be9Var) {
+        this.c = be9Var;
+        this.a = be9Var.b.size();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        Object obj;
+        int i;
+        synchronized (this.c.b) {
+            this.b = null;
+            while (true) {
+                obj = this.b;
+                if (obj != null || (i = this.a) <= 0) {
+                    break;
+                }
+                ArrayList arrayList = this.c.b;
+                int i2 = i - 1;
+                this.a = i2;
+                Reference reference = (Reference) arrayList.get(i2);
+                Object obj2 = reference.get();
+                if (obj2 != null && !this.c.c.contains(reference)) {
+                    this.b = obj2;
+                    obj = obj2;
+                    break;
+                }
+            }
+            if (obj == null) {
+                be9 be9Var = this.c;
+                if (be9Var.a) {
+                    ArrayList arrayList2 = be9Var.b;
+                    ArrayList arrayList3 = be9Var.d;
+                    ArrayList arrayList4 = be9Var.c;
+                    if (be9Var.e) {
+                        be9Var.e = false;
+                        if (!arrayList4.isEmpty()) {
+                            arrayList2.removeAll(arrayList4);
+                            arrayList4.clear();
+                        }
+                        if (!arrayList3.isEmpty()) {
+                            arrayList2.addAll(arrayList3);
+                            arrayList3.clear();
+                        }
+                    } else {
+                        throw new IllegalStateException();
+                    }
+                }
+            }
         }
-        x1f.a("Must set register function", z);
-        if (this.b != null) {
-            z2 = true;
-        } else {
-            z2 = false;
+        if (this.b == null) {
+            Semaphore semaphore = this.c.f;
+            if (semaphore != null) {
+                semaphore.release();
+            }
+            return false;
         }
-        x1f.a("Must set unregister function", z2);
-        if (this.c != null) {
-            z3 = true;
+        return true;
+    }
+
+    @Override
+    public final Object next() {
+        Object obj = this.b;
+        if (obj != null) {
+            return obj;
         }
-        x1f.a("Must set holder", z3);
-        cb6 cb6Var = this.c.b;
-        x1f.i(cb6Var, "Key must not be null");
-        return new zo4(new rcd(this, this.c, this.d, this.e, this.f), new xhb(this, cb6Var, (byte) 9), (byte) 22);
+        v95.m();
+        return null;
     }
 }

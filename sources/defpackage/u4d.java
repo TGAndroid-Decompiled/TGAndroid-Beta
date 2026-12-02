@@ -1,30 +1,27 @@
 package defpackage;
-public final class u4d extends bo {
-    public final byte e;
 
-    public u4d(String str, String str2, byte b) {
-        super(str, str2, (byte) 2);
-        this.e = b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class u4d extends AnimatorListenerAdapter {
+    public final byte a;
+    public final v4d b;
+
+    public u4d(v4d v4dVar, byte b) {
+        this.a = b;
+        this.b = v4dVar;
     }
 
     @Override
-    public final boolean b() {
-        switch (this.e) {
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        v4d v4dVar = this.b;
+        switch (b) {
             case 0:
-                if (!super.b() || !v4d.a("MULTI_PROCESS")) {
-                    return false;
-                }
-                boolean z = s4d.a;
-                if (v4d.b.b()) {
-                    return w4d.a.getStatics().isMultiProcessEnabled();
-                }
-                nic.f("This method is not supported by the current version of the framework and the current WebView APK");
-                return false;
+                v4dVar.E = null;
+                return;
             default:
-                if (!v4d.a("MULTI_PROFILE")) {
-                    return false;
-                }
-                return super.b();
+                v4dVar.E = null;
+                return;
         }
     }
 }

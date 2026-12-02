@@ -1,13 +1,56 @@
 package defpackage;
-public final class uhb implements zc0 {
-    public final jq4 a;
+public final class uhb implements p21 {
+    public final float[] a = new float[2];
+    public final vhb b;
 
-    public uhb(jq4 jq4Var) {
-        this.a = jq4Var;
+    public uhb(vhb vhbVar) {
+        this.b = vhbVar;
     }
 
     @Override
-    public final int getType() {
-        return 1718776947;
+    public final boolean a() {
+        return true;
+    }
+
+    @Override
+    public final boolean d() {
+        return true;
+    }
+
+    @Override
+    public final int e(int i) {
+        vhb vhbVar = this.b;
+        hib hibVar = vhbVar.C0;
+        ob8 x = hibVar.x();
+        if (x == null) {
+            return 0;
+        }
+        ta8 ta8Var = x.W0;
+        vhb vhbVar2 = hibVar.s;
+        float[] fArr = this.a;
+        ol.q1(ta8Var, vhbVar2, fArr);
+        return (int) (vhbVar.getMeasuredHeight() - (fArr[1] + ta8Var.getMeasuredHeight()));
+    }
+
+    @Override
+    public final boolean f(int i) {
+        return false;
+    }
+
+    @Override
+    public final int h(int i) {
+        return 0;
+    }
+
+    @Override
+    public final void b(float f) {
+    }
+
+    @Override
+    public final void c(t31 t31Var) {
+    }
+
+    @Override
+    public final void g(t31 t31Var) {
     }
 }

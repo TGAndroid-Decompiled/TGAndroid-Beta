@@ -1,17 +1,20 @@
 package defpackage;
-public final class tud implements hv7 {
-    public static final tud a = new Object();
+public final class tud implements Runnable {
+    public final c0e a;
+    public final iyd b;
 
-    static {
-        psb.z(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, new nhd(1)), 2)), 3)));
+    public tud(c0e c0eVar, iyd iydVar) {
+        this.a = c0eVar;
+        this.b = iydVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
+    public final void run() {
+        if (this.a.a == this) {
+            iyd iydVar = this.b;
+            if (kvd.h.f(this.a, this, c0e.h(iydVar))) {
+                c0e.j(this.a);
+            }
         }
-        throw new ClassCastException();
     }
 }

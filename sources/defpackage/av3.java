@@ -1,24 +1,12 @@
 package defpackage;
+public interface av3 {
+    int a(int i);
 
-import android.text.Editable;
-public final class av3 implements vhc {
-    public final fv3 a;
-    public final int b;
-    public final int c;
+    boolean b(int i);
 
-    public av3(fv3 fv3Var, int i, int i2) {
-        this.a = fv3Var;
-        this.b = i;
-        this.c = i2;
-    }
+    char charAt(int i);
 
-    @Override
-    public final void a(Object obj) {
-        CharSequence charSequence = (CharSequence) obj;
-        fv3 fv3Var = this.a;
-        Editable text = fv3Var.getText();
-        int i = this.b;
-        text.replace(i, this.c, charSequence);
-        fv3Var.setSelection(i, charSequence.length() + i);
-    }
+    int length();
+
+    CharSequence subSequence(int i, int i2);
 }

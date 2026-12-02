@@ -1,133 +1,125 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
-public final class ki4 extends lh8 {
-    public final zi4 a;
+import android.graphics.SurfaceTexture;
+import android.opengl.GLES20;
+import android.os.Looper;
+import android.view.Surface;
+import java.nio.Buffer;
+import java.nio.FloatBuffer;
+public final class ki4 implements Runnable {
+    public final byte a;
+    public final mi4 b;
 
-    public ki4(zi4 zi4Var) {
-        this.a = zi4Var;
+    public ki4(mi4 mi4Var, byte b) {
+        this.a = b;
+        this.b = mi4Var;
     }
 
     @Override
-    public final CharSequence B(int i) {
-        return ue6.s(((z77) this.a.f.get(i)).k.date, false);
-    }
-
-    @Override
-    public final sh8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ImageReceiver photoImage;
-        View pinnedHeader;
-        int i2;
-        z77 z77Var2;
-        ne0 ne0Var;
-        if (z77Var != null) {
-            eu euVar = this.a.b;
-            int childCount = euVar.getChildCount();
-            for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = euVar.getChildAt(i3);
-                int[] iArr = new int[2];
-                if (childAt instanceof koa) {
-                    koa koaVar = (koa) childAt;
-                    photoImage = null;
-                    for (int i4 = 0; i4 < 6; i4++) {
-                        if (i4 >= koaVar.e) {
-                            z77Var2 = null;
-                        } else {
-                            z77Var2 = koaVar.b[i4];
-                        }
-                        if (z77Var2 == null) {
-                            break;
-                        }
-                        if (z77Var2.e1() == z77Var.e1()) {
-                            if (i4 >= koaVar.e) {
-                                ne0Var = null;
-                            } else {
-                                ne0Var = koaVar.a[i4].a;
+    public final void run() {
+        oi4 oi4Var;
+        byte b = this.a;
+        mi4 mi4Var = this.b;
+        switch (b) {
+            case 0:
+                mi4Var.finish();
+                Looper myLooper = Looper.myLooper();
+                if (myLooper != null) {
+                    myLooper.quit();
+                    return;
+                }
+                return;
+            case 1:
+                if (mi4Var.f) {
+                    mi4Var.a();
+                    if (mi4Var.y) {
+                        mi4Var.x.updateTexImage();
+                        mi4Var.x.getTransformMatrix(mi4Var.E);
+                        mi4Var.d();
+                        mi4Var.y = false;
+                        pi4 pi4Var = mi4Var.K;
+                        pi4Var.P0 = mi4Var.E;
+                        pi4Var.W0 = false;
+                        mi4Var.G = true;
+                    }
+                    if (mi4Var.a0) {
+                        if (mi4Var.h && ((oi4Var = mi4Var.K.f1) == null || oi4Var.l())) {
+                            GLES20.glViewport(0, 0, mi4Var.n, mi4Var.r);
+                            GLES20.glBindFramebuffer(36160, 0);
+                            GLES20.glUseProgram(mi4Var.P);
+                            GLES20.glActiveTexture(33984);
+                            GLES20.glBindTexture(36197, mi4Var.F[0]);
+                            GLES20.glUniform1i(mi4Var.T, 0);
+                            GLES20.glEnableVertexAttribArray(mi4Var.S);
+                            int i = mi4Var.S;
+                            FloatBuffer floatBuffer = mi4Var.Z;
+                            if (floatBuffer == null) {
+                                floatBuffer = mi4Var.K.a1;
                             }
-                            ImageReceiver imageReceiver = ne0Var.getImageReceiver();
-                            ne0Var.getLocationInWindow(iArr);
-                            photoImage = imageReceiver;
+                            GLES20.glVertexAttribPointer(i, 2, 5126, false, 8, (Buffer) floatBuffer);
+                            GLES20.glEnableVertexAttribArray(mi4Var.Q);
+                            GLES20.glVertexAttribPointer(mi4Var.Q, 2, 5126, false, 8, (Buffer) mi4Var.K.b1);
+                            GLES20.glUniformMatrix4fv(mi4Var.R, 1, false, mi4Var.E, 0);
+                            GLES20.glDrawArrays(5, 0, 4);
+                            mi4Var.b.eglSwapBuffers(mi4Var.c, mi4Var.e);
+                            vm0 vm0Var = mi4Var.J;
+                            if (vm0Var != null) {
+                                vm0Var.a(mi4Var.F[0], mi4Var.X, mi4Var.Y, mi4Var.E);
+                                return;
+                            }
+                            return;
                         }
-                    }
-                } else if (childAt instanceof yja) {
-                    yja yjaVar = (yja) childAt;
-                    if (yjaVar.getMessage().e1() == z77Var.e1()) {
-                        ne0 imageView = yjaVar.getImageView();
-                        ImageReceiver imageReceiver2 = imageView.getImageReceiver();
-                        imageView.getLocationInWindow(iArr);
-                        photoImage = imageReceiver2;
-                    }
-                    photoImage = null;
-                } else {
-                    if (childAt instanceof zx2) {
-                        zx2 zx2Var = (zx2) childAt;
-                        z77 z77Var3 = (z77) zx2Var.getParentObject();
-                        if (z77Var3 != null && z77Var3.e1() == z77Var.e1()) {
-                            photoImage = zx2Var.getPhotoImage();
-                            zx2Var.getLocationInWindow(iArr);
+                        if (mi4Var.c0 == null || mi4Var.G) {
+                            GLES20.glViewport(0, 0, mi4Var.V, mi4Var.W);
+                            mi4Var.K.f();
+                            mi4Var.K.d();
+                            if (mi4Var.c0 == null) {
+                                mi4Var.K.e();
+                            }
+                            mi4Var.K.c();
+                            mi4Var.U = mi4Var.K.b();
+                            mi4Var.d0 = true;
                         }
+                        if (mi4Var.d0) {
+                            GLES20.glViewport(0, 0, mi4Var.n, mi4Var.r);
+                            GLES20.glBindFramebuffer(36160, 0);
+                            int g = mi4Var.K.g(!mi4Var.U ? 1 : 0);
+                            GLES20.glUseProgram(mi4Var.L);
+                            GLES20.glActiveTexture(33984);
+                            GLES20.glBindTexture(3553, g);
+                            GLES20.glUniform1i(mi4Var.O, 0);
+                            GLES20.glEnableVertexAttribArray(mi4Var.N);
+                            int i2 = mi4Var.N;
+                            FloatBuffer floatBuffer2 = mi4Var.Z;
+                            if (floatBuffer2 == null) {
+                                floatBuffer2 = mi4Var.K.a1;
+                            }
+                            GLES20.glVertexAttribPointer(i2, 2, 5126, false, 8, (Buffer) floatBuffer2);
+                            GLES20.glEnableVertexAttribArray(mi4Var.M);
+                            GLES20.glVertexAttribPointer(mi4Var.M, 2, 5126, false, 8, (Buffer) mi4Var.K.Z0);
+                            GLES20.glDrawArrays(5, 0, 4);
+                            mi4Var.b.eglSwapBuffers(mi4Var.c, mi4Var.e);
+                            vm0 vm0Var2 = mi4Var.J;
+                            if (vm0Var2 != null) {
+                                vm0Var2.a(g, mi4Var.V, mi4Var.W, null);
+                                return;
+                            }
+                            return;
+                        }
+                        return;
                     }
-                    photoImage = null;
+                    return;
                 }
-                if (photoImage != null) {
-                    sh8 sh8Var = new sh8();
-                    sh8Var.b = iArr[0];
-                    sh8Var.c = iArr[1];
-                    sh8Var.d = euVar;
-                    euVar.getLocationInWindow(iArr);
-                    sh8Var.n = -iArr[1];
-                    sh8Var.a = photoImage;
-                    sh8Var.o = false;
-                    sh8Var.h = photoImage.z();
-                    sh8Var.e = sh8Var.a.p();
-                    sh8Var.d.getLocationInWindow(iArr);
-                    sh8Var.j = 0;
-                    if (PhotoViewer.P0(z77Var) && (pinnedHeader = euVar.getPinnedHeader()) != null) {
-                        if (childAt instanceof yja) {
-                            i2 = gl.M(8.0f);
-                        } else {
-                            i2 = 0;
-                        }
-                        int i5 = i2 - sh8Var.c;
-                        if (i5 > childAt.getHeight()) {
-                            euVar.scrollBy(0, -(pinnedHeader.getHeight() + i5));
-                            return sh8Var;
-                        }
-                        int height = sh8Var.c - euVar.getHeight();
-                        if (childAt instanceof yja) {
-                            height -= gl.M(8.0f);
-                        }
-                        if (height >= 0) {
-                            euVar.scrollBy(0, childAt.getHeight() + height);
-                        }
-                    }
-                    return sh8Var;
+                return;
+            default:
+                ezb ezbVar = mi4Var.c0;
+                SurfaceTexture surfaceTexture = mi4Var.x;
+                lkc lkcVar = (lkc) ezbVar.b;
+                if (lkcVar.a != null) {
+                    lkcVar.a.x0(new Surface(surfaceTexture));
+                    return;
                 }
-            }
+                return;
         }
-        return null;
-    }
-
-    @Override
-    public final boolean a0() {
-        zi4 zi4Var = this.a;
-        if (!zi4Var.O) {
-            zi4Var.h(zi4Var.F, zi4Var.G, zi4Var.I, zi4Var.H, zi4Var.E, zi4Var.K, zi4Var.x, false);
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final CharSequence d0(int i) {
-        return zi4.c((z77) this.a.f.get(i), true, 0, null);
-    }
-
-    @Override
-    public final int x() {
-        return this.a.P;
     }
 }

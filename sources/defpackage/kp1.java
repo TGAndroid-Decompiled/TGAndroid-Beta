@@ -1,16 +1,24 @@
 package defpackage;
-public final class kp1 implements nhc {
-    public kp1(ov1 ov1Var) {
+public final class kp1 implements Runnable {
+    public final byte a;
+    public final m8 b;
+
+    public kp1(m8 m8Var, byte b) {
+        this.a = b;
+        this.b = m8Var;
     }
 
     @Override
-    public final Object run() {
-        boolean z;
-        if (msb.c() && mb6.e(65536)) {
-            z = true;
-        } else {
-            z = false;
+    public final void run() {
+        byte b = this.a;
+        m8 m8Var = this.b;
+        switch (b) {
+            case 0:
+                m8Var.d(true);
+                return;
+            default:
+                m8Var.d(true);
+                return;
         }
-        return Boolean.valueOf(z);
     }
 }

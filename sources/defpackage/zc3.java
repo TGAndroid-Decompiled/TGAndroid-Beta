@@ -1,55 +1,178 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import java.util.ArrayList;
-public final class zc3 implements Runnable {
-    public final byte a;
-    public final ArrayList b;
-    public final fd3 c;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.LockSupport;
+import sun.misc.Unsafe;
+public final class zc3 extends f74 implements Runnable {
+    private static volatile Thread _thread;
+    private static volatile int debugStatus;
+    public static final zc3 w;
+    public static final long x;
 
-    public zc3(fd3 fd3Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.c = fd3Var;
-        this.b = arrayList;
+    static {
+        Long l;
+        ?? f74Var = new f74();
+        w = f74Var;
+        f74Var.g(false);
+        try {
+            l = Long.getLong("kotlinx.coroutines.DefaultExecutor.keepAlive", 1000L);
+        } catch (SecurityException unused) {
+            l = 1000L;
+        }
+        x = TimeUnit.MILLISECONDS.toNanos(l.longValue());
+    }
+
+    @Override
+    public final fr3 a(long j, lyb lybVar, jz2 jz2Var) {
+        long j2 = 0;
+        if (j > 0) {
+            if (j >= 9223372036854L) {
+                j2 = Long.MAX_VALUE;
+            } else {
+                j2 = 1000000 * j;
+            }
+        }
+        if (j2 < 4611686018427387903L) {
+            long nanoTime = System.nanoTime();
+            c74 c74Var = new c74(j2 + nanoTime, lybVar);
+            p(nanoTime, c74Var);
+            return c74Var;
+        }
+        return mr7.a;
+    }
+
+    @Override
+    public final void j(Runnable runnable) {
+        if (debugStatus != 4) {
+            super.j(runnable);
+            return;
+        }
+        throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
+    }
+
+    @Override
+    public final Thread m() {
+        Thread thread;
+        Thread thread2 = _thread;
+        if (thread2 == null) {
+            synchronized (this) {
+                thread = _thread;
+                if (thread == null) {
+                    thread = new Thread(this, "kotlinx.coroutines.DefaultExecutor");
+                    _thread = thread;
+                    thread.setContextClassLoader(w.getClass().getClassLoader());
+                    thread.setDaemon(true);
+                    thread.start();
+                }
+            }
+            return thread;
+        }
+        return thread2;
+    }
+
+    @Override
+    public final void o(long j, d74 d74Var) {
+        throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
+    }
+
+    public final synchronized void q() {
+        boolean z;
+        int i = debugStatus;
+        if (i != 2 && i != 3) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (!z) {
+            return;
+        }
+        debugStatus = 3;
+        Unsafe unsafe = qx.a;
+        unsafe.putObjectVolatile(this, f74.r, (Object) null);
+        unsafe.putObjectVolatile(this, f74.h, (Object) null);
+        notifyAll();
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.b;
-        fd3 fd3Var = this.c;
-        switch (b) {
-            case 0:
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ed3 ed3Var = (ed3) obj;
-                    fd3Var.C(ed3Var.a, ed3Var);
-                    fd3Var.w.add(ed3Var);
+        boolean z;
+        boolean z2;
+        boolean n;
+        axb.a.set(this);
+        try {
+            synchronized (this) {
+                int i = debugStatus;
+                if (i != 2 && i != 3) {
+                    z = false;
+                } else {
+                    z = true;
                 }
-                arrayList.clear();
-                fd3Var.u.remove(arrayList);
-                return;
-            default:
-                int i2 = Integer.MAX_VALUE;
-                for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
-                    i2 = Math.min(i2, ((zc9) arrayList.get(size2)).b());
+                if (z) {
+                    _thread = null;
+                    q();
+                    if (n()) {
+                    }
+                } else {
+                    debugStatus = 1;
+                    notifyAll();
+                    long j = Long.MAX_VALUE;
+                    while (true) {
+                        Thread.interrupted();
+                        long h = h();
+                        if (h == Long.MAX_VALUE) {
+                            long nanoTime = System.nanoTime();
+                            if (j == Long.MAX_VALUE) {
+                                j = x + nanoTime;
+                            }
+                            long j2 = j - nanoTime;
+                            if (j2 <= 0) {
+                                _thread = null;
+                                q();
+                                if (n()) {
+                                    return;
+                                }
+                            } else if (h > j2) {
+                                h = j2;
+                            }
+                        } else {
+                            j = Long.MAX_VALUE;
+                        }
+                        if (h > 0) {
+                            int i2 = debugStatus;
+                            if (i2 != 2 && i2 != 3) {
+                                z2 = false;
+                            } else {
+                                z2 = true;
+                            }
+                            if (z2) {
+                                if (n) {
+                                    return;
+                                }
+                            } else {
+                                LockSupport.parkNanos(this, h);
+                            }
+                        }
+                    }
                 }
-                for (int size3 = arrayList.size() - 1; size3 >= 0; size3--) {
-                    zc9 zc9Var = (zc9) arrayList.get(size3);
-                    View view = zc9Var.a;
-                    ViewPropertyAnimator animate = view.animate();
-                    fd3Var.y.add(zc9Var);
-                    animate.alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(fd3Var.h()).setStartDelay((zc9Var.b() - i2) * fd3Var.D).setInterpolator(fd3Var.h);
-                    animate.setUpdateListener(new xc3(fd3Var, zc9Var, (byte) 1));
-                    animate.setListener(new ad3(fd3Var, zc9Var, view, animate)).start();
-                }
-                arrayList.clear();
-                fd3Var.t.remove(arrayList);
-                return;
+            }
+        } finally {
+            _thread = null;
+            q();
+            if (!n()) {
+                m();
+            }
         }
+    }
+
+    @Override
+    public final void shutdown() {
+        debugStatus = 4;
+        super.shutdown();
+    }
+
+    @Override
+    public final String toString() {
+        return "DefaultExecutor";
     }
 }

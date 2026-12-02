@@ -13,13 +13,13 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 public class ShareActivity extends Activity {
     public static final int b = 0;
-    public jja a;
+    public zja a;
 
     @Override
     public final void onCreate(Bundle bundle) {
         org.telegram.messenger.a.v();
-        gl.v(this, getResources().getConfiguration());
-        gl.s3(getWindow());
+        ol.v(this, getResources().getConfiguration());
+        ol.s3(getWindow());
         requestWindowFeature(1);
         setTheme(2131755339);
         super.onCreate(bundle);
@@ -46,17 +46,17 @@ public class ShareActivity extends Activity {
                 TLdeserialize.readAttachPath(serializedData, 0L);
                 serializedData.cleanup();
                 String string2 = sharedPreferences.getString(queryParameter + "_link", null);
-                z77 z77Var = new z77(dgc.t0, TLdeserialize, false, true);
-                z77Var.k.with_my_score = true;
+                t87 t87Var = new t87(ygc.t0, TLdeserialize, false, true);
+                t87Var.k.with_my_score = true;
                 try {
-                    jja B0 = jja.B0(this, z77Var, null, false, string2);
+                    zja B0 = zja.B0(this, t87Var, null, false, string2);
                     this.a = B0;
                     B0.setCanceledOnTouchOutside(true);
-                    this.a.setOnDismissListener(new te8(this, (byte) 8));
+                    this.a.setOnDismissListener(new jf8(this, (byte) 8));
                     this.a.show();
                     return;
                 } catch (Exception e) {
-                    zd4.g(e, true);
+                    ve4.g(e, true);
                     finish();
                     return;
                 }
@@ -71,13 +71,13 @@ public class ShareActivity extends Activity {
     public final void onPause() {
         super.onPause();
         try {
-            jja jjaVar = this.a;
-            if (jjaVar != null && jjaVar.isShowing()) {
+            zja zjaVar = this.a;
+            if (zjaVar != null && zjaVar.isShowing()) {
                 this.a.dismiss();
                 this.a = null;
             }
         } catch (Exception e) {
-            zd4.g(e, true);
+            ve4.g(e, true);
         }
     }
 }

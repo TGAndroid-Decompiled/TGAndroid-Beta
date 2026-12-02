@@ -8,22 +8,22 @@ public class NotificationDismissReceiver extends BroadcastReceiver {
     @Override
     public final void onReceive(Context context, Intent intent) {
         if (intent != null) {
-            int intExtra = intent.getIntExtra("currentAccount", dgc.t0);
-            if (!dgc.q(intExtra)) {
+            int intExtra = intent.getIntExtra("currentAccount", ygc.t0);
+            if (!ygc.q(intExtra)) {
                 return;
             }
             long longExtra = intent.getLongExtra("dialogId", 0L);
             int intExtra2 = intent.getIntExtra("messageDate", 0);
             if (intent.hasExtra("story") && intent.getBooleanExtra("story", false)) {
-                pt7.l0.c(new ct7(pt7.n(intExtra), (byte) 8));
+                fu7.l0.c(new st7(fu7.n(intExtra), (byte) 8));
             } else if (intent.hasExtra("storyReaction") && intent.getBooleanExtra("storyReaction", false)) {
-                pt7.l0.c(new ct7(pt7.n(intExtra), (byte) 6));
+                fu7.l0.c(new st7(fu7.n(intExtra), (byte) 6));
             } else if (longExtra == 0) {
-                zd4.b("set dismissDate of global to " + intExtra2);
-                fg7.s1(intExtra).X3.edit().putInt("dismissDate", intExtra2).commit();
+                ve4.b("set dismissDate of global to " + intExtra2);
+                zg7.s1(intExtra).X3.edit().putInt("dismissDate", intExtra2).commit();
             } else {
-                zd4.b("set dismissDate of " + longExtra + " to " + intExtra2);
-                SharedPreferences.Editor edit = fg7.s1(intExtra).X3.edit();
+                ve4.b("set dismissDate of " + longExtra + " to " + intExtra2);
+                SharedPreferences.Editor edit = zg7.s1(intExtra).X3.edit();
                 StringBuilder sb = new StringBuilder("dismissDate");
                 sb.append(longExtra);
                 edit.putInt(sb.toString(), intExtra2).commit();

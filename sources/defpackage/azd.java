@@ -1,17 +1,16 @@
 package defpackage;
-public final class azd implements hv7 {
-    public static final azd a = new Object();
 
-    static {
-        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
+import android.os.IBinder;
+import android.os.IInterface;
+public abstract class azd extends pmd implements k4e {
+    public static k4e asInterface(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        throw new ClassCastException();
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
+        if (queryLocalInterface instanceof k4e) {
+            return (k4e) queryLocalInterface;
+        }
+        return new ssd(iBinder);
     }
 }

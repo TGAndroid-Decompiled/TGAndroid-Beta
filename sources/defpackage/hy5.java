@@ -1,53 +1,18 @@
 package defpackage;
 
-import java.util.concurrent.CancellationException;
-public final class hy5 extends CancellationException {
-    public final transient gy5 a;
-
-    public hy5(String str, Throwable th, gy5 gy5Var) {
-        super(str);
-        this.a = gy5Var;
-        if (th != null) {
-            initCause(th);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof hy5) {
-                hy5 hy5Var = (hy5) obj;
-                if (!uu5.a(hy5Var.getMessage(), getMessage()) || !uu5.a(hy5Var.a, this.a) || !uu5.a(hy5Var.getCause(), getCause())) {
-                    return false;
-                }
-                return true;
-            }
-            return false;
-        }
-        return true;
-    }
+import androidx.recyclerview.widget.RecyclerView;
+public abstract class hy5 extends fy5 {
+    public byte e;
 
     @Override
-    public final Throwable fillInStackTrace() {
-        setStackTrace(new StackTraceElement[0]);
-        return this;
-    }
-
-    public final int hashCode() {
-        int i;
-        String message = getMessage();
-        message.getClass();
-        int hashCode = (this.a.hashCode() + (message.hashCode() * 31)) * 31;
-        Throwable cause = getCause();
-        if (cause != null) {
-            i = cause.hashCode();
+    public final int f(RecyclerView recyclerView, pd9 pd9Var) {
+        byte b;
+        gab gabVar = (gab) this;
+        if (pd9Var.f == 3) {
+            b = 0;
         } else {
-            i = 0;
+            b = gabVar.e;
         }
-        return hashCode + i;
-    }
-
-    @Override
-    public final String toString() {
-        return super.toString() + "; job=" + this.a;
+        return fy5.m(b, 0);
     }
 }

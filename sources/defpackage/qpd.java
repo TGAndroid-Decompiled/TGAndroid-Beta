@@ -1,17 +1,5 @@
 package defpackage;
-public final class qpd implements hv7 {
-    public static final qpd a = new Object();
-
-    static {
-        psb.z(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, new nhd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public abstract class qpd {
+    public static final bb4 a = new bb4("is_user_verifying_platform_authenticator_available_for_credential", 1);
+    public static final bb4 b = new bb4("is_user_verifying_platform_authenticator_available", 1);
 }

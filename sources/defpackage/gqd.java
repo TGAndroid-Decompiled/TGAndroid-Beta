@@ -1,37 +1,26 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class gqd extends nnd {
-    public final transient qqd h;
-    public final transient kqd n;
+import java.io.Serializable;
+import java.util.Arrays;
+public final class gqd implements Serializable {
+    public final Object a;
 
-    public gqd(qqd qqdVar, kqd kqdVar) {
-        super((byte) 1);
-        this.h = qqdVar;
-        this.n = kqdVar;
+    public gqd(Object obj) {
+        this.a = obj;
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
+    public final boolean equals(Object obj) {
+        if (obj instanceof gqd) {
+            return vbf.a(this.a, ((gqd) obj).a);
         }
         return false;
     }
 
-    @Override
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    public final String toString() {
+        return jg4.y("Suppliers.ofInstance(", this.a.toString(), ")");
     }
 }

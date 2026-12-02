@@ -1,17 +1,12 @@
 package defpackage;
-public final class uue implements hv7 {
-    public static final uue a = new Object();
 
-    static {
-        psb.z(psb.r(vud.class, psb.v(psb.r(vud.class, new ntd(1)), 2)));
+import java.io.IOException;
+public final class uue extends IOException {
+    public uue(java.lang.String r3, java.lang.IndexOutOfBoundsException r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uue.<init>(java.lang.String, java.lang.IndexOutOfBoundsException):void");
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public uue(IndexOutOfBoundsException indexOutOfBoundsException) {
+        super("CodedOutputStream was writing to a flat byte array and ran out of space.", indexOutOfBoundsException);
     }
 }

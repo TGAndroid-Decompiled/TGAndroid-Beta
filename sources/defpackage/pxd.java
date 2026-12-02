@@ -1,16 +1,17 @@
 package defpackage;
-
-import android.os.Build;
-public abstract class pxd {
-    public static final int a;
+public final class pxd implements xv7 {
+    public static final pxd a = new Object();
 
     static {
-        int i;
-        if (Build.VERSION.SDK_INT >= 31) {
-            i = 33554432;
-        } else {
-            i = 0;
+        utb.y(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, new mid(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-        a = i;
+        throw new ClassCastException();
     }
 }

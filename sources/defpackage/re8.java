@@ -1,31 +1,29 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.text.style.ClickableSpan;
-import android.widget.TextView;
-import org.telegram.ui.PhotoViewer;
-public final class re8 implements ohc {
-    public final byte a;
-    public final PhotoViewer b;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
+public final class re8 extends FrameLayout {
+    public ke8 a;
+    public FrameLayout b;
+    public a c;
+    public mc9 d;
+    public int e;
+    public final se8 f;
 
-    public re8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
-        this.b = photoViewer;
+    public re8(se8 se8Var, Context context) {
+        super(context);
+        this.f = se8Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.e9;
-                photoViewer.b1((ClickableSpan) obj, (TextView) obj2);
-                return;
-            default:
-                Drawable[] drawableArr2 = PhotoViewer.e9;
-                photoViewer.x(((Boolean) obj2).booleanValue(), false, (((Float) obj).floatValue() * 2.8f) + 0.2f);
-                return;
+    public final void setTranslationX(float f) {
+        re8 re8Var;
+        super.setTranslationX(f);
+        se8 se8Var = this.f;
+        re8[] re8VarArr = se8Var.n;
+        if (se8Var.s && (re8Var = re8VarArr[0]) == this) {
+            se8Var.h.i(Math.abs(re8Var.getTranslationX()) / re8VarArr[0].getMeasuredWidth(), re8VarArr[1].e);
         }
     }
 }

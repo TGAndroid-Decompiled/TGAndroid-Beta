@@ -1,10 +1,29 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public interface aka {
-    void a(TLRPC.WebPage webPage, z77 z77Var);
+import android.widget.FrameLayout;
+public final class aka extends oc0 {
+    public final byte M;
+    public final FrameLayout N;
 
-    boolean b();
+    public aka(FrameLayout frameLayout, stb stbVar, byte b) {
+        super(stbVar);
+        this.M = b;
+        this.N = frameLayout;
+    }
 
-    void c(String str, boolean z);
+    @Override
+    public final void invalidateSelf() {
+        byte b = this.M;
+        FrameLayout frameLayout = this.N;
+        switch (b) {
+            case 0:
+                super.invalidateSelf();
+                ((cka) frameLayout).a.invalidate();
+                return;
+            default:
+                super.invalidateSelf();
+                ((ika) frameLayout).a.invalidate();
+                return;
+        }
+    }
 }

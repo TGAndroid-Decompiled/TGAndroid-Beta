@@ -1,53 +1,33 @@
 package defpackage;
+public final class w1a extends spe {
+    public final a2a a;
 
-import android.app.Activity;
-public final class w1a extends a8b {
-    public final byte L;
-    public final fk3 M;
-
-    public w1a(fk3 fk3Var, Activity activity, rm4 rm4Var, byte b) {
-        super(activity, rm4Var, 1, null);
-        this.L = b;
-        this.M = fk3Var;
+    public w1a(a2a a2aVar) {
+        this.a = a2aVar;
     }
 
     @Override
-    public final void setVisibility(int i) {
-        byte b = this.L;
-        fk3 fk3Var = this.M;
-        switch (b) {
-            case 0:
-                if (fk3Var.P0.getTag() != null) {
-                    super.setVisibility(8);
-                    return;
-                } else {
-                    super.setVisibility(i);
-                    return;
-                }
-            case 1:
-                if (fk3Var.P0.getTag() != null) {
-                    super.setVisibility(8);
-                    return;
-                } else {
-                    super.setVisibility(i);
-                    return;
-                }
-            case 2:
-                if (fk3Var.P0.getTag() != null) {
-                    super.setVisibility(8);
-                    return;
-                } else {
-                    super.setVisibility(i);
-                    return;
-                }
-            default:
-                if (fk3Var.P0.getTag() != null) {
-                    super.setVisibility(8);
-                    return;
-                } else {
-                    super.setVisibility(i);
-                    return;
-                }
+    public final boolean a(int i, int i2) {
+        a2a a2aVar = this.a;
+        return ((x1a) a2aVar.n.get(i)).equals(a2aVar.r.get(i2));
+    }
+
+    @Override
+    public final boolean b(int i, int i2) {
+        a2a a2aVar = this.a;
+        if (((x1a) a2aVar.n.get(i)).a.h == ((x1a) a2aVar.r.get(i2)).a.h) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final int c() {
+        return this.a.r.size();
+    }
+
+    @Override
+    public final int d() {
+        return this.a.n.size();
     }
 }

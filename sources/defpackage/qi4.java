@@ -1,65 +1,53 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
+import android.graphics.RectF;
 import android.view.View;
-import java.util.HashSet;
-public final class qi4 extends View implements xsb {
-    public final gn a;
-    public ul0 b;
-    public String c;
+public final class qi4 implements bc9, cc9 {
+    public final aj4 a;
 
-    public qi4(Activity activity) {
-        super(activity);
-        gn gnVar = new gn(true, false, false);
-        this.a = gnVar;
-        gnVar.u(-1);
-        gnVar.b = 17;
-        gnVar.x(gl.o());
-        gnVar.w(gl.M(14.0f));
-        gnVar.setCallback(this);
+    public qi4(aj4 aj4Var) {
+        this.a = aj4Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        gn gnVar = this.a;
-        int O = (int) (gl.O(30.0f) + gnVar.c());
-        int width = (getWidth() - O) / 2;
-        int i = O + width;
-        ul0 ul0Var = this.b;
-        if (ul0Var != null) {
-            ul0Var.setBounds(width, 0, i, getHeight());
-            this.b.draw(canvas);
+    public final boolean c(int i, View view) {
+        aj4 aj4Var = this.a;
+        if (aj4Var.K.b() && !aj4Var.n && aj4Var.K.k((yi4) view)) {
+            aj4Var.G.i1(true);
+            return true;
         }
-        gnVar.draw(canvas);
+        return false;
     }
 
     @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.setBounds(0, 0, i, i2);
+    public final boolean f0(View view) {
+        return false;
     }
 
     @Override
-    public final void updateColors() {
-        ul0 ul0Var = this.b;
-        if (ul0Var != null) {
-            ul0Var.updateColors();
-            invalidate();
+    public final void h(float f, float f2, int i, View view) {
+        vi4 vi4Var;
+        aj4 aj4Var = this.a;
+        if (aj4Var.K.b()) {
+            yi4 yi4Var = (yi4) view;
+            if (aj4Var.n) {
+                if (i != 0) {
+                    int M = ol.M(6.0f);
+                    RectF rectF = yi4Var.f;
+                    float f3 = M;
+                    if (rectF.left - f3 < f && rectF.right + f3 > f) {
+                        aj4Var.K.p(yi4Var.b.a);
+                    }
+                }
+            } else if (i == aj4Var.L && (vi4Var = aj4Var.K) != null) {
+                vi4Var.e();
+            } else {
+                aj4Var.i(yi4Var.b, i);
+            }
         }
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (!super.verifyDrawable(drawable) && drawable != this.a) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void J(View view, float f, float f2) {
     }
 }

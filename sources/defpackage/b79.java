@@ -1,128 +1,232 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.RadioButton;
-public final class b79 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final RadioButton c;
-    public byte d;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.text.Editable;
+import android.text.Layout;
+import android.text.Spannable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.LeadingMarginSpan;
+import android.text.style.MetricAffectingSpan;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.TreeSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+public final class b79 implements LeadingMarginSpan {
+    public final float[] E;
+    private final Path F;
+    public final Paint G;
+    public final float[] H;
+    private final Path I;
+    public int J;
+    public se4 K;
+    public SpannableString L;
+    public final boolean a;
+    public boolean b = true;
+    public int c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public final a79 s;
+    public gl w;
+    public final Drawable x;
+    public final Paint y;
 
-    public b79(Context context, atb atbVar) {
-        super(context);
+    public b79(boolean z, boolean z2, a79 a79Var) {
+        Paint paint = new Paint(1);
+        this.y = paint;
+        this.E = new float[8];
+        this.F = new Path();
+        Paint paint2 = new Paint(1);
+        this.G = paint2;
+        this.H = new float[8];
+        this.I = new Path();
+        this.J = -1;
+        this.a = z;
+        this.s = a79Var;
+        this.e = z2;
+        this.x = z00.e(a.b, 2131231973);
+        paint2.setColor(this.J);
+        paint.setColor(lo2.o(this.J, 30));
+    }
+
+    public static void c(SpannableStringBuilder spannableStringBuilder) {
         int i;
         int i2;
         int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        this.d = (byte) 50;
-        RadioButton radioButton = new RadioButton(context);
-        this.c = radioButton;
-        radioButton.setSize(gl.M(20.0f));
-        cub.O(radioButton, etb.D5, etb.E5, atbVar);
-        boolean z = ue6.a0;
-        if (z) {
-            i = 5;
-        } else {
-            i = 3;
+        TreeSet treeSet = new TreeSet();
+        HashMap hashMap = new HashMap();
+        a79[] a79VarArr = (a79[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), a79.class);
+        int i4 = 0;
+        while (true) {
+            int i5 = 1;
+            if (i4 >= a79VarArr.length) {
+                break;
+            }
+            a79 a79Var = a79VarArr[i4];
+            int spanStart = spannableStringBuilder.getSpanStart(a79Var);
+            int spanEnd = spannableStringBuilder.getSpanEnd(a79Var);
+            treeSet.add(Integer.valueOf(spanStart));
+            Integer valueOf = Integer.valueOf(spanStart);
+            if (hashMap.containsKey(Integer.valueOf(spanStart))) {
+                i2 = ((Integer) hashMap.get(Integer.valueOf(spanStart))).intValue();
+            } else {
+                i2 = 0;
+            }
+            if (a79Var.a.e) {
+                i5 = 16;
+            }
+            hashMap.put(valueOf, Integer.valueOf(i2 | i5));
+            treeSet.add(Integer.valueOf(spanEnd));
+            Integer valueOf2 = Integer.valueOf(spanEnd);
+            if (hashMap.containsKey(Integer.valueOf(spanEnd))) {
+                i3 = ((Integer) hashMap.get(Integer.valueOf(spanEnd))).intValue();
+            } else {
+                i3 = 0;
+            }
+            hashMap.put(valueOf2, Integer.valueOf(i3 | 2));
+            spannableStringBuilder.removeSpan(a79Var);
+            spannableStringBuilder.removeSpan(a79Var.a);
+            i4++;
         }
-        int i9 = i | 48;
-        if (z) {
-            i2 = 0;
-        } else {
-            i2 = 18;
+        Iterator it = treeSet.iterator();
+        int i6 = 0;
+        int i7 = 0;
+        boolean z = false;
+        while (it.hasNext()) {
+            Integer num = (Integer) it.next();
+            int intValue = num.intValue();
+            int intValue2 = ((Integer) hashMap.get(num)).intValue();
+            if (i6 != intValue) {
+                int i8 = intValue - 1;
+                if (i8 >= 0 && i8 < spannableStringBuilder.length() && spannableStringBuilder.charAt(i8) == '\n') {
+                    i = intValue - 1;
+                } else {
+                    i = intValue;
+                }
+                if (i7 > 0) {
+                    e(spannableStringBuilder, i6, i, z);
+                }
+                i6 = intValue + 1;
+                if (i6 >= spannableStringBuilder.length() || spannableStringBuilder.charAt(intValue) != '\n') {
+                    i6 = intValue;
+                }
+            }
+            if ((intValue2 & 2) != 0) {
+                i7--;
+            }
+            if ((intValue2 & 1) != 0 || (intValue2 & 16) != 0) {
+                i7++;
+                if ((intValue2 & 16) != 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+            }
         }
-        addView(radioButton, vxe.d(22, 22.0f, i9, i2, 14.0f, z ? 18 : 0, 0.0f));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        cub.X(textView, etb.j5, atbVar);
-        zo8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        if (ue6.a0) {
-            i3 = 5;
-        } else {
-            i3 = 3;
+        if (i6 < spannableStringBuilder.length() && i7 > 0) {
+            e(spannableStringBuilder, i6, spannableStringBuilder.length(), z);
         }
-        textView.setGravity(i3 | 16);
-        boolean z2 = ue6.a0;
-        if (z2) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        int i10 = i4 | 48;
-        if (z2) {
-            i5 = 21;
-        } else {
-            i5 = 51;
-        }
-        float f = i5;
-        if (z2) {
-            i6 = 51;
-        } else {
-            i6 = 21;
-        }
-        addView(textView, vxe.d(-2, -2.0f, i10, f, 13.0f, i6, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        cub.X(textView2, etb.y6, atbVar);
-        textView2.setTextSize(1, 14.0f);
-        if (ue6.a0) {
-            i7 = 5;
-        } else {
-            i7 = 3;
-        }
-        textView2.setGravity(i7 | 16);
-        textView2.setVisibility(8);
-        boolean z3 = ue6.a0;
-        int i11 = (z3 ? 5 : 3) | 48;
-        if (z3) {
-            i8 = 21;
-        } else {
-            i8 = 51;
-        }
-        addView(textView2, vxe.d(-2, -2.0f, i11, i8, 37.0f, z3 ? 51 : 21, 0.0f));
     }
 
-    public final void a(int i, int i2) {
-        this.c.b(i, i2);
+    public static void d(Spannable spannable, int i, int i2, boolean z) {
+        b79[] b79VarArr = (b79[]) spannable.getSpans(i, i2, b79.class);
+        if (b79VarArr != null && b79VarArr.length > 0) {
+            return;
+        }
+        int j = Utilities.j(i, spannable.length(), 0);
+        int j2 = Utilities.j(i2, spannable.length(), 0);
+        ?? metricAffectingSpan = new MetricAffectingSpan();
+        b79 b79Var = new b79(false, z, metricAffectingSpan);
+        metricAffectingSpan.a = b79Var;
+        b79Var.c = j;
+        b79Var.d = j2;
+        spannable.setSpan(metricAffectingSpan, j, j2, 33);
+        spannable.setSpan(b79Var, j, j2, 33);
     }
 
-    public final void b(CharSequence charSequence, boolean z) {
-        this.a.setText(charSequence);
-        this.b.setVisibility(8);
-        this.c.a(z, false);
+    public static int e(Editable editable, int i, int i2, boolean z) {
+        if (editable == 0) {
+            return -1;
+        }
+        int j = Utilities.j(i, editable.length(), 0);
+        int j2 = Utilities.j(i2, editable.length(), 0);
+        if (j > 0 && editable.charAt(j - 1) != '\n') {
+            editable.insert(j, "\n");
+            j++;
+            j2++;
+        }
+        int i3 = j2 + 1;
+        if (j2 >= editable.length() || editable.charAt(j2) != '\n') {
+            editable.insert(j2, "\n");
+        }
+        ?? metricAffectingSpan = new MetricAffectingSpan();
+        b79 b79Var = new b79(true, z, metricAffectingSpan);
+        metricAffectingSpan.a = b79Var;
+        b79Var.c = j;
+        b79Var.d = j2;
+        editable.setSpan(b79Var, Utilities.j(j, editable.length(), 0), Utilities.j(j2, editable.length(), 0), 33);
+        editable.setSpan(metricAffectingSpan, Utilities.j(j, editable.length(), 0), Utilities.j(j2, editable.length(), 0), 33);
+        editable.insert(Utilities.j(j2, editable.length(), 0), "\ufeff");
+        editable.delete(Utilities.j(j2, editable.length(), 0), Utilities.j(i3, editable.length(), 0));
+        return i3;
+    }
+
+    public static java.util.ArrayList f(defpackage.dw3 r20, android.text.Layout r21, java.util.ArrayList r22, boolean[] r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b79.f(dw3, android.text.Layout, java.util.ArrayList, boolean[]):java.util.ArrayList");
+    }
+
+    public static ArrayList g(Layout layout, ArrayList arrayList) {
+        b79[] b79VarArr;
+        if (layout == null) {
+            if (arrayList != null) {
+                arrayList.clear();
+                return arrayList;
+            }
+        } else {
+            CharSequence text = layout.getText();
+            if (text != null && (text instanceof Spanned)) {
+                Spanned spanned = (Spanned) text;
+                if (arrayList != null) {
+                    arrayList.clear();
+                }
+                for (b79 b79Var : (b79[]) spanned.getSpans(0, spanned.length(), b79.class)) {
+                    boolean z = b79Var.n;
+                    x69 x69Var = new x69(null, layout, spanned, b79Var);
+                    if (arrayList == null) {
+                        arrayList = new ArrayList();
+                    }
+                    arrayList.add(x69Var);
+                }
+                return arrayList;
+            } else if (arrayList != null) {
+                arrayList.clear();
+            }
+        }
+        return arrayList;
     }
 
     @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.c.f);
+    public final int getLeadingMargin(boolean z) {
+        float f;
+        if (this.b) {
+            f = 8.0f;
+        } else {
+            f = 10.0f;
+        }
+        return ol.M(f);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        TextView textView = this.b;
-        if (textView.getVisibility() == 0) {
-            textView.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i) - gl.M(72.0f), 1073741824), i2);
-        }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        int M = gl.M(this.d);
-        if (textView.getVisibility() == 0) {
-            i3 = textView.getMeasuredHeight() + gl.M(4.0f);
-        } else {
-            i3 = 0;
-        }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(M + i3, 1073741824));
+    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
     }
 }

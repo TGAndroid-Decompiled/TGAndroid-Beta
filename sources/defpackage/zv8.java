@@ -2,167 +2,137 @@ package defpackage;
 
 import android.app.Activity;
 import android.content.Context;
-import android.graphics.RectF;
-import android.util.SparseArray;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class zv8 extends foa {
-    public boolean x2;
-    public final ProfileActivity y2;
+public final class zv8 extends y6a {
+    public final o6a[] f2;
+    public final ProfileActivity g2;
 
-    public zv8(ProfileActivity profileActivity, Context context, long j, xna xnaVar, int i, ArrayList arrayList, TLRPC.ChatFull chatFull, TLRPC.UserFull userFull, int i2, int i3, ProfileActivity profileActivity2, ProfileActivity profileActivity3, atb atbVar, wl0 wl0Var) {
-        super(context, j, xnaVar, i, arrayList, chatFull, userFull, i2, i3, profileActivity2, profileActivity3, 1, atbVar, wl0Var);
-        this.y2 = profileActivity;
+    public zv8(ProfileActivity profileActivity, ProfileActivity profileActivity2, Activity activity, Integer num, int i, stb stbVar, int i2, o6a[] o6aVarArr) {
+        super(profileActivity2, activity, true, num, i, true, stbVar, i2);
+        this.g2 = profileActivity;
+        this.f2 = o6aVarArr;
     }
 
     @Override
-    public final void J0(SparseArray sparseArray) {
-        char c;
-        ProfileActivity profileActivity = this.y2;
-        if (profileActivity.s1) {
-            int size = sparseArray.size();
-            int selectedTab = getSelectedTab();
-            if (!foa.t0(selectedTab) && selectedTab != 8) {
-                if (selectedTab == 9) {
-                    c = 1;
-                } else {
-                    c = 65535;
-                }
-            } else {
-                c = 0;
-            }
-            if (c >= 0) {
-                if (c == 0) {
-                    profileActivity.K1(size);
-                }
-                profileActivity.C5[c].c(size, true);
-            }
-        }
-    }
-
-    @Override
-    public final void K0() {
-        FrameLayout frameLayout;
-        zv8 zv8Var;
-        ProfileActivity profileActivity = this.y2;
-        if (profileActivity.s1 && (frameLayout = profileActivity.z5[0]) != null && (zv8Var = profileActivity.O) != null) {
-            ProfileActivity.p3(frameLayout, 1.0f - zv8Var.getBottomButtonStoriesVisibility());
-        }
-    }
-
-    @Override
-    public final void N1(boolean z) {
+    public final boolean F(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
         int i;
-        int i2;
-        super.N1(z);
-        ProfileActivity profileActivity = this.y2;
-        boolean z2 = profileActivity.t1;
-        cla claVar = this.b0;
-        if (z2 && !profileActivity.w1 && this.L0.d(14)) {
-            if (!this.x2 && (i2 = profileActivity.u1) > 0 && claVar != null) {
-                this.x2 = true;
-                claVar.Q = i2;
-                claVar.e();
+        if (tL_starGiftUnique != null) {
+            i = ((e) this.g2).currentAccount;
+            if (c3b.v(i, false).k(tL_starGiftUnique.id) != null && zg7.e1().getInt("statusgiftpage", 0) < 2) {
+                return false;
             }
-            profileActivity.w1 = true;
-            f1(14);
-        } else if (profileActivity.t1 && profileActivity.w1 && !this.x2 && (i = profileActivity.u1) > 0 && claVar != null) {
-            this.x2 = true;
-            claVar.Q = i;
-            claVar.e();
-        }
-    }
-
-    @Override
-    public final boolean O0(TLRPC.ChatParticipant chatParticipant, boolean z, View view) {
-        return this.y2.g(chatParticipant, z, false, view);
-    }
-
-    @Override
-    public final void Q0() {
-        RectF rectF = ProfileActivity.Z6;
-        this.y2.X3(true);
-    }
-
-    @Override
-    public final void R0(boolean z) {
-        int i;
-        ProfileActivity profileActivity = this.y2;
-        Activity parentActivity = profileActivity.getParentActivity();
-        i = ((e) profileActivity).classGuid;
-        gl.z2(parentActivity, i);
-        profileActivity.a.G0();
-        profileActivity.Z.setPivotY((profileActivity.Y.getMeasuredHeight() / 2.0f) + profileActivity.Y.getPivotY());
-        rt rtVar = profileActivity.Z;
-        rtVar.setPivotX(rtVar.getMeasuredWidth() / 2.0f);
-        gl.U3(profileActivity.Z, !z, 0.95f, true, true);
-        profileActivity.i4(false);
-    }
-
-    @Override
-    public final void S0() {
-        this.y2.W();
-    }
-
-    @Override
-    public final void T0(float f) {
-        K0();
-        ProfileActivity profileActivity = this.y2;
-        zv8 zv8Var = profileActivity.O;
-        if (zv8Var != null && profileActivity.s1) {
-            if (profileActivity.z5[0] != null) {
-                profileActivity.z5[0].setTranslationX(zv8Var.a0(8, true));
-            }
-            if (profileActivity.z5[1] != null) {
-                profileActivity.z5[1].setTranslationX(profileActivity.O.a0(9, false));
-            }
-            profileActivity.K1(profileActivity.L6);
-            profileActivity.J3();
-        }
-    }
-
-    @Override
-    public final int c1(int i) {
-        RectF rectF = ProfileActivity.Z6;
-        return i;
-    }
-
-    @Override
-    public final int getInitialTab() {
-        return 8;
-    }
-
-    @Override
-    public final boolean h0() {
-        ProfileActivity profileActivity = this.y2;
-        if (profileActivity.i1 == profileActivity.getUserConfig().e() && !profileActivity.h1) {
             return true;
         }
-        return false;
+        return true;
     }
 
     @Override
-    public final void l1(boolean r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zv8.l1(boolean):void");
+    public final long getDialogId() {
+        return this.g2.a();
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        gl.d3(new bj8(this, (byte) 14));
-    }
-
-    @Override
-    public final boolean r0() {
-        return this.y2.s1;
-    }
-
-    @Override
-    public final boolean s0() {
-        return this.y2.s1;
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        TLRPC.TL_inputEmojiStatusCollectible tL_inputEmojiStatusCollectible;
+        Long l2;
+        long j;
+        boolean z;
+        int i;
+        int i2;
+        int i3;
+        o6a[] o6aVarArr = this.f2;
+        ProfileActivity profileActivity = this.g2;
+        if (tL_starGiftUnique != null) {
+            i = ((e) profileActivity).currentAccount;
+            TL_stars.SavedStarGift k = c3b.v(i, false).k(tL_starGiftUnique.id);
+            if (k != null && zg7.e1().getInt("statusgiftpage", 0) < 2) {
+                zg7.e1().edit().putInt("statusgiftpage", zg7.e1().getInt("statusgiftpage", 0) + 1).apply();
+                Context context = getContext();
+                i2 = ((e) profileActivity).currentAccount;
+                i3 = ((e) profileActivity).currentAccount;
+                q0b q0bVar = new q0b(context, i2, ygc.h(i3).e(), profileActivity.A0, null);
+                q0bVar.i2(k, null);
+                q0bVar.n2();
+                q0bVar.show();
+                o6a o6aVar = o6aVarArr[0];
+                if (o6aVar != null) {
+                    profileActivity.T5 = null;
+                    o6aVar.dismiss();
+                    return;
+                }
+                return;
+            }
+            TLRPC.TL_inputEmojiStatusCollectible tL_inputEmojiStatusCollectible2 = new TLRPC.TL_inputEmojiStatusCollectible();
+            tL_inputEmojiStatusCollectible2.collectible_id = tL_starGiftUnique.id;
+            tL_inputEmojiStatusCollectible = tL_inputEmojiStatusCollectible2;
+            if (num != null) {
+                tL_inputEmojiStatusCollectible2.flags |= 1;
+                tL_inputEmojiStatusCollectible2.until = num.intValue();
+                tL_inputEmojiStatusCollectible = tL_inputEmojiStatusCollectible2;
+            }
+        } else if (l == null) {
+            tL_inputEmojiStatusCollectible = new TLRPC.TL_emojiStatusEmpty();
+        } else {
+            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+            tL_emojiStatus.document_id = l.longValue();
+            tL_inputEmojiStatusCollectible = tL_emojiStatus;
+            if (num != null) {
+                tL_emojiStatus.flags |= 1;
+                tL_emojiStatus.until = num.intValue();
+                tL_inputEmojiStatusCollectible = tL_emojiStatus;
+            }
+        }
+        if (tL_starGiftUnique != null) {
+            l2 = Long.valueOf(tL_starGiftUnique.id);
+        } else {
+            l2 = null;
+        }
+        profileActivity.F = l2;
+        zg7 messagesController = profileActivity.getMessagesController();
+        TLRPC.Chat chat = profileActivity.F2;
+        if (chat == null) {
+            j = 0;
+        } else {
+            j = -chat.id;
+        }
+        messagesController.t5(j, tL_inputEmojiStatusCollectible, tL_starGiftUnique);
+        bm bmVar = profileActivity.G;
+        if (bmVar != null) {
+            if (l == null) {
+                if (profileActivity.F2 == null) {
+                    bmVar.g(profileActivity.i2(), true);
+                } else {
+                    bmVar.g(null, true);
+                }
+            } else {
+                bmVar.j(l.longValue(), true);
+            }
+            bm bmVar2 = profileActivity.G;
+            if (tL_starGiftUnique != null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            bmVar2.m(z, true);
+        }
+        if (l != null) {
+            ln lnVar = profileActivity.e0;
+            ?? obj = new Object();
+            long longValue = l.longValue();
+            obj.g = longValue;
+            obj.h = longValue;
+            lnVar.a(obj);
+        }
+        profileActivity.M3();
+        profileActivity.O3();
+        o6a o6aVar2 = o6aVarArr[0];
+        if (o6aVar2 != null) {
+            profileActivity.T5 = null;
+            o6aVar2.dismiss();
+        }
     }
 }

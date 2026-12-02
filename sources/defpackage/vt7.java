@@ -1,15 +1,19 @@
 package defpackage;
+public final class vt7 implements Runnable {
+    public final byte a;
+    public final fu7 b;
+    public final long c;
+    public final int d;
 
-import org.telegram.ui.NotificationsCustomSettingsActivity;
-public final class vt7 extends fd3 {
-    public final NotificationsCustomSettingsActivity F;
-
-    public vt7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity) {
-        this.F = notificationsCustomSettingsActivity;
+    public vt7(fu7 fu7Var, long j, int i, byte b) {
+        this.a = b;
+        this.b = fu7Var;
+        this.c = j;
+        this.d = i;
     }
 
     @Override
-    public final void P(zc9 zc9Var) {
-        this.F.a.invalidate();
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vt7.run():void");
     }
 }

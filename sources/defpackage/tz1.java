@@ -1,50 +1,89 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class tz1 extends HashMap {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class tz1 extends AnimatorListenerAdapter {
     public final byte a;
-    public final Object b;
+    public final byte b;
+    public final FrameLayout c;
 
-    public tz1(Object obj, byte b) {
+    public tz1(FrameLayout frameLayout, int i, byte b) {
         this.a = b;
-        this.b = obj;
+        this.c = frameLayout;
+        this.b = i;
     }
 
     @Override
-    public final Object get(Object obj) {
-        switch (this.a) {
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        int i2;
+        byte b = this.a;
+        int i3 = 0;
+        byte b2 = this.b;
+        FrameLayout frameLayout = this.c;
+        switch (b) {
             case 0:
-                byte b = ((wz1) this.b).w;
-                t69 t69Var = (t69) super.get(obj);
-                if (t69Var == null) {
-                    vz1 vz1Var = (vz1) obj;
-                    t69 t69Var2 = new t69(vz1Var.c, gl.M(b), gl.M(b));
-                    put(vz1Var, t69Var2);
-                    return t69Var2;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) frameLayout;
+                if (b2 == 0) {
+                    chatActivityEnterView.p3 = 0;
                 }
-                return t69Var;
+                chatActivityEnterView.W0 = null;
+                chatActivityEnterView.w2.setTranslationY(0.0f);
+                chatActivityEnterView.w2.setVisibility(8);
+                chatActivityEnterView.z4.e();
+                zz1 zz1Var = chatActivityEnterView.O3;
+                if (zz1Var != null) {
+                    zz1Var.n(0.0f);
+                }
+                chatActivityEnterView.requestLayout();
+                return;
+            case 1:
+                j34 j34Var = (j34) frameLayout;
+                up8 up8Var = j34Var.r;
+                if (b2 == 1) {
+                    i = 0;
+                } else {
+                    i = 8;
+                }
+                up8Var.setVisibility(i);
+                TextView textView = j34Var.h;
+                if (b2 == 2) {
+                    i2 = 0;
+                } else {
+                    i2 = 8;
+                }
+                textView.setVisibility(i2);
+                TextView textView2 = j34Var.n;
+                if (b2 != 3) {
+                    i3 = 8;
+                }
+                textView2.setVisibility(i3);
+                return;
             default:
-                return super.get(obj);
+                uf5 uf5Var = (uf5) frameLayout;
+                if (!uf5Var.c()) {
+                    uf5Var.b(b2);
+                }
+                uf5Var.e0 = null;
+                return;
         }
     }
 
     @Override
-    public final Object put(Object obj, Object obj2) {
-        String lowerCase;
+    public final void onAnimationStart(Animator animator) {
         switch (this.a) {
             case 1:
-                String str = (String) obj;
-                String str2 = (String) obj2;
-                HashMap hashMap = ((yn7) this.b).f;
-                if (str == null) {
-                    lowerCase = str;
-                } else {
-                    lowerCase = str.toLowerCase();
-                }
-                hashMap.put(lowerCase, str2);
-                return (String) super.put(str, str2);
+                j34 j34Var = (j34) this.c;
+                j34Var.r.setVisibility(0);
+                j34Var.h.setVisibility(0);
+                j34Var.n.setVisibility(0);
+                return;
             default:
-                return super.put(obj, obj2);
+                super.onAnimationStart(animator);
+                return;
         }
     }
 }

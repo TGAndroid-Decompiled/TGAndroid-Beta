@@ -1,40 +1,30 @@
 package defpackage;
-public final class w09 implements x27 {
-    public final l83 a;
-    public final s38 b;
-    public final u07 c;
-    public final rcf d;
-    public final int e;
 
-    public w09(l83 l83Var, jc3 jc3Var) {
-        s38 s38Var = new s38(jc3Var, (byte) 21);
-        u07 u07Var = new u07();
-        rcf rcfVar = new rcf((byte) 17);
-        this.a = l83Var;
-        this.b = s38Var;
-        this.c = u07Var;
-        this.d = rcfVar;
-        this.e = 1048576;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
+public final class w09 implements Runnable {
+    public final byte a;
+    public final e b;
+    public final TL_wallet.card c;
+
+    public w09(e eVar, TL_wallet.card cardVar, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.c = cardVar;
     }
 
     @Override
-    public final x09 d(iw6 iw6Var) {
-        iw6Var.b.getClass();
-        return new x09(iw6Var, this.a, this.b, this.c.H(iw6Var), this.d, this.e, null);
-    }
-
-    @Override
-    public final x27 a() {
-        return this;
-    }
-
-    @Override
-    public final x27 b() {
-        return this;
-    }
-
-    @Override
-    public final x27 c(mof mofVar) {
-        return this;
+    public final void run() {
+        byte b = this.a;
+        TL_wallet.card cardVar = this.c;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(new k0d(eVar.getCurrentAccount(), cardVar.address));
+                return;
+            default:
+                eVar.presentFragment(new k0d(eVar.getCurrentAccount(), cardVar.address));
+                return;
+        }
     }
 }

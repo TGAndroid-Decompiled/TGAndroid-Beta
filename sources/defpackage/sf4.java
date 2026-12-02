@@ -1,67 +1,88 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class sf4 implements RequestDelegate {
-    public final byte a;
-    public final hg4 b;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Map;
+public final class sf4 extends x26 implements mu4 {
+    public static final sf4 c = new sf4(1, (byte) 0);
+    public static final sf4 d = new sf4(1, (byte) 1);
+    public static final sf4 e = new sf4(1, (byte) 2);
+    public final byte b;
 
-    public sf4(hg4 hg4Var, byte b) {
-        this.a = b;
-        this.b = hg4Var;
+    public sf4(int i, byte b) {
+        super(i);
+        this.b = b;
     }
 
     @Override
-    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final hg4 hg4Var = this.b;
-        switch (b) {
+    public final Object invoke(Object obj) {
+        String valueOf;
+        byte[] bArr;
+        int i;
+        switch (this.b) {
             case 0:
-                gl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        hg4 hg4Var2 = hg4Var;
-                        switch (b2) {
-                            case 0:
-                                hg4Var2.F = 0;
-                                if (tL_error2 == null) {
-                                    et2.u(null, 2131750699, p31.b0(hg4Var2), 2131623990, 36);
-                                    return;
-                                }
-                                return;
-                            default:
-                                hg4Var2.g0(tL_error2);
-                                return;
+                File file = (File) obj;
+                file.getClass();
+                String absolutePath = file.getCanonicalFile().getAbsolutePath();
+                absolutePath.getClass();
+                return new asa(absolutePath);
+            case 1:
+                Map.Entry entry = (Map.Entry) obj;
+                entry.getClass();
+                Object value = entry.getValue();
+                if (value instanceof byte[]) {
+                    StringBuilder sb = new StringBuilder();
+                    sb.append((CharSequence) "[");
+                    int i2 = 0;
+                    for (byte b : (byte[]) value) {
+                        i2++;
+                        if (i2 > 1) {
+                            sb.append((CharSequence) ", ");
                         }
+                        sb.append((CharSequence) String.valueOf((int) b));
                     }
-                });
-                return;
+                    sb.append((CharSequence) "]");
+                    valueOf = sb.toString();
+                } else {
+                    valueOf = String.valueOf(entry.getValue());
+                }
+                return ny6.o(((fp8) entry.getKey()).a, " = ", valueOf, new StringBuilder("  "));
             default:
-                hg4Var.getClass();
-                gl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        hg4 hg4Var2 = hg4Var;
-                        switch (b2) {
-                            case 0:
-                                hg4Var2.F = 0;
-                                if (tL_error2 == null) {
-                                    et2.u(null, 2131750699, p31.b0(hg4Var2), 2131623990, 36);
-                                    return;
+                ArrayList arrayList = ((obd) obj).a;
+                ArrayList arrayList2 = new ArrayList(ln2.c(arrayList, 10));
+                int size = arrayList.size();
+                int i3 = 0;
+                while (i3 < size) {
+                    Object obj2 = arrayList.get(i3);
+                    i3++;
+                    kbd kbdVar = (kbd) obj2;
+                    int i4 = kbdVar.c;
+                    if (i4 != 0) {
+                        if (i4 != 1) {
+                            i = 2;
+                            if (i4 != 2) {
+                                i = 3;
+                                if (i4 != 3) {
+                                    i = 4;
+                                    if (i4 != 4) {
+                                        h7d.g(kbdVar.c, "Unknown capability status: ");
+                                        return null;
+                                    }
+                                } else {
+                                    continue;
                                 }
-                                return;
-                            default:
-                                hg4Var2.g0(tL_error2);
-                                return;
+                            } else {
+                                continue;
+                            }
+                        } else {
+                            i = 1;
                         }
+                    } else {
+                        i = 0;
                     }
-                });
-                return;
+                    arrayList2.add(new wjc(kbdVar.a, i, kbdVar.b));
+                }
+                return arrayList2;
         }
     }
 }

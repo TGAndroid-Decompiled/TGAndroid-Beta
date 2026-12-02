@@ -1,40 +1,17 @@
 package defpackage;
-public abstract class fyd {
-    public static final Object a(ye3[] ye3VarArr, blb blbVar) {
-        if (ye3VarArr.length == 0) {
-            return f44.a;
-        }
-        id0 id0Var = new id0(ye3VarArr);
-        jb1 jb1Var = new jb1(1, tve.a(blbVar));
-        jb1Var.s();
-        int length = ye3VarArr.length;
-        gd0[] gd0VarArr = new gd0[length];
-        for (int i = 0; i < length; i++) {
-            ye3 ye3Var = ye3VarArr[i];
-            ye3Var.start();
-            gd0 gd0Var = new gd0(id0Var, jb1Var);
-            gd0Var.f = fwe.c(ye3Var, true, gd0Var);
-            gd0VarArr[i] = gd0Var;
-        }
-        hd0 hd0Var = new hd0(gd0VarArr);
-        for (int i2 = 0; i2 < length; i2++) {
-            gd0 gd0Var2 = gd0VarArr[i2];
-            gd0Var2.getClass();
-            dx.a.putObjectVolatile(gd0Var2, gd0.n, hd0Var);
-        }
-        if (!(jb1Var.r() instanceof xq7)) {
-            hd0Var.b();
-        } else {
-            jb1Var.v(hd0Var);
-        }
-        return jb1Var.q();
+public final class fyd implements xv7 {
+    public static final fyd a = new Object();
+
+    static {
+        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public static final java.lang.Object b(java.util.Collection r4, defpackage.ey2 r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fyd.b(java.util.Collection, ey2):java.lang.Object");
-    }
-
-    public static final java.lang.Object c(defpackage.gy5[] r6, defpackage.ey2 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fyd.c(gy5[], ey2):java.lang.Object");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

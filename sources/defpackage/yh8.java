@@ -1,96 +1,157 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.ActionBar.a;
-public final class yh8 extends FrameLayout {
-    public final pxb a;
-    public final o51 b;
-    public final su3 c;
-    public rkc d;
-    public long e;
-    public float f;
-    public gw4 h;
-    public vhc n;
-    public Runnable r;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.style.ClickableSpan;
+import java.util.ArrayList;
+public final class yh8 extends lva {
+    public final isb V;
+    public ArrayList W;
+    public boolean a0;
+    public Layout b0;
+    public km c0;
+    public boolean d0;
+    public ve6 e0;
+    public Layout f0;
+    private Path g0;
 
-    public yh8(Context context, atb atbVar, em0 em0Var) {
+    public yh8(Context context, wh8 wh8Var, isb isbVar, final jic jicVar, final lic licVar) {
         super(context);
-        this.e = -1L;
-        this.f = 1.39f;
-        a aVar = new a(context, atbVar);
-        aVar.setBackButtonImage(2131231246);
-        aVar.setTitle(ue6.M0(2131751162, null));
-        aVar.L(-1, false);
-        aVar.K(587202559, false);
-        aVar.setActionBarMenuOnItemClick(new dv5(this, (byte) 22));
-        addView(aVar, vxe.e(-1, -2, 55));
-        pxb pxbVar = new pxb(context, null, null, atbVar, em0Var);
-        this.a = pxbVar;
-        pxbVar.Y0 = true;
-        addView(pxbVar, vxe.d(-1, 388.0f, 87, 0.0f, 0.0f, 0.0f, 74.0f));
-        o51 o51Var = new o51(atbVar, context, true);
-        this.b = o51Var;
-        o51Var.i(ue6.M0(2131751163, null), false, true);
-        o51Var.f();
-        addView(o51Var, vxe.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 16.0f));
-        su3 su3Var = new su3(context, ue6.M0(2131751164, null));
-        this.c = su3Var;
-        su3Var.setOnClickListener(new zy4(this, context, atbVar, (byte) 16));
-        addView(su3Var, vxe.d(-1, 32.0f, 87, 60.0f, 0.0f, 60.0f, 134.0f));
-        pxbVar.setDelegate(new zo4(this));
+        setClearLinkOnLongPress(false);
+        setDisablePaddingsOffsetY(false);
+        this.G = new ma6(this) {
+            public final yh8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(ClickableSpan clickableSpan) {
+                byte b = r3;
+                Object obj = jicVar;
+                yh8 yh8Var = this.b;
+                switch (b) {
+                    case 0:
+                        ((jic) obj).a(clickableSpan, yh8Var);
+                        return;
+                    default:
+                        ((lic) obj).a(clickableSpan, yh8Var, new v58(yh8Var, (byte) 22));
+                        return;
+                }
+            }
+        };
+        this.H = new ma6(this) {
+            public final yh8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(ClickableSpan clickableSpan) {
+                byte b = r3;
+                Object obj = licVar;
+                yh8 yh8Var = this.b;
+                switch (b) {
+                    case 0:
+                        ((jic) obj).a(clickableSpan, yh8Var);
+                        return;
+                    default:
+                        ((lic) obj).a(clickableSpan, yh8Var, new v58(yh8Var, (byte) 22));
+                        return;
+                }
+            }
+        };
+        this.V = isbVar;
+        j9f.a(this, 16.0f, 8.0f, 16.0f, 8.0f);
+        setLinkTextColor(-8796932);
+        setTextColor(-1);
+        setHighlightColor(872415231);
+        setGravity(tye.y() | 16);
+        setTextSize(1, 16.0f);
+        setOnClickListener(new ov7(wh8Var, (byte) 15));
     }
 
-    public final void a(rr6 rr6Var, rkc rkcVar, atb atbVar) {
-        int i;
-        o51 o51Var = this.b;
-        o51Var.a = atbVar;
-        o51Var.F = false;
-        o51Var.updateColors();
-        int i2 = rr6Var.F;
-        if (i2 > 0 && (i = rr6Var.G) > 0) {
-            this.f = Utilities.i(i / i2, 1.39f, 0.85f);
+    @Override
+    public final void dispatchDraw(android.graphics.Canvas r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yh8.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        om.release(this, this.c0);
+        this.W = b79.g(null, this.W);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        isb isbVar = this.V;
+        if (isbVar != null && isbVar.w()) {
+            canvas.save();
+            canvas.translate(getPaddingLeft(), getPaddingTop());
+            if (getStaticTextLayout() != null && isbVar.p0 == this) {
+                isbVar.V(canvas);
+            }
+            canvas.restore();
+        }
+        super.onDraw(canvas);
+        if (this.b0 != getLayout()) {
+            boolean z = true;
+            int i = 0;
+            this.c0 = om.update(0, this, this.c0, getLayout());
+            this.W = b79.g(getLayout(), this.W);
+            if (getLayout() == null || !(getLayout().getText() instanceof Spanned) || ((a79[]) ((Spanned) getLayout().getText()).getSpans(0, getLayout().getText().length(), a79.class)).length <= 0) {
+                z = false;
+            }
+            this.a0 = z;
+            if (z) {
+                i = 32;
+            }
+            j9f.a(this, 16.0f, 8.0f, i + 16, 8.0f);
+            this.b0 = getLayout();
+        }
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        this.c0 = om.update(0, this, this.c0, getLayout());
+        this.W = b79.g(getLayout(), this.W);
+    }
+
+    public void setLoading(boolean z) {
+        if (this.d0 == z) {
+            return;
+        }
+        this.d0 = z;
+        invalidate();
+    }
+
+    @Override
+    public void setPressed(boolean z) {
+        boolean z2;
+        if (z != isPressed()) {
+            z2 = true;
         } else {
-            this.f = 1.39f;
+            z2 = false;
         }
-        this.d = rkcVar;
-        long j = rr6Var.d;
-        if (j >= 0) {
-            this.e = j;
-            rkcVar.p0(j, false);
-        } else {
-            this.e = rkcVar.S();
+        super.setPressed(z);
+        if (z2) {
+            invalidate();
         }
-        String path = rkcVar.G.getPath();
-        long U = rkcVar.U();
-        y74 y74Var = rkcVar.d;
-        y74Var.y1();
-        this.a.o(false, path, U, y74Var.b0);
-        long U2 = rkcVar.U();
-        float max = 2.8f / ((float) Math.max(60L, U2));
-        float max2 = (1.0f - max) * (((float) this.e) / ((float) Math.max(1L, rkcVar.U())));
-        pxb pxbVar = this.a;
-        pxbVar.setVideoLeft(max2);
-        pxbVar.setVideoRight(max2 + max);
-        pxbVar.a1 = 0L;
-        pxbVar.b1 = U2;
-        kxb kxbVar = pxbVar.h;
-        if (kxbVar != null) {
-            kxbVar.a(true);
-        }
-        pxbVar.k();
     }
 
-    public long getTime() {
-        return this.e;
-    }
-
-    public void setOnClose(Runnable runnable) {
-        this.r = runnable;
-    }
-
-    public void setOnGalleryImage(vhc vhcVar) {
-        this.n = vhcVar;
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.e0 && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

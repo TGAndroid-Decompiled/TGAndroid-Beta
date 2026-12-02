@@ -1,80 +1,51 @@
 package defpackage;
 
-import java.lang.ref.Reference;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.Semaphore;
-public final class kd9 implements Iterator {
+import android.util.Log;
+import android.view.animation.Interpolator;
+import androidx.recyclerview.widget.RecyclerView;
+public final class kd9 {
     public int a;
-    public Object b;
-    public final ld9 c;
+    public int b;
+    public int c;
+    public int d;
+    public Interpolator e;
+    public boolean f;
+    public int g;
 
-    public kd9(ld9 ld9Var) {
-        this.c = ld9Var;
-        this.a = ld9Var.b.size();
+    public final void a(RecyclerView recyclerView) {
+        int i = this.d;
+        if (i >= 0) {
+            this.d = -1;
+            recyclerView.f0(i);
+            this.f = false;
+        } else if (this.f) {
+            Interpolator interpolator = this.e;
+            if (interpolator != null && this.c < 1) {
+                knb.g("If you provide an interpolator, you must set a positive duration");
+                return;
+            }
+            int i2 = this.c;
+            if (i2 >= 1) {
+                recyclerView.s0.b(this.a, this.b, i2, interpolator);
+                int i3 = this.g + 1;
+                this.g = i3;
+                if (i3 > 10) {
+                    Log.e("RecyclerView", "Smooth Scroll action is being updated too frequently. Make sure you are not changing it unless necessary");
+                }
+                this.f = false;
+                return;
+            }
+            knb.g("Scroll duration must be a positive number");
+        } else {
+            this.g = 0;
+        }
     }
 
-    @Override
-    public final boolean hasNext() {
-        Object obj;
-        int i;
-        synchronized (this.c.b) {
-            this.b = null;
-            while (true) {
-                obj = this.b;
-                if (obj != null || (i = this.a) <= 0) {
-                    break;
-                }
-                ArrayList arrayList = this.c.b;
-                int i2 = i - 1;
-                this.a = i2;
-                Reference reference = (Reference) arrayList.get(i2);
-                Object obj2 = reference.get();
-                if (obj2 != null && !this.c.c.contains(reference)) {
-                    this.b = obj2;
-                    obj = obj2;
-                    break;
-                }
-            }
-            if (obj == null) {
-                ld9 ld9Var = this.c;
-                if (ld9Var.a) {
-                    ArrayList arrayList2 = ld9Var.b;
-                    ArrayList arrayList3 = ld9Var.d;
-                    ArrayList arrayList4 = ld9Var.c;
-                    if (ld9Var.e) {
-                        ld9Var.e = false;
-                        if (!arrayList4.isEmpty()) {
-                            arrayList2.removeAll(arrayList4);
-                            arrayList4.clear();
-                        }
-                        if (!arrayList3.isEmpty()) {
-                            arrayList2.addAll(arrayList3);
-                            arrayList3.clear();
-                        }
-                    } else {
-                        throw new IllegalStateException();
-                    }
-                }
-            }
-        }
-        if (this.b == null) {
-            Semaphore semaphore = this.c.f;
-            if (semaphore != null) {
-                semaphore.release();
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final Object next() {
-        Object obj = this.b;
-        if (obj != null) {
-            return obj;
-        }
-        a95.m();
-        return null;
+    public final void b(int i, int i2, int i3, Interpolator interpolator) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.e = interpolator;
+        this.f = true;
     }
 }

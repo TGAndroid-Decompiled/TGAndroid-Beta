@@ -1,3 +1,5 @@
 package defpackage;
-public interface xqf {
+
+import android.os.IInterface;
+public interface xqf extends IInterface {
 }

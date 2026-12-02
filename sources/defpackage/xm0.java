@@ -1,100 +1,77 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-public final class xm0 extends View {
-    public final gn a;
-    public float b;
-    public ValueAnimator c;
-    public int d;
-    public final Paint e;
+import android.os.Bundle;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PrivacyControlActivity;
+public final class xm0 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final long c;
 
-    public xm0(Context context) {
-        super(context);
-        this.b = 1.0f;
-        gn gnVar = new gn(false, false, true);
-        this.a = gnVar;
-        gnVar.n(0.3f, 250L, q53.h);
-        gnVar.setCallback(this);
-        gnVar.w(gl.M(11.5f));
-        gnVar.x(gl.o());
-        gnVar.u(-1);
-        gnVar.t("", true, true);
-        gnVar.b = 17;
-        Paint paint = new Paint(1);
-        this.e = paint;
-        paint.setColor(-6915073);
-        setVisibility(8);
+    public xm0(int i, long j, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = j;
     }
 
-    public final void a(int i, boolean z) {
-        if (!zn0.k()) {
-            i = 0;
-        }
-        if (i > 0) {
-            setVisibility(0);
-        }
-        gn gnVar = this.a;
-        if (z) {
-            gnVar.a();
-            if (i != this.d && i > 0) {
-                ValueAnimator valueAnimator = this.c;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    this.c = null;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    S.presentFragment(bw1.fa(i, j));
+                    return;
                 }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                this.c = ofFloat;
-                ofFloat.addUpdateListener(new g0(this, (byte) 16));
-                this.c.addListener(new h0(this, (byte) 22));
-                m00.o(2.0f, this.c);
-                this.c.setDuration(200L);
-                this.c.start();
-            }
-        }
-        this.d = i;
-        int length = gnVar.i.length();
-        gnVar.t("x" + i, z, true);
-        int length2 = gnVar.i.length();
-        invalidate();
-        if (length != length2) {
-            requestLayout();
+                return;
+            case 1:
+                dda.B(i).q0(bda.b("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                return;
+            case 2:
+                try {
+                    SQLitePreparedStatement executeFast = pj7.a0(i).b.executeFast("REPLACE INTO search_recent VALUES(?, ?)");
+                    executeFast.requery();
+                    executeFast.bindLong(1, j);
+                    executeFast.bindInteger(2, (int) (System.currentTimeMillis() / 1000));
+                    executeFast.step();
+                    executeFast.dispose();
+                    return;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                    return;
+                }
+            default:
+                e S2 = LaunchActivity.S();
+                if (S2 != null) {
+                    if (j >= 0) {
+                        S2.presentFragment(new PrivacyControlActivity(10, false));
+                        return;
+                    }
+                    long j2 = -j;
+                    if (ne2.V(zg7.s1(i).M0(Long.valueOf(j2)))) {
+                        S2.presentFragment(new oo8(j2));
+                        return;
+                    }
+                    Bundle bundle = new Bundle();
+                    bundle.putLong("chat_id", j2);
+                    bundle.putInt("type", 3);
+                    rh2 rh2Var = new rh2(bundle);
+                    rh2Var.B0(zg7.s1(i).N0(j2));
+                    S2.presentFragment(rh2Var);
+                    return;
+                }
+                return;
         }
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(gl.M(3.0f), gl.M(3.0f));
-        Rect rect = gl.Q;
-        int M = gl.M(8.0f);
-        gn gnVar = this.a;
-        rect.set(0, 0, M + ((int) gnVar.c()), gl.M(20.0f));
-        RectF rectF = gl.P;
-        rectF.set(rect);
-        if (this.b != 1.0f) {
-            canvas.save();
-            float f = this.b;
-            canvas.scale(f, f, rect.centerX(), rect.centerY());
-        }
-        canvas.drawRoundRect(rectF, gl.M(10.0f), gl.M(10.0f), this.e);
-        rect.set(0, 0, (int) rectF.width(), gl.M(19.0f));
-        gnVar.setBounds(rect);
-        gnVar.draw(canvas);
-        if (this.b != 1.0f) {
-            canvas.restore();
-        }
-        canvas.restore();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (this.a.e() + gl.M(15.0f)), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(26.0f), 1073741824));
+    public xm0(long j, int i, byte b) {
+        this.a = b;
+        this.c = j;
+        this.b = i;
     }
 }

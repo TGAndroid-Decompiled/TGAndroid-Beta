@@ -1,54 +1,156 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
+import java.util.Collection;
 import java.util.Iterator;
-public abstract class znd extends BasePendingResult {
-    public ru8 o;
-    public final boolean p;
-    public final pe9 q;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+public abstract class znd extends jkd implements List, RandomAccess {
+    public static final ond f = new ond(sqd.r, 0);
 
-    public znd(pe9 pe9Var, boolean z) {
-        super(null);
-        this.q = pe9Var;
-        this.p = z;
+    @Override
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final dj9 d(Status status) {
-        return new ind(status, (byte) 1);
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
     }
 
-    public abstract void n();
-
-    public final rjd o() {
-        ru8 ru8Var = this.o;
-        if (ru8Var == null) {
-            ru8 ru8Var2 = new ru8(this, (byte) 29);
-            this.o = ru8Var2;
-            return ru8Var2;
+    @Override
+    public final boolean contains(Object obj) {
+        if (indexOf(obj) >= 0) {
+            return true;
         }
-        return ru8Var;
+        return false;
     }
 
-    public final void p() {
-        if (!this.p) {
-            Iterator it = this.q.h.iterator();
-            if (!it.hasNext()) {
-                Iterator it2 = this.q.i.iterator();
-                while (it2.hasNext()) {
-                    ((oe9) it2.next()).f();
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof List) {
+                List list = (List) obj;
+                int size = size();
+                if (size == list.size()) {
+                    if (list instanceof RandomAccess) {
+                        for (int i = 0; i < size; i++) {
+                            if (pff.a(get(i), list.get(i))) {
+                            }
+                        }
+                        return true;
+                    }
+                    ond listIterator = listIterator(0);
+                    Iterator it = list.iterator();
+                    while (true) {
+                        if (listIterator.hasNext()) {
+                            if (it.hasNext()) {
+                                if (!pff.a(listIterator.next(), it.next())) {
+                                    break;
+                                }
+                            } else {
+                                break;
+                            }
+                        } else if (!it.hasNext()) {
+                            return true;
+                        }
+                    }
                 }
-            } else {
-                throw rw6.l(it);
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public int h(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
+        }
+        return size;
+    }
+
+    @Override
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
             }
         }
-        try {
-            synchronized (this.q.a) {
-                n();
-            }
-        } catch (yid unused) {
-            a(new ind(new Status(2100, null, null, null), (byte) 1));
+        return -1;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public znd subList(int i, int i2) {
+        agf.b(i, i2, size());
+        int i3 = i2 - i;
+        if (i3 == size()) {
+            return this;
         }
+        if (i3 == 0) {
+            return sqd.r;
+        }
+        return new wnd(this, i, i3);
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public final ond listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            if (isEmpty()) {
+                return f;
+            }
+            return new ond(this, i);
+        }
+        xt3.g(agf.c(i, size, "index"));
+        return null;
+    }
+
+    @Override
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

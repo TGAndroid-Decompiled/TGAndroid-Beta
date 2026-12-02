@@ -1,27 +1,48 @@
 package defpackage;
+public final class lrd implements qtd {
+    public final short a;
 
-import android.os.BadParcelableException;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class lrd {
-    public static final int a = 0;
-
-    static {
-        lrd.class.getClassLoader();
+    public lrd(int i) {
+        this.a = i;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    @Override
+    public final Class annotationType() {
+        return qtd.class;
     }
 
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof qtd) {
+                qtd qtdVar = (qtd) obj;
+                if (this.a == qtdVar.zza() && ktd.a.equals(qtdVar.zzb())) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        throw new BadParcelableException(nm9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (ktd.a.hashCode() ^ 2041407134);
+    }
+
+    @Override
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + ktd.a + ')';
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override
+    public final ktd zzb() {
+        return ktd.a;
     }
 }

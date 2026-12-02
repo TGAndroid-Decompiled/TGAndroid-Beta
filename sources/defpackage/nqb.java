@@ -1,229 +1,268 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.content.res.ColorStateList;
 import android.graphics.Canvas;
-import android.text.SpannableString;
-import android.text.TextUtils;
-import android.text.method.LinkMovementMethod;
-import android.text.style.AbsoluteSizeSpan;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
+import android.graphics.Typeface;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashSet;
-public class nqb extends FrameLayout implements xsb {
-    public final hf1 a;
-    public final q96 b;
-    public int c;
-    public Integer d;
-    public int e;
+public final class nqb {
+    public final TextPaint a;
+    public StaticLayout b;
+    public float c;
+    public float d;
+    public float e;
     public int f;
-    public int h;
-    public boolean n;
-    public CharSequence r;
-    public final atb s;
-    public int w;
+    public Layout.Alignment g;
+    public float h;
+    public boolean i;
+    public View j;
+    public km k;
+    public byte l;
+    public PorterDuffColorFilter m;
+    public int n;
+    public boolean o;
+    public float p;
+    public LinearGradient q;
+    public Matrix r;
+    public Paint s;
+    public int t;
 
-    public nqb(int i, atb atbVar, Context context) {
-        super(context);
-        int i2;
-        this.c = etb.J6;
-        this.e = 10;
-        this.f = 17;
-        this.s = atbVar;
-        q96 q96Var = new q96(this);
-        this.b = q96Var;
-        hf1 hf1Var = new hf1(this, context, q96Var, atbVar);
-        this.a = hf1Var;
-        hf1Var.setTextSize(1, 14.0f);
-        if (ue6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        hf1Var.setGravity(i2);
-        hf1Var.setPadding(0, gl.M(10.0f), 0, gl.M(17.0f));
-        hf1Var.setMovementMethod(LinkMovementMethod.getInstance());
-        int i3 = etb.B6;
-        cub.X(hf1Var, i3, atbVar);
-        int v0 = etb.v0(i3, atbVar);
-        this.w = v0;
-        hf1Var.setEmojiColor(v0);
-        cub.G(hf1Var, this.c, atbVar);
-        hf1Var.setImportantForAccessibility(2);
-        float f = i;
-        addView(hf1Var, vxe.d(-1, -2.0f, (ue6.a0 ? 5 : 3) | 48, f, 0.0f, f, 0.0f));
-        this.n = ue6.a0;
-        setWillNotDraw(false);
+    public nqb(CharSequence charSequence, float f, Typeface typeface) {
+        this.e = 9999.0f;
+        this.f = 1;
+        this.g = Layout.Alignment.ALIGN_NORMAL;
+        this.l = (byte) 0;
+        this.p = -1.0f;
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        textPaint.setTextSize(ol.M(f));
+        textPaint.setTypeface(typeface);
+        p(charSequence);
     }
 
-    public final void c(ArrayList arrayList, boolean z) {
-        float f = 0.5f;
-        hf1 hf1Var = this.a;
-        if (arrayList != null) {
-            if (z) {
-                f = 1.0f;
-            }
-            arrayList.add(ObjectAnimator.ofFloat(hf1Var, View.ALPHA, f));
+    public final void a() {
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
+        if (this.g != alignment) {
+            this.g = alignment;
+            p(this.b.getText());
+        }
+    }
+
+    public final float b() {
+        float f = 0.0f;
+        for (int i = 0; i < this.b.getLineCount(); i++) {
+            f = Math.max(f, this.b.getLineWidth(i));
+        }
+        return f;
+    }
+
+    public final void c(float f, float f2, float f3, int i, Canvas canvas) {
+        float height;
+        if (this.b == null) {
             return;
         }
-        if (z) {
-            f = 1.0f;
+        TextPaint textPaint = this.a;
+        textPaint.setColor(i);
+        textPaint.linkColor = i;
+        int alpha = textPaint.getAlpha();
+        if (f3 != 1.0f) {
+            textPaint.setAlpha((int) (alpha * f3));
         }
-        hf1Var.setAlpha(f);
+        canvas.save();
+        if (this.f > 1) {
+            height = 0.0f;
+        } else {
+            height = this.b.getHeight() / 2.0f;
+        }
+        canvas.translate(f, f2 - height);
+        d(canvas);
+        canvas.restore();
+        textPaint.setAlpha(alpha);
     }
 
-    public int getFixedSize() {
-        return this.h;
-    }
-
-    public CharSequence getText() {
-        return this.a.getText();
-    }
-
-    public t96 getTextView() {
-        return this.a;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        q96 q96Var = this.b;
-        if (q96Var != null) {
+    public final void d(Canvas canvas) {
+        StaticLayout staticLayout = this.b;
+        if (staticLayout != null) {
+            float f = this.p;
+            if (f >= 0.0f && this.c > f) {
+                canvas.saveLayerAlpha(0.0f, -this.t, f - 1.0f, staticLayout.getHeight() + this.t, 255, 31);
+            }
             canvas.save();
-            hf1 hf1Var = this.a;
-            canvas.translate(hf1Var.getLeft(), hf1Var.getTop());
-            if (q96Var.g(canvas)) {
-                invalidate();
+            canvas.translate(-this.d, 0.0f);
+            boolean z = this.o;
+            StaticLayout staticLayout2 = this.b;
+            TextPaint textPaint = this.a;
+            if (z) {
+                canvas.drawText(staticLayout2.getText().toString(), 0.0f, -textPaint.getFontMetricsInt().ascent, textPaint);
+            } else {
+                staticLayout2.draw(canvas);
+            }
+            if (this.i) {
+                if (this.m == null || textPaint.getColor() != this.n) {
+                    int color = textPaint.getColor();
+                    this.n = color;
+                    this.m = new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN);
+                }
+                om.drawAnimatedEmojis(canvas, this.b, this.k, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, this.m);
             }
             canvas.restore();
-        }
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName(TextView.class.getName());
-        accessibilityNodeInfo.setText(this.r);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3 = this.h;
-        if (i3 == -1) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 1073741824);
-        } else if (i3 != 0) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(this.h), 1073741824));
-        } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), 0);
-        }
-    }
-
-    public void setBottomPadding(int i) {
-        this.f = i;
-    }
-
-    public void setFixedSize(int i) {
-        this.h = i;
-    }
-
-    public void setLinkTextColorKey(int i) {
-        this.c = i;
-    }
-
-    public void setLinkTextRippleColor(Integer num) {
-        this.d = num;
-    }
-
-    public void setText(CharSequence charSequence) {
-        if (!TextUtils.equals(charSequence, this.r)) {
-            this.r = charSequence;
-            hf1 hf1Var = this.a;
-            if (charSequence == null) {
-                hf1Var.setPadding(0, gl.M(2.0f), 0, 0);
-            } else {
-                hf1Var.setPadding(0, gl.M(this.e), 0, gl.M(this.f));
-            }
-            SpannableString spannableString = null;
-            if (charSequence != null) {
-                int length = charSequence.length();
-                for (int i = 0; i < length - 1; i++) {
-                    if (charSequence.charAt(i) == '\n') {
-                        int i2 = i + 1;
-                        if (charSequence.charAt(i2) == '\n') {
-                            if (spannableString == null) {
-                                spannableString = new SpannableString(charSequence);
-                            }
-                            spannableString.setSpan(new AbsoluteSizeSpan(10, true), i2, i + 2, 33);
-                        }
-                    }
+            float f2 = this.p;
+            if (f2 >= 0.0f && this.c > f2) {
+                if (this.q == null) {
+                    this.q = new LinearGradient(0.0f, 0.0f, ol.M(8.0f), 0.0f, new int[]{16777215, -1}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                    this.r = new Matrix();
+                    Paint paint = new Paint(1);
+                    this.s = paint;
+                    paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+                    this.s.setShader(this.q);
                 }
+                canvas.save();
+                this.r.reset();
+                this.r.postTranslate(this.p - ol.M(8.0f), 0.0f);
+                this.q.setLocalMatrix(this.r);
+                canvas.drawRect(this.p - ol.M(8.0f), 0.0f, this.p, this.b.getHeight(), this.s);
+                canvas.restore();
+                canvas.restore();
             }
-            if (spannableString != null) {
-                charSequence = spannableString;
-            }
-            hf1Var.setText(charSequence);
         }
     }
 
-    public void setTextColor(int i) {
-        hf1 hf1Var = this.a;
-        ColorStateList linkTextColors = hf1Var.getLinkTextColors();
-        bub bubVar = cub.a;
-        hf1Var.setTag(2131296711, null);
-        cub.G(hf1Var, this.c, this.s);
-        if (linkTextColors != null) {
-            hf1Var.setLinkTextColor(linkTextColors);
+    public final void e(Canvas canvas, float f, float f2) {
+        f(canvas, f, f2, 1.0f);
+    }
+
+    public final void f(Canvas canvas, float f, float f2, float f3) {
+        float height;
+        if (this.b == null) {
+            return;
         }
-        hf1Var.setTextColor(i);
+        canvas.save();
+        if (this.f > 1) {
+            height = 0.0f;
+        } else {
+            height = this.b.getHeight() / 2.0f;
+        }
+        canvas.translate(f, f2 - height);
+        TextPaint textPaint = this.a;
+        int alpha = textPaint.getAlpha();
+        textPaint.setAlpha((int) (alpha * f3));
+        d(canvas);
+        textPaint.setAlpha(alpha);
+        canvas.restore();
     }
 
-    public void setTextColorByKey(int i) {
-        atb atbVar = this.s;
-        hf1 hf1Var = this.a;
-        cub.X(hf1Var, i, atbVar);
-        hf1Var.setTag(Integer.valueOf(i));
+    public final Paint.FontMetricsInt g() {
+        return this.a.getFontMetricsInt();
     }
 
-    public void setTextGravity(int i) {
-        this.a.setGravity(i);
+    public final float h() {
+        return this.b.getHeight();
     }
 
-    public void setTopPadding(int i) {
-        this.e = i;
+    public final CharSequence i() {
+        StaticLayout staticLayout = this.b;
+        if (staticLayout != null && staticLayout.getText() != null) {
+            return this.b.getText();
+        }
+        return "";
     }
 
-    public void updateColors() {
-        try {
-            int v0 = etb.v0(etb.B6, this.s);
-            hf1 hf1Var = this.a;
-            if (hf1Var != null && v0 != this.w) {
-                this.w = v0;
-                hf1Var.setEmojiColor(v0);
+    public final float j() {
+        float f = this.p;
+        int i = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
+        float f2 = this.c;
+        if (i >= 0) {
+            return Math.min(f, f2);
+        }
+        return f2;
+    }
+
+    public final void k(float f) {
+        if (this.h != f) {
+            this.h = f;
+            p(this.b.getText());
+        }
+    }
+
+    public final void l(int i) {
+        this.f = i;
+        p(this.b.getText());
+    }
+
+    public final void m(int i) {
+        this.a.setColor(i);
+    }
+
+    public final void n(int i) {
+        if (this.l != i) {
+            this.l = i;
+            if (this.i) {
+                om.release(this.j, this.k);
+                this.k = om.update(this.l, this.j, this.k, this.b);
             }
-        } catch (Exception e) {
-            zd4.g(e, true);
         }
     }
 
-    public void a() {
+    public final void o(float f) {
+        this.e = f;
+        p(this.b.getText());
     }
 
-    public void b() {
+    public final void p(CharSequence charSequence) {
+        StaticLayout staticLayout;
+        if (this.f > 1) {
+            staticLayout = StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), this.a, (int) Math.max(this.e, 1.0f)).setAlignment(this.g).setMaxLines(this.f).setLineSpacing(this.h, 1.0f).build();
+            this.b = staticLayout;
+        } else {
+            StaticLayout staticLayout2 = new StaticLayout(ol.K2(charSequence), this.a, (int) Math.max(this.e, 1.0f), this.g, 1.0f, this.h, false);
+            this.b = staticLayout2;
+            staticLayout = staticLayout2;
+        }
+        if (this.g == Layout.Alignment.ALIGN_CENTER) {
+            this.c = staticLayout.getWidth();
+            this.d = 0.0f;
+        } else {
+            this.c = 0.0f;
+            this.d = staticLayout.getWidth();
+            for (int i = 0; i < this.b.getLineCount(); i++) {
+                this.c = Math.max(this.c, this.b.getLineWidth(i));
+                this.d = Math.min(this.d, this.b.getLineLeft(i));
+            }
+        }
+        View view = this.j;
+        if (view != null && view.isAttachedToWindow()) {
+            this.k = om.update(this.l, this.j, this.k, this.b);
+        }
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void q(View view) {
+        this.i = true;
+        this.j = view;
+        if (view.isAttachedToWindow()) {
+            this.k = om.update(this.l, view, this.k, this.b);
+        }
+        view.addOnAttachStateChangeListener(new sm0(this, view, (byte) 1));
     }
 
-    public nqb(Context context, atb atbVar) {
-        this(24, atbVar, context);
+    public nqb(String str, float f) {
+        this(str, f, null);
     }
 
-    public nqb(Context context) {
-        this(24, null, context);
+    public nqb(CharSequence charSequence, TextPaint textPaint) {
+        this.e = 9999.0f;
+        this.f = 1;
+        this.g = Layout.Alignment.ALIGN_NORMAL;
+        this.l = (byte) 0;
+        this.p = -1.0f;
+        this.a = textPaint;
+        p(charSequence);
     }
 }

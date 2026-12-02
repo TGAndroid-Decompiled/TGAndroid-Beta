@@ -1,50 +1,74 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-public final class o52 implements TextureView.SurfaceTextureListener {
-    public final TextureView.SurfaceTextureListener a;
-    public final p52 b;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.widget.TextView;
+public final class o52 implements TextWatcher {
+    public final byte a = 0;
+    public boolean b;
+    public final TextView c;
 
-    public o52(p52 p52Var, TextureView.SurfaceTextureListener surfaceTextureListener) {
-        this.b = p52Var;
-        this.a = surfaceTextureListener;
+    public o52(n52 n52Var, TextView textView) {
+        this.c = textView;
+        this.b = TextUtils.isEmpty(n52Var.getText());
     }
 
     @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        int i = 2131754479;
+        TextView textView = this.c;
+        switch (b) {
+            case 0:
+                boolean isEmpty = TextUtils.isEmpty(editable);
+                if (isEmpty != this.b) {
+                    this.b = isEmpty;
+                    if (isEmpty) {
+                        i = 2131746035;
+                    }
+                    textView.setText(pf6.M0(i, null));
+                    return;
+                }
+                return;
+            default:
+                boolean isEmpty2 = TextUtils.isEmpty(editable);
+                if (isEmpty2 != this.b) {
+                    this.b = isEmpty2;
+                    if (isEmpty2) {
+                        i = 2131746035;
+                    }
+                    textView.setText(pf6.M0(i, null));
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null && !surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture)) {
-            return false;
-        }
-        return true;
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
     @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
-        }
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
-        }
-        p52 p52Var = this.b;
-        if (p52Var.S && j15.f().a) {
-            p52Var.d.e.g();
-        }
+    public o52(n52 n52Var, TextView textView, byte b) {
+        this.c = textView;
+        this.b = TextUtils.isEmpty(n52Var.getText());
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

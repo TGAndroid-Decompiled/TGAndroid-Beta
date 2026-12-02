@@ -1,37 +1,101 @@
 package defpackage;
-
-import java.util.ArrayList;
-public final class nd4 implements Runnable {
+public final class nd4 {
+    public static final nd4 b;
+    public static final nd4 c;
+    public static final nd4[] d;
+    public static final nd4[] e;
     public final byte a;
-    public final ud4 b;
+    nd4 EF0;
 
-    public nd4(ud4 ud4Var, byte b) {
-        this.a = b;
-        this.b = ud4Var;
+    static {
+        az5 az5Var = az5.DOUBLE;
+        nd4 nd4Var = new nd4("DOUBLE", 0, 0, 1, az5Var);
+        az5 az5Var2 = az5.FLOAT;
+        nd4 nd4Var2 = new nd4("FLOAT", 1, 1, 1, az5Var2);
+        az5 az5Var3 = az5.LONG;
+        nd4 nd4Var3 = new nd4("INT64", 2, 2, 1, az5Var3);
+        nd4 nd4Var4 = new nd4("UINT64", 3, 3, 1, az5Var3);
+        az5 az5Var4 = az5.INT;
+        nd4 nd4Var5 = new nd4("INT32", 4, 4, 1, az5Var4);
+        nd4 nd4Var6 = new nd4("FIXED64", 5, 5, 1, az5Var3);
+        nd4 nd4Var7 = new nd4("FIXED32", 6, 6, 1, az5Var4);
+        az5 az5Var5 = az5.BOOLEAN;
+        nd4 nd4Var8 = new nd4("BOOL", 7, 7, 1, az5Var5);
+        az5 az5Var6 = az5.STRING;
+        nd4 nd4Var9 = new nd4("STRING", 8, 8, 1, az5Var6);
+        az5 az5Var7 = az5.MESSAGE;
+        nd4 nd4Var10 = new nd4("MESSAGE", 9, 9, 1, az5Var7);
+        az5 az5Var8 = az5.BYTE_STRING;
+        nd4 nd4Var11 = new nd4("BYTES", 10, 10, 1, az5Var8);
+        nd4 nd4Var12 = new nd4("UINT32", 11, 11, 1, az5Var4);
+        az5 az5Var9 = az5.ENUM;
+        nd4 nd4Var13 = new nd4("ENUM", 12, 12, 1, az5Var9);
+        nd4 nd4Var14 = new nd4("SFIXED32", 13, 13, 1, az5Var4);
+        nd4 nd4Var15 = new nd4("SFIXED64", 14, 14, 1, az5Var3);
+        nd4 nd4Var16 = new nd4("SINT32", 15, 15, 1, az5Var4);
+        nd4 nd4Var17 = new nd4("SINT64", 16, 16, 1, az5Var3);
+        nd4 nd4Var18 = new nd4("GROUP", 17, 17, 1, az5Var7);
+        nd4 nd4Var19 = new nd4("DOUBLE_LIST", 18, 18, 2, az5Var);
+        nd4 nd4Var20 = new nd4("FLOAT_LIST", 19, 19, 2, az5Var2);
+        nd4 nd4Var21 = new nd4("INT64_LIST", 20, 20, 2, az5Var3);
+        nd4 nd4Var22 = new nd4("UINT64_LIST", 21, 21, 2, az5Var3);
+        nd4 nd4Var23 = new nd4("INT32_LIST", 22, 22, 2, az5Var4);
+        nd4 nd4Var24 = new nd4("FIXED64_LIST", 23, 23, 2, az5Var3);
+        nd4 nd4Var25 = new nd4("FIXED32_LIST", 24, 24, 2, az5Var4);
+        nd4 nd4Var26 = new nd4("BOOL_LIST", 25, 25, 2, az5Var5);
+        nd4 nd4Var27 = new nd4("STRING_LIST", 26, 26, 2, az5Var6);
+        nd4 nd4Var28 = new nd4("MESSAGE_LIST", 27, 27, 2, az5Var7);
+        nd4 nd4Var29 = new nd4("BYTES_LIST", 28, 28, 2, az5Var8);
+        nd4 nd4Var30 = new nd4("UINT32_LIST", 29, 29, 2, az5Var4);
+        nd4 nd4Var31 = new nd4("ENUM_LIST", 30, 30, 2, az5Var9);
+        nd4 nd4Var32 = new nd4("SFIXED32_LIST", 31, 31, 2, az5Var4);
+        nd4 nd4Var33 = new nd4("SFIXED64_LIST", 32, 32, 2, az5Var3);
+        nd4 nd4Var34 = new nd4("SINT32_LIST", 33, 33, 2, az5Var4);
+        nd4 nd4Var35 = new nd4("SINT64_LIST", 34, 34, 2, az5Var3);
+        nd4 nd4Var36 = new nd4("DOUBLE_LIST_PACKED", 35, 35, 3, az5Var);
+        b = nd4Var36;
+        nd4 nd4Var37 = new nd4("FLOAT_LIST_PACKED", 36, 36, 3, az5Var2);
+        nd4 nd4Var38 = new nd4("INT64_LIST_PACKED", 37, 37, 3, az5Var3);
+        nd4 nd4Var39 = new nd4("UINT64_LIST_PACKED", 38, 38, 3, az5Var3);
+        nd4 nd4Var40 = new nd4("INT32_LIST_PACKED", 39, 39, 3, az5Var4);
+        nd4 nd4Var41 = new nd4("FIXED64_LIST_PACKED", 40, 40, 3, az5Var3);
+        nd4 nd4Var42 = new nd4("FIXED32_LIST_PACKED", 41, 41, 3, az5Var4);
+        nd4 nd4Var43 = new nd4("BOOL_LIST_PACKED", 42, 42, 3, az5Var5);
+        nd4 nd4Var44 = new nd4("UINT32_LIST_PACKED", 43, 43, 3, az5Var4);
+        nd4 nd4Var45 = new nd4("ENUM_LIST_PACKED", 44, 44, 3, az5Var9);
+        nd4 nd4Var46 = new nd4("SFIXED32_LIST_PACKED", 45, 45, 3, az5Var4);
+        nd4 nd4Var47 = new nd4("SFIXED64_LIST_PACKED", 46, 46, 3, az5Var3);
+        nd4 nd4Var48 = new nd4("SINT32_LIST_PACKED", 47, 47, 3, az5Var4);
+        nd4 nd4Var49 = new nd4("SINT64_LIST_PACKED", 48, 48, 3, az5Var3);
+        c = nd4Var49;
+        e = new nd4[]{nd4Var, nd4Var2, nd4Var3, nd4Var4, nd4Var5, nd4Var6, nd4Var7, nd4Var8, nd4Var9, nd4Var10, nd4Var11, nd4Var12, nd4Var13, nd4Var14, nd4Var15, nd4Var16, nd4Var17, nd4Var18, nd4Var19, nd4Var20, nd4Var21, nd4Var22, nd4Var23, nd4Var24, nd4Var25, nd4Var26, nd4Var27, nd4Var28, nd4Var29, nd4Var30, nd4Var31, nd4Var32, nd4Var33, nd4Var34, nd4Var35, nd4Var36, nd4Var37, nd4Var38, nd4Var39, nd4Var40, nd4Var41, nd4Var42, nd4Var43, nd4Var44, nd4Var45, nd4Var46, nd4Var47, nd4Var48, nd4Var49, new nd4("GROUP_LIST", 49, 49, 2, az5Var7), new nd4("MAP", 50, 50, 4, az5.VOID)};
+        nd4[] values = values();
+        d = new nd4[values.length];
+        for (nd4 nd4Var50 : values) {
+            d[nd4Var50.a] = nd4Var50;
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ud4 ud4Var = this.b;
-        switch (b) {
-            case 0:
-                wd4[] wd4VarArr = ud4Var.c;
-                wd4[] wd4VarArr2 = ud4Var.b;
-                for (int i = 0; i < wd4VarArr2.length; i++) {
-                    if (((ArrayList) wd4VarArr2[i].d).size() > 0 || ((ArrayList) wd4VarArr[i].d).size() > 0) {
-                        zd4.b("download queue: dc" + (i + 1) + " account=" + ud4Var.currentAccount + " small_operations=" + ((ArrayList) wd4VarArr2[i].d).size() + " large_operations=" + ((ArrayList) wd4VarArr[i].d).size());
-                    }
-                }
-                if (r11.a) {
-                    ud4.K.a(ud4Var.I);
-                    ud4.K.d(ud4Var.I, 10000L);
-                    return;
-                }
-                return;
-            default:
-                ud4Var.getNotificationCenter().k(308, new Object[0]);
-                return;
+    public nd4(String str, int i, int i2, int i3, az5 az5Var) {
+        this.a = i2;
+        int F = op8.F(i3);
+        if (F != 1) {
+            if (F == 3) {
+                Class cls = az5Var.a;
+            }
+        } else {
+            Class cls2 = az5Var.a;
         }
+        if (i3 == 1) {
+            az5Var.ordinal();
+        }
+    }
+
+    public static nd4 valueOf(String str) {
+        return (nd4) Enum.valueOf(nd4.class, str);
+    }
+
+    public static nd4[] values() {
+        return (nd4[]) e.clone();
     }
 }

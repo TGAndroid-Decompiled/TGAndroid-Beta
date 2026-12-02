@@ -1,50 +1,64 @@
 package defpackage;
+public final class f5c extends yd3 {
+    public Runnable F;
+    public int G;
+    public final r5c H;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class f5c implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final s5c b;
-
-    public f5c(s5c s5cVar, byte b) {
-        this.a = b;
-        this.b = s5cVar;
+    public f5c(r5c r5cVar) {
+        this.H = r5cVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int i;
-        byte b = this.a;
-        s5c s5cVar = this.b;
-        switch (b) {
-            case 0:
-                s5cVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                s5cVar.a0 = floatValue;
-                utb utbVar = s5cVar.S;
-                if (floatValue > 0.0f) {
-                    i = 0;
-                } else {
-                    i = 8;
-                }
-                utbVar.setVisibility(i);
-                utbVar.setAlpha(floatValue);
-                utbVar.setTranslationY((1.0f - floatValue) * (-gl.M(8.0f)));
-                s5cVar.b(floatValue);
-                int M = gl.M(100.0f) + gl.m + ((int) (gl.M(36.0f) * floatValue));
-                ((FrameLayout.LayoutParams) s5cVar.r.getLayoutParams()).topMargin = M;
-                View view = s5cVar.F;
-                if (view != null) {
-                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
-                }
-                s5cVar.h.requestLayout();
-                return;
-            default:
-                s5cVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
+    public final void F() {
+        if (this.G == -1) {
+            this.G = this.H.getNotificationCenter().p(null, this.G, false);
+            Runnable runnable = this.F;
+            if (runnable != null) {
+                ol.r(runnable);
+                this.F = null;
+            }
+        }
+    }
+
+    @Override
+    public final void N() {
+        Runnable runnable = this.F;
+        if (runnable != null) {
+            ol.r(runnable);
+            this.F = null;
+        }
+        e5c e5cVar = new e5c(this, (byte) 0);
+        this.F = e5cVar;
+        ol.d3(e5cVar);
+    }
+
+    @Override
+    public final void g() {
+        super.g();
+        Runnable runnable = this.F;
+        if (runnable != null) {
+            ol.r(runnable);
+        }
+        e5c e5cVar = new e5c(this, (byte) 1);
+        this.F = e5cVar;
+        ol.d3(e5cVar);
+    }
+
+    @Override
+    public final void z(pd9 pd9Var) {
+        r5c r5cVar = this.H;
+        o5c o5cVar = r5cVar.d1;
+        if (o5cVar == pd9Var.a) {
+            o5cVar.setTranslationX(0.0f);
+            w4c w4cVar = r5cVar.P;
+            if (w4cVar != null) {
+                w4cVar.G.clear();
+            }
+            o5c o5cVar2 = r5cVar.d1;
+            if (op8.A(o5cVar2)) {
+                o5cVar2.setTopicIcon(o5cVar2.d5);
+            }
+            r5cVar.d1 = null;
         }
     }
 }

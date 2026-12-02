@@ -1,25 +1,31 @@
 package defpackage;
 
-import android.os.SystemClock;
-import j$.util.Collection;
-import java.util.WeakHashMap;
-public final class qwc implements Runnable {
-    public final rwc a;
+import android.content.Context;
+import android.view.View;
+public final class qwc extends bec {
+    public static final int b = 0;
 
-    public qwc(rwc rwcVar) {
-        this.a = rwcVar;
+    static {
+        bec.h(new bec());
     }
 
     @Override
-    public final void run() {
-        long uptimeMillis = SystemClock.uptimeMillis();
-        rwc rwcVar = this.a;
-        WeakHashMap weakHashMap = rwcVar.e;
-        Collection.EL.removeIf(weakHashMap.entrySet(), new gh((byte) 3, uptimeMillis));
-        if (weakHashMap.isEmpty()) {
-            rwcVar.a();
-        } else {
-            rwcVar.d.postDelayed(this, 250L);
-        }
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        ((rwc) view).a(cecVar.k, cecVar.m, cecVar.n);
+    }
+
+    @Override
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new rwc(context, stbVar);
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
+    }
+
+    @Override
+    public final boolean g() {
+        return true;
     }
 }

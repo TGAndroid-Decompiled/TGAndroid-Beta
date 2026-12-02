@@ -1,87 +1,366 @@
 package defpackage;
 
-import android.text.InputFilter;
-import android.text.method.PasswordTransformationMethod;
-import android.text.method.TransformationMethod;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
 import android.util.SparseArray;
-import android.widget.TextView;
-public final class g04 extends ype {
-    public final TextView a;
-    public final wy3 b;
-    public boolean c = true;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+public final class g04 extends FrameLayout {
+    public final o04 E;
+    public final Paint a;
+    private Path b;
+    public Boolean c;
+    public boolean d;
+    public final SparseArray e;
+    public final ArrayList f;
+    public final ArrayList h;
+    public final ArrayList n;
+    public final ArrayList r;
+    public final tm s;
+    public ImageReceiver w;
+    public boolean x;
+    public final tm y;
 
-    public g04(TextView textView) {
-        this.a = textView;
-        this.b = new wy3(textView);
+    public g04(o04 o04Var, Context context) {
+        super(context);
+        this.E = o04Var;
+        this.a = new Paint();
+        this.b = new Path();
+        this.c = null;
+        this.e = new SparseArray();
+        this.f = new ArrayList();
+        this.h = new ArrayList();
+        this.n = new ArrayList();
+        this.r = new ArrayList();
+        j63 j63Var = j63.h;
+        this.s = new tm(this, 0L, 350L, j63Var);
+        this.y = new tm(this, 0L, 320L, j63Var);
+    }
+
+    public final void a() {
+        om[] omVarArr;
+        o04 o04Var = this.E;
+        tw twVar = o04Var.m1;
+        if (twVar == null) {
+            omVarArr = new om[0];
+        } else {
+            om[] omVarArr2 = new om[twVar.getChildCount()];
+            for (int i = 0; i < twVar.getChildCount(); i++) {
+                View childAt = twVar.getChildAt(i);
+                if (childAt instanceof h04) {
+                    omVarArr2[i] = ((h04) childAt).c;
+                }
+            }
+            omVarArr = omVarArr2;
+        }
+        o04Var.h1 = om.update(3, this, omVarArr, o04Var.h1);
     }
 
     @Override
-    public final InputFilter[] a(InputFilter[] inputFilterArr) {
-        if (!this.c) {
-            SparseArray sparseArray = new SparseArray(1);
-            for (int i = 0; i < inputFilterArr.length; i++) {
-                InputFilter inputFilter = inputFilterArr[i];
-                if (inputFilter instanceof wy3) {
-                    sparseArray.put(i, inputFilter);
-                }
-            }
-            if (sparseArray.size() == 0) {
-                return inputFilterArr;
-            }
-            int length = inputFilterArr.length;
-            InputFilter[] inputFilterArr2 = new InputFilter[inputFilterArr.length - sparseArray.size()];
-            int i2 = 0;
-            for (int i3 = 0; i3 < length; i3++) {
-                if (sparseArray.indexOfKey(i3) < 0) {
-                    inputFilterArr2[i2] = inputFilterArr[i3];
-                    i2++;
-                }
-            }
-            return inputFilterArr2;
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z;
+        float f;
+        float f2;
+        boolean z2;
+        int i;
+        SparseArray sparseArray;
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        f04 f04Var;
+        float f3;
+        float f4;
+        om omVar;
+        PorterDuffColorFilter porterDuffColorFilter;
+        Canvas canvas2 = canvas;
+        o04 o04Var = this.E;
+        sj2 sj2Var = o04Var.v1;
+        tw twVar = o04Var.m1;
+        if (!this.d) {
+            return;
         }
-        int length2 = inputFilterArr.length;
-        int i4 = 0;
-        while (true) {
-            wy3 wy3Var = this.b;
-            if (i4 < length2) {
-                if (inputFilterArr[i4] == wy3Var) {
-                    return inputFilterArr;
+        int v0 = xtb.v0(xtb.h5, o04Var.H0);
+        Paint paint = this.a;
+        paint.setColor(v0);
+        xtb.m(paint);
+        this.b.reset();
+        float y0 = o04Var.y0();
+        if (y0 <= o04Var.b.getPaddingTop()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        float d = this.s.d(z);
+        float f5 = 0.0f;
+        float S1 = ol.S1(y0, 0.0f, d);
+        if (this.w != null) {
+            float M = ol.M(140.0f);
+            float M2 = ol.M(20.0f);
+            if (S1 < M + M2) {
+                this.x = false;
+            }
+            f = 20.0f;
+            f2 = 2.0f;
+            this.w.setAlpha(this.y.d(this.x));
+            int i2 = (this.w.getAlpha() > 0.0f ? 1 : (this.w.getAlpha() == 0.0f ? 0 : -1));
+            ImageReceiver imageReceiver = this.w;
+            if (i2 > 0) {
+                float alpha = ((imageReceiver.getAlpha() * 0.4f) + 0.6f) * M;
+                float f6 = (S1 - M2) - (M / 2.0f);
+                float f7 = alpha / 2.0f;
+                this.w.i0((getWidth() / 2.0f) - f7, f6 - f7, alpha, alpha);
+                this.w.h(canvas2, null);
+            } else {
+                imageReceiver.K();
+                this.w = null;
+            }
+        } else {
+            f = 20.0f;
+            f2 = 2.0f;
+        }
+        float f8 = 1.0f;
+        float M3 = ol.M((1.0f - d) * 14.0f);
+        RectF rectF = ol.P;
+        rectF.set(getPaddingLeft(), S1, getWidth() - getPaddingRight(), getBottom() + M3);
+        this.b.addRoundRect(rectF, M3, M3, Path.Direction.CW);
+        canvas2.drawPath(this.b, paint);
+        if (d > 0.5f) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        Boolean bool = this.c;
+        if (bool == null || z2 != bool.booleanValue()) {
+            this.c = Boolean.valueOf(z2);
+            o04Var.E0(z2);
+        }
+        xtb.s0.setColor(xtb.v0(xtb.zj, o04Var.H0));
+        xtb.s0.setAlpha((int) (zze.a(S1 / ol.M(f), 0.0f, 1.0f) * xtb.s0.getAlpha()));
+        int M4 = ol.M(36.0f);
+        float M5 = S1 + ol.M(10.0f);
+        rectF.set((getMeasuredWidth() - M4) / 2, M5, (getMeasuredWidth() + M4) / 2, ol.M(4.0f) + M5);
+        canvas2.drawRoundRect(rectF, ol.M(f2), ol.M(f2), xtb.s0);
+        View view = o04Var.o1;
+        if (!twVar.canScrollVertically(1) && o04Var.r1.getVisibility() != 0) {
+            i = 4;
+        } else {
+            i = 0;
+        }
+        view.setVisibility(i);
+        if (twVar != null) {
+            canvas2.save();
+            canvas2.translate(twVar.getLeft(), twVar.getY() + 0.0f);
+            canvas2.clipRect(0, 0, twVar.getWidth(), twVar.getHeight());
+            float f9 = 255.0f;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, twVar.getWidth(), twVar.getHeight(), (int) (twVar.getAlpha() * 255.0f), 31);
+            int i3 = 0;
+            while (true) {
+                sparseArray = this.e;
+                int size = sparseArray.size();
+                arrayList = this.n;
+                if (i3 >= size) {
+                    break;
+                }
+                ArrayList arrayList3 = (ArrayList) sparseArray.valueAt(i3);
+                arrayList3.clear();
+                arrayList.add(arrayList3);
+                i3++;
+            }
+            sparseArray.clear();
+            int i4 = 0;
+            while (i4 < twVar.getChildCount()) {
+                View childAt = twVar.getChildAt(i4);
+                if (childAt instanceof h04) {
+                    h04 h04Var = (h04) childAt;
+                    if (h04Var.isPressed()) {
+                        float f10 = h04Var.e;
+                        if (f10 != f8) {
+                            h04Var.e = Utilities.i(f10 + 0.16f, f8, f5);
+                            h04Var.invalidate();
+                        }
+                    }
+                    if (o04Var.h1 == null || (omVar = h04Var.c) == null) {
+                        f3 = f8;
+                    } else {
+                        f3 = f8;
+                        dm dmVar = (dm) o04Var.h1.get(omVar.getDocumentId());
+                        if (dmVar != null) {
+                            int v02 = xtb.v0(xtb.G6, o04Var.H0);
+                            if (v02 == o04Var.K1 && (porterDuffColorFilter = o04Var.J1) != null) {
+                                f4 = f9;
+                            } else {
+                                o04Var.K1 = v02;
+                                f4 = f9;
+                                porterDuffColorFilter = new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN);
+                                o04Var.J1 = porterDuffColorFilter;
+                            }
+                            dmVar.setColorFilter(porterDuffColorFilter);
+                            ArrayList arrayList4 = (ArrayList) sparseArray.get(childAt.getTop());
+                            if (arrayList4 == null) {
+                                if (!arrayList.isEmpty()) {
+                                    arrayList4 = (ArrayList) jg4.l(1, arrayList);
+                                } else {
+                                    arrayList4 = new ArrayList();
+                                }
+                                sparseArray.put(childAt.getTop(), arrayList4);
+                            }
+                            arrayList4.add(h04Var);
+                        }
+                    }
+                    f4 = f9;
+                } else {
+                    f3 = f8;
+                    f4 = f9;
+                    canvas2.save();
+                    canvas2.translate(childAt.getLeft(), childAt.getTop());
+                    childAt.draw(canvas2);
+                    canvas2.restore();
                 }
                 i4++;
-            } else {
-                InputFilter[] inputFilterArr3 = new InputFilter[inputFilterArr.length + 1];
-                System.arraycopy(inputFilterArr, 0, inputFilterArr3, 0, length2);
-                inputFilterArr3[length2] = wy3Var;
-                return inputFilterArr3;
+                f8 = f3;
+                f9 = f4;
+                f5 = 0.0f;
             }
+            float f11 = f8;
+            float f12 = f9;
+            ArrayList arrayList5 = this.h;
+            arrayList5.clear();
+            ArrayList arrayList6 = this.f;
+            arrayList5.addAll(arrayList6);
+            arrayList6.clear();
+            long currentTimeMillis = System.currentTimeMillis();
+            int i5 = 0;
+            while (true) {
+                int size2 = sparseArray.size();
+                arrayList2 = this.r;
+                if (i5 >= size2) {
+                    break;
+                }
+                ArrayList arrayList7 = (ArrayList) sparseArray.valueAt(i5);
+                View view2 = (View) arrayList7.get(0);
+                twVar.getClass();
+                int S = RecyclerView.S(view2);
+                SparseArray sparseArray2 = sparseArray;
+                int i6 = 0;
+                while (true) {
+                    if (i6 < arrayList5.size()) {
+                        if (((f04) arrayList5.get(i6)).N == S) {
+                            f04Var = (f04) arrayList5.get(i6);
+                            arrayList5.remove(i6);
+                            break;
+                        }
+                        i6++;
+                    } else {
+                        f04Var = null;
+                        break;
+                    }
+                }
+                if (f04Var == null) {
+                    if (!arrayList2.isEmpty()) {
+                        f04Var = (f04) jg4.l(1, arrayList2);
+                    } else {
+                        f04Var = new f04(this);
+                        f04Var.l(7);
+                    }
+                    f04Var.N = S;
+                    f04Var.e();
+                }
+                arrayList6.add(f04Var);
+                f04Var.O = arrayList7;
+                canvas2.save();
+                canvas2.translate(0.0f, view2.getY() + view2.getPaddingTop());
+                f04 f04Var2 = f04Var;
+                Canvas canvas3 = canvas2;
+                f04Var2.a(canvas3, currentTimeMillis, getMeasuredWidth(), view2.getMeasuredHeight() - view2.getPaddingBottom(), 1.0f);
+                canvas2 = canvas3;
+                canvas2.restore();
+                i5++;
+                sparseArray = sparseArray2;
+            }
+            for (int i7 = 0; i7 < arrayList5.size(); i7++) {
+                if (arrayList2.size() < 3) {
+                    arrayList2.add((f04) arrayList5.get(i7));
+                    ((f04) arrayList5.get(i7)).O = null;
+                    ((f04) arrayList5.get(i7)).k();
+                } else {
+                    ((f04) arrayList5.get(i7)).f();
+                }
+            }
+            arrayList5.clear();
+            canvas2.restore();
+            canvas2.restore();
+            if (twVar.getAlpha() < f11) {
+                int width = getWidth() / 2;
+                int height = (getHeight() + ((int) M5)) / 2;
+                int M6 = ol.M(16.0f);
+                sj2Var.setAlpha((int) ((f11 - twVar.getAlpha()) * f12));
+                sj2Var.setBounds(width - M6, height - M6, width + M6, height + M6);
+                sj2Var.draw(canvas2);
+                invalidate();
+            }
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            o04 o04Var = this.E;
+            if (y < o04Var.y0() - ol.M(6.0f)) {
+                o04Var.dismiss();
+            }
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.d = true;
+        ImageReceiver imageReceiver = this.w;
+        if (imageReceiver != null) {
+            imageReceiver.I();
         }
     }
 
     @Override
-    public final void b(boolean z) {
-        if (z) {
-            d();
-        }
-    }
-
-    @Override
-    public final void c(boolean z) {
-        this.c = z;
-        d();
-        TextView textView = this.a;
-        textView.setFilters(a(textView.getFilters()));
-    }
-
-    public final void d() {
-        TextView textView = this.a;
-        TransformationMethod transformationMethod = textView.getTransformationMethod();
-        if (this.c) {
-            if (!(transformationMethod instanceof n04) && !(transformationMethod instanceof PasswordTransformationMethod)) {
-                transformationMethod = new n04(transformationMethod);
+    public final void onDetachedFromWindow() {
+        ArrayList arrayList;
+        super.onDetachedFromWindow();
+        int i = 0;
+        this.d = false;
+        int i2 = 0;
+        while (true) {
+            arrayList = this.f;
+            if (i2 >= arrayList.size()) {
+                break;
             }
-        } else if (transformationMethod instanceof n04) {
-            transformationMethod = ((n04) transformationMethod).a;
+            ((f04) arrayList.get(i2)).f();
+            i2++;
         }
-        textView.setTransformationMethod(transformationMethod);
+        while (true) {
+            ArrayList arrayList2 = this.r;
+            if (i >= arrayList2.size()) {
+                break;
+            }
+            ((f04) arrayList2.get(i)).f();
+            i++;
+        }
+        arrayList.clear();
+        om.release(this, this.E.h1);
+        ImageReceiver imageReceiver = this.w;
+        if (imageReceiver != null) {
+            imageReceiver.K();
+        }
     }
 }

@@ -1,61 +1,51 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.RectF;
+import j$.util.function.Consumer$CC;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.function.Consumer;
 import org.telegram.ui.ProfileActivity;
-public final class dv8 extends jl {
-    public final ProfileActivity V0;
+public final class dv8 implements Consumer {
+    public final byte a;
+    public final Object b;
 
-    public dv8(ProfileActivity profileActivity, Context context) {
-        super(context);
-        this.V0 = profileActivity;
+    public dv8(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        RectF rectF = ProfileActivity.Z6;
-        this.V0.I1();
-    }
-
-    @Override
-    public final void setTextColor(int i) {
-        int p1;
-        ProfileActivity profileActivity = this.V0;
-        profileActivity.K5 = i;
-        int f = yn2.f(profileActivity.G5, i, etb.v0(etb.y6, profileActivity.A0));
-        super.setTextColor(f);
-        zw8 zw8Var = profileActivity.F6;
-        if (zw8Var != null && zw8Var.c != (p1 = etb.p1(1.4f, etb.a(-0.02f, 0.15f, f)))) {
-            zw8Var.c = p1;
-            zw8Var.invalidateSelf();
+    public final void accept(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = (ProfileActivity) obj2;
+                RectF rectF = ProfileActivity.Z6;
+                HashSet hashSet = profileActivity.n5;
+                ArrayList arrayList = new ArrayList((HashSet) obj);
+                int i = 0;
+                while (i < arrayList.size()) {
+                    if (profileActivity.getMessagesController().h4.f(profileActivity.f1, ((Integer) arrayList.get(i)).intValue()) == null) {
+                        arrayList.remove(i);
+                        i--;
+                    }
+                    i++;
+                }
+                hashSet.clear();
+                hashSet.addAll(arrayList);
+                profileActivity.b4(true);
+                return;
+            default:
+                ol.d3(new p2b((mbb) obj2, (List) obj, (byte) 11));
+                return;
         }
     }
 
-    @Override
-    public final void setTranslationX(float f) {
-        super.setTranslationX(f);
-        RectF rectF = ProfileActivity.Z6;
-        ProfileActivity profileActivity = this.V0;
-        profileActivity.l2();
-        j0b j0bVar = profileActivity.T;
-        if (j0bVar != null) {
-            j0bVar.setTranslationX(f - profileActivity.l2());
-        }
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        RectF rectF = ProfileActivity.Z6;
-        ProfileActivity profileActivity = this.V0;
-        if (profileActivity.T != null) {
-            gl.M(3.0f);
-            profileActivity.T.getVisibilityFactor();
-        }
-        j0b j0bVar = profileActivity.T;
-        if (j0bVar != null) {
-            j0bVar.setTranslationY(f - gl.M(5.0f));
-        }
+    public final Consumer andThen(Consumer consumer) {
+        byte b = this.a;
+        return Consumer$CC.$default$andThen(this, consumer);
     }
 }

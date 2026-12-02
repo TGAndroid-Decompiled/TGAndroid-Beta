@@ -1,67 +1,64 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.util.Pair;
-import java.util.Arrays;
-import java.util.List;
-public abstract class ms2 {
-    public static final List a = Arrays.asList("🏻", "🏼", "🏽", "🏾", "🏿");
-    public static final Paint b = new Paint(2);
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.os.Bundle;
+public final class ms2 implements f29 {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public static ks2 a(String str, Integer num, Integer num2) {
-        Pair c;
-        if (str != null && (c = c(str)) != null) {
-            if (num == null) {
-                num = (Integer) c.first;
-            }
-            ls2 ls2Var = new ls2(num.intValue(), 0);
-            if (num2 == null) {
-                num2 = (Integer) c.second;
-            }
-            ls2 ls2Var2 = new ls2(num2.intValue(), 1);
-            ?? uw3Var = new uw3();
-            uw3Var.c = ls2Var;
-            uw3Var.d = ls2Var2;
-            return uw3Var;
-        }
-        return null;
+    public ms2(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public static int b(String str) {
-        if (str == null) {
-            return -1;
-        }
-        return a.indexOf(str.substring(str.length() - 2));
-    }
-
-    public static Pair c(String str) {
-        int i;
-        String[] split;
-        int i2 = -1;
-        if (str.startsWith("🤝")) {
-            if (str.length() != 2) {
-                if (str.length() == 4) {
-                    i = b(str);
-                    if (i >= 0) {
-                        i2 = i;
+    @Override
+    public final Object get() {
+        ApplicationInfo applicationInfo;
+        Bundle bundle;
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                vr2 vr2Var = (vr2) obj;
+                return vr2Var.f.X(new rn2(vr2Var, (ns2) obj2));
+            case 1:
+                return new oj5((Context) obj2, (String) obj);
+            default:
+                cl4 cl4Var = (cl4) obj2;
+                Context context = (Context) obj;
+                String d = cl4Var.d();
+                n39 n39Var = (n39) cl4Var.d.b(n39.class);
+                ?? obj3 = new Object();
+                int i = Build.VERSION.SDK_INT;
+                if (i >= 24) {
+                    if (i >= 24) {
+                        context = ii0.d(context);
+                    } else {
+                        context = null;
                     }
-                    split = str.split("\u200d");
-                    if (split.length != 2 && split[0].startsWith("🫱") && split[1].startsWith("🫲")) {
-                        if (split[0].length() == 2 || (split[0].length() == 4 && (i = b(split[0])) >= 0)) {
-                            if (split[1].length() == 2 || (split[1].length() == 4 && (i2 = b(split[1])) >= 0)) {
-                                return new Pair(Integer.valueOf(i), Integer.valueOf(i2));
-                            }
-                            return null;
-                        }
-                        return null;
-                    }
-                    return null;
                 }
-            }
-            return new Pair(Integer.valueOf(i2), Integer.valueOf(i2));
+                SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.common.prefs:".concat(d), 0);
+                boolean z = true;
+                if (sharedPreferences.contains("firebase_data_collection_default_enabled")) {
+                    z = sharedPreferences.getBoolean("firebase_data_collection_default_enabled", true);
+                } else {
+                    try {
+                        PackageManager packageManager = context.getPackageManager();
+                        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("firebase_data_collection_default_enabled")) {
+                            z = applicationInfo.metaData.getBoolean("firebase_data_collection_default_enabled");
+                        }
+                    } catch (PackageManager.NameNotFoundException unused) {
+                    }
+                }
+                obj3.a = z;
+                return obj3;
         }
-        i = -1;
-        split = str.split("\u200d");
-        return split.length != 2 ? null : null;
     }
 }

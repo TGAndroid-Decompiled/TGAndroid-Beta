@@ -1,31 +1,13 @@
 package defpackage;
+public final class ama extends bi8 {
+    public final uoa a;
 
-import android.animation.ValueAnimator;
-public final class ama implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final zma b;
-    public final foa c;
-
-    public ama(foa foaVar, zma zmaVar, byte b) {
-        this.a = b;
-        this.c = foaVar;
-        this.b = zmaVar;
+    public ama(uoa uoaVar) {
+        this.a = uoaVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        zma zmaVar = this.b;
-        foa foaVar = this.c;
-        switch (b) {
-            case 0:
-                foaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zmaVar.h.invalidate();
-                return;
-            default:
-                foaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zmaVar.h.invalidate();
-                return;
-        }
+    public final defpackage.ii8 M(defpackage.t87 r18, org.telegram.tgnet.TLRPC.FileLocation r19, int r20, boolean r21, boolean r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ama.M(t87, org.telegram.tgnet.TLRPC$FileLocation, int, boolean, boolean):ii8");
     }
 }

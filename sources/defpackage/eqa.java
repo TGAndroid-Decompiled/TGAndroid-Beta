@@ -1,13 +1,12 @@
 package defpackage;
+public final class eqa {
+    public final String a;
+    public final String b;
+    public final xpa c;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class eqa extends c4 {
-    public static final Parcelable.Creator<eqa> CREATOR = new p07((byte) 19);
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        y3f.s(parcel, y3f.r(parcel, 20293));
+    public eqa(xpa xpaVar, String str, String str2) {
+        this.c = xpaVar;
+        this.a = str;
+        this.b = str2;
     }
 }

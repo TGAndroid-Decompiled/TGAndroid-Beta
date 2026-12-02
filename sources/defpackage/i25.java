@@ -1,129 +1,175 @@
 package defpackage;
-public final class i25 {
-    public static final i25 E;
-    public static final i25 F;
-    public static final i25 G;
-    public static final i25 H;
-    public static final i25 I;
-    public static final i25 J;
-    public static final i25 K;
-    public static final i25 L;
-    public static final i25 M;
-    public static final i25 N;
-    public static final i25 O;
-    public static final i25 P;
-    public static final i25 Q;
-    public static final i25 R;
-    public static final i25 S;
-    public static final i25 T;
-    public static final i25[] U;
-    public static final i25 f;
-    public static final i25 h;
-    public static final i25 n;
-    public static final i25 r;
-    public static final i25 s;
-    public static final i25 w;
-    public static final i25 x;
-    public static final i25 y;
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    i25 EF9;
-    i25 EF1;
 
-    static {
-        i25 i25Var = new i25("CONTACTS", 0, 2131624256);
-        f = i25Var;
-        i25 i25Var2 = new i25("NEWS", 1, 2131624271);
-        h = i25Var2;
-        i25 i25Var3 = new i25("CALLS", 2, 2131624250);
-        n = i25Var3;
-        i25 i25Var4 = new i25("CHATS", 3, 2131624251);
-        r = i25Var4;
-        i25 i25Var5 = new i25("SETTINGS", 4, 2131624276);
-        s = i25Var5;
-        i25 i25Var6 = new i25(5, 2131624252, 2131624253, "CHECKLIST");
-        w = i25Var6;
-        i25 i25Var7 = new i25(6, 2131624254, 2131624255, "COLORS");
-        x = i25Var7;
-        i25 i25Var8 = new i25(7, 2131624259, 2131624260, "FILES");
-        y = i25Var8;
-        i25 i25Var9 = new i25(8, 2131624261, 2131624262, "GALLERY");
-        E = i25Var9;
-        i25 i25Var10 = new i25(9, 2131624263, 2131624264, "GIFT");
-        i25 i25Var11 = new i25(10, 2131624265, 2131624266, "LOCATION");
-        F = i25Var11;
-        i25 i25Var12 = new i25(11, 2131624277, 2131624278, "STICKER");
-        G = i25Var12;
-        i25 i25Var13 = new i25(12, 2131624257, 2131624258, "EMOJI");
-        H = i25Var13;
-        i25 i25Var14 = new i25(13, 2131624267, 2131624268, "MODELS");
-        I = i25Var14;
-        i25 i25Var15 = new i25(14, 2131624269, 2131624270, "MUSIC");
-        J = i25Var15;
-        i25 i25Var16 = new i25(15, 2131624272, 2131624273, "POLL");
-        K = i25Var16;
-        i25 i25Var17 = new i25(16, 2131624279, 2131624280, "SYMBOLS");
-        L = i25Var17;
-        i25 i25Var18 = new i25(17, 2131624274, 2131624275, "REPLIES");
-        M = i25Var18;
-        i25 i25Var19 = new i25(18, 2131624281, 2131624282, "WALLET");
-        i25 i25Var20 = new i25();
-        N = i25Var20;
-        i25 i25Var21 = new i25(20, 2131624248, 2131624249, "ARTICLE");
-        O = i25Var21;
-        i25 i25Var22 = new i25(21, 2131624041, 2131624042, "GRAM");
-        P = i25Var22;
-        i25 i25Var23 = new i25(22, 2131623944, 25, 49, "BOOSTS");
-        Q = i25Var23;
-        i25 i25Var24 = new i25(23, 2131624091, 19, 45, "MONETIZATION");
-        R = i25Var24;
-        i25 i25Var25 = new i25(24, 2131624102, 20, 40, "STORIES_SAVED");
-        S = i25Var25;
-        i25 i25Var26 = new i25("STORIES_ARCHIVE", 25, 2131624101);
-        T = i25Var26;
-        U = new i25[]{i25Var, i25Var2, i25Var3, i25Var4, i25Var5, i25Var6, i25Var7, i25Var8, i25Var9, i25Var10, i25Var11, i25Var12, i25Var13, i25Var14, i25Var15, i25Var16, i25Var17, i25Var18, i25Var19, i25Var20, i25Var21, i25Var22, i25Var23, i25Var24, i25Var25, i25Var26};
+import android.graphics.BlendMode;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RecordingCanvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
+public final class i25 extends pue {
+    public final RenderNode a = new RenderNode("glass-fade-content");
+    public final RenderNode b = new RenderNode("glass-fade-overlay");
+    public final Paint c;
+    public final Paint d;
+    public final Matrix e;
+    public LinearGradient f;
+    public int g;
+    public int h;
+    public int i;
+    public final k25 j;
+
+    public i25(k25 k25Var) {
+        BlendMode blendMode;
+        this.j = k25Var;
+        Paint paint = new Paint();
+        this.c = paint;
+        this.d = new Paint(1);
+        this.e = new Matrix();
+        this.g = -1;
+        this.h = -1;
+        blendMode = BlendMode.DST_IN;
+        paint.setBlendMode(blendMode);
     }
 
-    public i25() {
-        this.c = 2131232799;
-        this.a = -1;
-        this.b = -1;
-        this.d = -1;
-        this.e = -1;
+    @Override
+    public final void a(Rect rect, RectF rectF) {
+        int i;
+        float f;
+        float f2;
+        int i2;
+        int height;
+        int i3;
+        float f3;
+        int i4;
+        int i5;
+        float f4;
+        float f5;
+        k25 k25Var = this.j;
+        f25 f25Var = k25Var.h;
+        if (f25Var != null && f25Var.h() && f25Var.f() > 0) {
+            i = 1;
+        } else {
+            i = 0;
+        }
+        if (i != 0) {
+            int f6 = f25Var.f();
+            float f7 = i * f6;
+            f = k25.k(rectF.left, f25Var.g(), f6) - f7;
+            f2 = k25.k(rectF.top, f25Var.a(), f6) - f7;
+            i2 = f6;
+        } else {
+            f = rectF.left;
+            f2 = rectF.top;
+            i2 = 1;
+        }
+        float f8 = f - rectF.left;
+        float f9 = f2 - rectF.top;
+        float f10 = i2;
+        int ceil = ((int) Math.ceil((rectF.right - f) / f10)) + i;
+        int ceil2 = ((int) Math.ceil((rectF.bottom - f2) / f10)) + i;
+        int ceil3 = (int) Math.ceil(rect.width() / f10);
+        int ceil4 = (int) Math.ceil(rect.height() / f10);
+        boolean z = k25Var.w;
+        Paint paint = this.c;
+        if (!z && this.g == rect.width() && this.h == rect.height() && this.i == i2) {
+            f3 = f2;
+            i3 = i;
+            f4 = f;
+            i5 = ceil;
+            i4 = ceil2;
+            f5 = 0.0f;
+        } else {
+            int i6 = k25Var.y;
+            if (i6 != 1 && i6 != 4) {
+                height = rect.width();
+            } else {
+                height = rect.height();
+            }
+            float f11 = height;
+            l25 l25Var = k25Var.E;
+            l25Var.getClass();
+            i3 = i;
+            f3 = f2;
+            i4 = ceil2;
+            i5 = ceil;
+            f4 = f;
+            f5 = 0.0f;
+            LinearGradient l = k25Var.l(l25Var, f11, 0.0f, -1, i2);
+            this.f = l;
+            paint.setShader(l);
+            l25 l25Var2 = k25Var.F;
+            l25Var2.getClass();
+            LinearGradient l2 = k25Var.l(l25Var2, f11, 0.0f, k25Var.I, i2);
+            this.b.setPosition(0, 0, ceil3, ceil4);
+            this.b.setPivotX(0.0f);
+            this.b.setPivotY(0.0f);
+            this.b.setScaleX(f10);
+            this.b.setScaleY(f10);
+            Paint paint2 = this.d;
+            paint2.setShader(l2);
+            this.b.beginRecording().drawRect(0.0f, 0.0f, ceil3, ceil4, paint2);
+            this.b.endRecording();
+            paint2.setShader(null);
+            this.g = rect.width();
+            this.h = rect.height();
+            this.i = i2;
+        }
+        Matrix matrix = this.e;
+        matrix.setTranslate((-f8) / f10, (-f9) / f10);
+        this.f.setLocalMatrix(matrix);
+        this.a.setPosition(0, 0, i5, i4);
+        this.a.setPivotX(f5);
+        this.a.setPivotY(f5);
+        this.a.setScaleX(f10);
+        this.a.setScaleY(f10);
+        this.a.setTranslationX(f8);
+        this.a.setTranslationY(f9);
+        RecordingCanvas beginRecording = this.a.beginRecording();
+        float f12 = i5;
+        float f13 = i4;
+        beginRecording.saveLayer(0.0f, 0.0f, f12, f13, null);
+        beginRecording.drawColor((k25Var.I & 16777215) | (-16777216));
+        if (i3 != 0) {
+            k25Var.h.d(f4, f3, i2, beginRecording, rectF);
+        } else {
+            beginRecording.save();
+            beginRecording.translate(-rectF.left, -rectF.top);
+            k25Var.f.e(rectF.left, rectF.top, rectF.right, rectF.bottom, beginRecording);
+            beginRecording.restore();
+        }
+        beginRecording.drawRect(0.0f, 0.0f, f12, f13, paint);
+        beginRecording.restore();
+        this.a.endRecording();
+        k25Var.w = false;
     }
 
-    public static i25 valueOf(String str) {
-        return (i25) Enum.valueOf(i25.class, str);
+    @Override
+    public final void b() {
+        this.a.discardDisplayList();
+        this.b.discardDisplayList();
+        this.g = -1;
     }
 
-    public static i25[] values() {
-        return (i25[]) U.clone();
+    @Override
+    public final void c(Canvas canvas) {
+        canvas.drawRenderNode(this.a);
+        canvas.drawRenderNode(this.b);
     }
 
-    public i25(int i, int i2, int i3, int i4, String str) {
-        this.a = i2;
-        this.b = i2;
-        this.d = i3;
-        this.e = i4;
-        this.c = -1;
+    @Override
+    public final boolean d() {
+        if (this.a.hasDisplayList() && this.b.hasDisplayList()) {
+            return true;
+        }
+        return false;
     }
 
-    public i25(String str, int i, int i2) {
-        this.a = i2;
-        this.b = i2;
-        this.d = -1;
-        this.e = -1;
-        this.c = -1;
-    }
-
-    public i25(int i, int i2, int i3, String str) {
-        this.a = i2;
-        this.b = i3;
-        this.d = -1;
-        this.e = -1;
-        this.c = -1;
+    @Override
+    public final void e(float f) {
+        this.a.setAlpha(f);
+        this.b.setAlpha(f);
     }
 }

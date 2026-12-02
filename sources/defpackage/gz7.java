@@ -1,336 +1,259 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.RectF;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
-import java.util.HashSet;
-public final class gz7 extends HorizontalScrollView implements xsb {
-    public int E;
-    public int F;
-    public int G;
-    public int H;
-    public final atb I;
-    public int J;
-    public final lm K;
-    public final lm L;
-    public final LinearLayout.LayoutParams a;
-    public final kv b;
-    public jnc c;
-    public final LinearLayout d;
-    public lnc e;
-    public int f;
-    public int h;
-    public float n;
-    public final Paint r;
+import android.view.animation.DecelerateInterpolator;
+public final class gz7 extends lb9 implements ks3 {
+    public static final Paint I;
+    public static final Paint J;
+    public static final TextPaint K;
+    public static final TextPaint L;
+    public static final TextPaint M;
+    public static final TextPaint N;
+    public static final TextPaint O;
+    public static final TextPaint P;
+    public static final DecelerateInterpolator Q;
+    public String E;
+    public String F;
+    public String G;
+    public String H;
+    public long a;
+    public float b;
+    public float c;
+    public long d;
+    public float e;
+    public float f;
+    public boolean h;
+    public View n;
+    public t87 r;
     public int s;
-    public int w;
+    public boolean w;
     public boolean x;
-    public int y;
+    public Drawable y;
 
-    public gz7(Context context, atb atbVar) {
-        super(context);
-        this.b = new kv(this, (byte) 2);
-        this.h = 0;
-        this.n = 0.0f;
-        this.s = -10066330;
-        this.w = 436207616;
-        this.x = false;
-        this.y = gl.M(52.0f);
-        this.E = gl.M(8.0f);
-        this.F = gl.M(2.0f);
-        this.G = gl.M(12.0f);
-        this.H = gl.M(24.0f);
-        this.J = 0;
-        q53 q53Var = q53.h;
-        this.K = new lm(350L, this, q53Var);
-        this.L = new lm(350L, this, q53Var);
-        this.I = atbVar;
-        setFillViewport(true);
-        setWillNotDraw(false);
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.d = linearLayout;
-        linearLayout.setOrientation(0);
-        linearLayout.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
-        addView(linearLayout);
+    static {
         Paint paint = new Paint();
-        this.r = paint;
-        paint.setAntiAlias(true);
-        paint.setStyle(Paint.Style.FILL);
-        this.a = new LinearLayout.LayoutParams(-2, -1);
+        I = paint;
+        Paint paint2 = new Paint(1);
+        J = paint2;
+        TextPaint textPaint = new TextPaint(1);
+        K = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        L = textPaint2;
+        TextPaint textPaint3 = new TextPaint(1);
+        M = textPaint3;
+        TextPaint textPaint4 = new TextPaint(1);
+        N = textPaint4;
+        TextPaint textPaint5 = new TextPaint(1);
+        O = textPaint5;
+        TextPaint textPaint6 = new TextPaint(1);
+        P = textPaint6;
+        Q = new DecelerateInterpolator();
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        paint.setColor(-14209998);
+        textPaint.setColor(-1);
+        textPaint2.setColor(-1);
+        textPaint3.setColor(-10327179);
+        textPaint4.setColor(-10327179);
+        textPaint5.setColor(-1);
+        textPaint6.setColor(-1);
+        textPaint.setTypeface(ol.o());
+        textPaint2.setTypeface(ol.o());
+        textPaint4.setTypeface(ol.o());
+        textPaint5.setTypeface(ol.o());
+        textPaint6.setTypeface(ol.o());
     }
 
-    public final void a(int i, CharSequence charSequence) {
-        fz7 fz7Var = new fz7(this, getContext(), i);
-        boolean z = true;
-        fz7Var.setTextSize(1, 14.0f);
-        fz7Var.setTypeface(gl.o());
-        fz7Var.setTextColor(b(0.6f));
-        fz7Var.setFocusable(true);
-        fz7Var.setGravity(17);
-        fz7Var.setText(charSequence);
-        g4f.b(fz7Var, 0.025f, 1.2f);
-        fz7Var.setOnClickListener(new w0(this, i, (byte) 14));
-        fz7Var.setPadding(gl.M(16.0f), 0, gl.M(16.0f), 0);
-        this.d.addView(fz7Var, vxe.k(10.0f, 0.0f, 10.0f, 0.0f, -2, -2));
-        if (i != this.h) {
-            z = false;
+    @Override
+    public final void B(boolean z) {
+        a();
+    }
+
+    @Override
+    public final void O(String str) {
+        b(true, 1.0f);
+        a();
+    }
+
+    public final void a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gz7.a():void");
+    }
+
+    public final void b(boolean z, float f) {
+        if (!z) {
+            this.e = f;
+            this.c = f;
+        } else {
+            this.c = this.e;
         }
-        fz7Var.setSelected(z);
+        this.H = String.format("%d%%", Integer.valueOf((int) (100.0f * f)));
+        if (f != 1.0f) {
+            this.f = 1.0f;
+        }
+        this.b = f;
+        this.d = 0L;
+        this.a = System.currentTimeMillis();
+        this.n.invalidate();
     }
 
-    public final int b(float f) {
-        return yn2.o(etb.v0(etb.Nl, this.I), (int) (f * 255.0f));
-    }
-
-    public final void c() {
-        this.d.removeAllViews();
-        this.f = this.e.getAdapter().b();
-        for (int i = 0; i < this.f; i++) {
-            boolean z = this.e.getAdapter() instanceof q24;
-            lnc lncVar = this.e;
-            if (z) {
-                ((q24) lncVar.getAdapter()).getClass();
-                a(i, this.e.getAdapter().d(i));
+    @Override
+    public final void draw(Canvas canvas) {
+        String str;
+        TextPaint textPaint;
+        String str2;
+        TextPaint textPaint2;
+        String str3;
+        TextPaint textPaint3;
+        String M0;
+        int M2;
+        TextPaint textPaint4;
+        String str4;
+        TextPaint textPaint5;
+        Rect bounds = getBounds();
+        int width = bounds.width();
+        int height = bounds.height();
+        canvas.save();
+        canvas.translate(bounds.left, bounds.top);
+        canvas.drawRect(0.0f, 0.0f, width, height, I);
+        int D = op8.D(240.0f, height, 2);
+        int D2 = op8.D(48.0f, width, 2);
+        Drawable drawable = this.y;
+        drawable.setBounds(D2, D, ol.M(48.0f) + D2, ol.M(48.0f) + D);
+        drawable.draw(canvas);
+        canvas.drawText(this.E, (width - ((int) Math.ceil(textPaint.measureText(str)))) / 2, ol.M(31.0f) + D, K);
+        canvas.drawText(this.F, (width - ((int) Math.ceil(textPaint2.measureText(str2)))) / 2, ol.M(96.0f) + D, L);
+        canvas.drawText(this.G, (width - ((int) Math.ceil(textPaint3.measureText(str3)))) / 2, ol.M(125.0f) + D, M);
+        if (this.x) {
+            M0 = pf6.M0(2131747520, null);
+            textPaint4 = P;
+            M2 = 0;
+        } else {
+            if (this.w) {
+                M0 = pf6.M0(2131752562, null).toUpperCase();
             } else {
-                a(i, lncVar.getAdapter().d(i));
+                M0 = pf6.M0(2131743897, null);
             }
+            M2 = ol.M(28.0f);
+            textPaint4 = N;
         }
-        e();
-        getViewTreeObserver().addOnGlobalLayoutListener(new tp(this, (byte) 5));
-    }
-
-    public final void d(int i, int i2) {
-        View childAt;
-        if (this.f != 0 && (childAt = this.d.getChildAt(i)) != null) {
-            int left = childAt.getLeft() + i2;
-            if (i > 0 || i2 > 0) {
-                left -= this.y;
+        canvas.drawText(M0, (width - ((int) Math.ceil(textPaint4.measureText(M0)))) / 2, dn9.w(235.0f, D, M2), textPaint4);
+        if (this.h) {
+            if (this.H != null) {
+                canvas.drawText(this.H, (width - ((int) Math.ceil(textPaint5.measureText(str4)))) / 2, ol.M(210.0f) + D, O);
             }
-            if (left != this.J) {
-                this.J = left;
-                scrollTo(left, 0);
-            }
-        }
-    }
-
-    public final void e() {
-        float f;
-        for (int i = 0; i < this.f; i++) {
-            View childAt = this.d.getChildAt(i);
-            childAt.setLayoutParams(this.a);
-            if (this.x) {
-                childAt.setPadding(0, 0, 0, 0);
-                childAt.setLayoutParams(new LinearLayout.LayoutParams(-1, -1, 1.0f));
-            } else if (this.e.getAdapter() instanceof q24) {
-                ((q24) this.e.getAdapter()).getClass();
-                if (i == 1) {
-                    f = 12.0f;
-                } else {
-                    f = 18.0f;
+            int D3 = op8.D(240.0f, width, 2);
+            int M3 = ol.M(232.0f) + D;
+            Paint paint = J;
+            paint.setColor(-10327179);
+            paint.setAlpha((int) (this.f * 255.0f));
+            float f = M3;
+            canvas.drawRect(((int) (ol.M(240.0f) * this.e)) + D3, f, ol.M(240.0f) + D3, ol.M(2.0f) + M3, paint);
+            paint.setColor(-1);
+            paint.setAlpha((int) (this.f * 255.0f));
+            float f2 = D3;
+            canvas.drawRect(f2, f, (ol.M(240.0f) * this.e) + f2, ol.M(2.0f) + M3, paint);
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.a;
+            this.a = currentTimeMillis;
+            float f3 = this.e;
+            if (f3 != 1.0f) {
+                float f4 = this.b;
+                if (f3 != f4) {
+                    float f5 = this.c;
+                    float f6 = f4 - f5;
+                    if (f6 > 0.0f) {
+                        long j2 = this.d + j;
+                        this.d = j2;
+                        if (j2 >= 300) {
+                            this.e = f4;
+                            this.c = f4;
+                            this.d = 0L;
+                        } else {
+                            this.e = (Q.getInterpolation(((float) j2) / 300.0f) * f6) + f5;
+                        }
+                    }
+                    this.n.invalidate();
                 }
-                int M = gl.M(f);
-                childAt.setPadding(M, 0, M, 0);
-            } else {
-                int i2 = this.H;
-                childAt.setPadding(i2, 0, i2, 0);
+            }
+            int i = (this.e > 1.0f ? 1 : (this.e == 1.0f ? 0 : -1));
+            if (i >= 0 && i == 0) {
+                float f7 = this.f;
+                if (f7 != 0.0f) {
+                    float f8 = f7 - (((float) j) / 200.0f);
+                    this.f = f8;
+                    if (f8 <= 0.0f) {
+                        this.f = 0.0f;
+                    }
+                    this.n.invalidate();
+                }
             }
         }
+        canvas.restore();
     }
 
-    public int getDividerPadding() {
-        return this.G;
+    @Override
+    public final int getIntrinsicHeight() {
+        return this.n.getMeasuredHeight();
     }
 
-    public int getIndicatorColor() {
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.n.getMeasuredWidth();
+    }
+
+    @Override
+    public final int getMinimumHeight() {
+        return this.n.getMeasuredHeight();
+    }
+
+    @Override
+    public final int getMinimumWidth() {
+        return this.n.getMeasuredWidth();
+    }
+
+    @Override
+    public final int getObserverTag() {
         return this.s;
     }
 
-    public int getIndicatorHeight() {
-        return this.E;
-    }
-
-    public int getScrollOffset() {
-        return this.y;
-    }
-
-    public boolean getShouldExpand() {
-        return this.x;
-    }
-
-    public int getTabPaddingLeftRight() {
-        return this.H;
-    }
-
-    public int getUnderlineColor() {
-        return this.w;
-    }
-
-    public int getUnderlineHeight() {
-        return this.F;
+    @Override
+    public final int getOpacity() {
+        return -1;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float e;
-        float e2;
-        int i;
-        if (!isInEditMode() && this.f != 0) {
-            int height = getHeight();
-            int i2 = this.F;
-            LinearLayout linearLayout = this.d;
-            Paint paint = this.r;
-            if (i2 != 0) {
-                paint.setColor(this.w);
-                RectF rectF = gl.P;
-                rectF.set(0.0f, height - this.F, linearLayout.getWidth(), height);
-                float f = this.F / 2.0f;
-                canvas.drawRoundRect(rectF, f, f, paint);
-            }
-            View childAt = linearLayout.getChildAt(this.h);
-            if (childAt != null) {
-                float paddingLeft = childAt.getPaddingLeft() + childAt.getLeft();
-                float right = childAt.getRight() - childAt.getPaddingRight();
-                int i3 = (this.n > 0.0f ? 1 : (this.n == 0.0f ? 0 : -1));
-                lm lmVar = this.L;
-                lm lmVar2 = this.K;
-                if (i3 > 0 && (i = this.h) < this.f - 1) {
-                    View childAt2 = linearLayout.getChildAt(i + 1);
-                    float paddingLeft2 = childAt2.getPaddingLeft() + childAt2.getLeft();
-                    float f2 = this.n;
-                    float f3 = 1.0f - f2;
-                    e = (paddingLeft * f3) + (paddingLeft2 * f2);
-                    e2 = (f3 * right) + (f2 * (childAt2.getRight() - childAt2.getPaddingRight()));
-                    lmVar2.e(true, e);
-                    lmVar.e(true, e2);
-                    if (childAt instanceof fz7) {
-                        fz7 fz7Var = (fz7) childAt;
-                        fz7Var.setTextColor(fz7Var.a.b(gl.S1(0.6f, 0.8f, 1.0f - this.n)));
-                    }
-                    if (childAt2 instanceof fz7) {
-                        fz7 fz7Var2 = (fz7) childAt2;
-                        fz7Var2.setTextColor(fz7Var2.a.b(gl.S1(0.6f, 0.8f, this.n)));
-                    }
-                } else {
-                    e = lmVar2.e(false, paddingLeft);
-                    e2 = lmVar.e(false, right);
-                }
-                if (this.E != 0) {
-                    paint.setColor(this.s);
-                    RectF rectF2 = gl.P;
-                    rectF2.set(e - gl.M(11.0f), getPaddingTop(), e2 + gl.M(11.0f), height - getPaddingBottom());
-                    rectF2.offset(getPaddingLeft(), 0.0f);
-                    canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, paint);
-                }
-            }
-            super.onDraw(canvas);
-            return;
+    public final void h(long j, long j2) {
+        if (!this.h) {
+            a();
         }
-        super.onDraw(canvas);
+        b(true, Math.min(1.0f, ((float) j) / ((float) j2)));
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (this.x && View.MeasureSpec.getMode(i) != 0) {
-            this.d.measure(getMeasuredWidth() | 1073741824, i2);
+    public final void setAlpha(int i) {
+        Drawable drawable = this.y;
+        if (drawable != null) {
+            drawable.setAlpha(i);
         }
+        I.setAlpha(i);
+        K.setAlpha(i);
+        L.setAlpha(i);
+        M.setAlpha(i);
+        N.setAlpha(i);
+        O.setAlpha(i);
+        P.setAlpha(i);
     }
 
     @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        if (!this.x) {
-            post(new ja7(this, (byte) 22));
-        }
-    }
-
-    public void setDividerPadding(int i) {
-        this.G = i;
-        invalidate();
-    }
-
-    public void setIndicatorColor(int i) {
-        this.s = i;
-        invalidate();
-    }
-
-    public void setIndicatorColorResource(int i) {
-        this.s = getResources().getColor(i);
-        invalidate();
-    }
-
-    public void setIndicatorHeight(int i) {
-        this.E = i;
-        invalidate();
-    }
-
-    public void setOnPageChangeListener(jnc jncVar) {
-        this.c = jncVar;
-    }
-
-    public void setScrollOffset(int i) {
-        this.y = i;
-        invalidate();
-    }
-
-    public void setShouldExpand(boolean z) {
-        this.x = z;
-        this.d.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
-        e();
-        requestLayout();
-    }
-
-    public void setTabPaddingLeftRight(int i) {
-        this.H = i;
-        e();
-    }
-
-    public void setUnderlineColor(int i) {
-        this.w = i;
-        invalidate();
-    }
-
-    public void setUnderlineColorResource(int i) {
-        this.w = getResources().getColor(i);
-        invalidate();
-    }
-
-    public void setUnderlineHeight(int i) {
-        this.F = i;
-        invalidate();
-    }
-
-    public void setViewPager(lnc lncVar) {
-        this.e = lncVar;
-        if (lncVar.getAdapter() != null) {
-            lncVar.setOnPageChangeListener(this.b);
-            c();
-            return;
-        }
-        rmb.g("ViewPager does not have adapter instance.");
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 
     @Override
-    public final void updateColors() {
-        LinearLayout linearLayout = this.d;
-        if (linearLayout != null) {
-            for (int i = 0; i < linearLayout.getChildCount(); i++) {
-                try {
-                    View childAt = linearLayout.getChildAt(i);
-                    childAt.setSelected(childAt.isSelected());
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                    return;
-                }
-            }
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void m(long j, long j2) {
     }
 }

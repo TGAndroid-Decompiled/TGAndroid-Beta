@@ -1,40 +1,58 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class ima implements aka {
-    public final foa a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+public final class ima extends ln4 {
+    public final vla V;
+    public final uoa W;
 
-    public ima(foa foaVar) {
-        this.a = foaVar;
+    public ima(uoa uoaVar, Context context, vla vlaVar) {
+        super(context, null);
+        this.W = uoaVar;
+        this.V = vlaVar;
     }
 
     @Override
-    public final void a(TLRPC.WebPage webPage, z77 z77Var) {
-        foa foaVar = this.a;
-        rw3.D0(foaVar.y1, z77Var, foaVar.u1, webPage.site_name, webPage.description, webPage.url, webPage.embed_url, webPage.embed_width, webPage.embed_height, -1, false);
+    public final int getColumnsCount() {
+        return this.W.p1[uoa.j0(this.V.F) ? 1 : 0];
     }
 
     @Override
-    public final boolean b() {
-        return !this.a.F1;
-    }
-
-    @Override
-    public final void c(String str, boolean z) {
-        foa foaVar = this.a;
-        e eVar = foaVar.y1;
-        if (z) {
-            yx0 i = zo8.i(eVar.getParentActivity(), false, 1, null);
-            i.O = str;
-            i.P = false;
-            CharSequence[] charSequenceArr = {ue6.M0(2131747531, "Open"), ue6.M0(2131751724, "Copy")};
-            nh nhVar = new nh(this, str, (byte) 13);
-            i.L = charSequenceArr;
-            i.K = nhVar;
-            eVar.showDialog(i);
-            return;
+    public final int getViewType() {
+        setIsSingleCell(false);
+        int i = this.V.F;
+        if (i == 0 || i == 5) {
+            return 2;
         }
-        foaVar.Y0(str);
+        if (i == 1) {
+            return 3;
+        }
+        if (i != 2 && i != 4) {
+            if (i == 3) {
+                return 5;
+            }
+            if (i != 7) {
+                if (i == 6) {
+                    if (this.W.L0.getTabsCount() == 1) {
+                        setIsSingleCell(true);
+                        return 1;
+                    }
+                } else if (uoa.j0(i)) {
+                    return 27;
+                }
+                return 1;
+            }
+        }
+        return 6;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        uoa uoaVar = this.W;
+        Paint paint = uoaVar.W0;
+        paint.setColor(uoaVar.c0(xtb.d6));
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
+        super.onDraw(canvas);
     }
 }

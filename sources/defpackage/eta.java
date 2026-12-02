@@ -1,125 +1,75 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.BitSet;
-public final class eta implements dta {
-    public int a;
-    public int b;
-    public int c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object g;
-    public final Object h;
+import android.graphics.Bitmap;
+import java.lang.ref.WeakReference;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.RLottieNative;
+public final class eta extends k79 {
+    public int c1;
+    public int d1;
+    public int e1;
+    public Bitmap f1;
+    public final RLottieNative[] g1;
+    public final int[] h1;
+    public final int[] i1;
+    public final RLottieNative[] j1;
+    public final int[] k1;
+    public final int[] l1;
+    public boolean m1;
 
-    public eta(Canvas canvas) {
-        this.e = new BitSet();
-        this.f = new Matrix();
-        this.g = new ArrayList();
-        this.h = new ArrayList();
-        this.d = canvas;
+    public eta(String str, int i, int i2) {
+        super(str, i, i2);
+        this.g1 = new RLottieNative[5];
+        this.h1 = new int[5];
+        this.i1 = new int[5];
+        this.j1 = new RLottieNative[3];
+        this.k1 = new int[3];
+        this.l1 = new int[3];
     }
 
-    @Override
-    public final void a(int i, ByteBuffer byteBuffer) {
-        fta ftaVar = (fta) this.h;
-        byteBuffer.asShortBuffer().get((short[]) this.e, ftaVar.j * ftaVar.b, i / 2);
-        byteBuffer.position(byteBuffer.position() + i);
-    }
-
-    @Override
-    public final void b(int i, ByteBuffer byteBuffer) {
-        int i2 = ((fta) this.h).b;
-        byteBuffer.asShortBuffer().put((short[]) this.f, 0, i * i2);
-        byteBuffer.position(((i << 1) * i2) + byteBuffer.position());
-    }
-
-    @Override
-    public final void c(int i, int i2) {
-        for (int i3 = 0; i3 < ((fta) this.h).b * i2; i3++) {
-            ((short[]) this.e)[i + i3] = 0;
+    public static int S(int i) {
+        if (i == 0) {
+            return 1;
         }
-    }
-
-    @Override
-    public final void d(int i, int i2) {
-        short[] sArr = (short[]) this.e;
-        fta ftaVar = (fta) this.h;
-        int i3 = ftaVar.h / i2;
-        int i4 = ftaVar.b;
-        int i5 = i2 * i4;
-        int i6 = i * i4;
-        for (int i7 = 0; i7 < i3; i7++) {
-            int i8 = 0;
-            for (int i9 = 0; i9 < i5; i9++) {
-                i8 += sArr[(i7 * i5) + i6 + i9];
-            }
-            ((short[]) this.d)[i7] = (short) (i8 / i5);
+        if (i == 1) {
+            return 2;
         }
-    }
-
-    @Override
-    public final int e(int i, int i2, int i3) {
-        return s((short[]) this.e, i, i2, i3);
-    }
-
-    @Override
-    public final void f() {
-        this.c = this.a;
-    }
-
-    @Override
-    public final void flush() {
-        this.c = 0;
-        this.a = 0;
-        this.b = 0;
-    }
-
-    @Override
-    public final Object g() {
-        return (short[]) this.e;
-    }
-
-    @Override
-    public final Object h() {
-        return (short[]) this.f;
-    }
-
-    @Override
-    public final void i(int i) {
-        this.f = r((short[]) this.f, ((fta) this.h).k, i);
-    }
-
-    @Override
-    public final boolean j() {
-        int i = this.a;
-        if (i != 0 && ((fta) this.h).p != 0 && this.b <= i * 3 && (i << 1) > this.c * 3) {
-            return true;
+        if (i != 2) {
+            return 4;
         }
-        return false;
+        return 3;
     }
 
-    @Override
-    public final void k(long j, int i, long j2) {
+    public final void R(boolean z) {
+        int i = 0;
         int i2 = 0;
         while (true) {
-            fta ftaVar = (fta) this.h;
-            int i3 = ftaVar.b;
-            if (i2 < i3) {
-                short[] sArr = (short[]) this.g;
-                int i4 = (i * i3) + i2;
-                short s = sArr[i4];
-                short s2 = sArr[i4 + i3];
-                int i5 = ftaVar.m;
-                long j3 = (i5 + 1) * j2;
-                long j4 = j3 - (ftaVar.n * j);
-                long j5 = j3 - (i5 * j2);
-                ((short[]) this.f)[(ftaVar.k * i3) + i2] = (short) ((((j5 - j4) * s2) + (s * j4)) / j5);
-                i2++;
+            RLottieNative[] rLottieNativeArr = this.g1;
+            if (i2 >= rLottieNativeArr.length) {
+                break;
+            }
+            RLottieNative rLottieNative = rLottieNativeArr[i2];
+            if (rLottieNative != null) {
+                if (z && rLottieNative == this.n0) {
+                    this.n0 = null;
+                }
+                this.g1[i2].d();
+                this.g1[i2] = null;
+            }
+            i2++;
+        }
+        while (true) {
+            RLottieNative[] rLottieNativeArr2 = this.j1;
+            if (i < rLottieNativeArr2.length) {
+                RLottieNative rLottieNative2 = rLottieNativeArr2[i];
+                if (rLottieNative2 != null) {
+                    if (z && rLottieNative2 == this.V0) {
+                        this.V0 = null;
+                    }
+                    this.j1[i].d();
+                    this.j1[i] = null;
+                }
+                i++;
             } else {
                 return;
             }
@@ -127,110 +77,183 @@ public final class eta implements dta {
     }
 
     @Override
-    public final Object l() {
-        return (short[]) this.g;
+    public final int e() {
+        if (this.m0) {
+            return 3;
+        }
+        if (this.n0 == null || (this.K == 2 && this.V0 == null)) {
+            return 2;
+        }
+        return 1;
     }
 
     @Override
-    public final void m(int i, int i2, int i3, int i4, int i5) {
-        short[] sArr = (short[]) this.f;
-        short[] sArr2 = (short[]) this.e;
-        for (int i6 = 0; i6 < i2; i6++) {
-            int i7 = (i3 * i2) + i6;
-            int i8 = (i5 * i2) + i6;
-            int i9 = (i4 * i2) + i6;
-            for (int i10 = 0; i10 < i; i10++) {
-                sArr[i7] = (short) (((sArr2[i8] * i10) + ((i - i10) * sArr2[i9])) / i);
-                i7 += i2;
-                i9 += i2;
-                i8 += i2;
+    public final void k() {
+        if (this.W) {
+            i();
+            if (this.Q == null) {
+                R(false);
             }
         }
-    }
-
-    @Override
-    public final void n(int i) {
-        this.g = r((short[]) this.g, ((fta) this.h).l, i);
-    }
-
-    @Override
-    public final int o() {
-        return 2;
-    }
-
-    @Override
-    public final void p(int i) {
-        this.e = r((short[]) this.e, ((fta) this.h).j, i);
-    }
-
-    @Override
-    public final int q(int i, int i2) {
-        return s((short[]) this.d, 0, i, i2);
-    }
-
-    public final short[] r(short[] sArr, int i, int i2) {
-        int length = sArr.length;
-        int i3 = ((fta) this.h).b;
-        int i4 = length / i3;
-        if (i + i2 <= i4) {
-            return sArr;
+        if (this.n0 == null && this.V0 == null) {
+            z();
+            return;
         }
-        return Arrays.copyOf(sArr, (((i4 * 3) / 2) + i2) * i3);
+        this.U = true;
+        if (!q()) {
+            stop();
+        }
+        D();
     }
 
-    public final int s(short[] sArr, int i, int i2, int i3) {
-        int i4 = i * ((fta) this.h).b;
-        int i5 = 255;
-        int i6 = 1;
-        int i7 = 0;
-        int i8 = 0;
-        while (i2 <= i3) {
-            int i9 = 0;
-            for (int i10 = 0; i10 < i2; i10++) {
-                i9 += Math.abs(sArr[i4 + i10] - sArr[(i4 + i2) + i10]);
+    @Override
+    public final int w(Bitmap bitmap, boolean z) {
+        Runnable runnable;
+        boolean z2;
+        if (this.f1 == null) {
+            try {
+                this.f1 = Bitmap.createBitmap(this.b, this.c, Bitmap.Config.ARGB_8888);
+            } catch (Throwable th) {
+                ve4.g(th, true);
+                return 2;
             }
-            if (i9 * i7 < i6 * i2) {
-                i7 = i2;
-                i6 = i9;
+        }
+        int i = -1;
+        if (this.K == 1) {
+            int i2 = 0;
+            while (true) {
+                RLottieNative[] rLottieNativeArr = this.g1;
+                if (i2 >= rLottieNativeArr.length) {
+                    break;
+                }
+                RLottieNative rLottieNative = rLottieNativeArr[i2];
+                int i3 = this.i1[i2];
+                Bitmap bitmap2 = this.f1;
+                if (i2 == 0) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                i = rLottieNative.c(i3, bitmap2, z2);
+                if (i2 != 0) {
+                    int[] iArr = this.i1;
+                    int i4 = iArr[i2] + 1;
+                    if (i4 < this.h1[i2]) {
+                        iArr[i2] = i4;
+                    } else if (i2 != 4) {
+                        iArr[i2] = 0;
+                        this.O = false;
+                        if (this.V0 != null) {
+                            this.K = (byte) 2;
+                        }
+                    }
+                }
+                i2++;
             }
-            if (i9 * i5 > i8 * i2) {
-                i5 = i2;
-                i8 = i9;
+        } else {
+            if (this.Y0) {
+                int i5 = 0;
+                while (true) {
+                    int[] iArr2 = this.l1;
+                    if (i5 >= iArr2.length) {
+                        break;
+                    }
+                    iArr2[i5] = this.k1[i5] - 1;
+                    i5++;
+                }
             }
-            i2++;
+            if (this.m1) {
+                int[] iArr3 = this.i1;
+                int i6 = iArr3[0] + 1;
+                if (i6 < this.h1[0]) {
+                    iArr3[0] = i6;
+                } else {
+                    iArr3[0] = -1;
+                }
+            }
+            this.g1[0].c(Math.max(this.i1[0], 0), this.f1, true);
+            int i7 = 0;
+            while (true) {
+                RLottieNative[] rLottieNativeArr2 = this.j1;
+                if (i7 >= rLottieNativeArr2.length) {
+                    break;
+                }
+                RLottieNative rLottieNative2 = rLottieNativeArr2[i7];
+                int i8 = this.l1[i7];
+                if (i8 < 0) {
+                    i8 = this.k1[i7] - 1;
+                }
+                rLottieNative2.c(i8, this.f1, false);
+                if (!this.O) {
+                    int[] iArr4 = this.l1;
+                    int i9 = iArr4[i7] + 1;
+                    if (i9 < this.k1[i7]) {
+                        iArr4[i7] = i9;
+                    } else {
+                        iArr4[i7] = -1;
+                    }
+                }
+                i7++;
+            }
+            int c = this.g1[4].c(this.i1[4], this.f1, false);
+            int[] iArr5 = this.i1;
+            int i10 = iArr5[4] + 1;
+            if (i10 < this.h1[4]) {
+                iArr5[4] = i10;
+            }
+            int[] iArr6 = this.l1;
+            if (iArr6[0] == -1 && iArr6[1] == -1 && iArr6[2] == -1) {
+                this.O = true;
+                this.N++;
+            }
+            int i11 = this.c1;
+            int i12 = this.e1;
+            if (i11 == i12 && i12 == this.d1) {
+                if (this.l1[0] == this.k1[0] - 100) {
+                    this.m1 = true;
+                    if (i11 == 5) {
+                        WeakReference weakReference = this.I;
+                        if (weakReference == null) {
+                            runnable = null;
+                        } else {
+                            runnable = (Runnable) weakReference.get();
+                        }
+                        if (runnable != null) {
+                            ol.d3(runnable);
+                        }
+                    }
+                }
+            } else {
+                this.i1[0] = -1;
+            }
+            i = c;
         }
-        this.a = i6 / i7;
-        this.b = i8 / i5;
-        return i7;
+        if (i < 0) {
+            return 2;
+        }
+        Utilities.copyBitmaps(this.f1, bitmap);
+        return 1;
     }
 
-    public final void t() {
-        ((Canvas) this.d).restore();
-        ArrayList arrayList = (ArrayList) this.g;
-        ((Matrix) this.f).set((Matrix) nf4.m(1, arrayList));
-        if (((BitSet) this.e).get(arrayList.size())) {
-            this.c--;
+    @Override
+    public final void x(boolean z) {
+        this.l0 = false;
+        this.m0 = true;
+        i();
+        g();
+        if (!this.Z0 && !this.W0) {
+            if (this.Q == null) {
+                R(true);
+                z();
+                return;
+            }
+            this.W = true;
+            return;
         }
-        this.a--;
+        this.X0 = true;
     }
 
-    public final void u(boolean z) {
-        ArrayList arrayList = (ArrayList) this.g;
-        ((BitSet) this.e).set(arrayList.size(), z);
-        if (z) {
-            this.c++;
-        }
-        arrayList.add(new Matrix((Matrix) this.f));
-        this.a++;
-    }
-
-    public eta(fta ftaVar) {
-        this.h = ftaVar;
-        int i = ftaVar.h;
-        this.d = new short[i];
-        int i2 = i * ftaVar.b;
-        this.e = new short[i2];
-        this.f = new short[i2];
-        this.g = new short[i2];
+    @Override
+    public final void d() {
     }
 }

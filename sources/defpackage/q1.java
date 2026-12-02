@@ -4,8 +4,8 @@ import android.graphics.RectF;
 import android.text.Layout;
 import android.text.style.ClickableSpan;
 import org.telegram.ui.ProfileActivity;
-public final class q1 extends x01 {
-    public ae6 d;
+public final class q1 extends j11 {
+    public ve6 d;
     public final Layout e;
     public final ClickableSpan f;
     public final float g;
@@ -27,24 +27,24 @@ public final class q1 extends x01 {
         } else {
             j = 350;
         }
-        gl.e3(c1Var, j);
+        ol.e3(c1Var, j);
     }
 
     @Override
     public final void d() {
         t1 t1Var = this.h;
-        q96 q96Var = t1Var.F;
-        ae6 ae6Var = t1Var.H;
-        if (ae6Var != null) {
-            q96Var.m(ae6Var, true);
+        ka6 ka6Var = t1Var.F;
+        ve6 ve6Var = t1Var.H;
+        if (ve6Var != null) {
+            ka6Var.m(ve6Var, true);
         }
-        ae6 j = q96.j(this.e, this.f, this.g);
+        ve6 j = ka6.j(this.e, this.f, this.g);
         this.d = j;
         t1Var.H = j;
-        int v0 = etb.v0(etb.Ce, t1Var.J);
+        int v0 = xtb.v0(xtb.Ce, t1Var.J);
         RectF rectF = ProfileActivity.Z6;
-        this.d.g(etb.p1(0.8f, v0), etb.p1(1.3f, v0), etb.p1(1.0f, v0), etb.p1(4.0f, v0));
-        this.d.x.setStrokeWidth(gl.O(1.25f));
-        q96Var.b(this.d, null);
+        this.d.g(xtb.p1(0.8f, v0), xtb.p1(1.3f, v0), xtb.p1(1.0f, v0), xtb.p1(4.0f, v0));
+        this.d.x.setStrokeWidth(ol.O(1.25f));
+        ka6Var.b(this.d, null);
     }
 }

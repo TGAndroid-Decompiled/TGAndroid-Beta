@@ -1,38 +1,28 @@
 package defpackage;
 
-import android.util.SparseArray;
-public final class f71 {
-    public long a;
-    public int b;
-    public long c;
-    public final SparseArray d = new SparseArray();
+import org.telegram.messenger.Utilities;
+public final class f71 implements Runnable {
+    public final byte a;
+    public final x71 b;
+    public final p c;
+    public final n71 d;
 
-    public f71(long j) {
-        this.a = j;
+    public f71(x71 x71Var, p pVar, n71 n71Var, byte b) {
+        this.a = b;
+        this.b = x71Var;
+        this.c = pVar;
+        this.d = n71Var;
     }
 
-    public final void a(o71 o71Var, int i) {
-        SparseArray sparseArray = this.d;
-        g71 g71Var = (g71) sparseArray.get(i, null);
-        if (g71Var == null) {
-            g71Var = new g71();
-            sparseArray.put(i, g71Var);
-        }
-        long j = o71Var.c;
-        g71Var.a += j;
-        this.c += j;
-        this.b++;
-        g71Var.b.add(o71Var);
-    }
-
-    public final void b(o71 o71Var) {
-        g71 g71Var = (g71) this.d.get(o71Var.d, null);
-        if (g71Var != null && g71Var.b.remove(o71Var)) {
-            long j = g71Var.a;
-            long j2 = o71Var.c;
-            g71Var.a = j - j2;
-            this.c -= j2;
-            this.b--;
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                Utilities.e.c(new f71(this.b, this.c, this.d, (byte) 1));
+                return;
+            default:
+                this.b.g0(this.c, this.d);
+                return;
         }
     }
 }

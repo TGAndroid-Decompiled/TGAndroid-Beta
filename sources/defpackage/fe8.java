@@ -1,109 +1,110 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-public final class fe8 extends n54 {
-    public final Paint n;
-    private Path r;
+import android.graphics.Point;
+import android.view.View;
+public final class fe8 extends psa {
+    public int q0;
+    public boolean r0;
+    public int s0;
+    public final ke8 t0;
 
-    public fe8(ge8 ge8Var, Context context) {
-        super(ge8Var, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public fe8(ke8 ke8Var, Context context) {
+        super(context, null);
+        this.t0 = ke8Var;
     }
 
     @Override
-    public final int a(float f, float f2) {
-        float M = gl.M(19.5f);
-        float M2 = gl.M(1.0f) + M;
-        float f3 = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f3;
-        float measuredHeight = getMeasuredHeight() - f3;
-        float f4 = (measuredHeight / 2.0f) + M2;
-        if (f > M2 - M && f2 > f4 - M && f < M2 + M && f2 < f4 + M) {
-            return 1;
-        }
-        float f5 = M2 + measuredWidth;
-        if (f > f5 - M && f2 > f4 - M && f < f5 + M && f2 < f4 + M) {
-            return 2;
-        }
-        if (f > M2 && f < measuredWidth && f2 > M2 && f2 < measuredHeight) {
-            return 3;
-        }
-        return 0;
+    public final void onLayout(boolean r11, int r12, int r13, int r14, int r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fe8.onLayout(boolean, int, int, int, int):void");
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
+    public final void onMeasure(int i, int i2) {
+        float f;
+        nw3 nw3Var;
+        int size = View.MeasureSpec.getSize(i2);
+        int size2 = View.MeasureSpec.getSize(i);
+        boolean P1 = ol.P1();
+        ke8 ke8Var = this.t0;
+        if (P1) {
+            ke8Var.h0 = (byte) 4;
+        } else {
+            Point point = ol.q;
+            if (point.x > point.y) {
+                ke8Var.h0 = (byte) 4;
+            } else {
+                ke8Var.h0 = (byte) 3;
+            }
+        }
+        this.r0 = true;
+        int M = ((size2 - ol.M(4.0f)) - ol.M(4.0f)) / ke8Var.h0;
+        ke8Var.S = M;
+        if (this.s0 != M) {
+            this.s0 = M;
+            ol.d3(new v58(this, (byte) 13));
+        }
+        boolean z = ke8Var.Z;
+        ge8 ge8Var = ke8Var.N;
+        if (z) {
+            ge8Var.x1(1);
+        } else {
+            ge8Var.x1(Math.max(1, ((ke8Var.h0 - 1) * ol.M(2.0f)) + (ke8Var.S * ke8Var.h0)));
+        }
+        this.r0 = false;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
+        int size3 = View.MeasureSpec.getSize(i);
+        int size4 = View.MeasureSpec.getSize(makeMeasureSpec);
+        setMeasuredDimension(size3, size4);
+        int R = R();
+        if (ol.M(20.0f) >= 0 && !ol.E && ke8Var.e0 != null && ke8Var.a0.getParent() == this) {
+            size4 -= ke8Var.e0.getEmojiPadding();
+            makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size4, 1073741824);
+        }
+        int i3 = size4;
+        int i4 = makeMeasureSpec;
+        if (R > ol.M(20.0f) && (nw3Var = ke8Var.e0) != null) {
+            this.r0 = true;
+            nw3Var.k();
+            this.r0 = false;
+        }
+        nw3 nw3Var2 = ke8Var.e0;
+        if (nw3Var2 != null && nw3Var2.e) {
+            ke8Var.fragmentView.setTranslationY(0.0f);
+            ke8Var.L.setTranslationY(0.0f);
+            ke8Var.O.setTranslationY(0.0f);
+        }
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt != null && childAt.getVisibility() != 8) {
+                nw3 nw3Var3 = ke8Var.e0;
+                if (nw3Var3 != null && nw3Var3.n(childAt)) {
+                    if (!ol.E && !ol.P1()) {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, 1073741824));
+                    } else if (ol.P1()) {
+                        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(size3, 1073741824);
+                        if (ol.P1()) {
+                            f = 200.0f;
+                        } else {
+                            f = 320.0f;
+                        }
+                        childAt.measure(makeMeasureSpec2, View.MeasureSpec.makeMeasureSpec(Math.min(ol.M(f), getPaddingTop() + (i3 - ol.m)), 1073741824));
+                    } else {
+                        childAt.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(getPaddingTop() + (i3 - ol.m), 1073741824));
+                    }
+                } else {
+                    measureChildWithMargins(childAt, i, 0, i4, 0);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.r0) {
             return;
         }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
-        } else {
-            canvas2 = canvas;
-        }
-        float O = gl.O(5.66f);
-        float M = gl.M(2.0f) + O + gl.M(15.0f);
-        float f = M * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = gl.P;
-        float f2 = M + measuredWidth;
-        float f3 = M + measuredHeight;
-        rectF.set(M, M, f2, f3);
-        float M2 = gl.M(12.0f);
-        float min = Math.min(M2, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M2, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M + f7;
-        rectF.set(M, M, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M, f11, (O - gl.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - gl.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-        float f12 = M + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M, f12, M, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (gl.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M, f11, (O + gl.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
+        super.requestLayout();
     }
 }

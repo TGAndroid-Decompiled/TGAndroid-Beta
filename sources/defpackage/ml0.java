@@ -1,20 +1,22 @@
 package defpackage;
-public interface ml0 {
-    int K1();
 
-    int V();
+import java.util.concurrent.locks.LockSupport;
+public final class ml0 extends c2 {
+    public final Thread e;
+    public final a74 f;
 
-    int g0();
+    public ml0(jz2 jz2Var, Thread thread, a74 a74Var) {
+        super(jz2Var, true);
+        this.e = thread;
+        this.f = a74Var;
+    }
 
-    float g1();
-
-    int h1();
-
-    int r1();
-
-    int u0();
-
-    float w0();
-
-    float y0();
+    @Override
+    public final void f(Object obj) {
+        Thread currentThread = Thread.currentThread();
+        Thread thread = this.e;
+        if (!pv5.a(currentThread, thread)) {
+            LockSupport.unpark(thread);
+        }
+    }
 }

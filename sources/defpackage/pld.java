@@ -1,60 +1,92 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public abstract class pld extends Binder implements IInterface {
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+public abstract class pld extends AbstractList implements wvd {
+    public boolean a = true;
+
     @Override
-    public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i > 16777215) {
-            if (super.onTransact(i, parcel, parcel2, i2)) {
-                return true;
-            }
-        } else {
-            parcel.enforceInterface(getInterfaceDescriptor());
-        }
-        ayd aydVar = (ayd) this;
-        if (i != 1) {
-            boolean z = false;
-            if (i != 2) {
-                if (i != 3) {
-                    if (i != 4) {
-                        if (i != 5) {
-                            return false;
-                        }
-                        String stringFlagValue = aydVar.getStringFlagValue(parcel.readString(), parcel.readString(), parcel.readInt());
-                        parcel2.writeNoException();
-                        parcel2.writeString(stringFlagValue);
-                        return true;
-                    }
-                    long longFlagValue = aydVar.getLongFlagValue(parcel.readString(), parcel.readLong(), parcel.readInt());
-                    parcel2.writeNoException();
-                    parcel2.writeLong(longFlagValue);
-                    return true;
-                }
-                int intFlagValue = aydVar.getIntFlagValue(parcel.readString(), parcel.readInt(), parcel.readInt());
-                parcel2.writeNoException();
-                parcel2.writeInt(intFlagValue);
-                return true;
-            }
-            String readString = parcel.readString();
-            int i3 = yqd.a;
-            if (parcel.readInt() != 0) {
-                z = true;
-            }
-            boolean booleanFlagValue = aydVar.getBooleanFlagValue(readString, z, parcel.readInt());
-            parcel2.writeNoException();
-            parcel2.writeInt(booleanFlagValue ? 1 : 0);
-            return true;
-        }
-        aydVar.init(jv7.T(parcel.readStrongBinder()));
-        parcel2.writeNoException();
-        return true;
+    public final boolean add(Object obj) {
+        h();
+        return super.add(obj);
     }
 
     @Override
-    public IBinder asBinder() {
-        return this;
+    public boolean addAll(int i, Collection collection) {
+        h();
+        return super.addAll(i, collection);
+    }
+
+    @Override
+    public void clear() {
+        h();
+        super.clear();
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final void h() {
+        if (this.a) {
+            return;
+        }
+        h7d.b();
+    }
+
+    @Override
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        h();
+        return super.remove(obj);
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        h();
+        return super.removeAll(collection);
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        h();
+        return super.retainAll(collection);
+    }
+
+    @Override
+    public boolean addAll(Collection collection) {
+        h();
+        return super.addAll(collection);
     }
 }

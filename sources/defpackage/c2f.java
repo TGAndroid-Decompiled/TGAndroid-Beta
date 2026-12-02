@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class c2f {
-    public static void a(Object obj, String str) {
-        if (obj != null) {
-            return;
+public final class c2f implements xv7 {
+    public static final c2f a = new Object();
+
+    static {
+        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-        u5d.j(str);
+        throw new ClassCastException();
     }
 }

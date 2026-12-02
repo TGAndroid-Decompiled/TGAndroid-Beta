@@ -1,21 +1,16 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class l5a extends FrameLayout {
-    public FrameLayout a;
-    public ri b;
-    public fp8 c;
-    public String d;
-    public ValueAnimator e;
-    public float f;
-    public Boolean h;
-    public ValueAnimator n;
+import android.content.Context;
+public final class l5a extends a6a {
+    public final y6a n3;
+
+    public l5a(y6a y6aVar, Context context) {
+        super(y6aVar, context);
+        this.n3 = y6aVar;
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setPadding(gl.M(5.0f), gl.M(8.0f), gl.M(5.0f), gl.M(8.0f));
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + gl.M(44.0f), 1073741824));
+    public final void o0(int i) {
+        this.n3.f();
     }
 }

@@ -1,15 +1,27 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-public interface yt5 {
-    void H(rr6 rr6Var, vjc vjcVar, boolean z, int i, boolean z2, long j);
+import android.os.Build;
+import android.os.Bundle;
+import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputConnectionWrapper;
+import android.view.inputmethod.InputContentInfo;
+public final class yt5 extends InputConnectionWrapper {
+    public final au5 a;
 
-    int getClassGuid();
+    public yt5(InputConnection inputConnection, au5 au5Var) {
+        super(inputConnection, false);
+        this.a = au5Var;
+    }
 
-    View getFragmentView();
-
-    Activity getParentActivity();
-
-    boolean y();
+    @Override
+    public final boolean commitContent(InputContentInfo inputContentInfo, int i, Bundle bundle) {
+        co4 co4Var = null;
+        if (inputContentInfo != null && Build.VERSION.SDK_INT >= 25) {
+            co4Var = new co4(new bu5(inputContentInfo), (byte) 8);
+        }
+        if (this.a.a(co4Var, i, bundle)) {
+            return true;
+        }
+        return super.commitContent(inputContentInfo, i, bundle);
+    }
 }

@@ -1,45 +1,29 @@
 package defpackage;
 
-import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 public final class re7 implements Runnable {
     public final byte a;
-    public final Activity b;
-    public final hd c;
+    public final lg7 b;
+    public final TLRPC.TL_error c;
 
-    public re7(Activity activity, hd hdVar, byte b) {
+    public re7(lg7 lg7Var, TLRPC.TL_error tL_error, byte b) {
         this.a = b;
-        this.b = activity;
-        this.c = hdVar;
+        this.b = lg7Var;
+        this.c = tL_error;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        hd hdVar = this.c;
-        Activity activity = this.b;
+        TLRPC.TL_error tL_error = this.c;
+        lg7 lg7Var = this.b;
         switch (b) {
             case 0:
-                if (!activity.isFinishing()) {
-                    try {
-                        hdVar.dismiss();
-                        return;
-                    } catch (Exception e) {
-                        zd4.g(e, true);
-                        return;
-                    }
-                }
+                lg7Var.b(tL_error);
                 return;
             default:
-                try {
-                    if (!activity.isFinishing()) {
-                        hdVar.dismiss();
-                        return;
-                    }
-                    return;
-                } catch (Exception e2) {
-                    zd4.g(e2, true);
-                    return;
-                }
+                lg7Var.b(tL_error);
+                return;
         }
     }
 }

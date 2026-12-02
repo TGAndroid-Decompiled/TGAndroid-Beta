@@ -1,249 +1,323 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.List;
-import org.telegram.messenger.a;
-public final class kb8 {
-    public static final List m;
-    public static final List n;
-    public static final int o;
-    public static final int p;
-    public static final int q;
-    public static final kb8[] r;
-    public final SharedPreferences a;
-    public final ArrayList b;
-    public final HashMap c;
-    public List d;
-    public boolean e;
-    public int f;
-    public int g;
-    public int h;
-    public float i;
-    public String j;
-    public boolean k;
-    public boolean l;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import org.telegram.ui.Components.Crop.CropAreaView;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PopupNotificationActivity;
+import org.telegram.ui.Stories.ProfileStoriesView;
+import org.telegram.ui.t;
+import org.telegram.ui.u;
+public final class kb8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final Object b;
 
-    static {
-        List asList = Arrays.asList(-2645892, -8409090, -5926949, -2386514, -4531041);
-        m = asList;
-        List asList2 = Arrays.asList(-47814, -30208, -10742, -13318311, -10230046, -16087809, -4236558, -16777216, -1);
-        n = asList2;
-        int size = asList.size();
-        o = size;
-        int size2 = asList2.size();
-        p = size2;
-        q = size + size2;
-        r = new kb8[4];
+    public kb8(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public kb8(int i) {
-        List list;
-        int i2 = q;
-        this.b = new ArrayList(i2);
-        HashMap hashMap = new HashMap(h11.a.size());
-        this.c = hashMap;
-        this.d = new ArrayList(i2);
-        int i3 = 0;
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("photo_color_palette_" + i, 0);
-        this.a = sharedPreferences;
-        this.f = sharedPreferences.getInt("brush", 0);
-        this.i = sharedPreferences.getFloat("weight", 0.5f);
-        this.j = sharedPreferences.getString("typeface", "roboto");
-        this.g = sharedPreferences.getInt("text_alignment", 0);
-        this.h = sharedPreferences.getInt("text_type", 0);
-        this.k = sharedPreferences.getBoolean("fill_shapes", false);
-        int i4 = 0;
-        while (i4 < o) {
-            i4 = nf4.g((int) sharedPreferences.getLong(nm9.j(i4, "color_"), ((Integer) m.get(i4)).intValue()), i4, 1, this.b);
-        }
-        while (true) {
-            if (i3 < h11.a.size()) {
-                hashMap.put(Integer.valueOf(i3), Integer.valueOf((int) sharedPreferences.getLong(nm9.j(i3, "brush_color_"), ((h11) list.get(i3)).b())));
-                i3++;
-            } else {
-                hashMap.put(-1, Integer.valueOf((int) sharedPreferences.getLong("brush_color_-1", -1L)));
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 5:
+                ((PhotoViewer) ((v5) obj).c).B2 = null;
                 return;
-            }
+            case 15:
+                ((bo8) obj).m1 = null;
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
         }
     }
 
-    public static kb8 e(int i) {
-        kb8[] kb8VarArr = r;
-        if (kb8VarArr[i] == null) {
-            kb8VarArr[i] = new kb8(i);
-        }
-        return kb8VarArr[i];
-    }
-
-    public final void a() {
-        this.d.clear();
-        this.d.addAll(m);
-        SharedPreferences.Editor edit = this.a.edit();
-        for (int i = 0; i < h11.a.size(); i++) {
-            edit.remove("brush_color_" + i);
-        }
-        edit.remove("brush_color_-1");
-        this.c.clear();
-        edit.apply();
-        g();
-    }
-
-    public final int b(int i) {
-        int i2 = q;
-        if (i >= 0 && i < i2) {
-            List list = n;
-            ArrayList arrayList = new ArrayList(list);
-            arrayList.addAll(this.b);
-            if (i >= arrayList.size()) {
-                int i3 = p;
-                if (i < i3) {
-                    return ((Integer) list.get(i)).intValue();
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        float f = 0.0f;
+        boolean z4 = false;
+        switch (this.a) {
+            case 0:
+                TextView[] textViewArr = ((lb8) this.b).c;
+                textViewArr[1].setVisibility(8);
+                textViewArr[0].setAlpha(1.0f);
+                textViewArr[0].setTranslationY(0.0f);
+                return;
+            case 1:
+                dd8 dd8Var = (dd8) this.b;
+                if (animator.equals(dd8Var.n)) {
+                    dd8Var.n = null;
+                    return;
                 }
-                return ((Integer) m.get(i - i3)).intValue();
-            }
-            return ((Integer) arrayList.get(i)).intValue();
-        }
-        dt3.g(nm9.j(i2, "Color palette index should be in range 0 ... "));
-        return 0;
-    }
-
-    public final int c() {
-        long b;
-        Integer valueOf = Integer.valueOf(this.f);
-        HashMap hashMap = this.c;
-        Integer num = (Integer) hashMap.get(valueOf);
-        if (num == null) {
-            String str = "brush_color_" + this.f;
-            int i = this.f;
-            if (i == -1) {
-                b = -1;
-            } else {
-                b = ((h11) h11.a.get(i)).b();
-            }
-            num = Integer.valueOf((int) this.a.getLong(str, b));
-            hashMap.put(Integer.valueOf(this.f), num);
-        }
-        return num.intValue();
-    }
-
-    public final int d() {
-        int c = c();
-        ArrayList arrayList = new ArrayList(n);
-        arrayList.addAll(this.b);
-        for (int i = 0; i < arrayList.size(); i++) {
-            if (((Integer) arrayList.get(i)).intValue() == c) {
-                return i;
-            }
-        }
-        return 0;
-    }
-
-    public final float f(String str, float f) {
-        return this.a.getFloat("weight_" + str, f);
-    }
-
-    public final void g() {
-        Integer num;
-        List list;
-        if (this.d.isEmpty() && !this.e) {
-            return;
-        }
-        SharedPreferences.Editor edit = this.a.edit();
-        if (!this.d.isEmpty()) {
-            for (int i = 0; i < o; i++) {
-                String j = nm9.j(i, "color_");
-                if (i < this.d.size()) {
-                    list = this.d;
+                return;
+            case 2:
+                nd8 nd8Var = (nd8) ((z87) this.b).b;
+                if (animator.equals(nd8Var.d)) {
+                    nd8Var.d = null;
+                    return;
+                }
+                return;
+            case 3:
+                ol.e3(((nd8) this.b).e, 1000L);
+                return;
+            case 4:
+                qe8 qe8Var = (qe8) this.b;
+                se8 se8Var = qe8Var.x0;
+                se8Var.r = null;
+                boolean z5 = se8Var.x;
+                re8[] re8VarArr = se8Var.n;
+                if (z5) {
+                    re8VarArr[1].setVisibility(8);
                 } else {
-                    list = m;
+                    re8 re8Var = re8VarArr[0];
+                    re8VarArr[0] = re8VarArr[1];
+                    re8VarArr[1] = re8Var;
+                    re8Var.setVisibility(8);
+                    if (se8Var.n[0].e == se8Var.h.getFirstTabId()) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    se8Var.e = z;
+                    se8Var.h.i(1.0f, se8Var.n[0].e);
                 }
-                edit.putLong(j, ((Integer) list.get(i)).intValue());
-            }
-            ArrayList arrayList = this.b;
-            arrayList.clear();
-            arrayList.addAll(this.d);
-            this.d.clear();
-        }
-        if (this.e) {
-            if (((Integer) this.c.get(Integer.valueOf(this.f))) != null) {
-                edit.putLong("brush_color_" + this.f, num.intValue());
-            }
-            this.e = false;
-        }
-        edit.apply();
-    }
-
-    public final void h(int i, boolean z) {
-        List list;
-        ArrayList arrayList = new ArrayList(n);
-        Collection collection = this.b;
-        arrayList.addAll(collection);
-        int indexOf = arrayList.indexOf(Integer.valueOf(i));
-        HashMap hashMap = this.c;
-        if (indexOf != -1) {
-            if (z) {
-                hashMap.put(Integer.valueOf(this.f), Integer.valueOf(b(indexOf)));
-                this.e = true;
+                se8Var.s = false;
+                qe8Var.s0 = false;
+                qe8Var.r0 = false;
+                se8.l0(se8Var).setEnabled(true);
+                se8Var.h.setEnabled(true);
                 return;
-            }
-            return;
-        }
-        if (!this.d.isEmpty()) {
-            collection = this.d;
-        }
-        ArrayList arrayList2 = new ArrayList(collection);
-        this.d.clear();
-        this.d.add(Integer.valueOf(i));
-        int i2 = 0;
-        while (true) {
-            int size = arrayList2.size() - 1;
-            list = this.d;
-            if (i2 >= size) {
-                break;
-            }
-            list.add((Integer) arrayList2.get(i2));
-            i2++;
-        }
-        int size2 = list.size();
-        List list2 = m;
-        int size3 = list2.size();
-        List list3 = this.d;
-        if (size2 < size3) {
-            for (int size4 = list3.size(); size4 < list2.size(); size4++) {
-                this.d.add((Integer) list2.get(size4));
-            }
-        } else if (list3.size() > list2.size()) {
-            this.d = this.d.subList(0, list2.size());
-        }
-        if (z) {
-            hashMap.put(Integer.valueOf(this.f), Integer.valueOf(i));
-            this.e = true;
+            case 5:
+                PhotoViewer photoViewer = (PhotoViewer) ((v5) this.b).c;
+                if (photoViewer.B2 != null) {
+                    v58 v58Var = new v58(this, (byte) 18);
+                    photoViewer.I2 = v58Var;
+                    ol.e3(v58Var, 860L);
+                    return;
+                }
+                return;
+            case 6:
+                t tVar = (t) this.b;
+                PhotoViewer photoViewer2 = tVar.b;
+                a63 a63Var = photoViewer2.D1.b;
+                a63Var.q();
+                CropAreaView cropAreaView = a63Var.a;
+                cropAreaView.setDimVisibility(true);
+                cropAreaView.f(true, true);
+                cropAreaView.invalidate();
+                photoViewer2.D1.b.K = true;
+                photoViewer2.o6 = null;
+                photoViewer2.t4 = tVar.a;
+                n16 n16Var = photoViewer2.d0().M;
+                if (photoViewer2.t4 != 0) {
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                n16Var.b(z2);
+                n16 n16Var2 = photoViewer2.L1;
+                if (n16Var2 != null) {
+                    if (photoViewer2.t4 != 3) {
+                        z4 = true;
+                    }
+                    n16Var2.b(z4);
+                }
+                if (photoViewer2.t4 != 3) {
+                    photoViewer2.Y5 = 0.0f;
+                }
+                photoViewer2.n6 = -1;
+                photoViewer2.d6 = 1.0f;
+                photoViewer2.Z5 = 1.0f;
+                photoViewer2.b6 = 0.0f;
+                photoViewer2.c6 = 0.0f;
+                photoViewer2.I2(1.0f);
+                photoViewer2.u2 = true;
+                photoViewer2.f0.invalidate();
+                return;
+            case 7:
+                u uVar = (u) this.b;
+                PhotoViewer photoViewer3 = uVar.b;
+                photoViewer3.J1.j0.setVisibility(0);
+                photoViewer3.o6 = null;
+                photoViewer3.t4 = uVar.a;
+                n16 n16Var3 = photoViewer3.d0().M;
+                if (photoViewer3.t4 != 0) {
+                    z3 = true;
+                } else {
+                    z3 = false;
+                }
+                n16Var3.b(z3);
+                n16 n16Var4 = photoViewer3.L1;
+                if (n16Var4 != null) {
+                    if (photoViewer3.t4 != 3) {
+                        z4 = true;
+                    }
+                    n16Var4.b(z4);
+                }
+                if (photoViewer3.t4 != 3) {
+                    photoViewer3.Y5 = 0.0f;
+                }
+                photoViewer3.n6 = -1;
+                photoViewer3.d6 = 1.0f;
+                photoViewer3.Z5 = 1.0f;
+                photoViewer3.b6 = 0.0f;
+                photoViewer3.c6 = 0.0f;
+                photoViewer3.I2(1.0f);
+                photoViewer3.u2 = true;
+                photoViewer3.f0.invalidate();
+                return;
+            case 8:
+                ((PhotoViewer) ((lh8) this.b).q0).y3[0].setTag(null);
+                return;
+            case 9:
+                ((mh8) this.b).d.U1.k0 = 1.0f;
+                return;
+            case 10:
+                PhotoViewer photoViewer4 = ((mh8) this.b).d;
+                photoViewer4.U1.setVisibility(4);
+                photoViewer4.U1.k0 = 1.0f;
+                return;
+            case 11:
+                ol.d3(new v58(this, (byte) 20));
+                return;
+            case 12:
+                PhotoViewer photoViewer5 = ((hh8) this.b).c;
+                if (animator.equals(photoViewer5.a8)) {
+                    photoViewer5.a8 = null;
+                    return;
+                }
+                return;
+            case 13:
+                gi8 gi8Var = (gi8) this.b;
+                if (gi8Var.e == animator) {
+                    gi8Var.c[1].setVisibility(8);
+                    gi8Var.e = null;
+                    return;
+                }
+                return;
+            case 14:
+                ij8 ij8Var = (ij8) this.b;
+                if (ij8Var.C != null) {
+                    ij8Var.C = null;
+                    ij8Var.c();
+                    return;
+                }
+                return;
+            case 15:
+                return;
+            case 16:
+                PopupNotificationActivity popupNotificationActivity = (PopupNotificationActivity) this.b;
+                Runnable runnable = popupNotificationActivity.Z;
+                if (runnable != null) {
+                    runnable.run();
+                    popupNotificationActivity.Z = null;
+                    return;
+                }
+                return;
+            case 17:
+                mo8 mo8Var = (mo8) this.b;
+                mo8Var.f = false;
+                mo8Var.G = null;
+                return;
+            case 18:
+                up8 up8Var = (up8) this.b;
+                if (up8Var.r) {
+                    f = 1.0f;
+                }
+                up8Var.s = f;
+                up8Var.e();
+                return;
+            case 19:
+                super.onAnimationEnd(animator);
+                ((or8) this.b).x = null;
+                return;
+            case 20:
+                super.onAnimationEnd(animator);
+                ht8 ht8Var = (ht8) this.b;
+                if (ht8Var.getParent() != null) {
+                    ((ViewGroup) ht8Var.getParent()).removeView(ht8Var);
+                    return;
+                }
+                return;
+            case 21:
+                kqc kqcVar = (kqc) this.b;
+                if (!kqcVar.a) {
+                    kqcVar.W.w.T = true;
+                    kqcVar.W.w.invalidate();
+                    return;
+                }
+                return;
+            case 22:
+                ((vv8) this.b).b.V5 = null;
+                return;
+            case 23:
+                hx8 hx8Var = (hx8) this.b;
+                if (!hx8Var.F) {
+                    hx8Var.setVisibility(8);
+                    return;
+                }
+                return;
+            case 24:
+                j09 j09Var = (j09) this.b;
+                if (animator.equals(j09Var.d)) {
+                    j09Var.d = null;
+                    return;
+                }
+                return;
+            case 25:
+                ProfileStoriesView profileStoriesView = (ProfileStoriesView) this.b;
+                rv8 rv8Var = profileStoriesView.h;
+                profileStoriesView.H = 1.0f;
+                rv8Var.S = 1.0f;
+                rv8Var.invalidate();
+                profileStoriesView.invalidate();
+                return;
+            case 26:
+                ((q39) this.b).b();
+                return;
+            case 27:
+                ((y89) this.b).h.setVisibility(8);
+                return;
+            case 28:
+                ((Runnable) this.b).run();
+                return;
+            default:
+                ((y99) this.b).y.c();
+                return;
         }
     }
 
-    public final void i(int i, boolean z) {
-        this.f = i;
-        if (z) {
-            this.a.edit().putInt("brush", i).apply();
-        }
-        Integer num = (Integer) this.c.get(Integer.valueOf(i));
-        if (num != null) {
-            h(num.intValue(), false);
-            g();
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 6:
+                PhotoViewer photoViewer = ((t) obj).b;
+                photoViewer.V0.setVisibility(0);
+                photoViewer.D1.setVisibility(0);
+                return;
+            case 7:
+                return;
+            case 23:
+                ((hx8) obj).setVisibility(0);
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
         }
     }
 
-    public final void j(float f) {
-        this.i = f;
-        this.a.edit().putFloat("weight", f).apply();
+    private final void a(Animator animator) {
     }
 
-    public final void k(String str, float f) {
-        SharedPreferences.Editor edit = this.a.edit();
-        edit.putFloat("weight_" + str, f).apply();
+    private final void b(Animator animator) {
     }
 }

@@ -1,128 +1,37 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class ag7 {
-    public final int a;
-    public final long b;
-    public final ArrayList c = new ArrayList();
-    public int d;
-    public boolean e;
-    public boolean f;
+import org.telegram.tgnet.tl.TL_account;
+public final class ag7 extends z71 {
+    public final zg7 e;
 
-    public ag7(int i, long j) {
-        this.a = i;
-        this.b = j;
+    public ag7(zg7 zg7Var) {
+        super(3600000);
+        this.e = zg7Var;
     }
 
-    public final TLRPC.Document a() {
-        z77 z77Var;
-        ArrayList arrayList = this.c;
-        if (arrayList.isEmpty() || (z77Var = (z77) arrayList.get(0)) == null) {
-            return null;
-        }
-        return z77Var.F0();
+    @Override
+    public final void e(int i, Object obj, jic jicVar) {
+        Void r3 = (Void) obj;
+        pj7.a0(i).a.c(new en3(i, jicVar, (byte) 28));
     }
 
-    public final void b() {
-        if (!this.f && !this.e) {
-            this.f = true;
-            TLRPC.TL_getSavedMusic tL_getSavedMusic = new TLRPC.TL_getSavedMusic();
-            int i = this.a;
-            tL_getSavedMusic.id = fg7.s1(i).o1(this.b);
-            tL_getSavedMusic.offset = this.c.size();
-            tL_getSavedMusic.limit = 30;
-            ConnectionsManager.getInstance(i).sendRequest(tL_getSavedMusic, new l45(this, (byte) 14));
-        }
+    @Override
+    public final void f(int i, Object obj, long j, y71 y71Var) {
+        Void r2 = (Void) obj;
+        TL_account.getWebBrowserSettings getwebbrowsersettings = new TL_account.getWebBrowserSettings();
+        getwebbrowsersettings.hash = j;
+        this.e.getConnectionsManager().sendRequestTyped(getwebbrowsersettings, new pc((byte) 0), new zw4(y71Var, (byte) 21));
     }
 
-    public final void c(int i, int i2) {
-        z77 z77Var;
-        TLRPC.Document F0;
-        TLRPC.Document a = a();
-        ArrayList arrayList = this.c;
-        z77 z77Var2 = (z77) arrayList.get(i);
-        arrayList.set(i, (z77) arrayList.get(i2));
-        arrayList.set(i2, z77Var2);
-        if (a() != a) {
-            e();
-        }
-        if (i2 == 0) {
-            z77Var = null;
-        } else {
-            z77Var = (z77) arrayList.get(i2 - 1);
-        }
-        TLRPC.Document F02 = z77Var2.F0();
-        if (z77Var == null) {
-            F0 = null;
-        } else {
-            F0 = z77Var.F0();
-        }
-        TLRPC.TL_account_saveMusic tL_account_saveMusic = new TLRPC.TL_account_saveMusic();
-        if (F02 == null) {
-            return;
-        }
-        TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
-        tL_account_saveMusic.id = tL_inputDocument;
-        tL_inputDocument.id = F02.id;
-        tL_inputDocument.access_hash = F02.access_hash;
-        byte[] bArr = F02.file_reference;
-        tL_inputDocument.file_reference = bArr;
-        if (bArr == null) {
-            tL_inputDocument.file_reference = new byte[0];
-        }
-        if (F0 != null) {
-            tL_account_saveMusic.flags |= 2;
-            TLRPC.TL_inputDocument tL_inputDocument2 = new TLRPC.TL_inputDocument();
-            tL_account_saveMusic.after_id = tL_inputDocument2;
-            tL_inputDocument2.id = F0.id;
-            tL_inputDocument2.access_hash = F0.access_hash;
-            byte[] bArr2 = F0.file_reference;
-            tL_inputDocument2.file_reference = bArr2;
-            if (bArr2 == null) {
-                tL_inputDocument2.file_reference = new byte[0];
-            }
-        }
-        tL_account_saveMusic.unsave = false;
-        ConnectionsManager.getInstance(this.a).sendRequest(tL_account_saveMusic, null);
+    @Override
+    public final void g(int i, Object obj, Object obj2) {
+        Void r3 = (Void) obj;
+        pj7.a0(i).a.c(new en3(i, (TL_account.TL_webBrowserSettings) obj2, (byte) 29));
     }
 
-    public final z77 d(TLRPC.Document document) {
-        TLRPC.TL_message tL_message = new TLRPC.TL_message();
-        tL_message.id = wja.p();
-        int i = this.a;
-        fg7 s1 = fg7.s1(i);
-        long j = this.b;
-        tL_message.peer_id = s1.y1(j);
-        tL_message.from_id = fg7.s1(i).y1(j);
-        TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
-        tL_message.media = tL_messageMediaDocument;
-        tL_messageMediaDocument.document = document;
-        z77 z77Var = new z77(i, tL_message, false, false);
-        z77Var.K(true);
-        return z77Var;
-    }
-
-    public final void e() {
-        TLRPC.Document a = a();
-        int i = this.a;
-        fg7 s1 = fg7.s1(i);
-        long j = this.b;
-        TLRPC.UserFull Y1 = s1.Y1(j);
-        if (Y1 == null) {
-            return;
-        }
-        int i2 = Y1.flags2;
-        if (a == null) {
-            Y1.flags2 = i2 & (-2097153);
-            Y1.saved_music = null;
-        } else {
-            Y1.flags2 = i2 | 2097152;
-            Y1.saved_music = a;
-        }
-        vi7.a0(i).l2(Y1, false);
-        dgc.h(i).u(true);
-        or7.f(i).k(or7.X3, Long.valueOf(j));
+    @Override
+    public final boolean j(Object obj) {
+        Void r1 = (Void) obj;
+        return false;
     }
 }

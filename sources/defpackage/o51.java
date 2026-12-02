@@ -1,772 +1,433 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.RippleDrawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextPaint;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
+import android.text.TextUtils;
+import android.util.Pair;
+import android.util.SparseArray;
+import java.util.ArrayList;
 import java.util.HashSet;
-public class o51 extends FrameLayout implements pd6, xsb {
-    public int E;
-    public boolean F;
-    public int G;
-    public int H;
-    public boolean I;
-    public int J;
-    public l31 K;
-    public float L;
-    public ValueAnimator M;
-    public boolean N;
-    public ae6 O;
-    public boolean P;
-    public float Q;
-    public boolean R;
-    public ValueAnimator S;
-    public boolean T;
-    public float U;
-    public ValueAnimator V;
-    public int W;
-    public atb a;
-    public boolean a0;
-    public int b;
-    public boolean b0;
-    public final Paint c;
-    public Drawable c0;
-    public final gn d;
-    public float d0;
-    public final gn e;
-    public boolean e0;
-    public final gn f;
-    public ValueAnimator f0;
-    public fj2 g0;
-    public float h;
-    public int h0;
-    public boolean i0;
-    public int j0;
-    public boolean k0;
-    public int l0;
-    public final lm n;
-    public final View r;
-    public boolean s;
-    public boolean w;
-    public boolean x;
-    public boolean y;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+public final class o51 implements Runnable {
+    public final byte a;
+    public final pj7 b;
+    public final ArrayList c;
 
-    public o51(atb atbVar, Context context, boolean z) {
-        super(context);
-        this.b = 8;
-        q53 q53Var = q53.h;
-        this.n = new lm(350L, q53Var);
-        this.G = -1;
-        this.I = true;
-        this.J = 0;
-        this.L = 0.0f;
-        this.Q = 0.0f;
-        this.U = 1.0f;
-        this.d0 = 1.0f;
-        this.e0 = true;
-        this.h0 = 255;
-        this.s = z;
-        this.a = atbVar;
-        g4f.b(this, 0.02f, 1.2f);
-        View view = new View(context);
-        this.r = view;
-        addView(view, vxe.c(-1.0f, -1));
-        if (z) {
-            int M = gl.M(8.0f);
-            int i = etb.Fi;
-            int v0 = etb.v0(i, atbVar);
-            this.E = v0;
-            ShapeDrawable b0 = etb.b0(M, v0);
-            ytb M2 = cub.M(i);
-            setBackground(b0);
-            cub.j(this, b0, M2, null, atbVar);
-        }
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setColor(etb.v0(etb.Ji, atbVar));
-        gn gnVar = new gn(true, true, false, false, true);
-        this.d = gnVar;
-        gnVar.n(0.3f, 250L, q53Var);
-        gnVar.setCallback(this);
-        gnVar.w(gl.M(14.0f));
-        if (z) {
-            gnVar.x(gl.o());
-        }
-        gnVar.b = 1;
-        gn gnVar2 = new gn(j(), true, false);
-        this.e = gnVar2;
-        gnVar2.n(0.3f, 250L, q53Var);
-        gnVar2.setCallback(this);
-        gnVar2.w(gl.M(12.0f));
-        gnVar2.b = 1;
-        gn gnVar3 = new gn(false, false, true);
-        this.f = gnVar3;
-        gnVar3.n(0.3f, 250L, q53Var);
-        gnVar3.setCallback(this);
-        gnVar3.w(gl.M(12.0f));
-        gnVar3.x(gl.o());
-        gnVar3.t("", true, true);
-        gnVar3.b = 1;
-        setWillNotDraw(false);
-        updateColors();
-    }
-
-    private int getWrapWidth() {
-        float f;
-        float e = this.n.e(false, this.h);
-        if (this.b0) {
-            f = gl.M(12.0f);
-        } else {
-            f = 0.0f;
-        }
-        return getPaddingRight() + getPaddingLeft() + ((int) (b(this.f.c() + gl.M(15.66f), e) + this.d.c() + f));
-    }
-
-    private void setRippleColor(int i) {
-        View view = this.r;
-        Drawable background = view.getBackground();
-        if (background != null && this.H == i) {
-            return;
-        }
-        this.H = i;
-        if (background instanceof RippleDrawable) {
-            ((RippleDrawable) background).setColor(ColorStateList.valueOf(i));
-            return;
-        }
-        int i2 = this.b;
-        view.setBackground(etb.Y(i, i2, i2));
+    public o51(pj7 pj7Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = pj7Var;
+        this.c = arrayList;
     }
 
     @Override
-    public final boolean a() {
-        return this.R;
-    }
-
-    public float b(float f, float f2) {
-        return f * f2;
-    }
-
-    public final void c(int i, boolean z) {
-        float f;
-        gn gnVar = this.f;
-        if (z) {
-            gnVar.a();
-            int i2 = this.W;
-            if (i != i2 && i > 0 && i2 > 0) {
-                ValueAnimator valueAnimator = this.V;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    this.V = null;
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                this.V = ofFloat;
-                ofFloat.addUpdateListener(new m51(this, (byte) 0));
-                this.V.addListener(new n51(this, (byte) 1));
-                m00.o(2.0f, this.V);
-                this.V.setDuration(200L);
-                this.V.start();
-            }
-        }
-        this.W = i;
-        if (i == 0 && !this.a0) {
-            f = 0.0f;
-        } else {
-            f = 1.0f;
-        }
-        this.h = f;
-        gnVar.t(ue6.E(i, ' '), z, true);
-        invalidate();
-    }
-
-    public final void d() {
+    public final void run() {
+        SQLiteDatabase sQLiteDatabase;
+        SQLiteDatabase sQLiteDatabase2;
+        SQLitePreparedStatement executeFast;
         int i;
-        ShapeDrawable b0 = etb.b0(gl.M(this.b), this.E);
-        if (this.y) {
-            setBackground(b0);
-            return;
-        }
-        if (this.x) {
-            i = etb.ob;
-        } else {
-            i = etb.Fi;
-        }
-        ytb M = cub.M(i);
-        atb atbVar = this.a;
-        setBackground(b0);
-        cub.j(this, b0, M, null, atbVar);
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        return false;
-    }
-
-    public final void e() {
-        this.x = true;
-        setFilled(true);
-        if (!this.y) {
-            this.E = etb.v0(etb.ob, this.a);
-            d();
-        }
-        updateColors();
-    }
-
-    public final void f() {
-        setRoundRadius(24);
-    }
-
-    public final void g(CharSequence charSequence, boolean z) {
-        boolean z2;
-        if (charSequence != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        gn gnVar = this.e;
-        if (z) {
-            gnVar.a();
-        }
-        setContentDescription(charSequence);
-        invalidate();
-        if (this.N && !z2) {
-            ValueAnimator valueAnimator = this.M;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.M = null;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.L, 0.0f);
-            this.M = ofFloat;
-            ofFloat.addUpdateListener(new m51(this, (byte) 3));
-            this.M.addListener(new n51(this, (byte) 0));
-            this.M.setDuration(200L);
-            this.M.setInterpolator(q53.f);
-            this.M.start();
-        } else {
-            gnVar.t(charSequence, z, true);
-        }
-        if (!this.N && z2) {
-            this.N = true;
-            ValueAnimator valueAnimator2 = this.M;
-            if (valueAnimator2 != null) {
-                valueAnimator2.cancel();
-                this.M = null;
-            }
-            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(this.L, 1.0f);
-            this.M = ofFloat2;
-            ofFloat2.addUpdateListener(new m51(this, (byte) 4));
-            this.M.setDuration(200L);
-            this.M.setInterpolator(q53.f);
-            this.M.start();
-        }
-    }
-
-    public TextPaint getTextPaint() {
-        return this.d.a;
-    }
-
-    public final void h(CharSequence charSequence, boolean z) {
-        i(charSequence, false, true);
-    }
-
-    public final void i(CharSequence charSequence, boolean z, boolean z2) {
-        gn gnVar = this.d;
-        if (z) {
-            gnVar.a();
-        }
-        gnVar.t(charSequence, z, z2);
-        setContentDescription(charSequence);
-        invalidate();
-    }
-
-    @Override
-    public final boolean isEnabled() {
-        return this.e0;
-    }
-
-    public boolean j() {
-        return !(this instanceof lj1);
-    }
-
-    public final void k() {
-        this.b0 = true;
-        Drawable mutate = getContext().getDrawable(2131231936).mutate();
-        this.c0 = mutate;
-        mutate.setColorFilter(new PorterDuffColorFilter(this.E, PorterDuff.Mode.SRC_IN));
-    }
-
-    public final void l() {
-        this.i0 = true;
-    }
-
-    @Override
-    public void onDraw(Canvas canvas) {
-        int wrapWidth;
+        SQLiteCursor queryFinalized;
+        TLRPC.PhotoSize x;
+        t87 t87Var;
         boolean z;
-        float f;
-        float f2;
-        int i;
-        float f3;
-        float f4;
-        float f5;
-        this.r.draw(canvas);
+        byte b = this.a;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        r7 = null;
+        r7 = null;
+        SQLiteCursor sQLiteCursor = null;
+        r7 = null;
+        SQLitePreparedStatement sQLitePreparedStatement2 = null;
+        sQLitePreparedStatement = null;
+        sQLitePreparedStatement = null;
+        sQLitePreparedStatement = null;
         int i2 = 0;
-        if (this.P) {
-            boolean z2 = this.R;
-            ae6 ae6Var = this.O;
-            if (z2) {
-                if (ae6Var == null) {
-                    ae6 ae6Var2 = new ae6(this.a);
-                    this.O = ae6Var2;
-                    ae6Var2.setCallback(this);
-                    ae6 ae6Var3 = this.O;
-                    ae6Var3.t = 2.0f;
-                    ae6Var3.D = true;
-                    ae6Var3.x.setStrokeWidth(0.0f);
-                    this.O.f(etb.p1(0.02f, -1), etb.p1(0.375f, -1));
-                }
-                ae6 ae6Var4 = this.O;
-                ae6Var4.c = -1L;
-                ae6Var4.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-                this.O.j(this.b);
-                this.O.draw(canvas);
-            } else if (ae6Var != null) {
-                ae6Var.a();
-                this.O.draw(canvas);
-                if (this.O.c()) {
-                    this.O.b = -1L;
-                }
-            }
-        }
-        int i3 = (this.Q > 0.0f ? 1 : (this.Q == 0.0f ? 0 : -1));
-        gn gnVar = this.d;
-        if (i3 > 0) {
-            fj2 fj2Var = this.g0;
-            if (fj2Var == null) {
-                fj2Var = new fj2(gnVar.a.getColor());
-                this.g0 = fj2Var;
-            }
-            if (this.T) {
-                fj2Var.setBounds(0, 0, getWidth(), getHeight());
-                this.g0.setAlpha((int) (this.Q * 255.0f));
-                float S1 = gl.S1(0.6f, 1.0f, this.Q);
-                canvas.save();
-                canvas.scale(S1, S1, getWidth() / 2.0f, getHeight() / 2.0f);
-                this.g0.draw(canvas);
-                canvas.restore();
-            } else {
-                int M = (int) ((1.0f - this.Q) * gl.M(24.0f));
-                this.g0.setBounds(0, M, getWidth(), getHeight() + M);
-                this.g0.setAlpha((int) (this.Q * 255.0f));
-                this.g0.draw(canvas);
-            }
-            invalidate();
-        }
-        float f6 = this.Q;
-        if (f6 < 1.0f) {
-            if (f6 != 0.0f) {
-                canvas.save();
-                boolean z3 = this.T;
-                float f7 = this.Q;
-                if (z3) {
-                    float f8 = 1.0f - (f7 * 0.2f);
-                    canvas.scale(f8, f8, getWidth() / 2.0f, getHeight() / 2.0f);
-                } else {
-                    canvas.translate(0.0f, (int) (f7 * gl.M(-24.0f)));
-                    canvas.scale(1.0f, 1.0f - (this.Q * 0.4f));
-                }
-                z = true;
-            } else {
-                z = false;
-            }
-            float c = gnVar.c();
-            float e = this.n.e(false, this.h);
-            if (this.b0) {
-                f = gl.M(12.0f);
-            } else {
-                f = 0.0f;
-            }
-            gn gnVar2 = this.f;
-            float b = b(gnVar2.c() + gl.M(15.66f), e) + c + f;
-            Rect rect = gl.Q;
-            rect.set((int) (((getMeasuredWidth() - b) - getWidth()) / 2.0f), (int) (((getMeasuredHeight() - gnVar.e) / 2.0f) - gl.M(1.0f)), (int) nf4.e(getMeasuredWidth() - b, getWidth(), 2.0f, c), (int) (((getMeasuredHeight() + gnVar.e) / 2.0f) - gl.M(1.0f)));
-            rect.offset(0, (int) ((-gl.M(7.0f)) * this.L));
-            gnVar.C = (int) (gl.S1(0.5f, 1.0f, this.d0) * (1.0f - this.Q) * this.h0);
-            gnVar.setBounds(rect);
-            gnVar.draw(canvas);
-            if (this.N) {
-                gn gnVar3 = this.e;
-                b = gnVar3.c();
-                rect.set((int) (((getMeasuredWidth() - b) - getWidth()) / 2.0f), (int) (((getMeasuredHeight() - gnVar3.e) / 2.0f) - gl.M(1.0f)), (int) nf4.e(getMeasuredWidth() - b, getWidth(), 2.0f, b), (int) (((getMeasuredHeight() + gnVar3.e) / 2.0f) - gl.M(1.0f)));
-                rect.offset(0, gl.M(11.0f));
-                canvas.save();
-                float S12 = gl.S1(0.1f, 1.0f, this.L);
-                canvas.scale(S12, S12, rect.centerX(), rect.bottom);
-                gnVar3.C = (int) (gl.S1(0.5f, 1.0f, this.d0) * (1.0f - this.Q) * 200.0f * this.L);
-                gnVar3.setBounds(rect);
-                gnVar3.draw(canvas);
-                canvas.restore();
-            }
-            float z4 = pp1.z(getMeasuredWidth(), b, 2.0f, c);
-            if (this.I) {
-                f2 = 5.0f;
-            } else {
-                f2 = 2.0f;
-            }
-            int M2 = (int) (z4 + gl.M(f2));
-            int measuredHeight = (int) ((getMeasuredHeight() - gl.M(18.0f)) / 2.0f);
-            float z5 = pp1.z(getMeasuredWidth(), b, 2.0f, c);
-            if (this.I) {
-                i = 5;
-            } else {
-                i = 2;
-            }
-            rect.set(M2, measuredHeight, (int) (Math.max(gl.M(9.0f), gnVar2.c() + f) + z5 + gl.M(i + 8)), (int) ((gl.M(18.0f) + getMeasuredHeight()) / 2.0f));
-            RectF rectF = gl.P;
-            rectF.set(rect);
-            if (this.U != 1.0f) {
-                canvas.save();
-                float f9 = this.U;
-                canvas.scale(f9, f9, rect.centerX(), rect.centerY());
-            }
-            if (this.I) {
-                float f10 = 1.0f - this.Q;
-                f3 = 0.5f;
-                float S13 = gl.S1(0.5f, 1.0f, this.d0);
-                Paint paint = this.c;
-                paint.setAlpha((int) (S13 * f10 * this.h0 * e * e));
-                if (this.b0) {
-                    f5 = 4.0f;
-                } else {
-                    f5 = 10.0f;
-                }
-                float M3 = gl.M(f5);
-                canvas.drawRoundRect(rectF, M3, M3, paint);
-            } else {
-                f3 = 0.5f;
-            }
-            CharSequence charSequence = gnVar2.i;
-            if (charSequence != null) {
-                i2 = charSequence.length();
-            }
-            if (i2 > 1) {
-                f4 = 0.3f;
-            } else {
-                f4 = 0.0f;
-            }
-            rect.offset(-gl.M(f4), -gl.M(0.4f));
-            float z6 = nf4.z(1.0f, this.Q, this.h0, e);
-            if (this.I) {
-                f3 = 1.0f;
-            }
-            gnVar2.C = (int) (z6 * f3);
-            gnVar2.setBounds(rect);
-            canvas.save();
-            if (this.I && this.b0) {
-                this.c0.setAlpha((int) ((1.0f - this.Q) * this.h0 * e * 1.0f));
-                this.c0.setBounds(gl.M(1.0f) + rect.left, gl.M(2.0f) + rect.top, this.c0.getIntrinsicWidth() + gl.M(1.0f) + rect.left, this.c0.getIntrinsicHeight() + gl.M(2.0f) + rect.top);
-                this.c0.draw(canvas);
-                canvas.translate(f / 2.0f, 0.0f);
-            }
-            gnVar2.draw(canvas);
-            canvas.restore();
-            if (this.U != 1.0f) {
-                canvas.restore();
-            }
-            if (z) {
-                canvas.restore();
-            }
-        }
-        if (this.w && this.l0 != (wrapWidth = getWrapWidth())) {
-            this.l0 = wrapWidth;
-            requestLayout();
-        }
-    }
-
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Button");
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.s && isClickable() && getParent() != null) {
-            getParent().requestDisallowInterceptTouchEvent(true);
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public void onMeasure(int i, int i2) {
-        if (this.w) {
-            int wrapWidth = getWrapWidth();
-            this.l0 = wrapWidth;
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(wrapWidth, View.MeasureSpec.getSize(i)), 1073741824), i2);
-            View view = this.r;
-            if (view != null) {
-                view.measure(View.MeasureSpec.makeMeasureSpec(getMeasuredWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
-            }
-        } else if (this.k0) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) Math.min(Math.max(this.d.c() + getPaddingLeft() + getPaddingRight(), this.j0), View.MeasureSpec.getSize(i)), 1073741824), i2);
-        } else {
-            super.onMeasure(i, i2);
-        }
-    }
-
-    public void setColor(int i) {
-        if (this.s) {
-            this.y = true;
-            int M = gl.M(this.b);
-            this.E = i;
-            setBackground(etb.b0(M, i));
-            return;
-        }
-        this.F = true;
-        this.d.u(i);
-        int p1 = etb.p1(0.1f, i);
-        int i2 = this.b;
-        this.r.setBackground(etb.Y(p1, i2, i2));
-    }
-
-    public void setCountFilled(boolean z) {
-        float f;
-        int color;
-        this.I = z;
-        if (z) {
-            f = 12.0f;
-        } else {
-            f = 14.0f;
-        }
-        gn gnVar = this.f;
-        gnVar.w(gl.M(f));
-        if (this.I) {
-            color = this.E;
-        } else {
-            color = this.d.a.getColor();
-        }
-        gnVar.u(color);
-    }
-
-    public void setCounterColor(int i) {
-        this.f.u(i);
-        this.c0.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-    }
-
-    @Override
-    public void setEnabled(boolean z) {
-        float f;
-        if (this.e0 != z) {
-            ValueAnimator valueAnimator = this.f0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.f0 = null;
-            }
-            float f2 = this.d0;
-            this.e0 = z;
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.f0 = ofFloat;
-            ofFloat.addUpdateListener(new m51(this, (byte) 1));
-            this.f0.start();
-        }
-        super.setEnabled(z);
-    }
-
-    public void setFilled(boolean z) {
-        if (this.s == z) {
-            return;
-        }
-        this.s = z;
-        gn gnVar = this.d;
-        if (z) {
-            d();
-            gnVar.x(gl.o());
-        } else {
-            setBackground(null);
-            gnVar.x(null);
-        }
-        updateColors();
-    }
-
-    public void setFlickeringLoading(boolean z) {
-        this.P = z;
-    }
-
-    public void setGlobalAlpha(float f) {
-        this.h0 = (int) (f * 255.0f);
-    }
-
-    @Override
-    public void setLoading(boolean z) {
-        float f;
-        long j;
-        if (this.R != z) {
-            if (this.P) {
-                this.R = z;
-                invalidate();
-                return;
-            }
-            ValueAnimator valueAnimator = this.S;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.S = null;
-            }
-            float f2 = this.Q;
-            this.R = z;
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
-            this.S = ofFloat;
-            ofFloat.addUpdateListener(new m51(this, (byte) 2));
-            this.S.addListener(new y7((byte) 10, this, z));
-            ValueAnimator valueAnimator2 = this.S;
-            if (this.T) {
-                j = 240;
-            } else {
-                j = 320;
-            }
-            valueAnimator2.setDuration(j);
-            this.S.setInterpolator(q53.h);
-            this.S.start();
-        }
-    }
-
-    public void setMinWidth(int i) {
-        this.k0 = true;
-        this.j0 = i;
-    }
-
-    public void setRoundRadius(int i) {
-        this.b = i;
-        if (this.s) {
-            d();
-        } else {
-            setBackground(null);
-        }
-        this.r.setBackground(null);
-        updateColors();
-    }
-
-    public void setScaleLoading(boolean z) {
-        this.T = z;
-    }
-
-    public void setShowZero(boolean z) {
-        this.a0 = z;
-    }
-
-    public void setText(CharSequence charSequence) {
-        i(charSequence, false, true);
-    }
-
-    public void setTextAlpha(float f) {
-        this.d.C = (int) (f * 255.0f);
-    }
-
-    public void setTextColor(int i) {
-        this.G = -1;
-        this.F = true;
-        gn gnVar = this.d;
-        gnVar.u(i);
-        if (!this.s) {
-            setRippleColor(etb.p1(0.1f, gnVar.a.getColor()));
-        }
-    }
-
-    public void setTextColorKey(int i) {
-        this.G = i;
-        this.F = false;
-        updateColors();
-    }
-
-    public void setUseWrapContent(boolean z) {
-        this.w = z;
-    }
-
-    @Override
-    public void updateColors() {
-        int i;
-        int i2;
-        if (!this.y) {
-            if (this.x) {
-                i2 = etb.ob;
-            } else {
-                i2 = etb.Fi;
-            }
-            this.E = etb.v0(i2, this.a);
-        }
-        boolean z = this.F;
-        gn gnVar = this.d;
-        if (!z) {
-            int i3 = this.G;
-            if (i3 < 0) {
-                if (this.s) {
-                    if (this.x) {
-                        i3 = etb.pb;
-                    } else {
-                        i3 = etb.Ji;
+        pj7 pj7Var = this.b;
+        ArrayList arrayList = this.c;
+        try {
+            switch (b) {
+                case 0:
+                    try {
+                        try {
+                            SQLiteDatabase sQLiteDatabase3 = pj7Var.b;
+                            sQLiteDatabase3.executeFast("DELETE FROM business_links").stepThis().dispose();
+                            sQLitePreparedStatement2 = sQLiteDatabase3.executeFast("REPLACE INTO business_links VALUES(?, ?)");
+                            while (i2 < arrayList.size()) {
+                                TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) arrayList.get(i2);
+                                NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(tL_businessChatLink.getObjectSize());
+                                tL_businessChatLink.serializeToStream(nativeByteBuffer);
+                                sQLitePreparedStatement2.requery();
+                                sQLitePreparedStatement2.bindByteBuffer(1, nativeByteBuffer);
+                                sQLitePreparedStatement2.bindInteger(2, i2);
+                                sQLitePreparedStatement2.step();
+                                i2++;
+                            }
+                            if (sQLitePreparedStatement2 == null) {
+                                return;
+                            }
+                        } catch (Throwable th) {
+                            if (sQLitePreparedStatement2 != null) {
+                                sQLitePreparedStatement2.dispose();
+                            }
+                            throw th;
+                        }
+                    } catch (Exception e) {
+                        ve4.g(e, true);
+                        if (sQLitePreparedStatement2 == null) {
+                            return;
+                        }
                     }
-                } else {
-                    i3 = etb.Fi;
-                }
+                    sQLitePreparedStatement2.dispose();
+                    return;
+                case 1:
+                    try {
+                        SQLiteDatabase sQLiteDatabase4 = pj7Var.b;
+                        if (sQLiteDatabase4 != null) {
+                            sQLiteDatabase4.executeFast("DELETE FROM story_drafts WHERE id IN (" + TextUtils.join(", ", arrayList) + ")").stepThis().dispose();
+                            return;
+                        }
+                        return;
+                    } catch (Exception e2) {
+                        ve4.g(e2, true);
+                        return;
+                    }
+                case 2:
+                    if (pj7Var.getMessagesController().F1().p(arrayList)) {
+                        pj7Var.getMessagesController().F1().k();
+                        return;
+                    }
+                    return;
+                case 3:
+                    pj7 pj7Var2 = this.b;
+                    try {
+                        try {
+                            String join = TextUtils.join(",", arrayList);
+                            SQLiteDatabase sQLiteDatabase5 = pj7Var2.b;
+                            Locale locale = Locale.US;
+                            queryFinalized = sQLiteDatabase5.queryFinalized("SELECT mid, uid FROM randoms_v2 WHERE random_id IN(" + join + ")", new Object[0]);
+                        } catch (Throwable th2) {
+                            th = th2;
+                        }
+                        try {
+                            am6 am6Var = new am6();
+                            while (queryFinalized.next()) {
+                                long longValue = queryFinalized.longValue(1);
+                                ArrayList arrayList2 = (ArrayList) am6Var.f(longValue);
+                                if (arrayList2 == null) {
+                                    arrayList2 = new ArrayList();
+                                    am6Var.k(longValue, arrayList2);
+                                }
+                                arrayList2.add(Integer.valueOf(queryFinalized.intValue(0)));
+                            }
+                            queryFinalized.dispose();
+                            if (!am6Var.i()) {
+                                int m = am6Var.m();
+                                while (i2 < m) {
+                                    long j = am6Var.j(i2);
+                                    ArrayList arrayList3 = (ArrayList) am6Var.n(i2);
+                                    ol.d3(new o51(pj7Var2, arrayList3, (byte) 12));
+                                    pj7 pj7Var3 = pj7Var2;
+                                    try {
+                                        pj7Var3.W1(arrayList3, null, null, null, null);
+                                        pj7Var3.Q0(0, 0, j, arrayList3, true);
+                                        pj7Var3.U1(j, 0L, arrayList3, null);
+                                        pj7Var2 = pj7Var3;
+                                        i2++;
+                                    } catch (Exception e3) {
+                                        e = e3;
+                                        pj7Var2 = pj7Var3;
+                                        pj7Var2.p(e, true);
+                                        if (sQLiteCursor != null) {
+                                            sQLiteCursor.dispose();
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                }
+                                return;
+                            }
+                            return;
+                        } catch (Exception e4) {
+                            e = e4;
+                            sQLiteCursor = queryFinalized;
+                        } catch (Throwable th3) {
+                            th = th3;
+                            sQLiteCursor = queryFinalized;
+                            if (sQLiteCursor != null) {
+                                sQLiteCursor.dispose();
+                            }
+                            throw th;
+                        }
+                    } catch (Exception e5) {
+                        e = e5;
+                    }
+                case 4:
+                    int size = arrayList.size();
+                    while (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        pj7Var.getMessagesController().y3((t87) obj);
+                    }
+                    return;
+                case 5:
+                    HashSet hashSet = new HashSet();
+                    am6 am6Var2 = new am6();
+                    am6 am6Var3 = new am6();
+                    int i3 = 0;
+                    boolean z2 = false;
+                    while (i3 < arrayList.size()) {
+                        mj7 mj7Var = (mj7) arrayList.get(i3);
+                        TLRPC.TL_messageReactions tL_messageReactions = mj7Var.b;
+                        long j2 = mj7Var.a;
+                        TLRPC.TL_messageReactions tL_messageReactions2 = mj7Var.c;
+                        am6Var2.b();
+                        am6Var3.b();
+                        if (tL_messageReactions != null && tL_messageReactions.results != null && tL_messageReactions.reactions_as_tags) {
+                            int i4 = 0;
+                            while (i4 < tL_messageReactions.results.size()) {
+                                fa9 d = fa9.d(tL_messageReactions.results.get(i4).reaction);
+                                am6Var2.k(d.h, d);
+                                i4++;
+                                pj7Var = pj7Var;
+                            }
+                        }
+                        pj7 pj7Var4 = pj7Var;
+                        if (tL_messageReactions2 != null && tL_messageReactions2.results != null && tL_messageReactions2.reactions_as_tags) {
+                            for (int i5 = 0; i5 < tL_messageReactions2.results.size(); i5++) {
+                                fa9 d2 = fa9.d(tL_messageReactions2.results.get(i5).reaction);
+                                am6Var3.k(d2.h, d2);
+                            }
+                        }
+                        for (int i6 = 0; i6 < am6Var2.m(); i6++) {
+                            long j3 = am6Var2.j(i6);
+                            fa9 fa9Var = (fa9) am6Var2.n(i6);
+                            if (!am6Var3.d(j3) && pj7Var4.getMessagesController().F5(j2, fa9Var, false)) {
+                                hashSet.add(Long.valueOf(j2));
+                                z2 = true;
+                            }
+                        }
+                        for (int i7 = 0; i7 < am6Var3.m(); i7++) {
+                            long j4 = am6Var3.j(i7);
+                            fa9 fa9Var2 = (fa9) am6Var3.n(i7);
+                            if (!am6Var2.d(j4) && pj7Var4.getMessagesController().F5(j2, fa9Var2, true)) {
+                                hashSet.add(Long.valueOf(j2));
+                                z2 = true;
+                            }
+                        }
+                        i3++;
+                        pj7Var = pj7Var4;
+                    }
+                    pj7 pj7Var5 = pj7Var;
+                    if (z2 && !hashSet.isEmpty()) {
+                        pj7Var5.getMessagesController().E5(hashSet);
+                        return;
+                    }
+                    return;
+                case 6:
+                    ArrayList arrayList4 = pj7Var.I;
+                    arrayList4.clear();
+                    SparseArray sparseArray = pj7Var.J;
+                    sparseArray.clear();
+                    arrayList4.addAll(arrayList);
+                    while (i2 < arrayList.size()) {
+                        ((fg7) arrayList.get(i2)).f = i2;
+                        sparseArray.put(((fg7) arrayList.get(i2)).a, (fg7) arrayList.get(i2));
+                        i2++;
+                    }
+                    pj7Var.A1();
+                    return;
+                case 7:
+                    pj7Var.getFileLoader().h(arrayList);
+                    return;
+                case 8:
+                    pj7Var.getNotificationCenter().k(59, arrayList);
+                    return;
+                case 9:
+                    ms3 downloadController = pj7Var.getDownloadController();
+                    downloadController.getClass();
+                    int size2 = arrayList.size();
+                    for (int i8 = 0; i8 < size2; i8++) {
+                        ns3 ns3Var = (ns3) downloadController.h.get((Pair) arrayList.get(i8));
+                        if (ns3Var != null) {
+                            TLObject tLObject = ns3Var.a;
+                            if (tLObject instanceof TLRPC.Document) {
+                                downloadController.getFileLoader().g((TLRPC.Document) tLObject);
+                            } else if ((tLObject instanceof TLRPC.Photo) && (x = qe4.x(((TLRPC.Photo) tLObject).sizes, ol.Z0(false), false, null, false)) != null) {
+                                downloadController.getFileLoader().f(x);
+                            }
+                        }
+                    }
+                    return;
+                case 10:
+                    pj7Var.getFileLoader().h(arrayList);
+                    return;
+                case 11:
+                    HashSet hashSet2 = new HashSet();
+                    long[] jArr = new long[1];
+                    int i9 = 0;
+                    boolean z3 = false;
+                    while (i9 < arrayList.size()) {
+                        hw6 mediaDataController = pj7Var.getMediaDataController();
+                        int intValue = ((Integer) arrayList.get(i9)).intValue();
+                        ArrayList arrayList5 = mediaDataController.d1;
+                        int i10 = 0;
+                        while (true) {
+                            if (i10 < arrayList5.size()) {
+                                if (((t87) arrayList5.get(i10)).e1() == intValue) {
+                                    t87Var = (t87) arrayList5.get(i10);
+                                } else {
+                                    i10++;
+                                }
+                            } else {
+                                t87Var = null;
+                            }
+                        }
+                        if (t87Var != null && t87.B0(t87Var.k) == mediaDataController.getUserConfig().e()) {
+                            z = mediaDataController.getMessagesController().P3(t87Var.k);
+                            jArr[0] = t87.Q1(mediaDataController.getUserConfig().e(), t87Var.k);
+                        } else {
+                            z = false;
+                        }
+                        arrayList5.remove(t87Var);
+                        if (z) {
+                            hashSet2.add(Long.valueOf(jArr[0]));
+                            z3 = true;
+                        }
+                        i9++;
+                        z3 = z3;
+                    }
+                    if (z3) {
+                        pj7Var.getMessagesController().E5(hashSet2);
+                        return;
+                    }
+                    return;
+                case 12:
+                    pj7Var.getNotificationCenter().k(7, arrayList, 0L, Boolean.FALSE);
+                    return;
+                case 13:
+                    for (int i11 = 0; i11 < arrayList.size(); i11++) {
+                        pj7Var.getNotificationCenter().k(49, arrayList.get(i11));
+                    }
+                    return;
+                case 14:
+                    pj7Var.getFileLoader().h(arrayList);
+                    return;
+                case 15:
+                    if (pj7Var.getMessagesController().F1().p(arrayList)) {
+                        pj7Var.getMessagesController().F1().k();
+                        return;
+                    }
+                    return;
+                case 16:
+                    try {
+                        pj7Var.b.beginTransaction();
+                        try {
+                            executeFast = pj7Var.b.executeFast("UPDATE messages_v2 SET imp = ? WHERE mid = ? AND uid = ?");
+                        } catch (Exception e6) {
+                            e = e6;
+                        } catch (Throwable th4) {
+                            th = th4;
+                        }
+                    } catch (Exception e7) {
+                        e = e7;
+                    }
+                    try {
+                        int size3 = arrayList.size();
+                        for (int i12 = 0; i12 < size3; i12++) {
+                            TLRPC.Message message = (TLRPC.Message) arrayList.get(i12);
+                            executeFast.requery();
+                            int i13 = message.stickerVerified;
+                            if (i13 == 0) {
+                                i = 1;
+                            } else if (i13 == 2) {
+                                i = 2;
+                            } else {
+                                i = 0;
+                            }
+                            executeFast.bindInteger(1, i);
+                            executeFast.bindInteger(2, message.id);
+                            executeFast.bindLong(3, t87.B0(message));
+                            executeFast.step();
+                        }
+                        executeFast.dispose();
+                        pj7Var.b.commitTransaction();
+                        return;
+                    } catch (Exception e8) {
+                        e = e8;
+                        sQLitePreparedStatement = executeFast;
+                        i2 = 1;
+                        pj7Var.p(e, true);
+                        if (i2 != 0 && (sQLiteDatabase2 = pj7Var.b) != null) {
+                            sQLiteDatabase2.commitTransaction();
+                        }
+                        if (sQLitePreparedStatement != null) {
+                            sQLitePreparedStatement.dispose();
+                            return;
+                        }
+                        return;
+                    } catch (Throwable th5) {
+                        th = th5;
+                        sQLitePreparedStatement = executeFast;
+                        i2 = 1;
+                        if (i2 != 0 && (sQLiteDatabase = pj7Var.b) != null) {
+                            sQLiteDatabase.commitTransaction();
+                        }
+                        if (sQLitePreparedStatement != null) {
+                            sQLitePreparedStatement.dispose();
+                        }
+                        throw th;
+                    }
+                case 17:
+                    pj7Var.getFileLoader().h(arrayList);
+                    return;
+                case 18:
+                    if (pj7Var.getMessagesController().F1().p(arrayList)) {
+                        pj7Var.getMessagesController().F1().k();
+                        return;
+                    }
+                    return;
+                case 19:
+                    pj7Var.getFileLoader().h(arrayList);
+                    return;
+                case 20:
+                    try {
+                        String join2 = TextUtils.join(",", arrayList);
+                        pj7Var.b.executeFast("DELETE FROM contacts WHERE uid IN(" + join2 + ")").stepThis().dispose();
+                        return;
+                    } catch (Exception e9) {
+                        pj7Var.p(e9, true);
+                        return;
+                    }
+                case 21:
+                    pj7Var.getMessagesController().b4(arrayList, true);
+                    return;
+                case 22:
+                    pj7Var.getMessagesController().i4(arrayList, true);
+                    return;
+                case 23:
+                    int size4 = arrayList.size();
+                    int i14 = 0;
+                    while (i14 < size4) {
+                        Object obj2 = arrayList.get(i14);
+                        i14++;
+                        Pair pair = (Pair) obj2;
+                        pj7Var.getMessagesController().x4(((Integer) pair.second).intValue(), ((Long) pair.first).longValue(), false);
+                    }
+                    return;
+                default:
+                    try {
+                        pj7Var.b.executeFast("DELETE FROM quick_replies_messages WHERE topic_id IN (" + TextUtils.join(", ", arrayList) + ")").stepThis().dispose();
+                        return;
+                    } catch (Exception e10) {
+                        ve4.g(e10, true);
+                        return;
+                    }
             }
-            gnVar.u(etb.v0(i3, this.a));
+        } catch (Throwable th6) {
+            th = th6;
         }
-        if (this.s) {
-            setRippleColor(etb.v0(etb.i6, this.a));
-        } else if (!this.F) {
-            setRippleColor(etb.p1(0.1f, gnVar.a.getColor()));
-        }
-        if (!this.F) {
-            if (this.s) {
-                if (this.x) {
-                    i = etb.pb;
-                } else {
-                    i = etb.Ji;
-                }
-            } else {
-                i = etb.Fi;
-            }
-            this.e.u(etb.v0(i, this.a));
-        }
-        this.f.u(this.E);
-        this.c.setColor(etb.v0(etb.Ji, this.a));
-        invalidate();
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.O != drawable && this.d != drawable && this.e != drawable && this.f != drawable && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    public o51(Context context, atb atbVar) {
-        this(atbVar, context, true);
     }
 }

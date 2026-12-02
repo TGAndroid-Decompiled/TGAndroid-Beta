@@ -1,12 +1,4 @@
 package defpackage;
-public final class pp3 {
-    public final int a;
-    public int b;
-    public final boolean c;
-
-    public pp3(int i, int i2, boolean z) {
-        this.a = i;
-        this.b = i2;
-        this.c = z;
-    }
+public interface pp3 {
+    void a(long j, long j2);
 }

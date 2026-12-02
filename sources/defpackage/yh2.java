@@ -1,53 +1,38 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class yh2 extends ky5 {
-    public final jb1 e;
+import android.view.View;
+import java.io.Serializable;
+public final class yh2 implements md, oic {
+    public final byte a;
+    public final bi2 b;
 
-    public yh2(jb1 jb1Var) {
-        this.e = jb1Var;
+    public yh2(bi2 bi2Var, byte b) {
+        this.a = b;
+        this.b = bi2Var;
     }
 
     @Override
-    public final boolean k() {
-        return true;
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.b.e0((cec) obj, (View) obj2);
     }
 
     @Override
-    public final void l(Throwable th) {
-        Unsafe unsafe;
-        Unsafe unsafe2;
-        uy5 j = j();
-        jb1 jb1Var = this.e;
-        Throwable p = jb1Var.p(j);
-        if (jb1Var.w()) {
-            eq3 eq3Var = (eq3) jb1Var.d;
-            long j2 = eq3.n;
-            loop0: while (true) {
-                Object objectVolatile = dx.a.getObjectVolatile(eq3Var, j2);
-                yd3 yd3Var = wcc.b;
-                if (uu5.a(objectVolatile, yd3Var)) {
-                    do {
-                        unsafe = dx.a;
-                        if (unsafe.compareAndSwapObject(eq3Var, eq3.n, yd3Var, p)) {
-                            return;
-                        }
-                    } while (unsafe.getObjectVolatile(eq3Var, j2) == yd3Var);
-                } else if (objectVolatile instanceof Throwable) {
-                    return;
-                } else {
-                    do {
-                        unsafe2 = dx.a;
-                        if (unsafe2.compareAndSwapObject(eq3Var, eq3.n, objectVolatile, (Object) null)) {
-                            break loop0;
-                        }
-                    } while (unsafe2.getObjectVolatile(eq3Var, j2) == objectVolatile);
-                }
-            }
-        }
-        jb1Var.m(p);
-        if (!jb1Var.w()) {
-            jb1Var.n();
+    public final void n(pd pdVar, int i) {
+        byte b = this.a;
+        bi2 bi2Var = this.b;
+        switch (b) {
+            case 0:
+                bi2Var.f0();
+                return;
+            case 1:
+                bi2Var.finishFragment();
+                return;
+            default:
+                bi2Var.f0();
+                return;
         }
     }
 }

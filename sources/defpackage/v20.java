@@ -1,45 +1,45 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class v20 {
-    public static final v20 e = new v20(-1, -1, -1);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+import android.animation.AnimatorSet;
+import android.app.Activity;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+public final class v20 extends FrameLayout {
+    public final af0[] a;
+    public boolean b;
+    public AnimatorSet c;
+    public long d;
+    public final f30 e;
 
-    public v20(int i, int i2, int i3) {
-        int i4;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        if (mhc.N(i3)) {
-            i4 = mhc.u(i3) * i2;
-        } else {
-            i4 = -1;
+    public v20(f30 f30Var, Activity activity) {
+        super(activity);
+        this.e = f30Var;
+        this.a = new af0[2];
+        for (int i = 0; i < 2; i++) {
+            this.a[i] = new af0(activity);
+            this.a[i].getImageReceiver().h1 = new dh(this, i, (byte) 1);
+            this.a[i].setRoundRadius(ol.M(4.0f));
+            if (i == 1) {
+                this.a[i].setVisibility(8);
+            }
+            addView(this.a[i], tye.c(-1.0f, -1));
         }
-        this.d = i4;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        f30 f30Var = this.e;
+        if (action == 0) {
+            if (this.a[this.b ? 1 : 0].getImageReceiver().B()) {
+                f30Var.L0(true, true);
+                this.d = SystemClock.elapsedRealtime();
+                return true;
+            }
+        } else if (action != 2 && SystemClock.elapsedRealtime() - this.d >= 400) {
+            f30Var.L0(false, true);
         }
-        if (!(obj instanceof v20)) {
-            return false;
-        }
-        v20 v20Var = (v20) obj;
-        if (this.a == v20Var.a && this.b == v20Var.b && this.c == v20Var.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c));
-    }
-
-    public final String toString() {
-        return "AudioFormat[sampleRate=" + this.a + ", channelCount=" + this.b + ", encoding=" + this.c + ']';
+        return true;
     }
 }

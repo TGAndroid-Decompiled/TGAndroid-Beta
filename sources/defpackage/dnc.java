@@ -1,23 +1,21 @@
 package defpackage;
 
-import android.graphics.Outline;
 import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class dnc extends ViewOutlineProvider {
-    public final int a;
-    public final float b;
-
-    public dnc(int i, float f) {
-        this.a = i;
-        this.b = f;
+import android.view.WindowInsets;
+public abstract class dnc {
+    public static e9d a(View view) {
+        WindowInsets rootWindowInsets = view.getRootWindowInsets();
+        if (rootWindowInsets == null) {
+            return null;
+        }
+        e9d h = e9d.h(null, rootWindowInsets);
+        b9d b9dVar = h.a;
+        b9dVar.r(h);
+        b9dVar.d(view.getRootView());
+        return h;
     }
 
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        int width = view.getWidth();
-        int i = this.a;
-        float f = this.b;
-        int i2 = this.a;
-        outline.setRoundRect(i2, i2, width - i, view.getHeight() - i, f);
+    public static void b(View view, int i, int i2) {
+        view.setScrollIndicators(i, i2);
     }
 }

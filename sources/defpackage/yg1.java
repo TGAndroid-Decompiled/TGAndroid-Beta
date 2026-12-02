@@ -1,97 +1,148 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class yg1 extends FrameLayout {
-    public final int a;
-    public final atb b;
-    public final ne0 c;
-    public final View d;
-    public final View e;
-    public final ImageView f;
-    public final TextView h;
-    public final TextView n;
-    public final ImageView r;
-    public boolean s;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import androidx.profileinstaller.ProfileInstallerInitializer;
+import java.util.Random;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.utils.twidget.z;
+public final class yg1 implements Runnable {
+    public final byte a;
+    public final Context b;
 
-    public yg1(int i, atb atbVar, Context context) {
-        super(context);
-        this.a = i;
-        this.b = atbVar;
-        ne0 ne0Var = new ne0(context);
-        this.c = ne0Var;
-        ne0Var.setRoundRadius(gl.M(46.0f));
-        addView(ne0Var, vxe.d(46, 46.0f, 19, 13.0f, 0.0f, 13.0f, 0.0f));
-        View view = new View(context);
-        this.d = view;
-        int M = gl.M(11.0f);
-        int i2 = etb.d6;
-        Drawable K = etb.K(M, etb.v0(i2, atbVar));
-        ytb M2 = cub.M(i2);
-        view.setBackground(K);
-        cub.j(view, K, M2, null, atbVar);
-        addView(view, vxe.d(22, 22.0f, 19, 40.0f, 15.0f, 0.0f, 0.0f));
-        View view2 = new View(context);
-        this.e = view2;
-        int M3 = gl.M(9.665f);
-        int i3 = etb.lk;
-        Drawable K2 = etb.K(M3, etb.v0(i3, atbVar));
-        ytb M4 = cub.M(i3);
-        view2.setBackground(K2);
-        cub.j(view2, K2, M4, null, atbVar);
-        addView(view2, vxe.b(19.33f, 19.33f, 19, 41.33f, 15.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.f = imageView;
-        imageView.setScaleX(0.6f);
-        imageView.setScaleY(0.6f);
-        addView(imageView, vxe.b(19.33f, 19.33f, 19, 41.33f, 15.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, vxe.d(-1, -2.0f, 55, 66.0f, 8.66f, 10.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.h = textView;
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setTypeface(gl.o());
-        textView.setTextSize(1, 16.0f);
-        cub.X(textView, etb.G6, atbVar);
-        or7.i(textView);
-        TextView m = zo8.m(linearLayout, textView, vxe.t(-1, -2, 55, 6, 0, 24, 0), context);
-        this.n = m;
-        m.setMaxLines(1);
-        m.setSingleLine(true);
-        m.setEllipsize(truncateAt);
-        m.setTextSize(1, 14.0f);
-        cub.X(m, etb.z6, atbVar);
-        linearLayout.addView(m, vxe.t(-1, -2, 55, 6, 1, 24, 0));
-        ImageView imageView2 = new ImageView(context);
-        this.r = imageView2;
-        cub.s(imageView2, etb.M6, atbVar, PorterDuff.Mode.SRC_IN);
-        imageView2.setImageResource(2131232067);
-        imageView2.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView2, vxe.d(24, 24.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
+    public yg1(ProfileInstallerInitializer profileInstallerInitializer, Context context) {
+        this.a = (byte) 6;
+        this.b = context;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.s) {
-            canvas.drawRect(gl.M(72.0f), getHeight() - 1, getWidth(), getHeight(), etb.j0);
+    public final void run() {
+        Handler handler;
+        byte b = this.a;
+        Context context = this.b;
+        switch (b) {
+            case 0:
+                k11.u(context, pf6.M0(2131752473, null));
+                return;
+            case 1:
+                xtb.J(context, false);
+                return;
+            case 2:
+                new rh5(context).show();
+                return;
+            case 3:
+                me5.k(context);
+                return;
+            case 4:
+                k11.u(context, pf6.M0(2131744609, null));
+                return;
+            case 5:
+                Activity X = ol.X(context);
+                if (X == null) {
+                    X = LaunchActivity.H1;
+                }
+                if (X != null && !X.isFinishing()) {
+                    X.moveTaskToBack(true);
+                    return;
+                }
+                return;
+            case 6:
+                if (Build.VERSION.SDK_INT >= 28) {
+                    handler = yz8.a(Looper.getMainLooper());
+                } else {
+                    handler = new Handler(Looper.getMainLooper());
+                }
+                handler.postDelayed(new yg1(context, (byte) 7), new Random().nextInt(1000) + 5000);
+                return;
+            case 7:
+                new ThreadPoolExecutor(0, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue()).execute(new yg1(context, (byte) 8));
+                return;
+            case 8:
+                und.b(context, new pc((byte) 1), und.a, false);
+                return;
+            case 9:
+                k11.u(context, "https://promote.telegram.org/guidelines");
+                return;
+            case 10:
+                k11.u(context, "https://promote.telegram.org/guidelines");
+                return;
+            case 11:
+                k11.u(context, "https://promote.telegram.org/guidelines");
+                return;
+            case 12:
+                k11.u(context, "https://promote.telegram.org/guidelines");
+                return;
+            case 13:
+                k11.u(context, "https://promote.telegram.org/guidelines");
+                return;
+            case 14:
+                k11.u(context, "https://promote.telegram.org/guidelines");
+                return;
+            case 15:
+                new rh5(context).show();
+                return;
+            case 16:
+                k11.u(context, pf6.M0(2131744609, null));
+                return;
+            case 17:
+                k11.u(context, pf6.M0(2131744609, null));
+                return;
+            case 18:
+                k11.u(context, pf6.M0(2131747448, null));
+                return;
+            case 19:
+                k11.u(context, pf6.M0(2131744662, null));
+                return;
+            case 20:
+                k11.u(context, pf6.M0(2131744609, null));
+                return;
+            case 21:
+                k11.u(context, pf6.M0(2131744687, null));
+                return;
+            case 22:
+                Activity X2 = ol.X(context);
+                if (X2 instanceof LaunchActivity) {
+                    ((LaunchActivity) X2).t0(new PremiumPreviewFragment(0, j86.g1(10)));
+                    return;
+                }
+                return;
+            case 23:
+                Activity X3 = ol.X(context);
+                if (X3 instanceof LaunchActivity) {
+                    ((LaunchActivity) X3).t0(new PremiumPreviewFragment(0, j86.g1(9)));
+                    return;
+                }
+                return;
+            case 24:
+                new rh5(context).show();
+                return;
+            case 25:
+                k11.w(context, pf6.M0(2131743835, null), false);
+                return;
+            case 26:
+                k11.w(context, pf6.M0(2131743835, null), false);
+                return;
+            case 27:
+                new bxc(context.getApplicationContext(), 2131232839, 46, new rc((byte) 10));
+                return;
+            case 28:
+                k11.u(context, pf6.M0(2131742487, null));
+                return;
+            default:
+                z.d(context);
+                return;
         }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(58.0f), 1073741824));
+    public yg1(Context context, byte b) {
+        this.a = b;
+        this.b = context;
     }
 }

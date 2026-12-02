@@ -1,47 +1,32 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class tt2 extends q4d {
-    public final byte b;
+import android.content.SharedPreferences;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.tgnet.TLRPC;
+public abstract class tt2 {
+    public final String a;
+    public String b;
+    public final CopyOnWriteArrayList c = new CopyOnWriteArrayList();
 
-    public tt2(String str, k4d k4dVar, int i, byte b) {
-        super(str, k4dVar, i);
-        this.b = b;
+    public tt2(String str) {
+        this.a = str;
     }
 
-    @Override
-    public final void a() {
-        byte b = this.b;
-        k4d k4dVar = this.a;
-        switch (b) {
-            case 0:
-                try {
-                    k4dVar.b();
-                    return;
-                } catch (l4d e) {
-                    wj4 wj4Var = k4dVar.d;
-                    wj4Var.f(e);
-                    ArrayList arrayList = (ArrayList) wj4Var.u();
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        q65 q65Var = (q65) obj;
-                        try {
-                            try {
-                                gl.d3(new ks6(q65Var.c, (k4d) wj4Var.b, q65Var.a, "connect error: ".concat(r65.b(e)), (byte) 25));
-                            } catch (Throwable unused) {
-                            }
-                        } catch (Throwable unused2) {
-                            q65Var.getClass();
-                        }
-                    }
-                    return;
-                }
-            default:
-                k4dVar.d();
-                return;
+    public final void a(Runnable runnable) {
+        this.c.addIfAbsent(runnable);
+    }
+
+    public abstract boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue);
+
+    public abstract boolean c(SharedPreferences.Editor editor);
+
+    public abstract void d(SharedPreferences sharedPreferences);
+
+    public final String e() {
+        String str = this.b;
+        if (str != null) {
+            return str;
         }
+        return this.a;
     }
 }

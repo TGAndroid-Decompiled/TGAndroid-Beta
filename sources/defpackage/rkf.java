@@ -1,36 +1,23 @@
 package defpackage;
-public final class rkf extends dpf {
-    private static final rkf zzb;
-    private int zzd;
-    private long zze;
-    private boolean zzf;
-    private long zzg;
-    private boolean zzh;
 
-    static {
-        ?? dpfVar = new dpf();
-        zzb = dpfVar;
-        dpf.e(rkf.class, dpfVar);
+import com.google.android.gms.common.api.Status;
+public final class rkf implements tj9 {
+    public final Status a;
+    public final is b;
+    public final String c;
+    public final String d;
+    public final boolean e;
+
+    public rkf(Status status, is isVar, String str, String str2, boolean z) {
+        this.a = status;
+        this.b = isVar;
+        this.c = str;
+        this.d = str2;
+        this.e = z;
     }
 
     @Override
-    public final Object h(int i, dpf dpfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new cpf(zzb);
-                }
-                return new dpf();
-            }
-            return new arf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဂ\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh"});
-        }
-        return (byte) 1;
+    public final Status a() {
+        return this.a;
     }
 }

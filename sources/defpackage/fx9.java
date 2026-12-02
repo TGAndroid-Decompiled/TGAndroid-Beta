@@ -1,53 +1,23 @@
 package defpackage;
 
-import java.util.Map;
-public final class fx9 implements Map.Entry {
-    public final Object a;
-    public final Object b;
-    public fx9 c;
-    public fx9 d;
+import java.util.List;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpSender;
+import org.webrtc.RtpTransceiver;
+public final class fx9 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable {
+    public final List a;
 
-    public fx9(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    public fx9(List list) {
+        this.a = list;
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof fx9) {
-                fx9 fx9Var = (fx9) obj;
-                if (this.a.equals(fx9Var.a) && this.b.equals(fx9Var.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
+    public final Object call(long j) {
+        return RtpTransceiver.d(j, this.a);
     }
 
     @Override
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.a.hashCode() ^ this.b.hashCode();
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException("An entry modification is not supported");
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.b;
+    public final void run(long j) {
+        RtpSender.c(j, this.a);
     }
 }

@@ -1,16 +1,8 @@
 package defpackage;
+public final class uj7 {
+    public final tj7 a;
 
-import java.util.ArrayList;
-public final class uj7 extends pda {
-    public final ArrayList a;
-
-    public uj7(java.lang.String r3, java.util.ArrayList r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uj7.<init>(java.lang.String, java.util.ArrayList):void");
-    }
-
-    public uj7(ArrayList arrayList, String str, uj7 uj7Var) {
-        super(str, uj7Var);
-        arrayList.getClass();
-        this.a = arrayList;
+    public uj7(tj7 tj7Var) {
+        this.a = tj7Var;
     }
 }

@@ -1,14 +1,38 @@
 package defpackage;
-public final class d5f implements hv7 {
-    public static final d5f a = new Object();
-    public static final pc4 b = new pc4("errorCode", m00.n(psb.q(rsd.class, new lqd(1))));
-    public static final pc4 c = new pc4("subjectSegmenterOptions", m00.n(psb.q(rsd.class, new lqd(2))));
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        glf glfVar = (glf) obj;
-        iv7 iv7Var = (iv7) obj2;
-        iv7Var.a(b, glfVar.a);
-        iv7Var.a(c, glfVar.b);
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+public abstract class d5f {
+    public static yy9 a(Bundle bundle, Bundle bundle2) {
+        if (bundle == null) {
+            if (bundle2 == null) {
+                return new yy9();
+            }
+            HashMap hashMap = new HashMap();
+            for (String str : bundle2.keySet()) {
+                str.getClass();
+                hashMap.put(str, bundle2.get(str));
+            }
+            return new yy9(hashMap);
+        }
+        ClassLoader classLoader = yy9.class.getClassLoader();
+        classLoader.getClass();
+        bundle.setClassLoader(classLoader);
+        ArrayList parcelableArrayList = bundle.getParcelableArrayList("keys");
+        ArrayList parcelableArrayList2 = bundle.getParcelableArrayList("values");
+        if (parcelableArrayList != null && parcelableArrayList2 != null && parcelableArrayList.size() == parcelableArrayList2.size()) {
+            LinkedHashMap linkedHashMap = new LinkedHashMap();
+            int size = parcelableArrayList.size();
+            for (int i = 0; i < size; i++) {
+                Object obj = parcelableArrayList.get(i);
+                obj.getClass();
+                linkedHashMap.put((String) obj, parcelableArrayList2.get(i));
+            }
+            return new yy9(linkedHashMap);
+        }
+        knb.g("Invalid bundle passed as restored state");
+        return null;
     }
 }

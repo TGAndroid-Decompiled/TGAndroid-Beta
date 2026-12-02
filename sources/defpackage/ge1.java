@@ -1,83 +1,26 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import java.net.URL;
-public final class ge1 {
-    public int a;
-    public long b;
-    public Object c;
+import android.os.Bundle;
+import com.google.android.gms.cast.CastDevice;
+import java.util.Arrays;
+import java.util.UUID;
+public final class ge1 implements jo {
+    public final CastDevice a;
+    public final ctf b;
+    public final Bundle c;
+    public final String d = UUID.randomUUID().toString();
 
-    public ge1(int i, URL url, long j) {
-        this.a = i;
-        this.c = url;
-        this.b = j;
+    public ge1(o17 o17Var) {
+        this.a = (CastDevice) o17Var.b;
+        this.b = (ctf) o17Var.c;
+        this.c = (Bundle) o17Var.d;
     }
 
-    public final void a(xk0 xk0Var, tj9 tj9Var) {
-        long j;
-        boolean z;
-        int i;
-        int b = n3f.b(xk0Var);
-        if (xk0Var != null) {
-            j = xk0Var.a;
-        } else {
-            j = Long.MIN_VALUE;
-        }
-        if (j == this.b && this.a >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.b = j;
-        ValueAnimator valueAnimator = (ValueAnimator) this.c;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.c = null;
-        }
-        if (z && (i = this.a) != b) {
-            ValueAnimator ofInt = ValueAnimator.ofInt(i, b);
-            ofInt.addUpdateListener(new kk(this, tj9Var, (byte) 26));
-            ofInt.setInterpolator(q53.f);
-            ofInt.setDuration(200L);
-            this.c = ofInt;
-            ofInt.start();
-            return;
-        }
-        this.a = b;
-        tj9Var.d(b);
+    public final boolean equals(java.lang.Object r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ge1.equals(java.lang.Object):boolean");
     }
 
-    public final synchronized long b(int i) {
-        if (i != 429 && (i < 500 || i >= 600)) {
-            return 86400000L;
-        }
-        return (long) Math.min(Math.pow(2.0d, this.a) + ((long) (Math.random() * 1000.0d)), 1800000.0d);
-    }
-
-    public final synchronized boolean c() {
-        boolean z;
-        if (this.a != 0) {
-            ((zhc) this.c).a.getClass();
-            if (System.currentTimeMillis() <= this.b) {
-                z = false;
-            }
-        }
-        z = true;
-        return z;
-    }
-
-    public final synchronized void d() {
-        this.a = 0;
-    }
-
-    public final synchronized void e(int i) {
-        if ((i < 200 || i >= 300) && i != 401 && i != 404) {
-            this.a++;
-            long b = b(i);
-            ((zhc) this.c).a.getClass();
-            this.b = System.currentTimeMillis() + b;
-            return;
-        }
-        d();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.c, 0, this.d});
     }
 }

@@ -1,389 +1,110 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.Switch;
-public final class km8 extends tb9 {
-    public final Context c;
-    public final mm8 d;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+public final class km8 extends fm8 implements Drawable.Callback, ta4 {
+    public final String b;
+    public final Drawable d;
+    public final sj2 f;
+    public em8 h;
+    public TLRPC.WebPage n;
+    public final cn0 r;
+    public final cn0 s;
+    public final wp c = new wp((byte) 11, false);
+    public final Paint e = new Paint(1);
 
-    public km8(mm8 mm8Var, Context context) {
-        this.d = mm8Var;
-        this.c = context;
+    public km8(String str) {
+        sj2 sj2Var = new sj2(-1);
+        this.f = sj2Var;
+        j63 j63Var = j63.h;
+        this.r = new cn0(0, this, j63Var, 320L, false);
+        this.s = new cn0(0, this, j63Var, 320L, false);
+        this.b = str;
+        this.a.q0(ol.M(7.0f));
+        this.d = z00.e(a.b, 2131231752);
+        sj2Var.setCallback(this);
+        sj2Var.b(xtb.w0(null, xtb.o7, false));
+        sj2Var.a = ol.M(15.0f);
     }
 
     @Override
-    public final boolean D(zc9 zc9Var) {
-        int i;
-        int b = zc9Var.b();
-        mm8 mm8Var = this.d;
-        if (b != mm8Var.j0 && b != mm8Var.v0 && b != mm8Var.w0) {
-            if (mm8Var.J && b >= (i = mm8Var.o0) && b < mm8Var.E + i) {
-                if (b - i < mm8Var.y) {
-                    return false;
-                }
-            } else if (b != mm8Var.p0 && b != mm8Var.s0 && b != mm8Var.t0 && (mm8Var.O != 0 || b != mm8Var.u0)) {
-                return false;
-            }
-            return true;
-        }
-        return !mm8Var.J;
-    }
-
-    @Override
-    public final int b() {
-        return this.d.y0;
-    }
-
-    @Override
-    public final int d(int i) {
-        mm8 mm8Var = this.d;
-        if (i != mm8Var.i0 && i != mm8Var.n0 && i != mm8Var.r0) {
-            if (i == mm8Var.m0) {
-                return 1;
-            }
-            if (i != mm8Var.q0 && i != mm8Var.x0 && i != mm8Var.l0) {
-                if (i == mm8Var.p0) {
-                    return 3;
-                }
-                if (i == mm8Var.j0) {
-                    return 4;
-                }
-                if (i == mm8Var.k0) {
-                    return 7;
-                }
-                if (i != mm8Var.s0 && i != mm8Var.t0 && i != mm8Var.u0 && i != mm8Var.v0 && i != mm8Var.w0) {
-                    return 5;
-                }
-                return 6;
-            }
-            return 2;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void t(zc9 zc9Var, int i) {
-        int i2;
-        int i3;
-        float f;
-        int i4;
-        int i5;
-        mm8 mm8Var = this.d;
-        byte b = mm8Var.O;
-        boolean z = mm8Var.e0;
-        int i6 = zc9Var.f;
-        View view = zc9Var.a;
-        boolean z2 = true;
-        if (i6 != 0) {
-            boolean z3 = false;
-            if (i6 != 6) {
-                Context context = this.c;
-                if (i6 != 2) {
-                    if (i6 == 3) {
-                        xpb xpbVar = (xpb) view;
-                        xpbVar.g(-1, etb.q6);
-                        Drawable drawable = context.getResources().getDrawable(2131232579);
-                        Drawable drawable2 = context.getResources().getDrawable(2131232580);
-                        int i7 = etb.N6;
-                        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-                        cub.x(xpbVar, drawable, i7, null, mode);
-                        cub.x(xpbVar, drawable2, etb.k7, null, mode);
-                        co2 co2Var = new co2(drawable, drawable2);
-                        if (z) {
-                            i5 = 2131743708;
-                        } else {
-                            i5 = 2131754464;
-                        }
-                        xpbVar.p(ue6.M0(i5, null), co2Var, false);
-                        return;
-                    }
-                    return;
-                }
-                nqb nqbVar = (nqb) view;
-                nqbVar.setFixedSize(0);
-                cub.Z(nqbVar, context, 2131231236, etb.b7);
-                if (i == mm8Var.l0) {
-                    nqbVar.setText(ue6.M0(2131754465, null));
-                    return;
-                } else if (i == mm8Var.x0) {
-                    nqbVar.setFixedSize(12);
-                    nqbVar.setText(null);
-                    return;
-                } else {
-                    int i8 = mm8Var.n - mm8Var.E;
-                    if (i8 <= 0) {
-                        if (z) {
-                            i4 = 2131743748;
-                        } else {
-                            i4 = 2131754462;
-                        }
-                        nqbVar.setText(ue6.M0(i4, null));
-                        return;
-                    } else if (z) {
-                        nqbVar.setText(ue6.H(',', "TodoNewTaskInfo", i8));
-                        return;
-                    } else {
-                        nqbVar.setText(ue6.a0("AddAnOptionInfo", null, 2131754463, ue6.G(i8, "Option", new Object[0])));
-                        return;
-                    }
-                }
-            }
-            bqb bqbVar = (bqb) view;
-            bqbVar.setEnabled(!mm8Var.J);
-            Switch checkBox = bqbVar.getCheckBox();
-            if (!mm8Var.J) {
-                f = 1.0f;
-            } else {
-                f = 0.6f;
-            }
-            checkBox.setAlpha(f);
-            if (i == mm8Var.v0) {
-                bqbVar.f(ue6.M0(2131743733, null), mm8Var.I, true);
-                bqbVar.e(null, true);
-                return;
-            } else if (i == mm8Var.w0) {
-                bqbVar.f(ue6.M0(2131743732, null), mm8Var.K, false);
-                bqbVar.e(null, true);
-                return;
-            } else if (i == mm8Var.s0) {
-                String M0 = ue6.M0(2131746892, null);
-                boolean z4 = mm8Var.H;
-                if (mm8Var.t0 != -1 || mm8Var.u0 != -1) {
-                    z3 = true;
-                }
-                bqbVar.f(M0, z4, z3);
-                bqbVar.e(null, true);
-                return;
-            } else if (i == mm8Var.t0) {
-                String M02 = ue6.M0(2131746880, null);
-                boolean z5 = mm8Var.L;
-                if (mm8Var.u0 != -1) {
-                    z3 = true;
-                }
-                bqbVar.f(M02, z5, z3);
-                bqbVar.e(null, true);
-                return;
-            } else if (i == mm8Var.u0) {
-                bqbVar.f(ue6.M0(2131746878, null), mm8Var.M, false);
-                if (b != 0) {
-                    z2 = false;
-                }
-                bqbVar.e(null, z2);
-                return;
-            } else {
-                return;
-            }
-        }
-        li5 li5Var = (li5) view;
-        if (i == mm8Var.i0) {
-            if (z) {
-                if (mm8Var.A0 != null) {
-                    i3 = 2131743714;
-                } else {
-                    i3 = 2131743694;
-                }
-            } else {
-                i3 = 2131746879;
-            }
-            li5Var.setText(ue6.M0(i3, null));
-        } else if (i == mm8Var.n0) {
-            if (b == 1) {
-                li5Var.setText(ue6.M0(2131746161, null));
-                return;
-            }
-            if (z) {
-                i2 = 2131743712;
-            } else {
-                i2 = 2131754231;
-            }
-            li5Var.setText(ue6.M0(i2, null));
-        } else if (i == mm8Var.r0) {
-            li5Var.setText(ue6.M0(2131745210, null));
+    public final void D(int i, float f, float f2, ua4 ua4Var) {
+        em8 em8Var = this.h;
+        if (em8Var != null) {
+            em8Var.invalidate();
         }
     }
 
     @Override
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        jm8 jm8Var;
-        mm8 mm8Var = this.d;
-        boolean z = mm8Var.d0;
-        if (i != 0) {
-            Context context = this.c;
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        if (i != 4) {
-                            if (i != 6) {
-                                if (i != 7) {
-                                    jm8 jm8Var2 = new jm8(this, context, z ? 1 : 0, new yu7(mm8Var, (byte) 20));
-                                    cub.h(etb.d6, null, jm8Var2);
-                                    jm8Var2.c(new cz(this, jm8Var2, (byte) 9));
-                                    jm8Var2.setShowNextButton(true);
-                                    EditTextBoldCursor textView = jm8Var2.getTextView();
-                                    textView.setImeOptions(textView.getImeOptions() | 5);
-                                    textView.setOnEditorActionListener(new gf(this, jm8Var2, (byte) 3));
-                                    textView.setOnKeyListener(new w6(jm8Var2, (byte) 5));
-                                    jm8Var = jm8Var2;
-                                } else {
-                                    im8 im8Var = new im8(this, context, z ? 1 : 0);
-                                    im8Var.e();
-                                    cub.h(etb.d6, null, im8Var);
-                                    im8Var.c(new cz(this, im8Var, (byte) 8));
-                                    jm8Var = im8Var;
-                                }
-                            } else {
-                                View bqbVar = new bqb(context);
-                                cub.h(etb.d6, null, bqbVar);
-                                jm8Var = bqbVar;
-                            }
-                        } else {
-                            hm8 hm8Var = new hm8(this, context, z ? 1 : 0);
-                            hm8Var.e();
-                            cub.h(etb.d6, null, hm8Var);
-                            hm8Var.c(new cz(this, hm8Var, (byte) 7));
-                            jm8Var = hm8Var;
-                        }
-                    } else {
-                        View xpbVar = new xpb(context);
-                        cub.h(etb.d6, null, xpbVar);
-                        jm8Var = xpbVar;
-                    }
-                } else {
-                    jm8Var = new nqb(context);
-                }
-            } else {
-                jm8Var = new pha(context, (nm9) null);
-            }
-        } else {
-            View li5Var = new li5(this.c, etb.L6, 21, 15, false, null);
-            cub.h(etb.d6, null, li5Var);
-            jm8Var = li5Var;
-        }
-        return rw6.h(jm8Var, jm8Var, -1, -2);
+    public final void a(View view) {
+        super.a(view);
+        this.h = (em8) view;
     }
 
     @Override
-    public final void y(zc9 zc9Var) {
-        boolean z;
-        int i;
-        int i2;
-        int i3;
-        mm8 mm8Var = this.d;
-        boolean z2 = mm8Var.e0;
-        int i4 = zc9Var.f;
-        View view = zc9Var.a;
-        float f = 0.6f;
-        CharSequence charSequence = "";
-        float f2 = 1.0f;
-        if (i4 == 4) {
-            pm8 pm8Var = (pm8) view;
-            pm8Var.setTag(1);
-            bz bzVar = pm8Var.d;
-            CharSequence charSequence2 = mm8Var.F;
-            if (charSequence2 != null) {
-                charSequence = charSequence2;
-            }
-            if (z2) {
-                i3 = 2131743693;
-            } else {
-                i3 = 2131746162;
-            }
-            pm8Var.o(charSequence, ue6.M0(i3, null), false);
-            pm8Var.setTag(null);
-            pm8Var.setEnabled(!mm8Var.J);
-            bzVar.setEnabled(!mm8Var.J);
-            int i5 = etb.G6;
-            if (!mm8Var.J) {
-                f = 1.0f;
-            }
-            cub.Y(bzVar, cub.K(f, i5), mm8Var.getResourceProvider());
-            mm8Var.t0(zc9Var.b(), view);
-        } else if (i4 == 5) {
-            int b = zc9Var.b();
-            pm8 pm8Var2 = (pm8) view;
-            pm8Var2.setTag(1);
-            bz bzVar2 = pm8Var2.d;
-            int i6 = b - mm8Var.o0;
-            if (mm8Var.J && i6 < mm8Var.y) {
-                z = false;
-            } else {
-                z = true;
-            }
-            bzVar2.setEnabled(z);
-            int i7 = etb.G6;
-            if (z) {
-                f = 1.0f;
-            }
-            cub.Y(bzVar2, cub.K(f, i7), mm8Var.getResourceProvider());
-            CharSequence charSequence3 = mm8Var.w[i6];
-            if (z2) {
-                i = 2131743695;
-            } else {
-                i = 2131747488;
-            }
-            pm8Var2.o(charSequence3, ue6.M0(i, null), true);
-            pm8Var2.setTag(null);
-            ImageView imageView = pm8Var2.f;
-            if (imageView != null) {
-                if (z) {
-                    i2 = 0;
-                } else {
-                    i2 = 8;
-                }
-                imageView.setVisibility(i2);
-            }
-            ImageView imageView2 = pm8Var2.h;
-            if (imageView2 != null) {
-                if (!z) {
-                    f2 = 0.45f;
-                }
-                imageView2.setAlpha(f2);
-            }
-            if (!mm8Var.g0 && mm8Var.h0 == b) {
-                EditTextBoldCursor textView = pm8Var2.getTextView();
-                textView.requestFocus();
-                gl.F3(textView);
-                mm8Var.g0 = false;
-                mm8Var.h0 = -1;
-            }
-            mm8Var.t0(b, view);
-        } else if (i4 == 7) {
-            pm8 pm8Var3 = (pm8) view;
-            pm8Var3.setTag(1);
-            CharSequence charSequence4 = mm8Var.G;
-            if (charSequence4 != null) {
-                charSequence = charSequence4;
-            }
-            pm8Var3.o(charSequence, ue6.M0(2131754467, null), false);
-            pm8Var3.setTag(null);
-            mm8Var.t0(zc9Var.b(), view);
+    public final void b() {
+        super.b();
+        this.h = null;
+    }
+
+    @Override
+    public final void c(Canvas canvas, int i, int i2) {
+        float f = i;
+        float f2 = i2;
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(0.0f, 0.0f, f, f2);
+        imageReceiver.h(canvas, null);
+        sj2 sj2Var = this.f;
+        sj2Var.setBounds(0, 0, i, i2);
+        int w0 = xtb.w0(null, xtb.a7, false);
+        cn0 cn0Var = this.s;
+        int f3 = lo2.f(cn0Var.e, w0, 1073741824);
+        Paint paint = this.e;
+        paint.setColor(f3);
+        canvas.drawRoundRect(0.0f, 0.0f, f, f2, ol.M(7.0f), ol.M(7.0f), paint);
+        int f4 = lo2.f(cn0Var.e, xtb.w0(null, xtb.o7, false), -1);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        wp wpVar = this.c;
+        wpVar.getClass();
+        PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) wpVar.c;
+        if (porterDuffColorFilter == null || wpVar.b != f4 || ((PorterDuff.Mode) wpVar.d) != mode) {
+            porterDuffColorFilter = new PorterDuffColorFilter(f4, mode);
+            wpVar.c = porterDuffColorFilter;
+            wpVar.b = f4;
+            wpVar.d = mode;
+        }
+        Drawable drawable = this.d;
+        drawable.setColorFilter(porterDuffColorFilter);
+        ct3.e(this.d, f / 2.0f, f2 / 2.0f, ol.M(24.0f), ol.M(24.0f), 17);
+        cn0 cn0Var2 = this.r;
+        ct3.b(canvas, drawable, 1.0f - cn0Var2.e);
+        ct3.b(canvas, sj2Var, cn0Var2.e);
+    }
+
+    @Override
+    public final void invalidateDrawable(Drawable drawable) {
+        em8 em8Var = this.h;
+        if (em8Var != null) {
+            em8Var.invalidate();
         }
     }
 
     @Override
-    public final void z(zc9 zc9Var) {
-        int i = zc9Var.f;
-        if (i == 4 || i == 5) {
-            EditTextBoldCursor textView = ((pm8) zc9Var.a).getTextView();
-            if (textView.isFocused()) {
-                mm8 mm8Var = this.d;
-                if (mm8Var.d0) {
-                    dkb dkbVar = mm8Var.R;
-                    if (dkbVar != null) {
-                        dkbVar.f();
-                    }
-                    mm8Var.m0(true);
-                }
-                mm8Var.c0 = null;
-                textView.clearFocus();
-                gl.u1(textView);
-            }
-        }
+    public final void G(float f, int i) {
+    }
+
+    @Override
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+    }
+
+    @Override
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
     }
 }

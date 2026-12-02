@@ -1,47 +1,34 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class mh implements View.OnClickListener {
+import java.util.function.ToLongFunction;
+public final class mh implements ToLongFunction {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
 
-    public mh(m8 m8Var, ArrayList arrayList, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, e eVar, atb atbVar) {
-        this.a = (byte) 14;
-        this.c = m8Var;
-        this.d = arrayList;
-        this.e = tL_messages_stickerSet;
-        this.b = eVar;
-        this.f = atbVar;
+    public mh(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void onClick(android.view.View r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mh.onClick(android.view.View):void");
-    }
-
-    public mh(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-        this.f = obj5;
-    }
-
-    public mh(AtomicReference atomicReference, od0 od0Var, wn5 wn5Var, TLRPC.TL_forumTopic tL_forumTopic, e eVar) {
-        this.a = (byte) 1;
-        this.c = atomicReference;
-        this.d = od0Var;
-        this.e = wn5Var;
-        this.f = tL_forumTopic;
-        this.b = eVar;
+    public final long applyAsLong(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((t87) obj).Z0();
+            case 1:
+                return Long.parseLong((String) obj);
+            case 2:
+                return ((eu7) obj).e;
+            case 3:
+                return ((eu7) obj).e;
+            case 4:
+                t87 t87Var = ((m7b) obj).b;
+                if (t87Var == null) {
+                    return 0L;
+                }
+                return t87Var.k.date;
+            case 5:
+                return ((dzc) obj).I;
+            default:
+                return ((dzc) obj).J;
+        }
     }
 }

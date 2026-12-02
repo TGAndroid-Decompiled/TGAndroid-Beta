@@ -1,62 +1,31 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.io.Serializable;
-public final class zs0 implements y94, tpa, vpa, ed, thc {
-    public final mt0 a;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+public final class zs0 implements qic {
+    public final pd a;
+    public final Context b;
+    public final int c;
+    public final long d;
+    public final TLRPC.TL_messages_preparedInlineMessage e;
+    public final stb f;
+    public final zu0 g;
+    public final p h;
 
-    public zs0(mt0 mt0Var) {
-        this.a = mt0Var;
+    public zs0(pd pdVar, Context context, int i, long j, TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage, stb stbVar, zu0 zu0Var, p pVar) {
+        this.a = pdVar;
+        this.b = context;
+        this.c = i;
+        this.d = j;
+        this.e = tL_messages_preparedInlineMessage;
+        this.f = stbVar;
+        this.g = zu0Var;
+        this.h = pVar;
     }
 
     @Override
-    public final float b(RecyclerView recyclerView) {
-        return xpa.j(recyclerView);
-    }
-
-    @Override
-    public final int c() {
-        return this.a.n;
-    }
-
-    @Override
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.v0((hdc) obj);
-    }
-
-    @Override
-    public final RecyclerView i(View view) {
-        mt0 mt0Var = this.a;
-        if (mt0Var.a) {
-            return ((lt0) view).c;
-        }
-        mt0Var.L.getClass();
-        return ((j4b) view).a;
-    }
-
-    @Override
-    public final void p(RecyclerView recyclerView) {
-        nm9.d(recyclerView);
-    }
-
-    @Override
-    public final void r(hd hdVar, int i) {
-        mt0 mt0Var = this.a;
-        mt0Var.getClass();
-        mt0Var.presentFragment(new ucc(6, null));
-    }
-
-    @Override
-    public final void v(int i, float f, float f2, z94 z94Var) {
-        this.a.y0();
-    }
-
-    @Override
-    public final void D(float f, int i) {
+    public final void a(Object obj) {
+        this.a.dismiss();
+        new jt0(this.b, this.c, this.d, this.e, null, (TLRPC.WebPage) obj, this.f, this.g, this.h).show();
     }
 }

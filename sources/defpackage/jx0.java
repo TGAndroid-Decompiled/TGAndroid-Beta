@@ -1,60 +1,88 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.VibrationEffect;
-import android.os.Vibrator;
-import org.telegram.messenger.a;
-public enum jx0 {
-    IMPACT_LIGHT(new long[]{7}, new int[]{65}, new long[]{60}),
-    IMPACT_MEDIUM(new long[]{7}, new int[]{145}, new long[]{70}),
-    IMPACT_HEAVY(new long[]{7}, new int[]{255}, new long[]{80}),
-    IMPACT_RIGID(new long[]{3}, new int[]{225}, new long[]{50}),
-    IMPACT_SOFT(new long[]{10}, new int[]{175}, new long[]{55}),
-    NOTIFICATION_ERROR(new long[]{14, 48, 14, 48, 14, 48, 20}, new int[]{200, 0, 200, 0, 255, 0, 145}, new long[]{40, 60, 40, 60, 65, 60, 40}),
-    NOTIFICATION_SUCCESS(new long[]{14, 65, 14}, new int[]{175, 0, 255}, new long[]{50, 60, 65}),
-    NOTIFICATION_WARNING(new long[]{14, 64, 14}, new int[]{225, 0, 175}, new long[]{65, 60, 40}),
-    SELECTION_CHANGE(new long[]{1}, new int[]{65}, new long[]{30}),
-    APP_ERROR(new long[]{30, 10, 150, 10}, new int[]{0, 100, 0, 100}, new long[]{40, 60, 40, 60, 65, 60, 40});
-    
-    public final long[] a;
-    public final int[] b;
-    public final long[] c;
-    public Object d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+public final class jx0 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final Object d;
 
-    jx0(long[] jArr, int[] iArr, long[] jArr2) {
-        this.a = jArr;
-        this.b = iArr;
-        this.c = jArr2;
+    public jx0(Object obj, int i, int i2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = i;
+        this.c = i2;
     }
 
-    public final void a() {
-        long[] jArr = this.c;
-        if (Build.VERSION.SDK_INT >= 26) {
-            Vibrator vibrator = gl.J;
-            if (vibrator == null) {
-                vibrator = (Vibrator) a.b.getSystemService("vibrator");
-                gl.J = vibrator;
-            }
-            Vibrator vibrator2 = vibrator;
-            if (this.d == null) {
-                if (vibrator2 == null) {
-                    vibrator2 = (Vibrator) a.b.getSystemService("vibrator");
-                    gl.J = vibrator2;
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        sc9 adapter;
+        byte b = this.a;
+        Object obj = this.d;
+        int i2 = this.c;
+        int i3 = this.b;
+        switch (b) {
+            case 0:
+                ux0 ux0Var = (ux0) obj;
+                ux0Var.T = lo2.f(1.0f, i3, i2);
+                ux0Var.i();
+                return;
+            case 1:
+                jd5 jd5Var = (jd5) obj;
+                jd5Var.M = i3;
+                jd5Var.N = i2;
+                jd5Var.G.setColorFilter(new PorterDuffColorFilter(jd5Var.M, PorterDuff.Mode.MULTIPLY));
+                jd5Var.F.setColor(jd5Var.M);
+                jd5Var.r.setColor(jd5Var.N);
+                jd5Var.K.d(lo2.o(jd5Var.N, 38));
+                return;
+            case 2:
+                fe5 fe5Var = (fe5) obj;
+                fe5Var.B0 = i3;
+                fe5Var.C0 = i3;
+                fe5Var.D0 = i2;
+                fe5Var.T.setColor(i2);
+                if (fe5Var.S > 0.0f) {
+                    fe5Var.invalidate();
+                    return;
                 }
-                if (!vibrator2.hasAmplitudeControl()) {
-                    this.d = VibrationEffect.createWaveform(jArr, -1);
-                } else {
-                    this.d = VibrationEffect.createWaveform(this.a, this.b, -1);
+                return;
+            case 3:
+                uoa uoaVar = (uoa) obj;
+                ona[] onaVarArr = uoaVar.n0;
+                uoaVar.M1.e();
+                uoaVar.r1 = false;
+                int[] iArr = uoaVar.p1;
+                iArr[i3] = i2;
+                for (int i4 = 0; i4 < onaVarArr.length; i4++) {
+                    ona onaVar = onaVarArr[i4];
+                    if (onaVar != null && onaVar.h != null && (((i = onaVar.F) == 0 || uoa.j0(i)) && (adapter = onaVarArr[i4].h.getAdapter()) != null)) {
+                        int b2 = adapter.b();
+                        if (i4 == 0) {
+                            uoaVar.w1[0].g(false);
+                        }
+                        onaVarArr[i4].x.x1(iArr[i3]);
+                        onaVarArr[i4].h.c0();
+                        if (adapter.b() == b2) {
+                            ol.W3(onaVarArr[i4].h);
+                        } else {
+                            adapter.f();
+                        }
+                        onaVarArr[i4].n.setVisibility(8);
+                    }
                 }
-            }
-            vibrator.vibrate((VibrationEffect) this.d);
-            return;
+                uoaVar.e1();
+                return;
+            default:
+                if (i3 != i2) {
+                    ((ohb) obj).Q(i3, i2);
+                    return;
+                }
+                return;
         }
-        Vibrator vibrator3 = gl.J;
-        if (vibrator3 == null) {
-            vibrator3 = (Vibrator) a.b.getSystemService("vibrator");
-            gl.J = vibrator3;
-        }
-        vibrator3.vibrate(jArr, -1);
     }
 }

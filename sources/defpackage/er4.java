@@ -1,14 +1,17 @@
 package defpackage;
+public final class er4 extends ka9 {
+    public static final er4 c;
 
-import android.view.View;
-public final class er4 {
-    public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public Object f;
-    public Object g;
-    public Object h;
-    public View i;
+    static {
+        ?? exc = new Exception();
+        c = exc;
+        exc.setStackTrace(ka9.b);
+    }
+
+    public static er4 a() {
+        if (ka9.a) {
+            return new Exception();
+        }
+        return c;
+    }
 }

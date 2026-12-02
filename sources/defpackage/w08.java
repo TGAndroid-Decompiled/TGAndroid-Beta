@@ -3,30 +3,65 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ViewGroup;
-public final class w08 extends oz7 {
-    private Path o3;
-    public final zfb p3;
+public final class w08 extends mc9 implements as7 {
+    private Path f3;
+    public lv2 g3;
 
-    public w08(zfb zfbVar, Context context) {
-        super(context);
-        this.p3 = zfbVar;
-        this.o3 = new Path();
+    public w08(Context context) {
+        super(context, null);
+        this.f3 = new Path();
+        setWillNotDraw(false);
+        setLayoutManager(new v86());
+        setAdapter(new sc9());
+        setPadding(0, ol.M(8.0f), 0, ol.M(8.0f));
+        setClipToPadding(false);
+    }
+
+    @Override
+    public final Integer a1(int i) {
+        return 285212671;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == es7.F5) {
+            getAdapter().f();
+        }
     }
 
     @Override
     public final void draw(Canvas canvas) {
-        ViewGroup barView;
-        zfb zfbVar = this.p3;
-        barView = zfbVar.getBarView();
-        RectF rectF = gl.P;
-        rectF.set(gl.V1(zfbVar.t1, barView.getLeft() - getLeft(), 0), gl.V1(zfbVar.t1, barView.getTop() - getTop(), 0), gl.V1(zfbVar.t1, barView.getRight() - getLeft(), getWidth()), gl.V1(zfbVar.t1, barView.getBottom() - getTop(), getHeight()));
-        this.o3.rewind();
-        this.o3.addRoundRect(rectF, gl.M(32.0f), gl.M(32.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.o3);
+        lv2 lv2Var = this.g3;
+        if (lv2Var != null) {
+            lv2Var.accept(this.f3);
+            canvas.save();
+            canvas.clipPath(this.f3);
+        }
         super.draw(canvas);
-        canvas.restore();
+        if (this.g3 != null) {
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        es7.e().b(this, es7.F5);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        es7.e().n(this, es7.F5);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, op8.E(16.0f, ol.M(48.0f) * Math.min(u08.a().size(), 6), 1073741824));
+    }
+
+    public void setMaskProvider(lv2 lv2Var) {
+        this.g3 = lv2Var;
+        invalidate();
     }
 }

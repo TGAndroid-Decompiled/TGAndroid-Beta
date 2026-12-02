@@ -1,131 +1,100 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class bo2 implements qy2, Serializable {
-    public final qy2 a;
-    public final oy2 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.MotionEvent;
+import android.view.View;
+public final class bo2 extends View {
+    public final Paint a;
+    public final Paint b;
+    public float c;
+    public final jo2 d;
 
-    public bo2(oy2 oy2Var, qy2 qy2Var) {
-        qy2Var.getClass();
-        this.a = qy2Var;
-        this.b = oy2Var;
+    public bo2(jo2 jo2Var, Context context) {
+        super(context);
+        this.d = jo2Var;
+        this.a = new Paint(1);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.FILL_AND_STROKE);
+        paint.setStrokeWidth(ol.M(3.0f));
     }
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        if (this != obj) {
-            if (obj instanceof bo2) {
-                bo2 bo2Var = (bo2) obj;
-                int i = 2;
-                bo2 bo2Var2 = bo2Var;
-                int i2 = 2;
-                while (true) {
-                    qy2 qy2Var = bo2Var2.a;
-                    if (qy2Var instanceof bo2) {
-                        bo2Var2 = (bo2) qy2Var;
-                    } else {
-                        bo2Var2 = null;
-                    }
-                    if (bo2Var2 == null) {
-                        break;
-                    }
-                    i2++;
-                }
-                bo2 bo2Var3 = this;
-                while (true) {
-                    qy2 qy2Var2 = bo2Var3.a;
-                    if (qy2Var2 instanceof bo2) {
-                        bo2Var3 = (bo2) qy2Var2;
-                    } else {
-                        bo2Var3 = null;
-                    }
-                    if (bo2Var3 == null) {
-                        break;
-                    }
-                    i++;
-                }
-                if (i2 == i) {
-                    while (true) {
-                        oy2 oy2Var = this.b;
-                        if (!uu5.a(bo2Var.get(oy2Var.getKey()), oy2Var)) {
-                            z = false;
-                            break;
-                        }
-                        qy2 qy2Var3 = this.a;
-                        if (qy2Var3 instanceof bo2) {
-                            this = (bo2) qy2Var3;
-                        } else {
-                            qy2Var3.getClass();
-                            oy2 oy2Var2 = (oy2) qy2Var3;
-                            z = uu5.a(bo2Var.get(oy2Var2.getKey()), oy2Var2);
-                            break;
-                        }
-                    }
-                    if (z) {
-                        return true;
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
+    public final void a() {
+        this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{0, this.d.l1}, (float[]) null, Shader.TileMode.CLAMP));
+    }
+
+    public final void b(float f) {
+        float M = ol.M(6.0f);
+        float a = zze.a(((f - M) + (ol.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
+        this.c = a;
+        jo2 jo2Var = this.d;
+        jo2Var.z0(lo2.o(jo2Var.l1, (int) (a * 255.0f)), 1);
+        invalidate();
     }
 
     @Override
-    public final Object fold(Object obj, gu4 gu4Var) {
-        return gu4Var.invoke(this.a.fold(obj, gu4Var), this.b);
+    public final void onDraw(Canvas canvas) {
+        Path path;
+        Path path2;
+        Path path3;
+        super.onDraw(canvas);
+        float height = getHeight() / 2.0f;
+        float M = ol.M(6.0f);
+        RectF rectF = ol.P;
+        float f = height - M;
+        float f2 = height + M;
+        rectF.set(M, f, getWidth() - M, f2);
+        canvas.save();
+        jo2 jo2Var = this.d;
+        path = jo2Var.k1;
+        path.rewind();
+        path2 = jo2Var.k1;
+        path2.addRoundRect(rectF, ol.M(16.0f), ol.M(16.0f), Path.Direction.CW);
+        path3 = jo2Var.k1;
+        canvas.clipPath(path3);
+        e08.G1(canvas, rectF, ol.M(6.0f));
+        canvas.restore();
+        rectF.set(M, f, getWidth() - M, f2);
+        canvas.drawRoundRect(rectF, ol.M(16.0f), ol.M(16.0f), this.a);
+        float M2 = ol.M(13.0f);
+        Paint paint = this.b;
+        float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
+        float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * this.c) + M) - strokeWidth);
+        canvas.drawCircle(max, height, M2, paint);
+        e08.H1(max, height, strokeWidth, lo2.o(jo2Var.l1, (int) (this.c * 255.0f)), canvas);
     }
 
     @Override
-    public final oy2 get(py2 py2Var) {
-        py2Var.getClass();
-        while (true) {
-            oy2 oy2Var = this.b.get(py2Var);
-            if (oy2Var != null) {
-                return oy2Var;
-            }
-            qy2 qy2Var = this.a;
-            if (qy2Var instanceof bo2) {
-                this = (bo2) qy2Var;
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        a();
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked != 0) {
+            if (actionMasked != 1) {
+                if (actionMasked != 2) {
+                    if (actionMasked == 3) {
+                        getParent().requestDisallowInterceptTouchEvent(false);
+                    }
+                }
             } else {
-                return qy2Var.get(py2Var);
+                b(motionEvent.getX());
+                getParent().requestDisallowInterceptTouchEvent(false);
             }
+            return true;
         }
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + this.a.hashCode();
-    }
-
-    @Override
-    public final qy2 minusKey(py2 py2Var) {
-        py2Var.getClass();
-        oy2 oy2Var = this.b;
-        oy2 oy2Var2 = oy2Var.get(py2Var);
-        qy2 qy2Var = this.a;
-        if (oy2Var2 != null) {
-            return qy2Var;
-        }
-        qy2 minusKey = qy2Var.minusKey(py2Var);
-        if (minusKey == qy2Var) {
-            return this;
-        }
-        if (minusKey == c44.a) {
-            return oy2Var;
-        }
-        return new bo2(oy2Var, minusKey);
-    }
-
-    @Override
-    public final qy2 plus(qy2 qy2Var) {
-        qy2Var.getClass();
-        if (qy2Var == c44.a) {
-            return this;
-        }
-        return (qy2) qy2Var.fold(this, new ao2((byte) 1));
-    }
-
-    public final String toString() {
-        return "[" + ((String) fold("", new ao2((byte) 0))) + ']';
+        getParent().requestDisallowInterceptTouchEvent(true);
+        b(motionEvent.getX());
+        return true;
     }
 }

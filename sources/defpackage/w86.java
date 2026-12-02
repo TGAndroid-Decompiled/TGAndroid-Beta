@@ -1,50 +1,174 @@
 package defpackage;
 
 import android.content.Context;
-import android.text.Editable;
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
-public final class w86 extends hv3 {
-    public boolean F;
-    public final y86 G;
+import android.graphics.PointF;
+import android.util.DisplayMetrics;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
+public class w86 extends ld9 {
+    public static final boolean q;
+    public PointF k;
+    public final DisplayMetrics l;
+    public float n;
+    public final LinearInterpolator i = new LinearInterpolator();
+    public final DecelerateInterpolator j = new DecelerateInterpolator();
+    public boolean m = false;
+    public int o = 0;
+    public int p = 0;
 
-    public w86(y86 y86Var, Context context, String str, atb atbVar) {
-        super(context, str, false, false, -1, atbVar);
-        this.G = y86Var;
+    static {
+        boolean z = d21.a;
+        q = true;
+    }
+
+    public w86(Context context) {
+        this.l = context.getResources().getDisplayMetrics();
     }
 
     @Override
-    public final void b(Editable editable) {
-        int i;
-        int i2;
-        if (this.F) {
+    public final void d(int i, int i2, kd9 kd9Var) {
+        PointF pointF;
+        if (this.b.y.r() == 0) {
+            h();
+        } else if (q && (pointF = this.k) != null && (pointF.x * i < 0.0f || pointF.y * i2 < 0.0f)) {
+            knb.g("Scroll happened in the opposite direction of the target. Some calculations are wrong");
+        } else {
+            int i3 = this.o;
+            int i4 = i3 - i;
+            int i5 = 0;
+            if (i3 * i4 <= 0) {
+                i4 = 0;
+            }
+            this.o = i4;
+            int i6 = this.p;
+            int i7 = i6 - i2;
+            if (i6 * i7 > 0) {
+                i5 = i7;
+            }
+            this.p = i5;
+            if (i4 == 0 && i5 == 0) {
+                q(kd9Var);
+            }
+        }
+    }
+
+    @Override
+    public final void f() {
+        this.p = 0;
+        this.o = 0;
+        this.k = null;
+    }
+
+    @Override
+    public void g(View view, kd9 kd9Var) {
+        int j = j(o(), view);
+        int k = k(p(), view);
+        int m = m((int) Math.sqrt((k * k) + (j * j)));
+        if (m > 0) {
+            kd9Var.b(-j, -k, m, this.j);
+        }
+    }
+
+    public int i(int i, int i2, int i3, int i4, int i5) {
+        if (i5 != -1) {
+            if (i5 != 0) {
+                if (i5 == 1) {
+                    return i4 - i2;
+                }
+                of6.i("snap preference should be one of the constants defined in SmoothScroller, starting with SNAP_");
+                return 0;
+            }
+            int i6 = i3 - i;
+            if (i6 > 0) {
+                return i6;
+            }
+            int i7 = i4 - i2;
+            if (i7 < 0) {
+                return i7;
+            }
+            return 0;
+        }
+        return i3 - i;
+    }
+
+    public final int j(int i, View view) {
+        ad9 ad9Var = this.c;
+        if (ad9Var != null && ad9Var.d()) {
+            bd9 bd9Var = (bd9) view.getLayoutParams();
+            return i(ad9.w(view) - ((ViewGroup.MarginLayoutParams) bd9Var).leftMargin, ad9.x(view) + ((ViewGroup.MarginLayoutParams) bd9Var).rightMargin, ad9Var.C(), ad9Var.m - ad9Var.D(), i);
+        }
+        return 0;
+    }
+
+    public int k(int i, View view) {
+        ad9 ad9Var = this.c;
+        if (ad9Var != null && ad9Var.e()) {
+            bd9 bd9Var = (bd9) view.getLayoutParams();
+            return i(ad9.y(view) - ((ViewGroup.MarginLayoutParams) bd9Var).topMargin, ad9.v(view) + ((ViewGroup.MarginLayoutParams) bd9Var).bottomMargin, ad9Var.E(), ad9Var.n - ad9Var.B(), i);
+        }
+        return 0;
+    }
+
+    public float l(DisplayMetrics displayMetrics) {
+        return 25.0f / displayMetrics.densityDpi;
+    }
+
+    public int m(int i) {
+        return (int) Math.ceil(n(i) / 0.3356d);
+    }
+
+    public int n(int i) {
+        float abs = Math.abs(i);
+        if (!this.m) {
+            this.n = l(this.l);
+            this.m = true;
+        }
+        return (int) Math.ceil(abs * this.n);
+    }
+
+    public final int o() {
+        PointF pointF = this.k;
+        if (pointF != null) {
+            float f = pointF.x;
+            if (f != 0.0f) {
+                if (f > 0.0f) {
+                    return 1;
+                }
+                return -1;
+            }
+            return 0;
+        }
+        return 0;
+    }
+
+    public int p() {
+        PointF pointF = this.k;
+        if (pointF != null) {
+            float f = pointF.y;
+            if (f != 0.0f) {
+                if (f > 0.0f) {
+                    return 1;
+                }
+                return -1;
+            }
+            return 0;
+        }
+        return 0;
+    }
+
+    public void q(kd9 kd9Var) {
+        PointF a = a(this.a);
+        if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
+            ld9.b(a);
+            this.k = a;
+            this.o = (int) (a.x * 10000.0f);
+            this.p = (int) (a.y * 10000.0f);
+            kd9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.i);
             return;
         }
-        if (TextUtils.isEmpty(editable)) {
-            this.G.s.setText("");
-            return;
-        }
-        try {
-            long parseLong = Long.parseLong(editable.toString());
-            if (parseLong > this.G.getMessagesController().l4.I2.f()) {
-                this.F = true;
-                parseLong = this.G.getMessagesController().l4.I2.f();
-                setText(Long.toString(parseLong));
-                this.F = false;
-            }
-            y86 y86Var = this.G;
-            TextView textView = y86Var.s;
-            if (y86Var.getConnectionsManager().isTestBackend()) {
-                i = 2131745866;
-            } else {
-                i = 2131745869;
-            }
-            ni0 h = ni0.h();
-            i2 = ((e) this.G).currentAccount;
-            textView.setText(ue6.a0(null, null, i, h.e((long) ((parseLong / 1000.0d) * fg7.s1(i2).l4.B3.i), "USD")));
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
+        kd9Var.d = this.a;
+        h();
     }
 }

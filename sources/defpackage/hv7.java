@@ -1,3 +1,4 @@
 package defpackage;
-public interface hv7 extends t44 {
+public interface hv7 {
+    int a();
 }

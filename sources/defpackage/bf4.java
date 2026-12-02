@@ -1,37 +1,116 @@
 package defpackage;
 
+import j$.util.concurrent.ConcurrentHashMap;
 import java.io.File;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class bf4 implements vk2 {
-    public final File a;
-    public final qda b;
-    public final nu5 c;
-    public final xe4 d;
-    public final AtomicBoolean e;
-    public final jn7 f;
+import java.io.IOException;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.messenger.a;
+public final class bf4 {
+    public uq3 a;
+    public final int b;
+    public SQLiteDatabase c;
+    public File d;
+    public File e;
+    public final ConcurrentHashMap f = new ConcurrentHashMap();
+    public final af4 g = new Object();
+    public boolean h;
 
-    public bf4(File file, qda qdaVar, nu5 nu5Var, xe4 xe4Var) {
-        qdaVar.getClass();
-        nu5Var.getClass();
-        this.a = file;
-        this.b = qdaVar;
-        this.c = nu5Var;
-        this.d = xe4Var;
-        this.e = new AtomicBoolean(false);
-        this.f = new jn7();
+    public bf4(int i) {
+        this.b = i;
     }
 
-    public final java.lang.Object a(defpackage.d93 r8, defpackage.ey2 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bf4.a(d93, ey2):java.lang.Object");
+    public final void a() {
+        File h = a.h();
+        int i = this.b;
+        if (i != 0) {
+            File file = new File(h, jg4.n(i, "account", "/"));
+            file.mkdirs();
+            h = file;
+        }
+        File file2 = new File(h, "file_to_path_backup.db");
+        try {
+            ol.E(this.d, file2);
+            ve4.b("file db backup created " + file2.getAbsolutePath());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
-    public final java.lang.Object b(defpackage.t93 r10, defpackage.ey2 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bf4.b(t93, ey2):java.lang.Object");
+    public final void b(int r10, boolean r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bf4.b(int, boolean):void");
     }
 
-    @Override
-    public final void close() {
-        this.e.set(true);
-        this.d.invoke();
+    public final void c() {
+        if (!this.h) {
+            if (!ro7.a) {
+                int i = 0;
+                while (!ro7.a) {
+                    try {
+                        Thread.sleep(1000L);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                    i++;
+                    if (i > 5) {
+                        break;
+                    }
+                }
+            }
+            b(0, false);
+            this.h = true;
+        }
+    }
+
+    public final void d() {
+        if (this.a == null) {
+            synchronized (this) {
+                if (this.a == null) {
+                    uq3 uq3Var = new uq3("files_database_queue_" + this.b);
+                    this.a = uq3Var;
+                    uq3Var.setPriority(10);
+                }
+            }
+        }
+    }
+
+    public final defpackage.af4 e(java.io.File r10, defpackage.af4 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bf4.e(java.io.File, af4):af4");
+    }
+
+    public final java.lang.String f(final int r22, final int r23, final long r24, boolean r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bf4.f(int, int, long, boolean):java.lang.String");
+    }
+
+    public final void g(int i) {
+        if (i == 1) {
+            wt2.x(this.c, "CREATE INDEX IF NOT EXISTS path_in_paths ON paths(path);");
+            wt2.x(this.c, "PRAGMA user_version = 2");
+            i = 2;
+        }
+        if (i == 2) {
+            wt2.x(this.c, "CREATE TABLE paths_by_dialog_id(path TEXT PRIMARY KEY, dialog_id INTEGER);");
+            wt2.x(this.c, "PRAGMA user_version = 3");
+            i = 3;
+        }
+        if (i == 3) {
+            wt2.x(this.c, "ALTER TABLE paths_by_dialog_id ADD COLUMN message_id INTEGER default 0");
+            wt2.x(this.c, "ALTER TABLE paths_by_dialog_id ADD COLUMN message_type INTEGER default 0");
+            wt2.x(this.c, "PRAGMA user_version = 4");
+            i = 4;
+        }
+        if (i != 4 && i != 5 && i != 6) {
+            return;
+        }
+        try {
+            this.c.executeFast("ALTER TABLE paths ADD COLUMN flags INTEGER default 0").stepThis().dispose();
+        } catch (Throwable th) {
+            ve4.g(th, true);
+        }
+        wt2.x(this.c, "PRAGMA user_version = 7");
+    }
+
+    public final void h(Runnable runnable) {
+        d();
+        this.a.c(runnable);
     }
 }

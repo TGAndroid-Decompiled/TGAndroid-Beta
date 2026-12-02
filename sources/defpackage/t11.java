@@ -1,44 +1,60 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.style.LeadingMarginSpan;
-public final class t11 implements LeadingMarginSpan {
-    public final int a;
-    public final int b;
+import java.util.Arrays;
+import java.util.List;
+public abstract class t11 {
+    public static final List a = Arrays.asList(new Object(), new Object(), new Object(), new Object(), new Object(), new Object());
 
-    public t11(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public float a() {
+        return 0.85f;
     }
 
-    @Override
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
-        int i8;
-        if (((Spanned) charSequence).getSpanStart(this) == i6) {
-            Paint.Style style = paint.getStyle();
-            int color = paint.getColor();
-            paint.setColor(-11491093);
-            paint.setStyle(Paint.Style.FILL);
-            if (layout != null) {
-                if (layout.getLineForOffset(i6) != layout.getLineCount() - 1) {
-                    i8 = (int) layout.getSpacingAdd();
-                } else {
-                    i8 = 0;
+    public int b() {
+        return -16777216;
+    }
+
+    public float c() {
+        return 0.25f;
+    }
+
+    public int d() {
+        return 2131624128;
+    }
+
+    public float e() {
+        return 1.0f;
+    }
+
+    public float f() {
+        return 0.4f;
+    }
+
+    public float g() {
+        return 1.0f;
+    }
+
+    public String h(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
                 }
-                i5 -= i8;
+                return "brush";
             }
-            int i9 = this.b;
-            canvas.drawCircle((i2 * i9) + i, (i3 + i5) / 2.0f, i9, paint);
-            paint.setColor(color);
-            paint.setStyle(style);
+            return "compositeWithMask";
         }
+        return "blitWithMask";
     }
 
-    @Override
-    public final int getLeadingMargin(boolean z) {
-        return (this.b << 1) + this.a;
+    public float i() {
+        return 1.0f;
+    }
+
+    public float j() {
+        return 0.15f;
+    }
+
+    public int k() {
+        return 2131232531;
     }
 }

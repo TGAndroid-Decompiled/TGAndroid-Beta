@@ -1,102 +1,53 @@
 package defpackage;
 
-import java.io.Closeable;
-import java.nio.channels.WritableByteChannel;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.NoSuchElementException;
-public abstract class jh0 implements uw2, Iterator, Closeable {
-    public static final ih0 c = new z1("eof ");
-    public cz0 a;
-    public ArrayList b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.widget.FrameLayout;
+public abstract class jh0 extends FrameLayout implements uz7 {
+    public final stb a;
+    public final mc9 b;
+    public final v86 c;
 
-    static {
-        nh6.a(jh0.class);
+    public jh0(Context context, stb stbVar) {
+        super(context);
+        this.a = stbVar;
+        mc9 mc9Var = new mc9(context, stbVar);
+        this.b = mc9Var;
+        mc9Var.setNestedScrollingEnabled(true);
+        mc9Var.setAdapter(a());
+        v86 v86Var = new v86(1, false);
+        this.c = v86Var;
+        mc9Var.setLayoutManager(v86Var);
+        mc9Var.setClipToPadding(false);
+        addView(mc9Var, tye.c(-1.0f, -1));
     }
 
-    public final void a(cz0 cz0Var) {
-        if (cz0Var != null) {
-            this.b = new ArrayList(this.b);
-            cz0Var.setParent(this);
-            this.b.add(cz0Var);
-        }
-    }
-
-    public final long b() {
-        long j = 0;
-        for (int i = 0; i < this.b.size(); i++) {
-            j += ((cz0) this.b.get(i)).getSize();
-        }
-        return j;
-    }
-
-    public final void c(WritableByteChannel writableByteChannel) {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((cz0) obj).getBox(writableByteChannel);
-        }
+    public sc9 a() {
+        return new ly0(this, (byte) 2);
     }
 
     @Override
-    public final void close() {
-        throw null;
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        Paint U0 = xtb.U0("paintDivider", this.a);
+        if (U0 == null) {
+            U0 = xtb.j0;
+        }
+        canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, U0);
     }
 
     @Override
-    public final boolean hasNext() {
-        cz0 cz0Var = this.a;
-        ih0 ih0Var = c;
-        if (cz0Var == ih0Var) {
-            return false;
-        }
-        if (cz0Var != null) {
-            return true;
-        }
-        try {
-            if (cz0Var != null && cz0Var != ih0Var) {
-                this.a = cz0Var;
-                return true;
+    public void setOffset(float f) {
+        if (Math.abs(f / getMeasuredWidth()) == 1.0f) {
+            mc9 mc9Var = this.b;
+            if (mc9Var.L(0) == null || mc9Var.L(0).a.getTop() != mc9Var.getPaddingTop()) {
+                mc9Var.z0(0);
             }
-            this.a = ih0Var;
-            throw new NoSuchElementException();
-        } catch (NoSuchElementException unused) {
-            this.a = ih0Var;
-            return false;
         }
     }
 
-    @Override
-    public final Object next() {
-        cz0 cz0Var = this.a;
-        ih0 ih0Var = c;
-        if (cz0Var != null && cz0Var != ih0Var) {
-            this.a = null;
-            return cz0Var;
-        }
-        this.a = ih0Var;
-        a95.m();
-        return null;
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException();
-    }
-
-    public String toString() {
-        StringBuilder sb = new StringBuilder(getClass().getSimpleName());
-        sb.append("[");
-        for (int i = 0; i < this.b.size(); i++) {
-            if (i > 0) {
-                sb.append(";");
-            }
-            sb.append(((cz0) this.b.get(i)).toString());
-        }
-        sb.append("]");
-        return sb.toString();
+    public void setTopOffset(int i) {
+        this.b.setPadding(0, i, 0, 0);
     }
 }

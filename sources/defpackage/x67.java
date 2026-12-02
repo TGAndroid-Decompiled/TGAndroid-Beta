@@ -1,24 +1,20 @@
 package defpackage;
 
-import android.graphics.Path;
-import android.graphics.Rect;
-public final class x67 {
-    Path a = new Path();
-    public final Rect b = new Rect();
-    public boolean c;
-    public boolean d;
+import android.content.Context;
+public interface x67 {
+    boolean b(wjb wjbVar);
 
-    public final boolean a(Rect rect, boolean z, boolean z2) {
-        boolean z3;
-        Rect rect2 = this.b;
-        if (!rect2.isEmpty() && rect2.top == rect.top && rect2.bottom == rect.bottom && rect2.right == rect.right && rect2.left == rect.left && this.c == z2 && this.d == z && z2 && z) {
-            z3 = false;
-        } else {
-            z3 = true;
-        }
-        this.c = z2;
-        this.d = z;
-        rect2.set(rect);
-        return z3;
-    }
+    boolean c();
+
+    boolean d(h67 h67Var);
+
+    void f(d67 d67Var, boolean z);
+
+    void g(w67 w67Var);
+
+    boolean i(h67 h67Var);
+
+    void j();
+
+    void k(Context context, d67 d67Var);
 }

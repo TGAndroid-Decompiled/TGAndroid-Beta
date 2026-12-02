@@ -1,37 +1,45 @@
 package defpackage;
-
-import android.os.Build;
-import java.io.File;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.attribute.FileAttribute;
 public final class hl4 {
-    public static u93 a(qda qdaVar, bc9 bc9Var, by2 by2Var, qt4 qt4Var) {
-        f44 f44Var = f44.a;
-        try {
-            System.loadLibrary("datastore_shared_counter");
-            return new u93(new ye4(qdaVar, new r93(by2Var, (byte) 1), qt4Var), wm2.a(new wi1(f44Var, null, (byte) 3)), bc9Var, by2Var);
-        } catch (SecurityException | UnsatisfiedLinkError unused) {
-            return new u93(new ye4(qdaVar, we4.c, qt4Var), wm2.a(new wi1(f44Var, null, (byte) 3)), bc9Var, by2Var);
-        }
+    public final String a;
+    public final String b;
+
+    public hl4(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    public static void b(File file) {
-        File parentFile = file.getParentFile();
-        if (parentFile != null) {
-            if (parentFile.exists() && !parentFile.isDirectory() && uu5.a(parentFile.getName(), "firebaseSessions") && !parentFile.delete()) {
-                ag.f(parentFile, "Failed to delete conflicting file: ");
-            } else if (!parentFile.isDirectory()) {
-                if (Build.VERSION.SDK_INT >= 26) {
-                    try {
-                        Files.createDirectories(parentFile.toPath(), new FileAttribute[0]);
-                    } catch (Exception e) {
-                        throw new IOException("Failed to create directory: " + parentFile, e);
-                    }
-                } else if (!parentFile.mkdirs() && !parentFile.isDirectory()) {
-                    ag.f(parentFile, "Failed to create directory: ");
-                }
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof hl4)) {
+            return false;
+        }
+        hl4 hl4Var = (hl4) obj;
+        if (pv5.a(this.a, hl4Var.a) && pv5.a(this.b, hl4Var.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        String str = this.a;
+        if (str == null) {
+            hashCode = 0;
+        } else {
+            hashCode = str.hashCode();
+        }
+        int i2 = hashCode * 31;
+        String str2 = this.b;
+        if (str2 != null) {
+            i = str2.hashCode();
+        }
+        return i2 + i;
+    }
+
+    public final String toString() {
+        return "FirebaseInstallationId(fid=" + this.a + ", authToken=" + this.b + ')';
     }
 }

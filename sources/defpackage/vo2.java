@@ -1,26 +1,31 @@
 package defpackage;
-public final class vo2 implements Runnable {
-    public final byte a;
-    public final ap2 b;
 
-    public vo2(ap2 ap2Var, byte b) {
-        this.a = b;
-        this.b = ap2Var;
+import android.content.res.Resources;
+import android.graphics.drawable.AdaptiveIconDrawable;
+import android.os.Build;
+import android.os.SystemClock;
+import android.util.Log;
+import java.util.concurrent.atomic.AtomicInteger;
+public abstract class vo2 {
+    public static final AtomicInteger a = new AtomicInteger((int) SystemClock.elapsedRealtime());
+
+    public static defpackage.n17 a(com.google.firebase.messaging.FirebaseMessagingService r18, defpackage.lx6 r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vo2.a(com.google.firebase.messaging.FirebaseMessagingService, lx6):n17");
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ap2 ap2Var = this.b;
-        switch (b) {
-            case 0:
-                ap2Var.b0();
-                return;
-            default:
-                or7 notificationCenter = ap2Var.getNotificationCenter();
-                int i = fg7.s5;
-                notificationCenter.k(2, 8192);
-                return;
+    public static boolean b(Resources resources, int i) {
+        if (Build.VERSION.SDK_INT != 26) {
+            return true;
+        }
+        try {
+            if (!(resources.getDrawable(i, null) instanceof AdaptiveIconDrawable)) {
+                return true;
+            }
+            Log.e("FirebaseMessaging", "Adaptive icons cannot be used in notifications. Ignoring icon id: " + i);
+            return false;
+        } catch (Resources.NotFoundException unused) {
+            Log.e("FirebaseMessaging", "Couldn't find resource " + i + ", treating it as an invalid icon");
+            return false;
         }
     }
 }

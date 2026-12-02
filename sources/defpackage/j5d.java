@@ -1,18 +1,14 @@
 package defpackage;
-public final class j5d {
-    public CharSequence c;
-    public long a = 0;
-    public long b = 0;
-    public byte d = 2;
-    public float e = -3.4028235E38f;
-    public boolean f = true;
-    public int g = 0;
-    public float h = -3.4028235E38f;
-    public int i = Integer.MIN_VALUE;
-    public float j = 1.0f;
-    public int k = Integer.MIN_VALUE;
+public class j5d extends Exception {
+    public final int a;
 
-    public final defpackage.r53 a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j5d.a():r53");
+    public j5d(int i, String str) {
+        super(str);
+        this.a = i;
+    }
+
+    public j5d(int i, String str, Throwable th) {
+        super(str, th);
+        this.a = i;
     }
 }

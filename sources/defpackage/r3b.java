@@ -1,34 +1,62 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
-public final class r3b extends ReplacementSpan {
-    public final Paint a;
-    public final upb b;
-    public final int c;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class r3b implements View.OnClickListener {
+    public final byte a = 1;
+    public final boolean[] b;
+    public final jic c;
+    public final a61 d;
+    public final EditTextBoldCursor e;
+    public final ky0[] f;
 
-    public r3b(int i, String str) {
-        this.c = i;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(etb.p1(0.1f, i));
-        this.b = new upb(str, 13.0f, gl.o());
+    public r3b(boolean[] zArr, jic jicVar, a61 a61Var, EditTextBoldCursor editTextBoldCursor, ky0[] ky0VarArr) {
+        this.b = zArr;
+        this.c = jicVar;
+        this.d = a61Var;
+        this.e = editTextBoldCursor;
+        this.f = ky0VarArr;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        RectF rectF = gl.P;
-        int i6 = i3 + i5;
-        rectF.set(f, (i6 - gl.M(20.0f)) / 2.0f, gl.M(12.0f) + f + this.b.c, (gl.M(20.0f) + i6) / 2.0f);
-        canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), this.a);
-        int i7 = this.c;
-        this.b.c(f + gl.M(6.0f), i6 / 2.0f, 1.0f, i7, canvas);
+    public final void onClick(View view) {
+        byte b = this.a;
+        long j = 0;
+        ky0[] ky0VarArr = this.f;
+        EditTextBoldCursor editTextBoldCursor = this.e;
+        a61 a61Var = this.d;
+        jic jicVar = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    String obj = editTextBoldCursor.getText().toString();
+                    zArr[0] = true;
+                    a61Var.setLoading(true);
+                    if (!TextUtils.isEmpty(obj)) {
+                        j = Long.parseLong(obj);
+                    }
+                    jicVar.a(Long.valueOf(j), new t3b(editTextBoldCursor, ky0VarArr, (byte) 2));
+                    return;
+                }
+                return;
+            default:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    a61Var.setLoading(true);
+                    jicVar.a(0L, new jya(zArr, editTextBoldCursor, ky0VarArr, (byte) 7));
+                    return;
+                }
+                return;
+        }
     }
 
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) (gl.M(12.0f) + this.b.c);
+    public r3b(boolean[] zArr, jic jicVar, EditTextBoldCursor editTextBoldCursor, a61 a61Var, ky0[] ky0VarArr) {
+        this.b = zArr;
+        this.c = jicVar;
+        this.e = editTextBoldCursor;
+        this.d = a61Var;
+        this.f = ky0VarArr;
     }
 }

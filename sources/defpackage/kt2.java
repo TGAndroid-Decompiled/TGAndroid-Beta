@@ -1,24 +1,40 @@
 package defpackage;
 
-import java.util.Set;
-public final class kt2 extends ys2 {
-    public Object d;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class kt2 implements Runnable {
+    public final byte a;
+    public final ConferenceCall b;
+    public final long c;
+    public final TLObject d;
+    public final TLRPC.TL_error e;
 
-    public final lt2 u(mt2 mt2Var) {
-        lt2 lt2Var = new lt2(s(), (Set) this.d, this.a);
-        q(mt2Var, lt2Var);
-        return lt2Var;
+    public kt2(ConferenceCall conferenceCall, long j, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = conferenceCall;
+        this.c = j;
+        this.d = tLObject;
+        this.e = tL_error;
     }
 
-    public final nt2 v(mt2 mt2Var) {
-        nt2 nt2Var = new nt2(this.a, s(), (String) this.d);
-        q(mt2Var, nt2Var);
-        return nt2Var;
-    }
-
-    public final ot2 w(mt2 mt2Var) {
-        ot2 ot2Var = new ot2(s(), (Set) this.d, this.a);
-        q(mt2Var, ot2Var);
-        return ot2Var;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.e;
+        TLObject tLObject = this.d;
+        long j = this.c;
+        ConferenceCall conferenceCall = this.b;
+        switch (b) {
+            case 0:
+                conferenceCall.lambda$pull_outbound$5(j, tLObject, tL_error);
+                return;
+            case 1:
+                conferenceCall.lambda$kick$12(j, tLObject, tL_error);
+                return;
+            default:
+                conferenceCall.lambda$updateParticipants$10(j, tLObject, tL_error);
+                return;
+        }
     }
 }

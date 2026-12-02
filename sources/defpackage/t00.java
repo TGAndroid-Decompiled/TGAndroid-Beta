@@ -1,348 +1,255 @@
 package defpackage;
 
-import android.app.RemoteInput;
-import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.content.Intent;
 import android.content.IntentFilter;
-import android.content.res.ColorStateList;
-import android.graphics.Bitmap;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Icon;
-import android.icu.text.DateFormat;
-import android.icu.util.TimeZone;
-import android.media.AudioFocusRequest;
-import android.media.AudioManager;
+import android.graphics.RectF;
+import android.media.AudioDeviceInfo;
+import android.net.Uri;
 import android.os.Build;
-import android.os.Looper;
-import android.view.MenuItem;
-import java.io.File;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.StandardCopyOption;
-import java.util.Locale;
-import org.json.JSONObject;
-public abstract class t00 {
-    public static AudioManager a;
+import android.os.Handler;
+import android.provider.Settings;
+import android.view.View;
+import java.util.List;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class t00 implements m67 {
+    public boolean a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public Object n;
+    public Object r;
+    public Object s;
+    public Object w;
 
-    public static void a(AudioManager audioManager, q00 q00Var) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            Object obj = q00Var.f;
-            obj.getClass();
-            audioManager.abandonAudioFocusRequest((AudioFocusRequest) obj);
-            return;
-        }
-        audioManager.abandonAudioFocus(q00Var.b);
-    }
-
-    public static Icon b(Bitmap bitmap) {
-        return Icon.createWithAdaptiveBitmap(bitmap);
-    }
-
-    public static DateFormat c(JSONObject jSONObject, String str, Locale locale) {
-        boolean z;
-        int i;
-        boolean z2;
-        DateFormat dateFormat;
-        String str2;
-        String str3;
-        String str4;
-        String str5;
-        String str6;
-        String str7;
-        String optString = jSONObject.optString("dateStyle");
-        optString.getClass();
-        int i2 = 2;
-        boolean z3 = true;
-        switch (optString.hashCode()) {
-            case -1078030475:
-                if (optString.equals("medium")) {
-                    z = false;
-                    break;
-                }
-                z = true;
-                break;
-            case 3154575:
-                if (optString.equals("full")) {
-                    z = true;
-                    break;
-                }
-                z = true;
-                break;
-            case 3327612:
-                if (optString.equals("long")) {
-                    z = true;
-                    break;
-                }
-                z = true;
-                break;
-            case 109413500:
-                if (optString.equals("short")) {
-                    z = true;
-                    break;
-                }
-                z = true;
-                break;
-            default:
-                z = true;
-                break;
-        }
-        switch (z) {
-            case false:
-                i = 2;
-                break;
-            case true:
-                i = 0;
-                break;
-            case true:
-                i = 1;
-                break;
-            case true:
-                i = 3;
-                break;
-            default:
-                i = -1;
-                break;
-        }
-        String optString2 = jSONObject.optString("timeStyle");
-        optString2.getClass();
-        switch (optString2.hashCode()) {
-            case -1078030475:
-                if (optString2.equals("medium")) {
-                    z2 = false;
-                    break;
-                }
-                z2 = true;
-                break;
-            case 3154575:
-                if (optString2.equals("full")) {
-                    z2 = true;
-                    break;
-                }
-                z2 = true;
-                break;
-            case 3327612:
-                if (optString2.equals("long")) {
-                    z2 = true;
-                    break;
-                }
-                z2 = true;
-                break;
-            case 109413500:
-                if (optString2.equals("short")) {
-                    z2 = true;
-                    break;
-                }
-                z2 = true;
-                break;
-            default:
-                z2 = true;
-                break;
-        }
-        switch (z2) {
-            case false:
-                break;
-            case true:
-                i2 = 0;
-                break;
-            case true:
-                i2 = 1;
-                break;
-            case true:
-                i2 = 3;
-                break;
-            default:
-                i2 = -1;
-                break;
-        }
-        if (i >= 0) {
-            if (i2 >= 0) {
-                dateFormat = DateFormat.getDateTimeInstance(i, i2, locale);
-            } else {
-                dateFormat = DateFormat.getDateInstance(i, locale);
-            }
-        } else if (i2 >= 0) {
-            dateFormat = DateFormat.getTimeInstance(i2, locale);
+    public t00(Context context, m0 m0Var, n00 n00Var, AudioDeviceInfo audioDeviceInfo) {
+        Uri uriFor;
+        Context applicationContext = context.getApplicationContext();
+        this.b = applicationContext;
+        this.c = m0Var;
+        this.w = n00Var;
+        this.s = audioDeviceInfo;
+        Handler handler = new Handler(hic.z(), null);
+        this.d = handler;
+        this.e = new r00(this);
+        this.f = new hk(this, (byte) 2);
+        te9 te9Var = q00.e;
+        String str = Build.MANUFACTURER;
+        if (!str.equals("Amazon") && !str.equals("Xiaomi")) {
+            uriFor = null;
         } else {
-            dateFormat = null;
+            uriFor = Settings.Global.getUriFor("external_surround_sound_enabled");
         }
-        if (dateFormat == null) {
-            StringBuilder sb = new StringBuilder();
-            String optString3 = jSONObject.optString("era");
-            if (!optString3.isEmpty()) {
-                if (optString3.equals("long")) {
-                    str7 = "GGGG";
-                } else if (optString3.equals("narrow")) {
-                    str7 = "GGGGG";
-                } else {
-                    str7 = "G";
-                }
-                sb.append(str7);
-            }
-            String optString4 = jSONObject.optString("year");
-            if (!optString4.isEmpty()) {
-                if (optString4.equals("2-digit")) {
-                    str6 = "yy";
-                } else {
-                    str6 = "y";
-                }
-                sb.append(str6);
-            }
-            String optString5 = jSONObject.optString("month");
-            if (!optString5.isEmpty()) {
-                if (optString5.equals("long")) {
-                    str5 = "MMMM";
-                } else if (optString5.equals("short")) {
-                    str5 = "MMM";
-                } else if (optString5.equals("narrow")) {
-                    str5 = "MMMMM";
-                } else if (optString5.equals("2-digit")) {
-                    str5 = "MM";
-                } else {
-                    str5 = "M";
-                }
-                sb.append(str5);
-            }
-            String optString6 = jSONObject.optString("weekday");
-            if (!optString6.isEmpty()) {
-                if (optString6.equals("long")) {
-                    str4 = "EEEE";
-                } else if (optString6.equals("narrow")) {
-                    str4 = "EEEEE";
-                } else {
-                    str4 = "EEE";
-                }
-                sb.append(str4);
-            }
-            String optString7 = jSONObject.optString("day");
-            if (!optString7.isEmpty()) {
-                if (optString7.equals("2-digit")) {
-                    str3 = "dd";
-                } else {
-                    str3 = "d";
-                }
-                sb.append(str3);
-            }
-            String optString8 = jSONObject.optString("hour");
-            if (!optString8.isEmpty()) {
-                sb.append(f(jSONObject, optString8.equals("2-digit")));
-            }
-            if (jSONObject.has("minute")) {
-                sb.append("mm");
-            }
-            if (jSONObject.has("second")) {
-                sb.append("ss");
-            }
-            if (sb.length() == 0) {
-                boolean equals = str.equals("toLocaleTimeString");
-                if (!str.equals("toLocaleTimeString") && !str.equals("toLocaleString")) {
-                    z3 = false;
-                }
-                if (!equals) {
-                    sb.append("yMd");
-                }
-                if (z3) {
-                    sb.append(f(jSONObject, false));
-                    sb.append("mmss");
-                }
-            }
-            String optString9 = jSONObject.optString("timeZoneName");
-            if (!optString9.isEmpty()) {
-                if (optString9.equals("long")) {
-                    str2 = "zzzz";
-                } else {
-                    str2 = "z";
-                }
-                sb.append(str2);
-            }
-            dateFormat = DateFormat.getInstanceForSkeleton(sb.toString(), locale);
+        this.h = uriFor != null ? new s00(this, handler, applicationContext.getContentResolver(), uriFor) : null;
+    }
+
+    @Override
+    public final boolean a() {
+        return false;
+    }
+
+    @Override
+    public final void b(kra kraVar, r7 r7Var) {
+        boolean z;
+        if (kraVar != null) {
+            z = true;
+        } else {
+            z = false;
         }
-        String optString10 = jSONObject.optString("timeZone");
-        if (!optString10.isEmpty()) {
-            dateFormat.setTimeZone(TimeZone.getTimeZone(optString10));
+        this.a = z;
+        ((rs1) this.b).setCenterMenuVisible(z);
+        ((xs1) this.c).v(this.a);
+    }
+
+    @Override
+    public final boolean c(r7 r7Var, RectF rectF) {
+        ((xs1) this.c).z(rectF);
+        return true;
+    }
+
+    @Override
+    public final boolean d() {
+        return true;
+    }
+
+    @Override
+    public final boolean e(r7 r7Var) {
+        return false;
+    }
+
+    public final void f(int i, String str, boolean z, Runnable runnable) {
+        int i2;
+        int i3;
+        int i4;
+        a8 a8Var = new a8(0, (stb) this.r, ((rs1) this.b).getContext(), false, false);
+        a8Var.setPadding(ol.M(18.0f), 0, ol.M(18.0f), 0);
+        a8Var.setMinimumWidth(ol.M(232.0f));
+        a8Var.j(str, i, null);
+        if (z) {
+            i3 = xtb.p7;
+            i2 = i3;
+        } else {
+            i2 = xtb.E8;
+            i3 = xtb.F8;
         }
-        return dateFormat;
+        a8Var.c(i2, i3);
+        if (z) {
+            i4 = xtb.p7;
+        } else {
+            i4 = xtb.E8;
+        }
+        a8Var.h(0.12f, i4);
+        a8Var.setOnClickListener(new rc1(this, runnable, (byte) 2));
+        ((ActionBarPopupWindow$ActionBarPopupWindowLayout) this.s).a(a8Var, tye.o(-1, 48));
     }
 
-    public static java.lang.String d(java.lang.String r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t00.d(java.lang.String):java.lang.String");
+    @Override
+    public final boolean g() {
+        return true;
     }
 
-    public static synchronized AudioManager e(Context context) {
-        synchronized (t00.class) {
-            Context applicationContext = context.getApplicationContext();
-            if (applicationContext != null) {
-                a = null;
+    @Override
+    public final int getButtonsGlassBackgroundColor() {
+        return ((lr1) this.n).Q1();
+    }
+
+    @Override
+    public final yl0 getButtonsGlassColorProvider() {
+        return (lr1) this.n;
+    }
+
+    @Override
+    public final int getMenuAnchorTint() {
+        return 0;
+    }
+
+    @Override
+    public final int getMenuDimAlpha() {
+        return -1;
+    }
+
+    @Override
+    public final int getMenuExtraBelow() {
+        return 0;
+    }
+
+    @Override
+    public final yl0 getMenuGlassColorProvider() {
+        return (yl0) this.h;
+    }
+
+    @Override
+    public final View getMenuHostView() {
+        return ((xs1) this.c).a.U;
+    }
+
+    @Override
+    public final int getMenuMaxHeight() {
+        return 0;
+    }
+
+    @Override
+    public final stb getMenuResourcesProvider() {
+        return (stb) this.r;
+    }
+
+    @Override
+    public final int getMenuRise() {
+        return 0;
+    }
+
+    @Override
+    public final View getMenuView() {
+        return ((rs1) this.b).getContainer();
+    }
+
+    @Override
+    public final kra getOpenMenuOverlay() {
+        if (this.a) {
+            return (kra) this.d;
+        }
+        return null;
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final boolean i() {
+        return true;
+    }
+
+    @Override
+    public final boolean j(r7 r7Var) {
+        return true;
+    }
+
+    @Override
+    public final gm0 k(kra kraVar) {
+        gm0 c = ((im0) this.e).c(kraVar, null, false);
+        c.q((yl0) this.h);
+        op8.r(c, ol.M(22.0f), 6.0f);
+        return c;
+    }
+
+    @Override
+    public final boolean l() {
+        return false;
+    }
+
+    public final List m() {
+        fua fuaVar;
+        if (Build.VERSION.SDK_INT >= 32 && (fuaVar = (fua) this.n) != null) {
+            return fuaVar.b();
+        }
+        hs5 hs5Var = js5.b;
+        return te9.e;
+    }
+
+    public final void n(q00 q00Var) {
+        if (this.a && !q00Var.equals((q00) this.r)) {
+            this.r = q00Var;
+            j50 j50Var = (j50) ((m0) this.c).b;
+            j50Var.f();
+            q00 q00Var2 = j50Var.g;
+            if (q00Var2 != null && !q00Var.equals(q00Var2)) {
+                j50Var.g = q00Var;
+                cc6 cc6Var = j50Var.e;
+                if (cc6Var != null) {
+                    cc6Var.e(-1, new v00((byte) 6));
+                }
             }
-            AudioManager audioManager = a;
-            if (audioManager != null) {
-                return audioManager;
-            }
-            Looper myLooper = Looper.myLooper();
-            if (myLooper != null && myLooper != Looper.getMainLooper()) {
-                rs2 rs2Var = new rs2();
-                be0.a().execute(new yf2(applicationContext, rs2Var, (byte) 28));
-                rs2Var.b();
-                AudioManager audioManager2 = a;
-                audioManager2.getClass();
-                return audioManager2;
-            }
-            AudioManager audioManager3 = (AudioManager) applicationContext.getSystemService("audio");
-            a = audioManager3;
-            audioManager3.getClass();
-            return audioManager3;
         }
     }
 
-    public static java.lang.String f(org.json.JSONObject r4, boolean r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t00.f(org.json.JSONObject, boolean):java.lang.String");
+    public final void o() {
+        List m = m();
+        Context context = (Context) this.b;
+        te9 te9Var = q00.e;
+        n(q00.b(context, context.registerReceiver(null, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG")), (n00) this.w, (AudioDeviceInfo) this.s, m));
     }
 
-    public static boolean g(File file, File file2) {
-        try {
-            Files.move(file.toPath(), file2.toPath(), StandardCopyOption.REPLACE_EXISTING);
-            return true;
-        } catch (IOException unused) {
-            return false;
+    @Override
+    public final void setMenuGlassFrostedProgress(float f) {
+        z25 z25Var = (z25) this.f;
+        if (z25Var != null) {
+            z25Var.k(f);
         }
     }
 
-    public static Intent h(Context context, BroadcastReceiver broadcastReceiver, IntentFilter intentFilter, int i) {
-        if ((i & 4) != 0) {
-            return context.registerReceiver(broadcastReceiver, intentFilter, qr.l(context), null);
-        }
-        return context.registerReceiver(broadcastReceiver, intentFilter, null, null, i & 1);
-    }
-
-    public static int i(android.media.AudioManager r4, defpackage.q00 r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.t00.i(android.media.AudioManager, q00):int");
-    }
-
-    public static void j(RemoteInput.Builder builder, String str) {
-        builder.setAllowDataType(str, true);
-    }
-
-    public static void k(MenuItem menuItem, char c, int i) {
-        menuItem.setAlphabeticShortcut(c, i);
-    }
-
-    public static void l(MenuItem menuItem, CharSequence charSequence) {
-        menuItem.setContentDescription(charSequence);
-    }
-
-    public static void m(MenuItem menuItem, ColorStateList colorStateList) {
-        menuItem.setIconTintList(colorStateList);
-    }
-
-    public static void n(MenuItem menuItem, PorterDuff.Mode mode) {
-        menuItem.setIconTintMode(mode);
-    }
-
-    public static void o(MenuItem menuItem, char c, int i) {
-        menuItem.setNumericShortcut(c, i);
-    }
-
-    public static void p(MenuItem menuItem, CharSequence charSequence) {
-        menuItem.setTooltipText(charSequence);
+    public t00(rs1 rs1Var, xs1 xs1Var, kra kraVar, im0 im0Var, z25 z25Var, yl0 yl0Var, lr1 lr1Var, stb stbVar) {
+        this.b = rs1Var;
+        this.c = xs1Var;
+        this.d = kraVar;
+        this.e = im0Var;
+        this.f = z25Var;
+        this.h = yl0Var;
+        this.n = lr1Var;
+        this.r = stbVar;
+        this.s = new ActionBarPopupWindow$ActionBarPopupWindowLayout(rs1Var.getContext(), stbVar);
     }
 }

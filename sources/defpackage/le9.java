@@ -1,18 +1,27 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
-public final class le9 implements Executor {
-    public final ExecutorService a;
-    public final a95 b;
-
-    public le9(ExecutorService executorService, a95 a95Var) {
-        this.a = executorService;
-        this.b = a95Var;
+import android.os.Handler;
+import android.os.Looper;
+public class le9 extends Handler {
+    public le9(Looper looper, byte b) {
+        super(looper);
+        switch (b) {
+            case 3:
+                super(looper);
+                Looper.getMainLooper();
+                return;
+            case 4:
+                super(looper);
+                Looper.getMainLooper();
+                return;
+            default:
+                Looper.getMainLooper();
+                return;
+        }
     }
 
-    @Override
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
+    public le9(Looper looper, Handler.Callback callback) {
+        super(looper, callback);
+        Looper.getMainLooper();
     }
 }

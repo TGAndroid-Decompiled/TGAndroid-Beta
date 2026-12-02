@@ -1,39 +1,32 @@
 package defpackage;
-public final class vi0 implements u3a {
-    public final xi0 a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final long f;
 
-    public vi0(xi0 xi0Var, long j, long j2, long j3, long j4, long j5) {
-        this.a = xi0Var;
-        this.b = j;
-        this.c = j2;
-        this.d = j3;
-        this.e = j4;
-        this.f = j5;
+import java.util.Collections;
+public final class vi0 implements Runnable {
+    public final byte a;
+    public final aj0 b;
+
+    public vi0(aj0 aj0Var, byte b) {
+        this.a = b;
+        this.b = aj0Var;
     }
 
     @Override
-    public final boolean c() {
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final t3a e(long j) {
-        w3a w3aVar = new w3a(j, wi0.a(this.a.d(j), 0L, this.c, this.d, this.e, this.f));
-        return new t3a(w3aVar, w3aVar);
-    }
-
-    @Override
-    public final long h() {
-        return this.b;
+    public final void run() {
+        byte b = this.a;
+        aj0 aj0Var = this.b;
+        switch (b) {
+            case 0:
+                aj0Var.getClass();
+                try {
+                    aj0Var.o(Collections.singletonList(aj0.k), new wi0(aj0Var, (byte) 0));
+                    return;
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                    return;
+                }
+            default:
+                aj0Var.q();
+                return;
+        }
     }
 }

@@ -1,135 +1,26 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
-import java.io.Serializable;
-public final class ld0 implements thc, ed {
-    public final byte a;
-    public final nd0 b;
+import java.util.ArrayList;
+public final class ld0 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public ArrayList f;
+    public ArrayList g;
+    public boolean h;
+    public int i;
+    public int j;
+    public int k;
+    public ArrayList l;
+    public int m;
+    public int n;
+    public int o;
+    public int p;
+    public int q;
 
-    public ld0(nd0 nd0Var, byte b) {
-        this.a = b;
-        this.b = nd0Var;
-    }
-
-    @Override
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        hdc hdcVar = (hdc) obj;
-        final View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        final nd0 nd0Var = this.b;
-        if (!nd0Var.c.h(hdcVar)) {
-            int i = hdcVar.d;
-            if (i != 2 && hdcVar.a != 17) {
-                if (i == 1) {
-                    nd0Var.r = !nd0Var.r;
-                    nd0Var.b.g3.O(true);
-                    nd0Var.Z(true);
-                    return;
-                } else if (i == 6) {
-                    g51 g51Var = nd0Var.c;
-                    nd0Var.s = true;
-                    g51Var.h = true;
-                    nd0Var.b.g3.O(true);
-                    nd0Var.Z(true);
-                    return;
-                } else if (i == 7) {
-                    g51 g51Var2 = nd0Var.c;
-                    nd0Var.s = false;
-                    g51Var2.h = false;
-                    nd0Var.b.g3.O(true);
-                    nd0Var.Z(true);
-                    return;
-                } else if (i == 3) {
-                    nd0Var.x = (byte) 0;
-                    nd0Var.b.g3.O(true);
-                    nd0Var.Z(true);
-                    return;
-                } else if (i == 4) {
-                    nd0Var.x = (byte) 1;
-                    nd0Var.b.g3.O(true);
-                    nd0Var.Z(true);
-                    return;
-                } else if (i == 5) {
-                    nd0Var.x = (byte) 2;
-                    nd0Var.b.g3.O(true);
-                    nd0Var.Z(true);
-                    return;
-                } else if (i == 8) {
-                    ij.x(nd0Var.getParentActivity(), ue6.M0(2131752796, null), ue6.M0(2131752798, null), nd0Var.F, new gj() {
-                        @Override
-                        public final void y(int i2, int i3, boolean z) {
-                            byte b = r3;
-                            View view2 = view;
-                            nd0 nd0Var2 = nd0Var;
-                            switch (b) {
-                                case 0:
-                                    nd0Var2.F = i2;
-                                    ((xpb) view2).w(ue6.Q(i2), true);
-                                    nd0Var2.Z(true);
-                                    return;
-                                default:
-                                    nd0Var2.G = i2;
-                                    ((xpb) view2).w(ue6.Q(i2), true);
-                                    nd0Var2.Z(true);
-                                    return;
-                            }
-                        }
-                    });
-                    return;
-                } else if (i == 9) {
-                    ij.x(nd0Var.getParentActivity(), ue6.M0(2131752799, null), ue6.M0(2131752798, null), nd0Var.G, new gj() {
-                        @Override
-                        public final void y(int i2, int i3, boolean z) {
-                            byte b = r3;
-                            View view2 = view;
-                            nd0 nd0Var2 = nd0Var;
-                            switch (b) {
-                                case 0:
-                                    nd0Var2.F = i2;
-                                    ((xpb) view2).w(ue6.Q(i2), true);
-                                    nd0Var2.Z(true);
-                                    return;
-                                default:
-                                    nd0Var2.G = i2;
-                                    ((xpb) view2).w(ue6.Q(i2), true);
-                                    nd0Var2.Z(true);
-                                    return;
-                            }
-                        }
-                    });
-                    return;
-                } else if (i == 10) {
-                    boolean z = !nd0Var.w;
-                    nd0Var.w = z;
-                    ((bqb) view).setChecked(z);
-                    nd0Var.Z(true);
-                    return;
-                } else {
-                    return;
-                }
-            }
-            Bundle bundle = new Bundle();
-            bundle.putLong("user_id", nd0Var.getUserConfig().e());
-            bundle.putInt("chatMode", 5);
-            bundle.putString("quick_reply", "away");
-            nd0Var.presentFragment(new ov1(bundle));
-        }
-    }
-
-    @Override
-    public final void r(hd hdVar, int i) {
-        byte b = this.a;
-        nd0 nd0Var = this.b;
-        switch (b) {
-            case 1:
-                nd0Var.c0();
-                return;
-            default:
-                nd0Var.finishFragment();
-                return;
-        }
+    public final String toString() {
+        return "AvcDecoderConfigurationRecord{configurationVersion=" + this.a + ", avcProfileIndication=" + this.b + ", profileCompatibility=" + this.c + ", avcLevelIndication=" + this.d + ", lengthSizeMinusOne=" + this.e + ", hasExts=" + this.h + ", chromaFormat=" + this.i + ", bitDepthLumaMinus8=" + this.j + ", bitDepthChromaMinus8=" + this.k + ", lengthSizeMinusOnePaddingBits=" + this.m + ", numberOfSequenceParameterSetsPaddingBits=" + this.n + ", chromaFormatPaddingBits=" + this.o + ", bitDepthLumaMinus8PaddingBits=" + this.p + ", bitDepthChromaMinus8PaddingBits=" + this.q + '}';
     }
 }

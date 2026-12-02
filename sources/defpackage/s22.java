@@ -1,56 +1,71 @@
 package defpackage;
+public final class s22 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class s22 extends FrameLayout implements xsb {
-    public final atb a;
-    public final TextView b;
-    public final TextView c;
-
-    public s22(Context context, atb atbVar) {
-        super(context);
-        this.a = atbVar;
-        setPadding(0, gl.M(42.0f), 0, gl.M(42.0f));
-        setTag(-33024);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, vxe.r(-1, -2, 17));
-        ne0 ne0Var = new ne0(context);
-        ne0Var.setImageDrawable(new t69(2131624317, gl.M(120.0f), gl.M(120.0f)));
-        linearLayout.addView(ne0Var, vxe.t(120, 120, 17, 0, 0, 0, 0));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 20.0f);
-        textView.setTypeface(gl.o());
-        textView.setGravity(17);
-        TextView m = zo8.m(linearLayout, textView, vxe.t(-1, -2, 17, 32, 12, 32, 8), context);
-        this.c = m;
-        m.setTextSize(1, 14.0f);
-        m.setGravity(17);
-        linearLayout.addView(m, vxe.t(-1, -2, 17, 32, 0, 32, 0));
-        updateColors();
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(etb.G6));
-        hashSet.add(Integer.valueOf(etb.y6));
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-    }
-
-    @Override
-    public final void updateColors() {
-        int i = etb.G6;
-        atb atbVar = this.a;
-        this.b.setTextColor(etb.v0(i, atbVar));
-        this.c.setTextColor(etb.v0(etb.y6, atbVar));
+    public final boolean a() {
+        int i;
+        int i2;
+        int i3;
+        int i4 = this.a;
+        int i5 = 2;
+        if ((i4 & 7) != 0) {
+            int i6 = this.d;
+            int i7 = this.b;
+            if (i6 > i7) {
+                i3 = 1;
+            } else if (i6 == i7) {
+                i3 = 2;
+            } else {
+                i3 = 4;
+            }
+            if ((i3 & i4) == 0) {
+                return false;
+            }
+        }
+        if ((i4 & 112) != 0) {
+            int i8 = this.d;
+            int i9 = this.c;
+            if (i8 > i9) {
+                i2 = 1;
+            } else if (i8 == i9) {
+                i2 = 2;
+            } else {
+                i2 = 4;
+            }
+            if (((i2 << 4) & i4) == 0) {
+                return false;
+            }
+        }
+        if ((i4 & 1792) != 0) {
+            int i10 = this.e;
+            int i11 = this.b;
+            if (i10 > i11) {
+                i = 1;
+            } else if (i10 == i11) {
+                i = 2;
+            } else {
+                i = 4;
+            }
+            if (((i << 8) & i4) == 0) {
+                return false;
+            }
+        }
+        if ((i4 & 28672) != 0) {
+            int i12 = this.e;
+            int i13 = this.c;
+            if (i12 > i13) {
+                i5 = 1;
+            } else if (i12 != i13) {
+                i5 = 4;
+            }
+            if ((i4 & (i5 << 12)) == 0) {
+                return false;
+            }
+        }
+        return true;
     }
 }

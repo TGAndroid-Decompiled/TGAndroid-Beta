@@ -1,29 +1,29 @@
 package defpackage;
-public final class k60 implements hv7 {
+public final class k60 implements xv7 {
     public static final k60 a = new Object();
-    public static final pc4 b = pc4.c("arch");
-    public static final pc4 c = pc4.c("model");
-    public static final pc4 d = pc4.c("cores");
-    public static final pc4 e = pc4.c("ram");
-    public static final pc4 f = pc4.c("diskSpace");
-    public static final pc4 g = pc4.c("simulator");
-    public static final pc4 h = pc4.c("state");
-    public static final pc4 i = pc4.c("manufacturer");
-    public static final pc4 j = pc4.c("modelClass");
+    public static final ld4 b = ld4.c("eventTimeMs");
+    public static final ld4 c = ld4.c("eventCode");
+    public static final ld4 d = ld4.c("complianceData");
+    public static final ld4 e = ld4.c("eventUptimeMs");
+    public static final ld4 f = ld4.c("sourceExtension");
+    public static final ld4 g = ld4.c("sourceExtensionJsonProto3");
+    public static final ld4 h = ld4.c("timezoneOffsetSeconds");
+    public static final ld4 i = ld4.c("networkConnectionInfo");
+    public static final ld4 j = ld4.c("experimentIds");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        n03 n03Var = (n03) obj;
-        iv7 iv7Var = (iv7) obj2;
-        iv7Var.e(b, ((b90) n03Var).a);
-        b90 b90Var = (b90) n03Var;
-        iv7Var.a(c, b90Var.b);
-        iv7Var.e(d, b90Var.c);
-        iv7Var.g(e, b90Var.d);
-        iv7Var.g(f, b90Var.e);
-        iv7Var.d(g, b90Var.f);
-        iv7Var.e(h, b90Var.g);
-        iv7Var.a(i, b90Var.h);
-        iv7Var.a(j, b90Var.i);
+        ci6 ci6Var = (ci6) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.g(b, ((za0) ci6Var).a);
+        za0 za0Var = (za0) ci6Var;
+        yv7Var.a(c, za0Var.b);
+        yv7Var.a(d, za0Var.c);
+        yv7Var.g(e, za0Var.d);
+        yv7Var.a(f, za0Var.e);
+        yv7Var.a(g, za0Var.f);
+        yv7Var.g(h, za0Var.g);
+        yv7Var.a(i, za0Var.h);
+        yv7Var.a(j, za0Var.i);
     }
 }

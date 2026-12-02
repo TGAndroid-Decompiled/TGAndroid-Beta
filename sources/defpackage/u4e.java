@@ -1,12 +1,16 @@
 package defpackage;
+public final class u4e extends b43 {
+    public final pk7 b;
 
-import android.content.res.Configuration;
-import android.os.Build;
-public abstract class u4e {
-    public static we6 a(Configuration configuration) {
-        if (Build.VERSION.SDK_INT >= 24) {
-            return new we6(new ze6(vh0.j(configuration)));
-        }
-        return we6.a(configuration.locale);
+    public u4e(pk7 pk7Var) {
+        super((byte) 4);
+        this.b = pk7Var;
+    }
+
+    @Override
+    public final Object a(Object obj) {
+        aqf b = iqf.b();
+        pk7 pk7Var = this.b;
+        return new dye(pk7Var, (akb) obj, b, new qib(pk7Var.b()));
     }
 }

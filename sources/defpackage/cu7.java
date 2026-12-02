@@ -1,60 +1,66 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.ui.NotificationsSettingsActivity;
-public final class cu7 implements Runnable {
-    public final NotificationsSettingsActivity a;
-    public final byte b;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
+public final class cu7 {
+    public final int a;
+    public final long b;
     public final boolean c;
-    public final at7 d;
-    public final int e;
+    public final String d;
+    public final TLRPC.User e;
+    public final TLRPC.Chat f;
+    public final rs7 g;
+    public final long h;
+    public final String i;
+    public final long[] j;
+    public final int k;
+    public final Uri l;
+    public final byte m;
+    public final boolean n;
+    public final boolean o;
+    public final boolean p;
+    public final byte q;
+    public final fu7 r;
 
-    public cu7(NotificationsSettingsActivity notificationsSettingsActivity, int i, boolean z, at7 at7Var, int i2) {
-        this.a = notificationsSettingsActivity;
-        this.b = i;
+    public cu7(fu7 fu7Var, int i, long j, boolean z, String str, TLRPC.User user, TLRPC.Chat chat, rs7 rs7Var, long j2, String str2, long[] jArr, int i2, Uri uri, int i3, boolean z2, boolean z3, boolean z4, int i4) {
+        this.r = fu7Var;
+        this.h = j2;
+        this.i = str2;
+        this.j = jArr;
+        this.k = i2;
+        this.l = uri;
+        this.m = i3;
+        this.n = z2;
+        this.o = z3;
+        this.p = z4;
+        this.q = i4;
+        this.a = i;
+        this.d = str;
+        this.e = user;
+        this.f = chat;
+        this.g = rs7Var;
+        this.b = j;
         this.c = z;
-        this.d = at7Var;
-        this.e = i2;
     }
 
-    @Override
-    public final void run() {
-        int i;
-        NotificationsSettingsActivity notificationsSettingsActivity = this.a;
-        notificationsSettingsActivity.getClass();
-        byte b = this.b;
-        boolean z = this.c;
-        if (b == 3) {
-            SharedPreferences.Editor edit = notificationsSettingsActivity.getNotificationsSettings().edit();
-            if (z) {
-                edit.remove("EnableAllStories");
-            } else {
-                edit.putBoolean("EnableAllStories", true);
-            }
-            edit.apply();
-            notificationsSettingsActivity.getNotificationsController().b0(b);
-        } else if (b != 4 && b != 5) {
-            pt7 notificationsController = notificationsSettingsActivity.getNotificationsController();
-            if (!z) {
-                i = 0;
-            } else {
-                i = Integer.MAX_VALUE;
-            }
-            notificationsController.U(b, i);
-        } else {
-            SharedPreferences.Editor edit2 = notificationsSettingsActivity.getNotificationsSettings().edit();
-            if (z) {
-                edit2.putBoolean("EnableReactionsMessages", false);
-                edit2.putBoolean("EnableReactionsStories", false);
-            } else {
-                edit2.putBoolean("EnableReactionsMessages", true);
-                edit2.putBoolean("EnableReactionsStories", true);
-            }
-            edit2.apply();
-            notificationsSettingsActivity.getNotificationsController().b0(b);
-            notificationsSettingsActivity.getNotificationsController().g(b);
+    public final void a() {
+        rs7 rs7Var = this.g;
+        boolean z = d21.a;
+        int i = this.a;
+        if (z) {
+            StringBuilder m = dn9.m(i, "show dialog notification with id ", " ");
+            m.append(this.b);
+            m.append(" user=");
+            m.append(this.e);
+            m.append(" chat=");
+            m.append(this.f);
+            ve4.l(m.toString());
         }
-        this.d.e.b(0, !z, true);
-        notificationsSettingsActivity.c.g(this.e);
+        try {
+            fu7.m0.e(null, i, rs7Var.b());
+        } catch (SecurityException e) {
+            ve4.g(e, true);
+            this.r.P(rs7Var, this.b, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q);
+        }
     }
 }

@@ -1,17 +1,36 @@
 package defpackage;
-public final class whe implements hv7 {
-    public static final whe a = new Object();
 
-    static {
-        psb.z(psb.p(uid.class, psb.t(psb.p(uid.class, new nhd(1)), 2)));
+import java.util.Iterator;
+public final class whe extends zfe {
+    public final transient iie s;
+    public final transient cie w;
+
+    public whe(iie iieVar, cie cieVar) {
+        super((byte) 5);
+        this.s = iieVar;
+        this.w = cieVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
+    public final boolean contains(Object obj) {
+        if (this.s.get(obj) != null) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return this.w.listIterator(0);
+    }
+
+    @Override
+    public final int p(Object[] objArr) {
+        return this.w.p(objArr);
+    }
+
+    @Override
+    public final int size() {
+        return this.s.h;
     }
 }

@@ -1,85 +1,195 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.DialogInterface;
-import android.os.Bundle;
-import android.util.Base64;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class x38 implements l33 {
-    public final pk6 a;
-    public final Context b;
-    public final int c;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.graphics.Point;
+import android.util.Property;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.view.animation.DecelerateInterpolator;
+import java.util.ArrayList;
+public final class x38 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final int a;
+    public final int b;
+    public final ok5 c;
+    public final e48 d;
 
-    public x38(pk6 pk6Var, Context context, int i) {
-        this.a = pk6Var;
-        this.b = context;
-        this.c = i;
+    public x38(e48 e48Var, int i, int i2, ok5 ok5Var) {
+        this.d = e48Var;
+        this.a = i;
+        this.b = i2;
+        this.c = ok5Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        mx4 mx4Var = (mx4) obj;
-        boolean z = mx4Var instanceof tq7;
-        pk6 pk6Var = this.a;
-        if (z) {
-            pk6Var.a(0L, null, "EMPTY");
-        } else if (mx4Var instanceof jx4) {
-            pk6Var.a(0L, null, "CANCELLED");
-        } else if (mx4Var instanceof nx4) {
-            pk6Var.a(0L, null, "CANCELLED");
-        } else if (mx4Var != null) {
-            pk6Var.a(0L, null, mx4Var.getMessage());
-        }
-    }
-
-    @Override
-    public final void onResult(Object obj) {
-        final pk6 pk6Var = this.a;
-        i33 i33Var = ((px4) obj).a;
-        TL_account.finishPasskeyLogin finishpasskeylogin = new TL_account.finishPasskeyLogin();
-        finishpasskeylogin.credential = new TL_account.inputPasskeyCredentialPublicKey();
-        try {
-            JSONObject jSONObject = new JSONObject(((Bundle) i33Var.a).getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON"));
-            finishpasskeylogin.credential.id = jSONObject.getString("id");
-            finishpasskeylogin.credential.raw_id = jSONObject.getString("rawId");
-            JSONObject jSONObject2 = jSONObject.getJSONObject("response");
-            TL_account.inputPasskeyResponseLogin inputpasskeyresponselogin = new TL_account.inputPasskeyResponseLogin();
-            TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
-            inputpasskeyresponselogin.client_data = tL_dataJSON;
-            tL_dataJSON.data = new String(Base64.decode(jSONObject2.getString("clientDataJSON"), 8));
-            inputpasskeyresponselogin.authenticator_data = Base64.decode(jSONObject2.getString("authenticatorData"), 8);
-            inputpasskeyresponselogin.signature = Base64.decode(jSONObject2.getString("signature"), 8);
-            String str = new String(Base64.decode(jSONObject2.getString("userHandle"), 8));
-            inputpasskeyresponselogin.user_handle = str;
-            int parseInt = Integer.parseInt(str.split(":")[0]);
-            final long parseLong = Long.parseLong(inputpasskeyresponselogin.user_handle.split(":")[1]);
-            finishpasskeylogin.credential.response = inputpasskeyresponselogin;
-            hd hdVar = new hd(3, null, this.b);
-            hdVar.q(500L);
-            int i = this.c;
-            if (parseInt != ConnectionsManager.getInstance(i).getCurrentDatacenterId()) {
-                int currentDatacenterId = ConnectionsManager.getInstance(i).getCurrentDatacenterId();
-                long currentAuthKeyId = ConnectionsManager.getInstance(i).getCurrentAuthKeyId();
-                ConnectionsManager.getInstance(i).setDefaultDatacenterId(parseInt);
-                finishpasskeylogin.flags |= 1;
-                finishpasskeylogin.from_dc_id = currentDatacenterId;
-                finishpasskeylogin.from_auth_key_id = currentAuthKeyId;
+    public final void onGlobalLayout() {
+        float f;
+        int M;
+        float f2;
+        b6 b6Var;
+        int[] iArr;
+        double d;
+        View view;
+        AnimatorSet animatorSet;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        long j;
+        e48 e48Var = this.d;
+        b6 b6Var2 = e48Var.e;
+        ArrayList arrayList = e48Var.a0;
+        int[] iArr2 = e48Var.i0;
+        o79 o79Var = e48Var.N;
+        e48Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+        if (!e48Var.Q && e48Var.isAttachedToWindow()) {
+            e48Var.setAlpha(1.0f);
+            o79Var.getAnimatedDrawable().I(0, false, false);
+            o79Var.getAnimatedDrawable().K(37);
+            o79Var.d();
+            e48Var.o(true);
+            ol.e3(new of7(this, (byte) 25), 350L);
+            AnimatorSet animatorSet2 = new AnimatorSet();
+            e48Var.R = animatorSet2;
+            ArrayList arrayList2 = new ArrayList();
+            Point point = ol.q;
+            int i = point.x;
+            int i2 = point.y + ol.m;
+            int i3 = this.a;
+            int i4 = i - i3;
+            int i5 = i4 * i4;
+            int i6 = this.b;
+            int i7 = i2 - i6;
+            int i8 = i7 * i7;
+            int i9 = i3 * i3;
+            int i10 = 1;
+            int i11 = i6 * i6;
+            double max = Math.max(Math.max(Math.max(Math.sqrt(i8 + i5), Math.sqrt(i8 + i9)), Math.sqrt(i9 + i11)), Math.sqrt(i11 + i5));
+            arrayList.clear();
+            int childCount = b6Var2.getChildCount();
+            int i12 = 0;
+            while (i12 < childCount) {
+                View childAt = b6Var2.getChildAt(i12);
+                childAt.setScaleX(0.7f);
+                childAt.setScaleY(0.7f);
+                childAt.setAlpha(0.0f);
+                ?? obj = new Object();
+                childAt.getLocationInWindow(iArr2);
+                int measuredWidth = i3 - ((childAt.getMeasuredWidth() / 2) + iArr2[0]);
+                int measuredHeight = i6 - ((childAt.getMeasuredHeight() / 2) + iArr2[i10]);
+                obj.b = ((float) Math.sqrt((measuredHeight * measuredHeight) + (measuredWidth * measuredWidth))) - ol.M(40.0f);
+                if (i12 != -1) {
+                    animatorSet = new AnimatorSet();
+                    Property property = View.SCALE_X;
+                    b6Var = b6Var2;
+                    float[] fArr = new float[i10];
+                    fArr[0] = 1.0f;
+                    view = childAt;
+                    iArr = iArr2;
+                    animatorSet.playTogether(ObjectAnimator.ofFloat(view, property, fArr), ObjectAnimator.ofFloat(view, View.SCALE_Y, 1.0f));
+                    d = max;
+                    animatorSet.setDuration(140L);
+                    animatorSet.setInterpolator(new DecelerateInterpolator());
+                } else {
+                    b6Var = b6Var2;
+                    iArr = iArr2;
+                    d = max;
+                    view = childAt;
+                    animatorSet = null;
+                }
+                AnimatorSet animatorSet3 = new AnimatorSet();
+                obj.a = animatorSet3;
+                Property property2 = View.SCALE_X;
+                if (i12 == -1) {
+                    f3 = 1.0f;
+                    f4 = 0.9f;
+                } else {
+                    f3 = 1.04f;
+                    f4 = 0.6f;
+                }
+                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(view, property2, f4, f3);
+                Property property3 = View.SCALE_Y;
+                if (i12 == -1) {
+                    f5 = 1.0f;
+                    f6 = 0.9f;
+                } else {
+                    f5 = 1.04f;
+                    f6 = 0.6f;
+                }
+                animatorSet3.playTogether(ofFloat, ObjectAnimator.ofFloat(view, property3, f6, f5), ObjectAnimator.ofFloat(view, View.ALPHA, 0.0f, 1.0f));
+                obj.a.addListener(new ae5(animatorSet, (byte) 26));
+                AnimatorSet animatorSet4 = obj.a;
+                if (i12 == -1) {
+                    j = 232;
+                } else {
+                    j = 200;
+                }
+                animatorSet4.setDuration(j);
+                obj.a.setInterpolator(new DecelerateInterpolator());
+                arrayList.add(obj);
+                i12++;
+                b6Var2 = b6Var;
+                iArr2 = iArr;
+                max = d;
+                i10 = 1;
             }
-            final int sendRequestTyped = ConnectionsManager.getInstance(i).sendRequestTyped(finishpasskeylogin, new hc((byte) 0), new wx4(hdVar, pk6Var, parseLong, (byte) 4), parseInt, 72);
-            final int i2 = this.c;
-            hdVar.setOnCancelListener(new DialogInterface.OnCancelListener() {
+            final double d2 = max;
+            arrayList2.add(ObjectAnimator.ofFloat(e48Var.w, View.ALPHA, 0.0f, 1.0f));
+            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+            arrayList2.add(ofFloat2);
+            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
                 @Override
-                public final void onCancel(DialogInterface dialogInterface) {
-                    ConnectionsManager.getInstance(i2).cancelRequest(sendRequestTyped, true);
-                    pk6Var.a(Long.valueOf(parseLong), null, "CANCELLED");
+                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                    e48 e48Var2 = x38.this.d;
+                    double animatedFraction = d2 * valueAnimator.getAnimatedFraction();
+                    int i13 = 0;
+                    while (true) {
+                        ArrayList arrayList3 = e48Var2.a0;
+                        if (i13 < arrayList3.size()) {
+                            a48 a48Var = (a48) arrayList3.get(i13);
+                            if (a48Var.b <= animatedFraction) {
+                                a48Var.a.start();
+                                arrayList3.remove(i13);
+                                i13--;
+                            }
+                            i13++;
+                        } else {
+                            return;
+                        }
+                    }
                 }
             });
-        } catch (Exception e) {
-            zd4.g(e, true);
-            pk6Var.a(0L, null, e.getMessage());
+            j63 j63Var = j63.h;
+            animatorSet2.setInterpolator(j63Var);
+            animatorSet2.setDuration(500L);
+            ValueAnimator ofFloat3 = ValueAnimator.ofFloat(e48Var.b0, 1.0f);
+            ofFloat3.addUpdateListener(new mt7(this, (byte) 4));
+            ofFloat3.addListener(new w38(this, (byte) 0));
+            ofFloat3.setDuration(420L);
+            ofFloat3.setInterpolator(j63Var);
+            arrayList2.add(ofFloat3);
+            animatorSet2.playTogether(arrayList2);
+            animatorSet2.addListener(new w38(this, (byte) 1));
+            animatorSet2.start();
+            AnimatorSet animatorSet5 = new AnimatorSet();
+            e48Var.S = animatorSet5;
+            animatorSet5.setDuration(332L);
+            if (!ol.P1() && e48Var.getContext().getResources().getConfiguration().orientation == 2) {
+                if (mka.p == 0) {
+                    f2 = i / 2.0f;
+                } else {
+                    f2 = i;
+                }
+                f = f2 / 2.0f;
+                M = ol.M(30.0f);
+            } else {
+                f = i / 2.0f;
+                M = ol.M(29.0f);
+            }
+            animatorSet5.playTogether(ObjectAnimator.ofFloat(o79Var, View.TRANSLATION_X, i3 - ol.M(29.0f), f - M), ObjectAnimator.ofFloat(o79Var, View.TRANSLATION_Y, i6 - ol.M(29.0f), e48Var.M), ObjectAnimator.ofFloat(o79Var, View.SCALE_X, 0.5f, 1.0f), ObjectAnimator.ofFloat(o79Var, View.SCALE_Y, 0.5f, 1.0f));
+            animatorSet5.setInterpolator(j63.g);
+            animatorSet5.start();
         }
     }
 }

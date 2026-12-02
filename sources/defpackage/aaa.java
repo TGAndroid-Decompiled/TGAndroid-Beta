@@ -1,37 +1,15 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public final class aaa implements Runnable {
+public final class aaa implements jic {
     public final byte a;
-    public final oca b;
-    public final TLRPC.Updates c;
-    public final TLRPC.Message d;
-    public final boolean e;
+    public final laa b;
 
-    public aaa(oca ocaVar, TLRPC.Updates updates, TLRPC.Message message, boolean z, byte b) {
+    public aaa(laa laaVar, byte b) {
         this.a = b;
-        this.b = ocaVar;
-        this.c = updates;
-        this.d = message;
-        this.e = z;
+        this.b = laaVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.e;
-        TLRPC.Message message = this.d;
-        TLRPC.Updates updates = this.c;
-        oca ocaVar = this.b;
-        switch (b) {
-            case 0:
-                ocaVar.getMessagesController().Y3(updates, false);
-                gl.d3(new oaa(ocaVar, message, z, (byte) 1));
-                return;
-            default:
-                ocaVar.getMessagesController().Y3(updates, false);
-                gl.d3(new oaa(ocaVar, message, z, (byte) 0));
-                return;
-        }
+    public final void a(java.lang.Object r21, java.lang.Object r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.aaa.a(java.lang.Object, java.lang.Object):void");
     }
 }

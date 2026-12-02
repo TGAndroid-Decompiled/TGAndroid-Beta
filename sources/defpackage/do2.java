@@ -1,352 +1,166 @@
 package defpackage;
 
-import android.os.Bundle;
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class do2 {
-    public int a;
-    public final int b;
-    public final boolean c;
-    public Object d;
-    public final Cloneable e;
-    public Serializable f;
-    public Object g;
+import android.view.View;
+public final class do2 extends ooc {
+    public final byte a;
+    public final Object b;
 
-    public do2(toe toeVar, ArrayList arrayList, int[] iArr, int[] iArr2, boolean z) {
-        rp3 rp3Var;
-        int i;
-        int i2;
-        int i3;
-        this.d = arrayList;
-        this.e = iArr;
-        this.f = iArr2;
-        Arrays.fill(iArr, 0);
-        Arrays.fill(iArr2, 0);
-        this.g = toeVar;
-        int d = toeVar.d();
-        this.a = d;
-        int c = toeVar.c();
-        this.b = c;
-        this.c = z;
-        if (arrayList.isEmpty()) {
-            rp3Var = null;
-        } else {
-            rp3Var = (rp3) arrayList.get(0);
-        }
-        if (rp3Var == null || rp3Var.a != 0 || rp3Var.b != 0) {
-            ?? obj = new Object();
-            obj.a = 0;
-            obj.b = 0;
-            obj.d = false;
-            obj.c = 0;
-            obj.e = false;
-            arrayList.add(0, obj);
-        }
-        int size = arrayList.size() - 1;
-        while (size >= 0) {
-            rp3 rp3Var2 = (rp3) arrayList.get(size);
-            int i4 = rp3Var2.a;
-            int i5 = rp3Var2.c;
-            int i6 = i4 + i5;
-            int i7 = rp3Var2.b + i5;
-            if (this.c) {
-                while (d > i6) {
-                    if (iArr[d - 1] == 0) {
-                        d(d, c, size, false);
-                    }
-                    d--;
-                }
-                while (c > i7) {
-                    if (iArr2[c - 1] == 0) {
-                        d(d, c, size, true);
-                    }
-                    c--;
-                }
-            }
-            int i8 = 0;
-            while (true) {
-                int i9 = rp3Var2.c;
-                i = rp3Var2.a;
-                i2 = rp3Var2.b;
-                if (i8 < i9) {
-                    int i10 = i + i8;
-                    int i11 = i2 + i8;
-                    if (((toe) this.g).a(i10, i11)) {
-                        i3 = 1;
-                    } else {
-                        i3 = 2;
-                    }
-                    iArr[i10] = (i11 << 5) | i3;
-                    iArr2[i11] = (i10 << 5) | i3;
-                    i8++;
-                }
-            }
-            size--;
-            d = i;
-            c = i2;
-        }
+    public do2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static pp3 e(int i, ArrayList arrayList, boolean z) {
-        int i2;
-        int size = arrayList.size() - 1;
-        while (size >= 0) {
-            pp3 pp3Var = (pp3) arrayList.get(size);
-            if (pp3Var.a == i && pp3Var.c == z) {
-                arrayList.remove(size);
-                while (size < arrayList.size()) {
-                    pp3 pp3Var2 = (pp3) arrayList.get(size);
-                    int i3 = pp3Var2.b;
-                    if (z) {
-                        i2 = 1;
-                    } else {
-                        i2 = -1;
-                    }
-                    pp3Var2.b = i3 + i2;
-                    size++;
-                }
-                return pp3Var;
-            }
-            size--;
-        }
-        return null;
-    }
-
-    public final eo2 a() {
+    @Override
+    public final void b(View view, int i, int i2) {
         boolean z;
-        boolean z2;
-        int i;
-        boolean z3 = false;
-        if (((fea) this.d) == null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (this.a == -1) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (z != z2) {
-            z3 = true;
-        }
-        y1f.o("Exactly one of sessionCommand and playerCommand should be set", z3);
-        if (((kr5) this.f) == null) {
-            int i2 = this.a;
-            if (i2 != 1) {
-                if (i2 != 11 && i2 != 7) {
-                    i = 6;
-                    if (i2 != 6) {
-                        if (i2 == 12 || i2 == 9 || i2 == 8) {
-                            i = 3;
-                        }
-                    }
-                }
-                i = 2;
-            } else {
-                i = 1;
-            }
-            this.f = new kr5(new int[]{i}, 1);
-        }
-        return new eo2((fea) this.d, this.a, this.b, (Bundle) this.e, this.c, (kr5) this.f, this.g);
-    }
-
-    public final void b(za6 za6Var) {
-        mh0 mh0Var;
-        int i;
-        int[] iArr = (int[]) this.e;
-        ArrayList arrayList = (ArrayList) this.d;
-        toe toeVar = (toe) this.g;
-        if (za6Var instanceof mh0) {
-            mh0Var = (mh0) za6Var;
-        } else {
-            mh0Var = new mh0(za6Var);
-        }
-        ArrayList arrayList2 = new ArrayList();
-        int i2 = this.a;
-        int size = arrayList.size() - 1;
-        int i3 = this.b;
-        while (size >= 0) {
-            rp3 rp3Var = (rp3) arrayList.get(size);
-            int i4 = rp3Var.c;
-            int i5 = rp3Var.a + i4;
-            int i6 = rp3Var.b + i4;
-            boolean z = this.c;
-            int[] iArr2 = iArr;
-            if (i5 < i2) {
-                int i7 = i2 - i5;
-                if (!z) {
-                    mh0Var.X(i5, i7);
+        switch (this.a) {
+            case 0:
+                return;
+            case 1:
+                ((lq2) view).getClass();
+                return;
+            case 2:
+                wa3 wa3Var = (wa3) view;
+                wa3Var.g3 = i;
+                wa3Var.n3.clear();
+                if (wa3Var.G1(6) + wa3Var.I1(6) <= 0) {
+                    z = true;
                 } else {
-                    int i8 = i7 - 1;
-                    while (i8 >= 0) {
-                        int i9 = i5 + i8;
-                        int i10 = iArr2[i9];
-                        ArrayList arrayList3 = arrayList;
-                        int i11 = i10 & 31;
-                        toe toeVar2 = toeVar;
-                        if (i11 != 0) {
-                            if (i11 != 4 && i11 != 8) {
-                                if (i11 == 16) {
-                                    arrayList2.add(new pp3(i9, i9, true));
-                                    i = i8;
-                                } else {
-                                    nic.h(nm9.l(i9, "unknown flag for pos ", " "), Long.toBinaryString(i11));
-                                    return;
-                                }
-                            } else {
-                                int i12 = i10 >> 5;
-                                i = i8;
-                                pp3 e = e(i12, arrayList2, false);
-                                mh0Var.r(i9, e.b - 1);
-                                if (i11 == 4) {
-                                    toeVar2.getClass();
-                                    mh0Var.g0(e.b - 1, 1);
-                                }
-                            }
-                        } else {
-                            i = i8;
-                            boolean z2 = true;
-                            mh0Var.X(i9, 1);
-                            int size2 = arrayList2.size();
-                            int i13 = 0;
-                            while (i13 < size2) {
-                                Object obj = arrayList2.get(i13);
-                                i13++;
-                                pp3 pp3Var = (pp3) obj;
-                                pp3Var.b--;
-                                z2 = true;
-                            }
-                        }
-                        i8 = i - 1;
-                        arrayList = arrayList3;
-                        toeVar = toeVar2;
-                    }
+                    z = false;
                 }
-            }
-            ArrayList arrayList4 = arrayList;
-            toe toeVar3 = toeVar;
-            if (i6 < i3) {
-                int i14 = i3 - i6;
-                if (!z) {
-                    mh0Var.J(i5, i14);
-                } else {
-                    for (int i15 = i14 - 1; i15 >= 0; i15--) {
-                        int i16 = i6 + i15;
-                        int i17 = ((int[]) this.f)[i16];
-                        int i18 = i17 & 31;
-                        if (i18 != 0) {
-                            if (i18 != 4 && i18 != 8) {
-                                if (i18 == 16) {
-                                    arrayList2.add(new pp3(i16, i5, false));
-                                } else {
-                                    nic.h(nm9.l(i16, "unknown flag for pos ", " "), Long.toBinaryString(i18));
-                                    return;
-                                }
-                            } else {
-                                mh0Var.r(e(i17 >> 5, arrayList2, true).b, i5);
-                                if (i18 == 4) {
-                                    toeVar3.getClass();
-                                    mh0Var.g0(i5, 1);
-                                }
-                            }
-                        } else {
-                            boolean z3 = true;
-                            mh0Var.J(i5, 1);
-                            int size3 = arrayList2.size();
-                            int i19 = 0;
-                            while (i19 < size3) {
-                                Object obj2 = arrayList2.get(i19);
-                                i19++;
-                                ((pp3) obj2).b++;
-                                z3 = true;
-                            }
-                        }
-                    }
-                }
-            }
-            while (true) {
-                i4--;
-                i2 = rp3Var.a;
-                if (i4 >= 0) {
-                    int i20 = i2 + i4;
-                    if ((iArr2[i20] & 31) == 2) {
-                        toeVar3.getClass();
-                        mh0Var.g0(i20, 1);
-                    }
-                }
-            }
-            i3 = rp3Var.b;
-            size--;
-            iArr = iArr2;
-            arrayList = arrayList4;
-            toeVar = toeVar3;
-        }
-        mh0Var.a();
-    }
-
-    public final void c(cc9 cc9Var) {
-        b(new sed(cc9Var));
-    }
-
-    public final void d(int i, int i2, int i3, boolean z) {
-        int i4;
-        int i5;
-        int[] iArr = (int[]) this.e;
-        int[] iArr2 = (int[]) this.f;
-        toe toeVar = (toe) this.g;
-        if (z) {
-            i2--;
-            i5 = i;
-            i4 = i2;
-        } else {
-            i4 = i - 1;
-            i5 = i4;
-        }
-        while (i3 >= 0) {
-            rp3 rp3Var = (rp3) ((ArrayList) this.d).get(i3);
-            int i6 = rp3Var.a;
-            int i7 = rp3Var.c;
-            int i8 = i6 + i7;
-            int i9 = rp3Var.b + i7;
-            int i10 = 4;
-            if (z) {
-                for (int i11 = i5 - 1; i11 >= i8; i11--) {
-                    if (toeVar.b(i11, i4)) {
-                        if (toeVar.a(i11, i4)) {
-                            i10 = 8;
-                        }
-                        iArr2[i4] = (i11 << 5) | 16;
-                        iArr[i11] = (i4 << 5) | i10;
-                        return;
-                    }
-                }
-                continue;
-            } else {
-                for (int i12 = i2 - 1; i12 >= i9; i12--) {
-                    if (toeVar.b(i4, i12)) {
-                        if (toeVar.a(i4, i12)) {
-                            i10 = 8;
-                        }
-                        int i13 = i - 1;
-                        iArr[i13] = (i12 << 5) | 16;
-                        iArr2[i12] = (i13 << 5) | i10;
-                        return;
-                    }
-                }
-                continue;
-            }
-            i5 = rp3Var.a;
-            i2 = rp3Var.b;
-            i3--;
+                wa3Var.u3 = z;
+                wa3Var.J1();
+                wa3Var.K1(false);
+                wa3Var.z0(0);
+                return;
+            case 3:
+            default:
+                return;
         }
     }
 
-    public do2() {
-        this.b = 0;
-        this.e = Bundle.EMPTY;
-        this.a = -1;
-        this.c = true;
+    @Override
+    public final View d(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                hi2 hi2Var = (hi2) obj;
+                if (i != 1) {
+                    if (i != 2) {
+                        return (go2) hi2Var.b;
+                    }
+                    return (io2) hi2Var.d;
+                }
+                return (fo2) hi2Var.c;
+            case 1:
+                nq2 nq2Var = (nq2) obj;
+                if (i == 2) {
+                    return nq2Var.s1;
+                }
+                if (i == 0) {
+                    return nq2Var.q1;
+                }
+                return nq2Var.r1;
+            case 2:
+                za3 za3Var = (za3) obj;
+                wa3 wa3Var = new wa3(za3Var, za3Var.getParentActivity());
+                za3Var.e.add(wa3Var);
+                return wa3Var;
+            case 3:
+                return (View) ((vo7) obj).i1.get(i);
+            default:
+                h98 h98Var = (h98) obj;
+                if (i == 1) {
+                    return h98Var.h;
+                }
+                if (i == 0) {
+                    return h98Var.n;
+                }
+                return null;
+        }
+    }
+
+    @Override
+    public final int e() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return 3;
+            case 1:
+                if (!((nq2) obj).D1) {
+                    return 3;
+                }
+                return 1;
+            case 2:
+                return 4;
+            case 3:
+                return ((vo7) obj).i1.size();
+            default:
+                return 2;
+        }
+    }
+
+    @Override
+    public final CharSequence g(int i) {
+        switch (this.a) {
+            case 0:
+                if (i != 1) {
+                    if (i != 2) {
+                        return pf6.M0(2131747383, null).toUpperCase();
+                    }
+                    return pf6.M0(2131747382, null).toUpperCase();
+                }
+                return pf6.M0(2131747377, null).toUpperCase();
+            case 1:
+            default:
+                return super.g(i);
+            case 2:
+                if (i != 0) {
+                    if (i != 1) {
+                        if (i != 2) {
+                            if (i != 3) {
+                                return "";
+                            }
+                            return pf6.M0(2131748038, null);
+                        }
+                        return pf6.M0(2131748036, null);
+                    }
+                    return pf6.M0(2131748039, null);
+                }
+                return pf6.M0(2131748040, null);
+        }
+    }
+
+    @Override
+    public final int h(int i) {
+        switch (this.a) {
+            case 0:
+                return i;
+            case 1:
+                if (((nq2) this.b).D1 || i == 2) {
+                    return 2;
+                }
+                if (i == 0) {
+                    return 0;
+                }
+                return 1;
+            case 2:
+            default:
+                return super.h(i);
+            case 3:
+            case 4:
+                return i;
+        }
+    }
+
+    private final void i(View view, int i, int i2) {
+    }
+
+    private final void j(View view, int i, int i2) {
+    }
+
+    private final void k(View view, int i, int i2) {
     }
 }

@@ -1,22 +1,14 @@
 package defpackage;
-public final class wq7 implements kq3, zh2 {
-    public static final wq7 a = new Object();
 
-    @Override
-    public final boolean a(Throwable th) {
-        return false;
-    }
+import org.telegram.tgnet.TLRPC;
+public final class wq7 {
+    public final t87 a;
+    public final TLRPC.PhotoSize b;
+    public final int c;
 
-    @Override
-    public final gy5 getParent() {
-        return null;
-    }
-
-    public final String toString() {
-        return "NonDisposableHandle";
-    }
-
-    @Override
-    public final void dispose() {
+    public wq7(t87 t87Var, TLRPC.PhotoSize photoSize, int i) {
+        this.a = t87Var;
+        this.b = photoSize;
+        this.c = i;
     }
 }

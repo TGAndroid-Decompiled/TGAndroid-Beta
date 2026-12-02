@@ -1,25 +1,40 @@
 package defpackage;
+
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.regex.Pattern;
 public final class m6c {
-    public static final m6c a;
-    public static final m6c b;
-    public static final m6c c;
-    public static final m6c[] d;
+    public static WeakReference d;
+    public final SharedPreferences a;
+    public ys9 b;
+    public final ScheduledThreadPoolExecutor c;
 
-    static {
-        ?? r0 = new Enum("TOP", 0);
-        a = r0;
-        ?? r1 = new Enum("LEFT", 1);
-        b = r1;
-        ?? r3 = new Enum("BOTTOM", 2);
-        c = r3;
-        d = new m6c[]{r0, r1, r3};
+    public m6c(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
+        this.c = scheduledThreadPoolExecutor;
+        this.a = sharedPreferences;
     }
 
-    public static m6c valueOf(String str) {
-        return (m6c) Enum.valueOf(m6c.class, str);
+    public final synchronized y3c a() {
+        y3c y3cVar;
+        String w = this.b.w();
+        Pattern pattern = y3c.d;
+        y3cVar = null;
+        if (!TextUtils.isEmpty(w)) {
+            String[] split = w.split("!", -1);
+            if (split.length == 2) {
+                y3cVar = new y3c(split[0], split[1]);
+            }
+        }
+        return y3cVar;
     }
 
-    public static m6c[] values() {
-        return (m6c[]) d.clone();
+    public final synchronized void b() {
+        this.b = ys9.l(this.a, this.c);
+    }
+
+    public final synchronized void c(y3c y3cVar) {
+        this.b.z(y3cVar.c);
     }
 }

@@ -1,4 +1,3 @@
 package defpackage;
-public final class qb3 {
-    public final rb3 a;
+public final class qb3 extends IllegalStateException {
 }

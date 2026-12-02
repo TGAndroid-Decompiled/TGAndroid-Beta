@@ -1,3 +1,12 @@
 package defpackage;
-public interface cpd {
+
+import java.io.Serializable;
+public abstract class cpd implements Serializable {
+    public Object a() {
+        throw new IllegalStateException("Optional.get() cannot be called on an absent value");
+    }
+
+    public boolean b() {
+        return false;
+    }
 }

@@ -1,74 +1,30 @@
 package defpackage;
 
-import android.content.Context;
-import com.google.mlkit.common.internal.MlKitComponentDiscoveryService;
-import java.util.ArrayList;
-import java.util.concurrent.Executor;
-public final class vj7 {
-    public static final Object b = new Object();
-    public static vj7 c;
-    public as2 a;
-
-    public static vj7 c() {
-        boolean z;
-        vj7 vj7Var;
-        synchronized (b) {
-            if (c != null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            x1f.j("MlKitContext has not been initialized", z);
-            vj7Var = c;
-            x1f.h(vj7Var);
+import org.json.JSONObject;
+import org.telegram.ui.p;
+public final class vj7 extends JSONObject {
+    public vj7(p pVar, byte b) {
+        switch (b) {
+            case 4:
+                put("type", "PAYMENT_GATEWAY");
+                Object obj = pVar.N0;
+                if (obj != null) {
+                    put("parameters", obj);
+                    return;
+                }
+                JSONObject jSONObject = new JSONObject();
+                jSONObject.put("gateway", "stripe");
+                jSONObject.put("stripe:publishableKey", pVar.k0);
+                jSONObject.put("stripe:version", "3.5.0");
+                put("parameters", jSONObject);
+                return;
+            default:
+                put("type", "DIRECT");
+                JSONObject jSONObject2 = new JSONObject();
+                jSONObject2.put("protocolVersion", "ECv2");
+                jSONObject2.put("publicKey", pVar.L0);
+                put("parameters", jSONObject2);
+                return;
         }
-        return vj7Var;
-    }
-
-    public static vj7 d(Context context, Executor executor) {
-        boolean z;
-        vj7 vj7Var;
-        synchronized (b) {
-            if (c == null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            x1f.j("MlKitContext is already initialized", z);
-            ?? obj = new Object();
-            c = obj;
-            Context applicationContext = context.getApplicationContext();
-            if (applicationContext != null) {
-                context = applicationContext;
-            }
-            ArrayList G = new t07(context, new vr9(MlKitComponentDiscoveryService.class, (byte) 23), false, (byte) 16).G();
-            ArrayList arrayList = new ArrayList();
-            ArrayList arrayList2 = new ArrayList();
-            x22 x22Var = xr2.q;
-            arrayList.addAll(G);
-            arrayList2.add(ir2.c(context, Context.class, new Class[0]));
-            arrayList2.add(ir2.c(obj, vj7.class, new Class[0]));
-            as2 as2Var = new as2(executor, arrayList, arrayList2, x22Var);
-            obj.a = as2Var;
-            as2Var.l(true);
-            vj7Var = c;
-        }
-        return vj7Var;
-    }
-
-    public final Object a(Class cls) {
-        boolean z;
-        if (c == this) {
-            z = true;
-        } else {
-            z = false;
-        }
-        x1f.j("MlKitContext has been deleted", z);
-        x1f.h(this.a);
-        return this.a.a(cls);
-    }
-
-    public final Context b() {
-        return (Context) a(Context.class);
     }
 }

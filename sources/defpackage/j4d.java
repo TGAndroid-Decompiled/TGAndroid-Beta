@@ -1,509 +1,1155 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Build;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.text.TextUtils;
-import android.util.Base64;
-import android.webkit.WebSettings;
-import android.webkit.WebView;
-import j$.util.concurrent.atomic.DesugarAtomicInteger;
-import java.net.IDN;
-import java.net.InetAddress;
-import java.net.ServerSocket;
-import java.net.Socket;
-import java.nio.ByteBuffer;
-import java.nio.charset.StandardCharsets;
-import java.security.SecureRandom;
-import java.util.ArrayDeque;
+import android.util.Pair;
+import java.io.File;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Locale;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicInteger;
-import javax.crypto.Mac;
-import javax.crypto.spec.SecretKeySpec;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import org.json.JSONArray;
 import org.json.JSONObject;
-import org.telegram.messenger.a;
-public final class j4d implements hq4 {
-    public static j4d A;
-    public static final Object y = new Object();
-    public static j4d z;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final String h;
-    public final ServerSocket i;
-    public WebView o;
-    public ey5 p;
-    public boolean q;
-    public boolean r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public boolean v;
-    public int w;
-    public c4d x;
-    public final Object a = new Object();
-    public final ExecutorService j = Executors.newCachedThreadPool();
-    public final ExecutorService k = Executors.newSingleThreadExecutor();
-    public final AtomicInteger l = new AtomicInteger(1);
-    public final HashMap m = new HashMap();
-    public final ArrayDeque n = new ArrayDeque();
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.web.a;
+public final class j4d {
+    public static final HashMap e = new HashMap();
+    public static HashMap f;
+    public String a;
+    public d5d b;
+    public TLRPC.TL_webPage c;
+    public final HashMap d = new HashMap();
 
-    public j4d(is9 is9Var, String str, byte[] bArr) {
-        String r;
-        this.b = (String) is9Var.d;
-        String str2 = (String) is9Var.b;
-        this.c = str2;
-        String str3 = (String) is9Var.c;
-        String o = str3.isEmpty() ? "/" : rw6.o("/", str3, "/");
-        this.d = o;
-        this.e = str;
-        String concat = "https://".concat(str2);
-        this.f = concat;
-        byte[] bArr2 = new byte[32];
-        new SecureRandom().nextBytes(bArr2);
-        String encodeToString = Base64.encodeToString(bArr2, 11);
-        this.h = encodeToString;
-        if (str3.isEmpty()) {
-            r = "tdesktop-web-proxy-bridge-v1\n".concat(str2);
-        } else {
-            r = nf4.r("tdesktop-web-proxy-bridge-v2\n", str2, "\n", str3);
-        }
-        Mac mac = Mac.getInstance("HmacSHA256");
-        mac.init(new SecretKeySpec(bArr, "HmacSHA256"));
-        StringBuilder m = psb.m(concat, o, "?bridge=", Base64.encodeToString(mac.doFinal(r.getBytes(StandardCharsets.UTF_8)), 11), "#android=");
-        m.append(encodeToString);
-        this.g = m.toString();
-        this.i = new ServerSocket(0, 64, InetAddress.getByName("127.0.0.1"));
-    }
-
-    public static byte[] f(String str) {
-        byte[] bArr;
-        if (str == null) {
-            return null;
-        }
-        String trim = str.trim();
-        if ((trim.length() == 32 || trim.length() == 34) && trim.matches("[0-9a-fA-F]+")) {
-            int length = trim.length() / 2;
-            bArr = new byte[length];
-            for (int i = 0; i < length; i++) {
-                int i2 = i << 1;
-                bArr[i] = (byte) Integer.parseInt(trim.substring(i2, i2 + 2), 16);
-            }
-        } else {
-            try {
-                bArr = Base64.decode(trim, 10);
-            } catch (Exception unused) {
-                return null;
+    public static void a(TL_iv.RichText richText) {
+        TL_iv.textPlain textplain;
+        String str;
+        if (richText != null) {
+            TL_iv.RichText richText2 = richText.text;
+            if (richText2 != null) {
+                a(richText2);
+            } else if (!richText.texts.isEmpty()) {
+                a((TL_iv.RichText) z00.g(1, richText.texts));
+            } else if ((richText instanceof TL_iv.textPlain) && (str = (textplain = (TL_iv.textPlain) richText).text) != null && !str.endsWith(" ")) {
+                textplain.text += ' ';
             }
         }
-        if (bArr.length != 16 && (bArr.length != 17 || (bArr[0] & 255) != 221)) {
-            return null;
-        }
-        return bArr;
     }
 
-    public static is9 k(String str) {
-        String str2;
+    public static void b(TL_iv.RichText richText) {
+        if (richText != null) {
+            TL_iv.RichText richText2 = richText.text;
+            if (richText2 != null) {
+                b(richText2);
+            } else if (!richText.texts.isEmpty()) {
+                b((TL_iv.RichText) z00.g(1, richText.texts));
+            } else if (richText instanceof TL_iv.textPlain) {
+                StringBuilder sb = new StringBuilder();
+                TL_iv.textPlain textplain = (TL_iv.textPlain) richText;
+                sb.append(textplain.text);
+                sb.append('\n');
+                textplain.text = sb.toString();
+            }
+        }
+    }
+
+    public static TL_iv.RichText c(TL_iv.RichText richText, JSONObject jSONObject) {
+        String optString = jSONObject.optString("id");
+        if (TextUtils.isEmpty(optString)) {
+            return richText;
+        }
+        TL_iv.textAnchor textanchor = new TL_iv.textAnchor();
+        textanchor.text = richText;
+        textanchor.name = optString;
+        return textanchor;
+    }
+
+    public static TL_iv.RichText d(TL_iv.RichText richText, String str, String str2) {
+        TL_iv.textUrl texturl;
         String str3;
-        String[] split;
-        if (str != null) {
-            int indexOf = str.indexOf(47);
-            if (indexOf >= 0) {
-                str2 = str.substring(0, indexOf);
-            } else {
-                str2 = str;
+        if (richText == null) {
+            return richText;
+        }
+        if (richText instanceof TL_iv.textConcat) {
+            TL_iv.textConcat textconcat = (TL_iv.textConcat) richText;
+            TL_iv.textConcat textconcat2 = new TL_iv.textConcat();
+            for (int i = 0; i < textconcat.texts.size(); i++) {
+                TL_iv.RichText d = d(textconcat.texts.get(i), str, str2);
+                if (d != null) {
+                    textconcat2.texts.add(d);
+                }
             }
-            String l = l(str2);
-            if (indexOf >= 0) {
-                str3 = str.substring(indexOf + 1);
-            } else {
-                str3 = "";
+            return textconcat2;
+        } else if ((richText instanceof TL_iv.textUrl) && (str3 = (texturl = (TL_iv.textUrl) richText).url) != null) {
+            String lowerCase = str3.toLowerCase();
+            if (!lowerCase.equals("#" + str2)) {
+                String lowerCase2 = texturl.url.toLowerCase();
+                if (!TextUtils.equals(lowerCase2, str + "#" + str2)) {
+                    return richText;
+                }
             }
-            if (!TextUtils.isEmpty(l) && str3.length() <= 128) {
-                if (!str3.isEmpty()) {
-                    for (String str4 : str3.split("/", -1)) {
-                        if (!str4.isEmpty() && Character.isLetterOrDigit(str4.charAt(0))) {
-                            for (int i = 0; i < str4.length(); i++) {
-                                char charAt = str4.charAt(i);
-                                if ((charAt < 'A' || charAt > 'Z') && ((charAt < 'a' || charAt > 'z') && ((charAt < '0' || charAt > '9') && charAt != '_' && charAt != '-'))) {
-                                    return null;
+            return null;
+        } else {
+            return richText;
+        }
+    }
+
+    public static pn1 e(kw0 kw0Var, qic qicVar) {
+        oyb oybVar;
+        boolean[] zArr = {false};
+        j4d j4dVar = new j4d();
+        j4dVar.a = kw0Var.getUrl();
+        if (!d21.a) {
+            oybVar = null;
+        } else {
+            oybVar = new oyb("WebInstantView");
+        }
+        a aVar = new a(oyb.d(oybVar, "getHTML"), zArr, oybVar, j4dVar, qicVar);
+        System.currentTimeMillis();
+        kw0Var.evaluateJavascript(ol.w2(null, 2131624112).replace("$OPEN$", "true"), new d4d(j4dVar, kw0Var, new File(ol.E0(), "archive.mht"), aVar, (byte) 0));
+        return new pn1(zArr, (byte) 9);
+    }
+
+    public static boolean f(JSONArray jSONArray) {
+        List asList = Arrays.asList("b", "strong", "span", "img", "i", "s", "a", "code", "mark", "sub", "sup");
+        for (int i = 0; i < jSONArray.length(); i++) {
+            Object obj = jSONArray.get(i);
+            if (!(obj instanceof String)) {
+                if (obj instanceof JSONObject) {
+                    JSONObject jSONObject = (JSONObject) obj;
+                    String optString = jSONObject.optString("tag");
+                    if (!asList.contains(optString)) {
+                        if ("div".equalsIgnoreCase(optString) || "span".equalsIgnoreCase(optString)) {
+                            f(jSONObject.optJSONArray("content"));
+                        }
+                    }
+                }
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static void g(i4d i4dVar, ImageReceiver imageReceiver, Runnable runnable) {
+        j4d j4dVar;
+        om6 om6Var;
+        String str;
+        Bitmap decodeStream;
+        if (i4dVar != null && (j4dVar = i4dVar.a) != null) {
+            HashMap hashMap = j4dVar.d;
+            try {
+                if (j4dVar.b != null) {
+                    Iterator it = i4dVar.c.iterator();
+                    om6Var = null;
+                    while (it.hasNext()) {
+                        om6Var = (om6) ((HashMap) j4dVar.b.d).get((String) it.next());
+                        if (om6Var != null) {
+                            break;
+                        }
+                    }
+                } else {
+                    om6Var = null;
+                }
+                if (om6Var != null) {
+                    pm6 pm6Var = (pm6) om6Var.a.get("content-type");
+                    if (pm6Var == null) {
+                        str = null;
+                    } else {
+                        str = pm6Var.a;
+                    }
+                    boolean contains = str.contains("svg");
+                    int i = i4dVar.d;
+                    if (contains) {
+                        if (i > 0 && i4dVar.e > 0) {
+                            decodeStream = dmb.f(om6Var.a(), ol.M(i4dVar.d), ol.M(i4dVar.e));
+                        } else {
+                            return;
+                        }
+                    } else {
+                        if (i <= 0 || i4dVar.e <= 0) {
+                            BitmapFactory.Options options = new BitmapFactory.Options();
+                            options.inJustDecodeBounds = true;
+                            BitmapFactory.decodeStream(om6Var.a(), null, options);
+                            int i2 = i4dVar.d;
+                            int i3 = i4dVar.e;
+                            if (i2 == 0) {
+                                int i4 = options.outWidth;
+                                if (i3 == 0) {
+                                    i4dVar.d = i4;
+                                    i4dVar.e = options.outHeight;
+                                } else {
+                                    i4dVar.d = (int) ((i4 / options.outHeight) * i3);
+                                }
+                            } else if (i3 == 0) {
+                                i4dVar.e = (int) ((options.outHeight / options.outWidth) * i2);
+                            }
+                            runnable.run();
+                        }
+                        decodeStream = BitmapFactory.decodeStream(om6Var.a());
+                    }
+                    imageReceiver.f0(decodeStream);
+                } else if (hashMap.containsKey(i4dVar.b)) {
+                    imageReceiver.f0((Bitmap) hashMap.get(i4dVar.b));
+                } else {
+                    HashMap hashMap2 = f;
+                    if (hashMap2 == null) {
+                        hashMap2 = new HashMap();
+                        f = hashMap2;
+                    }
+                    ArrayList arrayList = (ArrayList) hashMap2.get(i4dVar.b);
+                    if (arrayList != null) {
+                        for (int i5 = 0; i5 < arrayList.size(); i5++) {
+                            if (((Pair) arrayList.get(i5)).first == imageReceiver) {
+                                return;
+                            }
+                        }
+                        arrayList.add(new Pair(imageReceiver, runnable));
+                        return;
+                    }
+                    f.put(i4dVar.b, new ArrayList());
+                    new jm5(new pw9(j4dVar, i4dVar, (byte) 27)).execute(i4dVar.b);
+                }
+            } catch (Exception e2) {
+                ve4.g(e2, true);
+            }
+        }
+    }
+
+    public static TL_iv.textPlain m(String str) {
+        TL_iv.textPlain textplain = new TL_iv.textPlain();
+        textplain.text = str;
+        return textplain;
+    }
+
+    public static void o(TLRPC.WebPage webPage) {
+        TL_iv.Page page;
+        ArrayList<TLRPC.Photo> arrayList;
+        HashMap hashMap = e;
+        j4d j4dVar = (j4d) hashMap.remove(webPage);
+        if (j4dVar != null) {
+            hashMap.remove(j4dVar.c);
+            HashMap hashMap2 = j4dVar.d;
+            for (Map.Entry entry : hashMap2.entrySet()) {
+                ol.x2((Bitmap) entry.getValue());
+            }
+            hashMap2.clear();
+            TLRPC.TL_webPage tL_webPage = j4dVar.c;
+            if (tL_webPage != null && (page = tL_webPage.cached_page) != null && (arrayList = page.photos) != null) {
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    TLRPC.Photo photo = arrayList.get(i);
+                    i++;
+                    TLRPC.Photo photo2 = photo;
+                    if (photo2 instanceof i4d) {
+                        i4d i4dVar = (i4d) photo2;
+                        HashMap hashMap3 = f;
+                        if (hashMap3 != null) {
+                            hashMap3.remove(i4dVar.b);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    public static TL_iv.RichText p(TL_iv.RichText richText) {
+        TL_iv.textPlain textplain;
+        String str;
+        if (richText == null) {
+            return richText;
+        }
+        TL_iv.RichText richText2 = richText.text;
+        if (richText2 != null) {
+            p(richText2);
+            return richText;
+        }
+        int size = richText.texts.size();
+        ArrayList<TL_iv.RichText> arrayList = richText.texts;
+        if (size == 1) {
+            p(arrayList.get(0));
+            return richText;
+        } else if (!arrayList.isEmpty()) {
+            r(richText.texts.get(0));
+            q((TL_iv.RichText) z00.g(1, richText.texts));
+            return richText;
+        } else {
+            if ((richText instanceof TL_iv.textPlain) && (str = (textplain = (TL_iv.textPlain) richText).text) != null) {
+                textplain.text = str.trim();
+            }
+            return richText;
+        }
+    }
+
+    public static void q(TL_iv.RichText richText) {
+        TL_iv.textPlain textplain;
+        String str;
+        if (richText != null) {
+            TL_iv.RichText richText2 = richText.text;
+            if (richText2 != null) {
+                q(richText2);
+            } else if (!richText.texts.isEmpty()) {
+                q((TL_iv.RichText) z00.g(1, richText.texts));
+            } else if ((richText instanceof TL_iv.textPlain) && (str = (textplain = (TL_iv.textPlain) richText).text) != null) {
+                textplain.text = str.replaceAll("\\s+$", "");
+            }
+        }
+    }
+
+    public static void r(TL_iv.RichText richText) {
+        TL_iv.textPlain textplain;
+        String str;
+        if (richText != null) {
+            TL_iv.RichText richText2 = richText.text;
+            if (richText2 != null) {
+                r(richText2);
+            } else if (!richText.texts.isEmpty()) {
+                r(richText.texts.get(0));
+            } else if ((richText instanceof TL_iv.textPlain) && (str = (textplain = (TL_iv.textPlain) richText).text) != null) {
+                textplain.text = str.replaceAll("^\\s+", "");
+            }
+        }
+    }
+
+    public final TL_iv.pageBlockPhoto h(JSONObject jSONObject, TL_iv.TL_page tL_page) {
+        TL_iv.pageBlockPhoto pageblockphoto = new TL_iv.pageBlockPhoto();
+        pageblockphoto.caption = new TL_iv.PageCaption();
+        String optString = jSONObject.optString("alt");
+        if (optString != null) {
+            pageblockphoto.caption.text = p(m(optString));
+            pageblockphoto.caption.credit = p(m(""));
+        }
+        String optString2 = jSONObject.optString("src");
+        if (optString2 == null) {
+            return null;
+        }
+        i4d i4dVar = new i4d();
+        i4dVar.a = this;
+        i4dVar.id = (-1) - tL_page.photos.size();
+        i4dVar.b = optString2;
+        i4dVar.c.add(optString2);
+        try {
+            i4dVar.d = Integer.parseInt(jSONObject.optString("width"));
+        } catch (Exception unused) {
+        }
+        try {
+            i4dVar.e = Integer.parseInt(jSONObject.optString("height"));
+        } catch (Exception unused2) {
+        }
+        int i = i4dVar.d;
+        if (i == 0) {
+            i = i4dVar.e;
+            i4dVar.d = i;
+        }
+        if (i4dVar.e == 0) {
+            i4dVar.e = i;
+        }
+        pageblockphoto.photo_id = i4dVar.id;
+        pageblockphoto.url = optString2;
+        tL_page.photos.add(i4dVar);
+        return pageblockphoto;
+    }
+
+    public final TLRPC.TL_webPage i(String str, JSONObject jSONObject) {
+        TLRPC.TL_webPage tL_webPage = new TLRPC.TL_webPage();
+        tL_webPage.id = 0L;
+        tL_webPage.url = str;
+        tL_webPage.display_url = str;
+        String string = jSONObject.getString("siteName");
+        if (string != null && !"null".equals(string)) {
+            tL_webPage.flags |= 2;
+            tL_webPage.site_name = string;
+        }
+        String optString = jSONObject.optString("title");
+        if (optString != null && !"null".equals(optString)) {
+            tL_webPage.flags |= 4;
+            tL_webPage.title = optString;
+        }
+        String optString2 = jSONObject.optString("byline");
+        if (optString2 != null && !"null".equals(optString2) && !"by".equalsIgnoreCase(optString2)) {
+            tL_webPage.flags |= 256;
+            tL_webPage.author = optString2;
+        }
+        String optString3 = jSONObject.optString("excerpt");
+        if (optString3 != null && !"null".equals(optString3)) {
+            tL_webPage.flags |= 8;
+            tL_webPage.description = optString3;
+        }
+        JSONArray optJSONArray = jSONObject.optJSONArray("content");
+        if (optJSONArray != null && !"null".equals(optJSONArray)) {
+            tL_webPage.flags |= 1024;
+            String optString4 = jSONObject.optString("title");
+            if ("null".equals(optString4)) {
+                optString4 = null;
+            }
+            "null".equals(jSONObject.optString("publishedTime"));
+            JSONArray optJSONArray2 = jSONObject.optJSONArray("content");
+            TL_iv.TL_page tL_page = new TL_iv.TL_page();
+            tL_page.web = true;
+            tL_page.url = str;
+            tL_page.blocks.addAll(j(optJSONArray2, tL_page));
+            if (tL_page.blocks.isEmpty() || !(tL_page.blocks.get(0) instanceof TL_iv.pageBlockHeader)) {
+                TL_iv.pageBlockTitle pageblocktitle = new TL_iv.pageBlockTitle();
+                pageblocktitle.text = p(m(optString4));
+                tL_page.blocks.add(0, pageblocktitle);
+            }
+            tL_webPage.cached_page = tL_page;
+        }
+        return tL_webPage;
+    }
+
+    public final ArrayList j(JSONArray jSONArray, TL_iv.TL_page tL_page) {
+        i4d i4dVar;
+        TL_iv.pageBlockPhoto pageblockphoto;
+        ?? pageblocklist;
+        TL_iv.pageBlockDetails pageblockdetails;
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < jSONArray.length(); i++) {
+            Object obj = jSONArray.get(i);
+            if (obj instanceof String) {
+                TL_iv.pageBlockParagraph pageblockparagraph = new TL_iv.pageBlockParagraph();
+                pageblockparagraph.text = m((String) obj);
+                arrayList.add(pageblockparagraph);
+            } else if (obj instanceof JSONObject) {
+                JSONObject jSONObject = (JSONObject) obj;
+                String optString = jSONObject.optString("tag");
+                JSONArray optJSONArray = jSONObject.optJSONArray("content");
+                optString.getClass();
+                char c = 65535;
+                switch (optString.hashCode()) {
+                    case -1274639644:
+                        if (optString.equals("figure")) {
+                            c = 0;
+                            break;
+                        }
+                        break;
+                    case -891980137:
+                        if (optString.equals("strong")) {
+                            c = 1;
+                            break;
+                        }
+                        break;
+                    case -577741570:
+                        if (optString.equals("picture")) {
+                            c = 2;
+                            break;
+                        }
+                        break;
+                    case 97:
+                        if (optString.equals("a")) {
+                            c = 3;
+                            break;
+                        }
+                        break;
+                    case 98:
+                        if (optString.equals("b")) {
+                            c = 4;
+                            break;
+                        }
+                        break;
+                    case 105:
+                        if (optString.equals("i")) {
+                            c = 5;
+                            break;
+                        }
+                        break;
+                    case 112:
+                        if (optString.equals("p")) {
+                            c = 6;
+                            break;
+                        }
+                        break;
+                    case 115:
+                        if (optString.equals("s")) {
+                            c = 7;
+                            break;
+                        }
+                        break;
+                    case 3273:
+                        if (optString.equals("h1")) {
+                            c = '\b';
+                            break;
+                        }
+                        break;
+                    case 3274:
+                        if (optString.equals("h2")) {
+                            c = '\t';
+                            break;
+                        }
+                        break;
+                    case 3275:
+                        if (optString.equals("h3")) {
+                            c = '\n';
+                            break;
+                        }
+                        break;
+                    case 3276:
+                        if (optString.equals("h4")) {
+                            c = 11;
+                            break;
+                        }
+                        break;
+                    case 3277:
+                        if (optString.equals("h5")) {
+                            c = '\f';
+                            break;
+                        }
+                        break;
+                    case 3278:
+                        if (optString.equals("h6")) {
+                            c = '\r';
+                            break;
+                        }
+                        break;
+                    case 3338:
+                        if (optString.equals("hr")) {
+                            c = 14;
+                            break;
+                        }
+                        break;
+                    case 3549:
+                        if (optString.equals("ol")) {
+                            c = 15;
+                            break;
+                        }
+                        break;
+                    case 3735:
+                        if (optString.equals("ul")) {
+                            c = 16;
+                            break;
+                        }
+                        break;
+                    case 104387:
+                        if (optString.equals("img")) {
+                            c = 17;
+                            break;
+                        }
+                        break;
+                    case 111267:
+                        if (optString.equals("pre")) {
+                            c = 18;
+                            break;
+                        }
+                        break;
+                    case 114240:
+                        if (optString.equals("sub")) {
+                            c = 19;
+                            break;
+                        }
+                        break;
+                    case 114254:
+                        if (optString.equals("sup")) {
+                            c = 20;
+                            break;
+                        }
+                        break;
+                    case 3059181:
+                        if (optString.equals("code")) {
+                            c = 21;
+                            break;
+                        }
+                        break;
+                    case 3344077:
+                        if (optString.equals("mark")) {
+                            c = 22;
+                            break;
+                        }
+                        break;
+                    case 3536714:
+                        if (optString.equals("span")) {
+                            c = 23;
+                            break;
+                        }
+                        break;
+                    case 110115790:
+                        if (optString.equals("table")) {
+                            c = 24;
+                            break;
+                        }
+                        break;
+                    case 1303202319:
+                        if (optString.equals("blockquote")) {
+                            c = 25;
+                            break;
+                        }
+                        break;
+                    case 1557721666:
+                        if (optString.equals("details")) {
+                            c = 26;
+                            break;
+                        }
+                        break;
+                }
+                String str = "";
+                switch (c) {
+                    case 0:
+                    case 2:
+                        JSONArray optJSONArray2 = jSONObject.optJSONArray("content");
+                        ArrayList arrayList2 = new ArrayList();
+                        TL_iv.pageBlockPhoto pageblockphoto2 = null;
+                        TL_iv.RichText richText = null;
+                        for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
+                            Object obj2 = optJSONArray2.get(i2);
+                            if (obj2 instanceof JSONObject) {
+                                JSONObject jSONObject2 = (JSONObject) obj2;
+                                String optString2 = jSONObject2.optString("tag");
+                                if (!"figurecaption".equalsIgnoreCase(optString2) && !"caption".equalsIgnoreCase(optString2)) {
+                                    if ("img".equalsIgnoreCase(optString2)) {
+                                        pageblockphoto2 = h(jSONObject2, tL_page);
+                                    } else if ("source".equalsIgnoreCase(optString2)) {
+                                        String optString3 = jSONObject2.optString("src");
+                                        if (!TextUtils.isEmpty(optString3)) {
+                                            arrayList2.add(optString3);
+                                        } else {
+                                            String optString4 = jSONObject2.optString("srcset");
+                                            if (!TextUtils.isEmpty(optString4)) {
+                                                for (String str2 : optString4.split(",")) {
+                                                    arrayList2.add(str2.trim().split(" ")[0].trim());
+                                                }
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    richText = p(l(jSONObject2, tL_page));
+                                }
+                            }
+                        }
+                        if (pageblockphoto2 == null) {
+                            pageblockphoto = null;
+                        } else {
+                            if (richText != null) {
+                                TL_iv.PageCaption pageCaption = new TL_iv.PageCaption();
+                                pageblockphoto2.caption = pageCaption;
+                                pageCaption.text = richText;
+                                pageCaption.credit = new TL_iv.textEmpty();
+                            }
+                            int i3 = 0;
+                            while (true) {
+                                if (i3 < tL_page.photos.size()) {
+                                    if ((tL_page.photos.get(i3) instanceof i4d) && tL_page.photos.get(i3).id == pageblockphoto2.photo_id) {
+                                        i4dVar = (i4d) tL_page.photos.get(i3);
+                                    } else {
+                                        i3++;
+                                    }
+                                } else {
+                                    i4dVar = null;
+                                }
+                            }
+                            if (i4dVar != null) {
+                                i4dVar.c.addAll(arrayList2);
+                            }
+                            pageblockphoto = pageblockphoto2;
+                        }
+                        if (pageblockphoto == null) {
+                            break;
+                        } else {
+                            arrayList.add(pageblockphoto);
+                            continue;
+                        }
+                    case 1:
+                    case 3:
+                    case 4:
+                    case 5:
+                    case 7:
+                    case 19:
+                    case 20:
+                    case 21:
+                    case 22:
+                    case 23:
+                        JSONArray jSONArray2 = new JSONArray();
+                        jSONArray2.put(jSONObject);
+                        TL_iv.pageBlockParagraph pageblockparagraph2 = new TL_iv.pageBlockParagraph();
+                        pageblockparagraph2.text = k(jSONArray2, tL_page);
+                        arrayList.add(pageblockparagraph2);
+                        continue;
+                    case 6:
+                        TL_iv.pageBlockParagraph pageblockparagraph3 = new TL_iv.pageBlockParagraph();
+                        pageblockparagraph3.text = p(l(jSONObject, tL_page));
+                        arrayList.add(pageblockparagraph3);
+                        continue;
+                    case '\b':
+                        TL_iv.pageBlockHeading1 pageblockheading1 = new TL_iv.pageBlockHeading1();
+                        pageblockheading1.text = p(l(jSONObject, tL_page));
+                        arrayList.add(pageblockheading1);
+                        continue;
+                    case '\t':
+                        TL_iv.pageBlockHeading2 pageblockheading2 = new TL_iv.pageBlockHeading2();
+                        pageblockheading2.text = p(l(jSONObject, tL_page));
+                        arrayList.add(pageblockheading2);
+                        continue;
+                    case '\n':
+                        TL_iv.pageBlockHeading3 pageblockheading3 = new TL_iv.pageBlockHeading3();
+                        pageblockheading3.text = p(l(jSONObject, tL_page));
+                        arrayList.add(pageblockheading3);
+                        continue;
+                    case 11:
+                        TL_iv.pageBlockHeading4 pageblockheading4 = new TL_iv.pageBlockHeading4();
+                        pageblockheading4.text = p(l(jSONObject, tL_page));
+                        arrayList.add(pageblockheading4);
+                        continue;
+                    case '\f':
+                        TL_iv.pageBlockHeading5 pageblockheading5 = new TL_iv.pageBlockHeading5();
+                        pageblockheading5.text = p(l(jSONObject, tL_page));
+                        arrayList.add(pageblockheading5);
+                        continue;
+                    case '\r':
+                        TL_iv.pageBlockHeading6 pageblockheading6 = new TL_iv.pageBlockHeading6();
+                        pageblockheading6.text = p(l(jSONObject, tL_page));
+                        arrayList.add(pageblockheading6);
+                        continue;
+                    case 14:
+                        arrayList.add(new TL_iv.pageBlockDivider());
+                        continue;
+                    case 15:
+                    case 16:
+                        if ("ol".equals(jSONObject.optString("tag"))) {
+                            pageblocklist = new TL_iv.pageBlockOrderedList();
+                            JSONArray jSONArray3 = jSONObject.getJSONArray("content");
+                            for (int i4 = 0; i4 < jSONArray3.length(); i4++) {
+                                Object obj3 = jSONArray3.get(i4);
+                                if (obj3 instanceof JSONObject) {
+                                    JSONObject jSONObject3 = (JSONObject) obj3;
+                                    if ("li".equals(jSONObject3.optString("tag"))) {
+                                        JSONArray optJSONArray3 = jSONObject3.optJSONArray("content");
+                                        if (f(optJSONArray3)) {
+                                            TL_iv.TL_pageListOrderedItemText tL_pageListOrderedItemText = new TL_iv.TL_pageListOrderedItemText();
+                                            tL_pageListOrderedItemText.text = k(optJSONArray3, tL_page);
+                                            pageblocklist.items.add(tL_pageListOrderedItemText);
+                                        } else {
+                                            TL_iv.TL_pageListOrderedItemBlocks tL_pageListOrderedItemBlocks = new TL_iv.TL_pageListOrderedItemBlocks();
+                                            tL_pageListOrderedItemBlocks.blocks.addAll(j(optJSONArray3, tL_page));
+                                            pageblocklist.items.add(tL_pageListOrderedItemBlocks);
+                                        }
+                                    }
                                 }
                             }
                         } else {
-                            return null;
-                        }
-                    }
-                }
-                return new is9(l, str3);
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public static String l(String str) {
-        String[] split;
-        if (str == null) {
-            return "";
-        }
-        String trim = str.trim();
-        if (trim.endsWith(".")) {
-            trim = et2.m(1, 0, trim);
-        }
-        try {
-            String lowerCase = IDN.toASCII(trim, 2).toLowerCase(Locale.US);
-            if (lowerCase.length() <= 253 && lowerCase.indexOf(46) > 0 && !lowerCase.contains(":") && !lowerCase.matches("[0-9.]+")) {
-                for (String str2 : lowerCase.split("\\.", -1)) {
-                    if (str2.isEmpty() || str2.length() > 63 || str2.startsWith("-") || str2.endsWith("-")) {
-                        return "";
-                    }
-                }
-                return lowerCase;
-            }
-        } catch (Exception unused) {
-        }
-        return "";
-    }
-
-    public static int o(String str, String str2) {
-        boolean z2;
-        is9 k = k(str);
-        byte[] f = f(str2);
-        if (k != null && f != null) {
-            try {
-                z2 = v4d.a("WEB_MESSAGE_LISTENER");
-            } catch (Throwable th) {
-                zd4.g(th, true);
-                z2 = false;
-            }
-            if (z2) {
-                synchronized (y) {
-                    j4d j4dVar = z;
-                    if (j4dVar != null && !j4dVar.i.isClosed() && z.b.equals((String) k.d) && z.e.equals(str2)) {
-                        return z.i.getLocalPort();
-                    }
-                    j4d j4dVar2 = z;
-                    if (j4dVar2 != null) {
-                        j4dVar2.q();
-                        z = null;
-                    }
-                    try {
-                        j4d j4dVar3 = new j4d(k, str2, f);
-                        z = j4dVar3;
-                        tr trVar = tr.f;
-                        if (trVar != null) {
-                            trVar.d.add(j4dVar3);
-                        }
-                        j4dVar3.j.execute(new f4d(j4dVar3, (byte) 1));
-                        gl.d3(new f4d(j4dVar3, (byte) 2));
-                        return z.i.getLocalPort();
-                    } catch (Exception e) {
-                        zd4.g(e, true);
-                        j4d j4dVar4 = z;
-                        if (j4dVar4 != null) {
-                            j4dVar4.q();
-                            z = null;
-                        }
-                    }
-                }
-            }
-        }
-        return 0;
-    }
-
-    public static void p() {
-        synchronized (y) {
-            j4d j4dVar = z;
-            if (j4dVar != null) {
-                j4dVar.q();
-                z = null;
-            }
-        }
-    }
-
-    @Override
-    public final void b() {
-        gl.d3(new f4d(this, (byte) 2));
-    }
-
-    public final void c() {
-        int andUpdate;
-        while (true) {
-            try {
-                Socket accept = this.i.accept();
-                accept.setTcpNoDelay(true);
-                synchronized (this.a) {
-                    if (!this.u && this.m.size() < 64) {
-                        while (true) {
-                            andUpdate = DesugarAtomicInteger.getAndUpdate(this.l, new Object());
-                            if (andUpdate != 0 && !this.m.containsKey(Integer.valueOf(andUpdate))) {
-                                break;
+                            pageblocklist = new TL_iv.pageBlockList();
+                            JSONArray jSONArray4 = jSONObject.getJSONArray("content");
+                            for (int i5 = 0; i5 < jSONArray4.length(); i5++) {
+                                Object obj4 = jSONArray4.get(i5);
+                                if (obj4 instanceof JSONObject) {
+                                    JSONObject jSONObject4 = (JSONObject) obj4;
+                                    if ("li".equals(jSONObject4.optString("tag"))) {
+                                        JSONArray optJSONArray4 = jSONObject4.optJSONArray("content");
+                                        if (f(optJSONArray4)) {
+                                            TL_iv.TL_pageListItemText tL_pageListItemText = new TL_iv.TL_pageListItemText();
+                                            tL_pageListItemText.text = k(optJSONArray4, tL_page);
+                                            pageblocklist.items.add(tL_pageListItemText);
+                                        } else {
+                                            TL_iv.TL_pageListItemBlocks tL_pageListItemBlocks = new TL_iv.TL_pageListItemBlocks();
+                                            tL_pageListItemBlocks.blocks.addAll(j(optJSONArray4, tL_page));
+                                            pageblocklist.items.add(tL_pageListItemBlocks);
+                                        }
+                                    }
+                                }
                             }
                         }
-                        i4d i4dVar = new i4d(andUpdate, accept);
-                        this.m.put(Integer.valueOf(andUpdate), i4dVar);
-                        if (this.t) {
-                            i4dVar.e = true;
-                            n(1, andUpdate, null);
+                        arrayList.add(pageblocklist);
+                        continue;
+                    case 17:
+                        TL_iv.pageBlockPhoto h = h(jSONObject, tL_page);
+                        if (h != null) {
+                            arrayList.add(h);
+                            break;
+                        } else {
+                            continue;
                         }
-                        this.j.execute(new vyc(this, i4dVar, (byte) 12));
-                    } else {
-                        try {
-                            accept.close();
-                        } catch (Exception unused) {
+                    case 18:
+                        TL_iv.pageBlockPreformatted pageblockpreformatted = new TL_iv.pageBlockPreformatted();
+                        TL_iv.textFixed textfixed = new TL_iv.textFixed();
+                        textfixed.text = p(l(jSONObject, tL_page));
+                        pageblockpreformatted.text = textfixed;
+                        pageblockpreformatted.language = "";
+                        arrayList.add(pageblockpreformatted);
+                        continue;
+                    case 24:
+                        TL_iv.pageBlockTable pageblocktable = new TL_iv.pageBlockTable();
+                        pageblocktable.bordered = true;
+                        pageblocktable.striped = true;
+                        String optString5 = jSONObject.optString("title");
+                        if (optString5 != null) {
+                            str = optString5;
                         }
-                    }
-                }
-            } catch (Exception e) {
-                synchronized (this.a) {
-                    if (this.u) {
-                        return;
-                    }
-                    zd4.g(e, true);
-                    h();
-                    return;
+                        pageblocktable.title = p(c(m(str), jSONObject));
+                        pageblocktable.rows.addAll(n(jSONObject.getJSONArray("content"), tL_page));
+                        arrayList.add(pageblocktable);
+                        continue;
+                    case 25:
+                        TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
+                        pageblockblockquote.text = p(l(jSONObject, tL_page));
+                        TL_iv.textItalic textitalic = new TL_iv.textItalic();
+                        textitalic.text = pageblockblockquote.text;
+                        pageblockblockquote.text = textitalic;
+                        arrayList.add(pageblockblockquote);
+                        continue;
+                    case 26:
+                        TL_iv.pageBlockDetails pageblockdetails2 = new TL_iv.pageBlockDetails();
+                        JSONArray optJSONArray5 = jSONObject.optJSONArray("content");
+                        if (optJSONArray5 == null) {
+                            pageblockdetails = null;
+                        } else {
+                            int i6 = 0;
+                            while (true) {
+                                if (i6 < optJSONArray5.length()) {
+                                    Object obj5 = optJSONArray5.get(i6);
+                                    if (obj5 instanceof JSONObject) {
+                                        JSONObject jSONObject5 = (JSONObject) obj5;
+                                        if ("summary".equals(jSONObject5.optString("tag"))) {
+                                            pageblockdetails2.title = p(l(jSONObject5, tL_page));
+                                            optJSONArray5.remove(i6);
+                                        }
+                                    }
+                                    i6++;
+                                }
+                            }
+                            pageblockdetails2.blocks.addAll(j(optJSONArray5, tL_page));
+                            pageblockdetails2.open = jSONObject.has("open");
+                            pageblockdetails = pageblockdetails2;
+                        }
+                        if (pageblockdetails != null) {
+                            arrayList.add(pageblockdetails);
+                            break;
+                        } else {
+                            continue;
+                        }
+                    default:
+                        if (optJSONArray != null) {
+                            arrayList.addAll(j(optJSONArray, tL_page));
+                            break;
+                        } else {
+                            continue;
+                        }
                 }
             }
         }
+        return arrayList;
     }
 
-    public final void d(i4d i4dVar, boolean z2) {
-        boolean z3;
-        synchronized (this.a) {
-            if (this.m.get(Integer.valueOf(i4dVar.a)) != i4dVar) {
-                return;
-            }
-            this.m.remove(Integer.valueOf(i4dVar.a));
-            if (z2 && this.t && i4dVar.e) {
-                z3 = true;
+    public final TL_iv.RichText k(JSONArray jSONArray, TL_iv.TL_page tL_page) {
+        char c;
+        ArrayList<TL_iv.RichText> arrayList = new ArrayList<>();
+        for (int i = 0; i < jSONArray.length(); i++) {
+            Object obj = jSONArray.get(i);
+            if (obj instanceof String) {
+                arrayList.add(m((String) obj));
             } else {
-                z3 = false;
-            }
-            this.a.notifyAll();
-            try {
-                i4dVar.b.close();
-            } catch (Exception unused) {
-            }
-            if (z3) {
-                n(3, i4dVar.a, null);
-            }
-        }
-    }
-
-    public final void e() {
-        boolean z2;
-        synchronized (this.a) {
-            if (!this.u && this.o == null) {
-                tr trVar = tr.f;
-                if (trVar != null) {
-                    if (trVar.a == 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    if (z2) {
-                        this.v = true;
-                        return;
-                    }
-                }
-                this.v = false;
-                g();
-                try {
-                    WebView webView = new WebView(a.b);
-                    this.o = webView;
-                    this.q = v4d.a("WEB_MESSAGE_ARRAY_BUFFER");
-                    this.r = false;
-                    webView.setBackgroundColor(0);
-                    WebSettings settings = webView.getSettings();
-                    settings.setJavaScriptEnabled(true);
-                    settings.setDomStorageEnabled(false);
-                    settings.setDatabaseEnabled(false);
-                    settings.setAllowFileAccess(false);
-                    settings.setAllowContentAccess(false);
-                    settings.setCacheMode(2);
-                    settings.setJavaScriptCanOpenWindowsAutomatically(false);
-                    settings.setSupportMultipleWindows(false);
-                    settings.setGeolocationEnabled(false);
-                    settings.setMediaPlaybackRequiresUserGesture(true);
-                    settings.setMixedContentMode(1);
-                    if (Build.VERSION.SDK_INT >= 26) {
-                        settings.setSafeBrowsingEnabled(true);
-                    }
-                    webView.setWebViewClient(new ru(this, (byte) 3));
-                    HashSet hashSet = new HashSet();
-                    hashSet.add(this.f);
-                    s4d.a(webView, "TelegramWebProxy", hashSet, new lyb(this, (byte) 20));
-                    webView.loadUrl(this.g);
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                    h();
-                }
-            }
-        }
-    }
-
-    public final void g() {
-        WebView webView = this.o;
-        this.o = null;
-        this.p = null;
-        this.r = false;
-        if (webView != null) {
-            try {
-                webView.stopLoading();
-                webView.loadUrl("about:blank");
-                webView.removeAllViews();
-                webView.destroy();
-            } catch (Exception e) {
-                zd4.g(e, true);
-            }
-        }
-    }
-
-    public final void h() {
-        synchronized (this.a) {
-            if (!this.u && !this.v) {
-                this.v = true;
-                int i = 0;
-                this.t = false;
-                this.p = null;
-                this.n.clear();
-                this.w = 0;
-                ArrayList arrayList = new ArrayList(this.m.values());
-                this.m.clear();
-                this.a.notifyAll();
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    try {
-                        ((i4d) obj).b.close();
-                    } catch (Exception unused) {
-                    }
-                }
-                gl.d3(new f4d(this, (byte) 3));
-            }
-        }
-    }
-
-    public final void i(String str, ey5 ey5Var) {
-        j4d j4dVar;
-        try {
-            JSONObject jSONObject = new JSONObject(str);
-            String optString = jSONObject.optString("t");
-            if ("tproxy-android-init".equals(optString) && jSONObject.optInt("v") == 1 && this.h.equals(jSONObject.optString("nonce"))) {
-                synchronized (this.a) {
-                    if (!this.u && this.p == null) {
-                        this.p = ey5Var;
-                        if (this.q) {
-                            this.r = true;
-                            n(16, 0, new byte[]{1});
-                            return;
+                JSONObject jSONObject = (JSONObject) obj;
+                String optString = jSONObject.optString("tag");
+                optString.getClass();
+                switch (optString.hashCode()) {
+                    case -891980137:
+                        if (optString.equals("strong")) {
+                            c = 0;
+                            break;
                         }
-                        WebView webView = this.o;
-                        pxc pxcVar = new pxc(this, webView, ey5Var, (byte) 8);
-                        gl.e3(pxcVar, 5000L);
-                        try {
-                            j4dVar = this;
-                        } catch (Exception e) {
-                            e = e;
-                            j4dVar = this;
+                        c = 65535;
+                        break;
+                    case 97:
+                        if (optString.equals("a")) {
+                            c = 1;
+                            break;
                         }
-                        try {
-                            webView.evaluateJavascript("(function(){\n'use strict';\ntry {\n var bridge=window.TelegramWebProxy;\n if(!bridge||typeof bridge.postMessage!=='function'||typeof bridge.onmessage!=='function')return false;\n var nativePost=bridge.postMessage;\n var receive=bridge.onmessage;\n var prefix='tproxy-base64:';\n var maxBytes=1048584;\n var maxChars=1398112;\n function post(value){\n  if(value instanceof ArrayBuffer){\n   if(value.byteLength>maxBytes)throw new Error('WEB proxy frame too large');\n   var bytes=new Uint8Array(value),parts=[];\n   for(var i=0;i<bytes.length;i+=8192){\n    parts.push(String.fromCharCode.apply(null,bytes.subarray(i,Math.min(i+8192,bytes.length))));\n   }\n   nativePost.call(bridge,prefix+btoa(parts.join('')));\n  }else nativePost.call(bridge,value);\n }\n function onmessage(event){\n  var data=event.data;\n  if(typeof data==='string'&&data.indexOf(prefix)===0){\n   try {\n    var encoded=data.substring(prefix.length);\n    if(encoded.length>maxChars)throw new Error('WEB proxy frame too large');\n    var binary=atob(encoded);\n    if(binary.length>maxBytes)throw new Error('WEB proxy frame too large');\n    var bytes=new Uint8Array(binary.length);\n    for(var i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);\n    receive.call(bridge,{data:bytes.buffer});\n   }catch(error){nativePost.call(bridge,'{\"t\":\"close\"}');}\n  }else receive.call(bridge,event);\n }\n bridge.postMessage=post;\n bridge.onmessage=onmessage;\n return bridge.postMessage===post&&bridge.onmessage===onmessage;\n}catch(error){return false;}\n})()\n", new e3d(j4dVar, pxcVar, webView, ey5Var, (byte) 2));
-                        } catch (Exception e2) {
-                            e = e2;
-                            Exception exc = e;
-                            gl.r(pxcVar);
-                            zd4.g(exc, true);
-                            zd4.d("WEB proxy: Base64 bridge installation threw an exception; transport stopped");
-                            j4dVar.q();
+                        c = 65535;
+                        break;
+                    case 98:
+                        if (optString.equals("b")) {
+                            c = 2;
+                            break;
+                        }
+                        c = 65535;
+                        break;
+                    case 105:
+                        if (optString.equals("i")) {
+                            c = 3;
+                            break;
+                        }
+                        c = 65535;
+                        break;
+                    case 112:
+                        if (optString.equals("p")) {
+                            c = 4;
+                            break;
+                        }
+                        c = 65535;
+                        break;
+                    case 115:
+                        if (optString.equals("s")) {
+                            c = 5;
+                            break;
+                        }
+                        c = 65535;
+                        break;
+                    case 3152:
+                        if (optString.equals("br")) {
+                            c = 6;
+                            break;
+                        }
+                        c = 65535;
+                        break;
+                    case 104387:
+                        if (optString.equals("img")) {
+                            c = 7;
+                            break;
+                        }
+                        c = 65535;
+                        break;
+                    case 111267:
+                        if (optString.equals("pre")) {
+                            c = '\b';
+                            break;
+                        }
+                        c = 65535;
+                        break;
+                    case 114240:
+                        if (optString.equals("sub")) {
+                            c = '\t';
+                            break;
+                        }
+                        c = 65535;
+                        break;
+                    case 114254:
+                        if (optString.equals("sup")) {
+                            c = '\n';
+                            break;
+                        }
+                        c = 65535;
+                        break;
+                    case 3059181:
+                        if (optString.equals("code")) {
+                            c = 11;
+                            break;
+                        }
+                        c = 65535;
+                        break;
+                    case 3344077:
+                        if (optString.equals("mark")) {
+                            c = '\f';
+                            break;
+                        }
+                        c = 65535;
+                        break;
+                    default:
+                        c = 65535;
+                        break;
+                }
+                TL_iv.textMarked textmarked = null;
+                textmarked = null;
+                textmarked = null;
+                switch (c) {
+                    case 0:
+                    case 2:
+                        TL_iv.textBold textbold = new TL_iv.textBold();
+                        textbold.text = l(jSONObject, tL_page);
+                        textmarked = textbold;
+                        break;
+                    case 1:
+                        String optString2 = jSONObject.optString("href");
+                        if (optString2 == null) {
+                            textmarked = l(jSONObject, tL_page);
+                            break;
+                        } else if (optString2.startsWith("tel:")) {
+                            TL_iv.textPhone textphone = new TL_iv.textPhone();
+                            textphone.phone = optString2.substring(4);
+                            textphone.text = l(jSONObject, tL_page);
+                            textmarked = textphone;
+                            break;
+                        } else if (optString2.startsWith("mailto:")) {
+                            TL_iv.textEmail textemail = new TL_iv.textEmail();
+                            textemail.email = optString2.substring(7);
+                            textemail.text = l(jSONObject, tL_page);
+                            textmarked = textemail;
+                            break;
+                        } else {
+                            TL_iv.textUrl texturl = new TL_iv.textUrl();
+                            texturl.url = optString2;
+                            texturl.text = l(jSONObject, tL_page);
+                            textmarked = texturl;
+                            break;
+                        }
+                    case 3:
+                        TL_iv.textItalic textitalic = new TL_iv.textItalic();
+                        textitalic.text = l(jSONObject, tL_page);
+                        textmarked = textitalic;
+                        break;
+                    case 4:
+                        if (!arrayList.isEmpty()) {
+                            b((TL_iv.RichText) z00.g(1, arrayList));
+                        }
+                        textmarked = l(jSONObject, tL_page);
+                        break;
+                    case 5:
+                        TL_iv.textStrike textstrike = new TL_iv.textStrike();
+                        textstrike.text = l(jSONObject, tL_page);
+                        textmarked = textstrike;
+                        break;
+                    case 6:
+                        if (!arrayList.isEmpty()) {
+                            b((TL_iv.RichText) z00.g(1, arrayList));
+                            break;
+                        }
+                        break;
+                    case 7:
+                        if (!arrayList.isEmpty()) {
+                            a((TL_iv.RichText) z00.g(1, arrayList));
+                        }
+                        TL_iv.textImage textimage = new TL_iv.textImage();
+                        String optString3 = jSONObject.optString("src");
+                        if (optString3 != null) {
+                            i4d i4dVar = new i4d();
+                            i4dVar.a = this;
+                            i4dVar.id = (-1) - tL_page.photos.size();
+                            i4dVar.b = optString3;
+                            i4dVar.c.add(optString3);
+                            try {
+                                i4dVar.d = Integer.parseInt(jSONObject.optString("width"));
+                            } catch (Exception unused) {
+                            }
+                            try {
+                                i4dVar.e = Integer.parseInt(jSONObject.optString("height"));
+                            } catch (Exception unused2) {
+                            }
+                            textimage.url = optString3;
+                            tL_page.photos.add(i4dVar);
+                            int i2 = i4dVar.d;
+                            if (i2 == 0) {
+                                i2 = i4dVar.e;
+                                i4dVar.d = i2;
+                            }
+                            if (i4dVar.e == 0) {
+                                i4dVar.e = i2;
+                            }
+                            try {
+                                textimage.w = Integer.parseInt(jSONObject.optString("width"));
+                            } catch (Exception unused3) {
+                            }
+                            try {
+                                textimage.h = Integer.parseInt(jSONObject.optString("height"));
+                            } catch (Exception unused4) {
+                            }
+                            int i3 = textimage.w;
+                            if (i3 == 0) {
+                                i3 = textimage.h;
+                                textimage.w = i3;
+                            }
+                            if (textimage.h == 0) {
+                                textimage.h = i3;
+                            }
+                            textimage.photo_id = i4dVar.id;
+                            textmarked = textimage;
+                            break;
+                        }
+                        break;
+                    case '\b':
+                    case 11:
+                        TL_iv.textFixed textfixed = new TL_iv.textFixed();
+                        textfixed.text = l(jSONObject, tL_page);
+                        textmarked = textfixed;
+                        break;
+                    case '\t':
+                        TL_iv.textSubscript textsubscript = new TL_iv.textSubscript();
+                        textsubscript.text = l(jSONObject, tL_page);
+                        textmarked = textsubscript;
+                        break;
+                    case '\n':
+                        TL_iv.textSuperscript textsuperscript = new TL_iv.textSuperscript();
+                        textsuperscript.text = l(jSONObject, tL_page);
+                        textmarked = textsuperscript;
+                        break;
+                    case '\f':
+                        TL_iv.textMarked textmarked2 = new TL_iv.textMarked();
+                        textmarked2.text = l(jSONObject, tL_page);
+                        textmarked = textmarked2;
+                        break;
+                    default:
+                        textmarked = l(jSONObject, tL_page);
+                        break;
+                }
+                if (textmarked != null) {
+                    arrayList.add(c(textmarked, jSONObject));
+                }
+            }
+        }
+        if (arrayList.isEmpty()) {
+            return new TL_iv.textEmpty();
+        }
+        if (arrayList.size() == 1) {
+            return arrayList.get(0);
+        }
+        TL_iv.textConcat textconcat = new TL_iv.textConcat();
+        textconcat.texts = arrayList;
+        return textconcat;
+    }
+
+    public final TL_iv.RichText l(JSONObject jSONObject, TL_iv.TL_page tL_page) {
+        TL_iv.RichText c = c(k(jSONObject.getJSONArray("content"), tL_page), jSONObject);
+        if (jSONObject.has("bold")) {
+            TL_iv.textBold textbold = new TL_iv.textBold();
+            textbold.text = c;
+            c = textbold;
+        }
+        if (jSONObject.has("italic")) {
+            TL_iv.textItalic textitalic = new TL_iv.textItalic();
+            textitalic.text = c;
+            return textitalic;
+        }
+        return c;
+    }
+
+    public final ArrayList n(JSONArray jSONArray, TL_iv.TL_page tL_page) {
+        JSONObject jSONObject;
+        String optString;
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < jSONArray.length(); i++) {
+            Object obj = jSONArray.get(i);
+            if (obj instanceof JSONObject) {
+                JSONObject jSONObject2 = (JSONObject) obj;
+                if ("tr".equals(jSONObject2.optString("tag"))) {
+                    TL_iv.pageTableRow pagetablerow = new TL_iv.pageTableRow();
+                    JSONArray jSONArray2 = jSONObject2.getJSONArray("content");
+                    for (int i2 = 0; i2 < jSONArray2.length(); i2++) {
+                        Object obj2 = jSONArray2.get(i2);
+                        if ((obj2 instanceof JSONObject) && (optString = (jSONObject = (JSONObject) obj2).optString("tag")) != null && ("td".equals(optString) || "th".equals(optString))) {
+                            TL_iv.pageTableCell pagetablecell = new TL_iv.pageTableCell();
+                            pagetablecell.header = "th".equals(optString);
+                            try {
+                                pagetablecell.colspan = Integer.parseInt(jSONObject.optString("colspan"));
+                                pagetablecell.flags |= 2;
+                            } catch (Exception unused) {
+                            }
+                            try {
+                                pagetablecell.rowspan = Integer.parseInt(jSONObject.optString("rowspan"));
+                                pagetablecell.flags |= 4;
+                            } catch (Exception unused2) {
+                            }
+                            pagetablecell.text = p(k(jSONObject.getJSONArray("content"), tL_page));
+                            if (jSONObject.has("bold") || pagetablecell.header) {
+                                TL_iv.textBold textbold = new TL_iv.textBold();
+                                textbold.text = pagetablecell.text;
+                                pagetablecell.text = textbold;
+                            }
+                            if (jSONObject.has("italic")) {
+                                TL_iv.textItalic textitalic = new TL_iv.textItalic();
+                                textitalic.text = pagetablecell.text;
+                                pagetablecell.text = textitalic;
+                            }
+                            pagetablecell.align_center = jSONObject.has("xcenter");
+                            pagetablerow.cells.add(pagetablecell);
                         }
                     }
-                }
-            } else if ("close".equals(optString) || "failed".equals(jSONObject.optString("state"))) {
-                h();
-            }
-        } catch (Exception unused) {
-        }
-    }
-
-    public final boolean j(WebView webView) {
-        String url = webView.getUrl();
-        if (url != null) {
-            Uri parse = Uri.parse(url);
-            if ("https".equalsIgnoreCase(parse.getScheme()) && this.c.equalsIgnoreCase(parse.getHost()) && parse.getUserInfo() == null && parse.getPort() == -1 && this.d.equals(parse.getPath())) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final void m(byte[] r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j4d.m(byte[]):void");
-    }
-
-    public final void n(int i, int i2, byte[] bArr) {
-        if (bArr == null) {
-            bArr = new byte[0];
-        }
-        byte[] array = ByteBuffer.allocate(bArr.length + 8).put((byte) i).put((byte) (i2 >> 16)).put((byte) (i2 >> 8)).put((byte) i2).putInt(bArr.length).put(bArr).array();
-        synchronized (this.a) {
-            if (!this.u && this.n.size() < 8192 && this.w <= 67108864 - array.length) {
-                this.n.add(array);
-                this.w += array.length;
-                gl.d3(new f4d(this, (byte) 4));
-                return;
-            }
-            h();
-        }
-    }
-
-    public final void q() {
-        synchronized (this.a) {
-            if (this.u) {
-                return;
-            }
-            this.u = true;
-            this.t = false;
-            this.v = false;
-            ArrayList arrayList = new ArrayList(this.m.values());
-            this.m.clear();
-            this.n.clear();
-            this.w = 0;
-            this.a.notifyAll();
-            try {
-                this.i.close();
-            } catch (Exception unused) {
-            }
-            tr trVar = tr.f;
-            if (trVar != null) {
-                trVar.d.remove(this);
-            }
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                try {
-                    ((i4d) obj).b.close();
-                } catch (Exception unused2) {
+                    arrayList.add(pagetablerow);
+                } else {
+                    JSONArray optJSONArray = jSONObject2.optJSONArray("content");
+                    if (optJSONArray != null) {
+                        arrayList.addAll(n(optJSONArray, tL_page));
+                    }
                 }
             }
-            gl.d3(new f4d(this, (byte) 0));
-            this.j.shutdownNow();
-            this.k.shutdownNow();
         }
-    }
-
-    @Override
-    public final void a() {
+        return arrayList;
     }
 }

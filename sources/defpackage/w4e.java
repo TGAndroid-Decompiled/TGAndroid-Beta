@@ -1,162 +1,51 @@
 package defpackage;
-public final class w4e implements hv7 {
-    public static final w4e a = new Object();
-    public static final pc4 b = new pc4("systemInfo", m00.n(psb.p(uid.class, new nhd(1))));
-    public static final pc4 c = new pc4("eventName", m00.n(psb.p(uid.class, new nhd(2))));
-    public static final pc4 d = new pc4("isThickClient", m00.n(psb.p(uid.class, new nhd(37))));
-    public static final pc4 e = new pc4("clientType", m00.n(psb.p(uid.class, new nhd(61))));
-    public static final pc4 f = new pc4("modelDownloadLogEvent", m00.n(psb.p(uid.class, new nhd(3))));
-    public static final pc4 g = new pc4("customModelLoadLogEvent", m00.n(psb.p(uid.class, new nhd(20))));
-    public static final pc4 h = new pc4("customModelInferenceLogEvent", m00.n(psb.p(uid.class, new nhd(4))));
-    public static final pc4 i = new pc4("customModelCreateLogEvent", m00.n(psb.p(uid.class, new nhd(29))));
-    public static final pc4 j = new pc4("onDeviceFaceDetectionLogEvent", m00.n(psb.p(uid.class, new nhd(5))));
-    public static final pc4 k = new pc4("onDeviceFaceLoadLogEvent", m00.n(psb.p(uid.class, new nhd(59))));
-    public static final pc4 l = new pc4("onDeviceTextDetectionLogEvent", m00.n(psb.p(uid.class, new nhd(6))));
-    public static final pc4 m = new pc4("onDeviceTextDetectionLoadLogEvent", m00.n(psb.p(uid.class, new nhd(79))));
-    public static final pc4 n = new pc4("onDeviceBarcodeDetectionLogEvent", m00.n(psb.p(uid.class, new nhd(7))));
-    public static final pc4 o = new pc4("onDeviceBarcodeLoadLogEvent", m00.n(psb.p(uid.class, new nhd(58))));
-    public static final pc4 p = new pc4("onDeviceImageLabelCreateLogEvent", m00.n(psb.p(uid.class, new nhd(48))));
-    public static final pc4 q = new pc4("onDeviceImageLabelLoadLogEvent", m00.n(psb.p(uid.class, new nhd(49))));
-    public static final pc4 r = new pc4("onDeviceImageLabelDetectionLogEvent", m00.n(psb.p(uid.class, new nhd(18))));
-    public static final pc4 s = new pc4("onDeviceObjectCreateLogEvent", m00.n(psb.p(uid.class, new nhd(26))));
-    public static final pc4 t = new pc4("onDeviceObjectLoadLogEvent", m00.n(psb.p(uid.class, new nhd(27))));
-    public static final pc4 u = new pc4("onDeviceObjectInferenceLogEvent", m00.n(psb.p(uid.class, new nhd(28))));
-    public static final pc4 v = new pc4("onDevicePoseDetectionLogEvent", m00.n(psb.p(uid.class, new nhd(44))));
-    public static final pc4 w = new pc4("onDeviceSegmentationLogEvent", m00.n(psb.p(uid.class, new nhd(45))));
-    public static final pc4 x = new pc4("onDeviceSmartReplyLogEvent", m00.n(psb.p(uid.class, new nhd(19))));
-    public static final pc4 y = new pc4("onDeviceLanguageIdentificationLogEvent", m00.n(psb.p(uid.class, new nhd(21))));
-    public static final pc4 z = new pc4("onDeviceTranslationLogEvent", m00.n(psb.p(uid.class, new nhd(22))));
-    public static final pc4 A = new pc4("cloudFaceDetectionLogEvent", m00.n(psb.p(uid.class, new nhd(8))));
-    public static final pc4 B = new pc4("cloudCropHintDetectionLogEvent", m00.n(psb.p(uid.class, new nhd(9))));
-    public static final pc4 C = new pc4("cloudDocumentTextDetectionLogEvent", m00.n(psb.p(uid.class, new nhd(10))));
-    public static final pc4 D = new pc4("cloudImagePropertiesDetectionLogEvent", m00.n(psb.p(uid.class, new nhd(11))));
-    public static final pc4 E = new pc4("cloudImageLabelDetectionLogEvent", m00.n(psb.p(uid.class, new nhd(12))));
-    public static final pc4 F = new pc4("cloudLandmarkDetectionLogEvent", m00.n(psb.p(uid.class, new nhd(13))));
-    public static final pc4 G = new pc4("cloudLogoDetectionLogEvent", m00.n(psb.p(uid.class, new nhd(14))));
-    public static final pc4 H = new pc4("cloudSafeSearchDetectionLogEvent", m00.n(psb.p(uid.class, new nhd(15))));
-    public static final pc4 I = new pc4("cloudTextDetectionLogEvent", m00.n(psb.p(uid.class, new nhd(16))));
-    public static final pc4 J = new pc4("cloudWebSearchDetectionLogEvent", m00.n(psb.p(uid.class, new nhd(17))));
-    public static final pc4 K = new pc4("automlImageLabelingCreateLogEvent", m00.n(psb.p(uid.class, new nhd(23))));
-    public static final pc4 L = new pc4("automlImageLabelingLoadLogEvent", m00.n(psb.p(uid.class, new nhd(24))));
-    public static final pc4 M = new pc4("automlImageLabelingInferenceLogEvent", m00.n(psb.p(uid.class, new nhd(25))));
-    public static final pc4 N = new pc4("isModelDownloadedLogEvent", m00.n(psb.p(uid.class, new nhd(39))));
-    public static final pc4 O = new pc4("deleteModelLogEvent", m00.n(psb.p(uid.class, new nhd(40))));
-    public static final pc4 P = new pc4("aggregatedAutomlImageLabelingInferenceLogEvent", m00.n(psb.p(uid.class, new nhd(30))));
-    public static final pc4 Q = new pc4("aggregatedCustomModelInferenceLogEvent", m00.n(psb.p(uid.class, new nhd(31))));
-    public static final pc4 R = new pc4("aggregatedOnDeviceFaceDetectionLogEvent", m00.n(psb.p(uid.class, new nhd(32))));
-    public static final pc4 S = new pc4("aggregatedOnDeviceBarcodeDetectionLogEvent", m00.n(psb.p(uid.class, new nhd(33))));
-    public static final pc4 T = new pc4("aggregatedOnDeviceImageLabelDetectionLogEvent", m00.n(psb.p(uid.class, new nhd(34))));
-    public static final pc4 U = new pc4("aggregatedOnDeviceObjectInferenceLogEvent", m00.n(psb.p(uid.class, new nhd(35))));
-    public static final pc4 V = new pc4("aggregatedOnDeviceTextDetectionLogEvent", m00.n(psb.p(uid.class, new nhd(36))));
-    public static final pc4 W = new pc4("aggregatedOnDevicePoseDetectionLogEvent", m00.n(psb.p(uid.class, new nhd(46))));
-    public static final pc4 X = new pc4("aggregatedOnDeviceSegmentationLogEvent", m00.n(psb.p(uid.class, new nhd(47))));
-    public static final pc4 Y = new pc4("pipelineAccelerationInferenceEvents", m00.n(psb.p(uid.class, new nhd(69))));
-    public static final pc4 Z = new pc4("remoteConfigLogEvent", m00.n(psb.p(uid.class, new nhd(42))));
-    public static final pc4 a0 = new pc4("inputImageConstructionLogEvent", m00.n(psb.p(uid.class, new nhd(50))));
-    public static final pc4 b0 = new pc4("leakedHandleEvent", m00.n(psb.p(uid.class, new nhd(51))));
-    public static final pc4 c0 = new pc4("cameraSourceLogEvent", m00.n(psb.p(uid.class, new nhd(52))));
-    public static final pc4 d0 = new pc4("imageLabelOptionalModuleLogEvent", m00.n(psb.p(uid.class, new nhd(53))));
-    public static final pc4 e0 = new pc4("languageIdentificationOptionalModuleLogEvent", m00.n(psb.p(uid.class, new nhd(54))));
-    public static final pc4 f0 = new pc4("faceDetectionOptionalModuleLogEvent", m00.n(psb.p(uid.class, new nhd(60))));
-    public static final pc4 g0 = new pc4("nlClassifierOptionalModuleLogEvent", m00.n(psb.p(uid.class, new nhd(55))));
-    public static final pc4 h0 = new pc4("nlClassifierClientLibraryLogEvent", m00.n(psb.p(uid.class, new nhd(56))));
-    public static final pc4 i0 = new pc4("accelerationAllowlistLogEvent", m00.n(psb.p(uid.class, new nhd(57))));
-    public static final pc4 j0 = new pc4("toxicityDetectionCreateEvent", m00.n(psb.p(uid.class, new nhd(62))));
-    public static final pc4 k0 = new pc4("toxicityDetectionLoadEvent", m00.n(psb.p(uid.class, new nhd(63))));
-    public static final pc4 l0 = new pc4("toxicityDetectionInferenceEvent", m00.n(psb.p(uid.class, new nhd(64))));
-    public static final pc4 m0 = new pc4("barcodeDetectionOptionalModuleLogEvent", m00.n(psb.p(uid.class, new nhd(65))));
-    public static final pc4 n0 = new pc4("customImageLabelOptionalModuleLogEvent", m00.n(psb.p(uid.class, new nhd(66))));
-    public static final pc4 o0 = new pc4("codeScannerScanApiEvent", m00.n(psb.p(uid.class, new nhd(67))));
-    public static final pc4 p0 = new pc4("codeScannerOptionalModuleEvent", m00.n(psb.p(uid.class, new nhd(68))));
-    public static final pc4 q0 = new pc4("onDeviceExplicitContentCreateLogEvent", m00.n(psb.p(uid.class, new nhd(70))));
-    public static final pc4 r0 = new pc4("onDeviceExplicitContentLoadLogEvent", m00.n(psb.p(uid.class, new nhd(71))));
-    public static final pc4 s0 = new pc4("onDeviceExplicitContentInferenceLogEvent", m00.n(psb.p(uid.class, new nhd(72))));
-    public static final pc4 t0 = new pc4("aggregatedOnDeviceExplicitContentLogEvent", m00.n(psb.p(uid.class, new nhd(73))));
-    public static final pc4 u0 = new pc4("onDeviceSelfieFaceCreateLogEvent", m00.n(psb.p(uid.class, new nhd(74))));
-    public static final pc4 v0 = new pc4("onDeviceSelfieFaceLoadLogEvent", m00.n(psb.p(uid.class, new nhd(75))));
-    public static final pc4 w0 = new pc4("onDeviceSelfieFaceLogEvent", m00.n(psb.p(uid.class, new nhd(76))));
-    public static final pc4 x0 = new pc4("aggregatedOnDeviceSelfieFaceLogEvent", m00.n(psb.p(uid.class, new nhd(77))));
-    public static final pc4 y0 = new pc4("smartReplyOptionalModuleLogEvent", m00.n(psb.p(uid.class, new nhd(78))));
+
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class w4e implements ServiceConnection {
+    public final int a;
+    public final fh0 b;
+
+    public w4e(fh0 fh0Var, int i) {
+        this.b = fh0Var;
+        this.a = i;
+    }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        qse qseVar = (qse) obj;
-        iv7 iv7Var = (iv7) obj2;
-        iv7Var.a(b, qseVar.a);
-        iv7Var.a(c, qseVar.b);
-        iv7Var.a(d, null);
-        iv7Var.a(e, qseVar.c);
-        iv7Var.a(f, null);
-        iv7Var.a(g, null);
-        iv7Var.a(h, null);
-        iv7Var.a(i, null);
-        iv7Var.a(j, null);
-        iv7Var.a(k, null);
-        iv7Var.a(l, null);
-        iv7Var.a(m, null);
-        iv7Var.a(n, null);
-        iv7Var.a(o, null);
-        iv7Var.a(p, null);
-        iv7Var.a(q, null);
-        iv7Var.a(r, null);
-        iv7Var.a(s, null);
-        iv7Var.a(t, null);
-        iv7Var.a(u, null);
-        iv7Var.a(v, null);
-        iv7Var.a(w, null);
-        iv7Var.a(x, null);
-        iv7Var.a(y, qseVar.d);
-        iv7Var.a(z, null);
-        iv7Var.a(A, null);
-        iv7Var.a(B, null);
-        iv7Var.a(C, null);
-        iv7Var.a(D, null);
-        iv7Var.a(E, null);
-        iv7Var.a(F, null);
-        iv7Var.a(G, null);
-        iv7Var.a(H, null);
-        iv7Var.a(I, null);
-        iv7Var.a(J, null);
-        iv7Var.a(K, null);
-        iv7Var.a(L, null);
-        iv7Var.a(M, null);
-        iv7Var.a(N, null);
-        iv7Var.a(O, null);
-        iv7Var.a(P, null);
-        iv7Var.a(Q, null);
-        iv7Var.a(R, null);
-        iv7Var.a(S, null);
-        iv7Var.a(T, null);
-        iv7Var.a(U, null);
-        iv7Var.a(V, null);
-        iv7Var.a(W, null);
-        iv7Var.a(X, null);
-        iv7Var.a(Y, null);
-        iv7Var.a(Z, null);
-        iv7Var.a(a0, null);
-        iv7Var.a(b0, null);
-        iv7Var.a(c0, null);
-        iv7Var.a(d0, null);
-        iv7Var.a(e0, null);
-        iv7Var.a(f0, null);
-        iv7Var.a(g0, null);
-        iv7Var.a(h0, null);
-        iv7Var.a(i0, null);
-        iv7Var.a(j0, null);
-        iv7Var.a(k0, null);
-        iv7Var.a(l0, null);
-        iv7Var.a(m0, null);
-        iv7Var.a(n0, null);
-        iv7Var.a(o0, null);
-        iv7Var.a(p0, null);
-        iv7Var.a(q0, null);
-        iv7Var.a(r0, null);
-        iv7Var.a(s0, null);
-        iv7Var.a(t0, null);
-        iv7Var.a(u0, null);
-        iv7Var.a(v0, null);
-        iv7Var.a(w0, null);
-        iv7Var.a(x0, null);
-        iv7Var.a(y0, null);
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        qgd qgdVar;
+        fh0 fh0Var = this.b;
+        if (iBinder == null) {
+            fh0Var.z();
+            return;
+        }
+        synchronized (fh0Var.m) {
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IGmsServiceBroker");
+            if (queryLocalInterface != null && (queryLocalInterface instanceof qgd)) {
+                qgdVar = (qgd) queryLocalInterface;
+            } else {
+                qgdVar = new qgd(iBinder);
+            }
+            fh0Var.n = qgdVar;
+        }
+        fh0 fh0Var2 = this.b;
+        int i = this.a;
+        ohe oheVar = new ohe(fh0Var2, 0, null);
+        bnd bndVar = fh0Var2.k;
+        bndVar.sendMessage(bndVar.obtainMessage(7, i, -1, oheVar));
+    }
+
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+        fh0 fh0Var = this.b;
+        synchronized (fh0Var.m) {
+            fh0Var.n = null;
+        }
+        fh0 fh0Var2 = this.b;
+        int i = this.a;
+        bnd bndVar = fh0Var2.k;
+        bndVar.sendMessage(bndVar.obtainMessage(6, i, 1));
     }
 }

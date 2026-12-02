@@ -1,39 +1,53 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class a05 extends xza {
-    public final byte u3 = 0;
-    public final zy0 v3;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+public final class a05 implements qic {
+    public final byte a;
+    public final k05 b;
 
-    public a05(m05 m05Var, Context context, int i, long j, atb atbVar) {
-        super(context, i, j, atbVar, null);
-        this.v3 = m05Var;
+    public a05(k05 k05Var, byte b) {
+        this.a = b;
+        this.b = k05Var;
     }
 
     @Override
-    public final int K() {
-        switch (this.u3) {
-            case 1:
-                return ((xza) this.v3).K();
-            default:
-                return super.K();
-        }
-    }
-
-    @Override
-    public final p31 j() {
-        switch (this.u3) {
+    public final void a(Object obj) {
+        TL_account.TL_birthday tL_birthday;
+        byte b = this.a;
+        k05 k05Var = this.b;
+        switch (b) {
             case 0:
-                m05 m05Var = (m05) this.v3;
-                return new p31(m05Var.c, m05Var.H0);
+                ((Boolean) obj).getClass();
+                k05Var.dismiss();
+                return;
+            case 1:
+                ArrayList arrayList = k05Var.d2;
+                arrayList.clear();
+                arrayList.addAll((List) obj);
+                return;
             default:
-                return super.j();
+                TL_account.TL_birthday tL_birthday2 = (TL_account.TL_birthday) obj;
+                TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
+                updatebirthday.flags |= 1;
+                updatebirthday.birthday = tL_birthday2;
+                TLRPC.UserFull Y1 = zg7.s1(k05Var.a).Y1(ygc.h(k05Var.a).e());
+                if (Y1 != null) {
+                    tL_birthday = Y1.birthday;
+                    Y1.flags2 |= 32;
+                    Y1.birthday = tL_birthday2;
+                } else {
+                    tL_birthday = null;
+                }
+                ConnectionsManager.getInstance(k05Var.a).sendRequest(updatebirthday, new co0(k05Var, Y1, tL_birthday, (byte) 27), 1024);
+                zg7.s1(k05Var.a).j2();
+                zg7.s1(k05Var.a).u4(0L, "BIRTHDAY_SETUP");
+                es7.f(k05Var.a).k(108, new Object[0]);
+                k05Var.e2.O(true);
+                return;
         }
-    }
-
-    public a05(xza xzaVar, Context context, int i, long j, atb atbVar, View view) {
-        super(context, i, j, atbVar, view);
-        this.v3 = xzaVar;
     }
 }

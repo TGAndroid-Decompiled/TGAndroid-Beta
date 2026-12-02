@@ -1,91 +1,129 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.KeyEvent;
+import android.app.Activity;
+import android.content.SharedPreferences;
+import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class se implements Runnable {
-    public final byte a;
-    public final int b;
-    public final Object c;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class se implements qic {
+    public final byte a = 0;
+    public final long b;
+    public final int c;
     public final Object d;
     public final Object e;
     public final Object f;
-    public final Object h;
+    public final Object g;
+    public final Serializable h;
 
-    public se(o51 o51Var, TLObject tLObject, yx0[] yx0VarArr, atb atbVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
-        this.a = (byte) 11;
-        this.c = o51Var;
-        this.d = tLObject;
-        this.e = yx0VarArr;
-        this.h = atbVar;
-        this.b = i;
-        this.f = tL_messages_checkChatInvite;
+    public se(int i, long j, stb stbVar, qic qicVar, Activity activity, ArrayList arrayList, HashMap hashMap) {
+        this.c = i;
+        this.d = arrayList;
+        this.b = j;
+        this.e = activity;
+        this.f = stbVar;
+        this.g = qicVar;
+        this.h = hashMap;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.se.run():void");
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = false;
+        Serializable serializable = this.h;
+        Object obj2 = this.g;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        Object obj5 = this.d;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj5;
+                Activity activity = (Activity) obj4;
+                stb stbVar = (stb) obj3;
+                qic qicVar = (qic) obj2;
+                HashMap hashMap = (HashMap) serializable;
+                boolean booleanValue = ((Boolean) obj).booleanValue();
+                int i = this.c;
+                if (booleanValue) {
+                    SharedPreferences.Editor edit = zg7.s1(i).Y3.edit();
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj6 = arrayList.get(i2);
+                        i2++;
+                        Long l = (Long) obj6;
+                        long longValue = l.longValue();
+                        long M1 = zg7.s1(i).M1(longValue);
+                        if (M1 <= 0 && longValue > 0) {
+                            M1 = uh3.j(zg7.s1(i).O2(longValue));
+                        }
+                        edit.putLong(op8.n(longValue, "ask_paid_message_", "_price"), M1);
+                        c3b.v(i, false).O.put(l, Long.valueOf(System.currentTimeMillis()));
+                    }
+                    edit.apply();
+                }
+                xe xeVar = new xe(i, this.b, stbVar, qicVar, activity, arrayList, hashMap);
+                if (!c3b.v(i, false).e) {
+                    c3b v = c3b.v(i, false);
+                    v.e = false;
+                    v.n(xeVar, false, true);
+                    v.e = true;
+                    return;
+                }
+                xeVar.run();
+                return;
+            case 1:
+                rh2 rh2Var = (rh2) obj5;
+                TLObject tLObject = (TLObject) obj4;
+                TLRPC.TL_chatAdminRights tL_chatAdminRights = (TLRPC.TL_chatAdminRights) obj3;
+                TLRPC.TL_chatBannedRights tL_chatBannedRights = (TLRPC.TL_chatBannedRights) obj2;
+                String str = (String) serializable;
+                int intValue = ((Integer) obj).intValue();
+                boolean[] zArr = new boolean[1];
+                if ((tLObject instanceof TLRPC.TL_channelParticipantAdmin) || (tLObject instanceof TLRPC.TL_chatParticipantAdmin)) {
+                    z = true;
+                }
+                long j = rh2Var.N;
+                TLRPC.TL_chatBannedRights tL_chatBannedRights2 = rh2Var.E;
+                long j2 = this.b;
+                zg2 zg2Var = new zg2(rh2Var, j2, j, tL_chatAdminRights, tL_chatBannedRights2, tL_chatBannedRights, str, intValue, zArr, j2);
+                zg2Var.Y0 = new ah2(rh2Var, intValue, j2, this.c, z, zArr);
+                rh2Var.presentFragment(zg2Var);
+                return;
+            default:
+                Boolean bool = (Boolean) obj;
+                String str2 = LaunchActivity.C1;
+                TLRPC.TL_messages_toggleBotInAttachMenu tL_messages_toggleBotInAttachMenu = new TLRPC.TL_messages_toggleBotInAttachMenu();
+                int i3 = this.c;
+                tL_messages_toggleBotInAttachMenu.bot = zg7.s1(i3).o1(this.b);
+                tL_messages_toggleBotInAttachMenu.enabled = true;
+                tL_messages_toggleBotInAttachMenu.write_allowed = true;
+                ConnectionsManager.getInstance(i3).sendRequest(tL_messages_toggleBotInAttachMenu, new cu((LaunchActivity) obj5, i3, (rl3) obj4, (e) obj3, (TLRPC.User) obj2, (String) serializable), 66);
+                return;
+        }
     }
 
-    public se(vcb vcbVar, TLObject tLObject, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
-        this.a = (byte) 12;
-        this.c = vcbVar;
-        this.d = tLObject;
-        this.e = obj;
-        this.f = arrayList;
-        this.h = zArr;
-        this.b = i;
+    public se(rh2 rh2Var, long j, int i, TLObject tLObject, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z) {
+        this.d = rh2Var;
+        this.b = j;
+        this.c = i;
+        this.e = tLObject;
+        this.f = tL_chatAdminRights;
+        this.g = tL_chatBannedRights;
+        this.h = str;
     }
 
-    public se(KeyEvent.Callback callback, Object obj, int i, Object obj2, Object obj3, TLObject tLObject, byte b) {
-        this.a = b;
-        this.c = callback;
-        this.d = obj;
-        this.b = i;
-        this.e = obj2;
-        this.f = obj3;
-        this.h = tLObject;
-    }
-
-    public se(Object obj, int i, TLObject tLObject, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = tLObject;
-        this.e = obj2;
-        this.f = obj3;
-        this.h = obj4;
-    }
-
-    public se(Object obj, Object obj2, Object obj3, int i, Object obj4, Object obj5, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = i;
-        this.f = obj4;
-        this.h = obj5;
-    }
-
-    public se(Object obj, Object obj2, Object obj3, Object obj4, int i, Object obj5, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.f = obj4;
-        this.b = i;
-        this.h = obj5;
-    }
-
-    public se(TLObject tLObject, int i, hd hdVar, Context context, atb atbVar, gf5 gf5Var) {
-        this.a = (byte) 4;
-        this.c = tLObject;
-        this.b = i;
-        this.d = hdVar;
-        this.e = context;
-        this.h = atbVar;
-        this.f = gf5Var;
+    public se(LaunchActivity launchActivity, int i, long j, rl3 rl3Var, e eVar, TLRPC.User user, String str) {
+        this.d = launchActivity;
+        this.c = i;
+        this.b = j;
+        this.e = rl3Var;
+        this.f = eVar;
+        this.g = user;
+        this.h = str;
     }
 }

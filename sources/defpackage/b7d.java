@@ -1,16 +1,16 @@
 package defpackage;
-
-import android.text.TextPaint;
-import java.util.ArrayList;
 public final class b7d {
-    public static final TextPaint b = new TextPaint();
-    public final ArrayList a;
+    public final int a;
+    public final long b;
+    public final long c;
+    public long d;
+    public int f;
+    public int e = 30;
+    public final a7d g = new a7d(this, (byte) 0);
 
-    public b7d(ArrayList arrayList) {
-        this.a = arrayList;
-    }
-
-    public static defpackage.b7d a(java.lang.String r38, defpackage.lyb r39, float r40) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b7d.a(java.lang.String, lyb, float):b7d");
+    public b7d(long j, int i, long j2) {
+        this.a = i;
+        this.b = j;
+        this.c = j2;
     }
 }

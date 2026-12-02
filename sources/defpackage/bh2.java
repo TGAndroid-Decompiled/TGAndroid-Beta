@@ -1,58 +1,46 @@
 package defpackage;
 
-import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class bh2 implements qm6, l0a {
-    public final dh2 a;
+public final class bh2 implements df2 {
+    public final TLObject a;
+    public final long b;
+    public final boolean c;
+    public final rh2 d;
 
-    public bh2(dh2 dh2Var) {
-        this.a = dh2Var;
+    public bh2(rh2 rh2Var, TLObject tLObject, long j, boolean z) {
+        this.d = rh2Var;
+        this.a = tLObject;
+        this.b = j;
+        this.c = z;
     }
 
     @Override
-    public final boolean F1(int i) {
-        return true;
+    public final void a(TLRPC.User user) {
+        this.d.w0(user);
     }
 
     @Override
-    public final fl6 G0() {
-        return null;
-    }
-
-    @Override
-    public final boolean a(rm6 rm6Var, boolean z) {
-        int intValue = ((Integer) rm6Var.getTag()).intValue();
-        dh2 dh2Var = this.a;
-        TLObject E = dh2Var.E(intValue);
-        if (E instanceof TLRPC.ChannelParticipant) {
-            return dh2Var.E.i0((TLRPC.ChannelParticipant) E, !z, rm6Var);
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLObject tLObject = this.a;
+        if (tLObject instanceof TLRPC.ChannelParticipant) {
+            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
+            channelParticipant.admin_rights = tL_chatAdminRights;
+            channelParticipant.banned_rights = tL_chatBannedRights;
+            channelParticipant.rank = str;
         }
-        return false;
-    }
-
-    @Override
-    public final fl6 e1() {
-        return null;
-    }
-
-    @Override
-    public final void o(int i) {
-        dh2 dh2Var = this.a;
-        eh2 eh2Var = dh2Var.E;
-        if (!dh2Var.h.e()) {
-            int i2 = dh2Var.r;
-            dh2Var.f();
-            if (dh2Var.r > i2) {
-                eh2Var.C0(i2);
-            }
-            if (!dh2Var.s && dh2Var.r == 0 && i != 0) {
-                eh2Var.b.e(false, true);
+        rh2 rh2Var = this.d;
+        kh2 kh2Var = rh2Var.m1;
+        if (kh2Var != null) {
+            long j = this.b;
+            if (i == 1) {
+                kh2Var.b(j);
+            } else {
+                kh2Var.c(j, tLObject);
             }
         }
-    }
-
-    @Override
-    public final void a2(ArrayList arrayList) {
+        if (this.c) {
+            rh2Var.removeSelfFromStack();
+        }
     }
 }

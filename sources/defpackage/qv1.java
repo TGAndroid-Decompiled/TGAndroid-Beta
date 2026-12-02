@@ -1,222 +1,291 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.BlendMode;
-import android.graphics.BlendModeColorFilter;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.RippleDrawable;
-import android.os.Build;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-public final class qv1 extends FrameLayout implements y94, xsb {
-    public final qm0 a;
-    public final qm0 b;
-    public ImageView c;
-    public ImageView d;
-    public fj2 e;
-    public atb f;
-    public float h;
-    public int n;
-    public ul0 r;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+public final class qv1 {
+    public t87 a;
+    public int b;
+    public int c;
+    public byte[] e;
+    public boolean f;
+    public boolean h;
+    public String i;
+    public ArrayList j;
+    public TLRPC.TodoItem k;
+    public TLRPC.PollAnswer l;
+    public boolean m;
+    public ArrayList n;
+    public int o;
+    public boolean g = false;
+    public int d = -1;
 
-    public qv1(Context context) {
-        super(context);
-        q53 q53Var = q53.h;
-        this.a = new qm0(0, this, q53Var, 320L, false);
-        this.b = new qm0(1, this, q53Var, 320L, true);
-        this.h = 1.0f;
-    }
-
-    public static qv1 c(wl0 wl0Var, yq1 yq1Var, atb atbVar, Context context) {
-        int i = etb.Nl;
-        int v0 = etb.v0(i, atbVar);
-        qv1 qv1Var = new qv1(context);
-        qv1Var.f = atbVar;
-        qv1Var.setBlurredBackgroundDrawable(wl0Var.c(qv1Var, yq1Var, false));
-        qv1Var.setIconColor(v0);
-        int M = gl.M(22.0f);
-        int p1 = etb.p1(0.15f, v0);
-        int M2 = gl.M(6.0f);
-        rf0 W = etb.W(M, p1, M2, M2, M2, M2);
-        ytb K = cub.K(0.15f, i);
-        qv1Var.setBackground(W);
-        cub.j(qv1Var, W, null, K, atbVar);
-        return qv1Var;
-    }
-
-    public static qv1 d(Context context, wl0 wl0Var, ml0 ml0Var, atb atbVar, int i, int i2) {
-        int i3 = etb.Nl;
-        int v0 = etb.v0(i3, atbVar);
-        qv1 qv1Var = new qv1(context);
-        qv1Var.f = atbVar;
-        qv1Var.setBlurredBackgroundDrawable(wl0Var.c(qv1Var, ml0Var, false));
-        qv1Var.f(i, i2);
-        qv1Var.setIconColor(v0);
-        int M = gl.M(22.0f);
-        int p1 = etb.p1(0.15f, v0);
-        int M2 = gl.M(6.0f);
-        rf0 W = etb.W(M, p1, M2, M2, M2, M2);
-        ytb K = cub.K(0.15f, i3);
-        qv1Var.setBackground(W);
-        cub.j(qv1Var, W, null, K, atbVar);
-        return qv1Var;
-    }
-
-    public final void a() {
-        int i;
-        float f = 1.0f - this.a.e;
-        float S1 = gl.S1(f / 2.0f, f, this.b.e);
-        ImageView imageView = this.c;
-        if (imageView != null) {
-            imageView.setAlpha(S1);
-            this.c.setScaleX(gl.S1(0.4f, 1.0f, f));
-            this.c.setScaleY(gl.S1(0.4f, 1.0f, f) * this.h);
-            ImageView imageView2 = this.c;
-            if (f > 0.0f) {
-                i = 0;
-            } else {
-                i = 8;
-            }
-            imageView2.setVisibility(i);
+    public qv1(int i, int i2, t87 t87Var) {
+        TLRPC.Message message;
+        this.a = t87Var;
+        this.b = i;
+        this.c = i2;
+        boolean z = false;
+        if (t87Var != null && (message = t87Var.k) != null && message.rich_message != null) {
+            z = true;
         }
+        this.m = z;
+        f();
     }
 
-    public final void b() {
-        int i;
-        float f = this.a.e;
-        float S1 = gl.S1(f / 2.0f, f, this.b.e);
-        ImageView imageView = this.d;
-        if (imageView != null) {
-            imageView.setAlpha(S1);
-            this.d.setScaleX(gl.S1(0.4f, 1.0f, f));
-            this.d.setScaleY(gl.S1(0.4f, 1.0f, f));
-            if (f > 0.0f) {
-                i = 0;
-            } else {
-                i = 8;
-            }
-            if (this.d.getVisibility() != i) {
-                this.d.setVisibility(i);
-                this.e.c = -1L;
-            }
+    public static qv1 b(int i, int i2, t87 t87Var) {
+        if (t87Var == null) {
+            return null;
         }
+        t87.B0(t87Var.k);
+        return new qv1(i, i2, t87Var);
     }
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
+    public static qv1 c(t87 t87Var) {
+        TLRPC.Message message = t87Var.k;
+        if (message != null) {
+            if (message.message != null || (message != null && message.rich_message != null)) {
+                return b(0, Math.min(zg7.s1(t87Var.K1).l4.W1.f(), d(t87Var)), t87Var);
+            }
+            return null;
+        }
+        return null;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        this.r.draw(canvas);
-        super.draw(canvas);
+    public static int d(t87 t87Var) {
+        CharSequence charSequence;
+        TLRPC.Message message = t87Var.k;
+        if (message != null) {
+            if (message != null && message.rich_message != null) {
+                rq9 rq9Var = t87Var.y2;
+                if (rq9Var != null && (charSequence = rq9Var.q) != null) {
+                    return charSequence.length();
+                }
+                return 0;
+            }
+            String str = message.message;
+            if (str == null) {
+                return 0;
+            }
+            return str.length();
+        }
+        return 0;
     }
 
-    public final void e(boolean z, boolean z2) {
-        super.setEnabled(z);
-        this.b.a(z, z2);
-    }
-
-    public final void f(int i, int i2) {
-        if (this.c == null) {
-            if (i == 0) {
+    public final void a(t87 t87Var) {
+        String str;
+        int i;
+        int i2;
+        TL_iv.RichMessage richMessage;
+        vq9 vq9Var;
+        int[] iArr;
+        boolean z = this.m;
+        TLRPC.Message message = t87Var.k;
+        if (z) {
+            if (message != null && (richMessage = message.rich_message) != null) {
+                this.a = t87Var;
+                String str2 = this.i;
+                if (str2 != null && !TextUtils.isEmpty(str2)) {
+                    ArrayList e = vq9.e(richMessage);
+                    StringBuilder sb = new StringBuilder();
+                    int i3 = 0;
+                    while (true) {
+                        vq9Var = null;
+                        if (i3 >= e.size()) {
+                            break;
+                        }
+                        if (i3 > 0) {
+                            sb.append('\n');
+                        }
+                        vq9.b((TL_iv.RichText) e.get(i3), sb, null);
+                        i3++;
+                    }
+                    if (sb.indexOf(str2) >= 0) {
+                        if (vq9.c(t87Var)) {
+                            iArr = vq9.f(t87Var, this.i, this.o);
+                        } else {
+                            iArr = null;
+                        }
+                        if (iArr != null) {
+                            vq9Var = vq9.k(iArr[0], iArr[1], t87Var);
+                        }
+                        if (vq9Var != null) {
+                            this.b = iArr[0];
+                            this.c = iArr[1];
+                            e(vq9Var.b, vq9Var.a);
+                        } else {
+                            this.b = -1;
+                            this.c = -1;
+                        }
+                        this.f = false;
+                        return;
+                    }
+                }
+                this.b = 0;
+                this.c = Math.min(zg7.s1(t87Var.K1).l4.W1.f(), d(t87Var));
+                this.f = true;
                 return;
             }
-            ImageView imageView = new ImageView(getContext());
-            this.c = imageView;
-            imageView.setScaleType(ImageView.ScaleType.CENTER);
-            addView(this.c, vxe.e(i2, i2, 17));
-            a();
+            ve4.d("ReplyQuote.checkEdit: rich message is null");
+            this.f = false;
+        } else if (message != null && (str = message.message) != null) {
+            int i4 = this.c;
+            if (i4 >= this.b && i4 <= str.length() && this.b <= t87Var.k.message.length() && (i = this.b) >= 0 && (i2 = this.c) >= 0) {
+                if (TextUtils.equals(this.i, t87Var.k.message.substring(i, i2))) {
+                    this.a = t87Var;
+                    f();
+                    this.f = false;
+                    return;
+                }
+                int indexOf = t87Var.k.message.indexOf(this.i);
+                if (indexOf >= 0) {
+                    this.a = t87Var;
+                    this.c = (this.c - this.b) + indexOf;
+                    this.b = indexOf;
+                    f();
+                    this.f = false;
+                    return;
+                }
+                this.a = t87Var;
+                this.b = 0;
+                this.c = t87Var.k.message.length();
+                f();
+                this.f = true;
+                return;
+            }
+            ve4.d("ReplyQuote.checkEdit: start/end are invalid (" + this.b + ", " + this.c + ", len=" + t87Var.k.message.length() + ")");
+            this.f = false;
+        } else {
+            ve4.d("ReplyQuote.checkEdit: message is null");
+            this.f = false;
         }
-        this.c.setImageResource(i);
     }
 
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.r.setBounds(0, 0, i, i2);
-    }
-
-    public void setBlurredBackgroundDrawable(ul0 ul0Var) {
-        this.r = ul0Var;
-        ul0Var.r(gl.M(6.0f));
-        this.r.s(gl.M(22.0f));
-    }
-
-    @Override
-    public void setEnabled(boolean z) {
-        e(z, false);
-    }
-
-    public void setIcon(int i) {
-        f(i, 48);
-    }
-
-    public void setIconColor(int i) {
-        BlendMode blendMode;
-        ImageView imageView = this.c;
-        if (imageView == null) {
+    public final void e(int i, ArrayList arrayList) {
+        this.n = arrayList;
+        this.o = i;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            ArrayList arrayList2 = new ArrayList();
+            this.j = arrayList2;
+            this.i = vq9.h(arrayList, arrayList2);
             return;
         }
-        this.n = i;
-        if (Build.VERSION.SDK_INT >= 29) {
-            jl1.l();
-            blendMode = BlendMode.SRC_IN;
-            imageView.setColorFilter(new BlendModeColorFilter(i, blendMode));
+        this.n = null;
+        this.i = null;
+        this.j = null;
+    }
+
+    public final void f() {
+        TLRPC.Message message;
+        String str;
+        int i;
+        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji;
+        int i2;
+        if (this.m) {
+            int i3 = this.b;
+            if (i3 >= 0 && (i2 = this.c) >= 0) {
+                vq9 k = vq9.k(i3, i2, this.a);
+                if (k == null) {
+                    ve4.d("ReplyQuote: failed to build a rich quote (" + this.b + ", " + this.c + ")");
+                    e(0, null);
+                    return;
+                }
+                e(k.b, k.a);
+                return;
+            }
             return;
         }
-        imageView.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
-    }
-
-    public void setIconPadding(int i) {
-        ImageView imageView = this.c;
-        if (imageView != null) {
-            imageView.setPadding(0, i, 0, 0);
+        t87 t87Var = this.a;
+        if (t87Var != null && (message = t87Var.k) != null && (str = message.message) != null) {
+            if (this.g) {
+                TLRPC.TodoItem Z = t87.Z(this.d, t87Var);
+                if (Z == null) {
+                    ve4.d("ReplyQuote: todo task is not found");
+                    return;
+                } else {
+                    this.k = Z;
+                    return;
+                }
+            } else if (this.h) {
+                TLRPC.PollAnswer X = t87.X(t87Var, this.e);
+                if (X == null) {
+                    ve4.d("ReplyQuote: poll item is not found");
+                    return;
+                } else {
+                    this.l = X;
+                    return;
+                }
+            } else {
+                int i4 = this.c;
+                if (i4 >= this.b && i4 <= str.length() && this.b <= this.a.k.message.length() && (i = this.b) >= 0 && this.c >= 0) {
+                    String str2 = this.a.k.message;
+                    int max = Math.max(0, i);
+                    while (max < this.c && Character.isWhitespace(str2.charAt(max))) {
+                        max++;
+                    }
+                    int min = Math.min(this.c, str2.length());
+                    while (min > max && Character.isWhitespace(str2.charAt(min - 1))) {
+                        min--;
+                    }
+                    if (max == min) {
+                        ve4.d("ReplyQuote: message is full of whitespace");
+                        return;
+                    }
+                    this.i = this.a.k.message.substring(max, min);
+                    ArrayList arrayList = this.j;
+                    if (arrayList != null) {
+                        arrayList.clear();
+                    }
+                    ArrayList<TLRPC.MessageEntity> arrayList2 = this.a.k.entities;
+                    if (arrayList2 != null && !arrayList2.isEmpty()) {
+                        for (int i5 = 0; i5 < this.a.k.entities.size(); i5++) {
+                            TLRPC.MessageEntity messageEntity = this.a.k.entities.get(i5);
+                            int i6 = messageEntity.offset;
+                            int i7 = messageEntity.length + i6;
+                            Typeface typeface = ol.a;
+                            if (Math.max(max, min) >= Math.min(i6, i7) && Math.max(i6, i7) >= Math.min(max, min)) {
+                                if (messageEntity instanceof TLRPC.TL_messageEntityBold) {
+                                    tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityBold();
+                                } else if (messageEntity instanceof TLRPC.TL_messageEntityItalic) {
+                                    tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityItalic();
+                                } else if (messageEntity instanceof TLRPC.TL_messageEntityUnderline) {
+                                    tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityUnderline();
+                                } else if (messageEntity instanceof TLRPC.TL_messageEntityStrike) {
+                                    tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityStrike();
+                                } else if (messageEntity instanceof TLRPC.TL_messageEntitySpoiler) {
+                                    tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntitySpoiler();
+                                } else if (messageEntity instanceof TLRPC.TL_messageEntityCustomEmoji) {
+                                    TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji2 = new TLRPC.TL_messageEntityCustomEmoji();
+                                    TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji3 = (TLRPC.TL_messageEntityCustomEmoji) messageEntity;
+                                    tL_messageEntityCustomEmoji2.document_id = tL_messageEntityCustomEmoji3.document_id;
+                                    tL_messageEntityCustomEmoji2.document = tL_messageEntityCustomEmoji3.document;
+                                    tL_messageEntityCustomEmoji = tL_messageEntityCustomEmoji2;
+                                }
+                                int i8 = messageEntity.offset;
+                                int i9 = i8 - max;
+                                int i10 = (i8 + messageEntity.length) - max;
+                                if ((i9 >= 0 || i10 >= 0) && (i9 <= min || i10 <= min)) {
+                                    tL_messageEntityCustomEmoji.offset = Math.max(0, i9);
+                                    tL_messageEntityCustomEmoji.length = Math.min(i10, min - max) - tL_messageEntityCustomEmoji.offset;
+                                    ArrayList arrayList3 = this.j;
+                                    if (arrayList3 == null) {
+                                        arrayList3 = new ArrayList();
+                                        this.j = arrayList3;
+                                    }
+                                    arrayList3.add(tL_messageEntityCustomEmoji);
+                                }
+                            }
+                        }
+                        return;
+                    }
+                    return;
+                }
+                ve4.d("ReplyQuote: start/end are invalid (" + this.b + ", " + this.c + ", len=" + this.a.k.message.length() + ")");
+                return;
+            }
         }
-    }
-
-    @Override
-    public final void updateColors() {
-        ul0 ul0Var = this.r;
-        if (ul0Var != null) {
-            ul0Var.updateColors();
-            invalidate();
-        }
-        int v0 = etb.v0(etb.Nl, this.f);
-        if (this.c != null && v0 != this.n) {
-            setIconColor(v0);
-        }
-        int M = gl.M(22.0f);
-        int p1 = etb.p1(0.15f, v0);
-        if (getBackground() instanceof RippleDrawable) {
-            etb.F1(getBackground(), p1, true);
-            return;
-        }
-        int M2 = gl.M(6.0f);
-        setBackground(etb.W(M, p1, M2, M2, M2, M2));
-    }
-
-    @Override
-    public final void v(int i, float f, float f2, z94 z94Var) {
-        if (i == 0) {
-            a();
-            b();
-        }
-        if (i == 1) {
-            a();
-            b();
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    @Override
-    public final void D(float f, int i) {
+        ve4.d("ReplyQuote: message is null");
     }
 }

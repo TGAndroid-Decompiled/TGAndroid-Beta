@@ -1,81 +1,63 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
+import android.text.TextUtils;
 import java.util.ArrayList;
-public final class b8a implements GestureDetector.OnGestureListener {
-    public final w8a a;
+import java.util.List;
+public final class b8a implements qic {
+    public final byte a;
+    public final e8a b;
 
-    public b8a(w8a w8aVar) {
-        this.a = w8aVar;
+    public b8a(e8a e8aVar, byte b) {
+        this.a = b;
+        this.b = e8aVar;
     }
 
     @Override
-    public final boolean onDown(MotionEvent motionEvent) {
-        w8a w8aVar = this.a;
-        w8aVar.d.abortAnimation();
-        ValueAnimator valueAnimator = w8aVar.N;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            w8aVar.N.cancel();
-            w8aVar.N = null;
-        }
-        w8aVar.M = false;
-        w8aVar.P.x = false;
-        return true;
-    }
-
-    @Override
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        w8a w8aVar = this.a;
-        w8aVar.d.fling((int) w8aVar.e, 0, (int) (-f), 0, (int) w8aVar.f, (int) w8aVar.h, 0, 0);
-        w8aVar.invalidate();
-        return false;
-    }
-
-    @Override
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        w8a w8aVar = this.a;
-        float f3 = w8aVar.e + f;
-        w8aVar.e = f3;
-        float f4 = w8aVar.f;
-        if (f3 < f4) {
-            w8aVar.e = f4;
-            f3 = f4;
-        }
-        float f5 = w8aVar.h;
-        if (f3 > f5) {
-            w8aVar.e = f5;
-        }
-        w8aVar.invalidate();
-        return false;
-    }
-
-    @Override
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        w8a w8aVar = this.a;
-        ArrayList arrayList = w8aVar.H;
-        for (int i = 0; i < arrayList.size(); i++) {
-            c8a c8aVar = (c8a) arrayList.get(i);
-            if (((c8a) arrayList.get(i)).a.Q0.contains(motionEvent.getX(), motionEvent.getY())) {
-                int i2 = w8aVar.L;
-                int i3 = c8aVar.b;
-                if (i2 != i3) {
-                    w8aVar.c(i3, true, false);
-                } else {
-                    w8aVar.O.k(false);
+    public final void a(Object obj) {
+        byte b = this.a;
+        e8a e8aVar = this.b;
+        switch (b) {
+            case 0:
+                String str = (String) obj;
+                ArrayList arrayList = e8aVar.X1;
+                z87 z87Var = e8aVar.m2;
+                e8aVar.e2 = str;
+                byte b2 = e8aVar.i2;
+                if (b2 != 1) {
+                    if (b2 != 2) {
+                        if (b2 == 3) {
+                            e8aVar.c1(false, true);
+                            e8aVar.Z0(true);
+                            return;
+                        }
+                        return;
+                    } else if (TextUtils.isEmpty(str)) {
+                        ol.r(z87Var);
+                        arrayList.clear();
+                        arrayList.addAll(lo0.f(e8aVar.h2.id));
+                        e8aVar.c1(false, true);
+                        e8aVar.Z0(true);
+                        return;
+                    } else {
+                        ol.r(z87Var);
+                        ol.e3(z87Var, 350L);
+                        return;
+                    }
                 }
-            }
+                ol.r(z87Var);
+                ol.e3(z87Var, 350L);
+                return;
+            default:
+                List list = (List) obj;
+                ArrayList arrayList2 = e8aVar.X1;
+                if (!TextUtils.isEmpty(e8aVar.e2)) {
+                    arrayList2.clear();
+                    arrayList2.addAll(list);
+                    e8aVar.d1(true, true);
+                    e8aVar.Z0(true);
+                    return;
+                }
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final void onLongPress(MotionEvent motionEvent) {
-    }
-
-    @Override
-    public final void onShowPress(MotionEvent motionEvent) {
     }
 }

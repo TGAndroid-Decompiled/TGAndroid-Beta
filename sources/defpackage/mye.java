@@ -1,23 +1,17 @@
 package defpackage;
+public final class mye implements xv7 {
+    public static final mye a = new Object();
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class mye {
-    public static ArrayList a(Object... objArr) {
-        int length = objArr.length;
-        f2e.b(length, "arraySize");
-        ArrayList arrayList = new ArrayList(wve.d(length + 5 + (length / 10)));
-        Collections.addAll(arrayList, objArr);
-        return arrayList;
+    static {
+        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)), 4)));
     }
 
-    public static AbstractList b(List list, cu4 cu4Var) {
-        if (list instanceof RandomAccess) {
-            return new kb6(list, cu4Var);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-        return new lb6(list, cu4Var);
+        throw new ClassCastException();
     }
 }

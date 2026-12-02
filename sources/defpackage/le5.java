@@ -2,46 +2,27 @@ package defpackage;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
 public final class le5 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final me5 b;
+    public final ke5 a;
+    public final gd b;
+    public final WindowManager c;
+    public final FrameLayout d;
+    public final x81 e;
+    public final me5 f;
 
-    public le5(me5 me5Var, byte b) {
-        this.a = b;
-        this.b = me5Var;
+    public le5(me5 me5Var, ke5 ke5Var, gd gdVar, WindowManager windowManager, FrameLayout frameLayout, x81 x81Var) {
+        this.f = me5Var;
+        this.a = ke5Var;
+        this.b = gdVar;
+        this.c = windowManager;
+        this.d = frameLayout;
+        this.e = x81Var;
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        me5 me5Var = this.b;
-        switch (b) {
-            case 0:
-                me5Var.O0 = null;
-                me5Var.E.F = false;
-                kd5 kd5Var = me5Var.F;
-                if (kd5Var != null) {
-                    if (kd5Var.getParent() != null) {
-                        me5Var.removeView(me5Var.F);
-                        me5Var.F.e();
-                    }
-                    me5Var.F = null;
-                    return;
-                }
-                return;
-            case 1:
-                super.onAnimationEnd(animator);
-                me5Var.K0 = null;
-                me5Var.J0 = 0.0f;
-                me5Var.invalidate();
-                return;
-            default:
-                me5Var.C0 = null;
-                me5Var.z0 = 1.0f;
-                me5Var.s0 = 0.0f;
-                me5Var.t0 = 0.0f;
-                me5Var.invalidate();
-                return;
-        }
+        es7.f(this.f.h).d(new c05(this.a, this.b, this.c, this.d, this.e, (byte) 7));
     }
 }

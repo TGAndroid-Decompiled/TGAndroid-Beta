@@ -1,4 +1,27 @@
 package defpackage;
-public interface gu4 extends hu4 {
-    Object invoke(Object obj, Object obj2);
+
+import android.os.Build;
+import java.util.UUID;
+public final class gu4 {
+    public static final boolean c;
+    public final UUID a;
+    public final byte[] b;
+
+    static {
+        boolean z;
+        if ("Amazon".equals(Build.MANUFACTURER)) {
+            String str = Build.MODEL;
+            if ("AFTM".equals(str) || "AFTB".equals(str)) {
+                z = true;
+                c = z;
+            }
+        }
+        z = false;
+        c = z;
+    }
+
+    public gu4(UUID uuid, byte[] bArr) {
+        this.a = uuid;
+        this.b = bArr;
+    }
 }

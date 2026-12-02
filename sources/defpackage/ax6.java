@@ -1,4 +1,12 @@
 package defpackage;
-public interface ax6 extends fda {
-    void a(bx6 bx6Var);
+
+import android.net.Uri;
+public final class ax6 {
+    public Uri a;
+    public String b;
+    public String c;
+    public int d;
+    public int e;
+    public String f;
+    public String g;
 }

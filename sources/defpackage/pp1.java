@@ -1,137 +1,124 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.drawable.Drawable;
-import java.io.File;
+import android.view.KeyEvent;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
+import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-public abstract class pp1 {
-    public static int A(int i, int i2, Drawable drawable) {
-        return i2 - (drawable.getIntrinsicWidth() / i);
+import org.telegram.tgnet.tl.TL_stars;
+public final class pp1 implements md, bc9, pz4 {
+    public final byte a;
+    public final long b;
+    public final as7 c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+
+    public pp1(Object obj, KeyEvent.Callback callback, Object obj2, long j, Object obj3, byte b) {
+        this.a = b;
+        this.c = (as7) obj;
+        this.d = callback;
+        this.e = obj2;
+        this.b = j;
+        this.f = obj3;
     }
 
-    public static boolean a(z77 z77Var) {
-        if (z77Var != null && z77.B0(z77Var.k) == 1271266957) {
-            return true;
+    @Override
+    public final void b(TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
+        q0b q0bVar = (q0b) this.c;
+        qz4 qz4Var = (qz4) this.d;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.e;
+        wj wjVar = (wj) this.f;
+        q0bVar.getClass();
+        if (qz4Var.B1) {
+            return;
         }
+        q0bVar.b2.setLoading(true);
+        qz4Var.A0(true);
+        c3b u = c3b.u(q0bVar.a, wjVar);
+        long j = this.b;
+        u.E(tL_starGiftUnique, j, tL_textWithEntities, z, new hxa(q0bVar, qz4Var, wjVar, tL_starGiftUnique, j, tL_textWithEntities, z));
+    }
+
+    @Override
+    public final boolean f0(View view) {
         return false;
     }
 
-    public static ws2 b() {
-        return new ys2();
+    @Override
+    public final void h(final float r18, final float r19, int r20, android.view.View r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pp1.h(float, float, int, android.view.View):void");
     }
 
-    public static zs2 c() {
-        ?? ys2Var = new ys2();
-        ys2Var.e = -1.7976931348623157E308d;
-        ys2Var.f = Double.MAX_VALUE;
-        return ys2Var;
-    }
-
-    public static ct2 d() {
-        return new ys2();
-    }
-
-    public static float e(float f, float f2, float f3) {
-        return (gl.O(f) * f2) + f3;
-    }
-
-    public static float f(float f, float f2, float f3, float f4) {
-        return Math.max(f4, (f - f2) / f3);
-    }
-
-    public static float g(float f, float f2, float f3, float f4, float f5) {
-        return (((f * f2) + f3) * f4) + f5;
-    }
-
-    public static int h(int i, int i2, int i3, int i4) {
-        return ((i - i2) * i3) + i4;
-    }
-
-    public static int i(int i, int i2, Drawable drawable) {
-        return (drawable.getIntrinsicHeight() / i) + i2;
-    }
-
-    public static vua j(float f, float f2, float f3) {
-        vua vuaVar = new vua(f);
-        vuaVar.b(f2);
-        vuaVar.a(f3);
-        return vuaVar;
-    }
-
-    public static SharedPreferences k(StringBuilder sb, int i, Context context, int i2) {
-        sb.append(i);
-        return context.getSharedPreferences(sb.toString(), i2);
-    }
-
-    public static Integer l(int i, ArrayList arrayList, int i2, ArrayList arrayList2, int i3) {
-        arrayList.add(ue6.M0(i, null));
-        arrayList2.add(Integer.valueOf(i2));
-        return Integer.valueOf(i3);
-    }
-
-    public static Object m(int i, List list) {
-        return list.get(list.size() - i);
-    }
-
-    public static String n(int i, String str) {
-        return i + str;
-    }
-
-    public static void o(int i, String str, ArrayList arrayList) {
-        arrayList.add(hdc.v(ue6.M0(i, str)));
-    }
-
-    public static void p(int i, ArrayList arrayList, ArrayList arrayList2, Integer num) {
-        arrayList.add(ue6.M0(i, null));
-        arrayList2.add(num);
-    }
-
-    public static void q(int i, HashMap hashMap, String str, int i2, String str2) {
-        hashMap.put(str, Integer.valueOf(i));
-        hashMap.put(str2, Integer.valueOf(i2));
-    }
-
-    public static void r(e4d e4dVar) {
-        ug9.a().getClass();
-        ug9.b(e4dVar);
-    }
-
-    public static void s(String str, String str2, String str3) {
-        bld.f(str3, str + str2);
-    }
-
-    public static boolean t(String str) {
-        return new File(str).exists();
-    }
-
-    public static boolean u(TLRPC.TL_game tL_game) {
-        if (tL_game != null) {
-            return true;
+    @Override
+    public final void n(pd pdVar, int i) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        as7 as7Var = this.c;
+        switch (b) {
+            case 0:
+                ((bw1) as7Var).F9((TLRPC.TL_game) obj3, (t87) obj2, (String) obj, this.b);
+                return;
+            case 1:
+            default:
+                j7c j7cVar = (j7c) as7Var;
+                ArrayList arrayList = (ArrayList) obj3;
+                HashSet hashSet = (HashSet) obj2;
+                rc rcVar = (rc) obj;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (true) {
+                    long j = this.b;
+                    if (i2 < size) {
+                        Object obj4 = arrayList.get(i2);
+                        i2++;
+                        if (j == ((Integer) obj4).intValue()) {
+                            j7cVar.k(0L, false);
+                        }
+                    } else {
+                        j7cVar.l0.addAll(hashSet);
+                        j7cVar.n();
+                        b41.b0(j7cVar.s).U(pf6.J0(hashSet.size(), "TopicsDeleted"), false, new j69(j7cVar, hashSet, arrayList, j, (byte) 17), new ieb(j7cVar, arrayList, rcVar)).j();
+                        pdVar.dismiss();
+                        return;
+                    }
+                }
+            case 2:
+                ((q0b) as7Var).e1(this.b, ((TL_stars.starGiftDepositPayload[]) obj3)[0], ((long[]) obj2)[0], pdVar.g(i, true, true), (k05) obj);
+                return;
         }
-        return false;
     }
 
-    public static float v(float f, float f2, float f3, float f4) {
-        return f4 - ((f * f2) * f3);
+    public pp1(q0b q0bVar, long j, TL_stars.starGiftDepositPayload[] stargiftdepositpayloadArr, long[] jArr, k05 k05Var) {
+        this.a = (byte) 2;
+        this.c = q0bVar;
+        this.b = j;
+        this.d = stargiftdepositpayloadArr;
+        this.e = jArr;
+        this.f = k05Var;
     }
 
-    public static int w(int i, int i2, Drawable drawable) {
-        return (drawable.getIntrinsicWidth() / i) + i2;
+    public pp1(j7c j7cVar, ArrayList arrayList, long j, HashSet hashSet, rc rcVar) {
+        this.a = (byte) 4;
+        this.c = j7cVar;
+        this.d = arrayList;
+        this.b = j;
+        this.e = hashSet;
+        this.f = rcVar;
     }
 
-    public static float x(float f, float f2, float f3, float f4) {
-        return Math.max(f4, f3 - (f / f2));
+    public pp1(bw1 bw1Var, TLRPC.TL_game tL_game, t87 t87Var, String str, long j) {
+        this.a = (byte) 0;
+        this.c = bw1Var;
+        this.d = tL_game;
+        this.e = t87Var;
+        this.f = str;
+        this.b = j;
     }
 
-    public static int y(int i, int i2, Drawable drawable) {
-        return i2 - (drawable.getIntrinsicHeight() / i);
-    }
-
-    public static float z(float f, float f2, float f3, float f4) {
-        return ((f - f2) / f3) + f4;
+    @Override
+    public final void J(View view, float f, float f2) {
     }
 }

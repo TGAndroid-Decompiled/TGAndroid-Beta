@@ -1,9 +1,14 @@
 package defpackage;
-public final class tj4 extends h5b {
-    public final Throwable b;
 
-    public tj4(Throwable th) {
-        super(Integer.MAX_VALUE);
-        this.b = th;
-    }
+import android.view.View;
+public interface tj4 {
+    boolean f(mj4 mj4Var);
+
+    void i();
+
+    void i0(t87 t87Var);
+
+    void s(t87 t87Var, View view, int i);
+
+    boolean x0();
 }

@@ -1,24 +1,25 @@
 package defpackage;
+public final class pl8 {
+    public static final String a;
+    public static final String b;
 
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public abstract class pl8 {
-    public final ImageReceiver a = new ImageReceiver(null);
-
-    public void a(View view) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.p0(view);
-        imageReceiver.I();
+    static {
+        String str = hic.a;
+        a = "0";
+        b = "1";
     }
 
-    public void b() {
-        this.a.K();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof pl8)) {
+            return false;
+        }
+        throw null;
     }
 
-    public void c(Canvas canvas, int i, int i2) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(0.0f, 0.0f, i, i2);
-        imageReceiver.h(canvas, null);
+    public final int hashCode() {
+        throw null;
     }
 }

@@ -1,217 +1,124 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import org.telegram.messenger.a;
-public final class wxb extends Drawable {
-    public final TextPaint a;
-    public final Paint b;
-    public StaticLayout c;
-    public float d;
-    public int e;
-    public int f;
-    public Drawable g;
-    public int h;
-    public final Context i;
-    public final atb j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public ColorFilter n;
+import android.net.Uri;
+import j$.util.Objects;
+public final class wxb {
+    public static final String A;
+    public static final String B;
+    public static final String C;
+    public static final String D;
+    public static final String E;
+    public static final Object p = new Object();
+    public static final cx6 q;
+    public static final String r;
+    public static final String s;
+    public static final String t;
+    public static final String u;
+    public static final String v;
+    public static final String w;
+    public static final String x;
+    public static final String y;
+    public static final String z;
+    public Object a = p;
+    public cx6 b = q;
+    public Object c;
+    public long d;
+    public long e;
+    public long f;
+    public boolean g;
+    public boolean h;
+    public ww6 i;
+    public boolean j;
+    public long k;
+    public long l;
+    public int m;
+    public int n;
+    public long o;
 
-    public wxb(Context context, atb atbVar) {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = new Paint(1);
-        Paint paint = new Paint(1);
-        this.d = 0.0f;
-        this.e = 0;
-        this.f = -1;
-        this.i = context;
-        this.j = atbVar;
-        textPaint.setTypeface(gl.o1("fonts/rcondensedbold.ttf"));
-        paint.setStrokeWidth(gl.M(1.0f));
-        paint.setStyle(Paint.Style.STROKE);
+    static {
+        pw6 pw6Var = new pw6();
+        pw6Var.a = "androidx.media3.common.Timeline";
+        pw6Var.b = Uri.EMPTY;
+        q = pw6Var.a();
+        r = "1";
+        s = "2";
+        t = "3";
+        u = "4";
+        v = "5";
+        w = "6";
+        x = "7";
+        y = "8";
+        z = "9";
+        A = "a";
+        B = "b";
+        C = "c";
+        D = "d";
+        E = "e";
     }
 
-    public static wxb a(int i) {
-        wxb wxbVar = new wxb(a.b, null);
-        wxbVar.b(i);
-        wxbVar.l = true;
-        return wxbVar;
-    }
-
-    public final void b(int i) {
-        int i2;
-        String valueOf;
-        if (this.f != i) {
-            this.f = i;
-            boolean z = this.m;
-            Context context = this.i;
-            if (z) {
-                this.g = context.getDrawable(2131232073).mutate();
-            } else {
-                if (i == 0) {
-                    i2 = 2131232238;
-                } else {
-                    i2 = 2131232239;
-                }
-                Drawable mutate = context.getDrawable(i2).mutate();
-                this.g = mutate;
-                mutate.setColorFilter(this.n);
-            }
-            invalidateSelf();
-            int i3 = this.f;
-            if (i3 >= 1 && i3 < 60) {
-                valueOf = String.valueOf(i);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(ue6.M0(2131745403, null));
-                }
-            } else if (i3 >= 60 && i3 < 3600) {
-                valueOf = String.valueOf(i / 60);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(ue6.M0(2131745405, null));
-                }
-            } else if (i3 >= 3600 && i3 < 86400) {
-                valueOf = String.valueOf((i / 60) / 60);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(ue6.M0(2131745406, null));
-                }
-            } else if (i3 >= 86400 && i3 < 604800) {
-                valueOf = String.valueOf(((i / 60) / 60) / 24);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(ue6.M0(2131745407, null));
-                }
-            } else if (i3 < 2678400) {
-                valueOf = String.valueOf((((i / 60) / 60) / 24) / 7);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(ue6.M0(2131745402, null));
-                } else if (valueOf.length() > 2) {
-                    valueOf = "c";
-                }
-            } else if (i3 < 31449600) {
-                valueOf = String.valueOf((((i / 60) / 60) / 24) / 30);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(ue6.M0(2131745404, null));
-                }
-            } else {
-                valueOf = String.valueOf((((i / 60) / 60) / 24) / 364);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(ue6.M0(2131745401, null));
-                }
-            }
-            String str = valueOf;
-            TextPaint textPaint = this.a;
-            textPaint.setTextSize(gl.M(11.0f));
-            float measureText = textPaint.measureText(str);
-            this.d = measureText;
-            if (measureText > gl.M(13.0f)) {
-                textPaint.setTextSize(gl.M(9.0f));
-                this.d = textPaint.measureText(str);
-            }
-            if (this.d > gl.M(13.0f)) {
-                textPaint.setTextSize(gl.M(6.0f));
-                this.d = textPaint.measureText(str);
-            }
-            try {
-                StaticLayout staticLayout = new StaticLayout(str, textPaint, (int) Math.ceil(this.d), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                this.c = staticLayout;
-                this.e = staticLayout.getHeight();
-            } catch (Exception e) {
-                this.c = null;
-                zd4.g(e, true);
-            }
-            invalidateSelf();
+    public final boolean a() {
+        if (this.i != null) {
+            return true;
         }
+        return false;
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        int M = gl.M(23.0f);
-        int M2 = gl.M(23.0f);
-        boolean z = this.m;
-        Paint paint = this.b;
-        int i = -1;
-        TextPaint textPaint = this.a;
-        atb atbVar = this.j;
-        if (z) {
-            textPaint.setColor(-1);
-        } else if (!this.l) {
-            if (!this.k) {
-                paint.setColor(etb.v0(etb.s8, atbVar));
+    public final void b(Object obj, cx6 cx6Var, Object obj2, long j, long j2, long j3, boolean z2, boolean z3, ww6 ww6Var, long j4, long j5, int i, int i2, long j6) {
+        this.a = obj;
+        if (cx6Var == null) {
+            cx6Var = q;
+        }
+        this.b = cx6Var;
+        this.c = obj2;
+        this.d = j;
+        this.e = j2;
+        this.f = j3;
+        this.g = z2;
+        this.h = z3;
+        this.i = ww6Var;
+        this.k = j4;
+        this.l = j5;
+        this.m = i;
+        this.n = i2;
+        this.o = j6;
+        this.j = false;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && wxb.class.equals(obj.getClass())) {
+                wxb wxbVar = (wxb) obj;
+                if (Objects.equals(this.a, wxbVar.a) && Objects.equals(this.b, wxbVar.b) && Objects.equals(this.c, wxbVar.c) && Objects.equals(this.i, wxbVar.i) && this.d == wxbVar.d && this.e == wxbVar.e && this.f == wxbVar.f && this.g == wxbVar.g && this.h == wxbVar.h && this.j == wxbVar.j && this.k == wxbVar.k && this.l == wxbVar.l && this.m == wxbVar.m && this.n == wxbVar.n && this.o == wxbVar.o) {
+                    return true;
+                }
+                return false;
             }
-            textPaint.setColor(etb.v0(etb.A8, atbVar));
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2 = (this.b.hashCode() + ((this.a.hashCode() + 217) * 31)) * 31;
+        Object obj = this.c;
+        int i = 0;
+        if (obj == null) {
+            hashCode = 0;
         } else {
-            textPaint.setColor(etb.v0(etb.F8, atbVar));
+            hashCode = obj.hashCode();
         }
-        if (this.g != null) {
-            if (!this.l && !this.m) {
-                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint);
-                int v0 = etb.v0(etb.A8, atbVar);
-                if (this.h != v0) {
-                    this.h = v0;
-                    this.g.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
-                }
-            }
-            if (this.m) {
-                this.g.setBounds(getBounds().left, getBounds().top, this.g.getIntrinsicWidth() + getBounds().left, this.g.getIntrinsicHeight() + getBounds().top);
-                this.g.draw(canvas);
-            } else {
-                Rect rect = gl.Q;
-                rect.set(getBounds().centerX() - gl.M(10.5f), getBounds().centerY() - gl.M(10.5f), this.g.getIntrinsicWidth() + (getBounds().centerX() - gl.M(10.5f)), this.g.getIntrinsicHeight() + (getBounds().centerY() - gl.M(10.5f)));
-                this.g.setBounds(rect);
-                this.g.draw(canvas);
-            }
+        int i2 = (hashCode2 + hashCode) * 31;
+        ww6 ww6Var = this.i;
+        if (ww6Var != null) {
+            i = ww6Var.hashCode();
         }
-        if (this.f != 0 && this.c != null) {
-            if (gl.p != 3.0f) {
-                i = 0;
-            }
-            canvas.save();
-            if (this.m) {
-                canvas.translate((float) (((getBounds().width() / 2) - Math.ceil(this.d / 2.0f)) + i), (getBounds().height() - this.e) / 2.0f);
-                this.c.draw(canvas);
-            } else {
-                canvas.translate(((int) ((M / 2) - Math.ceil(this.d / 2.0f))) + i, (M2 - this.e) / 2.0f);
-                this.c.draw(canvas);
-            }
-            canvas.restore();
-        }
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return gl.M(23.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return gl.M(23.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.n = colorFilter;
-        if (this.l) {
-            this.g.setColorFilter(colorFilter);
-        }
-    }
-
-    @Override
-    public final void setAlpha(int i) {
+        long j = this.d;
+        long j2 = this.e;
+        long j3 = this.f;
+        long j4 = this.k;
+        long j5 = this.l;
+        long j6 = this.o;
+        return ((((((((((((((((((((((i2 + i) * 31) + ((int) (j ^ (j >>> 32)))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0)) * 31) + (this.j ? 1 : 0)) * 31) + ((int) (j4 ^ (j4 >>> 32)))) * 31) + ((int) (j5 ^ (j5 >>> 32)))) * 31) + this.m) * 31) + this.n) * 31) + ((int) (j6 ^ (j6 >>> 32)));
     }
 }

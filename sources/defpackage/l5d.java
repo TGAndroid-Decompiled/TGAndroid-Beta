@@ -1,178 +1,127 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.math.RoundingMode;
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.List;
+import java.net.URI;
+import java.security.SecureRandom;
+import java.util.TreeMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-public final class l5d implements k94 {
-    public static final Pattern i = Pattern.compile("LOCAL:([^,]+)");
-    public static final Pattern j = Pattern.compile("MPEGTS:(-?\\d+)");
-    public final String a;
-    public final zxb b;
-    public final mof d;
-    public final boolean e;
-    public m94 f;
-    public int h;
-    public final n28 c = new n28();
-    public byte[] g = new byte[1024];
+import javax.net.SocketFactory;
+import javax.net.ssl.SSLSocketFactory;
+public final class l5d {
+    public final lhe a;
+    public short b;
 
-    public l5d(String str, zxb zxbVar, mof mofVar, boolean z) {
-        this.a = str;
-        this.b = zxbVar;
-        this.d = mofVar;
-        this.e = z;
+    public l5d() {
+        ?? obj = new Object();
+        new TreeMap(String.CASE_INSENSITIVE_ORDER).clear();
+        this.a = obj;
     }
 
-    @Override
-    public final int b(l94 l94Var, h21 h21Var) {
-        String n;
-        int length;
-        this.f.getClass();
-        int i2 = (int) ((ic3) l94Var).c;
-        int i3 = this.h;
-        byte[] bArr = this.g;
-        if (i3 == bArr.length) {
-            if (i2 != -1) {
-                length = i2;
-            } else {
-                length = bArr.length;
-            }
-            bArr = Arrays.copyOf(bArr, (length * 3) / 2);
-            this.g = bArr;
-        }
-        int i4 = this.h;
-        int read = ((ic3) l94Var).read(bArr, i4, bArr.length - i4);
-        if (read != -1) {
-            int i5 = this.h + read;
-            this.h = i5;
-            if (i2 == -1 || i5 != i2) {
-                return 0;
-            }
-        }
-        n28 n28Var = new n28(this.g);
-        m5d.d(n28Var);
-        String n2 = n28Var.n(StandardCharsets.UTF_8);
-        long j2 = 0;
-        long j3 = 0;
-        while (true) {
-            Matcher matcher = null;
-            if (!TextUtils.isEmpty(n2)) {
-                if (n2.startsWith("X-TIMESTAMP-MAP")) {
-                    Matcher matcher2 = i.matcher(n2);
-                    if (matcher2.find()) {
-                        Matcher matcher3 = j.matcher(n2);
-                        if (matcher3.find()) {
-                            String group = matcher2.group(1);
-                            group.getClass();
-                            j3 = m5d.c(group);
-                            String group2 = matcher3.group(1);
-                            group2.getClass();
-                            long parseLong = Long.parseLong(group2);
-                            String str = mhc.a;
-                            j2 = mhc.b0(parseLong, 1000000L, 90000L, RoundingMode.DOWN);
-                        } else {
-                            throw q28.a("X-TIMESTAMP-MAP doesn't contain media timestamp: ".concat(n2), null);
-                        }
-                    } else {
-                        throw q28.a("X-TIMESTAMP-MAP doesn't contain local timestamp: ".concat(n2), null);
-                    }
-                }
-                n2 = n28Var.n(StandardCharsets.UTF_8);
-            } else {
-                while (true) {
-                    String n3 = n28Var.n(StandardCharsets.UTF_8);
-                    if (n3 == null) {
-                        break;
-                    } else if (m5d.a.matcher(n3).matches()) {
-                        do {
-                            n = n28Var.n(StandardCharsets.UTF_8);
-                            if (n != null) {
+    public final i5d a(String str) {
+        String str2;
+        boolean z;
+        String str3;
+        int i;
+        SocketFactory socketFactory;
+        Matcher matcher;
+        Matcher matcher2;
+        short s = this.b;
+        if (str != null) {
+            if (s >= 0) {
+                URI create = URI.create(str);
+                if (create != null) {
+                    if (s >= 0) {
+                        String scheme = create.getScheme();
+                        String userInfo = create.getUserInfo();
+                        SecureRandom secureRandom = nk7.a;
+                        String host = create.getHost();
+                        if (host == null) {
+                            String rawAuthority = create.getRawAuthority();
+                            if (rawAuthority != null && (matcher2 = Pattern.compile("^(.*@)?([^:]+)(:\\d+)?$").matcher(rawAuthority)) != null && matcher2.matches()) {
+                                host = matcher2.group(2);
+                            } else {
+                                host = null;
                             }
-                        } while (!n.isEmpty());
-                    } else {
-                        Matcher matcher4 = k5d.a.matcher(n3);
-                        if (matcher4.matches()) {
-                            matcher = matcher4;
-                            break;
+                            if (host == null) {
+                                String uri = create.toString();
+                                if (uri != null && (matcher = Pattern.compile("^\\w+://([^@/]*@)?([^:/]+)(:\\d+)?(/.*)?$").matcher(uri)) != null && matcher.matches()) {
+                                    host = matcher.group(2);
+                                } else {
+                                    str2 = null;
+                                    int port = create.getPort();
+                                    String rawPath = create.getRawPath();
+                                    String rawQuery = create.getRawQuery();
+                                    if (scheme == null && scheme.length() != 0) {
+                                        if (!"wss".equalsIgnoreCase(scheme) && !"https".equalsIgnoreCase(scheme)) {
+                                            if (!"ws".equalsIgnoreCase(scheme) && !"http".equalsIgnoreCase(scheme)) {
+                                                of6.i("Bad scheme: ".concat(scheme));
+                                                return null;
+                                            }
+                                            z = false;
+                                        } else {
+                                            z = true;
+                                        }
+                                        if (str2 != null && str2.length() != 0) {
+                                            if (rawPath == null || rawPath.length() == 0) {
+                                                str3 = "/";
+                                            } else {
+                                                if (!rawPath.startsWith("/")) {
+                                                    rawPath = "/".concat(rawPath);
+                                                }
+                                                str3 = rawPath;
+                                            }
+                                            if (port >= 0) {
+                                                i = port;
+                                            } else if (z) {
+                                                i = 443;
+                                            } else {
+                                                i = 80;
+                                            }
+                                            this.a.getClass();
+                                            if (z) {
+                                                socketFactory = SSLSocketFactory.getDefault();
+                                            } else {
+                                                socketFactory = SocketFactory.getDefault();
+                                            }
+                                            qta qtaVar = new qta(socketFactory, new ra(str2, i), s, null, null);
+                                            qtaVar.d = 1;
+                                            qtaVar.e = (short) 250;
+                                            qtaVar.f = true;
+                                            if (port >= 0) {
+                                                str2 = str2 + ":" + port;
+                                            }
+                                            if (rawQuery != null) {
+                                                str3 = jg4.y(str3, "?", rawQuery);
+                                            }
+                                            return new i5d(z, userInfo, str2, str3, qtaVar);
+                                        }
+                                        of6.i("The host part is empty.");
+                                        return null;
+                                    }
+                                    of6.i("The scheme part is empty.");
+                                    return null;
+                                }
+                            }
                         }
+                        str2 = host;
+                        int port2 = create.getPort();
+                        String rawPath2 = create.getRawPath();
+                        String rawQuery2 = create.getRawQuery();
+                        if (scheme == null) {
+                        }
+                        of6.i("The scheme part is empty.");
+                        return null;
                     }
+                    of6.i("The given timeout value is negative.");
+                    return null;
                 }
-                if (matcher == null) {
-                    g(0L);
-                    return -1;
-                }
-                String group3 = matcher.group(1);
-                group3.getClass();
-                long c = m5d.c(group3);
-                String str2 = mhc.a;
-                long b = this.b.b(mhc.b0((j2 + c) - j3, 90000L, 1000000L, RoundingMode.DOWN) % 8589934592L);
-                c7c g = g(b - c);
-                byte[] bArr2 = this.g;
-                int i6 = this.h;
-                n28 n28Var2 = this.c;
-                n28Var2.L(i6, bArr2);
-                g.e(this.h, n28Var2);
-                g.a(b, 1, this.h, 0, null);
-                return -1;
+                of6.i("The given URI is null.");
+                return null;
             }
+            of6.i("The given timeout value is negative.");
+            return null;
         }
-    }
-
-    @Override
-    public final boolean c(l94 l94Var) {
-        ic3 ic3Var = (ic3) l94Var;
-        ic3Var.d(this.g, 0, 6, false);
-        byte[] bArr = this.g;
-        n28 n28Var = this.c;
-        n28Var.L(6, bArr);
-        if (m5d.a(n28Var)) {
-            return true;
-        }
-        ic3Var.d(this.g, 6, 3, false);
-        n28Var.L(9, this.g);
-        return m5d.a(n28Var);
-    }
-
-    @Override
-    public final void d(long j2, long j3) {
-        throw new IllegalStateException();
-    }
-
-    @Override
-    public final List e() {
-        mr5 mr5Var = or5.b;
-        return de9.e;
-    }
-
-    @Override
-    public final void f(m94 m94Var) {
-        if (this.e) {
-            m94Var = new wj4(m94Var, this.d);
-        }
-        this.f = m94Var;
-        m94Var.f0(new ad0(-9223372036854775807L));
-    }
-
-    public final c7c g(long j2) {
-        c7c c0 = this.f.c0(0, 3);
-        iq4 iq4Var = new iq4();
-        iq4Var.s = pj7.n("text/vtt");
-        iq4Var.d = this.a;
-        iq4Var.x = j2;
-        psb.w(iq4Var, c0);
-        this.f.B();
-        return c0;
-    }
-
-    @Override
-    public final k94 a() {
-        return this;
-    }
-
-    @Override
-    public final void release() {
+        of6.i("The given URI is null.");
+        return null;
     }
 }

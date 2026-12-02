@@ -1,33 +1,72 @@
 package defpackage;
 
-import android.util.SparseArray;
-public final class h39 {
-    public static final h39 a;
-    public static final h39[] b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class h39 extends c4 {
+    public static final Parcelable.Creator<h39> CREATOR;
+    public final l39 a;
+    public final yle b;
+    public final ArrayList c;
 
     static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        Enum r1 = new Enum("UNMETERED_ONLY", 1);
-        Enum r3 = new Enum("UNMETERED_OR_DAILY", 2);
-        Enum r5 = new Enum("FAST_IF_RADIO_AWAKE", 3);
-        Enum r7 = new Enum("NEVER", 4);
-        Enum r9 = new Enum("UNRECOGNIZED", 5);
-        b = new h39[]{r0, r1, r3, r5, r7, r9};
-        SparseArray sparseArray = new SparseArray();
-        sparseArray.put(0, r0);
-        sparseArray.put(1, r1);
-        sparseArray.put(2, r3);
-        sparseArray.put(3, r5);
-        sparseArray.put(4, r7);
-        sparseArray.put(-1, r9);
+        wtd.y(2, jvd.a, jvd.b);
+        CREATOR = new egd((byte) 27);
     }
 
-    public static h39 valueOf(String str) {
-        return (h39) Enum.valueOf(h39.class, str);
+    public h39(String str, byte[] bArr, ArrayList arrayList) {
+        yle yleVar = yle.c;
+        yle o = yle.o(bArr.length, bArr);
+        v2f.h(str);
+        try {
+            this.a = l39.a(str);
+            this.b = o;
+            this.c = arrayList;
+        } catch (k39 e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 
-    public static h39[] values() {
-        return (h39[]) b.clone();
+    public final boolean equals(Object obj) {
+        if (obj instanceof h39) {
+            h39 h39Var = (h39) obj;
+            ArrayList arrayList = h39Var.c;
+            if (this.a.equals(h39Var.a) && q1f.a(this.b, h39Var.b)) {
+                ArrayList arrayList2 = this.c;
+                if (arrayList2 == null) {
+                    if (arrayList == null) {
+                        return true;
+                    }
+                    return false;
+                } else if (arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
+    }
+
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        String b = lzd.b(this.b.p());
+        return z00.k(utb.l("PublicKeyCredentialDescriptor{\n type=", valueOf, ", \n id=", b, ", \n transports="), String.valueOf(this.c), "}");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        this.a.getClass();
+        w4f.l(parcel, 2, "public-key");
+        w4f.c(parcel, 3, this.b.p());
+        w4f.p(parcel, 4, this.c);
+        w4f.s(parcel, r);
     }
 }

@@ -1,91 +1,59 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class yr extends a86 {
-    public final byte I;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
+public class yr extends ImageView {
+    public Drawable a;
+    private Path b;
+    public int c;
+    public int d;
 
-    public yr(kg1 kg1Var) {
-        this.I = (byte) 2;
+    public yr(Context context) {
+        super(context);
+        this.b = new Path();
+        this.c = ol.M(5.0f);
+        this.d = ol.M(42.0f);
     }
 
     @Override
-    public final int V0(wc9 wc9Var) {
-        switch (this.I) {
-            case 4:
-                return 5000;
-            case 12:
-                return gl.M(4000.0f);
-            default:
-                return super.V0(wc9Var);
+    public void draw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.b);
+        canvas.scale((this.d / getWidth()) + 1.0f, (this.d / getHeight()) + 1.0f, getWidth() / 2.0f, getHeight() / 2.0f);
+        super.draw(canvas);
+        canvas.restore();
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            int i = this.c;
+            drawable.setBounds(-i, -i, getWidth() + this.c, getHeight() + this.c);
+            this.a.draw(canvas);
         }
     }
 
     @Override
-    public final boolean e() {
-        switch (this.I) {
-            case 7:
-                return false;
-            default:
-                return super.e();
-        }
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.b.rewind();
+        this.b.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f, Path.Direction.CW);
     }
 
-    @Override
-    public final void u0(RecyclerView recyclerView, wc9 wc9Var, int i) {
-        switch (this.I) {
-            case 2:
-                c86 c86Var = new c86(recyclerView.getContext(), 0);
-                c86Var.a = i;
-                v0(c86Var);
-                return;
-            case 11:
-                eg8 eg8Var = new eg8(recyclerView.getContext());
-                eg8Var.a = i;
-                v0(eg8Var);
-                return;
-            default:
-                super.u0(recyclerView, wc9Var, i);
-                return;
-        }
+    public void setBackgroundOuterPadding(int i) {
+        this.d = i;
     }
 
-    @Override
-    public final boolean x0() {
-        switch (this.I) {
-            case 0:
-            case 3:
-            case 5:
-            case 6:
-            case 8:
-            case 9:
-            case 10:
-            case 13:
-            case 14:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-                return false;
-            case 1:
-            case 4:
-            case 7:
-            case 11:
-            case 12:
-            default:
-                return super.x0();
-            case 2:
-            case 15:
-            case 16:
-                return true;
-        }
+    public void setForeground(int i) {
+        this.a = getContext().getDrawable(i);
+        invalidate();
     }
 
-    public yr(byte b, int i, boolean z) {
-        super(i, z);
-        this.I = b;
+    public void setOuterPadding(int i) {
+        this.c = i;
     }
 
-    public yr(byte b) {
-        this.I = b;
+    public void setPadding(int i) {
+        setPadding(i, i, i, i);
     }
 }

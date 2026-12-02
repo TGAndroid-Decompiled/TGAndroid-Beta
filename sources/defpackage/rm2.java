@@ -1,129 +1,75 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
-import android.text.style.CharacterStyle;
-import android.view.View;
-import android.widget.TextView;
-import j$.util.Objects;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class rm2 extends gdc {
-    public static final int b = 0;
+import java.util.ArrayList;
+public final class rm2 {
+    public static ArrayList f;
+    public final String a;
+    public final int b;
+    public final int c;
+    public final int[] d;
+    public final ArrayList e = new ArrayList();
 
-    static {
-        gdc.h(new gdc());
+    public rm2(String str) {
+        str = str == null ? "." : str;
+        this.a = str;
+        String[] split = str.split("/");
+        int length = split.length;
+        this.c = length;
+        this.d = new int[length];
+        int i = 0;
+        for (int i2 = 0; i2 < split.length; i2++) {
+            this.d[i2] = split[i2].length();
+            i = Math.max(i, split[i2].length());
+        }
+        this.b = i;
+        for (int i3 = 0; i3 < split.length; i3++) {
+            for (int i4 = 0; i4 < split[i3].length(); i4++) {
+                this.e.add(new qm2(this, i4, i3));
+            }
+        }
     }
 
-    @Override
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        boolean z2;
-        float f;
-        sm2 sm2Var = (sm2) view;
-        boolean z3 = false;
-        if (hdcVar.v == 1) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public static ArrayList a() {
+        if (f == null) {
+            ArrayList arrayList = new ArrayList();
+            f = arrayList;
+            arrayList.add(new rm2("./."));
+            f.add(new rm2(".."));
+            f.add(new rm2("../."));
+            f.add(new rm2("./.."));
+            f.add(new rm2("././."));
+            f.add(new rm2("..."));
+            f.add(new rm2("../.."));
+            f.add(new rm2("./../.."));
+            f.add(new rm2("../../."));
+            f.add(new rm2("../../.."));
+            boolean z = d21.a;
         }
-        sm2Var.setGrid(z2);
-        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) hdcVar.H;
-        TextView textView = sm2Var.d;
-        TextView textView2 = sm2Var.c;
-        ne0 ne0Var = sm2Var.b;
-        iq5 iq5Var = null;
-        if (TextUtils.isEmpty(nftitem.name)) {
-            textView2.setText(ue6.M0(2131742814, null));
-        } else {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(nftitem.name);
-            int indexOf = nftitem.name.indexOf(35);
-            if (indexOf >= 0) {
-                spannableStringBuilder.setSpan(new CharacterStyle(), indexOf, spannableStringBuilder.length(), 33);
-            }
-            textView2.setText(spannableStringBuilder);
-        }
-        String b2 = sm2.b(nftitem, "Model");
-        String b3 = sm2.b(nftitem, "Backdrop");
-        if (!TextUtils.isEmpty(b2) && !TextUtils.isEmpty(b3)) {
-            textView.setText(ue6.V(null, null, 2131742812, b2, b3));
-        } else {
-            textView.setText(nftitem.description);
-        }
-        iq5 c = sm2.c(nftitem, !sm2Var.f);
-        int v0 = etb.v0(etb.y6, sm2Var.a);
-        Drawable mutate = sm2Var.getContext().getResources().getDrawable(2131232864).mutate();
-        mutate.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-        if (sm2Var.f) {
-            f = 11.0f;
-        } else {
-            f = 8.0f;
-        }
-        ShapeDrawable b0 = etb.b0(gl.M(f), etb.p1(0.1f, v0));
-        co2 co2Var = new co2(b0, mutate);
-        sm2Var.h = mutate;
-        sm2Var.n = b0;
-        sm2Var.r = v0;
-        if (c != null) {
-            if (sm2Var.f) {
-                if (nftitem.image_small != null && nftitem.image != null) {
-                    iq5Var = sm2.c(nftitem, true);
-                }
-                ne0Var.a.Z(c, "160_160", iq5Var, "100_100", co2Var, 0L, null, nftitem, 0);
-                ne0Var.f();
-            } else {
-                ne0Var.n(c, "46_46", co2Var, nftitem);
-            }
-        } else {
-            ne0Var.setImageDrawable(co2Var);
-        }
-        if (z && !sm2Var.f) {
-            z3 = true;
-        }
-        sm2Var.e = z3;
-        sm2Var.updateColors();
-        sm2Var.invalidate();
+        return f;
     }
 
-    @Override
-    public final boolean c(hdc hdcVar, hdc hdcVar2) {
-        if (e(hdcVar, hdcVar2)) {
-            TL_wallet.nftItem nftitem = (TL_wallet.nftItem) hdcVar.H;
-            TL_wallet.nftItem nftitem2 = (TL_wallet.nftItem) hdcVar2.H;
-            if (nftitem != nftitem2) {
-                if (nftitem == null || nftitem2 == null || !Objects.equals(nftitem.name, nftitem2.name) || !Objects.equals(nftitem.image, nftitem2.image) || !Objects.equals(nftitem.image_small, nftitem2.image_small) || !Objects.equals(nftitem.description, nftitem2.description) || !Objects.equals(nftitem.attributes, nftitem2.attributes) || !Objects.equals(nftitem.extra, nftitem2.extra)) {
-                    return false;
-                }
-                return true;
-            }
-            return true;
+    public static int b() {
+        ArrayList a = a();
+        int size = a.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = a.get(i2);
+            i2++;
+            i = Math.max(i, ((rm2) obj).e.size());
+        }
+        return i;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof rm2) {
+            return TextUtils.equals(this.a, ((rm2) obj).a);
         }
         return false;
     }
 
-    @Override
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        return new sm2(context, atbVar);
-    }
-
-    @Override
-    public final boolean e(hdc hdcVar, hdc hdcVar2) {
-        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) hdcVar.H;
-        TL_wallet.nftItem nftitem2 = (TL_wallet.nftItem) hdcVar2.H;
-        if (nftitem != null && nftitem2 != null) {
-            return TextUtils.equals(nftitem.address, nftitem2.address);
-        }
-        if (nftitem == nftitem2) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean f() {
-        return true;
+    public final String toString() {
+        return this.a;
     }
 }

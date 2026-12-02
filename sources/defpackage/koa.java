@@ -1,183 +1,100 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.graphics.Paint;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.util.SparseArray;
 import android.view.View;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
 import java.util.HashSet;
-public final class koa extends FrameLayout implements xsb {
-    public goa[] a;
-    public z77[] b;
-    public int[] c;
-    public hoa d;
-    public int e;
-    public boolean f;
-    public boolean h;
-    public Paint n;
-    public boolean r;
-    public int s;
+public abstract class koa extends nna {
+    public final HashSet k3;
+    public final ArrayList l3;
+    public final ArrayList m3;
+    public final ArrayList n3;
+    public TextPaint o3;
+    public StaticLayout p3;
+    public float q3;
+    public float r3;
+    public ihc s3;
+    public int t3;
+    public final ArrayList u3;
 
-    public static int a(int i) {
-        if (gl.P1()) {
-            return (gl.M(490.0f) - (gl.M(2.0f) * (i - 1))) / i;
-        }
-        return (gl.q.x - (gl.M(2.0f) * (i - 1))) / i;
+    public koa(Context context) {
+        super(context, null);
+        this.k3 = new HashSet();
+        this.l3 = new ArrayList();
+        this.m3 = new ArrayList();
+        this.n3 = new ArrayList();
+        this.u3 = new ArrayList();
     }
 
-    public final void b(int i, boolean z, boolean z2) {
-        float f;
-        goa goaVar = this.a[i];
-        FrameLayout frameLayout = goaVar.f;
-        qh2 qh2Var = goaVar.e;
-        if (qh2Var.getVisibility() != 0) {
-            qh2Var.setVisibility(0);
-        }
-        qh2Var.a(z, true);
-        AnimatorSet animatorSet = goaVar.h;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            goaVar.h = null;
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        goaVar.h = animatorSet2;
-        float f2 = 0.81f;
-        if (z) {
-            f = 0.81f;
-        } else {
-            f = 1.0f;
-        }
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(frameLayout, View.SCALE_X, f);
-        if (!z) {
-            f2 = 1.0f;
-        }
-        animatorSet2.playTogether(ofFloat, ObjectAnimator.ofFloat(frameLayout, View.SCALE_Y, f2));
-        goaVar.h.setDuration(200L);
-        goaVar.h.addListener(new za9(goaVar, (byte) 16));
-        goaVar.h.start();
+    public abstract boolean H1();
+
+    public boolean I1() {
+        return true;
     }
 
-    public final void c(int i, int i2, z77 z77Var) {
-        z77[] z77VarArr = this.b;
-        z77VarArr[i] = z77Var;
-        this.c[i] = i2;
-        goa[] goaVarArr = this.a;
-        if (z77Var != null) {
-            goaVarArr[i].setVisibility(0);
-            goaVarArr[i].setMessageObject(z77Var);
-            return;
-        }
-        goaVarArr[i].clearAnimation();
-        goaVarArr[i].setVisibility(4);
-        z77VarArr[i] = null;
-    }
-
-    public hoa getDelegate() {
-        return this.d;
+    public boolean J1() {
+        return true;
     }
 
     @Override
-    public final void invalidate() {
-        for (int i = 0; i < 6; i++) {
-            this.a[i].invalidate();
-        }
-        super.invalidate();
+    public void dispatchDraw(android.graphics.Canvas r33) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.koa.dispatchDraw(android.graphics.Canvas):void");
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int a;
-        int M;
-        View[] viewArr = this.a;
-        if (this.r) {
-            a = (View.MeasureSpec.getSize(i) - (gl.M(2.0f) * (this.e - 1))) / this.e;
-        } else {
-            a = a(this.e);
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        ub9 movingAdapter = getMovingAdapter();
+        if (J1() && getAdapter() == movingAdapter && H1() && (view instanceof yoa)) {
+            return true;
         }
-        this.h = true;
-        int i3 = 0;
-        for (int i4 = 0; i4 < this.e; i4++) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) viewArr[i4].getLayoutParams();
-            if (this.f) {
-                M = 0;
-            } else {
-                M = gl.M(2.0f);
-            }
-            layoutParams.topMargin = M;
-            layoutParams.leftMargin = (gl.M(2.0f) + a) * i4;
-            if (i4 == this.e - 1) {
-                if (gl.P1()) {
-                    layoutParams.width = gl.M(490.0f) - ((gl.M(2.0f) + a) * (this.e - 1));
-                } else {
-                    layoutParams.width = gl.q.x - ((gl.M(2.0f) + a) * (this.e - 1));
-                }
-            } else {
-                layoutParams.width = a;
-            }
-            layoutParams.height = a;
-            layoutParams.gravity = 51;
-            viewArr[i4].setLayoutParams(layoutParams);
-        }
-        this.h = false;
-        if (!this.f) {
-            i3 = gl.M(2.0f);
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3 + a, 1073741824));
+        return super.drawChild(canvas, view, j);
     }
 
-    @Override
-    public final void requestLayout() {
-        if (this.h) {
-            return;
-        }
-        super.requestLayout();
+    public int getAnimateToColumnsCount() {
+        return 3;
     }
 
-    public void setDelegate(hoa hoaVar) {
-        this.d = hoaVar;
+    public float getChangeColumnsProgress() {
+        return 0.0f;
     }
 
-    public void setIsFirst(boolean z) {
-        this.f = z;
+    public int getColumnsCount() {
+        return 3;
     }
 
-    public void setItemsCount(int i) {
-        int i2;
-        goa[] goaVarArr = this.a;
-        for (int i3 = 0; i3 < goaVarArr.length; i3++) {
-            goaVarArr[i3].clearAnimation();
-            goa goaVar = goaVarArr[i3];
-            if (i3 < i) {
-                i2 = 0;
-            } else {
-                i2 = 4;
-            }
-            goaVar.setVisibility(i2);
-        }
-        this.e = i;
+    public SparseArray<Float> getMessageAlphaEnter() {
+        return null;
     }
 
-    @Override
-    public final void updateColors() {
-        try {
-            this.n.setColor(etb.w0(null, etb.Ci, false));
-            invalidate();
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
+    public ub9 getMovingAdapter() {
+        return null;
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public int getPinchCenterPosition() {
+        return 0;
+    }
+
+    public ub9 getSupportingAdapter() {
+        return null;
+    }
+
+    public nna getSupportingListView() {
+        return null;
+    }
+
+    public void G1(yoa yoaVar) {
+    }
+
+    public koa(Context context, stb stbVar) {
+        super(context, stbVar);
+        this.k3 = new HashSet();
+        this.l3 = new ArrayList();
+        this.m3 = new ArrayList();
+        this.n3 = new ArrayList();
+        this.u3 = new ArrayList();
     }
 }

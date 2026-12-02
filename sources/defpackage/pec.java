@@ -1,23 +1,37 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.drawable.ColorDrawable;
-public final class pec extends ColorDrawable {
-    public final int a;
-    public final atb b;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
+public final class pec extends OutputStream {
+    public final FileOutputStream a;
 
-    public pec(int i, atb atbVar) {
-        super(etb.v0(i, atbVar));
-        this.a = i;
-        this.b = atbVar;
+    public pec(FileOutputStream fileOutputStream) {
+        this.a = fileOutputStream;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        int v0 = etb.v0(this.a, this.b);
-        if (getColor() != v0) {
-            setColor(v0);
-        }
-        super.draw(canvas);
+    public final void flush() {
+        this.a.flush();
+    }
+
+    @Override
+    public final void write(byte[] bArr) {
+        bArr.getClass();
+        this.a.write(bArr);
+    }
+
+    @Override
+    public final void write(int i) {
+        this.a.write(i);
+    }
+
+    @Override
+    public final void write(byte[] bArr, int i, int i2) {
+        bArr.getClass();
+        this.a.write(bArr, i, i2);
+    }
+
+    @Override
+    public final void close() {
     }
 }

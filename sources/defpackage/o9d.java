@@ -1,281 +1,284 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-public abstract class o9d implements IInterface {
-    public final byte a;
-    public final IBinder b;
-    public final String c;
+import android.graphics.Typeface;
+import android.provider.Settings;
+import android.view.View;
+import org.telegram.messenger.a;
+public class o9d implements l9d, k9d, b8d {
+    public c8d E;
+    public View F;
+    public int G;
+    public int H;
+    public boolean I;
+    public final ua4 a;
+    public final bjc b = new bjc(0.0f);
+    public final cjc c = new cjc();
+    public final cjc d = new cjc();
+    public final bo e = new bo((int[]) null);
+    public final km4 f;
+    public final Runnable h;
+    public boolean n;
+    public e9d r;
+    public byte s;
+    public int w;
+    public int x;
+    public final n9d y;
 
-    public o9d(IBinder iBinder, String str, byte b) {
-        this.a = b;
-        this.b = iBinder;
-        this.c = str;
-    }
-
-    public final Parcel P(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
+    public o9d(Runnable runnable) {
+        m9d m9dVar = new m9d(this, (byte) 0);
+        ?? obj = new Object();
+        obj.c = o16.a;
+        obj.d = new rc5(obj, (byte) 23);
+        obj.b = m9dVar;
+        Typeface typeface = ol.a;
+        float f = 1.0f;
         try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
-            }
-        } finally {
-            parcel.recycle();
+            f = Settings.Global.getFloat(a.b.getContentResolver(), "animator_duration_scale", 1.0f);
+        } catch (Exception unused) {
         }
-    }
-
-    public final Parcel Q(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
-            }
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel R() {
-        byte b = this.a;
-        String str = this.c;
-        switch (b) {
-            case 3:
-                Parcel obtain = Parcel.obtain();
-                obtain.writeInterfaceToken(str);
-                return obtain;
-            case 4:
-                Parcel obtain2 = Parcel.obtain();
-                obtain2.writeInterfaceToken(str);
-                return obtain2;
-            case 5:
-                Parcel obtain3 = Parcel.obtain();
-                obtain3.writeInterfaceToken(str);
-                return obtain3;
-            case 6:
-                Parcel obtain4 = Parcel.obtain();
-                obtain4.writeInterfaceToken(str);
-                return obtain4;
-            default:
-                Parcel obtain5 = Parcel.obtain();
-                obtain5.writeInterfaceToken(str);
-                return obtain5;
-        }
-    }
-
-    public final Parcel S(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
-            }
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel T(Parcel parcel, int i) {
-        byte b = this.a;
-        IBinder iBinder = this.b;
-        switch (b) {
-            case 3:
-                Parcel obtain = Parcel.obtain();
-                try {
-                    try {
-                        iBinder.transact(i, parcel, obtain, 0);
-                        obtain.readException();
-                        return obtain;
-                    } catch (RuntimeException e) {
-                        obtain.recycle();
-                        throw e;
-                    }
-                } finally {
-                }
-            case 7:
-                Parcel obtain2 = Parcel.obtain();
-                try {
-                    try {
-                        iBinder.transact(i, parcel, obtain2, 0);
-                        obtain2.readException();
-                        return obtain2;
-                    } catch (RuntimeException e2) {
-                        obtain2.recycle();
-                        throw e2;
-                    }
-                } finally {
-                }
-            default:
-                Parcel obtain3 = Parcel.obtain();
-                try {
-                    try {
-                        iBinder.transact(i, parcel, obtain3, 0);
-                        obtain3.readException();
-                        return obtain3;
-                    } catch (RuntimeException e3) {
-                        obtain3.recycle();
-                        throw e3;
-                    }
-                } finally {
-                }
-        }
-    }
-
-    public final void U(Parcel parcel) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.b.transact(3, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
-        }
-    }
-
-    public final void V(Parcel parcel, int i) {
-        Parcel obtain;
-        byte b = this.a;
-        IBinder iBinder = this.b;
-        switch (b) {
-            case 3:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 4:
-            default:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 5:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 6:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 7:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-        }
-    }
-
-    public final void W(Parcel parcel, int i) {
-        try {
-            this.b.transact(i, parcel, null, 1);
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel X() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
-    }
-
-    public final Parcel Y(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
-            }
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel a() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
+        obj.a = f * 250.0f * 1.1f;
+        this.f = obj;
+        this.s = (byte) 1;
+        this.y = new n9d(this, (byte) 0);
+        this.h = runnable;
+        this.a = new ua4(0, new qib(this, runnable, (byte) 8), hb.w, 250L);
     }
 
     @Override
-    public final IBinder asBinder() {
-        byte b = this.a;
-        return this.b;
-    }
-
-    public final void b(Parcel parcel, int i) {
-        try {
-            this.b.transact(i, parcel, null, 1);
-        } finally {
-            parcel.recycle();
+    public final void Q() {
+        View view = this.F;
+        if (view != null) {
+            view.postOnAnimation(new n9d(this, (byte) 1));
         }
     }
 
-    public final Parcel c() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
+    @Override
+    public final View S() {
+        return this.F;
     }
 
-    public final void d(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.b.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
+    public final void a() {
+        boolean z = this.a.h;
+        boolean z2 = this.n;
+        bo boVar = this.e;
+        if (!z2 && z) {
+            this.n = true;
+            boVar.d();
+        }
+        if (this.n && !z) {
+            this.n = false;
+            boVar.e();
         }
     }
 
-    public final Parcel e() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
+    public final float c() {
+        c8d c8dVar = this.E;
+        cjc cjcVar = this.d;
+        if (c8dVar != null && this.H > 0) {
+            return Math.max(this.G, cjcVar.d.a);
+        }
+        return cjcVar.d.a;
     }
 
-    public final void f(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.b.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
+    public final float d() {
+        c8d c8dVar = this.E;
+        cjc cjcVar = this.c;
+        if (c8dVar != null && this.H > 0) {
+            return Math.max(this.G, cjcVar.d.a);
         }
+        return cjcVar.d.a;
+    }
+
+    public final int e() {
+        if (this.E != null && this.H > 0) {
+            return Math.max(this.G, Math.max(f(527).d, this.w));
+        }
+        return Math.max(f(527).d, this.w);
+    }
+
+    public final fu5 f(int i) {
+        e9d e9dVar = this.r;
+        if (e9dVar != null) {
+            return e9dVar.a.f(i);
+        }
+        return fu5.e;
+    }
+
+    public final void g(int i) {
+        if (this.w == i && this.s == 0) {
+            return;
+        }
+        ol.r(this.y);
+        this.x = Math.max(this.w, i);
+        this.w = i;
+        this.s = (byte) 0;
+        j(this.r);
+    }
+
+    public final void h(int i) {
+        if (i > 0) {
+            g(i + ol.n);
+        } else {
+            i(true);
+        }
+    }
+
+    public final void i(boolean z) {
+        byte b;
+        if (this.w != 0) {
+            n9d n9dVar = this.y;
+            ol.r(n9dVar);
+            if (z) {
+                b = 3;
+            } else {
+                b = 2;
+            }
+            this.s = b;
+            j(this.r);
+            if (z) {
+                ol.e3(n9dVar, 1000L);
+            }
+        }
+    }
+
+    public final void j(e9d e9dVar) {
+        boolean z;
+        if (this.r != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        k(e9dVar, z);
+    }
+
+    public final void k(e9d e9dVar, boolean z) {
+        fu5 fu5Var;
+        fu5 fu5Var2;
+        boolean z2;
+        o16 o16Var;
+        float f;
+        int i;
+        ua4 ua4Var;
+        float f2;
+        e9d b = b(e9dVar);
+        this.r = b;
+        if (b != null) {
+            b9d b9dVar = b.a;
+            fu5Var = fu5.a(b9dVar.f(647), b9dVar.g(647));
+            fu5Var2 = b9dVar.f(8);
+        } else {
+            fu5Var = fu5.e;
+            fu5Var2 = fu5Var;
+        }
+        km4 km4Var = this.f;
+        o16 o16Var2 = (o16) km4Var.c;
+        if (fu5Var2.d > 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (!z) {
+            if (z2) {
+                o16Var = o16.d;
+            } else {
+                o16Var = o16.a;
+            }
+        } else if (z2) {
+            o16Var = o16.c;
+        } else {
+            o16Var = o16.b;
+        }
+        if (o16Var2 != o16Var) {
+            km4Var.a(o16Var, false);
+        }
+        byte b2 = this.s;
+        if (b2 == 2) {
+            this.w = 0;
+        }
+        if (b2 == 3 && fu5Var2.d > 0) {
+            this.w = 0;
+        }
+        fu5 a = fu5.a(fu5Var2, fu5.b(0, 0, 0, this.w));
+        int i2 = a.c;
+        int i3 = a.b;
+        int i4 = a.a;
+        int i5 = a.d;
+        fu5 a2 = fu5.a(fu5Var, a);
+        int i6 = a2.d;
+        int i7 = a2.c;
+        int i8 = a2.b;
+        int i9 = a2.a;
+        Runnable runnable = this.h;
+        ua4 ua4Var2 = this.a;
+        cjc cjcVar = this.d;
+        cjc cjcVar2 = this.c;
+        bjc bjcVar = this.b;
+        if (z) {
+            if (i5 > 0) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            if (!bjcVar.b(f)) {
+                ua4Var = ua4Var2;
+                i = i7;
+                if (!cjcVar2.b(i9, i8, i7, i6) && !cjcVar.b(i4, i3, i2, i5)) {
+                    if (o16Var2 != o16Var) {
+                        runnable.run();
+                    }
+                }
+            } else {
+                i = i7;
+                ua4Var = ua4Var2;
+            }
+            ua4Var.b();
+            bjcVar.c(false);
+            cjcVar2.c(false);
+            cjcVar.c(false);
+            if (i5 > 0) {
+                f2 = 1.0f;
+            } else {
+                f2 = 0.0f;
+            }
+            bjcVar.c = f2;
+            cjcVar2.e(i9, i8, i, i6);
+            cjcVar.e(i4, i3, i2, i5);
+            ua4 ua4Var3 = ua4Var;
+            ua4Var3.c(0.0f);
+            ua4Var3.a(1.0f);
+        } else {
+            float f3 = 0.0f;
+            ua4Var2.b();
+            if (i5 > 0) {
+                f3 = 1.0f;
+            }
+            bjcVar.d(f3);
+            cjcVar2.d(i9, i8, i7, i6);
+            cjcVar.d(i4, i3, i2, i5);
+            runnable.run();
+        }
+        a();
+    }
+
+    @Override
+    public final void p(e9d e9dVar) {
+        int i;
+        e9d b = b(e9dVar);
+        if (b != null) {
+            i = b.a.f(8).d;
+        } else {
+            i = 0;
+        }
+        this.G = i;
+        this.h.run();
+    }
+
+    @Override
+    public final void w() {
+        this.H++;
+    }
+
+    public e9d b(e9d e9dVar) {
+        return e9dVar;
     }
 }

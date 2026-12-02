@@ -1,92 +1,33 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class phe extends afe {
-    public static final Object[] F;
-    public static final phe G;
-    public final transient int E;
-    public final transient Object[] s;
-    public final transient int w;
-    public final transient Object[] x;
-    public final transient int y;
+import android.content.Context;
+import java.util.UUID;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+public final class phe {
+    public static final ji6 i = new ji6("ClientCastAnalytics", null);
+    public static final boolean j = true;
+    public final ofa a;
+    public final jpd b;
+    public final aid c;
+    public Long e;
+    public fbc g;
+    public byte h = 1;
+    public final String d = UUID.randomUUID().toString();
+    public final ExecutorService f = Executors.unconfigurableExecutorService(Executors.newCachedThreadPool());
 
-    static {
-        Object[] objArr = new Object[0];
-        F = objArr;
-        G = new phe(0, 0, 0, objArr, objArr);
+    public phe(Context context, jd4 jd4Var, ofa ofaVar, jpd jpdVar, aid aidVar) {
+        this.a = ofaVar;
+        this.b = jpdVar;
+        this.c = aidVar;
     }
 
-    public phe(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
-        super((byte) 5);
-        this.s = objArr;
-        this.w = i;
-        this.x = objArr2;
-        this.y = i2;
-        this.E = i3;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj != null) {
-            Object[] objArr = this.x;
-            if (objArr.length != 0) {
-                int a = jcf.a(obj.hashCode());
-                while (true) {
-                    int i = a & this.y;
-                    Object obj2 = objArr[i];
-                    if (obj2 == null) {
-                        return false;
-                    }
-                    if (obj2.equals(obj)) {
-                        return true;
-                    }
-                    a = i + 1;
-                }
+    public final void a(final hff hffVar, final int i2) {
+        this.f.execute(new Runnable() {
+            @Override
+            public final void run() {
+                throw new UnsupportedOperationException("Method not decompiled: defpackage.gae.run():void");
             }
-        }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.w;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        eee eeeVar = this.n;
-        if (eeeVar == null) {
-            eeeVar = eee.z(this.E, this.s);
-            this.n = eeeVar;
-        }
-        return eeeVar.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.s;
-        int i = this.E;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override
-    public final int q() {
-        return this.E;
-    }
-
-    @Override
-    public final int s() {
-        return 0;
-    }
-
-    @Override
-    public final int size() {
-        return this.E;
-    }
-
-    @Override
-    public final Object[] x() {
-        return this.s;
+        });
     }
 }

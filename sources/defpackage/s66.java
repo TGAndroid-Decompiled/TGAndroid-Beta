@@ -1,32 +1,12 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class s66 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final t66 b;
-    public final u66 c;
+import j$.util.concurrent.ConcurrentHashMap;
+public final class s66 {
+    public static final w23 b = new w23("LibraryVersion", "", (byte) 1);
+    public static final s66 c = new s66();
+    public final ConcurrentHashMap a = new ConcurrentHashMap();
 
-    public s66(u66 u66Var, t66 t66Var, byte b) {
-        this.a = b;
-        this.c = u66Var;
-        this.b = t66Var;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        u66 u66Var = this.c;
-        t66 t66Var = this.b;
-        switch (b) {
-            case 0:
-                t66Var.f = null;
-                u66Var.a();
-                return;
-            default:
-                t66Var.f = null;
-                u66Var.a();
-                return;
-        }
+    public final java.lang.String a(java.lang.String r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s66.a(java.lang.String):java.lang.String");
     }
 }

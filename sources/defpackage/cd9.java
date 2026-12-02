@@ -2,11 +2,7 @@ package defpackage;
 
 import android.view.View;
 public interface cd9 {
-    void k0(View view, boolean z);
+    void b(View view);
 
-    void q(boolean z);
-
-    boolean s0(int i);
-
-    boolean w(int i);
+    void c();
 }

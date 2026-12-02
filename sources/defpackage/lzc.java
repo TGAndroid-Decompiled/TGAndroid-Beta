@@ -1,67 +1,63 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
-public final class lzc extends ReplacementSpan {
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public float d;
-    public int e;
-    public int f;
-    public nzc h;
-    public nzc n;
-    public final ozc r;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.ui.Wallet.c;
+public final class lzc extends bec {
+    public static final int b = 0;
 
-    public lzc(ozc ozcVar, String str, boolean z, boolean z2) {
-        String str2;
-        this.r = ozcVar;
-        this.a = str;
-        if (z) {
-            str2 = ozcVar.Q;
-        } else {
-            str2 = "";
-        }
-        this.b = str2;
-        this.c = z2;
-    }
-
-    public final int a() {
-        int i = this.e;
-        return Math.round((ozc.T.getInterpolation(this.r.J) * (this.f - i)) + i);
+    static {
+        bec.h(new bec());
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        Canvas canvas2;
-        Paint paint2;
-        int i6;
-        float textSize = paint.getTextSize();
-        if (this.c) {
-            paint.setTextSize((28.0f * textSize) / 44.0f);
-        }
-        float f2 = f - this.d;
-        nzc nzcVar = this.n;
-        if (nzcVar != null) {
-            paint2 = paint;
-            i6 = i4;
-            canvas2 = canvas;
-            nzcVar.b(canvas2, paint2, this.b, f2, i6);
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        float f;
+        float f2;
+        mzc mzcVar = (mzc) view;
+        String charSequence = cecVar.m.toString();
+        long j = cecVar.C;
+        int i = cecVar.A;
+        boolean z2 = cecVar.r;
+        TextView textView = mzcVar.c;
+        TextView textView2 = mzcVar.b;
+        textView2.setText(hzc.a0(charSequence));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        if (j < 0) {
+            spannableStringBuilder.append((CharSequence) pf6.M0(2131748522, null));
+            spannableStringBuilder.setSpan(new ye6(ol.M(35.0f), textView), 0, spannableStringBuilder.length(), 33);
         } else {
-            canvas2 = canvas;
-            paint2 = paint;
-            i6 = i4;
+            spannableStringBuilder.append((CharSequence) c.w(j, false));
         }
-        this.h.b(canvas2, paint2, this.a, f2, i6);
-        paint2.setTextSize(textSize);
+        if (i > 0) {
+            spannableStringBuilder = new SpannableStringBuilder(pf6.V(null, null, 2131742667, spannableStringBuilder, pf6.Q(i)));
+        }
+        textView.setText(spannableStringBuilder);
+        float f3 = 1.0f;
+        if (z2) {
+            f = 0.5f;
+        } else {
+            f = 1.0f;
+        }
+        textView2.setAlpha(f);
+        if (z2) {
+            f2 = 0.5f;
+        } else {
+            f2 = 1.0f;
+        }
+        textView.setAlpha(f2);
+        ImageView imageView = mzcVar.d;
+        if (z2) {
+            f3 = 0.5f;
+        }
+        imageView.setAlpha(f3);
     }
 
     @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
-        }
-        return a();
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new mzc(context, stbVar);
     }
 }

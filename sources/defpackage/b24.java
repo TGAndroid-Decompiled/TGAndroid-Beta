@@ -1,60 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.ColorFilter;
-import android.view.View;
-import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class b24 extends f04 {
-    public final w34 g0;
+public final class b24 extends kp {
+    public final r44 c;
 
-    public b24(w34 w34Var, Context context, atb atbVar, boolean z, o04 o04Var, boolean z2) {
-        super(context, atbVar, true, false, true, z, 0, o04Var, etb.v0(etb.v6, atbVar), z2);
-        this.g0 = w34Var;
+    public b24(r44 r44Var) {
+        this.c = r44Var;
     }
 
     @Override
-    public final boolean d() {
-        return this.g0.V0;
-    }
-
-    @Override
-    public final void e() {
-        w34 w34Var = this.g0;
-        ArrayList arrayList = w34Var.o1;
-        if (arrayList.size() > 0 && ((TLRPC.StickerSetCovered) arrayList.get(0)).set != null && fg7.s1(w34Var.d1).Z3.getLong("emoji_featured_hidden", 0L) != ((TLRPC.StickerSetCovered) arrayList.get(0)).set.id) {
-            dgc.h(dgc.t0);
-        }
-    }
-
-    @Override
-    public final boolean g(k24 k24Var) {
-        if (!k24Var.f && !this.g0.q1.contains(Long.valueOf(k24Var.b.id))) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final ColorFilter getEmojiColorFilter() {
-        return this.g0.f2;
-    }
-
-    @Override
-    public final boolean h(int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b24.h(int):boolean");
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            w34 w34Var = this.g0;
-            View view = w34Var.P;
-            if (view != null) {
-                view.setTranslationY(f);
+    public final int i(int i) {
+        r44 r44Var = this.c;
+        m44 m44Var = r44Var.A0;
+        sc9 adapter = r44Var.E0.getAdapter();
+        j44 j44Var = r44Var.z0;
+        if (adapter == j44Var) {
+            if (i == 0) {
+                return j44Var.d;
             }
-            w34Var.K.invalidate();
+            if (i == j44Var.s || (j44Var.h.get(i) != null && !(j44Var.h.get(i) instanceof TLRPC.Document))) {
+                return j44Var.d;
+            }
+            return 1;
+        } else if (i != m44Var.y && (m44Var.r.get(i) == null || (m44Var.r.get(i) instanceof TLRPC.Document))) {
+            return 1;
+        } else {
+            return j44Var.d;
         }
     }
 }

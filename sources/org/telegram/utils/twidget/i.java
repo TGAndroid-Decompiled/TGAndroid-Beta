@@ -1,5 +1,5 @@
 package org.telegram.utils.twidget;
-public final class i implements s5d, g6d {
+public final class i implements q6d, e7d {
     public final byte a;
     public final int b;
     public final int c;
@@ -40,7 +40,7 @@ public final class i implements s5d, g6d {
     }
 
     @Override
-    public final void mo20run() {
+    public final void mo24run() {
         ((WidgetEngineBackend) this.e).lambda$canvasRun$8(this.b, this.c, this.d, (int[]) this.f);
     }
 }

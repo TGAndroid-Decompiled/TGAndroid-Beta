@@ -1,25 +1,23 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class dsa extends FrameLayout {
-    public final zra a;
-    public final View b;
-
-    public dsa(Context context, atb atbVar) {
-        super(context);
-        View view = new View(context);
-        this.b = view;
-        addView(view, vxe.o(-1, -1));
-        cub.h(etb.h5, atbVar, view);
-        zra zraVar = new zra(context, atbVar);
-        this.a = zraVar;
-        addView(zraVar, vxe.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
-        cub.Z(this, getContext(), 2131231237, etb.b7);
+public final class dsa implements k4a {
+    @Override
+    public final boolean c() {
+        return true;
     }
 
-    public void setCallBack(yra yraVar) {
-        this.a.setCallback(yraVar);
+    @Override
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final j4a e(long j) {
+        m4a m4aVar = new m4a(j, 0L);
+        return new j4a(m4aVar, m4aVar);
+    }
+
+    @Override
+    public final long h() {
+        return -9223372036854775807L;
     }
 }

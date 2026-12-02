@@ -1,53 +1,52 @@
 package defpackage;
 
-import android.view.View;
 import java.io.Serializable;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class uh5 implements thc, uhc {
-    public final vh5 a;
+import java.util.Arrays;
+public final class uh5 {
+    public static final byte[] f = {0, 0, 1};
+    public int a;
+    public int b;
+    public boolean c;
+    public byte d;
+    public Serializable e;
 
-    public uh5(vh5 vh5Var) {
-        this.a = vh5Var;
-    }
-
-    @Override
-    public final Boolean e(hdc hdcVar, View view, Integer num, Float f, Float f2) {
-        int i = hdcVar.d;
-        boolean z = false;
-        if (i != 0) {
-            vh5 vh5Var = this.a;
-            String str = (String) vh5Var.c.get(i - 1);
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, vh5Var.b, vh5Var.getContext());
-            String M0 = ue6.M0(2131752011, null);
-            hd hdVar = alertDialog$Builder.a;
-            hdVar.S = M0;
-            hdVar.U = ue6.a0(null, null, 2131752009, str);
-            alertDialog$Builder.j(ue6.M0(2131752012, null), new c54(vh5Var, str, (byte) 8));
-            alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-            hdVar.show();
-            z = true;
+    public final aa0 a() {
+        String str;
+        if (this.d == 7 && (str = (String) this.e) != null) {
+            return new aa0(this.a, this.b, str, this.c);
         }
-        return Boolean.valueOf(z);
+        StringBuilder sb = new StringBuilder();
+        if (((String) this.e) == null) {
+            sb.append(" processName");
+        }
+        if ((this.d & 1) == 0) {
+            sb.append(" pid");
+        }
+        if ((this.d & 2) == 0) {
+            sb.append(" importance");
+        }
+        if ((this.d & 4) == 0) {
+            sb.append(" defaultProcess");
+        }
+        knb.g(wt2.o("Missing required properties:", sb));
+        return null;
     }
 
-    @Override
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        int i = ((hdc) obj).d;
-        vh5 vh5Var = this.a;
-        if (i == 0) {
-            ci5 a = ci5.a(vh5Var.a);
-            a.f.clear();
-            a.d();
-            vh5Var.f.O(true);
+    public final void b(int i, int i2, byte[] bArr) {
+        if (!this.c) {
             return;
         }
-        vhc vhcVar = vh5Var.h;
-        if (vhcVar != null) {
-            vhcVar.a((String) vh5Var.c.get(i - 1));
+        int i3 = i2 - i;
+        byte[] bArr2 = (byte[]) this.e;
+        int length = bArr2.length;
+        int i4 = this.a + i3;
+        byte[] bArr3 = bArr2;
+        if (length < i4) {
+            ?? copyOf = Arrays.copyOf(bArr2, i4 << 1);
+            this.e = copyOf;
+            bArr3 = copyOf;
         }
+        System.arraycopy(bArr, i, bArr3, this.a, i3);
+        this.a += i3;
     }
 }

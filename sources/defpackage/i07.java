@@ -1,192 +1,265 @@
 package defpackage;
 
-import android.os.Binder;
+import android.content.Context;
 import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
+import android.support.v4.media.session.MediaSessionCompat$Token;
+import android.util.Log;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-import java.util.List;
-public final class i07 extends Binder implements nn5 {
-    public static final int b = 0;
-    public final WeakReference a;
+public final class i07 {
+    public static k35 c;
+    public final Context a;
+    public final ArrayList b = new ArrayList();
 
-    public i07(j07 j07Var) {
-        attachInterface(this, "android.support.v4.media.session.IMediaSession");
-        this.a = new WeakReference(j07Var);
+    static {
+        Log.isLoggable("AxMediaRouter", 3);
     }
 
-    public final void a(jn5 jn5Var) {
-        j07 j07Var = (j07) this.a.get();
-        if (j07Var != null && jn5Var != null) {
-            j07Var.f.register(jn5Var, new u17("android.media.session.MediaController", Binder.getCallingPid(), Binder.getCallingUid()));
-            synchronized (j07Var.d) {
-            }
+    public i07(Context context) {
+        this.a = context;
+    }
+
+    public static void b() {
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            return;
         }
+        knb.g("The media router service must only be accessed on the application's main thread.");
     }
 
-    @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        long j;
-        Bundle bundle;
-        jn5 jn5Var = null;
-        r5 = null;
-        Bundle bundle2 = null;
-        ik8 ik8Var = null;
-        jn5 jn5Var2 = null;
-        if (i != 3) {
-            if (i != 4) {
-                if (i != 28) {
-                    int i3 = -1;
-                    if (i != 37) {
-                        if (i != 45) {
-                            if (i != 47) {
-                                if (i != 50) {
-                                    if (i != 1598968902) {
-                                        return super.onTransact(i, parcel, parcel2, i2);
-                                    }
-                                    parcel2.getClass();
-                                    parcel2.writeString("android.support.v4.media.session.IMediaSession");
-                                    return true;
-                                }
-                                parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
-                                j07 j07Var = (j07) this.a.get();
-                                if (j07Var != null && (bundle = j07Var.e) != null) {
-                                    bundle2 = new Bundle(bundle);
-                                }
-                                parcel2.getClass();
-                                parcel2.writeNoException();
-                                if (bundle2 != null) {
-                                    parcel2.writeInt(1);
-                                    bundle2.writeToParcel(parcel2, 1);
-                                    return true;
-                                }
-                                parcel2.writeInt(0);
-                                return true;
-                            }
-                            parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
-                            j07 j07Var2 = (j07) this.a.get();
-                            if (j07Var2 != null) {
-                                i3 = j07Var2.k;
-                            }
-                            parcel2.getClass();
-                            parcel2.writeNoException();
-                            parcel2.writeInt(i3);
-                            return true;
-                        }
-                        parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
-                        j07 j07Var3 = (j07) this.a.get();
-                        parcel2.getClass();
-                        parcel2.writeNoException();
-                        parcel2.writeInt(0);
-                        return true;
-                    }
-                    parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
-                    j07 j07Var4 = (j07) this.a.get();
-                    if (j07Var4 != null) {
-                        i3 = j07Var4.j;
-                    }
-                    parcel2.getClass();
-                    parcel2.writeNoException();
-                    parcel2.writeInt(i3);
-                    return true;
-                }
-                parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
-                j07 j07Var5 = (j07) this.a.get();
-                if (j07Var5 != null) {
-                    ik8Var = j07Var5.g;
-                    tw6 tw6Var = j07Var5.i;
-                    if (ik8Var != null) {
-                        float f = ik8Var.d;
-                        long j2 = ik8Var.n;
-                        int i4 = ik8Var.a;
-                        long j3 = ik8Var.b;
-                        long j4 = -1;
-                        if (j3 != -1 && ((i4 == 3 || i4 == 4 || i4 == 5) && j2 > 0)) {
-                            long elapsedRealtime = SystemClock.elapsedRealtime();
-                            long j5 = (f * ((float) (elapsedRealtime - j2))) + j3;
-                            if (tw6Var != null) {
-                                Bundle bundle3 = tw6Var.a;
-                                if (bundle3.containsKey("android.media.metadata.DURATION")) {
-                                    j4 = bundle3.getLong("android.media.metadata.DURATION", 0L);
-                                }
-                            }
-                            if (j4 >= 0 && j5 > j4) {
-                                j = j4;
-                            } else if (j5 < 0) {
-                                j = 0;
-                            } else {
-                                j = j5;
-                            }
-                            ArrayList arrayList = new ArrayList();
-                            long j6 = ik8Var.c;
-                            long j7 = ik8Var.e;
-                            int i5 = ik8Var.f;
-                            CharSequence charSequence = ik8Var.h;
-                            List list = ik8Var.r;
-                            if (list != null) {
-                                arrayList.addAll(list);
-                            }
-                            ik8Var = new ik8(ik8Var.a, j, j6, ik8Var.d, j7, i5, charSequence, elapsedRealtime, arrayList, ik8Var.s, ik8Var.w);
-                        }
-                    }
-                }
-                parcel2.getClass();
-                parcel2.writeNoException();
-                if (ik8Var != null) {
-                    parcel2.writeInt(1);
-                    ik8Var.writeToParcel(parcel2, 1);
-                    return true;
-                }
-                parcel2.writeInt(0);
-                return true;
+    public static k35 c() {
+        k35 k35Var = c;
+        if (k35Var != null) {
+            return k35Var;
+        }
+        knb.g("getGlobalRouter cannot be called when sGlobal is null");
+        return null;
+    }
+
+    public static i07 d(Context context) {
+        if (context != null) {
+            b();
+            k35 k35Var = c;
+            if (k35Var == null) {
+                k35Var = new k35(context.getApplicationContext());
+                c = k35Var;
             }
-            parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
-            IBinder readStrongBinder = parcel.readStrongBinder();
-            if (readStrongBinder != null) {
-                IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("android.support.v4.media.session.IMediaControllerCallback");
-                if (queryLocalInterface != null && (queryLocalInterface instanceof jn5)) {
-                    jn5Var2 = (jn5) queryLocalInterface;
+            ArrayList arrayList = k35Var.i;
+            int size = arrayList.size();
+            while (true) {
+                size--;
+                if (size >= 0) {
+                    i07 i07Var = (i07) ((WeakReference) arrayList.get(size)).get();
+                    if (i07Var == null) {
+                        arrayList.remove(size);
+                    } else if (i07Var.a == context) {
+                        return i07Var;
+                    }
                 } else {
-                    ?? obj = new Object();
-                    obj.a = readStrongBinder;
-                    jn5Var2 = obj;
+                    i07 i07Var2 = new i07(context);
+                    arrayList.add(new WeakReference(i07Var2));
+                    return i07Var2;
                 }
             }
-            j07 j07Var6 = (j07) this.a.get();
-            if (j07Var6 != null && jn5Var2 != null) {
-                j07Var6.f.unregister(jn5Var2);
-                Binder.getCallingPid();
-                Binder.getCallingUid();
-                synchronized (j07Var6.d) {
+        } else {
+            of6.i("context must not be null");
+            return null;
+        }
+    }
+
+    public static MediaSessionCompat$Token e() {
+        k35 k35Var = c;
+        if (k35Var != null) {
+            no3 no3Var = k35Var.C;
+            if (no3Var != null) {
+                o17 o17Var = (o17) no3Var.b;
+                if (o17Var != null) {
+                    return ((b17) o17Var.b).c;
                 }
+                return null;
             }
-            parcel2.getClass();
-            parcel2.writeNoException();
-            return true;
-        }
-        parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
-        IBinder readStrongBinder2 = parcel.readStrongBinder();
-        if (readStrongBinder2 != null) {
-            IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("android.support.v4.media.session.IMediaControllerCallback");
-            if (queryLocalInterface2 != null && (queryLocalInterface2 instanceof jn5)) {
-                jn5Var = (jn5) queryLocalInterface2;
-            } else {
-                ?? obj2 = new Object();
-                obj2.a = readStrongBinder2;
-                jn5Var = obj2;
+            o17 o17Var2 = k35Var.D;
+            if (o17Var2 != null) {
+                return ((b17) o17Var2.b).c;
             }
+            return null;
         }
-        a(jn5Var);
-        parcel2.getClass();
-        parcel2.writeNoException();
+        return null;
+    }
+
+    public static g07 f() {
+        b();
+        return c().e();
+    }
+
+    public static boolean g() {
+        Bundle bundle;
+        if (c == null) {
+            return false;
+        }
+        k07 k07Var = c().u;
+        if (k07Var != null && (bundle = k07Var.e) != null && !bundle.getBoolean("androidx.mediarouter.media.MediaRouterParams.ENABLE_GROUP_VOLUME_UX", true)) {
+            return false;
+        }
         return true;
     }
 
-    @Override
-    public final IBinder asBinder() {
-        return this;
+    public static void i(k07 k07Var) {
+        boolean z;
+        b();
+        k35 c2 = c();
+        k07 k07Var2 = c2.u;
+        h35 h35Var = c2.a;
+        c2.u = k07Var;
+        boolean f = c2.f();
+        hy6 hy6Var = c2.r;
+        if (f) {
+            if (hy6Var == null) {
+                hy6 hy6Var2 = new hy6(c2.h, new nz3(c2, (byte) 8));
+                c2.r = hy6Var2;
+                c2.a(hy6Var2, true);
+                c2.k();
+                wg3 wg3Var = c2.c;
+                ((Handler) wg3Var.d).post((z87) wg3Var.h);
+            }
+            if (k07Var2 != null && k07Var2.d) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (z != k07Var.d) {
+                hy6 hy6Var3 = c2.r;
+                hy6Var3.h = c2.A;
+                if (!hy6Var3.b) {
+                    hy6Var3.b = true;
+                    ((d1) hy6Var3.e).sendEmptyMessage(2);
+                }
+            }
+        } else if (hy6Var != null) {
+            f07 d = c2.d(hy6Var);
+            if (d != null) {
+                b();
+                hy6Var.f = null;
+                hy6Var.h(null);
+                c2.m(d, null);
+                h35Var.b(514, d);
+                c2.l.remove(d);
+            }
+            c2.r = null;
+            wg3 wg3Var2 = c2.c;
+            ((Handler) wg3Var2.d).post((z87) wg3Var2.h);
+        }
+        h35Var.b(769, k07Var);
+    }
+
+    public static void j(int i) {
+        if (i >= 0 && i <= 3) {
+            b();
+            k35 c2 = c();
+            g07 c3 = c2.c();
+            if (c2.e() != c3) {
+                c2.i(c3, i);
+                return;
+            }
+            return;
+        }
+        of6.i("Unsupported reason to unselect route");
+    }
+
+    public final void a(a07 a07Var, b07 b07Var, int i) {
+        c07 c07Var;
+        if (a07Var != null) {
+            if (b07Var != null) {
+                b();
+                ArrayList arrayList = this.b;
+                int size = arrayList.size();
+                boolean z = false;
+                int i2 = 0;
+                while (true) {
+                    if (i2 < size) {
+                        if (((c07) arrayList.get(i2)).b == b07Var) {
+                            break;
+                        }
+                        i2++;
+                    } else {
+                        i2 = -1;
+                        break;
+                    }
+                }
+                if (i2 < 0) {
+                    c07Var = new c07(this, b07Var);
+                    arrayList.add(c07Var);
+                } else {
+                    c07Var = (c07) arrayList.get(i2);
+                }
+                boolean z2 = true;
+                if (i != c07Var.d) {
+                    c07Var.d = i;
+                    z = true;
+                }
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                if ((i & 1) != 0) {
+                    z = true;
+                }
+                c07Var.e = elapsedRealtime;
+                a07 a07Var2 = c07Var.c;
+                a07Var2.a();
+                a07Var.a();
+                if (!a07Var2.b.containsAll(a07Var.b)) {
+                    a07 a07Var3 = c07Var.c;
+                    ?? obj = new Object();
+                    if (a07Var3 != null) {
+                        a07Var3.a();
+                        if (!a07Var3.b.isEmpty()) {
+                            obj.a = new ArrayList(a07Var3.b);
+                        }
+                        obj.a(a07Var.c());
+                        c07Var.c = obj.b();
+                    } else {
+                        of6.i("selector must not be null");
+                        return;
+                    }
+                } else {
+                    z2 = z;
+                }
+                if (z2) {
+                    c().k();
+                    return;
+                }
+                return;
+            }
+            of6.i("callback must not be null");
+            return;
+        }
+        of6.i("selector must not be null");
+    }
+
+    public final void h(b07 b07Var) {
+        if (b07Var != null) {
+            b();
+            ArrayList arrayList = this.b;
+            int size = arrayList.size();
+            int i = 0;
+            while (true) {
+                if (i < size) {
+                    if (((c07) arrayList.get(i)).b == b07Var) {
+                        break;
+                    }
+                    i++;
+                } else {
+                    i = -1;
+                    break;
+                }
+            }
+            if (i >= 0) {
+                arrayList.remove(i);
+                c().k();
+                return;
+            }
+            return;
+        }
+        of6.i("callback must not be null");
     }
 }

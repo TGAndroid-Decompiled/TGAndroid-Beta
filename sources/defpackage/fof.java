@@ -1,125 +1,56 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.nio.charset.Charset;
-import java.util.Iterator;
-import java.util.Locale;
-public class fof implements Iterable, Serializable {
-    public static final fof c = new fof(mpf.b);
-    public int a = 0;
-    public final byte[] b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class fof extends c4 {
+    public static final Parcelable.Creator<fof> CREATOR = new lbf((byte) 24);
+    public final boolean a;
+    public final ArrayList b;
 
-    static {
-        int i = vnf.a;
-    }
-
-    public fof(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
-    }
-
-    public static void k(int i) {
-        if ((47 | (i - 47)) >= 0) {
-            return;
-        }
-        dt3.g(nm9.j(i, "End index: 47 >= "));
+    public fof(ArrayList arrayList, boolean z) {
+        this.a = z;
+        this.b = arrayList;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if ((obj instanceof fof) && j() == ((fof) obj).j()) {
-                if (j() != 0) {
-                    if (obj instanceof fof) {
-                        fof fofVar = (fof) obj;
-                        int i = this.a;
-                        int i2 = fofVar.a;
-                        if (i == 0 || i2 == 0 || i == i2) {
-                            int j = j();
-                            if (j <= fofVar.j()) {
-                                if (j <= fofVar.j()) {
-                                    byte[] bArr = fofVar.b;
-                                    int i3 = 0;
-                                    int i4 = 0;
-                                    while (i3 < j) {
-                                        if (this.b[i3] == bArr[i4]) {
-                                            i3++;
-                                            i4++;
-                                        }
-                                    }
-                                    return true;
-                                }
-                                te6.i(m00.h(j, fofVar.j(), "Ran off end of other: 0, ", ", "));
-                                return false;
-                            }
-                            u5d.c(j, j());
-                            return false;
+        if (this != obj) {
+            if (obj != null && fof.class == obj.getClass()) {
+                fof fofVar = (fof) obj;
+                if (this.a == fofVar.a) {
+                    ArrayList arrayList = fofVar.b;
+                    ArrayList arrayList2 = this.b;
+                    if (arrayList2 != arrayList) {
+                        if (arrayList2 != null && arrayList2.equals(arrayList)) {
+                            return true;
                         }
-                    } else {
-                        return obj.equals(this);
+                        return false;
                     }
-                } else {
                     return true;
                 }
+                return false;
             }
             return false;
         }
         return true;
     }
 
-    public byte h(int i) {
-        return this.b[i];
-    }
-
     public final int hashCode() {
-        int i = this.a;
-        if (i == 0) {
-            int j = j();
-            Charset charset = mpf.a;
-            int i2 = j;
-            for (int i3 = 0; i3 < j; i3++) {
-                i2 = (i2 * 31) + this.b[i3];
-            }
-            if (i2 == 0) {
-                i2 = 1;
-            }
-            this.a = i2;
-            return i2;
-        }
-        return i;
-    }
-
-    public byte i(int i) {
-        return this.b[i];
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new w51(this);
-    }
-
-    public int j() {
-        return this.b.length;
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
     }
 
     public final String toString() {
-        String concat;
-        Locale locale = Locale.ROOT;
-        String hexString = Integer.toHexString(System.identityHashCode(this));
-        int j = j();
-        if (j() <= 50) {
-            concat = igf.a(this);
-        } else {
-            k(j());
-            byte[] bArr = this.b;
-            fof fofVar = new fof(bArr);
-            k(bArr.length);
-            concat = igf.a(fofVar).concat("...");
-        }
-        StringBuilder sb = new StringBuilder("<ByteString@");
-        sb.append(hexString);
-        sb.append(" size=");
-        sb.append(j);
-        sb.append(" contents=\"");
-        return m00.k(sb, concat, "\">");
+        String valueOf = String.valueOf(this.b);
+        return "AppWearDetailsParcelable{isWatchface=" + this.a + ", watchfaceCategories=" + valueOf + "}";
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        w4f.n(parcel, 2, this.b);
+        w4f.s(parcel, r);
     }
 }

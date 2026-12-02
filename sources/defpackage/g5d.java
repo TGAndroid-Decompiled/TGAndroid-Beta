@@ -1,11 +1,15 @@
 package defpackage;
-public final class g5d {
-    public static final fsa c = new fsa((byte) 16);
-    public final h5d a;
-    public final int b;
 
-    public g5d(h5d h5dVar, int i) {
-        this.a = h5dVar;
-        this.b = i;
+import java.net.Socket;
+public final class g5d {
+    public final int a;
+    public final Socket b;
+    public long c = 4194304;
+    public long d = 4194304;
+    public boolean e;
+
+    public g5d(int i, Socket socket) {
+        this.a = i;
+        this.b = socket;
     }
 }

@@ -1,61 +1,31 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-public final class qy1 implements View.OnKeyListener {
-    public final byte a;
-    public final ny4 b;
+import android.content.Context;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class qy1 extends ta7 {
+    public final byte E0;
+    public final Object F0;
 
-    public qy1(ny4 ny4Var, byte b) {
-        this.a = b;
-        this.b = ny4Var;
+    public qy1(Object obj, Context context, stb stbVar, byte b) {
+        super(context, stbVar);
+        this.E0 = b;
+        this.F0 = obj;
     }
 
     @Override
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        ny4 ny4Var = this.b;
+    public final void m(long j) {
+        byte b = this.E0;
+        Object obj = this.F0;
         switch (b) {
             case 0:
-                if (i != 4) {
-                    return false;
-                }
-                if (keyEvent.getAction() == 1 && !ny4Var.d()) {
-                    ny4Var.c(null);
-                }
-                return true;
-            case 1:
-                if (i != 4) {
-                    return false;
-                }
-                if (keyEvent.getAction() == 1 && !ny4Var.d()) {
-                    ny4Var.c(null);
-                }
-                return true;
-            case 2:
-                if (i != 4) {
-                    return false;
-                }
-                if (keyEvent.getAction() == 1 && !ny4Var.d()) {
-                    ny4Var.c(null);
-                }
-                return true;
-            case 3:
-                if (i != 4) {
-                    return false;
-                }
-                if (keyEvent.getAction() == 1) {
-                    ny4Var.c(null);
-                }
-                return true;
+                ((ChatActivityEnterView) obj).setEffectId(j);
+                return;
             default:
-                if (i != 4) {
-                    return false;
-                }
-                if (keyEvent.getAction() == 1) {
-                    ny4Var.c(null);
-                }
-                return true;
+                w22 w22Var = (w22) obj;
+                y12 y12Var = w22Var.R1;
+                w22Var.W1 = j;
+                y12Var.setEffect(j);
+                return;
         }
     }
 }

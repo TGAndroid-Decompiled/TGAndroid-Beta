@@ -1,33 +1,33 @@
 package defpackage;
-public abstract class d2 implements oy2 {
-    public final py2 a;
+public abstract class d2 implements hz2 {
+    public final iz2 a;
 
-    public d2(py2 py2Var) {
-        this.a = py2Var;
+    public d2(iz2 iz2Var) {
+        this.a = iz2Var;
     }
 
     @Override
-    public final Object fold(Object obj, gu4 gu4Var) {
-        return gu4Var.invoke(obj, this);
+    public final Object fold(Object obj, av4 av4Var) {
+        return av4Var.invoke(obj, this);
     }
 
     @Override
-    public oy2 get(py2 py2Var) {
-        return lje.a(this, py2Var);
+    public hz2 get(iz2 iz2Var) {
+        return kke.a(this, iz2Var);
     }
 
     @Override
-    public final py2 getKey() {
+    public final iz2 getKey() {
         return this.a;
     }
 
     @Override
-    public qy2 minusKey(py2 py2Var) {
-        return lje.b(this, py2Var);
+    public jz2 minusKey(iz2 iz2Var) {
+        return kke.b(this, iz2Var);
     }
 
     @Override
-    public final qy2 plus(qy2 qy2Var) {
-        return lje.c(this, qy2Var);
+    public final jz2 plus(jz2 jz2Var) {
+        return kke.c(this, jz2Var);
     }
 }

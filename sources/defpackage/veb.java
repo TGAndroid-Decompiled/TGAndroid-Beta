@@ -1,66 +1,59 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import java.util.ArrayList;
-public final class veb extends AnimatorListenerAdapter {
-    public final byte a;
-    public final ArrayList b;
-    public final w7a c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+public final class veb extends FrameLayout {
+    public final Paint a;
+    public final tm b;
+    public final stb c;
+    public final yeb d;
 
-    public veb(w7a w7aVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.c = w7aVar;
-        this.b = arrayList;
+    public veb(yeb yebVar, Context context, stb stbVar) {
+        super(context);
+        this.d = yebVar;
+        this.c = stbVar;
+        this.a = new Paint(1);
+        this.b = new tm(this, 0L, 350L, j63.h);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        w7a w7aVar = this.c;
-        ArrayList arrayList = this.b;
-        switch (b) {
-            case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    w7aVar.removeView((View) arrayList.get(i));
-                }
-                w7aVar.getClass();
-                web webVar = (web) w7aVar.n;
-                w7aVar.h.clear();
-                w7aVar.b = null;
-                w7aVar.c = false;
-                webVar.b.setAllowDrawCursor(true);
-                keb kebVar = webVar.h;
-                if (kebVar != null) {
-                    kebVar.run();
-                }
-                if (webVar.M) {
-                    webVar.fullScroll(130);
-                    webVar.M = false;
-                    return;
-                }
-                return;
-            default:
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    w7aVar.removeView((View) arrayList.get(i2));
-                }
-                ArrayList arrayList2 = w7aVar.h;
-                web webVar2 = (web) w7aVar.n;
-                arrayList2.clear();
-                w7aVar.b = null;
-                w7aVar.c = false;
-                webVar2.b.setAllowDrawCursor(true);
-                keb kebVar2 = webVar2.h;
-                if (kebVar2 != null) {
-                    kebVar2.run();
-                }
-                if (webVar2.M) {
-                    webVar2.fullScroll(130);
-                    webVar2.M = false;
-                    return;
-                }
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z;
+        int v0 = xtb.v0(xtb.h5, this.c);
+        Paint paint = this.a;
+        paint.setColor(v0);
+        yeb yebVar = this.d;
+        float max = Math.max(0.0f, yebVar.y0());
+        if (max < ol.m) {
+            z = true;
+        } else {
+            z = false;
         }
+        tm tmVar = this.b;
+        float S1 = ol.S1(max, 0.0f, tmVar.d(z));
+        RectF rectF = ol.P;
+        rectF.set(yebVar.s0, S1, getWidth() - yebVar.s0, ol.M(14.0f) + getHeight());
+        float M = (1.0f - tmVar.c) * ol.M(14.0f);
+        canvas.drawRoundRect(rectF, M, M, paint);
+        yebVar.m1.setTranslationY(Math.max(ol.M(8.0f) + ol.m, ol.M(14.0f) + S1));
+        canvas.save();
+        canvas.clipRect(yebVar.s0, ol.M(14.0f) + ol.m, getWidth() - yebVar.s0, getHeight());
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float y = motionEvent.getY();
+        yeb yebVar = this.d;
+        if (y < yebVar.y0()) {
+            yebVar.dismiss();
+            return true;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

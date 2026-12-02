@@ -1,11 +1,22 @@
 package defpackage;
-public abstract class sk0 extends em6 {
+
+import android.graphics.Bitmap;
+public final class sk0 extends tb3 {
+    public Bitmap a;
+    public final uk0 b;
+
+    public sk0(uk0 uk0Var) {
+        this.b = uk0Var;
+    }
+
     @Override
-    public final void e(em6 em6Var) {
-        if (em6Var instanceof sk0) {
-            this.b = em6Var;
-        } else {
-            te6.i("Parent of block must also be block (can not be inline)");
-        }
+    public final void clear() {
+        this.a = null;
+        super.clear();
+    }
+
+    @Override
+    public final void release() {
+        this.b.o(this);
     }
 }

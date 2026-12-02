@@ -1,31 +1,33 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-public final class nk implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final View b;
-
-    public nk(View view, byte b) {
-        this.a = b;
-        this.b = view;
+import android.app.Notification;
+import android.app.PictureInPictureParams;
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+import org.telegram.messenger.FilesMigrationService;
+public abstract class nk {
+    public static Notification.Builder a(Context context, String str) {
+        return new Notification.Builder(context, str);
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                double sin = Math.sin(floatValue * 3.141592653589793d * 4.0d);
-                view.setTranslationX((float) (sin * (1.0f - floatValue) * floatValue * 4.0f * gl.M(4.0f)));
-                return;
-            default:
-                float sin2 = (((float) Math.sin(((Float) valueAnimator.getAnimatedValue()).floatValue() * 3.141592653589793d)) * 0.03f) + 1.0f;
-                view.setScaleX(sin2);
-                view.setScaleY(sin2);
-                return;
-        }
+    public static Notification.Builder b(FilesMigrationService filesMigrationService, String str) {
+        return new Notification.Builder(filesMigrationService, str);
+    }
+
+    public static PictureInPictureParams.Builder c() {
+        return new PictureInPictureParams.Builder();
+    }
+
+    public static SurfaceTexture d() {
+        return new SurfaceTexture(false);
+    }
+
+    public static void e() {
+    }
+
+    public static void f() {
+    }
+
+    public static void g() {
     }
 }

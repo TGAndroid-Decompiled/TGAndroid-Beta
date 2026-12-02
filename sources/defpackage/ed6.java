@@ -1,37 +1,43 @@
 package defpackage;
 
-import android.provider.Settings;
-import org.telegram.ui.LaunchActivity;
-public final class ed6 implements Runnable {
-    public final byte a;
-    public final gd6 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.LinearLayout;
+public final class ed6 extends LinearLayout {
+    public q5b a;
+    Path b;
+    public final id6 c;
 
-    public ed6(gd6 gd6Var, byte b) {
-        this.a = b;
-        this.b = gd6Var;
+    public ed6(id6 id6Var, Context context) {
+        super(context);
+        this.c = id6Var;
+        this.b = new Path();
     }
 
     @Override
-    public final void run() {
-        cj8 cj8Var;
-        LaunchActivity launchActivity;
-        byte b = this.a;
-        gd6 gd6Var = this.b;
-        switch (b) {
-            case 0:
-                cj8 cj8Var2 = gd6Var.a;
-                if (cj8Var2 != null) {
-                    cj8Var2.e();
-                    return;
-                }
-                return;
-            default:
-                ohb ohbVar = gd6Var.c;
-                if (ohbVar != null && gd6Var.M() && (cj8Var = gd6Var.a) != null && cj8Var.c == 0 && (launchActivity = LaunchActivity.H1) != null && Settings.canDrawOverlays(launchActivity)) {
-                    ohbVar.S();
-                    return;
-                }
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.c.a) {
+            this.b.rewind();
+            RectF rectF = ol.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            this.b.addRoundRect(rectF, ol.M(13.0f), ol.M(13.0f), Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.b);
+            q5b q5bVar = this.a;
+            if (q5bVar == null) {
+                q5bVar = new q5b(1, 250);
+                this.a = q5bVar;
+            }
+            q5bVar.f(0, 0, getWidth(), getHeight());
+            q5b q5bVar2 = this.a;
+            q5bVar2.h = 30.0f;
+            q5bVar2.d();
+            this.a.b(canvas, -1, 0.85f);
+            invalidate();
+            canvas.restore();
         }
+        super.dispatchDraw(canvas);
     }
 }

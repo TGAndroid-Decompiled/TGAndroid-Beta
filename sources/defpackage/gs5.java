@@ -1,6 +1,13 @@
 package defpackage;
-public interface gs5 {
-    vq7 b();
+public final class gs5 extends bs5 {
+    @Override
+    public final cs5 a(Object obj) {
+        c(obj);
+        return this;
+    }
 
-    boolean isActive();
+    public final te9 f() {
+        this.c = true;
+        return js5.o(this.b, this.a);
+    }
 }

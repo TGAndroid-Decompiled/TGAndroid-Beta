@@ -1,17 +1,32 @@
 package defpackage;
-public final class u70 implements hv7 {
-    public static final u70 a = new Object();
 
-    static {
-        pc4.c("clientMetrics");
+import android.view.View;
+public final class u70 implements View.OnClickListener {
+    public final byte a;
+    public final mo8 b;
+
+    public u70(mo8 mo8Var, byte b) {
+        this.a = b;
+        this.b = mo8Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
+    public final void onClick(View view) {
+        byte b = this.a;
+        mo8 mo8Var = this.b;
+        switch (b) {
+            case 0:
+                mo8Var.b(true);
+                return;
+            case 1:
+                mo8Var.b(true);
+                return;
+            case 2:
+                mo8Var.b(true);
+                return;
+            default:
+                mo8Var.b(true);
+                return;
         }
-        throw new ClassCastException();
     }
 }

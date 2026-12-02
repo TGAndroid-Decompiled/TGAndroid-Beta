@@ -1,39 +1,38 @@
 package defpackage;
-public final class wq3 implements m19 {
-    public static final Object c = new Object();
-    public volatile m19 a;
-    public volatile Object b;
 
-    public static m19 a(m19 m19Var) {
-        if (m19Var instanceof wq3) {
-            return m19Var;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+public final class wq3 {
+    public static ArrayList j;
+    public static wq3 k;
+    public static final ArrayList l = new ArrayList();
+    public static final ew m = new ew((byte) 6);
+    public ArrayList a;
+    public SparseIntArray b;
+    public ArrayList c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public boolean h;
+    public p1 i;
+
+    public static void a(Runnable runnable) {
+        if (Thread.currentThread() != a.d.getLooper().getThread()) {
+            boolean z = d21.a;
+            ve4.g(new RuntimeException("wrong thread"), true);
+            return;
         }
-        ?? obj = new Object();
-        obj.b = c;
-        obj.a = m19Var;
-        return obj;
-    }
-
-    @Override
-    public final Object mo14get() {
-        Object obj;
-        Object obj2 = this.b;
-        Object obj3 = c;
-        if (obj2 == obj3) {
-            synchronized (this) {
-                obj = this.b;
-                if (obj == obj3) {
-                    obj = this.a.mo14get();
-                    Object obj4 = this.b;
-                    if (obj4 != obj3 && obj4 != obj) {
-                        throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
-                    }
-                    this.b = obj;
-                    this.a = null;
-                }
+        if (j == null) {
+            ArrayList arrayList = l;
+            if (!arrayList.isEmpty()) {
+                j = (ArrayList) jg4.l(1, arrayList);
+            } else {
+                j = new ArrayList(100);
             }
-            return obj;
+            ol.d3(m);
         }
-        return obj2;
+        j.add(runnable);
     }
 }

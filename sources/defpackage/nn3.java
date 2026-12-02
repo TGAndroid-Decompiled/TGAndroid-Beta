@@ -1,36 +1,17 @@
 package defpackage;
-
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class nn3 implements Runnable {
+public enum nn3 {
+    d(2131745470, 2131745469, "All"),
+    EF30(2131745461, 2131745460, "Private"),
+    EF45(2131745463, 2131745462, "Groups"),
+    EF60(2131745468, 2131745467, "Channels");
+    
     public final byte a;
+    public final int b;
+    public final int c;
 
-    public nn3(byte b) {
-        this.a = b;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nn3.run():void");
-    }
-
-    public nn3(View view, u96 u96Var, ClickableSpan clickableSpan, byte b) {
-        this.a = b;
-    }
-
-    public nn3(Object obj, byte b) {
-        this.a = b;
-    }
-
-    private final void a() {
-    }
-
-    private final void b() {
-    }
-
-    private final void c() {
-    }
-
-    private final void d() {
+    nn3(int i, int i2, String str) {
+        this.a = r2;
+        this.b = i;
+        this.c = i2;
     }
 }

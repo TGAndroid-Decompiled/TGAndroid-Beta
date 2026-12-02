@@ -1,31 +1,13 @@
 package defpackage;
-public final class z78 implements Runnable {
-    public final byte a;
-    public final k88 b;
 
-    public z78(k88 k88Var, byte b) {
-        this.a = b;
-        this.b = k88Var;
-    }
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+public interface z78 {
+    void a(TL_account.Password password);
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        k88 k88Var = this.b;
-        switch (b) {
-            case 0:
-                if (k88Var.H) {
-                    k88Var.b.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                k88Var.h();
-                return;
-            default:
-                int i = k88.r0;
-                k88Var.h();
-                return;
-        }
-    }
+    void b();
+
+    boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard);
+
+    void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo);
 }

@@ -1,78 +1,152 @@
 package defpackage;
-public final class yxc implements Runnable {
-    public final byte a;
-    public final iyc b;
 
-    public yxc(iyc iycVar, byte b) {
-        this.a = b;
-        this.b = iycVar;
+import android.content.Context;
+import android.graphics.Rect;
+import android.graphics.SurfaceTexture;
+import android.view.Choreographer;
+import android.view.MotionEvent;
+import android.view.Surface;
+import android.view.TextureView;
+import android.view.View;
+public abstract class yxc extends TextureView implements TextureView.SurfaceTextureListener, Choreographer.FrameCallback {
+    public static final vxc[] y = new vxc[3];
+    public final vxc a;
+    public final Rect b;
+    public final Runnable c;
+    public final short d;
+    public xxc e;
+    public boolean f;
+    public boolean h;
+    public boolean n;
+    public float r;
+    public float s;
+    public boolean w;
+    public boolean x;
+
+    public yxc(Context context, Runnable runnable, int i) {
+        super(context);
+        this.b = new Rect();
+        this.h = true;
+        this.c = runnable;
+        vxc[] vxcVarArr = y;
+        if (vxcVarArr[i] == null) {
+            vxcVarArr[i] = new vxc(context.getApplicationContext(), i);
+        }
+        vxc vxcVar = vxcVarArr[i];
+        this.a = vxcVar;
+        vxcVar.getClass();
+        this.d = (short) 378;
+        setOpaque(false);
+        setSurfaceTextureListener(this);
+    }
+
+    public abstract void a();
+
+    @Override
+    public final void doFrame(long j) {
+        boolean z;
+        wxc wxcVar;
+        if (this.f && !this.h) {
+            this.c.run();
+            if (this.e != null) {
+                if (isShown() && getWindowVisibility() == 0 && getGlobalVisibleRect(this.b)) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                xxc xxcVar = this.e;
+                if (z) {
+                    wxcVar = new wxc(this.r, this.s, this.w, this.x);
+                } else {
+                    wxcVar = null;
+                }
+                xxcVar.e = wxcVar;
+                this.a.c();
+            }
+            Choreographer.getInstance().postFrameCallback(this);
+        }
     }
 
     @Override
-    public final void run() {
-        wxc j;
-        byte b = this.a;
-        iyc iycVar = this.b;
-        switch (b) {
-            case 0:
-                iycVar.t0 = false;
-                iycVar.h0 = null;
-                iycVar.h0();
-                return;
-            case 1:
-                iycVar.R();
-                return;
-            case 2:
-                hyc hycVar = iycVar.h0;
-                if (hycVar != null && !iycVar.n0) {
-                    if (iycVar.v0) {
-                        iycVar.o0 = true;
-                        iycVar.i0 = hycVar;
-                        iycVar.C0 = Float.NaN;
-                        iycVar.F0 = Float.NaN;
-                        iycVar.D0 = 0.0f;
-                        iycVar.M0 = false;
-                        iycVar.E0 = hycVar.i.b;
-                        hycVar.q.a(0.0f);
-                        hyc hycVar2 = iycVar.h0;
-                        gyc gycVar = hycVar2.l;
-                        gycVar.d = 260.0f;
-                        gycVar.e = 0.58f;
-                        gycVar.b = 1.0f;
-                        long j2 = iycVar.O0 + 1;
-                        iycVar.O0 = j2;
-                        hycVar2.I = j2;
-                        ml mlVar = hycVar2.c;
-                        mlVar.v0 = true;
-                        mlVar.w0(false);
-                        iycVar.performHapticFeedback(0);
-                        iycVar.h0();
-                        return;
-                    } else if (iycVar.q0 && (j = iycVar.j(hycVar)) != null) {
-                        iycVar.T(j);
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                return;
-            default:
-                if (iycVar.r0 && iycVar.h0 != null) {
-                    iycVar.r0 = false;
-                    iycVar.q0 = true;
-                    iycVar.removeCallbacks(iycVar.C1);
-                    ((yf6) iycVar.d.b).X();
-                    iycVar.getParent().requestDisallowInterceptTouchEvent(true);
-                    iycVar.performHapticFeedback(4);
-                    wxc j3 = iycVar.j(iycVar.h0);
-                    if (j3 != null) {
-                        j3.o();
-                        j3.animate().scaleX(0.94f).scaleY(0.94f).setDuration(100L).start();
-                    }
-                    iycVar.h0();
-                    return;
-                }
-                return;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.f = true;
+        setPaused(this.h);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        this.n = false;
+        this.f = false;
+        Choreographer.getInstance().removeFrameCallback(this);
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        this.n = false;
+        short s = this.d;
+        surfaceTexture.setDefaultBufferSize(s, s);
+        xxc xxcVar = new xxc(this, new Surface(surfaceTexture), this.d);
+        this.e = xxcVar;
+        vxc vxcVar = this.a;
+        vxcVar.e.add(xxcVar);
+        vxcVar.f = (xxc[]) vxcVar.e.toArray(new xxc[0]);
+        vxcVar.c();
+        setPaused(this.h);
+    }
+
+    @Override
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        this.n = false;
+        xxc xxcVar = this.e;
+        this.e = null;
+        if (xxcVar != null) {
+            vxc vxcVar = this.a;
+            vxcVar.getClass();
+            xxcVar.c = false;
+            vxcVar.e.remove(xxcVar);
+            vxcVar.f = (xxc[]) vxcVar.e.toArray(new xxc[0]);
+            vxcVar.b.post(new jmc(vxcVar, xxcVar, (byte) 24));
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        short s = this.d;
+        surfaceTexture.setDefaultBufferSize(s, s);
+    }
+
+    public void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        xxc xxcVar;
+        short s = this.d;
+        surfaceTexture.setDefaultBufferSize(s, s);
+        if (!this.n && (xxcVar = this.e) != null && xxcVar.d) {
+            this.n = true;
+            if (getParent() instanceof View) {
+                ((View) getParent()).invalidate();
+            }
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    public void setPaused(boolean z) {
+        this.h = z;
+        Choreographer.getInstance().removeFrameCallback(this);
+        if (this.f && !z) {
+            Choreographer.getInstance().postFrameCallback(this);
+            return;
+        }
+        xxc xxcVar = this.e;
+        if (xxcVar != null) {
+            xxcVar.e = null;
+            this.a.c();
         }
     }
 }

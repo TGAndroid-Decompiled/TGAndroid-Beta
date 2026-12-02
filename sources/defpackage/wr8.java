@@ -1,29 +1,25 @@
 package defpackage;
+public final class wr8 {
+    public static final wr8 a;
+    public static final wr8 b;
+    public static final wr8 c;
+    public static final wr8[] d;
 
-import org.telegram.ui.PrivacyControlActivity;
-public final class wr8 implements ed {
-    public final byte a;
-    public final PrivacyControlActivity b;
-
-    public wr8(PrivacyControlActivity privacyControlActivity, byte b) {
-        this.a = b;
-        this.b = privacyControlActivity;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        ?? r1 = new Enum("VERY_LOW", 1);
+        b = r1;
+        ?? r3 = new Enum("HIGHEST", 2);
+        c = r3;
+        d = new wr8[]{r0, r1, r3};
     }
 
-    @Override
-    public final void r(hd hdVar, int i) {
-        byte b = this.a;
-        PrivacyControlActivity privacyControlActivity = this.b;
-        switch (b) {
-            case 0:
-                privacyControlActivity.J0();
-                return;
-            case 1:
-                privacyControlActivity.finishFragment();
-                return;
-            default:
-                privacyControlActivity.finishFragment();
-                return;
-        }
+    public static wr8 valueOf(String str) {
+        return (wr8) Enum.valueOf(wr8.class, str);
+    }
+
+    public static wr8[] values() {
+        return (wr8[]) d.clone();
     }
 }

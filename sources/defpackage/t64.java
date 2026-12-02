@@ -1,30 +1,20 @@
 package defpackage;
+public enum t64 {
+    L(1),
+    M(0),
+    Q(3),
+    H(2);
+    
+    public static final t64[] e;
+    public final byte a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class t64 extends c4 {
-    public static final Parcelable.Creator<t64> CREATOR = new sqd((byte) 19);
-    public String a;
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof t64) {
-            return s0f.a(this.a, ((t64) obj).a);
-        }
-        return false;
+    static {
+        t64 t64Var;
+        t64 t64Var2 = L;
+        e = new t64[]{M, t64Var2, H, t64Var};
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.l(parcel, 1, this.a);
-        y3f.s(parcel, r);
+    t64(int i) {
+        this.a = i;
     }
 }

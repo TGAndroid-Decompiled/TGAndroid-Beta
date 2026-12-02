@@ -1,61 +1,111 @@
 package defpackage;
-public final class mra extends ah0 {
-    public final int F;
-    public final jq4 G;
-    public long H;
-    public boolean I;
 
-    public mra(n83 n83Var, t83 t83Var, jq4 jq4Var, int i, Object obj, long j, long j2, long j3, int i2, jq4 jq4Var2) {
-        super(n83Var, t83Var, jq4Var, i, obj, j, j2, -9223372036854775807L, -9223372036854775807L, j3);
-        this.F = i2;
-        this.G = jq4Var2;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+public final class mra extends View {
+    public final ImageReceiver a;
+    public final oc0 b;
+    public final Paint c;
+    public float d;
+    public boolean e;
+    public ValueAnimator f;
+
+    public mra(Context context) {
+        super(context);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.a = imageReceiver;
+        this.b = new oc0((stb) null);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        imageReceiver.q0(ol.M(28.0f));
+        paint.setStrokeWidth(ol.M(2.0f));
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    @Override
-    public final void a() {
-        sx9[] sx9VarArr;
-        b7b b7bVar = this.r;
-        ni2 ni2Var = this.y;
-        ni2Var.getClass();
-        int i = 0;
-        for (sx9 sx9Var : (sx9[]) ni2Var.c) {
-            if (sx9Var.I != 0) {
-                sx9Var.I = 0L;
-                sx9Var.C = true;
-            }
+    public final void a(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-        c7c R = ni2Var.R(this.F);
-        R.g(this.G);
-        try {
-            long open = b7bVar.open(this.b.b(this.H));
-            if (open != -1) {
-                open += this.H;
+        float f = 0.0f;
+        if (z2) {
+            if (z) {
+                f = 1.0f;
             }
-            ic3 ic3Var = new ic3(b7bVar, this.H, open);
-            while (true) {
-                long j = this.H;
-                if (i != -1) {
-                    this.H = j + i;
-                    i = R.f(ic3Var, Integer.MAX_VALUE, true);
-                } else {
-                    R.a(this.h, 1, (int) j, 0, null);
-                    dne.a(b7bVar);
-                    this.I = true;
-                    return;
-                }
-            }
-        } catch (Throwable th) {
-            dne.a(b7bVar);
-            throw th;
+            ValueAnimator duration = ValueAnimator.ofFloat(this.d, f).setDuration(200L);
+            duration.setInterpolator(j63.f);
+            duration.addUpdateListener(new dja(this, (byte) 4));
+            duration.addListener(new rb9(this, (byte) 18));
+            duration.start();
+            this.f = duration;
+            return;
+        }
+        if (z) {
+            f = 1.0f;
+        }
+        this.d = f;
+        invalidate();
+    }
+
+    @Override
+    public final boolean isSelected() {
+        if (this.d == 1.0f) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.I();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.K();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        float f = (this.d * 0.1f) + 0.9f;
+        canvas.scale(f, f);
+        int w0 = xtb.w0(null, xtb.m5, false);
+        Paint paint = this.c;
+        paint.setColor(w0);
+        paint.setAlpha((int) (Color.alpha(paint.getColor()) * this.d));
+        float strokeWidth = paint.getStrokeWidth();
+        RectF rectF = ol.P;
+        rectF.set(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth);
+        canvas.drawArc(rectF, -90.0f, this.d * 360.0f, false, paint);
+        canvas.restore();
+        if (!this.e) {
+            float strokeWidth2 = paint.getStrokeWidth() * 2.5f * this.d;
+            float f2 = 2.0f * strokeWidth2;
+            ImageReceiver imageReceiver = this.a;
+            imageReceiver.i0(strokeWidth2, strokeWidth2, getWidth() - f2, getHeight() - f2);
+            imageReceiver.h(canvas, null);
         }
     }
 
-    @Override
-    public final boolean c() {
-        return this.I;
+    public void setAvatar(TLObject tLObject) {
+        oc0 oc0Var = this.b;
+        oc0Var.k(tLObject);
+        this.a.U(tLObject, oc0Var, null);
     }
 
-    @Override
-    public final void e() {
+    public void setHideAvatar(boolean z) {
+        this.e = z;
+        invalidate();
     }
 }

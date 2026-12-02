@@ -1,22 +1,28 @@
 package defpackage;
+public final class e4c implements Runnable {
+    public final byte a;
+    public final q4c b;
+    public final long c;
 
-import android.view.View;
-public final class e4c implements View.OnClickListener {
-    public final y4c a;
-
-    public e4c(y4c y4cVar) {
-        this.a = y4cVar;
+    public e4c(q4c q4cVar, long j, byte b) {
+        this.a = b;
+        this.b = q4cVar;
+        this.c = j;
     }
 
     @Override
-    public final void onClick(View view) {
-        y4c y4cVar = this.a;
-        if (y4cVar.N) {
-            ij.g0(y4cVar, -y4cVar.a, null, y4cVar.f(), null, false, y4cVar.K, new nf1(this, (byte) 7), y4cVar.getResourceProvider());
-            return;
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        q4c q4cVar = this.b;
+        switch (b) {
+            case 0:
+                q4cVar.c.put(j, 0);
+                q4cVar.getNotificationCenter().k(323, Long.valueOf(j), Boolean.FALSE);
+                return;
+            default:
+                q4cVar.n(0, j, false);
+                return;
         }
-        y4cVar.getMessagesController().k(y4cVar.a, y4cVar.getUserConfig().f(), null, y4cVar, false, new oq4(y4cVar, (byte) 3), new z3c(y4cVar));
-        or7.e().k(or7.L4, new Object[0]);
-        y4cVar.S0(false);
     }
 }

@@ -1,25 +1,50 @@
 package defpackage;
-public final class sb9 {
-    public static final sb9 a;
-    public static final sb9 b;
-    public static final sb9[] c;
-    sb9 EF0;
 
-    static {
-        Enum r0 = new Enum("FULL_BACKGROUND", 0);
-        Enum r1 = new Enum("SECTION_COLOR_BACKGROUND", 1);
-        ?? r3 = new Enum("OPTIMIZED_BACKGROUND", 2);
-        a = r3;
-        ?? r5 = new Enum("DRAW_VERTICES", 3);
-        b = r5;
-        c = new sb9[]{r0, r1, r3, r5};
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class sb9 extends Drawable {
+    public final Paint a = new Paint(1);
+    public final View b;
+    final Path c;
+    public final RectF d;
+    public final mc9 e;
+
+    public sb9(mc9 mc9Var, View view, Path path, RectF rectF) {
+        this.e = mc9Var;
+        this.b = view;
+        this.c = path;
+        this.d = rectF;
     }
 
-    public static sb9 valueOf(String str) {
-        return (sb9) Enum.valueOf(sb9.class, str);
+    @Override
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        View view = this.b;
+        canvas.translate(-view.getX(), -view.getY());
+        canvas.clipPath(this.c);
+        int v0 = xtb.v0(xtb.d6, this.e.o2);
+        Paint paint = this.a;
+        paint.setColor(lo2.o(v0, paint.getAlpha()));
+        canvas.drawRect(this.d, paint);
+        canvas.restore();
     }
 
-    public static sb9[] values() {
-        return (sb9[]) c.clone();
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

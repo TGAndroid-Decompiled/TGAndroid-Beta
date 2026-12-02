@@ -1,8 +1,10 @@
 package defpackage;
+public final class pdd {
+    public final qdd a;
+    public final jpb b;
 
-import android.content.DialogInterface;
-public abstract class pdd extends e66 implements DialogInterface.OnCancelListener {
-    public abstract void a(zt2 zt2Var, int i);
-
-    public abstract void b();
+    public pdd(qdd qddVar, jpb jpbVar) {
+        this.a = qddVar;
+        this.b = jpbVar;
+    }
 }

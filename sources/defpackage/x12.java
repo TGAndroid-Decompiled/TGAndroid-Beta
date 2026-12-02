@@ -1,373 +1,126 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.RectF;
 import android.text.Editable;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewParent;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-public abstract class x12 extends FrameLayout {
-    public boolean E;
-    public int F;
-    public final w12 G;
-    public final w12 H;
-    public final w12 I;
-    public CharSequence a;
-    public int b;
-    public final atb c;
-    public final j22 d;
-    public ub9 e;
-    public int f;
-    public int h;
-    public boolean n;
-    public boolean r;
-    public final ArrayList s;
-    public final ArrayList w;
-    public final RectF x;
-    public View y;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.text.style.ImageSpan;
+import org.telegram.ui.ActionBar.e;
+public final class x12 implements TextWatcher {
+    public boolean a;
+    public boolean b;
+    public final e c;
+    public final w22 d;
 
-    public x12(j22 j22Var, atb atbVar, Context context) {
-        super(context);
-        this.s = new ArrayList();
-        this.w = new ArrayList();
-        this.x = new RectF();
-        this.G = new w12(this, (byte) 0);
-        this.H = new w12(this, (byte) 1);
-        this.I = new w12(this, (byte) 2);
-        this.c = atbVar;
-        this.d = j22Var;
+    public x12(w22 w22Var, e eVar) {
+        this.d = w22Var;
+        this.c = eVar;
     }
 
-    public abstract void N(int i, int i2);
-
-    public boolean Q(int i) {
-        return false;
-    }
-
-    public boolean W(boolean z, int i, int i2, long j, boolean z2) {
-        return false;
-    }
-
-    public boolean X() {
-        return !(this instanceof p52);
-    }
-
-    public boolean Y() {
-        return true;
-    }
-
-    public boolean Z() {
-        return !(this instanceof g82);
-    }
-
-    public final void a(ub9 ub9Var) {
-        j22 j22Var = this.d;
-        if (j22Var.H4 != null) {
-            j22Var.e.b(ub9Var);
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        boolean z2;
+        int i;
+        boolean z3;
+        w22 w22Var = this.d;
+        stb stbVar = w22Var.a;
+        un unVar = w22Var.A0;
+        w12 w12Var = w22Var.Y1;
+        int i2 = w22Var.N2;
+        un unVar2 = w22Var.B0;
+        if (this.b != TextUtils.isEmpty(editable)) {
+            k22 k22Var = w22Var.H1;
+            if (k22Var != null) {
+                k22Var.P(k22Var.getSelectedItemsCount());
+            }
+            this.b = !this.b;
         }
-    }
-
-    public boolean a0() {
-        return !(this instanceof c52);
-    }
-
-    public boolean b() {
-        if (getImeMode() == 0) {
-            return true;
+        boolean z4 = false;
+        if (this.a) {
+            for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
+                editable.removeSpan(imageSpan);
+            }
+            sx3.l(editable, w12Var.getEditText().getPaint().getFontMetricsInt(), false);
+            this.a = false;
         }
-        return false;
-    }
-
-    public boolean d() {
-        return true;
-    }
-
-    public boolean e() {
-        return true;
-    }
-
-    public void f(Canvas canvas, RectF rectF) {
-        ArrayList arrayList = this.s;
-        arrayList.clear();
-        j(arrayList);
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            h(canvas, rectF, (View) arrayList.get(i), false);
-        }
-        arrayList.clear();
-    }
-
-    public final void g(Canvas canvas, RectF rectF) {
-        int i = this.F;
-        if (i >= 0) {
-            this.F = i - 1;
-            fl0.c(canvas, rectF, (View) this.w.get(i), this.G);
-            return;
-        }
-        View view = this.y;
-        RectF rectF2 = this.x;
-        rectF2.set(0.0f, 0.0f, view.getWidth(), view.getHeight());
-        Matrix matrix = view.getMatrix();
-        if (!matrix.isIdentity()) {
-            matrix.mapRect(rectF2);
-        }
-        rectF2.offset(view.getLeft(), view.getTop());
-        if (!RectF.intersects(rectF2, rectF)) {
-            return;
-        }
-        if (this.E) {
-            fl0.c(canvas, rectF, view, this.H);
+        int codePointCount = Character.codePointCount(editable, 0, editable.length());
+        w22Var.M0 = codePointCount;
+        cn0 cn0Var = w22Var.v0;
+        if (codePointCount > 0) {
+            z = true;
         } else {
-            drawChild(canvas, view, getDrawingTime());
+            z = false;
         }
-    }
-
-    public int getButtonsHideOffset() {
-        float f;
-        if (q() != 0) {
-            f = 12.0f;
+        cn0Var.a(z, true);
+        int i3 = w22Var.L0;
+        if (i3 > 0 && (i = i3 - w22Var.M0) <= 100) {
+            if (i < -9999) {
+                i = -9999;
+            }
+            long j = i;
+            String E = pf6.E(j, ',');
+            if (unVar2.getVisibility() == 0) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            unVar2.c(E, z3, true);
+            if (unVar2.getVisibility() != 0) {
+                unVar2.setVisibility(0);
+                unVar2.setAlpha(0.0f);
+                unVar2.setScaleX(0.5f);
+                unVar2.setScaleY(0.5f);
+            }
+            unVar2.animate().setListener(null).cancel();
+            unVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
+            if (i < 0) {
+                vub.U(unVar2, xtb.p7, stbVar);
+                z2 = false;
+            } else {
+                vub.U(unVar2, xtb.y6, stbVar);
+                z2 = true;
+            }
+            unVar.c(pf6.E(j, ','), false, true);
+            unVar.setAlpha(1.0f);
         } else {
-            f = 17.0f;
+            unVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new z81(this, (byte) 14));
+            unVar.setAlpha(0.0f);
+            z2 = true;
         }
-        return gl.M(f);
-    }
-
-    public int getCurrentItemTop() {
-        return 0;
-    }
-
-    public int getCustomActionBarBackground() {
-        return 0;
-    }
-
-    public int getCustomBackground() {
-        return 0;
-    }
-
-    public int getFirstOffset() {
-        return 0;
-    }
-
-    public e22 getHeaderSpec() {
-        ?? obj = new Object();
-        obj.a = this.a;
-        obj.f = this.b;
-        obj.j = this instanceof b82;
-        obj.k = o();
-        return obj;
-    }
-
-    public final CharSequence getHeaderTitle() {
-        return this.a;
-    }
-
-    public int getImeMode() {
-        return 0;
-    }
-
-    public RecyclerView getKeyboardList() {
-        return this.e;
-    }
-
-    public int getListTopPadding() {
-        return 0;
-    }
-
-    public int getOwnEmojiPadding() {
-        return 0;
-    }
-
-    public View getOwnEmojiPanelView() {
-        return null;
-    }
-
-    public int getOwnEmojiSearchPadding() {
-        return 0;
-    }
-
-    public int getSelectedItemsCount() {
-        return 0;
-    }
-
-    public int getSheetTopMoveDelta() {
-        return gl.M(4.0f);
-    }
-
-    public ArrayList<eub> getThemeDescriptions() {
-        return null;
-    }
-
-    public final void h(Canvas canvas, RectF rectF, View view, boolean z) {
-        if (view != null && view.getVisibility() == 0 && view.getAlpha() > 0.0f) {
-            ArrayList arrayList = this.w;
-            arrayList.clear();
-            ViewParent parent = view.getParent();
-            while ((parent instanceof View) && parent != this) {
-                arrayList.add((View) parent);
-                parent = parent.getParent();
+        if (w22Var.d2 != z2) {
+            w22Var.d2 = z2;
+            w22Var.R1.invalidate();
+        }
+        if (!w22Var.i3 && !zg7.s1(i2).L3() && !ygc.h(i2).p() && w22Var.M0 > zg7.s1(i2).l4.p1.f() && w22Var.M0 < zg7.s1(i2).l4.q1.f()) {
+            w22Var.i3 = true;
+            w22Var.b1(this.c);
+        }
+        if (w22Var.h1) {
+            if (w12Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(w12Var.getText().toString().trim())) {
+                z4 = true;
             }
-            if (parent != this) {
-                arrayList.clear();
-                return;
-            }
-            boolean z2 = r11.a;
-            this.y = view;
-            this.E = z;
-            this.F = arrayList.size() - 1;
-            try {
-                g(canvas, rectF);
-            } finally {
-                this.y = null;
-                arrayList.clear();
-            }
+            w22Var.Z0(z4);
+        }
+        w22Var.P(true);
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        if (i3 - i2 >= 1) {
+            this.a = true;
+        }
+        w22 w22Var = this.d;
+        if (w22Var.G4 == null) {
+            w22Var.U();
+        }
+        if (w22Var.G4.getAdapter() != null) {
+            w22Var.G4.setReversed(true);
+            w22Var.G4.getAdapter().U(charSequence, w22Var.Y1.getEditText().getSelectionStart(), null, false, false);
+            w22Var.l1();
         }
     }
 
-    public void j(ArrayList arrayList) {
-        ub9 ub9Var = this.e;
-        if (ub9Var != null) {
-            arrayList.add(ub9Var);
-        }
-    }
-
-    public boolean k() {
-        return this instanceof c52;
-    }
-
-    public boolean l() {
-        return this instanceof c52;
-    }
-
-    public boolean m() {
-        return false;
-    }
-
-    public boolean o() {
-        return false;
-    }
-
-    public boolean p() {
-        return false;
-    }
-
-    public int q() {
-        return 0;
-    }
-
-    public boolean r() {
-        return false;
-    }
-
-    public void setBlur3Capture(ub9 ub9Var) {
-        j22 j22Var = this.d;
-        if (j22Var.H4 != null) {
-            j22Var.e.b(ub9Var);
-        }
-        this.e = ub9Var;
-    }
-
-    public final void setHeaderBackIcon(int i) {
-        this.b = i;
-        this.d.F(true);
-    }
-
-    public final void setHeaderTitle(CharSequence charSequence) {
-        this.a = charSequence;
-        this.d.F(true);
-    }
-
-    public boolean u(MotionEvent motionEvent) {
-        return false;
-    }
-
-    public boolean x() {
-        return false;
-    }
-
-    public boolean z() {
-        return true;
-    }
-
-    public void B() {
-    }
-
-    public void C() {
-    }
-
-    public void F() {
-    }
-
-    public void H() {
-    }
-
-    public void K() {
-    }
-
-    public void L() {
-    }
-
-    public void O() {
-    }
-
-    public void S() {
-    }
-
-    public void U() {
-    }
-
-    public void V() {
-    }
-
-    public void i() {
-    }
-
-    public void n() {
-    }
-
-    public void s() {
-    }
-
-    public void t() {
-    }
-
-    public void w() {
-    }
-
-    public void A(boolean z) {
-    }
-
-    public void E(float f) {
-    }
-
-    public void I(boolean z) {
-    }
-
-    public void J(int i) {
-    }
-
-    public void P(int i) {
-    }
-
-    public void R(ky kyVar) {
-    }
-
-    public void T(x12 x12Var) {
-    }
-
-    public void b0(hq hqVar) {
-    }
-
-    public void c(Editable editable) {
-    }
-
-    public void y(int i) {
-    }
-
-    public void G(float f, float f2) {
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

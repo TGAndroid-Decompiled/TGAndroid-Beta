@@ -1,67 +1,41 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.TLRPC;
-public final class dt2 extends bt2 {
-    public final float d;
-    public final int e;
-    public volatile float f;
+import android.util.SparseArray;
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class dt2 {
+    public static final SparseArray e = new SparseArray();
+    public static final ArrayList f = new ArrayList();
+    public final int a;
+    public final boolean b;
+    public final int c;
+    public final boolean d;
 
-    public dt2(String str, int i, float f) {
-        super(str);
-        this.d = f;
-        this.e = i;
-        this.f = f;
-    }
-
-    @Override
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
-            float f = (float) ((TLRPC.TL_jsonNumber) jSONValue).value;
-            if (!Float.isNaN(f) && !Float.isInfinite(f)) {
-                float max = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, f));
-                if (max != this.f) {
-                    this.f = max;
-                    editor.putFloat(e(), max);
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public dt2(int i, int i2) {
+        if (i == -2) {
+            this.d = true;
+            i = -1;
         }
-        return false;
+        this.a = i;
+        Integer valueOf = Integer.valueOf(i);
+        this.b = i2;
+        this.c = Objects.hash(0, valueOf, Integer.valueOf(i2));
     }
 
-    @Override
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e == 2) {
-            float f = this.f;
-            float f2 = this.d;
-            if (f != f2) {
-                this.f = f2;
-                editor.remove(e());
-                return true;
-            }
-            return false;
+    public final void a() {
+        if (e.indexOfKey(this.c) >= 0) {
+            return;
         }
-        return false;
-    }
-
-    @Override
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            this.f = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, sharedPreferences.getFloat(e(), this.d)));
-        } catch (ClassCastException e) {
-            zd4.g(e, true);
-            this.f = this.d;
+        ArrayList arrayList = f;
+        if (arrayList.contains(Integer.valueOf(this.c))) {
+            return;
         }
+        arrayList.add(Integer.valueOf(this.c));
+        Utilities.e.c(new be2(this, (byte) 16));
     }
 
-    public final float f() {
-        return this.f;
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.f;
+    public final int hashCode() {
+        return this.c;
     }
 }

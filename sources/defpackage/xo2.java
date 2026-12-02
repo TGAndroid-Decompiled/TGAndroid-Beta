@@ -1,39 +1,26 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-public final class xo2 implements thc, uhc, vv7, mi7 {
-    public final ap2 a;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.util.Log;
+public abstract class xo2 {
+    public static final w23 a = new w23("CommonUtils", "", (byte) 1);
 
-    public xo2(ap2 ap2Var) {
-        this.a = ap2Var;
-    }
-
-    @Override
-    public final Boolean e(hdc hdcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.d0(hdcVar, view));
-    }
-
-    @Override
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.c0((hdc) obj);
-    }
-
-    @Override
-    public final void i(boolean z) {
-        ap2 ap2Var = this.a;
-        ap2Var.finishFragment();
-        ap2Var.getNotificationCenter().k(or7.J2, Long.valueOf(-ap2Var.c), null, ap2Var.J, Boolean.valueOf(z));
-    }
-
-    @Override
-    public final f8d q0(View view, f8d f8dVar) {
-        kt5 f = f8dVar.a.f(519);
-        this.a.e.setPadding(0, f.b, 0, f.d);
-        return f8d.b;
+    public static String a(Context context) {
+        try {
+            return String.valueOf(context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode);
+        } catch (PackageManager.NameNotFoundException e) {
+            String concat = "Exception thrown when trying to get app version ".concat(e.toString());
+            w23 w23Var = a;
+            if (Log.isLoggable(w23Var.b, 6)) {
+                String str = w23Var.c;
+                if (str != null) {
+                    concat = str.concat(concat);
+                }
+                Log.e("CommonUtils", concat);
+                return "";
+            }
+            return "";
+        }
     }
 }

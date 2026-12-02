@@ -1,132 +1,164 @@
 package defpackage;
 
 import android.animation.ValueAnimator;
+import android.app.Dialog;
 import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
-public abstract class wz9 extends HorizontalScrollView {
-    public boolean a;
-    public LinearLayout b;
-    public ValueAnimator c;
-    public boolean d;
-    public int e;
-    public ValueAnimator f;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.os.Bundle;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import java.util.WeakHashMap;
+public final class wz9 extends Dialog {
+    public static final int P = 0;
+    public ViewGroup E;
+    public Drawable F;
+    public gm0 G;
+    public float H;
+    public float I;
+    public float J;
+    public float K;
+    public float L;
+    public boolean M;
+    public boolean N;
+    public ValueAnimator O;
+    public final Context a;
+    public final stb b;
+    public Bitmap c;
+    public BitmapShader d;
+    public Paint e;
+    public Matrix f;
+    public final x25 h;
+    public final im0 n;
+    public float r;
+    public final a66 s;
+    public final psa w;
+    public cy5 x;
+    public FrameLayout y;
 
-    public wz9(Context context) {
-        super(context);
-        this.e = -1;
+    public wz9(Context context, stb stbVar) {
+        super(context, 2131755352);
+        this.K = 1.0f;
+        this.L = 1.0f;
+        this.N = false;
+        this.a = context;
+        this.b = stbVar;
+        a66 a66Var = new a66((byte) 18, context, this);
+        this.s = a66Var;
+        a66Var.setOnClickListener(new xs8(this, (byte) 12));
+        psa psaVar = new psa(context, null);
+        this.w = psaVar;
+        psaVar.setClipToPadding(false);
+        a66Var.addView(psaVar, tye.e(-1, -1, 119));
+        x25 x25Var = new x25();
+        this.h = x25Var;
+        im0 im0Var = new im0(x25Var, x25Var, x25Var);
+        this.n = im0Var;
+        im0Var.h = new zoc(a66Var);
+        im0Var.i = a66Var;
+        yt8 yt8Var = new yt8(this, (byte) 12);
+        WeakHashMap weakHashMap = knc.a;
+        cnc.i(a66Var, yt8Var);
     }
 
-    public final void a(int i) {
-        if (this.e != i) {
-            this.e = i;
-            ValueAnimator valueAnimator = this.f;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            if (getScrollX() == i) {
-                return;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(getScrollX(), i);
-            this.f = ofFloat;
-            ofFloat.addUpdateListener(new x79(this, (byte) 15));
-            this.f.setInterpolator(q53.h);
-            this.f.setDuration(250L);
-            this.f.addListener(new za9(this, (byte) 4));
-            this.f.start();
-        }
+    public static void d(jic jicVar) {
+        ol.k2(new bn9(jicVar, (byte) 2), 15.0f);
     }
 
-    public final void b(int i, int i2) {
-        int measuredWidth;
-        if (getChildCount() > 0) {
-            int M = gl.M(50.0f);
-            if (i < getScrollX() + M) {
-                measuredWidth = i - M;
-            } else {
-                if (i2 > (getMeasuredWidth() - M) + getScrollX()) {
-                    measuredWidth = (i2 - getMeasuredWidth()) + M;
-                } else {
-                    return;
-                }
-            }
-            a(bze.b(measuredWidth, 0, getChildAt(0).getMeasuredWidth() - getMeasuredWidth()));
+    public final void a(Runnable runnable, boolean z) {
+        float f;
+        ValueAnimator valueAnimator = this.O;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
+        float f2 = this.r;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.O = ofFloat;
+        ofFloat.addUpdateListener(new p89(this, (byte) 12));
+        this.O.addListener(new cx(this, z, runnable, (byte) 11));
+        this.O.setInterpolator(j63.h);
+        this.O.setDuration(350L);
+        this.O.start();
+    }
+
+    public final void b() {
+        super.dismiss();
     }
 
     public final void c() {
-        boolean z;
-        boolean z2;
-        vl vlVar;
-        ml mlVar;
-        t69 t69Var;
-        ValueAnimator valueAnimator;
-        int childCount = this.b.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = this.b.getChildAt(i);
-            if (childAt instanceof c04) {
-                c04 c04Var = (c04) childAt;
-                if (childAt.getRight() - getScrollX() > 0 && childAt.getLeft() - getScrollX() < getMeasuredWidth()) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (this.d && ((valueAnimator = this.c) == null || !valueAnimator.isRunning())) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                if (!c04Var.E && z && (t69Var = c04Var.e) != null && !t69Var.l0 && !z2) {
-                    c04Var.e.O(true, 0.0f);
-                    c04Var.e.start();
-                }
-                if (c04Var.E != z) {
-                    c04Var.E = z;
-                    if (z) {
-                        c04Var.invalidate();
-                        tp8 tp8Var = c04Var.f;
-                        if (tp8Var != null) {
-                            tp8Var.invalidate();
-                        }
-                        tp8 tp8Var2 = c04Var.f;
-                        if (tp8Var2 != null && (vlVar = c04Var.x) != null && (mlVar = vlVar.k) != null) {
-                            tp8Var2.setImageReceiver(mlVar);
-                        }
-                        ne0 ne0Var = c04Var.d;
-                        if (ne0Var != null) {
-                            ne0Var.invalidate();
-                        }
-                    } else {
-                        c04Var.b();
-                    }
-                    c04Var.c();
-                }
-            }
-        }
+        super.dismiss();
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        c();
+    public final void dismiss() {
+        if (this.N) {
+            return;
+        }
+        this.N = true;
+        a(new en1(this, (byte) 3), false);
+        this.s.invalidate();
+    }
+
+    public final void e(cy5 cy5Var) {
+        int i = xtb.E8;
+        stb stbVar = this.b;
+        cy5Var.W(xtb.p1(0.06f, xtb.v0(i, stbVar)));
+        cy5Var.T(this.n, i0e.k(stbVar), false);
+        this.x = cy5Var;
+        this.E = cy5Var.F;
+        FrameLayout frameLayout = new FrameLayout(this.a);
+        this.y = frameLayout;
+        frameLayout.addView(this.E, tye.c(-2.0f, -2));
+        this.w.addView(this.y, tye.c(-2.0f, -2));
+    }
+
+    public final void f(defpackage.ld2 r29, android.text.style.CharacterStyle r30, android.text.SpannableString r31, boolean r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wz9.f(ld2, android.text.style.CharacterStyle, android.text.SpannableString, boolean):void");
     }
 
     @Override
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        if ((Math.abs(i2 - i4) < 2 || i2 >= getMeasuredHeight() || i2 == 0) && !this.a) {
-            requestDisallowInterceptTouchEvent(false);
-        }
-        c();
+    public final boolean isShowing() {
+        return !this.N;
     }
 
     @Override
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 && motionEvent.getAction() != 1) {
-            motionEvent.getAction();
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(2131755178);
+        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
+        a66 a66Var = this.s;
+        setContentView(a66Var, layoutParams);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = 119;
+        attributes.dimAmount = 0.0f;
+        attributes.softInputMode = 16;
+        attributes.flags = (attributes.flags & (-3)) | (-1945959040);
+        ol.m(attributes);
+        window.setAttributes(attributes);
+        a66Var.setSystemUiVisibility(256);
+        ol.k3(a66Var, !xtb.I.o());
+    }
+
+    @Override
+    public final void show() {
+        if (!ol.L1(getContext())) {
+            return;
         }
-        return super.onTouchEvent(motionEvent);
+        super.show();
+        d(new rn8(this, (byte) 15));
+        a(null, true);
     }
 }

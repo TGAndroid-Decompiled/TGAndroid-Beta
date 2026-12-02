@@ -1,147 +1,35 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.m;
-import org.telegram.ui.o;
-public final class iw implements gv0 {
-    public final m a;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+import org.telegram.tgnet.tl.TL_iv;
+public final class iw extends VideoPlayerHolderBase {
+    public final jw a;
 
-    public iw(m mVar) {
-        this.a = mVar;
+    public iw(jw jwVar) {
+        this.a = jwVar;
     }
 
     @Override
-    public final is0 A() {
-        return null;
+    public final boolean needRepeat() {
+        return true;
     }
 
     @Override
-    public final void b() {
-        rw rwVar = this.a.M.L;
-        if (rwVar != null) {
-            rwVar.a(true);
-        }
-    }
-
-    @Override
-    public final String g(boolean z, boolean z2) {
-        return "UNSUPPORTED";
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final void j() {
-        m mVar = this.a;
-        o oVar = mVar.M;
-        rw rwVar = oVar.L;
-        if (rwVar != null) {
-            if (!rwVar.h) {
-                rwVar.h = true;
-                rwVar.release();
-                rwVar.L.p();
+    public final void onRenderedFirstFrame() {
+        super.onRenderedFirstFrame();
+        if (!this.firstFrameRendered) {
+            this.firstFrameRendered = true;
+            jw jwVar = this.a;
+            jwVar.n.setAlpha(1.0f);
+            TL_iv.pageBlockVideo pageblockvideo = jwVar.M;
+            if (pageblockvideo != null) {
+                sm5 sm5Var = jwVar.a;
+                am6 am6Var = sm5Var.E;
+                long j = pageblockvideo.video_id;
+                kw a = kw.a(sm5Var.x, jwVar);
+                jwVar.c(a);
+                am6Var.k(j, a);
             }
-        } else if (oVar.v0[0] == mVar) {
-            oVar.D();
         }
-    }
-
-    @Override
-    public final void o(int i, boolean z) {
-        this.a.g(i, z);
-    }
-
-    @Override
-    public final void z() {
-        m mVar = this.a;
-        o oVar = mVar.M;
-        if (oVar.v0[0] == mVar) {
-            oVar.D();
-        }
-    }
-
-    @Override
-    public final void a() {
-    }
-
-    @Override
-    public final void c() {
-    }
-
-    @Override
-    public final void s() {
-    }
-
-    @Override
-    public final void d(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void e(String str) {
-    }
-
-    @Override
-    public final void f(ArrayList arrayList) {
-    }
-
-    @Override
-    public final void i(boolean z) {
-    }
-
-    @Override
-    public final void k(boolean z) {
-    }
-
-    @Override
-    public final void m(int i) {
-    }
-
-    @Override
-    public final void p(boolean z) {
-    }
-
-    @Override
-    public final void r(int i) {
-    }
-
-    @Override
-    public final void t(boolean z) {
-    }
-
-    @Override
-    public final void w(boolean z) {
-    }
-
-    @Override
-    public final void x(int i) {
-    }
-
-    @Override
-    public final void y(boolean z) {
-    }
-
-    @Override
-    public final void n(TLRPC.InputInvoice inputInvoice, String str, TLObject tLObject) {
-    }
-
-    @Override
-    public final void u(int i, int i2, boolean z) {
-    }
-
-    @Override
-    public final void v(TLRPC.User user, String str, ArrayList arrayList) {
-    }
-
-    @Override
-    public final void l(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4, String str2) {
-    }
-
-    @Override
-    public final void q(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4) {
     }
 }

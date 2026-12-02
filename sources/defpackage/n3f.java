@@ -1,51 +1,32 @@
 package defpackage;
-public abstract class n3f {
-    public static void a(uf9 uf9Var, atb atbVar) {
-        boolean o;
-        if (atbVar != null) {
-            o = atbVar.b();
-        } else {
-            o = etb.I.o();
-        }
-        uf9Var.p(etb.v0(etb.Fi, atbVar), o);
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class n3f extends c4 {
+    public static final Parcelable.Creator<n3f> CREATOR = new zse((byte) 26);
+    public final String a;
+    public final znf b;
+    public final int c;
+    public final byte[] d;
+
+    static {
+        ArrayList arrayList = new ArrayList();
+        fbf[] fbfVarArr = (fbf[]) arrayList.toArray(new fbf[arrayList.size()]);
     }
 
-    public static int b(xk0 xk0Var) {
-        int i = 0;
-        if (xk0Var == null) {
-            return 0;
-        }
-        int c = c(xk0Var);
-        int max = Math.max(0, xk0Var.c);
-        if (max > 0) {
-            i = gl.M(pp1.h(max, 1, 24, 28));
-        }
-        return c + i;
+    public n3f(java.lang.String r8, defpackage.znf r9, int r10, byte[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n3f.<init>(java.lang.String, znf, int, byte[]):void");
     }
 
-    public static int c(xk0 xk0Var) {
-        int size;
-        if (xk0Var == null) {
-            size = 0;
-        } else {
-            size = xk0Var.k.size();
-        }
-        if (size <= 0) {
-            return 0;
-        }
-        return gl.M(((size - 1) << 4) + 12);
-    }
-
-    public static int d(xk0 xk0Var) {
-        int size;
-        if (xk0Var == null) {
-            size = 0;
-        } else {
-            size = xk0Var.k.size();
-        }
-        if (size <= 0) {
-            return 0;
-        }
-        return gl.M(((size - 1) << 4) + 8);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.l(parcel, 1, this.a);
+        w4f.k(parcel, 3, this.b, i);
+        w4f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        w4f.c(parcel, 5, this.d);
+        w4f.s(parcel, r);
     }
 }

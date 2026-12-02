@@ -1,44 +1,28 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.view.View;
+import java.io.Serializable;
 import org.telegram.tgnet.TLRPC;
-public final class v9b extends tb9 {
-    public final Activity c;
-    public final w9b d;
-
-    public v9b(w9b w9bVar, Activity activity) {
-        this.d = w9bVar;
-        this.c = activity;
-    }
+import org.telegram.ui.StickersActivity;
+public final class v9b implements oic, pic {
+    public final StickersActivity a;
 
     @Override
-    public final boolean D(zc9 zc9Var) {
-        return false;
-    }
-
-    @Override
-    public final int b() {
-        return this.d.c.size();
-    }
-
-    @Override
-    public final void t(zc9 zc9Var, int i) {
-        ds dsVar = (ds) zc9Var.a;
-        ArrayList arrayList = this.d.c;
-        TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(i);
-        boolean z = true;
-        if (i == arrayList.size() - 1) {
-            z = false;
+    public final Boolean e(cec cecVar, View view, Integer num, Float f, Float f2) {
+        StickersActivity stickersActivity = this.a;
+        boolean z = false;
+        if (stickersActivity.x.isEmpty() && (cecVar.H instanceof TLRPC.TL_messages_stickerSet)) {
+            stickersActivity.r0((k9b) view);
+            z = true;
         }
-        dsVar.b(stickerSetCovered, z);
+        return Boolean.valueOf(z);
     }
 
     @Override
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        ds dsVar = new ds(this.c, false);
-        dsVar.setLayoutParams(new lc9(-1, gl.M(82.0f)));
-        return new zc9(dsVar);
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.l0((cec) obj, (View) obj2);
     }
 }

@@ -1,8 +1,20 @@
 package defpackage;
-public interface ye3 extends gy5 {
-    Object await(dy2 dy2Var);
+public final class ye3 extends kp {
+    public final byte c;
 
-    Object getCompleted();
+    @Override
+    public final int h(int i, int i2) {
+        switch (this.c) {
+            case 1:
+                return i % i2;
+            default:
+                return super.h(i, i2);
+        }
+    }
 
-    Throwable getCompletionExceptionOrNull();
+    @Override
+    public final int i(int i) {
+        byte b = this.c;
+        return 1;
+    }
 }

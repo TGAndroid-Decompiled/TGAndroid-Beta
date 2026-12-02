@@ -1,24 +1,65 @@
 package defpackage;
-
-import java.util.List;
 public final class t53 {
-    public static final p51 c = new p51(new b41((byte) 2), co7.b);
-    public static final t53 d;
-    public static final String e;
-    public static final String f;
-    public final de9 a;
-    public final long b;
+    public boolean a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public boolean h;
+    public int i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
 
-    static {
-        mr5 mr5Var = or5.b;
-        d = new t53(0L, de9.e);
-        String str = mhc.a;
-        e = "0";
-        f = "1";
+    public final t53 clone() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.b = this.b;
+        obj.c = this.c;
+        obj.d = this.d;
+        obj.e = this.e;
+        obj.f = this.f;
+        obj.g = this.g;
+        obj.h = this.h;
+        obj.i = this.i;
+        obj.j = this.j;
+        obj.k = this.k;
+        obj.l = this.l;
+        obj.m = this.m;
+        return obj;
     }
 
-    public t53(long j, List list) {
-        this.a = or5.w(c, list);
-        this.b = j;
+    public final void b(boolean z, float f, float f2, float f3, int i, float f4, float f5, float f6, float f7, float f8, float f9, float f10, boolean z2) {
+        this.a = z;
+        this.b = f;
+        this.c = f2;
+        this.f = f4;
+        this.g = f3;
+        this.i = i;
+        while (true) {
+            int i2 = this.i;
+            if (i2 >= 0) {
+                break;
+            }
+            this.i = i2 + 360;
+        }
+        while (true) {
+            int i3 = this.i;
+            if (i3 >= 360) {
+                this.i = i3 - 360;
+            } else {
+                this.j = f7;
+                this.k = f8;
+                this.d = f9;
+                this.e = f10;
+                this.l = f5;
+                this.m = f6;
+                this.h = z2;
+                return;
+            }
+        }
     }
 }

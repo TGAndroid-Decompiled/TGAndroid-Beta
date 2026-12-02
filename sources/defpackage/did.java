@@ -1,41 +1,32 @@
 package defpackage;
 
-import java.util.Set;
-public abstract class did extends u9d implements Set, j$.util.Set {
-    public transient dhd n;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class did extends c4 {
+    public static final Parcelable.Creator<did> CREATOR = new egd((byte) 18);
+    public final String a;
 
-    @Override
+    public did(String str) {
+        v2f.h(str);
+        this.a = str;
+    }
+
     public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
+        if (!(obj instanceof did)) {
+            return false;
         }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+        return this.a.equals(((did) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
     @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
-        }
-        return i2;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.l(parcel, 1, this.a);
+        w4f.s(parcel, r);
     }
 }

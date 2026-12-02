@@ -1,12 +1,18 @@
 package defpackage;
+public final class ota {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public int j;
+    public final pta k;
 
-import android.view.ViewGroup;
-public abstract class ota {
-    public boolean a;
-
-    public abstract void a(ViewGroup viewGroup);
-
-    public abstract void b(rd0 rd0Var, ViewGroup viewGroup);
-
-    public abstract void c(ViewGroup viewGroup);
+    public ota(pta ptaVar) {
+        this.k = ptaVar;
+    }
 }

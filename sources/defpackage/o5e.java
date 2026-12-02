@@ -1,17 +1,10 @@
 package defpackage;
-public final class o5e implements hv7 {
-    public static final o5e a = new Object();
+public final class o5e {
+    public final fud a;
+    public final p5e b;
 
-    static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public o5e(fud fudVar, String str, Object[] objArr) {
+        this.a = fudVar;
+        this.b = new p5e(fudVar.getClass(), str, objArr);
     }
 }

@@ -1,38 +1,37 @@
 package defpackage;
 
+import android.os.Build;
 import android.view.View;
-import java.util.ArrayList;
-public final class bnc implements View.OnAttachStateChangeListener {
-    @Override
-    public final void onViewAttachedToWindow(View view) {
-        anc a;
-        cnc cncVar = (cnc) view.getTag(2131296699);
-        if (cncVar != null && (a = k8f.a(view, cncVar)) != null) {
-            ArrayList arrayList = cncVar.a;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((ld9) a.a.b).add((a15) obj);
-            }
-        }
+import android.view.WindowInsets;
+import java.util.WeakHashMap;
+public final class bnc implements View.OnApplyWindowInsetsListener {
+    public e9d a = null;
+    public final View b;
+    public final lw7 c;
+
+    public bnc(View view, lw7 lw7Var) {
+        this.b = view;
+        this.c = lw7Var;
     }
 
     @Override
-    public final void onViewDetachedFromWindow(View view) {
-        anc ancVar;
-        cnc cncVar = (cnc) view.getTag(2131296699);
-        if (cncVar != null && (ancVar = cncVar.b) != null) {
-            ArrayList arrayList = cncVar.a;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((ld9) ancVar.a.b).remove((a15) obj);
+    public WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        e9d h = e9d.h(view, windowInsets);
+        int i = Build.VERSION.SDK_INT;
+        lw7 lw7Var = this.c;
+        if (i < 30) {
+            cnc.a(windowInsets, this.b);
+            if (h.equals(this.a)) {
+                return lw7Var.p0(view, h).g();
             }
-            cncVar.b = null;
         }
+        this.a = h;
+        e9d p0 = lw7Var.p0(view, h);
+        if (i >= 30) {
+            return p0.g();
+        }
+        WeakHashMap weakHashMap = knc.a;
+        anc.c(view);
+        return p0.g();
     }
 }

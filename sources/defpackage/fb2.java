@@ -1,68 +1,96 @@
 package defpackage;
 
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
-public final class fb2 implements dub {
-    public final byte a;
+public final class fb2 extends k06 {
+    public final Context x;
+    public final jb2 y;
 
-    public fb2(e eVar, byte b) {
-        this.a = b;
+    public fb2(jb2 jb2Var, Context context, TLRPC.Chat chat, Context context2) {
+        super(context, chat);
+        this.y = jb2Var;
+        this.x = context2;
     }
 
     @Override
-    public final void a(float f) {
-        byte b = this.a;
-    }
+    public final boolean a(final boolean z, i06 i06Var) {
+        TLRPC.ChatFull chatFull;
+        int i;
+        String str;
+        stb stbVar;
+        jb2 jb2Var = this.y;
+        if (!jb2Var.W || (chatFull = jb2Var.Z) == null || (i = chatFull.invitesCount) == 0) {
+            return true;
+        }
+        if (jb2Var.b0) {
+            if (z) {
+                str = "ApproveNewMembersEnableForLinksChannel";
+            } else {
+                str = "ApproveNewMembersDisableForLinksChannel";
+            }
+        } else if (z) {
+            str = "ApproveNewMembersEnableForLinks";
+        } else {
+            str = "ApproveNewMembersDisableForLinks";
+        }
+        Context context = this.x;
+        stbVar = ((e) jb2Var).resourceProvider;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar, context);
+        String M0 = pf6.M0(2131754189, null);
+        pd pdVar = alertDialog$Builder.a;
+        pdVar.S = M0;
+        pdVar.U = ol.T2(pf6.G(i, str, new Object[0]));
+        alertDialog$Builder.j(pf6.M0(2131754191, null), new md(this) {
+            public final fb2 b;
 
-    @Override
-    public final void b() {
-        byte b = this.a;
-    }
+            {
+                this.b = this;
+            }
 
-    private final void c() {
-    }
+            @Override
+            public final void n(pd pdVar2, int i2) {
+                byte b = r3;
+                boolean z2 = z;
+                fb2 fb2Var = this.b;
+                switch (b) {
+                    case 0:
+                        fb2Var.setJoinRequest(z2);
+                        fb2Var.y.X = true;
+                        return;
+                    default:
+                        fb2Var.setJoinRequest(z2);
+                        fb2Var.y.X = false;
+                        return;
+                }
+            }
+        });
+        alertDialog$Builder.g(pf6.M0(2131754190, null), new md(this) {
+            public final fb2 b;
 
-    private final void d() {
-    }
+            {
+                this.b = this;
+            }
 
-    private final void e() {
-    }
-
-    private final void f() {
-    }
-
-    private final void g() {
-    }
-
-    private final void h() {
-    }
-
-    private final void i() {
-    }
-
-    private final void j() {
-    }
-
-    private final void k(float f) {
-    }
-
-    private final void l(float f) {
-    }
-
-    private final void m(float f) {
-    }
-
-    private final void n(float f) {
-    }
-
-    private final void o(float f) {
-    }
-
-    private final void p(float f) {
-    }
-
-    private final void q(float f) {
-    }
-
-    private final void r(float f) {
+            @Override
+            public final void n(pd pdVar2, int i2) {
+                byte b = r3;
+                boolean z2 = z;
+                fb2 fb2Var = this.b;
+                switch (b) {
+                    case 0:
+                        fb2Var.setJoinRequest(z2);
+                        fb2Var.y.X = true;
+                        return;
+                    default:
+                        fb2Var.setJoinRequest(z2);
+                        fb2Var.y.X = false;
+                        return;
+                }
+            }
+        });
+        jb2Var.showDialog(pdVar);
+        return false;
     }
 }

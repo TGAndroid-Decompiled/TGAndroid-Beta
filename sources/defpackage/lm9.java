@@ -1,348 +1,385 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.TextView;
+import android.view.ViewParent;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.StickersActivity;
-import org.telegram.ui.ThemeActivity;
-public final class lm9 implements vhc {
-    public final byte a;
-    public final Object b;
+import org.telegram.tgnet.tl.TL_keyboard;
+public final class lm9 {
+    public final v59 a;
+    public boolean e;
+    public boolean f;
+    public final ArrayDeque b = new ArrayDeque();
+    public final ArrayDeque c = new ArrayDeque();
+    public final ua9 g = new ua9(this, (byte) 12);
+    public km9 d = b();
 
-    public lm9(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public lm9(v59 v59Var) {
+        this.a = v59Var;
     }
 
-    @Override
-    public final void a(Object obj) {
-        float f;
-        float f2;
-        String K;
-        String concat;
-        String str;
-        CharSequence V;
-        qec qecVar;
-        byte b = this.a;
-        float f3 = -0.07f;
-        byte b2 = 24;
-        float f4 = 0.25f;
-        TLRPC.User user = null;
-        TL_account.TL_birthday tL_birthday = null;
-        boolean z = false;
-        int i = 0;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                in9 in9Var = (in9) obj2;
-                String str2 = (String) obj;
-                if (!TextUtils.isEmpty(str2)) {
-                    TL_iv.pageBlockMath pageblockmath = new TL_iv.pageBlockMath();
-                    pageblockmath.source = str2;
-                    in9Var.T1(pageblockmath);
-                    return;
+    public static void e(TL_iv.PageBlock pageBlock) {
+        if (pageBlock != null) {
+            if (pageBlock.text == null) {
+                pageBlock.text = new TL_iv.textEmpty();
+            }
+            if (pageBlock.caption == null) {
+                TL_iv.PageCaption pageCaption = new TL_iv.PageCaption();
+                pageCaption.text = new TL_iv.textEmpty();
+                pageCaption.credit = new TL_iv.textEmpty();
+                pageBlock.caption = pageCaption;
+            }
+            int i = 0;
+            if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
+                TL_iv.pageBlockBlockquote pageblockblockquote = (TL_iv.pageBlockBlockquote) pageBlock;
+                if (pageblockblockquote.caption == null) {
+                    pageblockblockquote.caption = new TL_iv.textEmpty();
                 }
-                return;
-            case 1:
-                xu9 xu9Var = (xu9) obj2;
-                if (((Boolean) obj).booleanValue() && !xu9Var.w) {
-                    xu9Var.n = true;
-                    xu9Var.R = true;
-                    xu9Var.E(false);
-                    cd6.N = xu9Var;
-                    xu9Var.S = NativeInstance.createVideoCapturer(xu9Var.Q, xu9Var.R ? 1 : 0);
-                    xu9Var.M();
-                    xu9Var.I();
-                    xu9Var.n();
-                    or7.f(xu9Var.e).k(176, Long.valueOf(xu9Var.f.id));
-                    return;
+            } else if (pageBlock instanceof TL_iv.pageBlockBlockquoteBlocks) {
+                TL_iv.pageBlockBlockquoteBlocks pageblockblockquoteblocks = (TL_iv.pageBlockBlockquoteBlocks) pageBlock;
+                ArrayList<TL_iv.PageBlock> arrayList = pageblockblockquoteblocks.blocks;
+                if (arrayList == null) {
+                    arrayList = new ArrayList<>();
+                    pageblockblockquoteblocks.blocks = arrayList;
                 }
-                return;
-            case 2:
-                ohc ohcVar = (ohc) obj2;
-                Bitmap bitmap = (Bitmap) obj;
-                ColorMatrix colorMatrix = new ColorMatrix();
-                if (etb.I.o()) {
-                    f4 = 0.04f;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    TL_iv.PageBlock pageBlock2 = arrayList.get(i2);
+                    i2++;
+                    e(pageBlock2);
                 }
-                gl.i(colorMatrix, f4);
-                if (etb.I.o()) {
-                    f = -0.04f;
-                } else {
-                    f = -0.07f;
+                if (pageblockblockquoteblocks.caption == null) {
+                    pageblockblockquoteblocks.caption = new TL_iv.textEmpty();
                 }
-                gl.h(colorMatrix, f);
-                Bitmap l = gl.l(bitmap, colorMatrix);
-                l.setHasAlpha(false);
-                ColorMatrix colorMatrix2 = new ColorMatrix();
-                if (etb.I.o()) {
-                    f2 = 2.0f;
-                } else {
-                    f2 = 3.0f;
+            } else if (pageBlock instanceof TL_iv.pageBlockPullquote) {
+                TL_iv.pageBlockPullquote pageblockpullquote = (TL_iv.pageBlockPullquote) pageBlock;
+                if (pageblockpullquote.caption == null) {
+                    pageblockpullquote.caption = new TL_iv.textEmpty();
                 }
-                colorMatrix2.setSaturation(f2);
-                if (!etb.I.o()) {
-                    if (etb.I.o()) {
-                        f3 = -0.2f;
-                    }
-                    gl.h(colorMatrix2, f3);
+            }
+            if (pageBlock instanceof TL_iv.pageBlockPreformatted) {
+                TL_iv.pageBlockPreformatted pageblockpreformatted = (TL_iv.pageBlockPreformatted) pageBlock;
+                if (pageblockpreformatted.language == null) {
+                    pageblockpreformatted.language = "";
                 }
-                Bitmap l2 = gl.l(bitmap, colorMatrix2);
-                l2.setHasAlpha(false);
-                bitmap.recycle();
-                ohcVar.a(l, l2);
-                return;
-            case 3:
-                m6a m6aVar = (m6a) obj2;
-                Long l3 = (Long) obj;
-                m6aVar.u2 = false;
-                if (l3 != null) {
-                    user = fg7.s1(m6aVar.a).X1(l3);
+            } else if (pageBlock instanceof TL_iv.pageBlockMath) {
+                TL_iv.pageBlockMath pageblockmath = (TL_iv.pageBlockMath) pageBlock;
+                if (pageblockmath.source == null) {
+                    pageblockmath.source = "";
                 }
-                m6aVar.t2 = user;
-                if (user == null) {
-                    z = true;
+            } else if (pageBlock instanceof TL_iv.pageBlockMap) {
+                TL_iv.pageBlockMap pageblockmap = (TL_iv.pageBlockMap) pageBlock;
+                if (pageblockmap.geo == null) {
+                    pageblockmap.geo = new TLRPC.TL_geoPointEmpty();
                 }
-                m6aVar.v2 = z;
-                if (user != null) {
-                    m6aVar.W0();
-                    return;
+            } else if (pageBlock instanceof TL_iv.pageBlockTable) {
+                TL_iv.pageBlockTable pageblocktable = (TL_iv.pageBlockTable) pageBlock;
+                if (pageblocktable.title == null) {
+                    pageblocktable.title = new TL_iv.textEmpty();
                 }
-                return;
-            case 4:
-                HashMap hashMap = ((j7a) obj2).r;
-                hashMap.clear();
-                hashMap.putAll((HashMap) obj);
-                return;
-            case 5:
-                v8a v8aVar = (v8a) obj;
-                c9a c9aVar = ((z8a) obj2).e;
-                while (true) {
-                    ArrayList arrayList = c9aVar.H;
-                    if (i < arrayList.size()) {
-                        if (v8aVar != arrayList.get(i)) {
-                            ((v8a) arrayList.get(i)).getClass();
+                ArrayList<TL_iv.pageTableRow> arrayList2 = pageblocktable.rows;
+                if (arrayList2 == null) {
+                    arrayList2 = new ArrayList<>();
+                    pageblocktable.rows = arrayList2;
+                }
+                int size2 = arrayList2.size();
+                int i3 = 0;
+                while (i3 < size2) {
+                    TL_iv.pageTableRow pagetablerow = arrayList2.get(i3);
+                    i3++;
+                    TL_iv.pageTableRow pagetablerow2 = pagetablerow;
+                    if (pagetablerow2 != null) {
+                        ArrayList<TL_iv.pageTableCell> arrayList3 = pagetablerow2.cells;
+                        if (arrayList3 == null) {
+                            arrayList3 = new ArrayList<>();
+                            pagetablerow2.cells = arrayList3;
                         }
-                        i++;
-                    } else {
-                        return;
-                    }
-                }
-            case 6:
-                jn0.j(((w9a) obj2).getContext(), (TLRPC.TL_error) obj);
-                return;
-            case 7:
-                fwa fwaVar = (fwa) obj2;
-                Integer num = (Integer) obj;
-                fwaVar.Z1.g();
-                fwaVar.b2.O(true);
-                return;
-            case 8:
-                iya iyaVar = (iya) obj2;
-                iyaVar.s = new Matrix();
-                iyaVar.w = new Matrix();
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader = new BitmapShader((Bitmap) obj, tileMode, tileMode);
-                iyaVar.r = bitmapShader;
-                Paint paint = iyaVar.c;
-                paint.setShader(bitmapShader);
-                ColorMatrix colorMatrix3 = new ColorMatrix();
-                gl.i(colorMatrix3, 0.25f);
-                paint.setColorFilter(new ColorMatrixColorFilter(colorMatrix3));
-                return;
-            case 9:
-                e0b e0bVar = (e0b) obj2;
-                Boolean bool = (Boolean) obj;
-                boolean e = mb6.e(131072);
-                if (e0bVar.e != e) {
-                    e0bVar.e = e;
-                    e0bVar.invalidate();
-                    return;
-                }
-                return;
-            case 10:
-                ((j2b) obj2).T((TL_stars.StarGifts) obj);
-                return;
-            case 11:
-                ((Boolean) obj).getClass();
-                ((yx0) obj2).dismiss();
-                return;
-            case 12:
-                TextView textView = (TextView) obj2;
-                TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
-                if (starGift != null) {
-                    boolean z2 = starGift instanceof TL_stars.TL_starGiftUnique;
-                    int i2 = starGift.availability_remains;
-                    if (z2) {
-                        if (i2 <= 0) {
-                            concat = ue6.H(',', "Gift2QuantityIssuedNone", starGift.availability_total);
-                        } else {
-                            concat = ue6.H(',', "Gift2QuantityIssued1", starGift.availability_issued).concat(ue6.H(',', "Gift2QuantityIssued2", starGift.availability_total));
+                        int size3 = arrayList3.size();
+                        int i4 = 0;
+                        while (i4 < size3) {
+                            TL_iv.pageTableCell pagetablecell = arrayList3.get(i4);
+                            i4++;
+                            TL_iv.pageTableCell pagetablecell2 = pagetablecell;
+                            if (pagetablecell2 != null && pagetablecell2.text == null) {
+                                pagetablecell2.text = new TL_iv.textEmpty();
+                            }
                         }
-                        textView.setText(concat);
-                        return;
                     }
-                    int i3 = starGift.availability_total;
-                    if (i2 <= 0) {
-                        K = ue6.H(',', "Gift2Availability2ValueNone", i3);
-                    } else {
-                        K = ue6.K("Gift2Availability4Value", i2, ',', ue6.E(i3, ','));
+                }
+            } else if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
+                TL_iv.pageBlockButtonRow pageblockbuttonrow = (TL_iv.pageBlockButtonRow) pageBlock;
+                ArrayList<TL_keyboard.PageButton> arrayList4 = pageblockbuttonrow.buttons;
+                if (arrayList4 == null) {
+                    arrayList4 = new ArrayList<>();
+                    pageblockbuttonrow.buttons = arrayList4;
+                }
+                int size4 = arrayList4.size();
+                while (i < size4) {
+                    TL_keyboard.PageButton pageButton = arrayList4.get(i);
+                    i++;
+                    TL_keyboard.PageButton pageButton2 = pageButton;
+                    if (pageButton2 != null && pageButton2.text == null) {
+                        pageButton2.text = new TL_iv.textEmpty();
                     }
-                    textView.setText(K);
-                    return;
                 }
-                return;
-            case 13:
-                ((StickersActivity) obj2).q0((View) obj);
-                return;
-            case 14:
-                dcb dcbVar = (dcb) obj2;
-                TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj;
-                dcbVar.p = true;
-                if (storyItem != null && (str = storyItem.caption) != null) {
-                    dcbVar.m = true;
-                    dcbVar.l = str;
-                    dcbVar.f = TextUtils.isEmpty(str);
-                    View view = dcbVar.r;
-                    if (view != null) {
-                        view.invalidate();
-                    }
-                    Runnable runnable = dcbVar.s;
-                    if (runnable != null) {
-                        runnable.run();
-                        return;
-                    }
-                    return;
+            } else if (pageBlock instanceof TL_iv.pageBlockCollage) {
+                TL_iv.pageBlockCollage pageblockcollage = (TL_iv.pageBlockCollage) pageBlock;
+                ArrayList<TL_iv.PageBlock> arrayList5 = pageblockcollage.items;
+                if (arrayList5 == null) {
+                    arrayList5 = new ArrayList<>();
+                    pageblockcollage.items = arrayList5;
                 }
-                return;
-            case 15:
-                mdb mdbVar = (mdb) obj2;
-                mdbVar.n = (Bitmap) obj;
-                Paint paint2 = new Paint(1);
-                mdbVar.s = paint2;
-                Bitmap bitmap2 = mdbVar.n;
-                Shader.TileMode tileMode2 = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader2 = new BitmapShader(bitmap2, tileMode2, tileMode2);
-                mdbVar.r = bitmapShader2;
-                paint2.setShader(bitmapShader2);
-                ColorMatrix colorMatrix4 = new ColorMatrix();
-                if (etb.I.o()) {
-                    f4 = 0.08f;
+                int size5 = arrayList5.size();
+                while (i < size5) {
+                    TL_iv.PageBlock pageBlock3 = arrayList5.get(i);
+                    i++;
+                    e(pageBlock3);
                 }
-                gl.i(colorMatrix4, f4);
-                if (etb.I.o()) {
-                    f3 = -0.02f;
+            } else if (pageBlock instanceof TL_iv.pageBlockSlideshow) {
+                TL_iv.pageBlockSlideshow pageblockslideshow = (TL_iv.pageBlockSlideshow) pageBlock;
+                ArrayList<TL_iv.PageBlock> arrayList6 = pageblockslideshow.items;
+                if (arrayList6 == null) {
+                    arrayList6 = new ArrayList<>();
+                    pageblockslideshow.items = arrayList6;
                 }
-                gl.h(colorMatrix4, f3);
-                mdbVar.s.setColorFilter(new ColorMatrixColorFilter(colorMatrix4));
-                mdbVar.w = new Matrix();
-                return;
-            case 16:
-                tdb tdbVar = (tdb) obj2;
-                k96 k96Var = (k96) obj;
-                if (k96Var == null) {
-                    tdbVar.U0();
-                    return;
+                int size6 = arrayList6.size();
+                while (i < size6) {
+                    TL_iv.PageBlock pageBlock4 = arrayList6.get(i);
+                    i++;
+                    e(pageBlock4);
                 }
-                tdbVar.f2 = k96Var.e;
-                tdbVar.e2 = k96Var.f;
-                return;
-            case 17:
-                ((peb) obj2).n.a0.x1 = ((Integer) obj).intValue();
-                return;
-            case 18:
-                ((vfb) obj2).h((vhc) obj);
-                return;
-            case 19:
-                yjb yjbVar = (yjb) obj2;
-                TL_account.TL_birthday tL_birthday2 = (TL_account.TL_birthday) obj;
-                TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
-                updatebirthday.flags |= 1;
-                updatebirthday.birthday = tL_birthday2;
-                int i4 = yjbVar.a;
-                TLRPC.UserFull Y1 = fg7.s1(i4).Y1(dgc.h(i4).e());
-                if (Y1 != null) {
-                    tL_birthday = Y1.birthday;
-                    Y1.flags2 |= 32;
-                    Y1.birthday = tL_birthday2;
-                    vi7.a0(i4).l2(Y1, false);
-                }
-                ConnectionsManager.getInstance(i4).sendRequest(updatebirthday, new es8(yjbVar, Y1, tL_birthday, (byte) 24), 1024);
-                fg7.s1(i4).j2();
-                fg7.s1(i4).v4(0L, "BIRTHDAY_SETUP");
-                or7.f(i4).k(108, new Object[0]);
-                return;
-            case 20:
-                ((ThemeActivity) obj2).B0((TL_account.contentSettings) obj);
-                return;
-            case 21:
-                ((vr1) obj2).E(((Integer) obj).intValue());
-                return;
-            case 22:
-                ((y4c) obj2).Y = (TL_stories.TL_premium_boostsStatus) obj;
-                return;
-            case 23:
-                vec vecVar = (vec) obj2;
-                vecVar.g3.R(vecVar.U((View) obj), vecVar.k3);
-                return;
-            case 24:
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
-                ((vpc) obj2).v(true);
-                return;
-            case 25:
-                ((VoIPService) obj2).lambda$onStartCommand$1((Boolean) obj);
-                return;
-            case 26:
-                ((btc) ((e4d) obj2).e).m(obj);
-                return;
-            case 27:
-                gl.d3(new olc((iyc) obj2, (TLRPC.UserFull) obj, (byte) 26));
-                return;
-            case 28:
-                myc mycVar = (myc) obj2;
-                if (((Integer) obj).intValue() == 0) {
-                    b2 = 12;
-                }
-                if (mycVar.a != b2) {
-                    mycVar.a = b2;
-                    mycVar.Z(mycVar.getParentActivity());
-                    mycVar.d0();
-                    t96 t96Var = mycVar.h;
-                    if (mycVar.s != null) {
-                        V = ue6.V(null, null, 2131742730, Integer.valueOf(b2));
-                    } else {
-                        V = ue6.V(null, null, 2131742728, Integer.valueOf(b2));
-                    }
-                    t96Var.setText(V);
-                    return;
-                }
-                return;
-            default:
-                b3d b3dVar = (b3d) obj2;
-                b3dVar.r = ((ArrayList) obj).size();
-                va vaVar = b3dVar.a;
-                if (vaVar != null && (qecVar = vaVar.g3) != null && vaVar.H) {
-                    qecVar.O(true);
-                    return;
-                }
-                return;
+            }
         }
+    }
+
+    public final void a(defpackage.km9 r17) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lm9.a(km9):void");
+    }
+
+    public final km9 b() {
+        im9 im9Var;
+        uk9 uk9Var;
+        int i;
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        jm9[] jm9VarArr;
+        v59 v59Var = this.a;
+        ArrayList arrayList3 = ((yn9) v59Var.b).t3;
+        HashMap hashMap = new HashMap();
+        km9 km9Var = this.d;
+        if (km9Var != null) {
+            for (jm9 jm9Var : km9Var.a) {
+                hashMap.put(Long.valueOf(jm9Var.a), jm9Var);
+            }
+        }
+        jm9[] jm9VarArr2 = new jm9[arrayList3.size()];
+        int i2 = 0;
+        while (i2 < arrayList3.size()) {
+            jl0 jl0Var = (jl0) arrayList3.get(i2);
+            TL_iv.PageBlock pageBlock = jl0Var.b;
+            ArrayList arrayList4 = jl0Var.k;
+            e(pageBlock);
+            SerializedData serializedData = new SerializedData(pageBlock.getObjectSize());
+            pageBlock.serializeToStream(serializedData);
+            byte[] byteArray = serializedData.toByteArray();
+            serializedData.cleanup();
+            jm9 jm9Var2 = (jm9) hashMap.get(Long.valueOf(jl0Var.a));
+            if (jm9Var2 != null && jm9Var2.c == jl0Var.c && jm9Var2.d == jl0Var.d && jm9Var2.e == jl0Var.e && jm9Var2.f == jl0Var.f && jm9Var2.g == jl0Var.i && jm9Var2.h == jl0Var.g) {
+                ArrayList arrayList5 = jm9Var2.i;
+                ArrayList arrayList6 = jl0Var.h;
+                if (arrayList5 != arrayList6) {
+                    if (arrayList5 != null && arrayList6 != null && arrayList5.size() == arrayList6.size()) {
+                        for (int i3 = 0; i3 < arrayList5.size(); i3++) {
+                            if (arrayList5.get(i3) != arrayList6.get(i3)) {
+                                break;
+                            }
+                        }
+                    }
+                }
+                if (jm9Var2.j.equals(arrayList4) && Arrays.equals(jm9Var2.b, byteArray)) {
+                    jm9VarArr2[i2] = jm9Var2;
+                    arrayList = arrayList3;
+                    i2++;
+                    arrayList3 = arrayList;
+                }
+            }
+            long j = jl0Var.a;
+            int i4 = jl0Var.c;
+            int i5 = jl0Var.d;
+            boolean z = jl0Var.e;
+            boolean z2 = jl0Var.f;
+            boolean z3 = jl0Var.i;
+            arrayList = arrayList3;
+            n47 n47Var = jl0Var.g;
+            if (jl0Var.h != null) {
+                arrayList2 = new ArrayList(jl0Var.h);
+            } else {
+                arrayList2 = null;
+            }
+            jm9VarArr2[i2] = new jm9(j, byteArray, i4, i5, z, z2, z3, n47Var, arrayList2, new ArrayList(arrayList4));
+            i2++;
+            arrayList3 = arrayList;
+        }
+        View findFocus = ((yn9) v59Var.b).findFocus();
+        if (findFocus instanceof nl9) {
+            nl9 nl9Var = (nl9) findFocus;
+            int selectionStart = nl9Var.getSelectionStart();
+            int selectionEnd = nl9Var.getSelectionEnd();
+            hr9 X2 = yn9.X2(nl9Var);
+            if (X2 != null && X2.getRow() != null) {
+                if (nl9Var == X2.getTitleEditText()) {
+                    im9Var = new im9(0, selectionStart, selectionEnd, X2.getRow().a);
+                } else {
+                    kr9 q = X2.q(nl9Var);
+                    if (q != null) {
+                        i = X2.l(q.b);
+                    } else {
+                        i = -1;
+                    }
+                    im9Var = new im9(i, selectionStart, selectionEnd, X2.getRow().a);
+                }
+            } else {
+                if (nl9Var instanceof uk9) {
+                    uk9Var = (uk9) nl9Var;
+                } else {
+                    ViewParent parent = nl9Var.getParent();
+                    while (true) {
+                        if (parent != null) {
+                            if (parent instanceof uk9) {
+                                uk9Var = (uk9) parent;
+                                break;
+                            }
+                            parent = parent.getParent();
+                        } else {
+                            uk9Var = null;
+                            break;
+                        }
+                    }
+                }
+                if (uk9Var != null && uk9Var.getRow() != null) {
+                    im9Var = new im9(-1, selectionStart, selectionEnd, uk9Var.getRow().a);
+                } else {
+                    while (nl9Var != 0 && !(nl9Var instanceof ur9)) {
+                        ViewParent parent2 = nl9Var.getParent();
+                        if (parent2 instanceof View) {
+                            nl9Var = (View) parent2;
+                        } else {
+                            nl9Var = 0;
+                        }
+                    }
+                    if (nl9Var instanceof ur9) {
+                        ur9 ur9Var = (ur9) nl9Var;
+                        if (ur9Var.getRow() != null) {
+                            im9Var = new im9(-1, selectionStart, selectionEnd, ur9Var.getRow().a);
+                        }
+                    }
+                }
+            }
+            return new km9(jm9VarArr2, im9Var);
+        }
+        im9Var = im9.e;
+        return new km9(jm9VarArr2, im9Var);
+    }
+
+    public final void c() {
+        ol.r(this.g);
+        if (this.e && !this.f) {
+            km9 b = b();
+            this.e = false;
+            km9 km9Var = this.d;
+            if (km9Var != null) {
+                jm9[] jm9VarArr = km9Var.a;
+                jm9[] jm9VarArr2 = b.a;
+                if (jm9VarArr.length == jm9VarArr2.length) {
+                    for (int i = 0; i < jm9VarArr.length; i++) {
+                        if (jm9VarArr[i] == jm9VarArr2[i]) {
+                        }
+                    }
+                    return;
+                }
+            }
+            km9 km9Var2 = this.d;
+            ArrayDeque arrayDeque = this.b;
+            arrayDeque.addLast(km9Var2);
+            while (arrayDeque.size() > 150) {
+                arrayDeque.removeFirst();
+            }
+            this.c.clear();
+            this.d = b;
+            ((yn9) this.a.b).p3.L();
+        }
+    }
+
+    public final void d() {
+        ol.r(this.g);
+        c();
+    }
+
+    public final void f(int i, int i2) {
+        if (!this.f) {
+            if (i <= 16 && i2 <= 16) {
+                return;
+            }
+            d();
+        }
+    }
+
+    public final void g() {
+        if (this.f) {
+            return;
+        }
+        this.e = true;
+        ua9 ua9Var = this.g;
+        ol.r(ua9Var);
+        ol.e3(ua9Var, 800L);
+        ((yn9) this.a.b).p3.L();
+    }
+
+    public final void h() {
+        if (this.f) {
+            return;
+        }
+        ol.r(this.g);
+        this.e = true;
+        c();
+    }
+
+    public final void i() {
+        d();
+        ArrayDeque arrayDeque = this.c;
+        if (arrayDeque.isEmpty()) {
+            return;
+        }
+        this.b.addLast(this.d);
+        km9 km9Var = (km9) arrayDeque.removeLast();
+        this.d = km9Var;
+        a(km9Var);
+    }
+
+    public final void j() {
+        ol.r(this.g);
+        this.b.clear();
+        this.c.clear();
+        this.d = b();
+        this.e = false;
+        ((yn9) this.a.b).p3.L();
+    }
+
+    public final void k() {
+        d();
+        ArrayDeque arrayDeque = this.b;
+        if (arrayDeque.isEmpty()) {
+            return;
+        }
+        this.c.addLast(this.d);
+        km9 km9Var = (km9) arrayDeque.removeLast();
+        this.d = km9Var;
+        a(km9Var);
     }
 }

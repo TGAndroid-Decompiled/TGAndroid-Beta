@@ -1,132 +1,238 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.SweepGradient;
+import android.os.SystemClock;
 import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-public final class kc extends View implements xsb {
-    public final ImageReceiver a;
-    public final String b;
-    public final String c;
-    public final TextPaint d;
-    public StaticLayout e;
-    public float f;
-    public float h;
-    public final TextPaint n;
-    public StaticLayout r;
-    public float s;
-    public float w;
-    public final atb x;
+import java.util.ArrayList;
+import java.util.Random;
+public final class kc {
+    public float[] D;
+    public float[] E;
+    public float[] F;
+    public int G;
+    public long I;
+    public final dy1 a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public final tm e;
+    public final tm f;
+    public long g;
+    public LinearGradient r;
+    public SweepGradient s;
+    public int u;
+    public final Paint h = new Paint(1);
+    private final Path i = new Path();
+    public final Paint j = new Paint(1);
+    public final Paint k = new Paint(1);
+    public final Paint l = new Paint(1);
+    public final Paint m = new Paint(1);
+    public final Paint n = new Paint(1);
+    private final Path o = new Path();
+    public final RectF p = new RectF();
+    public final Matrix q = new Matrix();
+    public float t = -1.0f;
+    public final float[] v = new float[3];
+    public final float[] w = new float[3];
+    public final float[] x = new float[3];
+    public final float[] y = new float[3];
+    public final long[] z = new long[3];
+    public final int[] A = new int[3];
+    public final boolean[] B = new boolean[3];
+    public final Random C = new Random(5905022);
+    public float H = -1.0f;
+    public float J = Float.NaN;
+    public float K = Float.NaN;
+    public final float[] L = new float[5];
+    public final float[] M = new float[5];
+    public final float[] N = new float[5];
+    public final float[] O = new float[5];
+    public final float[] P = new float[5];
+    public final ArrayList Q = new ArrayList();
 
-    public kc(android.content.Context r9, defpackage.rr6 r10, java.lang.String r11, int r12, defpackage.atb r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kc.<init>(android.content.Context, rr6, java.lang.String, int, atb):void");
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float paddingLeft = getPaddingLeft();
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(paddingLeft, (getMeasuredHeight() - gl.M(30.0f)) / 2.0f, gl.M(30.0f), gl.M(30.0f));
-        imageReceiver.h(canvas, null);
-        float M = paddingLeft + gl.M(30.0f) + gl.M(12.0f);
-        if (this.e != null) {
-            canvas.save();
-            canvas.translate(M - this.h, (getMeasuredHeight() - this.e.getHeight()) / 2.0f);
-            this.e.draw(canvas);
-            M = M + this.f + gl.M(6.0f);
-            canvas.restore();
+    public kc(dy1 dy1Var) {
+        this.a = dy1Var;
+        Random random = new Random(31249L);
+        float[] fArr = {-1.0f, 1.0f, -0.6f, 0.7f, -0.85f};
+        for (int i = 0; i < 5; i++) {
+            this.L[i] = random.nextFloat() * 2.0f;
+            this.M[i] = op8.e(random, 0.55f, 0.75f);
+            this.N[i] = fArr[i] * ol.M(random.nextInt(5) + 9);
+            this.O[i] = ol.M((random.nextFloat() * 1.4f) + 1.6f);
+            this.P[i] = ol.M(random.nextInt(6) + 6);
         }
-        if (this.r != null) {
-            canvas.save();
-            canvas.translate(M - this.w, gl.O(1.6f) + ((getMeasuredHeight() - this.r.getHeight()) / 2.0f));
-            this.r.draw(canvas);
-            canvas.restore();
+        this.e = new tm(dy1Var, 0L, 420L, j63.h);
+        this.f = new tm(dy1Var, 0L, 360L, j63.g);
+        this.i.moveTo(0.0f, -1.0f);
+        this.i.quadTo(0.2f, -0.2f, 1.0f, 0.0f);
+        this.i.quadTo(0.2f, 0.2f, 0.0f, 1.0f);
+        this.i.quadTo(-0.2f, 0.2f, -1.0f, 0.0f);
+        this.i.quadTo(-0.2f, -0.2f, 0.0f, -1.0f);
+        this.i.close();
+        Paint paint = this.k;
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        Paint paint2 = this.k;
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint2.setStrokeCap(cap);
+        this.m.setStyle(style);
+        this.m.setStrokeCap(cap);
+    }
+
+    public final void a(float f, int i) {
+        if (this.t == f && this.u == i) {
+            return;
         }
+        this.t = f;
+        this.u = i;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, f * 2.2f, 0.0f, new int[]{16777215, 16777215, 956301311, 16777215, 16777215}, new float[]{0.0f, 0.3f, 0.5f, 0.7f, 1.0f}, Shader.TileMode.REPEAT);
+        this.r = linearGradient;
+        this.j.setShader(linearGradient);
+        SweepGradient sweepGradient = new SweepGradient(0.0f, 0.0f, new int[]{9497855, 9497855, -1935871745, -421988097, -1}, new float[]{0.0f, 0.55f, 0.8f, 0.95f, 1.0f});
+        this.s = sweepGradient;
+        this.k.setShader(sweepGradient);
+        int f2 = lo2.f(0.55f, i, -6297345) & 16777215;
+        this.n.setShader(new RadialGradient(0.0f, 0.0f, f + ol.M(4.0f), new int[]{f2, Integer.MIN_VALUE | f2, f2}, new float[]{(f - ol.M(1.0f)) / (ol.M(4.0f) + f), (ol.M(0.5f) + f) / (f + ol.M(4.0f)), 1.0f}, Shader.TileMode.CLAMP));
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.I();
+    public final void b(android.graphics.Canvas r56, android.graphics.RectF r57, int r58, int r59) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kc.b(android.graphics.Canvas, android.graphics.RectF, int, int):void");
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.K();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
+    public final void c(Canvas canvas, RectF rectF, int i) {
         float f;
         float f2;
         float f3;
-        int size = (((View.MeasureSpec.getSize(i) - gl.M(30.0f)) - gl.M(12.0f)) - getPaddingLeft()) - getPaddingRight();
-        StaticLayout staticLayout = this.e;
-        if (staticLayout == null || staticLayout.getWidth() != size) {
-            TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-            String str = this.b;
-            TextPaint textPaint = this.d;
-            CharSequence ellipsize = TextUtils.ellipsize(str, textPaint, size, truncateAt);
-            int max = Math.max(0, size);
-            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-            StaticLayout staticLayout2 = new StaticLayout(ellipsize, textPaint, max, alignment, 1.0f, 0.0f, false);
-            this.e = staticLayout2;
-            int lineCount = staticLayout2.getLineCount();
-            float f4 = 0.0f;
-            if (lineCount > 0) {
-                f = this.e.getLineLeft(0);
-            } else {
-                f = 0.0f;
-            }
-            this.h = f;
-            if (this.e.getLineCount() > 0) {
-                f2 = this.e.getLineWidth(0);
-            } else {
-                f2 = 0.0f;
-            }
-            this.f = f2;
-            int M = size - ((int) (f2 + gl.M(8.0f)));
-            TextPaint textPaint2 = this.n;
-            StaticLayout staticLayout3 = new StaticLayout(TextUtils.ellipsize(this.c, textPaint2, M, truncateAt), textPaint2, Math.max(0, M), alignment, 1.0f, 0.0f, false);
-            this.r = staticLayout3;
-            if (staticLayout3.getLineCount() > 0) {
-                f3 = this.r.getLineLeft(0);
-            } else {
-                f3 = 0.0f;
-            }
-            this.w = f3;
-            if (this.r.getLineCount() > 0) {
-                f4 = this.r.getLineWidth(0);
-            }
-            this.s = f4;
+        float d = this.f.d(this.c);
+        if (d <= 0.003f) {
+            return;
         }
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            setMeasuredDimension((int) Math.min(gl.M(12.0f) + gl.M(30.0f) + getPaddingLeft() + this.f + gl.M(8.0f) + this.s + getPaddingRight(), View.MeasureSpec.getSize(i)), gl.M(48.0f));
-        } else if (View.MeasureSpec.getMode(i) == 1073741824) {
-            setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(48.0f));
+        float height = rectF.height() / 2.0f;
+        a(height, i);
+        float f4 = f();
+        canvas.save();
+        this.o.rewind();
+        this.o.addCircle(rectF.centerX(), rectF.centerY(), height, Path.Direction.CW);
+        canvas.clipPath(this.o);
+        canvas.translate(rectF.centerX(), rectF.centerY());
+        Matrix matrix = this.q;
+        matrix.reset();
+        float f5 = -height;
+        float f6 = 1.0f;
+        matrix.setTranslate((((f4 / 1.25f) % 1.0f) * 2.2f * height) + (1.1f * f5), 0.0f);
+        matrix.postRotate(-32.0f);
+        this.r.setLocalMatrix(matrix);
+        float f7 = 255.0f;
+        Paint paint = this.j;
+        paint.setAlpha((int) (d * 255.0f));
+        canvas.drawRect(f5, f5, height, height, paint);
+        int i2 = 0;
+        while (i2 < 5) {
+            float f8 = (this.L[i2] + f4) / this.M[i2];
+            int floor = (int) Math.floor(f8);
+            float f9 = f8 - floor;
+            float f10 = ((((104729 * i2) + (floor * 7919)) & 1023) / 1023.0f) - 0.5f;
+            float M = (ol.M(3.0f) * f10) + this.N[i2];
+            float x = z00.x(f9, height, 2.1f, 1.05f * f5);
+            float f11 = (x * (-0.848f)) - (M * 0.53f);
+            float f12 = (M * (-0.848f)) + (x * 0.53f);
+            float sin = ((float) Math.sin(f9 * 3.141592653589793d)) * d * 0.5f;
+            if (sin <= 0.01f) {
+                f = d;
+                f2 = f6;
+                f3 = f7;
+            } else {
+                float z = utb.z(f10, 0.3f, f6, this.O[i2]);
+                float f13 = this.P[i2];
+                int i3 = 0;
+                while (i3 < 4) {
+                    float f14 = i3 / 4.0f;
+                    int i4 = i3 + 1;
+                    float f15 = i4 / 4.0f;
+                    float f16 = f6;
+                    float f17 = f16 - f14;
+                    float f18 = f7;
+                    float max = Math.max(ol.M(0.5f), z * 0.55f * f17);
+                    Paint paint2 = this.m;
+                    paint2.setStrokeWidth(max);
+                    paint2.setColor(Color.argb((int) (sin * f18 * 0.55f * f17 * f17), 255, 255, 255));
+                    float f19 = f13 * (-0.848f);
+                    float f20 = f13 * 0.53f;
+                    float f21 = f12 - (f20 * f15);
+                    canvas.drawLine(f11 - (f19 * f14), f12 - (f14 * f20), f11 - (f19 * f15), f21, paint2);
+                    z = z;
+                    i3 = i4;
+                    f11 = f11;
+                    f12 = f12;
+                    d = d;
+                    f6 = f16;
+                    f7 = f18;
+                }
+                float f22 = f12;
+                f = d;
+                f2 = f6;
+                f3 = f7;
+                float f23 = z;
+                Paint paint3 = this.h;
+                paint3.setColor(-1);
+                paint3.setAlpha((int) (sin * f3));
+                canvas.save();
+                canvas.translate(f11, f22);
+                canvas.rotate(f9 * 30.0f);
+                canvas.scale(f23, f23);
+                canvas.drawPath(this.i, paint3);
+                canvas.restore();
+            }
+            i2++;
+            f6 = f2;
+            f7 = f3;
+            d = f;
+        }
+        canvas.restore();
+    }
+
+    public final void d() {
+        this.a.invalidate();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.Q;
+            if (i < arrayList.size()) {
+                ((View) arrayList.get(i)).invalidate();
+                i++;
+            } else {
+                return;
+            }
         }
     }
 
-    @Override
-    public final void updateColors() {
-        TextPaint textPaint = this.n;
-        try {
-            int v0 = etb.v0(etb.E8, this.x);
-            this.d.setColor(v0);
-            textPaint.setColor(v0);
-            textPaint.setAlpha(102);
-            invalidate();
-        } catch (Exception e) {
-            zd4.g(e, true);
+    public final void e(boolean z) {
+        long j;
+        if (this.c == z) {
+            return;
         }
+        this.c = z;
+        if (z) {
+            this.g = SystemClock.uptimeMillis();
+        }
+        if (z) {
+            j = 300;
+        } else {
+            j = 560;
+        }
+        this.f.g = j;
+        d();
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final float f() {
+        return ((float) (SystemClock.uptimeMillis() - this.g)) / 1000.0f;
     }
 }

@@ -1,36 +1,28 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class t14 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final w34 c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class t14 extends FrameLayout {
+    public final r44 a;
 
-    public t14(w34 w34Var, boolean z, byte b) {
-        this.a = b;
-        this.c = w34Var;
-        this.b = z;
+    public t14(r44 r44Var, Context context) {
+        super(context);
+        this.a = r44Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        w34 w34Var = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    w34Var.y.setVisibility(4);
-                    return;
-                }
-                return;
-            default:
-                if (!z) {
-                    w34Var.E.setVisibility(4);
-                    return;
-                }
-                return;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        r44 r44Var = this.a;
+        w14 w14Var = r44Var.p0;
+        if (view == r44Var.i0) {
+            canvas.save();
+            canvas.clipRect(0.0f, w14Var.getY() + w14Var.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
         }
+        return super.drawChild(canvas, view, j);
     }
 }

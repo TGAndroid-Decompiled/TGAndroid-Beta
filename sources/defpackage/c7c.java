@@ -1,16 +1,30 @@
 package defpackage;
-public interface c7c {
-    void a(long j, int i, int i2, int i3, b7c b7cVar);
 
-    void b(n28 n28Var, int i, int i2);
+import android.animation.ValueAnimator;
+public final class c7c implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final e7c b;
 
-    int c(f83 f83Var, int i, boolean z);
+    public c7c(e7c e7cVar, byte b) {
+        this.a = b;
+        this.b = e7cVar;
+    }
 
-    void d(long j);
-
-    void e(int i, n28 n28Var);
-
-    int f(f83 f83Var, int i, boolean z);
-
-    void g(jq4 jq4Var);
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        e7c e7cVar = this.b;
+        switch (b) {
+            case 0:
+                oo4 oo4Var = e7cVar.f;
+                oo4Var.setScaleX(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                oo4Var.setScaleY(Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                oo4Var.invalidate();
+                return;
+            default:
+                e7cVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                e7cVar.h();
+                return;
+        }
+    }
 }

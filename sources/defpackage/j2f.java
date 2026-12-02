@@ -1,21 +1,34 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class j2f extends c4 {
-    public static final Parcelable.Creator<j2f> CREATOR = new ase((byte) 5);
-    public int a;
-    public boolean b;
+import j$.util.Objects;
+public abstract class j2f {
+    public static boolean a(bc8 bc8Var, bc8 bc8Var2) {
+        if (bc8Var == null) {
+            if (bc8Var2 == null) {
+                return true;
+            }
+        } else if (bc8Var2 != null) {
+            String str = bc8Var.d;
+            String str2 = bc8Var2.d;
+            if (str == null && str2 == null) {
+                if (!Objects.equals(Objects.toString(bc8Var.a), Objects.toString(bc8Var2.a)) || !Objects.equals(bc8Var.c, bc8Var2.c) || !Boolean.valueOf(bc8Var.e).equals(Boolean.valueOf(bc8Var2.e)) || !Boolean.valueOf(bc8Var.f).equals(Boolean.valueOf(bc8Var2.f))) {
+                    return false;
+                }
+                return true;
+            }
+            return Objects.equals(str, str2);
+        }
+        return false;
+    }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        int i2 = this.a;
-        y3f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        boolean z = this.b;
-        y3f.q(parcel, 3, 4);
-        parcel.writeInt(z ? 1 : 0);
-        y3f.s(parcel, r);
+    public static int b(bc8 bc8Var) {
+        if (bc8Var == null) {
+            return 0;
+        }
+        String str = bc8Var.d;
+        if (str != null) {
+            return str.hashCode();
+        }
+        return Objects.hash(bc8Var.a, bc8Var.c, Boolean.valueOf(bc8Var.e), Boolean.valueOf(bc8Var.f));
     }
 }

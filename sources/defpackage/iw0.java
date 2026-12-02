@@ -1,34 +1,21 @@
 package defpackage;
-public final class iw0 implements c32, bx4, ed {
-    public final ix0 a;
 
-    public iw0(ix0 ix0Var) {
-        this.a = ix0Var;
+import android.webkit.WebView;
+public final class iw0 implements WebView.FindListener {
+    public final kw0 a;
+
+    public iw0(kw0 kw0Var) {
+        this.a = kw0Var;
     }
 
     @Override
-    public final void c(boolean z) {
-        ix0 ix0Var = this.a;
-        if (ix0Var.f0 && z) {
-            return;
+    public final void onFindResultReceived(int i, int i2, boolean z) {
+        kw0 kw0Var = this.a;
+        kw0Var.H = i;
+        kw0Var.I = i2;
+        Runnable runnable = kw0Var.J;
+        if (runnable != null) {
+            runnable.run();
         }
-        ix0Var.m(true);
-    }
-
-    @Override
-    public final Object j(Object obj) {
-        boolean z;
-        Void r1 = (Void) obj;
-        if (this.a.f.getKeyboardHeight() >= gl.M(20.0f)) {
-            z = true;
-        } else {
-            z = false;
-        }
-        return Boolean.valueOf(z);
-    }
-
-    @Override
-    public final void r(hd hdVar, int i) {
-        this.a.m(false);
     }
 }

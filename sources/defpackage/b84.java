@@ -1,4 +1,9 @@
 package defpackage;
-public final class b84 {
-    public final i84 a;
+
+import android.media.MediaDataSource;
+import android.media.MediaMetadataRetriever;
+public abstract class b84 {
+    public static void a(MediaMetadataRetriever mediaMetadataRetriever, MediaDataSource mediaDataSource) {
+        mediaMetadataRetriever.setDataSource(mediaDataSource);
+    }
 }

@@ -1,54 +1,159 @@
 package defpackage;
 
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class tz0 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final int c;
-    public final int d;
-    public final Object e;
-    public final Object f;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
+public final class tz0 implements omc {
+    public int a;
+    public boolean b;
+    public Object c;
+    public Object d;
 
-    public tz0(int i, TLRPC.User user, TLRPC.Document document, int i2, ku0 ku0Var) {
-        this.a = (byte) 9;
-        this.c = i;
-        this.b = user;
-        this.f = document;
-        this.d = i2;
-        this.e = ku0Var;
+    public tz0(PhotoViewer photoViewer) {
+        this.d = photoViewer;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tz0.run():void");
+    public final wda a(tfa tfaVar) {
+        wda wdaVar;
+        synchronized (this.c) {
+            int d = d();
+            wdaVar = new wda(d, tfaVar);
+            if (this.b) {
+                wdaVar.o();
+            } else {
+                ((bt) this.d).put(Integer.valueOf(d), wdaVar);
+            }
+        }
+        return wdaVar;
     }
 
-    public tz0(j01 j01Var, int i, Object obj, int i2, a01 a01Var, byte b) {
-        this.a = b;
-        this.b = j01Var;
-        this.c = i;
-        this.f = obj;
-        this.d = i2;
-        this.e = a01Var;
+    public final void b(int i) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        Object obj = pmc.g0;
+        if (i == 2) {
+            Drawable[] drawableArr = PhotoViewer.e9;
+            photoViewer.m();
+            boolean z = true;
+            if (photoViewer.d2 == 1) {
+                photoViewer.k();
+                photoViewer.b8 = -1L;
+            }
+            qh8 qh8Var = photoViewer.g0;
+            if (qh8Var != null && qh8Var.y) {
+                z = qh8Var.H;
+            } else {
+                mlc mlcVar = photoViewer.G2;
+                if (mlcVar == null || !mlcVar.c0()) {
+                    z = false;
+                }
+            }
+            this.b = z;
+            if (z) {
+                photoViewer.H2 = false;
+                photoViewer.p1();
+                photoViewer.f0.invalidate();
+            }
+        }
     }
 
-    public tz0(Object obj, Object obj2, int i, Object obj3, int i2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.f = obj2;
-        this.c = i;
-        this.e = obj3;
-        this.d = i2;
+    public final void c(int i) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        v58 v58Var = (v58) this.c;
+        if (v58Var != null) {
+            ol.r(v58Var);
+            ((v58) this.c).run();
+        }
+        Drawable[] drawableArr = PhotoViewer.e9;
+        photoViewer.m();
+        int i2 = photoViewer.d2;
+        if (i2 == 1 && photoViewer.A2 != null) {
+            Object obj = pmc.g0;
+            if (i == 2) {
+                photoViewer.k();
+                photoViewer.b8 = photoViewer.B8;
+                if (photoViewer.c8 == this.a) {
+                    photoViewer.n();
+                    return;
+                }
+                return;
+            }
+        }
+        if (i2 != 1 && !this.b) {
+            return;
+        }
+        photoViewer.H2 = false;
+        photoViewer.r1();
     }
 
-    public tz0(MediaController mediaController, int i, TLRPC.TL_error tL_error, TLObject tLObject, int i2) {
-        this.a = (byte) 2;
-        this.b = mediaController;
-        this.c = i;
-        this.f = tL_error;
-        this.e = tLObject;
-        this.d = i2;
+    public final int d() {
+        int i;
+        synchronized (this.c) {
+            i = this.a;
+            this.a = i + 1;
+        }
+        return i;
+    }
+
+    public final void e(float f) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        mlc mlcVar = photoViewer.G2;
+        if (mlcVar == null) {
+            return;
+        }
+        if (mlcVar.c0()) {
+            photoViewer.H2 = false;
+            photoViewer.G2.f0();
+            photoViewer.f0.invalidate();
+        }
+        g(2);
+        f(f);
+        photoViewer.q3.h(false, 1.0f);
+        photoViewer.Y7.setProgress(f);
+        photoViewer.P2();
+    }
+
+    public final void f(float f) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        this.a = (int) (photoViewer.o8 * f);
+        if (mka.o() == 2) {
+            photoViewer.C1(this.a);
+            if (photoViewer.d2 == 1) {
+                long j = this.a;
+                photoViewer.d8 = j;
+                if (photoViewer.c8 != j) {
+                    photoViewer.c8 = -1L;
+                }
+            }
+            this.c = null;
+        } else if (((v58) this.c) == null) {
+            v58 v58Var = new v58(this, (byte) 15);
+            this.c = v58Var;
+            ol.e3(v58Var, 100L);
+        }
+    }
+
+    public final void g(int i) {
+        PhotoViewer photoViewer = (PhotoViewer) this.d;
+        if (photoViewer.d2 == 1) {
+            if (i != 0) {
+                if (photoViewer.D1 != null) {
+                    if (photoViewer.Y7.getLeftProgress() > photoViewer.C8 || photoViewer.Y7.getRightProgress() < photoViewer.C8) {
+                        photoViewer.D1.setVideoThumbVisible(false);
+                        float f = photoViewer.o8 * 1000.0f;
+                        if (i == 1) {
+                            photoViewer.B8 = photoViewer.Y7.getLeftProgress() * f;
+                        } else {
+                            photoViewer.B8 = photoViewer.Y7.getRightProgress() * f;
+                        }
+                        photoViewer.b8 = -1L;
+                        return;
+                    }
+                    return;
+                }
+                return;
+            }
+            float progress = photoViewer.Y7.getProgress();
+            photoViewer.C8 = progress;
+            photoViewer.B8 = photoViewer.o8 * 1000.0f * progress;
+        }
     }
 }

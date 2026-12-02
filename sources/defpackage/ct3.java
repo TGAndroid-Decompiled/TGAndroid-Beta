@@ -1,240 +1,99 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ListAdapter;
-import android.widget.ListView;
-import java.lang.reflect.InvocationTargetException;
-public class ct3 extends ListView {
-    public final Rect a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public at3 h;
-    public boolean n;
-    public final boolean r;
-    public boolean s;
-    public ab6 w;
-    public p1 x;
+import android.graphics.drawable.NinePatchDrawable;
+import org.telegram.messenger.ImageReceiver;
+public abstract class ct3 {
+    public static final Rect a = new Rect();
 
-    public ct3(Context context, boolean z) {
-        super(context, null, 2130968772);
-        this.a = new Rect();
-        this.b = 0;
-        this.c = 0;
-        this.d = 0;
-        this.e = 0;
-        this.r = z;
-        setCacheColorHint(0);
+    public static void a(Canvas canvas, Drawable drawable, float f, float f2, float f3) {
+        float O = f3 / ol.O(72.0f);
+        d(drawable, ol.O(9.66f) + (f - ol.O(36.0f)), ol.O(4.66f) + (f2 - ol.O(36.0f)), 53);
+        canvas.save();
+        canvas.scale(O, O, f, f2);
+        drawable.draw(canvas);
+        canvas.restore();
     }
 
-    public final int a(int i, int i2) {
-        int i3;
-        int listPaddingTop = getListPaddingTop();
-        int listPaddingBottom = getListPaddingBottom();
-        int dividerHeight = getDividerHeight();
-        Drawable divider = getDivider();
-        ListAdapter adapter = getAdapter();
-        int i4 = listPaddingTop + listPaddingBottom;
-        if (adapter == null) {
-            return i4;
+    public static void b(Canvas canvas, Drawable drawable, float f) {
+        if (drawable != null && f != 0.0f) {
+            if (f == 1.0f) {
+                drawable.draw(canvas);
+                return;
+            }
+            canvas.save();
+            canvas.scale(f, f, drawable.getBounds().exactCenterX(), drawable.getBounds().exactCenterY());
+            drawable.draw(canvas);
+            canvas.restore();
         }
-        dividerHeight = (dividerHeight <= 0 || divider == null) ? 0 : 0;
-        int count = adapter.getCount();
-        int i5 = 0;
-        View view = null;
-        for (int i6 = 0; i6 < count; i6++) {
-            int itemViewType = adapter.getItemViewType(i6);
-            if (itemViewType != i5) {
-                view = null;
-                i5 = itemViewType;
-            }
-            view = adapter.getView(i6, view, this);
-            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-            if (layoutParams == null) {
-                layoutParams = generateDefaultLayoutParams();
-                view.setLayoutParams(layoutParams);
-            }
-            int i7 = layoutParams.height;
-            if (i7 > 0) {
-                i3 = View.MeasureSpec.makeMeasureSpec(i7, 1073741824);
+    }
+
+    public static void c(Rect rect, float f, float f2, int i, int i2, int i3) {
+        int round;
+        int round2;
+        int i4 = i3 & 7;
+        if (i4 != 3) {
+            if (i4 != 5) {
+                round = Math.round(f - (i / 2.0f));
             } else {
-                i3 = 0;
+                round = Math.round(f - i);
             }
-            view.measure(i, i3);
-            view.forceLayout();
-            if (i6 > 0) {
-                i4 += dividerHeight;
+        } else {
+            round = Math.round(f);
+        }
+        int i5 = i3 & 112;
+        if (i5 != 48) {
+            if (i5 != 80) {
+                round2 = Math.round(f2 - (i2 / 2.0f));
+            } else {
+                round2 = Math.round(f2 - i2);
             }
-            i4 += view.getMeasuredHeight();
-            if (i4 >= i2) {
-                return i2;
-            }
+        } else {
+            round2 = Math.round(f2);
         }
-        return i4;
+        rect.set(round, round2, i + round, i2 + round2);
     }
 
-    public final boolean b(int r18, android.view.MotionEvent r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ct3.b(int, android.view.MotionEvent):boolean");
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Drawable selector;
-        Rect rect = this.a;
-        if (!rect.isEmpty() && (selector = getSelector()) != null) {
-            selector.setBounds(rect);
-            selector.draw(canvas);
+    public static void d(Drawable drawable, float f, float f2, int i) {
+        if (drawable == null) {
+            return;
         }
-        super.dispatchDraw(canvas);
+        e(drawable, f, f2, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight(), i);
     }
 
-    @Override
-    public final void drawableStateChanged() {
-        if (this.x == null) {
-            super.drawableStateChanged();
-            at3 at3Var = this.h;
-            if (at3Var != null) {
-                at3Var.b = true;
-            }
-            Drawable selector = getSelector();
-            if (selector != null && this.s && isPressed()) {
-                selector.setState(getDrawableState());
-            }
+    public static void e(Drawable drawable, float f, float f2, int i, int i2, int i3) {
+        if (drawable != null) {
+            Rect rect = a;
+            c(rect, f, f2, i, i2, i3);
+            drawable.setBounds(rect);
         }
     }
 
-    @Override
-    public final boolean hasFocus() {
-        if (!this.r && !super.hasFocus()) {
-            return false;
+    public static void f(ImageReceiver imageReceiver, float f, float f2, int i, int i2) {
+        if (imageReceiver != null) {
+            Rect rect = a;
+            c(rect, f, f2, i, i2, 17);
+            imageReceiver.j0(rect);
         }
-        return true;
     }
 
-    @Override
-    public final boolean hasWindowFocus() {
-        if (!this.r && !super.hasWindowFocus()) {
-            return false;
+    public static void g(Drawable drawable, int i, int i2, int i3, int i4) {
+        Rect rect = a;
+        if (drawable.getPadding(rect)) {
+            drawable.setBounds(i - rect.left, i2 - rect.top, i3 + rect.right, i4 + rect.bottom);
+        } else {
+            drawable.setBounds(i, i2, i3, i4);
         }
-        return true;
     }
 
-    @Override
-    public final boolean isFocused() {
-        if (!this.r && !super.isFocused()) {
-            return false;
+    public static void h(NinePatchDrawable ninePatchDrawable, Rect rect) {
+        Rect rect2 = a;
+        if (ninePatchDrawable.getPadding(rect2)) {
+            ninePatchDrawable.setBounds(rect.left - rect2.left, rect.top - rect2.top, rect.right + rect2.right, rect.bottom + rect2.bottom);
+        } else {
+            ninePatchDrawable.setBounds(rect);
         }
-        return true;
-    }
-
-    @Override
-    public final boolean isInTouchMode() {
-        if ((this.r && this.n) || super.isInTouchMode()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        this.x = null;
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public boolean onHoverEvent(MotionEvent motionEvent) {
-        int i = Build.VERSION.SDK_INT;
-        if (i < 26) {
-            return super.onHoverEvent(motionEvent);
-        }
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 10 && this.x == null) {
-            p1 p1Var = new p1(this, (byte) 29);
-            this.x = p1Var;
-            post(p1Var);
-        }
-        boolean onHoverEvent = super.onHoverEvent(motionEvent);
-        if (actionMasked != 9 && actionMasked != 7) {
-            setSelection(-1);
-            return onHoverEvent;
-        }
-        int pointToPosition = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY());
-        if (pointToPosition != -1 && pointToPosition != getSelectedItemPosition()) {
-            View childAt = getChildAt(pointToPosition - getFirstVisiblePosition());
-            if (childAt.isEnabled()) {
-                requestFocus();
-                if (i >= 30 && ys3.d) {
-                    try {
-                        ys3.a.invoke(this, Integer.valueOf(pointToPosition), childAt, Boolean.FALSE, -1, -1);
-                        ys3.b.invoke(this, Integer.valueOf(pointToPosition));
-                        ys3.c.invoke(this, Integer.valueOf(pointToPosition));
-                    } catch (IllegalAccessException e) {
-                        e.printStackTrace();
-                    } catch (InvocationTargetException e2) {
-                        e2.printStackTrace();
-                    }
-                } else {
-                    setSelectionFromTop(pointToPosition, childAt.getTop() - getTop());
-                }
-            }
-            Drawable selector = getSelector();
-            if (selector != null && this.s && isPressed()) {
-                selector.setState(getDrawableState());
-            }
-        }
-        return onHoverEvent;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.f = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY());
-        }
-        p1 p1Var = this.x;
-        if (p1Var != null) {
-            ct3 ct3Var = (ct3) p1Var.b;
-            ct3Var.x = null;
-            ct3Var.removeCallbacks(p1Var);
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    public void setListSelectionHidden(boolean z) {
-        this.n = z;
-    }
-
-    @Override
-    public void setSelector(Drawable drawable) {
-        at3 at3Var = null;
-        if (drawable != 0) {
-            ?? drawable2 = new Drawable();
-            Drawable drawable3 = drawable2.a;
-            if (drawable3 != null) {
-                drawable3.setCallback(null);
-            }
-            drawable2.a = drawable;
-            drawable.setCallback(drawable2);
-            drawable2.b = true;
-            at3Var = drawable2;
-        }
-        this.h = at3Var;
-        super.setSelector(at3Var);
-        Rect rect = new Rect();
-        if (drawable != 0) {
-            drawable.getPadding(rect);
-        }
-        this.b = rect.left;
-        this.c = rect.top;
-        this.d = rect.right;
-        this.e = rect.bottom;
     }
 }

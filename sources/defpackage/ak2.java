@@ -1,47 +1,54 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class ak2 extends FrameLayout {
-    public final View a;
-    public final TextView b;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+public final class ak2 {
+    public final HashMap a = new HashMap();
+    public final HashMap b;
 
-    public ak2(Activity activity) {
-        super(activity);
-        View view = new View(activity);
-        this.a = view;
-        int M = gl.M(4.0f);
-        int i = etb.Fi;
-        int w0 = etb.w0(null, i, false);
-        int i2 = etb.Hi;
-        int w02 = etb.w0(null, i2, false);
-        Drawable i0 = etb.i0(M, M, M, M, w0, w02, w02);
-        ytb M2 = cub.M(i);
-        ytb M3 = cub.M(i2);
-        view.setBackground(i0);
-        cub.j(view, i0, M2, M3, null);
-        addView(view, vxe.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
-        TextView textView = new TextView(activity);
-        this.b = textView;
-        textView.setLines(1);
-        textView.setSingleLine(true);
-        textView.setGravity(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(17);
-        nf4.x(textView, etb.Ji, null, 1, 14.0f);
-        addView(textView, vxe.e(-2, -2, 17));
+    public ak2(HashMap hashMap) {
+        this.b = hashMap;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            v66 v66Var = (v66) entry.getValue();
+            List list = (List) this.a.get(v66Var);
+            if (list == null) {
+                list = new ArrayList();
+                this.a.put(v66Var, list);
+            }
+            list.add((bk2) entry.getKey());
+        }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(80.0f), 1073741824));
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    public static void a(List list, f76 f76Var, v66 v66Var, Object obj) {
+        if (list != null) {
+            for (int size = list.size() - 1; size >= 0; size--) {
+                bk2 bk2Var = (bk2) list.get(size);
+                Method method = bk2Var.b;
+                try {
+                    byte b = bk2Var.a;
+                    if (b != 0) {
+                        if (b != 1) {
+                            if (b == 2) {
+                                method.invoke(obj, f76Var, v66Var);
+                            }
+                        } else {
+                            method.invoke(obj, f76Var);
+                        }
+                    } else {
+                        method.invoke(obj, null);
+                    }
+                } catch (IllegalAccessException e) {
+                    knb.h(e);
+                    return;
+                } catch (InvocationTargetException e2) {
+                    rkc.f("Failed to call observer method", e2.getCause());
+                    return;
+                }
+            }
+        }
     }
 }

@@ -1,29 +1,36 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class un8 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final xn8 b;
+import java.util.Arrays;
+import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
+public final class un8 implements Comparator {
+    public final bo8 a;
 
-    public un8(xn8 xn8Var, byte b) {
-        this.a = b;
-        this.b = xn8Var;
+    public un8(bo8 bo8Var) {
+        this.a = bo8Var;
+    }
+
+    public final int a(ao8 ao8Var) {
+        TLRPC.Poll poll = this.a.o1;
+        int size = poll.answers.size();
+        for (int i = 0; i < size; i++) {
+            if (Arrays.equals(poll.answers.get(i).option, ao8Var.d)) {
+                return i;
+            }
+        }
+        return 0;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        xn8 xn8Var = this.b;
-        switch (b) {
-            case 0:
-                xn8Var.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xn8Var.c(true);
-                return;
-            default:
-                xn8Var.getClass();
-                xn8Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xn8Var.c(true);
-                return;
+    public final int compare(Object obj, Object obj2) {
+        int a = a((ao8) obj);
+        int a2 = a((ao8) obj2);
+        if (a > a2) {
+            return 1;
         }
+        if (a < a2) {
+            return -1;
+        }
+        return 0;
     }
 }

@@ -1,36 +1,16 @@
 package defpackage;
-
-import j$.util.Objects;
-import java.util.ArrayList;
 public abstract class wze {
-    public static String a(ArrayList arrayList) {
-        int size = arrayList.size();
-        boolean z = false;
-        String str = null;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            String str2 = ((d7c) obj).a.g.t;
-            if (pj7.m(str2)) {
-                return "video/mp4";
-            }
-            if (pj7.i(str2)) {
-                z = true;
-            } else if (pj7.k(str2)) {
-                if (Objects.equals(str2, "image/heic")) {
-                    str = "image/heif";
-                } else if (Objects.equals(str2, "image/avif")) {
-                    str = "image/avif";
-                }
-            }
+    public static void a(long j, String str) {
+        if (j >= 0) {
+            return;
         }
+        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
+    }
+
+    public static void b(boolean z) {
         if (z) {
-            return "audio/mp4";
+            return;
         }
-        if (str != null) {
-            return str;
-        }
-        return "application/mp4";
+        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
     }
 }

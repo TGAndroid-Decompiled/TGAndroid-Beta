@@ -1,37 +1,87 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class ik1 extends wo5 {
-    public final String b;
-    public final boolean c;
-    public final boolean d;
-    public final String[] e;
-    public final wo5[] f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
+public final class ik1 extends FrameLayout {
+    public final stb a;
+    public final nm b;
+    public final TextView c;
+    public final TextView d;
+    public final DecimalFormat e;
+    public boolean f;
 
-    public ik1(String str, boolean z, boolean z2, String[] strArr, wo5[] wo5VarArr) {
-        super("CTOC");
-        this.b = str;
-        this.c = z;
-        this.d = z2;
-        this.e = strArr;
-        this.f = wo5VarArr;
+    public ik1(Context context, stb stbVar) {
+        super(context);
+        this.a = stbVar;
+        LinearLayout j = dn9.j(context, 1);
+        addView(j, tye.d(-1, -2.0f, 119, 17.0f, 9.0f, 130.0f, 9.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        vub.X(textView, xtb.G6, stbVar);
+        j.addView(textView, tye.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 13.0f);
+        vub.X(textView2, xtb.y6, stbVar);
+        j.addView(textView2, tye.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2));
+        nm nmVar = new nm(context);
+        this.b = nmVar;
+        nmVar.setTypeface(ol.o());
+        nmVar.setTextSize(1, 13.0f);
+        addView(nmVar, tye.d(-2, -2.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+        DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
+        decimalFormatSymbols.setDecimalSeparator('.');
+        DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
+        this.e = decimalFormat;
+        decimalFormat.setMinimumFractionDigits(2);
+        decimalFormat.setMaximumFractionDigits(12);
+        decimalFormat.setGroupingUsed(false);
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && ik1.class == obj.getClass()) {
-                ik1 ik1Var = (ik1) obj;
-                if (this.c == ik1Var.c && this.d == ik1Var.d && this.b.equals(ik1Var.b) && Arrays.equals(this.e, ik1Var.e) && Arrays.equals(this.f, ik1Var.f)) {
-                    return true;
-                }
-                return false;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Paint paint;
+        float M;
+        int i;
+        super.onDraw(canvas);
+        if (this.f) {
+            stb stbVar = this.a;
+            if (stbVar != null) {
+                paint = stbVar.e("paintDivider");
+            } else {
+                paint = xtb.j0;
             }
-            return false;
+            Paint paint2 = paint;
+            if (paint2 != null) {
+                if (pf6.a0) {
+                    M = 0.0f;
+                } else {
+                    M = ol.M(17.0f);
+                }
+                float f = M;
+                float measuredHeight = getMeasuredHeight() - 1;
+                int measuredWidth = getMeasuredWidth();
+                if (pf6.a0) {
+                    i = ol.M(17.0f);
+                } else {
+                    i = 0;
+                }
+                canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, paint2);
+            }
         }
-        return true;
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + ((((527 + (this.c ? 1 : 0)) * 31) + (this.d ? 1 : 0)) * 31);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 }

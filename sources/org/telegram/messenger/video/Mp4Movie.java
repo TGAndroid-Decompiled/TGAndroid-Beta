@@ -7,7 +7,7 @@ import java.util.ArrayList;
 public class Mp4Movie {
     private File cacheFile;
     private int height;
-    private to6 matrix = to6.j;
+    private np6 matrix = np6.j;
     private ArrayList<Track> tracks = new ArrayList<>();
     private int width;
 
@@ -37,7 +37,7 @@ public class Mp4Movie {
         return 0L;
     }
 
-    public to6 getMatrix() {
+    public np6 getMatrix() {
         return this.matrix;
     }
 
@@ -55,13 +55,13 @@ public class Mp4Movie {
 
     public void setRotation(int i) {
         if (i == 0) {
-            this.matrix = to6.j;
+            this.matrix = np6.j;
         } else if (i == 90) {
-            this.matrix = to6.k;
+            this.matrix = np6.k;
         } else if (i == 180) {
-            this.matrix = to6.l;
+            this.matrix = np6.l;
         } else if (i == 270) {
-            this.matrix = to6.m;
+            this.matrix = np6.m;
         }
     }
 

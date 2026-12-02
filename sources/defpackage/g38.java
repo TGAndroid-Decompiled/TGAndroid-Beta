@@ -1,46 +1,45 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class g38 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final h38 b;
+import java.io.IOException;
+public class g38 extends IOException {
+    public final boolean a;
+    public final byte b;
 
-    public g38(h38 h38Var, byte b) {
-        this.a = b;
-        this.b = h38Var;
+    public g38(String str, Exception exc, boolean z, int i) {
+        super(str, exc);
+        this.a = z;
+        this.b = i;
+    }
+
+    public static g38 a(String str, Exception exc) {
+        return new g38(str, exc, true, 1);
+    }
+
+    public static g38 b(String str, Exception exc) {
+        return new g38(str, exc, true, 4);
+    }
+
+    public static g38 c(String str) {
+        return new g38(str, null, true, 8);
+    }
+
+    public static g38 d(String str) {
+        return new g38(str, null, false, 1);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        EditTextBoldCursor editTextBoldCursor;
-        byte b = this.a;
-        h38 h38Var = this.b;
-        switch (b) {
-            case 0:
-                o38 o38Var = h38Var.d;
-                if (!o38Var.Q) {
-                    o38Var.b0 = 1.0f;
-                    o38Var.h(1.0f);
-                    return;
-                }
-                return;
-            default:
-                o38 o38Var2 = h38Var.d;
-                if (!o38Var2.Q) {
-                    tj5 tj5Var = h38Var.c;
-                    if (tj5Var != null) {
-                        tj5Var.run();
-                    }
-                    if (wja.q == 1 && o38Var2.y.getVisibility() != 0 && (editTextBoldCursor = o38Var2.r) != null) {
-                        editTextBoldCursor.requestFocus();
-                        gl.F3(o38Var2.r);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public String getMessage() {
+        String str;
+        String message = super.getMessage();
+        if (message != null) {
+            str = message.concat(" ");
+        } else {
+            str = "";
         }
+        StringBuilder sb = new StringBuilder(str);
+        sb.append("{contentIsMalformed=");
+        sb.append(this.a);
+        sb.append(", dataType=");
+        return dn9.l(sb, this.b, "}");
     }
 }

@@ -1,84 +1,43 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashMap;
-public final class hz9 extends i33 {
-    public long b;
-    public long[] c;
-    public long[] d;
+import android.app.Application;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.util.Arrays;
+import java.util.List;
+public abstract class hz9 {
+    public static final List a = kn2.b(Application.class, yy9.class);
+    public static final List b = kn2.a(yy9.class);
 
-    public static Serializable h(int i, n28 n28Var) {
-        if (i != 0) {
-            boolean z = false;
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        if (i != 8) {
-                            if (i != 10) {
-                                if (i != 11) {
-                                    return null;
-                                }
-                                Date date = new Date((long) Double.longBitsToDouble(n28Var.u()));
-                                n28Var.O(2);
-                                return date;
-                            }
-                            int E = n28Var.E();
-                            ArrayList arrayList = new ArrayList(E);
-                            for (int i2 = 0; i2 < E; i2++) {
-                                Serializable h = h(n28Var.A(), n28Var);
-                                if (h != null) {
-                                    arrayList.add(h);
-                                }
-                            }
-                            return arrayList;
-                        }
-                        return i(n28Var);
-                    }
-                    HashMap hashMap = new HashMap();
-                    while (true) {
-                        String j = j(n28Var);
-                        int A = n28Var.A();
-                        if (A == 9) {
-                            return hashMap;
-                        }
-                        Serializable h2 = h(A, n28Var);
-                        if (h2 != null) {
-                            hashMap.put(j, h2);
-                        }
-                    }
-                } else {
-                    return j(n28Var);
-                }
-            } else {
-                if (n28Var.A() == 1) {
-                    z = true;
-                }
-                return Boolean.valueOf(z);
+    public static final Constructor a(Class cls, List list) {
+        list.getClass();
+        Constructor<?>[] constructors = cls.getConstructors();
+        constructors.getClass();
+        for (Constructor<?> constructor : constructors) {
+            Class<?>[] parameterTypes = constructor.getParameterTypes();
+            parameterTypes.getClass();
+            List h = et.h(parameterTypes);
+            if (list.equals(h)) {
+                return constructor;
             }
-        } else {
-            return Double.valueOf(Double.longBitsToDouble(n28Var.u()));
-        }
-    }
-
-    public static HashMap i(n28 n28Var) {
-        int E = n28Var.E();
-        HashMap hashMap = new HashMap(E);
-        for (int i = 0; i < E; i++) {
-            String j = j(n28Var);
-            Serializable h = h(n28Var.A(), n28Var);
-            if (h != null) {
-                hashMap.put(j, h);
+            if (list.size() == h.size() && h.containsAll(list)) {
+                throw new UnsupportedOperationException("Class " + cls.getSimpleName() + " must have parameters in the proper order: " + list);
             }
         }
-        return hashMap;
+        return null;
     }
 
-    public static String j(n28 n28Var) {
-        int H = n28Var.H();
-        int i = n28Var.b;
-        n28Var.O(H);
-        return new String(n28Var.a, i, H);
+    public static final pnc b(Class cls, Constructor constructor, Object... objArr) {
+        try {
+            return (pnc) constructor.newInstance(Arrays.copyOf(objArr, objArr.length));
+        } catch (IllegalAccessException e) {
+            dx9.f("Failed to access ", cls, e);
+            return null;
+        } catch (InstantiationException e2) {
+            throw new RuntimeException("A " + cls + " cannot be instantiated.", e2);
+        } catch (InvocationTargetException e3) {
+            rkc.f("An exception happened in constructor of " + cls, e3.getCause());
+            return null;
+        }
     }
 }

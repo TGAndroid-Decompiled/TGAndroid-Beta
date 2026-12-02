@@ -1,29 +1,42 @@
 package defpackage;
 
-import java.io.Serializable;
-public final class bj9 implements Serializable {
-    public final Throwable a;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+public final class bj9 {
+    private volatile AtomicReferenceArray<Object> array;
 
-    public bj9(Throwable th) {
-        th.getClass();
-        this.a = th;
+    public bj9(int i) {
+        this.array = new AtomicReferenceArray<>(i);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof bj9) {
-            if (uu5.a(this.a, ((bj9) obj).a)) {
-                return true;
-            }
-            return false;
+    public final int a() {
+        return this.array.length();
+    }
+
+    public final Object b(int i) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        if (i < atomicReferenceArray.length()) {
+            return atomicReferenceArray.get(i);
         }
-        return false;
+        return null;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "Failure(" + this.a + ')';
+    public final void c(int i, oz2 oz2Var) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        int length = atomicReferenceArray.length();
+        if (i < length) {
+            atomicReferenceArray.set(i, oz2Var);
+            return;
+        }
+        int i2 = i + 1;
+        int i3 = length << 1;
+        if (i2 < i3) {
+            i2 = i3;
+        }
+        AtomicReferenceArray<Object> atomicReferenceArray2 = new AtomicReferenceArray<>(i2);
+        for (int i4 = 0; i4 < length; i4++) {
+            atomicReferenceArray2.set(i4, atomicReferenceArray.get(i4));
+        }
+        atomicReferenceArray2.set(i, oz2Var);
+        this.array = atomicReferenceArray2;
     }
 }

@@ -1,55 +1,35 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.text.TextUtils;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class nt2 extends bt2 {
-    public final String d;
-    public final int e;
-    public volatile String f;
+public final class nt2 implements RequestDelegate {
+    public final byte a;
+    public final ConferenceCall b;
+    public final long c;
 
-    public nt2(int i, String str, String str2) {
-        super(str);
-        this.d = str2;
-        this.e = i;
-        this.f = str2;
+    public nt2(ConferenceCall conferenceCall, long j, byte b) {
+        this.a = b;
+        this.b = conferenceCall;
+        this.c = j;
     }
 
     @Override
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (!(jSONValue instanceof TLRPC.TL_jsonString)) {
-            return false;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        long j = this.c;
+        ConferenceCall conferenceCall = this.b;
+        switch (b) {
+            case 0:
+                conferenceCall.lambda$updateParticipants$11(j, tLObject, tL_error);
+                return;
+            case 1:
+                conferenceCall.lambda$pull_outbound$6(j, tLObject, tL_error);
+                return;
+            default:
+                conferenceCall.lambda$kick$13(j, tLObject, tL_error);
+                return;
         }
-        String str = ((TLRPC.TL_jsonString) jSONValue).value;
-        if (TextUtils.equals(str, this.f)) {
-            return false;
-        }
-        this.f = str;
-        editor.putString(e(), str);
-        return true;
-    }
-
-    @Override
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e == 2 && !TextUtils.equals(this.f, this.d)) {
-            this.f = this.d;
-            editor.remove(e());
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            this.f = sharedPreferences.getString(e(), this.d);
-        } catch (ClassCastException e) {
-            zd4.g(e, true);
-            this.f = this.d;
-        }
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.f;
     }
 }

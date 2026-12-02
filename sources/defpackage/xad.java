@@ -1,19 +1,36 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class xad extends dad {
-    @Override
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i == 2) {
-            Parcelable.Creator creator = Bundle.CREATOR;
-            iad.b(parcel);
-            b((Bundle) iad.a(parcel));
-            return true;
-        }
-        return false;
+import j$.util.Objects;
+public final class xad extends wad {
+    public static final xad s = new xad(new Object[0]);
+    public final transient Object[] r;
+
+    public xad(Object[] objArr) {
+        super((byte) 0);
+        this.r = objArr;
     }
 
-    public abstract void b(Bundle bundle);
+    @Override
+    public final Object get(int i) {
+        haf.a(i, 0);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        System.arraycopy(this.r, 0, objArr, 0, 0);
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r;
+    }
+
+    @Override
+    public final int size() {
+        return 0;
+    }
 }

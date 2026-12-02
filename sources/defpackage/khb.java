@@ -1,8 +1,6 @@
 package defpackage;
+
+import android.view.MotionEvent;
 public interface khb {
-    void C(long j, int i, ga8 ga8Var);
-
-    void j(boolean z);
-
-    boolean n(long j, int i, int i2, int i3, lhb lhbVar);
+    boolean h(MotionEvent motionEvent);
 }

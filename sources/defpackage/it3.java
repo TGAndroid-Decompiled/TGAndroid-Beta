@@ -1,356 +1,99 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Matrix;
-import android.graphics.PointF;
-import android.graphics.SurfaceTexture;
-import android.hardware.Camera;
-import android.os.Build;
-import android.view.MotionEvent;
-import org.telegram.messenger.a;
-import org.telegram.messenger.camera.CameraSessionWrapper;
-import org.telegram.messenger.camera.CameraView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public abstract class it3 extends CameraView {
-    public static final int[] b0 = {1893745684, -215458996, -862041025, -1258375037, -1320049076, -215749424, 1901578030, -215451421, 1908491424, -1321491332, -1155551678, 1908524435, 976847578, -1489198134, 1910814392, -713271737, -2010722764, 1407170066, -821405251, -1394190955, -1394190055, 1407170066, 1407159934, 1407172057, 1231389747, -2076538925, 41497626, 846150482, -1198092731, -251277614, -2073158771, 1273004781};
-    public final Matrix E;
-    public boolean F;
-    public boolean G;
-    public boolean H;
-    public boolean I;
-    public float J;
-    public float K;
-    public long L;
-    public final Matrix M;
-    public ht3 N;
-    public ht3 O;
-    public final float[] P;
-    public float Q;
-    public float R;
-    public float S;
-    public float T;
-    public float U;
-    public final float[] V;
-    public float[] W;
-    public boolean a;
-    public float[] a0;
-    public final PointF b;
-    public final PointF c;
-    public float d;
-    public double e;
-    public boolean f;
-    public boolean h;
-    public final Matrix n;
-    public final Matrix r;
-    public boolean s;
-    public float w;
-    public boolean x;
-    public final Matrix y;
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.UUID;
+public final class it3 implements Comparator, Parcelable {
+    public static final Parcelable.Creator<it3> CREATOR = new e41((byte) 15);
+    public final ht3[] a;
+    public int b;
+    public final String c;
+    public final int d;
 
-    public it3(Context context, boolean z) {
-        super(context, z, false);
-        this.b = new PointF();
-        this.c = new PointF();
-        this.n = new Matrix();
-        this.r = new Matrix();
-        this.y = new Matrix();
-        this.E = new Matrix();
-        this.F = true;
-        this.M = new Matrix();
-        this.P = new float[2];
-        this.V = new float[2];
-        this.a = g0(context);
+    public it3(Parcel parcel) {
+        this.c = parcel.readString();
+        ht3[] ht3VarArr = (ht3[]) parcel.createTypedArray(ht3.CREATOR);
+        String str = hic.a;
+        this.a = ht3VarArr;
+        this.d = ht3VarArr.length;
     }
 
-    public static boolean f0(Context context, boolean z) {
-        boolean z2;
-        boolean z3;
-        int i = 0;
-        boolean z4 = true;
-        if (wja.o() >= 1 && Camera.getNumberOfCameras() > 1 && wja.b()) {
-            z2 = true;
-        } else {
-            z2 = false;
+    public final it3 a(String str) {
+        if (Objects.equals(this.c, str)) {
+            return this;
         }
-        if (z2) {
-            if (context != null && context.getPackageManager().hasSystemFeature("android.hardware.camera.concurrent")) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            if (!z3 && z) {
-                int hashCode = (Build.MANUFACTURER + " " + Build.DEVICE).toUpperCase().hashCode();
-                while (true) {
-                    if (i < 32) {
-                        if (b0[i] == hashCode) {
-                            break;
-                        }
-                        i++;
-                    } else {
-                        z4 = z3;
-                        break;
-                    }
-                }
-                if (!z4) {
-                    (Build.MANUFACTURER + Build.MODEL).toUpperCase().getClass();
-                }
-                return z4;
-            }
-            return z3;
-        }
-        return z2;
-    }
-
-    public static boolean g0(Context context) {
-        return fg7.e1().getBoolean("dual_available", f0(context, true));
-    }
-
-    private Matrix getSavedDualMatrix() {
-        String string = fg7.e1().getString("dualmatrix", null);
-        if (string != null) {
-            String[] split = string.split(";");
-            if (split.length == 9) {
-                float[] fArr = new float[9];
-                for (int i = 0; i < split.length; i++) {
-                    try {
-                        fArr[i] = Float.parseFloat(split[i]);
-                    } catch (Exception e) {
-                        zd4.g(e, true);
-                        return null;
-                    }
-                }
-                Matrix matrix = new Matrix();
-                matrix.setValues(fArr);
-                return matrix;
-            }
-        }
-        return null;
-    }
-
-    public static void j0(boolean z) {
-        int i;
-        boolean f0 = f0(a.b, false);
-        if (fg7.s1(dgc.t0).l4.t3.f) {
-            try {
-                TLRPC.TL_help_saveAppLog tL_help_saveAppLog = new TLRPC.TL_help_saveAppLog();
-                TLRPC.TL_inputAppEvent tL_inputAppEvent = new TLRPC.TL_inputAppEvent();
-                tL_inputAppEvent.time = ConnectionsManager.getInstance(dgc.t0).getCurrentTime();
-                tL_inputAppEvent.type = "android_dual_camera";
-                TLRPC.TL_jsonObject tL_jsonObject = new TLRPC.TL_jsonObject();
-                TLRPC.TL_jsonObjectValue tL_jsonObjectValue = new TLRPC.TL_jsonObjectValue();
-                tL_jsonObjectValue.key = "device";
-                TLRPC.TL_jsonString tL_jsonString = new TLRPC.TL_jsonString();
-                tL_jsonString.value = "" + Build.MANUFACTURER + Build.MODEL;
-                tL_jsonObjectValue.value = tL_jsonString;
-                tL_jsonObject.value.add(tL_jsonObjectValue);
-                tL_inputAppEvent.data = tL_jsonObject;
-                if (f0) {
-                    i = 2;
-                } else {
-                    i = 0;
-                }
-                tL_inputAppEvent.peer = (z ? 1 : 0) | i;
-                tL_help_saveAppLog.events.add(tL_inputAppEvent);
-                ConnectionsManager.getInstance(dgc.t0).sendRequest(tL_help_saveAppLog, new ag2((byte) 0));
-            } catch (Exception unused) {
-            }
-        }
-        a.a.getClass();
+        return new it3(str, false, this.a);
     }
 
     @Override
-    public final void destroy(boolean z, Runnable runnable) {
-        l0();
-        super.destroy(z, runnable);
+    public final int compare(Object obj, Object obj2) {
+        ht3 ht3Var = (ht3) obj;
+        ht3 ht3Var2 = (ht3) obj2;
+        UUID uuid = m61.b;
+        if (uuid.equals(ht3Var.b)) {
+            if (uuid.equals(ht3Var2.b)) {
+                return 0;
+            }
+            return 1;
+        }
+        return ht3Var.b.compareTo(ht3Var2.b);
     }
 
-    public final void h0(Matrix matrix) {
-        float[] fArr = this.P;
-        fArr[0] = 0.0f;
-        fArr[1] = 0.0f;
-        matrix.mapPoints(fArr);
-        this.Q = fArr[0];
-        this.R = fArr[1];
-        fArr[0] = 1.0f;
-        fArr[1] = 0.0f;
-        matrix.mapPoints(fArr);
-        this.S = (float) Math.toDegrees(Math.atan2(fArr[1] - this.R, fArr[0] - this.Q));
-        this.T = aze.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
-        fArr[0] = 0.0f;
-        fArr[1] = 1.0f;
-        matrix.mapPoints(fArr);
-        this.U = aze.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
+    @Override
+    public final int describeContents() {
+        return 0;
     }
 
-    public final boolean i0(float f, float f2) {
-        float f3;
-        if (!isDual()) {
-            return false;
+    @Override
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        float[] fArr = this.V;
-        fArr[0] = f;
-        fArr[1] = f2;
-        this.E.mapPoints(fArr);
-        Matrix dualPosition = getDualPosition();
-        Matrix matrix = this.M;
-        dualPosition.invert(matrix);
-        matrix.mapPoints(fArr);
-        int dualShape = getDualShape() % 3;
-        if (dualShape != 0 && dualShape != 1 && dualShape != 3) {
-            f3 = 1.0f;
-        } else {
-            f3 = 0.5625f;
-        }
-        float f4 = fArr[0];
-        if (f4 >= -1.0f && f4 <= 1.0f) {
-            float f5 = fArr[1];
-            if (f5 >= (-f3) && f5 <= f3) {
+        if (obj != null && it3.class == obj.getClass()) {
+            it3 it3Var = (it3) obj;
+            if (Objects.equals(this.c, it3Var.c) && Arrays.equals(this.a, it3Var.a)) {
                 return true;
             }
         }
         return false;
     }
 
-    public abstract void k0(boolean z);
-
-    public final void l0() {
-        SharedPreferences.Editor edit = fg7.e1().edit();
-        edit.putBoolean("dualcam", isDual());
-        if (isDual()) {
-            float[] fArr = new float[9];
-            getDualPosition().getValues(fArr);
-            StringBuilder sb = new StringBuilder(108);
-            sb.append(fArr[0]);
-            for (int i = 1; i < 9; i++) {
-                sb.append(";");
-                sb.append(fArr[i]);
-            }
-            edit.putString("dualmatrix", sb.toString());
-        } else {
-            edit.remove("dualmatrix");
-        }
-        edit.apply();
-    }
-
-    public final void m0() {
-        Matrix dualPosition = getDualPosition();
-        dualPosition.reset();
-        Matrix savedDualMatrix = getSavedDualMatrix();
-        if (savedDualMatrix != null) {
-            dualPosition.set(savedDualMatrix);
-        } else {
-            dualPosition.postConcat(this.y);
-            float measuredWidth = getMeasuredWidth() * 0.43f;
-            float min = Math.min(getMeasuredWidth(), getMeasuredWidth()) * 0.025f;
-            dualPosition.postScale(measuredWidth / getMeasuredWidth(), (getMeasuredHeight() * 0.43f) / getMeasuredHeight());
-            dualPosition.postTranslate((getMeasuredWidth() - min) - measuredWidth, min);
-            dualPosition.postConcat(this.E);
-        }
-        updateDualPosition();
-    }
-
-    public final boolean n0(android.view.MotionEvent r52) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.it3.n0(android.view.MotionEvent):boolean");
-    }
-
-    @Override
-    public final void onDualCameraSuccess() {
-        int i;
-        l0();
-        if (this.I) {
-            agb agbVar = (agb) this;
-            if (fg7.e1().getInt("storysvddualhint", 0) < 2) {
-                gl.e3(new pbb(agbVar, (byte) 11), 340L);
-            }
-            vgb vgbVar = agbVar.c0;
-            vgbVar.G0.setValue(agbVar.isDual());
-            uyb uybVar = vgbVar.G0;
-            if (agbVar.isDual()) {
-                i = 2131754882;
+    public final int hashCode() {
+        int hashCode;
+        int i = this.b;
+        if (i == 0) {
+            String str = this.c;
+            if (str == null) {
+                hashCode = 0;
             } else {
-                i = 2131754883;
+                hashCode = str.hashCode();
             }
-            uybVar.setContentDescription(ue6.M0(i, null));
+            int hashCode2 = (hashCode * 31) + Arrays.hashCode(this.a);
+            this.b = hashCode2;
+            return hashCode2;
         }
-        j0(true);
+        return i;
     }
 
     @Override
-    public final void onError(int i, Camera camera, CameraSessionWrapper cameraSessionWrapper) {
-        if (isDual()) {
-            if (!f0(getContext(), false)) {
-                SharedPreferences.Editor edit = fg7.e1().edit();
-                this.a = false;
-                edit.putBoolean("dual_available", false).apply();
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
-                String M0 = ue6.M0(2131751297, null);
-                hd hdVar = alertDialog$Builder.a;
-                hdVar.S = M0;
-                hdVar.U = ue6.M0(2131751298, null);
-                m00.u(null, 2131747545, alertDialog$Builder, null);
-            }
-            j0(false);
-            toggleDual();
-        }
-        if (getCameraSession(0) != null && getCameraSession(0).equals(cameraSessionWrapper)) {
-            resetCamera();
-        }
-        fg7.e1().edit().putBoolean("dualcam", false).remove("dualmatrix").apply();
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.c);
+        parcel.writeTypedArray(this.a, 0);
     }
 
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 && i0(motionEvent.getX(), motionEvent.getY())) {
-            return n0(motionEvent);
-        }
-        return super.onInterceptTouchEvent(motionEvent);
+    public it3(String str, boolean z, ht3... ht3VarArr) {
+        this.c = str;
+        ht3VarArr = z ? (ht3[]) ht3VarArr.clone() : ht3VarArr;
+        this.a = ht3VarArr;
+        this.d = ht3VarArr.length;
+        Arrays.sort(ht3VarArr, this);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        Matrix matrix = this.y;
-        matrix.reset();
-        matrix.postTranslate(1.0f, -1.0f);
-        matrix.postScale(getMeasuredWidth() / 2.0f, (-getMeasuredHeight()) / 2.0f);
-        matrix.invert(this.E);
-    }
-
-    @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        if (this.F) {
-            if (g0(getContext()) && fg7.e1().getBoolean("dualcam", f0(a.b, false))) {
-                this.I = true;
-                m0();
-                this.dual = true;
-            }
-            this.F = false;
-        }
-        super.onSurfaceTextureAvailable(surfaceTexture, i, i2);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean n0 = n0(motionEvent);
-        if (!super.onTouchEvent(motionEvent) && !n0) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public void toggleDual() {
-        if (!isDual() && !this.a) {
-            return;
-        }
-        if (!isDual()) {
-            m0();
-        } else {
-            fg7.e1().edit().putBoolean("dualcam", false).remove("dualmatrix").apply();
-        }
-        super.toggleDual();
+    public it3(String str, ArrayList arrayList) {
+        this(str, false, (ht3[]) arrayList.toArray(new ht3[0]));
     }
 }

@@ -1,41 +1,44 @@
 package defpackage;
-public final class qhf {
-    public Object a;
-    public qof b;
-    public nqf c;
-    public boolean d;
+public final class qhf extends dqf {
+    private static final qhf zzb;
+    private int zzd;
+    private String zze = "";
+    private String zzf = "";
 
-    public final void a(Object obj) {
-        this.d = true;
-        qof qofVar = this.b;
-        if (qofVar != null) {
-            cnf cnfVar = qofVar.b;
-            cnfVar.getClass();
-            if (obj == null) {
-                obj = hff.h;
-            }
-            if (hff.f.d(cnfVar, null, obj)) {
-                hff.d(cnfVar);
-                this.a = null;
-                this.b = null;
-                this.c = null;
-            }
-        }
+    static {
+        qhf qhfVar = new qhf();
+        zzb = qhfVar;
+        dqf.e(qhf.class, qhfVar);
     }
 
-    public final void finalize() {
-        nqf nqfVar;
-        qof qofVar = this.b;
-        if (qofVar != null) {
-            cnf cnfVar = qofVar.b;
-            if (!cnfVar.isDone()) {
-                if (hff.f.d(cnfVar, null, new jge(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: ".concat(String.valueOf(this.a)), (byte) 4)))) {
-                    hff.d(cnfVar);
+    public static ohf l() {
+        return (ohf) zzb.j();
+    }
+
+    public static void m(qhf qhfVar, String str) {
+        str.getClass();
+        qhfVar.zzd |= 1;
+        qhfVar.zze = str;
+    }
+
+    @Override
+    public final Object h(int i, dqf dqfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new cqf(zzb);
                 }
+                return new qhf();
             }
+            return new asf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        if (!this.d && (nqfVar = this.c) != null) {
-            nqfVar.i(null);
-        }
+        return (byte) 1;
     }
 }

@@ -1,67 +1,25 @@
 package defpackage;
-public final class bn7 {
-    public int[] a;
-    public int b;
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof bn7) {
-            bn7 bn7Var = (bn7) obj;
-            int i = bn7Var.b;
-            int i2 = this.b;
-            if (i == i2) {
-                int[] iArr = this.a;
-                int[] iArr2 = bn7Var.a;
-                iu5 a = y2f.a(0, i2);
-                int i3 = a.a;
-                int i4 = a.b;
-                if (i3 <= i4) {
-                    while (iArr[i3] == iArr2[i3]) {
-                        if (i3 != i4) {
-                            i3++;
-                        } else {
-                            return true;
-                        }
-                    }
-                    return false;
-                }
-                return true;
-            }
-        }
-        return false;
+import java.io.FileInputStream;
+import java.nio.channels.FileLock;
+public final class bn7 extends xy2 {
+    public zn7 a;
+    public FileInputStream b;
+    public FileLock c;
+    public boolean d;
+    public Object e;
+    public final cn7 f;
+    public int h;
+
+    public bn7(cn7 cn7Var, wy2 wy2Var) {
+        super(wy2Var);
+        this.f = cn7Var;
     }
 
-    public final int hashCode() {
-        int[] iArr = this.a;
-        int i = this.b;
-        int i2 = 0;
-        for (int i3 = 0; i3 < i; i3++) {
-            i2 += iArr[i3] * 31;
-        }
-        return i2;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[");
-        int[] iArr = this.a;
-        int i = this.b;
-        int i2 = 0;
-        while (true) {
-            if (i2 < i) {
-                int i3 = iArr[i2];
-                if (i2 == -1) {
-                    sb.append((CharSequence) "...");
-                    break;
-                }
-                if (i2 != 0) {
-                    sb.append((CharSequence) ", ");
-                }
-                sb.append(i3);
-                i2++;
-            } else {
-                sb.append((CharSequence) "]");
-                break;
-            }
-        }
-        return sb.toString();
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        this.e = obj;
+        this.h |= Integer.MIN_VALUE;
+        return this.f.e(null, this);
     }
 }

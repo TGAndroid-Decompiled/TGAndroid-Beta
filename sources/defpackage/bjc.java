@@ -1,8 +1,43 @@
 package defpackage;
 public final class bjc {
-    public final float[] a = new float[20];
-    public final long[] b = new long[20];
-    public float c = 0.0f;
-    public int d = 0;
-    public int e = 0;
+    public float a;
+    public float b;
+    public float c;
+
+    public bjc(float f) {
+        d(f);
+    }
+
+    public final boolean a(float f) {
+        float f2 = this.b;
+        float A = jg4.A(this.c, f2, f, f2);
+        if (this.a != A) {
+            this.a = A;
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean b(float f) {
+        if (this.c != f) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void c(boolean z) {
+        if (z) {
+            float f = this.c;
+            this.a = f;
+            this.b = f;
+            return;
+        }
+        this.b = this.a;
+    }
+
+    public final void d(float f) {
+        this.b = f;
+        this.c = f;
+        this.a = f;
+    }
 }

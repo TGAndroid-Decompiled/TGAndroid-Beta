@@ -1,36 +1,43 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.AbstractSequentialList;
-import java.util.List;
-import java.util.ListIterator;
-public final class lb6 extends AbstractSequentialList implements Serializable {
-    public final List a;
-    public final cu4 b;
+import android.view.View;
+import android.widget.AdapterView;
+import androidx.appcompat.widget.SearchView;
+public final class lb6 implements AdapterView.OnItemSelectedListener {
+    public final byte a;
+    public final Object b;
 
-    public lb6(List list, cu4 cu4Var) {
-        list.getClass();
-        this.a = list;
-        this.b = cu4Var;
+    public lb6(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final boolean isEmpty() {
-        return this.a.isEmpty();
+    public final void onItemSelected(AdapterView adapterView, View view, int i, long j) {
+        wt3 wt3Var;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                if (i != -1 && (wt3Var = ((qb6) obj).c) != null) {
+                    wt3Var.setListSelectionHidden(false);
+                    return;
+                }
+                return;
+            default:
+                ((SearchView) obj).n(i);
+                return;
+        }
     }
 
     @Override
-    public final ListIterator listIterator(int i) {
-        return new jb6(this, this.a.listIterator(i), (byte) 1);
+    public final void onNothingSelected(AdapterView adapterView) {
+        byte b = this.a;
     }
 
-    @Override
-    public final void removeRange(int i, int i2) {
-        this.a.subList(i, i2).clear();
+    private final void a(AdapterView adapterView) {
     }
 
-    @Override
-    public final int size() {
-        return this.a.size();
+    private final void b(AdapterView adapterView) {
     }
 }

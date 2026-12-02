@@ -1,34 +1,72 @@
 package defpackage;
 
-import android.content.Context;
+import android.os.Build;
+import android.text.TextUtils;
 public final class gk0 {
-    public Context a;
+    public String a = null;
+    public String b = null;
+    public String c = null;
+    public byte d = 0;
 
-    public static int b(defpackage.jq4 r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gk0.b(jq4):int");
-    }
-
-    public final a73 a() {
-        Context context = this.a;
-        if (context != null) {
-            ?? obj = new Object();
-            obj.a = xq3.a(tjd.a);
-            ot5 ot5Var = new ot5(context);
-            obj.b = ot5Var;
-            obj.c = xq3.a(new zo4(ot5Var, new f33(ot5Var, (byte) 0), (byte) 11));
-            ot5 ot5Var2 = obj.b;
-            obj.d = new f33(ot5Var2, (byte) 2);
-            n19 a = xq3.a(new jl4(obj.d, xq3.a(new f33(ot5Var2, (byte) 1)), (byte) 23));
-            obj.e = a;
-            rcf rcfVar = new rcf((byte) 25);
-            ot5 ot5Var3 = obj.b;
-            is9 is9Var = new is9(ot5Var3, a, rcfVar, (byte) 3);
-            n19 n19Var = obj.a;
-            n19 n19Var2 = obj.c;
-            obj.f = xq3.a(new is9(new dn2(n19Var, n19Var2, is9Var, a, a, (byte) 4), new v2c(ot5Var3, n19Var2, a, is9Var, n19Var, a, a), new e4d(n19Var, a, is9Var, a, (byte) 19), (byte) 10));
-            return obj;
+    public final gk0 a() {
+        String str;
+        boolean z;
+        if (!TextUtils.isEmpty(this.a)) {
+            if (ezd.c(this.d)) {
+                byte b = this.d;
+                if (b != 0) {
+                    z = ezd.b(b);
+                } else {
+                    z = false;
+                }
+                if (TextUtils.isEmpty(this.c) && !z) {
+                    of6.i("Negative text must be set and non-empty.");
+                    return null;
+                } else if (!TextUtils.isEmpty(this.c) && z) {
+                    of6.i("Negative text must not be set if device credential authentication is allowed.");
+                    return null;
+                } else {
+                    String str2 = this.a;
+                    String str3 = this.b;
+                    String str4 = this.c;
+                    byte b2 = this.d;
+                    ?? obj = new Object();
+                    obj.a = str2;
+                    obj.b = str3;
+                    obj.c = str4;
+                    obj.d = b2;
+                    return obj;
+                }
+            }
+            StringBuilder sb = new StringBuilder("Authenticator combination is unsupported on API ");
+            sb.append(Build.VERSION.SDK_INT);
+            sb.append(": ");
+            byte b3 = this.d;
+            if (b3 != 15) {
+                if (b3 != 255) {
+                    if (b3 != 32768) {
+                        if (b3 != 32783) {
+                            if (b3 != 33023) {
+                                str = String.valueOf((int) b3);
+                            } else {
+                                str = "BIOMETRIC_WEAK | DEVICE_CREDENTIAL";
+                            }
+                        } else {
+                            str = "BIOMETRIC_STRONG | DEVICE_CREDENTIAL";
+                        }
+                    } else {
+                        str = "DEVICE_CREDENTIAL";
+                    }
+                } else {
+                    str = "BIOMETRIC_WEAK";
+                }
+            } else {
+                str = "BIOMETRIC_STRONG";
+            }
+            sb.append(str);
+            throw new IllegalArgumentException(sb.toString());
         }
-        String canonicalName = Context.class.getCanonicalName();
-        throw new IllegalStateException(canonicalName + " must be set");
+        of6.i("Title must be set and non-empty.");
+        return null;
     }
 }

@@ -1,17 +1,14 @@
 package defpackage;
-public final class one implements hv7 {
-    public static final one a = new Object();
 
-    static {
-        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)));
-    }
+import java.util.concurrent.Executor;
+public final class one {
+    public static final one d = new one(null, null);
+    public final Runnable a;
+    public final Executor b;
+    public one c;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public one(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

@@ -1,20 +1,15 @@
 package defpackage;
 
-import j$.util.DesugarTimeZone;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Locale;
-public final class vz5 implements eic {
-    public static final SimpleDateFormat a;
+import androidx.recyclerview.widget.RecyclerView;
+public final class vz5 extends fd9 {
+    public final yz5 a;
 
-    static {
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
-        a = simpleDateFormat;
-        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
+    public vz5(yz5 yz5Var) {
+        this.a = yz5Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        ((fic) obj2).b(a.format((Date) obj));
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        this.a.C0();
     }
 }

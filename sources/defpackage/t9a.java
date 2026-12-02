@@ -1,24 +1,10 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-public final class t9a extends View {
-    public final TL_stars.StarGift a;
-    public final float b;
-
-    public t9a(Context context, TL_stars.StarGift starGift, float f) {
-        super(context);
-        this.a = starGift;
-        this.b = f;
-    }
+public final class t9a extends mv4 implements av4 {
+    public static final t9a a = new mv4(2, w9a.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        if (this.a == null) {
-            super.onMeasure(i, i2);
-        } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.b), 1073741824), i2);
-        }
+    public final Object invoke(Object obj, Object obj2) {
+        int i = w9a.a;
+        return new x9a(((Number) obj).longValue(), (x9a) obj2, 0);
     }
 }

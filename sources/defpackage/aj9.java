@@ -1,33 +1,41 @@
 package defpackage;
-public abstract class aj9 extends ag0 implements qu4 {
-    public final byte a;
 
-    public aj9(int i, dy2 dy2Var) {
-        super(dy2Var);
-        if (dy2Var != null && dy2Var.getContext() != c44.a) {
-            te6.i("Coroutines with restricted suspension must have EmptyCoroutineContext");
-            throw null;
-        } else {
-            this.a = i;
+import android.os.Parcel;
+import android.os.Parcelable;
+public enum aj9 implements Parcelable {
+    RESIDENT_KEY_DISCOURAGED("discouraged"),
+    RESIDENT_KEY_PREFERRED("preferred"),
+    RESIDENT_KEY_REQUIRED("required");
+    
+    public static final Parcelable.Creator<aj9> CREATOR = new vkd((byte) 5);
+    public final String a;
+
+    aj9(String str) {
+        this.a = str;
+    }
+
+    public static aj9 a(String str) {
+        aj9[] values;
+        for (aj9 aj9Var : values()) {
+            if (str.equals(aj9Var.a)) {
+                return aj9Var;
+            }
         }
+        throw new Exception(jg4.y("Resident key requirement ", str, " not supported"));
     }
 
     @Override
-    public final int getArity() {
-        return this.a;
-    }
-
-    @Override
-    public final qy2 getContext() {
-        return c44.a;
+    public final int describeContents() {
+        return 0;
     }
 
     @Override
     public final String toString() {
-        if (getCompletion() == null) {
-            md9.a.getClass();
-            return nd9.a(this);
-        }
-        return super.toString();
+        return this.a;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

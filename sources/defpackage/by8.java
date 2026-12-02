@@ -1,29 +1,67 @@
 package defpackage;
-public final class by8 implements y94, phc {
-    public final cla a;
 
-    public by8(cla claVar) {
-        this.a = claVar;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+public final class by8 implements ih3 {
+    public final e a;
+    public final Context b;
+    public final ww8 c;
+
+    public by8(ww8 ww8Var, e eVar, Context context) {
+        this.c = ww8Var;
+        this.a = eVar;
+        this.b = context;
     }
 
     @Override
-    public final Object g(Integer num, Object obj) {
-        Integer num2 = (Integer) obj;
-        cla claVar = this.a;
-        claVar.i();
-        if (num.intValue() == -1) {
-            claVar.h(new cy8(claVar, (byte) 1), null);
-            return Boolean.TRUE;
+    public final void k(mh3 mh3Var) {
+        e eVar = this.a;
+        if (eVar.getMessagesController().O1().J(mh3Var.getDialogId())) {
+            eVar.getOrCreateStoryViewer().getClass();
+            eVar.getOrCreateStoryViewer().H(eVar.getContext(), mh3Var.getDialogId(), new fcb(this.c));
         }
-        return Boolean.FALSE;
     }
 
     @Override
-    public final void v(int i, float f, float f2, z94 z94Var) {
-        this.a.l();
+    public final boolean l() {
+        return true;
     }
 
     @Override
-    public final void D(float f, int i) {
+    public final void r() {
+        boolean z;
+        e eVar = this.a;
+        xbb O1 = eVar.getMessagesController().O1();
+        ArrayList arrayList = O1.h;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        if (O1.D(0, uh3.n(((TL_stories.PeerStories) arrayList.get(0)).peer)) != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        for (int i = 0; i < arrayList.size(); i++) {
+            long n = uh3.n(((TL_stories.PeerStories) arrayList.get(i)).peer);
+            if (!z || O1.D(0, n) != 0) {
+                arrayList2.add(Long.valueOf(n));
+            }
+        }
+        eVar.getOrCreateStoryViewer().K(this.b, null, arrayList2, 0, null, null, new fcb(this.c), false);
+    }
+
+    @Override
+    public final void o(mh3 mh3Var) {
+    }
+
+    @Override
+    public final void u(mh3 mh3Var) {
+    }
+
+    @Override
+    public final void v(mh3 mh3Var) {
     }
 }

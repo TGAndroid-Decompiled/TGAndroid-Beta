@@ -1,41 +1,44 @@
 package defpackage;
-public final class rm1 implements Runnable {
-    public final byte a;
-    public final gz9 b;
 
-    public rm1(gz9 gz9Var, byte b) {
+import android.animation.ValueAnimator;
+public final class rm1 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final bw1 b;
+
+    public rm1(bw1 bw1Var, byte b) {
         this.a = b;
-        this.b = gz9Var;
+        this.b = bw1Var;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        gz9 gz9Var = this.b;
+        bw1 bw1Var = this.b;
         switch (b) {
             case 0:
-                if (!gz9Var.N) {
-                    gz9Var.N = true;
-                    gz9Var.a(new rm1(gz9Var, (byte) 2), false);
-                    gz9Var.s.invalidate();
-                    return;
-                }
+                bw1Var.x3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bw1Var.Tc();
                 return;
             case 1:
-                gz9Var.dismiss();
+                bw1Var.db = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bw1Var.N7();
                 return;
             case 2:
-                gz9Var.getClass();
-                gl.d3(new rm1(gz9Var, (byte) 4));
+                bw1Var.db = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bw1Var.N7();
                 return;
             case 3:
-                gl.d3(new rm1(gz9Var, (byte) 5));
-                return;
-            case 4:
-                gz9Var.c();
+                bw1Var.x3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bw1Var.Tc();
                 return;
             default:
-                gz9Var.b();
+                bw1Var.c9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pu1 pu1Var = bw1Var.m1;
+                if (pu1Var != null) {
+                    pu1Var.invalidate();
+                    bw1Var.A0.invalidate();
+                    return;
+                }
                 return;
         }
     }

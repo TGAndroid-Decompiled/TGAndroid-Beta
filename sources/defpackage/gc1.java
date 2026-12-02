@@ -1,33 +1,23 @@
 package defpackage;
-public final class gc1 implements Runnable {
-    public final byte a;
-    public final hc1 b;
-    public final boolean c;
 
-    public gc1(hc1 hc1Var, boolean z, byte b) {
-        this.a = b;
-        this.b = hc1Var;
-        this.c = z;
+import org.telegram.tgnet.ConnectionsManager;
+public final class gc1 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public boolean d;
+
+    public gc1(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        hc1 hc1Var = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    hc1Var.V0.setVisibility(8);
-                    return;
-                }
-                return;
-            default:
-                if (!z) {
-                    hc1Var.Z0.setVisibility(8);
-                    return;
-                }
-                return;
+    public final void a(String str) {
+        if (this.d) {
+            return;
         }
+        this.d = true;
+        ConnectionsManager.native_receivedCaptchaResult(this.a, this.b, this.c, str);
     }
 }

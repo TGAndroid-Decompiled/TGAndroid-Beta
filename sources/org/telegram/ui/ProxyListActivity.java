@@ -12,13 +12,13 @@ import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public class ProxyListActivity extends org.telegram.ui.ActionBar.e implements kr7 {
+public class ProxyListActivity extends org.telegram.ui.ActionBar.e implements as7 {
     public int E;
     public final ArrayList F;
     public final ArrayList G;
     public boolean H;
-    public c30 a;
-    public ub9 b;
+    public p30 a;
+    public mc9 b;
     public int c;
     public boolean d;
     public int e;
@@ -42,51 +42,51 @@ public class ProxyListActivity extends org.telegram.ui.ActionBar.e implements kr
     @Override
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(etb.B6));
-        hashSet.add(Integer.valueOf(etb.b7));
-        hashSet.add(Integer.valueOf(etb.z6));
-        hashSet.add(Integer.valueOf(etb.G6));
-        hashSet.add(Integer.valueOf(etb.L6));
-        hashSet.add(Integer.valueOf(etb.A6));
-        hashSet.add(Integer.valueOf(etb.I6));
-        hashSet.add(Integer.valueOf(etb.d7));
-        hashSet.add(Integer.valueOf(etb.i6));
-        hashSet.add(Integer.valueOf(etb.t8));
-        hashSet.add(Integer.valueOf(etb.A8));
-        hashSet.add(Integer.valueOf(etb.v8));
-        hashSet.add(Integer.valueOf(etb.s8));
-        hashSet.add(Integer.valueOf(etb.d6));
+        hashSet.add(Integer.valueOf(xtb.B6));
+        hashSet.add(Integer.valueOf(xtb.b7));
+        hashSet.add(Integer.valueOf(xtb.z6));
+        hashSet.add(Integer.valueOf(xtb.G6));
+        hashSet.add(Integer.valueOf(xtb.L6));
+        hashSet.add(Integer.valueOf(xtb.A6));
+        hashSet.add(Integer.valueOf(xtb.I6));
+        hashSet.add(Integer.valueOf(xtb.d7));
+        hashSet.add(Integer.valueOf(xtb.i6));
+        hashSet.add(Integer.valueOf(xtb.t8));
+        hashSet.add(Integer.valueOf(xtb.A8));
+        hashSet.add(Integer.valueOf(xtb.v8));
+        hashSet.add(Integer.valueOf(xtb.s8));
+        hashSet.add(Integer.valueOf(xtb.d6));
     }
 
     @Override
     public final View createView(Context context) {
         setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonDrawable(new qd0(false));
-        this.simpleActionBar.setTitle(ue6.M0(2131746315, null));
-        wn5 wn5Var = this.parentLayout;
-        if (wn5Var != null && ((ActionBarLayout) wn5Var).T0) {
+        this.simpleActionBar.setBackButtonDrawable(new de0(false));
+        this.simpleActionBar.setTitle(pf6.M0(2131746315, null));
+        ro5 ro5Var = this.parentLayout;
+        if (ro5Var != null && ((ActionBarLayout) ro5Var).T0) {
             this.simpleActionBar.setOccupyStatusBar(false);
         }
-        this.simpleActionBar.setActionBarMenuOnItemClick(new ms8(this, (byte) 4));
-        this.a = new c30(this, context);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new bt8(this, (byte) 4));
+        this.a = new p30(this, context);
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
-        ub9 ub9Var = new ub9(context, null);
-        this.b = ub9Var;
-        ub9Var.x1();
-        ((fd3) this.b.getItemAnimator()).C = false;
-        ((fd3) this.b.getItemAnimator()).o = q53.f;
+        mc9 mc9Var = new mc9(context, null);
+        this.b = mc9Var;
+        mc9Var.y1();
+        ((yd3) this.b.getItemAnimator()).C = false;
+        ((yd3) this.b.getItemAnimator()).o = j63.f;
         this.b.setSectionsDrawBackground(true);
         this.b.setVerticalScrollBarEnabled(false);
-        this.b.setLayoutManager(new a86(1, false));
-        frameLayout.addView(this.b, vxe.e(-1, -1, 51));
+        this.b.setLayoutManager(new v86(1, false));
+        frameLayout.addView(this.b, tye.e(-1, -1, 51));
         this.b.setAdapter(this.a);
-        this.b.setOnItemClickListener(new aj4(this, (byte) 27));
-        this.b.setOnItemLongClickListener(new w19(this));
-        rqa A = this.simpleActionBar.A();
-        A.b(1, 2131232371, null, null, gl.M(54.0f), null).setContentDescription(ue6.M0(2131744490, null));
-        A.b(0, 2131232116, null, null, gl.M(54.0f), null).setContentDescription(ue6.M0(2131751555, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new y28(this, context, (byte) 1));
+        this.b.setOnItemClickListener(new vj4(this, (byte) 27));
+        this.b.setOnItemLongClickListener(new n29(this));
+        hra z = this.simpleActionBar.z();
+        z.b(1, 2131232371, null, null, ol.M(54.0f), null).setContentDescription(pf6.M0(2131744489, null));
+        z.b(0, 2131232116, null, null, ol.M(54.0f), null).setContentDescription(pf6.M0(2131751555, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new o38(this, context, (byte) 1));
         return this.fragmentView;
     }
 
@@ -102,18 +102,18 @@ public class ProxyListActivity extends org.telegram.ui.ActionBar.e implements kr
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            wja.i((vja) obj);
+            mka.i((lka) obj);
         }
         this.d = false;
-        or7 e = or7.e();
-        int i2 = or7.D4;
+        es7 e = es7.e();
+        int i2 = es7.D4;
         e.n(this, i2);
-        or7.e().k(i2, new Object[0]);
-        or7.e().b(this, i2);
+        es7.e().k(i2, new Object[0]);
+        es7.e().b(this, i2);
         h0(true);
-        c30 c30Var = this.a;
-        if (c30Var != null) {
-            c30Var.h(this.useProxyRow, 0);
+        p30 p30Var = this.a;
+        if (p30Var != null) {
+            p30Var.h(this.useProxyRow, 0);
             this.a.F();
         }
     }
@@ -123,107 +123,107 @@ public class ProxyListActivity extends org.telegram.ui.ActionBar.e implements kr
         int i2 = this.useProxyRow;
         ArrayList arrayList = this.G;
         if (i == i2) {
-            if (wja.x1 == null) {
+            if (mka.w1 == null) {
                 if (!arrayList.isEmpty()) {
-                    wja.x1 = (vja) arrayList.get(0);
+                    mka.w1 = (lka) arrayList.get(0);
                     if (!this.d) {
-                        SharedPreferences.Editor edit = fg7.e1().edit();
-                        wja.x1.a.i(edit);
+                        SharedPreferences.Editor edit = zg7.e1().edit();
+                        mka.w1.a.i(edit);
                         edit.commit();
                     }
                 } else {
-                    presentFragment(new i29());
+                    presentFragment(new z29());
                     return;
                 }
             }
             this.d = !this.d;
             h0(true);
-            fg7.e1();
-            ((bqb) view).setChecked(this.d);
-            SharedPreferences.Editor edit2 = fg7.e1().edit();
+            zg7.e1();
+            ((uqb) view).setChecked(this.d);
+            SharedPreferences.Editor edit2 = zg7.e1().edit();
             edit2.putBoolean("proxy_enabled", this.d);
             edit2.commit();
-            ConnectionsManager.setProxySettings(this.d, wja.x1.a);
-            or7 e = or7.e();
-            int i3 = or7.D4;
+            ConnectionsManager.setProxySettings(this.d, mka.w1.a);
+            es7 e = es7.e();
+            int i3 = es7.D4;
             e.n(this, i3);
-            or7.e().k(i3, new Object[0]);
-            or7.e().b(this, i3);
+            es7.e().k(i3, new Object[0]);
+            es7.e().b(this, i3);
             for (int i4 = this.n; i4 < this.r; i4++) {
-                eb9 eb9Var = (eb9) this.b.L(i4);
-                if (eb9Var != null) {
-                    ((a29) eb9Var.a).b();
+                wb9 wb9Var = (wb9) this.b.L(i4);
+                if (wb9Var != null) {
+                    ((r29) wb9Var.a).b();
                 }
             }
         } else if (i == this.w) {
-            boolean z2 = !wja.W0;
-            wja.W0 = z2;
-            ((bqb) view).setChecked(z2);
-            wja.x();
+            boolean z2 = !mka.V0;
+            mka.V0 = z2;
+            ((uqb) view).setChecked(z2);
+            mka.x();
             h0(true);
         } else if (i >= this.n && i < this.r) {
             if (!this.F.isEmpty()) {
                 this.a.P(i);
                 return;
             }
-            vja vjaVar = (vja) arrayList.get(i - this.n);
+            lka lkaVar = (lka) arrayList.get(i - this.n);
             this.d = true;
-            SharedPreferences.Editor edit3 = fg7.e1().edit();
-            vjaVar.a.i(edit3);
+            SharedPreferences.Editor edit3 = zg7.e1().edit();
+            lkaVar.a.i(edit3);
             edit3.putBoolean("proxy_enabled", this.d);
             edit3.commit();
-            wja.x1 = vjaVar;
+            mka.w1 = lkaVar;
             for (int i5 = this.n; i5 < this.r; i5++) {
-                eb9 eb9Var2 = (eb9) this.b.L(i5);
-                if (eb9Var2 != null) {
-                    a29 a29Var = (a29) eb9Var2.a;
-                    if (a29Var.d == vjaVar) {
+                wb9 wb9Var2 = (wb9) this.b.L(i5);
+                if (wb9Var2 != null) {
+                    r29 r29Var = (r29) wb9Var2.a;
+                    if (r29Var.d == lkaVar) {
                         z = true;
                     } else {
                         z = false;
                     }
-                    a29Var.setChecked(z);
-                    a29Var.b();
+                    r29Var.setChecked(z);
+                    r29Var.b();
                 }
             }
             h0(false);
-            eb9 eb9Var3 = (eb9) this.b.L(this.useProxyRow);
-            if (eb9Var3 != null) {
-                ((bqb) eb9Var3.a).setChecked(true);
+            wb9 wb9Var3 = (wb9) this.b.L(this.useProxyRow);
+            if (wb9Var3 != null) {
+                ((uqb) wb9Var3.a).setChecked(true);
             }
-            ConnectionsManager.setProxySettings(this.d, wja.x1.a);
+            ConnectionsManager.setProxySettings(this.d, mka.w1.a);
         } else if (i == this.proxyAddRow) {
-            presentFragment(new i29());
+            presentFragment(new z29());
         } else if (i == this.E) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = ue6.M0(2131751536, null);
-            hd hdVar = alertDialog$Builder.a;
-            hdVar.U = M0;
-            alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-            hdVar.S = ue6.M0(2131751466, null);
-            alertDialog$Builder.j(ue6.M0(2131751555, null), new w19(this));
-            showDialog(hdVar);
-            TextView textView = (TextView) hdVar.c(-1);
+            String M0 = pf6.M0(2131751536, null);
+            pd pdVar = alertDialog$Builder.a;
+            pdVar.U = M0;
+            alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+            pdVar.S = pf6.M0(2131751466, null);
+            alertDialog$Builder.j(pf6.M0(2131751555, null), new n29(this));
+            showDialog(pdVar);
+            TextView textView = (TextView) pdVar.c(-1);
             if (textView != null) {
-                cub.X(textView, etb.q7, null);
+                vub.X(textView, xtb.q7, null);
             }
         }
     }
 
     @Override
-    public final ub9 getListViewForSimpleGlass() {
+    public final mc9 getListViewForSimpleGlass() {
         return this.b;
     }
 
     @Override
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new eub(this.b, 262156, new Class[]{a29.class}, new String[]{"valueTextView"}, (Drawable[]) null, (dub) null, etb.s6));
-        arrayList.add(new eub(this.b, 262156, new Class[]{a29.class}, new String[]{"valueTextView"}, (Drawable[]) null, (dub) null, etb.z6));
-        arrayList.add(new eub(this.b, 262156, new Class[]{a29.class}, new String[]{"valueTextView"}, (Drawable[]) null, (dub) null, etb.w6));
-        arrayList.add(new eub(this.b, 262156, new Class[]{a29.class}, new String[]{"valueTextView"}, (Drawable[]) null, (dub) null, etb.p7));
-        arrayList.add(new eub(this.b, 0, new Class[]{bqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (dub) null, etb.M6));
-        arrayList.add(new eub(this.b, 0, new Class[]{bqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (dub) null, etb.N6));
+        arrayList.add(new xub(this.b, 262156, new Class[]{r29.class}, new String[]{"valueTextView"}, (Drawable[]) null, (wub) null, xtb.s6));
+        arrayList.add(new xub(this.b, 262156, new Class[]{r29.class}, new String[]{"valueTextView"}, (Drawable[]) null, (wub) null, xtb.z6));
+        arrayList.add(new xub(this.b, 262156, new Class[]{r29.class}, new String[]{"valueTextView"}, (Drawable[]) null, (wub) null, xtb.w6));
+        arrayList.add(new xub(this.b, 262156, new Class[]{r29.class}, new String[]{"valueTextView"}, (Drawable[]) null, (wub) null, xtb.p7));
+        arrayList.add(new xub(this.b, 0, new Class[]{uqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (wub) null, xtb.M6));
+        arrayList.add(new xub(this.b, 0, new Class[]{uqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (wub) null, xtb.N6));
         return arrayList;
     }
 
@@ -250,20 +250,20 @@ public class ProxyListActivity extends org.telegram.ui.ActionBar.e implements kr
 
     @Override
     public final void onDialogDismiss(Dialog dialog) {
-        sr3.q(this.currentAccount).g();
+        ms3.q(this.currentAccount).g();
     }
 
     @Override
     public final boolean onFragmentCreate() {
         super.onFragmentCreate();
-        wja.t();
+        mka.t();
         this.c = ConnectionsManager.getInstance(this.currentAccount).getConnectionState();
-        or7.e().b(this, or7.F4);
-        or7.e().b(this, or7.D4);
-        or7.e().b(this, or7.E4);
-        or7.f(this.currentAccount).b(this, or7.T1);
+        es7.e().b(this, es7.F4);
+        es7.e().b(this, es7.D4);
+        es7.e().b(this, es7.E4);
+        es7.f(this.currentAccount).b(this, es7.T1);
         boolean z = false;
-        if (fg7.e1().getBoolean("proxy_enabled", false) && !wja.v1.isEmpty()) {
+        if (zg7.e1().getBoolean("proxy_enabled", false) && !mka.u1.isEmpty()) {
             z = true;
         }
         this.d = z;
@@ -274,18 +274,18 @@ public class ProxyListActivity extends org.telegram.ui.ActionBar.e implements kr
     @Override
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        or7.e().n(this, or7.F4);
-        or7.e().n(this, or7.D4);
-        or7.e().n(this, or7.E4);
-        or7.f(this.currentAccount).n(this, or7.T1);
+        es7.e().n(this, es7.F4);
+        es7.e().n(this, es7.D4);
+        es7.e().n(this, es7.E4);
+        es7.f(this.currentAccount).n(this, es7.T1);
     }
 
     @Override
     public final void onResume() {
         super.onResume();
-        c30 c30Var = this.a;
-        if (c30Var != null) {
-            c30Var.f();
+        p30 p30Var = this.a;
+        if (p30Var != null) {
+            p30Var.f();
         }
     }
 

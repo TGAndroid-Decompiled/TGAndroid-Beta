@@ -1,15 +1,10 @@
 package defpackage;
-public final class pk4 implements Runnable {
-    public final byte a;
-    public final qk4 b;
 
-    public pk4(qk4 qk4Var, byte b) {
-        this.a = b;
-        this.b = qk4Var;
-    }
-
+import java.io.Serializable;
+import java.util.Comparator;
+public final class pk4 implements Comparator, Serializable {
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pk4.run():void");
+    public final int compare(Object obj, Object obj2) {
+        return Float.compare(((ok4) obj).c, ((ok4) obj2).c);
     }
 }

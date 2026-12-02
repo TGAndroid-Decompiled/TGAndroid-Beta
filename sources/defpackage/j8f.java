@@ -1,8 +1,10 @@
 package defpackage;
+public final class j8f {
+    public final t8f a;
+    public final sqd b;
 
-import android.view.View;
-public abstract class j8f {
-    public static void a(View view, float f, float f2, float f3, float f4) {
-        view.setPadding(gl.M(f), gl.M(f2), gl.M(f3), gl.M(f4));
+    public j8f(qib qibVar) {
+        this.a = (t8f) qibVar.b;
+        this.b = (sqd) qibVar.c;
     }
 }

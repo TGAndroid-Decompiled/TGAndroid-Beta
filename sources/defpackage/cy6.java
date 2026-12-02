@@ -1,33 +1,15 @@
 package defpackage;
 
-import android.widget.SeekBar;
-public final class cy6 implements SeekBar.OnSeekBarChangeListener {
-    public final lv3 a = new lv3(this, (byte) 29);
-    public final ey6 b;
+import android.media.MediaRouter2;
+import android.media.MediaRouter2$ControllerCallback;
+public final class cy6 extends MediaRouter2$ControllerCallback {
+    public final hy6 a;
 
-    public cy6(ey6 ey6Var) {
-        this.b = ey6Var;
+    public cy6(hy6 hy6Var) {
+        this.a = hy6Var;
     }
 
-    @Override
-    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
-        if (z) {
-            short s = ey6.G0;
-            ((mz6) seekBar.getTag()).j(i);
-        }
-    }
-
-    @Override
-    public final void onStartTrackingTouch(SeekBar seekBar) {
-        ey6 ey6Var = this.b;
-        if (ey6Var.d0 != null) {
-            ey6Var.b0.removeCallbacks(this.a);
-        }
-        ey6Var.d0 = (mz6) seekBar.getTag();
-    }
-
-    @Override
-    public final void onStopTrackingTouch(SeekBar seekBar) {
-        this.b.b0.postDelayed(this.a, 500L);
+    public final void onControllerUpdated(MediaRouter2.RoutingController routingController) {
+        this.a.r(routingController);
     }
 }

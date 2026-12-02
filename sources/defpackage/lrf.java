@@ -1,3 +1,6 @@
 package defpackage;
-public final class lrf {
+public interface lrf {
+    asf zzb(Class cls);
+
+    boolean zzc(Class cls);
 }

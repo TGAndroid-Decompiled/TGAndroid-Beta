@@ -1,218 +1,243 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.lang.reflect.Array;
-import java.util.AbstractCollection;
-import java.util.Arrays;
+import java.io.ByteArrayOutputStream;
+import java.io.OutputStream;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.charset.Charset;
 import java.util.Collection;
-public abstract class jjd extends AbstractCollection implements Serializable {
-    public static final Object[] b = new Object[0];
-    public static final Object[] c = new Object[0];
-    public static final Object[] d = new Object[0];
-    public static final Object[] e = new Object[0];
-    public final byte a;
+import java.util.HashMap;
+import java.util.Map;
+public final class jjd implements yv7 {
+    public static final Charset e = Charset.forName("UTF-8");
+    public static final ld4 f = new ld4("key", z00.n(utb.n(rid.class, new ohd(1))));
+    public static final ld4 g = new ld4("value", z00.n(utb.n(rid.class, new ohd(2))));
+    public static final djd h = djd.b;
+    public OutputStream a;
+    public final HashMap b;
+    public final HashMap c;
+    public final c29 d = new c29(this, (byte) 1);
 
-    @Override
-    public final boolean add(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
+    public jjd(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
+        this.a = byteArrayOutputStream;
+        this.b = hashMap;
+        this.c = hashMap2;
     }
 
-    @Override
-    public final boolean addAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+    public static int j(ld4 ld4Var) {
+        rid ridVar = (rid) ld4Var.b(rid.class);
+        if (ridVar != null) {
+            return ridVar.zza();
         }
+        throw new RuntimeException("Field has no @Protobuf config");
     }
 
     @Override
-    public final void clear() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+    public final yv7 a(ld4 ld4Var, Object obj) {
+        c(ld4Var, obj, true);
+        return this;
+    }
+
+    public final void b(ld4 ld4Var, double d, boolean z) {
+        if (z && d == 0.0d) {
+            return;
         }
+        l((j(ld4Var) << 3) | 1);
+        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
     }
 
-    public abstract int h(Object[] objArr);
-
-    public int i() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    public int j() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    public Object[] k() {
-        byte b2 = this.a;
-        return null;
-    }
-
-    @Override
-    public final boolean remove(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override
-    public final boolean removeAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+    public final void c(ld4 ld4Var, Object obj, boolean z) {
+        if (obj != null) {
+            if (obj instanceof CharSequence) {
+                CharSequence charSequence = (CharSequence) obj;
+                if (!z || charSequence.length() != 0) {
+                    l((j(ld4Var) << 3) | 2);
+                    byte[] bytes = charSequence.toString().getBytes(e);
+                    l(bytes.length);
+                    this.a.write(bytes);
+                }
+            } else if (obj instanceof Collection) {
+                for (Object obj2 : (Collection) obj) {
+                    c(ld4Var, obj2, false);
+                }
+            } else if (obj instanceof Map) {
+                for (Map.Entry entry : ((Map) obj).entrySet()) {
+                    k(h, ld4Var, entry, false);
+                }
+            } else if (obj instanceof Double) {
+                b(ld4Var, ((Double) obj).doubleValue(), z);
+            } else if (obj instanceof Float) {
+                float floatValue = ((Float) obj).floatValue();
+                if (!z || floatValue != 0.0f) {
+                    l((j(ld4Var) << 3) | 5);
+                    this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
+                }
+            } else if (obj instanceof Number) {
+                i(ld4Var, ((Number) obj).longValue(), z);
+            } else if (obj instanceof Boolean) {
+                h(ld4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
+            } else if (obj instanceof byte[]) {
+                byte[] bArr = (byte[]) obj;
+                if (z && bArr.length == 0) {
+                    return;
+                }
+                l((j(ld4Var) << 3) | 2);
+                l(bArr.length);
+                this.a.write(bArr);
+            } else {
+                xv7 xv7Var = (xv7) this.b.get(obj.getClass());
+                if (xv7Var != null) {
+                    k(xv7Var, ld4Var, obj, z);
+                    return;
+                }
+                zic zicVar = (zic) this.c.get(obj.getClass());
+                if (zicVar != null) {
+                    c29 c29Var = this.d;
+                    c29Var.b = false;
+                    c29Var.d = ld4Var;
+                    c29Var.c = z;
+                    zicVar.a(obj, c29Var);
+                } else if (obj instanceof hid) {
+                    h(ld4Var, ((hid) obj).zza(), true);
+                } else if (obj instanceof Enum) {
+                    h(ld4Var, ((Enum) obj).ordinal(), true);
+                } else {
+                    k(djd.c, ld4Var, obj, z);
+                }
+            }
         }
     }
 
     @Override
-    public final boolean retainAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
+    public final yv7 d(ld4 ld4Var, boolean z) {
+        h(ld4Var, z ? 1 : 0, true);
+        return this;
     }
 
     @Override
-    public final Object[] toArray(Object[] objArr) {
-        switch (this.a) {
-            case 0:
-                objArr.getClass();
-                int size = size();
-                int length = objArr.length;
-                if (length < size) {
-                    Object[] k = k();
-                    if (k == null) {
-                        if (length != 0) {
-                            objArr = Arrays.copyOf(objArr, 0);
+    public final yv7 e(ld4 ld4Var, int i) {
+        h(ld4Var, i, true);
+        return this;
+    }
+
+    @Override
+    public final yv7 f(ld4 ld4Var, double d) {
+        b(ld4Var, d, true);
+        return this;
+    }
+
+    @Override
+    public final yv7 g(ld4 ld4Var, long j) {
+        i(ld4Var, j, true);
+        return this;
+    }
+
+    public final void h(ld4 ld4Var, int i, boolean z) {
+        if (!z || i != 0) {
+            rid ridVar = (rid) ld4Var.b(rid.class);
+            if (ridVar != null) {
+                int ordinal = ridVar.zzb().ordinal();
+                if (ordinal != 0) {
+                    if (ordinal != 1) {
+                        if (ordinal != 2) {
+                            return;
                         }
-                        objArr = Arrays.copyOf(objArr, size);
-                    } else {
-                        return Arrays.copyOfRange(k, j(), i(), objArr.getClass());
+                        l((ridVar.zza() << 3) | 5);
+                        this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
+                        return;
                     }
-                } else if (length > size) {
-                    objArr[size] = null;
+                    l(ridVar.zza() << 3);
+                    l((i << 1) ^ (i >> 31));
+                    return;
                 }
-                h(objArr);
-                return objArr;
-            case 1:
-                objArr.getClass();
-                int size2 = size();
-                int length2 = objArr.length;
-                if (length2 < size2) {
-                    Object[] k2 = k();
-                    if (k2 == null) {
-                        objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size2);
-                    } else {
-                        return Arrays.copyOfRange(k2, j(), i(), objArr.getClass());
-                    }
-                } else if (length2 > size2) {
-                    objArr[size2] = null;
-                }
-                h(objArr);
-                return objArr;
-            case 2:
-                objArr.getClass();
-                int size3 = size();
-                int length3 = objArr.length;
-                if (length3 < size3) {
-                    Object[] k3 = k();
-                    if (k3 == null) {
-                        objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size3);
-                    } else {
-                        return Arrays.copyOfRange(k3, j(), i(), objArr.getClass());
-                    }
-                } else if (length3 > size3) {
-                    objArr[size3] = null;
-                }
-                h(objArr);
-                return objArr;
-            default:
-                objArr.getClass();
-                int size4 = size();
-                int length4 = objArr.length;
-                if (length4 < size4) {
-                    Object[] k4 = k();
-                    if (k4 == null) {
-                        objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), size4);
-                    } else {
-                        return Arrays.copyOfRange(k4, j(), i(), objArr.getClass());
-                    }
-                } else if (length4 > size4) {
-                    objArr[size4] = null;
-                }
-                h(objArr);
-                return objArr;
+                l(ridVar.zza() << 3);
+                l(i);
+                return;
+            }
+            throw new RuntimeException("Field has no @Protobuf config");
         }
     }
 
-    @Override
-    public final Object[] toArray() {
-        switch (this.a) {
-            case 0:
-                return toArray(b);
-            case 1:
-                return toArray(c);
-            case 2:
-                return toArray(d);
-            default:
-                return toArray(e);
+    public final void i(ld4 ld4Var, long j, boolean z) {
+        if (!z || j != 0) {
+            rid ridVar = (rid) ld4Var.b(rid.class);
+            if (ridVar != null) {
+                int ordinal = ridVar.zzb().ordinal();
+                if (ordinal != 0) {
+                    if (ordinal != 1) {
+                        if (ordinal != 2) {
+                            return;
+                        }
+                        l((ridVar.zza() << 3) | 1);
+                        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
+                        return;
+                    }
+                    l(ridVar.zza() << 3);
+                    m((j << 1) ^ (j >> 63));
+                    return;
+                }
+                l(ridVar.zza() << 3);
+                m(j);
+                return;
+            }
+            throw new RuntimeException("Field has no @Protobuf config");
+        }
+    }
+
+    public final void k(xv7 xv7Var, ld4 ld4Var, Object obj, boolean z) {
+        o66 o66Var = new o66((byte) 1);
+        o66Var.b = 0L;
+        try {
+            OutputStream outputStream = this.a;
+            this.a = o66Var;
+            xv7Var.a(obj, this);
+            this.a = outputStream;
+            long j = o66Var.b;
+            o66Var.close();
+            if (z && j == 0) {
+                return;
+            }
+            l((j(ld4Var) << 3) | 2);
+            m(j);
+            xv7Var.a(obj, this);
+        } catch (Throwable th) {
+            try {
+                o66Var.close();
+            } catch (Throwable th2) {
+                try {
+                    Throwable.class.getDeclaredMethod("addSuppressed", Throwable.class).invoke(th, th2);
+                } catch (Exception unused) {
+                }
+            }
+            throw th;
+        }
+    }
+
+    public final void l(int i) {
+        while (true) {
+            int i2 = ((i & (-128)) > 0L ? 1 : ((i & (-128)) == 0L ? 0 : -1));
+            OutputStream outputStream = this.a;
+            if (i2 != 0) {
+                outputStream.write((i & 127) | 128);
+                i >>>= 7;
+            } else {
+                outputStream.write(i & 127);
+                return;
+            }
+        }
+    }
+
+    public final void m(long j) {
+        while (true) {
+            int i = (((-128) & j) > 0L ? 1 : (((-128) & j) == 0L ? 0 : -1));
+            OutputStream outputStream = this.a;
+            if (i != 0) {
+                outputStream.write((((int) j) & 127) | 128);
+                j >>>= 7;
+            } else {
+                outputStream.write(((int) j) & 127);
+                return;
+            }
         }
     }
 }

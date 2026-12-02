@@ -1,42 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class q8b extends gdc {
-    public static final int b = 0;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
+import org.telegram.messenger.ImageReceiver;
+public final class q8b extends ImageReceiver {
+    public final stb K1;
+    public final r8b L1;
 
-    static {
-        gdc.h(new gdc());
+    public q8b(r8b r8bVar, stb stbVar) {
+        super(null);
+        this.L1 = r8bVar;
+        this.K1 = stbVar;
     }
 
     @Override
-    public final void a(ub9 ub9Var, View view, hdc hdcVar) {
-        boolean z;
-        r8b r8bVar = (r8b) view;
-        boolean z2 = false;
-        if (hdcVar != null && hdcVar.e) {
-            z = true;
-        } else {
-            z = false;
+    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
+        r8b r8bVar = this.L1;
+        ImageView imageView = r8bVar.K;
+        if ((drawable instanceof BitmapDrawable) && r8bVar.L == 0) {
+            int J0 = ol.J0(((BitmapDrawable) drawable).getBitmap());
+            r8bVar.L = J0;
+            if (J0 != -1 && J0 != 0) {
+                imageView.setBackground(xtb.b0(ol.M(12.0f), r8bVar.L));
+            } else {
+                int i3 = xtb.q5;
+                stb stbVar = this.K1;
+                r8bVar.L = xtb.v0(i3, stbVar);
+                vub.B(imageView, xtb.b0(ol.M(12.0f), r8bVar.L), vub.M(i3), stbVar);
+            }
+            invalidate();
         }
-        r8bVar.b(z, true);
-        if ((ub9Var instanceof vec) && ((vec) ub9Var).k3) {
-            z2 = true;
-        }
-        r8bVar.c(z2);
-    }
-
-    @Override
-    public final void b(android.view.View r4, defpackage.hdc r5, boolean r6, defpackage.qec r7, defpackage.vec r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q8b.b(android.view.View, hdc, boolean, qec, vec):void");
-    }
-
-    @Override
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        r8b r8bVar = new r8b(context, 1);
-        if (ub9Var instanceof vec) {
-            r8bVar.setOnReorderButtonTouchListener(new f8((vec) ub9Var, r8bVar, (byte) 7));
-        }
-        return r8bVar;
+        return super.h0(drawable, str, i, z, i2);
     }
 }

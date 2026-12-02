@@ -1,12 +1,21 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-public final class mxb {
-    public final Bitmap a;
-    public final lm b;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class mxb extends c4 {
+    public static final Parcelable.Creator<mxb> CREATOR = new zse((byte) 23);
+    public long a;
+    public long b;
 
-    public mxb(nxb nxbVar, Bitmap bitmap) {
-        this.b = new lm(0.0f, nxbVar.n, 0L, 240L, q53.h);
-        this.a = bitmap;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        long j = this.a;
+        w4f.q(parcel, 2, 8);
+        parcel.writeLong(j);
+        long j2 = this.b;
+        w4f.q(parcel, 3, 8);
+        parcel.writeLong(j2);
+        w4f.s(parcel, r);
     }
 }

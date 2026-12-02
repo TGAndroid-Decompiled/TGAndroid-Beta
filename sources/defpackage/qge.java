@@ -1,33 +1,46 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.UUID;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-public final class qge {
-    public static final oh6 i = new oh6("ClientCastAnalytics", null);
-    public static final boolean j = true;
-    public final zea a;
-    public final jod b;
-    public final bhd c;
-    public Long e;
-    public mac g;
-    public byte h = 1;
-    public final String d = UUID.randomUUID().toString();
-    public final ExecutorService f = Executors.unconfigurableExecutorService(Executors.newCachedThreadPool());
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class qge extends c4 {
+    public static final Parcelable.Creator<qge> CREATOR = new z9e((byte) 5);
+    public final int a;
+    public final String b;
+    public final byte[] c;
+    public final String d;
 
-    public qge(Context context, nc4 nc4Var, zea zeaVar, jod jodVar, bhd bhdVar) {
-        this.a = zeaVar;
-        this.b = jodVar;
-        this.c = bhdVar;
+    public qge(int i, String str, String str2, byte[] bArr) {
+        this.a = i;
+        this.b = str;
+        this.c = bArr;
+        this.d = str2;
     }
 
-    public final void a(final hef hefVar, final int i2) {
-        this.f.execute(new Runnable() {
-            @Override
-            public final void run() {
-                throw new UnsupportedOperationException("Method not decompiled: defpackage.h9e.run():void");
-            }
-        });
+    public final String toString() {
+        Object valueOf;
+        byte[] bArr = this.c;
+        if (bArr == null) {
+            valueOf = "null";
+        } else {
+            valueOf = Integer.valueOf(bArr.length);
+        }
+        String obj = valueOf.toString();
+        StringBuilder sb = new StringBuilder("MessageEventParcelable[");
+        sb.append(this.a);
+        sb.append(",");
+        sb.append(this.b);
+        sb.append(", size=");
+        return z00.k(sb, obj, "]");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        w4f.l(parcel, 3, this.b);
+        w4f.c(parcel, 4, this.c);
+        w4f.l(parcel, 5, this.d);
+        w4f.s(parcel, r);
     }
 }

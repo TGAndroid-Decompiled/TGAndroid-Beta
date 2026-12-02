@@ -1,58 +1,31 @@
 package defpackage;
+public final class ok1 extends pk1 {
+    public final Throwable a;
 
-import java.util.Arrays;
-public class ok1 extends tk1 {
-    public final byte a = 0;
-    public final Object b;
+    public ok1(Throwable th) {
+        this.a = th;
+    }
 
-    public ok1(String str) {
-        char[] charArray = str.toString().toCharArray();
-        this.b = charArray;
-        Arrays.sort(charArray);
+    public final boolean equals(Object obj) {
+        if (obj instanceof ok1) {
+            if (pv5.a(this.a, ((ok1) obj).a)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        Throwable th = this.a;
+        if (th != null) {
+            return th.hashCode();
+        }
+        return 0;
     }
 
     @Override
-    public final boolean b(char c) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                if (Arrays.binarySearch((char[]) obj, c) >= 0) {
-                    return true;
-                }
-                return false;
-            default:
-                return !((tk1) obj).b(c);
-        }
-    }
-
-    @Override
-    public final tk1 c() {
-        switch (this.a) {
-            case 1:
-                return (tk1) this.b;
-            default:
-                return super.c();
-        }
-    }
-
     public final String toString() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                StringBuilder sb = new StringBuilder("CharMatcher.anyOf(\"");
-                for (char c : (char[]) obj) {
-                    sb.append(tk1.d(c));
-                }
-                sb.append("\")");
-                return sb.toString();
-            default:
-                return ((tk1) obj) + ".negate()";
-        }
-    }
-
-    public ok1(tk1 tk1Var) {
-        this.b = tk1Var;
+        return "Closed(" + this.a + ')';
     }
 }

@@ -1,148 +1,72 @@
 package defpackage;
 
-import android.net.Uri;
-import java.io.InterruptedIOException;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
-public final class s09 implements td6 {
-    public final v09 E;
-    public final Uri b;
-    public final b7b c;
-    public final u07 d;
-    public final v09 e;
-    public final rs2 f;
-    public volatile boolean n;
-    public long s;
-    public c7c x;
-    public boolean y;
-    public final h21 h = new Object();
-    public boolean r = true;
-    public final long a = od6.h.getAndIncrement();
-    public t83 w = b(0, null);
+import android.graphics.RectF;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.Stories.ProfileStoriesView;
+public final class s09 {
+    public final int a;
+    public final ImageReceiver b;
+    public int c;
+    public boolean d;
+    public float e;
+    public final tm f;
+    public final tm g;
+    public final tm h;
+    public float i;
+    public float j;
+    public float k;
+    public final boolean l;
+    public final RectF m;
+    public final RectF n;
 
-    public s09(v09 v09Var, Uri uri, n83 n83Var, u07 u07Var, v09 v09Var2, rs2 rs2Var) {
-        this.E = v09Var;
-        this.b = uri;
-        this.c = new b7b(n83Var);
-        this.d = u07Var;
-        this.e = v09Var2;
-        this.f = rs2Var;
-    }
-
-    @Override
-    public final void a() {
-        f83 f83Var;
-        k94 k94Var;
-        int i;
-        int i2 = 0;
-        String str = null;
-        while (i2 == 0 && !this.n) {
-            try {
-                long j = this.h.a;
-                t83 b = b(j, str);
-                this.w = b;
-                long open = this.c.open(b);
-                if (this.n) {
-                    return;
-                }
-                List list = (List) this.c.a.getResponseHeaders().get("ETag");
-                if (list != null && !list.isEmpty()) {
-                    str = (String) list.get(0);
-                } else {
-                    str = null;
-                }
-                if (open != -1) {
-                    open += j;
-                    v09 v09Var = this.E;
-                    v09Var.I.post(new p09(v09Var, (byte) 0));
-                }
-                long j2 = open;
-                this.E.K = ro5.d(this.c.a.getResponseHeaders());
-                b7b b7bVar = this.c;
-                ro5 ro5Var = this.E.K;
-                if (ro5Var != null && (i = ro5Var.f) != -1) {
-                    f83Var = new po5(b7bVar, i, this);
-                    c7c y = this.E.y(new u09(0, true));
-                    this.x = y;
-                    y.g(v09.m0);
-                } else {
-                    f83Var = b7bVar;
-                }
-                this.d.X(f83Var, this.b, this.c.a.getResponseHeaders(), j, j2, this.e);
-                if (this.E.K != null && (k94Var = (k94) this.d.c) != null) {
-                    k94 a = k94Var.a();
-                    if (a instanceof dl7) {
-                        ((dl7) a).t = true;
-                    }
-                }
-                if (this.r) {
-                    u07 u07Var = this.d;
-                    long j3 = this.s;
-                    k94 k94Var2 = (k94) u07Var.c;
-                    k94Var2.getClass();
-                    k94Var2.d(j, j3);
-                    this.r = false;
-                }
-                while (i2 == 0 && !this.n) {
-                    try {
-                        rs2 rs2Var = this.f;
-                        synchronized (rs2Var) {
-                            while (!rs2Var.b) {
-                                rs2Var.a.getClass();
-                                rs2Var.wait();
-                            }
-                        }
-                        u07 u07Var2 = this.d;
-                        h21 h21Var = this.h;
-                        k94 k94Var3 = (k94) u07Var2.c;
-                        k94Var3.getClass();
-                        ic3 ic3Var = (ic3) u07Var2.d;
-                        ic3Var.getClass();
-                        i2 = k94Var3.b(ic3Var, h21Var);
-                        long P = this.d.P();
-                        if (P > this.E.s + j) {
-                            this.f.d();
-                            v09 v09Var2 = this.E;
-                            v09Var2.I.post(v09Var2.H);
-                            j = P;
-                        }
-                    } catch (InterruptedException unused) {
-                        throw new InterruptedIOException();
-                    }
-                }
-                if (i2 == 1) {
-                    i2 = 0;
-                } else if (this.d.P() != -1) {
-                    this.h.a = this.d.P();
-                }
-                dne.a(this.c);
-            } finally {
-                if (i2 != 1 && this.d.P() != -1) {
-                    this.h.a = this.d.P();
-                }
-                dne.a(this.c);
+    public s09(ProfileStoriesView profileStoriesView, TL_stories.StoryItem storyItem) {
+        TLRPC.Photo photo;
+        ArrayList<TLRPC.PhotoSize> arrayList;
+        oc0 oc0Var = new oc0((stb) null);
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.b = imageReceiver;
+        this.c = 0;
+        this.d = false;
+        this.e = 1.0f;
+        j63 j63Var = j63.h;
+        this.f = new tm(420L, profileStoriesView, j63Var);
+        this.g = new tm(420L, profileStoriesView, j63Var);
+        this.h = new tm(420L, profileStoriesView, j63Var);
+        this.m = new RectF();
+        this.n = new RectF();
+        this.a = storyItem.id;
+        imageReceiver.q0(ol.M(200.0f));
+        imageReceiver.p0(profileStoriesView);
+        this.l = storyItem.media instanceof TLRPC.TL_messageMediaVideoStream;
+        if (profileStoriesView.y) {
+            imageReceiver.I();
+        }
+        y45[] y45VarArr = ncb.a;
+        TLRPC.MessageMedia messageMedia = storyItem.media;
+        if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
+            TLObject b2 = zg7.s1(imageReceiver.d).b2(storyItem.dialogId);
+            oc0Var.k(b2);
+            imageReceiver.U(b2, oc0Var, null);
+            return;
+        }
+        if (messageMedia != null) {
+            TLRPC.Document document = messageMedia.document;
+            if (document != null) {
+                imageReceiver.Z(dr5.c(qe4.x(document.thumbs, ol.M(25.0f), false, null, true), storyItem.media.document), "25_25", null, null, cr5.i(storyItem.media.document.thumbs), 0L, null, storyItem, 0);
+                return;
             }
+            photo = messageMedia.photo;
+        } else {
+            photo = null;
         }
-    }
-
-    public final t83 b(long j, String str) {
-        Map map = v09.l0;
-        if (str != null && !str.startsWith("W/")) {
-            jp jpVar = new jp(4);
-            jpVar.y(map.entrySet());
-            jpVar.x("If-Range", str);
-            map = jpVar.f();
+        if (photo != null && (arrayList = photo.sizes) != null) {
+            imageReceiver.Y(null, null, dr5.i(qe4.x(arrayList, ol.M(25.0f), false, null, true), photo), "25_25", null, null, cr5.i(photo.sizes), 0L, null, storyItem, 0);
+        } else {
+            imageReceiver.f();
         }
-        Map map2 = Collections.EMPTY_MAP;
-        String str2 = this.E.r;
-        Uri uri = this.b;
-        y1f.l(uri, "The uri must be set.");
-        return new t83(uri, 1, null, map, j, -1L, str2, 6);
-    }
-
-    @Override
-    public final void e() {
-        this.n = true;
     }
 }

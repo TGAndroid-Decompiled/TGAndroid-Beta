@@ -1,112 +1,40 @@
 package defpackage;
 
-import android.location.Location;
-import android.location.LocationListener;
-import android.location.LocationManager;
-import android.os.Bundle;
-import android.os.SystemClock;
-import org.telegram.messenger.a;
-import org.telegram.ui.ThemeActivity;
-public final class mg6 implements LocationListener {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+public final class mg6 extends View {
+    public final Drawable a;
+    public final ImageReceiver b;
 
-    public mg6(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public mg6(ug6 ug6Var, Context context) {
+        super(context);
+        this.a = getContext().getResources().getDrawable(2131231658).mutate();
+        oc0 oc0Var = new oc0((stb) null);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        oc0Var.q(ug6Var.getUserConfig().f());
+        imageReceiver.U(ug6Var.getUserConfig().f(), oc0Var, null);
     }
 
     @Override
-    public final void onLocationChanged(Location location) {
-        switch (this.a) {
-            case 0:
-                og6 og6Var = (og6) this.b;
-                if (location != null) {
-                    Location location2 = og6Var.s;
-                    if (location2 != null && (this == og6Var.h || this == og6Var.n)) {
-                        if (!og6Var.E && location.distanceTo(location2) > 20.0f) {
-                            og6Var.m(location);
-                            og6Var.w = SystemClock.elapsedRealtime() - 25000;
-                            return;
-                        }
-                        return;
-                    }
-                    og6Var.m(location);
-                    return;
-                }
-                return;
-            case 1:
-                dp dpVar = (dp) this.b;
-                if (location != null && ((n0a) dpVar.e) != null) {
-                    if (r11.a) {
-                        zd4.b("found location " + location);
-                    }
-                    dpVar.f = location;
-                    if (location.getAccuracy() < 100.0f) {
-                        ((kca) dpVar.a).V(location);
-                        n0a n0aVar = (n0a) dpVar.e;
-                        if (n0aVar != null) {
-                            gl.r(n0aVar);
-                        }
-                        dpVar.c();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                ThemeActivity themeActivity = (ThemeActivity) this.b;
-                if (location != null) {
-                    themeActivity.M0 = false;
-                    LocationManager locationManager = (LocationManager) a.b.getSystemService("location");
-                    locationManager.removeUpdates(themeActivity.S0);
-                    locationManager.removeUpdates(themeActivity.T0);
-                    themeActivity.G0(location, false);
-                    return;
-                }
-                return;
-        }
+    public final void dispatchDraw(Canvas canvas) {
+        int M = ol.M(62.0f);
+        int M2 = ol.M(85.0f);
+        Drawable drawable = this.a;
+        drawable.setBounds(0, 0, M, M2);
+        drawable.draw(canvas);
+        int M3 = ol.M(62.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.q0(M3);
+        imageReceiver.i0(ol.M(6.0f), ol.M(6.0f), ol.M(50.0f), ol.M(50.0f));
+        imageReceiver.h(canvas, null);
     }
 
     @Override
-    public final void onProviderDisabled(String str) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onProviderEnabled(String str) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onStatusChanged(String str, int i, Bundle bundle) {
-        byte b = this.a;
-    }
-
-    private final void a(String str) {
-    }
-
-    private final void b(String str) {
-    }
-
-    private final void c(String str) {
-    }
-
-    private final void d(String str) {
-    }
-
-    private final void e(String str) {
-    }
-
-    private final void f(String str) {
-    }
-
-    private final void g(String str, int i, Bundle bundle) {
-    }
-
-    private final void h(String str, int i, Bundle bundle) {
-    }
-
-    private final void i(String str, int i, Bundle bundle) {
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(ol.M(62.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(85.0f), 1073741824));
     }
 }

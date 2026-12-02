@@ -1,17 +1,16 @@
 package defpackage;
-public final class t2f implements hv7 {
-    public static final t2f a = new Object();
+public final class t2f {
+    public final Long a;
+    public final g4f b;
+    public final Boolean c;
+    public final Boolean d;
+    public final Boolean e;
 
-    static {
-        psb.z(psb.q(rsd.class, new lqd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public t2f(rn2 rn2Var) {
+        this.a = (Long) rn2Var.b;
+        this.b = (g4f) rn2Var.c;
+        this.c = (Boolean) rn2Var.d;
+        this.d = (Boolean) rn2Var.e;
+        this.e = (Boolean) rn2Var.f;
     }
 }

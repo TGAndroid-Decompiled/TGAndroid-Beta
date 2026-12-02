@@ -1,3 +1,62 @@
 package defpackage;
-public interface uw2 {
+
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class uw2 implements Runnable {
+    public final byte a;
+    public final ix2 b;
+    public final HashMap c;
+    public final ArrayList d;
+    public final HashMap e;
+
+    public uw2(ix2 ix2Var, ArrayList arrayList, HashMap hashMap, HashMap hashMap2) {
+        this.a = (byte) 4;
+        this.b = ix2Var;
+        this.d = arrayList;
+        this.c = hashMap;
+        this.e = hashMap2;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        HashMap hashMap = this.e;
+        HashMap hashMap2 = this.c;
+        ArrayList arrayList = this.d;
+        ix2 ix2Var = this.b;
+        switch (b) {
+            case 0:
+                ix2Var.E(hashMap2, arrayList, hashMap, true);
+                ix2Var.N();
+                ix2Var.getNotificationCenter().k(25, new Object[0]);
+                ix2Var.getNotificationCenter().k(26, new Object[0]);
+                return;
+            case 1:
+                ix2Var.E(hashMap2, arrayList, hashMap, true);
+                ix2Var.N();
+                ix2Var.getNotificationCenter().k(25, new Object[0]);
+                ix2Var.getNotificationCenter().k(26, new Object[0]);
+                return;
+            case 2:
+                ix2Var.E(hashMap2, arrayList, hashMap, true);
+                return;
+            case 3:
+                ix2Var.E(hashMap2, arrayList, hashMap, true);
+                ix2Var.getNotificationCenter().k(26, new Object[0]);
+                return;
+            default:
+                ix2Var.d0 = arrayList;
+                ix2Var.e0 = hashMap2;
+                ix2Var.c0 = hashMap;
+                return;
+        }
+    }
+
+    public uw2(ix2 ix2Var, HashMap hashMap, ArrayList arrayList, HashMap hashMap2, byte b) {
+        this.a = b;
+        this.b = ix2Var;
+        this.c = hashMap;
+        this.d = arrayList;
+        this.e = hashMap2;
+    }
 }

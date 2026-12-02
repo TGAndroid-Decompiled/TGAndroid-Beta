@@ -1,267 +1,144 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public class lh8 implements rh8 {
-    @Override
-    public CharSequence B(int i) {
-        return null;
+import android.content.Context;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.SecretMediaViewer;
+public final class lh8 extends wh8 {
+    public final byte p0;
+    public final as7 q0;
+
+    public lh8(as7 as7Var, Context context, zh8 zh8Var, FrameLayout frameLayout, byte b) {
+        super(context, zh8Var, frameLayout);
+        this.p0 = b;
+        this.q0 = as7Var;
     }
 
     @Override
-    public int D(int i, vjc vjcVar) {
-        return -1;
+    public final boolean D() {
+        switch (this.p0) {
+            case 0:
+                return !((PhotoViewer) this.q0).s;
+            default:
+                return super.D();
+        }
     }
 
     @Override
-    public int G() {
-        return 0;
+    public final void E() {
+        switch (this.p0) {
+            case 1:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.q0;
+                if (secretMediaViewer.K && getScrollY() <= 0) {
+                    ol.e3(secretMediaViewer.q1, 3000L);
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
     }
 
     @Override
-    public boolean H() {
-        return true;
+    public final void F() {
+        switch (this.p0) {
+            case 1:
+                ol.r(((SecretMediaViewer) this.q0).q1);
+                return;
+            default:
+                return;
+        }
     }
 
     @Override
-    public boolean J() {
-        return false;
+    public final void G() {
+        boolean z;
+        switch (this.p0) {
+            case 1:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.q0;
+                if (secretMediaViewer.J0 == null) {
+                    if (getScrollY() < getMeasuredHeight() / 3.0f && secretMediaViewer.j0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    secretMediaViewer.l(z, true);
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
     }
 
     @Override
-    public boolean K() {
-        return this instanceof nt1;
-    }
-
-    @Override
-    public sh8 M(z77 z77Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return null;
-    }
-
-    @Override
-    public boolean N() {
-        return true;
-    }
-
-    @Override
-    public boolean O() {
-        return false;
-    }
-
-    @Override
-    public boolean P() {
-        return false;
-    }
-
-    @Override
-    public boolean Q() {
-        return this instanceof k9b;
-    }
-
-    @Override
-    public int R(Object obj) {
-        return -1;
-    }
-
-    @Override
-    public int S(int i) {
-        return -1;
-    }
-
-    @Override
-    public boolean T() {
-        return !(this instanceof it1);
-    }
-
-    @Override
-    public final boolean U() {
-        return !(this instanceof kt1);
-    }
-
-    @Override
-    public z77 V() {
-        return null;
-    }
-
-    @Override
-    public long a() {
-        return 0L;
-    }
-
-    @Override
-    public boolean a0() {
-        return false;
-    }
-
-    @Override
-    public boolean b() {
-        return false;
-    }
-
-    @Override
-    public String c0() {
-        return null;
-    }
-
-    @Override
-    public ArrayList d() {
-        return null;
-    }
-
-    @Override
-    public CharSequence d0(int i) {
-        return null;
-    }
-
-    @Override
-    public boolean h() {
-        return !(this instanceof it1);
-    }
-
-    @Override
-    public boolean i() {
-        return false;
-    }
-
-    @Override
-    public lq5 k(int i) {
-        return null;
-    }
-
-    @Override
-    public boolean l() {
-        return false;
-    }
-
-    @Override
-    public boolean o() {
-        return false;
-    }
-
-    @Override
-    public boolean p() {
-        return false;
-    }
-
-    @Override
-    public boolean q() {
-        return false;
-    }
-
-    @Override
-    public boolean s() {
-        return !(this instanceof ea2);
-    }
-
-    @Override
-    public boolean t() {
-        return !(this instanceof i62);
-    }
-
-    @Override
-    public HashMap u() {
-        return null;
-    }
-
-    @Override
-    public boolean v() {
-        return false;
-    }
-
-    @Override
-    public boolean w(int i) {
-        return false;
-    }
-
-    @Override
-    public int x() {
-        return -1;
-    }
-
-    @Override
-    public boolean y() {
-        return !(this instanceof a12);
-    }
-
-    @Override
-    public boolean z() {
-        return false;
-    }
-
-    @Override
-    public void C() {
-    }
-
-    @Override
-    public void F() {
-    }
-
-    @Override
-    public void I() {
-    }
-
-    @Override
-    public void W() {
-    }
-
-    @Override
-    public void e() {
-    }
-
-    @Override
-    public void j() {
-    }
-
-    @Override
-    public void m() {
-    }
-
-    @Override
-    public void n() {
-    }
-
-    @Override
-    public void r() {
-    }
-
-    @Override
-    public void A(int i) {
-    }
-
-    @Override
-    public void E(boolean z) {
-    }
-
-    @Override
-    public void X(int i) {
-    }
-
-    @Override
-    public void Y(ov1 ov1Var) {
-    }
-
-    @Override
-    public void Z(int i) {
-    }
-
-    @Override
-    public void b0(int i) {
-    }
-
-    @Override
-    public void c(vjc vjcVar) {
-    }
-
-    @Override
-    public void f(CharSequence charSequence) {
-    }
-
-    @Override
-    public void g(String str, String str2, boolean z) {
-    }
-
-    @Override
-    public void L(int i, vjc vjcVar, boolean z, int i2, int i3, boolean z2) {
+    public final void invalidate() {
+        boolean z;
+        boolean z2;
+        int i;
+        boolean z3;
+        switch (this.p0) {
+            case 0:
+                super.invalidate();
+                PhotoViewer photoViewer = (PhotoViewer) this.q0;
+                ng8[] ng8VarArr = photoViewer.X0;
+                ImageView[] imageViewArr = photoViewer.y3;
+                if (photoViewer.K) {
+                    int scrollY = getScrollY();
+                    float translationY = photoViewer.R1.getTranslationY();
+                    float f = 0.0f;
+                    if (scrollY == 0 && translationY == 0.0f) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (scrollY == 0 && translationY == 0.0f) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    if (!z) {
+                        int b = ng8VarArr[0].b() + ng8VarArr[0].j;
+                        if (D()) {
+                            i = ol.m;
+                        } else {
+                            i = 0;
+                        }
+                        int top = (((photoViewer.a2.getTop() + ((int) translationY)) - scrollY) + (a.getCurrentActionBarHeight() + i)) - ol.M(12.0f);
+                        if (top > ol.M(32.0f) + ((int) imageViewArr[0].getY())) {
+                            z3 = true;
+                        } else {
+                            z3 = false;
+                        }
+                        if (top > b) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        z2 = z3;
+                    }
+                    if (photoViewer.z3) {
+                        if (imageViewArr[0].getTag() != null && ((Integer) imageViewArr[0].getTag()).intValue() == 3 && z2) {
+                            imageViewArr[0].setTag(2);
+                            imageViewArr[0].animate().alpha(1.0f).setDuration(150L).setListener(new kb8(this, (byte) 8)).start();
+                        } else if (imageViewArr[0].getTag() == null && !z2) {
+                            imageViewArr[0].setTag(3);
+                            imageViewArr[0].animate().alpha(0.0f).setListener(null).setDuration(150L).start();
+                        }
+                    }
+                    ng8 ng8Var = ng8VarArr[0];
+                    if (z) {
+                        f = 1.0f;
+                    }
+                    ng8Var.e(2, f, true);
+                    return;
+                }
+                return;
+            default:
+                super.invalidate();
+                return;
+        }
     }
 }

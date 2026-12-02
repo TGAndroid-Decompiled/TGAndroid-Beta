@@ -78,7 +78,7 @@ public class WebRtcAudioTrack {
                     Logging.e("WebRtcAudioTrackExternal", "AudioTrack.write played invalid number of bytes: " + write);
                     if (write < 0) {
                         this.keepAlive = false;
-                        WebRtcAudioTrack.this.reportWebRtcAudioTrackError(nm9.j(write, "AudioTrack.write failed: "));
+                        WebRtcAudioTrack.this.reportWebRtcAudioTrackError(dn9.k(write, "AudioTrack.write failed: "));
                     }
                 }
                 if (WebRtcAudioTrack.this.useLowLatency) {
@@ -139,7 +139,7 @@ public class WebRtcAudioTrack {
         if (z) {
             return;
         }
-        h27.c("Expected condition to be true");
+        b37.c("Expected condition to be true");
     }
 
     private int channelCountToConfiguration(int i) {
@@ -216,10 +216,10 @@ public class WebRtcAudioTrack {
         AudioTrack createAudioTrackBeforeOreo;
         try {
             this.threadChecker.checkIsOnValidThread();
-            StringBuilder o = et2.o("initPlayout(sampleRate=", i, ", channels=", i2, ", bufferSizeFactor=");
-            o.append(d);
-            o.append(")");
-            Logging.d("WebRtcAudioTrackExternal", o.toString());
+            StringBuilder p = wt2.p("initPlayout(sampleRate=", i, ", channels=", i2, ", bufferSizeFactor=");
+            p.append(d);
+            p.append(")");
+            Logging.d("WebRtcAudioTrackExternal", p.toString());
             try {
                 this.byteBuffer = ByteBuffer.allocateDirect((i2 << 1) * (i / 100));
                 Logging.d("WebRtcAudioTrackExternal", "byteBuffer.capacity: " + this.byteBuffer.capacity());

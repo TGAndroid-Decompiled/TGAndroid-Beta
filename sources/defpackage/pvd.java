@@ -1,17 +1,11 @@
 package defpackage;
-public final class pvd implements hv7 {
-    public static final pvd a = new Object();
+public abstract class pvd {
+    public static final bb4 a;
+    public static final bb4[] b;
 
     static {
-        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        bb4 bb4Var = new bb4("register", -1, 1L, true);
+        a = bb4Var;
+        b = new bb4[]{bb4Var, new bb4("unregister", -1, 1L, true)};
     }
 }

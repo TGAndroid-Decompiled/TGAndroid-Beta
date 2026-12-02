@@ -1,171 +1,109 @@
 package defpackage;
 
-import android.animation.TimeInterpolator;
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class e9c extends gdc {
-    static {
-        gdc.h(new gdc());
-    }
+import android.net.Uri;
+import android.util.Log;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URI;
+import org.json.JSONArray;
+import org.json.JSONTokener;
+public final class e9c extends Thread {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final jic d;
 
-    public static hdc i(int i, CharSequence charSequence, boolean z, View.OnClickListener onClickListener, s96 s96Var, View.OnClickListener onClickListener2) {
-        hdc L = hdc.L(e9c.class);
-        L.d = i;
-        L.m = charSequence;
-        L.f = z;
-        L.u = false;
-        L.E = onClickListener;
-        L.H = s96Var;
-        L.F = onClickListener2;
-        return L;
+    public e9c(String str, String str2, String str3, jic jicVar) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = jicVar;
     }
 
     @Override
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        s96 s96Var;
-        CharSequence cloneSpans;
-        boolean z2;
-        int i;
-        int i2;
-        int i3;
-        boolean z3;
-        int i4;
-        ImageView imageView;
-        f9c f9cVar = (f9c) view;
-        CharSequence charSequence = hdcVar.m;
-        boolean z4 = hdcVar.f;
-        View.OnClickListener onClickListener = hdcVar.E;
-        Object obj = hdcVar.H;
-        if (obj != null) {
-            s96Var = (s96) obj;
-        } else {
-            s96Var = null;
+    public final void run() {
+        HttpURLConnection httpURLConnection;
+        Integer num;
+        String str;
+        jic jicVar = this.d;
+        String str2 = this.c;
+        boolean z = false;
+        String str3 = null;
+        try {
+            httpURLConnection = (HttpURLConnection) new URI(("https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + Uri.encode(this.a) + "&tl=" + Uri.encode(this.b) + "&dt=t&ie=UTF-8&oe=UTF-8&otf=1&ssel=0&tsel=0&kc=7&dt=at&dt=bd&dt=ex&dt=ld&dt=md&dt=qca&dt=rw&dt=rm&dt=ss&q=") + str2).toURL().openConnection();
+        } catch (Exception e) {
+            e = e;
+            httpURLConnection = null;
         }
-        boolean z5 = hdcVar.u;
-        View.OnClickListener onClickListener2 = hdcVar.F;
-        ImageView imageView2 = f9cVar.n;
-        TextView textView = f9cVar.d;
-        c9c c9cVar = f9cVar.c;
-        d9c d9cVar = f9cVar.f;
-        if (charSequence == null) {
-            cloneSpans = "";
-        } else {
-            cloneSpans = gm.cloneSpans(charSequence);
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(cloneSpans);
-        int i5 = 0;
-        de6[] de6VarArr = (de6[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), de6.class);
-        if (de6VarArr != null) {
-            while (i5 < de6VarArr.length) {
-                int spanStart = spannableStringBuilder.getSpanStart(de6VarArr[i5]);
-                int spanEnd = spannableStringBuilder.getSpanEnd(de6VarArr[i5]);
-                boolean z6 = z5;
-                spannableStringBuilder.removeSpan(de6VarArr[i5]);
-                int i6 = i5;
-                de6 de6Var = de6VarArr[i6];
-                View.OnClickListener onClickListener3 = onClickListener2;
-                de6 de6Var2 = new de6(d9cVar, de6Var.a, de6Var.d, null);
-                de6 de6Var3 = de6VarArr[i6];
-                de6Var2.f = de6Var3.f;
-                de6Var2.h = de6Var3.h;
-                de6Var2.n = de6Var3.n;
-                if (de6Var3.n && yn2.h(etb.v0(etb.G6, f9cVar.a)) > 0.5d) {
-                    float max = Math.max(0.05f, de6VarArr[i6].h);
-                    imageView = imageView2;
-                    de6Var2.a(etb.p1(Math.min(1.0f, 0.07f / max), -1), etb.p1(Math.min(1.0f, 0.115f / max), -1));
-                } else {
-                    imageView = imageView2;
+        try {
+            httpURLConnection.setRequestMethod("GET");
+            httpURLConnection.setRequestProperty("User-Agent", p9c.N1[(int) Math.round(Math.random() * 5.0d)]);
+            httpURLConnection.setRequestProperty("Content-Type", "application/json");
+            StringBuilder sb = new StringBuilder();
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection.getInputStream(), ml1.a));
+            while (true) {
+                int read = bufferedReader.read();
+                if (read == -1) {
+                    break;
                 }
-                spannableStringBuilder.setSpan(de6Var2, spanStart, spanEnd, 33);
-                i5 = i6 + 1;
-                z5 = z6;
-                onClickListener2 = onClickListener3;
-                imageView2 = imageView;
+                sb.append((char) read);
             }
-        }
-        View.OnClickListener onClickListener4 = onClickListener2;
-        boolean z7 = z5;
-        ImageView imageView3 = imageView2;
-        if (f9cVar.h && !z4) {
-            z2 = 0;
-            c9cVar.setVisibility(0);
-            d9cVar.setVisibility(0);
-            ViewPropertyAnimator withEndAction = c9cVar.animate().alpha(0.0f).withEndAction(new hxb(f9cVar, (byte) 9));
-            TimeInterpolator timeInterpolator = q53.h;
-            withEndAction.setInterpolator(timeInterpolator).setDuration(320L).start();
-            d9cVar.animate().alpha(1.0f).setInterpolator(timeInterpolator).setDuration(320L).start();
-        } else {
-            z2 = 0;
-            if (z4) {
-                i = 0;
-            } else {
-                i = 8;
+            bufferedReader.close();
+            JSONArray jSONArray = new JSONArray(new JSONTokener(sb.toString()));
+            JSONArray jSONArray2 = jSONArray.getJSONArray(0);
+            try {
+                str = jSONArray.getString(2);
+            } catch (Exception unused) {
+                str = null;
             }
-            c9cVar.setVisibility(i);
-            if (!z4) {
-                i2 = 0;
-            } else {
-                i2 = 8;
+            if (str != null && str.contains("-")) {
+                str.substring(0, str.indexOf("-"));
             }
-            d9cVar.setVisibility(i2);
+            String str4 = "";
+            for (int i = 0; i < jSONArray2.length(); i++) {
+                String string = jSONArray2.getJSONArray(i).getString(0);
+                if (string != null && !string.equals("null")) {
+                    str4 = str4 + string;
+                }
+            }
+            if (str2.length() > 0 && str2.charAt(0) == '\n') {
+                str4 = "\n" + str4;
+            }
+            ol.d3(new d9c(jicVar, str4, (byte) 0));
+        } catch (Exception e2) {
+            e = e2;
+            try {
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append("failed to translate a text ");
+                if (httpURLConnection != null) {
+                    num = Integer.valueOf(httpURLConnection.getResponseCode());
+                } else {
+                    num = null;
+                }
+                sb2.append(num);
+                sb2.append(" ");
+                if (httpURLConnection != null) {
+                    str3 = httpURLConnection.getResponseMessage();
+                }
+                sb2.append(str3);
+                Log.e("translate", sb2.toString());
+            } catch (IOException e3) {
+                e3.printStackTrace();
+            }
+            e.printStackTrace();
+            if (httpURLConnection != null) {
+                try {
+                    if (httpURLConnection.getResponseCode() == 429) {
+                        z = true;
+                    }
+                } catch (Exception unused2) {
+                    ol.d3(new q55(jicVar, (byte) 7));
+                    return;
+                }
+            }
+            ol.d3(new r88((byte) 23, jicVar, z));
         }
-        f9cVar.h = z4;
-        if (z4) {
-            i3 = z2;
-        } else {
-            i3 = 8;
-        }
-        textView.setVisibility(i3);
-        textView.setOnClickListener(onClickListener);
-        f9cVar.setClipChildren(z4);
-        c9cVar.setText(spannableStringBuilder);
-        d9cVar.setText(spannableStringBuilder);
-        if (!z7 && (de6VarArr == null || de6VarArr.length == 0)) {
-            z3 = true;
-        } else {
-            z3 = z2;
-        }
-        d9cVar.setTextIsSelectable(z3);
-        d9cVar.setOnLinkPressListener(s96Var);
-        if (onClickListener4 != null) {
-            i4 = z2;
-        } else {
-            i4 = 8;
-        }
-        imageView3.setVisibility(i4);
-        imageView3.setOnClickListener(onClickListener4);
-        f9cVar.b = z;
-        f9cVar.setWillNotDraw(!z);
-    }
-
-    @Override
-    public final boolean c(hdc hdcVar, hdc hdcVar2) {
-        if (TextUtils.equals(hdcVar.m, hdcVar2.m) && hdcVar.f == hdcVar2.f) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        return new f9c(context, atbVar);
-    }
-
-    @Override
-    public final boolean e(hdc hdcVar, hdc hdcVar2) {
-        if (hdcVar.d == hdcVar2.d) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
     }
 }

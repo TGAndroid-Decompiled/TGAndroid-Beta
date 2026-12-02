@@ -1,15 +1,18 @@
 package defpackage;
+public enum b4f implements ivd {
+    TYPE_UNKNOWN(0),
+    TYPE_THIN(1),
+    TYPE_THICK(2),
+    TYPE_GMV(3);
+    
+    public final byte a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class b4f {
-    public static kx9 a(byte[] bArr, Parcelable.Creator creator) {
-        x1f.h(creator);
-        Parcel obtain = Parcel.obtain();
-        obtain.unmarshall(bArr, 0, bArr.length);
-        obtain.setDataPosition(0);
-        kx9 kx9Var = (kx9) creator.createFromParcel(obtain);
-        obtain.recycle();
-        return kx9Var;
+    b4f(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
     }
 }

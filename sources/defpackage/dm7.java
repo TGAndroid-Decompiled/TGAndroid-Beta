@@ -1,25 +1,49 @@
 package defpackage;
+public final class dm7 implements yj7 {
+    public final long a;
+    public final long b;
+    public final long c;
 
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Set;
-public final class dm7 {
-    public final HashMap a = new HashMap();
+    public dm7(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+    }
 
-    public dm7(Set set) {
-        HashMap hashMap = new HashMap();
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            cm7 cm7Var = (cm7) it.next();
-            cm7Var.getClass();
-            if (this.a.containsKey(kp5.class)) {
-                Integer num = (Integer) hashMap.get(kp5.class);
-                x1f.h(num);
-                if (num.intValue() <= 0) {
-                }
-            }
-            this.a.put(kp5.class, cm7Var.a);
-            hashMap.put(kp5.class, 0);
+    @Override
+    public final dr4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof dm7)) {
+            return false;
+        }
+        dm7 dm7Var = (dm7) obj;
+        if (this.a == dm7Var.a && this.b == dm7Var.b && this.c == dm7Var.c) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int b = rze.b(this.b);
+        return rze.b(this.c) + ((b + ((rze.b(this.a) + 527) * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "Mp4Timestamp: creation time=" + this.a + ", modification time=" + this.b + ", timescale=" + this.c;
+    }
+
+    @Override
+    public final void b(ix6 ix6Var) {
     }
 }

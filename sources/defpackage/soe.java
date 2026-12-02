@@ -1,34 +1,17 @@
 package defpackage;
-public abstract class soe {
-    public static final Class a;
-    public static final boolean b;
+public final class soe implements xv7 {
+    public static final soe a = new Object();
 
     static {
-        Class<?> cls;
-        boolean z;
-        Class<?> cls2 = null;
-        try {
-            cls = Class.forName("libcore.io.Memory");
-        } catch (Throwable unused) {
-            cls = null;
-        }
-        a = cls;
-        try {
-            cls2 = Class.forName("org.robolectric.Robolectric");
-        } catch (Throwable unused2) {
-        }
-        if (cls2 != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        b = z;
+        utb.y(utb.q(uvd.class, utb.u(utb.q(uvd.class, new mud(1)), 2)));
     }
 
-    public static boolean a() {
-        if (a != null && !b) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-        return false;
+        throw new ClassCastException();
     }
 }

@@ -1,57 +1,48 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
-public final class p63 extends View implements xsb {
-    public final TextPaint a;
-    public final TextPaint b;
-    public final String c;
-    public final String d;
-    public final Rect e;
+import java.util.List;
+public final class p63 implements ekb {
+    public static final b61 c = new b61(new n41((byte) 3), so7.b);
+    public final js5 a;
+    public final long[] b;
 
-    public p63(Context context, String str, String str2) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        TextPaint textPaint2 = new TextPaint(1);
-        this.b = textPaint2;
-        this.e = new Rect();
-        this.c = str;
-        this.d = str2;
-        textPaint.setTextSize(gl.M(24.0f));
-        textPaint2.setTextSize(gl.M(14.0f));
-        textPaint.setColor(etb.w0(null, etb.G6, false));
-        textPaint2.setColor(etb.w0(null, etb.H6, false));
+    public p63(defpackage.te9 r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p63.<init>(te9):void");
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        TextPaint textPaint = this.b;
-        String str = this.d;
-        float measureText = textPaint.measureText(str);
-        TextPaint textPaint2 = this.a;
-        String str2 = this.c;
-        float measureText2 = textPaint2.measureText(str2);
-        int length = str2.length();
-        Rect rect = this.e;
-        textPaint2.getTextBounds(str2, 0, length, rect);
-        textPaint.getTextBounds(str, 0, str.length(), rect);
-        canvas.drawText(str2, (getWidth() * 0.25f) - (measureText2 / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint2);
-        canvas.drawText(str, (getWidth() * 0.7f) - (measureText / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint);
+    public final int a(long j) {
+        int b = hic.b(this.b, j, false);
+        if (b < this.a.size()) {
+            return b;
+        }
+        return -1;
     }
 
     @Override
-    public final void updateColors() {
-        this.a.setColor(etb.w0(null, etb.G6, false));
-        this.b.setColor(etb.w0(null, etb.H6, false));
-        invalidate();
+    public final long d(int i) {
+        boolean z;
+        if (i < this.a.size()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        w2f.f(z);
+        return this.b[i];
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final List f(long j) {
+        int f = hic.f(this.b, j, false);
+        if (f == -1) {
+            hs5 hs5Var = js5.b;
+            return te9.e;
+        }
+        return (js5) this.a.get(f);
+    }
+
+    @Override
+    public final int g() {
+        return this.a.size();
     }
 }

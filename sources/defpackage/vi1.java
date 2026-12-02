@@ -1,128 +1,161 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicInteger;
-public final class vi1 extends blb implements gu4 {
-    public final byte a;
-    public boolean b;
-    public Object c;
-    public final Object d;
-    public final Object e;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public final class vi1 extends FrameLayout implements ptb {
+    public final int a;
+    public final stb b;
+    public final ArrayList c;
+    public final nub d;
+    public final ln4 e;
+    public boolean f;
+    public final ti1 h;
+    public boolean n;
+    public qic r;
+    public String s;
+    public TLRPC.WallPaper w;
+    public final HashMap x;
+    public final HashMap y;
 
-    public vi1(Object obj, Object obj2, dy2 dy2Var, byte b) {
-        super(2, dy2Var);
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
+    public vi1(int i, stb stbVar, Activity activity) {
+        super(activity);
+        this.c = new ArrayList();
+        this.x = new HashMap();
+        this.y = new HashMap();
+        this.a = i;
+        this.b = stbVar;
+        ln4 ln4Var = new ln4(getContext(), stbVar);
+        this.e = ln4Var;
+        ln4Var.setViewType(14);
+        ln4Var.setVisibility(0);
+        addView(ln4Var, tye.d(-1, 104.0f, 8388611, 16.0f, 13.0f, 16.0f, 6.0f));
+        nub nubVar = new nub(activity, stbVar, (byte) 2);
+        this.d = nubVar;
+        nubVar.setClipToPadding(false);
+        nubVar.setPadding(ol.M(16.0f), ol.M(13.0f), ol.M(16.0f), ol.M(6.0f));
+        getContext();
+        v86 v86Var = new v86();
+        v86Var.i1(0);
+        nubVar.setLayoutManager(v86Var);
+        nubVar.setAlpha(0.0f);
+        ti1 ti1Var = new ti1(this, i, stbVar);
+        this.h = ti1Var;
+        nubVar.setAdapter(ti1Var);
+        addView(nubVar, tye.c(130.0f, -1));
+        nubVar.setOnItemClickListener(new u(this, (byte) 8));
+        qg2 e = qg2.e(i);
+        e.k(true);
+        e.k(false);
+        e.j(true);
+        e.j(false);
+        e.o(new ui1(this, i), true);
+        if (!this.n) {
+            ol.U3(ln4Var, true, 1.0f, true, false);
+        } else {
+            ol.U3(ln4Var, false, 1.0f, true, false);
+        }
     }
 
-    @Override
-    public final dy2 create(Object obj, dy2 dy2Var) {
-        byte b = this.a;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        switch (b) {
-            case 0:
-                vi1 vi1Var = new vi1((mo4) obj3, (xi1) obj2, dy2Var, (byte) 0);
-                vi1Var.c = obj;
-                return vi1Var;
-            default:
-                vi1 vi1Var2 = new vi1((u93) obj3, (gu4) obj2, dy2Var, (byte) 1);
-                vi1Var2.c = obj;
-                return vi1Var2;
+    public final void a(String str, boolean z) {
+        ArrayList arrayList;
+        int S;
+        this.s = str;
+        int i = -1;
+        int i2 = 0;
+        while (true) {
+            arrayList = this.c;
+            boolean z2 = true;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            dg2 dg2Var = (dg2) arrayList.get(i2);
+            if (!TextUtils.equals(this.s, dg2Var.a()) && (!TextUtils.isEmpty(str) || !dg2Var.a.a)) {
+                z2 = false;
+            }
+            dg2Var.d = z2;
+            if (z2) {
+                i = i2;
+            }
+            i2++;
+        }
+        nub nubVar = this.d;
+        if (i >= 0 && !z && (nubVar.getLayoutManager() instanceof v86)) {
+            ((v86) nubVar.getLayoutManager()).g1(i, (ol.q.x - ol.M(83.0f)) / 2);
+        }
+        for (int i3 = 0; i3 < nubVar.getChildCount(); i3++) {
+            View childAt = nubVar.getChildAt(i3);
+            if ((childAt instanceof xwb) && (S = RecyclerView.S(childAt)) >= 0 && S < arrayList.size()) {
+                ((xwb) childAt).h(((dg2) arrayList.get(S)).d, true);
+            }
         }
     }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        lec lecVar = lec.a;
-        yy2 yy2Var = (yy2) obj;
-        dy2 dy2Var = (dy2) obj2;
-        switch (b) {
-            case 0:
-                return ((vi1) create(yy2Var, dy2Var)).invokeSuspend(lecVar);
-            default:
-                return ((vi1) create(yy2Var, dy2Var)).invokeSuspend(lecVar);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
+
+    public void setGalleryWallpaper(TLRPC.WallPaper wallPaper) {
+        this.w = wallPaper;
+        ol.e0(this.d, new ri1(this, (byte) 1));
+        if (this.w != null) {
+            ArrayList arrayList = this.c;
+            if ((arrayList.isEmpty() || ((dg2) arrayList.get(0)).a.a) && this.f) {
+                arrayList.add(0, new dg2(h14.a(this.a)));
+                this.h.f();
+            }
+        }
+    }
+
+    public void setOnEmoticonSelected(qic qicVar) {
+        this.r = qicVar;
+    }
+
+    public void setWithRemovedStub(boolean z) {
+        this.f = z;
+    }
+
+    @Override
+    public final void updateColors() {
+        ?? r0;
+        ti1 ti1Var;
+        stb stbVar = this.b;
+        if (stbVar != null) {
+            r0 = stbVar.b();
+        } else {
+            r0 = xtb.I.o();
+        }
+        int i = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.c;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            dg2 dg2Var = (dg2) arrayList.get(i);
+            if (dg2Var.c != r0) {
+                dg2Var.c = r0;
+                z = true;
+            }
+            i++;
+        }
+        nub nubVar = this.d;
+        if (nubVar != null) {
+            ol.e0(nubVar, new ri1(this, (byte) 0));
+            if (z && (ti1Var = this.h) != null) {
+                ti1Var.f();
+            }
         }
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.e;
-        zy2 zy2Var = zy2.a;
-        Object obj3 = this.d;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                lec lecVar = lec.a;
-                if (z) {
-                    if (z) {
-                        m3f.b(obj);
-                    } else {
-                        rmb.g("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                } else {
-                    m3f.b(obj);
-                    yy2 yy2Var = (yy2) this.c;
-                    mo4 mo4Var = (mo4) obj3;
-                    xi1 xi1Var = (xi1) obj2;
-                    qy2 qy2Var = xi1Var.a;
-                    int i = xi1Var.b;
-                    if (i == -3) {
-                        i = -2;
-                    }
-                    j11 j11Var = xi1Var.c;
-                    gu4 wi1Var = new wi1(xi1Var, null, (byte) 0);
-                    lt8 lt8Var = new lt8(qje.b(yy2Var, qy2Var), n1e.a(i, j11Var, 4));
-                    lt8Var.R(bz2.b, lt8Var, wi1Var);
-                    this.b = true;
-                    Object a = ise.a(mo4Var, lt8Var, true, this);
-                    if (a != zy2Var) {
-                        a = lecVar;
-                    }
-                    if (a == zy2Var) {
-                        return zy2Var;
-                    }
-                }
-                return lecVar;
-            default:
-                u93 u93Var = (u93) obj3;
-                boolean z2 = this.b;
-                if (z2) {
-                    if (z2) {
-                        m3f.b(obj);
-                        return obj;
-                    }
-                    rmb.g("call to 'resume' before 'invoke' with coroutine");
-                } else {
-                    m3f.b(obj);
-                    yq2 a2 = h4e.a();
-                    o67 o67Var = new o67((gu4) obj2, a2, u93Var.h.v(), ((yy2) this.c).c());
-                    e4d e4dVar = u93Var.l;
-                    Object d = ((l11) e4dVar.d).d(o67Var);
-                    if (d instanceof bk1) {
-                        Throwable th = ((bk1) d).a;
-                        if (th == null) {
-                            throw new IllegalStateException("Channel was closed normally");
-                        }
-                        throw th;
-                    } else if (!(d instanceof ck1)) {
-                        if (((AtomicInteger) ((sed) e4dVar.e).a).getAndIncrement() == 0) {
-                            k0e.b((yy2) e4dVar.b, new el4(e4dVar, null));
-                        }
-                        this.b = true;
-                        Object h = a2.h(this);
-                        if (h == zy2Var) {
-                            return zy2Var;
-                        }
-                        return h;
-                    } else {
-                        rmb.g("Check failed.");
-                    }
-                }
-                return null;
-        }
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

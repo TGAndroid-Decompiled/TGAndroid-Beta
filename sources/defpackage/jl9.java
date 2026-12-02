@@ -1,58 +1,70 @@
 package defpackage;
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class jl9 implements f42 {
-    public final j22 a;
-    public final rl9 b;
+import android.os.SystemClock;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class jl9 implements TextWatcher {
+    public final nl9 a;
 
-    public jl9(rl9 rl9Var, j22 j22Var) {
-        this.b = rl9Var;
-        this.a = j22Var;
+    public jl9(nl9 nl9Var) {
+        this.a = nl9Var;
     }
 
     @Override
-    public final void k(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        String str2;
-        boolean isEmpty = arrayList.isEmpty();
-        rl9 rl9Var = this.b;
-        if (!isEmpty) {
-            rl9Var.Q.d2((String) arrayList.get(0));
-        } else if (!arrayList3.isEmpty()) {
-            in9 in9Var = rl9Var.Q;
-            z77 z77Var = (z77) arrayList3.get(0);
-            in9Var.getClass();
-            if (z77Var != null && z77Var.F0() != null) {
-                TLRPC.Document F0 = z77Var.F0();
-                TLRPC.Message message = z77Var.k;
-                if (message != null) {
-                    str2 = message.attachPath;
-                } else {
-                    str2 = null;
-                }
-                in9Var.e2(F0, str2);
+    public final void afterTextChanged(Editable editable) {
+        Editable editable2;
+        nl9 nl9Var = this.a;
+        if (!nl9Var.j2 && nl9Var.f2 != null) {
+            if (nl9Var.r2 && editable.length() > 0) {
+                editable2 = editable;
+                wr9.o(editable2, 0, editable.length(), 1, true, nl9Var.y2);
+            } else {
+                editable2 = editable;
             }
+            if (!nl9Var.o2 && !nl9Var.k2 && !nl9Var.l2) {
+                nl9Var.j2 = true;
+                boolean z = false;
+                for (int length = editable2.length() - 1; length >= 0; length--) {
+                    if (editable2.charAt(length) == '\n') {
+                        editable2.delete(length, length + 1);
+                        z = true;
+                    }
+                }
+                nl9Var.j2 = false;
+                ml9 ml9Var = nl9Var.f2;
+                if (z) {
+                    ml9Var.P(nl9Var);
+                    return;
+                } else {
+                    ml9Var.O(editable2);
+                    return;
+                }
+            }
+            nl9Var.f2.O(editable2);
         }
-        this.a.W(true);
     }
 
     @Override
-    public final void z() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.b.startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            zd4.g(e, true);
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        ml9 ml9Var;
+        nl9 nl9Var = this.a;
+        if (!nl9Var.j2 && (ml9Var = nl9Var.f2) != null) {
+            ml9Var.p(i2, i3);
         }
     }
 
     @Override
-    public final void T() {
-    }
-
-    @Override
-    public final void m(ArrayList arrayList, boolean z, int i, long j) {
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        nl9 nl9Var = this.a;
+        if (i2 > 0 && i3 == 0) {
+            nl9Var.z2 = SystemClock.uptimeMillis();
+        }
+        boolean z = true;
+        nl9Var.w2 = true;
+        nl9Var.O();
+        if (nl9Var.length() != 0) {
+            z = false;
+        }
+        nl9Var.setLongClickable(z);
     }
 }

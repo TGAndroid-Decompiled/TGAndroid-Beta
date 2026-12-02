@@ -1,35 +1,36 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.HashMap;
+import android.os.Bundle;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 public final class i7b {
-    public final String a;
-    public final sr5 b;
-    public final sr5 c;
-    public final sr5 d;
+    public TLRPC.User a;
+    public String b;
 
-    public i7b(String str, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
-        this.a = str;
-        this.b = sr5.b(hashMap);
-        this.c = sr5.b(hashMap2);
-        this.d = sr5.b(hashMap3);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof i7b) {
-                i7b i7bVar = (i7b) obj;
-                if (Objects.equals(this.a, i7bVar.a) && this.b.equals(i7bVar.b) && this.c.equals(i7bVar.c) && this.d.equals(i7bVar.d)) {
-                    return true;
-                }
-                return false;
+    public static TLRPC.User a(ArrayList arrayList, long j) {
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            TLRPC.User user = (TLRPC.User) obj;
+            if (user.id == j) {
+                return user;
             }
-            return false;
         }
-        return true;
+        return null;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c, this.d);
+    public final void b(e eVar) {
+        Bundle bundle = new Bundle();
+        bundle.putLong("user_id", this.a.id);
+        zg7.s1(ygc.t0).h4(this.a, false, false);
+        eVar.presentFragment(new ProfileActivity(bundle, null));
+    }
+
+    public final void c(final org.telegram.tgnet.TLRPC.ChatFull r17, final defpackage.p7b r18, final defpackage.pd[] r19, boolean r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.i7b.c(org.telegram.tgnet.TLRPC$ChatFull, p7b, pd[], boolean):void");
     }
 }

@@ -1,31 +1,32 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.AbsListView;
-import android.widget.AdapterView;
-import java.lang.reflect.Method;
-public abstract class ys3 {
-    public static final Method a;
-    public static final Method b;
-    public static final Method c;
-    public static final boolean d;
+import java.util.ArrayList;
+public final class ys3 implements Runnable {
+    public final byte a;
+    public final qic b;
+    public final ArrayList c;
 
-    static {
-        try {
-            Class cls = Integer.TYPE;
-            Class cls2 = Float.TYPE;
-            Method declaredMethod = AbsListView.class.getDeclaredMethod("positionSelector", cls, View.class, Boolean.TYPE, cls2, cls2);
-            a = declaredMethod;
-            declaredMethod.setAccessible(true);
-            Method declaredMethod2 = AdapterView.class.getDeclaredMethod("setSelectedPositionInt", cls);
-            b = declaredMethod2;
-            declaredMethod2.setAccessible(true);
-            Method declaredMethod3 = AdapterView.class.getDeclaredMethod("setNextSelectedPositionInt", cls);
-            c = declaredMethod3;
-            declaredMethod3.setAccessible(true);
-            d = true;
-        } catch (NoSuchMethodException e) {
-            e.printStackTrace();
+    public ys3(qic qicVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = qicVar;
+        this.c = arrayList;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        qic qicVar = this.b;
+        switch (b) {
+            case 0:
+                qicVar.a(arrayList);
+                return;
+            default:
+                if (qicVar != null) {
+                    qicVar.a(arrayList);
+                    return;
+                }
+                return;
         }
     }
 }

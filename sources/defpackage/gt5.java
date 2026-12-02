@@ -1,46 +1,59 @@
 package defpackage;
+public final class gt5 implements p4a {
+    public final long a;
+    public final long b;
+    public final int c;
+    public final ft5 d;
 
-import android.content.ClipDescription;
-import android.net.Uri;
-import android.view.inputmethod.InputContentInfo;
-public final class gt5 implements ht5 {
-    public final InputContentInfo a;
-
-    public gt5(Uri uri, ClipDescription clipDescription, Uri uri2) {
-        this.a = new InputContentInfo(uri, clipDescription, uri2);
+    public gt5(long j, long j2, long j3) {
+        this.d = new ft5(j, new long[]{j2}, new long[]{0});
+        this.a = j2;
+        this.b = j3;
+        this.c = z0f.a(j3 - j2, j);
     }
 
     @Override
-    public final Uri f() {
-        return this.a.getContentUri();
+    public final long a() {
+        return this.b;
     }
 
     @Override
-    public final ClipDescription getDescription() {
-        return this.a.getDescription();
-    }
-
-    @Override
-    public final void h() {
-        this.a.requestPermission();
-    }
-
-    @Override
-    public final Uri i() {
-        return this.a.getLinkUri();
-    }
-
-    @Override
-    public final Object k() {
+    public final long b() {
         return this.a;
     }
 
     @Override
-    public final void n() {
-        this.a.releasePermission();
+    public final boolean c() {
+        return this.d.c();
     }
 
-    public gt5(Object obj) {
-        this.a = (InputContentInfo) obj;
+    @Override
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final j4a e(long j) {
+        return this.d.e(j);
+    }
+
+    @Override
+    public final long f(long j) {
+        ft5 ft5Var = this.d;
+        ld ldVar = ft5Var.b;
+        if (ldVar.b == 0) {
+            return -9223372036854775807L;
+        }
+        return ldVar.i0(hic.c(ft5Var.a, j));
+    }
+
+    @Override
+    public final int g() {
+        return this.c;
+    }
+
+    @Override
+    public final long h() {
+        return this.d.c;
     }
 }

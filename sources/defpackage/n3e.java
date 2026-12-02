@@ -1,3 +1,4 @@
 package defpackage;
-public final class n3e extends o9d {
+public abstract class n3e {
+    public static final int a = 0;
 }

@@ -1,21 +1,37 @@
 package defpackage;
-public abstract class md9 {
-    public static final nd9 a;
+public final class md9 {
+    public int a;
+    public int b;
+    public int c;
+    public byte d;
+    public int e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public int l;
+    public long m;
+    public int n;
 
-    static {
-        ?? r0 = 0;
-        try {
-            r0 = (nd9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
-        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
+    public final void a(int i) {
+        if ((this.d & i) != 0) {
+            return;
         }
-        if (r0 == 0) {
-            r0 = new Object();
-        }
-        a = r0;
+        String binaryString = Integer.toBinaryString(i);
+        String binaryString2 = Integer.toBinaryString(this.d);
+        throw new IllegalStateException("Layout state should be one of " + binaryString + " but it is " + binaryString2);
     }
 
-    public static mj2 a(Class cls) {
-        a.getClass();
-        return new mj2(cls);
+    public final int b() {
+        if (this.g) {
+            return this.b - this.c;
+        }
+        return this.e;
+    }
+
+    public final String toString() {
+        return "State{mTargetPosition=" + this.a + ", mData=null, mItemCount=" + this.e + ", mIsMeasuring=" + this.i + ", mPreviousLayoutItemCount=" + this.b + ", mDeletedInvisibleItemCountSincePreviousLayout=" + this.c + ", mStructureChanged=" + this.f + ", mInPreLayout=" + this.g + ", mRunSimpleAnimations=" + this.j + ", mRunPredictiveAnimations=" + this.k + '}';
     }
 }

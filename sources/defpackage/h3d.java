@@ -1,41 +1,88 @@
 package defpackage;
 
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class h3d implements vhc {
-    public final byte a;
-    public final i3d b;
+public final class h3d implements Runnable {
+    public final zg7 a;
+    public final TLRPC.User[] b;
+    public final double c;
+    public final double d;
+    public final int[] e;
+    public final ConnectionsManager f;
+    public final o62 h;
+    public final String n;
 
-    public h3d(i3d i3dVar, byte b) {
-        this.a = b;
-        this.b = i3dVar;
+    public h3d(zg7 zg7Var, TLRPC.User[] userArr, double d, double d2, int[] iArr, ConnectionsManager connectionsManager, o62 o62Var, String str) {
+        this.a = zg7Var;
+        this.b = userArr;
+        this.c = d;
+        this.d = d2;
+        this.e = iArr;
+        this.f = connectionsManager;
+        this.h = o62Var;
+        this.n = str;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        i3d i3dVar = this.b;
-        k3d k3dVar = (k3d) obj;
-        switch (b) {
-            case 0:
-                i3dVar.l = null;
-                i3dVar.i = true;
-                TLRPC.TL_webPage tL_webPage = i3dVar.j;
-                if (tL_webPage != null) {
-                    k3d.o(tL_webPage);
-                }
-                i3dVar.j = k3dVar.c;
-                i3dVar.c();
-                return;
-            default:
-                i3dVar.l = null;
-                i3dVar.i = true;
-                TLRPC.TL_webPage tL_webPage2 = i3dVar.j;
-                if (tL_webPage2 != null) {
-                    k3d.o(tL_webPage2);
-                }
-                i3dVar.j = k3dVar.c;
-                i3dVar.c();
-                return;
-        }
+    public final void run() {
+        TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
+        tL_messages_getInlineBotResults.bot = this.a.q1(this.b[0]);
+        tL_messages_getInlineBotResults.query = "";
+        tL_messages_getInlineBotResults.offset = "";
+        tL_messages_getInlineBotResults.flags |= 1;
+        TLRPC.TL_inputGeoPoint tL_inputGeoPoint = new TLRPC.TL_inputGeoPoint();
+        tL_messages_getInlineBotResults.geo_point = tL_inputGeoPoint;
+        final double d = this.c;
+        tL_inputGeoPoint.lat = d;
+        final double d2 = this.d;
+        tL_inputGeoPoint._long = d2;
+        tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
+        final int[] iArr = this.e;
+        final o62 o62Var = this.h;
+        final String str = this.n;
+        iArr[0] = this.f.sendRequest(tL_messages_getInlineBotResults, new RequestDelegate() {
+            @Override
+            public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+                final int[] iArr2 = iArr;
+                final o62 o62Var2 = o62Var;
+                final double d3 = d;
+                final double d4 = d2;
+                final String str2 = str;
+                ol.d3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        iArr2[0] = 0;
+                        TLObject tLObject2 = tLObject;
+                        boolean z = tLObject2 instanceof TLRPC.messages_BotResults;
+                        o62 o62Var3 = o62Var2;
+                        if (z) {
+                            TLRPC.messages_BotResults messages_botresults = (TLRPC.messages_BotResults) tLObject2;
+                            if (!messages_botresults.results.isEmpty()) {
+                                TLRPC.BotInlineResult botInlineResult = messages_botresults.results.get(0);
+                                String str3 = botInlineResult.title;
+                                try {
+                                    float parseFloat = Float.parseFloat(botInlineResult.description);
+                                    ?? tLObject3 = new TLObject();
+                                    tLObject3.a = d3;
+                                    tLObject3.b = d4;
+                                    tLObject3.c = str3;
+                                    tLObject3.d = parseFloat;
+                                    k3d.a = str2;
+                                    k3d.b = tLObject3;
+                                    o62Var3.a(tLObject3);
+                                    return;
+                                } catch (Exception unused) {
+                                    o62Var3.a(null);
+                                    return;
+                                }
+                            }
+                        }
+                        o62Var3.a(null);
+                    }
+                });
+            }
+        });
     }
 }

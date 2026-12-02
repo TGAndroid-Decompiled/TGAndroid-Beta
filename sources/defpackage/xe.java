@@ -1,355 +1,234 @@
 package defpackage;
 
-import android.os.Build;
-import android.util.Log;
-import j$.util.Objects;
-import java.text.Collator;
+import android.app.Activity;
+import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.ui.DataSettingsActivity;
-import org.telegram.ui.Dictation.DictationAsr;
-public final class xe implements RequestDelegate {
+import org.telegram.tgnet.tl.TL_account;
+public final class xe implements Runnable {
     public final byte a;
-    public final Object b;
+    public final long b;
+    public final int c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
 
-    public xe(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public xe(int i, long j, stb stbVar, qic qicVar, Activity activity, ArrayList arrayList, HashMap hashMap) {
+        this.a = (byte) 0;
+        this.c = i;
+        this.b = j;
+        this.d = activity;
+        this.e = arrayList;
+        this.f = stbVar;
+        this.h = qicVar;
+        this.n = hashMap;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        Comparator saVar;
-        Locale locale;
-        Comparator saVar2;
-        Locale locale2;
-        String str;
-        int i;
+    public final void run() {
         byte b = this.a;
-        String str2 = null;
-        int i2 = 0;
-        Object obj = this.b;
+        TLRPC.TL_messageMediaWebPage tL_messageMediaWebPage = null;
+        long j = this.b;
+        int i = this.c;
+        Object obj = this.h;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.n;
+        Object obj5 = this.d;
         switch (b) {
             case 0:
-                k5 k5Var = (k5) obj;
-                if (tLObject instanceof TLRPC.Updates) {
-                    fg7.s1(k5Var.a).Y3((TLRPC.Updates) tLObject, false);
+                Activity activity = (Activity) obj5;
+                ArrayList arrayList = (ArrayList) obj3;
+                stb stbVar = (stb) obj2;
+                qic qicVar = (qic) obj;
+                HashMap hashMap = (HashMap) obj4;
+                long j2 = c3b.v(i, false).m().amount;
+                long j3 = this.b;
+                if (j2 < j3) {
+                    if (activity != null) {
+                        long longValue = ((Long) arrayList.get(0)).longValue();
+                        new v4b(activity, stbVar, j3, 13, uh3.r(i, longValue), new gg(qicVar, hashMap, (byte) 0), longValue).show();
+                        return;
+                    }
                     return;
                 }
+                qicVar.a(hashMap);
                 return;
             case 1:
-                gl.d3(new gv6((gs) obj, tL_error, tLObject, (byte) 9));
+                final s85 s85Var = (s85) obj5;
+                final o85 o85Var = (o85) obj3;
+                final gg2 gg2Var = (gg2) obj2;
+                String str = (String) obj;
+                m65 m65Var = (m65) obj4;
+                s85Var.h = false;
+                if (o85Var == null) {
+                    gg2Var.a(null, str);
+                    return;
+                }
+                String str2 = o85Var.e;
+                if (s85Var.A(o85Var) && !s85Var.i(o85Var)) {
+                    s85Var.g = o85Var;
+                    if ("sendTransaction".equals(str2) && o85Var.f != null && zg7.s1(s85Var.a).Y3.contains(s85.k(j, i).concat(".transfer"))) {
+                        o85Var.m = true;
+                        s85Var.B(o85Var, m65Var, new qic() {
+                            @Override
+                            public final void a(Object obj6) {
+                                byte b2 = r4;
+                                gg2 gg2Var2 = gg2Var;
+                                o85 o85Var2 = o85Var;
+                                s85 s85Var2 = s85Var;
+                                String str3 = (String) obj6;
+                                switch (b2) {
+                                    case 0:
+                                        s85Var2.getClass();
+                                        o85Var2.m = false;
+                                        s85Var2.u(o85Var2);
+                                        gg2Var2.a(null, str3);
+                                        return;
+                                    default:
+                                        s85Var2.u(o85Var2);
+                                        gg2Var2.a(null, str3);
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                    } else if (o85Var.l < 0 && !"disconnect".equals(str2)) {
+                        gg2Var.a(o85Var, null);
+                        return;
+                    } else {
+                        m65Var.close();
+                        s85Var.e(o85Var, false, new qic() {
+                            @Override
+                            public final void a(Object obj6) {
+                                byte b2 = r4;
+                                gg2 gg2Var2 = gg2Var;
+                                o85 o85Var2 = o85Var;
+                                s85 s85Var2 = s85Var;
+                                String str3 = (String) obj6;
+                                switch (b2) {
+                                    case 0:
+                                        s85Var2.getClass();
+                                        o85Var2.m = false;
+                                        s85Var2.u(o85Var2);
+                                        gg2Var2.a(null, str3);
+                                        return;
+                                    default:
+                                        s85Var2.u(o85Var2);
+                                        gg2Var2.a(null, str3);
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                    }
+                }
+                gg2Var.a(null, "Request expired or wallet changed");
                 return;
             case 2:
-                gl.d3(new gv6((nd0) obj, tL_error, tLObject, (byte) 15));
+                es7.f(i).k(139, (String) obj5, (TLRPC.InputFile) obj3, (TLRPC.InputEncryptedFile) obj2, (byte[]) obj, (byte[]) obj4, Long.valueOf(j));
                 return;
             case 3:
-                gl.d3(new j30((ak0) obj, tLObject, (byte) 7));
-                return;
-            case 4:
-                n7a n7aVar = (n7a) obj;
-                if (tLObject != null) {
-                    TLRPC.TL_help_countriesList tL_help_countriesList = (TLRPC.TL_help_countriesList) tLObject;
-                    HashMap hashMap = new HashMap();
-                    ArrayList arrayList = new ArrayList();
-                    for (int i3 = 0; i3 < tL_help_countriesList.countries.size(); i3++) {
-                        TLRPC.TL_help_country tL_help_country = tL_help_countriesList.countries.get(i3);
-                        String str3 = tL_help_country.name;
-                        if (str3 != null) {
-                            tL_help_country.default_name = str3;
-                        }
-                        if (!tL_help_country.hidden && !tL_help_country.iso2.equalsIgnoreCase("FT")) {
-                            String upperCase = tL_help_country.default_name.substring(0, 1).toUpperCase();
-                            List list = (List) hashMap.get(upperCase);
-                            if (list == null) {
-                                list = new ArrayList();
-                                hashMap.put(upperCase, list);
-                                arrayList.add(upperCase);
-                            }
-                            list.add(tL_help_country);
-                        }
-                    }
-                    if (Build.VERSION.SDK_INT >= 24) {
-                        if (ue6.D0().y != null) {
-                            locale = ue6.D0().y;
-                        } else {
-                            locale = Locale.getDefault();
-                        }
-                        Collator collator = Collator.getInstance(locale);
-                        Objects.requireNonNull(collator);
-                        saVar = new vn0(collator, (byte) 0);
+                zg7 zg7Var = (zg7) obj5;
+                TLRPC.Chat chat = (TLRPC.Chat) obj2;
+                Runnable[] runnableArr = (Runnable[]) obj;
+                og7 og7Var = (og7) obj4;
+                if (!((boolean[]) obj3)[0]) {
+                    if (chat != null) {
+                        zg7Var.getMessagesController().Z3(chat, true);
+                        runnableArr[0] = zg7Var.r0(j, i, og7Var);
+                        return;
+                    } else if (og7Var != null) {
+                        og7Var.a();
+                        return;
                     } else {
-                        saVar = new sa((byte) 9);
+                        return;
                     }
-                    Collections.sort(arrayList, saVar);
-                    for (List list2 : hashMap.values()) {
-                        Collections.sort(list2, new wn0(saVar, (byte) 0));
-                    }
-                    gl.d3(new gv6(n7aVar, hashMap, arrayList, (byte) 21));
-                    return;
                 }
                 return;
-            case 5:
-                wf2 wf2Var = (wf2) obj;
-                if (tLObject != null) {
-                    TLRPC.TL_help_countriesList tL_help_countriesList2 = (TLRPC.TL_help_countriesList) tLObject;
-                    HashMap hashMap2 = new HashMap();
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i4 = 0; i4 < tL_help_countriesList2.countries.size(); i4++) {
-                        TLRPC.TL_help_country tL_help_country2 = tL_help_countriesList2.countries.get(i4);
-                        boolean equalsIgnoreCase = tL_help_country2.iso2.equalsIgnoreCase("FT");
-                        String str4 = tL_help_country2.name;
-                        if (str4 != null) {
-                            tL_help_country2.default_name = str4;
-                        }
-                        if (!tL_help_country2.hidden || equalsIgnoreCase) {
-                            if (equalsIgnoreCase) {
-                                String M0 = ue6.M0(2131750473, null);
-                                tL_help_country2.default_name = M0;
-                                tL_help_country2.name = M0;
-                            }
-                            String upperCase2 = tL_help_country2.default_name.substring(0, 1).toUpperCase();
-                            List list3 = (List) hashMap2.get(upperCase2);
-                            if (list3 == null) {
-                                list3 = new ArrayList();
-                                hashMap2.put(upperCase2, list3);
-                                arrayList2.add(upperCase2);
-                            }
-                            list3.add(tL_help_country2);
+            default:
+                zg7 zg7Var2 = (zg7) obj5;
+                TLObject tLObject = (TLObject) obj2;
+                am6 am6Var = (am6) obj;
+                ArrayList arrayList2 = (ArrayList) ((HashMap) obj4).remove((String) obj3);
+                if (arrayList2 != null) {
+                    TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
+                    if (tLObject instanceof TL_account.webPagePreview) {
+                        TL_account.webPagePreview webpagepreview = (TL_account.webPagePreview) tLObject;
+                        zg7Var2.i4(webpagepreview.users, false);
+                        zg7Var2.b4(webpagepreview.chats, false);
+                        TLRPC.MessageMedia messageMedia = webpagepreview.media;
+                        if (messageMedia instanceof TLRPC.TL_messageMediaWebPage) {
+                            tL_messageMediaWebPage = (TLRPC.TL_messageMediaWebPage) messageMedia;
                         }
                     }
-                    if (Build.VERSION.SDK_INT >= 24) {
-                        if (ue6.D0().y != null) {
-                            locale2 = ue6.D0().y;
-                        } else {
-                            locale2 = Locale.getDefault();
+                    if (tL_messageMediaWebPage == null) {
+                        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                            ((t87) arrayList2.get(i2)).k.media.webpage = new TLRPC.TL_webPageEmpty();
+                            tL_messages_messages.messages.add(((t87) arrayList2.get(i2)).k);
                         }
-                        Collator collator2 = Collator.getInstance(locale2);
-                        Objects.requireNonNull(collator2);
-                        saVar2 = new vn0(collator2, (byte) 0);
                     } else {
-                        saVar2 = new sa((byte) 9);
+                        TLRPC.WebPage webPage = tL_messageMediaWebPage.webpage;
+                        if (!(webPage instanceof TLRPC.TL_webPage) && !(webPage instanceof TLRPC.TL_webPageEmpty)) {
+                            am6Var.k(webPage.id, arrayList2);
+                        } else {
+                            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                                ((t87) arrayList2.get(i3)).k.media.webpage = tL_messageMediaWebPage.webpage;
+                                if (i3 == 0) {
+                                    cr5.S(((t87) arrayList2.get(i3)).k);
+                                }
+                                tL_messages_messages.messages.add(((t87) arrayList2.get(i3)).k);
+                            }
+                        }
                     }
-                    Collections.sort(arrayList2, saVar2);
-                    for (List list4 : hashMap2.values()) {
-                        Collections.sort(list4, new wn0(saVar2, (byte) 1));
-                    }
-                    gl.d3(new gv6(wf2Var, hashMap2, arrayList2, (byte) 23));
-                    return;
-                }
-                return;
-            case 6:
-                gl.d3(new j30((tt0) obj, tLObject, (byte) 16));
-                return;
-            case 7:
-                gl.d3(new j30((ut0) obj, tLObject, (byte) 17));
-                return;
-            case 8:
-                gl.d3(new l31((k41) obj, tLObject, (byte) 1));
-                return;
-            case 9:
-                s41 s41Var = (s41) obj;
-                s41Var.getClass();
-                gl.d3(new fv0(s41Var, tL_error, tLObject, (byte) 6));
-                return;
-            case 10:
-                gl.d3(new fv0((w91) obj, tL_error, tLObject, (byte) 13));
-                return;
-            case 11:
-                gl.d3(new sy1((e32) obj, tL_error, (byte) 10));
-                return;
-            case 12:
-                gl.d3(new no1((ea2) obj, (byte) 28));
-                return;
-            case 13:
-                gl.d3(new sy1((pb2) obj, tLObject, (byte) 29));
-                return;
-            case 14:
-                eh2 eh2Var = (eh2) obj;
-                if (tLObject != null) {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    eh2Var.getMessagesController().Y3(updates, false);
-                    if (!updates.chats.isEmpty()) {
-                        gl.e3(new kb2(eh2Var, updates, (byte) 14), 1000L);
+                    if (!tL_messages_messages.messages.isEmpty()) {
+                        pj7 messagesStorage = zg7Var2.getMessagesStorage();
+                        int i4 = this.c;
+                        long j4 = this.b;
+                        messagesStorage.i1(-2, 0, i4, j4, 0L, tL_messages_messages, false);
+                        zg7Var2.getNotificationCenter().k(50, Long.valueOf(j4), arrayList2);
                         return;
                     }
                     return;
                 }
                 return;
-            case 15:
-                fv2 fv2Var = (fv2) obj;
-                fv2Var.getClass();
-                gl.d3(new tu2(fv2Var, (byte) 2));
-                return;
-            case 16:
-                gl.d3(new fw2((c33) obj, tLObject, (byte) 13));
-                return;
-            case 17:
-                DataSettingsActivity dataSettingsActivity = (DataSettingsActivity) obj;
-                dataSettingsActivity.getClass();
-                gl.d3(new h83(dataSettingsActivity, (byte) 0));
-                return;
-            case 18:
-                gl.d3(new bi3((pl3) obj, tLObject, (byte) 7));
-                return;
-            case 19:
-                c2a c2aVar = (c2a) obj;
-                c2aVar.getClass();
-                gl.d3(new bi3(c2aVar, tLObject, (byte) 9));
-                return;
-            case 20:
-                CountDownLatch countDownLatch = (CountDownLatch) obj;
-                if (tLObject instanceof Vector) {
-                    ArrayList arrayList3 = new ArrayList();
-                    ArrayList<T> arrayList4 = ((Vector) tLObject).objects;
-                    int size = arrayList4.size();
-                    while (i2 < size) {
-                        Object obj2 = arrayList4.get(i2);
-                        i2++;
-                        if (obj2 instanceof TLRPC.TL_transcriptionModel) {
-                            TLRPC.TL_transcriptionModel tL_transcriptionModel = (TLRPC.TL_transcriptionModel) obj2;
-                            if (tL_transcriptionModel.document instanceof TLRPC.TL_document) {
-                                arrayList3.add(tL_transcriptionModel);
-                            }
-                        }
-                    }
-                    synchronized (wo3.class) {
-                        wo3.a = arrayList3;
-                        wo3.k(arrayList3);
-                    }
-                    Log.d("Dictation", "speech models: " + arrayList3.size() + " from the server");
-                    DictationAsr.U();
-                    DictationAsr.o();
-                } else {
-                    StringBuilder sb = new StringBuilder("speech models: list failed: ");
-                    if (tL_error != null) {
-                        str = tL_error.text;
-                    } else {
-                        str = null;
-                    }
-                    et2.w(sb, str, "Dictation");
-                }
-                synchronized (wo3.class) {
-                    wo3.c = null;
-                }
-                countDownLatch.countDown();
-                return;
-            case 21:
-                gl.d3(new yf2((sr3) obj, tLObject, (byte) 2));
-                return;
-            case 22:
-                gl.d3(new bi3((px3) obj, tLObject, (byte) 28));
-                return;
-            case 23:
-                gl.d3(new h14((s14) obj, tLObject, (byte) 1));
-                return;
-            case 24:
-                b34 b34Var = (b34) obj;
-                if (tLObject != null) {
-                    gl.d3(new h14(b34Var, tLObject, (byte) 5));
-                    return;
-                }
-                return;
-            case 25:
-                af afVar = (af) obj;
-                if (tL_error != null) {
-                    str2 = tL_error.text;
-                    i = tL_error.code;
-                } else {
-                    i = 0;
-                }
-                boolean z = tLObject instanceof TLRPC.TL_boolTrue;
-                int i5 = -3;
-                if (str2 == null) {
-                    if (z) {
-                        i5 = -1;
-                    }
-                } else if (str2.equals("ACCESS_DENIED")) {
-                    i5 = -2;
-                } else {
-                    if (i == 420) {
-                        try {
-                            i5 = Math.max(0, Integer.parseInt(str2.substring(str2.lastIndexOf(95) + 1)));
-                        } catch (NumberFormatException unused) {
-                        }
-                    }
-                    if (i < 0 || i >= 500 || str2.contains("TIMEOUT") || str2.equals("ENGINE_SWITCHED") || str2.equals("TL_VERIFICATION_ERROR")) {
-                        i5 = -4;
-                    }
-                }
-                bc4.e.postRunnable(new lm3(afVar, i5, (byte) 7), 0L);
-                return;
-            case 26:
-                ed4 ed4Var = (ed4) obj;
-                if (tL_error != null) {
-                    ed4Var.h(0, false);
-                    return;
-                } else if (tLObject instanceof Vector) {
-                    ed4Var.E0 = false;
-                    Vector vector = (Vector) tLObject;
-                    if (!vector.objects.isEmpty()) {
-                        if (ed4Var.q0 == null) {
-                            ed4Var.q0 = new HashMap();
-                        }
-                        for (int i6 = 0; i6 < vector.objects.size(); i6++) {
-                            TLRPC.TL_fileHash tL_fileHash = (TLRPC.TL_fileHash) vector.objects.get(i6);
-                            ed4Var.q0.put(Long.valueOf(tL_fileHash.offset), tL_fileHash);
-                        }
-                    }
-                    for (int i7 = 0; i7 < ed4Var.I0.size(); i7++) {
-                        dd4 dd4Var = (dd4) ed4Var.I0.get(i7);
-                        if (ed4Var.M != null || ed4Var.a0 == dd4Var.e) {
-                            ed4Var.I0.remove(i7);
-                            if (!ed4Var.k(dd4Var, null)) {
-                                TLRPC.TL_upload_file tL_upload_file = dd4Var.f;
-                                if (tL_upload_file != null) {
-                                    tL_upload_file.disableFree = false;
-                                    tL_upload_file.freeResources();
-                                    return;
-                                }
-                                TLRPC.TL_upload_webFile tL_upload_webFile = dd4Var.g;
-                                if (tL_upload_webFile != null) {
-                                    tL_upload_webFile.disableFree = false;
-                                    tL_upload_webFile.freeResources();
-                                    return;
-                                }
-                                TLRPC.TL_upload_cdnFile tL_upload_cdnFile = dd4Var.h;
-                                if (tL_upload_cdnFile != null) {
-                                    tL_upload_cdnFile.disableFree = false;
-                                    tL_upload_cdnFile.freeResources();
-                                    return;
-                                }
-                                return;
-                            }
-                            return;
-                        }
-                    }
-                    return;
-                } else {
-                    return;
-                }
-            case 27:
-                gl.d3(new tg4((xg4) obj, tL_error, tLObject, (byte) 0));
-                return;
-            case 28:
-                cj4 cj4Var = (cj4) obj;
-                if (cj4Var != null) {
-                    gl.d3(cj4Var);
-                    return;
-                }
-                return;
-            default:
-                gl.d3(new ju2((ohc) obj, tLObject, tL_error, (byte) 1));
-                return;
         }
+    }
+
+    public xe(int i, String str, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2, long j) {
+        this.a = (byte) 2;
+        this.c = i;
+        this.d = str;
+        this.e = inputFile;
+        this.f = inputEncryptedFile;
+        this.h = bArr;
+        this.n = bArr2;
+        this.b = j;
+    }
+
+    public xe(zg7 zg7Var, HashMap hashMap, String str, TLObject tLObject, am6 am6Var, long j, int i) {
+        this.a = (byte) 4;
+        this.d = zg7Var;
+        this.n = hashMap;
+        this.e = str;
+        this.f = tLObject;
+        this.h = am6Var;
+        this.b = j;
+        this.c = i;
+    }
+
+    public xe(Object obj, Object obj2, Object obj3, Serializable serializable, long j, int i, Object obj4, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.f = obj3;
+        this.h = serializable;
+        this.b = j;
+        this.c = i;
+        this.n = obj4;
     }
 }

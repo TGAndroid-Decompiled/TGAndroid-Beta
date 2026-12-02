@@ -1,31 +1,99 @@
 package defpackage;
+
+import android.view.View;
+import android.view.Window;
+import java.lang.ref.WeakReference;
+import org.telegram.ui.LaunchActivity;
 public final class b66 {
-    public static final b66 a;
-    public static final b66 b;
-    public static final b66 c;
-    public static final b66 d;
-    public static final b66 e;
-    public static final b66[] f;
+    public final byte a = 1;
+    public boolean b;
+    public boolean c;
+    public final Object d;
 
-    static {
-        ?? r0 = new Enum("DESTROYED", 0);
-        a = r0;
-        ?? r1 = new Enum("INITIALIZED", 1);
-        b = r1;
-        ?? r3 = new Enum("CREATED", 2);
-        c = r3;
-        ?? r5 = new Enum("STARTED", 3);
-        d = r5;
-        ?? r7 = new Enum("RESUMED", 4);
-        e = r7;
-        f = new b66[]{r0, r1, r3, r5, r7};
+    public b66(LaunchActivity launchActivity, boolean z) {
+        this.d = new WeakReference(launchActivity);
     }
 
-    public static b66 valueOf(String str) {
-        return (b66) Enum.valueOf(b66.class, str);
+    public final void a() {
+        switch (this.a) {
+            case 0:
+                b(false);
+                this.c = true;
+                return;
+            default:
+                b(false);
+                this.c = true;
+                return;
+        }
     }
 
-    public static b66[] values() {
-        return (b66[]) f.clone();
+    public final void b(boolean z) {
+        int i;
+        byte b = this.a;
+        int i2 = 8;
+        Object obj = this.d;
+        int i3 = 1;
+        boolean z2 = true;
+        switch (b) {
+            case 0:
+                if (this.b != z && !this.c) {
+                    this.b = z;
+                    LaunchActivity launchActivity = (LaunchActivity) ((WeakReference) obj).get();
+                    if (launchActivity != null) {
+                        String str = LaunchActivity.C1;
+                        int i4 = launchActivity.B1;
+                        if (!z) {
+                            i3 = -1;
+                        }
+                        int i5 = i4 + i3;
+                        launchActivity.B1 = i5;
+                        a66 a66Var = launchActivity.v0;
+                        if (a66Var != null) {
+                            if (i5 <= 0) {
+                                i2 = 0;
+                            }
+                            a66Var.setVisibility(i2);
+                        }
+                        launchActivity.getWindow();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                if (this.b != z && !this.c) {
+                    this.b = z;
+                    djc djcVar = (djc) obj;
+                    if (z) {
+                        i = djcVar.b + 1;
+                        djcVar.b = i;
+                    } else {
+                        i = djcVar.b - 1;
+                        djcVar.b = i;
+                    }
+                    if (i <= 0) {
+                        z2 = false;
+                    }
+                    if (djcVar.a != z2) {
+                        djcVar.a = z2;
+                        Window window = (Window) ((WeakReference) ((ezb) djcVar.c).b).get();
+                        if (window != null) {
+                            View decorView = window.getDecorView();
+                            if (!z2) {
+                                i2 = 0;
+                            }
+                            decorView.setVisibility(i2);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
+    }
+
+    public b66(djc djcVar) {
+        this.d = djcVar;
     }
 }

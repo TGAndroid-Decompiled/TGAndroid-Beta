@@ -1,66 +1,26 @@
 package defpackage;
 
-import android.os.Looper;
-import android.os.SystemClock;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import java.util.concurrent.Executor;
-public final class qr2 implements ViewTreeObserver.OnDrawListener, Runnable, Executor {
-    public Runnable b;
-    public final sr2 d;
-    public final long a = SystemClock.uptimeMillis() + 10000;
-    public boolean c = false;
+import android.util.SparseArray;
+public final class qr2 {
+    public static final qr2 a;
+    public static final qr2[] b;
+    qr2 EF0;
 
-    public qr2(sr2 sr2Var) {
-        this.d = sr2Var;
+    static {
+        Enum r0 = new Enum("NOT_SET", 0);
+        ?? r1 = new Enum("EVENT_OVERRIDE", 1);
+        a = r1;
+        b = new qr2[]{r0, r1};
+        SparseArray sparseArray = new SparseArray();
+        sparseArray.put(0, r0);
+        sparseArray.put(5, r1);
     }
 
-    public final void a(View view) {
-        if (!this.c) {
-            this.c = true;
-            view.getViewTreeObserver().addOnDrawListener(this);
-        }
+    public static qr2 valueOf(String str) {
+        return (qr2) Enum.valueOf(qr2.class, str);
     }
 
-    @Override
-    public final void execute(Runnable runnable) {
-        this.b = runnable;
-        View decorView = this.d.getWindow().getDecorView();
-        if (this.c) {
-            if (Looper.myLooper() == Looper.getMainLooper()) {
-                decorView.invalidate();
-                return;
-            } else {
-                decorView.postInvalidate();
-                return;
-            }
-        }
-        decorView.postOnAnimation(new od2(this, (byte) 12));
-    }
-
-    @Override
-    public final void onDraw() {
-        boolean z;
-        Runnable runnable = this.b;
-        if (runnable != null) {
-            runnable.run();
-            this.b = null;
-            px pxVar = this.d.s;
-            synchronized (pxVar.c) {
-                z = pxVar.b;
-            }
-            if (z) {
-                this.c = false;
-                this.d.getWindow().getDecorView().post(this);
-            }
-        } else if (SystemClock.uptimeMillis() > this.a) {
-            this.c = false;
-            this.d.getWindow().getDecorView().post(this);
-        }
-    }
-
-    @Override
-    public final void run() {
-        this.d.getWindow().getDecorView().getViewTreeObserver().removeOnDrawListener(this);
+    public static qr2[] values() {
+        return (qr2[]) b.clone();
     }
 }

@@ -1,83 +1,200 @@
 package defpackage;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class uff {
-    public static g9f a;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+public final class uff extends dqf {
+    private static final uff zzb;
+    private int zzd;
+    private qhf zze;
+    private long zzf;
+    private int zzg;
+    private lqf zzh;
+    private lqf zzi;
+    private lqf zzj;
+    private lqf zzk;
 
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String sb;
+    static {
+        uff uffVar = new uff();
+        zzb = uffVar;
+        dqf.e(uff.class, uffVar);
+    }
+
+    public uff() {
+        zrf zrfVar = zrf.d;
+        this.zzh = zrfVar;
+        this.zzi = zrfVar;
+        this.zzj = zrfVar;
+        this.zzk = zrfVar;
+    }
+
+    public static sff l() {
+        return (sff) zzb.j();
+    }
+
+    public static void m(uff uffVar, qhf qhfVar) {
+        uffVar.zze = qhfVar;
+        uffVar.zzd |= 1;
+    }
+
+    public static void n(uff uffVar, long j) {
+        uffVar.zzd |= 2;
+        uffVar.zzf = j;
+    }
+
+    public static void o(uff uffVar, ArrayList arrayList) {
+        lqf lqfVar = uffVar.zzh;
+        if (!((tof) lqfVar).a) {
+            lqfVar = dqf.b(lqfVar);
+            uffVar.zzh = lqfVar;
+        }
+        Charset charset = mqf.a;
+        if (lqfVar instanceof ArrayList) {
+            ((ArrayList) lqfVar).ensureCapacity(arrayList.size() + lqfVar.size());
+        }
+        int size = lqfVar.size();
+        int size2 = arrayList.size();
         int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
-            }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                sb = "null";
-            } else {
-                try {
-                    sb = obj.toString();
-                } catch (Exception e) {
-                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(str2), (Throwable) e);
-                    StringBuilder p = zo8.p("<", str2, " threw ");
-                    p.append(e.getClass().getName());
-                    p.append(">");
-                    sb = p.toString();
-                }
-            }
-            objArr[i2] = sb;
-            i2++;
-        }
-        StringBuilder sb2 = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
-            }
-            sb2.append((CharSequence) str, i3, indexOf);
-            sb2.append(objArr[i]);
+        while (i < size2) {
+            Object obj = arrayList.get(i);
             i++;
-            i3 = indexOf + 2;
-        }
-        sb2.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb2.append(" [");
-            sb2.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb2.append(", ");
-                sb2.append(objArr[i4]);
+            if (obj == null) {
+                String n = jg4.n(lqfVar.size() - size, "Element at index ", " is null.");
+                int size3 = lqfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 >= size) {
+                        lqfVar.remove(size3);
+                    } else {
+                        h7d.j(n);
+                        return;
+                    }
+                }
+            } else {
+                lqfVar.add(obj);
             }
-            sb2.append(']');
         }
-        return sb2.toString();
     }
 
-    public static synchronized ief b(qdf qdfVar) {
-        ief iefVar;
-        synchronized (uff.class) {
-            g9f g9fVar = a;
-            if (g9fVar == null) {
-                g9fVar = new g9f((byte) 2);
-                a = g9fVar;
-            }
-            iefVar = (ief) g9fVar.c(qdfVar);
+    public static void p(uff uffVar, ArrayList arrayList) {
+        lqf lqfVar = uffVar.zzi;
+        if (!((tof) lqfVar).a) {
+            lqfVar = dqf.b(lqfVar);
+            uffVar.zzi = lqfVar;
         }
-        return iefVar;
+        Charset charset = mqf.a;
+        if (lqfVar instanceof ArrayList) {
+            ((ArrayList) lqfVar).ensureCapacity(arrayList.size() + lqfVar.size());
+        }
+        int size = lqfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = jg4.n(lqfVar.size() - size, "Element at index ", " is null.");
+                int size3 = lqfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 >= size) {
+                        lqfVar.remove(size3);
+                    } else {
+                        h7d.j(n);
+                        return;
+                    }
+                }
+            } else {
+                lqfVar.add(obj);
+            }
+        }
     }
 
-    public static synchronized ief c() {
-        ief b;
-        synchronized (uff.class) {
-            b = b(new Object());
+    public static void q(uff uffVar, ArrayList arrayList) {
+        lqf lqfVar = uffVar.zzj;
+        if (!((tof) lqfVar).a) {
+            lqfVar = dqf.b(lqfVar);
+            uffVar.zzj = lqfVar;
         }
-        return b;
+        Charset charset = mqf.a;
+        if (lqfVar instanceof ArrayList) {
+            ((ArrayList) lqfVar).ensureCapacity(arrayList.size() + lqfVar.size());
+        }
+        int size = lqfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = jg4.n(lqfVar.size() - size, "Element at index ", " is null.");
+                int size3 = lqfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 >= size) {
+                        lqfVar.remove(size3);
+                    } else {
+                        h7d.j(n);
+                        return;
+                    }
+                }
+            } else {
+                lqfVar.add(obj);
+            }
+        }
+    }
+
+    public static void r(uff uffVar, ArrayList arrayList) {
+        lqf lqfVar = uffVar.zzk;
+        if (!((tof) lqfVar).a) {
+            lqfVar = dqf.b(lqfVar);
+            uffVar.zzk = lqfVar;
+        }
+        Charset charset = mqf.a;
+        if (lqfVar instanceof ArrayList) {
+            ((ArrayList) lqfVar).ensureCapacity(arrayList.size() + lqfVar.size());
+        }
+        int size = lqfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = jg4.n(lqfVar.size() - size, "Element at index ", " is null.");
+                int size3 = lqfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 >= size) {
+                        lqfVar.remove(size3);
+                    } else {
+                        h7d.j(n);
+                        return;
+                    }
+                }
+            } else {
+                lqfVar.add(obj);
+            }
+        }
+    }
+
+    @Override
+    public final Object h(int i, dqf dqfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new cqf(zzb);
+                }
+                return new uff();
+            }
+            return new asf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001ဉ\u0000\u0002စ\u0001\u0003᠌\u0002\u0004\u001b\u0005\u001b\u0006\u001b\u0007\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", rdf.y, "zzh", qff.class, "zzi", mff.class, "zzj", dgf.class, "zzk", yff.class});
+        }
+        return (byte) 1;
     }
 }

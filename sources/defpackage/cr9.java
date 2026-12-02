@@ -1,28 +1,62 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class cr9 extends gdc {
-    public static final int b = 0;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
+public final class cr9 implements jsb {
+    public final Layout a;
+    public final int b;
+    public final int c;
+    public final hr9 d;
 
-    static {
-        gdc.h(new gdc());
+    public cr9(hr9 hr9Var, Layout layout, int i, int i2) {
+        this.d = hr9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
     @Override
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        ((er9) view).d((xk0) hdcVar.H, (br9) hdcVar.I, hdcVar.s);
+    public final Layout a() {
+        return this.a;
     }
 
     @Override
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        er9 er9Var = new er9(context, atbVar);
-        er9Var.setBackground(new ol9(etb.v0(etb.d6, atbVar)));
-        return er9Var;
+    public final Rect c() {
+        return null;
     }
 
     @Override
-    public final boolean f() {
-        return false;
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override
+    public final CharSequence getText() {
+        TL_iv.RichText richText;
+        jl0 jl0Var = this.d.a;
+        if (jl0Var != null) {
+            TL_iv.PageBlock pageBlock = jl0Var.b;
+            if ((pageBlock instanceof TL_iv.pageBlockTable) && (richText = ((TL_iv.pageBlockTable) pageBlock).title) != null) {
+                return wr9.r(richText, null, true);
+            }
+            return "";
+        }
+        return "";
+    }
+
+    @Override
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override
+    public final int getY() {
+        return this.c;
     }
 }

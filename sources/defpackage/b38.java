@@ -1,22 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class b38 extends FrameLayout {
-    public final w69 a;
+import android.os.Bundle;
+import android.os.Parcelable;
+import androidx.versionedparcelable.ParcelImpl;
+public abstract class b38 {
+    public static final ky6 a = new ky6((byte) 5);
 
-    public b38(Context context) {
-        super(context);
-        ?? imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setOnClickListener(new yu7(this, (byte) 5));
-        int M = gl.M(120.0f);
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(M, M);
-        layoutParams.gravity = 1;
-        addView((View) imageView, layoutParams);
-        setPadding(0, gl.M(32.0f), 0, 0);
-        setLayoutParams(new lc9(-1, -2));
+    public static defpackage.qo2 a(defpackage.spe r28, boolean r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.b38.a(spe, boolean):qo2");
+    }
+
+    public static bkc b(Bundle bundle) {
+        try {
+            Bundle bundle2 = (Bundle) bundle.getParcelable("android.support.v4.media.session.SESSION_TOKEN2");
+            if (bundle2 != null) {
+                bundle2.setClassLoader(b38.class.getClassLoader());
+                Parcelable parcelable = bundle2.getParcelable("a");
+                if (parcelable instanceof ParcelImpl) {
+                    return ((ParcelImpl) parcelable).a;
+                }
+                throw new IllegalArgumentException("Invalid parcel");
+            }
+            return null;
+        } catch (RuntimeException unused) {
+            return null;
+        }
     }
 }

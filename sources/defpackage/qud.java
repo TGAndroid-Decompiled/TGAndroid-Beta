@@ -1,11 +1,17 @@
 package defpackage;
-public abstract class qud {
-    public static final ga4 a;
-    public static final ga4[] b;
+public final class qud implements xv7 {
+    public static final qud a = new Object();
 
     static {
-        ga4 ga4Var = new ga4("register", -1, 1L, true);
-        a = ga4Var;
-        b = new ga4[]{ga4Var, new ga4("unregister", -1, 1L, true)};
+        utb.y(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, new mid(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

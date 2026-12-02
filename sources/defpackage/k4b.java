@@ -1,114 +1,34 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-public final class k4b extends tnc {
-    public final Context a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final atb e;
-    public final long f;
-    public zb9 g;
-    public j15 h;
-    public final ArrayList i = new ArrayList();
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
+public final class k4b extends ReplacementSpan {
+    public final Paint a;
+    public final nqb b;
+    public final int c;
 
-    public k4b(Context context, int i, boolean z, long j, int i2, atb atbVar) {
-        this.a = context;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
-        this.e = atbVar;
-        this.f = j;
-        i();
+    public k4b(int i, String str) {
+        this.c = i;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(xtb.p1(0.1f, i));
+        this.b = new nqb(str, 13.0f, ol.o());
     }
 
     @Override
-    public final void b(View view, int i, int i2) {
-        zb9 zb9Var = this.g;
-        if (zb9Var != null) {
-            zb9Var.L(view);
-        }
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        RectF rectF = ol.P;
+        int i6 = i3 + i5;
+        rectF.set(f, (i6 - ol.M(20.0f)) / 2.0f, ol.M(12.0f) + f + this.b.c, (ol.M(20.0f) + i6) / 2.0f);
+        canvas.drawRoundRect(rectF, ol.M(4.0f), ol.M(4.0f), this.a);
+        int i7 = this.c;
+        this.b.c(f + ol.M(6.0f), i6 / 2.0f, 1.0f, i7, canvas);
     }
 
     @Override
-    public final View d(int i) {
-        j4b j4bVar = new j4b(this.a, this.c, this.f, i, this.b, this.d, this.e);
-        if (this.g != null) {
-            j4bVar.setClipChildren(false);
-            j4bVar.setClipToPadding(false);
-            vec vecVar = j4bVar.a;
-            vecVar.setClipToPadding(false);
-            vecVar.y1(gl.M(12.0f), gl.M(16.0f), false);
-            vecVar.g3.r = false;
-            vecVar.setCaptureSectionsDecoratorAllowed(true);
-            vecVar.setOverScrollMode(0);
-            j15 j15Var = this.h;
-            if (j15Var != null) {
-                j15Var.b(vecVar);
-            }
-        }
-        return j4bVar;
-    }
-
-    @Override
-    public final int e() {
-        return this.i.size();
-    }
-
-    @Override
-    public final CharSequence g(int i) {
-        int h = h(i);
-        if (h != 0) {
-            if (h != 1) {
-                if (h != 2) {
-                    return "";
-                }
-                return ue6.M0(2131744562, null);
-            }
-            return ue6.M0(2131744563, null);
-        }
-        return ue6.M0(2131744564, null);
-    }
-
-    @Override
-    public final int h(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.i;
-            if (i < arrayList.size()) {
-                return ((hdc) arrayList.get(i)).A;
-            }
-            return 0;
-        }
-        return 0;
-    }
-
-    public final void i() {
-        ArrayList arrayList = this.i;
-        arrayList.clear();
-        long j = this.f;
-        int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        int i2 = this.b;
-        if (i == 0) {
-            j2b v = j2b.v(i2, this.c);
-            arrayList.add(hdc.E(0));
-            if (v.K(1)) {
-                arrayList.add(hdc.E(1));
-            }
-            if (v.K(2)) {
-                arrayList.add(hdc.E(2));
-                return;
-            }
-            return;
-        }
-        wt0 g = wt0.g(i2);
-        arrayList.add(hdc.E(0));
-        if (!g.k(j).a[1].isEmpty()) {
-            arrayList.add(hdc.E(1));
-        }
-        if (!g.k(j).a[2].isEmpty()) {
-            arrayList.add(hdc.E(2));
-        }
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) (ol.M(12.0f) + this.b.c);
     }
 }

@@ -1,11 +1,7 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Paint;
+import android.net.Uri;
+import android.webkit.WebView;
 public interface p5d {
-    Bitmap canvasBitmap(int i);
-
-    Paint font(int i);
-
-    Bitmap image(int i);
+    void j(WebView webView, dy dyVar, Uri uri, boolean z, zy5 zy5Var);
 }

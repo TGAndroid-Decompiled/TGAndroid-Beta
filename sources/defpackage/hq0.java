@@ -1,125 +1,270 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.util.LongSparseArray;
-import j$.util.DesugarCollections;
-import java.util.Collections;
-import java.util.List;
-import java.util.Set;
-import java.util.WeakHashMap;
-import org.telegram.messenger.a;
-public final class hq0 extends bg0 {
-    public static volatile hq0[] f = new hq0[4];
-    public final vr9 a;
-    public final vr9 b;
-    public final Set c;
-    public final LongSparseArray d;
-    public final SharedPreferences e;
+import android.util.Pair;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.io.File;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.LaunchActivity;
+public final class hq0 extends o21 {
+    public final stb a;
+    public final fq0 b;
+    public final gq0 c;
+    public final TextView d;
+    public final TextView e;
+    public iq0 f;
+    public int h;
 
-    public hq0(int i) {
-        super(i);
-        this.a = new vr9((byte) 10);
-        this.b = new vr9((byte) 10);
-        this.c = DesugarCollections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap()));
-        this.d = new LongSparseArray();
-        Context context = a.b;
-        this.e = context.getSharedPreferences("bot_drafts" + i, 0);
+    public hq0(Context context, stb stbVar) {
+        super(context, stbVar);
+        this.h = 0;
+        this.a = stbVar;
+        fq0 fq0Var = new fq0(ol.M(10.0f));
+        fq0Var.a.setColor(xtb.v0(xtb.wj, stbVar));
+        this.b = fq0Var;
+        setBackground(fq0Var);
+        ImageView imageView = new ImageView(context);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        gq0 gq0Var = new gq0(context, imageView);
+        this.c = gq0Var;
+        imageView.setImageDrawable(gq0Var);
+        addView(imageView, tye.d(40, 40.0f, 23, 7.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, tye.d(-1, -2.0f, 23, 54.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 14.0f);
+        int i = xtb.yj;
+        vub.X(textView, i, stbVar);
+        textView.setTypeface(ol.o());
+        TextView m = op8.m(linearLayout, textView, tye.t(-1, -2, 55, 0, 0, 0, 2), context);
+        this.e = m;
+        m.setTextSize(1, 13.0f);
+        vub.X(m, i, stbVar);
+        linearLayout.addView(m, tye.t(-1, -2, 55, 0, 0, 0, 0));
     }
 
-    public static hq0 b(int i) {
-        hq0 hq0Var;
-        hq0 hq0Var2 = f[i];
-        if (hq0Var2 == null) {
-            synchronized (hq0.class) {
-                hq0Var = f[i];
-                if (hq0Var == null) {
-                    hq0[] hq0VarArr = f;
-                    hq0 hq0Var3 = new hq0(i);
-                    hq0VarArr[i] = hq0Var3;
-                    hq0Var = hq0Var3;
+    private void setButton(int i) {
+        if (this.h != i) {
+            this.h = i;
+            if (i == 0) {
+                setButton((n21) null);
+                return;
+            }
+            stb stbVar = this.a;
+            if (i == 1) {
+                r31 r31Var = new r31(stbVar, getContext(), true);
+                r31Var.e(pf6.M0(2131753059, null));
+                r31Var.b = new Runnable(this) {
+                    public final hq0 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void run() {
+                        File file;
+                        byte b = r2;
+                        hq0 hq0Var = this.b;
+                        switch (b) {
+                            case 0:
+                                t31 bulletin = hq0Var.getBulletin();
+                                if (bulletin != null) {
+                                    bulletin.j = 2750;
+                                    bulletin.i(true);
+                                }
+                                iq0 iq0Var = hq0Var.f;
+                                if (iq0Var != null) {
+                                    iq0Var.a();
+                                    return;
+                                }
+                                return;
+                            default:
+                                t31 bulletin2 = hq0Var.getBulletin();
+                                if (bulletin2 != null) {
+                                    bulletin2.b();
+                                }
+                                iq0 iq0Var2 = hq0Var.f;
+                                if (iq0Var2 != null && (file = iq0Var2.d) != null && file.exists()) {
+                                    File file2 = iq0Var2.d;
+                                    ol.t2(file2, file2.getName(), null, LaunchActivity.H1, null, true);
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                };
+                if (getBulletin() != null) {
+                    r31Var.d = getBulletin();
                 }
-            }
-            return hq0Var;
-        }
-        return hq0Var2;
-    }
+                setButton(r31Var);
+            } else if (i == 2) {
+                r31 r31Var2 = new r31(stbVar, getContext(), true);
+                r31Var2.e(pf6.M0(2131753058, null));
+                r31Var2.b = new Runnable(this) {
+                    public final hq0 b;
 
-    public final boolean a(final org.telegram.tgnet.TLObject r21, java.util.List r22, final java.lang.Runnable r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hq0.a(org.telegram.tgnet.TLObject, java.util.List, java.lang.Runnable):boolean");
-    }
+                    {
+                        this.b = this;
+                    }
 
-    public final boolean c(int i, long j) {
-        LongSparseArray u = this.a.u(j, i);
-        if (u != null && u.size() > 0) {
-            int size = u.size();
-            for (int i2 = 0; i2 < size; i2++) {
-                if (!((cq0) u.valueAt(i2)).e) {
-                    return true;
+                    @Override
+                    public final void run() {
+                        File file;
+                        byte b = r2;
+                        hq0 hq0Var = this.b;
+                        switch (b) {
+                            case 0:
+                                t31 bulletin = hq0Var.getBulletin();
+                                if (bulletin != null) {
+                                    bulletin.j = 2750;
+                                    bulletin.i(true);
+                                }
+                                iq0 iq0Var = hq0Var.f;
+                                if (iq0Var != null) {
+                                    iq0Var.a();
+                                    return;
+                                }
+                                return;
+                            default:
+                                t31 bulletin2 = hq0Var.getBulletin();
+                                if (bulletin2 != null) {
+                                    bulletin2.b();
+                                }
+                                iq0 iq0Var2 = hq0Var.f;
+                                if (iq0Var2 != null && (file = iq0Var2.d) != null && file.exists()) {
+                                    File file2 = iq0Var2.d;
+                                    ol.t2(file2, file2.getName(), null, LaunchActivity.H1, null, true);
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                };
+                if (getBulletin() != null) {
+                    r31Var2.d = getBulletin();
                 }
-            }
-        }
-        return false;
-    }
-
-    public final boolean d(long j, long j2) {
-        return this.e.getBoolean(j + "_" + j2, false);
-    }
-
-    public final void e(long j, int i, long j2) {
-        long j3 = i;
-        cq0 cq0Var = (cq0) this.a.D(j, j3, j2);
-        if (cq0Var == null) {
-            return;
-        }
-        getNotificationCenter().k(or7.O5, new dq0(j, cq0Var.b, j3));
-    }
-
-    public final void f(int i, long j) {
-        LongSparseArray longSparseArray = this.d;
-        List<oi7> list = (List) longSparseArray.get(j);
-        if (list != null) {
-            longSparseArray.remove(j);
-            for (oi7 oi7Var : list) {
-                oi7Var.a(i);
+                setButton(r31Var2);
             }
         }
     }
 
-    public final void g(int i, long j) {
-        long j2;
-        vr9 vr9Var;
-        long j3 = i;
-        vr9 vr9Var2 = this.a;
-        long j4 = j;
-        LongSparseArray u = vr9Var2.u(j4, j3);
-        if (u != null) {
-            int size = u.size();
-            int i2 = 0;
-            while (i2 < size) {
-                cq0 cq0Var = (cq0) u.valueAt(i2);
-                if (cq0Var.e) {
-                    long j5 = j3;
-                    getNotificationCenter().k(or7.O5, new dq0(j4, cq0Var.b, j5));
-                    vr9Var = vr9Var2;
-                    vr9Var.D(j, j5, cq0Var.a);
-                    j2 = j5;
-                    i2--;
-                    size--;
+    public final boolean g(iq0 iq0Var) {
+        boolean z;
+        iq0 iq0Var2 = this.f;
+        gq0 gq0Var = this.c;
+        if (iq0Var2 != iq0Var) {
+            tm tmVar = gq0Var.k;
+            gq0Var.h = false;
+            tmVar.getClass();
+            tmVar.e(true, 0.0f);
+            l79 l79Var = gq0Var.l;
+            if (l79Var != null) {
+                l79Var.x(true);
+                gq0Var.l = null;
+            }
+            tm tmVar2 = gq0Var.i;
+            gq0Var.f = false;
+            tmVar2.getClass();
+            tmVar2.e(true, 0.0f);
+        }
+        this.f = iq0Var;
+        this.d.setText(iq0Var.c);
+        boolean c = iq0Var.c();
+        TextView textView = this.e;
+        if (c) {
+            Pair b = iq0Var.b();
+            gq0Var.getClass();
+            if (((Long) b.second).longValue() > 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            gq0Var.f = z;
+            if (z) {
+                gq0Var.g = Utilities.i(((float) ((Long) b.first).longValue()) / ((float) ((Long) b.second).longValue()), 1.0f, 0.0f);
+            }
+            gq0Var.invalidateSelf();
+            if (((Long) b.first).longValue() <= 0) {
+                textView.setText(pf6.M0(2131753056, null));
+            } else {
+                int i = (((Long) b.second).longValue() > 0L ? 1 : (((Long) b.second).longValue() == 0L ? 0 : -1));
+                Object obj = b.first;
+                if (i <= 0) {
+                    textView.setText(ol.j0(((Long) obj).longValue(), false, false));
                 } else {
-                    j2 = j3;
-                    vr9Var = vr9Var2;
+                    textView.setText(ol.j0(((Long) obj).longValue(), false, false) + " / " + ol.j0(((Long) b.second).longValue(), false, false));
                 }
-                i2++;
-                j4 = j;
-                vr9Var2 = vr9Var;
-                j3 = j2;
             }
+            setButton(1);
+            return false;
+        } else if (iq0Var.i) {
+            t31 bulletin = getBulletin();
+            if (bulletin != null) {
+                bulletin.b();
+            }
+            return true;
+        } else {
+            if (iq0Var.h) {
+                textView.setText(pf6.M0(2131753057, null));
+                setButton(2);
+                if (!gq0Var.h) {
+                    gq0Var.h = true;
+                    l79 l79Var2 = new l79(2131623990, ol.M(40.0f), ol.M(40.0f));
+                    gq0Var.l = l79Var2;
+                    l79Var2.M(gq0Var.a);
+                    gq0Var.l.E(true);
+                    gq0Var.l.start();
+                    gq0Var.g = 1.0f;
+                }
+                t31 bulletin2 = getBulletin();
+                if (bulletin2 != null) {
+                    bulletin2.i(false);
+                    bulletin2.j = 5000;
+                    bulletin2.i(true);
+                }
+            }
+            return false;
         }
     }
 
-    public final void h(long j, long j2, boolean z) {
-        SharedPreferences.Editor edit = this.e.edit();
-        edit.putBoolean(j + "_" + j2, z).apply();
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(68.0f), 1073741824));
+    }
+
+    public void setArrow(int i) {
+        boolean z;
+        fq0 fq0Var = this.b;
+        fq0Var.getClass();
+        if (i >= 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        fq0Var.e = z;
+        if (z) {
+            fq0Var.f = i;
+        }
+        fq0Var.invalidateSelf();
+    }
+
+    @Override
+    public final void updateColors() {
+        super.updateColors();
+        fq0 fq0Var = this.b;
+        if (fq0Var != null) {
+            try {
+                fq0Var.a.setColor(xtb.v0(xtb.wj, this.a));
+                fq0Var.invalidateSelf();
+            } catch (Exception e) {
+                ve4.g(e, true);
+            }
+        }
     }
 }

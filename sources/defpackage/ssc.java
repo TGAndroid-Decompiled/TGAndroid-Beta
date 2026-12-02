@@ -1,20 +1,26 @@
 package defpackage;
+
+import org.webrtc.RendererCommon;
 public final class ssc {
-    public String a;
-    public boolean b;
-    public boolean c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public float l;
-    public boolean m;
-    public float n;
-    public float o;
-    public int p;
-    public boolean q;
+    public float a;
+    public float b;
+
+    public static float a(RendererCommon.ScalingType scalingType) {
+        int i = rsc.a[scalingType.ordinal()];
+        if (i != 1) {
+            if (i != 2) {
+                if (i == 3) {
+                    return 0.5625f;
+                }
+                zf8.d();
+                return 0.0f;
+            }
+            return 0.0f;
+        }
+        return 1.0f;
+    }
+
+    public final android.graphics.Point b(boolean r8, int r9, int r10, int r11, int r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ssc.b(boolean, int, int, int, int):android.graphics.Point");
+    }
 }

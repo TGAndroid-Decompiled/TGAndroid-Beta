@@ -1,152 +1,165 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import java.util.Iterator;
-public final class e25 implements b25, vl0, k15 {
-    public final b25 a;
-    public final b25 b;
-    public final ld9 c = new ld9(0, false);
-    public float d;
+import android.view.View;
+import java.util.ArrayList;
+public final class e25 {
+    public static v25 H;
+    public static int I;
+    public boolean A;
+    public int B;
+    public int C;
+    public a25 a;
+    public boolean f;
+    public long g;
+    public long h;
+    public long i;
+    public int j;
+    public int k;
+    public int l;
+    public View m;
+    public y02 p;
+    public uq q;
+    public long r;
+    public long s;
+    public long t;
+    public long u;
+    public long v;
+    public int w;
+    public final v15 b = new v15(this);
+    public final ArrayList c = new ArrayList();
+    public final q25 d = new q25(p25.c, new p25(true, 48.0f));
+    public final RectF e = new RectF();
+    public final be9 n = new be9(0, false);
+    public final ArrayList o = new ArrayList();
+    public final RectF x = new RectF();
+    public final Rect y = new Rect();
+    public final Rect z = new Rect();
+    public final o25 D = new o25();
+    public final o25 E = new o25();
+    public final o25 F = new o25();
+    public final ArrayList G = new ArrayList();
 
-    public e25(b25 b25Var, b25 b25Var2) {
-        this.a = b25Var;
-        this.b = b25Var2;
-    }
-
-    public static k15 i(b25 b25Var) {
-        if (b25Var instanceof k15) {
-            k15 k15Var = (k15) b25Var;
-            if (k15Var.h()) {
-                return k15Var;
-            }
+    public static v25 f() {
+        boolean e = gc6.e(256);
+        boolean e2 = gc6.e(262144);
+        v25 v25Var = H;
+        if (v25Var != null && v25Var.a == e && v25Var.b == e2) {
+            return v25Var;
         }
-        return null;
+        v25 v25Var2 = new v25(e, e2);
+        H = v25Var2;
+        I++;
+        return v25Var2;
     }
 
-    @Override
-    public final int a() {
-        return j().a();
+    public final void a(us3 us3Var) {
+        this.o.add(us3Var);
     }
 
-    @Override
-    public final ul0 b() {
-        ul0 ul0Var = new ul0(this, this, this);
-        c(ul0Var);
-        return ul0Var;
-    }
-
-    @Override
-    public final void c(ul0 ul0Var) {
-        this.c.add(ul0Var);
-    }
-
-    @Override
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        float f3;
-        float f4;
-        int i2;
-        Canvas canvas2;
-        RectF rectF2;
-        if (this.d < 1.0f) {
-            f3 = f;
-            f4 = f2;
-            i2 = i;
-            canvas2 = canvas;
-            rectF2 = rectF;
-            i(this.a).d(f3, f4, i2, canvas2, rectF2);
-        } else {
-            f3 = f;
-            f4 = f2;
-            i2 = i;
-            canvas2 = canvas;
-            rectF2 = rectF;
+    public final void b(mc9 mc9Var) {
+        if (mc9Var == null) {
+            return;
         }
-        float f5 = this.d;
-        if (f5 > 0.0f) {
-            if (f5 < 1.0f) {
-                canvas2.saveLayerAlpha(null, (int) (f5 * 255.0f));
-            }
-            RectF rectF3 = rectF2;
-            Canvas canvas3 = canvas2;
-            int i3 = i2;
-            i(this.b).d(f3, f4, i3, canvas3, rectF3);
-            if (this.d < 1.0f) {
-                canvas3.restore();
-            }
+        this.n.add(mc9Var);
+        mc9Var.E2.b.add(new iv3(this, (byte) 1));
+        x15 x15Var = new x15(this);
+        ArrayList arrayList = mc9Var.Q;
+        if (arrayList == null) {
+            arrayList = new ArrayList();
+            mc9Var.Q = arrayList;
         }
+        arrayList.add(x15Var);
+        mc9Var.j(new gq2(this, (byte) 15));
     }
 
-    @Override
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        float f5;
-        float f6;
-        float f7;
-        float f8;
-        Canvas canvas2;
-        if (this.d < 1.0f) {
-            this.a.e(f, f2, f3, f4, canvas);
-            f5 = f;
-            canvas2 = canvas;
-            f8 = f4;
-            f7 = f3;
-            f6 = f2;
-        } else {
-            f5 = f;
-            f6 = f2;
-            f7 = f3;
-            f8 = f4;
-            canvas2 = canvas;
-        }
-        float f9 = this.d;
-        if (f9 > 0.0f) {
-            if (f9 < 1.0f) {
-                canvas2.saveLayerAlpha(f5, f6, f7, f8, (int) (f9 * 255.0f));
-            }
-            Canvas canvas3 = canvas2;
-            this.b.e(f5, f6, f7, f8, canvas3);
-            if (this.d < 1.0f) {
-                canvas3.restore();
+    public final void c(woc wocVar) {
+        if (wocVar != null) {
+            u15 u15Var = new u15(this);
+            ArrayList arrayList = wocVar.S;
+            if (!arrayList.contains(u15Var)) {
+                arrayList.add(u15Var);
             }
         }
     }
 
-    @Override
-    public final int f() {
-        return j().f();
+    public final y25 d(b25 b25Var) {
+        y25 y25Var = new y25();
+        this.G.add(new c25(y25Var, b25Var));
+        y25Var.a(b25Var.g());
+        return y25Var;
     }
 
-    @Override
-    public final int g() {
-        return j().g();
-    }
-
-    @Override
-    public final boolean h() {
-        if (i(this.a) != null && i(this.b) != null) {
-            return true;
+    public final o25 e() {
+        o25 o25Var = this.F;
+        o25 o25Var2 = this.E;
+        if (o25Var == o25Var2) {
+            o25Var.getClass();
+            return o25Var;
         }
-        return false;
-    }
-
-    public final k15 j() {
-        k15 i = i(this.a);
-        k15 i2 = i(this.b);
-        if (i.f() <= i2.f()) {
-            return i;
+        o25Var.b = 0;
+        int i = o25Var2.b;
+        for (int i2 = 0; i2 < i; i2++) {
+            RectF rectF = (RectF) o25Var2.a.get(i2);
+            o25Var.a(rectF.left, rectF.top, rectF.right, rectF.bottom);
         }
-        return i2;
+        return o25Var;
     }
 
-    public final void k(float f) {
-        if (this.d != f) {
-            this.d = f;
-            Iterator it = this.c.iterator();
-            while (it.hasNext()) {
-                ul0 ul0Var = (ul0) it.next();
-                ul0Var.updateColors();
-                ul0Var.invalidateSelf();
+    public final void g() {
+        this.i++;
+    }
+
+    public final void h(int i, int i2) {
+        if (i == 0 && i2 == 0) {
+            return;
+        }
+        this.g++;
+        this.k += i;
+        this.l += i2;
+    }
+
+    public final void i(View view) {
+        vnc a;
+        xnc xncVar;
+        View view2 = this.m;
+        if (view2 != view) {
+            v15 v15Var = this.b;
+            if (view2 != null && (xncVar = (xnc) view2.getTag(2131296699)) != null) {
+                ArrayList arrayList = xncVar.a;
+                if (arrayList.remove(v15Var)) {
+                    vnc vncVar = xncVar.b;
+                    if (vncVar != null) {
+                        ((be9) vncVar.a.b).remove(v15Var);
+                    }
+                    if (arrayList.isEmpty()) {
+                        xncVar.b = null;
+                        view2.removeOnAttachStateChangeListener(xncVar.c);
+                        view2.setTag(2131296699, null);
+                    }
+                }
             }
+            if (view != null) {
+                if (view.isAttachedToWindow() && view == view.getRootView()) {
+                    of6.i("Cannot add OnPostDrawListener to root view");
+                    return;
+                }
+                xnc xncVar2 = (xnc) view.getTag(2131296699);
+                if (xncVar2 == null) {
+                    xncVar2 = new xnc();
+                    view.setTag(2131296699, xncVar2);
+                    view.addOnAttachStateChangeListener(xncVar2.c);
+                }
+                ArrayList arrayList2 = xncVar2.a;
+                if (!arrayList2.contains(v15Var)) {
+                    arrayList2.add(v15Var);
+                    if (view.isAttachedToWindow() && (a = k9f.a(view, xncVar2)) != null) {
+                        ((be9) a.a.b).add(v15Var);
+                    }
+                }
+            }
+            this.m = view;
         }
     }
 }

@@ -1,42 +1,34 @@
 package defpackage;
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.play.core.integrity.IntegrityTokenResponse;
-import org.telegram.tgnet.TLRPC;
-public final class sh6 implements OnSuccessListener {
-    public final byte a = 0;
-    public final xk6 b;
-    public final String c;
-    public final TLRPC.auth_SentCode d;
-    public final Bundle e;
-    public final boolean f;
+import org.telegram.messenger.LocationSharingService;
+import org.telegram.messenger.Utilities;
+public final class sh6 implements Runnable {
+    public final byte a;
+    public final LocationSharingService b;
 
-    public sh6(xk6 xk6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
-        this.b = xk6Var;
-        this.e = bundle;
-        this.d = auth_sentcode;
-        this.c = str;
-        this.f = z;
+    public sh6(LocationSharingService locationSharingService, byte b) {
+        this.a = b;
+        this.b = locationSharingService;
     }
 
     @Override
-    public final void onSuccess(Object obj) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        LocationSharingService locationSharingService = this.b;
+        switch (b) {
             case 0:
-                this.b.t1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
+                int i = LocationSharingService.d;
+                locationSharingService.b.postDelayed(locationSharingService.c, 1000L);
+                Utilities.d.c(new go3((byte) 27));
                 return;
             default:
-                this.b.u1(this.c, this.d, this.e, this.f, (nx9) obj);
-                return;
+                if (LocationSharingService.a().isEmpty()) {
+                    locationSharingService.stopSelf();
+                    return;
+                } else {
+                    locationSharingService.c(true);
+                    return;
+                }
         }
-    }
-
-    public sh6(xk6 xk6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
-        this.b = xk6Var;
-        this.c = str;
-        this.d = auth_sentcode;
-        this.e = bundle;
-        this.f = z;
     }
 }

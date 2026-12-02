@@ -1,62 +1,95 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class ol6 extends c4 {
-    public static final Parcelable.Creator<ol6> CREATOR = new laf((byte) 20);
-    public ArrayList E;
-    public String F;
-    public String G;
-    public ArrayList H;
-    public boolean I;
-    public ArrayList J;
-    public ArrayList K;
-    public ArrayList L;
-    public ml6 M;
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public String h;
-    public String n;
-    public String r;
-    public String s;
-    public int w;
-    public ArrayList x;
-    public twb y;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
+public final class ol6 extends AnimatedPhoneNumberEditText {
+    public final byte d2;
+    public final rl6 e2;
+
+    public ol6(rl6 rl6Var, Context context, byte b) {
+        super(context);
+        this.d2 = b;
+        this.e2 = rl6Var;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.l(parcel, 2, this.a);
-        y3f.l(parcel, 3, this.b);
-        y3f.l(parcel, 4, this.c);
-        y3f.l(parcel, 5, this.d);
-        y3f.l(parcel, 6, this.e);
-        y3f.l(parcel, 7, this.f);
-        y3f.l(parcel, 8, this.h);
-        y3f.l(parcel, 9, this.n);
-        y3f.l(parcel, 10, this.r);
-        y3f.l(parcel, 11, this.s);
-        int i2 = this.w;
-        y3f.q(parcel, 12, 4);
-        parcel.writeInt(i2);
-        y3f.p(parcel, 13, this.x);
-        y3f.k(parcel, 14, this.y, i);
-        y3f.p(parcel, 15, this.E);
-        y3f.l(parcel, 16, this.F);
-        y3f.l(parcel, 17, this.G);
-        y3f.p(parcel, 18, this.H);
-        boolean z = this.I;
-        y3f.q(parcel, 19, 4);
-        parcel.writeInt(z ? 1 : 0);
-        y3f.p(parcel, 20, this.J);
-        y3f.p(parcel, 21, this.K);
-        y3f.p(parcel, 22, this.L);
-        y3f.k(parcel, 23, this.M, i);
-        y3f.s(parcel, r);
+    public final void onFocusChanged(boolean z, int i, Rect rect) {
+        byte b = this.d2;
+        float f = 1.0f;
+        rl6 rl6Var = this.e2;
+        switch (b) {
+            case 0:
+                super.onFocusChanged(z, i, rect);
+                iz7 iz7Var = rl6Var.f;
+                if (!z && !rl6Var.b.isFocused()) {
+                    f = 0.0f;
+                }
+                iz7Var.b(f, f, true);
+                if (z) {
+                    rl6Var.h0.c.setEditText(this);
+                    return;
+                }
+                return;
+            default:
+                super.onFocusChanged(z, i, rect);
+                sl6 sl6Var = rl6Var.h0;
+                iz7 iz7Var2 = rl6Var.f;
+                if (!z && !rl6Var.a.isFocused()) {
+                    f = 0.0f;
+                }
+                iz7Var2.b(f, f, true);
+                if (z) {
+                    sl6Var.c.setEditText(this);
+                    sl6Var.c.setDispatchBackWhenEmpty(true);
+                    if (rl6Var.F == 2) {
+                        rl6.n(rl6Var, pf6.M0(2131742403, null));
+                        return;
+                    }
+                    return;
+                } else if (rl6Var.F == 2) {
+                    rl6.n(rl6Var, null);
+                    return;
+                } else {
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
+        switch (this.d2) {
+            case 1:
+                rl6 rl6Var = this.e2;
+                ol6 ol6Var = rl6Var.a;
+                if (i == 67 && rl6Var.b.length() == 0) {
+                    ol6Var.requestFocus();
+                    ol6Var.setSelection(ol6Var.length());
+                    ol6Var.dispatchKeyEvent(keyEvent);
+                }
+                return super.onKeyDown(i, keyEvent);
+            default:
+                return super.onKeyDown(i, keyEvent);
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.d2) {
+            case 1:
+                if (motionEvent.getAction() == 0) {
+                    sl6 sl6Var = this.e2.h0;
+                    short s = sl6.A0;
+                    if (!sl6Var.M1(this)) {
+                        clearFocus();
+                        requestFocus();
+                    }
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
     }
 }

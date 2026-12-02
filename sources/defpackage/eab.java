@@ -1,10 +1,12 @@
 package defpackage;
-public final class eab {
-    public final long a;
-    public final long b;
+public final class eab extends bi8 {
+    @Override
+    public final boolean Q() {
+        return true;
+    }
 
-    public eab(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+    @Override
+    public final boolean y() {
+        return false;
     }
 }

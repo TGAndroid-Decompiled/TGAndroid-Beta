@@ -1,53 +1,84 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
-public abstract class wg0 extends FrameLayout implements ez7 {
-    public final atb a;
-    public final ub9 b;
-    public final a86 c;
+import org.telegram.ui.ActionBar.e;
+public final class wg0 implements p21 {
+    public final byte a;
+    public final e b;
 
-    public wg0(Context context, atb atbVar) {
-        super(context);
-        this.a = atbVar;
-        ub9 ub9Var = new ub9(context, atbVar);
-        this.b = ub9Var;
-        ub9Var.setNestedScrollingEnabled(true);
-        ub9Var.setAdapter(a());
-        a86 a86Var = new a86(1, false);
-        this.c = a86Var;
-        ub9Var.setLayoutManager(a86Var);
-        ub9Var.setClipToPadding(false);
-        addView(ub9Var, vxe.c(-1.0f, -1));
-    }
-
-    public cc9 a() {
-        return new zx0(this, (byte) 2);
+    public wg0(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        Paint U0 = etb.U0("paintDivider", this.a);
-        if (U0 == null) {
-            U0 = etb.j0;
-        }
-        canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, U0);
+    public final boolean a() {
+        byte b = this.a;
+        return true;
     }
 
     @Override
-    public void setOffset(float f) {
-        if (Math.abs(f / getMeasuredWidth()) == 1.0f) {
-            ub9 ub9Var = this.b;
-            if (ub9Var.L(0) == null || ub9Var.L(0).a.getTop() != ub9Var.getPaddingTop()) {
-                ub9Var.z0(0);
-            }
+    public final void b(float f) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void c(t31 t31Var) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final boolean d() {
+        byte b = this.a;
+        return true;
+    }
+
+    @Override
+    public final int e(int i) {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                if (eVar.isSupportEdgeToEdge()) {
+                    return ol.n;
+                }
+                return 0;
+            default:
+                return eVar.getBottomInset();
         }
     }
 
-    public void setTopOffset(int i) {
-        this.b.setPadding(0, i, 0, 0);
+    @Override
+    public final boolean f(int i) {
+        byte b = this.a;
+        return false;
+    }
+
+    @Override
+    public final void g(t31 t31Var) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final int h(int i) {
+        byte b = this.a;
+        return 0;
+    }
+
+    private final void i(float f) {
+    }
+
+    private final void j(float f) {
+    }
+
+    private final void k(t31 t31Var) {
+    }
+
+    private final void l(t31 t31Var) {
+    }
+
+    private final void m(t31 t31Var) {
+    }
+
+    private final void n(t31 t31Var) {
     }
 }

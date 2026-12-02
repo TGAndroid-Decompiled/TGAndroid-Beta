@@ -1,59 +1,64 @@
 package defpackage;
 
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class tfc implements vlb {
-    public final byte a;
-    public final xw9 b;
-
-    public tfc(xw9 xw9Var, byte b) {
-        this.a = b;
-        this.b = xw9Var;
+import java.io.IOException;
+public final class tfc {
+    public static sfc a(Object obj) {
+        sx4 sx4Var = (sx4) obj;
+        sfc sfcVar = sx4Var.unknownFields;
+        if (sfcVar == sfc.f) {
+            sfc sfcVar2 = new sfc(0, new int[8], new Object[8], true);
+            sx4Var.unknownFields = sfcVar2;
+            return sfcVar2;
+        }
+        return sfcVar;
     }
 
-    @Override
-    public final Object j() {
-        SQLiteDatabase a;
-        byte b = this.a;
-        xw9 xw9Var = this.b;
-        switch (b) {
-            case 0:
-                xw9Var.getClass();
-                int i = kk2.e;
-                e4d e4dVar = new e4d((byte) 3, false);
-                e4dVar.b = null;
-                e4dVar.c = new ArrayList();
-                e4dVar.d = null;
-                e4dVar.e = "";
-                HashMap hashMap = new HashMap();
-                a = xw9Var.a();
-                a.beginTransaction();
-                try {
-                    kk2 kk2Var = (kk2) xw9.h(a.rawQuery("SELECT log_source, reason, events_dropped_count FROM log_event_dropped", new String[0]), new y88(xw9Var, hashMap, e4dVar, (byte) 10));
-                    a.setTransactionSuccessful();
-                    return kk2Var;
-                } finally {
-                }
-            default:
-                long e = xw9Var.b.e() - xw9Var.d.d;
-                a = xw9Var.a();
-                a.beginTransaction();
-                try {
-                    String[] strArr = {String.valueOf(e)};
-                    Cursor rawQuery = a.rawQuery("SELECT COUNT(*), transport_name FROM events WHERE timestamp_ms < ? GROUP BY transport_name", strArr);
-                    while (rawQuery.moveToNext()) {
-                        int i2 = rawQuery.getInt(0);
-                        xw9Var.e(i2, ih6.MESSAGE_TOO_OLD, rawQuery.getString(1));
+    public static boolean b(int i, zf0 zf0Var, Object obj) {
+        mm2 mm2Var = (mm2) zf0Var.d;
+        int i2 = zf0Var.a;
+        int i3 = i2 >>> 3;
+        int i4 = i2 & 7;
+        if (i4 != 0) {
+            if (i4 != 1) {
+                if (i4 != 2) {
+                    if (i4 != 3) {
+                        if (i4 == 4) {
+                            return false;
+                        }
+                        if (i4 == 5) {
+                            zf0Var.B(5);
+                            ((sfc) obj).c((i3 << 3) | 5, Integer.valueOf(mm2Var.j()));
+                            return true;
+                        }
+                        throw wv5.b();
                     }
-                    rawQuery.close();
-                    int delete = a.delete("events", "timestamp_ms < ?", strArr);
-                    a.setTransactionSuccessful();
-                    a.endTransaction();
-                    return Integer.valueOf(delete);
-                } finally {
+                    sfc sfcVar = new sfc(0, new int[8], new Object[8], true);
+                    int i5 = i3 << 3;
+                    int i6 = i5 | 4;
+                    int i7 = i + 1;
+                    if (i7 < 100) {
+                        while (zf0Var.c() != Integer.MAX_VALUE && b(i7, zf0Var, sfcVar)) {
+                        }
+                        if (i6 == zf0Var.a) {
+                            if (sfcVar.e) {
+                                sfcVar.e = false;
+                            }
+                            ((sfc) obj).c(i5 | 3, sfcVar);
+                            return true;
+                        }
+                        throw new IOException("Protocol message end-group tag did not match expected tag.");
+                    }
+                    throw new IOException("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
                 }
+                ((sfc) obj).c((i3 << 3) | 2, zf0Var.h());
+                return true;
+            }
+            zf0Var.B(1);
+            ((sfc) obj).c((i3 << 3) | 1, Long.valueOf(mm2Var.k()));
+            return true;
         }
+        zf0Var.B(0);
+        ((sfc) obj).c(i3 << 3, Long.valueOf(mm2Var.n()));
+        return true;
     }
 }

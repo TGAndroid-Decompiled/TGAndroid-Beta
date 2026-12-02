@@ -1,121 +1,208 @@
 package defpackage;
 
-import android.content.DialogInterface;
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Bitmap;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.util.Log;
-import android.widget.ListAdapter;
-import androidx.appcompat.app.AlertController$RecycleListView;
-public final class xp implements dq, DialogInterface.OnClickListener {
-    public id a;
-    public yp b;
-    public CharSequence c;
-    public final eq d;
+import android.graphics.drawable.RippleDrawable;
+import android.net.Uri;
+import android.util.AttributeSet;
+import android.widget.ImageView;
+public class xp extends ImageView {
+    public final jx4 a;
+    public final wp b;
+    public boolean c;
 
-    public xp(eq eqVar) {
-        this.d = eqVar;
+    public xp(Context context, AttributeSet attributeSet, int i) {
+        super(context, attributeSet, i);
+        wyb.a(context);
+        this.c = false;
+        zwb.a(getContext(), this);
+        jx4 jx4Var = new jx4(this);
+        this.a = jx4Var;
+        jx4Var.h(attributeSet, i);
+        wp wpVar = new wp(this);
+        this.b = wpVar;
+        wpVar.t(attributeSet, i);
     }
 
     @Override
-    public final boolean a() {
-        id idVar = this.a;
-        if (idVar != null) {
-            return idVar.isShowing();
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            jx4Var.b();
+        }
+        wp wpVar = this.b;
+        if (wpVar != null) {
+            wpVar.c();
+        }
+    }
+
+    public ColorStateList getSupportBackgroundTintList() {
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            return jx4Var.f();
+        }
+        return null;
+    }
+
+    public PorterDuff.Mode getSupportBackgroundTintMode() {
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            return jx4Var.g();
+        }
+        return null;
+    }
+
+    public ColorStateList getSupportImageTintList() {
+        f54 f54Var;
+        wp wpVar = this.b;
+        if (wpVar == null || (f54Var = (f54) wpVar.d) == null) {
+            return null;
+        }
+        return (ColorStateList) f54Var.c;
+    }
+
+    public PorterDuff.Mode getSupportImageTintMode() {
+        f54 f54Var;
+        wp wpVar = this.b;
+        if (wpVar == null || (f54Var = (f54) wpVar.d) == null) {
+            return null;
+        }
+        return (PorterDuff.Mode) f54Var.d;
+    }
+
+    @Override
+    public final boolean hasOverlappingRendering() {
+        if (!(((ImageView) this.b.c).getBackground() instanceof RippleDrawable) && super.hasOverlappingRendering()) {
+            return true;
         }
         return false;
     }
 
     @Override
-    public final int b() {
-        return 0;
-    }
-
-    @Override
-    public final void c(int i) {
-        Log.e("AppCompatSpinner", "Cannot set horizontal offset for MODE_DIALOG, ignoring");
-    }
-
-    @Override
-    public final CharSequence d() {
-        return this.c;
-    }
-
-    @Override
-    public final void dismiss() {
-        id idVar = this.a;
-        if (idVar != null) {
-            idVar.dismiss();
-            this.a = null;
+    public void setBackgroundDrawable(Drawable drawable) {
+        super.setBackgroundDrawable(drawable);
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            jx4Var.i();
         }
     }
 
     @Override
-    public final Drawable f() {
-        return null;
-    }
-
-    @Override
-    public final void i(CharSequence charSequence) {
-        this.c = charSequence;
-    }
-
-    @Override
-    public final void j(Drawable drawable) {
-        Log.e("AppCompatSpinner", "Cannot set popup background for MODE_DIALOG, ignoring");
-    }
-
-    @Override
-    public final void k(int i) {
-        Log.e("AppCompatSpinner", "Cannot set vertical offset for MODE_DIALOG, ignoring");
-    }
-
-    @Override
-    public final void l(int i) {
-        Log.e("AppCompatSpinner", "Cannot set horizontal (original) offset for MODE_DIALOG, ignoring");
-    }
-
-    @Override
-    public final void m(int i, int i2) {
-        if (this.b == null) {
-            return;
+    public void setBackgroundResource(int i) {
+        super.setBackgroundResource(i);
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            jx4Var.j(i);
         }
-        eq eqVar = this.d;
-        dd ddVar = new dd(eqVar.getPopupContext(), (byte) 0);
-        pc pcVar = (pc) ddVar.c;
-        CharSequence charSequence = this.c;
-        if (charSequence != null) {
-            pcVar.d = charSequence;
+    }
+
+    @Override
+    public void setImageBitmap(Bitmap bitmap) {
+        super.setImageBitmap(bitmap);
+        wp wpVar = this.b;
+        if (wpVar != null) {
+            wpVar.c();
         }
-        yp ypVar = this.b;
-        int selectedItemPosition = eqVar.getSelectedItemPosition();
-        pcVar.i = ypVar;
-        pcVar.j = this;
-        pcVar.m = selectedItemPosition;
-        pcVar.l = true;
-        id b0 = ddVar.b0();
-        this.a = b0;
-        AlertController$RecycleListView alertController$RecycleListView = b0.f.e;
-        vp.d(alertController$RecycleListView, i);
-        vp.c(alertController$RecycleListView, i2);
-        this.a.show();
     }
 
     @Override
-    public final int n() {
-        return 0;
-    }
-
-    @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        eq eqVar = this.d;
-        eqVar.setSelection(i);
-        if (eqVar.getOnItemClickListener() != null) {
-            eqVar.performItemClick(null, i, this.b.getItemId(i));
+    public void setImageDrawable(Drawable drawable) {
+        wp wpVar = this.b;
+        if (wpVar != null && drawable != null && !this.c) {
+            wpVar.b = drawable.getLevel();
         }
-        dismiss();
+        super.setImageDrawable(drawable);
+        if (wpVar != null) {
+            wpVar.c();
+            if (!this.c) {
+                ImageView imageView = (ImageView) wpVar.c;
+                if (imageView.getDrawable() != null) {
+                    imageView.getDrawable().setLevel(wpVar.b);
+                }
+            }
+        }
     }
 
     @Override
-    public final void p(ListAdapter listAdapter) {
-        this.b = (yp) listAdapter;
+    public void setImageLevel(int i) {
+        super.setImageLevel(i);
+        this.c = true;
+    }
+
+    @Override
+    public void setImageResource(int i) {
+        wp wpVar = this.b;
+        if (wpVar != null) {
+            ImageView imageView = (ImageView) wpVar.c;
+            if (i != 0) {
+                Drawable a = wxd.a(imageView.getContext(), i);
+                if (a != null) {
+                    dt3.a(a);
+                }
+                imageView.setImageDrawable(a);
+            } else {
+                imageView.setImageDrawable(null);
+            }
+            wpVar.c();
+        }
+    }
+
+    @Override
+    public void setImageURI(Uri uri) {
+        super.setImageURI(uri);
+        wp wpVar = this.b;
+        if (wpVar != null) {
+            wpVar.c();
+        }
+    }
+
+    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            jx4Var.p(colorStateList);
+        }
+    }
+
+    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
+        jx4 jx4Var = this.a;
+        if (jx4Var != null) {
+            jx4Var.q(mode);
+        }
+    }
+
+    public void setSupportImageTintList(ColorStateList colorStateList) {
+        wp wpVar = this.b;
+        if (wpVar != null) {
+            f54 f54Var = (f54) wpVar.d;
+            f54 f54Var2 = f54Var;
+            if (f54Var == null) {
+                Object obj = new Object();
+                wpVar.d = obj;
+                f54Var2 = obj;
+            }
+            f54Var2.c = colorStateList;
+            f54Var2.b = true;
+            wpVar.c();
+        }
+    }
+
+    public void setSupportImageTintMode(PorterDuff.Mode mode) {
+        wp wpVar = this.b;
+        if (wpVar != null) {
+            f54 f54Var = (f54) wpVar.d;
+            f54 f54Var2 = f54Var;
+            if (f54Var == null) {
+                Object obj = new Object();
+                wpVar.d = obj;
+                f54Var2 = obj;
+            }
+            f54Var2.d = mode;
+            f54Var2.a = true;
+            wpVar.c();
+        }
     }
 }

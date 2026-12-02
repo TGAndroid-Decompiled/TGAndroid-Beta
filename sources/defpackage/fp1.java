@@ -1,41 +1,37 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class fp1 implements Runnable {
-    public final byte a = 1;
-    public final ov1 b;
-    public final TLRPC.TL_attachMenuBot c;
-    public final TLRPC.TL_error d;
-    public final TLRPC.User e;
+import android.text.style.URLSpan;
+import android.view.View;
+public final class fp1 implements ric {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public fp1(ov1 ov1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.TL_error tL_error, TLRPC.User user) {
-        this.b = ov1Var;
-        this.c = tL_attachMenuBot;
-        this.d = tL_error;
-        this.e = user;
+    public fp1(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final void run() {
+    public final Object a(Object obj) {
         byte b = this.a;
-        TLRPC.User user = this.e;
-        TLRPC.TL_error tL_error = this.d;
-        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
-        ov1 ov1Var = this.b;
+        ld2 ld2Var = null;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
         switch (b) {
             case 0:
-                ov1Var.k9(tL_attachMenuBot, tL_error, user);
-                return;
+                bw1 bw1Var = (bw1) obj3;
+                View view = (View) obj2;
+                URLSpan uRLSpan = (URLSpan) obj;
+                t87 t87Var = bw1Var.v5;
+                if (view instanceof ld2) {
+                    ld2Var = (ld2) view;
+                }
+                bw1Var.m6(uRLSpan, false, t87Var, ld2Var);
+                return Boolean.TRUE;
             default:
-                ov1Var.i9(tL_attachMenuBot, tL_error, user);
-                return;
+                return im8.d((View) obj, (String) obj3, (String) obj2, null, null);
         }
-    }
-
-    public fp1(ov1 ov1Var, TLRPC.TL_error tL_error, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user) {
-        this.b = ov1Var;
-        this.d = tL_error;
-        this.c = tL_attachMenuBot;
-        this.e = user;
     }
 }

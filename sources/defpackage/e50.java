@@ -1,6 +1,19 @@
 package defpackage;
-public abstract class e50 {
-    public abstract void a(int i, CharSequence charSequence);
 
-    public abstract void b(rj0 rj0Var);
+import android.os.Handler;
+import java.util.concurrent.Executor;
+public final class e50 implements Executor {
+    public final byte a;
+    public final Handler b;
+
+    public e50(Handler handler, byte b) {
+        this.a = b;
+        this.b = handler;
+    }
+
+    @Override
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        this.b.post(runnable);
+    }
 }

@@ -1,4 +1,5 @@
 package defpackage;
-public abstract class qjd extends n9d implements zjd {
-    public static final int b = 0;
+
+import android.os.IInterface;
+public interface qjd extends IInterface {
 }

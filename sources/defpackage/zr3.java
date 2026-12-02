@@ -1,67 +1,38 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-public final class zr3 {
-    public final yr3 b;
-    public final yr3 c;
-    public long e;
-    public final RenderNode a = jl1.k();
-    public final Rect d = new Rect();
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
+public final class zr3 extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
+    public final LimitPreviewView c;
 
-    public zr3(as3 as3Var) {
-        boolean z = as3Var.a;
-        boolean z2 = as3Var.c;
-        if (z) {
-            if (z2) {
-                yr3 yr3Var = new yr3(as3Var, "glass", 0, true);
-                this.c = yr3Var;
-                yr3Var.e = (byte) 4;
-                yr3Var.f = (byte) 4;
-                yr3Var.d(gl.O(6.0f), hy.o());
-            } else {
-                yr3 yr3Var2 = new yr3(as3Var, "glass", 1, true);
-                this.c = yr3Var2;
-                yr3Var2.e = (byte) 4;
-                yr3Var2.f = (byte) 4;
-                yr3Var2.c(gl.O(6.0f));
-                yr3Var2.e(hy.o());
-            }
-            yr3 yr3Var3 = new yr3(as3Var, "blur", 0, false);
-            this.b = yr3Var3;
-            yr3Var3.e = (byte) 8;
-            yr3Var3.f = (byte) 8;
-            yr3Var3.c(gl.O(38.34f));
-        } else if (z2) {
-            yr3 yr3Var4 = new yr3(as3Var, "blur", 0, false);
-            this.b = yr3Var4;
-            byte b = as3Var.b ? (byte) 16 : (byte) 8;
-            yr3Var4.e = b;
-            yr3Var4.f = b;
-            yr3Var4.d(gl.O(40.0f), hy.o());
-            this.c = null;
-        } else {
-            yr3 yr3Var5 = new yr3(as3Var, "blur", 1, false);
-            this.b = yr3Var5;
-            yr3Var5.e = (byte) 8;
-            yr3Var5.f = (byte) 8;
-            yr3Var5.c(gl.O(40.0f));
-            yr3Var5.e(hy.o());
-            this.c = null;
-        }
+    public zr3(Context context, stb stbVar) {
+        super(context);
+        setOrientation(1);
+        setPadding(ol.M(6.0f), 0, ol.M(6.0f), 0);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        wt2.t(textView, 1, 15.0f);
+        vub.X(textView, xtb.G6, stbVar);
+        addView(textView, tye.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        vub.X(textView2, xtb.y6, stbVar);
+        textView2.setTextSize(1, 14.0f);
+        addView(textView2, tye.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
+        LimitPreviewView limitPreviewView = new LimitPreviewView(context, 0, 10, 20, stbVar);
+        this.c = limitPreviewView;
+        addView(limitPreviewView, tye.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
     }
 
-    public final void a(RectF rectF) {
-        float f = rectF.left;
-        int round = Math.round(f - (f % 16.0f));
-        Rect rect = this.d;
-        rect.left = round;
-        float f2 = rectF.top;
-        rect.top = Math.round(f2 - (f2 % 16.0f));
-        float f3 = rectF.right;
-        rect.right = Math.round((16.0f - (f3 % 16.0f)) + f3);
-        float f4 = rectF.bottom;
-        rect.bottom = Math.round((16.0f - (f4 % 16.0f)) + f4);
+    public final void a(yr3 yr3Var) {
+        this.a.setText(yr3Var.a);
+        this.b.setText(yr3Var.b);
+        LimitPreviewView limitPreviewView = this.c;
+        limitPreviewView.w.setText(String.format("%d", Integer.valueOf(yr3Var.d)));
+        limitPreviewView.x.setText(String.format("%d", Integer.valueOf(yr3Var.c)));
     }
 }

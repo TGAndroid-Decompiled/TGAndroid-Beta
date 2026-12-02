@@ -1,19 +1,25 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-public final class bd6 implements RequestDelegate {
-    public final byte a;
-    public final cd6 b;
-    public final int c;
+import android.view.View;
+public final class bd6 extends yd3 {
+    public final ba8 F;
 
-    public bd6(cd6 cd6Var, int i, byte b) {
-        this.a = b;
-        this.b = cd6Var;
-        this.c = i;
+    public bd6(ba8 ba8Var) {
+        this.F = ba8Var;
     }
 
     @Override
-    public final void run(org.telegram.tgnet.TLObject r13, org.telegram.tgnet.TLRPC.TL_error r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.bd6.run(org.telegram.tgnet.TLObject, org.telegram.tgnet.TLRPC$TL_error):void");
+    public final float A(View view) {
+        return 0.5f;
+    }
+
+    @Override
+    public final void M() {
+        this.F.c.invalidate();
+    }
+
+    @Override
+    public final void P(pd9 pd9Var) {
+        this.F.c.invalidate();
     }
 }

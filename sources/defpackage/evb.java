@@ -1,18 +1,34 @@
 package defpackage;
-public final class evb extends uvb {
-    public final ov1 m2;
-    public final boolean n2;
 
-    public evb(Object obj, ov1 ov1Var, boolean z) {
-        super(obj, null, true);
-        this.m2 = ov1Var;
-        this.n2 = z;
+import org.telegram.tgnet.tl.TL_stories;
+public final class evb implements qic {
+    public final byte a;
+    public final nwb b;
+
+    public evb(nwb nwbVar, byte b) {
+        this.a = b;
+        this.b = nwbVar;
     }
 
     @Override
-    public final void onFragmentClosed() {
-        super.onFragmentClosed();
-        mv1 mv1Var = this.m2.Da;
-        mv1Var.q(mv1Var.f, mv1Var.g, false, Boolean.valueOf(this.n2), false);
+    public final void a(Object obj) {
+        byte b = this.a;
+        nwb nwbVar = this.b;
+        switch (b) {
+            case 0:
+                nwbVar.p1 = ((Float) obj).floatValue();
+                nwbVar.z0.invalidate();
+                nwbVar.X0();
+                return;
+            case 1:
+                nwbVar.X1 = (TL_stories.TL_premium_boostsStatus) obj;
+                nwbVar.W1 = true;
+                nwbVar.m1(true);
+                nwbVar.V1 = false;
+                return;
+            default:
+                nwbVar.Y0((xh1) obj);
+                return;
+        }
     }
 }

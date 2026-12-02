@@ -1,6 +1,6 @@
 package defpackage;
-public interface zi0 {
-    yi0 b(ic3 ic3Var, long j);
 
-    void c();
+import java.util.List;
+public interface zi0 {
+    void f(ej0 ej0Var, List list);
 }

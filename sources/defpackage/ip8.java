@@ -1,14 +1,3 @@
 package defpackage;
-public final class ip8 extends vq8 {
-    @Override
-    public final void setOffset(float f) {
-        boolean z;
-        if (f == 0.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        setAutoPlayEnabled(z);
-        super.setOffset(f);
-    }
+public final class ip8 extends qx4 {
 }

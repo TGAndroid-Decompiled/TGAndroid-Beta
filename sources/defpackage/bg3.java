@@ -1,4 +1,6 @@
 package defpackage;
+
+import java.util.concurrent.ScheduledFuture;
 public interface bg3 {
-    void a();
+    ScheduledFuture a(uu2 uu2Var);
 }

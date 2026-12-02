@@ -1,138 +1,402 @@
 package defpackage;
 
-import android.app.Activity;
 import android.text.TextUtils;
+import android.util.LongSparseArray;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.Space;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class cec extends FrameLayout implements xsb {
-    public final LinearLayout a;
-    public final TextView b;
-    public final TextView c;
-    public final bec d;
-    public final bec e;
-    public int f;
-    public int h;
+import j$.util.Objects;
+import java.util.HashMap;
+import org.telegram.tgnet.TLObject;
+public final class cec extends ka {
+    public static int K = 10000;
+    public static LongSparseArray L;
+    public static HashMap M;
+    public int A;
+    public float B;
+    public long C;
+    public qic D;
+    public View.OnClickListener E;
+    public View.OnClickListener F;
+    public qic G;
+    public Object H;
+    public Object I;
+    public boolean J;
+    public View c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public boolean j;
+    public int k;
+    public po2 l;
+    public CharSequence m;
+    public CharSequence n;
+    public CharSequence o;
+    public CharSequence p;
+    public String[] q;
+    public boolean r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public int v;
+    public int w;
+    public boolean x;
+    public long y;
+    public int z;
 
-    public cec(Activity activity) {
-        super(activity);
-        setClickable(true);
-        LinearLayout linearLayout = new LinearLayout(activity);
-        this.a = linearLayout;
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(activity);
-        this.b = textView;
-        textView.setGravity(17);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(gl.o());
-        textView.setText(ue6.M0(2131743533, null));
-        linearLayout.addView(textView, vxe.q(-1, -2, 0.0f, 55, 28, 8, 28, 0));
-        TextView textView2 = new TextView(activity);
-        this.c = textView2;
-        textView2.setGravity(17);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setLineSpacing(gl.O(2.0f), 1.0f);
-        linearLayout.addView(textView2, vxe.q(-1, -2, 0.0f, 55, 28, 2, 28, 0));
-        LinearLayout linearLayout2 = new LinearLayout(activity);
-        linearLayout2.setOrientation(0);
-        linearLayout2.setGravity(17);
-        linearLayout2.addView(new Space(activity), vxe.p(-2, 1, 17.0f, 1));
-        bec becVar = new bec(activity);
-        this.d = becVar;
-        becVar.setPadding(gl.M(10.0f), gl.M(5.0f), gl.M(10.0f), gl.M(7.0f));
-        becVar.setTypeface(gl.o());
-        becVar.setTextSize(1, 14.22f);
-        becVar.setText(ue6.M0(2131743552, null));
-        linearLayout2.addView(becVar, vxe.o(-2, 30));
-        linearLayout2.addView(new Space(activity), vxe.p(-2, 1, 17.0f, 1));
-        bec becVar2 = new bec(activity);
-        this.e = becVar2;
-        becVar2.setPadding(gl.M(10.0f), gl.M(5.0f), gl.M(10.0f), gl.M(7.0f));
-        becVar2.setTypeface(gl.o());
-        becVar2.setTextSize(1, 14.22f);
-        becVar2.setText(ue6.M0(2131743542, null));
-        linearLayout2.addView(becVar2, vxe.o(-2, 30));
-        linearLayout2.addView(new Space(activity), vxe.p(-2, 1, 17.0f, 1));
-        linearLayout.addView(linearLayout2, vxe.k(28.0f, 4.0f, 28.0f, 8.0f, -1, -2));
-        addView(linearLayout, vxe.e(-1, -1, 119));
-        updateColors();
+    public cec(int i) {
+        super(i, false);
+        this.g = true;
+        this.v = -1;
+        this.J = true;
     }
 
-    public static String a(zdc zdcVar) {
-        if (zdcVar == null) {
-            return "";
-        }
-        String str = zdcVar.f;
-        String valueOf = String.valueOf(zdcVar.e);
-        if (!TextUtils.isEmpty(str) && !valueOf.isEmpty()) {
-            valueOf = valueOf.concat(", ");
-        }
-        return m00.i(valueOf, str);
+    public static cec A(int i, CharSequence charSequence) {
+        cec cecVar = new cec(35);
+        cecVar.d = i;
+        cecVar.m = charSequence;
+        return cecVar;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (size <= 0) {
-            size = gl.q.x;
-        }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((size - getPaddingLeft()) - getPaddingRight(), 1073741824);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(gl.q.y, Integer.MIN_VALUE);
-        LinearLayout linearLayout = this.a;
-        linearLayout.measure(makeMeasureSpec, makeMeasureSpec2);
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + linearLayout.getMeasuredHeight() + 1, 1073741824));
+    public static cec B(String str, CharSequence charSequence, int i) {
+        cec cecVar = new cec(41);
+        cecVar.d = i;
+        cecVar.m = charSequence;
+        cecVar.p = str;
+        return cecVar;
     }
 
-    @Override
-    public final void updateColors() {
-        TextView textView;
+    public static cec C(int i, CharSequence charSequence) {
+        cec cecVar = new cec(7);
+        cecVar.d = i;
+        cecVar.m = charSequence;
+        return cecVar;
+    }
+
+    public static cec D(CharSequence charSequence) {
+        cec cecVar = new cec(7);
+        cecVar.m = charSequence;
+        return cecVar;
+    }
+
+    public static cec E(int i) {
+        cec cecVar = new cec(28);
+        cecVar.A = i;
+        return cecVar;
+    }
+
+    public static cec F(int i, int i2) {
+        cec cecVar = new cec(28);
+        cecVar.d = i;
+        cecVar.A = i2;
+        return cecVar;
+    }
+
+    public static cec G(int i, String str) {
+        cec cecVar = new cec(39);
+        cecVar.d = i;
+        cecVar.m = str;
+        cecVar.A = 1;
+        return cecVar;
+    }
+
+    public static bec H(int i) {
+        LongSparseArray longSparseArray = L;
+        if (longSparseArray == null) {
+            return null;
+        }
+        return (bec) longSparseArray.get(i);
+    }
+
+    public static cec L(Class cls) {
+        if (M == null) {
+            M = new HashMap();
+        }
+        if (L == null) {
+            L = new LongSparseArray();
+        }
+        bec becVar = (bec) M.get(cls);
+        if (becVar != null) {
+            return new cec(becVar.a);
+        }
+        knb.f(cls, "UItemFactory was not setuped: ");
+        return null;
+    }
+
+    public static cec b(String str) {
+        cec cecVar = new cec(1);
+        cecVar.m = str;
+        return cecVar;
+    }
+
+    public static cec c(int i, int i2, String str) {
+        cec cecVar = new cec(3);
+        cecVar.d = i;
+        cecVar.k = i2;
+        cecVar.m = str;
+        return cecVar;
+    }
+
+    public static cec d(int i, int i2, String str, String str2) {
+        cec cecVar = new cec(3);
+        cecVar.d = i;
+        cecVar.k = i2;
+        cecVar.m = str;
+        cecVar.o = str2;
+        return cecVar;
+    }
+
+    public static cec e(int i, String str) {
+        cec cecVar = new cec(3);
+        cecVar.d = i;
+        cecVar.m = str;
+        return cecVar;
+    }
+
+    public static cec f(String str, CharSequence charSequence, int i) {
+        cec cecVar = new cec(3);
+        cecVar.d = i;
+        cecVar.m = str;
+        cecVar.o = charSequence;
+        return cecVar;
+    }
+
+    public static cec g(CharSequence charSequence) {
+        cec cecVar = new cec(7);
+        cecVar.m = charSequence;
+        cecVar.r = true;
+        return cecVar;
+    }
+
+    public static cec h(int i, int i2, b7b b7bVar) {
+        cec cecVar = new cec(i + 18);
+        cecVar.A = i2;
+        cecVar.H = b7bVar;
+        return cecVar;
+    }
+
+    public static cec i(int i, CharSequence charSequence) {
+        cec cecVar = new cec(4);
+        cecVar.d = i;
+        cecVar.m = charSequence;
+        return cecVar;
+    }
+
+    public static cec j(int i, View view) {
+        cec cecVar = new cec(-1);
+        cecVar.d = i;
+        cecVar.c = view;
+        cecVar.A = -1;
+        return cecVar;
+    }
+
+    public static cec k(View view) {
+        cec cecVar = new cec(-1);
+        cecVar.c = view;
+        cecVar.A = -1;
+        return cecVar;
+    }
+
+    public static cec l(int i, View view) {
+        cec cecVar = new cec(-4);
+        cecVar.d = i;
+        cecVar.c = view;
+        cecVar.A = -1;
+        return cecVar;
+    }
+
+    public static cec m(View view) {
+        cec cecVar = new cec(-4);
+        cecVar.c = view;
+        cecVar.A = -1;
+        return cecVar;
+    }
+
+    public static cec n(View view, int i) {
+        cec cecVar = new cec(-4);
+        cecVar.c = view;
+        cecVar.A = i;
+        return cecVar;
+    }
+
+    public static cec o(int i, String str, String str2) {
+        cec cecVar = new cec(40);
+        cecVar.d = i;
+        cecVar.m = str;
+        cecVar.p = str2;
+        return cecVar;
+    }
+
+    public static cec p(int i) {
+        cec cecVar = new cec(34);
+        cecVar.A = i;
+        return cecVar;
+    }
+
+    public static cec q(int i, int i2) {
+        cec cecVar = new cec(34);
+        cecVar.d = i;
+        cecVar.A = i2;
+        return cecVar;
+    }
+
+    public static cec r(View view, boolean z) {
+        cec cecVar = new cec(-3);
+        cecVar.c = view;
+        cecVar.A = 0;
+        cecVar.z = z ? 1 : 0;
+        return cecVar;
+    }
+
+    public static cec s(String str) {
+        cec cecVar = new cec(31);
+        cecVar.m = str;
+        return cecVar;
+    }
+
+    public static cec t(String str, String str2, View.OnClickListener onClickListener) {
+        cec cecVar = new cec(31);
+        cecVar.m = str;
+        cecVar.n = str2;
+        cecVar.E = onClickListener;
+        return cecVar;
+    }
+
+    public static cec u(int i, String str) {
+        cec cecVar = new cec(0);
+        cecVar.d = i;
+        cecVar.m = str;
+        return cecVar;
+    }
+
+    public static cec v(String str) {
+        cec cecVar = new cec(0);
+        cecVar.m = str;
+        return cecVar;
+    }
+
+    public static cec w(gk1 gk1Var) {
+        cec cecVar = new cec(24);
+        cecVar.H = gk1Var;
+        return cecVar;
+    }
+
+    public static cec x(TLObject tLObject) {
+        cec cecVar = new cec(32);
+        cecVar.H = tLObject;
+        return cecVar;
+    }
+
+    public static cec y(int i, CharSequence charSequence) {
+        cec cecVar = new cec(10);
+        cecVar.d = i;
+        cecVar.m = charSequence;
+        return cecVar;
+    }
+
+    public static cec z(int i, String str, String str2) {
+        cec cecVar = new cec(44);
+        cecVar.d = i;
+        cecVar.m = str;
+        cecVar.o = str2;
+        return cecVar;
+    }
+
+    public final boolean I(Class cls) {
+        HashMap hashMap;
         bec becVar;
-        bec becVar2;
-        float f;
-        TextView textView2 = this.b;
-        if (textView2 != null && (textView = this.c) != null && (becVar = this.d) != null && (becVar2 = this.e) != null) {
-            textView2.setTextColor(etb.w0(null, etb.G6, false));
-            textView.setTextColor(etb.w0(null, etb.y6, false));
-            int i = etb.I6;
-            becVar.setTextColor(etb.w0(null, i, false));
-            int w0 = etb.w0(null, i, false);
-            float f2 = 0.15f;
-            if (etb.I.o()) {
-                f = 0.3f;
-            } else {
-                f = 0.15f;
-            }
-            int p1 = etb.p1(f, w0);
-            if (becVar.getBackground() != null) {
-                if (p1 != this.f) {
-                    etb.F1(becVar.getBackground(), p1, true);
-                }
-            } else {
-                becVar.setBackground(etb.f0(p1, 7, gl.M(8.0f)));
-            }
-            int i2 = etb.q7;
-            becVar2.setTextColor(etb.w0(null, i2, false));
-            int w02 = etb.w0(null, i2, false);
-            if (etb.I.o()) {
-                f2 = 0.3f;
-            }
-            int p12 = etb.p1(f2, w02);
-            if (becVar2.getBackground() != null) {
-                if (p12 != this.h) {
-                    etb.F1(becVar2.getBackground(), p12, true);
-                }
-            } else {
-                becVar2.setBackground(etb.f0(p12, 7, gl.M(8.0f)));
-            }
-            this.f = p1;
-            this.h = p12;
+        if (this.a >= 10000 && (hashMap = M) != null && (becVar = (bec) hashMap.get(cls)) != null && becVar.a == this.a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean J(defpackage.cec r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cec.J(cec):boolean");
+    }
+
+    public final boolean K(cec cecVar) {
+        if (this.d == cecVar.d && this.i == cecVar.i && this.y == cecVar.y && this.k == cecVar.k && this.j == cecVar.j && this.t == cecVar.t && this.s == cecVar.s && this.u == cecVar.u && this.r == cecVar.r && this.c == cecVar.c && TextUtils.equals(this.m, cecVar.m) && TextUtils.equals(this.n, cecVar.n) && TextUtils.equals(this.o, cecVar.o) && this.c == cecVar.c && this.A == cecVar.A && Math.abs(this.B - cecVar.B) < 0.01f && this.C == cecVar.C && this.l == cecVar.l && Objects.equals(this.H, cecVar.H) && Objects.equals(this.I, cecVar.I)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void M(boolean z) {
+        this.e = z;
+        if (this.a == 11) {
+            this.a = 12;
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final boolean a(ka kaVar) {
+        bec H;
+        if (this != kaVar) {
+            if (cec.class == kaVar.getClass()) {
+                cec cecVar = (cec) kaVar;
+                int i = this.a;
+                if (i == cecVar.a) {
+                    if (i == 31) {
+                        if (TextUtils.equals(this.m, cecVar.m) && TextUtils.equals(this.n, cecVar.n)) {
+                            return true;
+                        }
+                        return false;
+                    } else if (i == 28) {
+                        if (this.A == cecVar.A) {
+                            return true;
+                        }
+                        return false;
+                    } else if (i != 35 && i != 37) {
+                        if (i >= 10000 && (H = H(i)) != null) {
+                            return H.c(this, cecVar);
+                        }
+                        return J(cecVar);
+                    } else if (this.d == cecVar.d && TextUtils.equals(this.m, cecVar.m) && this.e == cecVar.e) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        bec H;
+        if (this != obj) {
+            if (obj != null && cec.class == obj.getClass()) {
+                cec cecVar = (cec) obj;
+                int i = this.a;
+                if (i == cecVar.a) {
+                    if (i != 36 && i != 35) {
+                        if (i == 28) {
+                            if (this.d == cecVar.d) {
+                                return true;
+                            }
+                            return false;
+                        } else if (i == 31) {
+                            return TextUtils.equals(this.m, cecVar.m);
+                        } else {
+                            if (i >= 10000 && (H = H(i)) != null) {
+                                return H.e(this, cecVar);
+                            }
+                            return K(cecVar);
+                        }
+                    } else if (this.d == cecVar.d) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 }

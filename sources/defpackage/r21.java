@@ -1,69 +1,39 @@
 package defpackage;
+public final class r21 extends nn4 {
+    public final byte a;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class r21 implements z89 {
-    public final s21 a;
-
-    public r21(s21 s21Var) {
-        this.a = s21Var;
+    public r21(byte b) {
+        this.a = b;
     }
 
     @Override
-    public final void j(View view, o99 o99Var, boolean z, boolean z2) {
-        boolean z3;
-        s21 s21Var = this.a;
-        e eVar = s21Var.f;
-        if (s21Var.e == null) {
-            return;
+    public final float a(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((x21) obj).inOutOffset;
+            case 1:
+                return ((hn6) obj).O;
+            default:
+                return ((hn6) obj).N;
         }
-        long e = dgc.h(eVar.getCurrentAccount()).e();
-        if ((eVar instanceof ov1) && ((ov1) eVar).a() == e) {
-            z3 = true;
-        } else {
-            z3 = false;
+    }
+
+    @Override
+    public final void b(Object obj, float f) {
+        switch (this.a) {
+            case 0:
+                x21.b((x21) obj, f);
+                return;
+            case 1:
+                hn6 hn6Var = (hn6) obj;
+                hn6Var.O = f;
+                hn6Var.invalidate();
+                return;
+            default:
+                hn6 hn6Var2 = (hn6) obj;
+                hn6Var2.N = f;
+                hn6Var2.invalidate();
+                return;
         }
-        int i = 0;
-        for (int i2 = 0; i2 < s21Var.e.size(); i2++) {
-            int keyAt = s21Var.e.keyAt(i2);
-            TLRPC.Message message = new TLRPC.Message();
-            message.dialog_id = eVar.getUserConfig().e();
-            message.id = keyAt;
-            z77 z77Var = new z77(eVar.getCurrentAccount(), message, false, false);
-            ArrayList arrayList = new ArrayList();
-            arrayList.add(o99Var);
-            eVar.getSendMessagesHelper().r0(z77Var, arrayList, o99Var, false, false, s21Var.f, null);
-            i = message.id;
-        }
-        s21Var.j();
-        h31.e();
-        gl.e3(new q21(this, o99Var, !z3, eVar.getCurrentAccount(), i), 300L);
-    }
-
-    @Override
-    public final boolean k() {
-        return true;
-    }
-
-    @Override
-    public final boolean l() {
-        return false;
-    }
-
-    @Override
-    public final boolean t() {
-        return false;
-    }
-
-    @Override
-    public final void r() {
-    }
-
-    @Override
-    public final void q(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

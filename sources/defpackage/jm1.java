@@ -1,114 +1,100 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.regex.Pattern;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class jm1 implements View.OnClickListener {
-    public final byte a = 0;
-    public final boolean b;
-    public final int c;
-    public final e d;
-    public final Serializable e;
+import org.telegram.ui.PremiumPreviewFragment;
+public final class jm1 implements Runnable {
+    public final byte a;
+    public final bw1 b;
+    public final boolean c;
 
-    public jm1(ov1 ov1Var, TLRPC.User user, String str, boolean z, int i) {
-        this.d = ov1Var;
-        this.e = str;
-        this.b = z;
+    public jm1(bw1 bw1Var, int i) {
+        this.a = (byte) 4;
+        this.b = bw1Var;
         this.c = i;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         int i;
+        String str;
         int i2;
+        int i3;
+        ld2 ld2Var;
+        t87 messageObject;
         byte b = this.a;
-        Serializable serializable = this.e;
-        int i3 = this.c;
-        boolean z = this.b;
-        e eVar = this.d;
+        boolean z = this.c;
+        bw1 bw1Var = this.b;
         switch (b) {
             case 0:
-                ov1 ov1Var = (ov1) eVar;
-                String str = (String) serializable;
-                Pattern pattern = ij.a;
-                if (ov1Var.getParentActivity() != null) {
-                    yx0 i4 = zo8.i(ov1Var.getParentActivity(), false, 1, null);
-                    if (z) {
-                        i = 2131752151;
-                    } else {
-                        i = 2131752150;
+                bw1Var.e = bw1Var.getMessagesController().M0(Long.valueOf(bw1Var.e.id));
+                if (bw1Var.Y7()) {
+                    TLRPC.Chat chat = bw1Var.e;
+                    if (chat.in_news || !ne2.r0(chat)) {
+                        bw1Var.ub = false;
+                        if (z && !bw1Var.e.in_news) {
+                            bw1Var.P4(true, false, true);
+                            return;
+                        }
+                        if (bw1Var.e.in_news) {
+                            i = 2131752488;
+                        } else {
+                            i = 2131752490;
+                        }
+                        bw1Var.Yb(i);
                     }
-                    i4.O = ue6.M0(i, null);
-                    i4.P = true;
-                    LinearLayout linearLayout = new LinearLayout(ov1Var.getParentActivity());
-                    linearLayout.setOrientation(1);
-                    TextView textView = new TextView(ov1Var.getParentActivity());
-                    linearLayout.addView(textView, vxe.t(-1, -1, 0, 21, 0, 21, 8));
-                    cub.X(textView, etb.G6, null);
-                    textView.setTextSize(1, 16.0f);
-                    textView.setText(gl.T2(ue6.a0("ChatWithAdminMessage", null, 2131752149, str, ue6.s(i3, false))));
-                    TextView textView2 = new TextView(ov1Var.getParentActivity());
-                    textView2.setPadding(gl.M(34.0f), 0, gl.M(34.0f), 0);
-                    textView2.setGravity(17);
-                    textView2.setTextSize(1, 14.0f);
-                    textView2.setTypeface(gl.o());
-                    textView2.setText(ue6.M0(2131749020, null));
-                    cub.X(textView2, etb.Ji, null);
-                    int M = gl.M(8.0f);
-                    int i5 = etb.Fi;
-                    int w0 = etb.w0(null, i5, false);
-                    int i6 = etb.Hi;
-                    int w02 = etb.w0(null, i6, false);
-                    rf0 i0 = etb.i0(M, M, M, M, w0, w02, w02);
-                    ytb M2 = cub.M(i5);
-                    ytb M3 = cub.M(i6);
-                    textView2.setBackground(i0);
-                    cub.j(textView2, i0, M2, M3, null);
-                    linearLayout.addView(textView2, vxe.t(-1, 48, 0, 16, 12, 16, 8));
-                    i4.N = linearLayout;
-                    i4.show();
-                    textView2.setOnClickListener(new qg(i4, (byte) 0));
-                    return;
                 }
+                bw1Var.Pc(false);
+                return;
+            case 1:
+                if (z) {
+                    str = "upload_speed";
+                } else {
+                    str = "download_speed";
+                }
+                bw1Var.presentFragment(new PremiumPreviewFragment(0, str));
+                return;
+            case 2:
+                bw1Var.getNotificationsController().G(bw1Var.l6, 0L, !z ? 1 : 0);
+                bw1Var.Pc(false);
+                if (z) {
+                    i2 = 2131752302;
+                } else {
+                    i2 = 2131752380;
+                }
+                bw1Var.Yb(i2);
+                return;
+            case 3:
+                bw1Var.getMessagesController().b(!z ? 1 : 0, 0, bw1Var.l6);
+                if (z) {
+                    i3 = 2131752232;
+                } else {
+                    i3 = 2131752425;
+                }
+                bw1Var.Yb(i3);
+                return;
+            case 4:
+                wr1 wr1Var = bw1Var.A0;
+                if (wr1Var != null) {
+                    int childCount = wr1Var.getChildCount();
+                    for (int i4 = 0; i4 < childCount; i4++) {
+                        View childAt = bw1Var.A0.getChildAt(i4);
+                        if ((childAt instanceof ld2) && (messageObject = (ld2Var = (ld2) childAt).getMessageObject()) != null && messageObject.T(bw1Var.V3)) {
+                            ld2Var.K3(z ? 1 : 0, true, true);
+                        }
+                    }
+                }
+                bw1Var.V3 = null;
                 return;
             default:
-                yk3 yk3Var = (yk3) eVar;
-                ArrayList arrayList = (ArrayList) serializable;
-                String M0 = ue6.M0(2131743549, null);
-                int i7 = etb.xj;
-                SpannableStringBuilder O2 = gl.O2(M0, i7, 0, new hi3(yk3Var, (byte) 19), null);
-                SpannableString spannableString = new SpannableString(">");
-                zn2 zn2Var = new zn2(2131230878, 0);
-                zn2Var.y = etb.w0(null, i7, false);
-                zn2Var.I = 0.7f;
-                zn2Var.J = 0.7f;
-                zn2Var.F = gl.M(12.0f);
-                spannableString.setSpan(zn2Var, 0, spannableString.length(), 33);
-                gl.H2(O2, spannableString, ">");
-                p31 b0 = p31.b0(yk3Var);
-                if (z) {
-                    i2 = 2131743550;
-                } else {
-                    i2 = 2131743551;
-                }
-                b0.I(2131623990, ue6.M0(i2, null), O2).j();
-                fg7.s1(i3).R1().f(true, arrayList, new g5c((byte) 1));
-                fg7.s1(i3).R1().a();
+                bw1Var.gd(0, z);
                 return;
         }
     }
 
-    public jm1(yk3 yk3Var, boolean z, int i, ArrayList arrayList) {
-        this.d = yk3Var;
-        this.b = z;
-        this.c = i;
-        this.e = arrayList;
+    public jm1(bw1 bw1Var, boolean z, byte b) {
+        this.a = b;
+        this.b = bw1Var;
+        this.c = z;
     }
 }

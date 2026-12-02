@@ -1,128 +1,69 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class p39 extends View {
-    public final int a;
-    public vl b;
-    public final Paint c;
-    public long d;
-    public TLRPC.Document e;
-    public String f;
-    public float h;
-    public float n;
-    public float r;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+public final class p39 extends Drawable {
+    private Path a = new Path();
+    public final Paint b = new Paint(1);
+    public float c;
 
-    public p39(Context context, int i) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.n = 1.0f;
-        this.r = 1.0f;
-        this.a = i;
-        paint.setColor(738197503);
+    public p39() {
+        a();
     }
 
-    public String getKey() {
-        return this.f;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        vl vlVar = this.b;
-        if (vlVar != null) {
-            vlVar.b(this);
-        }
+    public final void a() {
+        int M = ol.M(18.0f);
+        this.a.reset();
+        float f = M >> 1;
+        this.a.moveTo(f, ol.O(4.98f));
+        this.a.lineTo(ol.O(4.95f), ol.O(9.0f));
+        this.a.lineTo(M - ol.O(4.95f), ol.O(9.0f));
+        this.a.lineTo(f, ol.O(4.98f));
+        Paint.Style style = Paint.Style.FILL_AND_STROKE;
+        Paint paint = this.b;
+        paint.setStyle(style);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(ol.O(1.0f));
+        this.c = ol.p;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        vl vlVar = this.b;
-        if (vlVar != null) {
-            vlVar.o(this);
+    public final void draw(Canvas canvas) {
+        if (this.c != ol.p) {
+            a();
         }
+        canvas.save();
+        canvas.translate(getBounds().left, getBounds().top);
+        Path path = this.a;
+        Paint paint = this.b;
+        canvas.drawPath(path, paint);
+        canvas.drawRect(ol.O(7.56f), ol.O(8.0f), ol.M(18.0f) - ol.O(7.56f), ol.O(11.1f), paint);
+        canvas.restore();
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        ml mlVar;
-        if (isPressed()) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        float f2 = this.h;
-        if (f2 != f) {
-            if (Math.abs(f2 - f) >= 0.02f) {
-                float f3 = this.h;
-                f = nf4.A(f, f3, 0.35f, f3);
-            }
-            this.h = f;
-            invalidate();
-        }
-        float f4 = (1.0f - (this.h * 0.2f)) * this.n * this.r;
-        if (f4 > 0.01f) {
-            float width = getWidth() * 0.78f * f4;
-            float width2 = getWidth() / 2.0f;
-            float height = getHeight() / 2.0f;
-            vl vlVar = this.b;
-            if (vlVar == null || (mlVar = vlVar.k) == null || !mlVar.B()) {
-                canvas.drawCircle(width2, height, 0.42f * width, this.c);
-            }
-            vl vlVar2 = this.b;
-            if (vlVar2 != null) {
-                float f5 = width / 2.0f;
-                vlVar2.setBounds((int) (width2 - f5), (int) (height - f5), (int) (width2 + f5), (int) (height + f5));
-                v39.b(canvas, this.b);
-            }
-        }
+    public final int getIntrinsicHeight() {
+        return ol.M(18.0f);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        setMeasuredDimension(size, size);
-    }
-
-    public void set(TLRPC.Document document) {
-        long j = document.id;
-        if (j == 0) {
-            if (this.b != null && isAttachedToWindow()) {
-                this.b.o(this);
-            }
-            this.b = null;
-            this.d = 0L;
-            this.e = document;
-            this.f = null;
-            invalidate();
-        } else if (j == this.d && this.b != null) {
-        } else {
-            if (this.b != null && isAttachedToWindow()) {
-                this.b.o(this);
-            }
-            this.d = document.id;
-            this.e = document;
-            this.f = "c:" + document.id;
-            this.b = vl.l(this.a, 2, document);
-            if (isAttachedToWindow()) {
-                this.b.b(this);
-            }
-            setContentDescription(document.id + "");
-            invalidate();
-        }
+    public final int getIntrinsicWidth() {
+        return ol.M(18.0f);
     }
 
     @Override
-    public void setPressed(boolean z) {
-        if (z != isPressed()) {
-            super.setPressed(z);
-            invalidate();
-        }
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,29 +1,35 @@
 package defpackage;
+
+import java.util.ArrayList;
 public final class hm3 implements Runnable {
     public final byte a;
-    public final c2a b;
-    public final int c;
-    public final String d;
-    public final String e;
+    public final im3 b;
 
-    public hm3(c2a c2aVar, int i, String str, String str2) {
-        this.a = (byte) 1;
-        this.b = c2aVar;
-        this.c = i;
-        this.d = str;
-        this.e = str2;
+    public hm3(im3 im3Var, byte b) {
+        this.a = b;
+        this.b = im3Var;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hm3.run():void");
-    }
-
-    public hm3(c2a c2aVar, String str, int i, String str2, byte b) {
-        this.a = b;
-        this.b = c2aVar;
-        this.d = str;
-        this.c = i;
-        this.e = str2;
+        byte b = this.a;
+        im3 im3Var = this.b;
+        switch (b) {
+            case 0:
+                im3Var.c = false;
+                im3Var.b.run();
+                ArrayList arrayList = im3Var.h;
+                if (arrayList.isEmpty() || System.currentTimeMillis() - im3Var.f > 3600000) {
+                    arrayList.clear();
+                    im3Var.e = false;
+                    im3Var.g = null;
+                    im3Var.a();
+                    return;
+                }
+                return;
+            default:
+                im3Var.i = false;
+                return;
+        }
     }
 }

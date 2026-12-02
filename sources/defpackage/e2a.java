@@ -1,40 +1,30 @@
 package defpackage;
 
-import android.app.Activity;
-import android.text.TextUtils;
-import java.util.ArrayList;
-public final class e2a extends sl3 {
-    public final yk3 g0;
-    public final fk3 h0;
+import androidx.appcompat.widget.SearchView;
+public final class e2a implements Runnable {
+    public final byte a;
+    public final SearchView b;
 
-    public e2a(fk3 fk3Var, ub9 ub9Var, Activity activity, int i, int i2, yk3 yk3Var) {
-        super(ub9Var, activity, i, i2);
-        this.h0 = fk3Var;
-        this.g0 = yk3Var;
+    public e2a(SearchView searchView, byte b) {
+        this.a = b;
+        this.b = searchView;
     }
 
     @Override
-    public final void O(boolean z) {
-        boolean z2;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        ArrayList arrayList3;
-        ArrayList arrayList4;
-        super.O(z);
-        w1a w1aVar = this.h0.j0;
-        if (!this.Z && !this.a0 && (arrayList = this.S) != null && arrayList.isEmpty() && (arrayList2 = this.T) != null && arrayList2.isEmpty() && (arrayList3 = this.V) != null && arrayList3.isEmpty() && (arrayList4 = this.U) != null && arrayList4.isEmpty()) {
-            z2 = false;
-        } else {
-            z2 = true;
+    public final void run() {
+        byte b = this.a;
+        SearchView searchView = this.b;
+        switch (b) {
+            case 0:
+                searchView.r();
+                return;
+            default:
+                u63 u63Var = searchView.i0;
+                if (u63Var instanceof clb) {
+                    u63Var.b(null);
+                    return;
+                }
+                return;
         }
-        w1aVar.e(z2, z);
-        if (TextUtils.isEmpty(this.e0)) {
-            w1aVar.d.setText(ue6.M0(2131747949, null));
-            w1aVar.e.setVisibility(0);
-            w1aVar.e.setText(ue6.M0(2131747950, null));
-            return;
-        }
-        w1aVar.d.setText(ue6.M0(2131747885, null));
-        w1aVar.e.setVisibility(8);
     }
 }

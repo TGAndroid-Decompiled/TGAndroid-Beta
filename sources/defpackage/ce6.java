@@ -1,32 +1,54 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class ce6 {
-    public final long a;
-    public final float b;
-    public final long c;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
+public final class ce6 implements Runnable {
+    public final byte a;
+    public final Surface b;
+    public final SurfaceTexture c;
 
-    public ce6(be6 be6Var) {
-        this.a = be6Var.a;
-        this.b = be6Var.b;
-        this.c = be6Var.c;
+    public ce6(Surface surface, SurfaceTexture surfaceTexture, byte b) {
+        this.a = b;
+        this.b = surface;
+        this.c = surfaceTexture;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        SurfaceTexture surfaceTexture = this.c;
+        Surface surface = this.b;
+        switch (b) {
+            case 0:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                return;
+            case 1:
+                if (surface != null) {
+                    surface.release();
+                }
+                if (surfaceTexture != null) {
+                    surfaceTexture.release();
+                    return;
+                }
+                return;
+            case 2:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                return;
+            case 3:
+                ol.d3(new ce6(surface, surfaceTexture, (byte) 4));
+                return;
+            default:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                return;
         }
-        if (!(obj instanceof ce6)) {
-            return false;
-        }
-        ce6 ce6Var = (ce6) obj;
-        if (this.a == ce6Var.a && this.b == ce6Var.b && this.c == ce6Var.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Float.valueOf(this.b), Long.valueOf(this.c));
     }
 }

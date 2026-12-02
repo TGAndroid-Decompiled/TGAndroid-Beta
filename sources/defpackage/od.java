@@ -1,85 +1,63 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LanguageSelectActivity;
-import org.telegram.ui.LaunchActivity;
-public final class od implements ed, m38 {
-    public final byte a;
-    public final LaunchActivity b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import java.util.HashSet;
+public final class od extends Drawable implements ptb {
+    public final o79 a;
+    public final GradientDrawable b;
+    public final int c;
+    public final int d;
+    public final stb e;
 
-    public od(LaunchActivity launchActivity, byte b) {
-        this.a = b;
-        this.b = launchActivity;
+    public od(o79 o79Var, int i, int i2, int i3, stb stbVar) {
+        this.a = o79Var;
+        this.c = i2;
+        this.d = i3;
+        this.e = stbVar;
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        this.b = gradientDrawable;
+        gradientDrawable.setColor(i);
+        gradientDrawable.setCornerRadius(ol.M(128.0f));
     }
 
     @Override
-    public final void j(o38 o38Var) {
-        String str = LaunchActivity.C1;
-        wja.B = false;
-        LaunchActivity launchActivity = this.b;
-        Intent intent = launchActivity.K0;
-        if (intent != null) {
-            launchActivity.V(intent, launchActivity.L0, launchActivity.M0, true, null, false, true);
-            launchActivity.K0 = null;
-        }
-        launchActivity.p0.getView().setVisibility(0);
-        launchActivity.p0.W(true, true);
-        ActionBarLayout actionBarLayout = launchActivity.p0;
-        e lastFragment = actionBarLayout.getLastFragment();
-        if (lastFragment != null) {
-            lastFragment.setTitleOverlayText(actionBarLayout.N0, actionBarLayout.O0, actionBarLayout.P0);
-        }
-        if (gl.P1()) {
-            ActionBarLayout actionBarLayout2 = launchActivity.q0;
-            if (actionBarLayout2 != null) {
-                actionBarLayout2.W(true, true);
-                if (launchActivity.q0.getView().getVisibility() == 4) {
-                    launchActivity.q0.getView().setVisibility(0);
-                }
-            }
-            ActionBarLayout actionBarLayout3 = launchActivity.r0;
-            if (actionBarLayout3 != null) {
-                actionBarLayout3.W(true, true);
-                launchActivity.r0.getView().setVisibility(0);
-            }
-        }
-        or7.e().k(or7.o0, o38Var);
-        try {
-            pt7.n(dgc.t0).Y();
-        } catch (Exception e) {
-            zd4.g(e, true);
+    public final void draw(Canvas canvas) {
+        o79 o79Var = this.a;
+        int width = o79Var.getWidth();
+        int i = this.c;
+        GradientDrawable gradientDrawable = this.b;
+        gradientDrawable.setBounds((int) ((width - i) / 2.0f), (int) ((o79Var.getHeight() - i) / 2.0f), (int) ((o79Var.getWidth() + i) / 2.0f), (int) ((o79Var.getHeight() + i) / 2.0f));
+        gradientDrawable.draw(canvas);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return this.b.getOpacity();
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+    }
+
+    @Override
+    public final void updateColors() {
+        int i = this.d;
+        if (i >= 0) {
+            this.b.setColor(xtb.v0(i, this.e));
+            invalidateSelf();
         }
     }
 
     @Override
-    public final void r(hd hdVar, int i) {
-        byte b = this.a;
-        LaunchActivity launchActivity = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    launchActivity.startActivity(intent);
-                    return;
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                    return;
-                }
-            case 1:
-                launchActivity.t0(new LanguageSelectActivity());
-                return;
-            case 2:
-                launchActivity.t0(new l71());
-                return;
-            default:
-                String str = LaunchActivity.C1;
-                fg7.s1(launchActivity.P).J3(2);
-                return;
-        }
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

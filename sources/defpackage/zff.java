@@ -1,41 +1,31 @@
 package defpackage;
-public final class zff extends dpf {
-    private static final zff zzb;
-    private int zzd;
-    private long zzf;
-    private long zzg;
-    private int zzi;
-    private boolean zzj;
-    private long zzl;
-    private long zzm;
-    private String zze = "";
-    private lpf zzh = zqf.d;
-    private String zzk = "";
 
-    static {
-        zff zffVar = new zff();
-        zzb = zffVar;
-        dpf.e(zff.class, zffVar);
+import android.content.Context;
+public final class zff implements gff {
+    public final f66 a;
+    public final qef b;
+
+    public zff(Context context, qef qefVar) {
+        this.b = qefVar;
+        o61 o61Var = o61.e;
+        gbc.b(context);
+        ebc c = gbc.a().c(o61Var);
+        if (o61.d.contains(new q54("json"))) {
+            new f66(new s9f(c, (byte) 4));
+        }
+        this.a = new f66(new s9f(c, (byte) 5));
     }
 
     @Override
-    public final Object h(int i, dpf dpfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new cpf(zzb);
-                }
-                return new zff();
-            }
-            return new arf(zzb, "\u0001\t\u0000\u0001\u0001\t\t\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဂ\u0002\u0004\u001b\u0005င\u0003\u0006ဇ\u0004\u0007ဈ\u0005\bဂ\u0006\tဂ\u0007", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", wff.class, "zzi", "zzj", "zzk", "zzl", "zzm"});
+    public final void a(dy dyVar) {
+        ma0 ma0Var;
+        this.b.getClass();
+        fbc fbcVar = (fbc) this.a.get();
+        if (dyVar.b) {
+            ma0Var = ma0.a(dyVar.k());
+        } else {
+            ma0Var = new ma0(null, dyVar.k(), wr8.b, null);
         }
-        return (byte) 1;
+        fbcVar.a(ma0Var, new knb((byte) 20));
     }
 }

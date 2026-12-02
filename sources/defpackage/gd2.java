@@ -1,116 +1,116 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.HashSet;
-public final class gd2 extends View implements xsb {
-    public final kfc a;
-    public final atb b;
-    public int c;
-    public int d;
-    public sc2 e;
-    public float f;
-    public int h;
+import android.graphics.RectF;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class gd2 {
+    public final boolean a;
+    public final ImageReceiver b;
+    public final oc0 c;
+    public final RectF d;
+    public final t51 e;
+    public StaticLayout f;
+    public StaticLayout g;
+    public StaticLayout h;
+    public boolean i;
+    public int j;
+    public eg0 k;
+    public int l;
+    public ve6 m;
+    public boolean n;
+    public final float[] o;
 
-    public gd2(Context context, atb atbVar) {
-        super(context);
-        this.b = atbVar;
-        kfc kfcVar = new kfc();
-        this.a = kfcVar;
-        kfcVar.setCallback(this);
-        kfcVar.n = ue6.M0(2131743469, null);
-        kfcVar.o = ue6.M0(2131743470, null);
-        kfcVar.p = ue6.M0(2131743468, null);
-        kfcVar.j = new no1(this, (byte) 29);
+    public gd2(ld2 ld2Var, boolean z) {
+        ImageReceiver imageReceiver = new ImageReceiver(ld2Var);
+        this.b = imageReceiver;
+        this.c = new oc0((stb) null);
+        this.d = new RectF();
+        this.e = new t51(ld2Var);
+        this.o = new float[8];
+        this.a = z;
+        imageReceiver.q0(ol.M(16.0f) / 2);
+        if (ld2Var.O0) {
+            imageReceiver.I();
+        }
     }
 
-    public final void a(Canvas canvas) {
-        Paint paint;
-        boolean b1;
-        atb atbVar = this.b;
-        if (atbVar != null) {
-            atbVar.c(0.0f, this.f, getMeasuredWidth(), this.h);
+    public final void a(String str, TLObject tLObject, CharSequence charSequence, TextPaint textPaint, CharSequence charSequence2, int i) {
+        boolean z;
+        int M;
+        int i2;
+        int i3;
+        TLRPC.ChatPhoto chatPhoto;
+        TLRPC.UserProfilePhoto userProfilePhoto;
+        int M2 = i - ol.M(22.0f);
+        this.j = ol.M(16.0f);
+        StaticLayout X2 = ld2.X2(M2, ld2.Nd, str);
+        this.f = X2;
+        if (X2 != null) {
+            int M3 = ol.M(4.0f) + ld2.N1(X2);
+            M2 -= M3;
+            this.j = dn9.w(6.0f, M3, this.j);
+        }
+        int i4 = 0;
+        if (tLObject != null && (!(tLObject instanceof TLRPC.User) ? !(!(tLObject instanceof TLRPC.Chat) || (chatPhoto = ((TLRPC.Chat) tLObject).photo) == null || chatPhoto.photo_small == null) : !((userProfilePhoto = ((TLRPC.User) tLObject).photo) == null || userProfilePhoto.photo_small == null))) {
+            z = true;
         } else {
-            etb.q(0.0f, this.f, getMeasuredWidth(), this.h);
+            z = false;
         }
-        float M = gl.M(18.0f);
-        float M2 = gl.M(6.0f);
-        float M3 = gl.M(18.0f) + this.c;
-        float M4 = gl.M(6.0f) + this.d;
-        float M5 = gl.M(18.0f);
-        float M6 = gl.M(18.0f);
-        if (atbVar != null) {
-            paint = atbVar.e("paintChatActionBackground");
+        this.i = z;
+        StaticLayout staticLayout = null;
+        ImageReceiver imageReceiver = this.b;
+        if (z) {
+            oc0 oc0Var = this.c;
+            oc0Var.o(tLObject);
+            imageReceiver.U(tLObject, oc0Var, null);
+            M2 -= ol.M(21.0f);
+            int i5 = this.j;
+            if (this.f == null) {
+                i3 = ol.M(6.0f);
+            } else {
+                i3 = 0;
+            }
+            this.j = dn9.w(21.0f, i3, i5);
         } else {
-            paint = null;
+            imageReceiver.f();
         }
-        if (paint == null) {
-            paint = etb.T0("paintChatActionBackground");
-        }
-        canvas.drawRoundRect(M, M2, M3, M4, M5, M6, paint);
-        if (atbVar != null) {
-            b1 = atbVar.h();
+        SpannableStringBuilder P3 = ld2.P3(charSequence2);
+        int i6 = i / 2;
+        if (P3 == null) {
+            M = 0;
         } else {
-            b1 = etb.b1();
+            M = ol.M(4.0f) + Math.min(i6, (int) Math.ceil(ld2.Od.measureText(P3, 0, P3.length())));
         }
-        if (b1) {
-            canvas.drawRoundRect(gl.M(18.0f), gl.M(6.0f), gl.M(18.0f) + this.c, gl.M(6.0f) + this.d, gl.M(18.0f), gl.M(18.0f), etb.h2);
+        StaticLayout X22 = ld2.X2(M2 - M, textPaint, charSequence);
+        this.g = X22;
+        if (X22 != null) {
+            int M4 = ol.M(4.0f) + ld2.N1(X22);
+            M2 -= M4;
+            int i7 = this.j;
+            if (this.f == null && !this.i) {
+                i2 = ol.M(6.0f);
+            } else {
+                i2 = 0;
+            }
+            this.j = i2 + M4 + i7;
         }
-    }
-
-    public final void b(float f, int i) {
-        this.f = f;
-        this.h = i;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        kfc kfcVar = this.a;
-        kfcVar.setBounds(gl.M(18.0f), gl.M(6.0f), gl.M(18.0f) + this.c, gl.M(6.0f) + this.d);
-        kfcVar.draw(canvas);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int M = size - gl.M(36.0f);
-        this.c = M;
-        int a = this.a.a(M);
-        this.d = a;
-        setMeasuredDimension(size, gl.M(12.0f) + a);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.a.i.a(this, motionEvent);
-    }
-
-    public void setDelegate(sc2 sc2Var) {
-        this.e = sc2Var;
-    }
-
-    @Override
-    public final void updateColors() {
-        this.a.b();
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (!super.verifyDrawable(drawable) && drawable != this.a) {
-            return false;
+        if (M2 > ol.M(24.0f)) {
+            staticLayout = ld2.X2(Math.min(i6, M2), ld2.Od, P3);
         }
-        return true;
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        this.h = staticLayout;
+        if (staticLayout != null) {
+            int i8 = this.j;
+            if (this.f == null && !this.i && this.g == null) {
+                i4 = ol.M(6.0f);
+            }
+            this.j = ld2.N1(this.h) + i4 + i8;
+        } else if (this.g == null && this.f == null) {
+        } else {
+            this.j -= ol.M(4.0f);
+        }
     }
 }

@@ -1,123 +1,138 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.widget.ImageView;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class xx1 extends yca {
-    public final ChatActivityEnterView H;
+import org.telegram.ui.Components.a;
+public final class xx1 extends ImageView {
+    public final byte a;
+    public final ChatActivityEnterView b;
 
-    public xx1(ChatActivityEnterView chatActivityEnterView, final Context context, final ov1 ov1Var, fg7 fg7Var, final boolean z, TLRPC.Peer peer, TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers, final he heVar, atb atbVar) {
+    public xx1(ChatActivityEnterView chatActivityEnterView, Context context, byte b) {
         super(context);
-        int width;
-        this.H = chatActivityEnterView;
-        this.b = true;
-        this.c = (short) 150;
-        this.f = -1L;
-        this.j = new on((int[]) null);
-        e();
-        this.z = new ArrayList();
-        this.G = new ArrayList();
-        this.r = peer;
-        this.s = tL_channels_sendAsPeers;
-        f56 f56Var = new f56((byte) 22, context, this);
-        this.t = f56Var;
-        f56Var.setLayoutParams(vxe.c(-2.0f, -2));
-        setContentView(f56Var);
-        setWidth(-2);
-        setHeight(-2);
-        setBackgroundDrawable(null);
-        Drawable mutate = context.getDrawable(2131232587).mutate();
-        cub.x(f56Var, mutate, etb.G8, atbVar, PorterDuff.Mode.MULTIPLY);
-        f56Var.setBackground(mutate);
-        Rect rect = new Rect();
-        mutate.getPadding(rect);
-        f56Var.setPadding(rect.left, rect.top, rect.right, rect.bottom);
-        int M = gl.M(450.0f);
-        if (ov1Var == null) {
-            width = gl.q.x;
-        } else {
-            width = ov1Var.m1.getWidth();
-        }
-        int i = (int) (width * 0.75f);
-        sca scaVar = new sca(context, i, M);
-        this.o = scaVar;
-        scaVar.setOrientation(1);
-        TextView textView = new TextView(context);
-        this.p = textView;
-        cub.X(textView, etb.m5, atbVar);
-        textView.setTextSize(1, 16.0f);
-        textView.setText(ue6.M0(2131745315, null));
-        textView.setTypeface(gl.o(), 1);
-        int M2 = gl.M(18.0f);
-        textView.setPadding(M2, gl.M(12.0f), M2, gl.M(12.0f));
-        scaVar.addView(textView);
-        FrameLayout frameLayout = new FrameLayout(context);
-        final ArrayList<TLRPC.TL_sendAsPeer> arrayList = tL_channels_sendAsPeers.peers;
-        ub9 ub9Var = new ub9(context, null);
-        this.v = ub9Var;
-        a86 a86Var = new a86();
-        this.w = a86Var;
-        ub9Var.setLayoutManager(a86Var);
-        ub9Var.setAdapter(new tca(atbVar, arrayList, fg7Var, i, peer));
-        ub9Var.j(new uca(this));
-        ub9Var.setOnItemClickListener(new ib9(arrayList, context, ov1Var, z, heVar) {
-            public final List b;
-            public final Context c;
-            public final ov1 d;
-            public final he e;
-
-            {
-                this.e = heVar;
-            }
-
-            @Override
-            public final void c(int i2, View view) {
-                xx1.this.k(this.b, this.c, this.d, this.e, view, i2);
-            }
-        });
-        ub9Var.setOverScrollMode(2);
-        frameLayout.addView(ub9Var);
-        View view = new View(context);
-        this.u = view;
-        Drawable drawable = context.getDrawable(2131231243);
-        drawable.setAlpha(153);
-        view.setBackground(drawable);
-        view.setAlpha(0.0f);
-        frameLayout.addView(view, vxe.c(4.0f, -1));
-        scaVar.addView(frameLayout, vxe.c(-2.0f, -1));
-        f56Var.addView(scaVar);
+        this.a = b;
+        this.b = chatActivityEnterView;
     }
 
     @Override
-    public final void dismiss() {
-        ArrayList arrayList = this.z;
-        ChatActivityEnterView chatActivityEnterView = this.H;
-        if (chatActivityEnterView.r0 != this) {
-            super.dismiss();
-            return;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                if (getAlpha() >= 0.5f && this.b.y1 <= 0.0f) {
+                    return super.dispatchTouchEvent(motionEvent);
+                }
+                return false;
+            default:
+                return super.dispatchTouchEvent(motionEvent);
         }
-        chatActivityEnterView.r0 = null;
-        int i = 0;
-        if (!this.q) {
-            l(new uua[0]);
-            chatActivityEnterView.q0.a(true, true, 0.0f);
-            return;
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = this.b;
+                if (chatActivityEnterView.y1 < 1.0f) {
+                    long uptimeMillis = SystemClock.uptimeMillis();
+                    long j = chatActivityEnterView.C7;
+                    if (uptimeMillis < j) {
+                        postInvalidateDelayed(Math.max(1L, j - SystemClock.uptimeMillis()));
+                        return;
+                    } else if (chatActivityEnterView.y1 > 0.0f) {
+                        int saveLayerAlpha = canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - chatActivityEnterView.y1) * 255.0f));
+                        super.draw(canvas);
+                        canvas.restoreToCount(saveLayerAlpha);
+                        return;
+                    } else {
+                        super.draw(canvas);
+                        return;
+                    }
+                }
+                return;
+            default:
+                super.draw(canvas);
+                return;
         }
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((uua) obj).d();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 1:
+                super.onLayout(z, i, i2, i3, i4);
+                post(new hx1(this.b, (byte) 25));
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
         }
-        arrayList.clear();
-        super.dismiss();
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 3:
+                if (getAlpha() <= 0.0f) {
+                    return false;
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 1:
+                super.setAlpha(f);
+                ey1 ey1Var = chatActivityEnterView.y2;
+                if (ey1Var != null) {
+                    ey1Var.setTranslationX(ey1Var.a);
+                    return;
+                }
+                return;
+            case 2:
+                super.setAlpha(f);
+                ey1 ey1Var2 = chatActivityEnterView.y2;
+                if (ey1Var2 != null) {
+                    ey1Var2.setTranslationX(ey1Var2.a);
+                    return;
+                }
+                return;
+            case 3:
+                super.setAlpha(f);
+                a aVar = chatActivityEnterView.a1;
+                if (aVar != null) {
+                    aVar.invalidate();
+                    return;
+                }
+                return;
+            default:
+                super.setAlpha(f);
+                return;
+        }
+    }
+
+    @Override
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 3:
+                super.setVisibility(i);
+                a aVar = this.b.a1;
+                if (aVar != null) {
+                    aVar.invalidate();
+                    return;
+                }
+                return;
+            default:
+                super.setVisibility(i);
+                return;
+        }
     }
 }

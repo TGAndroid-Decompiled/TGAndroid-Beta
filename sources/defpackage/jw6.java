@@ -1,23 +1,13 @@
 package defpackage;
 
-import java.util.HashSet;
+import android.media.MediaDescription;
+import android.net.Uri;
 public abstract class jw6 {
-    public static final HashSet a = new HashSet();
-    public static String b = "media3.common";
-
-    public static synchronized void a(String str) {
-        synchronized (jw6.class) {
-            if (a.add(str)) {
-                b += ", " + str;
-            }
-        }
+    public static Uri a(MediaDescription mediaDescription) {
+        return mediaDescription.getMediaUri();
     }
 
-    public static synchronized String b() {
-        String str;
-        synchronized (jw6.class) {
-            str = b;
-        }
-        return str;
+    public static void b(MediaDescription.Builder builder, Uri uri) {
+        builder.setMediaUri(uri);
     }
 }

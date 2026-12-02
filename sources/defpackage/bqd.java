@@ -1,54 +1,18 @@
 package defpackage;
+public abstract class bqd {
+    public static final bb4 a;
+    public static final bb4 b;
+    public static final bb4[] c;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class bqd extends nnd {
-    public final transient rhd h;
-    public final transient Object[] n;
-    public final transient boolean r;
-
-    public bqd(rhd rhdVar, Object[] objArr) {
-        super((byte) 1);
-        this.h = rhdVar;
-        this.n = objArr;
-        this.r = true;
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        zmd zmdVar = this.f;
-        if (zmdVar == null) {
-            zmdVar = new xpd(this);
-            this.f = zmdVar;
-        }
-        return zmdVar.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        zmd zmdVar = this.f;
-        if (zmdVar == null) {
-            zmdVar = new xpd(this);
-            this.f = zmdVar;
-        }
-        return zmdVar.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    static {
+        bb4 bb4Var = new bb4("GET_CREDENTIAL", 1L);
+        a = bb4Var;
+        bb4 bb4Var2 = new bb4("CREDENTIAL_REGISTRY", 1L);
+        bb4 bb4Var3 = new bb4("CLEAR_REGISTRY", 2L);
+        bb4 bb4Var4 = new bb4("CLEAR_CREATION_OPTIONS", 1L);
+        bb4 bb4Var5 = new bb4("CLEAR_CREDENTIAL_STATE", 1L);
+        bb4 bb4Var6 = new bb4("CREATE_CREDENTIAL", 3L);
+        b = bb4Var6;
+        c = new bb4[]{bb4Var, bb4Var2, bb4Var3, bb4Var4, bb4Var5, bb4Var6, new bb4("REGISTER_CREATION_OPTIONS", 1L), new bb4("REGISTER_EXPORT", 1L), new bb4("IMPORT_CREDENTIALS", 1L), new bb4("SIGNAL_CREDENTIAL_STATE", 1L), new bb4("CLEAR_EXPORT", 1L), new bb4("IMPORT_CREDENTIALS_FOR_DEVICE_SETUP", 3L), new bb4("EXPORT_CREDENTIALS_TO_DEVICE_SETUP", 3L), new bb4("GET_CREDENTIAL_TRANSFER_CAPABILITIES", 3L)};
     }
 }

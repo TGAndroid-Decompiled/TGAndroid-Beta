@@ -1,41 +1,32 @@
 package defpackage;
-public final class ea0 extends i94 {
-    public final Integer a;
+public final class ea0 {
+    public ga0 a;
+    public String b;
+    public String c;
+    public long d;
+    public byte e;
 
-    public ea0(Integer num) {
-        this.a = num;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final fa0 a() {
+        ga0 ga0Var;
+        String str;
+        String str2;
+        if (this.e == 1 && (ga0Var = this.a) != null && (str = this.b) != null && (str2 = this.c) != null) {
+            return new fa0(ga0Var, str, str2, this.d);
         }
-        if (!(obj instanceof i94)) {
-            return false;
+        StringBuilder sb = new StringBuilder();
+        if (this.a == null) {
+            sb.append(" rolloutVariant");
         }
-        Integer num = this.a;
-        ea0 ea0Var = (ea0) ((i94) obj);
-        if (num == null) {
-            if (ea0Var.a == null) {
-                return true;
-            }
-            return false;
+        if (this.b == null) {
+            sb.append(" parameterKey");
         }
-        return num.equals(ea0Var.a);
-    }
-
-    public final int hashCode() {
-        int hashCode;
-        Integer num = this.a;
-        if (num == null) {
-            hashCode = 0;
-        } else {
-            hashCode = num.hashCode();
+        if (this.c == null) {
+            sb.append(" parameterValue");
         }
-        return 1000003 ^ hashCode;
-    }
-
-    public final String toString() {
-        return "ExternalPRequestContext{originAssociatedProductId=" + this.a + "}";
+        if ((this.e & 1) == 0) {
+            sb.append(" templateVersion");
+        }
+        knb.g(wt2.o("Missing required properties:", sb));
+        return null;
     }
 }

@@ -1,231 +1,222 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.os.SystemClock;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.android.gms.tasks.Tasks;
-import com.google.firebase.messaging.FirebaseMessaging;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.messenger.b;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.Components.RLottieNative;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.Stories.ProfileStoriesView;
-import org.telegram.ui.b0;
-public final class bj8 implements Runnable {
-    public final byte a;
-    public final Object b;
+import android.graphics.RenderEffect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class bj8 extends x21 {
+    public final LinearLayout a;
+    public final TextView b;
+    public final o79 c;
+    public final RectF d;
+    private final Path e;
+    public final xl0 f;
+    public ValueAnimator h;
+    public float n;
+    public float r;
+    public float s;
+    public float w;
 
-    public bj8(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public bj8(Context context, stb stbVar, Drawable drawable, SpannableStringBuilder spannableStringBuilder) {
+        super(context, stbVar);
+        this.d = new RectF();
+        this.e = new Path();
+        this.n = 1.0f;
+        this.r = 1.0f;
+        this.s = 1.0f;
+        this.w = 1.0f;
+        setPadding(ol.M(4.0f), ol.M(4.0f), ol.M(4.0f), ol.M(4.0f));
+        setBackground(Integer.MIN_VALUE, 24);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.a = linearLayout;
+        linearLayout.setGravity(16);
+        linearLayout.setPadding(ol.M(16.0f), 0, ol.M(16.0f), 0);
+        ?? imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setImageDrawable(drawable);
+        imageView.setColorFilter(-1);
+        linearLayout.addView((View) imageView, tye.o(24, 24));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 15.0f);
+        textView.setGravity(16);
+        textView.setMaxLines(2);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setText(spannableStringBuilder);
+        linearLayout.addView(textView, tye.m(1.0f, 0, -1, 12, 0, 0));
+        addView(linearLayout, tye.e(-1, 48, 17));
+        this.f = new xl0(new i48(this, (byte) 7));
+    }
+
+    public static float h(float f) {
+        return Math.max(0.0f, Math.min(1.0f, f));
     }
 
     @Override
-    public final void run() {
-        FirebaseMessaging firebaseMessaging;
-        Task task;
-        byte b = this.a;
-        int i = 0;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((yi8) obj).d0();
-                return;
-            case 1:
-                cj8 cj8Var = (cj8) obj;
-                if (cj8Var.c == 1) {
-                    cj8Var.a.m0();
-                    return;
-                }
-                return;
-            case 2:
-                ((nk8) obj).m--;
-                return;
-            case 3:
-                ((fl8) obj).f();
-                return;
-            case 4:
-                gl.F3(((nl8) obj).a);
-                return;
-            case 5:
-                w69 w69Var = ((fp8) obj).G;
-                w69Var.getAnimatedDrawable().I(0, true, false);
-                w69Var.d();
-                return;
-            case 6:
-                ((op8) ((lp8) obj).c).y0();
-                return;
-            case 7:
-                PremiumPreviewFragment premiumPreviewFragment = ((b0) obj).c;
-                premiumPreviewFragment.showDialog(new wg5(premiumPreviewFragment.getParentActivity(), premiumPreviewFragment.getResourceProvider(), (y0) null));
-                return;
-            case 8:
-                vq8 vq8Var = (vq8) obj;
-                int size = 1073741823 - (1073741823 % vq8Var.f3.size());
-                a86 a86Var = vq8Var.g3;
-                vq8Var.t3 = size;
-                a86Var.g1(size, (vq8Var.getMeasuredHeight() - vq8Var.getChildAt(0).getMeasuredHeight()) >> 1);
-                vq8Var.F1(null, false);
-                return;
-            case 9:
-                jt8 jt8Var = (jt8) obj;
-                m66 m66Var = jt8Var.f;
-                if (jt8Var.b == 0) {
-                    jt8Var.c = true;
-                    m66Var.e(a66.ON_PAUSE);
-                }
-                if (jt8Var.a == 0 && jt8Var.c) {
-                    m66Var.e(a66.ON_STOP);
-                    jt8Var.d = true;
-                    return;
-                }
-                return;
-            case 10:
-                RectF rectF = ProfileActivity.Z6;
-                ((vt8) obj).a(0);
-                return;
-            case 11:
-                tu8 tu8Var = (tu8) obj;
-                tu8Var.G.getNotificationCenter().j(tu8Var.F);
-                return;
-            case 12:
-                ProfileActivity profileActivity = (ProfileActivity) ((rt) obj).c;
-                if (profileActivity.t5 != 1.0f) {
-                    cv8 cv8Var = profileActivity.o0;
-                    while (cv8Var.E0.k(i) != cv8Var.getRealCount() - 1) {
-                        i++;
-                    }
-                    cv8Var.x(i, true);
-                    return;
-                }
-                return;
-            case 13:
-                ProfileActivity profileActivity2 = ((vv8) obj).b;
-                RectF rectF2 = ProfileActivity.Z6;
-                profileActivity2.getMessagesController().r5(profileActivity2.e1, 0, true, new rp2(profileActivity2, true, (byte) 1));
-                return;
-            case 14:
-                zv8 zv8Var = (zv8) obj;
-                zv8Var.T0(zv8Var.getTabProgress());
-                return;
-            case 15:
-                ((rw8) obj).c();
-                return;
-            case 16:
-                ((gx8) obj).a();
-                return;
-            case 17:
-                dx8 dx8Var = (dx8) obj;
-                dx8Var.f.add(dx8Var.c);
-                dx8Var.a();
-                return;
-            case 18:
-                Runnable[] runnableArr = (Runnable[]) obj;
-                runnableArr[0].run();
-                runnableArr[0] = null;
-                return;
-            case 19:
-                ((tz8) obj).invalidate();
-                return;
-            case 20:
-                uz8 uz8Var = (uz8) obj;
-                if (uz8Var.getParent() instanceof ub9) {
-                    ((ub9) uz8Var.getParent()).getOnItemClickListener().c(RecyclerView.S(uz8Var), uz8Var);
-                    return;
-                } else {
-                    uz8Var.callOnClick();
-                    return;
-                }
-            case 21:
-                ((tab) obj).e();
-                return;
-            case 22:
-                int i2 = ProfileStoriesView.t0;
-                gl.X3((ProfileStoriesView) obj);
-                return;
-            case 23:
-                try {
-                    u19 u19Var = ((t19) obj).b;
-                    if (u19Var.getParent() instanceof ViewGroup) {
-                        ((ViewGroup) u19Var.getParent()).removeView(u19Var);
-                    }
-                    u19Var.R.run();
-                    return;
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                    return;
-                }
-            case 24:
-                b29 b29Var = (b29) obj;
-                b29Var.a = true;
-                int i3 = dgc.t0;
-                int i4 = 0;
-                boolean z = false;
-                while (true) {
-                    ArrayList arrayList = wja.v1;
-                    if (i4 < arrayList.size()) {
-                        vja vjaVar = (vja) arrayList.get(i4);
-                        if (!vjaVar.c && SystemClock.elapsedRealtime() - vjaVar.e >= 120000) {
-                            vjaVar.c = true;
-                            ConnectionsManager.getInstance(i3).checkProxy(vjaVar.a, new y19(vjaVar, (byte) 1));
-                            z = true;
-                        }
-                        i4++;
-                    } else if (!z) {
-                        b29Var.a = false;
-                        b29Var.a();
-                        return;
-                    } else {
-                        return;
-                    }
-                }
-                break;
-            case 25:
-                b bVar = (b) obj;
-                try {
-                    wja.h = SystemClock.elapsedRealtime();
-                    ik4.f(a.b);
-                    synchronized (FirebaseMessaging.class) {
-                        firebaseMessaging = FirebaseMessaging.getInstance(ik4.c());
-                    }
-                    if (firebaseMessaging.d.o()) {
-                        task = Tasks.forException(new IllegalStateException("API disabled. Please use {@link #register()} instead or enable this API by removing {@code <meta-data android:name=\"firebase_messaging_installation_id_enabled\" android:value=\"true\" />} from your app's manifest."));
-                    } else {
-                        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-                        firebaseMessaging.g.execute(new nh4(firebaseMessaging, taskCompletionSource, (byte) 4));
-                        task = taskCompletionSource.getTask();
-                    }
-                    task.addOnCompleteListener(new af8(bVar, (byte) 11));
-                    return;
-                } catch (Throwable th) {
-                    zd4.g(th, true);
-                    return;
-                }
-            case 26:
-                ((wu0) obj).a(Boolean.FALSE);
-                return;
-            case 27:
-                or7.f(((t59) obj).a).k(122, new Object[0]);
-                return;
-            case 28:
-                ((RLottieNative) obj).d();
-                return;
-            default:
-                a99 a99Var = (a99) obj;
-                a99Var.y0 = null;
-                a99Var.g();
-                z89 z89Var = a99Var.h0;
-                if (z89Var != null) {
-                    z89Var.r();
-                    return;
-                }
-                return;
+    public final w21 createTransition() {
+        return new nz3(this, (byte) 29);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float width = (getWidth() - ol.M(8.0f)) * this.n;
+        float M = ol.M(48.0f) * this.r;
+        RectF rectF = this.d;
+        rectF.set((getWidth() - width) / 2.0f, (getHeight() - M) / 2.0f, (getWidth() + width) / 2.0f, (getHeight() + M) / 2.0f);
+        this.background.setBounds(Math.round(rectF.left), Math.round(rectF.top), Math.round(rectF.right), Math.round(rectF.bottom));
+        this.background.setAlpha(Math.round(this.w * 255.0f));
+        this.background.draw(canvas);
+        this.background.setAlpha(255);
+        if (this.s > 0.0f) {
+            canvas.save();
+            this.e.rewind();
+            float f = M / 2.0f;
+            this.e.addRoundRect(rectF, f, f, Path.Direction.CW);
+            canvas.clipPath(this.e);
+            int i = (this.s > 1.0f ? 1 : (this.s == 1.0f ? 0 : -1));
+            xl0 xl0Var = this.f;
+            if (i < 0 && xl0Var.c == null) {
+                xl0Var.b(getWidth(), getHeight(), 2.0f, ol.M(3.0f));
+            }
+            xl0Var.setBounds(0, 0, getWidth(), getHeight());
+            xl0Var.i = Math.round(this.s * 255.0f);
+            xl0Var.draw(canvas);
+            canvas.restore();
         }
+    }
+
+    public final void g(final boolean z, Runnable runnable, Runnable runnable2, final lv2 lv2Var) {
+        float f;
+        long j;
+        ValueAnimator valueAnimator = this.h;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.h.cancel();
+            this.transitionRunningEnter = false;
+        }
+        this.f.a();
+        x21.IN_OUT_OFFSET_Y.b(this, 0.0f);
+        runnable.run();
+        if (z) {
+            f = 320.0f;
+        } else {
+            f = 180.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, f);
+        this.h = ofFloat;
+        if (z) {
+            j = 320;
+        } else {
+            j = 180;
+        }
+        ofFloat.setDuration(j);
+        this.h.setInterpolator(null);
+        this.h.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
+            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                bj8.this.i(z, lv2Var, valueAnimator2);
+            }
+        });
+        this.h.addListener(new aj8(this, runnable2, (byte) 0));
+        if (z) {
+            this.w = 0.0f;
+            this.s = 0.0f;
+            this.r = 0.0f;
+            this.n = 0.0f;
+        }
+        this.h.start();
+    }
+
+    @Override
+    public CharSequence getAccessibilityText() {
+        return this.b.getText();
+    }
+
+    public final void i(boolean z, lv2 lv2Var, ValueAnimator valueAnimator) {
+        float h;
+        RenderEffect renderEffect;
+        Shader.TileMode tileMode;
+        float sin;
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        if (z) {
+            if (floatValue <= 200.0f) {
+                float h2 = 1.0f - h(floatValue / 200.0f);
+                this.n = (1.0f - (h2 * h2)) * 1.027027f;
+            } else {
+                float h3 = 1.0f - h((floatValue - 200.0f) / 120.0f);
+                this.n = z00.x(h3, 0.027027028f, h3, 1.0f);
+            }
+            if (floatValue < 160.0f) {
+                sin = 1.0f - ((float) Math.pow(1.0f - (floatValue / 160.0f), 3.0d));
+            } else {
+                sin = (((float) Math.sin(h((floatValue - 160.0f) / 160.0f) * 3.141592653589793d)) / 48.0f) + 1.0f;
+            }
+            this.r = sin;
+            this.s = h((floatValue - 130.0f) / 70.0f);
+            this.w = h(floatValue / 160.0f);
+        } else {
+            this.s = 1.0f - h(floatValue / 60.0f);
+            float h4 = h(floatValue / 150.0f);
+            this.n = 1.0f - (((float) Math.pow(h4, 0.7d)) * 0.8783784f);
+            this.r = cq1.v(h4, 0.625f, h4, 1.0f);
+            this.w = (1.0f - h((floatValue - 150.0f) / 30.0f)) * (1.0f - (h4 * 0.15f));
+        }
+        if (Build.VERSION.SDK_INT >= 31) {
+            if (z) {
+                h = (1.0f - h(floatValue / 160.0f)) * ol.M(6.0f);
+            } else {
+                h = (h(floatValue / 180.0f) + 1.0f) * ol.M(3.0f);
+            }
+            if (h > 0.01f) {
+                tileMode = Shader.TileMode.DECAL;
+                renderEffect = RenderEffect.createBlurEffect(h, h, tileMode);
+            } else {
+                renderEffect = null;
+            }
+            setRenderEffect(renderEffect);
+        }
+        lv2Var.accept(Float.valueOf(0.0f));
+        invalidate();
+    }
+
+    public final void j(Canvas canvas, int i) {
+        int saveLayerAlpha = canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i);
+        drawChild(canvas, this.a, getDrawingTime());
+        canvas.restoreToCount(saveLayerAlpha);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ValueAnimator valueAnimator = this.h;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.h.cancel();
+            this.h = null;
+        }
+        this.f.a();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(ol.M(304.0f), Math.max(0, View.MeasureSpec.getSize(i) - ol.M(24.0f))), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(56.0f), 1073741824));
+    }
+
+    @Override
+    public final void onShow() {
+        super.onShow();
+        this.c.d();
     }
 }

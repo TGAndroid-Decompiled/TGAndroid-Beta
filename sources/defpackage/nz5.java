@@ -1,27 +1,14 @@
 package defpackage;
-public final class nz5 implements Runnable {
-    public final byte a;
-    public final pz5 b;
-    public final boolean c;
-
-    public nz5(pz5 pz5Var, boolean z, byte b) {
-        this.a = b;
-        this.b = pz5Var;
-        this.c = z;
-    }
+public final class nz5 extends mv4 implements cv4 {
+    public static final nz5 a = new mv4(3, pz5.class, "onAwaitInternalProcessResFunc", "onAwaitInternalProcessResFunc(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        pz5 pz5Var = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new nz5(pz5Var, z, (byte) 1));
-                return;
-            default:
-                pz5Var.setJoinRequest(z);
-                return;
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        int i = pz5.c;
+        ((pz5) obj).getClass();
+        if (!(obj3 instanceof or2)) {
+            return obj3;
         }
+        throw ((or2) obj3).a;
     }
 }

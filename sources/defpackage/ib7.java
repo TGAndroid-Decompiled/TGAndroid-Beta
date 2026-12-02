@@ -1,17 +1,32 @@
 package defpackage;
+
+import org.telegram.tgnet.TLRPC;
 public final class ib7 implements Runnable {
     public final byte a;
-    public final fg7 b;
-    public final int c;
+    public final zg7 b;
+    public final TLRPC.User c;
 
-    public ib7(fg7 fg7Var, int i, byte b) {
+    public ib7(zg7 zg7Var, TLRPC.User user, byte b) {
         this.a = b;
-        this.b = fg7Var;
-        this.c = i;
+        this.b = zg7Var;
+        this.c = user;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ib7.run():void");
+        byte b = this.a;
+        TLRPC.User user = this.c;
+        zg7 zg7Var = this.b;
+        switch (b) {
+            case 0:
+                zg7Var.e3(user, zg7Var.k1, true, null);
+                return;
+            case 1:
+                zg7Var.h1.remove(Long.valueOf(user.id));
+                return;
+            default:
+                zg7Var.getContactsController().a(user);
+                return;
+        }
     }
 }

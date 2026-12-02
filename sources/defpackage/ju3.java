@@ -1,46 +1,96 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class ju3 extends f2 {
-    public static final li4 n;
-    public static final li4 r;
+import android.text.TextUtils;
+public final class ju3 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-    static {
-        aa4 aa4Var = new aa4(ju3.class, "ESDescriptorBox.java");
-        aa4Var.e(aa4Var.d("getEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor"));
-        aa4Var.e(aa4Var.d("setEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor", "esDescriptor", "void"));
-        n = aa4Var.e(aa4Var.d("equals", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "java.lang.Object", "o", "boolean"));
-        r = aa4Var.e(aa4Var.d("hashCode", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "int"));
+    public ju3(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
     }
 
-    public final boolean equals(Object obj) {
-        pp1.r(aa4.c(n, this, this, obj));
-        if (this != obj) {
-            if (obj != null && ju3.class == obj.getClass()) {
-                ByteBuffer byteBuffer = this.e;
-                ByteBuffer byteBuffer2 = ((ju3) obj).e;
-                if (byteBuffer != null) {
-                    if (byteBuffer.equals(byteBuffer2)) {
-                        return true;
+    public static ju3 a(String str) {
+        char c;
+        w2f.f(str.startsWith("Format:"));
+        String[] split = TextUtils.split(str.substring(7), ",");
+        int i = -1;
+        int i2 = -1;
+        int i3 = -1;
+        int i4 = -1;
+        int i5 = -1;
+        for (int i6 = 0; i6 < split.length; i6++) {
+            String c2 = hyd.c(split[i6].trim());
+            c2.getClass();
+            switch (c2.hashCode()) {
+                case 100571:
+                    if (c2.equals("end")) {
+                        c = 0;
+                        break;
                     }
-                    return false;
-                } else if (byteBuffer2 == null) {
-                    return true;
-                } else {
-                    return false;
-                }
+                    c = 65535;
+                    break;
+                case 3556653:
+                    if (c2.equals("text")) {
+                        c = 1;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 102749521:
+                    if (c2.equals("layer")) {
+                        c = 2;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 109757538:
+                    if (c2.equals("start")) {
+                        c = 3;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 109780401:
+                    if (c2.equals("style")) {
+                        c = 4;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                default:
+                    c = 65535;
+                    break;
             }
-            return false;
+            switch (c) {
+                case 0:
+                    i3 = i6;
+                    break;
+                case 1:
+                    i5 = i6;
+                    break;
+                case 2:
+                    i = i6;
+                    break;
+                case 3:
+                    i2 = i6;
+                    break;
+                case 4:
+                    i4 = i6;
+                    break;
+            }
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        pp1.r(aa4.b(r, this, this));
-        ByteBuffer byteBuffer = this.e;
-        if (byteBuffer != null) {
-            return byteBuffer.hashCode();
+        if (i2 != -1 && i3 != -1 && i5 != -1) {
+            return new ju3(i, i2, i3, i4, i5, split.length);
         }
-        return 0;
+        return null;
     }
 }

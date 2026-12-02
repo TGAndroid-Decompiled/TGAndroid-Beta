@@ -1,11 +1,7 @@
 package defpackage;
 
-import androidx.car.app.model.DurationSpan;
-import j$.time.Duration;
-import j$.util.Objects;
-public abstract class mt3 {
-    public static DurationSpan a(Duration duration) {
-        Objects.requireNonNull(duration);
-        return new DurationSpan(duration.getSeconds());
-    }
+import android.os.Handler;
+public final class mt3 {
+    public Handler a;
+    public ot3 b;
 }

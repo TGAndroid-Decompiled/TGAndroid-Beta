@@ -1,36 +1,28 @@
 package defpackage;
-public final class m61 implements m06 {
-    public final byte a;
-    public final p61 b;
-    public final g61 c;
 
-    public m61(p61 p61Var, g61 g61Var, byte b) {
-        this.a = b;
-        this.b = p61Var;
-        this.c = g61Var;
-    }
+import android.os.Build;
+import android.os.IBinder;
+import java.util.UUID;
+public abstract class m61 {
+    public static final int a;
+    public static final UUID b;
+    public static final UUID c;
+    public static final UUID d;
+    public static final UUID e;
+    public static final UUID f;
 
-    @Override
-    public final void a(int i) {
-        byte b = this.a;
-        g61 g61Var = this.c;
-        p61 p61Var = this.b;
-        switch (b) {
-            case 0:
-                g61Var.b = i;
-                p61Var.getMessagesController().i4.h(p61Var.e, p61Var.d);
-                gl.W3(p61Var.b);
-                return;
-            default:
-                if (i == 4) {
-                    p61Var.d.remove(g61Var);
-                    p61Var.Z();
-                } else {
-                    g61Var.b = i;
-                    gl.W3(p61Var.b);
-                }
-                p61Var.getMessagesController().i4.h(p61Var.e, p61Var.d);
-                return;
+    static {
+        int i;
+        if (Build.VERSION.SDK_INT >= 30) {
+            i = IBinder.getSuggestedMaxIpcSizeBytes();
+        } else {
+            i = 65536;
         }
+        a = i;
+        b = new UUID(0L, 0L);
+        c = new UUID(1186680826959645954L, -5988876978535335093L);
+        d = new UUID(-2129748144642739255L, 8654423357094679310L);
+        e = new UUID(-1301668207276963122L, -6645017420763422227L);
+        f = new UUID(-7348484286925749626L, -6083546864340672619L);
     }
 }

@@ -1,57 +1,51 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.SessionsActivity;
-public final class ufa implements ya1 {
-    public TLObject a = null;
-    public TLRPC.TL_error b = null;
-    public final SessionsActivity c;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONObject;
+public final class ufa extends c4 {
+    public static final Parcelable.Creator<ufa> CREATOR = new a1e((byte) 4);
+    public final hx6 a;
+    public String b;
+    public final JSONObject c;
 
-    public ufa(SessionsActivity sessionsActivity) {
-        this.c = sessionsActivity;
+    public ufa(hx6 hx6Var, JSONObject jSONObject) {
+        this.a = hx6Var;
+        this.c = jSONObject;
     }
 
-    @Override
-    public final boolean I(String str, ra1 ra1Var) {
-        this.a = null;
-        this.b = null;
-        gl.e3(new sr9(this, str, ra1Var, (byte) 18), 750L);
-        return true;
-    }
-
-    @Override
-    public final String V() {
-        return null;
-    }
-
-    @Override
-    public final void v(String str) {
-        TLObject tLObject = this.a;
-        if (tLObject instanceof TLRPC.TL_authorization) {
-            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) tLObject;
-            boolean z = tL_authorization.password_pending;
-            SessionsActivity sessionsActivity = this.c;
-            if (z) {
-                sessionsActivity.e.add(0, tL_authorization);
-                sessionsActivity.V = 4;
-                sessionsActivity.p0(false);
-            } else {
-                sessionsActivity.d.add(0, tL_authorization);
-            }
-            sessionsActivity.r0();
-            sessionsActivity.a.f();
-            sessionsActivity.r.m(0L, this.a, 11);
-        } else if (this.b != null) {
-            gl.d3(new tfa(this, (byte) 0));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof ufa)) {
+            return false;
+        }
+        ufa ufaVar = (ufa) obj;
+        if (!w06.a(this.c, ufaVar.c)) {
+            return false;
+        }
+        return q1f.a(this.a, ufaVar.a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, String.valueOf(this.c)});
     }
 
     @Override
-    public final void onDismiss() {
-    }
-
-    @Override
-    public final void u0(rl7 rl7Var) {
+    public final void writeToParcel(Parcel parcel, int i) {
+        String jSONObject;
+        JSONObject jSONObject2 = this.c;
+        if (jSONObject2 == null) {
+            jSONObject = null;
+        } else {
+            jSONObject = jSONObject2.toString();
+        }
+        this.b = jSONObject;
+        int r = w4f.r(parcel, 20293);
+        w4f.k(parcel, 2, this.a, i);
+        w4f.l(parcel, 3, this.b);
+        w4f.s(parcel, r);
     }
 }

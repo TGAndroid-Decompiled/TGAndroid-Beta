@@ -1,18 +1,59 @@
 package defpackage;
-public final class qw9 {
-    public static final String c;
-    public static final String d;
-    public final String a;
-    public final int b;
 
-    static {
-        String str = mhc.a;
-        c = "0";
-        d = "1";
+import android.os.SystemClock;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
+public final class qw9 implements VideoSink {
+    public volatile pj8 a;
+    public volatile jsc b;
+    public volatile int c;
+    public volatile int d;
+    public volatile long e;
+    public final ua9 f = new ua9(this, (byte) 26);
+    public final tw9 h;
+
+    public qw9(tw9 tw9Var) {
+        this.h = tw9Var;
     }
 
-    public qw9(String str, int i) {
-        this.a = str;
-        this.b = i;
+    public final boolean a(long j) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (this.e < j) {
+            if (elapsedRealtime - j >= 700) {
+                return false;
+            }
+            return true;
+        } else if (elapsedRealtime - this.e >= 5000) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+
+    @Override
+    public final void onFrame(VideoFrame videoFrame) {
+        boolean z;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (elapsedRealtime - this.e > 5000) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.e = elapsedRealtime;
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.c || rotatedHeight != this.d || z) {
+            this.c = rotatedWidth;
+            this.d = rotatedHeight;
+            ol.d3(this.f);
+        }
+        pj8 pj8Var = this.a;
+        jsc jscVar = this.b;
+        if (pj8Var != null) {
+            pj8Var.onFrame(videoFrame);
+        }
+        if (jscVar != null) {
+            jscVar.onFrame(videoFrame);
+        }
     }
 }

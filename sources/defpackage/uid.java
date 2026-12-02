@@ -1,6 +1,7 @@
 package defpackage;
-public @interface uid {
-    int zza();
 
-    oid zzb() default oid.a;
+import java.io.Serializable;
+public final class uid extends sid implements Serializable, cqd {
+    public transient br2 c;
+    public transient int d;
 }

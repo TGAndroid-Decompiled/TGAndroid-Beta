@@ -1,62 +1,27 @@
 package defpackage;
 
 import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class df implements DialogInterface.OnCancelListener {
+import android.widget.EditText;
+public final class df implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final int b;
-    public final Object c;
-    public final Object d;
+    public final EditText b;
 
-    public df(int i, int[] iArr, tj5 tj5Var) {
-        this.a = (byte) 1;
-        this.b = i;
-        this.c = iArr;
-        this.d = tj5Var;
+    public df(EditText editText, byte b) {
+        this.a = b;
+        this.b = editText;
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        int[] iArr;
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        Object obj = this.d;
-        int i = this.b;
-        Object obj2 = this.c;
+        EditText editText = this.b;
         switch (b) {
             case 0:
-                vm1 vm1Var = (vm1) obj;
-                for (int i2 : (int[]) obj2) {
-                    if (i2 != 0) {
-                        ConnectionsManager.getInstance(i).cancelRequest(i2, true);
-                    }
-                }
-                if (vm1Var != null) {
-                    vm1Var.run();
-                    return;
-                }
-                return;
-            case 1:
-                tj5 tj5Var = (tj5) obj;
-                String str = LaunchActivity.C1;
-                ConnectionsManager.getInstance(i).cancelRequest(((int[]) obj2)[0], true);
-                if (tj5Var != null) {
-                    tj5Var.run();
-                    return;
-                }
+                ol.u1(editText);
                 return;
             default:
-                ((fg7) obj2).getConnectionsManager().cancelRequest(i, true);
-                ((e) obj).setVisibleDialog(null);
+                ol.u1(editText);
                 return;
         }
-    }
-
-    public df(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
-        this.d = obj2;
     }
 }

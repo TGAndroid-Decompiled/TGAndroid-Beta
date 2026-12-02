@@ -1,3 +1,3 @@
 package defpackage;
-public final class w54 extends Exception {
+public abstract class w54 {
 }

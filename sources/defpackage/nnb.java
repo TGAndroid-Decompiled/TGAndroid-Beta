@@ -1,56 +1,59 @@
 package defpackage;
-public final class nnb {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public float[] f;
-    public boolean g;
 
-    public final int a(int i) {
-        float f;
-        if (i <= 0) {
-            return Integer.MAX_VALUE;
-        }
-        int i2 = 0;
-        for (float f2 : this.f) {
-            if (f2 <= i) {
-                i2++;
-            } else {
-                i2 += (int) Math.ceil((f2 * 1.12f) / f);
-            }
-        }
-        return Math.max(1, i2);
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+public final class nnb extends x0b {
+    public Paint[] r;
+    public final byte s;
+    public final boolean w;
+
+    public nnb(Context context, int i, int i2) {
+        super(context);
+        this.s = i;
+        this.w = i2;
+        c();
     }
 
-    public final int b(int i) {
-        int i2;
-        int i3;
-        if (!this.g && i > 1 && this.f != null) {
-            int i4 = this.d;
-            int i5 = this.e;
-            if (i4 < i5) {
-                if (a(i5) > i) {
-                    i2 = this.c;
-                    i3 = this.e;
-                    return i2 + i3;
-                }
-                int i6 = this.d;
-                int i7 = this.e;
-                while (i6 < i7) {
-                    int i8 = (i6 + i7) >>> 1;
-                    if (a(i8) <= i) {
-                        i7 = i8;
-                    } else {
-                        i6 = i8 + 1;
-                    }
-                }
-                return this.c + i6;
+    @Override
+    public final void a() {
+        w0b w0bVar = new w0b(this.s);
+        this.a = w0bVar;
+        w0bVar.N = 106;
+        int i = 0;
+        w0bVar.L = false;
+        w0bVar.G = false;
+        w0bVar.J = true;
+        w0bVar.H = true;
+        w0bVar.I = false;
+        w0bVar.m = true;
+        w0bVar.h = true;
+        if (this.w) {
+            w0bVar.k = ol.M(24.0f);
+        }
+        this.r = new Paint[20];
+        while (true) {
+            Paint[] paintArr = this.r;
+            if (i < paintArr.length) {
+                paintArr[i] = new Paint(1);
+                this.r[i].setColorFilter(new PorterDuffColorFilter(lo2.f(i / (this.r.length - 1), -13729319, -14238726), PorterDuff.Mode.SRC_IN));
+                i++;
+            } else {
+                w0b w0bVar2 = this.a;
+                w0bVar2.l = new y22(this, (byte) 10);
+                w0bVar2.r = (byte) 17;
+                w0bVar2.s = (byte) 18;
+                w0bVar2.t = (byte) 19;
+                w0bVar2.P = xtb.G6;
+                w0bVar2.c();
+                return;
             }
         }
-        i2 = this.c;
-        i3 = this.e;
-        return i2 + i3;
+    }
+
+    @Override
+    public final int getStarsRectWidth() {
+        return getMeasuredWidth();
     }
 }

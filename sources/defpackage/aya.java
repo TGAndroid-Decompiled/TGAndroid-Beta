@@ -1,101 +1,322 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
+import android.text.SpannableStringBuilder;
+import android.util.Log;
+import android.widget.FrameLayout;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStreamWriter;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicMarkableReference;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.video.VideoAds;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class aya extends jja {
-    public final xza Q2;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class aya implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public aya(xza xzaVar, Context context, String str, String str2, atb atbVar) {
-        super(context, null, null, str, null, false, str2, null, false, false, true, null, atbVar);
-        this.Q2 = xzaVar;
-        this.R1 = true;
+    public aya(mqb mqbVar, pd pdVar, TLObject tLObject, TLRPC.TL_error tL_error) {
+        this.a = (byte) 11;
+        this.b = mqbVar;
+        this.e = pdVar;
+        this.d = tLObject;
+        this.c = tL_error;
     }
 
-    @Override
-    public final void G0(fl6 fl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        String str;
-        if (z) {
-            p31 j = j();
-            if (fl6Var.m() == 1) {
-                long j2 = fl6Var.j(0);
-                if (j2 == dgc.h(this.a).n) {
-                    h31 G = j.G(2131624187, 5000, gl.T2(ue6.a0(null, null, 2131748629, new Object[0])));
-                    G.s = false;
-                    G.u = true;
-                    G.j();
-                } else {
-                    int i2 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
-                    int i3 = this.a;
-                    if (i2 < 0) {
-                        TLRPC.Chat M0 = fg7.s1(i3).M0(Long.valueOf(-j2));
-                        if (tL_forumTopic != null) {
-                            str = tL_forumTopic.title;
-                        } else {
-                            str = M0.title;
-                        }
-                        h31 G2 = j.G(2131624029, 5000, gl.T2(ue6.a0(null, null, 2131748633, str)));
-                        G2.s = false;
-                        G2.u = true;
-                        G2.j();
-                    } else {
-                        h31 G3 = j.G(2131624029, 5000, gl.T2(ue6.a0(null, null, 2131748633, fg7.s1(i3).X1(Long.valueOf(j2)).first_name)));
-                        G3.s = false;
-                        G3.u = true;
-                        G3.j();
-                    }
-                }
-            } else {
-                h31 Q = j.Q(2131624029, 36, gl.T2(ue6.G(fl6Var.m(), "LinkSharedToManyChats", Integer.valueOf(fl6Var.m()))));
-                Q.s = false;
-                Q.u = true;
-                Q.j();
-            }
-            try {
-                this.c.performHapticFeedback(3);
-            } catch (Exception unused) {
-            }
+    private final void a() {
+        p9c p9cVar = (p9c) this.b;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.c;
+        TLObject tLObject = (TLObject) this.d;
+        TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) this.e;
+        z8c z8cVar = p9cVar.u1;
+        o9c o9cVar = p9cVar.D1;
+        p9cVar.h1 = null;
+        if (tL_error != null && "TRANSLATIONS_DISABLED_ALT".equalsIgnoreCase(tL_error.text)) {
+            p9cVar.O0();
+            return;
         }
-    }
-
-    @Override
-    public final void H0(View view) {
-        ogb ogbVar;
-        LaunchActivity launchActivity = LaunchActivity.H1;
-        if (launchActivity != null) {
-            if (view instanceof mja) {
-                ogbVar = qgb.b((mja) view);
-            } else {
-                ogbVar = null;
-            }
-            ArrayList arrayList = new ArrayList();
-            xza xzaVar = this.Q2;
-            z77 z77Var = xzaVar.y2;
-            if (z77Var != null) {
-                arrayList.add(z77Var);
-            } else if (xzaVar.m1() instanceof TL_stars.TL_starGiftUnique) {
-                long e = dgc.h(xzaVar.a).e();
-                TLRPC.TL_messageService tL_messageService = new TLRPC.TL_messageService();
-                tL_messageService.peer_id = fg7.s1(xzaVar.a).y1(e);
-                tL_messageService.from_id = fg7.s1(xzaVar.a).y1(e);
-                tL_messageService.date = ConnectionsManager.getInstance(xzaVar.a).getCurrentTime();
-                TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = new TLRPC.TL_messageActionStarGiftUnique();
-                tL_messageActionStarGiftUnique.gift = (TL_stars.TL_starGiftUnique) xzaVar.m1();
-                tL_messageActionStarGiftUnique.upgrade = true;
-                tL_messageService.action = tL_messageActionStarGiftUnique;
-                z77 z77Var2 = new z77(xzaVar.a, tL_messageService, false, false);
-                z77Var2.K5();
-                arrayList.add(z77Var2);
-            } else {
+        if (tLObject instanceof TLRPC.TL_messages_translateResult) {
+            TLRPC.TL_messages_translateResult tL_messages_translateResult = (TLRPC.TL_messages_translateResult) tLObject;
+            if (!tL_messages_translateResult.result.isEmpty() && tL_messages_translateResult.result.get(0) != null && tL_messages_translateResult.result.get(0).text != null) {
+                p9cVar.K1 = false;
+                TLRPC.TL_textWithEntities G0 = p9c.G0(tL_textWithEntities, tL_messages_translateResult.result.get(0));
+                SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(G0.text);
+                t87.b(valueOf, G0.entities, false, true, false, false, 0);
+                p9cVar.v1.setText(p9cVar.H0(valueOf));
+                o9cVar.D(z8cVar);
                 return;
             }
-            vgb D = vgb.D(launchActivity, xzaVar.a);
-            D.S = new nu1(xzaVar, D, view, (byte) 1);
-            D.U(ogbVar, ddb.x(arrayList));
         }
+        if (p9cVar.K1) {
+            p9cVar.dismiss();
+            es7.e().k(es7.S4, 1, pf6.M0(2131743587, null));
+            return;
+        }
+        utb.x(null, 2131743587, new b41((FrameLayout) p9cVar.b, p9cVar.H0), null);
+        k9c k9cVar = p9cVar.s1.e;
+        String str = p9cVar.r1;
+        p9cVar.q1 = str;
+        k9cVar.setText(p9c.E0(str, null, null));
+        o9cVar.D(z8cVar);
+    }
+
+    private final void b() {
+        zac zacVar = (zac) this.b;
+        t87 t87Var = (t87) this.c;
+        t21 t21Var = (t21) this.d;
+        t87Var.k.originalLanguage = "und";
+        zacVar.getMessagesStorage().Z1(t21Var.a, t87Var.k);
+        zacVar.L.remove(t21Var);
+        ((pq2) this.e).a("und");
+    }
+
+    private final void c() {
+        zac zacVar = (zac) this.b;
+        TL_stories.StoryItem storyItem = (TL_stories.StoryItem) this.c;
+        storyItem.detectedLng = (String) this.d;
+        zacVar.getMessagesController().O1().k.h(storyItem.dialogId, storyItem);
+        zacVar.J.remove((xac) this.e);
+    }
+
+    private final void d() {
+        ((TwoStepVerificationActivity) this.b).o0((byte[]) this.c, (TLObject) this.d, (byte[]) this.e);
+    }
+
+    private final void e() {
+        String G;
+        pdc pdcVar = (pdc) this.b;
+        String str = (String) this.e;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.c;
+        if (((TLObject) this.d) instanceof TLRPC.TL_boolTrue) {
+            pdcVar.l0(new cac(pdcVar, str, (byte) 4));
+        } else if (tL_error != null && !tL_error.text.startsWith("CODE_INVALID")) {
+            if (tL_error.text.startsWith("FLOOD_WAIT")) {
+                int intValue = Utilities.z(tL_error.text).intValue();
+                if (intValue < 60) {
+                    G = pf6.G(intValue, "Seconds", new Object[0]);
+                } else {
+                    G = pf6.G(intValue / 60, "Minutes", new Object[0]);
+                }
+                pdcVar.L0(pf6.M0(2131743572, null), pf6.a0("FloodWaitTime", null, 2131750638, G));
+                return;
+            }
+            pdcVar.L0(pf6.M0(2131743572, null), tL_error.text);
+        } else {
+            pdcVar.D0();
+        }
+    }
+
+    private final void f() {
+        vec vecVar = (vec) this.b;
+        HashSet hashSet = (HashSet) this.d;
+        ArrayList arrayList = (ArrayList) this.e;
+        int i = vecVar.a;
+        zg7.s1(i).i4((ArrayList) this.c, true);
+        ArrayList arrayList2 = vecVar.b;
+        boolean isEmpty = arrayList2.isEmpty();
+        int i2 = 0;
+        while (i2 < arrayList2.size()) {
+            uec uecVar = (uec) arrayList2.get(i2);
+            if (uecVar == null || uecVar.a() <= 0 || hashSet.contains(Long.valueOf(uecVar.b))) {
+                arrayList2.remove(i2);
+                i2--;
+            }
+            i2++;
+        }
+        arrayList2.addAll(arrayList);
+        boolean isEmpty2 = arrayList2.isEmpty();
+        vecVar.c = true;
+        vecVar.d = false;
+        if (isEmpty != isEmpty2) {
+            es7.f(i).k(es7.e3, new Object[0]);
+        }
+        vecVar.e();
+        if (vecVar.e) {
+            vecVar.e = false;
+            vecVar.d();
+        }
+    }
+
+    private final void g() {
+        String e;
+        BufferedWriter bufferedWriter;
+        ns2 ns2Var = (ns2) this.b;
+        String str = (String) this.c;
+        Map map = (Map) this.d;
+        List list = (List) this.e;
+        wj7 wj7Var = (wj7) ns2Var.a;
+        AtomicMarkableReference atomicMarkableReference = (AtomicMarkableReference) ns2Var.h;
+        if (((String) atomicMarkableReference.getReference()) != null) {
+            wj7Var.i(str, (String) atomicMarkableReference.getReference());
+        }
+        if (!map.isEmpty()) {
+            wj7Var.h(str, map, false);
+        }
+        if (!list.isEmpty()) {
+            File b = wj7Var.a.b(str, "rollouts-state");
+            if (list.isEmpty()) {
+                wj7.g(b, "Rollout state is empty for session: " + str);
+                return;
+            }
+            BufferedWriter bufferedWriter2 = null;
+            try {
+                try {
+                    e = wj7.e(list);
+                    bufferedWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(b), wj7.b));
+                } catch (Throwable th) {
+                    th = th;
+                }
+            } catch (Exception e2) {
+                e = e2;
+            }
+            try {
+                bufferedWriter.write(e);
+                bufferedWriter.flush();
+                yo2.b(bufferedWriter, "Failed to close rollouts state file.");
+            } catch (Exception e3) {
+                e = e3;
+                bufferedWriter2 = bufferedWriter;
+                Log.w("FirebaseCrashlytics", "Error serializing rollouts state.", e);
+                wj7.f(b);
+                yo2.b(bufferedWriter2, "Failed to close rollouts state file.");
+            } catch (Throwable th2) {
+                th = th2;
+                bufferedWriter2 = bufferedWriter;
+                yo2.b(bufferedWriter2, "Failed to close rollouts state file.");
+                throw th;
+            }
+        }
+    }
+
+    private final void h() {
+        e Q;
+        lhc lhcVar = (lhc) this.b;
+        String str = (String) this.e;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.c;
+        TLObject tLObject = (TLObject) this.d;
+        int i = lhcVar.a;
+        ArrayList arrayList = (ArrayList) lhcVar.c.remove(str);
+        if (arrayList != null) {
+            int i2 = 0;
+            if (tL_error != null) {
+                String str2 = tL_error.text;
+                if (str2 != null && "STARREF_EXPIRED".equals(str2)) {
+                    while (i2 < arrayList.size()) {
+                        ((qic) arrayList.get(i2)).a(Long.MAX_VALUE);
+                        i2++;
+                    }
+                    return;
+                }
+                while (i2 < arrayList.size()) {
+                    ((qic) arrayList.get(i2)).a(null);
+                    i2++;
+                }
+                String str3 = tL_error.text;
+                if (str3 != null && str3.contains("FLOOD_WAIT") && (Q = LaunchActivity.Q()) != null) {
+                    utb.x(null, 2131750639, b41.b0(Q), null);
+                    return;
+                }
+                return;
+            }
+            TLRPC.TL_contacts_resolvedPeer tL_contacts_resolvedPeer = (TLRPC.TL_contacts_resolvedPeer) tLObject;
+            zg7.s1(i).i4(tL_contacts_resolvedPeer.users, false);
+            zg7.s1(i).b4(tL_contacts_resolvedPeer.chats, false);
+            pj7.a0(i).n1(tL_contacts_resolvedPeer.users, tL_contacts_resolvedPeer.chats, false, true);
+            long B1 = t87.B1(tL_contacts_resolvedPeer.peer);
+            lhcVar.b.put(str, new khc(B1));
+            while (i2 < arrayList.size()) {
+                ((qic) arrayList.get(i2)).a(Long.valueOf(B1));
+                i2++;
+            }
+        }
+    }
+
+    private final void i() {
+        ((VideoAds) this.b).lambda$show$14((Context) this.c, (TLRPC.TL_sponsoredMessage) this.d, (cy5) this.e);
+    }
+
+    private final void j() {
+        VoIPPreNotificationService.lambda$acknowledge$2((TLObject) this.d, (TLRPC.TL_error) this.c, (Context) this.b, (Runnable) this.e);
+    }
+
+    private final void k() {
+        ((VoIPService) this.b).lambda$startGroupCheckShortpoll$66((TLRPC.TL_error) this.c, (TLObject) this.d, (TL_phone.checkGroupCall) this.e);
+    }
+
+    private final void l() {
+        ((VoIPService) this.b).lambda$startConferenceGroupCall$34((TLObject) this.d, (k5) this.e, (TLRPC.TL_error) this.c);
+    }
+
+    private final void m() {
+        ((VoIPService) this.b).lambda$startOutgoingCall$9((TLRPC.TL_error) this.c, (TLObject) this.d, (byte[]) this.e);
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.aya.run():void");
+    }
+
+    public aya(lhc lhcVar, String str, TLRPC.TL_error tL_error, TLObject tLObject) {
+        this.a = (byte) 23;
+        this.b = lhcVar;
+        this.e = str;
+        this.c = tL_error;
+        this.d = tLObject;
+    }
+
+    public aya(Context context, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+        this.a = (byte) 25;
+        this.d = tLObject;
+        this.c = tL_error;
+        this.b = context;
+        this.e = runnable;
+    }
+
+    public aya(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+    }
+
+    public aya(Object obj, TLObject tLObject, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = tLObject;
+        this.c = obj2;
+        this.e = obj3;
+    }
+
+    public aya(Object obj, TLObject tLObject, Object obj2, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = tLObject;
+        this.e = obj2;
+        this.c = tL_error;
+    }
+
+    public aya(TLObject tLObject, vtb vtbVar, wtb wtbVar, TLRPC.TL_theme tL_theme) {
+        this.a = (byte) 12;
+        this.d = tLObject;
+        this.b = vtbVar;
+        this.c = wtbVar;
+        this.e = tL_theme;
     }
 }

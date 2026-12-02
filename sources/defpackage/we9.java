@@ -1,23 +1,43 @@
 package defpackage;
+public final class we9 extends vs5 {
+    public final transient ns5 d;
+    public final transient xe9 e;
 
-import android.net.Uri;
-import java.net.URL;
-public final class we9 {
-    public final rr a;
-    public final qy2 b;
-
-    public we9(rr rrVar, qy2 qy2Var) {
-        rrVar.getClass();
-        qy2Var.getClass();
-        this.a = rrVar;
-        this.b = qy2Var;
+    public we9(ns5 ns5Var, xe9 xe9Var) {
+        this.d = ns5Var;
+        this.e = xe9Var;
     }
 
-    public final URL a() {
-        Uri.Builder appendPath = new Uri.Builder().scheme("https").authority("firebase-settings.crashlytics.com").appendPath("spi").appendPath("v2").appendPath("platforms").appendPath("android").appendPath("gmp");
-        rr rrVar = this.a;
-        Uri.Builder appendPath2 = appendPath.appendPath(rrVar.a).appendPath("settings");
-        xj xjVar = rrVar.b;
-        return new URL(appendPath2.appendQueryParameter("build_version", xjVar.c).appendQueryParameter("display_version", xjVar.b).build().toString());
+    @Override
+    public final boolean contains(Object obj) {
+        if (this.d.get(obj) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final js5 h() {
+        return this.e;
+    }
+
+    @Override
+    public final int i(int i, Object[] objArr) {
+        return this.e.i(i, objArr);
+    }
+
+    @Override
+    public final boolean m() {
+        return true;
+    }
+
+    @Override
+    public final vfc iterator() {
+        return this.e.listIterator(0);
+    }
+
+    @Override
+    public final int size() {
+        return this.d.size();
     }
 }

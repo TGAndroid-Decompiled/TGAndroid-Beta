@@ -1,332 +1,201 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.TimeInterpolator;
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.drawable.BitmapDrawable;
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
+import android.graphics.Canvas;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.Components.RadialProgress2;
-public abstract class nc0 extends FrameLayout implements kr7 {
-    public static final int G = 0;
-    public kc0 E;
-    public boolean F;
-    public final OvershootInterpolator a;
-    public final yc b;
-    public final fc0 c;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout d;
-    public final gc0 e;
-    public final atb f;
-    public final c25 h;
-    public AnimatorSet n;
-    public boolean r;
-    public oc0[] s;
-    public final View w;
-    public boolean x;
-    public String y;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+public abstract class nc0 extends FrameLayout {
+    public final mc0 E;
+    public dm a;
+    public dm b;
+    public af0 c;
+    public af0 d;
+    public y45 e;
+    public y45 f;
+    public final TextView h;
+    public final TLRPC.TL_emojiList n;
+    public final int r;
+    public int s;
+    public int w;
+    public float x;
+    public boolean y;
 
-    public nc0(Context context, atb atbVar, gc0 gc0Var) {
+    public nc0(Context context) {
         super(context);
-        this.a = new OvershootInterpolator(1.02f);
-        c25 c25Var = new c25();
-        this.h = c25Var;
-        wl0 wl0Var = new wl0(c25Var, c25Var, c25Var);
-        this.e = gc0Var;
-        this.f = atbVar;
-        wl0Var.h = new eoc(this);
-        wl0Var.i = this;
-        View view = new View(context);
-        this.w = view;
-        view.setOnClickListener(new k1(this, (byte) 15));
-        addView(view, vxe.c(-1.0f, -1));
-        yc ycVar = new yc((byte) 2, context, this);
-        this.b = ycVar;
-        addView(ycVar, vxe.c(-1.0f, -1));
-        fc0 fc0Var = new fc0(context, atbVar);
-        this.c = fc0Var;
-        xi xiVar = fnc.a;
-        fc0Var.setOutlineProvider(new dnc(0, gl.M(12.0f)));
-        fc0Var.setElevation(gl.M(4.0f));
-        fc0Var.setClipToOutline(true);
-        ycVar.addView(fc0Var, vxe.e(0, 0, 1));
-        if (Build.VERSION.SDK_INT >= 28) {
-            fc0Var.setOutlineSpotShadowColor(Integer.MIN_VALUE);
-            fc0Var.setOutlineAmbientShadowColor(Integer.MIN_VALUE);
+        int i = ygc.t0;
+        this.r = i;
+        this.s = 0;
+        this.w = 0;
+        this.x = 1.0f;
+        this.E = new mc0((g72) this);
+        TLRPC.TL_emojiList a = a(i);
+        this.n = a;
+        this.c = new af0(context);
+        this.d = new af0(context);
+        addView(this.c, tye.e(50, 50, 1));
+        addView(this.d, tye.e(50, 50, 1));
+        if (!a.document_id.isEmpty()) {
+            dm dmVar = new dm(4, i, a.document_id.get(0).longValue());
+            this.a = dmVar;
+            this.c.setAnimatedEmojiDrawable(dmVar);
+            b();
         }
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(2131232584, 0, atbVar, context);
-        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        ul0 c = wl0Var.c(actionBarPopupWindow$ActionBarPopupWindowLayout, null, false);
-        c.q(izd.k(atbVar));
-        c.r(gl.M(8.0f));
-        c.S.e = true;
-        c.s(gl.M(12.0f));
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(c);
-        ycVar.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, vxe.h(-2.0f, -2.0f, 8388611));
+        int[] iArr = lc0.d0[this.s];
+        int i2 = iArr[0];
+        int i3 = iArr[1];
+        int i4 = iArr[2];
+        int i5 = iArr[3];
+        y45 y45Var = new y45();
+        this.e = y45Var;
+        y45Var.d(i2, i3, i4, i5);
+        TextView textView = new TextView(context);
+        this.h = textView;
+        textView.setTextSize(1, 12.0f);
+        vub.X(textView, xtb.J7, null);
+        textView.setTypeface(ol.o());
+        textView.setGravity(17);
+        textView.setText(pf6.M0(2131743438, null));
+        addView(textView, tye.d(-1, 28.0f, 80, 10.0f, 10.0f, 10.0f, 10.0f));
     }
 
-    public final void a(ic0 ic0Var) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        this.s = ic0Var.i;
-        if (ic0Var.c != null) {
-            z = true;
+    public static TLRPC.TL_emojiList a(int i) {
+        TLRPC.TL_emojiList tL_emojiList = hw6.d0(i).N1;
+        if (tL_emojiList != null && !tL_emojiList.document_id.isEmpty()) {
+            return tL_emojiList;
+        }
+        ArrayList t0 = hw6.d0(i).t0(5);
+        TLRPC.TL_emojiList tL_emojiList2 = new TLRPC.TL_emojiList();
+        if (t0.isEmpty()) {
+            ArrayList arrayList = hw6.d0(i).t0[1];
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(i2);
+                TLRPC.Document document = stickerSetCovered.cover;
+                if (document != null) {
+                    tL_emojiList2.document_id.add(Long.valueOf(document.id));
+                } else if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
+                    TLRPC.TL_stickerSetFullCovered tL_stickerSetFullCovered = (TLRPC.TL_stickerSetFullCovered) stickerSetCovered;
+                    if (!tL_stickerSetFullCovered.documents.isEmpty()) {
+                        tL_emojiList2.document_id.add(Long.valueOf(tL_stickerSetFullCovered.documents.get(0).id));
+                    }
+                }
+            }
         } else {
-            z = false;
-        }
-        fc0 fc0Var = this.c;
-        fc0Var.c = z;
-        fc0Var.invalidate();
-        this.y = ic0Var.f;
-        kc0 kc0Var = this.E;
-        if (kc0Var != null) {
-            if (kc0Var.g) {
-                kc0Var.g = false;
-                kc0Var.b.n(kc0Var.a, kc0Var.e);
-            }
-            this.E = null;
-        }
-        kc0 kc0Var2 = ic0Var.j;
-        if (kc0Var2 != null) {
-            this.E = kc0Var2;
-            mc0 mc0Var = new mc0(this, ic0Var, (byte) 0);
-            if (!kc0Var2.g) {
-                kc0Var2.g = true;
-                kc0Var2.f = mc0Var;
-                kc0Var2.b.a(kc0Var2.a, kc0Var2.e);
-                kc0Var2.a();
-            }
-        }
-        int i = dgc.t0;
-        iq5 iq5Var = ic0Var.c;
-        String str = ic0Var.e;
-        iq5 iq5Var2 = ic0Var.a;
-        iq5 iq5Var3 = ic0Var.b;
-        String str2 = ic0Var.d;
-        BitmapDrawable bitmapDrawable = ic0Var.g;
-        Object obj = ic0Var.h;
-        ne0 ne0Var = (ne0) fc0Var.d;
-        ne0Var.getImageReceiver().d = i;
-        ne0Var.getImageReceiver().Y(iq5Var, str, iq5Var2, null, iq5Var3, str2, bitmapDrawable, 0L, null, obj, 1);
-        ne0Var.f();
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.d;
-        actionBarPopupWindow$ActionBarPopupWindowLayout.d();
-        int i2 = 0;
-        while (true) {
-            oc0[] oc0VarArr = this.s;
-            if (i2 < oc0VarArr.length) {
-                oc0 oc0Var = oc0VarArr[i2];
-                String M0 = ue6.M0(oc0Var.b, oc0Var.a);
-                if (i2 == 0) {
-                    z2 = true;
-                } else {
-                    z2 = false;
+            for (int i3 = 0; i3 < t0.size(); i3++) {
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) t0.get(i3);
+                if (!tL_messages_stickerSet.documents.isEmpty()) {
+                    tL_emojiList2.document_id.add(Long.valueOf(tL_messages_stickerSet.documents.get(Math.abs(((int) Utilities.c.nextLong()) % tL_messages_stickerSet.documents.size())).id));
                 }
-                if (i2 == this.s.length - 1) {
-                    z3 = true;
-                } else {
-                    z3 = false;
-                }
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = actionBarPopupWindow$ActionBarPopupWindowLayout;
-                a8 c = r7.c(z2, z3, actionBarPopupWindow$ActionBarPopupWindowLayout2, oc0Var.c, M0, false, this.f);
-                c.setTag(Integer.valueOf(i2));
-                c.setOnClickListener(new t(this, oc0Var, (byte) 23));
-                i2++;
-                actionBarPopupWindow$ActionBarPopupWindowLayout = actionBarPopupWindow$ActionBarPopupWindowLayout2;
-            } else {
-                b(true);
-                return;
             }
         }
+        return tL_emojiList2;
     }
 
-    public final void b(final boolean z) {
-        TimeInterpolator timeInterpolator;
-        long j;
-        if (this.r == z) {
+    public final void b() {
+        if (this.y) {
             return;
         }
-        this.r = z;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        if (z) {
-            timeInterpolator = this.a;
-        } else {
-            timeInterpolator = q53.h;
+        int i = this.w + 1;
+        TLRPC.TL_emojiList tL_emojiList = this.n;
+        if (i > tL_emojiList.document_id.size() - 1) {
+            this.y = true;
+            return;
         }
-        ofFloat.setInterpolator(timeInterpolator);
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
-            public final nc0 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                byte b = r3;
-                boolean z2 = z;
-                nc0 nc0Var = this.b;
-                switch (b) {
-                    case 0:
-                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = nc0Var.d;
-                        yc ycVar = nc0Var.b;
-                        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                        if (!z2) {
-                            floatValue = 1.0f - floatValue;
-                        }
-                        float a = bze.a(floatValue, 0.0f, 1.0f);
-                        float f = (0.3f * floatValue) + 0.7f;
-                        ycVar.setScaleX(f);
-                        ycVar.setScaleY(f);
-                        ycVar.setAlpha(a);
-                        float f2 = 1.0f - floatValue;
-                        nc0Var.c.setTranslationY(gl.M(40.0f) * f2);
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((-gl.M(70.0f)) * f2);
-                        float f3 = (floatValue * 0.05f) + 0.95f;
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleX(f3);
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleY(f3);
-                        return;
-                    default:
-                        float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                        if (!z2) {
-                            floatValue2 = 1.0f - floatValue2;
-                        }
-                        nc0Var.w.setAlpha(floatValue2);
-                        nc0Var.invalidate();
-                        return;
-                }
-            }
-        });
-        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
-            public final nc0 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                byte b = r3;
-                boolean z2 = z;
-                nc0 nc0Var = this.b;
-                switch (b) {
-                    case 0:
-                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = nc0Var.d;
-                        yc ycVar = nc0Var.b;
-                        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                        if (!z2) {
-                            floatValue = 1.0f - floatValue;
-                        }
-                        float a = bze.a(floatValue, 0.0f, 1.0f);
-                        float f = (0.3f * floatValue) + 0.7f;
-                        ycVar.setScaleX(f);
-                        ycVar.setScaleY(f);
-                        ycVar.setAlpha(a);
-                        float f2 = 1.0f - floatValue;
-                        nc0Var.c.setTranslationY(gl.M(40.0f) * f2);
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((-gl.M(70.0f)) * f2);
-                        float f3 = (floatValue * 0.05f) + 0.95f;
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleX(f3);
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setScaleY(f3);
-                        return;
-                    default:
-                        float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                        if (!z2) {
-                            floatValue2 = 1.0f - floatValue2;
-                        }
-                        nc0Var.w.setAlpha(floatValue2);
-                        nc0Var.invalidate();
-                        return;
-                }
-            }
-        });
-        AnimatorSet animatorSet = this.n;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.n = animatorSet2;
-        if (z) {
-            j = 190;
-        } else {
-            j = 150;
-        }
-        animatorSet2.setDuration(j);
-        this.n.playTogether(ofFloat, ofFloat2);
-        this.n.addListener(new y7((byte) 4, this, z));
-        this.n.start();
+        dm dmVar = new dm(4, this.r, tL_emojiList.document_id.get(i).longValue());
+        this.b = dmVar;
+        dmVar.m = true;
+        dmVar.u();
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        fc0 fc0Var = this.c;
-        boolean z = fc0Var.c;
-        RadialProgress2 radialProgress2 = (RadialProgress2) fc0Var.e;
-        if (z && !TextUtils.isEmpty(this.y)) {
-            if (i == or7.Y1) {
-                if (TextUtils.equals((String) objArr[0], this.y)) {
-                    radialProgress2.o(true, 1.0f);
-                }
-            } else if (i == or7.X1 && TextUtils.equals((String) objArr[0], this.y)) {
-                radialProgress2.o(true, Math.min(1.0f, ((float) ((Long) objArr[1]).longValue()) / ((float) ((Long) objArr[2]).longValue())));
-            }
+    public final void dispatchDraw(Canvas canvas) {
+        af0 af0Var;
+        y45 y45Var = this.e;
+        if (y45Var != null) {
+            y45Var.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
         }
+        y45 y45Var2 = this.f;
+        if (y45Var2 != null) {
+            y45Var2.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        }
+        float f = this.x;
+        if (f == 1.0f) {
+            this.e.c.setAlpha(255);
+            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.e.c);
+            this.c.setAlpha(1.0f);
+            this.c.setScaleX(1.0f);
+            this.c.setScaleY(1.0f);
+            this.d.setAlpha(0.0f);
+        } else {
+            float interpolation = j63.f.getInterpolation(f);
+            this.e.c.setAlpha(255);
+            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.e.c);
+            this.f.c.setAlpha((int) (255.0f * interpolation));
+            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.f.c);
+            this.x += 0.064f;
+            float f2 = 1.0f - interpolation;
+            this.c.setAlpha(f2);
+            this.c.setScaleX(f2);
+            this.c.setScaleY(f2);
+            this.c.setPivotY(0.0f);
+            this.d.setAlpha(interpolation);
+            this.d.setScaleX(interpolation);
+            this.d.setScaleY(interpolation);
+            this.d.setPivotY(af0Var.getMeasuredHeight());
+            if (this.x > 1.0f) {
+                this.x = 1.0f;
+                this.e = this.f;
+                af0 af0Var2 = this.c;
+                this.c = this.d;
+                this.d = af0Var2;
+            }
+            invalidate();
+        }
+        super.dispatchDraw(canvas);
     }
 
-    @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        KeyEvent.DispatcherState keyDispatcherState;
-        if (keyEvent.getKeyCode() != 4 && keyEvent.getKeyCode() != 111) {
-            return super.dispatchKeyEvent(keyEvent);
-        }
-        if (getKeyDispatcherState() == null) {
-            return super.dispatchKeyEvent(keyEvent);
-        }
-        if (keyEvent.getAction() == 0 && keyEvent.getRepeatCount() == 0) {
-            KeyEvent.DispatcherState keyDispatcherState2 = getKeyDispatcherState();
-            if (keyDispatcherState2 != null) {
-                keyDispatcherState2.startTracking(keyEvent, this);
-            }
-            return true;
-        } else if (keyEvent.getAction() == 1 && (keyDispatcherState = getKeyDispatcherState()) != null && keyDispatcherState.isTracking(keyEvent) && !keyEvent.isCanceled()) {
-            b(false);
-            return true;
-        } else {
-            return super.dispatchKeyEvent(keyEvent);
-        }
+    public dm getAnimatedEmoji() {
+        return this.a;
+    }
+
+    public gc0 getBackgroundGradient() {
+        ?? obj = new Object();
+        int[] iArr = lc0.d0[this.s];
+        obj.c = iArr[0];
+        obj.d = iArr[1];
+        obj.e = iArr[2];
+        obj.f = iArr[3];
+        return obj;
     }
 
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        or7.f(dgc.t0).b(this, or7.Y1);
-        or7.f(dgc.t0).b(this, or7.X1);
+        ol.e3(this.E, 1000L);
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        or7.f(dgc.t0).n(this, or7.Y1);
-        or7.f(dgc.t0).n(this, or7.X1);
+        ol.r(this.E);
     }
 
     @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        if (i != 0 && i2 != 0 && this.r) {
-            this.w.setBackground(null);
-            gl.d3(new rz(this, (byte) 7));
-        }
-        fl0.d(this.h, this);
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.d;
-        if (actionBarPopupWindow$ActionBarPopupWindowLayout != null) {
-            actionBarPopupWindow$ActionBarPopupWindowLayout.invalidate();
-        }
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int top = this.h.getTop();
+        int i3 = (int) (top * 0.7f);
+        int i4 = (int) ((top - i3) * 0.7f);
+        ViewGroup.LayoutParams layoutParams = this.c.getLayoutParams();
+        this.c.getLayoutParams().height = i3;
+        layoutParams.width = i3;
+        ViewGroup.LayoutParams layoutParams2 = this.d.getLayoutParams();
+        this.d.getLayoutParams().height = i3;
+        layoutParams2.width = i3;
+        ((FrameLayout.LayoutParams) this.c.getLayoutParams()).topMargin = i4;
+        ((FrameLayout.LayoutParams) this.d.getLayoutParams()).topMargin = i4;
     }
 }

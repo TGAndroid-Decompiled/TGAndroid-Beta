@@ -1,37 +1,26 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.concurrent.CancellationException;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.FutureTask;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class gk7 extends FutureTask {
-    public final mx a;
+import android.util.SparseArray;
+public final class gk7 {
+    public final SparseArray a;
+    public tz3 b;
 
-    public gk7(mx mxVar, fk7 fk7Var) {
-        super(fk7Var);
-        this.a = mxVar;
+    public gk7(int i) {
+        this.a = new SparseArray(i);
     }
 
-    @Override
-    public final void done() {
-        mx mxVar = this.a;
-        AtomicBoolean atomicBoolean = mxVar.d;
-        try {
-            Object obj = get();
-            if (!atomicBoolean.get()) {
-                mxVar.b(obj);
-            }
-        } catch (InterruptedException e) {
-            Log.w("AsyncTask", e);
-        } catch (CancellationException unused) {
-            if (!atomicBoolean.get()) {
-                mxVar.b(null);
-            }
-        } catch (ExecutionException e2) {
-            nic.g("An error occurred while executing doInBackground()", e2.getCause());
-        } catch (Throwable th) {
-            nic.g("An error occurred while executing doInBackground()", th);
+    public final void a(tz3 tz3Var, int i, int i2) {
+        int a = tz3Var.a(i);
+        SparseArray sparseArray = this.a;
+        gk7 gk7Var = (gk7) sparseArray.get(a);
+        if (gk7Var == null) {
+            gk7Var = new gk7(1);
+            sparseArray.put(tz3Var.a(i), gk7Var);
+        }
+        if (i2 > i) {
+            gk7Var.a(tz3Var, i + 1, i2);
+        } else {
+            gk7Var.b = tz3Var;
         }
     }
 }

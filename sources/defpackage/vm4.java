@@ -1,8 +1,23 @@
 package defpackage;
-public final class vm4 {
-    public float a;
 
-    public vm4(float f) {
-        this.a = f;
+import java.util.List;
+public final class vm4 extends th0 {
+    @Override
+    public final int d() {
+        return 0;
+    }
+
+    @Override
+    public final int o() {
+        return 0;
+    }
+
+    @Override
+    public final Object r() {
+        return null;
+    }
+
+    @Override
+    public final void b(long j, long j2, long j3, List list, fq6[] fq6VarArr) {
     }
 }

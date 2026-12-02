@@ -1,17 +1,10 @@
 package defpackage;
-public final class xqe implements hv7 {
-    public static final xqe a = new Object();
 
-    static {
-        psb.z(psb.r(vud.class, new ntd(1)));
-    }
+import android.text.InputFilter;
+public abstract class xqe {
+    public abstract InputFilter[] a(InputFilter[] inputFilterArr);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    public abstract void b(boolean z);
+
+    public abstract void c(boolean z);
 }

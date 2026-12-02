@@ -1,174 +1,52 @@
 package defpackage;
 
-import android.os.Looper;
-import android.util.SparseIntArray;
-import com.google.android.gms.cast.MediaInfo;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import j$.util.DesugarCollections;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-public final class fx6 {
-    public long b;
-    public final pe9 c;
-    public final llf f;
-    public BasePendingResult k;
-    public BasePendingResult l;
-    public final Set m = DesugarCollections.synchronizedSet(new HashSet());
-    public final oh6 a = new oh6("MediaQueue", null);
-    public ArrayList d = new ArrayList();
-    public final SparseIntArray e = new SparseIntArray();
-    public final ArrayList g = new ArrayList();
-    public final ArrayDeque h = new ArrayDeque(20);
-    public final vd9 i = new vd9(Looper.getMainLooper(), (byte) 3);
-    public final ey3 j = new ey3(this, (byte) 4);
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class fx6 extends c4 {
+    public final long a;
+    public final long b;
+    public final boolean c;
+    public final boolean d;
+    public static final ji6 e = new ji6("MediaLiveSeekableRange", null);
+    public static final Parcelable.Creator<fx6> CREATOR = new srd((byte) 1);
 
-    public fx6(pe9 pe9Var) {
-        this.c = pe9Var;
-        pe9Var.p(new klf(this, (byte) 1));
-        this.f = new llf(this);
-        this.b = d();
-        c();
+    public fx6(long j, long j2, boolean z, boolean z2) {
+        this.a = Math.max(j, 0L);
+        this.b = Math.max(j2, 0L);
+        this.c = z;
+        this.d = z2;
     }
 
-    public static void a(fx6 fx6Var) {
-        SparseIntArray sparseIntArray = fx6Var.e;
-        sparseIntArray.clear();
-        for (int i = 0; i < fx6Var.d.size(); i++) {
-            sparseIntArray.put(((Integer) fx6Var.d.get(i)).intValue(), i);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof fx6)) {
+            return false;
+        }
+        fx6 fx6Var = (fx6) obj;
+        if (this.a == fx6Var.a && this.b == fx6Var.b && this.c == fx6Var.c && this.d == fx6Var.d) {
+            return true;
+        }
+        return false;
     }
 
-    public final void b() {
-        h();
-        this.d.clear();
-        this.e.clear();
-        this.f.evictAll();
-        this.g.clear();
-        this.i.removeCallbacks(this.j);
-        this.h.clear();
-        BasePendingResult basePendingResult = this.l;
-        if (basePendingResult != null) {
-            basePendingResult.c();
-            this.l = null;
-        }
-        BasePendingResult basePendingResult2 = this.k;
-        if (basePendingResult2 != null) {
-            basePendingResult2.c();
-            this.k = null;
-        }
-        f();
-        e();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Long.valueOf(this.b), Boolean.valueOf(this.c), Boolean.valueOf(this.d)});
     }
 
-    public final void c() {
-        BasePendingResult basePendingResult;
-        BasePendingResult basePendingResult2;
-        x1f.e("Must be called from the main thread.");
-        if (this.b != 0 && (basePendingResult = this.l) == null) {
-            if (basePendingResult != null) {
-                basePendingResult.c();
-                this.l = null;
-            }
-            BasePendingResult basePendingResult3 = this.k;
-            if (basePendingResult3 != null) {
-                basePendingResult3.c();
-                this.k = null;
-            }
-            pe9 pe9Var = this.c;
-            pe9Var.getClass();
-            x1f.e("Must be called from the main thread.");
-            if (!pe9Var.w()) {
-                basePendingResult2 = pe9.t();
-            } else {
-                jgd jgdVar = new jgd(pe9Var);
-                pe9.x(jgdVar);
-                basePendingResult2 = jgdVar;
-            }
-            this.l = basePendingResult2;
-            basePendingResult2.i(new tff(this, (byte) 0));
-        }
-    }
-
-    public final long d() {
-        int i;
-        m37 e = this.c.e();
-        if (e != null) {
-            MediaInfo mediaInfo = e.a;
-            if (mediaInfo == null) {
-                i = -1;
-            } else {
-                i = mediaInfo.b;
-            }
-            int i2 = e.e;
-            int i3 = e.f;
-            int i4 = e.x;
-            if (i2 == 1) {
-                if (i3 != 1) {
-                    if (i3 != 2) {
-                        if (i3 != 3) {
-                            return 0L;
-                        }
-                    } else if (i != 2) {
-                        return 0L;
-                    }
-                }
-                if (i4 == 0) {
-                    return 0L;
-                }
-            }
-            return e.b;
-        }
-        return 0L;
-    }
-
-    public final void e() {
-        synchronized (this.m) {
-            Iterator it = this.m.iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    throw null;
-                }
-                throw new ClassCastException();
-            }
-        }
-    }
-
-    public final void f() {
-        synchronized (this.m) {
-            Iterator it = this.m.iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    throw null;
-                }
-                throw new ClassCastException();
-            }
-        }
-    }
-
-    public final void g() {
-        synchronized (this.m) {
-            Iterator it = this.m.iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    throw null;
-                }
-                throw new ClassCastException();
-            }
-        }
-    }
-
-    public final void h() {
-        synchronized (this.m) {
-            Iterator it = this.m.iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    throw null;
-                }
-                throw new ClassCastException();
-            }
-        }
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 2, 8);
+        parcel.writeLong(this.a);
+        w4f.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        w4f.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        w4f.q(parcel, 5, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        w4f.s(parcel, r);
     }
 }

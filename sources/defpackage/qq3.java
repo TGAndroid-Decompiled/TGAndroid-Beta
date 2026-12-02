@@ -1,42 +1,46 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class qq3 extends TLRPC.TL_document {
-    public final TLRPC.ThemeSettings a;
-    public final TLRPC.Document b;
-    public final dtb c;
-    public final ctb d;
+import java.io.EOFException;
+public final class qq3 implements v7c {
+    public final byte[] a = new byte[4096];
 
-    public qq3(TLRPC.ThemeSettings themeSettings) {
-        this.a = themeSettings;
-        dtb O0 = etb.O0(etb.q0(themeSettings));
-        this.c = O0;
-        O0.getClass();
-        ctb ctbVar = new ctb();
-        dtb.g(ctbVar, themeSettings);
-        ctbVar.b = O0;
-        this.d = ctbVar;
-        TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
-        if (wallPaper instanceof TLRPC.TL_wallPaper) {
-            TLRPC.Document document = ((TLRPC.TL_wallPaper) wallPaper).document;
-            this.b = document;
-            this.id = document.id;
-            this.access_hash = document.access_hash;
-            this.file_reference = document.file_reference;
-            this.user_id = document.user_id;
-            this.date = document.date;
-            this.file_name = document.file_name;
-            this.mime_type = document.mime_type;
-            this.size = document.size;
-            this.thumbs = document.thumbs;
-            this.version = document.version;
-            this.dc_id = document.dc_id;
-            this.key = document.key;
-            this.iv = document.iv;
-            this.attributes = document.attributes;
-            return;
+    @Override
+    public final void b(d38 d38Var, int i, int i2) {
+        d38Var.O(i);
+    }
+
+    @Override
+    public final int c(y83 y83Var, int i, boolean z) {
+        byte[] bArr = this.a;
+        int read = y83Var.read(bArr, 0, Math.min(bArr.length, i));
+        if (read == -1) {
+            if (z) {
+                return -1;
+            }
+            throw new EOFException();
         }
-        this.id = -2147483648L;
-        this.dc_id = Integer.MIN_VALUE;
+        return read;
+    }
+
+    @Override
+    public final void e(int i, d38 d38Var) {
+        utb.b(this, d38Var, i);
+    }
+
+    @Override
+    public final int f(y83 y83Var, int i, boolean z) {
+        return c(y83Var, i, z);
+    }
+
+    @Override
+    public final void d(long j) {
+    }
+
+    @Override
+    public final void g(dr4 dr4Var) {
+    }
+
+    @Override
+    public final void a(long j, int i, int i2, int i3, u7c u7cVar) {
     }
 }

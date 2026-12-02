@@ -1,52 +1,46 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import java.util.WeakHashMap;
-public final class po implements Runnable {
-    public final byte a;
-    public final ap b;
+import android.os.Build;
+public class po extends qo {
+    public final byte d;
 
-    public po(ap apVar, byte b) {
-        this.a = b;
-        this.b = apVar;
+    public po(String str, String str2, byte b) {
+        super(str, str2);
+        this.d = b;
     }
 
     @Override
-    public final void run() {
-        ViewGroup viewGroup;
-        byte b = this.a;
-        ap apVar = this.b;
-        switch (b) {
+    public final boolean a() {
+        switch (this.d) {
             case 0:
-                if ((apVar.j0 & 1) != 0) {
-                    apVar.j(0);
+                return true;
+            case 1:
+                if (Build.VERSION.SDK_INT >= 24) {
+                    return true;
                 }
-                if ((apVar.j0 & 4096) != 0) {
-                    apVar.j(108);
+                return false;
+            case 2:
+                return false;
+            case 3:
+                if (Build.VERSION.SDK_INT >= 26) {
+                    return true;
                 }
-                apVar.i0 = false;
-                apVar.j0 = 0;
-                return;
+                return false;
+            case 4:
+                if (Build.VERSION.SDK_INT >= 27) {
+                    return true;
+                }
+                return false;
+            case 5:
+                if (Build.VERSION.SDK_INT >= 28) {
+                    return true;
+                }
+                return false;
             default:
-                apVar.F.showAtLocation(apVar.E, 55, 0, 0);
-                goc gocVar = apVar.H;
-                if (gocVar != null) {
-                    gocVar.b();
+                if (Build.VERSION.SDK_INT >= 29) {
+                    return true;
                 }
-                if (apVar.J && (viewGroup = apVar.K) != null) {
-                    WeakHashMap weakHashMap = pmc.a;
-                    if (viewGroup.isLaidOut()) {
-                        apVar.E.setAlpha(0.0f);
-                        goc a = pmc.a(apVar.E);
-                        a.a(1.0f);
-                        apVar.H = a;
-                        a.d(new qo(this, (byte) 0));
-                        return;
-                    }
-                }
-                apVar.E.setAlpha(1.0f);
-                apVar.E.setVisibility(0);
-                return;
+                return false;
         }
     }
 }

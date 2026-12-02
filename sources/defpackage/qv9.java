@@ -1,12 +1,32 @@
 package defpackage;
+public final class qv9 implements Runnable {
+    public final byte a;
+    public final int[] b;
+    public final Runnable c;
 
-import android.view.View;
-public final class qv9 extends wl0 {
+    public qv9(int[] iArr, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = iArr;
+        this.c = runnable;
+    }
+
     @Override
-    public final ul0 c(View view, ml0 ml0Var, boolean z) {
-        ul0 c = super.c(view, ml0Var, z);
-        c.P = new w15(gl.O(1.1f), (Math.round(68.85f) << 24) | 16777215, gl.O(1.05f), (Math.round(58.65f) << 24) | 16777215, gl.O(1.15f), -16777216, 0.02f, 0.03f, 0.33f, 3.8f);
-        c.invalidateSelf();
-        return c;
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        int[] iArr = this.b;
+        switch (b) {
+            case 0:
+                ol.d3(new qv9(iArr, runnable, (byte) 1));
+                return;
+            default:
+                int i = iArr[0] - 1;
+                iArr[0] = i;
+                if (i == 0 && runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+        }
     }
 }

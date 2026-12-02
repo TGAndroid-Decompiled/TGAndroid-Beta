@@ -1,4 +1,10 @@
 package defpackage;
-public abstract class mx9 {
-    public static final yn a = new yn("SafetyNet.API", new ru5((byte) 21), new Object());
+public final class mx9 {
+    public final String a;
+    public final String b;
+
+    public mx9(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
 }

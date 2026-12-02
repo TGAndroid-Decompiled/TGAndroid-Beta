@@ -1,33 +1,50 @@
 package defpackage;
-public final class di0 {
-    public static final String b;
-    public static final String c;
-    public static final di0 d;
-    public static final di0 e;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.Objects;
+import java.util.Arrays;
+public final class di0 extends c4 {
+    public static final Parcelable.Creator<di0> CREATOR = new kcd((byte) 21);
     public final boolean a;
+    public final byte[] b;
+    public final String c;
 
-    static {
-        z31 z31Var = jqb.c;
-        b = "\u200e";
-        c = "\u200f";
-        d = new di0(false);
-        e = new di0(true);
-    }
-
-    public di0(boolean z) {
-        z31 z31Var = jqb.a;
+    public di0(boolean z, byte[] bArr, String str) {
+        if (z) {
+            v2f.h(bArr);
+            v2f.h(str);
+        }
         this.a = z;
+        this.b = bArr;
+        this.c = str;
     }
 
-    public static int a(java.lang.CharSequence r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.di0.a(java.lang.CharSequence):int");
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof di0)) {
+            return false;
+        }
+        di0 di0Var = (di0) obj;
+        if (this.a == di0Var.a && Arrays.equals(this.b, di0Var.b) && Objects.equals(this.c, di0Var.c)) {
+            return true;
+        }
+        return false;
     }
 
-    public static int b(java.lang.CharSequence r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.di0.b(java.lang.CharSequence):int");
+    public final int hashCode() {
+        return Arrays.hashCode(this.b) + (Objects.hash(Boolean.valueOf(this.a), this.c) * 31);
     }
 
-    public final android.text.SpannableStringBuilder c(java.lang.CharSequence r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.di0.c(java.lang.CharSequence):android.text.SpannableStringBuilder");
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        w4f.c(parcel, 2, this.b);
+        w4f.l(parcel, 3, this.c);
+        w4f.s(parcel, r);
     }
 }

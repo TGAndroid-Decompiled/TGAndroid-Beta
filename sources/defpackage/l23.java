@@ -1,176 +1,170 @@
 package defpackage;
 
-import android.content.Context;
 import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
-import java.util.ArrayList;
+import java.util.TreeSet;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class l23 extends zy0 {
-    public final bz5 O1;
-    public final ArrayList P1;
-    public final boolean Q1;
-    public final boolean R1;
-    public final boolean S1;
-    public boolean T1;
-    public TLRPC.Peer U1;
-    public TLRPC.InputPeer V1;
-    public final e W1;
-    public final long X1;
+import org.telegram.tgnet.tl.TL_bots;
+public final class l23 implements Runnable {
+    public final int E;
+    public final ge F;
+    public final ky0 G;
+    public final boolean[] a;
+    public final int[] b;
+    public final et6 c;
+    public final String[] d;
+    public final a61 e;
+    public final bw3 f;
+    public final TreeSet h;
+    public final dx2 n;
+    public final grb r;
+    public final stb s;
+    public final int[] w;
+    public final Runnable[] x;
+    public final int[] y;
 
-    public l23(e eVar, ArrayList arrayList, long j, bz5 bz5Var) {
-        super(eVar, false);
-        boolean z;
-        String a0;
-        boolean z2;
-        String a02;
-        TLRPC.Chat M0 = fg7.s1(this.a).M0(Long.valueOf(-j));
-        this.W1 = eVar;
-        this.X1 = j;
-        this.q1 = 0.26f;
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        this.P1 = arrayList2;
-        this.O1 = bz5Var;
-        boolean W = ae2.W(M0);
-        this.S1 = W;
-        this.U1 = (TLRPC.Peer) arrayList2.get(0);
-        if (arrayList2.size() > 1) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.Q1 = z;
-        this.R1 = ae2.w(14, M0);
-        Context context = this.b.getContext();
-        this.b.addView(new sb((byte) 10, context, this), vxe.d(-1, 120.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        textView.setGravity(17);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setSingleLine(true);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(gl.o());
-        if (W) {
-            a0 = ue6.a0(null, null, 2131743094, new Object[0]);
-        } else {
-            a0 = ue6.a0(null, null, 2131742963, new Object[0]);
-        }
-        textView.setText(a0);
-        cub.X(textView, etb.Ji, null);
-        int M = gl.M(8.0f);
-        int i = etb.Fi;
-        int w0 = etb.w0(null, i, false);
-        int i2 = etb.d6;
-        int o = yn2.o(etb.w0(null, i2, false), 120);
-        rf0 i0 = etb.i0(M, M, M, M, w0, o, o);
-        ytb M2 = cub.M(i);
-        ytb g = cub.g(i2, 120);
-        textView.setBackground(i0);
-        cub.j(textView, i0, M2, g, null);
-        this.b.addView(textView, vxe.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 60.0f));
-        TextView textView2 = new TextView(context);
-        textView2.setGravity(17);
-        textView2.setEllipsize(truncateAt);
-        textView2.setSingleLine(true);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTypeface(gl.o());
-        if (W) {
-            z2 = false;
-            a02 = ue6.a0(null, null, 2131743101, new Object[0]);
-        } else {
-            z2 = false;
-            a02 = ue6.a0(null, null, 2131742980, new Object[0]);
-        }
-        textView2.setText(a02);
-        textView2.setLetterSpacing(0.025f);
-        cub.X(textView2, i, null);
-        int M3 = gl.M(8.0f);
-        int o2 = yn2.o(etb.w0(null, i, z2), 120);
-        rf0 i02 = etb.i0(M3, M3, M3, M3, 0, o2, o2);
-        ytb g2 = cub.g(i, 120);
-        textView2.setBackground(i02);
-        cub.j(textView2, i02, null, g2, null);
-        this.b.addView(textView2, vxe.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 6.0f));
-        textView.setOnClickListener(new View.OnClickListener(this) {
-            public final l23 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                l23 l23Var = this.b;
-                switch (b) {
-                    case 0:
-                        l23Var.V1 = fg7.s1(l23Var.a).j1(z77.B1(l23Var.U1));
-                        l23Var.dismiss();
-                        return;
-                    default:
-                        l23Var.V1 = fg7.s1(l23Var.a).j1(z77.B1(l23Var.U1));
-                        l23Var.T1 = true;
-                        l23Var.dismiss();
-                        return;
-                }
-            }
-        });
-        textView2.setOnClickListener(new View.OnClickListener(this) {
-            public final l23 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r2;
-                l23 l23Var = this.b;
-                switch (b) {
-                    case 0:
-                        l23Var.V1 = fg7.s1(l23Var.a).j1(z77.B1(l23Var.U1));
-                        l23Var.dismiss();
-                        return;
-                    default:
-                        l23Var.V1 = fg7.s1(l23Var.a).j1(z77.B1(l23Var.U1));
-                        l23Var.T1 = true;
-                        l23Var.dismiss();
-                        return;
-                }
-            }
-        });
-        ub9 ub9Var = this.j1;
-        int i3 = this.s0;
-        ub9Var.setPadding(i3, 0, i3, gl.M(120.0f));
-        this.j1.setOnItemClickListener(new u(this, (byte) 18));
-        G();
-        R0();
+    public l23(boolean[] zArr, int[] iArr, et6 et6Var, String[] strArr, a61 a61Var, bw3 bw3Var, TreeSet treeSet, dx2 dx2Var, grb grbVar, stb stbVar, int[] iArr2, Runnable[] runnableArr, int[] iArr3, int i, ge geVar, ky0 ky0Var) {
+        this.a = zArr;
+        this.b = iArr;
+        this.c = et6Var;
+        this.d = strArr;
+        this.e = a61Var;
+        this.f = bw3Var;
+        this.h = treeSet;
+        this.n = dx2Var;
+        this.r = grbVar;
+        this.s = stbVar;
+        this.w = iArr2;
+        this.x = runnableArr;
+        this.y = iArr3;
+        this.E = i;
+        this.F = geVar;
+        this.G = ky0Var;
     }
 
     @Override
-    public final tb9 B0(ub9 ub9Var) {
-        return new k23(this);
-    }
-
-    @Override
-    public final CharSequence E0() {
-        if (this.S1) {
-            return ue6.M0(2131744547, null);
-        }
-        return ue6.M0(2131744544, null);
-    }
-
-    @Override
-    public final void F() {
-        super.F();
-        TLRPC.InputPeer inputPeer = this.V1;
-        if (inputPeer != null) {
-            boolean z = true;
-            if (this.P1.size() <= 1) {
-                z = false;
+    public final void run() {
+        int i;
+        final boolean[] zArr = this.a;
+        if (!zArr[0] && this.b[0] < 0) {
+            this.c.run();
+            final String[] strArr = this.d;
+            strArr[0] = null;
+            final a61 a61Var = this.e;
+            a61Var.setLoading(false);
+            a61Var.setEnabled(false);
+            String charSequence = this.f.getText().toString();
+            StringBuilder r = jg4.r(charSequence);
+            String str = "bot";
+            boolean a = p23.a(charSequence, "bot");
+            final TreeSet treeSet = this.h;
+            r.append((a || p23.c(charSequence, treeSet) != null) ? "" : "");
+            final String sb = r.toString();
+            boolean isEmpty = TextUtils.isEmpty(charSequence);
+            final dx2 dx2Var = this.n;
+            if (isEmpty) {
+                dx2Var.run();
+                return;
             }
-            this.O1.a(inputPeer, z, this.T1, false);
+            int length = sb.length();
+            final grb grbVar = this.r;
+            final stb stbVar = this.s;
+            if (length >= 4 && sb.length() <= 32) {
+                grbVar.setText(pf6.M0(2131743307, null));
+                vub.X(grbVar.getTextView(), xtb.B6, stbVar);
+                final int[] iArr = this.w;
+                final int i2 = iArr[0];
+                final Runnable[] runnableArr = this.x;
+                final int[] iArr2 = this.y;
+                final int i3 = this.E;
+                final ge geVar = this.F;
+                final ky0 ky0Var = this.G;
+                Runnable runnable = new Runnable() {
+                    @Override
+                    public final void run() {
+                        runnableArr[0] = null;
+                        final boolean[] zArr2 = zArr;
+                        if (!zArr2[0]) {
+                            final int[] iArr3 = iArr;
+                            int i4 = iArr3[0];
+                            final int i5 = i2;
+                            if (i5 == i4) {
+                                TL_bots.checkUsername checkusername = new TL_bots.checkUsername();
+                                final String str2 = sb;
+                                checkusername.username = str2;
+                                final int i6 = i3;
+                                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i6);
+                                pc pcVar = new pc((byte) 0);
+                                final int[] iArr4 = iArr2;
+                                final String[] strArr2 = strArr;
+                                final a61 a61Var2 = a61Var;
+                                final dx2 dx2Var2 = dx2Var;
+                                final TreeSet treeSet2 = treeSet;
+                                final ge geVar2 = geVar;
+                                final stb stbVar2 = stbVar;
+                                final grb grbVar2 = grbVar;
+                                final ky0 ky0Var2 = ky0Var;
+                                iArr4[0] = connectionsManager.sendRequestTyped(checkusername, pcVar, new jic() {
+                                    @Override
+                                    public final void a(Object obj, Object obj2) {
+                                        String str3;
+                                        CharSequence M0;
+                                        TLRPC.Bool bool = (TLRPC.Bool) obj;
+                                        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                                        if (!zArr2[0]) {
+                                            if (i5 == iArr3[0]) {
+                                                iArr4[0] = -1;
+                                                boolean z = bool instanceof TLRPC.TL_boolTrue;
+                                                String str4 = str2;
+                                                a61 a61Var3 = a61Var2;
+                                                if (z) {
+                                                    strArr2[0] = str4;
+                                                    a61Var3.setEnabled(true);
+                                                    dx2Var2.run();
+                                                    return;
+                                                }
+                                                if (tL_error == null) {
+                                                    str3 = "USERNAME_OCCUPIED";
+                                                } else {
+                                                    str3 = tL_error.text;
+                                                }
+                                                String str5 = str3;
+                                                int i7 = i6;
+                                                TreeSet treeSet3 = treeSet2;
+                                                ge geVar3 = geVar2;
+                                                stb stbVar3 = stbVar2;
+                                                CharSequence d = p23.d(i7, str4, treeSet3, str5, geVar3, stbVar3);
+                                                if (d != null) {
+                                                    M0 = d;
+                                                } else {
+                                                    M0 = pf6.M0(2131751684, null);
+                                                }
+                                                grb grbVar3 = grbVar2;
+                                                grbVar3.setText(M0);
+                                                vub.X(grbVar3.getTextView(), xtb.q7, stbVar3);
+                                                if (d == null && tL_error != null) {
+                                                    a61Var3.setEnabled(true);
+                                                    op8.u(ky0Var2.E, stbVar3, tL_error, false);
+                                                }
+                                            }
+                                        }
+                                    }
+                                });
+                            }
+                        }
+                    }
+                };
+                runnableArr[0] = runnable;
+                ol.e3(runnable, 300L);
+                return;
+            }
+            if (sb.length() < 4) {
+                i = 2131743295;
+            } else {
+                i = 2131743296;
+            }
+            grbVar.setText(pf6.M0(i, null));
+            vub.X(grbVar.getTextView(), xtb.q7, stbVar);
         }
     }
 }

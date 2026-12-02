@@ -1,167 +1,146 @@
 package defpackage;
 
-import android.app.Activity;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.UserInfoActivity;
-public final class xn0 implements RequestDelegate {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+public final class xn0 extends woc {
+    private final Path W;
+    public final Paint a0;
+    public boolean b0;
+    public boolean c0;
+    public final boolean d0;
+    public final e8a e0;
+    public final stb f0;
+    public final xo0 g0;
+    public final ao0 h0;
 
-    public xn0(pt8 pt8Var, ri0 ri0Var, ohc ohcVar, Activity activity, TLRPC.InputStorePaymentPurpose inputStorePaymentPurpose, List list, byte b) {
-        this.a = b;
-        this.e = pt8Var;
-        this.c = ri0Var;
-        this.f = ohcVar;
-        this.d = activity;
-        this.g = inputStorePaymentPurpose;
-        this.b = list;
+    public xn0(ao0 ao0Var, Context context, e8a e8aVar, stb stbVar, xo0 xo0Var) {
+        super(context, null);
+        this.h0 = ao0Var;
+        this.e0 = e8aVar;
+        this.f0 = stbVar;
+        this.g0 = xo0Var;
+        this.W = new Path();
+        this.a0 = new Paint(1);
+        this.d0 = ol.P1();
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.g;
-        Object obj2 = this.d;
-        Object obj3 = this.f;
-        Object obj4 = this.c;
-        Object obj5 = this.b;
-        Object obj6 = this.e;
-        switch (b) {
-            case 0:
-                gl.d3(new yn0(tL_error, (eo0) obj6, tLObject, (List) obj5, (ri0) obj4, (eo0) obj3, (e) obj2, (TLRPC.TL_inputStorePaymentPremiumGiveaway) obj, (byte) 0));
-                return;
-            case 1:
-                gl.d3(new yn0(tL_error, (vhc) obj6, tLObject, (List) obj5, (ri0) obj4, (vhc) obj3, (e) obj2, (TLRPC.TL_inputStorePaymentPremiumGiftCode) obj, (byte) 1));
-                return;
-            case 2:
-                fg7 fg7Var = (fg7) obj6;
-                Activity activity = (Activity) obj5;
-                hd hdVar = (hd) obj4;
-                mi7 mi7Var = (mi7) obj3;
-                e eVar = (e) obj2;
-                TLRPC.TL_channels_convertToGigagroup tL_channels_convertToGigagroup = (TLRPC.TL_channels_convertToGigagroup) obj;
-                fg7Var.getClass();
-                if (tL_error == null) {
-                    if (activity != null) {
-                        gl.d3(new re7(activity, hdVar, (byte) 0));
-                    }
-                    fg7Var.Y3((TLRPC.Updates) tLObject, false);
-                    gl.d3(new te(mi7Var, (byte) 2));
-                    return;
+    public final boolean c(MotionEvent motionEvent) {
+        if (this.h0.h1.getCurrentPosition() == 1) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        int i;
+        int i2;
+        float f;
+        ao0 ao0Var = this.h0;
+        xn0 xn0Var = ao0Var.h1;
+        int v0 = xtb.v0(xtb.h5, this.f0);
+        Paint paint = this.a0;
+        paint.setColor(v0);
+        if (this.b0) {
+            int i3 = -ol.M(16.0f);
+            xo0 xo0Var = this.g0;
+            int i4 = xo0Var.j2;
+            if (xo0Var.k1.getVisibility() == 0) {
+                i = ol.M(16.0f) + ol.m;
+            } else {
+                i = 0;
+            }
+            int M = ol.M(10.0f) + Math.max(i3, i4 - i);
+            e8a e8aVar = this.e0;
+            int i5 = e8aVar.k2;
+            if (e8aVar.d2.c == 1.0f) {
+                i2 = ol.m;
+            } else {
+                i2 = 0;
+            }
+            int max = Math.max(0, i5 - i2);
+            float abs = Math.abs(M - max);
+            if (xn0Var.getCurrentPosition() == 0) {
+                float positionAnimated = xn0Var.getPositionAnimated() * abs;
+                if (M < max) {
+                    f = M + positionAnimated;
+                } else {
+                    f = M - positionAnimated;
                 }
-                gl.d3(new ce7(fg7Var, mi7Var, activity, hdVar, tL_error, eVar, tL_channels_convertToGigagroup, (byte) 1));
-                return;
-            case 3:
-                qq7 qq7Var = (qq7) obj6;
-                qq7Var.getClass();
-                gl.d3(new yn0((Object) qq7Var, tL_error, (TLObject) obj5, tLObject, (Object) ((dn1) obj4), (Object) ((String) obj3), (Object) ((ConnectionsManager) obj2), (Object) ((pt1) obj), (byte) 8));
-                return;
-            case 4:
-                gl.d3(new yn0(tLObject, (pt8) obj6, (ri0) obj4, (ohc) ((wx4) obj3), (Activity) obj2, (TLRPC.InputStorePaymentPurpose) ((TLRPC.TL_inputStorePaymentStarsGift) obj), (List) obj5, tL_error, (byte) 9));
-                return;
-            case 5:
-                gl.d3(new yn0(tLObject, (pt8) obj6, (ri0) obj4, (ohc) ((tf2) obj3), (Activity) obj2, (TLRPC.InputStorePaymentPurpose) ((TLRPC.TL_inputStorePaymentStarsGiveaway) obj), (List) obj5, tL_error, (byte) 10));
-                return;
-            case 6:
-                final gac gacVar = (gac) obj6;
-                final TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj5;
-                final String str = (String) obj4;
-                final eac eacVar = (eac) obj3;
-                final ht htVar = (ht) obj2;
-                TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
-                gacVar.getClass();
-                if (tLObject instanceof TLRPC.TL_messages_translateResult) {
-                    ArrayList<TLRPC.TL_textWithEntities> arrayList = ((TLRPC.TL_messages_translateResult) tLObject).result;
-                    if (arrayList.size() <= 0) {
-                        gl.d3(new Runnable() {
-                            @Override
-                            public final void run() {
-                                byte b2 = r6;
-                                ht htVar2 = htVar;
-                                eac eacVar2 = eacVar;
-                                String str2 = str;
-                                TL_stories.StoryItem storyItem2 = storyItem;
-                                gac gacVar2 = gacVar;
-                                gacVar2.getClass();
-                                switch (b2) {
-                                    case 0:
-                                        storyItem2.translatedLng = str2;
-                                        storyItem2.translatedText = null;
-                                        gacVar2.getMessagesController().O1().k.h(storyItem2.dialogId, storyItem2);
-                                        gacVar2.K.remove(eacVar2);
-                                        htVar2.run();
-                                        return;
-                                    default:
-                                        storyItem2.translatedLng = str2;
-                                        storyItem2.translatedText = null;
-                                        gacVar2.getMessagesController().O1().k.h(storyItem2.dialogId, storyItem2);
-                                        gacVar2.K.remove(eacVar2);
-                                        htVar2.run();
-                                        return;
-                                }
-                            }
-                        });
-                        return;
-                    } else {
-                        gl.d3(new ce7(gacVar, storyItem, str, tL_textWithEntities, arrayList.get(0), eacVar, htVar, (byte) 22));
-                        return;
-                    }
+            } else {
+                float positionAnimated2 = (1.0f - xn0Var.getPositionAnimated()) * abs;
+                if (max < M) {
+                    f = max + positionAnimated2;
+                } else {
+                    f = max - positionAnimated2;
                 }
-                gl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r6;
-                        ht htVar2 = htVar;
-                        eac eacVar2 = eacVar;
-                        String str2 = str;
-                        TL_stories.StoryItem storyItem2 = storyItem;
-                        gac gacVar2 = gacVar;
-                        gacVar2.getClass();
-                        switch (b2) {
-                            case 0:
-                                storyItem2.translatedLng = str2;
-                                storyItem2.translatedText = null;
-                                gacVar2.getMessagesController().O1().k.h(storyItem2.dialogId, storyItem2);
-                                gacVar2.K.remove(eacVar2);
-                                htVar2.run();
-                                return;
-                            default:
-                                storyItem2.translatedLng = str2;
-                                storyItem2.translatedText = null;
-                                gacVar2.getMessagesController().O1().k.h(storyItem2.dialogId, storyItem2);
-                                gacVar2.K.remove(eacVar2);
-                                htVar2.run();
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                gl.d3(new yn0((Object) ((UserInfoActivity) obj6), tL_error, (TLObject) obj5, (TLObject) ((TL_account.TL_birthday) obj4), (Object) ((TLRPC.UserFull) obj3), (Object) tLObject, (Object) ((int[]) obj2), (Object) ((ArrayList) obj), (byte) 11));
-                return;
+            }
+            int i6 = (int) f;
+            float M2 = ol.M(14.0f);
+            RectF rectF = ol.P;
+            rectF.set(0.0f, i6, getWidth(), ol.M(8.0f) + getHeight());
+            canvas.drawRoundRect(rectF, M2, M2, paint);
+            canvas.save();
+            this.W.rewind();
+            this.W.addRoundRect(rectF, M2, M2, Path.Direction.CW);
+            canvas.clipPath(this.W);
+            super.dispatchDraw(canvas);
+            canvas.restore();
+            return;
+        }
+        if (this.d0 || ao0Var.j1) {
+            canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public final float getAvailableTranslationX() {
+        if (!this.d0 && !this.h0.j1) {
+            return super.getAvailableTranslationX();
+        }
+        return getMeasuredWidth();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        boolean z2 = this.c0;
+        boolean z3 = this.h0.d;
+        if (z2 != z3) {
+            this.c0 = z3;
+            if (z3) {
+                this.e0.Z0(true);
+            }
         }
     }
 
-    public xn0(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.b = obj2;
-        this.c = obj3;
-        this.f = obj4;
-        this.d = obj5;
-        this.g = obj6;
+    @Override
+    public final void t() {
+        this.b0 = false;
+        this.h0.h1.invalidate();
+    }
+
+    @Override
+    public final void v(boolean z) {
+        ao0 ao0Var = this.h0;
+        xn0 xn0Var = ao0Var.h1;
+        float positionAnimated = xn0Var.getPositionAnimated();
+        if (positionAnimated > 0.0f && positionAnimated < 1.0f) {
+            if (!this.b0) {
+                this.b0 = true;
+                if (ao0Var.d) {
+                    ol.u1(ao0Var.i1.b);
+                }
+            }
+        } else {
+            this.b0 = false;
+        }
+        xn0Var.invalidate();
     }
 }

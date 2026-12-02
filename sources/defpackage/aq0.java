@@ -1,61 +1,61 @@
 package defpackage;
 
-import android.text.style.ClickableSpan;
-import android.widget.TextView;
+import android.text.SpannableStringBuilder;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
-public final class aq0 implements ohc {
-    public final byte a;
+import org.telegram.tgnet.tl.TL_bots;
+public final class aq0 extends lc9 {
+    public ArrayList c;
+    public ArrayList d;
+    public ArrayList e;
 
-    public aq0(byte b) {
-        this.a = b;
+    @Override
+    public final boolean D(pd9 pd9Var) {
+        return true;
+    }
+
+    public final void E(am6 am6Var) {
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        ArrayList arrayList2 = this.d;
+        arrayList2.clear();
+        ArrayList arrayList3 = this.e;
+        arrayList3.clear();
+        for (int i = 0; i < am6Var.m(); i++) {
+            TL_bots.BotInfo botInfo = (TL_bots.BotInfo) am6Var.n(i);
+            for (int i2 = 0; i2 < botInfo.commands.size(); i2++) {
+                TLRPC.BotCommand botCommand = botInfo.commands.get(i2);
+                if (botCommand != null && botCommand.command != null) {
+                    arrayList.add("/" + botCommand.command);
+                    arrayList2.add(botCommand.description);
+                    arrayList3.add(Boolean.valueOf(botCommand.ephemeral));
+                }
+            }
+        }
+        f();
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                TLRPC.Bool bool = (TLRPC.Bool) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                return;
-            case 1:
-                ArrayList arrayList = (ArrayList) obj;
-                qec qecVar = (qec) obj2;
-                ArrayList m = gac.m();
-                int size = m.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj3 = m.get(i);
-                    i++;
-                    int i2 = sr0.b;
-                    hdc L = hdc.L(sr0.class);
-                    L.H = (z9c) obj3;
-                    arrayList.add(L);
-                }
-                return;
-            case 2:
-                TLRPC.Updates updates = (TLRPC.Updates) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                return;
-            case 3:
-                ClickableSpan clickableSpan = (ClickableSpan) obj;
-                TextView textView = (TextView) obj2;
-                return;
-            default:
-                Boolean bool2 = (Boolean) obj;
-                HashSet<Long> hashSet = (HashSet) obj2;
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                if (sharedInstance != null) {
-                    sharedInstance.convertToConferenceCall(bool2.booleanValue(), hashSet);
-                    return;
-                }
-                return;
-        }
+    public final int b() {
+        return this.c.size();
     }
 
-    public aq0(Object obj, byte b) {
-        this.a = b;
+    @Override
+    public final void t(pd9 pd9Var, int i) {
+        zp0 zp0Var = (zp0) pd9Var.a;
+        String str = (String) this.c.get(i);
+        if (((Boolean) this.e.get(i)).booleanValue()) {
+            mo2 mo2Var = new mo2(2131231949, 0);
+            mo2Var.a(xtb.A6);
+            mo2Var.n = 1;
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
+            spannableStringBuilder.append((CharSequence) " *");
+            spannableStringBuilder.setSpan(mo2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+            zp0Var.a.setText(spannableStringBuilder);
+        } else {
+            zp0Var.a.setText(str);
+        }
+        zp0Var.b.setText((CharSequence) this.d.get(i));
+        zp0Var.c = str;
     }
 }

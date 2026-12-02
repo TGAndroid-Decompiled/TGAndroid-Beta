@@ -1,46 +1,37 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-public final class ca8 implements z89 {
-    public final ya8 a;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+public final class ca8 extends po2 {
+    public final byte E;
 
-    public ca8(ya8 ya8Var) {
-        this.a = ya8Var;
+    public ca8(Drawable drawable, Drawable drawable2, int i, int i2) {
+        super(drawable, drawable2, i, i2);
+        this.E = (byte) 3;
     }
 
     @Override
-    public final void j(View view, o99 o99Var, boolean z, boolean z2) {
-        ah7 ah7Var = new ah7(this, o99Var, view, (byte) 29);
-        if (!z) {
-            this.a.d0(ah7Var);
-        } else {
-            ah7Var.run();
-        }
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.E;
     }
 
-    @Override
-    public final boolean k() {
-        return true;
+    public ca8(Drawable drawable, Drawable drawable2, byte b) {
+        super(drawable, drawable2);
+        this.E = b;
     }
 
-    @Override
-    public final boolean l() {
-        ((fhb) this.a.G1).b(false);
-        return false;
+    private final void a(ColorFilter colorFilter) {
     }
 
-    @Override
-    public final boolean t() {
-        return false;
+    private final void b(ColorFilter colorFilter) {
     }
 
-    @Override
-    public final void r() {
+    private final void c(ColorFilter colorFilter) {
     }
 
-    @Override
-    public final void q(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+    private final void d(ColorFilter colorFilter) {
+    }
+
+    private final void e(ColorFilter colorFilter) {
     }
 }

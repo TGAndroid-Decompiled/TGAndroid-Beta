@@ -1,54 +1,61 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class gy0 {
-    public final ky0 a;
-    public final RectF b = new RectF();
-    public final float[] c = new float[8];
-    private final Path d = new Path();
-    public final Paint e = new Paint(1);
+import android.animation.ValueAnimator;
+public final class gy0 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final iy0 b;
 
-    public gy0(ky0 ky0Var) {
-        this.a = ky0Var;
+    public gy0(iy0 iy0Var, byte b) {
+        this.a = b;
+        this.b = iy0Var;
     }
 
-    public final void a(Canvas canvas, boolean z, boolean z2, int i, float f) {
-        int i2;
-        ky0 ky0Var = this.a;
-        if (z2) {
-            i2 = 0;
-        } else {
-            i2 = (int) ky0Var.H;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int i;
+        byte b = this.a;
+        iy0 iy0Var = this.b;
+        switch (b) {
+            case 0:
+                ky0 ky0Var = iy0Var.H;
+                ky0Var.b.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ky0Var.b0();
+                ky0Var.j0(ky0Var.b.getTranslationY());
+                iy0Var.invalidate();
+                return;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                iy0Var.E = floatValue;
+                ky0 ky0Var2 = iy0Var.H;
+                ky0Var2.b.setTranslationX(floatValue);
+                ky0Var2.c.invalidate();
+                return;
+            case 2:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                iy0Var.E = floatValue2;
+                ky0 ky0Var3 = iy0Var.H;
+                ky0Var3.b.setTranslationX(floatValue2);
+                ky0Var3.c.invalidate();
+                return;
+            case 3:
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ky0 ky0Var4 = iy0Var.H;
+                oc ocVar = ky0Var4.Y;
+                if (ky0Var4.n0) {
+                    i = (int) (ky0Var4.o0 * floatValue3);
+                } else {
+                    i = 0;
+                }
+                ocVar.setAlpha(i);
+                return;
+            default:
+                ky0 ky0Var5 = iy0Var.H;
+                by0 by0Var = ky0Var5.c;
+                if (by0Var != null) {
+                    by0Var.invalidate();
+                }
+                ky0Var5.b0();
+                return;
         }
-        int i3 = (int) (i2 * f);
-        int M = gl.M(10.0f) * Math.min(1, i3 / gl.M(60.0f));
-        if (i3 <= 0) {
-            return;
-        }
-        float[] fArr = this.c;
-        fArr[3] = 0.0f;
-        fArr[2] = 0.0f;
-        fArr[1] = 0.0f;
-        fArr[0] = 0.0f;
-        float f2 = M;
-        fArr[7] = f2;
-        fArr[6] = f2;
-        fArr[5] = f2;
-        fArr[4] = f2;
-        this.d.rewind();
-        float y = (ky0Var.getY() + ky0Var.getHeight()) - i3;
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, i, y);
-        this.d.addRoundRect(rectF, fArr, Path.Direction.CW);
-        Paint paint = this.e;
-        paint.setAlpha(0);
-        if (z) {
-            paint.setShadowLayer(gl.M(2.0f), 0.0f, gl.M(1.0f), 268435456);
-            canvas.drawPath(this.d, paint);
-        }
-        canvas.clipPath(this.d);
     }
 }

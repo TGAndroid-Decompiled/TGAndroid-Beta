@@ -1,17 +1,15 @@
 package defpackage;
-public final class ovd implements hv7 {
-    public static final ovd a = new Object();
+public final class ovd {
+    public static final ovd a;
+    public static final ovd[] b;
 
     static {
-        psb.z(psb.p(uid.class, new nhd(1)));
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new ovd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static ovd[] values() {
+        return (ovd[]) b.clone();
     }
 }

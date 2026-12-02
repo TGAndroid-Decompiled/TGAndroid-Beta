@@ -1,22 +1,39 @@
 package defpackage;
 
-import java.util.LinkedHashSet;
-public final class v24 implements Runnable {
-    public final w24 a;
+import androidx.recyclerview.widget.RecyclerView;
+import j$.util.Objects;
+public final class v24 extends q44 {
+    public final r44 d;
 
-    public v24(w24 w24Var) {
-        this.a = w24Var;
+    public v24(r44 r44Var) {
+        super(r44Var, 1);
+        this.d = r44Var;
     }
 
     @Override
-    public final void run() {
-        LinkedHashSet linkedHashSet = new LinkedHashSet();
-        String str = this.a.w;
-        h14 h14Var = new h14(this, str, (byte) 4);
-        if (yw3.d(str)) {
-            u7b.G3.c(dgc.t0, str, new gy1(linkedHashSet, h14Var, (byte) 17));
-        } else {
-            h14Var.run();
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i == 0) {
+            this.d.g0 = false;
+        }
+        super.a(recyclerView, i);
+    }
+
+    @Override
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        r44 r44Var = this.d;
+        s24 s24Var = r44Var.R;
+        r44Var.V(s24Var.H0());
+        super.b(recyclerView, i, i2);
+        r34 r34Var = r44Var.T;
+        if (r34Var != null && r44Var.Q.getAdapter() == r34Var) {
+            r34 r34Var2 = r34Var.y.a;
+            if (!r34Var2.G.W.G && !r34Var2.F) {
+                if (s24Var.M0() + 20 > r34Var.b()) {
+                    q34 q34Var = r34Var.y;
+                    Objects.requireNonNull(q34Var);
+                    ol.d3(new xx3(q34Var, (byte) 7));
+                }
+            }
         }
     }
 }

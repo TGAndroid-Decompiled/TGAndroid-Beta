@@ -1,19 +1,31 @@
 package defpackage;
-public final class la6 {
-    public static ou5 a(long j, Object obj) {
-        int i;
-        ou5 ou5Var = (ou5) ifc.h(j, obj);
-        if (!((t3) ou5Var).a) {
-            int size = ou5Var.size();
-            if (size == 0) {
-                i = 10;
-            } else {
-                i = size << 1;
-            }
-            i19 j2 = ((i19) ou5Var).j(i);
-            ifc.o(j, obj, j2);
-            return j2;
+
+import android.content.Context;
+import android.graphics.Canvas;
+public final class la6 extends ura {
+    public final stb N0;
+    public final ka6 O0;
+    public oa6 P0;
+
+    public la6(Context context, stb stbVar) {
+        super(context);
+        this.O0 = new ka6(this);
+        this.N0 = stbVar;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        canvas.translate(getLayoutX(), getLayoutY());
+        if (this.O0.g(canvas)) {
+            invalidate();
         }
-        return ou5Var;
+        canvas.restore();
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.la6.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

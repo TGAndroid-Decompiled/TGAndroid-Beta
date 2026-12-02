@@ -1,25 +1,44 @@
 package defpackage;
+public final class z7a implements Runnable {
+    public final byte a;
+    public final e8a b;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class z7a extends gdc {
-    public static final int b = 0;
-
-    static {
-        gdc.h(new gdc());
+    public z7a(e8a e8aVar, byte b) {
+        this.a = b;
+        this.b = e8aVar;
     }
 
     @Override
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        a8a a8aVar = (a8a) view;
-        a8aVar.setUser((TLRPC.User) hdcVar.H);
-        a8aVar.c(hdcVar.e, false);
-        a8aVar.setDivider(z);
-    }
-
-    @Override
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        return new a8a(context, true, false, atbVar, false);
+    public final void run() {
+        byte b = this.a;
+        e8a e8aVar = this.b;
+        switch (b) {
+            case 0:
+                e8aVar.Y0(true);
+                return;
+            case 1:
+                e8aVar.d1(true, false);
+                return;
+            case 2:
+                e8aVar.T0();
+                return;
+            case 3:
+                e8aVar.d1(true, false);
+                return;
+            case 4:
+                e8aVar.d1(true, false);
+                return;
+            case 5:
+                e8aVar.d1(true, false);
+                return;
+            case 6:
+                e8aVar.V1.clear();
+                e8aVar.W1.clear();
+                e8aVar.dismiss();
+                return;
+            default:
+                e8aVar.dismiss();
+                return;
+        }
     }
 }

@@ -1,25 +1,32 @@
 package defpackage;
-public final class qv0 implements vhc {
-    public final byte a;
-    public final fv3 b;
 
-    public qv0(fv3 fv3Var, byte b) {
-        this.a = b;
-        this.b = fv3Var;
+import android.os.Bundle;
+import org.json.JSONObject;
+public final class qv0 extends rl3 {
+    public final boolean[] I4;
+    public final mw0 J4;
+    public final ow0 K4;
+
+    public qv0(ow0 ow0Var, Bundle bundle, boolean[] zArr, mw0 mw0Var) {
+        super(bundle);
+        this.K4 = ow0Var;
+        this.I4 = zArr;
+        this.J4 = mw0Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        fv3 fv3Var = this.b;
-        switch (b) {
-            case 0:
-                gl.u1(fv3Var);
-                gl.e3((Runnable) obj, 80L);
-                return;
-            default:
-                fv3Var.H(((Integer) obj).intValue());
-                return;
+    public final void onFragmentDestroy() {
+        JSONObject jSONObject;
+        super.onFragmentDestroy();
+        boolean[] zArr = this.I4;
+        if (!zArr[0]) {
+            zArr[0] = true;
+            try {
+                jSONObject = new JSONObject();
+            } catch (Exception unused) {
+                jSONObject = null;
+            }
+            this.K4.u(this.J4, "requested_chat_failed", jSONObject);
         }
     }
 }

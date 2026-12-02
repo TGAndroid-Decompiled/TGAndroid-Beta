@@ -1,37 +1,48 @@
 package defpackage;
-public final class jsa implements Runnable {
-    public final byte a;
-    public final lsa b;
 
-    public jsa(lsa lsaVar, byte b) {
+import android.content.Context;
+import android.view.View;
+public final class jsa extends View {
+    public final byte a;
+    public final psa b;
+
+    public jsa(psa psaVar, Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = lsaVar;
+        this.b = psaVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        lsa lsaVar = this.b;
-        switch (b) {
+    public final void invalidate() {
+        switch (this.a) {
             case 0:
-                lsaVar.W0 = false;
-                if (!lsaVar.Z0 && lsaVar.X0) {
-                    lsaVar.x(true);
-                    return;
-                }
+                super.invalidate();
+                this.b.T();
                 return;
-            case 1:
-                lsaVar.W0 = false;
+            default:
+                super.invalidate();
                 return;
-            case 2:
-                lsaVar.Z0 = false;
-                if (!lsaVar.W0 && lsaVar.X0) {
-                    lsaVar.x(true);
+        }
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r31) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jsa.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 0:
+                super.setVisibility(i);
+                lsa lsaVar = this.b.N;
+                if (lsaVar != null) {
+                    lsaVar.b();
                     return;
                 }
                 return;
             default:
-                lsaVar.Z0 = false;
+                super.setVisibility(i);
                 return;
         }
     }

@@ -1,8 +1,10 @@
 package defpackage;
 
-import android.media.MediaFormat;
-public final class ue3 implements zjc {
-    @Override
-    public final void b(long j, long j2, jq4 jq4Var, MediaFormat mediaFormat) {
+import android.media.RouteDiscoveryPreference;
+public final class ue3 {
+    static {
+        te3.c();
+        hs5 hs5Var = js5.b;
+        new RouteDiscoveryPreference.Builder(te9.e, false).build();
     }
 }

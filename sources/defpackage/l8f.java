@@ -1,20 +1,53 @@
 package defpackage;
-public final class l8f implements hv7 {
-    public static final l8f a = new Object();
-    public static final pc4 b = new pc4("isForegroundConfidenceMaskEnabled", m00.n(psb.q(rsd.class, new lqd(1))));
-    public static final pc4 c = new pc4("isForegroundBitmapEnabled", m00.n(psb.q(rsd.class, new lqd(2))));
-    public static final pc4 d = new pc4("isMultipleSubjectsEnabled", m00.n(psb.q(rsd.class, new lqd(3))));
-    public static final pc4 e = new pc4("isSubjectConfidenceMaskEnabled", m00.n(psb.q(rsd.class, new lqd(4))));
-    public static final pc4 f = new pc4("isSubjectBitmapEnabled", m00.n(psb.q(rsd.class, new lqd(5))));
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        wmf wmfVar = (wmf) obj;
-        iv7 iv7Var = (iv7) obj2;
-        iv7Var.a(b, wmfVar.a);
-        iv7Var.a(c, wmfVar.b);
-        iv7Var.a(d, wmfVar.c);
-        iv7Var.a(e, wmfVar.d);
-        iv7Var.a(f, wmfVar.e);
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.content.res.XmlResourceParser;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.TypedValue;
+import org.xmlpull.v1.XmlPullParser;
+public abstract class l8f {
+    public static wp a(TypedArray typedArray, XmlPullParser xmlPullParser, Resources.Theme theme, String str, int i) {
+        wp wpVar;
+        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
+            TypedValue typedValue = new TypedValue();
+            typedArray.getValue(i, typedValue);
+            int i2 = typedValue.type;
+            if (i2 >= 28 && i2 <= 31) {
+                return new wp((Object) null, (Object) null, typedValue.data, (byte) 3);
+            }
+            try {
+                wpVar = wp.g(typedArray.getResources(), typedArray.getResourceId(i, 0), theme);
+            } catch (Exception e) {
+                Log.e("ComplexColorCompat", "Failed to inflate ComplexColor.", e);
+                wpVar = null;
+            }
+            if (wpVar != null) {
+                return wpVar;
+            }
+        }
+        return new wp((Object) null, (Object) null, 0, (byte) 3);
+    }
+
+    public static String b(TypedArray typedArray, XmlResourceParser xmlResourceParser, String str, int i) {
+        if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
+            return typedArray.getString(i);
+        }
+        return null;
+    }
+
+    public static boolean c(XmlPullParser xmlPullParser, String str) {
+        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public static TypedArray d(Resources resources, Resources.Theme theme, AttributeSet attributeSet, int[] iArr) {
+        if (theme == null) {
+            return resources.obtainAttributes(attributeSet, iArr);
+        }
+        return theme.obtainStyledAttributes(attributeSet, iArr, 0, 0);
     }
 }

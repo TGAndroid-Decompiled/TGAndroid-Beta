@@ -1,72 +1,66 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-public final class j53 implements Drawable.Callback {
-    public final byte a;
-    public final k53 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.BubbleActivity;
+public final class j53 extends View {
+    public final Paint a;
+    private final Path b;
+    public final RectF c;
+    public final Matrix d;
+    public final Matrix e;
+    public final Matrix f;
+    public final Matrix h;
+    public final Matrix n;
+    public final Matrix r;
+    public final k53 s;
 
-    public j53(k53 k53Var, byte b) {
-        this.a = b;
-        this.b = k53Var;
+    public j53(k53 k53Var, Context context) {
+        super(context);
+        this.s = k53Var;
+        this.a = new Paint(1);
+        this.b = new Path();
+        this.c = new RectF();
+        this.d = new Matrix();
+        this.e = new Matrix();
+        this.f = new Matrix();
+        this.h = new Matrix();
+        this.n = new Matrix();
+        this.r = new Matrix();
+    }
+
+    private float getContainerHeight() {
+        float f;
+        if (!(getContext() instanceof BubbleActivity)) {
+            f = ol.m;
+        } else {
+            f = 0.0f;
+        }
+        return ((getHeight() - f) - this.s.f.E) - ol.M(32.0f);
+    }
+
+    private float getContainerWidth() {
+        return getWidth() - ol.M(32.0f);
+    }
+
+    public final void a(android.graphics.Matrix r14, boolean r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j53.a(android.graphics.Matrix, boolean):void");
+    }
+
+    public final void b(android.graphics.Canvas r19, boolean r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j53.b(android.graphics.Canvas, boolean):void");
     }
 
     @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        byte b = this.a;
-        k53 k53Var = this.b;
-        switch (b) {
-            case 0:
-                if (k53Var.c < 1.0f) {
-                    k53Var.invalidateSelf();
-                    return;
-                }
-                return;
-            default:
-                if (k53Var.c > 0.0f) {
-                    k53Var.invalidateSelf();
-                    return;
-                }
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.s.y == null) {
+            return;
         }
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        byte b = this.a;
-        k53 k53Var = this.b;
-        switch (b) {
-            case 0:
-                if (k53Var.c < 1.0f) {
-                    k53Var.scheduleSelf(runnable, j);
-                    return;
-                }
-                return;
-            default:
-                if (k53Var.c > 0.0f) {
-                    k53Var.scheduleSelf(runnable, j);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        byte b = this.a;
-        k53 k53Var = this.b;
-        switch (b) {
-            case 0:
-                if (k53Var.c < 1.0f) {
-                    k53Var.unscheduleSelf(runnable);
-                    return;
-                }
-                return;
-            default:
-                if (k53Var.c > 0.0f) {
-                    k53Var.unscheduleSelf(runnable);
-                    return;
-                }
-                return;
-        }
+        b(canvas, false);
     }
 }

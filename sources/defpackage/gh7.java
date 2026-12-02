@@ -1,84 +1,35 @@
 package defpackage;
-
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.tl.TL_stars;
 public final class gh7 implements Runnable {
     public final byte a;
-    public final vi7 b;
+    public final pj7 b;
     public final int c;
-    public final ArrayList d;
-    public final long e;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final long h;
 
-    public gh7(vi7 vi7Var, ArrayList arrayList, int i, long j) {
-        this.a = (byte) 2;
-        this.b = vi7Var;
-        this.d = arrayList;
+    public gh7(pj7 pj7Var, int i, int i2, int i3, int i4, long j) {
+        this.a = (byte) 1;
+        this.b = pj7Var;
         this.c = i;
-        this.e = j;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
+        this.h = j;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        long j = this.e;
-        int i = this.c;
-        ArrayList arrayList = this.d;
-        vi7 vi7Var = this.b;
-        switch (b) {
-            case 0:
-                vi7Var.getMessagesController().x4(i, j, arrayList);
-                return;
-            case 1:
-                vi7Var.getMessagesController().c(null, this.c, -1, this.d, this.e);
-                return;
-            default:
-                SQLiteDatabase sQLiteDatabase = vi7Var.b;
-                SQLitePreparedStatement sQLitePreparedStatement = null;
-                try {
-                    try {
-                        sQLiteDatabase.executeFast("DELETE FROM star_gifts2").stepThis().dispose();
-                        if (arrayList != null) {
-                            sQLitePreparedStatement = sQLiteDatabase.executeFast("REPLACE INTO star_gifts2 VALUES(?, ?, ?, ?, ?)");
-                            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                                TL_stars.StarGift starGift = (TL_stars.StarGift) arrayList.get(i2);
-                                sQLitePreparedStatement.requery();
-                                sQLitePreparedStatement.bindLong(1, starGift.id);
-                                NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(starGift.getObjectSize());
-                                starGift.serializeToStream(nativeByteBuffer);
-                                sQLitePreparedStatement.bindByteBuffer(2, nativeByteBuffer);
-                                sQLitePreparedStatement.bindLong(3, i);
-                                sQLitePreparedStatement.bindLong(4, j);
-                                sQLitePreparedStatement.bindInteger(5, i2);
-                                sQLitePreparedStatement.step();
-                                nativeByteBuffer.reuse();
-                            }
-                        }
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
-                    } catch (Exception e) {
-                        zd4.g(e, true);
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
-                    }
-                    return;
-                } finally {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                }
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gh7.run():void");
     }
 
-    public gh7(vi7 vi7Var, int i, ArrayList arrayList, long j, byte b) {
+    public gh7(pj7 pj7Var, long j, int i, int i2, int i3, int i4, byte b) {
         this.a = b;
-        this.b = vi7Var;
+        this.b = pj7Var;
+        this.h = j;
         this.c = i;
-        this.d = arrayList;
-        this.e = j;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
     }
 }

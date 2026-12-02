@@ -1,34 +1,50 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class ef1 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final ff1 b;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+public final class ef1 implements ekb {
+    public final List a;
 
-    public ef1(ff1 ff1Var, byte b) {
-        this.a = b;
-        this.b = ff1Var;
+    public ef1(ArrayList arrayList) {
+        this.a = DesugarCollections.unmodifiableList(arrayList);
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ff1 ff1Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ff1Var.n = floatValue;
-                ff1Var.f.setTranslationX(floatValue * gl.M(16.0f));
-                ff1Var.d.setAlpha(ff1Var.n);
-                return;
-            default:
-                ff1Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int i = etb.z6;
-                atb atbVar = ff1Var.b;
-                int f = yn2.f(ff1Var.F, etb.v0(i, atbVar), etb.v0(etb.n6, atbVar));
-                ff1Var.e.b(f);
-                ff1Var.f.setTextColor(f);
-                return;
+    public final int a(long j) {
+        if (j < 0) {
+            return 0;
         }
+        return -1;
+    }
+
+    @Override
+    public final long d(int i) {
+        boolean z;
+        if (i == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        w2f.f(z);
+        return 0L;
+    }
+
+    @Override
+    public final List f(long j) {
+        if (j >= 0) {
+            return this.a;
+        }
+        return Collections.EMPTY_LIST;
+    }
+
+    @Override
+    public final int g() {
+        return 1;
+    }
+
+    public ef1(List list) {
+        this.a = list;
     }
 }

@@ -1,54 +1,29 @@
 package defpackage;
 
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.SortedSet;
-public final class cga extends bga implements SortedSet {
-    @Override
-    public final Comparator comparator() {
-        return ((SortedSet) this.a).comparator();
+import org.telegram.ui.SessionsActivity;
+public final class cga implements Runnable {
+    public final byte a;
+    public final SessionsActivity b;
+    public final boolean c;
+
+    public cga(SessionsActivity sessionsActivity, boolean z, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
+        this.c = z;
     }
 
     @Override
-    public final Object first() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        go8 go8Var = this.b;
-        go8Var.getClass();
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (go8Var.apply(next)) {
-                return next;
-            }
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                sessionsActivity.p0(z);
+                return;
+            default:
+                sessionsActivity.p0(z);
+                return;
         }
-        a95.m();
-        return null;
-    }
-
-    @Override
-    public final SortedSet headSet(Object obj) {
-        return new bga(((SortedSet) this.a).headSet(obj), this.b);
-    }
-
-    @Override
-    public final Object last() {
-        SortedSet sortedSet = (SortedSet) this.a;
-        while (true) {
-            Object last = sortedSet.last();
-            if (this.b.apply(last)) {
-                return last;
-            }
-            sortedSet = sortedSet.headSet(last);
-        }
-    }
-
-    @Override
-    public final SortedSet subSet(Object obj, Object obj2) {
-        return new bga(((SortedSet) this.a).subSet(obj, obj2), this.b);
-    }
-
-    @Override
-    public final SortedSet tailSet(Object obj) {
-        return new bga(((SortedSet) this.a).tailSet(obj), this.b);
     }
 }

@@ -1,36 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.widget.TextView;
-public final class n91 extends TextView {
-    public final Paint a;
-    public final atb b;
+import android.content.DialogInterface;
+public final class n91 implements DialogInterface.OnCancelListener {
+    public final byte a;
+    public final ia1 b;
+    public final int c;
 
-    public n91(Context context, atb atbVar) {
-        super(context);
-        this.b = atbVar;
-        this.a = new Paint(1);
+    public n91(ia1 ia1Var, int i, byte b) {
+        this.a = b;
+        this.b = ia1Var;
+        this.c = i;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int p1 = etb.p1(0.8f, etb.v0(etb.z6, this.b));
-        Paint paint = this.a;
-        paint.setColor(p1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(1.0f);
-        float height = getHeight() / 2.0f;
-        Layout layout = getLayout();
-        int i = 0;
-        for (int i2 = 0; i2 < layout.getLineCount(); i2++) {
-            i = Math.max(i, (int) layout.getLineWidth(i2));
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int i = this.c;
+        ia1 ia1Var = this.b;
+        switch (b) {
+            case 0:
+                ia1Var.getConnectionsManager().cancelRequest(i, true);
+                return;
+            default:
+                ia1Var.getConnectionsManager().cancelRequest(i, true);
+                return;
         }
-        float f = i / 2.0f;
-        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - f) - gl.M(8.0f), height, paint);
-        canvas.drawLine((getWidth() / 2.0f) + f + gl.M(8.0f), height, getWidth(), height, paint);
-        super.dispatchDraw(canvas);
     }
 }

@@ -1,35 +1,46 @@
 package defpackage;
-public final class ggf extends dpf {
-    private static final ggf zzb;
-    private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private long zzg;
+public final class ggf extends oif {
+    public final transient int h;
+    public final transient int n;
+    public final oif r;
 
-    static {
-        ggf ggfVar = new ggf();
-        zzb = ggfVar;
-        dpf.e(ggf.class, ggfVar);
+    public ggf(oif oifVar, int i, int i2) {
+        super((byte) 2);
+        this.r = oifVar;
+        this.h = i;
+        this.n = i2;
     }
 
     @Override
-    public final Object h(int i, dpf dpfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new cpf(zzb);
-                }
-                return new ggf();
-            }
-            return new arf(zzb, "\u0001\u0004\u0001\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001စ\u0000\u0002:\u0000\u00035\u0000\u00048\u0000", new Object[]{"zzf", "zze", "zzd", "zzg"});
-        }
-        return (byte) 1;
+    public final Object get(int i) {
+        edf.a(i, this.n);
+        return this.r.get(i + this.h);
+    }
+
+    @Override
+    public final int i() {
+        return this.r.j() + this.h + this.n;
+    }
+
+    @Override
+    public final int j() {
+        return this.r.j() + this.h;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override
+    public final oif subList(int i, int i2) {
+        edf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

@@ -1,290 +1,402 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.IntentFilter;
-import android.content.pm.PackageManager;
-import android.hardware.SensorManager;
-import android.os.Build;
-import android.os.Bundle;
+import android.media.metrics.LogSessionId;
+import android.media.metrics.MediaMetricsManager;
+import android.media.metrics.NetworkEvent;
+import android.media.metrics.PlaybackErrorEvent;
+import android.media.metrics.PlaybackMetrics;
+import android.media.metrics.PlaybackSession;
+import android.media.metrics.PlaybackStateEvent;
+import android.media.metrics.TrackChangeEvent;
 import android.os.SystemClock;
-import android.text.method.LinkMovementMethod;
-import android.widget.Button;
-import android.widget.LinearLayout;
-import android.widget.ListAdapter;
-import android.widget.ListView;
-import android.widget.ProgressBar;
-import android.widget.RelativeLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-public final class sx6 extends cp {
-    public TextView E;
-    public LinearLayout F;
-    public Button G;
-    public ProgressBar H;
-    public ListView I;
-    public qx6 J;
-    public final zj K;
-    public boolean L;
-    public long M;
-    public final d1 N;
-    public final oz6 f;
-    public final px6 h;
-    public gz6 n;
-    public ArrayList r;
-    public TextView s;
-    public TextView w;
-    public RelativeLayout x;
-    public TextView y;
+import android.util.Pair;
+import java.util.HashMap;
+import java.util.concurrent.Executor;
+public final class sx6 implements ck {
+    public f84 F;
+    public wp G;
+    public wp H;
+    public wp I;
+    public dr4 J;
+    public dr4 K;
+    public dr4 L;
+    public boolean M;
+    public byte N;
+    public boolean O;
+    public int P;
+    public int Q;
+    public int R;
+    public boolean S;
+    public final Context a;
+    public final me3 c;
+    public final PlaybackSession d;
+    public String s;
+    public PlaybackMetrics.Builder w;
+    public byte x;
+    public final Executor b = oe0.a();
+    public final wxb f = new wxb();
+    public final uxb h = new uxb();
+    public final HashMap r = new HashMap();
+    public final HashMap n = new HashMap();
+    public final long e = SystemClock.elapsedRealtime();
+    public byte y = 0;
+    public byte E = 0;
 
-    public sx6(android.content.Context r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sx6.<init>(android.content.Context):void");
+    public sx6(Context context, PlaybackSession playbackSession) {
+        this.a = context.getApplicationContext();
+        this.d = playbackSession;
+        me3 me3Var = new me3();
+        this.c = me3Var;
+        me3Var.d = this;
+    }
+
+    public static sx6 b(Context context) {
+        MediaMetricsManager mediaMetricsManager = (MediaMetricsManager) context.getSystemService("media_metrics");
+        if (mediaMetricsManager == null) {
+            return null;
+        }
+        return new sx6(context, mediaMetricsManager.createPlaybackSession());
+    }
+
+    public final boolean a(wp wpVar) {
+        String str;
+        if (wpVar != null) {
+            String str2 = (String) wpVar.d;
+            me3 me3Var = this.c;
+            synchronized (me3Var) {
+                str = me3Var.f;
+            }
+            if (str2.equals(str)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final void c() {
+        long longValue;
+        long longValue2;
+        int i;
+        PlaybackMetrics.Builder builder = this.w;
+        if (builder != null && this.S) {
+            builder.setAudioUnderrunCount(this.R);
+            this.w.setVideoFramesDropped(this.P);
+            this.w.setVideoFramesPlayed(this.Q);
+            Long l = (Long) this.n.get(this.s);
+            PlaybackMetrics.Builder builder2 = this.w;
+            if (l == null) {
+                longValue = 0;
+            } else {
+                longValue = l.longValue();
+            }
+            builder2.setNetworkTransferDurationMillis(longValue);
+            Long l2 = (Long) this.r.get(this.s);
+            PlaybackMetrics.Builder builder3 = this.w;
+            if (l2 == null) {
+                longValue2 = 0;
+            } else {
+                longValue2 = l2.longValue();
+            }
+            builder3.setNetworkBytesRead(longValue2);
+            PlaybackMetrics.Builder builder4 = this.w;
+            if (l2 != null && l2.longValue() > 0) {
+                i = 1;
+            } else {
+                i = 0;
+            }
+            builder4.setStreamSource(i);
+            final PlaybackMetrics build = this.w.build();
+            this.b.execute(new Runnable() {
+                @Override
+                public final void run() {
+                    sx6.this.e(build);
+                }
+            });
+        }
+        this.w = null;
+        this.s = null;
+        this.R = 0;
+        this.P = 0;
+        this.Q = 0;
+        this.J = null;
+        this.K = null;
+        this.L = null;
+        this.S = false;
+    }
+
+    public final LogSessionId d() {
+        return this.d.getSessionId();
+    }
+
+    public final void e(PlaybackMetrics playbackMetrics) {
+        this.d.reportPlaybackMetrics(playbackMetrics);
+    }
+
+    public final void f(NetworkEvent networkEvent) {
+        this.d.reportNetworkEvent(networkEvent);
+    }
+
+    public final void g(PlaybackErrorEvent playbackErrorEvent) {
+        this.d.reportPlaybackErrorEvent(playbackErrorEvent);
     }
 
     @Override
-    public final void dismiss() {
-        try {
-            getContext().unregisterReceiver(this.K);
-        } catch (IllegalArgumentException unused) {
-        }
-        super.dismiss();
+    public final void h(gx6 gx6Var) {
+        this.N = gx6Var.a;
     }
 
-    public final void e(List list) {
-        this.M = SystemClock.uptimeMillis();
-        this.r.clear();
-        this.r.addAll(list);
-        this.J.notifyDataSetChanged();
-        d1 d1Var = this.N;
-        d1Var.removeMessages(3);
-        d1Var.removeMessages(2);
-        if (list.isEmpty()) {
-            i(0);
-            d1Var.sendMessageDelayed(d1Var.obtainMessage(2), 5000L);
-            return;
-        }
-        i(1);
-    }
-
-    public final void f() {
-        if (this.L) {
-            this.f.getClass();
-            oz6.b();
-            ArrayList arrayList = new ArrayList(oz6.c().j);
-            int size = arrayList.size();
-            while (true) {
-                int i = size - 1;
-                if (size <= 0) {
-                    break;
-                }
-                mz6 mz6Var = (mz6) arrayList.get(i);
-                if (mz6Var.d() || !mz6Var.g || !mz6Var.h(this.n)) {
-                    arrayList.remove(i);
-                }
-                size = i;
-            }
-            Collections.sort(arrayList, rx6.b);
-            if (SystemClock.uptimeMillis() - this.M >= 300) {
-                e(arrayList);
-                return;
-            }
-            d1 d1Var = this.N;
-            d1Var.removeMessages(1);
-            d1Var.sendMessageAtTime(d1Var.obtainMessage(1, arrayList), this.M + 300);
-        }
-    }
-
-    public final void h(gz6 gz6Var) {
-        if (gz6Var != null) {
-            if (!this.n.equals(gz6Var)) {
-                this.n = gz6Var;
-                if (this.L) {
-                    oz6 oz6Var = this.f;
-                    px6 px6Var = this.h;
-                    oz6Var.h(px6Var);
-                    oz6Var.a(gz6Var, px6Var, 1);
-                }
-                f();
-                return;
-            }
-            return;
-        }
-        te6.i("selector must not be null");
-    }
-
-    public final void i(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        return;
-                    }
-                    setTitle(2131689649);
-                    this.I.setVisibility(8);
-                    this.w.setVisibility(8);
-                    this.H.setVisibility(8);
-                    this.F.setVisibility(0);
-                    this.G.setVisibility(0);
-                    this.E.setVisibility(0);
-                    this.x.setVisibility(0);
-                    return;
-                }
-                setTitle(2131689641);
-                this.I.setVisibility(8);
-                this.w.setVisibility(8);
-                this.H.setVisibility(0);
-                this.F.setVisibility(8);
-                this.G.setVisibility(8);
-                this.E.setVisibility(4);
-                this.x.setVisibility(0);
-                return;
-            }
-            setTitle(2131689641);
-            this.I.setVisibility(0);
-            this.w.setVisibility(8);
-            this.H.setVisibility(8);
-            this.F.setVisibility(8);
-            this.G.setVisibility(8);
-            this.E.setVisibility(8);
-            this.x.setVisibility(8);
-            return;
-        }
-        setTitle(2131689641);
-        this.I.setVisibility(8);
-        this.w.setVisibility(0);
-        this.H.setVisibility(0);
-        this.F.setVisibility(8);
-        this.G.setVisibility(8);
-        this.E.setVisibility(8);
-        this.x.setVisibility(8);
+    public final void i(PlaybackStateEvent playbackStateEvent) {
+        this.d.reportPlaybackStateEvent(playbackStateEvent);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.L = true;
-        this.f.a(this.n, this.h, 1);
-        f();
-        d1 d1Var = this.N;
-        d1Var.removeMessages(2);
-        d1Var.removeMessages(3);
-        d1Var.removeMessages(1);
-        d1Var.sendMessageDelayed(d1Var.obtainMessage(2), 5000L);
+    public final void j(ob3 ob3Var) {
+        this.P += ob3Var.g;
+        this.Q += ob3Var.e;
     }
 
     @Override
-    public final void onCreate(Bundle bundle) {
-        String string;
-        boolean z;
-        super.onCreate(bundle);
-        setContentView(2131492928);
-        this.r = new ArrayList();
-        this.J = new qx6(getContext(), this.r);
-        this.s = (TextView) findViewById(2131296548);
-        this.w = (TextView) findViewById(2131296547);
-        this.x = (RelativeLayout) findViewById(2131296551);
-        this.y = (TextView) findViewById(2131296552);
-        this.E = (TextView) findViewById(2131296549);
-        this.F = (LinearLayout) findViewById(2131296541);
-        this.G = (Button) findViewById(2131296540);
-        this.H = (ProgressBar) findViewById(2131296546);
-        Context context = getContext();
-        Boolean bool = ioe.a;
-        boolean z2 = false;
-        if (bool == null) {
-            if (!ioe.c(context)) {
-                PackageManager packageManager = context.getPackageManager();
-                Boolean bool2 = ioe.e;
-                if (bool2 == null) {
-                    bool2 = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
-                    ioe.e = bool2;
-                }
-                if (!bool2.booleanValue() && !ioe.a(context) && !ioe.d(context)) {
-                    z = true;
-                    bool = Boolean.valueOf(z);
-                    ioe.a = bool;
-                }
-            }
-            z = false;
-            bool = Boolean.valueOf(z);
-            ioe.a = bool;
+    public final void k(defpackage.t84 r24, defpackage.n17 r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sx6.k(t84, n17):void");
+    }
+
+    public final void l(TrackChangeEvent trackChangeEvent) {
+        this.d.reportTrackChangeEvent(trackChangeEvent);
+    }
+
+    public final void m(xxb xxbVar, s37 s37Var) {
+        int b;
+        PlaybackMetrics.Builder builder = this.w;
+        if (s37Var == null || (b = xxbVar.b(s37Var.a)) == -1) {
+            return;
         }
-        if (!bool.booleanValue()) {
-            Boolean bool3 = ioe.c;
-            if (bool3 == null) {
-                SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
-                if (Build.VERSION.SDK_INT >= 30 && sensorManager != null && sensorManager.getDefaultSensor(36) != null) {
-                    z2 = true;
-                }
-                bool3 = Boolean.valueOf(z2);
-                ioe.c = bool3;
-            }
-            if (!bool3.booleanValue()) {
-                if (!ioe.c(context) && !ioe.b(context.getResources())) {
-                    if (ioe.d(context)) {
-                        string = context.getString(2131689646);
+        uxb uxbVar = this.h;
+        int i = 0;
+        xxbVar.f(b, uxbVar, false);
+        int i2 = uxbVar.c;
+        wxb wxbVar = this.f;
+        xxbVar.n(i2, wxbVar);
+        xw6 xw6Var = wxbVar.b.b;
+        int i3 = 2;
+        if (xw6Var != null) {
+            int M = hic.M(xw6Var.a, xw6Var.b);
+            if (M != 0) {
+                if (M != 1) {
+                    if (M != 2) {
+                        i = 1;
                     } else {
-                        PackageManager packageManager2 = context.getPackageManager();
-                        Boolean bool4 = ioe.e;
-                        if (bool4 == null) {
-                            bool4 = Boolean.valueOf(packageManager2.hasSystemFeature("android.hardware.type.watch"));
-                            ioe.e = bool4;
-                        }
-                        if (bool4.booleanValue()) {
-                            string = context.getString(2131689648);
-                        } else if (ioe.a(context)) {
-                            string = context.getString(2131689643);
-                        } else {
-                            string = context.getString(2131689647);
-                        }
+                        i = 4;
                     }
                 } else {
-                    string = context.getString(2131689645);
+                    i = 5;
                 }
-                this.y.setText(string);
-                this.E.setMovementMethod(LinkMovementMethod.getInstance());
-                this.G.setOnClickListener(new sd5(this, (byte) 26));
-                ListView listView = (ListView) findViewById(2131296539);
-                this.I = listView;
-                listView.setAdapter((ListAdapter) this.J);
-                this.I.setOnItemClickListener(this.J);
-                this.I.setEmptyView(findViewById(16908292));
-                getWindow().setLayout(kze.a(getContext()), -2);
-                getContext().registerReceiver(this.K, new IntentFilter("android.intent.action.SCREEN_OFF"));
+            } else {
+                i = 3;
             }
         }
-        string = context.getString(2131689644);
-        this.y.setText(string);
-        this.E.setMovementMethod(LinkMovementMethod.getInstance());
-        this.G.setOnClickListener(new sd5(this, (byte) 26));
-        ListView listView2 = (ListView) findViewById(2131296539);
-        this.I = listView2;
-        listView2.setAdapter((ListAdapter) this.J);
-        this.I.setOnItemClickListener(this.J);
-        this.I.setEmptyView(findViewById(16908292));
-        getWindow().setLayout(kze.a(getContext()), -2);
-        getContext().registerReceiver(this.K, new IntentFilter("android.intent.action.SCREEN_OFF"));
+        builder.setStreamType(i);
+        if (wxbVar.l != -9223372036854775807L && !wxbVar.j && !wxbVar.h && !wxbVar.a()) {
+            builder.setMediaDurationMillis(hic.i0(wxbVar.l));
+        }
+        if (!wxbVar.a()) {
+            i3 = 1;
+        }
+        builder.setPlaybackType(i3);
+        this.S = true;
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        this.L = false;
-        this.f.h(this.h);
-        d1 d1Var = this.N;
-        d1Var.removeMessages(1);
-        d1Var.removeMessages(2);
-        d1Var.removeMessages(3);
-        super.onDetachedFromWindow();
+    public final void n(bk bkVar, int i, long j) {
+        long longValue;
+        s37 s37Var = bkVar.d;
+        if (s37Var != null) {
+            String d = this.c.d(bkVar.b, s37Var);
+            HashMap hashMap = this.r;
+            Long l = (Long) hashMap.get(d);
+            HashMap hashMap2 = this.n;
+            Long l2 = (Long) hashMap2.get(d);
+            long j2 = 0;
+            if (l == null) {
+                longValue = 0;
+            } else {
+                longValue = l.longValue();
+            }
+            hashMap.put(d, Long.valueOf(longValue + j));
+            if (l2 != null) {
+                j2 = l2.longValue();
+            }
+            hashMap2.put(d, Long.valueOf(j2 + i));
+        }
+    }
+
+    public final void o(bk bkVar, String str) {
+        s37 s37Var = bkVar.d;
+        if (s37Var != null && s37Var.c()) {
+            return;
+        }
+        c();
+        this.s = str;
+        this.w = new PlaybackMetrics.Builder().setPlayerName("AndroidXMedia3").setPlayerVersion("1.11.1");
+        m(bkVar.b, s37Var);
+    }
+
+    public final void p(bk bkVar, String str) {
+        s37 s37Var = bkVar.d;
+        if ((s37Var == null || !s37Var.c()) && str.equals(this.s)) {
+            c();
+        }
+        this.n.remove(str);
+        this.r.remove(str);
+    }
+
+    public final void q(int i, long j, dr4 dr4Var, int i2) {
+        int i3;
+        String str;
+        TrackChangeEvent.Builder timeSinceCreatedMillis = new TrackChangeEvent.Builder(i).setTimeSinceCreatedMillis(j - this.e);
+        if (dr4Var != null) {
+            timeSinceCreatedMillis.setTrackState(1);
+            if (i2 != 1) {
+                i3 = 3;
+                if (i2 != 2) {
+                    if (i2 != 3) {
+                        i3 = 1;
+                    } else {
+                        i3 = 4;
+                    }
+                }
+            } else {
+                i3 = 2;
+            }
+            timeSinceCreatedMillis.setTrackChangeReason(i3);
+            String str2 = dr4Var.s;
+            if (str2 != null) {
+                timeSinceCreatedMillis.setContainerMimeType(str2);
+            }
+            String str3 = dr4Var.t;
+            if (str3 != null) {
+                timeSinceCreatedMillis.setSampleMimeType(str3);
+            }
+            String str4 = dr4Var.l;
+            if (str4 != null) {
+                timeSinceCreatedMillis.setCodecName(str4);
+            }
+            int i4 = dr4Var.k;
+            if (i4 != -1) {
+                timeSinceCreatedMillis.setBitrate(i4);
+            }
+            int i5 = dr4Var.A;
+            if (i5 != -1) {
+                timeSinceCreatedMillis.setWidth(i5);
+            }
+            int i6 = dr4Var.B;
+            if (i6 != -1) {
+                timeSinceCreatedMillis.setHeight(i6);
+            }
+            int i7 = dr4Var.N;
+            if (i7 != -1) {
+                timeSinceCreatedMillis.setChannelCount(i7);
+            }
+            int i8 = dr4Var.P;
+            if (i8 != -1) {
+                timeSinceCreatedMillis.setAudioSampleRate(i8);
+            }
+            String str5 = dr4Var.d;
+            if (str5 != null) {
+                String str6 = hic.a;
+                String[] split = str5.split("-", -1);
+                String str7 = split[0];
+                if (split.length >= 2) {
+                    str = split[1];
+                } else {
+                    str = null;
+                }
+                Pair create = Pair.create(str7, str);
+                timeSinceCreatedMillis.setLanguage((String) create.first);
+                Object obj = create.second;
+                if (obj != null) {
+                    timeSinceCreatedMillis.setLanguageRegion((String) obj);
+                }
+            }
+            float f = dr4Var.F;
+            if (f != -1.0f) {
+                timeSinceCreatedMillis.setVideoFrameRate(f);
+            }
+        } else {
+            timeSinceCreatedMillis.setTrackState(0);
+        }
+        this.S = true;
+        final TrackChangeEvent build = timeSinceCreatedMillis.build();
+        this.b.execute(new Runnable() {
+            @Override
+            public final void run() {
+                sx6.this.l(build);
+            }
+        });
     }
 
     @Override
-    public final void setTitle(CharSequence charSequence) {
-        this.s.setText(charSequence);
+    public final void s(imc imcVar) {
+        wp wpVar = this.G;
+        if (wpVar != null) {
+            dr4 dr4Var = (dr4) wpVar.c;
+            if (dr4Var.B == -1) {
+                cr4 a = dr4Var.a();
+                a.z = imcVar.a;
+                a.A = imcVar.b;
+                this.G = new wp(new dr4(a), wpVar.b, (String) wpVar.d);
+            }
+        }
     }
 
     @Override
-    public final void setTitle(int i) {
-        this.s.setText(i);
+    public final void u(f84 f84Var) {
+        this.F = f84Var;
+    }
+
+    @Override
+    public final void w(bk bkVar, gx6 gx6Var) {
+        s37 s37Var = bkVar.d;
+        if (s37Var != null) {
+            dr4 dr4Var = gx6Var.c;
+            dr4Var.getClass();
+            int i = gx6Var.d;
+            xxb xxbVar = bkVar.b;
+            s37Var.getClass();
+            wp wpVar = new wp(dr4Var, i, this.c.d(xxbVar, s37Var));
+            int i2 = gx6Var.b;
+            if (i2 != 0) {
+                if (i2 != 1) {
+                    if (i2 != 2) {
+                        if (i2 != 3) {
+                            return;
+                        }
+                        this.I = wpVar;
+                        return;
+                    }
+                } else {
+                    this.H = wpVar;
+                    return;
+                }
+            }
+            this.G = wpVar;
+        }
+    }
+
+    @Override
+    public final void y(bk bkVar, int i) {
+        if (i == 1) {
+            this.M = true;
+        }
+        this.x = i;
+    }
+
+    @Override
+    public final void onRenderedFirstFrame(bk bkVar) {
+    }
+
+    @Override
+    public final void onSeekStarted(bk bkVar) {
     }
 }

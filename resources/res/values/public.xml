@@ -3501,13 +3501,11 @@
     <public type="raw" name="wallet_gift_trash" id="0x7f0e01a3" />
     <public type="raw" name="wallet_perfect" id="0x7f0e01a4" />
     <public type="raw" name="wallet_science" id="0x7f0e01a5" />
-    <public type="raw" name="wallpaper_neg_intensity" id="0x7f0e01a6" />
-    <public type="raw" name="wallpaper_pos_intensity" id="0x7f0e01a7" />
-    <public type="raw" name="webview_app_ext" id="0x7f0e01a8" />
-    <public type="raw" name="webview_ext" id="0x7f0e01a9" />
-    <public type="raw" name="webview_share" id="0x7f0e01aa" />
-    <public type="raw" name="windows_30" id="0x7f0e01ab" />
-    <public type="raw" name="write_contacts_fab_icon" id="0x7f0e01ac" />
+    <public type="raw" name="webview_app_ext" id="0x7f0e01a6" />
+    <public type="raw" name="webview_ext" id="0x7f0e01a7" />
+    <public type="raw" name="webview_share" id="0x7f0e01a8" />
+    <public type="raw" name="windows_30" id="0x7f0e01a9" />
+    <public type="raw" name="write_contacts_fab_icon" id="0x7f0e01aa" />
     <public type="string" name="AppName" id="0x7f0f0000" />
     <public type="string" name="AppNameBeta" id="0x7f0f0001" />
     <public type="string" name="abc_action_bar_up_description" id="0x7f0f0003" />

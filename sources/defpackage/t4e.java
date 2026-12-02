@@ -1,17 +1,25 @@
 package defpackage;
-public final class t4e implements hv7 {
-    public static final t4e a = new Object();
 
-    static {
-        psb.z(psb.r(vud.class, psb.v(psb.r(vud.class, psb.v(psb.r(vud.class, psb.v(psb.r(vud.class, psb.v(psb.r(vud.class, psb.v(psb.r(vud.class, psb.v(psb.r(vud.class, new ntd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+import android.content.Context;
+public final class t4e extends b43 {
+    public final pk7 b;
+
+    public t4e(pk7 pk7Var) {
+        super((byte) 4);
+        this.b = pk7Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
+    public final Object a(Object obj) {
+        zmd o41Var;
+        fq5 fq5Var = (fq5) obj;
+        Context b = this.b.b();
+        t35.b.getClass();
+        if (m45.a(b) >= 204700000) {
+            o41Var = new uuc(b, fq5Var);
+        } else {
+            o41Var = new o41(b, fq5Var);
         }
-        throw new ClassCastException();
+        return new sne(fq5Var, o41Var, ugf.c());
     }
 }

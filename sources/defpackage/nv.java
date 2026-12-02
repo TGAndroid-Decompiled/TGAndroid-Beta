@@ -2,42 +2,180 @@ package defpackage;
 
 import android.app.Activity;
 import android.graphics.Canvas;
+import android.text.Layout;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.messenger.Utilities;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class nv extends View {
-    public final ov a;
+public final class nv extends View implements yrb, pw {
+    public final sm5 a;
+    public final px b;
+    public nw c;
+    public int d;
+    public int e;
+    public TL_iv.pageBlockParagraph f;
 
-    public nv(ov ovVar, Activity activity) {
+    public nv(Activity activity, sm5 sm5Var, px pxVar) {
         super(activity);
-        this.a = ovVar;
+        this.a = sm5Var;
+        this.b = pxVar;
+    }
+
+    @Override
+    public int getBoundLeft() {
+        nw nwVar = this.c;
+        if (nwVar == null) {
+            return -1;
+        }
+        int i = nwVar.s;
+        return op8.h(this.a, 18.0f, nwVar.m() + i);
+    }
+
+    @Override
+    public int getBoundRight() {
+        nw nwVar = this.c;
+        if (nwVar == null) {
+            return -1;
+        }
+        int i = nwVar.s;
+        return op8.C(this.a, 18.0f, nwVar.n() + i);
+    }
+
+    @Override
+    public int getLastLineBoundRight() {
+        nw nwVar = this.c;
+        if (nwVar == null) {
+            return -1;
+        }
+        int i = nwVar.s;
+        return op8.C(this.a, 18.0f, nwVar.o() + i);
+    }
+
+    public int getMinWidth() {
+        return op8.a(this);
+    }
+
+    @Override
+    public final void k(ArrayList arrayList) {
+        nw nwVar = this.c;
+        if (nwVar != null) {
+            arrayList.add(nwVar);
+        }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        nw nwVar = this.c;
+        if (nwVar != null) {
+            nwVar.k(this);
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        nw nwVar = this.c;
+        if (nwVar != null) {
+            nwVar.h(this);
+        }
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        float M;
-        ov ovVar = this.a;
-        if (ovVar.e == null) {
+        if (this.f == null) {
             return;
         }
-        int b = ovVar.c.b();
-        int M2 = gl.M(4.0f) + nm9.y(6.0f, b - 1, gl.M(7.0f) * b);
-        float f = ovVar.x + ovVar.w;
-        if (M2 < getMeasuredWidth()) {
-            M = (getMeasuredWidth() - M2) / 2.0f;
+        nw nwVar = this.c;
+        sm5 sm5Var = this.a;
+        if (nwVar != null) {
+            canvas.save();
+            canvas.translate(this.d, this.e);
+            o.s(sm5Var, canvas, this, 0);
+            this.c.d(canvas, this);
+            canvas.restore();
+        }
+        o.r(canvas, sm5Var, this.f, getMeasuredHeight());
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.TextView");
+        accessibilityNodeInfo.setEnabled(true);
+        nw nwVar = this.c;
+        if (nwVar == null) {
+            return;
+        }
+        accessibilityNodeInfo.setText(o.g(this.a, this.b, nwVar));
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        Layout.Alignment alignment;
+        int C;
+        int size = View.MeasureSpec.getSize(i);
+        TL_iv.pageBlockParagraph pageblockparagraph = this.f;
+        if (pageblockparagraph != null) {
+            int i4 = pageblockparagraph.level;
+            sm5 sm5Var = this.a;
+            i3 = 0;
+            if (i4 == 0) {
+                sm5Var.getClass();
+                this.e = ol.M(8.0f);
+                sm5Var.getClass();
+                this.d = ol.M(18.0f);
+            } else {
+                this.e = 0;
+                sm5Var.getClass();
+                this.d = ol.M((this.f.level * 14) + 18);
+            }
+            if (this.f.text instanceof TL_iv.textMath) {
+                alignment = Layout.Alignment.ALIGN_CENTER;
+            } else {
+                px pxVar = this.b;
+                if (pxVar != null && pxVar.H) {
+                    alignment = g6b.a();
+                } else {
+                    alignment = Layout.Alignment.ALIGN_NORMAL;
+                }
+            }
+            Layout.Alignment alignment2 = alignment;
+            TL_iv.RichText richText = this.f.text;
+            sm5 sm5Var2 = this.a;
+            nw n = o.n(sm5Var2, this, null, richText, op8.h(sm5Var2, 18.0f, size) - this.d, this.e, this.f, alignment2, 0, this.b);
+            this.c = n;
+            if (n != null) {
+                int height = n.d.getHeight();
+                if (this.f.level > 0) {
+                    C = op8.C(sm5Var, 8.0f, height);
+                } else {
+                    C = op8.C(sm5Var, 16.0f, height);
+                }
+                i3 = C;
+                nw nwVar = this.c;
+                nwVar.s = this.d;
+                nwVar.w = this.e;
+            }
         } else {
-            int M3 = gl.M(13.0f);
-            int measuredWidth = ((getMeasuredWidth() - gl.M(8.0f)) / 2) / M3;
-            M = gl.M(4.0f) - (Utilities.i(f - measuredWidth, Math.max(0, (b - (measuredWidth << 1)) - 1), 0.0f) * M3);
+            i3 = 1;
         }
-        canvas.save();
-        canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
-        for (int i = 0; i < ovVar.e.items.size(); i++) {
-            float max = Math.max(0.0f, 1.0f - Math.abs(i - f));
-            float M4 = (gl.M(1.0f) * max) + gl.M(2.0f);
-            o.D1.setAlpha((int) ((max * 95.0f) + 160.0f));
-            canvas.drawCircle(gl.M(4.0f) + M + (gl.M(13.0f) * i), getMeasuredHeight() / 2.0f, M4, o.D1);
+        setMeasuredDimension(size, i3);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) && !super.onTouchEvent(motionEvent)) {
+            return false;
         }
-        canvas.restore();
+        return true;
+    }
+
+    public void setBlock(TL_iv.pageBlockParagraph pageblockparagraph) {
+        this.f = pageblockparagraph;
+        requestLayout();
     }
 }

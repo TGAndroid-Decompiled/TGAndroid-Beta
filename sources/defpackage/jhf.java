@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class jhf {
+
+import android.os.IInterface;
+public interface jhf extends IInterface {
 }

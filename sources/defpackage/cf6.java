@@ -1,35 +1,29 @@
 package defpackage;
+public final class cf6 implements Runnable {
+    public final byte a;
+    public final pw5 b;
+    public final lf6 c;
 
-import android.net.Uri;
-import j$.util.Objects;
-public final class cf6 {
-    public final Uri a;
-    public final String b;
-
-    public cf6(Uri uri) {
-        this(uri, uri.toString());
+    public cf6(pw5 pw5Var, lf6 lf6Var, byte b) {
+        this.a = b;
+        this.b = pw5Var;
+        this.c = lf6Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        lf6 lf6Var = this.c;
+        pw5 pw5Var = this.b;
+        switch (b) {
+            case 0:
+                pw5Var.run();
+                lf6Var.a();
+                return;
+            default:
+                pw5Var.run();
+                lf6Var.a();
+                return;
         }
-        if (!(obj instanceof cf6)) {
-            return false;
-        }
-        cf6 cf6Var = (cf6) obj;
-        if (Objects.equals(this.a, cf6Var.a) && Objects.equals(this.b, cf6Var.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b);
-    }
-
-    public cf6(Uri uri, String str) {
-        this.a = uri;
-        this.b = str;
     }
 }

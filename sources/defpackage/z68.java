@@ -1,11 +1,16 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.p;
-public final class z68 implements TextWatcher {
+public final class z68 implements View.OnClickListener {
     public final byte a;
     public final p b;
 
@@ -15,102 +20,162 @@ public final class z68 implements TextWatcher {
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
+    public final void onClick(View view) {
         boolean z;
-        String str;
-        String str2;
         byte b = this.a;
         p pVar = this.b;
         switch (b) {
             case 0:
-                if (pVar.d0 != 0 && editable.length() == pVar.d0) {
-                    pVar.G0(false);
+                pVar.w0 = false;
+                pVar.i0();
+                return;
+            case 1:
+                pVar.f[0].requestFocus();
+                ol.F3(pVar.f[0]);
+                return;
+            case 2:
+                if (pVar.getParentActivity() != null) {
+                    pVar.M0(null);
                     return;
                 }
                 return;
-            default:
-                HashMap hashMap = pVar.c;
-                if (!pVar.n0) {
-                    pVar.n0 = true;
-                    String h = pb8.h(pVar.f[8].getText().toString(), false);
-                    pVar.f[8].setText(h);
-                    fj5 fj5Var = (fj5) pVar.f[9];
-                    if (h.length() == 0) {
-                        fj5Var.setHintText((String) null);
-                        fj5Var.setHint(ue6.M0(2131747086, null));
-                    } else {
-                        int i = 4;
-                        if (h.length() > 4) {
-                            while (true) {
-                                if (i >= 1) {
-                                    String substring = h.substring(0, i);
-                                    if (((String) hashMap.get(substring)) != null) {
-                                        pVar.f[8].setText(substring);
-                                        str = h.substring(i) + pVar.f[9].getText().toString();
-                                        h = substring;
-                                        z = true;
-                                    } else {
-                                        i--;
-                                    }
-                                } else {
-                                    z = false;
-                                    str = null;
-                                }
-                            }
-                            if (!z) {
-                                str = h.substring(1) + pVar.f[9].getText().toString();
-                                EditTextBoldCursor editTextBoldCursor = pVar.f[8];
-                                h = h.substring(0, 1);
-                                editTextBoldCursor.setText(h);
-                            }
+            case 3:
+                p pVar2 = new p(pVar.c1, pVar.D0, pVar.O0, pVar.P0, 0, pVar.F0, pVar.H0, pVar.I0, null, pVar.y0, pVar.J0, pVar.V0, null, pVar.s0, pVar.X0);
+                pVar2.d1 = pVar.d1;
+                pVar2.e1 = pVar.e1;
+                pVar2.U = new i78(pVar);
+                pVar.presentFragment(pVar2);
+                return;
+            case 4:
+                p pVar3 = new p(pVar.c1, pVar.D0, pVar.O0, pVar.P0, 0, pVar.F0, pVar.H0, pVar.I0, null, pVar.y0, pVar.J0, pVar.V0, null, pVar.s0, pVar.X0);
+                pVar3.d1 = pVar.d1;
+                pVar3.e1 = pVar.e1;
+                pVar3.U = new j78(pVar);
+                pVar.presentFragment(pVar3);
+                return;
+            case 5:
+                p pVar4 = new p(pVar.c1, pVar.D0, pVar.O0, pVar.P0, 0, pVar.F0, pVar.H0, pVar.I0, null, pVar.y0, pVar.J0, pVar.V0, null, pVar.s0, pVar.X0);
+                pVar4.d1 = pVar.d1;
+                pVar4.e1 = pVar.e1;
+                pVar4.U = new k78(pVar);
+                pVar.presentFragment(pVar4);
+                return;
+            case 6:
+                p pVar5 = new p(pVar.c1, pVar.D0, pVar.O0, pVar.P0, 0, pVar.F0, pVar.H0, pVar.I0, null, pVar.y0, pVar.J0, pVar.V0, null, pVar.s0, pVar.X0);
+                pVar5.d1 = pVar.d1;
+                pVar5.e1 = pVar.e1;
+                pVar5.U = new l78(pVar);
+                pVar.presentFragment(pVar5);
+                return;
+            case 7:
+                if (!pVar.Q0) {
+                    boolean z2 = !pVar.G;
+                    pVar.G = z2;
+                    pVar.W.setChecked(z2);
+                    pVar.X.a(pVar.G, true);
+                    return;
+                }
+                return;
+            case 8:
+                pVar.p0();
+                return;
+            case 9:
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(pVar.getParentActivity());
+                String M0 = pf6.M0(2131743581, null);
+                if (pVar.b0.has_secure_values) {
+                    StringBuilder l = z00.l(M0, "\n\n");
+                    l.append(pf6.M0(2131743582, null));
+                    M0 = l.toString();
+                }
+                pd pdVar = alertDialog$Builder.a;
+                pdVar.U = M0;
+                pdVar.S = pf6.M0(2131743580, null);
+                alertDialog$Builder.j(pf6.M0(2131751392, null), new b78(pVar, (byte) 3));
+                alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+                pVar.showDialog(pdVar);
+                TextView textView = (TextView) pdVar.c(-1);
+                if (textView != null) {
+                    vub.X(textView, xtb.q7, pVar.Z0);
+                    return;
+                }
+                return;
+            case 10:
+                boolean z3 = !pVar.U0;
+                pVar.U0 = z3;
+                pVar.M.setChecked(z3);
+                return;
+            case 11:
+                boolean z4 = !pVar.V0;
+                pVar.V0 = z4;
+                pVar.M.setChecked(z4);
+                return;
+            case 12:
+                boolean z5 = !pVar.V0;
+                pVar.V0 = z5;
+                pVar.M.setChecked(z5);
+                return;
+            case 13:
+                int intValue = ((Integer) view.getTag()).intValue();
+                int i = 0;
+                while (true) {
+                    s79[] s79VarArr = pVar.h;
+                    if (i < s79VarArr.length) {
+                        s79 s79Var = s79VarArr[i];
+                        if (intValue == i) {
+                            z = true;
                         } else {
                             z = false;
-                            str = null;
                         }
-                        String str3 = (String) hashMap.get(h);
-                        if (str3 != null && pVar.a.indexOf(str3) != -1 && (str2 = (String) pVar.d.get(h)) != null) {
-                            fj5Var.setHintText(str2.replace('X', (char) 8211));
-                            fj5Var.setHint((CharSequence) null);
-                        } else {
-                            fj5Var.setHintText((String) null);
-                            fj5Var.setHint(ue6.M0(2131747086, null));
-                        }
-                        if (!z) {
-                            EditTextBoldCursor editTextBoldCursor2 = pVar.f[8];
-                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                        }
-                        if (str != null) {
-                            fj5Var.requestFocus();
-                            fj5Var.setText(str);
-                            fj5Var.setSelection(fj5Var.length());
-                        }
+                        s79Var.a(z, true);
+                        i++;
+                    } else {
+                        return;
                     }
-                    pVar.n0 = false;
+                }
+            default:
+                pVar.Q.setClickable(false);
+                try {
+                    JSONObject put = new JSONObject().put("apiVersion", 2).put("apiVersionMinor", 0);
+                    JSONObject d0 = p.d0();
+                    if (pVar.L0 != null && pVar.N0 == null) {
+                        d0.put("tokenizationSpecification", new vj7(pVar, (byte) 2));
+                    } else {
+                        d0.put("tokenizationSpecification", new vj7(pVar, (byte) 4));
+                    }
+                    put.put("allowedPaymentMethods", new JSONArray().put(d0));
+                    JSONObject jSONObject = new JSONObject();
+                    ArrayList arrayList = new ArrayList(pVar.D0.invoice.prices);
+                    TLRPC.TL_shippingOption tL_shippingOption = pVar.H0;
+                    if (tL_shippingOption != null) {
+                        arrayList.addAll(tL_shippingOption.prices);
+                    }
+                    jSONObject.put("totalPrice", pVar.g0(arrayList));
+                    jSONObject.put("totalPriceStatus", "FINAL");
+                    if (!TextUtils.isEmpty(pVar.M0)) {
+                        jSONObject.put("countryCode", pVar.M0);
+                    }
+                    jSONObject.put("currencyCode", pVar.D0.invoice.currency);
+                    jSONObject.put("checkoutOption", "COMPLETE_IMMEDIATE_PURCHASE");
+                    put.put("transactionInfo", jSONObject);
+                    put.put("merchantInfo", new JSONObject().put("merchantName", pVar.q0));
+                    String jSONObject2 = put.toString();
+                    ?? obj = new Object();
+                    obj.r = true;
+                    v2f.i(jSONObject2, "paymentDataRequestJson cannot be null!");
+                    obj.s = jSONObject2;
+                    jd4 jd4Var = pVar.e;
+                    jd4Var.getClass();
+                    tpb b2 = upb.b();
+                    b2.a = new v59(obj, (byte) 25);
+                    b2.c = new bb4[]{vvd.a};
+                    b2.b = true;
+                    b2.d = (char) 23707;
+                    k80.a(jd4Var.e(1, b2.a()), pVar.getParentActivity());
+                    return;
+                } catch (JSONException e) {
+                    ve4.g(e, true);
                     return;
                 }
-                return;
         }
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

@@ -1,17 +1,5 @@
 package defpackage;
-public final class tae implements hv7 {
-    public static final tae a = new Object();
 
-    static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+import java.util.RandomAccess;
+public abstract class tae extends l3e implements RandomAccess {
 }

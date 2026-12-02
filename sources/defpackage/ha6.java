@@ -1,10 +1,39 @@
 package defpackage;
-public final class ha6 {
-    public final ga6 a;
-    public final int b;
 
-    public ha6(ga6 ga6Var, int i) {
-        this.a = ga6Var;
-        this.b = i;
+import java.util.ArrayList;
+public final class ha6 {
+    public StringBuilder d;
+    public String e;
+    public String f;
+    public char g;
+    public StringBuilder h;
+    public int a = 1;
+    public final StringBuilder b = new StringBuilder();
+    public final ArrayList c = new ArrayList();
+    public boolean i = false;
+
+    public final void a() {
+        String str;
+        if (!this.i) {
+            return;
+        }
+        String a = w64.a(this.f);
+        StringBuilder sb = this.h;
+        if (sb != null) {
+            str = w64.a(sb.toString());
+        } else {
+            str = null;
+        }
+        String str2 = this.e;
+        ?? ym6Var = new ym6();
+        ym6Var.g = str2;
+        ym6Var.h = a;
+        ym6Var.i = str;
+        this.c.add(ym6Var);
+        this.d = null;
+        this.i = false;
+        this.e = null;
+        this.f = null;
+        this.h = null;
     }
 }

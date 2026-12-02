@@ -1,24 +1,20 @@
 package defpackage;
 
-import java.io.File;
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class oyd {
-    public static boolean a(File file) {
-        if (file.isDirectory()) {
-            File[] listFiles = file.listFiles();
-            if (listFiles == null) {
-                return false;
-            }
-            boolean z = true;
-            for (File file2 : listFiles) {
-                if (a(file2) && z) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-            }
-            return z;
+    public static final int a = 0;
+
+    static {
+        oyd.class.getClassLoader();
+    }
+
+    public static void a(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
         }
-        file.delete();
-        return true;
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
     }
 }

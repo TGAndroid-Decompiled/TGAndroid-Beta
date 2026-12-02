@@ -1,53 +1,40 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class ob6 extends ja {
-    public final String c;
-    public final int d;
-    public final int e;
-    public final boolean f;
+import java.util.WeakHashMap;
+public final class ob6 implements Runnable {
+    public final byte a;
+    public final qb6 b;
 
-    public ob6(int i, int i2, int i3, int i4, String str) {
-        super(i, false);
-        this.c = str;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
+    public ob6(qb6 qb6Var, byte b) {
+        this.a = b;
+        this.b = qb6Var;
     }
 
-    public static ob6 b(int i, String str) {
-        return new ob6(4, 0, i, 0, str);
-    }
-
-    public static ob6 c(int i, int i2, String str) {
-        return new ob6(3, i, i2, 0, str);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof ob6) {
-                ob6 ob6Var = (ob6) obj;
-                int i = ob6Var.a;
-                int i2 = this.a;
-                if (i == i2) {
-                    if (i2 != 3 || ob6Var.d == this.d) {
-                        if (i2 != 5 || ob6Var.f == this.f) {
-                            if ((i2 != 3 && i2 != 4) || ob6Var.e == this.e) {
-                                if ((i2 == 0 || i2 == 2 || i2 == 3 || i2 == 4 || i2 == 5) && !TextUtils.equals(ob6Var.c, this.c)) {
-                                    return false;
-                                }
-                                return true;
-                            }
-                            return false;
-                        }
-                        return false;
-                    }
-                    return false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        qb6 qb6Var = this.b;
+        switch (b) {
+            case 0:
+                wt3 wt3Var = qb6Var.c;
+                if (wt3Var != null) {
+                    wt3Var.setListSelectionHidden(true);
+                    wt3Var.requestLayout();
+                    return;
                 }
-                return false;
-            }
-            return false;
+                return;
+            default:
+                wt3 wt3Var2 = qb6Var.c;
+                if (wt3Var2 != null) {
+                    WeakHashMap weakHashMap = knc.a;
+                    if (wt3Var2.isAttachedToWindow() && qb6Var.c.getCount() > qb6Var.c.getChildCount() && qb6Var.c.getChildCount() <= qb6Var.y) {
+                        qb6Var.P.setInputMethodMode(2);
+                        qb6Var.h();
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        return true;
     }
 }

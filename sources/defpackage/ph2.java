@@ -1,98 +1,67 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.RemoteViews;
-import android.widget.RemoteViewsService;
 import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
-public final class ph2 implements RemoteViewsService.RemoteViewsFactory {
-    public ArrayList a;
-    public Context b;
-    public int c;
-    public k5 d;
-    public Paint e;
-    public RectF f;
-    public fl6 g;
-    public fl6 h;
-    public boolean i;
+public final class ph2 implements Runnable {
+    public final byte a;
+    public final qh2 b;
+    public final String c;
 
-    @Override
-    public final int getCount() {
-        if (this.i) {
-            return 1;
-        }
-        return this.a.size() + 1;
+    public ph2(qh2 qh2Var, String str, byte b) {
+        this.a = b;
+        this.b = qh2Var;
+        this.c = str;
     }
 
     @Override
-    public final long getItemId(int i) {
-        return i;
-    }
-
-    @Override
-    public final RemoteViews getLoadingView() {
-        return null;
-    }
-
-    @Override
-    public final android.widget.RemoteViews getViewAt(int r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ph2.getViewAt(int):android.widget.RemoteViews");
-    }
-
-    @Override
-    public final int getViewTypeCount() {
-        return 2;
-    }
-
-    @Override
-    public final boolean hasStableIds() {
-        return true;
-    }
-
-    @Override
-    public final void onCreate() {
-        a.v();
-    }
-
-    @Override
-    public final void onDataSetChanged() {
-        ArrayList arrayList = this.a;
-        arrayList.clear();
-        fl6 fl6Var = this.h;
-        fl6Var.b();
-        k5 k5Var = this.d;
-        if (k5Var != null) {
-            int i = k5Var.a;
-            if (dgc.h(i).o()) {
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                fl6 fl6Var2 = new fl6();
-                vi7 a0 = vi7.a0(i);
-                int i2 = this.c;
-                fl6 fl6Var3 = this.g;
-                CountDownLatch countDownLatch = new CountDownLatch(1);
-                a0.a.c(new ci7(a0, i2, arrayList, 0, fl6Var3, fl6Var2, arrayList3, arrayList2, countDownLatch));
-                try {
-                    countDownLatch.await();
-                } catch (Exception e) {
-                    a0.p(e, true);
+    public final void run() {
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        cp1 cp1Var;
+        boolean z;
+        long j;
+        switch (this.a) {
+            case 0:
+                qh2 qh2Var = this.b;
+                qh2Var.getClass();
+                ol.d3(new ph2(qh2Var, this.c, (byte) 1));
+                return;
+            default:
+                qh2 qh2Var2 = this.b;
+                qh2Var2.n = null;
+                rh2 rh2Var = qh2Var2.E;
+                TLRPC.Chat chat = rh2Var.n;
+                int i = rh2Var.e1;
+                if (!ne2.T(chat) && rh2Var.r != null) {
+                    arrayList = new ArrayList(rh2Var.r.participants.participants);
+                } else {
+                    arrayList = null;
                 }
-                fg7.s1(i).j4(arrayList2, true);
-                fg7.s1(i).c4(arrayList3, true);
-                fl6Var.b();
-                int m = fl6Var2.m();
-                for (int i3 = 0; i3 < m; i3++) {
-                    fl6Var.k(fl6Var2.j(i3), new z77(k5Var.a, (TLRPC.Message) fl6Var2.n(i3), (fl6) null, (fl6) null, false, true));
+                if (i == 1) {
+                    arrayList2 = new ArrayList(rh2Var.getContactsController().f0);
+                } else {
+                    arrayList2 = null;
                 }
-            }
+                String str = this.c;
+                if (arrayList == null && arrayList2 == null) {
+                    qh2Var2.s = false;
+                    cp1Var = null;
+                } else {
+                    cp1Var = new cp1(qh2Var2, str, arrayList, arrayList2, (byte) 11);
+                }
+                c1a c1aVar = qh2Var2.h;
+                if (i != 0) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (ne2.T(rh2Var.n)) {
+                    j = rh2Var.N;
+                } else {
+                    j = 0;
+                }
+                c1aVar.h(str, z, false, true, false, false, j, false, rh2Var.O, 1, 0L, cp1Var);
+                return;
         }
-    }
-
-    @Override
-    public final void onDestroy() {
     }
 }

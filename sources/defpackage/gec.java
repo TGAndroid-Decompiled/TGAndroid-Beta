@@ -1,34 +1,56 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.UUID;
-public final class gec {
-    public fec a;
-    public final HashMap b = new HashMap();
-    public final ArrayList c = new ArrayList();
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+public class gec extends URLSpan {
+    public final boolean a;
+    public final psb b;
+    public TLObject c;
+    public String d;
 
-    public final boolean a() {
-        return !this.c.isEmpty();
+    public gec(String str, psb psbVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = false;
+        this.b = psbVar;
     }
 
-    public final void b(UUID uuid, Runnable runnable) {
-        this.b.put(uuid, runnable);
-        this.c.add(uuid);
-        gl.d3(new hxb(this, (byte) 14));
-    }
-
-    public final void c() {
-        ArrayList arrayList = this.c;
-        if (arrayList.size() == 0) {
+    @Override
+    public void onClick(View view) {
+        String url = getURL();
+        if (url.startsWith("@")) {
+            k11.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
             return;
         }
-        int size = arrayList.size() - 1;
-        UUID uuid = (UUID) arrayList.get(size);
-        HashMap hashMap = this.b;
-        hashMap.remove(uuid);
-        arrayList.remove(size);
-        ((Runnable) hashMap.get(uuid)).run();
-        gl.d3(new hxb(this, (byte) 14));
+        k11.u(view.getContext(), url);
+    }
+
+    @Override
+    public void updateDrawState(TextPaint textPaint) {
+        boolean z;
+        int i = textPaint.linkColor;
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        psb psbVar = this.b;
+        if (psbVar != null) {
+            psbVar.a(textPaint);
+        }
+        if (i == color && !this.a) {
+            z = true;
+        } else {
+            z = false;
+        }
+        textPaint.setUnderlineText(z);
+    }
+
+    public gec(String str, int i) {
+        this(str, (psb) null);
+        this.a = true;
+    }
+
+    public gec(String str) {
+        this(str, (psb) null);
     }
 }

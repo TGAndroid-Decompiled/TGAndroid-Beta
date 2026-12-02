@@ -1,45 +1,32 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.IntentFilter;
-import android.net.Uri;
-import android.os.Build;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.ArrayList;
 public final class ak {
-    public static final Uri g = Uri.parse("content://androidx.car.app.connection");
-    public final Context a;
-    public final c17 b;
-    public final Executor c;
-    public final zj d;
-    public final AtomicBoolean e;
-    public final AtomicBoolean f;
+    public volatile Object a;
+    public final Object b;
+    public volatile Object c;
 
-    public ak(Context context, c17 c17Var) {
-        this.a = context.getApplicationContext();
-        this.b = c17Var;
-        Executor a = be0.a();
-        this.c = a;
-        this.d = new zj(this, (byte) 0);
-        this.e = new AtomicBoolean();
-        this.f = new AtomicBoolean();
-        a.execute(new yj(this, (byte) 1));
+    public ak(yy7 yy7Var) {
+        raf rafVar = new raf((byte) 18);
+        kj5 kj5Var = new kj5((byte) 28);
+        this.c = rafVar;
+        this.b = new ArrayList();
+        this.a = kj5Var;
+        yy7Var.a(new ig(this));
     }
 
-    public final void a() {
-        IntentFilter intentFilter = new IntentFilter("androidx.car.app.connection.action.CAR_CONNECTION_UPDATED");
-        int i = Build.VERSION.SDK_INT;
-        zj zjVar = this.d;
-        Context context = this.a;
-        if (i >= 33) {
-            context.registerReceiver(zjVar, intentFilter, 2);
-        } else {
-            qr.n(context, zjVar, intentFilter);
+    public final boolean a() {
+        try {
+            Context context = (Context) this.b;
+            return context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData.getBoolean("com.google.android.play.billingclient.enableBillingOverridesTesting", false);
+        } catch (Exception e) {
+            hsd.i("BillingClient", "Unable to retrieve metadata value for enableBillingOverridesTesting.", e);
+            return false;
         }
-        b();
     }
 
-    public final void b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ak.b():void");
+    public ak(Object obj) {
+        this.b = obj;
     }
 }

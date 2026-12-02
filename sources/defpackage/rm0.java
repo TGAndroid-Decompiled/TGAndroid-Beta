@@ -1,5 +1,16 @@
 package defpackage;
-
-import java.util.RandomAccess;
-public abstract class rm0 extends t3 implements RandomAccess {
+public final class rm0 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
 }

@@ -1,17 +1,4 @@
 package defpackage;
-public final class y8f implements hv7 {
-    public static final y8f a = new Object();
-
-    static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+public interface y8f {
+    void a(dy dyVar);
 }

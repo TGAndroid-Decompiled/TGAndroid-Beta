@@ -1,75 +1,137 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class sja extends FrameLayout {
-    public final ne0 a;
-    public final kja b;
-    public final TextView c;
-    public long d;
-    public long e;
-    public final int f;
-    public final atb h;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class sja extends lc9 {
+    public final Context c;
+    public final ArrayList d = new ArrayList();
+    public final am6 e = new am6();
+    public final zja f;
 
-    public sja(Context context, atb atbVar) {
-        super(context);
-        this.f = dgc.t0;
-        this.h = atbVar;
-        setWillNotDraw(false);
-        ne0 ne0Var = new ne0(context);
-        this.a = ne0Var;
-        ne0Var.setRoundRadius(gl.M(28.0f));
-        addView(ne0Var, vxe.d(56, 56.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        cub.X(textView, etb.j5, atbVar);
-        textView.setTextSize(1, 12.0f);
-        textView.setMaxLines(2);
-        textView.setGravity(49);
-        textView.setLines(2);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, vxe.d(-1, -2.0f, 51, 6.0f, 66.0f, 6.0f, 0.0f));
-        this.b = new kja(this, atbVar, (byte) 1);
-        int i = etb.i6;
-        Drawable Y = etb.Y(etb.w0(null, i, false), gl.M(2.0f), gl.M(2.0f));
-        ytb M = cub.M(i);
-        setBackground(Y);
-        cub.j(this, Y, null, M, null);
-    }
-
-    public long getCurrentDialog() {
-        return this.d;
-    }
-
-    public long getCurrentTopic() {
-        return this.e;
+    public sja(zja zjaVar, Context context) {
+        this.f = zjaVar;
+        this.c = context;
+        E();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(103.0f), 1073741824));
+    public final boolean D(pd9 pd9Var) {
+        if (pd9Var.f != 1) {
+            return true;
+        }
+        return false;
     }
 
-    public void setAsNewBotForumTopic(boolean z) {
-        int i;
-        if (z) {
-            i = 2131745150;
-        } else {
-            i = 2131745149;
+    public final void E() {
+        TLRPC.TL_chatAdminRights tL_chatAdminRights;
+        ArrayList arrayList = this.d;
+        arrayList.clear();
+        am6 am6Var = this.e;
+        am6Var.b();
+        zja zjaVar = this.f;
+        long j = ygc.h(zjaVar.a).n;
+        if (zjaVar.Q1) {
+            TLRPC.Dialog dialog = new TLRPC.Dialog();
+            dialog.id = Long.MAX_VALUE;
+            arrayList.add(dialog);
+            am6Var.k(dialog.id, dialog);
         }
-        this.c.setText(ue6.M0(i, null));
-        ne0 ne0Var = this.a;
-        ne0Var.setAnimatedEmojiDrawable(null);
-        nq4 nq4Var = new nq4(nq4.k[0]);
-        u56 u56Var = new u56(1, null);
-        u56Var.a("");
-        u56Var.i = 1.8f;
-        co2 co2Var = new co2(nq4Var, u56Var, 0, 0);
-        co2Var.x = true;
-        ne0Var.setImageDrawable(co2Var);
+        if (!zg7.s1(zjaVar.a).E.isEmpty()) {
+            TLRPC.Dialog dialog2 = (TLRPC.Dialog) zg7.s1(zjaVar.a).E.get(0);
+            arrayList.add(dialog2);
+            am6Var.k(dialog2.id, dialog2);
+        }
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList arrayList3 = zg7.s1(zjaVar.a).y;
+        for (int i = 0; i < arrayList3.size(); i++) {
+            TLRPC.Dialog dialog3 = (TLRPC.Dialog) arrayList3.get(i);
+            if (dialog3 instanceof TLRPC.TL_dialog) {
+                long j2 = dialog3.id;
+                if (j2 != j && !uh3.B(j2)) {
+                    if (uh3.D(dialog3.id)) {
+                        if (dialog3.folder_id == 1) {
+                            arrayList2.add(dialog3);
+                        } else {
+                            arrayList.add(dialog3);
+                        }
+                        am6Var.k(dialog3.id, dialog3);
+                    } else {
+                        TLRPC.Chat M0 = zg7.s1(zjaVar.a).M0(Long.valueOf(-dialog3.id));
+                        if (M0 != null && !ne2.r0(M0) && ((!M0.gigagroup || ne2.N(M0)) && (!ne2.T(M0) || M0.creator || (((tL_chatAdminRights = M0.admin_rights) != null && tL_chatAdminRights.post_messages) || M0.megagroup)))) {
+                            if (dialog3.folder_id == 1) {
+                                arrayList2.add(dialog3);
+                            } else {
+                                arrayList.add(dialog3);
+                            }
+                            am6Var.k(dialog3.id, dialog3);
+                        }
+                    }
+                }
+            }
+        }
+        arrayList.addAll(arrayList2);
+        bw1 bw1Var = zjaVar.W1;
+        if (bw1Var != null) {
+            int i2 = bw1Var.a;
+            if (i2 != 1) {
+                if (i2 == 2) {
+                    while (!arrayList.isEmpty() && arrayList.size() < 80) {
+                        arrayList.add((TLRPC.Dialog) z00.g(1, arrayList));
+                    }
+                }
+            } else {
+                ArrayList arrayList4 = new ArrayList(arrayList.subList(0, Math.min(4, arrayList.size())));
+                arrayList.clear();
+                arrayList.addAll(arrayList4);
+            }
+        }
+        f();
+    }
+
+    @Override
+    public final int b() {
+        int size = this.d.size();
+        if (size != 0) {
+            return size + 1;
+        }
+        return size;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return 1;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void t(defpackage.pd9 r6, int r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sja.t(pd9, int):void");
+    }
+
+    @Override
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        View view;
+        float f;
+        zja zjaVar = this.f;
+        Context context = this.c;
+        if (i != 0) {
+            view = new View(context);
+            if (zjaVar.Y1 && zjaVar.f2[1] != null) {
+                f = 109.0f;
+            } else {
+                f = 56.0f;
+            }
+            view.setLayoutParams(new bd9(-1, ol.M(f)));
+        } else {
+            qja qjaVar = new qja(this, context, zjaVar.H0);
+            qjaVar.setLayoutParams(new bd9(-1, ol.M(100.0f)));
+            view = qjaVar;
+        }
+        return new pd9(view);
     }
 }

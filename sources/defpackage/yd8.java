@@ -1,44 +1,76 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class yd8 extends FrameLayout {
-    private Path a;
-    public final float[] b;
-    public final RectF c;
-    public final Paint d;
+import android.graphics.Matrix;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+public final class yd8 implements TextureView.SurfaceTextureListener {
+    public final boolean a;
+    public final qm0 b;
+    public final ce8 c;
 
-    public yd8(Context context) {
-        super(context);
-        this.a = new Path();
-        this.b = new float[8];
-        this.c = new RectF();
-        this.d = new Paint(1);
+    public yd8(ce8 ce8Var, boolean z, qm0 qm0Var) {
+        this.c = ce8Var;
+        this.a = z;
+        this.b = qm0Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        RectF rectF = this.c;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        float[] fArr = this.b;
-        fArr[3] = 0.0f;
-        fArr[2] = 0.0f;
-        fArr[1] = 0.0f;
-        fArr[0] = 0.0f;
-        float M = gl.M(4.0f);
-        fArr[7] = M;
-        fArr[6] = M;
-        fArr[5] = M;
-        fArr[4] = M;
-        this.a.reset();
-        this.a.addRoundRect(rectF, fArr, Path.Direction.CW);
-        this.a.close();
-        Paint paint = this.d;
-        paint.setColor(2130706432);
-        canvas.drawPath(this.a, paint);
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        ce8 ce8Var = this.c;
+        TextureView textureView = ce8Var.j0;
+        if (ce8Var.m0 == null && surfaceTexture != null) {
+            mi4 mi4Var = new mi4(surfaceTexture, ce8Var.D0, ce8Var.I0, ce8Var.x0, this.a, this.b, i, i2);
+            ce8Var.m0 = mi4Var;
+            if (!this.a) {
+                mi4Var.f(ce8Var.K0, ce8Var.L0);
+                mi4 mi4Var2 = ce8Var.m0;
+                Matrix transform = textureView.getTransform(null);
+                int width = textureView.getWidth();
+                int height = textureView.getHeight();
+                vm0 vm0Var = mi4Var2.J;
+                if (vm0Var != null) {
+                    Matrix matrix = vm0Var.v;
+                    transform.invert(matrix);
+                    float f = width;
+                    float f2 = height;
+                    matrix.preScale(f, f2);
+                    matrix.postScale(1.0f / f, 1.0f / f2);
+                    vm0Var.c(matrix);
+                    mi4Var2.b(false, false, false);
+                }
+            }
+            ce8Var.m0.c(ce8Var);
+            mi4 mi4Var3 = ce8Var.m0;
+            mi4Var3.getClass();
+            mi4Var3.postRunnable(new ii4(mi4Var3, i, i2, (byte) 1));
+            ce8Var.m0.b(true, true, false);
+        }
+    }
+
+    @Override
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        ce8 ce8Var = this.c;
+        mi4 mi4Var = ce8Var.m0;
+        if (mi4Var != null) {
+            mi4Var.postRunnable(new ki4(mi4Var, (byte) 0));
+            ce8Var.m0 = null;
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        ce8 ce8Var = this.c;
+        mi4 mi4Var = ce8Var.m0;
+        if (mi4Var != null) {
+            mi4Var.postRunnable(new ii4(mi4Var, i, i2, (byte) 1));
+            ce8Var.m0.b(false, true, false);
+            ce8Var.m0.postRunnable(new v58(this, (byte) 10));
+        }
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

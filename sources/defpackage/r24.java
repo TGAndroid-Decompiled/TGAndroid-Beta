@@ -1,31 +1,34 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
-public final class r24 extends vec {
-    public r24(Context context, int i, ohc ohcVar, thc thcVar, atb atbVar) {
-        super(context, i, -1, false, ohcVar, thcVar, null, atbVar, -1, 0);
-        this.z2 = true;
-        setOverScrollMode(2);
+import android.widget.FrameLayout;
+public final class r24 extends FrameLayout {
+    public final r44 a;
+
+    public r24(r44 r44Var, Context context) {
+        super(context);
+        this.a = r44Var;
     }
 
-    public final void R1(View view) {
-        int i;
-        if (view != null) {
-            float M = gl.M(92.0f);
-            float width = getWidth() - M;
-            float x = view.getX();
-            float width2 = view.getWidth() + x;
-            if (x < M) {
-                i = (int) (x - M);
-            } else if (width2 > width) {
-                i = (int) (width2 - width);
-            } else {
-                i = 0;
-            }
-            if (i != 0) {
-                gl.K(this, new li7(this, view, i, (byte) 28));
-            }
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        r44 r44Var = this.a;
+        w24 w24Var = r44Var.J;
+        r14 r14Var = r44Var.W;
+        e34 e34Var = r44Var.Q;
+        if (view != e34Var && view != r14Var) {
+            return super.drawChild(canvas, view, j);
         }
+        canvas.save();
+        float y = w24Var.getY() + w24Var.getMeasuredHeight() + 1.0f;
+        if (view == e34Var && r14Var != null) {
+            y = Math.max(y, r14Var.getY() + r14Var.getMeasuredHeight() + 1.0f);
+        }
+        canvas.clipRect(0.0f, y - (ol.M(16.0f) * r44Var.b.e), getMeasuredWidth(), getMeasuredHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
     }
 }

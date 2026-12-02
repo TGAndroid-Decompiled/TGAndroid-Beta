@@ -1,10 +1,15 @@
 package defpackage;
+public final class eh8 implements Runnable {
+    public final byte a;
+    public final l41 b;
 
-import android.view.animation.DecelerateInterpolator;
-public final class eh8 {
-    public static final eh8 e = new eh8();
-    public DecelerateInterpolator b;
-    public short a = 200;
-    public boolean c = true;
-    public boolean d = true;
+    public eh8(l41 l41Var, byte b) {
+        this.a = b;
+        this.b = l41Var;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.eh8.run():void");
+    }
 }

@@ -1,46 +1,50 @@
 package defpackage;
 
-import android.location.Location;
-import java.io.Serializable;
-import java.util.Locale;
-import java.util.concurrent.CountDownLatch;
-public final class lg6 implements Runnable {
-    public final byte a;
-    public final byte b;
-    public final Object c;
-    public final Serializable d;
-    public final Object e;
-    public final Object f;
+import android.content.Context;
+import java.util.ArrayList;
+public final class lg6 extends wg6 {
+    public boolean e0;
+    public final vg6 f0;
 
-    public lg6(vi7 vi7Var, String str, int i, Object[] objArr, CountDownLatch countDownLatch) {
-        this.a = (byte) 2;
-        this.c = vi7Var;
-        this.d = str;
-        this.b = i;
-        this.e = objArr;
-        this.f = countDownLatch;
+    public lg6(vg6 vg6Var, Context context, int i, long j, stb stbVar, boolean z, boolean z2) {
+        super(context, i, j, false, stbVar, false, z, z2);
+        this.f0 = vg6Var;
+        this.e0 = true;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lg6.run():void");
+    public final void J() {
+        this.f0.B0(null);
     }
 
-    public lg6(bg0 bg0Var, Serializable serializable, Object obj, int i, Serializable serializable2, byte b) {
-        this.a = b;
-        this.c = bg0Var;
-        this.d = serializable;
-        this.e = obj;
-        this.b = i;
-        this.f = serializable2;
-    }
-
-    public lg6(Locale locale, Location location, int i, Locale locale2, bg6 bg6Var) {
-        this.a = (byte) 0;
-        this.c = locale;
-        this.e = location;
-        this.b = i;
-        this.d = locale2;
-        this.f = bg6Var;
+    @Override
+    public final void N(ArrayList arrayList) {
+        int i;
+        vg6 vg6Var = this.f0;
+        t87 t87Var = vg6Var.J0;
+        if (t87Var != null && t87Var.C3()) {
+            int i2 = 0;
+            if (arrayList != null) {
+                i = 0;
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    qg6 qg6Var = (qg6) arrayList.get(i3);
+                    if (qg6Var != null && !mhc.D(qg6Var.c)) {
+                        i++;
+                    }
+                }
+            } else {
+                i = 0;
+            }
+            if (this.e0 && i == 1) {
+                vg6Var.q0 = ((qg6) arrayList.get(0)).a;
+            }
+            this.e0 = false;
+            ira iraVar = vg6Var.W;
+            if (i != 1) {
+                i2 = 8;
+            }
+            iraVar.setVisibility(i2);
+        }
+        super.N(arrayList);
     }
 }

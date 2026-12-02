@@ -1,83 +1,54 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class wjd extends afc implements ListIterator {
-    public final int b;
-    public int c;
-    public final mkd d;
+import java.util.Iterator;
+import java.util.Map;
+public final class wjd extends cjd {
+    public final transient qid r;
+    public final transient Object[] s;
+    public final transient int w;
 
-    public wjd(mkd mkdVar, int i) {
-        super((byte) 7);
-        int size = mkdVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = mkdVar;
-            return;
-        }
-        dt3.g(adf.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+    public wjd(qid qidVar, Object[] objArr, int i) {
+        super((byte) 2);
+        this.r = qidVar;
+        this.s = objArr;
+        this.w = i;
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.r.get(key))) {
+                return true;
+            }
         }
         return false;
     }
 
     @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
+    public final Iterator iterator() {
+        cid cidVar = this.n;
+        if (cidVar == null) {
+            cidVar = new sjd(this);
+            this.n = cidVar;
         }
-        return false;
+        return cidVar.listIterator(0);
     }
 
     @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
+    public final int p(Object[] objArr) {
+        cid cidVar = this.n;
+        if (cidVar == null) {
+            cidVar = new sjd(this);
+            this.n = cidVar;
         }
-        a95.m();
-        return null;
+        return cidVar.p(objArr);
     }
 
     @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        a95.m();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public final int size() {
+        return this.w;
     }
 }

@@ -1,38 +1,17 @@
 package defpackage;
-public abstract class swe {
-    public static final int[] a;
-    public static final int[] b;
+public final class swe implements xv7 {
+    public static final swe a = new Object();
 
     static {
-        int[] iArr = new int[zze.values().length];
-        b = iArr;
-        try {
-            iArr[zze.BYTE_STRING.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-        try {
-            b[zze.MESSAGE.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            int[] iArr2 = b;
-            zze zzeVar = zze.VOID;
-            iArr2[6] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        int[] iArr3 = new int[zo8.G(4).length];
-        a = iArr3;
-        try {
-            iArr3[3] = 1;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[1] = 2;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[0] = 3;
-        } catch (NoSuchFieldError unused6) {
-        }
+        throw new ClassCastException();
     }
 }

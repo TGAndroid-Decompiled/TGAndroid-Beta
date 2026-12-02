@@ -1,17 +1,49 @@
 package defpackage;
 
-import android.content.Context;
-public final class zz4 extends w9a {
-    public final m05 q2;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PrivacyControlActivity;
+public final class zz4 implements Runnable {
+    public final byte a;
+    public final k05 b;
 
-    public zz4(m05 m05Var, Context context, int i, dz4 dz4Var, long j, sz4 sz4Var) {
-        super(context, i, null, dz4Var, j, sz4Var, false, false);
-        this.q2 = m05Var;
+    public zz4(k05 k05Var, byte b) {
+        this.a = b;
+        this.b = k05Var;
     }
 
     @Override
-    public final p31 U0() {
-        m05 m05Var = this.q2;
-        return new p31(m05Var.c, m05Var.H0);
+    public final void run() {
+        byte b = this.a;
+        k05 k05Var = this.b;
+        switch (b) {
+            case 0:
+                String str = k05Var.g2;
+                if (!TextUtils.isEmpty(str)) {
+                    TLRPC.TL_contacts_search tL_contacts_search = new TLRPC.TL_contacts_search();
+                    tL_contacts_search.q = str;
+                    tL_contacts_search.limit = 50;
+                    k05Var.h2 = ConnectionsManager.getInstance(k05Var.a).sendRequest(tL_contacts_search, new py3(k05Var, str, (byte) 8));
+                    return;
+                }
+                return;
+            case 1:
+                k05Var.dismiss();
+                return;
+            case 2:
+                k05Var.e2.O(false);
+                return;
+            default:
+                e eVar = k05Var.n1;
+                if (eVar != 0) {
+                    ?? obj = new Object();
+                    obj.a = true;
+                    eVar.showAsSheet(new PrivacyControlActivity(11, false), obj);
+                    return;
+                }
+                return;
+        }
     }
 }

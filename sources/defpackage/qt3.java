@@ -1,14 +1,18 @@
 package defpackage;
-public final class qt3 {
-    public final int a;
-    public final boolean b;
-    public final byte[] c;
-    public final byte[] d;
 
-    public qt3(int i, boolean z, byte[] bArr, byte[] bArr2) {
-        this.a = i;
-        this.b = z;
-        this.c = bArr;
-        this.d = bArr2;
-    }
+import android.os.Looper;
+public interface qt3 {
+    public static final mpf u = new mpf((byte) 18);
+
+    void a();
+
+    kt3 c(nt3 nt3Var, dr4 dr4Var);
+
+    pt3 f(nt3 nt3Var, dr4 dr4Var);
+
+    void release();
+
+    void s(Looper looper, ol8 ol8Var);
+
+    int x(dr4 dr4Var);
 }

@@ -1,69 +1,69 @@
 package defpackage;
 
-import java.util.Map;
-public final class uk5 extends sx9 {
-    public final Map K;
-    public os3 L;
+import android.net.Uri;
+import j$.util.Objects;
+import java.util.ArrayList;
+public final class uk5 {
+    public final String a;
+    public final Uri b;
+    public final Uri c;
+    public final long d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final ArrayList h;
+    public final boolean i;
+    public final long j;
+    public final long k;
+    public final js5 l;
+    public final js5 m;
+    public final te9 n;
+    public final boolean o;
+    public final String p;
+    public final String q;
+    public final long r;
+    public final long s;
+    public final String t;
 
-    public uk5(u07 u07Var, ws3 ws3Var, ts3 ts3Var, Map map) {
-        super(u07Var, ws3Var, ts3Var);
-        this.K = map;
+    public uk5(String str, Uri uri, Uri uri2, long j, long j2, long j3, long j4, ArrayList arrayList, boolean z, long j5, long j6, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, boolean z2, String str2, String str3, long j7, long j8, String str4) {
+        w2f.f(uri == null ? uri2 != null : uri2 == null);
+        this.a = str;
+        this.b = uri;
+        this.c = uri2;
+        this.d = j;
+        this.e = j2;
+        this.f = j3;
+        this.g = j4;
+        this.h = arrayList;
+        this.i = z;
+        this.j = j5;
+        this.k = j6;
+        this.l = js5.q(arrayList2);
+        this.m = js5.q(arrayList3);
+        this.n = js5.w(new b23((byte) 25), arrayList4);
+        this.o = z2;
+        this.p = str2;
+        this.q = str3;
+        this.r = j7;
+        this.s = j8;
+        this.t = str4;
     }
 
-    @Override
-    public final jq4 q(jq4 jq4Var) {
-        os3 os3Var;
-        os3 os3Var2 = this.L;
-        if (os3Var2 == null) {
-            os3Var2 = jq4Var.x;
-        }
-        if (os3Var2 != null && (os3Var = (os3) this.K.get(os3Var2.c)) != null) {
-            os3Var2 = os3Var;
-        }
-        gj7 gj7Var = jq4Var.m;
-        gj7 gj7Var2 = null;
-        if (gj7Var != null) {
-            ej7[] ej7VarArr = gj7Var.a;
-            int length = ej7VarArr.length;
-            int i = 0;
-            while (true) {
-                if (i < length) {
-                    ej7 ej7Var = ej7VarArr[i];
-                    if ((ej7Var instanceof qr8) && "com.apple.streaming.transportStreamTimestamp".equals(((qr8) ej7Var).b)) {
-                        break;
-                    }
-                    i++;
-                } else {
-                    i = -1;
-                    break;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof uk5) {
+                uk5 uk5Var = (uk5) obj;
+                if (this.d == uk5Var.d && this.e == uk5Var.e && this.f == uk5Var.f && this.g == uk5Var.g && this.i == uk5Var.i && this.j == uk5Var.j && this.k == uk5Var.k && this.o == uk5Var.o && this.r == uk5Var.r && this.s == uk5Var.s && this.a.equals(uk5Var.a) && Objects.equals(this.b, uk5Var.b) && Objects.equals(this.c, uk5Var.c) && this.h.equals(uk5Var.h) && Objects.equals(this.l, uk5Var.l) && Objects.equals(this.m, uk5Var.m) && Objects.equals(this.n, uk5Var.n) && Objects.equals(this.p, uk5Var.p) && Objects.equals(this.q, uk5Var.q) && Objects.equals(this.t, uk5Var.t)) {
+                    return true;
                 }
+                return false;
             }
-            if (i != -1) {
-                if (length != 1) {
-                    ej7[] ej7VarArr2 = new ej7[length - 1];
-                    for (int i2 = 0; i2 < length; i2++) {
-                        if (i2 != i) {
-                            ej7VarArr2[i2 < i ? i2 : i2 - 1] = ej7VarArr[i2];
-                        }
-                    }
-                    gj7Var2 = new gj7(ej7VarArr2);
-                }
-            }
-            if (os3Var2 == jq4Var.x || gj7Var != jq4Var.m) {
-                iq4 a = jq4Var.a();
-                a.w = os3Var2;
-                a.l = gj7Var;
-                jq4Var = new jq4(a);
-            }
-            return super.q(jq4Var);
+            return false;
         }
-        gj7Var = gj7Var2;
-        if (os3Var2 == jq4Var.x) {
-        }
-        iq4 a2 = jq4Var.a();
-        a2.w = os3Var2;
-        a2.l = gj7Var;
-        jq4Var = new jq4(a2);
-        return super.q(jq4Var);
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c, Long.valueOf(this.d), Long.valueOf(this.e), Long.valueOf(this.f), Long.valueOf(this.g), this.h, Boolean.valueOf(this.i), Long.valueOf(this.j), Long.valueOf(this.k), this.l, this.m, this.n, Boolean.valueOf(this.o), this.p, this.q, Long.valueOf(this.r), Long.valueOf(this.s), this.t);
     }
 }

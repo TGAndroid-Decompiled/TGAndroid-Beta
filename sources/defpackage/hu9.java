@@ -1,172 +1,164 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGL14;
-import android.opengl.EGLConfig;
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
-import android.opengl.GLES20;
-import android.os.Handler;
-import android.os.HandlerThread;
-import android.view.Surface;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.FloatBuffer;
-public final class hu9 {
-    public static final float[] n = {-1.0f, -1.0f, 0.0f, 0.0f, 1.0f, -1.0f, 1.0f, 0.0f, -1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f};
-    public final short a;
-    public final FloatBuffer d;
-    public final HandlerThread e;
-    public int i;
-    public int j;
-    public SurfaceTexture k;
-    public Surface l;
-    public boolean m;
-    public final Object b = new Object();
-    public final float[] c = new float[16];
-    public EGLDisplay f = EGL14.EGL_NO_DISPLAY;
-    public EGLContext g = EGL14.EGL_NO_CONTEXT;
-    public EGLSurface h = EGL14.EGL_NO_SURFACE;
+import android.net.Uri;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import org.telegram.ui.Components.r;
+public final class hu9 implements Runnable {
+    public final byte a;
+    public final tu9 b;
+    public final long c;
 
-    public hu9(Surface surface, int i) {
-        this.a = i;
-        FloatBuffer asFloatBuffer = ByteBuffer.allocateDirect(64).order(ByteOrder.nativeOrder()).asFloatBuffer();
-        this.d = asFloatBuffer;
-        asFloatBuffer.put(n).position(0);
-        HandlerThread handlerThread = new HandlerThread("RoundVideoTranscoderFrames");
-        this.e = handlerThread;
-        handlerThread.start();
-        try {
-            c(surface);
-            this.i = b();
-            int[] iArr = new int[1];
-            GLES20.glGenTextures(1, iArr, 0);
-            int i2 = iArr[0];
-            this.j = i2;
-            GLES20.glBindTexture(36197, i2);
-            GLES20.glTexParameteri(36197, 10241, 9729);
-            GLES20.glTexParameteri(36197, 10240, 9729);
-            GLES20.glTexParameteri(36197, 10242, 33071);
-            GLES20.glTexParameteri(36197, 10243, 33071);
-            SurfaceTexture surfaceTexture = new SurfaceTexture(this.j);
-            this.k = surfaceTexture;
-            surfaceTexture.setOnFrameAvailableListener(new db1(this, (byte) 2), new Handler(handlerThread.getLooper()));
-            this.l = new Surface(this.k);
-        } catch (RuntimeException e) {
-            d();
-            throw e;
-        }
+    public hu9(tu9 tu9Var, long j, byte b) {
+        this.a = b;
+        this.b = tu9Var;
+        this.c = j;
     }
 
-    public static int a(int i, String str) {
-        int glCreateShader = GLES20.glCreateShader(i);
-        GLES20.glShaderSource(glCreateShader, str);
-        GLES20.glCompileShader(glCreateShader);
-        int[] iArr = new int[1];
-        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
-        if (iArr[0] != 0) {
-            return glCreateShader;
-        }
-        String glGetShaderInfoLog = GLES20.glGetShaderInfoLog(glCreateShader);
-        GLES20.glDeleteShader(glCreateShader);
-        rmb.g(m00.i("Unable to compile shader: ", glGetShaderInfoLog));
-        return 0;
-    }
-
-    public static int b() {
-        int a = a(35633, "uniform mat4 uTextureMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTextureMatrix * aTextureCoord).xy;\n}\n");
-        int a2 = a(35632, "#extension GL_OES_EGL_image_external : require\nprecision mediump float;\nvarying vec2 vTextureCoord;\nuniform samplerExternalOES sTexture;\nvoid main() {\n    gl_FragColor = texture2D(sTexture, vTextureCoord);\n}\n");
-        int glCreateProgram = GLES20.glCreateProgram();
-        GLES20.glAttachShader(glCreateProgram, a);
-        GLES20.glAttachShader(glCreateProgram, a2);
-        GLES20.glLinkProgram(glCreateProgram);
-        GLES20.glDeleteShader(a);
-        GLES20.glDeleteShader(a2);
-        int[] iArr = new int[1];
-        GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
-        if (iArr[0] != 0) {
-            return glCreateProgram;
-        }
-        String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
-        GLES20.glDeleteProgram(glCreateProgram);
-        rmb.g(m00.i("Unable to link program: ", glGetProgramInfoLog));
-        return 0;
-    }
-
-    public final void c(Surface surface) {
-        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
-        this.f = eglGetDisplay;
-        int[] iArr = new int[2];
-        if (eglGetDisplay != EGL14.EGL_NO_DISPLAY && EGL14.eglInitialize(eglGetDisplay, iArr, 0, iArr, 1)) {
-            EGLConfig[] eGLConfigArr = new EGLConfig[1];
-            int[] iArr2 = new int[1];
-            if (EGL14.eglChooseConfig(this.f, new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12352, 4, 12610, 1, 12344}, 0, eGLConfigArr, 0, 1, iArr2, 0) && iArr2[0] != 0) {
-                EGLContext eglCreateContext = EGL14.eglCreateContext(this.f, eGLConfigArr[0], EGL14.EGL_NO_CONTEXT, new int[]{12440, 2, 12344}, 0);
-                this.g = eglCreateContext;
-                if (eglCreateContext != EGL14.EGL_NO_CONTEXT) {
-                    EGLSurface eglCreateWindowSurface = EGL14.eglCreateWindowSurface(this.f, eGLConfigArr[0], surface, new int[]{12344}, 0);
-                    this.h = eglCreateWindowSurface;
-                    if (eglCreateWindowSurface != EGL14.EGL_NO_SURFACE) {
-                        if (EGL14.eglMakeCurrent(this.f, eglCreateWindowSurface, eglCreateWindowSurface, this.g)) {
-                            return;
-                        }
-                        rmb.g("Unable to make EGL context current");
-                        return;
-                    }
-                    rmb.g("Unable to create EGL surface");
+    @Override
+    public final void run() {
+        boolean z;
+        char c;
+        vw6 vw6Var;
+        xw6 xw6Var;
+        File file;
+        long j;
+        long j2;
+        ns1 ns1Var;
+        tmc tmcVar;
+        uw6 uw6Var;
+        switch (this.a) {
+            case 0:
+                tu9 tu9Var = this.b;
+                long j3 = this.c;
+                if (tu9Var.b0 == 6) {
+                    tu9Var.J = j3;
+                    tu9Var.P = 0L;
+                    tu9Var.L = 0L;
+                    tu9Var.M = j3;
+                    tu9Var.x(2);
+                    tu9Var.l.V(tu9Var.V, tu9Var.J * 1000, tu9Var.s);
                     return;
                 }
-                rmb.g("Unable to create EGL context");
                 return;
-            }
-            rmb.g("Unable to choose EGL config");
-            return;
+            default:
+                tu9 tu9Var2 = this.b;
+                long j4 = this.c;
+                if (tu9Var2.b0 == 4) {
+                    tu9Var2.P = j4;
+                    long min = Math.min(tu9Var2.r, j4);
+                    tu9Var2.J = min;
+                    tu9Var2.L = 0L;
+                    tu9Var2.M = min;
+                    tu9Var2.b.setSurfaceTextureListener(null);
+                    tu9Var2.b.setTransform(tu9Var2.h);
+                    g84 g84Var = new g84(tu9Var2.a);
+                    int i = mlc.l0;
+                    w2f.p(!g84Var.A);
+                    g84Var.C = false;
+                    t84 a = g84Var.a();
+                    tu9Var2.X = a;
+                    a.s1(tu9Var2.b);
+                    t84 t84Var = tu9Var2.X;
+                    Uri fromFile = Uri.fromFile(tu9Var2.W);
+                    qw6 qw6Var = new qw6();
+                    tw6 tw6Var = new tw6();
+                    List list = Collections.EMPTY_LIST;
+                    hs5 hs5Var = js5.b;
+                    te9 te9Var = te9.e;
+                    vw6 vw6Var2 = new vw6();
+                    yw6 yw6Var = yw6.d;
+                    if (tw6Var.b != null && tw6Var.a == null) {
+                        z = false;
+                    } else {
+                        z = true;
+                    }
+                    w2f.p(z);
+                    if (fromFile != null) {
+                        if (tw6Var.a != null) {
+                            uw6Var = new uw6(tw6Var);
+                        } else {
+                            uw6Var = null;
+                        }
+                        c = 1;
+                        vw6Var = vw6Var2;
+                        xw6Var = new xw6(fromFile, null, uw6Var, null, list, null, te9Var, -9223372036854775807L);
+                    } else {
+                        c = 1;
+                        vw6Var = vw6Var2;
+                        xw6Var = null;
+                    }
+                    t84Var.q0(new cx6("", new rw6(qw6Var), xw6Var, new ww6(vw6Var), kx6.M, yw6Var));
+                    tu9Var2.X.n0(0);
+                    tu9Var2.X.R(1.0f);
+                    tu9Var2.X.y(tu9Var2.a0);
+                    tu9Var2.X.a();
+                    tu9Var2.X.k1(tu9Var2.L);
+                    tu9Var2.m.b("preview player prepared: durationMs=" + tu9Var2.J + ", trim=" + tu9Var2.L + ".." + tu9Var2.M);
+                    tu9Var2.x(5);
+                    co4 co4Var = tu9Var2.d;
+                    long j5 = tu9Var2.J;
+                    long j6 = tu9Var2.L;
+                    long j7 = tu9Var2.M;
+                    ((r) co4Var.b).x.setProgress(((float) j5) / 60000.0f);
+                    r rVar = (r) co4Var.b;
+                    rVar.l0 = false;
+                    rVar.J.setAlpha(0.0f);
+                    r rVar2 = (r) co4Var.b;
+                    if (rVar2.W == null) {
+                        tu9 tu9Var3 = rVar2.Q;
+                        if (tu9Var3 == null) {
+                            file = null;
+                        } else {
+                            tu9.v();
+                            file = tu9Var3.W;
+                        }
+                        if (file != null) {
+                            r rVar3 = (r) co4Var.b;
+                            rVar3.V = rVar3.i(file, j5, null);
+                            r rVar4 = (r) co4Var.b;
+                            pkc pkcVar = rVar4.V;
+                            if (j6 > 0) {
+                                j = j6;
+                            } else {
+                                j = -1;
+                            }
+                            pkcVar.a = j;
+                            if (j7 < j5) {
+                                j2 = j7;
+                            } else {
+                                j2 = -1;
+                            }
+                            pkcVar.b = j2;
+                            es7 f = es7.f(rVar4.h);
+                            Integer valueOf = Integer.valueOf(((r) co4Var.b).n);
+                            pkc pkcVar2 = ((r) co4Var.b).V;
+                            String absolutePath = file.getAbsolutePath();
+                            ArrayList arrayList = new ArrayList();
+                            Object[] objArr = new Object[4];
+                            objArr[0] = valueOf;
+                            objArr[c] = pkcVar2;
+                            objArr[2] = absolutePath;
+                            objArr[3] = arrayList;
+                            f.k(162, objArr);
+                            float max = (float) Math.max(1L, j5);
+                            float f2 = ((float) j6) / max;
+                            float f3 = ((float) j7) / max;
+                            wu5 wu5Var = ((r) co4Var.b).b;
+                            if (wu5Var != null && (ns1Var = ((fm1) wu5Var).b.a0) != null && (tmcVar = ns1Var.g1) != null) {
+                                float max2 = Math.max(0.0f, Math.min(1.0f, f2));
+                                tmcVar.b = max2;
+                                tmcVar.c = Math.max(max2, Math.min(1.0f, f3));
+                                tmcVar.invalidate();
+                            }
+                        }
+                    }
+                    tu9Var2.r();
+                    return;
+                }
+                return;
         }
-        rmb.g("Unable to initialize EGL");
-    }
-
-    public final void d() {
-        EGLDisplay eGLDisplay = this.f;
-        if (eGLDisplay != EGL14.EGL_NO_DISPLAY) {
-            EGLSurface eGLSurface = this.h;
-            EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.g);
-            int i = this.i;
-            if (i != 0) {
-                GLES20.glDeleteProgram(i);
-            }
-            int i2 = this.j;
-            if (i2 != 0) {
-                GLES20.glDeleteTextures(1, new int[]{i2}, 0);
-            }
-            EGLDisplay eGLDisplay2 = this.f;
-            EGLSurface eGLSurface2 = EGL14.EGL_NO_SURFACE;
-            EGL14.eglMakeCurrent(eGLDisplay2, eGLSurface2, eGLSurface2, EGL14.EGL_NO_CONTEXT);
-            EGLSurface eGLSurface3 = this.h;
-            if (eGLSurface3 != EGL14.EGL_NO_SURFACE) {
-                EGL14.eglDestroySurface(this.f, eGLSurface3);
-            }
-            EGLContext eGLContext = this.g;
-            if (eGLContext != EGL14.EGL_NO_CONTEXT) {
-                EGL14.eglDestroyContext(this.f, eGLContext);
-            }
-            EGL14.eglReleaseThread();
-        }
-        this.f = EGL14.EGL_NO_DISPLAY;
-        this.g = EGL14.EGL_NO_CONTEXT;
-        this.h = EGL14.EGL_NO_SURFACE;
-        this.i = 0;
-        this.j = 0;
-        Surface surface = this.l;
-        if (surface != null) {
-            surface.release();
-            this.l = null;
-        }
-        SurfaceTexture surfaceTexture = this.k;
-        if (surfaceTexture != null) {
-            surfaceTexture.release();
-            this.k = null;
-        }
-        this.e.quitSafely();
     }
 }

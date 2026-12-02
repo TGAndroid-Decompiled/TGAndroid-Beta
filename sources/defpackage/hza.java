@@ -1,40 +1,22 @@
 package defpackage;
+public final class hza {
+    public final int a;
+    public final float b;
+    public final float c;
+    public final byte d;
+    public final int e;
+    public final float f;
+    public final nza g;
+    public final q49 h;
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stars;
-public final class hza extends eza {
-    public final boolean c;
-    public final ImageReceiver d;
-
-    public hza(View view, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributemodel.name;
-        this.b = stargiftattributemodel.getRarityPermille();
-        this.c = true;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.d = imageReceiver;
-        m4b.e1(imageReceiver, stargiftattributemodel.document, 160);
-    }
-
-    @Override
-    public final void a() {
-        if (this.c) {
-            this.d.K();
-        }
-    }
-
-    @Override
-    public final boolean b() {
-        if (this.d.y() != null) {
-            return true;
-        }
-        return false;
-    }
-
-    public hza(ne0 ne0Var, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributemodel.name;
-        this.b = stargiftattributemodel.getRarityPermille();
-        this.c = false;
-        this.d = ne0Var.getImageReceiver();
+    public hza(int i, float f, float f2, int i2, int i3, float f3, nza nzaVar, q49 q49Var) {
+        this.a = i;
+        this.b = f;
+        this.c = f2;
+        this.d = i2;
+        this.e = i3;
+        this.f = f3;
+        this.g = nzaVar;
+        this.h = q49Var;
     }
 }

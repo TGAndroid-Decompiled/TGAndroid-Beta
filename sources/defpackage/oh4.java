@@ -1,125 +1,110 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
-import android.opengl.GLES20;
-import android.os.Looper;
-import android.view.Surface;
-import java.nio.Buffer;
-import java.nio.FloatBuffer;
-public final class oh4 implements Runnable {
-    public final byte a;
-    public final qh4 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class oh4 extends FrameLayout {
+    public final TextView a;
+    public final ImageView b;
+    public boolean c;
 
-    public oh4(qh4 qh4Var, byte b) {
-        this.a = b;
-        this.b = qh4Var;
+    public oh4(Context context) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        vub.X(textView, xtb.q6, null);
+        wt2.r(16.0f, 1, 2131751670, textView, null);
+        if (pf6.a0) {
+            i = 5;
+        } else {
+            i = 3;
+        }
+        textView.setGravity(i);
+        if (pf6.a0) {
+            i3 = 16;
+            i2 = 0;
+        } else {
+            i2 = 16;
+            i3 = 0;
+        }
+        textView.setPadding(i3, 0, i2, 0);
+        boolean z = pf6.a0;
+        if (z) {
+            f = 0.0f;
+        } else {
+            f = 64.0f;
+        }
+        if (z) {
+            f2 = 64.0f;
+        } else {
+            f2 = 0.0f;
+        }
+        addView(textView, tye.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        Drawable drawable = context.getResources().getDrawable(2131232579);
+        Drawable drawable2 = context.getResources().getDrawable(2131232580);
+        int i4 = xtb.Fi;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        vub.x(this, drawable, i4, null, mode);
+        vub.x(this, drawable2, xtb.k7, null, mode);
+        imageView.setImageDrawable(new po2(drawable, drawable2));
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        boolean z2 = pf6.a0;
+        int i5 = (z2 ? 5 : 3) | 16;
+        if (z2) {
+            f3 = 0.0f;
+        } else {
+            f3 = 16.0f;
+        }
+        if (z2) {
+            f4 = 16.0f;
+        } else {
+            f4 = 0.0f;
+        }
+        addView(imageView, tye.d(32, 32.0f, i5, f3, 0.0f, f4, 0.0f));
     }
 
     @Override
-    public final void run() {
-        sh4 sh4Var;
-        byte b = this.a;
-        qh4 qh4Var = this.b;
-        switch (b) {
-            case 0:
-                qh4Var.finish();
-                Looper myLooper = Looper.myLooper();
-                if (myLooper != null) {
-                    myLooper.quit();
-                    return;
-                }
-                return;
-            case 1:
-                if (qh4Var.f) {
-                    qh4Var.a();
-                    if (qh4Var.y) {
-                        qh4Var.x.updateTexImage();
-                        qh4Var.x.getTransformMatrix(qh4Var.E);
-                        qh4Var.d();
-                        qh4Var.y = false;
-                        uh4 uh4Var = qh4Var.K;
-                        uh4Var.P0 = qh4Var.E;
-                        uh4Var.W0 = false;
-                        qh4Var.G = true;
-                    }
-                    if (qh4Var.a0) {
-                        if (qh4Var.h && ((sh4Var = qh4Var.K.f1) == null || sh4Var.z())) {
-                            GLES20.glViewport(0, 0, qh4Var.n, qh4Var.r);
-                            GLES20.glBindFramebuffer(36160, 0);
-                            GLES20.glUseProgram(qh4Var.P);
-                            GLES20.glActiveTexture(33984);
-                            GLES20.glBindTexture(36197, qh4Var.F[0]);
-                            GLES20.glUniform1i(qh4Var.T, 0);
-                            GLES20.glEnableVertexAttribArray(qh4Var.S);
-                            int i = qh4Var.S;
-                            FloatBuffer floatBuffer = qh4Var.Z;
-                            if (floatBuffer == null) {
-                                floatBuffer = qh4Var.K.a1;
-                            }
-                            GLES20.glVertexAttribPointer(i, 2, 5126, false, 8, (Buffer) floatBuffer);
-                            GLES20.glEnableVertexAttribArray(qh4Var.Q);
-                            GLES20.glVertexAttribPointer(qh4Var.Q, 2, 5126, false, 8, (Buffer) qh4Var.K.b1);
-                            GLES20.glUniformMatrix4fv(qh4Var.R, 1, false, qh4Var.E, 0);
-                            GLES20.glDrawArrays(5, 0, 4);
-                            qh4Var.b.eglSwapBuffers(qh4Var.c, qh4Var.e);
-                            jm0 jm0Var = qh4Var.J;
-                            if (jm0Var != null) {
-                                jm0Var.a(qh4Var.F[0], qh4Var.X, qh4Var.Y, qh4Var.E);
-                                return;
-                            }
-                            return;
-                        }
-                        if (qh4Var.c0 == null || qh4Var.G) {
-                            GLES20.glViewport(0, 0, qh4Var.V, qh4Var.W);
-                            qh4Var.K.f();
-                            qh4Var.K.d();
-                            if (qh4Var.c0 == null) {
-                                qh4Var.K.e();
-                            }
-                            qh4Var.K.c();
-                            qh4Var.U = qh4Var.K.b();
-                            qh4Var.d0 = true;
-                        }
-                        if (qh4Var.d0) {
-                            GLES20.glViewport(0, 0, qh4Var.n, qh4Var.r);
-                            GLES20.glBindFramebuffer(36160, 0);
-                            int g = qh4Var.K.g(!qh4Var.U ? 1 : 0);
-                            GLES20.glUseProgram(qh4Var.L);
-                            GLES20.glActiveTexture(33984);
-                            GLES20.glBindTexture(3553, g);
-                            GLES20.glUniform1i(qh4Var.O, 0);
-                            GLES20.glEnableVertexAttribArray(qh4Var.N);
-                            int i2 = qh4Var.N;
-                            FloatBuffer floatBuffer2 = qh4Var.Z;
-                            if (floatBuffer2 == null) {
-                                floatBuffer2 = qh4Var.K.a1;
-                            }
-                            GLES20.glVertexAttribPointer(i2, 2, 5126, false, 8, (Buffer) floatBuffer2);
-                            GLES20.glEnableVertexAttribArray(qh4Var.M);
-                            GLES20.glVertexAttribPointer(qh4Var.M, 2, 5126, false, 8, (Buffer) qh4Var.K.Z0);
-                            GLES20.glDrawArrays(5, 0, 4);
-                            qh4Var.b.eglSwapBuffers(qh4Var.c, qh4Var.e);
-                            jm0 jm0Var2 = qh4Var.J;
-                            if (jm0Var2 != null) {
-                                jm0Var2.a(g, qh4Var.V, qh4Var.W, null);
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                lyb lybVar = qh4Var.c0;
-                SurfaceTexture surfaceTexture = qh4Var.x;
-                rjc rjcVar = (rjc) lybVar.b;
-                if (rjcVar.a != null) {
-                    rjcVar.a.x0(new Surface(surfaceTexture));
-                    return;
-                }
-                return;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.c) {
+            TextView textView = this.a;
+            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), xtb.j0);
         }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(45.0f), 1073741824));
+    }
+
+    @Override
+    public final void setEnabled(boolean z) {
+        float f;
+        super.setEnabled(z);
+        float f2 = 0.5f;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.5f;
+        }
+        this.a.setAlpha(f);
+        if (z) {
+            f2 = 1.0f;
+        }
+        this.b.setAlpha(f2);
     }
 }

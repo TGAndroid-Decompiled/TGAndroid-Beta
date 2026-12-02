@@ -1,41 +1,31 @@
 package defpackage;
+public final class mv2 implements Runnable {
+    public final byte a;
+    public final yv2 b;
 
-import android.content.Context;
-import org.telegram.ui.ContactsActivity;
-public final class mv2 extends rv2 {
-    public final ContactsActivity P;
-
-    public mv2(ContactsActivity contactsActivity, Context context, int i, boolean z, fl6 fl6Var, int i2) {
-        super(context, i, z, fl6Var, i2);
-        this.P = contactsActivity;
+    public mv2(yv2 yv2Var, byte b) {
+        this.a = b;
+        this.b = yv2Var;
     }
 
     @Override
-    public final int R() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mv2.R():int");
-    }
-
-    @Override
-    public final void f() {
-        boolean z = false;
-        X(false);
-        ContactsActivity contactsActivity = this.P;
-        ub9 ub9Var = contactsActivity.d;
-        if (ub9Var != null && ub9Var.getAdapter() == this) {
-            int b = b();
-            boolean z2 = contactsActivity.G;
-            ub9 ub9Var2 = contactsActivity.d;
-            if (z2) {
-                if (b != 2) {
-                    z = true;
-                }
-                ub9Var2.setFastScrollVisible(z);
+    public final void run() {
+        byte b = this.a;
+        yv2 yv2Var = this.b;
+        switch (b) {
+            case 0:
+                yv2Var.e0();
                 return;
-            }
-            if (b != 0) {
-                z = true;
-            }
-            ub9Var2.setFastScrollVisible(z);
+            case 1:
+                if (yv2Var.K) {
+                    yv2Var.d.d.requestFocus();
+                    ol.F3(yv2Var.d.d);
+                    return;
+                }
+                return;
+            default:
+                yv2Var.presentFragment(bw1.ga(yv2Var.I), true);
+                return;
         }
     }
 }

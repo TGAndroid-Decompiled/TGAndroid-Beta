@@ -1,38 +1,18 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class c95 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final jc5 b;
+import android.content.Context;
+import android.view.View;
+import android.widget.ScrollView;
+public final class c95 extends ScrollView {
+    public final short a;
 
-    public c95(jc5 jc5Var, byte b) {
-        this.a = b;
-        this.b = jc5Var;
+    public c95(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        jc5 jc5Var = this.b;
-        switch (b) {
-            case 0:
-                e S = LaunchActivity.S();
-                if (jc5Var.n2 && (S instanceof ov1)) {
-                    ((ov1) S).ia(true, true);
-                    return;
-                }
-                return;
-            case 1:
-                jc5Var.dismiss();
-                return;
-            case 2:
-                jc5Var.g2 = null;
-                return;
-            default:
-                jc5Var.u3 = null;
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), ol.M(this.a)), Integer.MIN_VALUE));
     }
 }

@@ -1,77 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class p0a implements Runnable {
-    public final byte a = 1;
-    public final v0a b;
-    public final String c;
-    public final ArrayList d;
-    public final ArrayList e;
+import j$.util.Objects;
+public final class p0a {
+    public static final p0a b;
+    public final vs5 a;
 
-    public p0a(v0a v0aVar, String str, ArrayList arrayList, ArrayList arrayList2) {
-        this.b = v0aVar;
-        this.c = str;
-        this.d = arrayList;
-        this.e = arrayList2;
+    static {
+        v59 v59Var = new v59((byte) 7);
+        v59Var.b = vs5.p(2, 1, 5);
+        b = new p0a(v59Var);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.e;
-        ArrayList arrayList2 = this.d;
-        String str = this.c;
-        v0a v0aVar = this.b;
-        switch (b) {
-            case 0:
-                int i = v0aVar.d;
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                    String C = ud4.C(((z77) arrayList2.get(i2)).F0());
-                    if (C != null && C.toLowerCase().contains(str)) {
-                        z77 z77Var = new z77(i, ((z77) arrayList2.get(i2)).k, false, false);
-                        z77Var.z0 = ((z77) arrayList2.get(i2)).z0;
-                        z77Var.J5(v0aVar.L, true);
-                        arrayList3.add(z77Var);
-                    }
-                }
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    String C2 = ud4.C(((z77) arrayList.get(i3)).F0());
-                    if (C2 != null && C2.toLowerCase().contains(str)) {
-                        z77 z77Var2 = new z77(i, ((z77) arrayList.get(i3)).k, false, false);
-                        z77Var2.z0 = ((z77) arrayList.get(i3)).z0;
-                        z77Var2.J5(v0aVar.L, true);
-                        arrayList4.add(z77Var2);
-                    }
-                }
-                gl.d3(new p0a(v0aVar, str, arrayList3, arrayList4));
-                return;
-            default:
-                a8b a8bVar = v0aVar.a;
-                if (str.equals(v0aVar.M)) {
-                    if (v0aVar.r == 0) {
-                        v0aVar.O.b(0);
-                    }
-                    v0aVar.e(arrayList2, arrayList, true);
-                    if (v0aVar.r == 0) {
-                        a8bVar.e(false, true);
-                        t96 t96Var = a8bVar.e;
-                        a8bVar.d.setText(ue6.M0(2131745515, null));
-                        t96Var.setVisibility(0);
-                        t96Var.setText(ue6.M0(2131745522, null));
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public p0a(v59 v59Var) {
+        this.a = (vs5) v59Var.b;
+    }
+
+    public final boolean equals(Object obj) {
+        if ((obj instanceof p0a) && this.a.equals(((p0a) obj).a)) {
+            return true;
         }
+        return false;
     }
 
-    public p0a(v0a v0aVar, ArrayList arrayList, String str, ArrayList arrayList2) {
-        this.b = v0aVar;
-        this.d = arrayList;
-        this.c = str;
-        this.e = arrayList2;
+    public final int hashCode() {
+        Boolean bool = Boolean.TRUE;
+        return Objects.hash(this.a, null, null, bool, bool, bool, bool, bool);
     }
 }

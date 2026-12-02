@@ -1,17 +1,23 @@
 package defpackage;
-public final class i2e implements hv7 {
-    public static final i2e a = new Object();
 
-    static {
-        psb.z(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, new nhd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class i2e extends c4 {
+    public static final Parcelable.Creator<i2e> CREATOR = new a1e((byte) 3);
+    public final int a;
+    public final akd b;
+
+    public i2e(int i, akd akdVar) {
+        this.a = i;
+        this.b = akdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        w4f.k(parcel, 3, this.b, i);
+        w4f.s(parcel, r);
     }
 }

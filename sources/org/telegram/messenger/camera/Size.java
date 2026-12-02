@@ -9,7 +9,7 @@ public final class Size {
     }
 
     private static NumberFormatException invalidSize(String str) {
-        throw new NumberFormatException(rw6.o("Invalid Size: \"", str, "\""));
+        throw new NumberFormatException(jg4.y("Invalid Size: \"", str, "\""));
     }
 
     public static Size parseSize(String str) {

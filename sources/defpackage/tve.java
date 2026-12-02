@@ -1,17 +1,17 @@
 package defpackage;
-public abstract class tve {
-    public static dy2 a(dy2 dy2Var) {
-        ey2 ey2Var;
-        dy2 intercepted;
-        dy2Var.getClass();
-        if (dy2Var instanceof ey2) {
-            ey2Var = (ey2) dy2Var;
-        } else {
-            ey2Var = null;
+public final class tve implements xv7 {
+    public static final tve a = new Object();
+
+    static {
+        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-        if (ey2Var != null && (intercepted = ey2Var.intercepted()) != null) {
-            return intercepted;
-        }
-        return dy2Var;
+        throw new ClassCastException();
     }
 }

@@ -1,68 +1,10 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Point;
-import android.widget.LinearLayout;
-public final class qi extends LinearLayout {
-    public final byte a;
-    public boolean b;
-    public final pu7 c;
-
-    public qi(Context context, pu7 pu7Var, byte b) {
-        super(context);
-        this.a = b;
-        this.c = pu7Var;
-        this.b = false;
-    }
-
+import android.widget.Button;
+import android.widget.TextView;
+public final class qi extends TextView {
     @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        int i3 = 5;
-        pu7 pu7Var = this.c;
-        switch (b) {
-            case 0:
-                pi piVar = (pi) pu7Var;
-                this.b = true;
-                Point point = gl.q;
-                if (point.x > point.y) {
-                    i3 = 3;
-                }
-                piVar.setItemCount(i3);
-                piVar.getLayoutParams().height = gl.M(42.0f) * i3;
-                this.b = false;
-                super.onMeasure(i, i2);
-                return;
-            default:
-                vi viVar = (vi) pu7Var;
-                this.b = true;
-                Point point2 = gl.q;
-                if (point2.x > point2.y) {
-                    i3 = 3;
-                }
-                viVar.setItemCount(i3);
-                viVar.getLayoutParams().height = gl.M(42.0f) * i3;
-                this.b = false;
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void requestLayout() {
-        switch (this.a) {
-            case 0:
-                if (!this.b) {
-                    super.requestLayout();
-                    return;
-                }
-                return;
-            default:
-                if (!this.b) {
-                    super.requestLayout();
-                    return;
-                }
-                return;
-        }
+    public final CharSequence getAccessibilityClassName() {
+        return Button.class.getName();
     }
 }

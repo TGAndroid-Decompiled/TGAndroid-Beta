@@ -1,57 +1,200 @@
 package defpackage;
 
-import android.view.WindowInsets;
-public class z7d extends y7d {
-    public kt5 o;
-    public kt5 p;
-    public kt5 q;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.Layout;
+public final class z7d extends Layout {
+    public final y7d a;
 
-    public z7d(f8d f8dVar, WindowInsets windowInsets) {
-        super(f8dVar, windowInsets);
-        this.o = null;
-        this.p = null;
-        this.q = null;
+    public z7d(y7d y7dVar) {
+        super(y7dVar.a, a8d.b, Math.max(1, y7dVar.d), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f);
+        this.a = y7dVar;
     }
 
     @Override
-    public kt5 h() {
-        kt5 kt5Var = this.p;
-        if (kt5Var == null) {
-            kt5 c = kt5.c(this.c.getMandatorySystemGestureInsets());
-            this.p = c;
-            return c;
+    public final int getBottomPadding() {
+        return 0;
+    }
+
+    @Override
+    public final int getEllipsisCount(int i) {
+        return 0;
+    }
+
+    @Override
+    public final int getEllipsisStart(int i) {
+        return 0;
+    }
+
+    @Override
+    public final boolean getLineContainsTab(int i) {
+        return false;
+    }
+
+    @Override
+    public final int getLineCount() {
+        return this.a.g.length;
+    }
+
+    @Override
+    public final int getLineDescent(int i) {
+        return 0;
+    }
+
+    @Override
+    public final Layout.Directions getLineDirections(int i) {
+        return null;
+    }
+
+    @Override
+    public final int getLineForOffset(int i) {
+        int i2 = 0;
+        while (true) {
+            y7d y7dVar = this.a;
+            float[][] fArr = y7dVar.g;
+            if (i2 < fArr.length) {
+                int i3 = i2 + 1;
+                if (i < y7dVar.e[i3]) {
+                    return i2;
+                }
+                i2 = i3;
+            } else {
+                return fArr.length - 1;
+            }
         }
-        return kt5Var;
     }
 
     @Override
-    public kt5 j() {
-        kt5 kt5Var = this.o;
-        if (kt5Var == null) {
-            kt5 c = kt5.c(this.c.getSystemGestureInsets());
-            this.o = c;
-            return c;
+    public final float getLineLeft(int i) {
+        float[][] fArr = this.a.g;
+        return fArr[Math.max(0, Math.min(i, fArr.length - 1))][0];
+    }
+
+    @Override
+    public final float getLineMax(int i) {
+        return getLineRight(i);
+    }
+
+    @Override
+    public final float getLineRight(int i) {
+        float[][] fArr = this.a.g;
+        float[] fArr2 = fArr[Math.max(0, Math.min(i, fArr.length - 1))];
+        return fArr2[fArr2.length - 1];
+    }
+
+    @Override
+    public final int getLineStart(int i) {
+        y7d y7dVar = this.a;
+        return y7dVar.e[Math.max(0, Math.min(i, y7dVar.g.length))];
+    }
+
+    @Override
+    public final int getLineTop(int i) {
+        y7d y7dVar = this.a;
+        return y7dVar.f[Math.max(0, Math.min(i, y7dVar.g.length))];
+    }
+
+    @Override
+    public final float getLineWidth(int i) {
+        return getLineRight(i) - getLineLeft(i);
+    }
+
+    @Override
+    public final int getOffsetForHorizontal(int i, float f) {
+        float[][] fArr;
+        y7d y7dVar = this.a;
+        int max = Math.max(0, Math.min(i, y7dVar.g.length - 1));
+        float[] fArr2 = y7dVar.g[max];
+        int[] iArr = y7dVar.e;
+        int i2 = iArr[max + 1] - iArr[max];
+        int i3 = 0;
+        for (int i4 = 0; i4 <= i2 && i4 < fArr2.length; i4++) {
+            if (i4 < i2) {
+                int i5 = i4 + 1;
+                if (f >= (fArr2[i4] + fArr2[i5]) / 2.0f) {
+                    i3 = i5;
+                }
+            }
         }
-        return kt5Var;
-    }
-
-    @Override
-    public kt5 l() {
-        kt5 kt5Var = this.q;
-        if (kt5Var == null) {
-            kt5 c = kt5.c(this.c.getTappableElementInsets());
-            this.q = c;
-            return c;
+        if (i3 == i2 && i2 > 0 && max < fArr.length - 1 && Character.isWhitespace(y7dVar.a.charAt((iArr[max] + i2) - 1))) {
+            i3--;
         }
-        return kt5Var;
+        return iArr[max] + i3;
     }
 
     @Override
-    public f8d m(int i, int i2, int i3, int i4) {
-        return f8d.h(null, this.c.inset(i, i2, i3, i4));
+    public final int getParagraphDirection(int i) {
+        return 1;
     }
 
     @Override
-    public void s(kt5 kt5Var) {
+    public final float getPrimaryHorizontal(int i) {
+        int lineForOffset = getLineForOffset(i);
+        y7d y7dVar = this.a;
+        float[] fArr = y7dVar.g[lineForOffset];
+        return fArr[Math.max(0, Math.min(i - y7dVar.e[lineForOffset], fArr.length - 1))];
+    }
+
+    @Override
+    public final float getSecondaryHorizontal(int i) {
+        return getPrimaryHorizontal(i);
+    }
+
+    @Override
+    public final void getSelectionPath(int i, int i2, Path path) {
+        float lineLeft;
+        float lineRight;
+        Path path2;
+        path.reset();
+        if (i != i2) {
+            if (i2 < i) {
+                i2 = i;
+                i = i2;
+            }
+            int lineForOffset = getLineForOffset(i);
+            int lineForOffset2 = getLineForOffset(i2);
+            int i3 = lineForOffset;
+            while (i3 <= lineForOffset2) {
+                if (i3 == lineForOffset) {
+                    lineLeft = getPrimaryHorizontal(i);
+                } else {
+                    lineLeft = getLineLeft(i3);
+                }
+                float f = lineLeft;
+                if (i3 == lineForOffset2) {
+                    lineRight = getPrimaryHorizontal(i2);
+                } else {
+                    lineRight = getLineRight(i3);
+                }
+                float f2 = lineRight;
+                if (f2 > f) {
+                    path2 = path;
+                    path2.addRect(f, getLineTop(i3), f2, getLineTop(i3 + 1), Path.Direction.CW);
+                } else {
+                    path2 = path;
+                }
+                i3++;
+                path = path2;
+            }
+        }
+    }
+
+    @Override
+    public final int getTopPadding() {
+        return 0;
+    }
+
+    @Override
+    public final boolean isRtlCharAt(int i) {
+        return false;
+    }
+
+    @Override
+    public final void draw(Canvas canvas, Path path, Paint paint, int i) {
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
     }
 }

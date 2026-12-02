@@ -1,143 +1,178 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import java.util.HashSet;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
-public final class js0 implements RequestDelegate {
-    public final byte a = 1;
-    public final int b;
-    public final long c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
-    public final Object h;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ProfileActivity;
+public final class js0 implements tm5 {
+    public final byte a;
+    public final Object b;
 
-    public js0(int i, hd hdVar, Context context, long j, atb atbVar, nu0 nu0Var, p pVar) {
-        this.b = i;
-        this.d = hdVar;
-        this.e = context;
-        this.c = j;
-        this.f = atbVar;
-        this.g = nu0Var;
-        this.h = pVar;
+    public js0(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void a(nkb nkbVar, RectF rectF) {
         byte b = this.a;
-        int i = this.b;
-        Object obj = this.h;
-        Object obj2 = this.g;
-        Object obj3 = this.e;
-        Object obj4 = this.f;
-        Object obj5 = this.d;
+        nkbVar.b = true;
+    }
+
+    @Override
+    public final void e(Canvas canvas, RectF rectF) {
+        float min;
+        View view;
+        byte b = this.a;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                gl.d3(new ms0(tLObject, this.b, (hd) obj5, (Context) obj3, this.c, (atb) obj4, (nu0) obj2, (p) obj));
+                os0 os0Var = (os0) obj;
+                RectF rectF2 = os0Var.E;
+                if (os0Var.s == null) {
+                    ps0 ps0Var = os0Var.d;
+                    rl0.a(ps0Var, canvas, rectF, ps0Var, os0Var.c);
+                    return;
+                }
+                os0Var.i0(rectF2);
+                canvas.save();
+                canvas.clipRect(rectF2);
+                ps0 ps0Var2 = os0Var.d;
+                eu euVar = os0Var.c;
+                if (os0Var.s == null) {
+                    min = 1.0f;
+                } else {
+                    min = Math.min(1.0f, os0Var.x / 0.22f);
+                }
+                rl0.b(ps0Var2, canvas, rectF, ps0Var2, euVar, (int) (min * 255.0f));
+                canvas.restore();
                 return;
             case 1:
-                gl.d3(new ms0(this.b, tL_error, (ct0) obj5, (TLRPC.TL_inputCheckPasswordSRP) obj3, (TwoStepVerificationActivity) obj4, (hz) obj2, (e) obj, this.c));
+                ky0 ky0Var = (ky0) obj;
+                ViewGroup viewGroup = ky0Var.b;
+                if (viewGroup != null && viewGroup.getVisibility() == 0 && viewGroup.getParent() == ky0Var.c) {
+                    canvas.save();
+                    canvas.translate(viewGroup.getX(), viewGroup.getY());
+                    viewGroup.draw(canvas);
+                    canvas.restore();
+                    return;
+                }
                 return;
             case 2:
-                jc5 jc5Var = (jc5) obj5;
-                HashSet hashSet = (HashSet) obj3;
-                AtomicInteger atomicInteger = (AtomicInteger) obj4;
-                yd2 yd2Var = (yd2) obj2;
-                String str = (String) obj;
-                boolean z = tLObject instanceof TLRPC.Updates;
-                long j = this.c;
-                if (z) {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    fg7.s1(jc5Var.a).Y3(updates, false);
-                    gl.d3(new xf2(jc5Var, updates, j, (byte) 24));
-                } else {
-                    jc5Var.getClass();
-                    if (tL_error != null && "USER_PRIVACY_RESTRICTED".equalsIgnoreCase(tL_error.text)) {
-                        hashSet.add(Long.valueOf(j));
-                    }
-                }
-                if (atomicInteger.incrementAndGet() == i && !hashSet.isEmpty()) {
-                    gl.d3(new e95(jc5Var, hashSet, yd2Var, str, (byte) 1));
-                    return;
-                }
+                ((vg1) obj).Z(canvas, rectF);
                 return;
             case 3:
-                String str2 = LaunchActivity.C1;
-                gl.d3(new ms0((LaunchActivity) obj5, tLObject, this.b, (String) obj3, (String) obj4, (TLRPC.User) obj2, (String) obj, this.c));
-                return;
-            default:
-                Activity activity = (Activity) obj5;
-                atb atbVar = (atb) obj4;
-                byte[] bArr = (byte[]) obj3;
-                ov1 ov1Var = (ov1) obj2;
-                z77 z77Var = (z77) obj;
-                if (tLObject != null) {
-                    if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) {
-                        gl.d3(new ws6((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject, activity, atbVar, this.c, bArr, ov1Var, z77Var, (byte) 4));
-                        return;
-                    } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported) {
-                        gl.e3(new yf9(ov1Var, activity, atbVar, z77Var, (byte) 0), 200L);
-                        return;
-                    } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
-                        gl.e3(new hm1(ov1Var, i, z77Var), 200L);
-                        return;
-                    } else {
-                        return;
+                w22 w22Var = (w22) obj;
+                Paint paint = w22Var.d4;
+                if (w22Var.d != null) {
+                    xy xyVar = w22Var.f3;
+                    float f = xyVar.h;
+                    float f2 = xyVar.u;
+                    float f3 = xyVar.i;
+                    float max = Math.max(f2, rectF.bottom);
+                    if (max > f2 && f3 > f) {
+                        paint.setColor(w22Var.f4);
+                        paint.setAlpha((int) (Color.alpha(w22Var.f4) * 1.0f));
+                        canvas.drawRect(f, f2, f3, max, paint);
                     }
-                } else if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                    gl.e3(new yf9(ov1Var, activity, atbVar, z77Var, (byte) 1), 200L);
-                    return;
-                } else {
+                    int childCount = w22Var.d.getChildCount();
+                    for (int i = 0; i < childCount; i++) {
+                        View childAt = w22Var.d.getChildAt(i);
+                        if (childAt instanceof k22) {
+                            k22 k22Var = (k22) childAt;
+                            j22 j22Var = k22Var.I;
+                            if (k22Var.getVisibility() == 0 && k22Var.getAlpha() > 0.0f) {
+                                if (xyVar.m) {
+                                    canvas.save();
+                                    float f4 = xyVar.u;
+                                    canvas.clipRect(xyVar.h, f4, xyVar.i, Math.max(f4, rectF.bottom));
+                                    rl0.c(canvas, rectF, k22Var, j22Var);
+                                    canvas.restore();
+                                } else {
+                                    rl0.c(canvas, rectF, k22Var, j22Var);
+                                }
+                            }
+                        }
+                    }
                     return;
                 }
+                return;
+            case 4:
+                r44 r44Var = (r44) obj;
+                e34 e34Var = r44Var.Q;
+                rl0.a(e34Var, canvas, rectF, e34Var, r44Var);
+                u14 u14Var = r44Var.i0;
+                rl0.a(u14Var, canvas, rectF, u14Var, r44Var);
+                z14 z14Var = r44Var.E0;
+                rl0.a(z14Var, canvas, rectF, z14Var, r44Var);
+                return;
+            case 5:
+                ((vg6) obj).e0(canvas, rectF);
+                return;
+            case 6:
+                PremiumPreviewFragment premiumPreviewFragment = (PremiumPreviewFragment) obj;
+                mc9 mc9Var = premiumPreviewFragment.a;
+                rl0.a(mc9Var, canvas, rectF, mc9Var, premiumPreviewFragment.e0);
+                return;
+            case 7:
+                RectF rectF3 = ProfileActivity.Z6;
+                canvas.save();
+                canvas.translate(-view.getScrollX(), -view.getScrollY());
+                ((View) obj).draw(canvas);
+                canvas.restore();
+                return;
+            case 8:
+                RectF rectF4 = ProfileActivity.Z6;
+                sx8 sx8Var = ((ProfileActivity) obj).d1;
+                int i2 = sx8.R;
+                sx8Var.P = true;
+                sx8Var.draw(canvas);
+                sx8Var.P = false;
+                return;
+            case 9:
+                iv8 iv8Var = (iv8) obj;
+                wk0 wk0Var = iv8Var.S2;
+                if (wk0Var != null) {
+                    wk0Var.e(canvas, rectF);
+                    return;
+                }
+                yb9 yb9Var = iv8Var.H2;
+                if (yb9Var != null) {
+                    yb9Var.e(canvas, rectF);
+                    return;
+                }
+                return;
+            case 10:
+                c7a c7aVar = (c7a) obj;
+                mc9 mc9Var2 = c7aVar.j1;
+                rl0.b(mc9Var2, canvas, rectF, mc9Var2, c7aVar.b, 255);
+                return;
+            case 11:
+                zja zjaVar = (zja) obj;
+                zia ziaVar = zjaVar.w1;
+                rl0.a(ziaVar, canvas, rectF, ziaVar, zjaVar.b);
+                return;
+            default:
+                ywc ywcVar = (ywc) obj;
+                wa waVar = ywcVar.a;
+                rl0.a(waVar, canvas, rectF, waVar, (ViewGroup) ywcVar.fragmentView);
+                mwc mwcVar = ywcVar.e;
+                if (mwcVar != null && ywcVar.n != null && mwcVar.getVisibility() == 0 && ywcVar.e.getAlpha() > 0.0f) {
+                    int save = canvas.save();
+                    canvas.translate(ywcVar.n.getX() + ywcVar.e.getLeft(), ywcVar.n.getY() + ywcVar.e.getTop());
+                    canvas.concat(ywcVar.e.getMatrix());
+                    if (ywcVar.e.getAlpha() < 1.0f) {
+                        canvas.saveLayerAlpha(0.0f, 0.0f, ywcVar.e.getWidth(), ywcVar.e.getHeight(), (int) (ywcVar.e.getAlpha() * 255.0f));
+                    }
+                    ywcVar.e.draw(canvas);
+                    canvas.restoreToCount(save);
+                    return;
+                }
+                return;
         }
-    }
-
-    public js0(int i, ct0 ct0Var, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, hz hzVar, e eVar, long j) {
-        this.b = i;
-        this.d = ct0Var;
-        this.e = tL_inputCheckPasswordSRP;
-        this.f = twoStepVerificationActivity;
-        this.g = hzVar;
-        this.h = eVar;
-        this.c = j;
-    }
-
-    public js0(jc5 jc5Var, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, yd2 yd2Var, String str) {
-        this.d = jc5Var;
-        this.c = j;
-        this.e = hashSet;
-        this.f = atomicInteger;
-        this.b = i;
-        this.g = yd2Var;
-        this.h = str;
-    }
-
-    public js0(Activity activity, atb atbVar, long j, byte[] bArr, ov1 ov1Var, z77 z77Var, int i) {
-        this.d = activity;
-        this.f = atbVar;
-        this.c = j;
-        this.e = bArr;
-        this.g = ov1Var;
-        this.h = z77Var;
-        this.b = i;
-    }
-
-    public js0(LaunchActivity launchActivity, int i, String str, String str2, TLRPC.User user, String str3, long j) {
-        this.d = launchActivity;
-        this.b = i;
-        this.e = str;
-        this.f = str2;
-        this.g = user;
-        this.h = str3;
-        this.c = j;
     }
 }

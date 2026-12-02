@@ -1,88 +1,233 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class h50 extends c4 {
-    public static final Parcelable.Creator<h50> CREATOR = new sqd((byte) 26);
-    public final oc4 a;
-    public final gnf b;
-    public final zgc c;
-    public final esf d;
-    public final zfd e;
-    public final lgd f;
-    public final ppf h;
-    public final ehd n;
-    public final w35 r;
-    public final iid s;
-    public final tkd w;
-    public final phd x;
+import android.media.AudioTrack;
+import android.media.metrics.LogSessionId;
+import android.os.Build;
+import java.math.RoundingMode;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.util.concurrent.ScheduledExecutorService;
+public final class h50 {
+    public static final Object s = new Object();
+    public static ScheduledExecutorService t;
+    public static int u;
+    public final AudioTrack a;
+    public final p10 b;
+    public final if9 c;
+    public c50 d;
+    public final k50 e;
+    public final boolean f;
+    public final int g;
+    public final g50 h;
+    public final cc6 i = new cc6(Thread.currentThread());
+    public boolean j;
+    public long k;
+    public long l;
+    public long m;
+    public ByteBuffer n;
+    public int o;
+    public int p;
+    public int q;
+    public boolean r;
 
-    public h50(oc4 oc4Var, gnf gnfVar, zgc zgcVar, esf esfVar, zfd zfdVar, lgd lgdVar, ppf ppfVar, ehd ehdVar, w35 w35Var, iid iidVar, tkd tkdVar, phd phdVar) {
-        this.a = oc4Var;
-        this.c = zgcVar;
-        this.b = gnfVar;
-        this.d = esfVar;
-        this.e = zfdVar;
-        this.f = lgdVar;
-        this.h = ppfVar;
-        this.n = ehdVar;
-        this.r = w35Var;
-        this.s = iidVar;
-        this.w = tkdVar;
-        this.x = phdVar;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof h50)) {
-            return false;
+    public h50(AudioTrack audioTrack, p10 p10Var, if9 if9Var, rmb rmbVar) {
+        int i;
+        g50 g50Var;
+        this.a = audioTrack;
+        this.b = p10Var;
+        this.c = if9Var;
+        int i2 = p10Var.a;
+        boolean N = hic.N(i2);
+        this.f = N;
+        if (N) {
+            i = hic.u(i2) * Integer.bitCount(p10Var.c);
+            this.g = i;
+        } else {
+            i = -1;
+            this.g = -1;
         }
-        h50 h50Var = (h50) obj;
-        if (!s0f.a(this.a, h50Var.a) || !s0f.a(this.b, h50Var.b) || !s0f.a(this.c, h50Var.c) || !s0f.a(this.d, h50Var.d) || !s0f.a(this.e, h50Var.e) || !s0f.a(this.f, h50Var.f) || !s0f.a(this.h, h50Var.h) || !s0f.a(this.n, h50Var.n) || !s0f.a(this.r, h50Var.r) || !s0f.a(this.s, h50Var.s) || !s0f.a(this.w, h50Var.w) || !s0f.a(this.x, h50Var.x)) {
-            return false;
+        this.e = new k50(new uu2(this), rmbVar, audioTrack, p10Var.a, i, p10Var.f);
+        if (Build.VERSION.SDK_INT >= 24 && if9Var != null) {
+            this.d = new c50(audioTrack, if9Var);
         }
-        return true;
+        if (c()) {
+            g50Var = new g50(this);
+        } else {
+            g50Var = null;
+        }
+        this.h = g50Var;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x});
+    public final long a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h50.a():long");
     }
 
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        String valueOf2 = String.valueOf(this.b);
-        String valueOf3 = String.valueOf(this.c);
-        String valueOf4 = String.valueOf(this.d);
-        String valueOf5 = String.valueOf(this.e);
-        String valueOf6 = String.valueOf(this.f);
-        String valueOf7 = String.valueOf(this.h);
-        String valueOf8 = String.valueOf(this.n);
-        String valueOf9 = String.valueOf(this.r);
-        String valueOf10 = String.valueOf(this.s);
-        String valueOf11 = String.valueOf(this.w);
-        StringBuilder m = psb.m("AuthenticationExtensions{\n fidoAppIdExtension=", valueOf, ", \n cableAuthenticationExtension=", valueOf2, ", \n userVerificationMethodExtension=");
-        rw6.v(m, valueOf3, ", \n googleMultiAssertionExtension=", valueOf4, ", \n googleSessionIdExtension=");
-        rw6.v(m, valueOf5, ", \n googleSilentVerificationExtension=", valueOf6, ", \n devicePublicKeyExtension=");
-        rw6.v(m, valueOf7, ", \n googleTunnelServerIdExtension=", valueOf8, ", \n googleThirdPartyPaymentExtension=");
-        rw6.v(m, valueOf9, ", \n prfExtension=", valueOf10, ", \n simpleTransactionAuthorizationExtension=");
-        return m00.k(m, valueOf11, "}");
+    public final long b() {
+        if (this.f) {
+            long j = this.k;
+            long j2 = this.g;
+            String str = hic.a;
+            return ((j + j2) - 1) / j2;
+        }
+        return this.l;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.k(parcel, 2, this.a, i);
-        y3f.k(parcel, 3, this.b, i);
-        y3f.k(parcel, 4, this.c, i);
-        y3f.k(parcel, 5, this.d, i);
-        y3f.k(parcel, 6, this.e, i);
-        y3f.k(parcel, 7, this.f, i);
-        y3f.k(parcel, 8, this.h, i);
-        y3f.k(parcel, 9, this.n, i);
-        y3f.k(parcel, 10, this.r, i);
-        y3f.k(parcel, 11, this.s, i);
-        y3f.k(parcel, 12, this.w, i);
-        y3f.k(parcel, 13, this.x, i);
-        y3f.s(parcel, r);
+    public final boolean c() {
+        if (Build.VERSION.SDK_INT >= 29 && this.a.isOffloadedPlayback()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void d(int i, int i2) {
+        if (Build.VERSION.SDK_INT < 29) {
+            return;
+        }
+        this.a.setOffloadDelayPadding(i, i2);
+    }
+
+    public final void e() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            AudioTrack audioTrack = this.a;
+            if (audioTrack.getPlayState() != 3) {
+                return;
+            }
+            audioTrack.setOffloadEndOfStream();
+            k50 k50Var = this.e;
+            k50Var.A = true;
+            k50Var.h.a.f = true;
+        }
+    }
+
+    public final void f(ol8 ol8Var) {
+        LogSessionId logSessionId;
+        if (Build.VERSION.SDK_INT >= 31) {
+            LogSessionId a = ol8Var.a();
+            logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
+            if (!a.equals(logSessionId)) {
+                this.a.setLogSessionId(a);
+            }
+        }
+    }
+
+    public final boolean g(long j, int i, ByteBuffer byteBuffer) {
+        AudioTrack audioTrack;
+        int write;
+        if9 if9Var;
+        j50 j50Var;
+        t00 t00Var;
+        boolean z;
+        int i2;
+        boolean z2;
+        long j2 = j;
+        p10 p10Var = this.b;
+        boolean z3 = this.f;
+        if (!z3 && this.p == 0) {
+            this.p = ic3.k(p10Var.a, byteBuffer);
+        }
+        cc6 cc6Var = this.i;
+        cc6Var.getClass();
+        Thread currentThread = Thread.currentThread();
+        Thread thread = cc6Var.a;
+        AudioTrack audioTrack2 = this.a;
+        boolean z4 = false;
+        if (currentThread == thread) {
+            long b = b();
+            if (Build.VERSION.SDK_INT >= 24) {
+                i2 = audioTrack2.getUnderrunCount();
+                audioTrack = audioTrack2;
+            } else {
+                boolean z5 = this.r;
+                audioTrack = audioTrack2;
+                if (b > hic.b0(a(), audioTrack2.getSampleRate(), 1000000L, RoundingMode.UP)) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                this.r = z;
+                if (z5 && !z && audioTrack.getPlayState() != 1) {
+                    i2 = this.q + 1;
+                } else {
+                    i2 = this.q;
+                }
+            }
+            if (i2 > this.q) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            this.q = i2;
+            if (z2) {
+                cc6Var.e(-1, new v00((byte) 2));
+            }
+        } else {
+            audioTrack = audioTrack2;
+        }
+        int remaining = byteBuffer.remaining();
+        if (p10Var.d) {
+            if (j2 == Long.MIN_VALUE) {
+                j2 = this.m;
+            } else {
+                this.m = j2;
+            }
+            int remaining2 = byteBuffer.remaining();
+            if (Build.VERSION.SDK_INT >= 26) {
+                write = audioTrack.write(byteBuffer, remaining2, 1, j2 * 1000);
+            } else {
+                AudioTrack audioTrack3 = audioTrack;
+                if (this.n == null) {
+                    ByteBuffer allocate = ByteBuffer.allocate(16);
+                    this.n = allocate;
+                    allocate.order(ByteOrder.BIG_ENDIAN);
+                    this.n.putInt(1431633921);
+                }
+                if (this.o == 0) {
+                    this.n.putInt(4, remaining2);
+                    this.n.putLong(8, j2 * 1000);
+                    this.n.position(0);
+                    this.o = remaining2;
+                }
+                int remaining3 = this.n.remaining();
+                if (remaining3 > 0) {
+                    int write2 = audioTrack3.write(this.n, remaining3, 1);
+                    if (write2 < 0) {
+                        this.o = 0;
+                        write = write2;
+                    } else if (write2 < remaining3) {
+                        write = 0;
+                    }
+                }
+                write = audioTrack3.write(byteBuffer, remaining2, 1);
+                if (write < 0) {
+                    this.o = 0;
+                } else {
+                    this.o -= write;
+                }
+            }
+        } else {
+            write = audioTrack.write(byteBuffer, byteBuffer.remaining(), 1);
+        }
+        if (write < 0) {
+            if ((Build.VERSION.SDK_INT >= 24 && write == -6) || write == -32) {
+                z4 = true;
+            }
+            if (z4 && (if9Var = this.c) != null && (t00Var = (j50Var = (j50) if9Var.b).h) != null) {
+                q00 q00Var = q00.f;
+                j50Var.g = q00Var;
+                t00Var.n(q00Var);
+            }
+            throw new j10(write, z4);
+        }
+        if (write == remaining) {
+            z4 = true;
+        }
+        if (z3) {
+            this.k += write;
+            return z4;
+        }
+        if (z4) {
+            this.l = (this.p * i) + this.l;
+        }
+        return z4;
     }
 }

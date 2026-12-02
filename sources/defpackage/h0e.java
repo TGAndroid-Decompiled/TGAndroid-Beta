@@ -1,25 +1,17 @@
 package defpackage;
+public final class h0e implements xv7 {
+    public static final h0e a = new Object();
 
-import java.util.LinkedHashMap;
-public final class h0e {
-    public static uzd a(Object obj, Object obj2) {
-        uzd uzdVar = (uzd) obj;
-        uzd uzdVar2 = (uzd) obj2;
-        if (!uzdVar2.isEmpty()) {
-            if (!uzdVar.a) {
-                if (uzdVar.isEmpty()) {
-                    uzdVar = new uzd();
-                } else {
-                    ?? linkedHashMap = new LinkedHashMap(uzdVar);
-                    linkedHashMap.a = true;
-                    uzdVar = linkedHashMap;
-                }
-            }
-            uzdVar.b();
-            if (!uzdVar2.isEmpty()) {
-                uzdVar.putAll(uzdVar2);
-            }
+    static {
+        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-        return uzdVar;
+        throw new ClassCastException();
     }
 }

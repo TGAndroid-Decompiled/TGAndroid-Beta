@@ -1,123 +1,47 @@
 package defpackage;
 
-import java.lang.reflect.Field;
-import sun.misc.Unsafe;
-public abstract class hfc {
-    public final Unsafe a;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class hfc extends FrameLayout {
+    public int a;
+    public boolean b;
 
-    public double A(Object obj, long j) {
-        return this.a.getDouble(obj, j);
-    }
-
-    public byte B(long j, Object obj) {
-        return this.a.getByte(obj, j);
-    }
-
-    public boolean a(long j, Object obj) {
-        return this.a.getBoolean(obj, j);
-    }
-
-    public double b(long j, Object obj) {
-        return this.a.getDouble(obj, j);
-    }
-
-    public float c(long j, Object obj) {
-        return this.a.getFloat(obj, j);
-    }
-
-    public void d(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
-    }
-
-    public void e(long j, Object obj, byte b) {
-        this.a.putByte(obj, j, b);
-    }
-
-    public void f(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
-    }
-
-    public void g(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
-    }
-
-    public boolean h() {
-        Unsafe unsafe = this.a;
-        if (unsafe == null) {
-            return false;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        View view;
+        int i3 = this.a;
+        if (getParent() instanceof View) {
+            view = (View) getParent();
+        } else {
+            view = null;
         }
-        try {
-            Class<?> cls = unsafe.getClass();
-            cls.getMethod("objectFieldOffset", Field.class);
-            cls.getMethod("arrayBaseOffset", Class.class);
-            cls.getMethod("arrayIndexScale", Class.class);
-            Class<?> cls2 = Long.TYPE;
-            cls.getMethod("getInt", Object.class, cls2);
-            cls.getMethod("putInt", Object.class, cls2, Integer.TYPE);
-            cls.getMethod("getLong", Object.class, cls2);
-            cls.getMethod("putLong", Object.class, cls2, cls2);
-            cls.getMethod("getObject", Object.class, cls2);
-            cls.getMethod("putObject", Object.class, cls2, Object.class);
-            return true;
-        } catch (Throwable th) {
-            ifc.i(th);
-            return false;
+        if (this.b && view != null) {
+            i3 = view.getPaddingBottom() + view.getPaddingTop() + i3;
+        }
+        if (view != null && view.getMeasuredHeight() > 0) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(view.getMeasuredHeight() - i3, 1073741824));
+        } else if (View.MeasureSpec.getMode(i2) != 0) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2) - i3, 1073741824));
+        } else {
+            int size = View.MeasureSpec.getSize(i2);
+            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+            measureChildren(makeMeasureSpec, i2);
+            int i4 = 0;
+            for (int i5 = 0; i5 < getChildCount(); i5++) {
+                i4 = Math.max(i4, getChildAt(i5).getMeasuredHeight());
+            }
+            if (size > 0) {
+                i4 = Math.min(i4, size - i3);
+            }
+            super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(i4, 1073741824));
         }
     }
 
-    public abstract boolean i();
-
-    public byte j(long j, Object obj) {
-        return this.a.getByte(obj, j);
+    public void setMinusHeight(int i) {
+        this.a = i;
     }
 
-    public abstract double k(Object obj, long j);
-
-    public void l(long j, Object obj, byte b) {
-        this.a.putByte(obj, j, b);
-    }
-
-    public void m(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
-    }
-
-    public void n(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
-    }
-
-    public void o(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
-    }
-
-    public abstract float p(Object obj, long j);
-
-    public boolean q(long j, Object obj) {
-        return this.a.getBoolean(obj, j);
-    }
-
-    public float r(long j, Object obj) {
-        return this.a.getFloat(obj, j);
-    }
-
-    public abstract void s(Object obj, long j, boolean z);
-
-    public double t(long j, Object obj) {
-        return this.a.getDouble(obj, j);
-    }
-
-    public abstract void u(Object obj, long j, byte b);
-
-    public abstract void v(Object obj, long j, double d);
-
-    public abstract void w(Object obj, long j, float f);
-
-    public abstract boolean x(Object obj, long j);
-
-    public boolean y(long j, Object obj) {
-        return this.a.getBoolean(obj, j);
-    }
-
-    public float z(long j, Object obj) {
-        return this.a.getFloat(obj, j);
+    public void setMinusPadding(boolean z) {
+        this.b = z;
     }
 }

@@ -1,53 +1,33 @@
 package defpackage;
 
-import android.content.Context;
-import java.nio.ByteBuffer;
-public final class mkc extends ud3 {
-    public final rkc d;
+import android.text.TextUtils;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+public final class mkc extends TLRPC.TL_messageEntityCustomEmoji {
+    public String a;
+    public nkc b;
+    public byte c;
 
-    public mkc(rkc rkcVar, Context context) {
-        super(context);
-        this.d = rkcVar;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        super.readParams(inputSerializedData, z);
+        this.c = inputSerializedData.readByte(z);
+        if (inputSerializedData.readBool(z)) {
+            this.a = inputSerializedData.readString(z);
+        }
+        if (TextUtils.isEmpty(this.a)) {
+            this.a = null;
+        }
     }
 
     @Override
-    public final pb3 b(Context context) {
-        m30 m30Var = new m30(context, (byte) 2);
-        ?? obj = new Object();
-        obj.f = this.d;
-        ?? obj2 = new Object();
-        obj2.e = new float[0];
-        obj2.b = (byte) 3;
-        obj2.d = new float[513];
-        obj2.a = new float[1024];
-        obj2.c = new float[1024];
-        int[] iArr = new int[1024];
-        obj2.h = iArr;
-        iArr[0] = 0;
-        int i = 512;
-        int i2 = 1;
-        while (i2 < 1024) {
-            for (int i3 = 0; i3 < i2; i3++) {
-                int[] iArr2 = (int[]) obj2.h;
-                iArr2[i3 + i2] = iArr2[i3] + i;
-            }
-            i2 <<= 1;
-            i >>= 1;
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        super.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByte(this.c);
+        outputSerializedData.writeBool(!TextUtils.isEmpty(this.a));
+        if (!TextUtils.isEmpty(this.a)) {
+            outputSerializedData.writeString(this.a);
         }
-        obj2.f = new float[1024];
-        obj2.g = new float[1024];
-        for (int i4 = 0; i4 < 1024; i4++) {
-            double d = (-3.1415927f) / i4;
-            ((float[]) obj2.f)[i4] = (float) Math.sin(d);
-            ((float[]) obj2.g)[i4] = (float) Math.cos(d);
-        }
-        obj.c = obj2;
-        obj.d = new float[1024];
-        obj.a = 0;
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(8192);
-        obj.e = allocateDirect;
-        allocateDirect.position(0);
-        m30Var.d = new u07(new z20[]{new epb(obj)});
-        return m30Var.b();
     }
 }

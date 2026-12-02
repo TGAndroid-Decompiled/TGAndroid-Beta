@@ -1,52 +1,209 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.ClipData;
-import android.os.Build;
-import android.text.Selection;
-import android.text.Spannable;
-import android.view.DragEvent;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.KeyEvent;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.TextView;
-public abstract class pp {
-    public static boolean a(DragEvent dragEvent, TextView textView, Activity activity) {
-        bx2 bx2Var;
-        activity.requestDragAndDropPermissions(dragEvent);
-        int offsetForPosition = textView.getOffsetForPosition(dragEvent.getX(), dragEvent.getY());
-        textView.beginBatchEdit();
-        try {
-            Selection.setSelection((Spannable) textView.getText(), offsetForPosition);
-            ClipData clipData = dragEvent.getClipData();
-            if (Build.VERSION.SDK_INT >= 31) {
-                bx2Var = new ax2(clipData, 3);
-            } else {
-                cx2 cx2Var = new cx2();
-                cx2Var.b = clipData;
-                cx2Var.c = (byte) 3;
-                bx2Var = cx2Var;
-            }
-            pmc.j(textView, bx2Var.build());
-            textView.endBatchEdit();
-            return true;
-        } catch (Throwable th) {
-            textView.endBatchEdit();
-            throw th;
+import androidx.appcompat.widget.ActionBarOverlayLayout;
+import androidx.appcompat.widget.Toolbar;
+public abstract class pp extends hs2 {
+    public np d;
+    public final op e;
+
+    public pp(android.view.ContextThemeWrapper r5, int r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pp.<init>(android.view.ContextThemeWrapper, int):void");
+    }
+
+    @Override
+    public final void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
+        np npVar = (np) c();
+        npVar.k();
+        ((ViewGroup) npVar.K.findViewById(16908290)).addView(view, layoutParams);
+        npVar.h.a(npVar.f.getCallback());
+    }
+
+    public final bp c() {
+        np npVar = this.d;
+        if (npVar == null) {
+            int i = bp.a;
+            np npVar2 = new np(this, this);
+            this.d = npVar2;
+            return npVar2;
+        }
+        return npVar;
+    }
+
+    public final boolean d(KeyEvent keyEvent) {
+        return super.dispatchKeyEvent(keyEvent);
+    }
+
+    @Override
+    public void dismiss() {
+        super.dismiss();
+        np npVar = (np) c();
+        pp ppVar = npVar.d;
+        if (npVar.i0) {
+            npVar.f.getDecorView().removeCallbacks(npVar.k0);
+        }
+        npVar.a0 = true;
+        if (npVar.c0 != -100) {
+            pp ppVar2 = npVar.d;
+        }
+        np.r0.remove(npVar.d.getClass().getName());
+        jp jpVar = npVar.g0;
+        if (jpVar != null) {
+            jpVar.c();
+        }
+        jp jpVar2 = npVar.h0;
+        if (jpVar2 != null) {
+            jpVar2.c();
         }
     }
 
-    public static boolean b(DragEvent dragEvent, View view, Activity activity) {
-        bx2 bx2Var;
-        activity.requestDragAndDropPermissions(dragEvent);
-        ClipData clipData = dragEvent.getClipData();
-        if (Build.VERSION.SDK_INT >= 31) {
-            bx2Var = new ax2(clipData, 3);
-        } else {
-            cx2 cx2Var = new cx2();
-            cx2Var.b = clipData;
-            cx2Var.c = (byte) 3;
-            bx2Var = cx2Var;
+    @Override
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        return rxe.a(this.e, getWindow().getDecorView(), this, keyEvent);
+    }
+
+    @Override
+    public final View findViewById(int i) {
+        np npVar = (np) c();
+        npVar.k();
+        return npVar.f.findViewById(i);
+    }
+
+    @Override
+    public final void invalidateOptionsMenu() {
+        np npVar = (np) c();
+        if (npVar.n != null) {
+            npVar.p().getClass();
+            npVar.q(0);
         }
-        pmc.j(view, bx2Var.build());
-        return true;
+    }
+
+    @Override
+    public void onCreate(Bundle bundle) {
+        np npVar = (np) c();
+        LayoutInflater from = LayoutInflater.from(npVar.e);
+        if (from.getFactory() == null) {
+            from.setFactory2(npVar);
+        } else if (!(from.getFactory2() instanceof np)) {
+            Log.i("AppCompatDelegate", "The Activity's LayoutInflater already has a Factory installed so we can not install AppCompat's");
+        }
+        super.onCreate(bundle);
+        c().a();
+    }
+
+    @Override
+    public final void onStop() {
+        dpc dpcVar;
+        super.onStop();
+        i8d p = ((np) c()).p();
+        if (p != null && (dpcVar = p.s) != null) {
+            dpcVar.a();
+        }
+    }
+
+    @Override
+    public final void setContentView(int i) {
+        np npVar = (np) c();
+        npVar.k();
+        ViewGroup viewGroup = (ViewGroup) npVar.K.findViewById(16908290);
+        viewGroup.removeAllViews();
+        LayoutInflater.from(npVar.e).inflate(i, viewGroup);
+        npVar.h.a(npVar.f.getCallback());
+    }
+
+    @Override
+    public void setTitle(int i) {
+        super.setTitle(i);
+        bp c = c();
+        String string = getContext().getString(i);
+        np npVar = (np) c;
+        npVar.r = string;
+        ActionBarOverlayLayout actionBarOverlayLayout = npVar.s;
+        if (actionBarOverlayLayout != null) {
+            actionBarOverlayLayout.setWindowTitle(string);
+            return;
+        }
+        i8d i8dVar = npVar.n;
+        if (i8dVar != null) {
+            j3c j3cVar = (j3c) i8dVar.e;
+            if (!j3cVar.g) {
+                Toolbar toolbar = j3cVar.a;
+                j3cVar.h = string;
+                if ((j3cVar.b & 8) != 0) {
+                    toolbar.setTitle(string);
+                    if (j3cVar.g) {
+                        knc.m(toolbar.getRootView(), string);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        TextView textView = npVar.L;
+        if (textView != null) {
+            textView.setText(string);
+        }
+    }
+
+    @Override
+    public final void setContentView(View view) {
+        np npVar = (np) c();
+        npVar.k();
+        ViewGroup viewGroup = (ViewGroup) npVar.K.findViewById(16908290);
+        viewGroup.removeAllViews();
+        viewGroup.addView(view);
+        npVar.h.a(npVar.f.getCallback());
+    }
+
+    @Override
+    public final void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
+        np npVar = (np) c();
+        npVar.k();
+        ViewGroup viewGroup = (ViewGroup) npVar.K.findViewById(16908290);
+        viewGroup.removeAllViews();
+        viewGroup.addView(view, layoutParams);
+        npVar.h.a(npVar.f.getCallback());
+    }
+
+    @Override
+    public void setTitle(CharSequence charSequence) {
+        super.setTitle(charSequence);
+        np npVar = (np) c();
+        npVar.r = charSequence;
+        ActionBarOverlayLayout actionBarOverlayLayout = npVar.s;
+        if (actionBarOverlayLayout != null) {
+            actionBarOverlayLayout.setWindowTitle(charSequence);
+            return;
+        }
+        i8d i8dVar = npVar.n;
+        if (i8dVar != null) {
+            j3c j3cVar = (j3c) i8dVar.e;
+            if (j3cVar.g) {
+                return;
+            }
+            Toolbar toolbar = j3cVar.a;
+            j3cVar.h = charSequence;
+            if ((j3cVar.b & 8) != 0) {
+                toolbar.setTitle(charSequence);
+                if (j3cVar.g) {
+                    knc.m(toolbar.getRootView(), charSequence);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        TextView textView = npVar.L;
+        if (textView != null) {
+            textView.setText(charSequence);
+        }
     }
 }

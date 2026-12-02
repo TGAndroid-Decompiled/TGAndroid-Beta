@@ -1,9 +1,13 @@
 package defpackage;
 
-import android.app.Notification;
-import android.graphics.drawable.Icon;
-public abstract class tr7 {
-    public static void a(Notification.BigPictureStyle bigPictureStyle, Icon icon) {
-        bigPictureStyle.bigLargeIcon(icon);
+import android.content.AsyncQueryHandler;
+import android.os.Message;
+public final class tr7 extends AsyncQueryHandler {
+    @Override
+    public final void handleMessage(Message message) {
+        try {
+            super.handleMessage(message);
+        } catch (Throwable unused) {
+        }
     }
 }

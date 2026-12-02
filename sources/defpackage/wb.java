@@ -1,187 +1,136 @@
 package defpackage;
 
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.text.Layout;
+import android.view.KeyEvent;
 import android.view.View;
-import android.widget.Button;
-import android.widget.TextView;
-import org.telegram.ui.o;
-public final class wb extends TextView {
-    public final byte a;
+import android.view.ViewGroup;
+import org.telegram.ui.ActionBar.e;
+public final class wb extends lfc {
+    public final byte Q;
+    public final Object R;
 
-    public wb(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public wb(KeyEvent.Callback callback, mc9 mc9Var, Context context, int i, jic jicVar, stb stbVar, byte b) {
+        super(mc9Var, context, i, 0, false, jicVar, stbVar);
+        this.Q = b;
+        this.R = callback;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                super.dispatchDraw(canvas);
-                canvas.drawCircle(gl.M(3.5f), gl.M(11.5f), gl.M(2.5f), getPaint());
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final CharSequence getAccessibilityClassName() {
-        switch (this.a) {
-            case 1:
-                return Button.class.getName();
+    public final void t(pd9 pd9Var, int i) {
+        id6 id6Var;
+        nd6 nd6Var;
+        switch (this.Q) {
             case 2:
-                return Button.class.getName();
-            case 3:
-                return Button.class.getName();
-            case 4:
-                return Button.class.getName();
-            case 5:
-                return Button.class.getName();
-            case 6:
-                return Button.class.getName();
-            case 7:
-                return Button.class.getName();
-            case 8:
-                return Button.class.getName();
-            case 9:
-                return Button.class.getName();
-            case 10:
-            case 11:
-            default:
-                return super.getAccessibilityClassName();
-            case 12:
-                return Button.class.getName();
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 11:
-                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, o.t1);
-                super.onDraw(canvas);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3 = 0;
-        switch (this.a) {
-            case 14:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), gl.M(220.0f)), View.MeasureSpec.getMode(i)), i2);
-                return;
-            case 15:
-                if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE && getLayout() != null) {
-                    Layout layout = getLayout();
-                    int i4 = 0;
-                    while (i3 < layout.getLineCount()) {
-                        i4 = Math.max(i4, (int) Math.ceil(layout.getLineWidth(i3)));
-                        i3++;
-                    }
-                    i = View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + i4, 1073741824);
-                }
-                super.onMeasure(i, i2);
-                return;
-            case 16:
-                if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE && getLayout() != null) {
-                    Layout layout2 = getLayout();
-                    int i5 = 0;
-                    while (i3 < layout2.getLineCount()) {
-                        i5 = Math.max(i5, (int) Math.ceil(layout2.getLineWidth(i3)));
-                        i3++;
-                    }
-                    i = View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + i5, 1073741824);
-                }
-                super.onMeasure(i, i2);
-                return;
-            case 17:
-                if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE && getLayout() != null) {
-                    Layout layout3 = getLayout();
-                    int i6 = 0;
-                    while (i3 < layout3.getLineCount()) {
-                        i6 = Math.max(i6, (int) Math.ceil(layout3.getLineWidth(i3)));
-                        i3++;
-                    }
-                    i = View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + i6, 1073741824);
-                }
-                super.onMeasure(i, i2);
-                return;
-            case 18:
-                super.onMeasure(i, i2);
-                try {
-                    Layout layout4 = getLayout();
-                    if (layout4.getLineCount() > 1) {
-                        for (int lineCount = layout4.getLineCount() - 1; lineCount >= 0; lineCount--) {
-                            i3 = Math.max(i3, Math.round(layout4.getPaint().measureText(getText(), layout4.getLineStart(lineCount), layout4.getLineEnd(lineCount))));
-                        }
-                        super.onMeasure(Math.min(i3 + getPaddingLeft() + getPaddingRight(), getMeasuredWidth()) | 1073741824, getMeasuredHeight() | 1073741824);
+                super.t(pd9Var, i);
+                ba8 ba8Var = (ba8) this.R;
+                if (ba8Var.E) {
+                    View view = pd9Var.a;
+                    if ((view instanceof id6) && (nd6Var = (id6Var = (id6) view).L) != null && nd6Var.a == ba8Var.y) {
+                        id6Var.a();
+                        ba8Var.E = false;
                         return;
                     }
                     return;
-                } catch (Exception unused) {
-                    return;
                 }
-            case 19:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - gl.M(8.0f)) / 2, 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(42.0f), 1073741824));
                 return;
-            case 20:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - gl.M(8.0f)) / 2, 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(42.0f), 1073741824));
-                return;
-            case 21:
-            case 26:
             default:
-                super.onMeasure(i, i2);
-                return;
-            case 22:
-                super.onMeasure(i, i2);
-                return;
-            case 23:
-                if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-                    i = zo8.f(52.0f, View.MeasureSpec.getSize(i), Integer.MIN_VALUE);
-                }
-                super.onMeasure(i, i2);
-                return;
-            case 24:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(100.0f), Integer.MIN_VALUE));
-                return;
-            case 25:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(View.MeasureSpec.getSize(i2), gl.M(100.0f)), Integer.MIN_VALUE));
-                return;
-            case 27:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(100.0f), Integer.MIN_VALUE));
-                return;
-            case 28:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(100.0f), Integer.MIN_VALUE));
+                super.t(pd9Var, i);
                 return;
         }
     }
 
     @Override
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        switch (this.a) {
-            case 10:
-                super.setText(yw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            case 13:
-                super.setText(yw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            case 21:
-                super.setText(yw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                return;
-            case 26:
-                super.setText(yw3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        stb stbVar;
+        stb stbVar2;
+        stb stbVar3;
+        byte b = this.Q;
+        Object obj = this.R;
+        switch (b) {
+            case 0:
+                cc ccVar = (cc) obj;
+                if (i == 42) {
+                    Activity parentActivity = ccVar.getParentActivity();
+                    int i2 = xtb.L6;
+                    stbVar = ((e) ccVar).resourceProvider;
+                    gj5 gj5Var = new gj5(parentActivity, i2, 21, 0, false, stbVar);
+                    gj5Var.setHeight(25);
+                    return new pd9(gj5Var);
+                }
+                return super.x(viewGroup, i);
+            case 1:
+                oh1 oh1Var = (oh1) obj;
+                if (i == 42) {
+                    gj5 gj5Var2 = new gj5(oh1Var.getParentActivity(), xtb.L6, 21, 0, false, oh1.C0(oh1Var));
+                    gj5Var2.setHeight(25);
+                    return new pd9(gj5Var2);
+                }
+                return super.x(viewGroup, i);
+            case 2:
+            default:
+                return super.x(viewGroup, i);
+            case 3:
+                xi9 xi9Var = (xi9) obj;
+                if (i == 0) {
+                    return new pd9(new gj5(xi9Var.getContext(), xtb.L6, 13, 12, 4, false, false, xi9Var.H0));
+                }
+                if (i == 42) {
+                    return new pd9(new gj5(xi9Var.getContext(), xtb.L6, 13, 12, 4, false, true, xi9Var.H0));
+                }
+                return super.x(viewGroup, i);
+            case 4:
+                f5b f5bVar = (f5b) obj;
+                if (i == 42) {
+                    Activity parentActivity2 = f5bVar.getParentActivity();
+                    int i3 = xtb.L6;
+                    stbVar2 = ((e) f5bVar).resourceProvider;
+                    gj5 gj5Var3 = new gj5(parentActivity2, i3, 21, 0, false, stbVar2);
+                    gj5Var3.setHeight(25);
+                    return new pd9(gj5Var3);
+                }
+                return super.x(viewGroup, i);
+            case 5:
+                pnb pnbVar = (pnb) obj;
+                if (i == 42) {
+                    Activity parentActivity3 = pnbVar.getParentActivity();
+                    int i4 = xtb.L6;
+                    stbVar3 = ((e) pnbVar).resourceProvider;
+                    gj5 gj5Var4 = new gj5(parentActivity3, i4, 21, 0, false, stbVar3);
+                    gj5Var4.setHeight(25);
+                    return new pd9(gj5Var4);
+                }
+                return super.x(viewGroup, i);
+        }
+    }
+
+    @Override
+    public final void y(pd9 pd9Var) {
+        id6 id6Var;
+        nd6 nd6Var;
+        switch (this.Q) {
+            case 2:
+                super.y(pd9Var);
+                ba8 ba8Var = (ba8) this.R;
+                if (ba8Var.E) {
+                    View view = pd9Var.a;
+                    if ((view instanceof id6) && (nd6Var = (id6Var = (id6) view).L) != null && nd6Var.a == ba8Var.y) {
+                        id6Var.a();
+                        ba8Var.E = false;
+                        return;
+                    }
+                    return;
+                }
                 return;
             default:
-                super.setText(charSequence, bufferType);
+                super.y(pd9Var);
                 return;
         }
+    }
+
+    public wb(w45 w45Var, mc9 mc9Var, Activity activity, int i, int i2, jic jicVar, stb stbVar, byte b) {
+        super(mc9Var, activity, i, i2, true, jicVar, stbVar);
+        this.Q = b;
+        this.R = w45Var;
     }
 }

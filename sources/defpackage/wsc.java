@@ -1,104 +1,190 @@
 package defpackage;
 
-import org.telegram.ui.Dictation.DictationAsr;
-public final class wsc implements vhc {
-    public final byte a;
-    public final btc b;
-    public final String[] c;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class wsc extends View {
+    public boolean E;
+    public boolean F;
+    public int G;
+    public boolean H;
+    public final mpc I;
+    public final Paint J;
+    public final Rect K;
+    public final boolean L;
+    public final juc[] a;
+    public final juc[] b;
+    public ValueAnimator c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public int y;
 
-    public wsc(btc btcVar, String[] strArr, byte b) {
-        this.a = b;
-        this.b = btcVar;
-        this.c = strArr;
+    public wsc(Activity activity, TLRPC.User user, mpc mpcVar) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.J = paint;
+        this.K = new Rect();
+        boolean e = gc6.e(512);
+        this.L = e;
+        this.I = mpcVar;
+        if (!e) {
+            return;
+        }
+        this.a = new juc[]{new juc(user, this, ol.M(32.0f)), new juc(user, this, ol.M(28.0f)), new juc(user, this, ol.M(35.0f)), new juc(user, this, ol.M(28.0f)), new juc(user, this, ol.M(26.0f))};
+        this.b = new juc[]{new juc(user, this, ol.M(32.0f)), new juc(user, this, ol.M(28.0f)), new juc(user, this, ol.M(35.0f)), new juc(user, this, ol.M(28.0f)), new juc(user, this, ol.M(26.0f))};
+        mpcVar.a(this);
+        setLayerType(2, null);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
     }
 
     @Override
-    public final void a(Object obj) {
-        ip3 ip3Var;
-        boolean z;
-        ip3 ip3Var2;
-        etc etcVar;
-        byte b = this.a;
-        boolean z2 = true;
-        String[] strArr = this.c;
-        btc btcVar = this.b;
-        Integer num = (Integer) obj;
-        switch (b) {
-            case 0:
-                if (num.intValue() == 0) {
-                    DictationAsr.d0(true);
-                    return;
-                }
-                String str = strArr[num.intValue() - 1];
-                sn3 N = DictationAsr.N(str);
-                if (N == null || DictationAsr.z(N)) {
-                    z2 = false;
-                }
-                DictationAsr.c0(str);
-                DictationAsr.t(N);
-                if (z2 && btcVar.c == 2 && btcVar.Y == null && btcVar.g0 == null) {
-                    btcVar.N.clear();
-                    btcVar.q();
-                }
-                String L = ho3.L(str);
-                btcVar.n0 = L;
-                tsc tscVar = btcVar.L;
-                if (tscVar != null) {
-                    tscVar.setLanguage(L);
-                }
-                if (btcVar.c == 2 && (ip3Var = btcVar.f) != null) {
-                    ip3Var.j(str);
-                }
-                btcVar.v();
-                return;
-            default:
-                btcVar.getClass();
-                if (num.intValue() == 0) {
-                    DictationAsr.d0(true);
-                    return;
-                }
-                String str2 = strArr[num.intValue() - 1];
-                sn3 N2 = DictationAsr.N(str2);
-                if (N2 != null && !DictationAsr.z(N2)) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                DictationAsr.c0(str2);
-                DictationAsr.t(N2);
-                if (z && btcVar.c == 2 && (etcVar = btcVar.h) != null) {
-                    btcVar.n = "";
-                    if (etcVar.Q1) {
-                        etcVar.y1 = null;
+    public final void onAttachedToWindow() {
+        juc[] jucVarArr;
+        juc[] jucVarArr2;
+        super.onAttachedToWindow();
+        if (this.L) {
+            for (juc jucVar : this.a) {
+                bm bmVar = jucVar.a;
+                if (bmVar != null) {
+                    bmVar.a();
+                    ValueAnimator valueAnimator = jucVar.b;
+                    if (valueAnimator != null) {
+                        valueAnimator.start();
                     }
-                    etcVar.l0 = "";
-                    etcVar.z1 = -1;
-                    etcVar.m0 = null;
-                    etcVar.p0.clear();
-                    etcVar.V0 = true;
-                    etcVar.E0 = 0.0f;
-                    etcVar.D0 = 0.0f;
-                    etcVar.F0 = 0.0f;
-                    etcVar.G0 = 0.0f;
-                    etcVar.I0 = -1.0f;
-                    etcVar.H0 = -1.0f;
-                    etcVar.K0 = -1.0f;
-                    etcVar.M0 = false;
-                    etcVar.T0 = 0L;
-                    etcVar.U0 = 0.0f;
-                    etcVar.B0 = true;
-                    etcVar.a1 = true;
-                    etcVar.invalidate();
                 }
-                etc etcVar2 = btcVar.h;
-                if (etcVar2 != null) {
-                    etcVar2.setLanguage(ho3.L(str2));
+            }
+            for (juc jucVar2 : this.b) {
+                bm bmVar2 = jucVar2.a;
+                if (bmVar2 != null) {
+                    bmVar2.a();
+                    ValueAnimator valueAnimator2 = jucVar2.b;
+                    if (valueAnimator2 != null) {
+                        valueAnimator2.start();
+                    }
                 }
-                if (btcVar.c == 2 && (ip3Var2 = btcVar.f) != null) {
-                    ip3Var2.j(str2);
-                }
-                btcVar.v();
-                return;
+            }
         }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        juc[] jucVarArr;
+        juc[] jucVarArr2;
+        super.onDetachedFromWindow();
+        if (this.L) {
+            for (juc jucVar : this.a) {
+                bm bmVar = jucVar.a;
+                if (bmVar != null) {
+                    ValueAnimator valueAnimator = jucVar.b;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                        jucVar.b = null;
+                    }
+                    bmVar.b();
+                }
+            }
+            for (juc jucVar2 : this.b) {
+                bm bmVar2 = jucVar2.a;
+                if (bmVar2 != null) {
+                    ValueAnimator valueAnimator2 = jucVar2.b;
+                    if (valueAnimator2 != null) {
+                        valueAnimator2.cancel();
+                        jucVar2.b = null;
+                    }
+                    bmVar2.b();
+                }
+            }
+            ValueAnimator valueAnimator3 = this.c;
+            if (valueAnimator3 != null) {
+                valueAnimator3.cancel();
+            }
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (!this.L || this.H) {
+            return;
+        }
+        int width = getWidth();
+        int height = getHeight();
+        Rect rect = this.K;
+        rect.set(0, 0, width, height);
+        float x = getX();
+        float y = getY();
+        mpc mpcVar = this.I;
+        mpcVar.d(x, y);
+        int measuredWidth = getMeasuredWidth() / 2;
+        juc[] jucVarArr = this.a;
+        jucVarArr[0].b((measuredWidth - ol.M(120.0f)) - this.d, ol.M(120.0f) - this.r);
+        jucVarArr[1].b((measuredWidth - ol.M(180.0f)) - this.e, ol.M(150.0f) - this.s);
+        jucVarArr[2].b((measuredWidth - ol.M(150.0f)) - this.f, ol.M(185.0f) - this.w);
+        jucVarArr[3].b((measuredWidth - ol.M(176.0f)) - this.h, ol.M(240.0f) - this.x);
+        jucVarArr[4].b((measuredWidth - ol.M(130.0f)) - this.n, ol.M(265.0f) - this.y);
+        for (juc jucVar : jucVarArr) {
+            jucVar.a(canvas);
+        }
+        juc[] jucVarArr2 = this.b;
+        jucVarArr2[0].b(ol.M(50.0f) + measuredWidth + this.d, ol.M(120.0f) - this.r);
+        jucVarArr2[1].b(ol.M(110.0f) + measuredWidth + this.e, ol.M(150.0f) - this.s);
+        jucVarArr2[2].b(ol.M(80.0f) + measuredWidth + this.f, ol.M(185.0f) - this.w);
+        jucVarArr2[3].b(ol.M(106.0f) + measuredWidth + this.h, ol.M(240.0f) - this.x);
+        jucVarArr2[4].b(ol.M(60.0f) + measuredWidth + this.n, ol.M(265.0f) - this.y);
+        for (juc jucVar2 : jucVarArr2) {
+            jucVar2.a(canvas);
+        }
+        int alpha = mpcVar.b().getAlpha();
+        Paint paint = this.J;
+        paint.setAlpha(255);
+        canvas.saveLayer(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint, 31);
+        mpcVar.b().setAlpha(255);
+        canvas.drawRect(rect, mpcVar.b());
+        mpcVar.b().setAlpha(alpha);
+        if (mpcVar.e) {
+            int alpha2 = ((Paint) mpcVar.d.a).getAlpha();
+            ((Paint) mpcVar.d.a).setAlpha(255);
+            canvas.drawRect(rect, (Paint) mpcVar.d.a);
+            ((Paint) mpcVar.d.a).setAlpha(alpha2);
+        }
+        canvas.restore();
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        juc[] jucVarArr;
+        juc[] jucVarArr2;
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.L) {
+            for (juc jucVar : this.a) {
+                int measuredWidth = getMeasuredWidth();
+                getMeasuredHeight();
+                jucVar.o = measuredWidth;
+                jucVar.k.invalidate();
+            }
+            for (juc jucVar2 : this.b) {
+                int measuredWidth2 = getMeasuredWidth();
+                getMeasuredHeight();
+                jucVar2.o = measuredWidth2;
+                jucVar2.k.invalidate();
+            }
+        }
+    }
+
+    public void setState(boolean z) {
+        this.H = z;
+        invalidate();
     }
 }

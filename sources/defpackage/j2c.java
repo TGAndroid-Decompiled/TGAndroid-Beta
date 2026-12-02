@@ -1,36 +1,27 @@
 package defpackage;
-
-import androidx.appcompat.widget.Toolbar;
-public final class j2c implements Runnable {
-    public final byte a;
-    public final Toolbar b;
-
-    public j2c(Toolbar toolbar, byte b) {
-        this.a = b;
-        this.b = toolbar;
+public enum j2c extends q2c {
+    public j2c() {
+        super("AfterDoctypeSystemIdentifier", 64);
     }
 
     @Override
-    public final void run() {
-        n57 n57Var;
-        byte b = this.a;
-        Toolbar toolbar = this.b;
-        switch (b) {
-            case 0:
-                l2c l2cVar = toolbar.f0;
-                if (l2cVar == null) {
-                    n57Var = null;
-                } else {
-                    n57Var = l2cVar.b;
-                }
-                if (n57Var != null) {
-                    n57Var.collapseActionView();
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        char d = jl1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            l0c l0cVar = q2c.a;
+            if (d != '>') {
+                if (d != 65535) {
+                    a0cVar.m(this);
+                    a0cVar.c = q2c.D0;
                     return;
                 }
+                a0cVar.l(this);
+                a0cVar.j();
+                a0cVar.c = l0cVar;
                 return;
-            default:
-                toolbar.m();
-                return;
+            }
+            a0cVar.j();
+            a0cVar.c = l0cVar;
         }
     }
 }

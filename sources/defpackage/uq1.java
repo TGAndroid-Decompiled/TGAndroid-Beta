@@ -1,31 +1,47 @@
 package defpackage;
+public final class uq1 extends m8 {
+    public final r99 o;
+    public final bw1 p;
 
-import android.app.Activity;
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class uq1 extends FrameLayout {
-    public final ov1 a;
-
-    public uq1(ov1 ov1Var, Activity activity) {
-        super(activity);
-        this.a = ov1Var;
+    public uq1(bw1 bw1Var, ig1 ig1Var, r99 r99Var) {
+        super(ig1Var, -2, -2);
+        this.p = bw1Var;
+        this.o = r99Var;
     }
 
     @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            this.a.M5(true);
+    public final void d(boolean z) {
+        super.d(z);
+        r99 r99Var = this.o;
+        if (r99Var != null) {
+            r99Var.a(z);
         }
-        return super.dispatchKeyEvent(keyEvent);
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int min = Math.min(View.MeasureSpec.getSize(i2), gl.M(300.0f));
-        if (min == 0) {
-            min = gl.M(300.0f);
+    public final void dismiss() {
+        d(true);
+        bw1 bw1Var = this.p;
+        if (bw1Var.i9 == this) {
+            t31 t31Var = t31.x;
+            t31 t31Var2 = bw1Var.C1;
+            if (t31Var == t31Var2 && t31Var2 != null) {
+                t31Var2.b();
+                bw1Var.C1 = null;
+            }
+            bw1Var.i9 = null;
+            bw1Var.n9 = null;
+            bw1Var.m9 = null;
+            bw1Var.C0.R = true;
+            if (bw1Var.j9) {
+                bw1Var.y6(false, true, 0.0f);
+            } else {
+                bw1Var.j9 = true;
+            }
+            ns1 ns1Var = bw1Var.a0;
+            if (ns1Var != null && ns1Var.getEditField() != null) {
+                bw1Var.a0.getEditField().setAllowDrawCursor(true);
+            }
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(min, Integer.MIN_VALUE));
     }
 }

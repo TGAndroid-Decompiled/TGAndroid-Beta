@@ -1,19 +1,24 @@
 package defpackage;
-public abstract class m1e {
-    public static final Object a(qy2 qy2Var, Object obj, Object obj2, gu4 gu4Var, dy2 dy2Var) {
-        Object c = xnd.c(qy2Var, obj2);
-        try {
-            gva gvaVar = new gva(dy2Var, qy2Var);
-            wcc.a(2, gu4Var);
-            Object invoke = gu4Var.invoke(obj, gvaVar);
-            xnd.a(qy2Var, c);
-            if (invoke == zy2.a) {
-                dy2Var.getClass();
-            }
-            return invoke;
-        } catch (Throwable th) {
-            xnd.a(qy2Var, c);
-            throw th;
-        }
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class m1e extends c4 {
+    public static final Parcelable.Creator<m1e> CREATOR = new a1e((byte) 1);
+    public final int a;
+    public final int b;
+
+    public m1e(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        w4f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        w4f.s(parcel, r);
     }
 }

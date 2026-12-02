@@ -1,146 +1,69 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Wallet.c;
-public final class jw1 implements Runnable {
-    public final byte a = 2;
-    public final long b;
-    public final boolean c;
-    public final int d;
-    public final int e;
-    public final Object f;
-    public final Object h;
+import android.content.Context;
+import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+public abstract class jw1 extends FrameLayout {
+    public final iw1 a;
+    public final ro5 b;
+    public View c;
+    public int d;
+    public boolean e;
 
-    public jw1(vi7 vi7Var, long j, ArrayList arrayList, boolean z, int i, int i2) {
-        this.f = vi7Var;
-        this.b = j;
-        this.h = arrayList;
-        this.c = z;
-        this.d = i;
-        this.e = i2;
+    public jw1(Context context, ro5 ro5Var, Bundle bundle) {
+        super(context);
+        this.e = true;
+        this.b = ro5Var;
+        iw1 iw1Var = new iw1(this, bundle);
+        this.a = iw1Var;
+        iw1Var.ob = true;
     }
 
-    @Override
-    public final void run() {
-        int[] iArr;
-        byte b = this.a;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = null;
-        Object obj = this.h;
-        Object obj2 = this.f;
-        switch (b) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj2;
-                CharSequence charSequence = (CharSequence) obj;
-                int i = ChatActivityEnterView.X7;
-                chatActivityEnterView.g0 = null;
-                chatActivityEnterView.R0(true);
-                iy1 iy1Var = chatActivityEnterView.F0;
-                if (iy1Var != null) {
-                    iy1Var.setText("");
+    public void a() {
+        int i;
+        iw1 iw1Var = this.a;
+        if (iw1Var.onFragmentCreate()) {
+            this.c = iw1Var.fragmentView;
+            iw1Var.setParentLayout(this.b);
+            View view = this.c;
+            if (view == null) {
+                this.c = iw1Var.createView(getContext());
+            } else {
+                ViewGroup viewGroup = (ViewGroup) view.getParent();
+                if (viewGroup != null) {
+                    iw1Var.onRemoveFromParent();
+                    viewGroup.removeView(this.c);
                 }
-                mz1 mz1Var = chatActivityEnterView.O3;
-                if (mz1Var != null) {
-                    mz1Var.w(charSequence, this.c, this.d, this.e, this.b);
-                    return;
-                }
-                return;
-            case 1:
-                ((vi7) obj2).Q0(this.d, this.e, this.b, (ArrayList) obj, this.c);
-                return;
-            default:
-                TLObject tLObject = (TLObject) obj2;
-                String str = (String) obj;
-                boolean z = tLObject instanceof TL_stars.TL_payments_uniqueStarGift;
-                int i2 = this.d;
-                if (z) {
-                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
-                    fg7.s1(i2).j4(tL_payments_uniqueStarGift.users, false);
-                    fg7.s1(i2).c4(tL_payments_uniqueStarGift.chats, false);
-                    TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
-                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                        tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift;
-                    }
-                }
-                boolean z2 = this.c;
-                long j = this.b;
-                if (tL_starGiftUnique == null || qx7.n(tL_starGiftUnique) != z2 || (z2 && j != 0 && tL_starGiftUnique.getResellAmount(oj.b).b != j)) {
-                    int i3 = this.e + 1;
-                    if (i3 < qx7.b.length) {
-                        gl.e3(new iw1(i2, i3, j, str, z2), iArr[i3]);
-                        return;
-                    }
-                }
-                if (tL_starGiftUnique != null) {
-                    c.D(i2).B().i(tL_starGiftUnique);
-                    j2b.v(i2, false).b0(tL_starGiftUnique);
-                    ArrayList arrayList = ii9.c0;
-                    if (!TextUtils.isEmpty(tL_starGiftUnique.slug)) {
-                        boolean n = qx7.n(tL_starGiftUnique);
-                        ArrayList arrayList2 = new ArrayList(arrayList);
-                        int size = arrayList2.size();
-                        int i4 = 0;
-                        while (i4 < size) {
-                            Object obj3 = arrayList2.get(i4);
-                            i4++;
-                            WeakReference weakReference = (WeakReference) obj3;
-                            zh9 zh9Var = (zh9) weakReference.get();
-                            if (zh9Var == null) {
-                                arrayList.remove(weakReference);
-                            } else {
-                                ArrayList arrayList3 = zh9Var.e;
-                                if (zh9Var.a == i2) {
-                                    if (zh9Var.b.contains(Long.valueOf(tL_starGiftUnique.gift_id))) {
-                                        int i5 = 0;
-                                        while (true) {
-                                            if (i5 < arrayList3.size()) {
-                                                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = (TL_stars.TL_starGiftUnique) arrayList3.get(i5);
-                                                if (!tL_starGiftUnique.slug.equals(tL_starGiftUnique2.slug)) {
-                                                    i5++;
-                                                } else if (qx7.n(tL_starGiftUnique2)) {
-                                                    if (!n) {
-                                                        zh9Var.q(tL_starGiftUnique2);
-                                                    } else {
-                                                        arrayList3.set(i5, tL_starGiftUnique);
-                                                        vhc vhcVar = zh9Var.d;
-                                                        if (vhcVar != null) {
-                                                            vhcVar.a(Boolean.FALSE);
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
+            }
+            wr1 wr1Var = iw1Var.A0;
+            if (wr1Var != null && (i = this.d) != 0) {
+                wr1Var.setPadding(0, i, 0, 0);
+            }
+            iw1Var.Ga();
+            addView(this.c, tye.c(-1.0f, -1));
+            if (this.e) {
+                iw1Var.onResume();
+            }
         }
     }
 
-    public jw1(TLObject tLObject, int i, boolean z, long j, int i2, String str) {
-        this.f = tLObject;
-        this.d = i;
-        this.c = z;
-        this.b = j;
-        this.e = i2;
-        this.h = str;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
     }
 
-    public jw1(ChatActivityEnterView chatActivityEnterView, CharSequence charSequence, boolean z, int i, int i2, long j) {
-        this.f = chatActivityEnterView;
-        this.h = charSequence;
-        this.c = z;
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+    }
+
+    public void setTopPadding(int i) {
         this.d = i;
-        this.e = i2;
-        this.b = j;
+    }
+
+    public void b(boolean z) {
     }
 }

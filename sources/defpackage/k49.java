@@ -1,32 +1,97 @@
 package defpackage;
 
-import android.graphics.Outline;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class k49 extends ViewOutlineProvider {
-    public final byte a;
-    public final l49 b;
+import org.telegram.tgnet.TLRPC;
+public final class k49 extends View {
+    public final dm a;
+    public final Drawable b;
+    public float c;
+    public boolean d;
 
-    public k49(l49 l49Var, byte b) {
-        this.a = b;
-        this.b = l49Var;
+    public k49(a59 a59Var, Context context, int i, TLRPC.Document document) {
+        super(context);
+        int i2;
+        if (document != null) {
+            this.a = dm.l(a59Var.a, 5, document);
+            this.b = null;
+            return;
+        }
+        this.a = null;
+        if (i == 0) {
+            i2 = 2131231069;
+        } else {
+            i2 = 2131232133;
+        }
+        Drawable mutate = context.getDrawable(i2).mutate();
+        this.b = mutate;
+        mutate.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
-        byte b = this.a;
-        l49 l49Var = this.b;
-        switch (b) {
-            case 0:
-                float translationY = view.getTranslationY() + view.getTop();
-                float translationX = view.getTranslationX() + view.getLeft();
-                outline.setRoundRect(Math.round(l49Var.n - translationX), Math.round(l49Var.r - translationY), Math.round(l49Var.s - translationX), Math.round(l49Var.w - translationY), l49Var.x);
-                return;
-            default:
-                int height = view.getHeight();
-                int i = l49Var.c0;
-                outline.setRoundRect(l49Var.b0, i, view.getWidth() - l49Var.b0, view.getHeight() - l49Var.d0, ((height - i) - l49Var.d0) / 2.0f);
-                return;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        dm dmVar = this.a;
+        if (dmVar != null) {
+            dmVar.b(this);
         }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        dm dmVar = this.a;
+        if (dmVar != null) {
+            dmVar.o(this);
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        if (this.d) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        float f2 = this.c;
+        if (f2 != f) {
+            if (Math.abs(f2 - f) >= 0.02f) {
+                float f3 = this.c;
+                f = jg4.A(f, f3, 0.35f, f3);
+            }
+            this.c = f;
+            invalidate();
+        }
+        float interpolation = (1.0f - (j63.g.getInterpolation(this.c) * 0.15f)) * ol.M(26.0f);
+        float f4 = interpolation / 2.0f;
+        int width = (int) ((getWidth() / 2.0f) - f4);
+        int height = (int) ((getHeight() / 2.0f) - f4);
+        Drawable drawable = this.a;
+        if (drawable == null) {
+            drawable = this.b;
+        }
+        if (drawable != null) {
+            drawable.setBounds(width, height, (int) (width + interpolation), (int) (height + interpolation));
+            m49.b(canvas, drawable);
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            this.d = true;
+            invalidate();
+        } else if (actionMasked == 1 || actionMasked == 3) {
+            this.d = false;
+            invalidate();
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

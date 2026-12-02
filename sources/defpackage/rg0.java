@@ -1,22 +1,47 @@
 package defpackage;
-public final class rg0 implements qg0 {
-    public final ypa a;
 
-    public rg0(ypa ypaVar) {
-        this.a = ypaVar;
+import java.util.Arrays;
+public final class rg0 {
+    public final String a;
+    public final char[] b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
+
+    public rg0(java.lang.String r5, char[] r6, byte[] r7, boolean r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rg0.<init>(java.lang.String, char[], byte[], boolean):void");
     }
 
-    @Override
-    public final void a(zt2 zt2Var) {
-        boolean c = zt2Var.c();
-        ypa ypaVar = this.a;
-        if (c) {
-            ypaVar.j(null, ypaVar.E);
-            return;
+    public final boolean equals(Object obj) {
+        if (obj instanceof rg0) {
+            rg0 rg0Var = (rg0) obj;
+            if (this.h == rg0Var.h && Arrays.equals(this.b, rg0Var.b)) {
+                return true;
+            }
+            return false;
         }
-        ru8 ru8Var = ypaVar.u;
-        if (ru8Var != null) {
-            ((a35) ru8Var.b).onConnectionFailed(zt2Var);
+        return false;
+    }
+
+    public final int hashCode() {
+        int i;
+        int hashCode = Arrays.hashCode(this.b);
+        if (this.h) {
+            i = 1231;
+        } else {
+            i = 1237;
         }
+        return hashCode + i;
+    }
+
+    public final String toString() {
+        return this.a;
+    }
+
+    public rg0(java.lang.String r10, char[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rg0.<init>(java.lang.String, char[]):void");
     }
 }

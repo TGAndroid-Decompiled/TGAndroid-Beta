@@ -1,3 +1,3 @@
 package defpackage;
-public final class s9d extends RuntimeException {
+public enum s9d extends t9d {
 }

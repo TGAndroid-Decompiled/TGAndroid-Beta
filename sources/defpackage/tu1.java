@@ -1,24 +1,18 @@
 package defpackage;
-public final class tu1 implements uf7 {
-    public final rq1 a;
-    public final ov1 b;
-    public final yu1 c;
 
-    public tu1(yu1 yu1Var, rq1 rq1Var, ov1 ov1Var) {
-        this.c = yu1Var;
-        this.a = rq1Var;
-        this.b = ov1Var;
+import android.content.Context;
+public abstract class tu1 extends mc9 implements dcb {
+    public final bw1 f3;
+
+    public tu1(bw1 bw1Var, Context context, zv1 zv1Var) {
+        super(context, zv1Var);
+        this.f3 = bw1Var;
     }
 
     @Override
-    public final void a() {
-        this.a.c(false);
-        this.c.a.presentFragment(this.b);
-    }
-
-    @Override
-    public final void l(boolean z) {
-        this.a.c(false);
-        this.c.a.presentFragment(this.b);
+    public final void b(int[] iArr) {
+        bw1 bw1Var = this.f3;
+        iArr[0] = ((int) bw1Var.R9) - ol.M(4.0f);
+        iArr[1] = dn9.f(3.0f, bw1Var.A0.getPaddingBottom(), bw1Var.A0.getMeasuredHeight());
     }
 }

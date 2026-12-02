@@ -1,18 +1,51 @@
 package defpackage;
-public final class vsa {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public int j;
-    public final wsa k;
 
-    public vsa(wsa wsaVar) {
-        this.k = wsaVar;
+import android.os.Bundle;
+import android.widget.LinearLayout;
+public abstract class vsa extends LinearLayout {
+    public boolean a() {
+        return this instanceof fj6;
+    }
+
+    public boolean b() {
+        return this instanceof fj6;
+    }
+
+    public boolean c(boolean z) {
+        return true;
+    }
+
+    public String getHeaderName() {
+        return "";
+    }
+
+    public void e() {
+    }
+
+    public void f() {
+    }
+
+    public void g() {
+    }
+
+    public void h(String str) {
+    }
+
+    public void i() {
+    }
+
+    public void j() {
+    }
+
+    public void k(Bundle bundle) {
+    }
+
+    public void l(Bundle bundle) {
+    }
+
+    public void updateColors() {
+    }
+
+    public void m(Bundle bundle, boolean z) {
     }
 }

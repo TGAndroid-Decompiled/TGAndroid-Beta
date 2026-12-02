@@ -1,56 +1,62 @@
 package defpackage;
 
-import android.util.LongSparseArray;
+import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public abstract class yzd {
-    public static boolean a;
-    public static boolean b;
-    public static ArrayList c;
-    public static LongSparseArray d;
-    public static ArrayList e;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+public final class yzd {
+    public static final ji6 j = new ji6("ConnectivityMonitor", null);
+    public final vnf a;
+    public final ConnectivityManager c;
+    public boolean f;
+    public final Context g;
+    public final Object h = new Object();
+    public final Set i = DesugarCollections.synchronizedSet(new HashSet());
+    public final Map d = DesugarCollections.synchronizedMap(new HashMap());
+    public final List e = DesugarCollections.synchronizedList(new ArrayList());
+    public final rzd b = new rzd(this);
 
-    public static ArrayList a(vhc vhcVar) {
-        boolean z;
-        if (vhcVar != null && !b) {
-            ArrayList arrayList = e;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                e = arrayList;
-            }
-            arrayList.add(vhcVar);
-            z = true;
-        } else {
-            z = false;
-        }
-        b();
-        if (z) {
-            return null;
-        }
-        return c;
+    public yzd(Context context, vnf vnfVar) {
+        this.a = vnfVar;
+        this.g = context;
+        this.c = (ConnectivityManager) context.getSystemService("connectivity");
     }
 
-    public static void b() {
-        if (!a && !b) {
-            a = true;
-            c = new ArrayList();
-            d = new LongSparseArray();
-            Utilities.e.c(new jc((byte) 12));
+    public final void a(Network network, LinkProperties linkProperties) {
+        synchronized (this.h) {
+            if (this.d != null && this.e != null) {
+                j.b("a new network is available", new Object[0]);
+                if (this.d.containsKey(network)) {
+                    this.e.remove(network);
+                }
+                this.d.put(network, linkProperties);
+                this.e.add(network);
+                b();
+            }
         }
     }
 
-    public static void c(z01 z01Var) {
-        if (z01Var != null && z01Var.d != null) {
-            b();
-            z01 z01Var2 = (z01) d.get(z01Var.a);
-            if (z01Var2 != null) {
-                z01Var2.d = z01Var.d;
-            } else {
-                c.add(z01Var);
-                d.put(z01Var.a, z01Var);
+    public final void b() {
+        if (this.a == null) {
+            return;
+        }
+        synchronized (this.i) {
+            for (Object obj : this.i) {
+                if (obj == null) {
+                    if (!this.a.a.isShutdown()) {
+                        this.a.execute(new aod(this, (byte) 2));
+                    }
+                } else {
+                    throw new ClassCastException();
+                }
             }
-            gl.r(new jc((byte) 11));
-            gl.e3(new jc((byte) 11), 1000L);
         }
     }
 }

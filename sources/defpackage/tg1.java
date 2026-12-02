@@ -1,160 +1,102 @@
 package defpackage;
 
-import android.content.Context;
+import android.animation.AnimatorSet;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
-public final class tg1 implements View.OnClickListener {
-    public final byte a = 1;
-    public final int b;
+import android.view.ViewTreeObserver;
+public final class tg1 implements ViewTreeObserver.OnPreDrawListener {
+    public final byte a;
+    public final View b;
     public final Object c;
-    public final atb d;
-    public final long e;
-    public final Context f;
-    public final Object h;
-    public final Object n;
+    public final Object d;
 
-    public tg1(int i, yx0 yx0Var, atb atbVar, LinearLayout linearLayout, long j, Context context, TL_payments.connectedBotStarRef connectedbotstarref) {
-        this.b = i;
-        this.c = yx0Var;
-        this.d = atbVar;
-        this.n = linearLayout;
-        this.e = j;
-        this.f = context;
-        this.h = connectedbotstarref;
+    public tg1(Object obj, View view, Object obj2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = view;
+        this.c = obj2;
     }
 
     @Override
-    public final void onClick(View view) {
-        long j;
-        boolean z;
-        nj njVar;
+    public final boolean onPreDraw() {
+        final float f;
         byte b = this.a;
-        Object obj = this.n;
-        Object obj2 = this.c;
-        Object obj3 = this.h;
+        int i = 0;
+        boolean z = false;
+        Object obj = this.c;
+        View view = this.b;
+        Object obj2 = this.d;
         switch (b) {
             case 0:
-                TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) obj3;
-                yx0 yx0Var = (yx0) obj2;
-                yc7 yc7Var = (yc7) obj;
-                if (connectedbotstarref.revoked) {
-                    int i = this.b;
-                    TLRPC.User X1 = fg7.s1(i).X1(Long.valueOf(connectedbotstarref.bot_id));
-                    if (X1 != null) {
-                        fg7.s1(i).f3(X1, 0, true, new pg1(yx0Var, this.f, i, this.e, this.d, (byte) 0));
-                        return;
-                    }
-                    return;
+                view.getViewTreeObserver().removeOnPreDrawListener(this);
+                xg1 xg1Var = ((ug1) obj2).n;
+                int measuredHeight = xg1Var.w.getMeasuredHeight();
+                int top = view.getTop();
+                view.getBottom();
+                if (top < 0) {
+                    i = -top;
                 }
-                yc7Var.run();
-                return;
-            case 1:
-                yx0 yx0Var2 = (yx0) obj2;
-                LinearLayout linearLayout = (LinearLayout) obj;
-                TL_payments.connectedBotStarRef connectedbotstarref2 = (TL_payments.connectedBotStarRef) obj3;
-                int i2 = this.b;
-                wt0 g = wt0.g(i2);
-                g.n();
-                g.o();
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = g.j;
-                if (arrayList2 != null) {
-                    arrayList.addAll(arrayList2);
+                int i2 = i;
+                int measuredHeight2 = view.getMeasuredHeight();
+                if (measuredHeight2 > measuredHeight) {
+                    measuredHeight2 = i2 + measuredHeight;
                 }
-                ArrayList arrayList3 = g.l;
-                if (arrayList3 != null) {
-                    arrayList.addAll(arrayList3);
+                View view2 = ((pd9) obj).a;
+                if (view2 instanceof ld2) {
+                    ((ld2) view).E3(i2, measuredHeight2 - i2, (xg1Var.Y.getHeightWithKeyboard() - ol.M(48.0f)) - xg1Var.w.getTop(), 0.0f, (view.getY() + xg1.w0(xg1Var).getMeasuredHeight()) - xg1Var.Y.getBackgroundTranslationY(), xg1Var.Y.getMeasuredWidth(), xg1Var.Y.getBackgroundSizeY(), 0, 0, 0);
+                } else if ((view2 instanceof em1) && xg1.x0(xg1Var) != null && xg1Var.Y != null) {
+                    ((em1) view).k0((view.getY() + xg1.y0(xg1Var).getMeasuredHeight()) - xg1Var.Y.getBackgroundTranslationY(), xg1Var.Y.getBackgroundSizeY());
                 }
-                arrayList.add(0, dgc.h(i2).f());
-                ViewGroup viewGroup = yx0Var2.b;
-                atb atbVar = this.d;
-                hx5 hx5Var = new hx5(viewGroup, atbVar, linearLayout, false, false, true);
-                int size = arrayList.size();
-                int i3 = 0;
-                while (i3 < size) {
-                    int i4 = i3 + 1;
-                    TLObject tLObject = (TLObject) arrayList.get(i3);
-                    if (tLObject instanceof TLRPC.User) {
-                        j = ((TLRPC.User) tLObject).id;
-                    } else {
-                        if (tLObject instanceof TLRPC.Chat) {
-                            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-                            if (ae2.V(chat)) {
-                                j = -chat.id;
-                            }
-                        }
-                        i3 = i4;
-                    }
-                    if (j == this.e) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    boolean z2 = z;
-                    atb atbVar2 = atbVar;
-                    TL_payments.connectedBotStarRef connectedbotstarref3 = connectedbotstarref2;
-                    hx5Var.f(tLObject, z2, new ge(i2, j, yx0Var2, atbVar2, this.f, connectedbotstarref3));
-                    connectedbotstarref2 = connectedbotstarref3;
-                    i3 = i4;
-                    atbVar = atbVar2;
-                }
-                hx5Var.t = false;
-                hx5Var.s = (short) 0;
-                hx5Var.Y(5);
-                hx5Var.d0(gl.M(24.0f), 0.0f);
-                hx5Var.c0();
-                return;
+                return true;
             default:
-                ka7 ka7Var = (ka7) obj3;
-                vhc vhcVar = (vhc) obj;
-                if (((ov1) obj2) != null && ka7Var.n1.e0) {
-                    int i5 = this.b;
-                    if (fg7.s1(i5).x2()) {
-                        i5.b(i5);
-                        return;
+                final w22 w22Var = (w22) obj2;
+                w22Var.d.getViewTreeObserver().removeOnPreDrawListener(this);
+                k22 k22Var = (k22) view;
+                if (w22Var.I1 == k22Var) {
+                    sr0 sr0Var = (sr0) obj;
+                    q52 q52Var = w22Var.i2;
+                    AnimatorSet animatorSet = w22Var.p2;
+                    if (animatorSet != null) {
+                        w22Var.p2 = null;
+                        animatorSet.cancel();
                     }
-                    j2b v = j2b.v(i5, false);
-                    if (v.e) {
-                        njVar = nj.m(v.m());
+                    int currentItemTop = k22Var.getCurrentItemTop();
+                    if (currentItemTop != Integer.MAX_VALUE) {
+                        if (dn9.f(13.0f, w22Var.q0(), currentItemTop) <= k22Var.getButtonsHideOffset()) {
+                            z = true;
+                        }
                     } else {
-                        njVar = null;
+                        z = q52Var.f;
                     }
-                    if (!ka7Var.i1 && (njVar == null || njVar.b < ka7Var.r1.b)) {
-                        long a = ka7Var.r1.a();
-                        long j2 = this.e;
-                        new c4b(this.f, this.d, a, 13, qq4.i(i5, j2), null, j2).show();
-                        return;
+                    final float f2 = q52Var.d;
+                    if (z) {
+                        f = 1.0f;
+                    } else {
+                        f = 0.0f;
                     }
-                    vhcVar.a(new la7(ka7Var.r1, ka7Var.s1));
-                    ka7Var.dismiss();
-                    return;
+                    nva nvaVar = new nva(new pn4(0.0f));
+                    nvaVar.b(new su3() {
+                        @Override
+                        public final void a(nva nvaVar2, float f3, float f4) {
+                            float f5 = f3 / 500.0f;
+                            w22 w22Var2 = w22.this;
+                            c22 c22Var = w22Var2.j1;
+                            k22 k22Var2 = w22Var2.H1;
+                            c22Var.getClass();
+                            c22Var.b(k22Var2, f5);
+                            w22Var2.i2.b(ol.S1(f2, f, f5));
+                            w22Var2.q1(w22Var2.H1, 0);
+                            w22Var2.q1(w22Var2.I1, 0);
+                        }
+                    });
+                    nvaVar.a(new v21(w22Var, sr0Var, (byte) 1));
+                    ova ovaVar = new ova(500.0f);
+                    nvaVar.m = ovaVar;
+                    ovaVar.a(1.0f);
+                    nvaVar.m.b(1000.0f);
+                    nvaVar.h();
+                    w22Var.z2 = nvaVar;
                 }
-                return;
+                return true;
         }
-    }
-
-    public tg1(ka7 ka7Var, ov1 ov1Var, int i, Context context, atb atbVar, long j, vhc vhcVar) {
-        this.h = ka7Var;
-        this.c = ov1Var;
-        this.b = i;
-        this.f = context;
-        this.d = atbVar;
-        this.e = j;
-        this.n = vhcVar;
-    }
-
-    public tg1(TL_payments.connectedBotStarRef connectedbotstarref, int i, yx0 yx0Var, Context context, long j, atb atbVar, yc7 yc7Var) {
-        this.h = connectedbotstarref;
-        this.b = i;
-        this.c = yx0Var;
-        this.f = context;
-        this.e = j;
-        this.d = atbVar;
-        this.n = yc7Var;
     }
 }

@@ -1,35 +1,26 @@
 package defpackage;
+public final class t24 extends kp {
+    public final r44 c;
 
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-public final class t24 implements View.OnClickListener {
-    public final boolean[] a;
-    public final sed b;
-    public final g6 c;
-
-    public t24(g6 g6Var, boolean[] zArr, sed sedVar) {
-        this.c = g6Var;
-        this.a = zArr;
-        this.b = sedVar;
+    public t24(r44 r44Var) {
+        this.c = r44Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        w24 w24Var = (w24) this.c.b;
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+    public final int i(int i) {
+        r44 r44Var = this.c;
+        b34 b34Var = r44Var.S;
+        s24 s24Var = r44Var.R;
+        sc9 adapter = r44Var.Q.getAdapter();
+        r34 r34Var = r44Var.T;
+        if (adapter == r34Var) {
+            int d = r34Var.d(i);
+            if (d == 1 || d == 3 || d == 2 || d == 4 || d == 5) {
+                return s24Var.J;
+            }
+        } else if ((r44Var.e0 && i == 0) || i == b34Var.d || i == b34Var.c || i == b34Var.f || b34Var.r.indexOfKey(i) >= 0 || b34Var.w.indexOfKey(i) >= 0) {
+            return s24Var.J;
         }
-        zArr[0] = true;
-        hd[] hdVarArr = {new hd(3, null, w24Var.G.getContext())};
-        TLRPC.TL_messages_getEmojiURL tL_messages_getEmojiURL = new TLRPC.TL_messages_getEmojiURL();
-        w34 w34Var = w24Var.G;
-        String str = w24Var.x;
-        if (str == null) {
-            str = w34Var.X0[0];
-        }
-        tL_messages_getEmojiURL.lang_code = str;
-        gl.e3(new li7(this, hdVarArr, ConnectionsManager.getInstance(w34Var.d1).sendRequest(tL_messages_getEmojiURL, new qn0(this, hdVarArr, this.b, (byte) 23)), (byte) 24), 1000L);
+        return 1;
     }
 }

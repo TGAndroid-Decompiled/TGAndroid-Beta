@@ -1,39 +1,36 @@
 package defpackage;
-public final class dc4 {
-    public long a;
-    public int b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final float f;
-    public final float g;
-    public final float h;
-    public final float i;
-    public final cc4 j;
 
-    public dc4(long j, int i, long j2, float f, float f2, float f3, float f4, cc4 cc4Var) {
-        this.c = j;
-        this.e = i;
-        this.d = j2;
-        this.f = f;
-        this.g = f2;
-        this.h = f3;
-        this.i = f4;
-        this.j = cc4Var;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+public final class dc4 extends af0 {
+    public boolean H;
+    public final Paint I;
+    public final xp6 J;
+
+    public dc4(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.I = paint;
+        xp6 xp6Var = new xp6();
+        this.J = xp6Var;
+        paint.setColor(1711276032);
+        xp6Var.d(0, false);
+        xp6Var.c(-1);
     }
 
-    public final String a() {
-        Object valueOf;
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.c);
-        sb.append(":");
-        long j = this.d;
-        if (j != 0) {
-            valueOf = rw6.n(j, "g");
-        } else {
-            valueOf = Integer.valueOf(this.e);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (!this.H) {
+            return;
         }
-        sb.append(valueOf);
-        return sb.toString();
+        int width = getWidth() / 2;
+        int height = getHeight() / 2;
+        int M = ol.M(22.0f);
+        canvas.drawCircle(width, height, M, this.I);
+        xp6 xp6Var = this.J;
+        xp6Var.setBounds(width - M, height - M, width + M, height + M);
+        xp6Var.draw(canvas);
     }
 }

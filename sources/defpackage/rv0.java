@@ -1,44 +1,28 @@
 package defpackage;
 
-import android.webkit.JsResult;
-public final class rv0 implements ed {
+import org.telegram.tgnet.TLRPC;
+public final class rv0 implements Runnable {
     public final byte a;
-    public final boolean[] b;
-    public final JsResult c;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public rv0(boolean[] zArr, JsResult jsResult, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = jsResult;
+    public rv0(em1 em1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+        this.a = (byte) 24;
+        this.d = em1Var;
+        this.c = tL_premiumGiftOption;
+        this.b = str;
     }
 
     @Override
-    public final void r(hd hdVar, int i) {
-        byte b = this.a;
-        JsResult jsResult = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.cancel();
-                    return;
-                }
-                return;
-            case 1:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.confirm();
-                    return;
-                }
-                return;
-            default:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.confirm();
-                    return;
-                }
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rv0.run():void");
+    }
+
+    public rv0(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 }

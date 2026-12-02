@@ -1,17 +1,13 @@
 package defpackage;
-public final class ihe implements hv7 {
-    public static final ihe a = new Object();
+public final class ihe {
+    public final Throwable a;
 
     static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)), 3)));
+        new ihe(new j2("Failure occurred while trying to finish a future.", (byte) 3));
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public ihe(Throwable th) {
+        boolean z = hgf.d;
+        this.a = th;
     }
 }

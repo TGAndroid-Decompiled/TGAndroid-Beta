@@ -1,29 +1,33 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
 import org.telegram.ui.LaunchActivity;
-public final class j46 implements ValueAnimator.AnimatorUpdateListener {
+public final class j46 implements qic {
     public final byte a;
-    public final LaunchActivity b;
+    public final caa b;
 
-    public j46(LaunchActivity launchActivity, byte b) {
+    public j46(caa caaVar, byte b) {
         this.a = b;
-        this.b = launchActivity;
+        this.b = caaVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void a(Object obj) {
         byte b = this.a;
-        LaunchActivity launchActivity = this.b;
+        caa caaVar = this.b;
+        String str = (String) obj;
         switch (b) {
             case 0:
-                String str = LaunchActivity.C1;
-                launchActivity.v0.invalidate();
+                String str2 = LaunchActivity.C1;
+                if (caaVar != null && "paid".equals(str)) {
+                    caaVar.run();
+                    return;
+                }
                 return;
             default:
-                String str2 = LaunchActivity.C1;
-                launchActivity.getClass();
-                launchActivity.D0(((Integer) valueAnimator.getAnimatedValue()).intValue());
+                if (caaVar != null && "paid".equals(str)) {
+                    caaVar.run();
+                    return;
+                }
                 return;
         }
     }

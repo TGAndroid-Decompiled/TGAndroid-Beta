@@ -1,54 +1,96 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-public final class c73 extends d73 {
-    public final byte g;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import java.util.HashMap;
+import java.util.HashSet;
+public final class c73 extends FrameLayout implements ptb {
+    public final Drawable a;
+    public final Rect b;
+    public final Paint c;
+    public final int[] d;
+    public final HashMap e;
+    public float f;
+    public float h;
+    public float n;
+    public float r;
+    public float s;
+    private final Path w;
+    public final d73 x;
 
-    public c73() {
-        this.g = (byte) 0;
-        this.b.put(etb.d6, -14537933);
-        this.b.put(etb.h5, -14537933);
-        this.b.put(etb.a7, -13616313);
-        this.b.put(etb.e7, -14142917);
-        this.b.put(etb.f7, -8090220);
-        this.b.put(etb.Ti, -14142917);
-        this.b.put(etb.G8, -13616313);
-        this.b.put(etb.H8, -14733761);
-        this.b.put(etb.F8, -1);
-        this.b.put(etb.E8, -1);
-        this.b.put(etb.wj, -231982259);
-        this.b.put(etb.v6, -11683585);
-        this.b.put(etb.u6, -10637330);
-        this.b.put(etb.W6, -12692893);
-        this.b.put(etb.i7, -15033089);
-    }
-
-    @Override
-    public final void a() {
-        byte b = this.g;
-        SparseIntArray sparseIntArray = this.b;
-        switch (b) {
-            case 1:
-                sparseIntArray.put(etb.d7, 352321535);
-                return;
-            case 2:
-                sparseIntArray.append(etb.h5, -14671840);
-                return;
-            case 3:
-                int i = etb.a7;
-                int i2 = etb.h5;
-                sparseIntArray.put(i, i(i2));
-                sparseIntArray.put(etb.d7, -15264235);
-                sparseIntArray.put(etb.Oe, etb.p1(0.45f, -1));
-                sparseIntArray.put(etb.i5, 352321535);
-                sparseIntArray.put(etb.zf, i(i2));
-                return;
-            default:
-                return;
+    public c73(d73 d73Var, Context context) {
+        super(context);
+        this.x = d73Var;
+        Rect rect = new Rect();
+        this.b = rect;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new int[4];
+        this.e = new HashMap();
+        this.f = 0.0f;
+        this.h = 0.0f;
+        this.n = 1.0f;
+        this.r = 0.0f;
+        this.s = 0.0f;
+        this.w = new Path();
+        Drawable mutate = context.getDrawable(2131232693).mutate();
+        this.a = mutate;
+        int M = ol.M(7.0f);
+        rect.bottom = M;
+        rect.right = M;
+        rect.top = M;
+        rect.left = M;
+        int i = xtb.Ke;
+        stb stbVar = d73Var.t;
+        vub.x(this, mutate, i, stbVar, PorterDuff.Mode.MULTIPLY);
+        if (d73Var.z == 2) {
+            paint.setColor(lo2.f(0.13f, -16777216, -1));
+        } else {
+            paint.setColor(xtb.v0(xtb.G8, stbVar));
         }
     }
 
-    public c73(byte b) {
-        this.g = b;
+    @Override
+    public final void dispatchDraw(android.graphics.Canvas r38) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c73.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        d73 d73Var = this.x;
+        r99 r99Var = d73Var.n;
+        if (d73Var.z != 1 && (r99Var == null || r99Var.getDelegate() == null || !r99Var.getDelegate().u())) {
+            return;
+        }
+        d73Var.m.g0.invalidate();
+    }
+
+    @Override
+    public final void onMeasure(int r8, int r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c73.onMeasure(int, int):void");
+    }
+
+    @Override
+    public final void updateColors() {
+        Paint paint;
+        try {
+            d73 d73Var = this.x;
+            if (d73Var.z != 2 && (paint = this.c) != null) {
+                paint.setColor(xtb.v0(xtb.G8, d73Var.t));
+                invalidate();
+            }
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

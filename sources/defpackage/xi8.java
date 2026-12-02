@@ -1,14 +1,8 @@
 package defpackage;
-public final class xi8 {
-    public final byte a;
-    public final int b;
-    public final String c;
-    public final boolean d;
 
-    public xi8(int i, int i2, String str, boolean z) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = z;
-    }
+import android.animation.ValueAnimator;
+public final class xi8 extends cwa {
+    public float q;
+    public float r;
+    public ValueAnimator s;
 }

@@ -1,29 +1,35 @@
 package defpackage;
+public final class e90 extends z03 {
+    public final String a;
+    public final String b;
 
-import java.util.List;
-public final class e90 {
-    public g90 a;
-    public List b;
-    public List c;
-    public Boolean d;
-    public u03 e;
-    public List f;
-    public int g;
-    public byte h;
+    public e90(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
 
-    public final f90 a() {
-        g90 g90Var;
-        if (this.h == 1 && (g90Var = this.a) != null) {
-            return new f90(g90Var, this.b, this.c, this.d, this.e, this.f, this.g);
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof z03) {
+                e90 e90Var = (e90) ((z03) obj);
+                if (this.a.equals(e90Var.a) && this.b.equals(e90Var.b)) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
-        StringBuilder sb = new StringBuilder();
-        if (this.a == null) {
-            sb.append(" execution");
-        }
-        if ((this.h & 1) == 0) {
-            sb.append(" uiOrientation");
-        }
-        rmb.g(et2.n("Missing required properties:", sb));
-        return null;
+        return true;
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("CustomAttribute{key=");
+        sb.append(this.a);
+        sb.append(", value=");
+        return z00.k(sb, this.b, "}");
     }
 }

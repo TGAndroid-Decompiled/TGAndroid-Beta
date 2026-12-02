@@ -1,125 +1,74 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
+import java.util.regex.Pattern;
 public final class b6d {
-    public long A;
-    public boolean B;
-    public boolean C;
-    public int D;
-    public int E;
-    public int F;
-    public int G;
-    public double H;
-    public double I;
-    public double J;
-    public long K;
-    public boolean L;
-    public int M;
-    public boolean N;
-    public final Runnable O;
-    public final String a;
-    public final int b;
-    public final long c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
-    public final boolean h;
-    public final boolean i;
-    public final boolean j;
-    public final boolean k;
-    public final long l;
-    public final String m;
-    public final long n;
-    public final boolean o;
-    public ds0 p;
-    public String q;
-    public String r;
-    public long s;
-    public TLRPC.TL_messageMediaWidget t;
-    public String u;
-    public k6d v;
-    public hr9 w;
-    public final ArrayList x;
-    public hr9 y;
-    public int z;
+    public static final Pattern c = Pattern.compile("\\[voice=\"([^\"]*)\"\\]");
+    public static final Pattern d = Pattern.compile("^((?:[0-9]*\\.)?[0-9]+)(px|em|%)$");
+    public final d38 a = new d38();
+    public final StringBuilder b = new StringBuilder();
 
-    public b6d(String str, int i, long j, int i2, long j2, TLRPC.TL_messageMediaWidget tL_messageMediaWidget, boolean z) {
-        boolean z2;
-        boolean z3;
-        this.x = new ArrayList();
-        boolean z4 = true;
-        this.O = new g4d(this, (byte) 1);
-        this.a = str;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
-        this.n = j2;
-        this.e = Math.max(0, tL_messageMediaWidget.width);
-        this.f = Math.max(0, tL_messageMediaWidget.height);
-        this.g = tL_messageMediaWidget.payload;
-        this.k = z;
-        if (!z && tL_messageMediaWidget.is_copy) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.h = z2;
-        if (!z && tL_messageMediaWidget.can_query && i2 > 0) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        this.i = z3;
-        this.j = (z || !tL_messageMediaWidget.background_query || i2 <= 0) ? false : z4;
-        this.l = tL_messageMediaWidget.widget_id;
-        String str2 = null;
-        if (!z && !z2) {
-            if (bh3.D(j)) {
-                str2 = "private";
+    public static String a(d38 d38Var, StringBuilder sb) {
+        boolean z = false;
+        sb.setLength(0);
+        int i = d38Var.b;
+        int i2 = d38Var.c;
+        while (i < i2 && !z) {
+            char c2 = (char) d38Var.a[i];
+            if ((c2 < 'A' || c2 > 'Z') && ((c2 < 'a' || c2 > 'z') && ((c2 < '0' || c2 > '9') && c2 != '#' && c2 != '-' && c2 != '.' && c2 != '_'))) {
+                z = true;
             } else {
-                TLRPC.Chat M0 = fg7.s1(i).M0(Long.valueOf(-j));
-                if (M0 != null) {
-                    str2 = !ae2.T(M0) ? "group" : M0.megagroup ? "supergroup" : "channel";
-                }
+                i++;
+                sb.append(c2);
             }
         }
-        this.m = str2;
-        this.t = tL_messageMediaWidget;
-        this.q = e6d.D(tL_messageMediaWidget.chat_data);
-        this.r = e6d.D(tL_messageMediaWidget.public_data);
-        this.s = tL_messageMediaWidget.public_data_hash;
-        this.o = false;
+        d38Var.O(i - d38Var.b);
+        return sb.toString();
     }
 
-    public final String a() {
-        long j = this.c;
-        return e6d.C(this.b, this.d, j);
+    public static String b(d38 d38Var, StringBuilder sb) {
+        c(d38Var);
+        if (d38Var.a() == 0) {
+            return null;
+        }
+        String a = a(d38Var, sb);
+        if (!a.isEmpty()) {
+            return a;
+        }
+        return String.valueOf((char) d38Var.A());
     }
 
-    public b6d(String str, int i, long j, TL_bots.TL_botProfileWidget tL_botProfileWidget) {
-        this.x = new ArrayList();
-        this.O = new g4d(this, (byte) 1);
-        this.a = str;
-        this.b = i;
-        this.c = j;
-        this.d = 0;
-        this.n = j;
-        this.e = 0;
-        this.f = 0;
-        this.g = tL_botProfileWidget.payload;
-        this.k = false;
-        this.h = false;
-        this.i = tL_botProfileWidget.can_query;
-        this.j = tL_botProfileWidget.background_query;
-        this.l = 0L;
-        this.m = null;
-        this.t = null;
-        this.q = e6d.D(tL_botProfileWidget.chat_data);
-        this.r = e6d.D(tL_botProfileWidget.public_data);
-        this.s = tL_botProfileWidget.public_data_hash;
-        this.o = true;
+    public static void c(d38 d38Var) {
+        while (true) {
+            for (boolean z = true; d38Var.a() > 0 && z; z = false) {
+                int i = d38Var.b;
+                byte[] bArr = d38Var.a;
+                byte b = bArr[i];
+                char c2 = (char) b;
+                if (c2 != '\t' && c2 != '\n' && c2 != '\f' && c2 != '\r' && c2 != ' ') {
+                    int i2 = d38Var.c;
+                    int i3 = i + 2;
+                    if (i3 <= i2) {
+                        int i4 = i + 1;
+                        if (b == 47 && bArr[i4] == 42) {
+                            while (true) {
+                                int i5 = i3 + 1;
+                                if (i5 >= i2) {
+                                    break;
+                                } else if (((char) bArr[i3]) == '*' && ((char) bArr[i5]) == '/') {
+                                    i3 += 2;
+                                    i2 = i3;
+                                } else {
+                                    i3 = i5;
+                                }
+                            }
+                            d38Var.O(i2 - d38Var.b);
+                        }
+                    }
+                } else {
+                    d38Var.O(1);
+                }
+            }
+            return;
+        }
     }
 }

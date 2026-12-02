@@ -1,3 +1,18 @@
 package defpackage;
-public abstract class ynf {
+
+import android.os.IBinder;
+import android.os.IInterface;
+public final class ynf implements IInterface {
+    public final IBinder a;
+    public final String b;
+
+    public ynf(IBinder iBinder, String str) {
+        this.a = iBinder;
+        this.b = str;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

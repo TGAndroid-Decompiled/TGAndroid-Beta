@@ -1,4 +1,29 @@
 package defpackage;
-public abstract class ipd {
-    public static final ga4[] a = {new ga4("app_client", 4), new ga4("carrier_auth", 1), new ga4("wear3_oem_companion", 1), new ga4("wear_consent", 2), new ga4("wear_consent_recordoptin", 1), new ga4("wear_consent_supervised", 1), new ga4("wear_fast_pair_account_key_sync", 1), new ga4("wear_get_related_configs", 1), new ga4("wear_get_node_id", 1), new ga4("wear_retry_connection", 1), new ga4("wear_set_cloud_sync_setting_by_node", 1), new ga4("wear_update_config", 1), new ga4("wear_update_connection_retry_strategy", 1), new ga4("wearable_services", 1)};
+
+import java.util.AbstractMap;
+public final class ipd extends mld {
+    public final npd h;
+
+    public ipd(npd npdVar) {
+        super((byte) 0);
+        this.h = npdVar;
+    }
+
+    @Override
+    public final Object get(int i) {
+        npd npdVar = this.h;
+        aef.a(i, npdVar.r ? 1 : 0);
+        Object[] objArr = npdVar.n;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final int size() {
+        return this.h.r ? 1 : 0;
+    }
 }

@@ -1,49 +1,60 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-public final class vx0 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final wx0 b;
+import android.os.Build;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import org.telegram.messenger.a;
+public enum vx0 {
+    IMPACT_LIGHT(new long[]{7}, new int[]{65}, new long[]{60}),
+    IMPACT_MEDIUM(new long[]{7}, new int[]{145}, new long[]{70}),
+    IMPACT_HEAVY(new long[]{7}, new int[]{255}, new long[]{80}),
+    IMPACT_RIGID(new long[]{3}, new int[]{225}, new long[]{50}),
+    IMPACT_SOFT(new long[]{10}, new int[]{175}, new long[]{55}),
+    NOTIFICATION_ERROR(new long[]{14, 48, 14, 48, 14, 48, 20}, new int[]{200, 0, 200, 0, 255, 0, 145}, new long[]{40, 60, 40, 60, 65, 60, 40}),
+    NOTIFICATION_SUCCESS(new long[]{14, 65, 14}, new int[]{175, 0, 255}, new long[]{50, 60, 65}),
+    NOTIFICATION_WARNING(new long[]{14, 64, 14}, new int[]{225, 0, 175}, new long[]{65, 60, 40}),
+    SELECTION_CHANGE(new long[]{1}, new int[]{65}, new long[]{30}),
+    APP_ERROR(new long[]{30, 10, 150, 10}, new int[]{0, 100, 0, 100}, new long[]{40, 60, 40, 60, 65, 60, 40});
+    
+    public final long[] a;
+    public final int[] b;
+    public final long[] c;
+    public Object d;
 
-    public vx0(wx0 wx0Var, byte b) {
-        this.a = b;
-        this.b = wx0Var;
+    vx0(long[] jArr, int[] iArr, long[] jArr2) {
+        this.a = jArr;
+        this.b = iArr;
+        this.c = jArr2;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        wx0 wx0Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = wx0Var.h;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    wx0Var.h = null;
+    public final void a() {
+        long[] jArr = this.c;
+        if (Build.VERSION.SDK_INT >= 26) {
+            Vibrator vibrator = ol.J;
+            if (vibrator == null) {
+                vibrator = (Vibrator) a.b.getSystemService("vibrator");
+                ol.J = vibrator;
+            }
+            Vibrator vibrator2 = vibrator;
+            if (this.d == null) {
+                if (vibrator2 == null) {
+                    vibrator2 = (Vibrator) a.b.getSystemService("vibrator");
+                    ol.J = vibrator2;
                 }
-                or7.e().k(100, 512);
-                return;
-            case 1:
-                wx0Var.E = 0.0f;
-                yx0 yx0Var = wx0Var.H;
-                yx0Var.b.setTranslationX(0.0f);
-                yx0Var.c.invalidate();
-                return;
-            case 2:
-                yx0 yx0Var2 = wx0Var.H;
-                yx0Var2.M0 = true;
-                yx0Var2.b.setTranslationX(wx0Var.getMeasuredWidth());
-                yx0Var2.dismiss();
-                yx0Var2.c.invalidate();
-                return;
-            default:
-                yx0 yx0Var3 = wx0Var.H;
-                yx0Var3.b.setTranslationY(0.0f);
-                yx0Var3.b0();
-                yx0Var3.j0(yx0Var3.b.getTranslationY());
-                wx0Var.invalidate();
-                return;
+                if (!vibrator2.hasAmplitudeControl()) {
+                    this.d = VibrationEffect.createWaveform(jArr, -1);
+                } else {
+                    this.d = VibrationEffect.createWaveform(this.a, this.b, -1);
+                }
+            }
+            vibrator.vibrate((VibrationEffect) this.d);
+            return;
         }
+        Vibrator vibrator3 = ol.J;
+        if (vibrator3 == null) {
+            vibrator3 = (Vibrator) a.b.getSystemService("vibrator");
+            ol.J = vibrator3;
+        }
+        vibrator3.vibrate(jArr, -1);
     }
 }

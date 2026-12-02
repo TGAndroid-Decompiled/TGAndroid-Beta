@@ -1,50 +1,19 @@
 package defpackage;
 
-import org.telegram.ui.p;
-public final class h68 implements Runnable {
-    public final byte a;
-    public final p b;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class h68 extends TwoStepVerificationActivity {
+    public final f54 e0;
 
-    public h68(p pVar, byte b) {
-        this.a = b;
-        this.b = pVar;
+    public h68(f54 f54Var) {
+        this.e0 = f54Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
-            case 0:
-                pVar.f[0].requestFocus();
-                gl.F3(pVar.f[0]);
-                return;
-            case 1:
-                if (pVar.e0 != null) {
-                    pVar.A0();
-                    pVar.e0 = null;
-                    return;
-                }
-                return;
-            case 2:
-                pVar.i0();
-                return;
-            default:
-                pVar.getMessagesController().c4 = null;
-                if (pVar.g1 == 3 && !pVar.isFinishing()) {
-                    pVar.g1 = 4;
-                    k78 k78Var = pVar.a1;
-                    if (k78Var != null) {
-                        k78Var.c(4);
-                    }
-                    pVar.finishFragment();
-                    return;
-                } else if (pVar.g1 == 1 && !pVar.isFinishing()) {
-                    pVar.finishFragment();
-                    return;
-                } else {
-                    return;
-                }
+    public final void onFragmentDestroy() {
+        f54 f54Var = this.e0;
+        if ((((vl4) f54Var.c) != null || ((q55) f54Var.d) != null) && !f54Var.b) {
+            f54Var.f();
         }
+        super.onFragmentDestroy();
     }
 }

@@ -1,52 +1,30 @@
 package defpackage;
-public final class ece extends xxe {
-    private static final ece zzf;
-    private static volatile m6f zzg;
-    private int zzc;
-    private int zzd;
-    private int zze;
 
-    static {
-        ?? xxeVar = new xxe();
-        zzf = xxeVar;
-        xxe.g(ece.class, xxeVar);
-    }
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.ref.Reference;
+import java.lang.ref.ReferenceQueue;
+import java.util.List;
+public final class ece extends hdf {
+    public final jpb a = new jpb((byte) 14);
 
     @Override
-    public final Object d(int i) {
-        m6f m6fVar;
-        switch (vce.a[i - 1]) {
-            case 1:
-                return new xxe();
-            case 2:
-                return new txe(zzf);
-            case 3:
-                return new b7f(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001", new Object[]{"zzc", "zzd", "zze"});
-            case 4:
-                return zzf;
-            case 5:
-                m6f m6fVar2 = zzg;
-                if (m6fVar2 == null) {
-                    synchronized (ece.class) {
-                        m6f m6fVar3 = zzg;
-                        m6fVar = m6fVar3;
-                        if (m6fVar3 == null) {
-                            ?? obj = new Object();
-                            zzg = obj;
-                            m6fVar = obj;
-                        }
-                    }
-                    return m6fVar;
-                }
-                return m6fVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                u5d.b();
-                break;
+    public final void a(Exception exc) {
+        exc.printStackTrace();
+        jpb jpbVar = this.a;
+        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) jpbVar.b;
+        ReferenceQueue referenceQueue = (ReferenceQueue) jpbVar.c;
+        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
+            concurrentHashMap.remove(poll);
         }
-        return null;
+        List<Throwable> list = (List) concurrentHashMap.get(new tbe(exc));
+        if (list == null) {
+            return;
+        }
+        synchronized (list) {
+            for (Throwable th : list) {
+                System.err.print("Suppressed: ");
+                th.printStackTrace();
+            }
+        }
     }
 }

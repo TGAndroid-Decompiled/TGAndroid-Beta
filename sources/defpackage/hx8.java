@@ -1,59 +1,124 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.os.Build;
-public final class hx8 implements b25, k15 {
-    public final wl0 a;
+import android.graphics.drawable.GradientDrawable;
+import android.view.View;
+import java.util.Arrays;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ProfileActivity;
+public final class hx8 extends View implements ky8 {
+    public final float[] E;
+    public boolean F;
+    public float G;
+    public float H;
+    public float[] I;
+    public long J;
+    public float K;
+    public int L;
+    public float M;
+    public int N;
+    public float O;
+    public int P;
+    public final ProfileActivity Q;
+    public final int a;
+    public final Rect b;
+    public final Rect c;
+    public final RectF d;
+    public final GradientDrawable e;
+    public final GradientDrawable f;
+    public final ValueAnimator h;
+    public final float[] n;
+    public final Paint r;
+    public final Paint s;
+    public final Paint w;
+    public final GradientDrawable[] x;
+    public final boolean[] y;
 
-    public hx8(wl0 wl0Var) {
-        this.a = wl0Var;
+    public hx8(org.telegram.ui.ProfileActivity r7, android.content.Context r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hx8.<init>(org.telegram.ui.ProfileActivity, android.content.Context):void");
     }
 
     @Override
-    public final int a() {
-        return ((k15) b()).a();
+    public final void a() {
+        Arrays.fill(this.y, false);
+        postInvalidateOnAnimation();
     }
 
-    public final b25 b() {
-        a25 f = j15.f();
-        boolean z = f.a;
-        wl0 wl0Var = this.a;
+    @Override
+    public final void b(boolean z) {
+        this.y[!z ? 1 : 0] = true;
+        postInvalidateOnAnimation();
+    }
+
+    @Override
+    public final void c() {
+        RectF rectF = ProfileActivity.Z6;
+        this.Q.e4(false);
+    }
+
+    @Override
+    public final void d() {
+        invalidate();
+    }
+
+    public final void e(boolean z, float f) {
+        int i = (int) (255.0f * f);
+        this.e.setAlpha(i);
+        this.f.setAlpha(i);
+        this.r.setAlpha((int) (66.0f * f));
+        this.s.setAlpha((int) (85.0f * f));
+        this.w.setAlpha(i);
+        this.H = f;
         if (!z) {
-            return wl0Var.c;
+            this.G = f;
         }
-        if (f.b && Build.VERSION.SDK_INT >= 33) {
-            return wl0Var.a;
+        invalidate();
+    }
+
+    public final void f(boolean z, float f) {
+        if (z != this.F) {
+            this.F = z;
+            ValueAnimator valueAnimator = this.h;
+            valueAnimator.cancel();
+            float f2 = this.G;
+            float[] fArr = this.n;
+            float T1 = ol.T1(f2, fArr);
+            float f3 = 1.0f;
+            if (z) {
+                valueAnimator.setDuration(((1.0f - T1) * 250.0f) / f);
+            } else {
+                valueAnimator.setDuration((250.0f * T1) / f);
+            }
+            fArr[0] = T1;
+            if (!z) {
+                f3 = 0.0f;
+            }
+            fArr[1] = f3;
+            valueAnimator.start();
         }
-        return wl0Var.b;
     }
 
     @Override
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        ((k15) b()).d(f, f2, i, canvas, rectF);
+    public final void onDraw(android.graphics.Canvas r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hx8.onDraw(android.graphics.Canvas):void");
     }
 
     @Override
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        b().e(f, f2, f3, f4, canvas);
-    }
-
-    @Override
-    public final int f() {
-        return ((k15) b()).f();
-    }
-
-    @Override
-    public final int g() {
-        return ((k15) b()).g();
-    }
-
-    @Override
-    public final boolean h() {
-        b25 b = b();
-        if ((b instanceof k15) && ((k15) b).h()) {
-            return true;
-        }
-        return false;
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        int currentActionBarHeight = a.getCurrentActionBarHeight() + this.a;
+        Rect rect = this.b;
+        rect.set(0, 0, i, (int) (currentActionBarHeight * 0.5f));
+        Rect rect2 = this.c;
+        rect2.set(0, (int) (i2 - (ol.M(72.0f) * 0.5f)), i, i2);
+        this.e.setBounds(0, rect.bottom, i, ol.M(16.0f) + currentActionBarHeight);
+        RectF rectF = ProfileActivity.Z6;
+        this.f.setBounds(0, ((i2 - this.Q.X1()) - ol.M(72.0f)) - ol.M(24.0f), i, rect2.top);
+        GradientDrawable[] gradientDrawableArr = this.x;
+        int i5 = i / 5;
+        gradientDrawableArr[0].setBounds(0, 0, i5, i2);
+        gradientDrawableArr[1].setBounds(i - i5, 0, i, i2);
     }
 }

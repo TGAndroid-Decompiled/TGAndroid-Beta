@@ -1,31 +1,27 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class k72 extends AnimatorListenerAdapter {
+import android.animation.ValueAnimator;
+public final class k72 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final b82 b;
+    public final o72 b;
 
-    public k72(b82 b82Var, byte b) {
+    public k72(o72 o72Var, byte b) {
         this.a = b;
-        this.b = b82Var;
+        this.b = o72Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        b82 b82Var = this.b;
+        o72 o72Var = this.b;
         switch (b) {
             case 0:
-                b82Var.Q.setTranslationY(0.0f);
-                return;
-            case 1:
-                b82Var.Q.setTranslationY(0.0f);
+                o72Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                o72Var.invalidate();
                 return;
             default:
-                b82Var.r1 = false;
-                b82Var.Q.setTranslationY(0.0f);
-                b82Var.o0();
+                o72Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                o72Var.invalidate();
                 return;
         }
     }

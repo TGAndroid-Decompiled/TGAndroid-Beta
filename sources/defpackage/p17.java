@@ -1,483 +1,63 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import android.graphics.Bitmap;
-import android.graphics.RectF;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-import java.util.Locale;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ProfileActivity;
+import android.os.RemoteException;
 public final class p17 implements Runnable {
     public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+    public final v17 b;
 
-    public p17(hf9 hf9Var, boolean z, boolean z2, Bitmap[] bitmapArr, CountDownLatch countDownLatch) {
-        this.a = (byte) 3;
-        this.d = hf9Var;
-        this.b = z;
-        this.c = z2;
-        this.e = bitmapArr;
-        this.f = countDownLatch;
+    public p17(v17 v17Var, byte b) {
+        this.a = b;
+        this.b = v17Var;
     }
 
     @Override
     public final void run() {
-        vhc vhcVar;
-        boolean z;
         byte b = this.a;
-        boolean z2 = this.c;
-        boolean z3 = this.b;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
+        v17 v17Var = this.b;
         switch (b) {
             case 0:
-                a07 a07Var = (a07) obj;
-                b17 b17Var = ((t17) ((k44) obj3).d).j;
-                b17Var.t();
-                el8 el8Var = b17Var.t;
-                mze.b(el8Var, (b07) obj2);
-                int h = el8Var.h();
-                if (z3) {
-                    if (h == 1) {
-                        if (el8Var.m0(2)) {
-                            el8Var.a();
-                        }
-                    } else if (h == 4 && el8Var.m0(4)) {
-                        el8Var.E();
-                    }
-                }
-                if (z2 && el8Var.m0(1)) {
-                    el8Var.j();
-                }
-                ok8 ok8Var = new ok8();
-                ok8Var.a.d(31, 2);
-                ok8Var.a(1, z2);
-                ok8Var.b();
-                b17Var.n(a07Var);
+                v17Var.getClass();
                 return;
             case 1:
-                ys5 ys5Var = (ys5) obj;
-                ((w18) obj3).l((t58) obj2, z3, z2);
-                if (ys5Var != null) {
-                    ys5Var.run();
-                    return;
-                }
-                return;
-            case 2:
-                RectF rectF = ProfileActivity.Z6;
-                ((ProfileActivity) obj3).F2((TLRPC.User) obj2, (String) obj, z3, z2);
-                return;
-            case 3:
-                Bitmap[] bitmapArr = (Bitmap[]) obj2;
-                CountDownLatch countDownLatch = (CountDownLatch) obj;
-                w18 w18Var = ((hf9) obj3).E.c;
-                qra qraVar = w18Var.g;
-                jl4 h2 = w18Var.h(new RectF(0.0f, 0.0f, qraVar.a, qraVar.b), false, z3, z2);
-                if (h2 != null) {
-                    bitmapArr[0] = (Bitmap) h2.b;
-                }
-                countDownLatch.countDown();
-                return;
-            case 4:
-                final i6a i6aVar = (i6a) obj3;
-                final String str = (String) obj2;
-                String[] strArr = (String[]) obj;
-                final LinkedHashSet linkedHashSet = new LinkedHashSet();
-                final LinkedHashSet linkedHashSet2 = new LinkedHashSet();
-                final HashMap hashMap = nv6.d0(i6aVar.W).r;
-                final ArrayList arrayList = new ArrayList();
-                final ArrayList arrayList2 = new ArrayList();
-                boolean d = yw3.d(str);
-                final ArrayList arrayList3 = new ArrayList();
-                HashMap hashMap2 = new HashMap();
-                final ArrayList arrayList4 = new ArrayList();
-                final boolean z4 = this.b;
-                final boolean z5 = this.c;
-                vhc vhcVar2 = new vhc() {
-                    @Override
-                    public final void a(Object obj4) {
-                        Runnable runnable = (Runnable) obj4;
-                        final i6a i6aVar2 = i6a.this;
-                        final String str2 = str;
-                        final boolean z6 = z4;
-                        final ArrayList arrayList5 = arrayList;
-                        final HashMap hashMap3 = hashMap;
-                        final ArrayList arrayList6 = arrayList2;
-                        final LinkedHashSet linkedHashSet3 = linkedHashSet;
-                        final LinkedHashSet linkedHashSet4 = linkedHashSet2;
-                        final ArrayList arrayList7 = arrayList4;
-                        final ArrayList arrayList8 = arrayList3;
-                        final boolean z7 = z5;
-                        gl.d3(new Runnable() {
-                            @Override
-                            public final void run() {
-                                i6a i6aVar3 = i6a.this;
-                                l4a l4aVar = i6aVar3.K1;
-                                if (l4aVar != null) {
-                                    gl.r(l4aVar);
-                                    i6aVar3.K1 = null;
-                                }
-                                String str3 = i6aVar3.B1;
-                                String str4 = str2;
-                                if (str4 != str3) {
-                                    return;
-                                }
-                                i6aVar3.A1 = true;
-                                i6aVar3.z(true, z6);
-                                z4a z4aVar = i6aVar3.g0;
-                                if (z4aVar != null) {
-                                    z4aVar.d(true);
-                                }
-                                ArrayList arrayList9 = i6aVar3.C1;
-                                if (arrayList9 == null) {
-                                    i6aVar3.C1 = new ArrayList();
-                                } else {
-                                    arrayList9.clear();
-                                }
-                                ArrayList arrayList10 = i6aVar3.F1;
-                                if (arrayList10 == null) {
-                                    i6aVar3.F1 = new ArrayList();
-                                } else {
-                                    arrayList10.clear();
-                                }
-                                ArrayList arrayList11 = i6aVar3.E1;
-                                if (arrayList11 == null) {
-                                    i6aVar3.E1 = new ArrayList();
-                                } else {
-                                    arrayList11.clear();
-                                }
-                                ArrayList arrayList12 = i6aVar3.D1;
-                                if (arrayList12 == null) {
-                                    i6aVar3.D1 = new ArrayList();
-                                } else {
-                                    arrayList12.clear();
-                                }
-                                int i = 0;
-                                i6aVar3.j0.z0(0);
-                                int i2 = i6aVar3.a0;
-                                if (i2 == 1 || i2 == 14 || i2 == 11 || i2 == 2) {
-                                    ArrayList arrayList13 = arrayList5;
-                                    if (!arrayList13.isEmpty()) {
-                                        i6aVar3.C1.addAll(arrayList13);
-                                    } else {
-                                        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) hashMap3.get(str4);
-                                        if (tL_availableReaction != null) {
-                                            i6aVar3.C1.add(o99.c(tL_availableReaction));
+                synchronized (v17Var.a) {
+                    if (!v17Var.v) {
+                        final qfa R0 = v17Var.t.R0();
+                        if (!v17Var.c.hasMessages(1)) {
+                            qfa qfaVar = v17Var.s.c;
+                            il8 il8Var = R0.a;
+                            int i = il8Var.b;
+                            il8 il8Var2 = qfaVar.a;
+                            if (i == il8Var2.b && il8Var.e == il8Var2.e && il8Var.h == il8Var2.h && il8Var.i == il8Var2.i) {
+                                o17 o17Var = v17Var.g.b;
+                                js5 M = o17Var.M();
+                                for (int i2 = 0; i2 < M.size(); i2++) {
+                                    final u07 u07Var = (u07) M.get(i2);
+                                    o17Var.F0();
+                                    pu2 pu2Var = (pu2) ((bt) o17Var.c).get(u07Var);
+                                    final boolean a0 = o17Var.a0(u07Var, 16);
+                                    final boolean a02 = o17Var.a0(u07Var, 17);
+                                    v17Var.c(u07Var, new u17() {
+                                        @Override
+                                        public final void b(t07 t07Var, int i3) {
+                                            t07Var.i(i3, qfa.this, a0, a02, u07Var.c);
                                         }
-                                    }
-                                    ArrayList arrayList14 = arrayList6;
-                                    if (!arrayList14.isEmpty()) {
-                                        i6aVar3.D1.addAll(arrayList14);
-                                    }
+                                    });
                                 }
-                                Iterator it = linkedHashSet3.iterator();
-                                while (it.hasNext()) {
-                                    Long l = (Long) it.next();
-                                    l.getClass();
-                                    ArrayList arrayList15 = i6aVar3.C1;
-                                    ?? obj5 = new Object();
-                                    long longValue = l.longValue();
-                                    obj5.g = longValue;
-                                    obj5.h = longValue;
-                                    arrayList15.add(obj5);
+                                try {
+                                    v17Var.h.l.i(0, R0, true, true, 0);
+                                } catch (RemoteException e) {
+                                    bmd.d("MediaSessionImpl", "Exception in using media1 API", e);
                                 }
-                                Iterator it2 = linkedHashSet4.iterator();
-                                while (it2.hasNext()) {
-                                    i6aVar3.C1.add(o99.b((String) it2.next()));
-                                }
-                                i6aVar3.F1.addAll(arrayList7);
-                                ArrayList arrayList16 = arrayList8;
-                                int size = arrayList16.size();
-                                while (i < size) {
-                                    Object obj6 = arrayList16.get(i);
-                                    i++;
-                                    i6aVar3.E1.addAll((ArrayList) obj6);
-                                }
-                                i6aVar3.r0.E(!z7);
-                            }
-                        });
-                    }
-                };
-                int i = i6aVar.a0;
-                if (i == 13) {
-                    Utilities.u(0, new vhc() {
-                        @Override
-                        public final void a(Object obj4) {
-                            switch (r4) {
-                                case 0:
-                                    i6a i6aVar2 = i6aVar;
-                                    nv6.d0(i6aVar2.W).X(i6a.c2, str, false, new u1a(linkedHashSet2, (Runnable) obj4, (byte) 1), false, false, false, false, 0);
-                                    return;
-                                default:
-                                    i6a i6aVar3 = i6aVar;
-                                    String str2 = str;
-                                    nv6 d0 = nv6.d0(i6aVar3.W);
-                                    s4a s4aVar = new s4a(linkedHashSet2, (Runnable) obj4, (byte) 0);
-                                    if (str2 == null) {
-                                        s4aVar.a(new ArrayList());
-                                        return;
-                                    }
-                                    Utilities.g.c(new e95(str2, d0.t0(5), d0.t0[1], s4aVar, (byte) 28));
-                                    return;
                             }
                         }
-                    }, vhcVar2);
-                    return;
-                } else if (i == 14) {
-                    if (d) {
-                        vhcVar = new vhc() {
-                            @Override
-                            public final void a(Object obj4) {
-                                ArrayList arrayList5;
-                                switch (r5) {
-                                    case 0:
-                                        String str2 = str;
-                                        Runnable runnable = (Runnable) obj4;
-                                        TLRPC.messages_AvailableEffects E0 = fg7.s1(i6aVar.W).E0();
-                                        if (E0 != null) {
-                                            for (int i2 = 0; i2 < E0.effects.size(); i2++) {
-                                                try {
-                                                    TLRPC.TL_availableEffect tL_availableEffect = E0.effects.get(i2);
-                                                    if (str2.contains(tL_availableEffect.emoticon)) {
-                                                        if (tL_availableEffect.effect_animation_id == 0) {
-                                                            arrayList5 = arrayList2;
-                                                        } else {
-                                                            arrayList5 = arrayList;
-                                                        }
-                                                        arrayList5.add(o99.e(tL_availableEffect));
-                                                    }
-                                                } catch (Exception unused) {
-                                                }
-                                            }
-                                        }
-                                        runnable.run();
-                                        return;
-                                    default:
-                                        i6a i6aVar2 = i6aVar;
-                                        nv6.d0(i6aVar2.W).X(i6a.c2, str, false, new nt(i6aVar2, arrayList2, arrayList, (Runnable) obj4, (byte) 19), false, false, false, false, 0);
-                                        return;
-                                }
-                            }
-                        };
-                    } else {
-                        vhcVar = new vhc() {
-                            @Override
-                            public final void a(Object obj4) {
-                                ArrayList arrayList5;
-                                switch (r5) {
-                                    case 0:
-                                        String str2 = str;
-                                        Runnable runnable = (Runnable) obj4;
-                                        TLRPC.messages_AvailableEffects E0 = fg7.s1(i6aVar.W).E0();
-                                        if (E0 != null) {
-                                            for (int i2 = 0; i2 < E0.effects.size(); i2++) {
-                                                try {
-                                                    TLRPC.TL_availableEffect tL_availableEffect = E0.effects.get(i2);
-                                                    if (str2.contains(tL_availableEffect.emoticon)) {
-                                                        if (tL_availableEffect.effect_animation_id == 0) {
-                                                            arrayList5 = arrayList2;
-                                                        } else {
-                                                            arrayList5 = arrayList;
-                                                        }
-                                                        arrayList5.add(o99.e(tL_availableEffect));
-                                                    }
-                                                } catch (Exception unused) {
-                                                }
-                                            }
-                                        }
-                                        runnable.run();
-                                        return;
-                                    default:
-                                        i6a i6aVar2 = i6aVar;
-                                        nv6.d0(i6aVar2.W).X(i6a.c2, str, false, new nt(i6aVar2, arrayList2, arrayList, (Runnable) obj4, (byte) 19), false, false, false, false, 0);
-                                        return;
-                                }
-                            }
-                        };
-                    }
-                    Utilities.u(0, vhcVar, vhcVar2);
-                    return;
-                } else {
-                    Utilities.u(0, new b62(d, str, linkedHashSet, (byte) 4), new vhc() {
-                        @Override
-                        public final void a(Object obj4) {
-                            switch (r4) {
-                                case 0:
-                                    i6a i6aVar2 = i6aVar;
-                                    nv6.d0(i6aVar2.W).X(i6a.c2, str, false, new u1a(linkedHashSet, (Runnable) obj4, (byte) 1), false, false, false, false, 0);
-                                    return;
-                                default:
-                                    i6a i6aVar3 = i6aVar;
-                                    String str2 = str;
-                                    nv6 d0 = nv6.d0(i6aVar3.W);
-                                    s4a s4aVar = new s4a(linkedHashSet, (Runnable) obj4, (byte) 0);
-                                    if (str2 == null) {
-                                        s4aVar.a(new ArrayList());
-                                        return;
-                                    }
-                                    Utilities.g.c(new e95(str2, d0.t0(5), d0.t0[1], s4aVar, (byte) 28));
-                                    return;
-                            }
-                        }
-                    }, new wu0(i6aVar, strArr, str, linkedHashSet, (byte) 19), new vt8(i6aVar, d, linkedHashSet, str, hashMap, arrayList), new wu0((Object) i6aVar, str, (Object) arrayList3, (Object) hashMap2, (byte) 20), new mq7(i6aVar, str, arrayList4, false, (byte) 7), vhcVar2);
-                    return;
-                }
-            case 5:
-                ebb ebbVar = (ebb) obj3;
-                TL_stories.TL_stories_getAllStories tL_stories_getAllStories = (TL_stories.TL_stories_getAllStories) obj2;
-                TLObject tLObject = (TLObject) obj;
-                int i2 = ebbVar.a;
-                SharedPreferences sharedPreferences = ebbVar.l;
-                if (z3) {
-                    ebbVar.r = false;
-                } else {
-                    ebbVar.q = false;
-                }
-                zd4.b("StoriesController loaded stories from server state=" + tL_stories_getAllStories.state + " more=" + tL_stories_getAllStories.next + "  " + tLObject);
-                if (tLObject instanceof TL_stories.TL_stories_allStories) {
-                    TL_stories.TL_stories_allStories tL_stories_allStories = (TL_stories.TL_stories_allStories) tLObject;
-                    vi7.a0(i2).n1(tL_stories_allStories.users, null, true, true);
-                    int i3 = tL_stories_allStories.count;
-                    if (!z3) {
-                        ebbVar.u = i3;
-                        ebbVar.p = tL_stories_allStories.has_more;
-                        ebbVar.o = tL_stories_allStories.state;
-                        sharedPreferences.edit().putString("last_stories_state", ebbVar.o).putBoolean("last_stories_has_more", ebbVar.p).putInt("total_stores", ebbVar.u).apply();
-                    } else {
-                        ebbVar.v = i3;
-                        ebbVar.z = tL_stories_allStories.has_more;
-                        ebbVar.y = tL_stories_allStories.state;
-                        sharedPreferences.edit().putString("last_stories_state_hidden", ebbVar.y).putBoolean("last_stories_has_more_hidden", ebbVar.z).putInt("total_stores_hidden", ebbVar.v).apply();
-                    }
-                    ebbVar.a0(tL_stories_allStories, z3, false, z2);
-                    return;
-                } else if (tLObject instanceof TL_stories.TL_stories_allStoriesNotModified) {
-                    if (!z3) {
-                        ebbVar.p = sharedPreferences.getBoolean("last_stories_has_more", false);
-                        ebbVar.o = ((TL_stories.TL_stories_allStoriesNotModified) tLObject).state;
-                        sharedPreferences.edit().putString("last_stories_state", ebbVar.o).apply();
-                        z = ebbVar.p;
-                    } else {
-                        ebbVar.z = sharedPreferences.getBoolean("last_stories_has_more_hidden", false);
-                        ebbVar.y = ((TL_stories.TL_stories_allStoriesNotModified) tLObject).state;
-                        sharedPreferences.edit().putString("last_stories_state_hidden", ebbVar.y).apply();
-                        z = ebbVar.z;
-                    }
-                    if (z) {
-                        or7.f(i2).k(328, new Object[0]);
+                        v17Var.r();
                         return;
                     }
                     return;
-                } else {
-                    return;
                 }
             default:
-                qbb qbbVar = (qbb) obj3;
-                ArrayList arrayList5 = (ArrayList) obj2;
-                jc jcVar = (jc) obj;
-                int i4 = qbbVar.a;
-                vi7 vi7Var = qbbVar.b;
-                SQLiteDatabase sQLiteDatabase = vi7Var.b;
-                for (int i5 = 0; i5 < arrayList5.size(); i5++) {
-                    TL_stories.PeerStories peerStories = (TL_stories.PeerStories) arrayList5.get(i5);
-                    long n = bh3.n(peerStories.peer);
-                    try {
-                        ArrayList<TL_stories.StoryItem> arrayList6 = peerStories.stories;
-                        for (int i6 = 0; i6 < arrayList6.size(); i6++) {
-                            if (arrayList6.get(i6) instanceof TL_stories.TL_storyItemSkipped) {
-                                TL_stories.StoryItem e = qbbVar.e(arrayList6.get(i6).id, n);
-                                if (e instanceof TL_stories.TL_storyItem) {
-                                    arrayList6.set(i6, e);
-                                }
-                            }
-                        }
-                    } catch (Exception e2) {
-                        zd4.g(e2, true);
-                    }
-                }
-                if (!z3) {
-                    try {
-                        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT DISTINCT dialog_id FROM stories", new Object[0]);
-                        ArrayList arrayList7 = new ArrayList();
-                        while (queryFinalized.next()) {
-                            long longValue = queryFinalized.longValue(0);
-                            if (longValue > 0) {
-                                TLRPC.User X1 = fg7.s1(i4).X1(Long.valueOf(longValue));
-                                if (X1 == null) {
-                                    X1 = vi7.a0(i4).i0(longValue);
-                                }
-                                if (X1 == null || (X1.stories_hidden == z2 && !arrayList7.contains(Long.valueOf(longValue)))) {
-                                    arrayList7.add(Long.valueOf(longValue));
-                                }
-                            } else {
-                                long j = -longValue;
-                                TLRPC.Chat M0 = fg7.s1(i4).M0(Long.valueOf(j));
-                                if (M0 == null) {
-                                    M0 = vi7.a0(i4).P(j);
-                                }
-                                if (M0 == null || (M0.stories_hidden == z2 && !arrayList7.contains(Long.valueOf(longValue)))) {
-                                    arrayList7.add(Long.valueOf(longValue));
-                                }
-                            }
-                        }
-                        if (r11.a) {
-                            zd4.b("StoriesStorage delete dialogs " + TextUtils.join(",", arrayList7));
-                        }
-                        Locale locale = Locale.US;
-                        String join = TextUtils.join(",", arrayList7);
-                        sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id IN(" + join + ")").stepThis().dispose();
-                    } catch (Throwable th) {
-                        vi7Var.p(th, true);
-                    }
-                }
-                for (int i7 = 0; i7 < arrayList5.size(); i7++) {
-                    TL_stories.PeerStories peerStories2 = (TL_stories.PeerStories) arrayList5.get(i7);
-                    qbbVar.g(bh3.n(peerStories2.peer), peerStories2);
-                }
-                gl.d3(jcVar);
+                v17Var.r();
                 return;
         }
-    }
-
-    public p17(ebb ebbVar, boolean z, TL_stories.TL_stories_getAllStories tL_stories_getAllStories, TLObject tLObject, boolean z2) {
-        this.a = (byte) 5;
-        this.d = ebbVar;
-        this.b = z;
-        this.e = tL_stories_getAllStories;
-        this.f = tLObject;
-        this.c = z2;
-    }
-
-    public p17(Object obj, Object obj2, boolean z, boolean z2, Object obj3, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.e = obj2;
-        this.b = z;
-        this.c = z2;
-        this.f = obj3;
-    }
-
-    public p17(ProfileActivity profileActivity, TLRPC.User user, String str, boolean z, boolean z2) {
-        this.a = (byte) 2;
-        this.d = profileActivity;
-        this.e = user;
-        this.f = str;
-        this.b = z;
-        this.c = z2;
     }
 }

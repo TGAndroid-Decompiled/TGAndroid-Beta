@@ -1,4 +1,5 @@
 package defpackage;
-public abstract class uo8 {
-    public static final ln6 a = new ln6(u8d.c, u8d.e, ap8.n());
+
+import android.text.Spannable;
+public abstract class uo8 implements Spannable {
 }

@@ -1,46 +1,30 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class xk extends ClickableSpan {
-    public final int a;
-    public final int b;
-    public final atb c;
-    public final Runnable d;
+import android.view.PixelCopy;
+import java.util.concurrent.CountDownLatch;
+public final class xk implements PixelCopy.OnPixelCopyFinishedListener {
+    public final byte a;
+    public final Object b;
 
-    public xk(int i, int i2, atb atbVar, Runnable runnable) {
-        this.a = i;
-        this.b = i2;
-        this.c = atbVar;
-        this.d = runnable;
+    public xk(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void onClick(View view) {
-        Runnable runnable = this.d;
-        if (runnable != null) {
-            runnable.run();
-        }
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        boolean z;
-        super.updateDrawState(textPaint);
-        int i = this.a;
-        if (i == 4) {
-            z = true;
-        } else {
-            z = false;
-        }
-        textPaint.setUnderlineText(z);
-        int i2 = this.b;
-        if (i2 >= 0) {
-            textPaint.setColor(etb.v0(i2, this.c));
-        }
-        if (i == 2) {
-            textPaint.setTypeface(gl.o());
+    public final void onPixelCopyFinished(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((CountDownLatch) obj).countDown();
+                return;
+            case 1:
+                ((CountDownLatch) obj).countDown();
+                return;
+            default:
+                ((Runnable) obj).run();
+                return;
         }
     }
 }

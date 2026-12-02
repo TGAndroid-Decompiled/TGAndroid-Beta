@@ -1,35 +1,26 @@
 package defpackage;
-public final class je0 implements Runnable {
-    public final byte a;
-    public final ow4 b;
-    public final Object c;
 
-    public je0(ow4 ow4Var, Object obj, byte b) {
-        this.a = b;
-        this.b = ow4Var;
-        this.c = obj;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class je0 implements Parcelable {
+    public static final Parcelable.Creator<je0> CREATOR = new e41((byte) 5);
+    public final ArrayList a;
+    public final ArrayList b;
+
+    public je0(Parcel parcel) {
+        this.a = parcel.createStringArrayList();
+        this.b = parcel.createTypedArrayList(ie0.CREATOR);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.c;
-        ow4 ow4Var = this.b;
-        switch (b) {
-            case 0:
-                if (ow4Var.a == 0) {
-                    ow4Var.t(obj);
-                    return;
-                }
-                return;
-            default:
-                int i = ow4Var.a - 1;
-                ow4Var.a = i;
-                if (i == 0) {
-                    ow4Var.t(obj);
-                    return;
-                }
-                return;
-        }
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeStringList(this.a);
+        parcel.writeTypedList(this.b);
     }
 }

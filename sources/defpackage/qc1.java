@@ -1,16 +1,32 @@
 package defpackage;
-public final class qc1 implements ocb, wc1 {
-    public final byte a;
-    public final sc1 b;
 
-    public qc1(sc1 sc1Var, byte b) {
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
+public final class qc1 implements Runnable {
+    public final byte a;
+    public final tc1 b;
+
+    public qc1(tc1 tc1Var, byte b) {
         this.a = b;
-        this.b = sc1Var;
+        this.b = tc1Var;
     }
 
     @Override
-    public final long get() {
+    public final void run() {
         byte b = this.a;
-        return this.b.q();
+        tc1 tc1Var = this.b;
+        switch (b) {
+            case 0:
+                if (tc1Var.o1) {
+                    tc1Var.o1 = false;
+                    tc1Var.invalidate();
+                    return;
+                }
+                return;
+            default:
+                Drawable[] drawableArr = PhotoViewer.e9;
+                tc1Var.setVisibility(8);
+                return;
+        }
     }
 }

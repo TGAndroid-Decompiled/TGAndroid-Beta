@@ -1,163 +1,118 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public abstract class qo7 extends wra implements oo7, View.OnLayoutChangeListener {
-    public final e59 m0;
-    public View n0;
-    public po7 o0;
-    public wx0 p0;
-    public int q0;
-    public boolean r0;
+import java.io.ByteArrayInputStream;
+import java.io.Closeable;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.net.URLDecoder;
+import java.nio.charset.Charset;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import java.util.regex.Pattern;
+public abstract class qo7 {
+    public static final Logger d;
+    public volatile ServerSocket a;
+    public Thread b;
+    public oi2 c;
 
-    public qo7(Context context) {
-        super(context, null);
-        this.m0 = new e59((byte) 3);
+    static {
+        Pattern.compile("([ |\t]*Content-Disposition[ |\t]*:)(.*)", 2);
+        Pattern.compile("([ |\t]*content-type[ |\t]*:)(.*)", 2);
+        Pattern.compile("[ |\t]*([a-zA-Z]*)[ |\t]*=[ |\t]*['|\"]([^\"^']*)['|\"]");
+        d = Logger.getLogger(qo7.class.getName());
     }
 
-    public final void X() {
-        View view = this.n0;
-        if (view != null && this.o0 != null) {
-            this.q0 = (view.getMeasuredHeight() - this.n0.getPaddingBottom()) - this.o0.getMeasuredHeight();
+    public static String a(String str) {
+        try {
+            return URLDecoder.decode(str, "UTF8");
+        } catch (UnsupportedEncodingException e) {
+            d.log(Level.WARNING, "Encoding not supported, ignored", (Throwable) e);
+            return null;
         }
     }
 
-    @Override
-    public final void k(int i, View view) {
-        this.m0.b = 0;
-        wx0 wx0Var = this.p0;
-        if (wx0Var != null) {
-            wx0Var.onStopNestedScroll(view);
+    public static oo7 b(int i, String str, String str2) {
+        String str3;
+        byte[] bArr;
+        ko7 ko7Var = new ko7(str);
+        if (str2 == null) {
+            return new oo7(i, str, new ByteArrayInputStream(new byte[0]), 0L);
         }
+        String str4 = "US-ASCII";
+        String str5 = ko7Var.b;
+        if (str5 == null) {
+            str3 = "US-ASCII";
+        } else {
+            str3 = str5;
+        }
+        try {
+            if (!Charset.forName(str3).newEncoder().canEncode(str2) && str5 == null) {
+                ko7Var = new ko7(str + "; charset=UTF-8");
+            }
+            String str6 = ko7Var.b;
+            if (str6 != null) {
+                str4 = str6;
+            }
+            bArr = str2.getBytes(str4);
+        } catch (UnsupportedEncodingException e) {
+            d.log(Level.SEVERE, "encoding problem, responding nothing", (Throwable) e);
+            bArr = new byte[0];
+        }
+        return new oo7(i, ko7Var.a, new ByteArrayInputStream(bArr), bArr.length);
     }
 
-    @Override
-    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
-        po7 po7Var;
-        if (view == this.n0 && (po7Var = this.o0) != null && ((i81) po7Var).getListView() != null) {
-            ub9 listView = ((i81) this.o0).getListView();
-            if (this.o0.getTop() == this.q0) {
-                iArr[1] = i4;
-                listView.scrollBy(0, i4);
+    public static final void c(Object obj) {
+        if (obj != null) {
+            try {
+                if (obj instanceof Closeable) {
+                    ((Closeable) obj).close();
+                } else if (obj instanceof Socket) {
+                    ((Socket) obj).close();
+                } else if (obj instanceof ServerSocket) {
+                    ((ServerSocket) obj).close();
+                } else {
+                    throw new IllegalArgumentException("Unknown object to close");
+                }
+            } catch (IOException e) {
+                d.log(Level.SEVERE, "Could not close", (Throwable) e);
             }
         }
     }
 
-    @Override
-    public final boolean n(View view, View view2, int i, int i2) {
-        if (view.isAttachedToWindow() && i == 2) {
-            return true;
+    public static boolean f(oo7 oo7Var) {
+        String str = oo7Var.b;
+        if (str != null) {
+            if (str.toLowerCase().contains("text/") || str.toLowerCase().contains("/json")) {
+                return true;
+            }
+            return false;
         }
         return false;
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.r0 = true;
-        po7 po7Var = this.o0;
-        if (po7Var != null) {
-            po7Var.addOnLayoutChangeListener(this);
-        }
-    }
+    public abstract oo7 d(mo7 mo7Var);
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.r0 = false;
-        po7 po7Var = this.o0;
-        if (po7Var != null) {
-            po7Var.removeOnLayoutChangeListener(this);
-        }
-    }
-
-    @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        X();
-    }
-
-    @Override
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        X();
-    }
-
-    @Override
-    public final void q(View view, View view2, int i, int i2) {
-        this.m0.b = i;
-    }
-
-    @Override
-    public final void r(View view, int i, int i2, int[] iArr, int i3) {
-        po7 po7Var;
-        int max;
-        if (view == this.n0 && (po7Var = this.o0) != null && ((i81) po7Var).getListView() != null) {
-            int top = this.o0.getTop();
-            if (i2 < 0) {
-                if (top <= this.q0) {
-                    ub9 listView = ((i81) this.o0).getListView();
-                    int K0 = ((a86) listView.getLayoutManager()).K0();
-                    int i4 = -1;
-                    if (K0 != -1) {
-                        zc9 L = listView.L(K0);
-                        if (L != null) {
-                            i4 = L.a.getTop();
-                        }
-                        int paddingTop = listView.getPaddingTop();
-                        if (i4 != paddingTop || K0 != 0) {
-                            if (K0 != 0) {
-                                max = i2;
-                            } else {
-                                max = Math.max(i2, i4 - paddingTop);
-                            }
-                            iArr[1] = max;
-                            listView.scrollBy(0, i2);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                } else if (this.p0 != null && !this.n0.canScrollVertically(i2)) {
-                    this.p0.onNestedScroll(view, 0, 0, i, i2);
-                    return;
-                } else {
-                    return;
-                }
-            }
-            wx0 wx0Var = this.p0;
-            if (wx0Var != null) {
-                wx0Var.onNestedPreScroll(view, i, i2, iArr);
+    public final void e() {
+        this.a = new ServerSocket();
+        this.a.setReuseAddress(true);
+        p6 p6Var = new p6(this);
+        Thread thread = new Thread(p6Var);
+        this.b = thread;
+        thread.setDaemon(true);
+        this.b.setName("NanoHttpd Main Listener");
+        this.b.start();
+        while (!p6Var.b && ((IOException) p6Var.c) == null) {
+            try {
+                Thread.sleep(10L);
+            } catch (Throwable unused) {
             }
         }
-    }
-
-    public void setBottomSheetContainerView(wx0 wx0Var) {
-        this.p0 = wx0Var;
-    }
-
-    public void setChildLayout(po7 po7Var) {
-        if (this.o0 != po7Var) {
-            this.o0 = po7Var;
-            if (this.r0 && po7Var != null) {
-                i81 i81Var = (i81) po7Var;
-                if (i81Var.getListView() != null) {
-                    i81Var.getListView().addOnLayoutChangeListener(this);
-                }
-            }
+        IOException iOException = (IOException) p6Var.c;
+        if (iOException == null) {
+            return;
         }
-        X();
-    }
-
-    public void setTargetListView(View view) {
-        this.n0 = view;
-        X();
-    }
-
-    @Override
-    public final void onStopNestedScroll(View view) {
-    }
-
-    @Override
-    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
+        throw iOException;
     }
 }

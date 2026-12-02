@@ -1,61 +1,65 @@
 package defpackage;
-public final class ua0 extends ur9 {
+public final class ua0 {
+    public final String a;
     public final String b;
     public final String c;
-    public final String d;
-    public final String e;
-    public final long f;
 
-    public ua0(String str, String str2, String str3, String str4, long j) {
+    public ua0(String str, String str2, String str3) {
         if (str != null) {
-            this.b = str;
-            if (str2 != null) {
-                this.c = str2;
-                this.d = str3;
-                if (str4 != null) {
-                    this.e = str4;
-                    this.f = j;
-                    return;
-                }
-                u5d.j("Null variantId");
-                throw null;
-            }
-            u5d.j("Null parameterKey");
-            throw null;
+            this.a = str;
+            this.b = str2;
+            this.c = str3;
+            return;
         }
-        u5d.j("Null rolloutId");
+        h7d.j("Null crashlyticsInstallId");
         throw null;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof ur9) {
-                ua0 ua0Var = (ua0) ((ur9) obj);
-                if (this.b.equals(ua0Var.b) && this.c.equals(ua0Var.c) && this.d.equals(ua0Var.d) && this.e.equals(ua0Var.e) && this.f == ua0Var.f) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof ua0) {
+            ua0 ua0Var = (ua0) obj;
+            if (this.a.equals(ua0Var.a)) {
+                String str = ua0Var.b;
+                String str2 = this.b;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    String str3 = ua0Var.c;
+                    String str4 = this.c;
+                    if (str4 != null ? str4.equals(str3) : str3 == null) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
-        long j = this.f;
-        return ((((((((this.b.hashCode() ^ 1000003) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003) ^ this.e.hashCode()) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+        int hashCode;
+        int hashCode2 = (this.a.hashCode() ^ 1000003) * 1000003;
+        int i = 0;
+        String str = this.b;
+        if (str == null) {
+            hashCode = 0;
+        } else {
+            hashCode = str.hashCode();
+        }
+        int i2 = (hashCode2 ^ hashCode) * 1000003;
+        String str2 = this.c;
+        if (str2 != null) {
+            i = str2.hashCode();
+        }
+        return i2 ^ i;
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("RolloutAssignment{rolloutId=");
+        StringBuilder sb = new StringBuilder("InstallIds{crashlyticsInstallId=");
+        sb.append(this.a);
+        sb.append(", firebaseInstallationId=");
         sb.append(this.b);
-        sb.append(", parameterKey=");
-        sb.append(this.c);
-        sb.append(", parameterValue=");
-        sb.append(this.d);
-        sb.append(", variantId=");
-        sb.append(this.e);
-        sb.append(", templateVersion=");
-        return rw6.q(sb, this.f, "}");
+        sb.append(", firebaseAuthenticationToken=");
+        return z00.k(sb, this.c, "}");
     }
 }

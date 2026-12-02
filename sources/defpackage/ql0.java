@@ -1,74 +1,142 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
-public final class ql0 extends fzd {
-    public final Paint a = new Paint(1);
-    public final Paint b;
-    public final ul0 c;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.a;
+public final class ql0 extends Drawable {
+    public final byte a;
+    public final Drawable b;
+    public int c;
+    public int d;
 
-    public ql0(ul0 ul0Var) {
-        this.c = ul0Var;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setColor(0);
+    public ql0() {
+        this.a = (byte) 1;
+        this.d = 255;
+        this.b = z00.e(a.b, 2131232717);
     }
 
     @Override
-    public final void b(Canvas canvas, b25 b25Var) {
-        boolean z;
-        ul0 ul0Var = this.c;
-        tl0 tl0Var = ul0Var.S;
-        int i = ul0Var.c;
-        if (i != 0) {
-            int p1 = etb.p1(i / 255.0f, ul0Var.y);
-            if (Color.alpha(ul0Var.x) > 0 && i == 255) {
-                float f = ul0Var.X;
-                if (f > 0.0f) {
-                    float f2 = ul0Var.V;
-                    float f3 = ul0Var.W;
-                    int p12 = etb.p1(f, ul0Var.x);
-                    Paint paint = this.b;
-                    paint.setShadowLayer(f2, 0.0f, f3, p12);
-                    tl0Var.d(canvas, paint, ul0Var.U);
+    public final void draw(Canvas canvas) {
+        byte b = this.a;
+        Drawable drawable = this.b;
+        switch (b) {
+            case 0:
+                drawable.draw(canvas);
+                return;
+            default:
+                float exactCenterX = getBounds().exactCenterX();
+                float exactCenterY = getBounds().exactCenterY();
+                int w0 = xtb.w0(null, xtb.G6, false);
+                int w02 = xtb.w0(null, xtb.d6, false);
+                if (this.c != w02) {
+                    this.c = w02;
+                    drawable.setColorFilter(new PorterDuffColorFilter(w02, PorterDuff.Mode.SRC_IN));
                 }
-            }
-            Rect rect = tl0Var.m;
-            float f4 = rect.left;
-            float f5 = ul0Var.d;
-            float f6 = f4 + f5;
-            float f7 = rect.top;
-            float f8 = ul0Var.e;
-            float f9 = f7 + f8;
-            float f10 = rect.right;
-            float f11 = f10 + f5;
-            float f12 = rect.bottom;
-            float f13 = f12 + f8;
-            if (i != 255) {
-                z = true;
-            } else {
-                z = false;
-            }
-            boolean z2 = z;
-            if (z2) {
-                canvas.saveLayerAlpha(f4, f7, f10, f12, i);
-            }
-            canvas.save();
-            canvas.clipPath(tl0Var.k);
-            canvas.translate(rect.left, rect.top);
-            canvas.translate(-f6, -f9);
-            b25Var.e(f6, f9, f11, f13, canvas);
-            canvas.restore();
-            if (Color.alpha(p1) > 0) {
-                Paint paint2 = this.a;
-                paint2.setColor(p1);
-                tl0Var.c(canvas, paint2);
-            }
-            if (z2) {
+                canvas.drawCircle(exactCenterX, exactCenterY, ol.M(7.6666665f), xtb.l0(lo2.o(w02, this.d)));
+                canvas.drawCircle(exactCenterX, exactCenterY, ol.M(6.6666665f), xtb.l0(lo2.o(w0, this.d)));
+                ct3.d(drawable, exactCenterX, exactCenterY, 17);
+                canvas.translate(0.0f, ol.M(0.66f));
+                canvas.save();
+                canvas.rotate(90.0f, exactCenterX, exactCenterY);
+                ct3.b(canvas, drawable, 0.8f);
                 canvas.restore();
-            }
+                return;
         }
+    }
+
+    @Override
+    public final int getAlpha() {
+        switch (this.a) {
+            case 0:
+                return this.b.getAlpha();
+            default:
+                return this.d;
+        }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 1:
+                return ol.M(13.333333f);
+            default:
+                return super.getIntrinsicHeight();
+        }
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 1:
+                return ol.M(13.333333f);
+            default:
+                return super.getIntrinsicWidth();
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return this.b.getOpacity();
+            default:
+                return -3;
+        }
+    }
+
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        switch (this.a) {
+            case 0:
+                super.onBoundsChange(rect);
+                int width = rect.width();
+                int i = this.c;
+                int i2 = (width - i) / 2;
+                int height = rect.height();
+                int i3 = this.d;
+                int i4 = (height - i3) / 2;
+                this.b.setBounds(i2, i4, i + i2, i3 + i4);
+                return;
+            default:
+                super.onBoundsChange(rect);
+                return;
+        }
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        byte b = this.a;
+        Drawable drawable = this.b;
+        switch (b) {
+            case 0:
+                drawable.setAlpha(i);
+                return;
+            default:
+                this.d = i;
+                drawable.setAlpha(i);
+                return;
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        byte b = this.a;
+    }
+
+    public ql0(int i, int i2, Drawable drawable) {
+        this.a = (byte) 0;
+        this.c = i;
+        this.d = i2;
+        this.b = drawable;
+    }
+
+    private final void a(ColorFilter colorFilter) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
     }
 }

@@ -16,7 +16,7 @@ public final class z extends AnimatorListenerAdapter {
         if (editorAlert.i1.getAdapter() == editorAlert.o1) {
             f0 f0Var = editorAlert.l1.b;
             f0Var.requestFocus();
-            gl.F3(f0Var);
+            ol.F3(f0Var);
         }
         editorAlert.h1.setVisibility(8);
         editorAlert.q1.setVisibility(8);

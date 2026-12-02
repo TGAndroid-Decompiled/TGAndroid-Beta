@@ -1,30 +1,20 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class sv9 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final yv9 b;
+import java.util.ArrayList;
+public final class sv9 implements vw9 {
+    public final uv9 a;
 
-    public sv9(yv9 yv9Var, byte b) {
-        this.a = b;
-        this.b = yv9Var;
+    public sv9(uv9 uv9Var) {
+        this.a = uv9Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        yv9 yv9Var = this.b;
-        switch (b) {
-            case 0:
-                yv9Var.Y = null;
-                return;
-            case 1:
-                yv9Var.V = null;
-                return;
-            default:
-                yv9Var.p0 = null;
-                return;
-        }
+    public final void onRejoinRequested() {
+        ol.d3(new ua9(this, (byte) 24));
+    }
+
+    @Override
+    public final void onStreamChannels(ArrayList arrayList) {
+        ol.d3(new ap9(this, arrayList, (byte) 15));
     }
 }

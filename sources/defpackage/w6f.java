@@ -1,19 +1,17 @@
 package defpackage;
-public final class w6f {
-    public static final oh6 k = new oh6("ApplicationAnalyticsSession", null);
-    public static long l = System.currentTimeMillis();
-    public final bhd a;
-    public String b;
-    public String c;
-    public long d = l;
-    public int e = 1;
-    public String f;
-    public int g;
-    public String h;
-    public boolean i;
-    public int j;
+public final class w6f implements xv7 {
+    public static final w6f a = new Object();
 
-    public w6f(bhd bhdVar) {
-        this.a = bhdVar;
+    static {
+        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

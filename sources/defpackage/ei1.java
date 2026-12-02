@@ -1,41 +1,16 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class ei1 implements vhc {
-    public final byte a;
-    public final ii1 b;
+import android.app.Activity;
+public final class ei1 extends j86 {
+    public final int O2;
 
-    public ei1(ii1 ii1Var, byte b) {
-        this.a = b;
-        this.b = ii1Var;
+    public ei1(xi1 xi1Var, Activity activity, int i, int i2, stb stbVar, int i3) {
+        super(i, i2, stbVar, activity, xi1Var);
+        this.O2 = i3;
     }
 
     @Override
-    public final void a(Object obj) {
-        TLRPC.WallPaper wallPaper;
-        byte b = this.a;
-        ii1 ii1Var = this.b;
-        View view = (View) obj;
-        switch (b) {
-            case 0:
-                if (view instanceof ewb) {
-                    view.setBackgroundColor(etb.v0(etb.i5, ii1Var.b));
-                    return;
-                }
-                return;
-            default:
-                if (view instanceof ewb) {
-                    ewb ewbVar = (ewb) view;
-                    if (ewbVar.H.a.b) {
-                        wallPaper = null;
-                    } else {
-                        wallPaper = ii1Var.w;
-                    }
-                    ewbVar.setFallbackWallpaper(wallPaper);
-                    return;
-                }
-                return;
-        }
+    public final int V0() {
+        return this.O2;
     }
 }

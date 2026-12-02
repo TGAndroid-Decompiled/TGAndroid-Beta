@@ -1,16 +1,24 @@
 package defpackage;
-public enum uzb extends x1c {
-    public uzb() {
-        super("ScriptDataEscapeStartDash", 20);
+public final class uzb extends vzb {
+    @Override
+    public final vzb B() {
+        super.s();
+        this.m = new ez();
+        return this;
     }
 
     @Override
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        if (wk1Var.m('-')) {
-            hzbVar.f('-');
-            hzbVar.a(x1c.N);
-            return;
+    public final fy5 s() {
+        B();
+        return this;
+    }
+
+    @Override
+    public final String toString() {
+        ez ezVar = this.m;
+        if (ezVar != null && ezVar.a > 0) {
+            return "<" + z() + " " + this.m.toString() + ">";
         }
-        hzbVar.c = x1c.f;
+        return "<" + z() + ">";
     }
 }

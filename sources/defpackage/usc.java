@@ -1,72 +1,50 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.Locale;
-public final class usc implements Runnable {
-    public final byte a;
-    public final btc b;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+public final class usc extends View {
+    public final TextPaint a;
+    public final Paint b;
+    public final float c;
+    public final String d;
+    public volatile Bitmap e;
 
-    public usc(btc btcVar, byte b) {
-        this.a = b;
-        this.b = btcVar;
+    public usc(Context context, String str) {
+        super(context);
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        this.b = new Paint(1);
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        textPaint.setTextSize(ol.M(13.0f));
+        textPaint.setColor(-1);
+        textPaint.setTypeface(ol.o());
+        this.c = textPaint.measureText(str);
+        this.d = str;
     }
 
     @Override
-    public final void run() {
-        String str;
-        String str2;
-        byte b = this.a;
-        btc btcVar = this.b;
-        switch (b) {
-            case 0:
-                if (btcVar.c == 2) {
-                    if (btcVar.y == 0) {
-                        Log.w("VoiceLive", "SELF-CHECK FAILED: no PCM from the recorder tap 1.5 s after lock (neither MediaController nor AudioCapture fed it)");
-                        return;
-                    }
-                    StringBuilder sb = new StringBuilder("self-check ok: chunks=");
-                    sb.append(btcVar.y);
-                    sb.append(" in=");
-                    sb.append(btcVar.w);
-                    sb.append("B out=");
-                    sb.append(btcVar.x);
-                    sb.append("B (ratio ");
-                    if (btcVar.x > 0) {
-                        str = String.format(Locale.US, "%.2f", Double.valueOf(btcVar.w / btcVar.x));
-                    } else {
-                        str = "-";
-                    }
-                    sb.append(str);
-                    sb.append(", expect 3.00 at 48 kHz) source=");
-                    byte b2 = btcVar.F;
-                    if (b2 == 1) {
-                        str2 = "MediaController";
-                    } else if (b2 == 2) {
-                        str2 = "AudioRecorderV2";
-                    } else {
-                        str2 = "none";
-                    }
-                    et2.w(sb, str2, "VoiceLive");
-                    return;
-                }
-                return;
-            case 1:
-                btcVar.n("field send preview");
-                return;
-            case 2:
-                if (btcVar.c == 2) {
-                    btcVar.v();
-                    return;
-                }
-                return;
-            default:
-                btcVar.u();
-                ov1 ov1Var = btcVar.b.a.E3;
-                if (ov1Var != null) {
-                    ov1Var.presentFragment(new vta());
-                    return;
-                }
-                return;
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.e != null) {
+            canvas.drawBitmap(this.e, 0.0f, 0.0f, this.b);
         }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (z) {
+            Utilities.e.c(new iqc(this, (byte) 10));
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.c), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
     }
 }

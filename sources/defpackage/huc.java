@@ -1,56 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.widget.ImageView;
-public final class huc extends cxc {
-    public final byte E = 0;
-    public final Object F;
+import android.animation.ValueAnimator;
+public final class huc implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final juc b;
 
-    public huc(uyc uycVar, Context context, lpc lpcVar) {
-        super(context, lpcVar, 0);
-        this.F = uycVar;
+    public huc(juc jucVar, byte b) {
+        this.a = b;
+        this.b = jucVar;
     }
 
     @Override
-    public final void a() {
-        byte b = this.E;
-        Object obj = this.F;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        juc jucVar = this.b;
         switch (b) {
             case 0:
-                iuc iucVar = (iuc) obj;
-                iucVar.o = true;
-                setPaused(true);
-                setVisibility(8);
-                iucVar.a.invalidate();
-                return;
-            default:
-                setPaused(true);
-                setVisibility(8);
-                ((uyc) obj).a.setVisibility(0);
-                return;
-        }
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        switch (this.E) {
-            case 1:
-                ImageView imageView = ((uyc) this.F).a;
-                super.onSurfaceTextureUpdated(surfaceTexture);
-                if (this.n && imageView.getVisibility() == 0) {
-                    imageView.setVisibility(4);
+                jucVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jucVar.k.invalidate();
+                if (jucVar.n > 1.0f && jucVar.r == null) {
+                    ValueAnimator ofInt = ValueAnimator.ofInt(ol.M(12.0f), 0);
+                    jucVar.r = ofInt;
+                    ofInt.addUpdateListener(new huc(jucVar, (byte) 2));
+                    jucVar.r.setDuration(350 - valueAnimator.getCurrentPlayTime());
+                    jucVar.r.start();
                     return;
                 }
                 return;
+            case 1:
+                jucVar.m = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                jucVar.k.invalidate();
+                return;
             default:
-                super.onSurfaceTextureUpdated(surfaceTexture);
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                if (jucVar.i <= jucVar.o / 2) {
+                    intValue = -intValue;
+                }
+                jucVar.p = intValue;
+                jucVar.k.invalidate();
                 return;
         }
-    }
-
-    public huc(iuc iucVar, Context context, euc eucVar) {
-        super(context, eucVar, 2);
-        this.F = iucVar;
     }
 }

@@ -1,198 +1,120 @@
 package defpackage;
 
-import android.os.Looper;
-import android.view.SurfaceHolder;
+import android.os.SystemClock;
 import java.util.List;
-public interface tk8 {
-    int A();
-
-    void A0(int i, iw6 iw6Var);
-
-    nlc B();
-
-    Looper B0();
-
-    void C();
-
-    void C0();
-
-    float D();
-
-    void D0(iw6 iw6Var);
-
-    void E();
-
-    void E0();
-
-    a00 F();
-
-    boolean F0();
-
-    void G(int i, boolean z);
-
-    h7c G0();
-
-    cg3 H();
-
-    long H0();
-
-    void I();
-
-    void I0(int i);
-
-    void J(int i, int i2);
-
-    void J0();
-
-    void K(int i);
-
-    void K0();
-
-    int L();
-
-    void L0();
-
-    void M(h7c h7cVar);
-
-    qw6 M0();
-
-    boolean N();
-
-    void N0(List list);
-
-    void O(int i);
-
-    long O0();
-
-    void P(int i, int i2);
-
-    boolean P0();
-
-    void Q(SurfaceHolder surfaceHolder);
-
-    void R(float f);
-
-    void S();
-
-    void T(List list, int i, long j);
-
-    k74 U();
-
-    void V(boolean z);
-
-    void W(int i);
-
-    long X();
-
-    long Y();
-
-    void Z(int i, List list);
-
-    void a();
-
-    void a0();
-
-    void b();
-
-    long b0();
-
-    void c(ek8 ek8Var);
-
-    boolean c0();
-
-    void d(long j);
-
-    void d0();
-
-    void e(float f);
-
-    void e0(int i);
-
-    boolean f();
-
-    k7c f0();
-
-    boolean g();
-
-    qw6 g0();
-
-    long getDuration();
-
-    int h();
-
-    t53 h0();
-
-    ek8 i();
-
-    void i0(a00 a00Var, boolean z);
-
-    void j();
-
-    void j0(qw6 qw6Var);
-
-    long k();
-
-    int k0();
-
-    int l();
-
-    int l0();
-
-    boolean m();
-
-    boolean m0(int i);
-
-    long n();
-
-    void n0(int i);
-
-    long o();
-
-    void o0(boolean z);
-
-    void p(int i, long j);
-
-    void p0(rk8 rk8Var);
-
-    pk8 q();
-
-    void q0(iw6 iw6Var);
-
-    void r(iw6 iw6Var, long j);
-
-    void r0(List list, int i, int i2);
-
-    boolean s();
-
-    void s0(int i, int i2);
-
-    void stop();
-
-    void t();
-
-    void t0(int i, int i2, int i3);
-
-    iw6 u();
-
-    boolean u0();
-
-    void v(boolean z);
-
-    int v0();
-
-    int w();
-
-    void w0(List list);
-
-    long x();
-
-    int x0();
-
-    void y(rk8 rk8Var);
-
-    exb y0();
-
-    long z();
-
-    boolean z0();
+public final class tk8 {
+    public static final s37 u = new s37(new Object());
+    public final xxb a;
+    public final s37 b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final f84 f;
+    public final boolean g;
+    public final s7c h;
+    public final b8c i;
+    public final List j;
+    public final s37 k;
+    public final boolean l;
+    public final int m;
+    public final int n;
+    public final uk8 o;
+    public final boolean p;
+    public volatile long q;
+    public volatile long r;
+    public volatile long s;
+    public volatile long t;
+
+    public tk8(xxb xxbVar, s37 s37Var, long j, long j2, int i, f84 f84Var, boolean z, s7c s7cVar, b8c b8cVar, List list, s37 s37Var2, boolean z2, int i2, int i3, uk8 uk8Var, long j3, long j4, long j5, long j6, boolean z3) {
+        this.a = xxbVar;
+        this.b = s37Var;
+        this.c = j;
+        this.d = j2;
+        this.e = i;
+        this.f = f84Var;
+        this.g = z;
+        this.h = s7cVar;
+        this.i = b8cVar;
+        this.j = list;
+        this.k = s37Var2;
+        this.l = z2;
+        this.m = i2;
+        this.n = i3;
+        this.o = uk8Var;
+        this.q = j3;
+        this.r = j4;
+        this.s = j5;
+        this.t = j6;
+        this.p = z3;
+    }
+
+    public static tk8 k(b8c b8cVar) {
+        txb txbVar = xxb.a;
+        s7c s7cVar = s7c.d;
+        hs5 hs5Var = js5.b;
+        te9 te9Var = te9.e;
+        uk8 uk8Var = uk8.d;
+        s37 s37Var = u;
+        return new tk8(txbVar, s37Var, -9223372036854775807L, 0L, 1, null, false, s7cVar, b8cVar, te9Var, s37Var, false, 1, 0, uk8Var, 0L, 0L, 0L, 0L, false);
+    }
+
+    public final tk8 a() {
+        return new tk8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, l(), SystemClock.elapsedRealtime(), this.p);
+    }
+
+    public final tk8 b(boolean z) {
+        return new tk8(this.a, this.b, this.c, this.d, this.e, this.f, z, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final tk8 c(s37 s37Var) {
+        return new tk8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, s37Var, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final tk8 d(s37 s37Var, long j, long j2, long j3, long j4, s7c s7cVar, b8c b8cVar, List list) {
+        return new tk8(this.a, s37Var, j2, j3, this.e, this.f, this.g, s7cVar, b8cVar, list, this.k, this.l, this.m, this.n, this.o, this.q, j4, j, SystemClock.elapsedRealtime(), this.p);
+    }
+
+    public final tk8 e(int i, int i2, boolean z) {
+        return new tk8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, z, i, i2, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final tk8 f(f84 f84Var) {
+        return new tk8(this.a, this.b, this.c, this.d, this.e, f84Var, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final tk8 g(uk8 uk8Var) {
+        return new tk8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, uk8Var, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final tk8 h(int i) {
+        return new tk8(this.a, this.b, this.c, this.d, i, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final tk8 i(boolean z) {
+        return new tk8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, z);
+    }
+
+    public final tk8 j(xxb xxbVar) {
+        return new tk8(xxbVar, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final long l() {
+        long j;
+        long j2;
+        if (!m()) {
+            return this.s;
+        }
+        do {
+            j = this.t;
+            j2 = this.s;
+        } while (j != this.t);
+        return hic.T(hic.i0(j2) + (((float) (SystemClock.elapsedRealtime() - j)) * this.o.a));
+    }
+
+    public final boolean m() {
+        if (this.e == 3 && this.l && this.n == 0) {
+            return true;
+        }
+        return false;
+    }
 }

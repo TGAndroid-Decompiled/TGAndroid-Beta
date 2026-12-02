@@ -1,17 +1,19 @@
 package defpackage;
-public final class xvd implements hv7 {
-    public static final xvd a = new Object();
 
-    static {
-        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)));
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class xvd extends iye {
+    public final TaskCompletionSource b;
+
+    public xvd(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void t(fhe fheVar) {
+        q6f.a(fheVar.a, Boolean.TRUE, this.b);
+    }
+
+    @Override
+    public final void zze() {
     }
 }

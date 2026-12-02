@@ -1,49 +1,39 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.SystemClock;
 import android.view.View;
-public final class tn4 extends View {
-    public final RectF a;
-    public final lj4 b;
-    public long c;
-    public final wn4 d;
+public final class tn4 {
+    public final ep4 a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e = true;
+    public boolean f;
+    public long g;
 
-    public tn4(wn4 wn4Var, Activity activity) {
-        super(activity);
-        this.d = wn4Var;
-        this.a = new RectF();
-        this.b = new lj4(this, (byte) 5);
+    public tn4(ep4 ep4Var) {
+        this.a = ep4Var;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        wn4 wn4Var = this.d;
-        yi8 yi8Var = wn4Var.b;
-        long duration = yi8Var.getDuration();
-        if (duration > 0 && etb.k2 != null) {
-            float a = bze.a(((float) yi8Var.k()) / ((float) duration), 0.0f, 1.0f);
-            float O = gl.O(1.5f);
-            RectF rectF = this.a;
-            rectF.set(O, O, getWidth() - O, getHeight() - O);
-            canvas.drawArc(rectF, -90.0f, a * 360.0f, false, etb.k2);
-        }
-        lj4 lj4Var = this.b;
-        removeCallbacks(lj4Var);
-        if (wn4Var.N) {
-            return;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (elapsedRealtime - this.c > 500) {
-            this.c = elapsedRealtime;
-            wn4Var.u();
-        }
-        if (yi8Var.g()) {
-            postInvalidateOnAnimation();
-        } else {
-            postDelayed(lj4Var, 250L);
+    public final void a() {
+        if (this.f) {
+            boolean z = this.b;
+            ep4 ep4Var = this.a;
+            if (!z && !this.c && !this.d && this.e) {
+                View view = ep4Var.a;
+                ul0 ul0Var = ep4Var.l;
+                view.removeOnLayoutChangeListener(ul0Var);
+                ep4Var.a.addOnLayoutChangeListener(ul0Var);
+                ep4Var.c();
+                this.g = System.currentTimeMillis();
+                return;
+            }
+            cp4 cp4Var = ep4Var.b;
+            if (!cp4Var.e()) {
+                return;
+            }
+            cp4Var.G = true;
+            cp4Var.x.start();
+            cp4Var.D.setEmpty();
         }
     }
 }

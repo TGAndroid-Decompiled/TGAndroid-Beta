@@ -1,21 +1,17 @@
 package defpackage;
-public final class x31 {
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final byte[] a;
-    public final u31 b = new u31(this);
-    public v31 c;
-    public w31 d;
+public final class x31 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    static {
-        String str = mhc.a;
-        e = "0";
-        f = "1";
-        g = "2";
+    public x31(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public x31(byte[] bArr) {
-        this.a = bArr;
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x31.run():void");
     }
 }

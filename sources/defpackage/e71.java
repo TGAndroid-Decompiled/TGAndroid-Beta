@@ -1,40 +1,25 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.HashSet;
-public final class e71 extends View implements xsb {
-    public Paint a;
-    public Paint b;
-    public float c;
-    public lm d;
+import java.util.ArrayList;
+public final class e71 implements Runnable {
+    public final byte a;
+    public final x71 b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final ArrayList e;
+    public final b81 f;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        RectF rectF = gl.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, gl.M(3.0f), gl.M(3.0f), this.b);
-        rectF.set(0.0f, 0.0f, this.d.e(false, this.c) * getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, gl.M(3.0f), gl.M(3.0f), this.a);
+    public e71(x71 x71Var, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, b81 b81Var, byte b) {
+        this.a = b;
+        this.b = x71Var;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.e = arrayList3;
+        this.f = b81Var;
     }
 
     @Override
-    public final void updateColors() {
-        try {
-            Paint paint = this.a;
-            int i = etb.N6;
-            paint.setColor(etb.w0(null, i, false));
-            this.b.setColor(etb.p1(0.2f, etb.w0(null, i, false)));
-            invalidate();
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e71.run():void");
     }
 }

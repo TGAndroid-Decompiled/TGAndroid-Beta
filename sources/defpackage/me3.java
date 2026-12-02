@@ -1,63 +1,113 @@
 package defpackage;
 
-import android.util.SparseArray;
-import android.util.SparseBooleanArray;
 import java.util.HashMap;
-import java.util.Map;
-public final class me3 extends g7c {
-    public final boolean J;
-    public final boolean K;
-    public final boolean L;
-    public final boolean M;
-    public final boolean N;
-    public final boolean O;
-    public final boolean P;
-    public final SparseArray Q;
-    public final SparseBooleanArray R;
+import java.util.Iterator;
+import java.util.Random;
+public final class me3 {
+    public static final i50 h = new i50((byte) 2);
+    public static final Random i = new Random();
+    public sx6 d;
+    public String f;
+    public final wxb a = new wxb();
+    public final uxb b = new uxb();
+    public final HashMap c = new HashMap();
+    public xxb e = xxb.a;
+    public long g = -1;
 
-    public me3(ne3 ne3Var) {
-        d(ne3Var);
-        this.J = ne3Var.w0;
-        this.K = ne3Var.x0;
-        this.L = ne3Var.y0;
-        this.M = ne3Var.z0;
-        this.N = ne3Var.A0;
-        this.O = ne3Var.B0;
-        this.P = ne3Var.C0;
-        SparseArray sparseArray = ne3Var.D0;
-        SparseArray sparseArray2 = new SparseArray();
-        for (int i = 0; i < sparseArray.size(); i++) {
-            sparseArray2.put(sparseArray.keyAt(i), new HashMap((Map) sparseArray.valueAt(i)));
+    public final void a(le3 le3Var) {
+        long j = le3Var.c;
+        if (j != -1 && le3Var.e) {
+            this.g = j;
         }
-        this.Q = sparseArray2;
-        this.R = ne3Var.E0.clone();
+        this.f = null;
     }
 
-    @Override
-    public final void a(e7c e7cVar) {
-        this.H.put(e7cVar.a, e7cVar);
+    public final synchronized void b(bk bkVar) {
+        sx6 sx6Var;
+        String str = this.f;
+        if (str != null) {
+            le3 le3Var = (le3) this.c.get(str);
+            le3Var.getClass();
+            a(le3Var);
+        }
+        Iterator it = this.c.values().iterator();
+        while (it.hasNext()) {
+            le3 le3Var2 = (le3) it.next();
+            it.remove();
+            if (le3Var2.e && (sx6Var = this.d) != null) {
+                sx6Var.p(bkVar, le3Var2.a);
+            }
+        }
     }
 
-    @Override
-    public final h7c b() {
-        return new ne3(this);
+    public final defpackage.le3 c(int r19, defpackage.s37 r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.me3.c(int, s37):le3");
     }
 
-    @Override
-    public final g7c c() {
-        super.c();
-        return this;
+    public final synchronized String d(xxb xxbVar, s37 s37Var) {
+        return c(xxbVar.g(s37Var.a, this.b).c, s37Var).a;
     }
 
-    public me3() {
-        this.Q = new SparseArray();
-        this.R = new SparseBooleanArray();
-        this.J = true;
-        this.K = true;
-        this.L = true;
-        this.M = true;
-        this.N = true;
-        this.O = true;
-        this.P = true;
+    public final void e(bk bkVar) {
+        s37 s37Var;
+        xxb xxbVar = bkVar.b;
+        int i2 = bkVar.c;
+        s37 s37Var2 = bkVar.d;
+        boolean p = xxbVar.p();
+        String str = this.f;
+        HashMap hashMap = this.c;
+        if (p) {
+            if (str != null) {
+                le3 le3Var = (le3) hashMap.get(str);
+                le3Var.getClass();
+                a(le3Var);
+                return;
+            }
+            return;
+        }
+        le3 le3Var2 = (le3) hashMap.get(str);
+        this.f = c(i2, s37Var2).a;
+        f(bkVar);
+        if (s37Var2 != null) {
+            long j = s37Var2.d;
+            if (s37Var2.c()) {
+                if (le3Var2 == null || le3Var2.c != j || (s37Var = le3Var2.d) == null || s37Var.b != s37Var2.b || s37Var.c != s37Var2.c) {
+                    c(i2, new s37(j, s37Var2.a));
+                    this.d.getClass();
+                }
+            }
+        }
+    }
+
+    public final synchronized void f(defpackage.bk r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.me3.f(bk):void");
+    }
+
+    public final synchronized void g(bk bkVar, int i2) {
+        boolean z;
+        this.d.getClass();
+        if (i2 == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        Iterator it = this.c.values().iterator();
+        while (it.hasNext()) {
+            le3 le3Var = (le3) it.next();
+            if (le3Var.a(bkVar)) {
+                it.remove();
+                boolean equals = le3Var.a.equals(this.f);
+                if (equals) {
+                    a(le3Var);
+                }
+                if (le3Var.e) {
+                    if (z && equals) {
+                        boolean z2 = le3Var.f;
+                    }
+                    this.d.p(bkVar, le3Var.a);
+                }
+            }
+        }
+        e(bkVar);
     }
 }

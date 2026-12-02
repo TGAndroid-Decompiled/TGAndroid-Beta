@@ -1,64 +1,27 @@
 package defpackage;
 
-import org.telegram.ui.ProfileActivity;
-public final class io0 implements Runnable {
+import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
+public final class io0 implements Comparator {
     public final byte a;
-    public final ov1 b;
-    public final long c;
+    public final Comparator b;
 
-    public io0(long j, ov1 ov1Var) {
-        this.a = (byte) 7;
-        this.c = j;
-        this.b = ov1Var;
+    public io0(Comparator comparator, byte b) {
+        this.a = b;
+        this.b = comparator;
     }
 
     @Override
-    public final void run() {
+    public final int compare(Object obj, Object obj2) {
         byte b = this.a;
-        ov1 ov1Var = this.b;
-        long j = this.c;
+        Comparator comparator = this.b;
         switch (b) {
             case 0:
-                p31.b0(ov1Var).I(2131624223, ue6.M0(2131744736, null), gl.T2(ue6.H(',', "StarsGiveawaySentPopupInfo", (int) j))).k(true);
-                return;
+                return comparator.compare(((TLRPC.TL_help_country) obj).default_name, ((TLRPC.TL_help_country) obj2).default_name);
             case 1:
-                ov1Var.getMessagesController().e3(0, j, true);
-                return;
-            case 2:
-                ov1Var.e6.put(j, 0);
-                q6c q6cVar = ov1Var.g2;
-                if (q6cVar != null) {
-                    q6cVar.setAllTopicsHidden(false);
-                }
-                if (j == ov1Var.s4) {
-                    ov1Var.D0.J(false);
-                    return;
-                }
-                return;
-            case 3:
-                ov1 ov1Var2 = this.b;
-                h31 v = p31.v(ov1Var2.getParentActivity(), ov1Var2, null, 1, this.c, 1, ov1Var2.getThemedColor(etb.wj), ov1Var2.getThemedColor(etb.yj), 5000, true, null);
-                v.k = true;
-                v.k(true);
-                return;
-            case 4:
-                ov1Var.presentFragment(ov1.ga(j));
-                return;
-            case 5:
-                ov1Var.presentFragment(ProfileActivity.Q2(j));
-                return;
-            case 6:
-                ov1Var.g9(j);
-                return;
+                return comparator.compare(((TLRPC.TL_help_country) obj).default_name, ((TLRPC.TL_help_country) obj2).default_name);
             default:
-                ov1Var.presentFragment(new ProfileActivity(rw6.k(j, "user_id"), null));
-                return;
+                return comparator.compare(((d03) obj).a, ((d03) obj2).a);
         }
-    }
-
-    public io0(ov1 ov1Var, long j, byte b) {
-        this.a = b;
-        this.b = ov1Var;
-        this.c = j;
     }
 }

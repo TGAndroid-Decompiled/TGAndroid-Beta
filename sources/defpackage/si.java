@@ -1,7 +1,7 @@
 package defpackage;
-public final class si extends pu7 {
+public final class si extends fv7 {
     @Override
     public final CharSequence d(int i) {
-        return ue6.G(i + 1, "Times", new Object[0]);
+        return pf6.G(i, "Hours", new Object[0]);
     }
 }

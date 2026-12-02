@@ -1,29 +1,35 @@
 package defpackage;
 
-import java.util.AbstractMap;
-public final class hsf extends rpf {
-    public final ofd h;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.util.Log;
+public final class hsf {
+    public final Context a;
+    public int b;
+    public byte c = 0;
 
-    public hsf(ofd ofdVar) {
-        super((byte) 3);
-        this.h = ofdVar;
+    public hsf(Context context) {
+        this.a = context;
     }
 
-    @Override
-    public final Object get(int i) {
-        ofd ofdVar = this.h;
-        odf.a(i, ofdVar.r ? 1 : 0);
-        int i2 = i << 1;
-        Object[] objArr = ofdVar.n;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    public final synchronized int a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hsf.a():int");
     }
 
-    @Override
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    public final synchronized int b() {
+        PackageInfo packageInfo;
+        if (this.b == 0) {
+            try {
+                packageInfo = aad.a(this.a).c(0, "com.google.android.gms");
+            } catch (PackageManager.NameNotFoundException e) {
+                Log.w("Metadata", "Failed to find package ".concat(e.toString()));
+                packageInfo = null;
+            }
+            if (packageInfo != null) {
+                this.b = packageInfo.versionCode;
+            }
+        }
+        return this.b;
     }
 }

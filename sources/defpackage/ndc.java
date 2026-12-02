@@ -1,41 +1,51 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
+import android.content.Context;
 import android.view.View;
-import org.telegram.ui.LaunchActivity;
-public final class ndc extends URLSpan {
-    public final wrb a;
-    public boolean b;
+import android.view.ViewGroup;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+public final class ndc extends ViewGroup {
+    public final n38 a;
+    public final pdc b;
 
-    public ndc(String str, wrb wrbVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = wrbVar;
+    public ndc(pdc pdcVar, Context context, n38 n38Var) {
+        super(context);
+        this.b = pdcVar;
+        this.a = n38Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        if (this.b && (view.getContext() instanceof LaunchActivity)) {
-            ((LaunchActivity) view.getContext()).X0 = true;
-        }
-        y01.r(view.getContext(), Uri.parse(getURL()), true, true);
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        pdc pdcVar = this.b;
+        aVar = ((e) pdcVar).actionBar;
+        aVar2 = ((e) pdcVar).actionBar;
+        int measuredWidth = aVar2.getMeasuredWidth();
+        aVar3 = ((e) pdcVar).actionBar;
+        aVar.layout(0, 0, measuredWidth, aVar3.getMeasuredHeight());
+        y81 y81Var = pdcVar.E;
+        y81Var.layout(0, 0, y81Var.getMeasuredWidth(), pdcVar.E.getMeasuredHeight());
+        n38 n38Var = this.a;
+        n38Var.layout(0, 0, n38Var.getMeasuredWidth(), n38Var.getMeasuredHeight());
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        boolean z;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        wrb wrbVar = this.a;
-        if (wrbVar != null) {
-            wrbVar.a(textPaint);
-            if (textPaint.linkColor == color) {
-                z = true;
-            } else {
-                z = false;
-            }
-            textPaint.setUnderlineText(z);
-        }
+    public final void onMeasure(int i, int i2) {
+        a aVar;
+        a aVar2;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        pdc pdcVar = this.b;
+        aVar = ((e) pdcVar).actionBar;
+        aVar.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
+        y81 y81Var = pdcVar.E;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
+        aVar2 = ((e) pdcVar).actionBar;
+        y81Var.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(ol.M(3.0f) + aVar2.getMeasuredHeight(), 1073741824));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
+        setMeasuredDimension(size, size2);
     }
 }

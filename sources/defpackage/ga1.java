@@ -1,115 +1,43 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.lang.annotation.Annotation;
-import java.util.List;
-import java.util.Map;
-public abstract class ga1 implements e06, Serializable {
-    public static final Object NO_RECEIVER = fa1.a;
-    private final boolean isTopLevel;
-    private final String name;
-    private final Class owner;
-    protected final Object receiver;
-    private transient e06 reflected;
-    private final String signature;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class ga1 extends bec {
+    public static final int b = 0;
 
-    public ga1(Object obj, Class cls, String str, String str2, boolean z) {
-        this.receiver = obj;
-        this.owner = cls;
-        this.name = str;
-        this.signature = str2;
-        this.isTopLevel = z;
+    static {
+        bec.h(new bec());
     }
 
     @Override
-    public Object call(Object... objArr) {
-        return getReflected().call(objArr);
-    }
-
-    @Override
-    public Object callBy(Map map) {
-        return getReflected().callBy(map);
-    }
-
-    public e06 compute() {
-        e06 e06Var = this.reflected;
-        if (e06Var == null) {
-            e06 computeReflected = computeReflected();
-            this.reflected = computeReflected;
-            return computeReflected;
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        String lowerCase;
+        ha1 ha1Var = (ha1) view;
+        TLRPC.Chat chat = (TLRPC.Chat) cecVar.H;
+        View.OnClickListener onClickListener = cecVar.E;
+        ha1Var.c = chat;
+        e19 e19Var = ha1Var.b;
+        e19Var.setTag(Long.valueOf(chat.id));
+        if (ne2.T(chat) && !chat.megagroup) {
+            if (!ne2.t0(chat)) {
+                lowerCase = pf6.M0(2131752291, null).toLowerCase();
+            } else {
+                lowerCase = pf6.M0(2131752280, null).toLowerCase();
+            }
+        } else if (chat.has_geo) {
+            lowerCase = pf6.M0(2131748385, null);
+        } else if (!ne2.t0(chat)) {
+            lowerCase = pf6.M0(2131748384, null).toLowerCase();
+        } else {
+            lowerCase = pf6.M0(2131748381, null).toLowerCase();
         }
-        return e06Var;
-    }
-
-    public e06 computeReflected() {
-        md9.a.getClass();
-        return this;
+        ha1Var.a.y(chat, null, null, lowerCase, false, false);
+        e19Var.setOnClickListener(onClickListener);
     }
 
     @Override
-    public List<Annotation> getAnnotations() {
-        return getReflected().getAnnotations();
-    }
-
-    public Object getBoundReceiver() {
-        return this.receiver;
-    }
-
-    public String getName() {
-        return this.name;
-    }
-
-    public f06 getOwner() {
-        Class cls = this.owner;
-        if (cls == null) {
-            return null;
-        }
-        if (this.isTopLevel) {
-            md9.a.getClass();
-            return new xy7(cls);
-        }
-        return md9.a(cls);
-    }
-
-    @Override
-    public List<Object> getParameters() {
-        return getReflected().getParameters();
-    }
-
-    public abstract e06 getReflected();
-
-    @Override
-    public j06 getReturnType() {
-        getReflected().getReturnType();
-        return null;
-    }
-
-    public String getSignature() {
-        return this.signature;
-    }
-
-    @Override
-    public List<Object> getTypeParameters() {
-        return getReflected().getTypeParameters();
-    }
-
-    @Override
-    public k06 getVisibility() {
-        return getReflected().getVisibility();
-    }
-
-    @Override
-    public boolean isAbstract() {
-        return getReflected().isAbstract();
-    }
-
-    @Override
-    public boolean isFinal() {
-        return getReflected().isFinal();
-    }
-
-    @Override
-    public boolean isOpen() {
-        return getReflected().isOpen();
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new ha1(context);
     }
 }

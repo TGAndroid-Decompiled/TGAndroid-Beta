@@ -1,17 +1,22 @@
 package defpackage;
-public final class gwd implements hv7 {
-    public static final gwd a = new Object();
 
-    static {
-        psb.z(psb.p(uid.class, new nhd(1)));
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class gwd extends iye {
+    public final TaskCompletionSource b;
+    public final oxd c;
+
+    public gwd(TaskCompletionSource taskCompletionSource, oxd oxdVar) {
+        this.b = taskCompletionSource;
+        this.c = oxdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void t(fhe fheVar) {
+        q6f.a(fheVar.a, null, this.b);
+    }
+
+    @Override
+    public final void zze() {
+        this.c.T();
     }
 }

@@ -1,17 +1,14 @@
 package defpackage;
-public final class ile implements hv7 {
-    public static final ile a = new Object();
-
-    static {
-        psb.z(psb.r(vud.class, psb.v(psb.r(vud.class, new ntd(1)), 2)));
+public abstract class ile {
+    public static final uy2 a(jz2 jz2Var) {
+        if (jz2Var.get(kj5.c) == null) {
+            jz2Var = jz2Var.plus(new dz5());
+        }
+        return new uy2(jz2Var);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public static final Object b(av4 av4Var, wy2 wy2Var) {
+        tz9 tz9Var = new tz9(wy2Var, wy2Var.getContext());
+        return w8f.a(tz9Var, tz9Var, av4Var);
     }
 }

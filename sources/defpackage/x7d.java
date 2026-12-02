@@ -1,43 +1,10 @@
 package defpackage;
 
-import android.view.WindowInsets;
-public class x7d extends w7d {
-    public kt5 n;
-
-    public x7d(f8d f8dVar, WindowInsets windowInsets) {
-        super(f8dVar, windowInsets);
-        this.n = null;
-    }
-
-    @Override
-    public f8d b() {
-        return f8d.h(null, this.c.consumeStableInsets());
-    }
-
-    @Override
-    public f8d c() {
-        return f8d.h(null, this.c.consumeSystemWindowInsets());
-    }
-
-    @Override
-    public final kt5 i() {
-        kt5 kt5Var = this.n;
-        if (kt5Var == null) {
-            WindowInsets windowInsets = this.c;
-            kt5 b = kt5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
-            this.n = b;
-            return b;
-        }
-        return kt5Var;
-    }
-
-    @Override
-    public boolean n() {
-        return this.c.isConsumed();
-    }
-
-    @Override
-    public void s(kt5 kt5Var) {
-        this.n = kt5Var;
-    }
+import java.util.ArrayList;
+public final class x7d {
+    public float c;
+    public float a = Float.MAX_VALUE;
+    public float b = -3.4028235E38f;
+    public final StringBuilder d = new StringBuilder();
+    public final ArrayList e = new ArrayList();
 }

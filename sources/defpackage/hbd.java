@@ -1,12 +1,29 @@
 package defpackage;
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class hbd extends n9d {
-    public final TaskCompletionSource b;
+import android.os.BadParcelableException;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class hbd {
+    public static final int a = 0;
 
-    public hbd(TaskCompletionSource taskCompletionSource) {
-        super((byte) 0, false);
-        this.b = taskCompletionSource;
-        attachInterface(this, "com.google.firebase.pnv.internal.IFpnvCallbacks");
+    static {
+        hbd.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel) {
+        Parcelable.Creator creator = Bundle.CREATOR;
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
+        }
+        throw new BadParcelableException(dn9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
     }
 }

@@ -1,16 +1,9 @@
 package defpackage;
+public final class p33 extends s23 {
+    public static final int b = 0;
+    public static final int c = 0;
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import java.util.concurrent.Executor;
-public interface p33 {
-    boolean isAvailableOnDevice();
-
-    void onCreateCredential(Context context, f23 f23Var, CancellationSignal cancellationSignal, Executor executor, l33 l33Var);
-
-    void onGetCredential(Context context, ox4 ox4Var, CancellationSignal cancellationSignal, Executor executor, l33 l33Var);
-
-    void onGetCredential(Context context, xq8 xq8Var, CancellationSignal cancellationSignal, Executor executor, l33 l33Var);
-
-    void onPrepareCredential(ox4 ox4Var, CancellationSignal cancellationSignal, Executor executor, l33 l33Var);
+    public p33(defpackage.i1 r2, java.lang.String r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p33.<init>(i1, java.lang.String):void");
+    }
 }

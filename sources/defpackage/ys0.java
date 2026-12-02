@@ -1,83 +1,79 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
+import android.content.Context;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
 public final class ys0 implements Runnable {
-    public final byte a;
-    public final mt0 b;
+    public final byte a = 2;
+    public final Object b;
+    public final long c;
+    public final int d;
+    public final Object e;
+    public final Object f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
 
-    public ys0(mt0 mt0Var, byte b) {
-        this.a = b;
-        this.b = mt0Var;
+    public ys0(int i, TLRPC.TL_error tL_error, ot0 ot0Var, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, uz uzVar, e eVar, long j) {
+        this.d = i;
+        this.b = tL_error;
+        this.e = ot0Var;
+        this.f = tL_inputCheckPasswordSRP;
+        this.h = twoStepVerificationActivity;
+        this.n = uzVar;
+        this.r = eVar;
+        this.c = j;
     }
 
     @Override
     public final void run() {
-        boolean z;
-        String H;
-        byte b = this.a;
-        mt0 mt0Var = this.b;
-        switch (b) {
-            case 0:
-                ys0 ys0Var = mt0Var.t0;
-                int currentTime = mt0Var.getConnectionsManager().getCurrentTime();
-                tb tbVar = mt0Var.b0;
-                if (mt0Var.Z <= 0 && mt0Var.Q <= currentTime) {
-                    z = false;
-                } else {
-                    z = true;
-                }
-                tbVar.setEnabled(z);
-                int i = mt0Var.Q;
-                tb tbVar2 = mt0Var.b0;
-                if (currentTime < i) {
-                    tbVar2.i(ue6.M0(2131752941, null), true, true);
-                    if (mt0Var.s0 == null) {
-                        mt0Var.s0 = new SpannableStringBuilder("l");
-                        zn2 zn2Var = new zn2(2131231983, 0);
-                        zn2Var.n = 1;
-                        mt0Var.s0.setSpan(zn2Var, 0, 1, 33);
-                    }
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                    spannableStringBuilder.append((CharSequence) mt0Var.s0).append((CharSequence) mt0.x0(mt0Var.Q - currentTime));
-                    mt0Var.b0.g(spannableStringBuilder, true);
-                    h31 h31Var = mt0Var.k0;
-                    if (h31Var != null) {
-                        l21 l21Var = h31Var.e;
-                        if ((l21Var instanceof o21) && l21Var.isAttachedToWindow()) {
-                            nm9.q(null, null, 2131752925, new Object[]{mt0.x0(mt0Var.Q - currentTime)}, ((o21) mt0Var.k0.e).b);
-                        }
-                    }
-                    gl.r(ys0Var);
-                    gl.e3(ys0Var, 1000L);
-                    return;
-                }
-                tbVar2.g(null, true);
-                tb tbVar3 = mt0Var.b0;
-                if (mt0Var.Y) {
-                    H = ue6.M0(2131752942, null);
-                } else {
-                    H = ue6.H(' ', "BotStarsButtonWithdrawShort", (int) mt0Var.Z);
-                }
-                tbVar3.i(m4b.Z0(false, H, mt0Var.d0), true, true);
-                return;
-            case 1:
-                mt0Var.u0();
-                return;
-            case 2:
-                y01.u(mt0Var.getParentActivity(), ue6.M0(2131752929, null));
-                return;
-            case 3:
-                mt0Var.s0();
-                return;
-            case 4:
-                y01.u(mt0Var.getParentActivity(), ue6.M0(2131753005, null));
-                return;
-            case 5:
-                y01.u(mt0Var.getParentActivity(), ue6.M0(2131753025, null));
-                return;
-            default:
-                mt0Var.c0.setLoading(false);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ys0.run():void");
+    }
+
+    public ys0(mq5 mq5Var, int i, String str, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2, long j) {
+        this.b = mq5Var;
+        this.d = i;
+        this.e = str;
+        this.f = inputFile;
+        this.h = inputEncryptedFile;
+        this.n = bArr;
+        this.r = bArr2;
+        this.c = j;
+    }
+
+    public ys0(TLObject tLObject, int i, pd pdVar, Context context, long j, stb stbVar, zu0 zu0Var, p pVar) {
+        this.b = tLObject;
+        this.d = i;
+        this.e = pdVar;
+        this.f = context;
+        this.c = j;
+        this.h = stbVar;
+        this.n = zu0Var;
+        this.r = pVar;
+    }
+
+    public ys0(TLRPC.TL_error tL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, e eVar, long j, ot0 ot0Var, uz uzVar, int i) {
+        this.e = tL_error;
+        this.b = tLObject;
+        this.f = twoStepVerificationActivity;
+        this.h = eVar;
+        this.c = j;
+        this.n = ot0Var;
+        this.r = uzVar;
+        this.d = i;
+    }
+
+    public ys0(LaunchActivity launchActivity, TLObject tLObject, int i, String str, String str2, TLRPC.User user, String str3, long j) {
+        this.e = launchActivity;
+        this.b = tLObject;
+        this.d = i;
+        this.f = str;
+        this.h = str2;
+        this.n = user;
+        this.r = str3;
+        this.c = j;
     }
 }

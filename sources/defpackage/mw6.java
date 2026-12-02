@@ -1,20 +1,19 @@
 package defpackage;
-public final class mw6 {
-    public final byte a;
-    public final int b;
-    public final jq4 c;
-    public final int d;
-    public final Object e;
-    public final long f;
-    public final long g;
 
-    public mw6(int i, int i2, jq4 jq4Var, int i3, Object obj, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = jq4Var;
-        this.d = i3;
-        this.e = obj;
-        this.f = j;
-        this.g = j2;
+import android.net.Uri;
+import java.io.IOException;
+import java.util.Map;
+public final class mw6 extends IOException {
+    public final m93 a;
+    public final Uri b;
+    public final Map c;
+    public final long d;
+
+    public mw6(m93 m93Var, Uri uri, Map map, long j, Exception exc) {
+        super(exc);
+        this.a = m93Var;
+        this.b = uri;
+        this.c = map;
+        this.d = j;
     }
 }

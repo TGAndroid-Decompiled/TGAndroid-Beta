@@ -1,64 +1,84 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-public final class iy8 extends fv3 {
-    public final kl f2;
-    public int g2;
-    public final gn h2;
-    public final xy8 i2;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class iy8 implements eoc {
+    public final sv8 a;
 
-    public iy8(xy8 xy8Var, Context context, atb atbVar) {
-        super(context, atbVar);
-        this.i2 = xy8Var;
-        this.f2 = new kl(this);
-        gn gnVar = new gn(false, true, true);
-        this.h2 = gnVar;
-        gnVar.n(0.2f, 160L, q53.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.setCallback(this);
-        gnVar.b = 5;
+    public iy8(sv8 sv8Var) {
+        this.a = sv8Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        super.dispatchDraw(canvas);
-        if (this.g2 < 0) {
-            i = etb.p7;
+    public final void a(int i) {
+        boolean z;
+        sv8 sv8Var = this.a;
+        int i2 = sv8Var.p1;
+        int i3 = 0;
+        if (i >= i2) {
+            z = true;
         } else {
-            i = etb.P5;
+            z = false;
         }
-        int a = this.f2.a(etb.v0(i, this.i2.f), false);
-        gn gnVar = this.h2;
-        gnVar.u(a);
-        gnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        gnVar.draw(canvas);
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        String valueOf;
-        super.onTextChanged(charSequence, i, i2, i3);
-        gn gnVar = this.h2;
-        if (gnVar != null) {
-            this.g2 = 12 - charSequence.length();
-            gnVar.a();
-            if (this.g2 > 4) {
-                valueOf = "";
-            } else {
-                valueOf = String.valueOf(this.g2);
+        if (i != i2) {
+            sv8Var.p1 = i;
+        }
+        ig7 ig7Var = sv8Var.T0;
+        if (ig7Var != null) {
+            ny8 ny8Var = sv8Var.E0;
+            if (ny8Var != null) {
+                i3 = ny8Var.j();
             }
-            gnVar.t(valueOf, true, true);
+            ig7Var.b(i - i3, z);
         }
     }
 
     @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.h2 && !super.verifyDrawable(drawable)) {
-            return false;
+    public final void b(float f, int i, int i2) {
+        dr5 dr5Var;
+        sv8 sv8Var = this.a;
+        sv8Var.B(f, i);
+        if (i2 == 0) {
+            int k = sv8Var.E0.k(i);
+            sv8Var.getCurrentItemView();
+            int childCount = sv8Var.getChildCount();
+            for (int i3 = 0; i3 < childCount; i3++) {
+                View childAt = sv8Var.getChildAt(i3);
+                if (childAt instanceof af0) {
+                    ny8 ny8Var = sv8Var.E0;
+                    int k2 = ny8Var.k(ny8Var.d.indexOf(childAt));
+                    ImageReceiver imageReceiver = ((af0) childAt).getImageReceiver();
+                    boolean z = imageReceiver.u0;
+                    if (k2 >= 0 && k2 < sv8Var.X0.size()) {
+                        if (k2 == k) {
+                            if (!z) {
+                                imageReceiver.u0 = true;
+                                imageReceiver.w0(false);
+                            }
+                            dr5 dr5Var2 = (dr5) sv8Var.X0.get(k2);
+                            if (dr5Var2 != null) {
+                                qe4 H = qe4.H(sv8Var.M0);
+                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = dr5Var2.f;
+                                if (tL_fileLocationToBeDeprecated != null) {
+                                    qe4.K.c(new c24(H, tL_fileLocationToBeDeprecated, (byte) 17));
+                                }
+                            }
+                        } else if (z) {
+                            sm m = imageReceiver.m();
+                            if (m != null && (dr5Var = (dr5) sv8Var.X0.get(k2)) != null) {
+                                m.y(dr5Var.j, false, true);
+                            }
+                            imageReceiver.u0 = false;
+                            imageReceiver.x0();
+                        }
+                    }
+                }
+            }
         }
-        return true;
+    }
+
+    @Override
+    public final void c(int i) {
     }
 }

@@ -1,36 +1,46 @@
 package defpackage;
-public enum g1c extends x1c {
+public enum g1c extends q2c {
     public g1c() {
-        super("BeforeDoctypePublicIdentifier", 55);
+        super("AttributeValue_singleQuoted", 38);
     }
 
     @Override
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        char d = wk1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    szb szbVar = x1c.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            hzbVar.m(this);
-                            hzbVar.c = x1c.D0;
-                            return;
-                        }
-                        hzbVar.l(this);
-                        hzbVar.j();
-                        hzbVar.c = szbVar;
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        String g = jl1Var.g(q2c.F0);
+        int length = g.length();
+        vzb vzbVar = a0cVar.i;
+        if (length > 0) {
+            vzbVar.w(g);
+        } else {
+            vzbVar.j = true;
+        }
+        char d = jl1Var.d();
+        if (d != 0) {
+            if (d != 65535) {
+                if (d != '&') {
+                    if (d != '\'') {
+                        a0cVar.i.v(d);
+                        return;
+                    } else {
+                        a0cVar.c = q2c.e0;
                         return;
                     }
-                    hzbVar.m(this);
-                    hzbVar.j();
-                    hzbVar.c = szbVar;
+                }
+                int[] c = a0cVar.c('\'', true);
+                vzb vzbVar2 = a0cVar.i;
+                if (c != null) {
+                    vzbVar2.x(c);
+                    return;
+                } else {
+                    vzbVar2.v('&');
                     return;
                 }
-                hzbVar.c = x1c.v0;
-                return;
             }
-            hzbVar.c = x1c.u0;
+            a0cVar.l(this);
+            a0cVar.c = q2c.a;
+            return;
         }
+        a0cVar.m(this);
+        a0cVar.i.v((char) 65533);
     }
 }

@@ -1,24 +1,16 @@
 package defpackage;
-public final class ok7 extends q2 implements Runnable {
-    public final Runnable n;
 
-    public ok7(Runnable runnable) {
-        runnable.getClass();
-        this.n = runnable;
+import java.util.ArrayList;
+public final class ok7 extends eea {
+    public final ArrayList a;
+
+    public ok7(java.lang.String r3, java.util.ArrayList r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ok7.<init>(java.lang.String, java.util.ArrayList):void");
     }
 
-    @Override
-    public final String j() {
-        return "task=[" + this.n + "]";
-    }
-
-    @Override
-    public final void run() {
-        try {
-            this.n.run();
-        } catch (Throwable th) {
-            m(th);
-            throw th;
-        }
+    public ok7(ArrayList arrayList, String str, ok7 ok7Var) {
+        super(str, ok7Var);
+        arrayList.getClass();
+        this.a = arrayList;
     }
 }

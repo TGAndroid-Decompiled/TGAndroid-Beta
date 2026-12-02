@@ -1,50 +1,25 @@
 package defpackage;
+public final class op6 {
+    public long a;
+    public int b;
+    public int c;
+    public Object d;
 
-import android.media.MediaCodec;
-import android.media.MediaFormat;
-import android.os.Bundle;
-import android.os.Handler;
-import android.view.Surface;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-public interface op6 {
-    void a(int i, m53 m53Var, long j, int i2);
-
-    void b(int i, int i2, int i3, long j);
-
-    void c(int i);
-
-    void d();
-
-    void e(int i, long j);
-
-    int f();
-
-    void flush();
-
-    int g(MediaCodec.BufferInfo bufferInfo);
-
-    ByteBuffer getInputBuffer(int i);
-
-    ByteBuffer getOutputBuffer(int i);
-
-    MediaFormat getOutputFormat();
-
-    void h(nwb nwbVar);
-
-    void i(int i);
-
-    boolean j(eo3 eo3Var);
-
-    void k(Surface surface);
-
-    void l(ArrayList arrayList);
-
-    void m(fq6 fq6Var, Handler handler);
-
-    void n(ArrayList arrayList);
-
-    void release();
-
-    void setParameters(Bundle bundle);
+    public final long a() {
+        int i;
+        long j = this.a;
+        if (j != -1 && j != 0) {
+            fm7 fm7Var = (fm7) this.d;
+            long j2 = j * fm7Var.g;
+            int i2 = this.b;
+            if (i2 != -1 && (i = this.c) != -1) {
+                j2 -= i2 + i;
+            }
+            if (j2 > 0) {
+                return hic.Z(fm7Var.d, j2 - 1);
+            }
+            return -9223372036854775807L;
+        }
+        return -9223372036854775807L;
+    }
 }

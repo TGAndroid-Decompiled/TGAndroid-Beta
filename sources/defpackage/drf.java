@@ -1,54 +1,36 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class drf extends bnf {
-    public final transient rhd h;
-    public final transient Object[] n;
-    public final transient boolean r;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class drf extends c4 {
+    public static final Parcelable.Creator<drf> CREATOR = new frf((byte) 0);
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
 
-    public drf(rhd rhdVar, Object[] objArr) {
-        super((byte) 2);
-        this.h = rhdVar;
-        this.n = objArr;
-        this.r = true;
+    public drf(boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = z4;
+        this.e = z5;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        ohf ohfVar = this.f;
-        if (ohfVar == null) {
-            ohfVar = new rqf(this);
-            this.f = ohfVar;
-        }
-        return ohfVar.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        ohf ohfVar = this.f;
-        if (ohfVar == null) {
-            ohfVar = new rqf(this);
-            this.f = ohfVar;
-        }
-        return ohfVar.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = w4f.r(parcel, 20293);
+        w4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        w4f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        w4f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        w4f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        w4f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        w4f.s(parcel, r);
     }
 }

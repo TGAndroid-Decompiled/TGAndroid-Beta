@@ -1,106 +1,106 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class b51 implements RequestDelegate {
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.ImageView;
+import android.widget.ToggleButton;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.ActionBar.a;
+public final class b51 extends ImageView {
     public final byte a;
-    public final d51 b;
 
-    public b51(d51 d51Var, byte b) {
-        this.a = b;
-        this.b = d51Var;
+    public b51(nw3 nw3Var, Context context) {
+        super(context);
+        this.a = (byte) 1;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final d51 d51Var = this.b;
-        switch (b) {
-            case 0:
-                gl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        d51 d51Var2 = d51Var;
-                        switch (b2) {
-                            case 0:
-                                int i = d51Var2.a;
-                                if (tLObject2 instanceof TL_account.TL_businessChatLink) {
-                                    TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) tLObject2;
-                                    d51Var2.b.add(tL_businessChatLink);
-                                    or7.f(i).k(126, new Object[0]);
-                                    or7.f(i).k(127, tL_businessChatLink);
-                                    d51Var2.f();
-                                    return;
-                                }
-                                return;
-                            default:
-                                ArrayList arrayList = d51Var2.b;
-                                int i2 = d51Var2.a;
-                                if (tLObject2 instanceof TL_account.businessChatLinks) {
-                                    TL_account.businessChatLinks businesschatlinks = (TL_account.businessChatLinks) tLObject2;
-                                    arrayList.clear();
-                                    arrayList.addAll(businesschatlinks.links);
-                                    fg7.s1(i2).j4(businesschatlinks.users, false);
-                                    fg7.s1(i2).c4(businesschatlinks.chats, false);
-                                    vi7.a0(i2).n1(businesschatlinks.users, businesschatlinks.chats, true, true);
-                                    or7.f(i2).k(126, new Object[0]);
-                                    d51Var2.f();
-                                } else {
-                                    zd4.g(new RuntimeException("Unexpected response from server!"), true);
-                                }
-                                d51Var2.c = false;
-                                d51Var2.d = true;
-                                return;
-                        }
-                    }
-                });
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                super.dispatchDraw(canvas);
                 return;
             default:
-                gl.d3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        d51 d51Var2 = d51Var;
-                        switch (b2) {
-                            case 0:
-                                int i = d51Var2.a;
-                                if (tLObject2 instanceof TL_account.TL_businessChatLink) {
-                                    TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) tLObject2;
-                                    d51Var2.b.add(tL_businessChatLink);
-                                    or7.f(i).k(126, new Object[0]);
-                                    or7.f(i).k(127, tL_businessChatLink);
-                                    d51Var2.f();
-                                    return;
-                                }
-                                return;
-                            default:
-                                ArrayList arrayList = d51Var2.b;
-                                int i2 = d51Var2.a;
-                                if (tLObject2 instanceof TL_account.businessChatLinks) {
-                                    TL_account.businessChatLinks businesschatlinks = (TL_account.businessChatLinks) tLObject2;
-                                    arrayList.clear();
-                                    arrayList.addAll(businesschatlinks.links);
-                                    fg7.s1(i2).j4(businesschatlinks.users, false);
-                                    fg7.s1(i2).c4(businesschatlinks.chats, false);
-                                    vi7.a0(i2).n1(businesschatlinks.users, businesschatlinks.chats, true, true);
-                                    or7.f(i2).k(126, new Object[0]);
-                                    d51Var2.f();
-                                } else {
-                                    zd4.g(new RuntimeException("Unexpected response from server!"), true);
-                                }
-                                d51Var2.c = false;
-                                d51Var2.d = true;
-                                return;
-                        }
-                    }
-                });
+                super.dispatchDraw(canvas);
                 return;
         }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 3:
+                super.onDraw(canvas);
+                invalidate();
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 5:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setClassName(ToggleButton.class.getName());
+                accessibilityNodeInfo.setCheckable(true);
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null) {
+                    accessibilityNodeInfo.setChecked(sharedInstance.isSpeakerphoneOn());
+                    return;
+                }
+                return;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        float f;
+        float f2;
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                Matrix imageMatrix = getImageMatrix();
+                int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
+                int measuredHeight = (getMeasuredHeight() - getPaddingTop()) - getPaddingBottom();
+                int intrinsicWidth = getDrawable().getIntrinsicWidth();
+                int intrinsicHeight = getDrawable().getIntrinsicHeight();
+                if (intrinsicWidth * measuredHeight > intrinsicHeight * measuredWidth) {
+                    f = measuredHeight;
+                    f2 = intrinsicHeight;
+                } else {
+                    f = measuredWidth;
+                    f2 = intrinsicWidth;
+                }
+                float f3 = f / f2;
+                imageMatrix.setScale(f3, f3);
+                setImageMatrix(imageMatrix);
+                return;
+            case 1:
+            case 3:
+            default:
+                super.onMeasure(i, i2);
+                return;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), 1073741824));
+                return;
+            case 4:
+                int size = View.MeasureSpec.getSize(i);
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size, 1073741824));
+                return;
+        }
+    }
+
+    public b51(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 }

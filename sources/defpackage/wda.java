@@ -1,18 +1,14 @@
 package defpackage;
+public final class wda extends u2 {
+    public final int n;
+    public final tfa r;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class wda implements View.OnClickListener {
-    public final TLRPC.TL_authorization a;
-    public final dea b;
-
-    public wda(dea deaVar, TLRPC.TL_authorization tL_authorization) {
-        this.b = deaVar;
-        this.a = tL_authorization;
+    public wda(int i, tfa tfaVar) {
+        this.n = i;
+        this.r = tfaVar;
     }
 
-    @Override
-    public final void onClick(View view) {
-        this.b.y0(this.a.country);
+    public final void o() {
+        super.l(this.r);
     }
 }

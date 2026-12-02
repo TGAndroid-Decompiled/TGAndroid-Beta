@@ -1,14 +1,8 @@
 package defpackage;
 
-import android.text.TextPaint;
+import java.util.ArrayList;
 public final class xnc {
-    public int a;
-    public CharSequence b;
-    public int c;
-
-    public final int a(TextPaint textPaint) {
-        int ceil = (int) Math.ceil(kj5.h(this.b, textPaint));
-        this.c = ceil;
-        return Math.max(0, ceil);
-    }
+    public vnc b;
+    public final ArrayList a = new ArrayList();
+    public final wnc c = new Object();
 }

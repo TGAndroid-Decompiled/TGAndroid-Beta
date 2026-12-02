@@ -1,8 +1,15 @@
 package defpackage;
+public final class h57 extends qp {
+    public final p57 g;
 
-import android.view.MenuItem;
-public interface h57 {
-    boolean B(j57 j57Var, MenuItem menuItem);
+    public h57(p57 p57Var, g57 g57Var) {
+        super(g57Var);
+        this.g = p57Var;
+    }
 
-    void T1(j57 j57Var);
+    @Override
+    public final void o() {
+        super.o();
+        this.g.A0 = null;
+    }
 }

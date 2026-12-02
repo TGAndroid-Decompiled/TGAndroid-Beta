@@ -1,16 +1,16 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class n2f extends gxe {
-    public final byte[] c;
+import android.app.AppOpsManager;
+import android.content.Context;
+import android.os.Build;
+import android.os.Process;
+public abstract class n2f {
+    public static qj8 a;
 
-    public n2f(byte[] bArr) {
-        super(Arrays.copyOfRange(bArr, 0, 25));
-        this.c = bArr;
-    }
-
-    @Override
-    public final byte[] T() {
-        return this.c;
+    public static boolean a(Context context) {
+        if (Build.VERSION.SDK_INT < 26 || !context.getPackageManager().hasSystemFeature("android.software.picture_in_picture") || ((AppOpsManager) context.getSystemService("appops")).checkOpNoThrow("android:picture_in_picture", Process.myUid(), context.getPackageName()) != 0) {
+            return false;
+        }
+        return true;
     }
 }

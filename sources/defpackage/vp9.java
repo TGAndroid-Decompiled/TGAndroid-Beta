@@ -1,97 +1,51 @@
 package defpackage;
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-public final class vp9 extends xo9 implements Drawable.Callback {
-    public final kfc Z;
-    public final int a0;
-    public final int b0;
-    public final int c0;
-    public final int d0;
-    public kpf e0;
-    public Bitmap f0;
+import android.graphics.RectF;
+public final class vp9 extends np9 {
+    public final Paint Z;
 
-    public vp9(bq9 bq9Var, Rect rect, int i, int i2, int i3) {
-        super(bq9Var, rect, i);
-        this.c0 = i2;
-        this.d0 = i3;
-        kfc kfcVar = new kfc();
-        this.Z = kfcVar;
-        kfcVar.setCallback(this);
-        kfcVar.n = ue6.M0(2131743473, null);
-        kfcVar.o = ue6.M0(2131743474, null);
-        kfcVar.p = ue6.M0(2131743468, null);
-        kfcVar.j = new v89(bq9Var, (byte) 17);
-        int i4 = this.c;
-        this.a0 = i4;
-        this.b0 = kfcVar.a(i4);
+    public vp9(rq9 rq9Var, Rect rect, int i) {
+        super(rq9Var, rect, i);
+        this.Z = new Paint(1);
     }
 
     @Override
     public final int J() {
         Rect rect = this.b;
-        return rect.top + this.b0 + rect.bottom;
+        return ol.M(12.0f) + rect.top + rect.bottom;
     }
 
     @Override
-    public final boolean Z(MotionEvent motionEvent) {
-        View view = this.Y;
-        if (view != null) {
-            return this.Z.i.a(view, motionEvent);
-        }
-        return false;
+    public final int L() {
+        return ol.M(32.0f);
     }
 
     @Override
-    public final void invalidateDrawable(Drawable drawable) {
-        View view = this.Y;
-        if (view != null) {
-            view.invalidate();
-        }
-    }
-
-    public final float j0(fd2 fd2Var) {
+    public final void X(Canvas canvas) {
         int i;
-        if (fd2Var != null) {
-            bq9 bq9Var = this.a;
-            if (bq9Var.s || bq9Var.u) {
-                i = gl.V1(Math.max(0.0f, Math.min(1.0f, fd2Var.L1)), this.S, this.Q);
-                return i;
-            }
-        }
-        i = this.Q;
-        return i;
-    }
-
-    public final float k0(fd2 fd2Var) {
-        if (fd2Var != null) {
-            bq9 bq9Var = this.a;
-            if (bq9Var.s || bq9Var.u) {
-                return gl.S1(this.R, this.P, Math.max(0.0f, Math.min(1.0f, fd2Var.L1)));
-            }
-        }
-        return this.P;
-    }
-
-    @Override
-    public final void r(Canvas canvas) {
+        rq9 rq9Var = this.a;
+        int i2 = rq9Var.C;
+        int i3 = rq9Var.S;
+        int i4 = i2 + i3 + rq9Var.T;
         Rect rect = this.b;
-        int i = rect.left;
-        int i2 = rect.top;
-        kfc kfcVar = this.Z;
-        kfcVar.setBounds(i, i2, this.a0 + i, this.b0 + i2);
-        kfcVar.draw(canvas);
-    }
-
-    @Override
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-    }
-
-    @Override
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        int i5 = rect.left;
+        int i6 = (i4 - i5) - rect.right;
+        int i7 = i6 / 2;
+        float f = (((i6 - i7) / 2.0f) - i3) + i5;
+        float M = (ol.M(12.0f) - ol.M(1.0f)) / 2.0f;
+        if (rq9Var.D()) {
+            i = xtb.nl;
+        } else {
+            i = xtb.ml;
+        }
+        int v0 = xtb.v0(i, rq9Var.D);
+        Paint paint = this.Z;
+        paint.setColor(v0);
+        RectF rectF = ol.P;
+        rectF.set(f, M, i7 + f, ol.M(1.0f) + M);
+        canvas.drawRoundRect(rectF, ol.M(0.5f), ol.M(0.5f), paint);
     }
 }

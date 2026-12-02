@@ -1,13 +1,19 @@
 package defpackage;
-public final class jfc extends UnsupportedOperationException {
-    public final ga4 a;
 
-    public jfc(ga4 ga4Var) {
-        this.a = ga4Var;
-    }
+import android.view.View;
+public final class jfc extends View {
+    public int a;
 
     @Override
-    public final String getMessage() {
-        return "Missing ".concat(String.valueOf(this.a));
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(this.a, 1073741824));
+    }
+
+    public void setHeight(int i) {
+        if (this.a == i) {
+            return;
+        }
+        this.a = i;
+        requestLayout();
     }
 }

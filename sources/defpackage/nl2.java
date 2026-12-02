@@ -1,36 +1,17 @@
 package defpackage;
+public final class nl2 extends ym6 {
+    public final byte g;
+    public String h;
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class nl2 extends MetricAffectingSpan {
-    public static final Typeface[] c;
-    public final int a;
-    public final int b;
-
-    static {
-        Typeface typeface = Typeface.MONOSPACE;
-        c = new Typeface[]{typeface, Typeface.create(typeface, 1), Typeface.create(typeface, 2), Typeface.create(typeface, 3)};
-    }
-
-    public nl2(int i) {
-        int i2;
-        this.b = i;
-        if ((i & 256) != 0) {
-            i2 = 1;
-        } else {
-            i2 = 0;
+    @Override
+    public final void a(bxd bxdVar) {
+        switch (this.g) {
+            case 0:
+                bxdVar.c(this);
+                return;
+            default:
+                bxdVar.q(this);
+                return;
         }
-        this.a = i2 | ((i & 512) != 0 ? 2 : 0);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        updateMeasureState(textPaint);
-    }
-
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTypeface(c[this.a]);
     }
 }

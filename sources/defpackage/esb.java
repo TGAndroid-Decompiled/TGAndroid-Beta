@@ -1,18 +1,8 @@
 package defpackage;
+public final class esb {
+    public final String a;
 
-import org.telegram.messenger.voip.OrientationHelper;
-public final class esb extends OrientationHelper {
-    public final gsb a;
-
-    public esb(gsb gsbVar) {
-        this.a = gsbVar;
-    }
-
-    @Override
-    public final void onOrientationUpdate(int i) {
-        gsb gsbVar = this.a;
-        if (!gsbVar.x) {
-            gsbVar.f();
-        }
+    public esb(String str) {
+        this.a = str;
     }
 }

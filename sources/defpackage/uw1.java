@@ -1,208 +1,242 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.ActionBar.e;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.Components.ChatActivityEnterView;
 public final class uw1 implements Runnable {
-    public final byte a;
-    public final ChatActivityEnterView b;
+    public final byte a = 0;
+    public final Object b;
+    public final boolean c;
+    public final int d;
+    public final int e;
+    public final boolean f;
+    public final Long h;
+    public final String n;
+    public final Object r;
+    public final Object s;
+    public final Object w;
 
-    public uw1(ChatActivityEnterView chatActivityEnterView, byte b) {
-        this.a = b;
-        this.b = chatActivityEnterView;
+    public uw1(sz1 sz1Var, Object obj, ls6 ls6Var, boolean z, int i, int i2, boolean z2, Long l, String str, Object obj2) {
+        this.r = sz1Var;
+        this.b = obj;
+        this.s = ls6Var;
+        this.c = z;
+        this.d = i;
+        this.e = i2;
+        this.f = z2;
+        this.h = l;
+        this.n = str;
+        this.w = obj2;
     }
 
     @Override
     public final void run() {
+        TL_stories.StoryItem storyItem;
+        boolean z;
+        t87 threadMessage;
+        t87 threadMessage2;
+        pkc pkcVar;
+        CharSequence charSequence;
+        t87 threadMessage3;
+        String str;
+        t87 threadMessage4;
+        String str2;
         byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
+        Object obj = this.s;
+        Object obj2 = this.r;
         switch (b) {
             case 0:
-                int i = ChatActivityEnterView.X7;
-                mz1 mz1Var = chatActivityEnterView.O3;
-                if (mz1Var != null) {
-                    mz1Var.o(0.0f);
-                }
-                chatActivityEnterView.requestLayout();
-                return;
-            case 1:
-            case 23:
-                chatActivityEnterView.r2();
-                return;
-            case 2:
-                int i2 = ChatActivityEnterView.X7;
-                gl.C2(chatActivityEnterView.O);
-                return;
-            case 3:
-                int i3 = ChatActivityEnterView.X7;
-                if (!chatActivityEnterView.Y2 && !chatActivityEnterView.N2 && chatActivityEnterView.Q3 != null) {
-                    chatActivityEnterView.E0().u();
-                    return;
-                }
-                return;
-            case 4:
-                int i4 = ChatActivityEnterView.X7;
-                chatActivityEnterView.a4 = false;
-                chatActivityEnterView.p1();
-                return;
-            case 5:
-                int i5 = ChatActivityEnterView.X7;
-                p31.b0(chatActivityEnterView.E3).T(ue6.M0(2131752684, null)).j();
-                return;
-            case 6:
-                int i6 = ChatActivityEnterView.X7;
-                if (chatActivityEnterView.k7 != 0 && !chatActivityEnterView.v1()) {
-                    chatActivityEnterView.Q(true);
-                    return;
-                }
-                return;
-            case 7:
-                int i7 = ChatActivityEnterView.X7;
-                iy1 iy1Var = chatActivityEnterView.F0;
-                if (iy1Var != null) {
-                    iy1Var.setText("");
-                    return;
-                }
-                return;
-            case 8:
-                int i8 = ChatActivityEnterView.X7;
-                iy1 iy1Var2 = chatActivityEnterView.F0;
-                if (iy1Var2 != null) {
-                    iy1Var2.setText("");
-                }
-                chatActivityEnterView.Q(true);
-                return;
-            case 9:
-                int i9 = ChatActivityEnterView.X7;
-                ov1 ov1Var = chatActivityEnterView.E3;
-                if (ov1Var == null || ov1Var.isLastFragment()) {
-                    chatActivityEnterView.V();
-                }
-                chatActivityEnterView.i7 = null;
-                return;
-            case 10:
-                int i10 = ChatActivityEnterView.X7;
-                z97 z97Var = chatActivityEnterView.M0;
-                if (z97Var != null) {
-                    z97Var.f(false);
-                    chatActivityEnterView.M0 = null;
-                }
-                gl.e3(new bw1(chatActivityEnterView, (byte) 1), 120L);
-                return;
-            case 11:
-                int i11 = ChatActivityEnterView.X7;
-                ij.I(chatActivityEnterView.D3, chatActivityEnterView.E3.a(), new ux1(chatActivityEnterView), chatActivityEnterView.K4);
-                return;
-            case 12:
-                int i12 = ChatActivityEnterView.X7;
-                ChatActivityEnterView chatActivityEnterView2 = this.b;
-                chatActivityEnterView2.F1(true, 2147483646, 0, 0L, true);
-                z97 z97Var2 = chatActivityEnterView2.M0;
-                if (z97Var2 != null) {
-                    z97Var2.f(false);
-                    chatActivityEnterView2.M0 = null;
-                    return;
-                }
-                return;
-            case 13:
-                int i13 = ChatActivityEnterView.X7;
-                z97 z97Var3 = chatActivityEnterView.M0;
-                if (z97Var3 != null) {
-                    z97Var3.f(false);
-                    chatActivityEnterView.M0 = null;
-                }
-                gl.e3(new bw1(chatActivityEnterView, (byte) 6), 600L);
-                return;
-            case 14:
-                int i14 = ChatActivityEnterView.X7;
-                z97 z97Var4 = chatActivityEnterView.M0;
-                if (z97Var4 != null) {
-                    z97Var4.f(false);
-                    chatActivityEnterView.M0 = null;
-                }
-                ec.e(chatActivityEnterView.R, chatActivityEnterView.l(), null);
-                chatActivityEnterView.r2();
-                gl.e3(new bw1(chatActivityEnterView, (byte) 2), 320L);
-                return;
-            case 15:
-                int i15 = ChatActivityEnterView.X7;
-                ov1 ov1Var2 = chatActivityEnterView.E3;
-                TL_iv.RichMessage richMessage = chatActivityEnterView.t2;
-                if (richMessage != null && chatActivityEnterView.F0 != null && ov1Var2 != null) {
-                    fg7.s1(chatActivityEnterView.R);
-                    boolean z = r11.a;
-                    rl9 rl9Var = new rl9(richMessage);
-                    rl9Var.e = true;
-                    rl9Var.setResourceProvider(chatActivityEnterView.K4);
-                    rl9Var.K = ov1Var2;
-                    rl9Var.s = ov1Var2.U;
-                    rl9Var.w = ov1Var2.a0;
-                    rl9Var.M = new uw1(chatActivityEnterView, (byte) 21);
-                    rl9Var.L = new uw1(chatActivityEnterView, (byte) 22);
-                    ov1Var2.presentFragment(rl9Var);
-                    return;
-                }
-                return;
-            case 16:
-                int i16 = ChatActivityEnterView.X7;
-                ov1 ov1Var3 = chatActivityEnterView.E3;
-                if (ov1Var3 != null) {
-                    ov1Var3.showDialog(new op8((e) ov1Var3, 43, true));
-                    return;
-                }
-                return;
-            case 17:
-                int i17 = ChatActivityEnterView.X7;
-                if (!chatActivityEnterView.N2 && !chatActivityEnterView.u3) {
-                    chatActivityEnterView.Q(true);
-                    return;
-                }
-                return;
-            case 18:
-                int i18 = ChatActivityEnterView.X7;
-                chatActivityEnterView.o2(true, true);
-                chatActivityEnterView.W = null;
-                return;
-            case 19:
-                int i19 = ChatActivityEnterView.X7;
-                chatActivityEnterView.s1();
-                return;
-            case 20:
-                int i20 = ChatActivityEnterView.X7;
-                chatActivityEnterView.A0(false);
-                return;
-            case 21:
-                int i21 = ChatActivityEnterView.X7;
-                iy1 iy1Var3 = chatActivityEnterView.F0;
-                if (iy1Var3 != null) {
-                    iy1Var3.setText("");
-                    return;
-                }
-                return;
-            case 22:
-                int i22 = ChatActivityEnterView.X7;
-                iy1 iy1Var4 = chatActivityEnterView.F0;
-                if (iy1Var4 != null) {
-                    iy1Var4.setText("");
-                }
-                chatActivityEnterView.Q(true);
-                return;
-            case 24:
-                int i23 = ChatActivityEnterView.X7;
-                chatActivityEnterView.removeView(chatActivityEnterView.M);
-                return;
-            case 25:
-                int i24 = ChatActivityEnterView.X7;
-                chatActivityEnterView.I();
-                return;
-            case 26:
-                int i25 = ChatActivityEnterView.X7;
-                chatActivityEnterView.m();
+                p87 p87Var = (p87) this.w;
+                int i = ChatActivityEnterView.Y7;
+                ((ChatActivityEnterView) obj2).b1((TLRPC.Document) obj, this.n, p87Var, this.c, this.d, this.e, this.b, this.h, this.f);
                 return;
             default:
-                int i26 = ChatActivityEnterView.X7;
-                chatActivityEnterView.t0();
+                ls6 ls6Var = (ls6) obj;
+                ChatActivityEnterView chatActivityEnterView = ((sz1) obj2).a;
+                boolean z2 = chatActivityEnterView.o4;
+                bw1 bw1Var = chatActivityEnterView.E3;
+                boolean z3 = false;
+                if (z2) {
+                    if (chatActivityEnterView.G2 != 0) {
+                        chatActivityEnterView.V0.y();
+                    }
+                    chatActivityEnterView.a2(false, true, false, true);
+                }
+                zz1 zz1Var = chatActivityEnterView.O3;
+                naa naaVar = null;
+                if (zz1Var != null) {
+                    storyItem = zz1Var.E0();
+                } else {
+                    storyItem = null;
+                }
+                Object obj3 = this.b;
+                boolean z4 = obj3 instanceof TLRPC.Document;
+                boolean z5 = this.c;
+                int i2 = this.d;
+                int i3 = this.e;
+                Long l = this.h;
+                int i4 = i2;
+                String str3 = this.n;
+                Object obj4 = this.w;
+                if (z4) {
+                    TLRPC.Document document = (TLRPC.Document) obj3;
+                    if (ls6Var != null) {
+                        pkcVar = ls6Var.s;
+                    } else {
+                        pkcVar = null;
+                    }
+                    if (pkcVar != null && ls6Var != null) {
+                        pkcVar.s = true;
+                        boolean b2 = pkcVar.b();
+                        pkcVar.s = false;
+                        pkcVar.t = true;
+                        z3 = b2;
+                    }
+                    boolean z6 = this.f;
+                    if (z3) {
+                        ArrayList arrayList = new ArrayList();
+                        ?? obj5 = new Object();
+                        if (!ls6Var.b && (str2 = ls6Var.h) != null) {
+                            obj5.c = str2;
+                            if (ls6Var.c()) {
+                                obj5.y = ls6Var.clone();
+                            }
+                        } else {
+                            String str4 = ls6Var.I;
+                            if (str4 != null) {
+                                obj5.c = str4;
+                            }
+                        }
+                        obj5.e = ls6Var.c;
+                        obj5.f = ls6Var.g;
+                        obj5.g = ls6Var.e;
+                        obj5.p = ls6Var.d();
+                        obj5.o = ls6Var.b;
+                        obj5.q = ls6Var.i();
+                        obj5.z = ls6Var.m;
+                        obj5.A = ls6Var.P;
+                        CharSequence charSequence2 = ls6Var.a;
+                        if (charSequence2 != null) {
+                            str = charSequence2.toString();
+                        } else {
+                            str = null;
+                        }
+                        obj5.d = str;
+                        obj5.i = ls6Var.n;
+                        obj5.j = ls6Var.r;
+                        obj5.h = ls6Var.x;
+                        obj5.k = ls6Var.s;
+                        obj5.r = ls6Var.L;
+                        obj5.t = dda.h(ls6Var.a);
+                        obj5.u = ls6Var.M;
+                        obj5.w = ls6Var.N;
+                        obj5.x = ls6Var.c();
+                        arrayList.add(obj5);
+                        ls6Var.e();
+                        k5 a = k5.a(chatActivityEnterView.R);
+                        long j = chatActivityEnterView.F3;
+                        t87 t87Var = chatActivityEnterView.I3;
+                        threadMessage4 = chatActivityEnterView.getThreadMessage();
+                        qv1 qv1Var = chatActivityEnterView.K3;
+                        t87 t87Var2 = chatActivityEnterView.O2;
+                        if (bw1Var != null) {
+                            naaVar = bw1Var.X6();
+                        }
+                        dda.W(a, arrayList, j, t87Var, threadMessage4, null, qv1Var, false, false, t87Var2, null, z5, i4, i3, false, null, naaVar, chatActivityEnterView.p7, z6, l.longValue(), chatActivityEnterView.getSendMonoForumPeerId(), chatActivityEnterView.getSendMessageSuggestionParams(), null, false);
+                        z = z5;
+                        i4 = i4;
+                    } else {
+                        dda B = dda.B(chatActivityEnterView.R);
+                        long j2 = chatActivityEnterView.F3;
+                        if (ls6Var != null) {
+                            charSequence = ls6Var.a;
+                        } else {
+                            charSequence = null;
+                        }
+                        TL_stories.StoryItem storyItem2 = storyItem;
+                        t87 t87Var3 = chatActivityEnterView.I3;
+                        threadMessage3 = chatActivityEnterView.getThreadMessage();
+                        qv1 qv1Var2 = chatActivityEnterView.K3;
+                        if (bw1Var != null) {
+                            naaVar = bw1Var.X6();
+                        }
+                        B.u0(document, str3, j2, charSequence, pkcVar, t87Var3, threadMessage3, storyItem2, qv1Var2, null, z5, i4, i3, false, obj4, naaVar, l.longValue(), chatActivityEnterView.getSendMonoForumPeerId(), chatActivityEnterView.getSendMessageSuggestionParams(), z6);
+                        z = z5;
+                        i4 = i4;
+                        hw6.d0(chatActivityEnterView.R).c(document, (int) (System.currentTimeMillis() / 1000), true);
+                        if (uh3.B(chatActivityEnterView.F3)) {
+                            zg7.s1(chatActivityEnterView.S.a).D4(obj4, document);
+                        }
+                    }
+                } else {
+                    z = z5;
+                    TL_stories.StoryItem storyItem3 = storyItem;
+                    if (obj3 instanceof TLRPC.BotInlineResult) {
+                        TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) obj3;
+                        if (botInlineResult.document != null) {
+                            hw6.d0(chatActivityEnterView.R).c(botInlineResult.document, (int) (System.currentTimeMillis() / 1000), false);
+                            if (uh3.B(chatActivityEnterView.F3)) {
+                                zg7.s1(chatActivityEnterView.S.a).D4(obj4, botInlineResult.document);
+                            }
+                        }
+                        TLRPC.User user = (TLRPC.User) obj4;
+                        HashMap hashMap = new HashMap();
+                        hashMap.put("id", botInlineResult.id);
+                        hashMap.put("query_id", String.valueOf(botInlineResult.query_id));
+                        hashMap.put("force_gif", "1");
+                        if (storyItem3 == null) {
+                            bw1 bw1Var2 = chatActivityEnterView.E3;
+                            k5 k5Var = chatActivityEnterView.S;
+                            long j3 = chatActivityEnterView.F3;
+                            t87 t87Var4 = chatActivityEnterView.I3;
+                            threadMessage2 = chatActivityEnterView.getThreadMessage();
+                            qv1 qv1Var3 = chatActivityEnterView.K3;
+                            if (bw1Var != null) {
+                                naaVar = bw1Var.X6();
+                            }
+                            dda.R(i4, j3, l.longValue(), chatActivityEnterView.getSendMonoForumPeerId(), k5Var, qv1Var3, t87Var4, threadMessage2, naaVar, hashMap, botInlineResult, null, bw1Var2, z);
+                            i4 = i4;
+                            z = z;
+                        } else {
+                            dda B2 = dda.B(chatActivityEnterView.R);
+                            TLRPC.Document document2 = botInlineResult.document;
+                            long j4 = chatActivityEnterView.F3;
+                            t87 t87Var5 = chatActivityEnterView.I3;
+                            threadMessage = chatActivityEnterView.getThreadMessage();
+                            qv1 qv1Var4 = chatActivityEnterView.K3;
+                            if (bw1Var != null) {
+                                naaVar = bw1Var.X6();
+                            }
+                            B2.t0(document2, str3, j4, t87Var5, threadMessage, storyItem3, qv1Var4, null, z, i4, i3, false, obj4, naaVar, l.longValue(), chatActivityEnterView.getSendMonoForumPeerId(), chatActivityEnterView.getSendMessageSuggestionParams());
+                        }
+                        if (chatActivityEnterView.G2 != 0) {
+                            chatActivityEnterView.Z1(0, true);
+                            chatActivityEnterView.V0.r(true);
+                            chatActivityEnterView.V0.y();
+                        }
+                    }
+                }
+                zz1 zz1Var2 = chatActivityEnterView.O3;
+                if (zz1Var2 != null) {
+                    zz1Var2.w(null, z, i4, 0, 0L);
+                    return;
+                }
                 return;
         }
+    }
+
+    public uw1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, p87 p87Var, boolean z, int i, int i2, Object obj, Long l, boolean z2) {
+        this.r = chatActivityEnterView;
+        this.s = document;
+        this.n = str;
+        this.w = p87Var;
+        this.c = z;
+        this.d = i;
+        this.e = i2;
+        this.b = obj;
+        this.h = l;
+        this.f = z2;
     }
 }

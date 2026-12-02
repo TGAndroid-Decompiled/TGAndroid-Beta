@@ -9,7 +9,7 @@ import android.view.View;
 import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import java.util.HashSet;
-public class RadialProgressView extends View implements xsb {
+public class RadialProgressView extends View implements ptb {
     public float E;
     public float F;
     public int G;
@@ -17,7 +17,7 @@ public class RadialProgressView extends View implements xsb {
     public boolean I;
     public float J;
     public boolean K;
-    public final atb L;
+    public final stb L;
     public int M;
     public int N;
     public long a;
@@ -34,22 +34,22 @@ public class RadialProgressView extends View implements xsb {
     public final Paint x;
     public int y;
 
-    public RadialProgressView(Context context, atb atbVar) {
+    public RadialProgressView(Context context, stb stbVar) {
         super(context);
         this.f = new RectF();
         this.K = true;
-        int i = etb.h6;
+        int i = xtb.h6;
         this.M = i;
-        this.L = atbVar;
-        this.y = gl.M(40.0f);
-        this.r = etb.v0(i, atbVar);
+        this.L = stbVar;
+        this.y = ol.M(40.0f);
+        this.r = xtb.v0(i, stbVar);
         this.s = new DecelerateInterpolator();
         this.w = new AccelerateInterpolator();
         Paint paint = new Paint(1);
         this.x = paint;
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(gl.M(3.0f));
+        paint.setStrokeWidth(ol.M(3.0f));
         paint.setColor(this.r);
         this.N = this.r;
     }
@@ -157,7 +157,7 @@ public class RadialProgressView extends View implements xsb {
                     this.H = f9;
                     this.G = 0;
                 } else {
-                    this.H = (gl.F.getInterpolation(f12 / 200.0f) * f11) + f10;
+                    this.H = (ol.F.getInterpolation(f12 / 200.0f) * f11) + f10;
                 }
             }
             this.c = Math.max(4.0f, this.H * 360.0f);
@@ -221,7 +221,7 @@ public class RadialProgressView extends View implements xsb {
 
     public void setProgressColorKey(int i) {
         this.M = i;
-        setProgressColor(etb.v0(i, this.L));
+        setProgressColor(xtb.v0(i, this.L));
         this.N = this.r;
     }
 
@@ -231,7 +231,7 @@ public class RadialProgressView extends View implements xsb {
     }
 
     public void setStrokeWidth(float f) {
-        this.x.setStrokeWidth(gl.M(f));
+        this.x.setStrokeWidth(ol.M(f));
     }
 
     public void setUseSelfAlpha(boolean z) {
@@ -244,7 +244,7 @@ public class RadialProgressView extends View implements xsb {
         if (paint != null) {
             try {
                 if (this.r == this.N) {
-                    int v0 = etb.v0(this.M, this.L);
+                    int v0 = xtb.v0(this.M, this.L);
                     this.N = v0;
                     if (v0 != this.r) {
                         int alpha = paint.getAlpha();
@@ -257,7 +257,7 @@ public class RadialProgressView extends View implements xsb {
                     }
                 }
             } catch (Exception e) {
-                zd4.g(e, true);
+                ve4.g(e, true);
             }
         }
     }

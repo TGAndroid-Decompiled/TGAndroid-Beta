@@ -1,6 +1,22 @@
 package defpackage;
 
-import android.location.Location;
-public interface pm5 {
-    void onLocationChanged(Location location);
+import android.view.TextureView;
+public abstract class pm5 extends TextureView {
+    @Override
+    public void invalidate() {
+        if (nm5.c) {
+            nm5.b.add(this);
+        } else {
+            super.invalidate();
+        }
+    }
+
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (nm5.c) {
+            nm5.b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
+        }
+    }
 }

@@ -1,16 +1,8 @@
 package defpackage;
+public abstract class bbd {
+    public static final int a = 0;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class bbd implements fbd, IInterface {
-    public final IBinder a;
-
-    public bbd(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
+    static {
+        bbd.class.getClassLoader();
     }
 }

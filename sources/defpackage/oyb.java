@@ -1,60 +1,65 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class oyb extends yc2 {
-    private final Path Md;
-    public final Paint Nd;
-    public final int Od;
-    public final int Pd;
-    public final int Qd;
-    public final qyb Rd;
+import java.util.ArrayList;
+public final class oyb {
+    public final String b;
+    public int a = 0;
+    public final ArrayList d = new ArrayList();
+    public final long c = System.currentTimeMillis();
 
-    public oyb(qyb qybVar, Context context, int i, atb atbVar, int i2, int i3, int i4) {
-        super(context, i, false, null, atbVar);
-        this.Rd = qybVar;
-        this.Od = i2;
-        this.Pd = i3;
-        this.Qd = i4;
-        this.Md = new Path();
-        this.Nd = new Paint(1);
+    public oyb(String str) {
+        this.b = str;
     }
 
-    @Override
-    public final void j1(Canvas canvas) {
-        this.S4 = 0;
-        this.T4 = this.Q4.size() - 1;
-        super.j1(canvas);
+    public static void a(nyb nybVar) {
+        if (nybVar != null) {
+            if (nybVar.b < 0) {
+                oyb oybVar = nybVar.e;
+                int i = oybVar.a;
+                oybVar.a = i - 1;
+                nybVar.d = i;
+            }
+            nybVar.b = System.currentTimeMillis();
+        }
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        int e2 = e2(this.Od);
-        float X1 = X1(e2);
-        float W1 = W1(e2);
-        RectF rectF = gl.P;
-        rectF.set(getPollButtonsLeft(), X1, getPollButtonsRight(), W1);
-        this.Md.rewind();
-        this.Md.addRoundRect(rectF, gl.M(8.0f), gl.M(8.0f), Path.Direction.CW);
-        Paint paint = this.Nd;
-        paint.setColor(0);
-        paint.setShadowLayer(gl.M(2.0f), 0.0f, gl.M(0.66f), etb.p1(this.Rd.y * 0.2f, -16777216));
-        canvas.drawRoundRect(rectF, gl.M(8.0f), gl.M(8.0f), paint);
-        canvas.clipPath(this.Md);
-        d1(canvas);
-        canvas.restore();
+    public static void b(oyb oybVar) {
+        if (oybVar != null) {
+            ArrayList arrayList = oybVar.d;
+            long currentTimeMillis = System.currentTimeMillis() - oybVar.c;
+            StringBuilder sb = new StringBuilder(oybVar.b);
+            sb.append(" total=");
+            sb.append(currentTimeMillis);
+            sb.append("ms\n");
+            for (int i = 0; i < arrayList.size(); i++) {
+                if (arrayList.get(i) != null) {
+                    sb.append("#");
+                    sb.append(i);
+                    int i2 = ((nyb) arrayList.get(i)).d;
+                    for (int i3 = 0; i3 < i2; i3++) {
+                        sb.append(" ");
+                    }
+                    sb.append(" ");
+                    sb.append(arrayList.get(i));
+                    sb.append("\n");
+                }
+            }
+            ve4.b(sb.toString());
+        }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(this.Pd, this.Qd);
+    public static void c(oyb oybVar, String str) {
+        if (oybVar != null) {
+            oybVar.d.add(new nyb(oybVar, str));
+        }
     }
 
-    @Override
-    public final void setPressed(boolean z) {
+    public static nyb d(oyb oybVar, String str) {
+        if (oybVar != null) {
+            nyb nybVar = new nyb(oybVar, str);
+            oybVar.d.add(nybVar);
+            return nybVar;
+        }
+        return null;
     }
 }

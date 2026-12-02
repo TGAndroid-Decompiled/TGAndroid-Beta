@@ -1,24 +1,22 @@
 package defpackage;
-
-import android.view.View;
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
-import j$.util.Objects;
-public abstract class k2c {
-    public static OnBackInvokedDispatcher a(View view) {
-        return view.findOnBackInvokedDispatcher();
+public enum k2c extends q2c {
+    public k2c() {
+        super("BogusDoctype", 65);
     }
 
-    public static OnBackInvokedCallback b(Runnable runnable) {
-        Objects.requireNonNull(runnable);
-        return new to(runnable, (byte) 5);
-    }
-
-    public static void c(Object obj, Object obj2) {
-        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(1000000, (OnBackInvokedCallback) obj2);
-    }
-
-    public static void d(Object obj, Object obj2) {
-        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
+    @Override
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        char d = jl1Var.d();
+        l0c l0cVar = q2c.a;
+        if (d != '>') {
+            if (d != 65535) {
+                return;
+            }
+            a0cVar.j();
+            a0cVar.c = l0cVar;
+            return;
+        }
+        a0cVar.j();
+        a0cVar.c = l0cVar;
     }
 }

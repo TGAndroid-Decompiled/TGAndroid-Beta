@@ -1,467 +1,356 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.SharedPreferences;
+import android.graphics.Paint;
 import android.graphics.Path;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.drawable.Drawable;
+import android.text.StaticLayout;
+import android.util.StateSet;
+import android.view.MotionEvent;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.CheckBoxBase;
 public final class rd2 {
-    public final a8 a;
-    public final a8 b;
-    public final a8 c;
-    public final a8 d;
-    public final a8 e;
-    public final pd2 f;
-    public final int g;
-    public m8 h;
-    public final qd2 i;
-    public long j;
-    public int k;
-    public int l;
-    public final FrameLayout m;
-    public final TextView n;
-    public boolean o;
+    public int A;
+    public boolean B;
+    public boolean C;
+    public long D;
+    public float E;
+    public boolean F;
+    public byte G = -1;
+    public float H;
+    public id0 I;
+    public Paint J;
+    public Paint K;
+    private Path L;
+    public final ld2 a;
+    public boolean b;
+    public StaticLayout c;
+    public CharSequence d;
+    public int e;
+    public int f;
+    public int g;
+    public Drawable h;
+    public int i;
+    public yz2 j;
+    public gn8 k;
+    public cm8 l;
+    public sm8 m;
+    public sm8 n;
+    public int o;
+    public int p;
+    public int q;
+    public float r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public boolean w;
+    public boolean x;
+    public long y;
+    public String z;
 
-    public rd2(Context context, int i, xn8 xn8Var, boolean z, final qd2 qd2Var, atb atbVar) {
-        int i2;
-        this.g = i;
-        this.i = qd2Var;
-        if (z) {
-            i2 = 2131232584;
-        } else {
-            i2 = 0;
-        }
-        ?? actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(i2, 0, atbVar, context);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.U = new Path();
-        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setFitItems(true);
-        if (xn8Var != null) {
-            a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232065, ue6.M0(2131753741, null), false, atbVar);
-            this.a = c;
-            c.setOnClickListener(new h70(xn8Var, (byte) 1));
-        }
-        a8 c2 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232411, ue6.M0(2131744990, null), false, atbVar);
-        this.b = c2;
-        c2.setOnClickListener(new View.OnClickListener(this) {
-            public final rd2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r3;
-                qd2 qd2Var2 = qd2Var;
-                rd2 rd2Var = this.b;
-                switch (b) {
-                    case 0:
-                        rd2Var.a();
-                        qd2Var2.r();
-                        return;
-                    case 1:
-                        rd2Var.a();
-                        qd2Var2.s(rd2Var.l);
-                        return;
-                    case 2:
-                        rd2Var.a();
-                        qd2Var2.s(rd2Var.k);
-                        return;
-                    case 3:
-                        rd2Var.a();
-                        qd2Var2.o();
-                        return;
-                    case 4:
-                        rd2Var.a();
-                        gl.d3(new od2(qd2Var2, (byte) 0));
-                        return;
-                    default:
-                        qd2Var2.h();
-                        rd2Var.a();
-                        return;
-                }
-            }
-        });
-        a8 c3 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232265, ue6.M0(2131748054, null), false, atbVar);
-        this.d = c3;
-        c3.setOnClickListener(new View.OnClickListener(this) {
-            public final rd2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r3;
-                qd2 qd2Var2 = qd2Var;
-                rd2 rd2Var = this.b;
-                switch (b) {
-                    case 0:
-                        rd2Var.a();
-                        qd2Var2.r();
-                        return;
-                    case 1:
-                        rd2Var.a();
-                        qd2Var2.s(rd2Var.l);
-                        return;
-                    case 2:
-                        rd2Var.a();
-                        qd2Var2.s(rd2Var.k);
-                        return;
-                    case 3:
-                        rd2Var.a();
-                        qd2Var2.o();
-                        return;
-                    case 4:
-                        rd2Var.a();
-                        gl.d3(new od2(qd2Var2, (byte) 0));
-                        return;
-                    default:
-                        qd2Var2.h();
-                        rd2Var.a();
-                        return;
-                }
-            }
-        });
-        a8 c4 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232265, ue6.M0(2131748054, null), false, atbVar);
-        this.e = c4;
-        c4.setOnClickListener(new View.OnClickListener(this) {
-            public final rd2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r3;
-                qd2 qd2Var2 = qd2Var;
-                rd2 rd2Var = this.b;
-                switch (b) {
-                    case 0:
-                        rd2Var.a();
-                        qd2Var2.r();
-                        return;
-                    case 1:
-                        rd2Var.a();
-                        qd2Var2.s(rd2Var.l);
-                        return;
-                    case 2:
-                        rd2Var.a();
-                        qd2Var2.s(rd2Var.k);
-                        return;
-                    case 3:
-                        rd2Var.a();
-                        qd2Var2.o();
-                        return;
-                    case 4:
-                        rd2Var.a();
-                        gl.d3(new od2(qd2Var2, (byte) 0));
-                        return;
-                    default:
-                        qd2Var2.h();
-                        rd2Var.a();
-                        return;
-                }
-            }
-        });
-        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232266, ue6.M0(2131748051, null), false, atbVar).setOnClickListener(new nd2(this, context, atbVar, i, qd2Var, (byte) 0));
-        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232114, ue6.M0(2131747631, null), false, atbVar).setOnClickListener(new View.OnClickListener(this) {
-            public final rd2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r3;
-                qd2 qd2Var2 = qd2Var;
-                rd2 rd2Var = this.b;
-                switch (b) {
-                    case 0:
-                        rd2Var.a();
-                        qd2Var2.r();
-                        return;
-                    case 1:
-                        rd2Var.a();
-                        qd2Var2.s(rd2Var.l);
-                        return;
-                    case 2:
-                        rd2Var.a();
-                        qd2Var2.s(rd2Var.k);
-                        return;
-                    case 3:
-                        rd2Var.a();
-                        qd2Var2.o();
-                        return;
-                    case 4:
-                        rd2Var.a();
-                        gl.d3(new od2(qd2Var2, (byte) 0));
-                        return;
-                    default:
-                        qd2Var2.h();
-                        rd2Var.a();
-                        return;
-                }
-            }
-        });
-        a8 c5 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, "", false, atbVar);
-        this.c = c5;
-        c5.setOnClickListener(new View.OnClickListener(this) {
-            public final rd2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r3;
-                qd2 qd2Var2 = qd2Var;
-                rd2 rd2Var = this.b;
-                switch (b) {
-                    case 0:
-                        rd2Var.a();
-                        qd2Var2.r();
-                        return;
-                    case 1:
-                        rd2Var.a();
-                        qd2Var2.s(rd2Var.l);
-                        return;
-                    case 2:
-                        rd2Var.a();
-                        qd2Var2.s(rd2Var.k);
-                        return;
-                    case 3:
-                        rd2Var.a();
-                        qd2Var2.o();
-                        return;
-                    case 4:
-                        rd2Var.a();
-                        gl.d3(new od2(qd2Var2, (byte) 0));
-                        return;
-                    default:
-                        qd2Var2.h();
-                        rd2Var.a();
-                        return;
-                }
-            }
-        });
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.m = frameLayout;
-        cub.h(etb.H8, atbVar, frameLayout);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout, vxe.o(-1, 8));
-        TextView textView = new TextView(context);
-        this.n = textView;
-        textView.setPadding(gl.M(13.0f), gl.M(8.0f), gl.M(13.0f), gl.M(8.0f));
-        textView.setTextSize(1, 13.0f);
-        cub.X(textView, etb.E8, atbVar);
-        frameLayout.setTag(2131296439, 1);
-        textView.setTag(2131296439, 1);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.a(textView, vxe.o(-2, -2));
-        int i3 = etb.I5;
-        rf0 Y = etb.Y(etb.v0(i3, atbVar), 0, 6);
-        ytb M = cub.M(i3);
-        textView.setBackground(Y);
-        cub.j(textView, Y, null, M, atbVar);
-        textView.setOnClickListener(new View.OnClickListener(this) {
-            public final rd2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void onClick(View view) {
-                byte b = r3;
-                qd2 qd2Var2 = qd2Var;
-                rd2 rd2Var = this.b;
-                switch (b) {
-                    case 0:
-                        rd2Var.a();
-                        qd2Var2.r();
-                        return;
-                    case 1:
-                        rd2Var.a();
-                        qd2Var2.s(rd2Var.l);
-                        return;
-                    case 2:
-                        rd2Var.a();
-                        qd2Var2.s(rd2Var.k);
-                        return;
-                    case 3:
-                        rd2Var.a();
-                        qd2Var2.o();
-                        return;
-                    case 4:
-                        rd2Var.a();
-                        gl.d3(new od2(qd2Var2, (byte) 0));
-                        return;
-                    default:
-                        qd2Var2.h();
-                        rd2Var.a();
-                        return;
-                }
-            }
-        });
+    public rd2(ld2 ld2Var) {
+        this.a = ld2Var;
     }
 
-    public static String b(int i) {
-        StringBuilder sb = new StringBuilder();
-        int i2 = i / 86400;
-        int i3 = i - (86400 * i2);
-        int i4 = i3 / 3600;
-        int i5 = (i3 - (i4 * 3600)) / 60;
-        if (i2 != 0) {
-            sb.append(i2);
-            sb.append(ue6.M0(2131745407, null));
-        }
-        if (i4 != 0) {
-            if (sb.length() > 0) {
-                sb.append(" ");
-            }
-            sb.append(i4);
-            sb.append(ue6.M0(2131745406, null));
-        }
-        if (i5 != 0) {
-            if (sb.length() > 0) {
-                sb.append(" ");
-            }
-            sb.append(i5);
-            sb.append(ue6.M0(2131745405, null));
-        }
-        return ue6.a0("MuteForButton", null, 2131748052, sb.toString());
-    }
-
-    public static void c(a8 a8Var, int i) {
-        int w0 = etb.w0(null, i, false);
-        a8Var.c(i, i);
-        a8Var.h(0.1f, i);
-        if (a8Var.getTextView() != null && a8Var.getTextView().getCurrentTextColor() == w0) {
-            return;
-        }
-        a8Var.d(w0, w0);
-        a8Var.setSelectorColor(etb.p1(0.1f, w0));
-    }
-
-    public final void a() {
-        m8 m8Var = this.h;
-        if (m8Var != null) {
-            m8Var.d(true);
-            this.h.d(true);
-        }
-        this.i.dismiss();
-        this.j = System.currentTimeMillis();
-    }
-
-    public final void d(e eVar, View view, float f, float f2, boolean z) {
-        float measuredWidth;
-        float measuredHeight;
-        if (eVar.getFragmentView() != null) {
-            pd2 pd2Var = this.f;
-            m8 m8Var = new m8(pd2Var, -2, -2);
-            this.h = m8Var;
-            m8Var.e = true;
-            m8Var.c = (short) 220;
-            m8Var.setOutsideTouchable(true);
-            this.h.setClippingEnabled(true);
-            this.h.setAnimationStyle(2131755192);
-            this.h.setFocusable(true);
-            pd2Var.measure(View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(gl.M(1000.0f), Integer.MIN_VALUE));
-            this.h.setInputMethodMode(2);
-            this.h.getContentView().setFocusableInTouchMode(true);
-            while (view != eVar.getFragmentView()) {
-                if (view.getParent() == null) {
-                    return;
+    public static void g(int i, ArrayList arrayList, boolean z) {
+        if (z && i != 0 && !arrayList.isEmpty()) {
+            Collections.sort(arrayList, new ta((byte) 24));
+            int size = arrayList.size();
+            for (int i2 = 0; i2 < size && i > 0; i2++) {
+                kd2 kd2Var = (kd2) arrayList.get(i2);
+                int i3 = kd2Var.d;
+                if (i3 > 0) {
+                    kd2Var.d = i3 + 1;
+                    i--;
                 }
-                f += view.getX();
-                f2 += view.getY();
-                view = (View) view.getParent();
             }
-            if (z) {
-                measuredWidth = f - gl.O(8.0f);
-                measuredHeight = gl.O(16.0f);
+        }
+    }
+
+    public final boolean a(android.view.MotionEvent r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rd2.a(android.view.MotionEvent):boolean");
+    }
+
+    public final void b(boolean z) {
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        ld2 ld2Var = this.a;
+        t87 t87Var = ld2Var.T5;
+        if (t87Var != null) {
+            TLRPC.MessageMedia m1 = t87.m1(t87Var);
+            if (m1 instanceof TLRPC.TL_messageMediaPoll) {
+                TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) m1;
+                byte b = 0;
+                if (ld2Var.i7 != null) {
+                    int min = Math.min(tL_messageMediaPoll.poll.answers.size(), ld2Var.i7.length);
+                    z2 = false;
+                    for (int i = 0; i < min; i++) {
+                        CheckBoxBase checkBoxBase = ld2Var.i7[i];
+                        if (checkBoxBase != null && checkBoxBase.q) {
+                            z2 = true;
+                        }
+                    }
+                } else {
+                    z2 = false;
+                }
+                TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
+                boolean z5 = ld2Var.Z4;
+                if (!z5 && !ld2Var.a5 && this.w && pollResults != null && pollResults.total_voters != 0 && tL_messageMediaPoll.poll.creator) {
+                    z3 = true;
+                } else {
+                    z3 = false;
+                }
+                if (!z5 && !ld2Var.a5 && !this.x) {
+                    z4 = true;
+                } else {
+                    z4 = false;
+                }
+                TLRPC.Poll poll = tL_messageMediaPoll.poll;
+                boolean z6 = poll.public_voters;
+                CharSequence charSequence = null;
+                if (this.t) {
+                    charSequence = pf6.M0(2131746891, null);
+                    b = 84;
+                } else if (z3 && (!poll.multiple_choice || !z4 || !z2)) {
+                    if (!z6) {
+                        if (t87Var.M0) {
+                            charSequence = ol.G2(pf6.M0(2131746825, null), false, -ol.M(2.6666667f), 0.0f, 1.0f, 2131232249);
+                            b = 82;
+                        } else {
+                            charSequence = ol.E2(pf6.G(pollResults.total_voters, "PollViewVotesAsAdmin", new Object[0]), false);
+                            b = 81;
+                        }
+                    } else {
+                        charSequence = pf6.a0(null, null, 2131746819, Integer.valueOf(pollResults.total_voters));
+                        b = 80;
+                    }
+                } else if (poll.multiple_choice && z4) {
+                    charSequence = pf6.M0(2131746870, null);
+                    b = 83;
+                } else if (!ld2Var.m6 && z6 && ((z5 && (!this.v || this.w)) || (ld2Var.a5 && pollResults.total_voters != 0))) {
+                    charSequence = pf6.a0(null, null, 2131746819, Integer.valueOf(pollResults.total_voters));
+                    b = 80;
+                }
+                if (b != 0) {
+                    if (this.k == null) {
+                        gn8 gn8Var = new gn8(ld2Var, ld2Var.gc);
+                        this.k = gn8Var;
+                        gn8Var.setCallback(ld2Var);
+                        gn8Var.a.setCallback(ld2Var);
+                        gn8Var.d.setCallback(ld2Var);
+                    }
+                    ld2Var.z2 = charSequence;
+                    this.k.d.t(charSequence, z, true);
+                    ld2Var.u2 = true;
+                    ld2Var.y2 = b;
+                    ld2Var.y0();
+                }
+                ld2Var.c0(z);
+            }
+        }
+    }
+
+    public final boolean c(android.view.MotionEvent r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rd2.c(android.view.MotionEvent):boolean");
+    }
+
+    public final boolean d(MotionEvent motionEvent) {
+        sm8 sm8Var;
+        sm8 sm8Var2;
+        ld2 ld2Var = this.a;
+        t87 t87Var = ld2Var.T5;
+        if (t87Var != null && t87Var.D == 17 && !t87Var.n4()) {
+            int action = motionEvent.getAction();
+            int x = (int) motionEvent.getX();
+            int P1 = (int) ld2Var.P1(motionEvent);
+            sm8 sm8Var3 = this.m;
+            if (sm8Var3 != null) {
+                if (sm8Var3.Y && sm8Var3.a.f && sm8Var3.L.e(x - sm8Var3.M, P1 - sm8Var3.N, action)) {
+                    if (action == 0) {
+                        ld2Var.getParent().requestDisallowInterceptTouchEvent(true);
+                    }
+                    ld2Var.g1 = true;
+                    ld2Var.invalidate();
+                    return true;
+                }
+                sm8 sm8Var4 = this.m;
+                if ((sm8Var4.Y || sm8Var4.X) && sm8Var4.k(x, P1, action)) {
+                    ld2Var.g1 = true;
+                    ld2Var.invalidate();
+                    return true;
+                }
+            }
+            if (ld2Var.T5.L0 && (sm8Var2 = this.n) != null) {
+                if (sm8Var2.Y && sm8Var2.a.f && sm8Var2.L.e(x - sm8Var2.M, P1 - sm8Var2.N, action)) {
+                    if (action == 0) {
+                        ld2Var.getParent().requestDisallowInterceptTouchEvent(true);
+                    }
+                    ld2Var.g1 = true;
+                    ld2Var.invalidate();
+                    return true;
+                }
+                sm8 sm8Var5 = this.n;
+                if ((sm8Var5.Y || sm8Var5.X) && sm8Var5.k(x, P1, action)) {
+                    ld2Var.g1 = true;
+                    ld2Var.invalidate();
+                    return true;
+                }
+            }
+            if (action == 0) {
+                this.G = (byte) -1;
+                sm8 sm8Var6 = this.m;
+                if (sm8Var6 != null && sm8Var6.T && sm8Var6.getBounds().contains(x, P1)) {
+                    this.G = (byte) -2;
+                    ld2Var.invalidate();
+                    return true;
+                } else if (ld2Var.T5.L0 && (sm8Var = this.n) != null && sm8Var.T && sm8Var.getBounds().contains(x, P1)) {
+                    this.G = (byte) -3;
+                    ld2Var.invalidate();
+                    return true;
+                }
+            } else if (action == 2) {
+                if (this.G != -1) {
+                    return true;
+                }
+            } else if (action == 1 && this.G != -1) {
+                ld2Var.playSoundEffect(0);
+                byte b = this.G;
+                if (b == -2) {
+                    sm8 sm8Var7 = this.m;
+                    ImageReceiver imageReceiver = sm8Var7.b;
+                    TLRPC.MessageMedia messageMedia = sm8Var7.U;
+                    fd2 fd2Var = ld2Var.ib;
+                    if (fd2Var != null) {
+                        fd2Var.p(ld2Var, null, messageMedia, -2);
+                    }
+                } else if (b == -3) {
+                    sm8 sm8Var8 = this.n;
+                    ImageReceiver imageReceiver2 = sm8Var8.b;
+                    TLRPC.MessageMedia messageMedia2 = sm8Var8.U;
+                    fd2 fd2Var2 = ld2Var.ib;
+                    if (fd2Var2 != null) {
+                        fd2Var2.p(ld2Var, null, messageMedia2, -3);
+                    }
+                }
+                this.G = (byte) -1;
+                ld2Var.invalidate();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final void e(int r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rd2.e(int):void");
+    }
+
+    public final void f(android.graphics.Canvas r65) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rd2.f(android.graphics.Canvas):void");
+    }
+
+    public final void h() {
+        ArrayList arrayList = this.a.T4;
+        if (arrayList != null) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                ((kd2) arrayList.get(i)).w.setState(StateSet.NOTHING);
+            }
+        }
+        cm8 cm8Var = this.l;
+        if (cm8Var != null) {
+            cm8Var.a.setState(StateSet.NOTHING);
+        }
+    }
+
+    public final void i(defpackage.t87 r58, boolean r59) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rd2.i(t87, boolean):void");
+    }
+
+    public final void j(long j) {
+        id0 id0Var;
+        t87 t87Var;
+        float f;
+        ld2 ld2Var = this.a;
+        ArrayList arrayList = ld2Var.T4;
+        if (ld2Var.c5) {
+            int i = 360;
+            this.E = ((((float) (360 * j)) / 2000.0f) + this.E) - (((int) (f / 360.0f)) * 360);
+            float f2 = ld2Var.k5 + ((float) j);
+            ld2Var.k5 = f2;
+            if (f2 >= 500.0f) {
+                ld2Var.k5 = 500.0f;
+                f2 = 500.0f;
+            }
+            if (ld2Var.j5) {
+                ld2Var.h5 = (ol.G.getInterpolation(f2 / 500.0f) * 266.0f) + 4.0f;
             } else {
-                measuredWidth = f - (pd2Var.getMeasuredWidth() / 2.0f);
-                measuredHeight = pd2Var.getMeasuredHeight() / 2.0f;
+                if (!ld2Var.i5) {
+                    i = 270;
+                }
+                ld2Var.h5 = 4.0f - ((1.0f - ol.F.getInterpolation(f2 / 500.0f)) * i);
             }
-            this.h.showAtLocation(eVar.getFragmentView(), 0, (int) measuredWidth, (int) (f2 - measuredHeight));
-            this.h.b();
-        }
-    }
-
-    public final void e(long j, long j2, HashSet hashSet) {
-        int i;
-        int i2;
-        int i3;
-        if (System.currentTimeMillis() - this.j < 200) {
-            gl.d3(new x30(this, j, j2, hashSet, (byte) 1));
-            return;
-        }
-        int i4 = this.g;
-        boolean p2 = fg7.s1(i4).p2(j, j2, null);
-        a8 a8Var = this.c;
-        a8 a8Var2 = this.b;
-        if (p2) {
-            a8Var.j(ue6.M0(2131743490, null), 2131232420, null);
-            i = etb.x6;
-            a8Var2.setVisibility(8);
-        } else {
-            a8Var.j(ue6.M0(2131748049, null), 2131232264, null);
-            int i5 = etb.q7;
-            a8Var2.setVisibility(0);
-            if (fg7.s1(i4).q2(j, j2)) {
-                a8Var2.j(ue6.M0(2131744992, null), 2131232410, null);
-            } else {
-                a8Var2.j(ue6.M0(2131744990, null), 2131232411, null);
+            if (ld2Var.k5 == 500.0f) {
+                boolean z = ld2Var.j5;
+                if (z) {
+                    this.E += 270.0f;
+                    ld2Var.h5 = -266.0f;
+                }
+                ld2Var.j5 = !z;
+                if (ld2Var.i5) {
+                    ld2Var.i5 = false;
+                }
+                ld2Var.k5 = 0.0f;
             }
-            i = i5;
+            ld2Var.invalidate();
         }
-        if (this.o) {
-            this.a.setVisibility(8);
-        }
-        if (!p2 && !this.o) {
-            SharedPreferences sharedPreferences = fg7.s1(i4).X3;
-            i3 = sharedPreferences.getInt("last_selected_mute_until_time", 0);
-            i2 = sharedPreferences.getInt("last_selected_mute_until_time2", 0);
+        if (ld2Var.u5 && ((t87Var = ld2Var.T5) == null || !t87Var.L0)) {
+            float f3 = ld2Var.v5;
+            if (f3 < 1.0f) {
+                float f4 = (((float) j) / 180.0f) + f3;
+                ld2Var.v5 = f4;
+                if (f4 > 1.0f) {
+                    ld2Var.v5 = 1.0f;
+                }
+                ld2Var.invalidate();
+            }
         } else {
-            i2 = 0;
-            i3 = 0;
+            float f5 = ld2Var.v5;
+            if (f5 > 0.0f) {
+                float f6 = f5 - (((float) j) / 180.0f);
+                ld2Var.v5 = f6;
+                if (f6 < 0.0f) {
+                    ld2Var.v5 = 0.0f;
+                }
+                ld2Var.invalidate();
+            }
         }
-        a8 a8Var3 = this.d;
-        if (i3 != 0) {
-            this.l = i3;
-            a8Var3.setVisibility(0);
-            a8Var3.getImageView().setImageDrawable(wxb.a(i3));
-            a8Var3.setText(b(i3));
-        } else {
-            a8Var3.setVisibility(8);
+        if (this.B) {
+            float f7 = ld2Var.U4 + ((float) j);
+            ld2Var.U4 = f7;
+            if (f7 >= 300.0f) {
+                ld2Var.U4 = 300.0f;
+                f7 = 300.0f;
+            }
+            float interpolation = ol.F.getInterpolation(f7 / 300.0f);
+            this.r = interpolation;
+            if (interpolation >= 1.0f) {
+                this.r = 1.0f;
+                this.B = false;
+                this.C = false;
+                ld2Var.c5 = false;
+                if (ld2Var.e5 && ld2Var.f5 && (id0Var = this.I) != null) {
+                    id0Var.d(null, false);
+                }
+                ld2Var.e5 = false;
+                int size = arrayList.size();
+                for (int i2 = 0; i2 < size; i2++) {
+                    ((kd2) arrayList.get(i2)).k = false;
+                }
+            }
+            ld2Var.invalidate();
         }
-        a8 a8Var4 = this.e;
-        if (i2 != 0) {
-            this.k = i2;
-            a8Var4.setVisibility(0);
-            a8Var4.getImageView().setImageDrawable(wxb.a(i2));
-            a8Var4.setText(b(i2));
-        } else {
-            a8Var4.setVisibility(8);
-        }
-        c(a8Var, i);
-        FrameLayout frameLayout = this.m;
-        TextView textView = this.n;
-        if (hashSet != null && !hashSet.isEmpty()) {
-            frameLayout.setVisibility(0);
-            textView.setVisibility(0);
-            textView.setText(gl.O2(ue6.G(hashSet.size(), "TopicNotificationsExceptions", new Object[0]), etb.n6, 1, null, null));
-            return;
-        }
-        frameLayout.setVisibility(8);
-        textView.setVisibility(8);
     }
 }

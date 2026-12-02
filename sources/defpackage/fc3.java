@@ -1,10 +1,4 @@
 package defpackage;
-
-import android.content.pm.PackageManager;
-import android.content.pm.Signature;
-public final class fc3 extends nge {
-    @Override
-    public final Signature[] i(PackageManager packageManager, String str) {
-        return packageManager.getPackageInfo(str, 64).signatures;
-    }
+public final class fc3 {
+    public final ic3 a;
 }

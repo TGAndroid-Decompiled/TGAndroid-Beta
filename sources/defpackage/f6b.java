@@ -1,46 +1,38 @@
 package defpackage;
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.view.View;
-public final class f6b {
-    public final qm4 a;
-    public r76 b;
-    public final int c;
-    public final g6b d;
+import java.nio.ByteBuffer;
+public final class f6b extends ij2 {
+    public static final gj4 h;
+    public static final gj4 n;
+    public long[] f;
 
-    public f6b(g6b g6bVar, int i) {
-        this.d = g6bVar;
-        this.c = i;
-        ?? view = new View(g6bVar.getContext());
-        view.c = true;
-        TextPaint textPaint = new TextPaint(1);
-        view.e = textPaint;
-        view.f = new Paint(1);
-        Paint paint = new Paint(1);
-        view.h = paint;
-        Paint paint2 = new Paint(1);
-        view.n = paint2;
-        view.x = gl.M(35.0f);
-        view.y = gl.M(22.0f);
-        view.E = gl.M(8.0f);
-        view.F = gl.M(3.5f);
-        view.G = new RectF();
-        view.H = 0.0f;
-        textPaint.setTextSize(gl.M(14.0f));
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.setTypeface(Typeface.create("sans-serif-medium", 0));
-        paint.setStrokeWidth(gl.O(1.5f));
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint2.setStyle(style);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setStrokeWidth(gl.M(2.0f));
-        this.a = view;
-        view.setPadding(gl.M(16.0f), 0, gl.M(16.0f), 0);
-        g6bVar.h.addView(view);
-        g6bVar.n.add(this);
+    static {
+        va4 va4Var = new va4(f6b.class, "StaticChunkOffsetBox.java");
+        h = va4Var.e(va4Var.d("getChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "", "", "[J"));
+        n = va4Var.e(va4Var.d("setChunkOffsets", "com.coremedia.iso.boxes.StaticChunkOffsetBox", "[J", "chunkOffsets", "void"));
+    }
+
+    @Override
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = f2e.a(vwe.g(byteBuffer));
+        this.f = new long[a];
+        for (int i = 0; i < a; i++) {
+            this.f[i] = vwe.g(byteBuffer);
+        }
+    }
+
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.f.length);
+        for (long j : this.f) {
+            byteBuffer.putInt((int) j);
+        }
+    }
+
+    @Override
+    public final long getContentSize() {
+        return (this.f.length << 2) + 8;
     }
 }

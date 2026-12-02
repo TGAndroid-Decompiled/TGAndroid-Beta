@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class ekf {
+public final class ekf extends cqf {
 }

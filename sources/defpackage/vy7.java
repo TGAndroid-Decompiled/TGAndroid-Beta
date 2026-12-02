@@ -1,87 +1,125 @@
 package defpackage;
 
-import android.content.ContentResolver;
-import android.net.Uri;
-import android.util.Log;
-import java.util.HashMap;
-public final class vy7 implements gu3, sid {
-    public final byte a = 0;
-    public String b;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class vy7 extends e {
+    public final CharSequence a;
+    public final ArrayList b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public of7 f;
+    public sp7 h;
+    public qfc n;
+    public boolean r;
 
-    public vy7(String str) {
-        this.b = str;
+    public vy7(CharSequence charSequence, ArrayList arrayList, int i, int i2, int i3) {
+        super(null);
+        this.a = charSequence;
+        this.b = arrayList;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.r = !arrayList.isEmpty();
     }
 
-    @Override
-    public final int a(int i) {
-        return -1;
-    }
-
-    @Override
-    public final boolean b(int i) {
-        return false;
-    }
-
-    @Override
-    public final char charAt(int i) {
-        return this.b.charAt(i);
-    }
-
-    @Override
-    public final int length() {
-        return this.b.length();
-    }
-
-    @Override
-    public final CharSequence subSequence(int i, int i2) {
-        return this.b.subSequence(i, i2);
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                return this.b;
-            default:
-                return super.toString();
+    public final boolean Z() {
+        ArrayList arrayList = this.b;
+        if (arrayList.size() != 1 || ((sy7) arrayList.get(0)).a != 0 || ((sy7) arrayList.get(0)).b != 1439) {
+            return false;
         }
+        return true;
+    }
+
+    public final boolean a0() {
+        ArrayList arrayList = this.b;
+        if (arrayList.size() >= this.e) {
+            return false;
+        }
+        if (!arrayList.isEmpty() && !Z() && ((sy7) z00.g(1, arrayList)).b >= Math.min(1438, this.d - 2)) {
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final Object zzp() {
-        Object obj;
-        boolean z;
-        String str = this.b;
-        ContentResolver contentResolver = sgd.g.getContentResolver();
-        Uri uri = yrf.a;
-        synchronized (yrf.class) {
-            yrf.c(contentResolver);
-            obj = yrf.k;
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231246);
+        this.simpleActionBar.setTitle(this.a);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new yv5(this, (byte) 15));
+        FrameLayout frameLayout = new FrameLayout(context);
+        qfc qfcVar = new qfc(this, new zw4(this, (byte) 25), new aq6(this, (byte) 24), null);
+        this.n = qfcVar;
+        qfcVar.y1();
+        this.n.setSectionsDrawBackground(true);
+        frameLayout.addView(this.n, tye.c(-1.0f, -1));
+        this.fragmentView = frameLayout;
+        return frameLayout;
+    }
+
+    @Override
+    public final mc9 getListViewForSimpleGlass() {
+        return this.n;
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final void onBecomeFullyHidden() {
+        sp7 sp7Var = this.h;
+        if (sp7Var != null) {
+            sp7Var.run();
         }
-        HashMap hashMap = yrf.g;
-        Boolean bool = Boolean.FALSE;
-        Boolean bool2 = (Boolean) yrf.a(hashMap, str, bool);
-        if (bool2 != null) {
-            z = bool2.booleanValue();
-        } else {
-            String b = yrf.b(contentResolver, str);
-            boolean z2 = false;
-            if (b != null && !b.equals("")) {
-                if (yrf.c.matcher(b).matches()) {
-                    bool = Boolean.TRUE;
-                    z2 = true;
-                } else if (!yrf.d.matcher(b).matches()) {
-                    Log.w("Gservices", m00.j("attempt to read gservices key ", str, " (value \"", b, "\") as boolean"));
+        super.onBecomeFullyHidden();
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        if (!this.r) {
+            ArrayList arrayList = this.b;
+            if (!arrayList.isEmpty()) {
+                arrayList.clear();
+                of7 of7Var = this.f;
+                if (of7Var != null) {
+                    of7Var.run();
                 }
-                yrf.e(obj, hashMap, str, bool);
-                z = z2;
             }
-            bool = bool2;
-            yrf.e(obj, hashMap, str, bool);
-            z = z2;
         }
-        return Boolean.valueOf(z);
     }
 
-    public vy7() {
+    @Override
+    public final void onThemeColorsChanged() {
+        int i;
+        super.onThemeColorsChanged();
+        try {
+            if (this.n != null) {
+                for (int i2 = 0; i2 < this.n.getChildCount(); i2++) {
+                    View childAt = this.n.getChildAt(i2);
+                    if ((childAt instanceof uqb) && ((uqb) childAt).b == -1) {
+                        if (this.r) {
+                            i = xtb.f6;
+                        } else {
+                            i = xtb.e6;
+                        }
+                        vub.h(i, null, childAt);
+                    }
+                }
+            }
+        } catch (Exception e) {
+            ve4.g(e, true);
+        }
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

@@ -1,230 +1,108 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.WallpapersListActivity;
-public final class t1d extends tb9 {
-    public vyc E;
-    public final WallpapersListActivity F;
-    public final Context c;
-    public final ArrayList d = new ArrayList();
-    public final HashMap e = new HashMap();
-    public boolean f = true;
-    public String h;
-    public String n;
-    public String r;
-    public int s;
-    public int w;
-    public boolean x;
-    public String y;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.graphics.Matrix;
+import android.graphics.RectF;
+import org.telegram.messenger.Utilities;
+public final class t1d {
+    public float f;
+    public float g;
+    public Bitmap h;
+    public boolean i;
+    public int j;
+    public Bitmap k;
+    public int l;
+    public float m;
+    public int a = 255;
+    public final RectF b = new RectF();
+    public final Matrix c = new Matrix();
+    public final Matrix d = new Matrix();
+    public float e = 1.0f;
+    public final b2d n = new b2d((byte) 1);
+    public final c2d o = new Object();
+    public final b2d p = new b2d((byte) 0);
+    public final jpb q = new jpb((byte) 4);
 
-    public t1d(WallpapersListActivity wallpapersListActivity, Context context) {
-        this.F = wallpapersListActivity;
-        this.c = context;
-    }
-
-    @Override
-    public final boolean D(zc9 zc9Var) {
-        if (zc9Var.f != 2) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void E(String str, boolean z) {
-        int i;
-        if (str != null && this.n != null) {
-            str = rw6.p(this.n, " ", str, new StringBuilder("#color"));
-        }
-        vyc vycVar = this.E;
-        if (vycVar != null) {
-            gl.r(vycVar);
-            this.E = null;
-        }
-        boolean isEmpty = TextUtils.isEmpty(str);
-        HashMap hashMap = this.e;
-        ArrayList arrayList = this.d;
-        WallpapersListActivity wallpapersListActivity = this.F;
-        if (isEmpty) {
-            arrayList.clear();
-            hashMap.clear();
-            this.f = true;
-            this.h = null;
-            if (this.s != 0) {
-                i = ((e) wallpapersListActivity).currentAccount;
-                ConnectionsManager.getInstance(i).cancelRequest(this.s, true);
-                this.s = 0;
+    public final Bitmap a() {
+        Bitmap bitmap = this.h;
+        float f = this.m;
+        b2d b2dVar = this.p;
+        djc djcVar = b2dVar.a;
+        int round = Math.round(65535.0f * f);
+        if (b2dVar.c == null || djcVar.c(bitmap) || round != b2dVar.b) {
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            Bitmap bitmap2 = b2dVar.c;
+            if (bitmap2 == null || bitmap2.getWidth() != width || b2dVar.c.getHeight() != height) {
+                Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+                b2dVar.c = createBitmap;
+                createBitmap.setHasAlpha(false);
             }
-            wallpapersListActivity.L.c();
-        } else {
-            wallpapersListActivity.L.b();
-            if (z) {
-                arrayList.clear();
-                hashMap.clear();
-                this.f = true;
-                F(str, "", true);
-                this.h = str;
-                f();
-            } else {
-                vyc vycVar2 = new vyc(this, str, (byte) 3);
-                this.E = vycVar2;
-                gl.e3(vycVar2, 500L);
-            }
+            Utilities.applyMultiply(bitmap, b2dVar.c, f);
+            djcVar.f(bitmap);
+            b2dVar.b = round;
         }
-        f();
+        return b2dVar.c;
     }
 
-    public final void F(String str, String str2, boolean z) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10 = this.s;
-        WallpapersListActivity wallpapersListActivity = this.F;
-        if (i10 != 0) {
-            i9 = ((e) wallpapersListActivity).currentAccount;
-            ConnectionsManager.getInstance(i9).cancelRequest(this.s, true);
-            this.s = 0;
-        }
-        this.y = str;
-        i = ((e) wallpapersListActivity).currentAccount;
-        fg7 s1 = fg7.s1(i);
-        i2 = ((e) wallpapersListActivity).currentAccount;
-        TLObject c2 = s1.c2(fg7.s1(i2).q3);
-        if (!(c2 instanceof TLRPC.User)) {
-            if (z && !this.x) {
-                this.x = true;
-                TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
-                i7 = ((e) wallpapersListActivity).currentAccount;
-                tL_contacts_resolveUsername.username = fg7.s1(i7).q3;
-                i8 = ((e) wallpapersListActivity).currentAccount;
-                ConnectionsManager.getInstance(i8).sendRequest(tL_contacts_resolveUsername, new su9(this, (byte) 26));
-                return;
-            }
-            return;
-        }
-        TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
-        tL_messages_getInlineBotResults.query = m00.i("#wallpaper ", str);
-        i3 = ((e) wallpapersListActivity).currentAccount;
-        tL_messages_getInlineBotResults.bot = fg7.s1(i3).q1((TLRPC.User) c2);
-        tL_messages_getInlineBotResults.offset = str2;
-        tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
-        int i11 = this.w + 1;
-        this.w = i11;
-        i4 = ((e) wallpapersListActivity).currentAccount;
-        this.s = ConnectionsManager.getInstance(i4).sendRequest(tL_messages_getInlineBotResults, new w22(this, i11, (byte) 10));
-        i5 = ((e) wallpapersListActivity).currentAccount;
-        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i5);
-        int i12 = this.s;
-        i6 = ((e) wallpapersListActivity).classGuid;
-        connectionsManager.bindRequestToGuid(i12, i6);
-    }
-
-    @Override
     public final int b() {
-        if (TextUtils.isEmpty(this.h)) {
-            return 2;
-        }
-        return (int) Math.ceil(this.d.size() / this.F.O);
+        int i = this.j;
+        float f = this.m;
+        return Color.rgb((int) Math.floor((Color.red(i) * f) + 0.5f), (int) Math.floor((Color.green(i) * f) + 0.5f), (int) Math.floor((Color.blue(i) * f) + 0.5f));
     }
 
-    @Override
-    public final int d(int i) {
-        if (TextUtils.isEmpty(this.h)) {
-            if (i == 0) {
-                return 2;
+    public final Bitmap c() {
+        Bitmap bitmap = this.k;
+        jpb jpbVar = this.q;
+        djc djcVar = (djc) jpbVar.b;
+        if (((Bitmap) jpbVar.c) == null || djcVar.c(bitmap)) {
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            Bitmap bitmap2 = (Bitmap) jpbVar.c;
+            if (bitmap2 == null || bitmap2.getWidth() != width || ((Bitmap) jpbVar.c).getHeight() != height) {
+                jpbVar.c = Bitmap.createBitmap(width, height, Bitmap.Config.ALPHA_8);
             }
-            return 1;
+            Utilities.applyAlphaInvert(bitmap, (Bitmap) jpbVar.c, 255);
+            djcVar.f(bitmap);
         }
-        return 0;
+        return (Bitmap) jpbVar.c;
     }
 
-    @Override
-    public final void t(zc9 zc9Var, int i) {
-        boolean z;
-        Object obj;
-        int i2 = zc9Var.f;
-        View view = zc9Var.a;
-        if (i2 != 0) {
-            if (i2 == 2) {
-                ((m85) view).setText(ue6.M0(2131745530, null));
-                return;
+    public final Bitmap d() {
+        Bitmap bitmap = this.h;
+        int i = this.l;
+        b2d b2dVar = this.n;
+        djc djcVar = b2dVar.a;
+        if (b2dVar.c == null || djcVar.c(bitmap) || i != b2dVar.b) {
+            Bitmap bitmap2 = b2dVar.c;
+            if (bitmap2 == null || bitmap2.getWidth() != bitmap.getWidth() || b2dVar.c.getHeight() != bitmap.getHeight()) {
+                b2dVar.c = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
             }
-            return;
+            Utilities.applySoftLight(bitmap, b2dVar.c, i);
+            djcVar.f(bitmap);
+            b2dVar.b = i;
         }
-        v0d v0dVar = (v0d) view;
-        WallpapersListActivity wallpapersListActivity = this.F;
-        int i3 = i * wallpapersListActivity.O;
-        ArrayList arrayList = this.d;
-        int ceil = (int) Math.ceil(arrayList.size() / wallpapersListActivity.O);
-        byte b = wallpapersListActivity.O;
-        boolean z2 = true;
-        if (i3 == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (i3 / b != ceil - 1) {
-            z2 = false;
-        }
-        v0dVar.d(b, z, z2);
-        for (int i4 = 0; i4 < wallpapersListActivity.O; i4++) {
-            int i5 = i3 + i4;
-            if (i5 < arrayList.size()) {
-                obj = arrayList.get(i5);
-            } else {
-                obj = null;
-            }
-            v0dVar.e(obj, wallpapersListActivity.r ? 1 : 0, i4, "");
-        }
+        return b2dVar.c;
     }
 
-    @Override
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        FrameLayout g32Var;
-        Context context = this.c;
-        if (i != 0) {
-            g32Var = null;
-            if (i != 1) {
-                if (i == 2) {
-                    g32Var = new m85(context, null);
-                }
-            } else {
-                ?? utbVar = new utb(context, null, (byte) 14);
-                utbVar.setItemAnimator(null);
-                utbVar.setLayoutAnimation(null);
-                yr yrVar = new yr((byte) 20);
-                utbVar.setPadding(gl.M(7.0f), 0, gl.M(7.0f), 0);
-                utbVar.setClipToPadding(false);
-                yrVar.i1(0);
-                utbVar.setLayoutManager(yrVar);
-                utbVar.setAdapter(new zx0(this, (byte) 12));
-                utbVar.setOnItemClickListener(new s1d(this, (byte) 0));
-                g32Var = utbVar;
+    public final int e() {
+        int i = this.j;
+        int i2 = this.l;
+        c2d c2dVar = this.o;
+        if (!c2dVar.f || i != c2dVar.c || i2 != c2dVar.d) {
+            if (c2dVar.a == null) {
+                Bitmap.Config config = Bitmap.Config.ARGB_8888;
+                c2dVar.a = Bitmap.createBitmap(1, 1, config);
+                c2dVar.b = Bitmap.createBitmap(1, 1, config);
             }
-        } else {
-            g32Var = new g32(this, context, (byte) 2);
-            g32Var.setTag(-33024);
+            c2dVar.a.setPixel(0, 0, i);
+            Utilities.applySoftLight(c2dVar.a, c2dVar.b, i2);
+            c2dVar.e = c2dVar.b.getPixel(0, 0) | (-16777216);
+            c2dVar.c = i;
+            c2dVar.d = i2;
+            c2dVar.f = true;
         }
-        if (i == 1) {
-            g32Var.setLayoutParams(new lc9(-1, gl.M(60.0f)));
-        } else {
-            g32Var.setLayoutParams(new lc9(-1, -2));
-        }
-        return new zc9(g32Var);
+        return c2dVar.e;
     }
 }

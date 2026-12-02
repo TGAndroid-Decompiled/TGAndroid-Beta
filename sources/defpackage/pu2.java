@@ -1,43 +1,23 @@
 package defpackage;
+
+import java.util.ArrayDeque;
 public final class pu2 {
-    public String a;
+    public final Object a;
+    public final tz0 b;
+    public vea d;
+    public fl8 e;
+    public boolean f;
+    public xxb h;
+    public d8c i;
+    public final ArrayDeque c = new ArrayDeque();
+    public fl8 g = fl8.b;
 
-    public pu2(String str) {
-        this.a = str;
-    }
-
-    public static pu2 a(n28 n28Var) {
-        String str;
-        String str2;
-        n28Var.O(2);
-        int A = n28Var.A();
-        int i = A >> 1;
-        int A2 = ((A & 1) << 5) | ((n28Var.A() >> 3) & 31);
-        if (i != 4 && i != 5 && i != 7 && i != 8) {
-            if (i == 9) {
-                str = "dvav";
-            } else if (i == 10) {
-                str = "dav1";
-            } else {
-                return null;
-            }
-        } else {
-            str = "dvhe";
-        }
-        StringBuilder sb = new StringBuilder(str);
-        String str3 = ".";
-        if (i >= 10) {
-            str2 = ".";
-        } else {
-            str2 = ".0";
-        }
-        sb.append(str2);
-        sb.append(i);
-        if (A2 < 10) {
-            str3 = ".0";
-        }
-        sb.append(str3);
-        sb.append(A2);
-        return new pu2(sb.toString());
+    public pu2(Object obj, tz0 tz0Var, vea veaVar, fl8 fl8Var, xxb xxbVar, d8c d8cVar) {
+        this.a = obj;
+        this.b = tz0Var;
+        this.d = veaVar;
+        this.e = fl8Var;
+        this.h = xxbVar;
+        this.i = d8cVar;
     }
 }

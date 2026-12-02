@@ -1,28 +1,42 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class x62 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final b72 b;
+import android.content.Context;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+public final class x62 extends r7 {
+    public final byte C0;
+    public final as7 D0;
 
-    public x62(b72 b72Var, byte b) {
-        this.a = b;
-        this.b = b72Var;
+    public x62(FrameLayout frameLayout, Context context, r6 r6Var, stb stbVar, byte b) {
+        super(context, r6Var, 0, 0, false, stbVar);
+        this.C0 = b;
+        this.D0 = (as7) frameLayout;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        b72 b72Var = this.b;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        byte b = this.C0;
+        as7 as7Var = this.D0;
         switch (b) {
             case 0:
-                b72Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b72Var.invalidate();
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((ChatAttachAlertPhotoLayout) as7Var).O.getText());
+                return;
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((sw4) as7Var).E.getText());
                 return;
             default:
-                b72Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b72Var.invalidate();
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((nwb) as7Var).h.getText());
                 return;
         }
+    }
+
+    public x62(nwb nwbVar, Context context, r6 r6Var) {
+        super(context, r6Var, 0);
+        this.C0 = (byte) 2;
+        this.D0 = nwbVar;
     }
 }

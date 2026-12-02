@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.ActionBar.ActionBarLayout;
-public final class k6 extends a44 {
+public final class k6 extends v44 {
     public final ActionBarLayout a;
 
     public k6(ActionBarLayout actionBarLayout) {

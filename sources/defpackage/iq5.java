@@ -1,402 +1,112 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class iq5 {
-    public int a;
-    public byte[] b;
-    public byte[] c;
-    public byte[] d;
-    public long e;
-    public TLRPC.TL_fileLocationToBeDeprecated f;
-    public String g;
-    public j3a h;
-    public TLRPC.Document i;
-    public long j;
-    public TLRPC.PhotoSize k;
-    public TLRPC.Photo l;
-    public byte m;
-    public TLRPC.InputPeer n;
-    public TLRPC.InputStickerSet o;
-    public byte p;
-    public int q;
-    public long r;
-    public long s;
-    public long t;
-    public String u;
-    public c3d v;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import java.util.ArrayList;
+public final class iq5 extends uq {
+    public final byte e;
+    public final cr5 f;
 
-    public static iq5 a(int i, TLRPC.Chat chat) {
-        TLRPC.ChatPhoto chatPhoto;
-        TLRPC.FileLocation fileLocation;
-        TLRPC.InputPeer tL_inputPeerChat;
-        if (chat != null && (chatPhoto = chat.photo) != null) {
-            if (i == 2) {
-                if (chatPhoto.stripped_thumb != null) {
-                    ?? obj = new Object();
-                    TLRPC.TL_photoStrippedSize tL_photoStrippedSize = new TLRPC.TL_photoStrippedSize();
-                    obj.k = tL_photoStrippedSize;
-                    tL_photoStrippedSize.type = "s";
-                    tL_photoStrippedSize.bytes = chat.photo.stripped_thumb;
-                    return obj;
-                }
-                return null;
-            }
-            if (i == 0) {
-                fileLocation = chatPhoto.photo_big;
-            } else {
-                fileLocation = chatPhoto.photo_small;
-            }
-            TLRPC.FileLocation fileLocation2 = fileLocation;
-            if (fileLocation2 != null) {
-                if (ae2.T(chat)) {
-                    if (chat.access_hash != 0) {
-                        tL_inputPeerChat = new TLRPC.TL_inputPeerChannel();
-                        tL_inputPeerChat.channel_id = chat.id;
-                        tL_inputPeerChat.access_hash = chat.access_hash;
-                    } else {
-                        return null;
-                    }
-                } else {
-                    tL_inputPeerChat = new TLRPC.TL_inputPeerChat();
-                    tL_inputPeerChat.chat_id = chat.id;
-                }
-                TLRPC.InputPeer inputPeer = tL_inputPeerChat;
-                int i2 = chat.photo.dc_id;
-                if (i2 == 0) {
-                    i2 = fileLocation2.dc_id;
-                }
-                iq5 h = h(fileLocation2, 0, null, null, inputPeer, i, i2, null, null);
-                h.s = chat.photo.photo_id;
-                return h;
-            }
-            return null;
-        }
-        return null;
+    public iq5(cr5 cr5Var) {
+        super(10485760);
+        this.e = (byte) 2;
+        this.f = cr5Var;
     }
 
-    public static iq5 b(TLRPC.Document document) {
-        if (document == null) {
-            return null;
-        }
-        ?? obj = new Object();
-        obj.i = document;
-        obj.c = document.key;
-        obj.d = document.iv;
-        obj.r = document.size;
-        return obj;
-    }
-
-    public static iq5 c(TLRPC.PhotoSize photoSize, TLRPC.Document document) {
-        if (!(photoSize instanceof TLRPC.TL_photoStrippedSize) && !(photoSize instanceof TLRPC.TL_photoPathSize)) {
-            if (photoSize != null && document != null) {
-                return h(photoSize.location, photoSize.size, null, document, null, 1, document.dc_id, null, photoSize.type);
-            }
-            return null;
-        }
-        ?? obj = new Object();
-        obj.k = photoSize;
-        return obj;
-    }
-
-    public static iq5 d(TLRPC.VideoSize videoSize, TLRPC.Document document) {
-        if (videoSize != null && document != null) {
-            iq5 h = h(videoSize.location, videoSize.size, null, document, null, 1, document.dc_id, null, videoSize.type);
-            if ("f".equals(videoSize.type)) {
-                h.p = (byte) 1;
-                return h;
-            }
-            h.p = (byte) 2;
-            return h;
-        }
-        return null;
-    }
-
-    public static iq5 e(TLRPC.FileLocation fileLocation) {
-        if (fileLocation == null) {
-            return null;
-        }
-        ?? obj = new Object();
-        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = new TLRPC.TL_fileLocationToBeDeprecated();
-        obj.f = tL_fileLocationToBeDeprecated;
-        tL_fileLocationToBeDeprecated.local_id = fileLocation.local_id;
-        tL_fileLocationToBeDeprecated.volume_id = fileLocation.volume_id;
-        tL_fileLocationToBeDeprecated.secret = fileLocation.secret;
-        tL_fileLocationToBeDeprecated.dc_id = fileLocation.dc_id;
-        return obj;
-    }
-
-    public static iq5 f(TLRPC.PhotoSize photoSize, TLObject tLObject) {
-        if (tLObject instanceof TLRPC.Photo) {
-            return i(photoSize, (TLRPC.Photo) tLObject);
-        }
-        if (tLObject instanceof TLRPC.Document) {
-            return c(photoSize, (TLRPC.Document) tLObject);
-        }
-        if (!(tLObject instanceof TLRPC.Message)) {
-            return null;
-        }
-        if (!(photoSize instanceof TLRPC.TL_photoStrippedSize) && !(photoSize instanceof TLRPC.TL_photoPathSize)) {
-            return null;
-        }
-        ?? obj = new Object();
-        obj.k = photoSize;
-        return obj;
-    }
-
-    public static iq5 g(String str) {
-        if (str == null) {
-            return null;
-        }
-        ?? obj = new Object();
-        obj.g = str;
-        return obj;
-    }
-
-    public static iq5 h(TLRPC.FileLocation fileLocation, int i, TLRPC.Photo photo, TLRPC.Document document, TLRPC.InputPeer inputPeer, int i2, int i3, TLRPC.InputStickerSet inputStickerSet, String str) {
-        if (fileLocation != null) {
-            if (photo != null || inputPeer != null || inputStickerSet != null || document != null) {
-                ?? obj = new Object();
-                obj.a = i3;
-                obj.l = photo;
-                obj.r = i;
-                obj.n = inputPeer;
-                obj.m = i2;
-                obj.o = inputStickerSet;
-                if (fileLocation instanceof TLRPC.TL_fileLocationToBeDeprecated) {
-                    obj.f = (TLRPC.TL_fileLocationToBeDeprecated) fileLocation;
-                    if (photo != null) {
-                        obj.b = photo.file_reference;
-                        obj.e = photo.access_hash;
-                        obj.s = photo.id;
-                        obj.u = str;
-                        return obj;
-                    }
-                    if (document != null) {
-                        obj.b = document.file_reference;
-                        obj.e = document.access_hash;
-                        obj.t = document.id;
-                        obj.u = str;
-                    }
-                    return obj;
-                }
-                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = new TLRPC.TL_fileLocationToBeDeprecated();
-                obj.f = tL_fileLocationToBeDeprecated;
-                tL_fileLocationToBeDeprecated.local_id = fileLocation.local_id;
-                tL_fileLocationToBeDeprecated.volume_id = fileLocation.volume_id;
-                tL_fileLocationToBeDeprecated.secret = fileLocation.secret;
-                obj.a = fileLocation.dc_id;
-                obj.b = fileLocation.file_reference;
-                obj.c = fileLocation.key;
-                obj.d = fileLocation.iv;
-                obj.e = fileLocation.secret;
-                return obj;
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public static iq5 i(TLRPC.PhotoSize photoSize, TLRPC.Photo photo) {
-        if (!(photoSize instanceof TLRPC.TL_photoStrippedSize) && !(photoSize instanceof TLRPC.TL_photoPathSize)) {
-            if (photoSize != null && photo != null) {
-                int i = photo.dc_id;
-                if (i == 0) {
-                    i = photoSize.location.dc_id;
-                }
-                return h(photoSize.location, photoSize.size, photo, null, null, 1, i, null, photoSize.type);
-            }
-            return null;
-        }
-        ?? obj = new Object();
-        obj.k = photoSize;
-        return obj;
-    }
-
-    public static iq5 j(TLRPC.VideoSize videoSize, TLRPC.Photo photo) {
-        if (videoSize != null && photo != null) {
-            iq5 h = h(videoSize.location, videoSize.size, photo, null, null, 1, photo.dc_id, null, videoSize.type);
-            h.p = (byte) 2;
-            if ((videoSize.flags & 1) != 0) {
-                h.j = (int) (videoSize.video_start_ts * 1000.0d);
-            }
-            return h;
-        }
-        return null;
-    }
-
-    public static iq5 k(TLRPC.PhotoSize photoSize, TLRPC.Document document, int i) {
-        TLRPC.InputStickerSet inputStickerSet;
-        if (!(photoSize instanceof TLRPC.TL_photoStrippedSize) && !(photoSize instanceof TLRPC.TL_photoPathSize)) {
-            if (photoSize != null && document != null) {
-                Pattern pattern = nv6.U1;
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= document.attributes.size()) {
-                        break;
-                    }
-                    TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i2);
-                    if (documentAttribute instanceof TLRPC.TL_documentAttributeSticker) {
-                        TLRPC.InputStickerSet inputStickerSet2 = documentAttribute.stickerset;
-                        if (!(inputStickerSet2 instanceof TLRPC.TL_inputStickerSetEmpty)) {
-                            inputStickerSet = inputStickerSet2;
+    @Override
+    public final void h(Object obj, Object obj2, String str) {
+        byte b = this.e;
+        cr5 cr5Var = this.f;
+        switch (b) {
+            case 0:
+                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
+                BitmapDrawable bitmapDrawable2 = (BitmapDrawable) obj2;
+                String str2 = cr5Var.F;
+                if (str2 == null || !str2.equals(str)) {
+                    Integer num = (Integer) cr5Var.a.get(str);
+                    if (num == null || num.intValue() == 0) {
+                        Bitmap bitmap = bitmapDrawable.getBitmap();
+                        if (!bitmap.isRecycled()) {
+                            ArrayList arrayList = new ArrayList();
+                            arrayList.add(bitmap);
+                            ol.y2(arrayList);
+                            return;
                         }
-                    } else {
-                        i2++;
+                        return;
                     }
+                    return;
                 }
-                inputStickerSet = null;
-                if (inputStickerSet != null) {
-                    iq5 h = h(photoSize.location, photoSize.size, null, null, null, 1, document.dc_id, inputStickerSet, photoSize.type);
-                    if (photoSize.type.equalsIgnoreCase("a")) {
-                        h.p = (byte) 1;
-                    } else if (photoSize.type.equalsIgnoreCase("v")) {
-                        h.p = (byte) 2;
+                return;
+            case 1:
+                BitmapDrawable bitmapDrawable3 = (BitmapDrawable) obj;
+                BitmapDrawable bitmapDrawable4 = (BitmapDrawable) obj2;
+                String str3 = cr5Var.F;
+                if (str3 == null || !str3.equals(str)) {
+                    Integer num2 = (Integer) cr5Var.a.get(str);
+                    if (num2 == null || num2.intValue() == 0) {
+                        Bitmap bitmap2 = bitmapDrawable3.getBitmap();
+                        if (!bitmap2.isRecycled()) {
+                            ArrayList arrayList2 = new ArrayList();
+                            arrayList2.add(bitmap2);
+                            ol.y2(arrayList2);
+                            return;
+                        }
+                        return;
                     }
-                    h.q = i;
-                    return h;
+                    return;
                 }
-            }
-            return null;
-        }
-        ?? obj = new Object();
-        obj.k = photoSize;
-        return obj;
-    }
-
-    public static defpackage.iq5 l(int r11, int r12, org.telegram.tgnet.TLRPC.User r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iq5.l(int, int, org.telegram.tgnet.TLRPC$User):iq5");
-    }
-
-    public static iq5 m(int i, int i2, TLObject tLObject) {
-        if (tLObject instanceof TLRPC.User) {
-            return l(i, i2, (TLRPC.User) tLObject);
-        }
-        if (tLObject instanceof TLRPC.Chat) {
-            return a(i2, (TLRPC.Chat) tLObject);
-        }
-        return null;
-    }
-
-    public static iq5 n(TLRPC.User user) {
-        return m(dgc.t0, 2, user);
-    }
-
-    public static iq5 o(String str) {
-        if (str == null) {
-            return null;
-        }
-        ?? obj = new Object();
-        obj.g = str;
-        obj.p = (byte) 2;
-        return obj;
-    }
-
-    public static iq5 p(c3d c3dVar) {
-        if (c3dVar == null) {
-            return null;
-        }
-        ?? obj = new Object();
-        if (c3dVar.f) {
-            obj.g = c3dVar.a;
-            return obj;
-        }
-        obj.v = c3dVar;
-        obj.r = c3dVar.d;
-        return obj;
-    }
-
-    public static java.lang.String s(java.lang.Object r4, java.lang.Object r5, java.lang.Object r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.iq5.s(java.lang.Object, java.lang.Object, java.lang.Object):java.lang.String");
-    }
-
-    public final String q(Object obj, Object obj2, boolean z) {
-        int i;
-        if (this.h != null) {
-            return this.h.b.dc_id + "_" + this.h.b.id;
-        }
-        TLRPC.PhotoSize photoSize = this.k;
-        if (!(photoSize instanceof TLRPC.TL_photoStrippedSize) && !(photoSize instanceof TLRPC.TL_photoPathSize)) {
-            if (this.f != null) {
-                return this.f.volume_id + "_" + this.f.local_id;
-            }
-            c3d c3dVar = this.v;
-            if (c3dVar != null) {
-                return Utilities.a(c3dVar.a);
-            }
-            TLRPC.Document document = this.i;
-            if (document != null) {
-                if (!z && (document instanceof qq3)) {
-                    StringBuilder sb = new StringBuilder();
-                    sb.append(this.i.dc_id);
-                    sb.append("_");
-                    sb.append(this.i.id);
-                    sb.append("_");
-                    TLRPC.ThemeSettings themeSettings = ((qq3) document).a;
-                    sb.append(etb.q0(themeSettings));
-                    sb.append("_");
-                    sb.append(themeSettings.accent_color);
-                    sb.append("_");
-                    int i2 = 0;
-                    if (themeSettings.message_colors.size() > 1) {
-                        i = themeSettings.message_colors.get(1).intValue();
-                    } else {
-                        i = 0;
+                return;
+            default:
+                BitmapDrawable bitmapDrawable5 = (BitmapDrawable) obj;
+                BitmapDrawable bitmapDrawable6 = (BitmapDrawable) obj2;
+                Integer num3 = (Integer) cr5Var.a.get(str);
+                boolean z = bitmapDrawable5 instanceof sm;
+                if (z) {
+                    cr5Var.f.remove((sm) bitmapDrawable5);
+                }
+                if (num3 == null || num3.intValue() == 0) {
+                    if (z) {
+                        ((sm) bitmapDrawable5).u();
                     }
-                    sb.append(i);
-                    sb.append("_");
-                    if (themeSettings.message_colors.size() > 0) {
-                        i2 = themeSettings.message_colors.get(0).intValue();
+                    if (bitmapDrawable5 instanceof l79) {
+                        ((l79) bitmapDrawable5).x(false);
+                        return;
                     }
-                    sb.append(i2);
-                    return sb.toString();
-                } else if (document.id != 0 && document.dc_id != 0) {
-                    return this.i.dc_id + "_" + this.i.id;
-                } else {
-                    return null;
+                    return;
                 }
-            }
-            String str = this.g;
-            if (str != null) {
-                return Utilities.a(str);
-            }
-            return null;
-        } else if (photoSize.bytes.length > 0) {
-            if (obj2 != 0) {
-                this = obj2;
-            }
-            return s(obj, this, photoSize);
-        } else {
-            return null;
+                return;
         }
     }
 
-    public final long r() {
-        int i;
-        TLRPC.PhotoSize photoSize = this.k;
-        if (photoSize != null) {
-            i = photoSize.size;
-        } else {
-            j3a j3aVar = this.h;
-            if (j3aVar != null) {
-                TLRPC.TL_secureFile tL_secureFile = j3aVar.b;
-                if (tL_secureFile != null) {
-                    return tL_secureFile.size;
+    @Override
+    public final Object o(String str, Object obj) {
+        switch (this.e) {
+            case 2:
+                BitmapDrawable bitmapDrawable = (BitmapDrawable) obj;
+                if (bitmapDrawable instanceof sm) {
+                    this.f.f.add((sm) bitmapDrawable);
                 }
-            } else {
-                TLRPC.Document document = this.i;
-                if (document != null) {
-                    return document.size;
-                }
-                c3d c3dVar = this.v;
-                if (c3dVar != null) {
-                    i = c3dVar.d;
-                }
-            }
-            return this.r;
+                return (BitmapDrawable) super.o(str, bitmapDrawable);
+            default:
+                return super.o(str, obj);
         }
-        return i;
+    }
+
+    @Override
+    public final int t(Object obj) {
+        switch (this.e) {
+            case 0:
+                return cr5.a0((BitmapDrawable) obj);
+            case 1:
+                return cr5.a0((BitmapDrawable) obj);
+            default:
+                return cr5.a0((BitmapDrawable) obj);
+        }
+    }
+
+    public iq5(cr5 cr5Var, int i, byte b) {
+        super(i);
+        this.e = b;
+        this.f = cr5Var;
     }
 }

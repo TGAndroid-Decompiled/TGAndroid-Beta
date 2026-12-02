@@ -1,43 +1,73 @@
 package defpackage;
 
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.firebase.messaging.FirebaseMessaging;
-public final class wk4 implements OnSuccessListener {
-    public final byte a;
-    public final FirebaseMessaging b;
-
-    public wk4(FirebaseMessaging firebaseMessaging, byte b) {
-        this.a = b;
-        this.b = firebaseMessaging;
+import android.content.Context;
+import android.hardware.fingerprint.FingerprintManager;
+import android.os.Build;
+import android.os.CancellationSignal;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
+public abstract class wk4 {
+    public static void a(Object obj, Object obj2, CancellationSignal cancellationSignal, vk4 vk4Var) {
+        ((FingerprintManager) obj).authenticate((FingerprintManager.CryptoObject) obj2, cancellationSignal, 0, vk4Var, null);
     }
 
-    @Override
-    public final void onSuccess(Object obj) {
-        boolean z;
-        byte b = this.a;
-        FirebaseMessaging firebaseMessaging = this.b;
-        switch (b) {
-            case 0:
-                v5c v5cVar = (v5c) obj;
-                if (firebaseMessaging.f.z() && v5cVar.g.a() != null) {
-                    synchronized (v5cVar) {
-                        z = v5cVar.f;
-                    }
-                    if (!z) {
-                        v5cVar.e(0L);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                yk2 yk2Var = (yk2) obj;
-                if (yk2Var != null) {
-                    nze.b(yk2Var.a);
-                    firebaseMessaging.e();
-                    return;
-                }
-                return;
+    public static FingerprintManager.CryptoObject b(Object obj) {
+        return ((FingerprintManager.AuthenticationResult) obj).getCryptoObject();
+    }
+
+    public static FingerprintManager c(Context context) {
+        int i = Build.VERSION.SDK_INT;
+        if (i == 23) {
+            return (FingerprintManager) context.getSystemService(FingerprintManager.class);
         }
+        if (i > 23 && context.getPackageManager().hasSystemFeature("android.hardware.fingerprint")) {
+            return (FingerprintManager) context.getSystemService(FingerprintManager.class);
+        }
+        return null;
+    }
+
+    public static boolean d(Object obj) {
+        return ((FingerprintManager) obj).hasEnrolledFingerprints();
+    }
+
+    public static boolean e(Object obj) {
+        return ((FingerprintManager) obj).isHardwareDetected();
+    }
+
+    public static no3 f(Object obj) {
+        FingerprintManager.CryptoObject cryptoObject = (FingerprintManager.CryptoObject) obj;
+        if (cryptoObject != null) {
+            if (cryptoObject.getCipher() != null) {
+                return new no3(cryptoObject.getCipher());
+            }
+            if (cryptoObject.getSignature() != null) {
+                return new no3(cryptoObject.getSignature());
+            }
+            if (cryptoObject.getMac() != null) {
+                return new no3(cryptoObject.getMac());
+            }
+            return null;
+        }
+        return null;
+    }
+
+    public static FingerprintManager.CryptoObject g(no3 no3Var) {
+        if (no3Var == null) {
+            return null;
+        }
+        Mac mac = (Mac) no3Var.d;
+        Signature signature = (Signature) no3Var.b;
+        Cipher cipher = (Cipher) no3Var.c;
+        if (cipher != null) {
+            return new FingerprintManager.CryptoObject(cipher);
+        }
+        if (signature != null) {
+            return new FingerprintManager.CryptoObject(signature);
+        }
+        if (mac == null) {
+            return null;
+        }
+        return new FingerprintManager.CryptoObject(mac);
     }
 }

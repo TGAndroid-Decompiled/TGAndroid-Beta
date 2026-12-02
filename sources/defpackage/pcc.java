@@ -1,88 +1,93 @@
 package defpackage;
 
-import android.app.Dialog;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class pcc implements Runnable {
-    public final byte a;
-    public final ucc b;
-    public final TLRPC.TL_error c;
+import android.text.Layout;
+public final class pcc {
+    public String a;
+    public int b;
+    public boolean c;
+    public int d;
+    public boolean e;
+    public float k;
+    public String l;
+    public Layout.Alignment o;
+    public Layout.Alignment p;
+    public drb r;
+    public String t;
+    public String u;
+    public String v;
+    public int f = -1;
+    public int g = -1;
+    public int h = -1;
+    public int i = -1;
+    public int j = -1;
+    public int m = -1;
+    public int n = -1;
+    public int q = -1;
+    public float s = Float.MAX_VALUE;
 
-    public pcc(ucc uccVar, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = uccVar;
-        this.c = tL_error;
-    }
-
-    @Override
-    public final void run() {
-        String G;
-        String G2;
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        ucc uccVar = this.b;
-        switch (b) {
-            case 0:
-                uccVar.B0();
-                if (tL_error == null) {
-                    uccVar.getMessagesController().v4(0L, "VALIDATE_PASSWORD");
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(uccVar.getParentActivity());
-                    alertDialog$Builder.j(ue6.M0(2131747545, null), new lcc(uccVar, (byte) 3));
-                    String M0 = ue6.M0(2131747150, null);
-                    hd hdVar = alertDialog$Builder.a;
-                    hdVar.U = M0;
-                    hdVar.S = ue6.M0(2131743573, null);
-                    Dialog showDialog = uccVar.showDialog(hdVar);
-                    if (showDialog != null) {
-                        showDialog.setCanceledOnTouchOutside(false);
-                        showDialog.setCancelable(false);
-                        return;
-                    }
-                    return;
-                } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
-                    int intValue = Utilities.z(tL_error.text).intValue();
-                    if (intValue < 60) {
-                        G = ue6.G(intValue, "Seconds", new Object[0]);
-                    } else {
-                        G = ue6.G(intValue / 60, "Minutes", new Object[0]);
-                    }
-                    uccVar.L0(ue6.M0(2131743573, null), ue6.a0("FloodWaitTime", null, 2131750638, G));
-                    return;
-                } else {
-                    uccVar.L0(ue6.M0(2131743573, null), tL_error.text);
-                    return;
-                }
-            case 1:
-                uccVar.B0();
-                if (tL_error == null) {
-                    if (uccVar.getParentActivity() != null) {
-                        uccVar.l0(new kcc(uccVar, (byte) 5));
-                        return;
-                    }
-                    return;
-                } else if (tL_error.text.startsWith("CODE_INVALID")) {
-                    uccVar.D0();
-                    return;
-                } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
-                    int intValue2 = Utilities.z(tL_error.text).intValue();
-                    if (intValue2 < 60) {
-                        G2 = ue6.G(intValue2, "Seconds", new Object[0]);
-                    } else {
-                        G2 = ue6.G(intValue2 / 60, "Minutes", new Object[0]);
-                    }
-                    uccVar.L0(ue6.M0(2131689472, null), ue6.a0("FloodWaitTime", null, 2131750638, G2));
-                    return;
-                } else {
-                    uccVar.L0(ue6.M0(2131689472, null), tL_error.text);
-                    return;
-                }
-            case 2:
-                uccVar.w0(tL_error);
-                return;
-            default:
-                uccVar.r0(tL_error);
-                return;
+    public final void a(pcc pccVar) {
+        int i;
+        Layout.Alignment alignment;
+        Layout.Alignment alignment2;
+        String str;
+        if (pccVar != null) {
+            if (!this.c && pccVar.c) {
+                this.b = pccVar.b;
+                this.c = true;
+            }
+            if (this.h == -1) {
+                this.h = pccVar.h;
+            }
+            if (this.i == -1) {
+                this.i = pccVar.i;
+            }
+            if (this.a == null && (str = pccVar.a) != null) {
+                this.a = str;
+            }
+            if (this.f == -1) {
+                this.f = pccVar.f;
+            }
+            if (this.g == -1) {
+                this.g = pccVar.g;
+            }
+            if (this.n == -1) {
+                this.n = pccVar.n;
+            }
+            if (this.o == null && (alignment2 = pccVar.o) != null) {
+                this.o = alignment2;
+            }
+            if (this.p == null && (alignment = pccVar.p) != null) {
+                this.p = alignment;
+            }
+            if (this.q == -1) {
+                this.q = pccVar.q;
+            }
+            if (this.j == -1) {
+                this.j = pccVar.j;
+                this.k = pccVar.k;
+            }
+            if (this.r == null) {
+                this.r = pccVar.r;
+            }
+            if (this.s == Float.MAX_VALUE) {
+                this.s = pccVar.s;
+            }
+            if (this.t == null) {
+                this.t = pccVar.t;
+            }
+            if (this.u == null) {
+                this.u = pccVar.u;
+            }
+            if (this.v == null) {
+                this.v = pccVar.v;
+            }
+            if (!this.e && pccVar.e) {
+                this.d = pccVar.d;
+                this.e = true;
+            }
+            if (this.m == -1 && (i = pccVar.m) != -1) {
+                this.m = i;
+            }
         }
     }
 }

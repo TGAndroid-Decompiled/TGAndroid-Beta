@@ -1,21 +1,27 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-public final class gsc extends View {
-    public wsa a;
-    public boolean b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class gsc extends AnimatorListenerAdapter {
+    public final byte a;
+    public final hsc b;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        wsa wsaVar;
-        if (!this.b && (wsaVar = this.a) != null) {
-            wsaVar.b(canvas, this);
-        }
+    public gsc(hsc hscVar, byte b) {
+        this.a = b;
+        this.b = hscVar;
     }
 
-    public void setState(boolean z) {
-        this.b = z;
-        invalidate();
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        hsc hscVar = this.b;
+        switch (b) {
+            case 0:
+                hscVar.b.setVisibility(8);
+                return;
+            default:
+                hscVar.c.setVisibility(8);
+                return;
+        }
     }
 }

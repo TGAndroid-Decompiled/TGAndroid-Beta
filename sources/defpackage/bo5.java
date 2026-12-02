@@ -1,11 +1,5 @@
 package defpackage;
 
-import android.os.IBinder;
-public final class bo5 implements co5 {
-    public IBinder a;
-
-    @Override
-    public final IBinder asBinder() {
-        return this.a;
-    }
+import android.os.IInterface;
+public interface bo5 extends IInterface {
 }

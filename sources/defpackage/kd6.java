@@ -1,16 +1,53 @@
 package defpackage;
-public final class kd6 {
-    public final yk8 a;
-    public final exb b;
-    public final y27 c;
-    public final long d;
-    public final float e;
 
-    public kd6(yk8 yk8Var, exb exbVar, y27 y27Var, long j, float f, boolean z, long j2) {
-        this.a = yk8Var;
-        this.b = exbVar;
-        this.c = y27Var;
-        this.d = j;
-        this.e = f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.TextView;
+public final class kd6 extends TextView {
+    public int a;
+    public final no3 b;
+
+    public kd6(Context context) {
+        super(context);
+        this.a = -1;
+        this.b = new no3((byte) 8);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int i = this.a;
+        if (i < 0) {
+            if (getLayout() == null) {
+                i = 0;
+            } else {
+                i = (int) getLayout().getLineWidth(0);
+            }
+            this.a = i;
+        }
+        if (i > ol.M(100.0f)) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+            super.onDraw(canvas);
+            canvas.save();
+            RectF rectF = ol.P;
+            rectF.set(getWidth() - ol.M(15.0f), 0.0f, getWidth(), getHeight());
+            this.b.r(canvas, rectF, 2, 1.0f);
+            canvas.restore();
+            canvas.restore();
+            return;
+        }
+        super.onDraw(canvas);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(ol.M(100.0f), Integer.MIN_VALUE), i2);
+    }
+
+    @Override
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(charSequence, bufferType);
+        this.a = -1;
     }
 }

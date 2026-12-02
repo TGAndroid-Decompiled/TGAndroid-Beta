@@ -1,96 +1,45 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.Toast;
-import org.telegram.ui.PhotoViewer;
-public final class cia implements View.OnClickListener {
-    public final byte a;
-    public final jja b;
+import android.graphics.Color;
+import android.opengl.GLES20;
+import java.util.HashMap;
+public final class cia {
+    public int a;
+    public HashMap b;
 
-    public cia(jja jjaVar, byte b) {
-        this.a = b;
-        this.b = jjaVar;
+    public static void a(int i, int i2) {
+        GLES20.glUniform4f(i, Color.red(i2) / 255.0f, Color.green(i2) / 255.0f, Color.blue(i2) / 255.0f, Color.alpha(i2) / 255.0f);
     }
 
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        jja jjaVar = this.b;
-        switch (b) {
-            case 0:
-                jjaVar.K0(true);
-                return;
-            case 1:
-                qh2 qh2Var = jjaVar.V1;
-                qh2Var.a(!qh2Var.a.q, true);
-                jjaVar.Q0();
-                return;
-            case 2:
-                m8 m8Var = jjaVar.A2;
-                if (m8Var != null && m8Var.isShowing()) {
-                    jjaVar.A2.d(true);
-                }
-                jjaVar.K0(false);
-                return;
-            case 3:
-                m8 m8Var2 = jjaVar.A2;
-                if (m8Var2 != null && m8Var2.isShowing()) {
-                    jjaVar.A2.d(true);
-                }
-                jjaVar.K0(true);
-                return;
-            case 4:
-                String[] strArr = jjaVar.f2;
-                if (jjaVar.L1.m() == 0) {
-                    if (jjaVar.e2 || strArr[0] != null) {
-                        jjaVar.dismiss();
-                        PhotoViewer.r0().A(true, false);
-                        if (strArr[0] == null && jjaVar.c2) {
-                            jjaVar.d2 = true;
-                            Toast.makeText(jjaVar.getContext(), ue6.M0(2131748522, null), 0).show();
-                            return;
-                        }
-                        jjaVar.getContext();
-                        jjaVar.A0();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 5:
-                String[] strArr2 = jjaVar.f2;
-                if (jjaVar.L1.m() == 0) {
-                    if (jjaVar.e2 || strArr2[0] != null) {
-                        jjaVar.dismiss();
-                        if (strArr2[0] == null && jjaVar.c2) {
-                            jjaVar.d2 = true;
-                            Toast.makeText(jjaVar.getContext(), ue6.M0(2131748522, null), 0).show();
-                            return;
-                        }
-                        jjaVar.getContext();
-                        jjaVar.A0();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                String[] strArr3 = jjaVar.f2;
-                if (jjaVar.L1.m() == 0) {
-                    if (jjaVar.e2 || strArr3[0] != null) {
-                        jjaVar.dismiss();
-                        if (strArr3[0] == null && jjaVar.c2) {
-                            jjaVar.d2 = true;
-                            Toast.makeText(jjaVar.getContext(), ue6.M0(2131748522, null), 0).show();
-                            return;
-                        }
-                        jjaVar.getContext();
-                        jjaVar.A0();
-                        return;
-                    }
-                    return;
-                }
-                return;
+    public static w59 b(int i, String str) {
+        int glCreateShader = GLES20.glCreateShader(i);
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        int[] iArr = new int[1];
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] == 0 && d21.a) {
+            ve4.d(GLES20.glGetShaderInfoLog(glCreateShader));
         }
+        int i2 = iArr[0];
+        w59 w59Var = new w59((byte) 5);
+        w59Var.b = glCreateShader;
+        w59Var.c = i2;
+        return w59Var;
+    }
+
+    public static void c(int i, int i2, int i3) {
+        if (i != 0) {
+            GLES20.glDeleteShader(i);
+        }
+        if (i2 != 0) {
+            GLES20.glDeleteShader(i2);
+        }
+        if (i3 != 0) {
+            GLES20.glDeleteProgram(i);
+        }
+    }
+
+    public final int d(String str) {
+        return ((Integer) this.b.get(str)).intValue();
     }
 }

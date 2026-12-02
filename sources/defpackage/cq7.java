@@ -1,19 +1,27 @@
 package defpackage;
-public final class cq7 extends a86 {
-    public final int I;
-    public final dq7 J;
 
-    public cq7(dq7 dq7Var, int i) {
-        super(1, false);
-        this.J = dq7Var;
-        this.I = i;
+import android.animation.ValueAnimator;
+public final class cq7 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final xq7 b;
+
+    public cq7(xq7 xq7Var, byte b) {
+        this.a = b;
+        this.b = xq7Var;
     }
 
     @Override
-    public final boolean e() {
-        if (!this.J.v3.E0(this.I) && super.e()) {
-            return true;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        xq7 xq7Var = this.b;
+        switch (b) {
+            case 0:
+                xq7Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xq7Var.x1();
+                return;
+            default:
+                xq7Var.Q0();
+                return;
         }
-        return false;
     }
 }

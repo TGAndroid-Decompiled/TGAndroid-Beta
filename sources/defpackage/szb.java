@@ -1,11 +1,6 @@
 package defpackage;
-public enum szb extends x1c {
+public final class szb extends fy5 {
     public szb() {
-        super("Data", 0);
-    }
-
-    @Override
-    public final void c(defpackage.hzb r7, defpackage.wk1 r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.szb.c(hzb, wk1):void");
+        super(6, (byte) 2);
     }
 }

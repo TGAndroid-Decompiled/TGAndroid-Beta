@@ -1,43 +1,32 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
 import org.telegram.ui.ActionBar.e;
-public final class ye implements ed {
+public final class ye implements Runnable {
     public final byte a;
-    public final String b;
-    public final e c;
+    public final pj b;
+    public final pd c;
+    public final e d;
 
-    public ye(byte b, String str, e eVar) {
+    public ye(pj pjVar, pd pdVar, e eVar, byte b) {
         this.a = b;
-        this.b = str;
-        this.c = eVar;
+        this.b = pjVar;
+        this.c = pdVar;
+        this.d = eVar;
     }
 
     @Override
-    public final void r(hd hdVar, int i) {
+    public final void run() {
         byte b = this.a;
-        e eVar = this.c;
-        String str = this.b;
+        e eVar = this.d;
+        pd pdVar = this.c;
+        pj pjVar = this.b;
         switch (b) {
             case 0:
-                try {
-                    Intent intent = new Intent("android.intent.action.VIEW", Uri.fromParts("sms", str, null));
-                    intent.putExtra("sms_body", pw2.r(eVar.getCurrentAccount()).s(1));
-                    eVar.getParentActivity().startActivityForResult(intent, 500);
-                    return;
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                    return;
-                }
+                ol.d3(new ye(pjVar, pdVar, eVar, (byte) 1));
+                return;
             default:
-                try {
-                    eVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", Uri.parse("market://details?id=" + str)), 500);
-                    return;
-                } catch (Exception e2) {
-                    zd4.g(e2, true);
-                    return;
-                }
+                qj.b0(pjVar, pdVar, eVar);
+                return;
         }
     }
 }

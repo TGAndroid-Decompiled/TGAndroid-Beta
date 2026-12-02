@@ -23,14 +23,14 @@ public final class s8 extends ViewGroup {
 
     @Override
     public final boolean drawChild(Canvas canvas, View view, long j) {
-        wn5 wn5Var;
+        ro5 ro5Var;
         switch (this.a) {
             case 2:
                 boolean drawChild = super.drawChild(canvas, view, j);
                 UsersSelectActivity usersSelectActivity = (UsersSelectActivity) this.b;
                 if (view == usersSelectActivity.d || view == usersSelectActivity.f) {
-                    wn5Var = ((e) usersSelectActivity).parentLayout;
-                    ((ActionBarLayout) wn5Var).o(canvas, usersSelectActivity.a.getMeasuredHeight());
+                    ro5Var = ((e) usersSelectActivity).parentLayout;
+                    ((ActionBarLayout) ro5Var).o(canvas, usersSelectActivity.a.getMeasuredHeight());
                 }
                 return drawChild;
             default:
@@ -66,13 +66,13 @@ public final class s8 extends ViewGroup {
                     if (b2 != 3) {
                         if (b2 != 5) {
                             if (b2 == 6) {
-                                w69 w69Var = u8Var.a;
+                                o79 o79Var = u8Var.a;
                                 if (i3 > i4) {
-                                    int measuredHeight = (i6 - w69Var.getMeasuredHeight()) / 2;
+                                    int measuredHeight = (i6 - o79Var.getMeasuredHeight()) / 2;
                                     float f3 = i5;
                                     int measuredWidth2 = ((int) ((0.5f * f3) - u8Var.a.getMeasuredWidth())) / 2;
-                                    w69 w69Var2 = u8Var.a;
-                                    w69Var2.layout(measuredWidth2, measuredHeight, w69Var2.getMeasuredWidth() + measuredWidth2, u8Var.a.getMeasuredHeight() + measuredHeight);
+                                    o79 o79Var2 = u8Var.a;
+                                    o79Var2.layout(measuredWidth2, measuredHeight, o79Var2.getMeasuredWidth() + measuredWidth2, u8Var.a.getMeasuredHeight() + measuredHeight);
                                     float f4 = 0.4f * f3;
                                     int i7 = (int) f4;
                                     float f5 = i6;
@@ -82,24 +82,24 @@ public final class s8 extends ViewGroup {
                                     int i9 = (int) (0.31f * f5);
                                     TextView textView2 = u8Var.f;
                                     textView2.layout(i7, i9, textView2.getMeasuredWidth() + i7, u8Var.f.getMeasuredHeight() + i9);
-                                    int z2 = (int) pp1.z(f3 * 0.6f, u8Var.c.getMeasuredWidth(), 2.0f, f4);
+                                    int z2 = (int) cq1.z(f3 * 0.6f, u8Var.c.getMeasuredWidth(), 2.0f, f4);
                                     int i10 = (int) (f5 * 0.78f);
                                     t8 t8Var = u8Var.c;
                                     t8Var.layout(z2, i10, t8Var.getMeasuredWidth() + z2, u8Var.c.getMeasuredHeight() + i10);
                                     return;
                                 }
                                 int i11 = (int) (i6 * 0.3f);
-                                int measuredWidth3 = (i5 - w69Var.getMeasuredWidth()) / 2;
-                                w69 w69Var3 = u8Var.a;
-                                w69Var3.layout(measuredWidth3, i11, w69Var3.getMeasuredWidth() + measuredWidth3, u8Var.a.getMeasuredHeight() + i11);
-                                int v = nm9.v(24.0f, u8Var.a.getMeasuredHeight(), i11);
+                                int measuredWidth3 = (i5 - o79Var.getMeasuredWidth()) / 2;
+                                o79 o79Var3 = u8Var.a;
+                                o79Var3.layout(measuredWidth3, i11, o79Var3.getMeasuredWidth() + measuredWidth3, u8Var.a.getMeasuredHeight() + i11);
+                                int w = dn9.w(24.0f, u8Var.a.getMeasuredHeight(), i11);
                                 TextView textView3 = u8Var.e;
-                                textView3.layout(0, v, textView3.getMeasuredWidth(), u8Var.e.getMeasuredHeight() + v);
-                                int textSize = (int) (u8Var.e.getTextSize() + gl.M(16.0f) + v);
+                                textView3.layout(0, w, textView3.getMeasuredWidth(), u8Var.e.getMeasuredHeight() + w);
+                                int textSize = (int) (u8Var.e.getTextSize() + ol.M(16.0f) + w);
                                 TextView textView4 = u8Var.f;
                                 textView4.layout(0, textSize, textView4.getMeasuredWidth(), u8Var.f.getMeasuredHeight() + textSize);
                                 int measuredWidth4 = (i5 - u8Var.c.getMeasuredWidth()) / 2;
-                                int measuredHeight2 = (i6 - u8Var.c.getMeasuredHeight()) - gl.M(48.0f);
+                                int measuredHeight2 = (i6 - u8Var.c.getMeasuredHeight()) - ol.M(48.0f);
                                 t8 t8Var2 = u8Var.c;
                                 t8Var2.layout(measuredWidth4, measuredHeight2, t8Var2.getMeasuredWidth() + measuredWidth4, u8Var.c.getMeasuredHeight() + measuredHeight2);
                                 return;
@@ -107,8 +107,8 @@ public final class s8 extends ViewGroup {
                             return;
                         } else if (i3 > i4) {
                             int measuredHeight3 = (i6 - u8Var.a.getMeasuredHeight()) / 2;
-                            w69 w69Var4 = u8Var.a;
-                            w69Var4.layout(0, measuredHeight3, w69Var4.getMeasuredWidth(), u8Var.a.getMeasuredHeight() + measuredHeight3);
+                            o79 o79Var4 = u8Var.a;
+                            o79Var4.layout(0, measuredHeight3, o79Var4.getMeasuredWidth(), u8Var.a.getMeasuredHeight() + measuredHeight3);
                             float f6 = i5;
                             float f7 = 0.4f * f6;
                             int i12 = (int) f7;
@@ -117,22 +117,22 @@ public final class s8 extends ViewGroup {
                             TextView textView5 = u8Var.e;
                             textView5.layout(i12, i13, textView5.getMeasuredWidth() + i12, u8Var.e.getMeasuredHeight() + i13);
                             float f9 = f6 * 0.6f;
-                            int z3 = (int) pp1.z(f9, u8Var.h.getMeasuredWidth(), 2.0f, f7);
+                            int z3 = (int) cq1.z(f9, u8Var.h.getMeasuredWidth(), 2.0f, f7);
                             int i14 = (int) (0.25f * f8);
                             LinearLayout linearLayout = u8Var.h;
                             linearLayout.layout(z3, i14, linearLayout.getMeasuredWidth() + z3, u8Var.h.getMeasuredHeight() + i14);
-                            int z4 = (int) pp1.z(f9, u8Var.c.getMeasuredWidth(), 2.0f, f7);
+                            int z4 = (int) cq1.z(f9, u8Var.c.getMeasuredWidth(), 2.0f, f7);
                             int i15 = (int) (f8 * 0.78f);
                             t8 t8Var3 = u8Var.c;
                             t8Var3.layout(z4, i15, t8Var3.getMeasuredWidth() + z4, u8Var.c.getMeasuredHeight() + i15);
                             return;
                         } else {
-                            int i16 = gl.q.y;
-                            w69 w69Var5 = u8Var.a;
+                            int i16 = ol.q.y;
+                            o79 o79Var5 = u8Var.a;
                             if (i16 < 1800) {
                                 f = i6;
                                 int i17 = (int) (0.06f * f);
-                                w69Var5.layout(0, i17, w69Var5.getMeasuredWidth(), u8Var.a.getMeasuredHeight() + i17);
+                                o79Var5.layout(0, i17, o79Var5.getMeasuredWidth(), u8Var.a.getMeasuredHeight() + i17);
                                 int i18 = (int) (0.463f * f);
                                 TextView textView6 = u8Var.e;
                                 textView6.layout(0, i18, textView6.getMeasuredWidth(), u8Var.e.getMeasuredHeight() + i18);
@@ -140,7 +140,7 @@ public final class s8 extends ViewGroup {
                             } else {
                                 f = i6;
                                 int i19 = (int) (0.148f * f);
-                                w69Var5.layout(0, i19, w69Var5.getMeasuredWidth(), u8Var.a.getMeasuredHeight() + i19);
+                                o79Var5.layout(0, i19, o79Var5.getMeasuredWidth(), u8Var.a.getMeasuredHeight() + i19);
                                 int i20 = (int) (0.551f * f);
                                 TextView textView7 = u8Var.e;
                                 textView7.layout(0, i20, textView7.getMeasuredWidth(), u8Var.e.getMeasuredHeight() + i20);
@@ -157,13 +157,13 @@ public final class s8 extends ViewGroup {
                             return;
                         }
                     }
-                    w69 w69Var6 = u8Var.a;
+                    o79 o79Var6 = u8Var.a;
                     if (i3 > i4) {
                         float f10 = i6;
-                        int measuredHeight4 = ((int) ((0.95f * f10) - w69Var6.getMeasuredHeight())) / 2;
+                        int measuredHeight4 = ((int) ((0.95f * f10) - o79Var6.getMeasuredHeight())) / 2;
                         int width = (int) ((getWidth() * 0.35f) - u8Var.a.getMeasuredWidth());
-                        w69 w69Var7 = u8Var.a;
-                        w69Var7.layout(width, measuredHeight4, w69Var7.getMeasuredWidth() + width, u8Var.a.getMeasuredHeight() + measuredHeight4);
+                        o79 o79Var7 = u8Var.a;
+                        o79Var7.layout(width, measuredHeight4, o79Var7.getMeasuredWidth() + width, u8Var.a.getMeasuredHeight() + measuredHeight4);
                         float f11 = i5;
                         float f12 = 0.4f * f11;
                         int i23 = (int) f12;
@@ -174,41 +174,41 @@ public final class s8 extends ViewGroup {
                         TextView textView9 = u8Var.f;
                         textView9.layout(i23, i25, textView9.getMeasuredWidth() + i23, u8Var.f.getMeasuredHeight() + i25);
                         float f13 = f11 * 0.6f;
-                        int z5 = (int) pp1.z(f13, u8Var.c.getMeasuredWidth(), 2.0f, f12);
+                        int z5 = (int) cq1.z(f13, u8Var.c.getMeasuredWidth(), 2.0f, f12);
                         int i26 = (int) (f10 * 0.8f);
                         t8 t8Var5 = u8Var.c;
                         t8Var5.layout(z5, i26, t8Var5.getMeasuredWidth() + z5, u8Var.c.getMeasuredHeight() + i26);
-                        int z6 = (int) pp1.z(f13, u8Var.d.getMeasuredWidth(), 2.0f, f12);
-                        int B = zo8.B(16.0f, u8Var.d.getMeasuredHeight(), i26);
+                        int z6 = (int) cq1.z(f13, u8Var.d.getMeasuredWidth(), 2.0f, f12);
+                        int B = op8.B(16.0f, u8Var.d.getMeasuredHeight(), i26);
                         TextView textView10 = u8Var.d;
                         textView10.layout(z6, B, textView10.getMeasuredWidth() + z6, u8Var.d.getMeasuredHeight() + B);
                         return;
                     }
                     int i27 = (int) (i6 * 0.3f);
-                    int measuredWidth7 = (i5 - w69Var6.getMeasuredWidth()) / 2;
-                    w69 w69Var8 = u8Var.a;
-                    w69Var8.layout(measuredWidth7, i27, w69Var8.getMeasuredWidth() + measuredWidth7, u8Var.a.getMeasuredHeight() + i27);
-                    int v2 = nm9.v(24.0f, u8Var.a.getMeasuredHeight(), i27);
+                    int measuredWidth7 = (i5 - o79Var6.getMeasuredWidth()) / 2;
+                    o79 o79Var8 = u8Var.a;
+                    o79Var8.layout(measuredWidth7, i27, o79Var8.getMeasuredWidth() + measuredWidth7, u8Var.a.getMeasuredHeight() + i27);
+                    int w2 = dn9.w(24.0f, u8Var.a.getMeasuredHeight(), i27);
                     TextView textView11 = u8Var.e;
-                    textView11.layout(0, v2, textView11.getMeasuredWidth(), u8Var.e.getMeasuredHeight() + v2);
-                    int textSize2 = (int) (u8Var.e.getTextSize() + gl.M(16.0f) + v2);
+                    textView11.layout(0, w2, textView11.getMeasuredWidth(), u8Var.e.getMeasuredHeight() + w2);
+                    int textSize2 = (int) (u8Var.e.getTextSize() + ol.M(16.0f) + w2);
                     TextView textView12 = u8Var.f;
                     textView12.layout(0, textSize2, textView12.getMeasuredWidth(), u8Var.f.getMeasuredHeight() + textSize2);
                     int measuredWidth8 = (i5 - u8Var.c.getMeasuredWidth()) / 2;
-                    int measuredHeight5 = (i6 - u8Var.c.getMeasuredHeight()) - gl.M(48.0f);
+                    int measuredHeight5 = (i6 - u8Var.c.getMeasuredHeight()) - ol.M(48.0f);
                     t8 t8Var6 = u8Var.c;
                     t8Var6.layout(measuredWidth8, measuredHeight5, t8Var6.getMeasuredWidth() + measuredWidth8, u8Var.c.getMeasuredHeight() + measuredHeight5);
                     int measuredWidth9 = (i5 - u8Var.d.getMeasuredWidth()) / 2;
-                    int B2 = zo8.B(32.0f, u8Var.d.getMeasuredHeight(), measuredHeight5);
+                    int B2 = op8.B(32.0f, u8Var.d.getMeasuredHeight(), measuredHeight5);
                     TextView textView13 = u8Var.d;
                     textView13.layout(measuredWidth9, B2, textView13.getMeasuredWidth() + measuredWidth9, u8Var.d.getMeasuredHeight() + B2);
                     return;
                 }
-                w69 w69Var9 = u8Var.a;
+                o79 o79Var9 = u8Var.a;
                 if (i3 > i4) {
-                    int measuredHeight6 = (i6 - w69Var9.getMeasuredHeight()) / 2;
-                    w69 w69Var10 = u8Var.a;
-                    w69Var10.layout(0, measuredHeight6, w69Var10.getMeasuredWidth(), u8Var.a.getMeasuredHeight() + measuredHeight6);
+                    int measuredHeight6 = (i6 - o79Var9.getMeasuredHeight()) / 2;
+                    o79 o79Var10 = u8Var.a;
+                    o79Var10.layout(0, measuredHeight6, o79Var10.getMeasuredWidth(), u8Var.a.getMeasuredHeight() + measuredHeight6);
                     float f14 = i5;
                     float f15 = 0.4f * f14;
                     int i28 = (int) f15;
@@ -219,7 +219,7 @@ public final class s8 extends ViewGroup {
                     int i30 = (int) (0.39f * f16);
                     TextView textView15 = u8Var.f;
                     textView15.layout(i28, i30, textView15.getMeasuredWidth() + i28, u8Var.f.getMeasuredHeight() + i30);
-                    int z7 = (int) pp1.z(f14 * 0.6f, u8Var.c.getMeasuredWidth(), 2.0f, f15);
+                    int z7 = (int) cq1.z(f14 * 0.6f, u8Var.c.getMeasuredWidth(), 2.0f, f15);
                     int i31 = (int) (f16 * 0.69f);
                     t8 t8Var7 = u8Var.c;
                     t8Var7.layout(z7, i31, t8Var7.getMeasuredWidth() + z7, u8Var.c.getMeasuredHeight() + i31);
@@ -227,7 +227,7 @@ public final class s8 extends ViewGroup {
                 }
                 float f17 = i6;
                 int i32 = (int) (0.188f * f17);
-                w69Var9.layout(0, i32, w69Var9.getMeasuredWidth(), u8Var.a.getMeasuredHeight() + i32);
+                o79Var9.layout(0, i32, o79Var9.getMeasuredWidth(), u8Var.a.getMeasuredHeight() + i32);
                 int i33 = (int) (0.651f * f17);
                 TextView textView16 = u8Var.e;
                 textView16.layout(0, i33, textView16.getMeasuredWidth(), u8Var.e.getMeasuredHeight() + i33);
@@ -240,67 +240,67 @@ public final class s8 extends ViewGroup {
                 t8Var8.layout(measuredWidth10, i35, t8Var8.getMeasuredWidth() + measuredWidth10, u8Var.c.getMeasuredHeight() + i35);
                 return;
             case 1:
-                ucc uccVar = (ucc) eVar;
-                aVar4 = ((e) uccVar).actionBar;
-                aVar5 = ((e) uccVar).actionBar;
+                pdc pdcVar = (pdc) eVar;
+                aVar4 = ((e) pdcVar).actionBar;
+                aVar5 = ((e) pdcVar).actionBar;
                 aVar4.layout(0, 0, i3, aVar5.getMeasuredHeight());
                 int i36 = i3 - i;
                 int i37 = i4 - i2;
-                w69 w69Var11 = uccVar.a;
+                o79 o79Var11 = pdcVar.a;
                 if (i3 > i4) {
-                    int measuredHeight7 = (i37 - w69Var11.getMeasuredHeight()) / 2;
-                    w69 w69Var12 = uccVar.a;
-                    w69Var12.layout(0, measuredHeight7, w69Var12.getMeasuredWidth(), uccVar.a.getMeasuredHeight() + measuredHeight7);
+                    int measuredHeight7 = (i37 - o79Var11.getMeasuredHeight()) / 2;
+                    o79 o79Var12 = pdcVar.a;
+                    o79Var12.layout(0, measuredHeight7, o79Var12.getMeasuredWidth(), pdcVar.a.getMeasuredHeight() + measuredHeight7);
                     float f18 = i36;
                     float f19 = 0.4f * f18;
                     int i38 = (int) f19;
                     float f20 = i37;
                     int i39 = (int) (0.22f * f20);
-                    TextView textView18 = uccVar.c;
-                    textView18.layout(i38, i39, textView18.getMeasuredWidth() + i38, uccVar.c.getMeasuredHeight() + i39);
+                    TextView textView18 = pdcVar.c;
+                    textView18.layout(i38, i39, textView18.getMeasuredWidth() + i38, pdcVar.c.getMeasuredHeight() + i39);
                     int i40 = (int) (0.39f * f20);
-                    sua suaVar = uccVar.d;
-                    suaVar.layout(i38, i40, suaVar.getMeasuredWidth() + i38, uccVar.d.getMeasuredHeight() + i40);
-                    int z8 = (int) pp1.z(f18 * 0.6f, uccVar.b.getMeasuredWidth(), 2.0f, f19);
+                    lva lvaVar = pdcVar.d;
+                    lvaVar.layout(i38, i40, lvaVar.getMeasuredWidth() + i38, pdcVar.d.getMeasuredHeight() + i40);
+                    int z8 = (int) cq1.z(f18 * 0.6f, pdcVar.b.getMeasuredWidth(), 2.0f, f19);
                     int i41 = (int) (f20 * 0.64f);
-                    TextView textView19 = uccVar.b;
-                    textView19.layout(z8, i41, textView19.getMeasuredWidth() + z8, uccVar.b.getMeasuredHeight() + i41);
+                    TextView textView19 = pdcVar.b;
+                    textView19.layout(z8, i41, textView19.getMeasuredWidth() + z8, pdcVar.b.getMeasuredHeight() + i41);
                     return;
                 }
                 int i42 = (int) (i37 * 0.3f);
-                int measuredWidth11 = (i36 - w69Var11.getMeasuredWidth()) / 2;
-                w69 w69Var13 = uccVar.a;
-                w69Var13.layout(measuredWidth11, i42, w69Var13.getMeasuredWidth() + measuredWidth11, uccVar.a.getMeasuredHeight() + i42);
-                int v3 = nm9.v(16.0f, uccVar.a.getMeasuredHeight(), i42);
-                TextView textView20 = uccVar.c;
-                textView20.layout(0, v3, textView20.getMeasuredWidth(), uccVar.c.getMeasuredHeight() + v3);
-                int v4 = nm9.v(12.0f, uccVar.c.getMeasuredHeight(), v3);
-                sua suaVar2 = uccVar.d;
-                suaVar2.layout(0, v4, suaVar2.getMeasuredWidth(), uccVar.d.getMeasuredHeight() + v4);
-                int measuredWidth12 = (i36 - uccVar.b.getMeasuredWidth()) / 2;
-                int measuredHeight8 = (i37 - uccVar.b.getMeasuredHeight()) - gl.M(48.0f);
-                TextView textView21 = uccVar.b;
-                textView21.layout(measuredWidth12, measuredHeight8, textView21.getMeasuredWidth() + measuredWidth12, uccVar.b.getMeasuredHeight() + measuredHeight8);
+                int measuredWidth11 = (i36 - o79Var11.getMeasuredWidth()) / 2;
+                o79 o79Var13 = pdcVar.a;
+                o79Var13.layout(measuredWidth11, i42, o79Var13.getMeasuredWidth() + measuredWidth11, pdcVar.a.getMeasuredHeight() + i42);
+                int w3 = dn9.w(16.0f, pdcVar.a.getMeasuredHeight(), i42);
+                TextView textView20 = pdcVar.c;
+                textView20.layout(0, w3, textView20.getMeasuredWidth(), pdcVar.c.getMeasuredHeight() + w3);
+                int w4 = dn9.w(12.0f, pdcVar.c.getMeasuredHeight(), w3);
+                lva lvaVar2 = pdcVar.d;
+                lvaVar2.layout(0, w4, lvaVar2.getMeasuredWidth(), pdcVar.d.getMeasuredHeight() + w4);
+                int measuredWidth12 = (i36 - pdcVar.b.getMeasuredWidth()) / 2;
+                int measuredHeight8 = (i37 - pdcVar.b.getMeasuredHeight()) - ol.M(48.0f);
+                TextView textView21 = pdcVar.b;
+                textView21.layout(measuredWidth12, measuredHeight8, textView21.getMeasuredWidth() + measuredWidth12, pdcVar.b.getMeasuredHeight() + measuredHeight8);
                 return;
             default:
                 UsersSelectActivity usersSelectActivity = (UsersSelectActivity) eVar;
-                xc xcVar = usersSelectActivity.a;
-                xcVar.layout(0, 0, xcVar.getMeasuredWidth(), usersSelectActivity.a.getMeasuredHeight());
+                fd fdVar = usersSelectActivity.a;
+                fdVar.layout(0, 0, fdVar.getMeasuredWidth(), usersSelectActivity.a.getMeasuredHeight());
                 usersSelectActivity.d.layout(0, usersSelectActivity.a.getMeasuredHeight(), usersSelectActivity.d.getMeasuredWidth(), usersSelectActivity.d.getMeasuredHeight() + usersSelectActivity.a.getMeasuredHeight());
                 usersSelectActivity.f.layout(0, usersSelectActivity.a.getMeasuredHeight(), usersSelectActivity.f.getMeasuredWidth(), usersSelectActivity.f.getMeasuredHeight() + usersSelectActivity.a.getMeasuredHeight());
                 usersSelectActivity.e.layout(0, usersSelectActivity.a.getMeasuredHeight(), usersSelectActivity.f.getMeasuredWidth(), usersSelectActivity.e.getMeasuredHeight() + usersSelectActivity.a.getMeasuredHeight());
-                xr4 xr4Var = usersSelectActivity.r;
-                if (xr4Var != null) {
-                    boolean z9 = ue6.a0;
+                rs4 rs4Var = usersSelectActivity.r;
+                if (rs4Var != null) {
+                    boolean z9 = pf6.a0;
                     FrameLayout.LayoutParams layoutParams = usersSelectActivity.s;
                     if (z9) {
                         measuredWidth = layoutParams.leftMargin;
                     } else {
-                        measuredWidth = ((i3 - i) - layoutParams.rightMargin) - xr4Var.getMeasuredWidth();
+                        measuredWidth = ((i3 - i) - layoutParams.rightMargin) - rs4Var.getMeasuredWidth();
                     }
                     int measuredHeight9 = ((i4 - i2) - usersSelectActivity.s.bottomMargin) - usersSelectActivity.r.getMeasuredHeight();
-                    xr4 xr4Var2 = usersSelectActivity.r;
-                    xr4Var2.layout(measuredWidth, measuredHeight9, xr4Var2.getMeasuredWidth() + measuredWidth, usersSelectActivity.r.getMeasuredHeight() + measuredHeight9);
+                    rs4 rs4Var2 = usersSelectActivity.r;
+                    rs4Var2.layout(measuredWidth, measuredHeight9, rs4Var2.getMeasuredWidth() + measuredWidth, usersSelectActivity.r.getMeasuredHeight() + measuredHeight9);
                     return;
                 }
                 return;
@@ -331,75 +331,75 @@ public final class s8 extends ViewGroup {
                     if (b2 != 3) {
                         if (b2 != 5) {
                             if (b2 == 6) {
-                                w69 w69Var = u8Var.a;
+                                o79 o79Var = u8Var.a;
                                 if (b2 == 6) {
-                                    w69Var.measure(View.MeasureSpec.makeMeasureSpec(gl.M(140.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(140.0f), 1073741824));
+                                    o79Var.measure(View.MeasureSpec.makeMeasureSpec(ol.M(140.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(140.0f), 1073741824));
                                 } else {
-                                    w69Var.measure(View.MeasureSpec.makeMeasureSpec(gl.M(100.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(100.0f), 1073741824));
+                                    o79Var.measure(View.MeasureSpec.makeMeasureSpec(ol.M(100.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(100.0f), 1073741824));
                                 }
                                 TextView textView = u8Var.e;
                                 if (size > size2) {
                                     int i4 = (int) (size * 0.6f);
                                     textView.measure(View.MeasureSpec.makeMeasureSpec(i4, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
                                     u8Var.f.measure(View.MeasureSpec.makeMeasureSpec(i4, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
-                                    u8Var.c.measure(View.MeasureSpec.makeMeasureSpec(i4, 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), 1073741824));
+                                    u8Var.c.measure(View.MeasureSpec.makeMeasureSpec(i4, 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(48.0f), 1073741824));
                                 } else {
                                     textView.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
                                     u8Var.f.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
                                     t8 t8Var = u8Var.c;
                                     if (b2 == 6) {
-                                        t8Var.measure(zo8.f(48.0f, size, 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), 1073741824));
+                                        t8Var.measure(op8.f(48.0f, size, 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(48.0f), 1073741824));
                                     } else {
-                                        t8Var.measure(zo8.f(72.0f, size, 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), 1073741824));
+                                        t8Var.measure(op8.f(72.0f, size, 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(48.0f), 1073741824));
                                     }
                                 }
                             }
                         } else {
-                            w69 w69Var2 = u8Var.a;
+                            o79 o79Var2 = u8Var.a;
                             if (size > size2) {
                                 float f = size;
-                                w69Var2.measure(View.MeasureSpec.makeMeasureSpec((int) (0.45f * f), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (size2 * 0.68f), 1073741824));
+                                o79Var2.measure(View.MeasureSpec.makeMeasureSpec((int) (0.45f * f), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (size2 * 0.68f), 1073741824));
                                 int i5 = (int) (f * 0.6f);
                                 u8Var.e.measure(View.MeasureSpec.makeMeasureSpec(i5, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
                                 u8Var.h.measure(View.MeasureSpec.makeMeasureSpec(i5, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(size2, 0));
-                                u8Var.c.measure(View.MeasureSpec.makeMeasureSpec(i5, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), 1073741824));
+                                u8Var.c.measure(View.MeasureSpec.makeMeasureSpec(i5, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(ol.M(48.0f), 1073741824));
                             } else {
-                                w69Var2.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec((int) (size2 * 0.399f), 1073741824));
+                                o79Var2.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec((int) (size2 * 0.399f), 1073741824));
                                 u8Var.e.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
                                 u8Var.h.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(size2, 0));
-                                u8Var.c.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), 1073741824));
+                                u8Var.c.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(ol.M(48.0f), 1073741824));
                             }
                         }
                     } else {
-                        u8Var.a.measure(View.MeasureSpec.makeMeasureSpec(gl.M(150.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(150.0f), 1073741824));
+                        u8Var.a.measure(View.MeasureSpec.makeMeasureSpec(ol.M(150.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(150.0f), 1073741824));
                         if (size > size2) {
                             float f2 = size;
                             u8Var.d.measure(View.MeasureSpec.makeMeasureSpec((int) (0.45f * f2), 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
                             int i6 = (int) (f2 * 0.6f);
                             u8Var.e.measure(View.MeasureSpec.makeMeasureSpec(i6, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
                             u8Var.f.measure(View.MeasureSpec.makeMeasureSpec(i6, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
-                            u8Var.c.measure(View.MeasureSpec.makeMeasureSpec(i6, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), 1073741824));
+                            u8Var.c.measure(View.MeasureSpec.makeMeasureSpec(i6, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(ol.M(48.0f), 1073741824));
                         } else {
                             u8Var.e.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
                             u8Var.f.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
                             u8Var.d.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
-                            u8Var.c.measure(zo8.f(48.0f, size, 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), 1073741824));
+                            u8Var.c.measure(op8.f(48.0f, size, 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(48.0f), 1073741824));
                         }
                     }
                 } else {
-                    w69 w69Var3 = u8Var.a;
+                    o79 o79Var3 = u8Var.a;
                     if (size > size2) {
                         float f3 = size;
-                        w69Var3.measure(View.MeasureSpec.makeMeasureSpec((int) (0.45f * f3), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (size2 * 0.68f), 1073741824));
+                        o79Var3.measure(View.MeasureSpec.makeMeasureSpec((int) (0.45f * f3), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (size2 * 0.68f), 1073741824));
                         int i7 = (int) (f3 * 0.6f);
                         u8Var.e.measure(View.MeasureSpec.makeMeasureSpec(i7, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
                         u8Var.f.measure(View.MeasureSpec.makeMeasureSpec(i7, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
-                        u8Var.c.measure(View.MeasureSpec.makeMeasureSpec(i7, 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), 1073741824));
+                        u8Var.c.measure(View.MeasureSpec.makeMeasureSpec(i7, 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(48.0f), 1073741824));
                     } else {
-                        w69Var3.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec((int) (size2 * 0.399f), 1073741824));
+                        o79Var3.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec((int) (size2 * 0.399f), 1073741824));
                         u8Var.e.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
                         u8Var.f.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 0));
-                        u8Var.c.measure(zo8.f(72.0f, size, 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(48.0f), 1073741824));
+                        u8Var.c.measure(op8.f(72.0f, size, 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(48.0f), 1073741824));
                     }
                 }
                 setMeasuredDimension(size, size2);
@@ -407,29 +407,29 @@ public final class s8 extends ViewGroup {
             case 1:
                 int size3 = View.MeasureSpec.getSize(i);
                 int size4 = View.MeasureSpec.getSize(i2);
-                ucc uccVar = (ucc) eVar;
-                aVar3 = ((e) uccVar).actionBar;
+                pdc pdcVar = (pdc) eVar;
+                aVar3 = ((e) pdcVar).actionBar;
                 aVar3.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), i2);
                 if (size3 > size4) {
                     float f4 = size3;
-                    uccVar.a.measure(View.MeasureSpec.makeMeasureSpec((int) (0.45f * f4), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (size4 * 0.68f), 1073741824));
+                    pdcVar.a.measure(View.MeasureSpec.makeMeasureSpec((int) (0.45f * f4), 1073741824), View.MeasureSpec.makeMeasureSpec((int) (size4 * 0.68f), 1073741824));
                     int i8 = (int) (f4 * 0.6f);
-                    uccVar.c.measure(View.MeasureSpec.makeMeasureSpec(i8, 1073741824), View.MeasureSpec.makeMeasureSpec(size4, 0));
-                    uccVar.d.measure(View.MeasureSpec.makeMeasureSpec(i8, 1073741824), View.MeasureSpec.makeMeasureSpec(size4, 0));
-                    uccVar.e.measure(View.MeasureSpec.makeMeasureSpec(i8, 1073741824), View.MeasureSpec.makeMeasureSpec(size4, 0));
-                    uccVar.b.measure(View.MeasureSpec.makeMeasureSpec(i8, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(gl.M(42.0f), 1073741824));
+                    pdcVar.c.measure(View.MeasureSpec.makeMeasureSpec(i8, 1073741824), View.MeasureSpec.makeMeasureSpec(size4, 0));
+                    pdcVar.d.measure(View.MeasureSpec.makeMeasureSpec(i8, 1073741824), View.MeasureSpec.makeMeasureSpec(size4, 0));
+                    pdcVar.e.measure(View.MeasureSpec.makeMeasureSpec(i8, 1073741824), View.MeasureSpec.makeMeasureSpec(size4, 0));
+                    pdcVar.b.measure(View.MeasureSpec.makeMeasureSpec(i8, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(ol.M(42.0f), 1073741824));
                 } else {
-                    if (uccVar.P == 7) {
+                    if (pdcVar.P == 7) {
                         i3 = 160;
                     } else {
                         i3 = 140;
                     }
                     float f5 = i3;
-                    uccVar.a.measure(View.MeasureSpec.makeMeasureSpec(gl.M(f5), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(f5), 1073741824));
-                    uccVar.c.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(size4, 0));
-                    uccVar.d.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(size4, 0));
-                    uccVar.e.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(size4, 0));
-                    uccVar.b.measure(zo8.f(48.0f, size3, 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(50.0f), 1073741824));
+                    pdcVar.a.measure(View.MeasureSpec.makeMeasureSpec(ol.M(f5), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(f5), 1073741824));
+                    pdcVar.c.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(size4, 0));
+                    pdcVar.d.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(size4, 0));
+                    pdcVar.e.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), View.MeasureSpec.makeMeasureSpec(size4, 0));
+                    pdcVar.b.measure(op8.f(48.0f, size3, 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(50.0f), 1073741824));
                 }
                 setMeasuredDimension(size3, size4);
                 return;
@@ -438,19 +438,19 @@ public final class s8 extends ViewGroup {
                 int size5 = View.MeasureSpec.getSize(i);
                 int size6 = View.MeasureSpec.getSize(i2);
                 setMeasuredDimension(size5, size6);
-                if (!gl.P1() && size6 <= size5) {
-                    M = gl.M(56.0f);
+                if (!ol.P1() && size6 <= size5) {
+                    M = ol.M(56.0f);
                 } else {
-                    M = gl.M(144.0f);
+                    M = ol.M(144.0f);
                 }
                 usersSelectActivity.a.measure(View.MeasureSpec.makeMeasureSpec(size5, 1073741824), View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE));
                 usersSelectActivity.d.measure(View.MeasureSpec.makeMeasureSpec(size5, 1073741824), View.MeasureSpec.makeMeasureSpec(size6 - usersSelectActivity.a.getMeasuredHeight(), 1073741824));
                 usersSelectActivity.f.measure(View.MeasureSpec.makeMeasureSpec(size5, 1073741824), View.MeasureSpec.makeMeasureSpec(size6 - usersSelectActivity.a.getMeasuredHeight(), 1073741824));
                 usersSelectActivity.e.measure(View.MeasureSpec.makeMeasureSpec(size5, 1073741824), View.MeasureSpec.makeMeasureSpec(size6 - usersSelectActivity.a.getMeasuredHeight(), 1073741824));
-                xr4 xr4Var = usersSelectActivity.r;
-                if (xr4Var != null) {
+                rs4 rs4Var = usersSelectActivity.r;
+                if (rs4Var != null) {
                     int i9 = usersSelectActivity.s.width;
-                    xr4Var.measure(View.MeasureSpec.makeMeasureSpec(i9, 1073741824), View.MeasureSpec.makeMeasureSpec(i9, 1073741824));
+                    rs4Var.measure(View.MeasureSpec.makeMeasureSpec(i9, 1073741824), View.MeasureSpec.makeMeasureSpec(i9, 1073741824));
                     return;
                 }
                 return;

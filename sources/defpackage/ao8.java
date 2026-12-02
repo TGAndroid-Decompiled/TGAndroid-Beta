@@ -1,24 +1,36 @@
 package defpackage;
-public final class ao8 implements Runnable {
-    public final byte a;
-    public final do8 b;
 
-    public ao8(do8 do8Var, byte b) {
-        this.a = b;
-        this.b = do8Var;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class ao8 {
+    public int a;
+    public ArrayList b;
+    public String c;
+    public final byte[] d;
+    public boolean e;
+    public int f = 10;
+
+    public ao8(TLRPC.TL_messages_votesList tL_messages_votesList, byte[] bArr) {
+        this.a = tL_messages_votesList.count;
+        this.b = tL_messages_votesList.votes;
+        this.c = tL_messages_votesList.next_offset;
+        this.d = bArr;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        do8 do8Var = this.b;
-        switch (b) {
-            case 0:
-                do8Var.a(true);
-                return;
-            default:
-                do8Var.d();
-                return;
+    public final int a() {
+        if (this.b.size() <= 15) {
+            return 0;
         }
+        if (this.e) {
+            return 1;
+        }
+        return 2;
+    }
+
+    public final int b() {
+        if (this.e) {
+            return Math.min(this.f, this.b.size());
+        }
+        return this.b.size();
     }
 }

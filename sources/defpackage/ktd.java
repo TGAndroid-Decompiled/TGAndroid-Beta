@@ -1,22 +1,15 @@
 package defpackage;
+public final class ktd {
+    public static final ktd a;
+    public static final ktd[] b;
 
-import java.util.AbstractMap;
-public final class ktd extends hsd {
-    public final qtd r;
-
-    public ktd(qtd qtdVar) {
-        super((byte) 4);
-        this.r = qtdVar;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new ktd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    @Override
-    public final Object get(int i) {
-        ytd ytdVar = this.r.s;
-        return new AbstractMap.SimpleImmutableEntry(ytdVar.c.x.get(i), ytdVar.d.get(i));
-    }
-
-    @Override
-    public final int size() {
-        return this.r.s.d.size();
+    public static ktd[] values() {
+        return (ktd[]) b.clone();
     }
 }

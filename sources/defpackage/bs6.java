@@ -1,22 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.media.session.MediaController;
+import java.util.AbstractList;
 import java.util.ArrayList;
-import java.util.HashMap;
-public class bs6 {
-    public final MediaController a;
-    public final Object b = new Object();
-    public final ArrayList c = new ArrayList();
-    public final HashMap d = new HashMap();
-    public final s07 e;
+public final class bs6 {
+    public final int a;
+    public final boolean b;
+    public final String c;
+    public final ls6 d;
+    public final AbstractList e;
+    public final bw4 f;
+    public final xw4 g;
 
-    public bs6(Context context, s07 s07Var) {
-        this.e = s07Var;
-        MediaController mediaController = new MediaController(context, s07Var.b);
-        this.a = mediaController;
-        if (s07Var.a() == null) {
-            mediaController.sendCommand("android.support.v4.media.session.command.GET_EXTRA_BINDER", null, new u23(this));
+    public bs6(bw4 bw4Var, xw4 xw4Var) {
+        boolean z;
+        ls6 ls6Var;
+        this.a = bw4Var.b;
+        this.c = bw4Var.c;
+        if (bw4Var.a == 2) {
+            z = true;
+        } else {
+            z = false;
         }
+        this.b = z;
+        ew4 ew4Var = bw4Var.d;
+        if (ew4Var != null) {
+            ls6Var = xw4Var.a(ew4Var);
+        } else {
+            ls6Var = null;
+        }
+        this.d = ls6Var;
+        this.e = new uw4(bw4Var.e, xw4Var);
+        this.f = bw4Var;
+        this.g = xw4Var;
+    }
+
+    public bs6() {
+        this.a = -1;
+        this.c = null;
+        this.d = null;
+        this.e = new ArrayList();
+        this.f = null;
+        this.g = null;
     }
 }

@@ -1,63 +1,36 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class rea {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final String b;
-    public final Bundle c;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.SessionsActivity;
+public final class rea implements View.OnClickListener {
+    public final hga a;
+    public final TLRPC.TL_authorization b;
+    public final SessionsActivity c;
+    public final sea d;
 
-    static {
-        String str = mhc.a;
-        d = "0";
-        e = "1";
-        f = "2";
+    public rea(sea seaVar, hga hgaVar, TLRPC.TL_authorization tL_authorization, SessionsActivity sessionsActivity) {
+        this.d = seaVar;
+        this.a = hgaVar;
+        this.b = tL_authorization;
+        this.c = sessionsActivity;
     }
 
-    public rea(String str, int i, Bundle bundle) {
-        boolean z = true;
-        if (i >= 0 && i != 1) {
-            z = false;
+    @Override
+    public final void onClick(View view) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.d.i1.getParentActivity());
+        String M0 = pf6.M0(2131743843, null);
+        pd pdVar = alertDialog$Builder.a;
+        pdVar.U = M0;
+        pdVar.S = pf6.M0(2131754058, null);
+        alertDialog$Builder.j(pf6.M0(2131743848, null), new o98(this, this.a, this.b, (byte) 12));
+        alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+        this.c.showDialog(pdVar);
+        TextView textView = (TextView) pdVar.c(-1);
+        if (textView != null) {
+            vub.X(textView, xtb.q7, null);
         }
-        y1f.f(z);
-        this.a = i;
-        this.b = str;
-        this.c = bundle;
-    }
-
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(d, this.a);
-        bundle.putString(e, this.b);
-        Bundle bundle2 = this.c;
-        if (!bundle2.isEmpty()) {
-            bundle.putBundle(f, bundle2);
-        }
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof rea)) {
-            return false;
-        }
-        rea reaVar = (rea) obj;
-        if (this.a == reaVar.a && Objects.equals(this.b, reaVar.b)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), this.b);
-    }
-
-    public rea(int i) {
-        this("no error message provided", i, Bundle.EMPTY);
     }
 }

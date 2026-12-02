@@ -1,8 +1,13 @@
 package defpackage;
-public interface v1d {
-    boolean a(ic3 ic3Var, long j);
 
-    void b(long j);
+import android.graphics.Matrix;
+import android.graphics.RectF;
+public final class v1d {
+    public final RectF a;
+    public final Matrix b;
 
-    void c(int i, long j);
+    public v1d(RectF rectF, Matrix matrix) {
+        this.a = rectF;
+        this.b = matrix;
+    }
 }

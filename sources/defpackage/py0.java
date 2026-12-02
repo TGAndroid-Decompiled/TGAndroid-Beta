@@ -1,18 +1,28 @@
 package defpackage;
-public interface py0 {
-    void a(boolean z);
 
-    void b(boolean z);
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class py0 extends FrameLayout implements cz0 {
+    public final cz0 a;
 
-    jy0 c();
+    public py0(cz0 cz0Var) {
+        super(cz0Var.getContext());
+        this.a = cz0Var;
+    }
 
-    qy0 mo22d();
+    @Override
+    public RectF getRect() {
+        return this.a.getRect();
+    }
 
-    int e(int i);
+    @Override
+    public void setDrawingFromOverlay(boolean z) {
+        this.a.setDrawingFromOverlay(z);
+    }
 
-    boolean h();
-
-    boolean k(ey0 ey0Var);
-
-    void release();
+    @Override
+    public final float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2) {
+        return this.a.y(canvas, rectF, f, rectF2, f2);
+    }
 }

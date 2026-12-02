@@ -1,26 +1,25 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_stories;
-public final class o8a {
-    public final byte a;
-    public final TL_stories.StoryView b;
-    public final TL_stories.StoryReaction c;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class o8a extends bec {
+    public static final int b = 0;
 
-    public o8a(TL_stories.StoryView storyView) {
-        this.a = (byte) 1;
-        this.b = storyView;
-        this.c = null;
+    static {
+        bec.h(new bec());
     }
 
-    public o8a(int i) {
-        this.a = i;
-        this.b = null;
-        this.c = null;
+    @Override
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        p8a p8aVar = (p8a) view;
+        p8aVar.setUser((TLRPC.User) cecVar.H);
+        p8aVar.c(cecVar.e, false);
+        p8aVar.setDivider(z);
     }
 
-    public o8a(TL_stories.StoryReaction storyReaction) {
-        this.a = (byte) 1;
-        this.b = null;
-        this.c = storyReaction;
+    @Override
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new p8a(context, true, false, stbVar, false);
     }
 }

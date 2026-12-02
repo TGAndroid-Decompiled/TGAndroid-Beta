@@ -1,26 +1,48 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class es implements s9b {
-    public final View a;
-    public final TLRPC.StickerSetCovered b;
-    public final gs c;
+import android.os.Build;
+public final class es {
+    public final String a;
+    public final fk b;
 
-    public es(gs gsVar, View view, TLRPC.StickerSetCovered stickerSetCovered) {
-        this.c = gsVar;
-        this.a = view;
-        this.b = stickerSetCovered;
+    public es(String str, fk fkVar) {
+        String str2 = Build.MODEL;
+        String str3 = Build.VERSION.RELEASE;
+        str.getClass();
+        str2.getClass();
+        str3.getClass();
+        this.a = str;
+        this.b = fkVar;
     }
 
-    @Override
-    public final void a() {
-        n09 n09Var = ((ds) this.a).f;
-        if (n09Var != null) {
-            n09Var.a(true, true);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof es) {
+                es esVar = (es) obj;
+                if (pv5.a(this.a, esVar.a)) {
+                    String str = Build.MODEL;
+                    if (pv5.a(str, str)) {
+                        String str2 = Build.VERSION.RELEASE;
+                        if (!pv5.a(str2, str2) || !this.b.equals(esVar.b)) {
+                            return false;
+                        }
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return false;
         }
-        fl6 fl6Var = this.c.a;
-        TLRPC.StickerSetCovered stickerSetCovered = this.b;
-        fl6Var.k(stickerSetCovered.set.id, stickerSetCovered);
+        return true;
+    }
+
+    public final int hashCode() {
+        int j = wt2.j((((Build.MODEL.hashCode() + (this.a.hashCode() * 31)) * 31) + 48517567) * 31, 31, Build.VERSION.RELEASE);
+        return this.b.hashCode() + ((bi6.LOG_ENVIRONMENT_PROD.hashCode() + j) * 31);
+    }
+
+    public final String toString() {
+        return "ApplicationInfo(appId=" + this.a + ", deviceModel=" + Build.MODEL + ", sessionSdkVersion=3.0.8, osVersion=" + Build.VERSION.RELEASE + ", logEnvironment=" + bi6.LOG_ENVIRONMENT_PROD + ", androidAppInfo=" + this.b + ')';
     }
 }

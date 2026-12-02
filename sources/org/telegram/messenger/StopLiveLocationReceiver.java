@@ -7,7 +7,7 @@ public class StopLiveLocationReceiver extends BroadcastReceiver {
     @Override
     public final void onReceive(Context context, Intent intent) {
         for (int i = 0; i < 4; i++) {
-            Utilities.d.c(new fg6(og6.f(i), (byte) 5));
+            Utilities.d.c(new ah6(jh6.f(i), (byte) 5));
         }
     }
 }

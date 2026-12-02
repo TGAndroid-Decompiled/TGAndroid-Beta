@@ -1,4 +1,16 @@
 package defpackage;
-public final class mb3 {
-    public final pb3 a;
+public interface mb3 {
+    void a(long j);
+
+    Object c();
+
+    Object d();
+
+    void e(Object obj);
+
+    void flush();
+
+    String getName();
+
+    void release();
 }

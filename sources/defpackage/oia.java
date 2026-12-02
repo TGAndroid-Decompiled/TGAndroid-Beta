@@ -1,87 +1,61 @@
 package defpackage;
+public final class oia extends pia {
+    public final hia f;
+    public final float g;
+    public final float h;
+    public final qia i;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-public final class oia extends tv3 {
-    public boolean d0;
-    public int e0;
-    public int f0;
-    public ValueAnimator g0;
-    public final jja h0;
-
-    public oia(jja jjaVar, Context context, via viaVar, atb atbVar) {
-        super(context, viaVar, null, 1, true, atbVar);
-        this.h0 = jjaVar;
-    }
-
-    @Override
-    public final void c() {
-        this.h0.O0();
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.d0) {
-            fv3 editText = this.h0.j1.getEditText();
-            editText.setOffsetY(editText.getOffsetY() - ((this.f0 - editText.getScrollY()) + (this.e0 - editText.getMeasuredHeight())));
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
-            ofFloat.addUpdateListener(new nia(editText, (byte) 0));
-            ValueAnimator valueAnimator = this.g0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            this.g0 = ofFloat;
-            ofFloat.setDuration(200L);
-            ofFloat.setInterpolator(q53.f);
-            ofFloat.start();
-            this.d0 = false;
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void g() {
-        super.g();
-        w34 emojiView = getEmojiView();
-        jja jjaVar = this.h0;
-        if (emojiView != null) {
-            emojiView.x0 = false;
-            emojiView.x2 = false;
-            emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(jjaVar.x2.d);
-        }
-        FrameLayout frameLayout = jjaVar.T1;
-        if (frameLayout != null) {
-            frameLayout.bringToFront();
-        }
-        mia miaVar = jjaVar.i1;
-        if (miaVar != null) {
-            miaVar.bringToFront();
-        }
-        mia miaVar2 = jjaVar.l1;
-        if (miaVar2 != null) {
-            miaVar2.bringToFront();
-        }
-    }
-
-    @Override
-    public final void t(int i, int i2) {
-        jja jjaVar = this.h0;
-        mia miaVar = jjaVar.i1;
-        if (!TextUtils.isEmpty(getEditText().getText())) {
-            this.d0 = true;
-            this.e0 = getEditText().getMeasuredHeight();
-            this.f0 = getEditText().getScrollY();
-            invalidate();
+    public oia(qia qiaVar, hia hiaVar, boolean z, boolean z2) {
+        float f;
+        this.i = qiaVar;
+        this.b = false;
+        this.f = hiaVar;
+        if (z) {
+            f = -1.0f;
         } else {
-            getEditText().animate().cancel();
-            getEditText().setOffsetY(0.0f);
-            this.d0 = false;
+            f = 1.0f;
         }
-        jjaVar.m2 = miaVar.getTop() + jjaVar.l2;
-        miaVar.invalidate();
+        this.g = f;
+        this.h = z2 ? -1.0f : 1.0f;
+        a();
+    }
+
+    @Override
+    public final void a() {
+        hia hiaVar = this.f;
+        if (hiaVar != null) {
+            float f = (this.g * hiaVar.d) + hiaVar.b;
+            float f2 = hiaVar.c;
+            qia qiaVar = this.i;
+            qiaVar.c(f, (this.h * hiaVar.e) + f2, true);
+            float[] fArr = qiaVar.p;
+            float f3 = fArr[0];
+            float f4 = fArr[1];
+            this.d = f3;
+            this.e = f4;
+        }
+    }
+
+    @Override
+    public final void b(float f, float f2) {
+        this.d = f;
+        this.e = f2;
+        hia hiaVar = this.f;
+        float f3 = ((-this.g) * hiaVar.d) + hiaVar.b;
+        float f4 = ((-this.h) * hiaVar.e) + hiaVar.c;
+        qia qiaVar = this.i;
+        qiaVar.c(f, f2, false);
+        qiaVar.c(f3, f4, true);
+        float[] fArr = qiaVar.p;
+        float f5 = fArr[0];
+        float f6 = fArr[1];
+        double atan2 = (3.141592653589793d - Math.atan2(f2 - f6, f - f5)) - hiaVar.h;
+        hiaVar.d = ((float) Math.abs(Math.cos(atan2) * yze.a(f, f2, f5, f6))) / 2.0f;
+        hiaVar.e = ((float) Math.abs(Math.sin(atan2) * yze.a(f, f2, f5, f6))) / 2.0f;
+        hiaVar.b = (f + f5) / 2.0f;
+        hiaVar.c = (f2 + f6) / 2.0f;
+        for (int i = 0; i < qiaVar.m.size(); i++) {
+            ((pia) qiaVar.m.get(i)).a();
+        }
     }
 }

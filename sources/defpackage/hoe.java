@@ -1,18 +1,16 @@
 package defpackage;
 
-import android.os.Build;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 public abstract class hoe {
-    public static boolean a(int i) {
-        if (i == 8 || i == 7) {
-            return true;
-        }
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 31 && (i == 26 || i == 27)) {
-            return true;
-        }
-        if (i2 >= 33 && i == 30) {
-            return true;
-        }
-        return false;
+    public static final byte[] a;
+
+    static {
+        Charset.forName("US-ASCII");
+        Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        a = bArr;
+        ByteBuffer.wrap(bArr);
     }
 }

@@ -1,35 +1,35 @@
 package defpackage;
-public final class d60 implements hv7 {
+public final class d60 implements xv7 {
     public static final d60 a = new Object();
-    public static final pc4 b = pc4.c("sdkVersion");
-    public static final pc4 c = pc4.c("gmpAppId");
-    public static final pc4 d = pc4.c("platform");
-    public static final pc4 e = pc4.c("installationUuid");
-    public static final pc4 f = pc4.c("firebaseInstallationId");
-    public static final pc4 g = pc4.c("firebaseAuthenticationToken");
-    public static final pc4 h = pc4.c("appQualitySessionId");
-    public static final pc4 i = pc4.c("buildVersion");
-    public static final pc4 j = pc4.c("displayVersion");
-    public static final pc4 k = pc4.c("session");
-    public static final pc4 l = pc4.c("ndkPayload");
-    public static final pc4 m = pc4.c("appExitInfo");
+    public static final ld4 b = ld4.c("sdkVersion");
+    public static final ld4 c = ld4.c("model");
+    public static final ld4 d = ld4.c("hardware");
+    public static final ld4 e = ld4.c("device");
+    public static final ld4 f = ld4.c("product");
+    public static final ld4 g = ld4.c("osBuild");
+    public static final ld4 h = ld4.c("manufacturer");
+    public static final ld4 i = ld4.c("fingerprint");
+    public static final ld4 j = ld4.c("locale");
+    public static final ld4 k = ld4.c("country");
+    public static final ld4 l = ld4.c("mccMnc");
+    public static final ld4 m = ld4.c("applicationBuild");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        f13 f13Var = (f13) obj;
-        iv7 iv7Var = (iv7) obj2;
-        iv7Var.a(b, ((m80) f13Var).b);
-        m80 m80Var = (m80) f13Var;
-        iv7Var.a(c, m80Var.c);
-        iv7Var.e(d, m80Var.d);
-        iv7Var.a(e, m80Var.e);
-        iv7Var.a(f, m80Var.f);
-        iv7Var.a(g, m80Var.g);
-        iv7Var.a(h, m80Var.h);
-        iv7Var.a(i, m80Var.i);
-        iv7Var.a(j, m80Var.j);
-        iv7Var.a(k, m80Var.k);
-        iv7Var.a(l, m80Var.l);
-        iv7Var.a(m, m80Var.m);
+        jk jkVar = (jk) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, ((t80) jkVar).a);
+        t80 t80Var = (t80) jkVar;
+        yv7Var.a(c, t80Var.b);
+        yv7Var.a(d, t80Var.c);
+        yv7Var.a(e, t80Var.d);
+        yv7Var.a(f, t80Var.e);
+        yv7Var.a(g, t80Var.f);
+        yv7Var.a(h, t80Var.g);
+        yv7Var.a(i, t80Var.h);
+        yv7Var.a(j, t80Var.i);
+        yv7Var.a(k, t80Var.j);
+        yv7Var.a(l, t80Var.k);
+        yv7Var.a(m, t80Var.l);
     }
 }

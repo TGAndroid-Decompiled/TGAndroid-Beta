@@ -1,36 +1,17 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class bb5 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final kd5 b;
-    public final jc5 c;
+import org.telegram.ui.LaunchActivity;
+public final class bb5 extends oy8 {
+    public final ed5 t1;
 
-    public bb5(jc5 jc5Var, kd5 kd5Var, byte b) {
-        this.a = b;
-        this.c = jc5Var;
-        this.b = kd5Var;
+    public bb5(ed5 ed5Var, LaunchActivity launchActivity, xb5 xb5Var, mc5 mc5Var, ab5 ab5Var) {
+        super(launchActivity, xb5Var, mc5Var, ab5Var);
+        this.t1 = ed5Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        jc5 jc5Var = this.c;
-        kd5 kd5Var = this.b;
-        switch (b) {
-            case 0:
-                if (kd5Var.getParent() != null) {
-                    jc5Var.b.removeView(kd5Var);
-                    return;
-                }
-                return;
-            default:
-                if (kd5Var.getParent() != null) {
-                    jc5Var.b.removeView(kd5Var);
-                    return;
-                }
-                return;
-        }
+    public final void invalidate() {
+        super.invalidate();
+        this.t1.b.invalidate();
     }
 }

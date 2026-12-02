@@ -1,106 +1,180 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Color;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.AlphaAnimation;
-import android.widget.ArrayAdapter;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import androidx.mediarouter.app.MediaRouteVolumeSlider;
-import androidx.mediarouter.app.OverlayListView;
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class dy6 extends ArrayAdapter {
-    public final float a;
-    public final ey6 b;
+import android.media.MediaRoute2Info;
+import android.media.MediaRouter2;
+import android.os.Bundle;
+import android.os.DeadObjectException;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import android.util.SparseArray;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class dy6 extends wz6 {
+    public final String f;
+    public final MediaRouter2.RoutingController g;
+    public final Messenger h;
+    public final Messenger i;
+    public final Handler k;
+    public bz6 o;
+    public final hy6 p;
+    public final SparseArray j = new SparseArray();
+    public final AtomicInteger l = new AtomicInteger(1);
+    public final qc6 m = new qc6(this, (byte) 22);
+    public int n = -1;
 
-    public dy6(ey6 ey6Var, Context context, ArrayList arrayList) {
-        super(context, 0, arrayList);
-        this.b = ey6Var;
-        this.a = lze.c(context);
-    }
-
-    @Override
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        int i2;
-        int i3 = 0;
-        ey6 ey6Var = this.b;
-        if (view == null) {
-            view = LayoutInflater.from(viewGroup.getContext()).inflate(2131492931, viewGroup, false);
+    public dy6(hy6 hy6Var, MediaRouter2.RoutingController routingController, String str) {
+        Messenger messenger;
+        this.p = hy6Var;
+        this.g = routingController;
+        this.f = str;
+        Messenger n = hy6.n(routingController);
+        this.h = n;
+        if (n == null) {
+            messenger = null;
         } else {
-            ey6.o(ey6Var.f0, (LinearLayout) view.findViewById(2131296736));
-            View findViewById = view.findViewById(2131296577);
-            ViewGroup.LayoutParams layoutParams = findViewById.getLayoutParams();
-            int i4 = ey6Var.e0;
-            layoutParams.width = i4;
-            layoutParams.height = i4;
-            findViewById.setLayoutParams(layoutParams);
+            messenger = new Messenger(new d1(this));
         }
-        mz6 mz6Var = (mz6) getItem(i);
-        if (mz6Var != null) {
-            boolean z = mz6Var.g;
-            TextView textView = (TextView) view.findViewById(2131296566);
-            textView.setEnabled(z);
-            textView.setText(mz6Var.d);
-            MediaRouteVolumeSlider mediaRouteVolumeSlider = (MediaRouteVolumeSlider) view.findViewById(2131296578);
-            Context context = viewGroup.getContext();
-            OverlayListView overlayListView = ey6Var.V;
-            int b = lze.b(context);
-            int i5 = 255;
-            if (Color.alpha(b) != 255) {
-                b = yn2.k(b, ((Integer) overlayListView.getTag()).intValue());
-            }
-            mediaRouteVolumeSlider.a(b, b);
-            mediaRouteVolumeSlider.setTag(mz6Var);
-            ey6Var.i0.put(mz6Var, mediaRouteVolumeSlider);
-            mediaRouteVolumeSlider.b(!z);
-            mediaRouteVolumeSlider.setEnabled(z);
-            if (z) {
-                if (ey6Var.P) {
-                    if (mz6Var.e() && !oz6.g()) {
-                        i2 = 0;
-                    } else {
-                        i2 = mz6Var.o;
-                    }
-                    if (i2 == 1) {
-                        mediaRouteVolumeSlider.setMax(mz6Var.q);
-                        mediaRouteVolumeSlider.setProgress(mz6Var.p);
-                        mediaRouteVolumeSlider.setOnSeekBarChangeListener(ey6Var.c0);
-                    }
-                }
-                mediaRouteVolumeSlider.setMax(100);
-                mediaRouteVolumeSlider.setProgress(100);
-                mediaRouteVolumeSlider.setEnabled(false);
-            }
-            ImageView imageView = (ImageView) view.findViewById(2131296577);
-            if (!z) {
-                i5 = (int) (this.a * 255.0f);
-            }
-            imageView.setAlpha(i5);
-            LinearLayout linearLayout = (LinearLayout) view.findViewById(2131296736);
-            if (ey6Var.a0.contains(mz6Var)) {
-                i3 = 4;
-            }
-            linearLayout.setVisibility(i3);
-            HashSet hashSet = ey6Var.Y;
-            if (hashSet != null && hashSet.contains(mz6Var)) {
-                AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 0.0f);
-                alphaAnimation.setDuration(0L);
-                alphaAnimation.setFillEnabled(true);
-                alphaAnimation.setFillAfter(true);
-                view.clearAnimation();
-                view.startAnimation(alphaAnimation);
-            }
-        }
-        return view;
+        this.i = messenger;
+        this.k = new Handler(Looper.getMainLooper());
     }
 
     @Override
-    public final boolean isEnabled(int i) {
-        return false;
+    public final void d() {
+        this.g.release();
+    }
+
+    @Override
+    public final void f(int i) {
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController == null) {
+            return;
+        }
+        routingController.setVolume(i);
+        this.n = i;
+        Handler handler = this.k;
+        qc6 qc6Var = this.m;
+        handler.removeCallbacks(qc6Var);
+        handler.postDelayed(qc6Var, 1000L);
+    }
+
+    @Override
+    public final void i(int i) {
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController == null) {
+            return;
+        }
+        int i2 = this.n;
+        if (i2 < 0) {
+            i2 = routingController.getVolume();
+        }
+        int max = Math.max(0, Math.min(i2 + i, this.g.getVolumeMax()));
+        this.n = max;
+        this.g.setVolume(max);
+        Handler handler = this.k;
+        qc6 qc6Var = this.m;
+        handler.removeCallbacks(qc6Var);
+        handler.postDelayed(qc6Var, 1000L);
+    }
+
+    @Override
+    public final void m(String str) {
+        if (str != null && !str.isEmpty()) {
+            MediaRoute2Info o = this.p.o(str);
+            if (o == null) {
+                Log.w("MR2Provider", "onAddMemberRoute: Specified route not found. routeId=".concat(str));
+                return;
+            } else {
+                this.g.selectRoute(o);
+                return;
+            }
+        }
+        Log.w("MR2Provider", "onAddMemberRoute: Ignoring null or empty routeId.");
+    }
+
+    @Override
+    public final void n(String str) {
+        if (str != null && !str.isEmpty()) {
+            MediaRoute2Info o = this.p.o(str);
+            if (o == null) {
+                Log.w("MR2Provider", "onRemoveMemberRoute: Specified route not found. routeId=".concat(str));
+                return;
+            } else {
+                this.g.deselectRoute(o);
+                return;
+            }
+        }
+        Log.w("MR2Provider", "onRemoveMemberRoute: Ignoring null or empty routeId.");
+    }
+
+    @Override
+    public final void o(List list) {
+        if (list != null && !list.isEmpty()) {
+            String str = (String) list.get(0);
+            hy6 hy6Var = this.p;
+            MediaRoute2Info o = hy6Var.o(str);
+            if (o == null) {
+                Log.w("MR2Provider", "onUpdateMemberRoutes: Specified route not found. routeId=" + str);
+                return;
+            }
+            hy6Var.r.transferTo(o);
+            return;
+        }
+        Log.w("MR2Provider", "onUpdateMemberRoutes: Ignoring null or empty routeIds.");
+    }
+
+    public final String p() {
+        bz6 bz6Var = this.o;
+        if (bz6Var != null) {
+            return bz6Var.d();
+        }
+        return this.g.getId();
+    }
+
+    public final void q(int i, String str) {
+        Messenger messenger;
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController != null && !routingController.isReleased() && (messenger = this.h) != null) {
+            int andIncrement = this.l.getAndIncrement();
+            Message obtain = Message.obtain();
+            obtain.what = 7;
+            obtain.arg1 = andIncrement;
+            Bundle bundle = new Bundle();
+            bundle.putInt("volume", i);
+            bundle.putString("routeId", str);
+            obtain.setData(bundle);
+            obtain.replyTo = this.i;
+            try {
+                messenger.send(obtain);
+            } catch (DeadObjectException unused) {
+            } catch (RemoteException e) {
+                Log.e("MR2Provider", "Could not send control request to service.", e);
+            }
+        }
+    }
+
+    public final void r(int i, String str) {
+        Messenger messenger;
+        MediaRouter2.RoutingController routingController = this.g;
+        if (routingController != null && !routingController.isReleased() && (messenger = this.h) != null) {
+            int andIncrement = this.l.getAndIncrement();
+            Message obtain = Message.obtain();
+            obtain.what = 8;
+            obtain.arg1 = andIncrement;
+            Bundle bundle = new Bundle();
+            bundle.putInt("volume", i);
+            bundle.putString("routeId", str);
+            obtain.setData(bundle);
+            obtain.replyTo = this.i;
+            try {
+                messenger.send(obtain);
+            } catch (DeadObjectException unused) {
+            } catch (RemoteException e) {
+                Log.e("MR2Provider", "Could not send control request to service.", e);
+            }
+        }
     }
 }

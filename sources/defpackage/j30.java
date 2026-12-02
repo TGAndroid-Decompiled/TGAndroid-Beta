@@ -1,29 +1,93 @@
 package defpackage;
-public final class j30 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public j30(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.util.Log;
+import java.io.File;
+import org.json.JSONException;
+import org.json.JSONObject;
+public final class j30 implements ypf {
+    public long a;
+    public Object b;
+    public Object c;
+
+    public j30(File file, long j, byte[] bArr) {
+        byte[] bArr2;
+        this.b = file;
+        this.a = j;
+        if (bArr == null) {
+            bArr2 = null;
+        } else {
+            bArr2 = (byte[]) bArr.clone();
+        }
+        this.c = bArr2;
     }
 
-    private final void a() {
+    public static String b(long j, String str, String str2) {
+        try {
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("token", str);
+            jSONObject.put("appVersion", str2);
+            jSONObject.put("timestamp", j);
+            return jSONObject.toString();
+        } catch (JSONException e) {
+            Log.w("FirebaseMessaging", "Failed to encode token: " + e);
+            return null;
+        }
+    }
+
+    public static j30 c(String str) {
+        if (TextUtils.isEmpty(str)) {
+            return null;
+        }
+        if (str.startsWith("{")) {
+            try {
+                JSONObject jSONObject = new JSONObject(str);
+                return new j30(jSONObject.getLong("timestamp"), jSONObject.getString("token"), jSONObject.getString("appVersion"));
+            } catch (JSONException e) {
+                Log.w("FirebaseMessaging", "Failed to parse token: " + e);
+                return null;
+            }
+        }
+        return new j30(0L, str, (Object) null);
+    }
+
+    public final k30 a() {
+        Object obj;
         boolean z;
-        s01 s01Var = (s01) this.b;
-        Runnable runnable = (Runnable) this.c;
-        synchronized (s01Var.g) {
-            z = s01Var.h;
+        if (!((xxb) this.b).p() && (obj = this.c) != null) {
+            if (((xxb) this.b).b(obj) != -1) {
+                z = true;
+            } else {
+                z = false;
+            }
+            w2f.f(z);
         }
-        if (!z) {
-            runnable.run();
-        }
+        return new k30(this);
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.j30.run():void");
+    public final dy zza() {
+        long j = this.a;
+        ?? obj = new Object();
+        obj.c = egf.TYPE_THIN;
+        nyd nydVar = new nyd((byte) 11);
+        nydVar.d = ((dye) this.b).e.a();
+        nydVar.b = (vgf) this.c;
+        nydVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
+        obj.e = new umf(nydVar);
+        return new dy((zf4) obj, 0);
+    }
+
+    public j30() {
+        this.a = 0L;
+        this.b = xxb.a;
+        this.c = null;
+    }
+
+    public j30(long j, Object obj, Object obj2) {
+        this.b = obj;
+        this.c = obj2;
+        this.a = j;
     }
 }

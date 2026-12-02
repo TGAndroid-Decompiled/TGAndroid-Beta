@@ -1,7 +1,9 @@
 package defpackage;
-public final class ci extends pu7 {
+
+import android.widget.TextView;
+public final class ci extends TextView {
     @Override
-    public final CharSequence d(int i) {
-        return ue6.G(i, "Hours", new Object[0]);
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(sx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
     }
 }

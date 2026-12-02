@@ -1,227 +1,101 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.nio.charset.StandardCharsets;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class a52 extends EditTextBoldCursor {
-    public final byte N1 = 2;
-    public final kl O1;
-    public int P1;
-    public final gn Q1;
-    public final Object R1;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+public final class a52 implements ViewTreeObserver.OnPreDrawListener {
+    public final byte a;
+    public final t87 b;
+    public final boolean c;
+    public final ViewGroup d;
+    public final lc9 e;
 
-    public a52(pzc pzcVar, Activity activity) {
-        super(activity);
-        this.R1 = pzcVar;
-        this.P1 = 960;
-        this.O1 = new kl(this);
-        gn gnVar = new gn(false, true, true);
-        this.Q1 = gnVar;
-        gnVar.n(0.2f, 160L, q53.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.b = 5;
-        gnVar.setCallback(this);
+    public a52(lc9 lc9Var, ViewGroup viewGroup, t87 t87Var, boolean z, byte b) {
+        this.a = b;
+        this.e = lc9Var;
+        this.d = viewGroup;
+        this.b = t87Var;
+        this.c = z;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        byte b = this.N1;
-        Object obj = this.R1;
-        kl klVar = this.O1;
-        gn gnVar = this.Q1;
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        lc9 lc9Var = this.e;
+        ViewGroup viewGroup = this.d;
+        t87 t87Var = this.b;
+        boolean z = this.c;
         switch (b) {
             case 0:
-                super.dispatchDraw(canvas);
-                if (this.P1 <= 0) {
-                    i = etb.p7;
+                oka okaVar = (oka) viewGroup;
+                okaVar.getViewTreeObserver().removeOnPreDrawListener(this);
+                b52 b52Var = (b52) lc9Var;
+                mj4 mj4Var = b52Var.I;
+                c52 c52Var = b52Var.Y;
+                if (c52Var.d.h2.N()) {
+                    int e1 = t87Var.e1();
+                    mj4Var.a = t87.B0(t87Var.k);
+                    mj4Var.b = e1;
+                    okaVar.b(c52Var.i0.containsKey(mj4Var), z);
                 } else {
-                    i = etb.P5;
-                }
-                gnVar.u(klVar.a(etb.v0(i, ((c52) obj).c), false));
-                int M = gl.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
-                int height = getHeight() + getScrollY();
-                gnVar.setBounds(M - gl.M(48.0f), height - Math.min(gl.M(44.0f), getHeight()), M, height);
-                gnVar.draw(canvas);
-                return;
-            case 1:
-                super.dispatchDraw(canvas);
-                if (this.P1 < 0) {
-                    i2 = etb.p7;
-                } else {
-                    i2 = etb.P5;
-                }
-                gnVar.u(klVar.a(etb.v0(i2, ((zf6) obj).getResourceProvider()), false));
-                gnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-                gnVar.draw(canvas);
-                return;
-            case 2:
-                super.dispatchDraw(canvas);
-                if (this.P1 < 0) {
-                    i3 = etb.p7;
-                } else {
-                    i3 = etb.P5;
-                }
-                gnVar.u(klVar.a(etb.v0(i3, (atb) obj), false));
-                gnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-                gnVar.draw(canvas);
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                if (this.P1 <= 0) {
-                    i4 = etb.p7;
-                } else {
-                    i4 = etb.P5;
-                }
-                gnVar.u(klVar.a(etb.v0(i4, ((pzc) obj).getResourceProvider()), false));
-                int M2 = gl.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
-                int height2 = getHeight() + getScrollY();
-                gnVar.setBounds(M2 - gl.M(48.0f), height2 - Math.min(gl.M(44.0f), getHeight()), M2, height2);
-                gnVar.draw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.N1) {
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(36.0f), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.N1;
-        String str = "";
-        gn gnVar = this.Q1;
-        switch (b) {
-            case 0:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (gnVar != null) {
-                    this.P1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-                    gnVar.a();
-                    int i4 = this.P1;
-                    if (i4 <= 100) {
-                        str = Integer.toString(i4);
-                    }
-                    gnVar.t(str, isAttachedToWindow(), true);
-                    invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (gnVar != null) {
-                    this.P1 = 96 - charSequence.length();
-                    gnVar.a();
-                    if (this.P1 <= 12) {
-                        str = String.valueOf(this.P1);
-                    }
-                    gnVar.t(str, true, true);
-                    return;
-                }
-                return;
-            case 2:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (gnVar != null) {
-                    this.P1 = 32 - charSequence.length();
-                    gnVar.a();
-                    if (this.P1 <= 4) {
-                        str = String.valueOf(this.P1);
-                    }
-                    gnVar.t(str, true, true);
-                    return;
-                }
-                return;
-            default:
-                super.onTextChanged(charSequence, i, i2, i3);
-                if (gnVar != null) {
-                    this.P1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-                    gnVar.a();
-                    int i5 = this.P1;
-                    if (i5 <= 100) {
-                        str = Integer.toString(i5);
-                    }
-                    gnVar.t(str, isAttachedToWindow(), true);
-                    invalidate();
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.N1) {
-            case 0:
-                if (drawable != this.Q1 && !super.verifyDrawable(drawable)) {
-                    return false;
+                    okaVar.b(false, z);
                 }
                 return true;
             case 1:
-                if (drawable != this.Q1 && !super.verifyDrawable(drawable)) {
-                    return false;
+                mh3 mh3Var = (mh3) viewGroup;
+                mh3Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                uj4 uj4Var = ((nj4) lc9Var).c;
+                if (uj4Var.p0.x0()) {
+                    mj4 mj4Var2 = uj4Var.T;
+                    int e12 = t87Var.e1();
+                    mj4Var2.a = t87.B0(t87Var.k);
+                    mj4Var2.b = e12;
+                    mh3Var.e0(uj4Var.p0.f(uj4Var.T), z);
+                } else {
+                    mh3Var.e0(false, z);
                 }
                 return true;
             case 2:
-                if (drawable != this.Q1 && !super.verifyDrawable(drawable)) {
-                    return false;
+                oka okaVar2 = (oka) viewGroup;
+                okaVar2.getViewTreeObserver().removeOnPreDrawListener(this);
+                uj4 uj4Var2 = ((pj4) lc9Var).w;
+                if (uj4Var2.p0.x0()) {
+                    mj4 mj4Var3 = uj4Var2.T;
+                    int e13 = t87Var.e1();
+                    mj4Var3.a = t87.B0(t87Var.k);
+                    mj4Var3.b = e13;
+                    okaVar2.b(uj4Var2.p0.f(uj4Var2.T), z);
+                } else {
+                    okaVar2.b(false, z);
+                }
+                return true;
+            case 3:
+                kka kkaVar = (kka) viewGroup;
+                kkaVar.getViewTreeObserver().removeOnPreDrawListener(this);
+                uj4 uj4Var3 = ((pj4) lc9Var).w;
+                if (uj4Var3.p0.x0()) {
+                    mj4 mj4Var4 = uj4Var3.T;
+                    int e14 = t87Var.e1();
+                    mj4Var4.a = t87.B0(t87Var.k);
+                    mj4Var4.b = e14;
+                    kkaVar.e(uj4Var3.p0.f(uj4Var3.T), z);
+                } else {
+                    kkaVar.e(false, z);
                 }
                 return true;
             default:
-                if (drawable != this.Q1 && !super.verifyDrawable(drawable)) {
-                    return false;
+                rka rkaVar = (rka) viewGroup;
+                rkaVar.getViewTreeObserver().removeOnPreDrawListener(this);
+                uj4 uj4Var4 = ((rj4) lc9Var).w;
+                if (uj4Var4.p0.x0()) {
+                    mj4 mj4Var5 = uj4Var4.T;
+                    int e15 = t87Var.e1();
+                    mj4Var5.a = t87.B0(t87Var.k);
+                    mj4Var5.b = e15;
+                    rkaVar.f(uj4Var4.p0.f(uj4Var4.T), z);
+                } else {
+                    rkaVar.f(false, z);
                 }
                 return true;
         }
-    }
-
-    public a52(Activity activity, atb atbVar) {
-        super(activity);
-        this.R1 = atbVar;
-        this.O1 = new kl(this);
-        gn gnVar = new gn(false, true, true);
-        this.Q1 = gnVar;
-        gnVar.n(0.2f, 160L, q53.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.setCallback(this);
-        gnVar.b = 5;
-    }
-
-    public a52(c52 c52Var, Context context) {
-        super(context);
-        this.R1 = c52Var;
-        this.P1 = 960;
-        this.O1 = new kl(this);
-        gn gnVar = new gn(false, true, true);
-        this.Q1 = gnVar;
-        gnVar.n(0.2f, 160L, q53.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.b = 5;
-        gnVar.setCallback(this);
-    }
-
-    public a52(zf6 zf6Var, Activity activity) {
-        super(activity);
-        this.R1 = zf6Var;
-        this.O1 = new kl(this);
-        gn gnVar = new gn(false, true, true);
-        this.Q1 = gnVar;
-        gnVar.n(0.2f, 160L, q53.h);
-        gnVar.w(gl.M(15.33f));
-        gnVar.setCallback(this);
-        gnVar.b = 5;
     }
 }

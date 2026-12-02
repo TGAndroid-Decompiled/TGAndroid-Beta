@@ -1,50 +1,27 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class tg5 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final vg5 b;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class tg5 extends FrameLayout {
+    public Drawable a;
+    public TextView b;
 
-    public tg5(vg5 vg5Var, byte b) {
-        this.a = b;
-        this.b = vg5Var;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Drawable drawable = this.a;
+        drawable.setBounds(0, getMeasuredHeight() - ol.M(3.0f), getMeasuredWidth(), getMeasuredHeight());
+        drawable.draw(canvas);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        vg5 vg5Var = this.b;
-        switch (b) {
-            case 0:
-                if (vg5Var.c0 == animator) {
-                    vg5Var.c0 = null;
-                    vg5Var.b();
-                    return;
-                }
-                return;
-            default:
-                if (vg5Var.b0 == animator) {
-                    vg5Var.b0 = null;
-                    return;
-                }
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(40.0f), 1073741824));
     }
 
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 1:
-                ug5 ug5Var = this.b.a0;
-                if (ug5Var != null) {
-                    ((vf8) ug5Var).a.f0.requestLayout();
-                    return;
-                }
-                return;
-            default:
-                super.onAnimationStart(animator);
-                return;
-        }
+    public void setText(String str) {
+        this.b.setText(str);
     }
 }

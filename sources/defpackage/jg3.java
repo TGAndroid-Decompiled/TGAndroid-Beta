@@ -1,32 +1,13 @@
 package defpackage;
+public final class jg3 extends yd3 {
+    public final lg3 F;
 
-import android.animation.ValueAnimator;
-public final class jg3 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final tg3 b;
-
-    public jg3(tg3 tg3Var, byte b) {
-        this.a = b;
-        this.b = tg3Var;
+    public jg3(lg3 lg3Var) {
+        this.F = lg3Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        tg3 tg3Var = this.b;
-        switch (b) {
-            case 0:
-                tg3Var.W3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tg3Var.invalidate();
-                return;
-            case 1:
-                tg3Var.X3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tg3Var.invalidate();
-                return;
-            default:
-                tg3Var.z4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tg3Var.invalidate();
-                return;
-        }
+    public final void P(pd9 pd9Var) {
+        this.F.b.invalidate();
     }
 }

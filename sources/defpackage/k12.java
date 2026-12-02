@@ -1,126 +1,122 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.text.style.ImageSpan;
-import org.telegram.ui.ActionBar.e;
-public final class k12 implements TextWatcher {
-    public boolean a;
-    public boolean b;
-    public final e c;
-    public final j22 d;
+import android.animation.ValueAnimator;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.a;
+public final class k12 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a = 1;
+    public final boolean b;
+    public final int c;
+    public final int d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    public k12(j22 j22Var, e eVar) {
-        this.d = j22Var;
-        this.c = eVar;
+    public k12(v12 v12Var, int i, int i2, r32 r32Var, boolean z, pw0 pw0Var) {
+        this.e = v12Var;
+        this.c = i;
+        this.d = i2;
+        this.f = r32Var;
+        this.b = z;
+        this.g = pw0Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        boolean z2;
-        int i;
-        boolean z3;
-        j22 j22Var = this.d;
-        atb atbVar = j22Var.a;
-        hn hnVar = j22Var.A0;
-        j12 j12Var = j22Var.Y1;
-        int i2 = j22Var.N2;
-        hn hnVar2 = j22Var.B0;
-        if (this.b != TextUtils.isEmpty(editable)) {
-            x12 x12Var = j22Var.H1;
-            if (x12Var != null) {
-                x12Var.P(x12Var.getSelectedItemsCount());
-            }
-            this.b = !this.b;
-        }
-        boolean z4 = false;
-        if (this.a) {
-            for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                editable.removeSpan(imageSpan);
-            }
-            yw3.l(editable, j12Var.getEditText().getPaint().getFontMetricsInt(), false);
-            this.a = false;
-        }
-        int codePointCount = Character.codePointCount(editable, 0, editable.length());
-        j22Var.M0 = codePointCount;
-        qm0 qm0Var = j22Var.v0;
-        if (codePointCount > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        qm0Var.a(z, true);
-        int i3 = j22Var.L0;
-        if (i3 > 0 && (i = i3 - j22Var.M0) <= 100) {
-            if (i < -9999) {
-                i = -9999;
-            }
-            long j = i;
-            String E = ue6.E(j, ',');
-            if (hnVar2.getVisibility() == 0) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            hnVar2.c(E, z3, true);
-            if (hnVar2.getVisibility() != 0) {
-                hnVar2.setVisibility(0);
-                hnVar2.setAlpha(0.0f);
-                hnVar2.setScaleX(0.5f);
-                hnVar2.setScaleY(0.5f);
-            }
-            hnVar2.animate().setListener(null).cancel();
-            hnVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
-            if (i < 0) {
-                cub.U(hnVar2, etb.p7, atbVar);
-                z2 = false;
-            } else {
-                cub.U(hnVar2, etb.y6, atbVar);
-                z2 = true;
-            }
-            hnVar.c(ue6.E(j, ','), false, true);
-            hnVar.setAlpha(1.0f);
-        } else {
-            hnVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new n81(this, (byte) 14));
-            hnVar.setAlpha(0.0f);
-            z2 = true;
-        }
-        if (j22Var.d2 != z2) {
-            j22Var.d2 = z2;
-            j22Var.R1.invalidate();
-        }
-        if (!j22Var.i3 && !fg7.s1(i2).M3() && !dgc.h(i2).p() && j22Var.M0 > fg7.s1(i2).l4.p1.f() && j22Var.M0 < fg7.s1(i2).l4.q1.f()) {
-            j22Var.i3 = true;
-            j22Var.b1(this.c);
-        }
-        if (j22Var.h1) {
-            if (j12Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(j12Var.getText().toString().trim())) {
-                z4 = true;
-            }
-            j22Var.Z0(z4);
-        }
-        j22Var.P(true);
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        if (i3 - i2 >= 1) {
-            this.a = true;
-        }
-        j22 j22Var = this.d;
-        if (j22Var.G4 == null) {
-            j22Var.U();
-        }
-        if (j22Var.G4.getAdapter() != null) {
-            j22Var.G4.setReversed(true);
-            j22Var.G4.getAdapter().U(charSequence, j22Var.Y1.getEditText().getSelectionStart(), null, false, false);
-            j22Var.l1();
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.g;
+        int i = this.d;
+        int i2 = this.c;
+        boolean z = this.b;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        switch (b) {
+            case 0:
+                r32 r32Var = (r32) obj2;
+                pw0 pw0Var = (pw0) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int f = lo2.f(floatValue, i2, i);
+                w22 w22Var = ((v12) obj3).e;
+                k22 k22Var = w22Var.H1;
+                a aVar = w22Var.g2;
+                bra braVar = w22Var.h2;
+                if (k22Var != r32Var && w22Var.I1 != r32Var) {
+                    r32Var.setCustomActionBarBackground(i);
+                    r32Var.setCustomActionBarColorsOverride(z);
+                    valueAnimator.cancel();
+                    return;
+                }
+                w22Var.m3 = f;
+                w22Var.l3 = true;
+                if (aVar != null) {
+                    aVar.updateColors();
+                    aVar.invalidate();
+                }
+                w22Var.J4.a(f);
+                w22Var.o1();
+                o12 o12Var = w22Var.e1;
+                if (o12Var != null) {
+                    o12Var.invalidate();
+                }
+                r32Var.setCustomActionBarBackground(f);
+                r32Var.setCustomActionBarColorsOverride(w22Var.b1);
+                w22Var.H1.invalidate();
+                w22Var.y2.invalidate();
+                pw0Var.b(aVar, floatValue);
+                if (braVar != null) {
+                    int a = pw0Var.a(xtb.G6);
+                    braVar.setTitleColor(a);
+                    braVar.d0(a, false);
+                    braVar.c0(pw0Var.a(xtb.u8), false);
+                    braVar.h0();
+                    return;
+                }
+                return;
+            default:
+                ArrayList arrayList = (ArrayList) obj2;
+                ArrayList arrayList2 = (ArrayList) obj;
+                e07 e07Var = ((nb9) obj3).e;
+                mc9 mc9Var = (mc9) e07Var.e;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int size = arrayList.size();
+                for (int i3 = 0; i3 < size; i3++) {
+                    View view = (View) arrayList.get(i3);
+                    float y = view.getY();
+                    if (view.getY() + view.getMeasuredHeight() >= 0.0f && y <= mc9Var.getMeasuredHeight()) {
+                        if (z) {
+                            view.setTranslationY((-i2) * floatValue2);
+                        } else {
+                            view.setTranslationY(i2 * floatValue2);
+                        }
+                    }
+                }
+                int paddingBottom = i - mc9Var.getPaddingBottom();
+                int size2 = arrayList2.size();
+                for (int i4 = 0; i4 < size2; i4++) {
+                    View view2 = (View) arrayList2.get(i4);
+                    if (z) {
+                        view2.setTranslationY(((1.0f - floatValue2) * i2) + paddingBottom);
+                    } else {
+                        view2.setTranslationY((1.0f - floatValue2) * (-i2));
+                    }
+                }
+                mc9Var.invalidate();
+                pb9 pb9Var = (pb9) e07Var.n;
+                if (pb9Var != null) {
+                    pb9Var.e();
+                    return;
+                }
+                return;
         }
     }
 
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public k12(nb9 nb9Var, ArrayList arrayList, boolean z, int i, int i2, ArrayList arrayList2) {
+        this.e = nb9Var;
+        this.f = arrayList;
+        this.b = z;
+        this.c = i;
+        this.d = i2;
+        this.g = arrayList2;
     }
 }

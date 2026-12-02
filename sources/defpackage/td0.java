@@ -1,53 +1,44 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class td0 extends FrameLayout {
-    public final sd0 a;
-    public boolean b;
-    public boolean c;
-    public vhc d;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+public final class td0 extends fz5 {
+    public static final long n = qx.a.objectFieldOffset(td0.class.getDeclaredField("_disposer$volatile"));
+    private volatile Object _disposer$volatile;
+    public final vb1 e;
+    public fr3 f;
+    public final vd0 h;
 
-    public td0(Activity activity, atb atbVar) {
-        super(activity);
-        int w0;
-        sd0 sd0Var = new sd0(this, activity);
-        this.a = sd0Var;
-        sd0Var.setHapticFeedbackEnabled(true);
-        sd0Var.setImageResource(2131232759);
-        cub.s(sd0Var, etb.Jf, atbVar, PorterDuff.Mode.MULTIPLY);
-        sd0Var.setScaleType(ImageView.ScaleType.CENTER);
-        sd0Var.setContentDescription(ue6.M0(2131754916, null));
-        sd0Var.setFocusable(true);
-        sd0Var.setOnClickListener(new i10((byte) 1));
-        addView(sd0Var, vxe.e(36, 36, 17));
-        int w02 = etb.w0(null, etb.i6, false);
-        int M = gl.M(36.0f);
-        int i = etb.d6;
-        if (atbVar != null) {
-            w0 = atbVar.i(i);
-        } else {
-            w0 = etb.w0(null, i, false);
-        }
-        rf0 h0 = etb.h0(M, w0, w02);
-        ytb M2 = cub.M(i);
-        sd0Var.setBackground(h0);
-        cub.j(sd0Var, h0, M2, null, atbVar);
-        sd0Var.setOutlineProvider(new xr9(18));
-        sd0Var.setElevation(gl.M(1.0f));
-        sd0Var.setClipToOutline(true);
-        setClickable(true);
+    public td0(vd0 vd0Var, vb1 vb1Var) {
+        this.h = vd0Var;
+        this.e = vb1Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(gl.M(42.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(gl.M(42.0f), 1073741824));
-    }
-
-    public void setOnBackspace(vhc vhcVar) {
-        this.d = vhcVar;
+    public final void l(Throwable th) {
+        vb1 vb1Var = this.e;
+        if (th != null) {
+            iu5 E = vb1Var.E(new or2(th, false), null);
+            if (E != null) {
+                vb1Var.e(E);
+                ud0 ud0Var = (ud0) qx.a.getObjectVolatile(this, n);
+                if (ud0Var != null) {
+                    ud0Var.b();
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = vd0.b;
+        vd0 vd0Var = this.h;
+        if (atomicIntegerFieldUpdater.decrementAndGet(vd0Var) == 0) {
+            rf3[] rf3VarArr = vd0Var.a;
+            ArrayList arrayList = new ArrayList(rf3VarArr.length);
+            for (rf3 rf3Var : rf3VarArr) {
+                arrayList.add(rf3Var.getCompleted());
+            }
+            vb1Var.resumeWith(arrayList);
+        }
     }
 }

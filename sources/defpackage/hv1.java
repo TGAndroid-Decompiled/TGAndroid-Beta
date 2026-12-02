@@ -1,29 +1,27 @@
 package defpackage;
+public final class hv1 extends j11 {
+    public final ld2 d;
+    public final lv1 e;
 
-import android.animation.ValueAnimator;
-public final class hv1 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final tk7 b;
-
-    public hv1(tk7 tk7Var, byte b) {
-        this.a = b;
-        this.b = tk7Var;
+    public hv1(lv1 lv1Var, ld2 ld2Var) {
+        this.e = lv1Var;
+        this.d = ld2Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        tk7 tk7Var = this.b;
-        switch (b) {
-            case 0:
-                tk7Var.q(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 1:
-                tk7Var.q(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            default:
-                tk7Var.q(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
+    public final void c(boolean z) {
+        if (!z) {
+            ol.e3(new aq1(this.e.a, (byte) 7), 250L);
         }
+    }
+
+    @Override
+    public final void d() {
+        bw1 bw1Var = this.e.a;
+        ld2 ld2Var = this.d;
+        bw1Var.pc = ld2Var.getMessageObject().e1();
+        bw1Var.qc = 2;
+        bw1Var.rc = null;
+        ld2Var.invalidate();
     }
 }

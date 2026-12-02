@@ -1,219 +1,504 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Typeface;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
+import android.text.style.ClickableSpan;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.RadioButton;
-public final class arb extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public RadioButton c;
-    public boolean d;
-    public int e;
-    public float f;
-    public boolean h;
-    public byte n;
+import android.widget.ImageView;
+import java.util.HashSet;
+public class arb extends FrameLayout implements ptb {
+    public final lva a;
+    public final zqb b;
+    public final zqb c;
+    public final ImageView d;
+    public boolean e;
+    public boolean f;
+    public final boolean h;
+    public final stb n;
 
-    static {
-        new pm("animationProgress", (byte) 19);
-    }
-
-    public void setAnimationProgress(float f) {
-        this.f = f;
-        getMeasuredWidth();
-        gl.M(40.0f);
-        getMeasuredHeight();
-    }
-
-    public final void b(String str, String str2, boolean z) {
-        TextView textView = this.a;
-        textView.setText(str);
-        TextView textView2 = this.b;
-        textView2.setText(str2);
-        this.c.a(false, false);
-        this.d = z;
-        textView2.setVisibility(0);
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(TextUtils.TruncateAt.END);
-        textView2.setPadding(0, 0, 0, 0);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
-        layoutParams.height = -2;
-        layoutParams.topMargin = gl.M(10.0f);
-        textView.setLayoutParams(layoutParams);
-        setWillNotDraw(!z);
-    }
-
-    public final void c() {
-        int i;
+    public arb(int i, stb stbVar, Context context, boolean z, boolean z2) {
+        super(context);
+        boolean z3;
         int i2;
-        float f;
-        float f2;
         int i3;
+        float f;
         int i4;
-        float f3;
-        RadioButton radioButton = this.c;
-        TextView textView = this.b;
-        TextView textView2 = this.a;
-        byte b = this.n;
-        boolean z = this.h;
-        boolean z2 = ue6.a0;
-        if (z == z2) {
-            return;
-        }
-        this.h = z2;
-        int i5 = 3;
-        if (z2) {
-            i = 5;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        this.n = stbVar;
+        if (!z && !z2) {
+            z3 = false;
         } else {
-            i = 3;
+            z3 = true;
         }
-        textView2.setGravity(i | 16);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
-        boolean z3 = ue6.a0;
-        if (z3) {
+        this.h = z3;
+        lva lvaVar = new lva(stbVar, context, true);
+        this.a = lvaVar;
+        lvaVar.setOnLinkLongPressListener(new ma6(this) {
+            public final arb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(ClickableSpan clickableSpan) {
+                byte b = r2;
+                arb arbVar = this.b;
+                switch (b) {
+                    case 0:
+                        if (clickableSpan != null) {
+                            try {
+                                arbVar.performHapticFeedback(0, 1);
+                            } catch (Exception unused) {
+                            }
+                            clickableSpan.onClick(arbVar.a);
+                            return;
+                        }
+                        return;
+                    case 1:
+                        if (clickableSpan != null) {
+                            try {
+                                arbVar.performHapticFeedback(0, 1);
+                            } catch (Exception unused2) {
+                            }
+                            clickableSpan.onClick(arbVar.b);
+                            return;
+                        }
+                        return;
+                    default:
+                        if (clickableSpan != null) {
+                            try {
+                                arbVar.performHapticFeedback(0, 1);
+                            } catch (Exception unused3) {
+                            }
+                            clickableSpan.onClick(arbVar.b);
+                            return;
+                        }
+                        return;
+                }
+            }
+        });
+        lvaVar.setTextSize(1, 16.0f);
+        if (pf6.a0) {
             i2 = 5;
         } else {
             i2 = 3;
         }
-        layoutParams.gravity = i2 | 48;
-        float f4 = 64.0f;
-        if (z3) {
-            f = b;
+        lvaVar.setGravity(i2);
+        if (z) {
+            setMinimumHeight(ol.M(60.0f));
         } else {
-            f = 64.0f;
+            lvaVar.setLines(1);
+            lvaVar.setMaxLines(1);
+            lvaVar.setSingleLine(true);
         }
-        layoutParams.leftMargin = gl.M(f);
-        if (ue6.a0) {
-            f2 = 64.0f;
-        } else {
-            f2 = b;
-        }
-        layoutParams.rightMargin = gl.M(f2);
-        textView2.setLayoutParams(layoutParams);
-        if (ue6.a0) {
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        lvaVar.setEllipsize(truncateAt);
+        lvaVar.setImportantForAccessibility(2);
+        lvaVar.setPadding(ol.M(6.0f), ol.M(2.0f), ol.M(6.0f), ol.M(5.0f));
+        if (pf6.a0) {
             i3 = 5;
         } else {
             i3 = 3;
         }
-        textView.setGravity(i3);
-        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView.getLayoutParams();
-        boolean z4 = ue6.a0;
-        if (z4) {
+        float f2 = i - 6;
+        if (z) {
+            f = 27.0f;
+        } else {
+            f = 0.0f;
+        }
+        addView(lvaVar, tye.d(-2, -2.0f, i3, f2, 6.0f, f2, f));
+        zqb zqbVar = new zqb(this, context, stbVar, (byte) 0);
+        this.b = zqbVar;
+        zqbVar.setOnLinkLongPressListener(new ma6(this) {
+            public final arb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(ClickableSpan clickableSpan) {
+                byte b = r2;
+                arb arbVar = this.b;
+                switch (b) {
+                    case 0:
+                        if (clickableSpan != null) {
+                            try {
+                                arbVar.performHapticFeedback(0, 1);
+                            } catch (Exception unused) {
+                            }
+                            clickableSpan.onClick(arbVar.a);
+                            return;
+                        }
+                        return;
+                    case 1:
+                        if (clickableSpan != null) {
+                            try {
+                                arbVar.performHapticFeedback(0, 1);
+                            } catch (Exception unused2) {
+                            }
+                            clickableSpan.onClick(arbVar.b);
+                            return;
+                        }
+                        return;
+                    default:
+                        if (clickableSpan != null) {
+                            try {
+                                arbVar.performHapticFeedback(0, 1);
+                            } catch (Exception unused3) {
+                            }
+                            clickableSpan.onClick(arbVar.b);
+                            return;
+                        }
+                        return;
+                }
+            }
+        });
+        if (z2) {
+            setMinimumHeight(ol.M(60.0f));
+        } else {
+            zqbVar.setLines(1);
+            zqbVar.setSingleLine(true);
+        }
+        zqbVar.setTextSize(1, 13.0f);
+        if (pf6.a0) {
             i4 = 5;
         } else {
             i4 = 3;
         }
-        layoutParams2.gravity = i4 | 48;
-        if (z4) {
-            f3 = b;
+        zqbVar.setGravity(i4);
+        zqbVar.setImportantForAccessibility(2);
+        zqbVar.setEllipsize(truncateAt);
+        zqbVar.setPadding(0, ol.M(1.0f), 0, ol.M(6.0f));
+        boolean z4 = pf6.a0;
+        if (z) {
+            if (z4) {
+                i9 = 5;
+            } else {
+                i9 = 3;
+            }
+            int i10 = i9 | 80;
+            float f3 = i;
+            addView(zqbVar, tye.d(-1, -2.0f, i10, f3, 32.0f, f3, 4.0f));
         } else {
-            f3 = 64.0f;
+            if (z4) {
+                i5 = 5;
+            } else {
+                i5 = 3;
+            }
+            float f4 = i;
+            addView(zqbVar, tye.d(-1, -2.0f, i5, f4, 32.0f, f4, 4.0f));
         }
-        layoutParams2.leftMargin = gl.M(f3);
-        if (!ue6.a0) {
-            f4 = b;
+        zqb zqbVar2 = new zqb(this, context, stbVar, (byte) 1);
+        this.c = zqbVar2;
+        zqbVar2.setOnLinkLongPressListener(new ma6(this) {
+            public final arb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void a(ClickableSpan clickableSpan) {
+                byte b = r2;
+                arb arbVar = this.b;
+                switch (b) {
+                    case 0:
+                        if (clickableSpan != null) {
+                            try {
+                                arbVar.performHapticFeedback(0, 1);
+                            } catch (Exception unused) {
+                            }
+                            clickableSpan.onClick(arbVar.a);
+                            return;
+                        }
+                        return;
+                    case 1:
+                        if (clickableSpan != null) {
+                            try {
+                                arbVar.performHapticFeedback(0, 1);
+                            } catch (Exception unused2) {
+                            }
+                            clickableSpan.onClick(arbVar.b);
+                            return;
+                        }
+                        return;
+                    default:
+                        if (clickableSpan != null) {
+                            try {
+                                arbVar.performHapticFeedback(0, 1);
+                            } catch (Exception unused3) {
+                            }
+                            clickableSpan.onClick(arbVar.b);
+                            return;
+                        }
+                        return;
+                }
+            }
+        });
+        this.h = z3;
+        if (z3) {
+            setMinimumHeight(ol.M(60.0f));
+        } else {
+            zqbVar2.setLines(1);
+            zqbVar2.setSingleLine(true);
         }
-        layoutParams2.rightMargin = gl.M(f4);
-        textView.setLayoutParams(layoutParams2);
-        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) radioButton.getLayoutParams();
-        if (ue6.a0) {
-            i5 = 5;
+        zqbVar2.setTextSize(1, 13.0f);
+        if (pf6.a0) {
+            i6 = 3;
+        } else {
+            i6 = 5;
         }
-        layoutParams3.gravity = i5 | 16;
-        radioButton.setLayoutParams(layoutParams3);
+        zqbVar2.setGravity(i6);
+        zqbVar2.setImportantForAccessibility(2);
+        zqbVar2.setEllipsize(truncateAt);
+        zqbVar2.setPadding(0, ol.M(1.0f), 0, ol.M(6.0f));
+        boolean z5 = pf6.a0;
+        if (z) {
+            if (z5) {
+                i8 = 5;
+            } else {
+                i8 = 3;
+            }
+            float f5 = i;
+            addView(zqbVar2, tye.d(-1, -2.0f, i8 | 80, f5, 32.0f, f5, 4.0f));
+        } else {
+            if (z5) {
+                i7 = 5;
+            } else {
+                i7 = 3;
+            }
+            float f6 = i;
+            addView(zqbVar2, tye.d(-1, -2.0f, i7, f6, 32.0f, f6, 4.0f));
+        }
+        updateColors();
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setImportantForAccessibility(2);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, tye.i(48.0f, 48.0f, 8388629, 0.0f, 0.0f, 12.0f, 0.0f));
+    }
+
+    public final void b(Drawable drawable, String str) {
+        int M;
+        boolean z;
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) this.b.getLayoutParams();
+        if (!pf6.a0 && drawable != null) {
+            M = ol.M(58.0f);
+        } else {
+            M = ol.M(23.0f);
+        }
+        marginLayoutParams.rightMargin = M;
+        ImageView imageView = this.d;
+        imageView.setImageDrawable(drawable);
+        int i = 0;
+        if (drawable != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        imageView.setFocusable(z);
+        imageView.setContentDescription(str);
+        if (drawable == null) {
+            imageView.setBackground(null);
+            imageView.setImportantForAccessibility(2);
+        } else {
+            int M2 = ol.M(48.0f);
+            int i2 = xtb.i6;
+            stb stbVar = this.n;
+            eg0 h0 = xtb.h0(M2, 0, xtb.v0(i2, stbVar));
+            rub M3 = vub.M(i2);
+            imageView.setBackground(h0);
+            vub.j(imageView, h0, null, M3, stbVar);
+            imageView.setImportantForAccessibility(1);
+        }
+        int M4 = ol.M(23.0f);
+        if (drawable != null) {
+            i = ol.M(48.0f);
+        }
+        int i3 = M4 + i;
+        boolean z2 = pf6.a0;
+        lva lvaVar = this.a;
+        if (z2) {
+            ((ViewGroup.MarginLayoutParams) lvaVar.getLayoutParams()).leftMargin = i3;
+        } else {
+            ((ViewGroup.MarginLayoutParams) lvaVar.getLayoutParams()).rightMargin = i3;
+        }
+        lvaVar.requestLayout();
+    }
+
+    public final void c(CharSequence charSequence, CharSequence charSequence2, boolean z) {
+        this.a.setText(charSequence);
+        this.b.setText(charSequence2);
+        this.c.setVisibility(8);
+        this.e = z;
+        setWillNotDraw(!z);
+    }
+
+    public final void d(CharSequence charSequence, String str, String str2) {
+        this.a.setText(charSequence);
+        this.b.setText(str);
+        zqb zqbVar = this.c;
+        zqbVar.setVisibility(0);
+        zqbVar.setText(str2);
+        this.e = false;
+        setWillNotDraw(true);
+    }
+
+    public ImageView getImageView() {
+        return this.d;
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
+        Paint paint;
         float M;
         int i;
-        if (this.d) {
-            if (ue6.a0) {
+        if (this.e) {
+            stb stbVar = this.n;
+            if (stbVar != null) {
+                paint = stbVar.e("paintDivider");
+            } else {
+                paint = xtb.j0;
+            }
+            if (paint == null) {
+                paint = xtb.j0;
+            }
+            Paint paint2 = paint;
+            if (pf6.a0) {
                 M = 0.0f;
             } else {
-                M = gl.M(64.0f);
+                M = ol.M(20.0f);
             }
             float f = M;
             float measuredHeight = getMeasuredHeight() - 1;
             int measuredWidth = getMeasuredWidth();
-            if (ue6.a0) {
-                i = gl.M(64.0f);
+            if (pf6.a0) {
+                i = ol.M(20.0f);
             } else {
                 i = 0;
             }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, etb.j0);
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, paint2);
         }
     }
 
     @Override
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        int i;
-        TextView textView = this.b;
+        CharSequence charSequence;
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setCheckable(true);
-        RadioButton radioButton = this.c;
-        accessibilityNodeInfo.setChecked(radioButton.f);
-        if (radioButton.f) {
-            i = 2131747606;
-        } else {
-            i = 2131747608;
+        CharSequence text = this.a.getText();
+        CharSequence text2 = this.b.getText();
+        if (!TextUtils.isEmpty(text) && !TextUtils.isEmpty(text2)) {
+            StringBuilder sb = new StringBuilder();
+            if (this.f) {
+                charSequence = text2;
+            } else {
+                charSequence = text;
+            }
+            sb.append((Object) charSequence);
+            sb.append(": ");
+            if (!this.f) {
+                text = text2;
+            }
+            sb.append((Object) text);
+            accessibilityNodeInfo.setText(sb.toString());
         }
-        accessibilityNodeInfo.setContentDescription(ue6.M0(i, null));
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a.getText());
-        if (!TextUtils.isEmpty(textView.getText())) {
-            sb.append("\n");
-            sb.append(textView.getText());
-        }
-        accessibilityNodeInfo.setContentDescription(sb);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        float f;
         int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-        if (this.b.getVisibility() == 0) {
-            f = 64.0f;
-        } else {
-            f = this.e;
+        if (!this.h) {
+            i2 = View.MeasureSpec.makeMeasureSpec(ol.M(60.0f) + (this.e ? 1 : 0), 1073741824);
         }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(gl.M(f) + (this.d ? 1 : 0), 1073741824));
+        super.onMeasure(makeMeasureSpec, i2);
     }
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        motionEvent.getX();
+        boolean z;
+        zqb zqbVar = this.b;
+        ClickableSpan b = zqbVar.b(((int) motionEvent.getX()) - zqbVar.getLeft(), ((int) motionEvent.getY()) - zqbVar.getTop());
+        boolean z2 = false;
+        if (b != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (!z) {
+            lva lvaVar = this.a;
+            if (lvaVar.a(((int) motionEvent.getX()) - lvaVar.getLeft(), ((int) motionEvent.getY()) - lvaVar.getTop()) != null) {
+                z2 = true;
+            }
+            z = z2;
+        }
+        if (z) {
+            return true;
+        }
         return super.onTouchEvent(motionEvent);
     }
 
+    public void setContentDescriptionValueFirst(boolean z) {
+        this.f = z;
+    }
+
+    public void setImage(Drawable drawable) {
+        b(drawable, null);
+    }
+
+    public void setImageClickListener(View.OnClickListener onClickListener) {
+        ImageView imageView = this.d;
+        imageView.setOnClickListener(onClickListener);
+        if (onClickListener == null) {
+            imageView.setClickable(false);
+        }
+    }
+
     @Override
-    public void setBackgroundColor(int i) {
-        clearAnimation();
-        super.setBackgroundColor(i);
+    public final void updateColors() {
+        int i = xtb.Xc;
+        stb stbVar = this.n;
+        int a = a(xtb.v0(i, stbVar));
+        lva lvaVar = this.a;
+        lvaVar.setLinkTextColor(a);
+        lvaVar.setTextColor(xtb.v0(xtb.G6, stbVar));
+        lvaVar.invalidate();
+        int a2 = a(xtb.v0(i, stbVar));
+        zqb zqbVar = this.b;
+        zqbVar.setLinkTextColor(a2);
+        int i2 = xtb.z6;
+        zqbVar.setTextColor(xtb.v0(i2, stbVar));
+        this.c.setTextColor(xtb.v0(i2, stbVar));
+        zqbVar.invalidate();
     }
 
-    public void setChecked(boolean z) {
-        this.c.a(z, true);
-    }
-
-    public void setHeight(int i) {
-        this.e = i;
+    public int a(int i) {
+        return i;
     }
 
     @Override
-    public void setPressed(boolean z) {
-        super.setPressed(z);
+    public final void addColorKeys(HashSet hashSet) {
     }
 
-    public void setTypeface(Typeface typeface) {
-        this.a.setTypeface(typeface);
+    public arb(stb stbVar, Context context, boolean z) {
+        this(23, stbVar, context, z, false);
     }
 }

@@ -1,620 +1,332 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.graphics.SurfaceTexture;
-import android.opengl.GLES20;
-import android.opengl.GLES30;
-import android.opengl.GLUtils;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Build;
+import android.text.Layout;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.OvershootInterpolator;
 import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
-import javax.microedition.khronos.egl.EGL10;
-import javax.microedition.khronos.egl.EGLConfig;
-import javax.microedition.khronos.egl.EGLContext;
-import javax.microedition.khronos.egl.EGLDisplay;
-import javax.microedition.khronos.egl.EGLSurface;
-import org.telegram.messenger.Utilities;
-public final class ksb extends aq3 {
-    public int E;
-    public int F;
-    public int G;
-    public int H;
-    public int I;
-    public int J;
-    public int K;
-    public int L;
-    public int M;
-    public int N;
-    public int O;
-    public int P;
-    public int Q;
-    public int R;
-    public int S;
-    public volatile boolean T;
-    public final ArrayList U;
-    public final ArrayList V;
-    public boolean W;
-    public final ArrayList X;
-    public boolean a;
-    public final AtomicBoolean b;
-    public final SurfaceTexture c;
-    public hsb d;
-    public int e;
-    public int f;
-    public EGL10 h;
-    public EGLDisplay n;
-    public EGLConfig r;
-    public EGLSurface s;
-    public EGLContext w;
-    public int x;
-    public int y;
+public final class ksb extends View {
+    public final Paint a;
+    public float b;
+    public float c;
+    public long d;
+    Path e;
+    public final ArrayList f;
+    public float h;
+    public float n;
+    public final lsb r;
 
-    public ksb(SurfaceTexture surfaceTexture, hsb hsbVar, hsb hsbVar2, int i, int i2) {
-        super("ThanosEffect.DrawingThread", false);
-        this.b = new AtomicBoolean(true);
-        this.U = new ArrayList();
-        this.V = new ArrayList();
-        this.W = false;
-        this.X = new ArrayList();
-        this.c = surfaceTexture;
-        this.d = hsbVar2;
-        this.e = i;
-        this.f = i2;
-        start();
+    public ksb(lsb lsbVar, Context context) {
+        super(context);
+        this.r = lsbVar;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.d = 0L;
+        this.e = new Path();
+        this.f = new ArrayList();
+        paint.setStyle(Paint.Style.FILL);
     }
 
-    public final void a(jsb jsbVar) {
-        int i = 0;
-        GLES20.glGenTextures(1, jsbVar.A, 0);
-        GLES20.glBindTexture(3553, jsbVar.A[0]);
-        GLES20.glTexParameteri(3553, 10241, 9729);
-        GLES20.glTexParameteri(3553, 10240, 9729);
-        GLES20.glTexParameteri(3553, 10242, 33071);
-        GLES20.glTexParameteri(3553, 10243, 33071);
-        GLUtils.texImage2D(3553, 0, jsbVar.C, 0);
-        GLES20.glBindTexture(3553, 0);
-        jsbVar.C.recycle();
-        jsbVar.C = null;
-        if (jsbVar.D) {
-            ArrayList arrayList = this.U;
-            int size = arrayList.size();
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((jsb) obj).a();
-            }
-            this.U.clear();
-        }
-        this.U.add(jsbVar);
-        this.T = true;
-    }
-
-    public final void b(float f, View view, Runnable runnable) {
-        if (!this.b.get()) {
-            if (view != null) {
-                view.setVisibility(8);
-            }
-            if (runnable != null) {
-                gl.d3(runnable);
-            }
-            hsb hsbVar = this.d;
-            if (hsbVar != null) {
-                gl.d3(hsbVar);
-                this.d = null;
-                return;
-            }
+    public final void a(RectF rectF) {
+        if (rectF.isEmpty()) {
             return;
         }
-        jsb jsbVar = new jsb(this, view, f, runnable);
-        getHandler();
-        this.T = true;
-        postRunnable(new isb(this, jsbVar, (byte) 2));
+        this.f.add(new Rect((int) Math.floor(rectF.left), (int) Math.floor(rectF.top), (int) Math.ceil(rectF.right), (int) Math.ceil(rectF.bottom)));
     }
 
-    public final void c(Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
-        if (!this.b.get()) {
-            gl.d3(new f3b(runnable, runnable2, (byte) 1));
-            msb.b(this.d);
-            this.d = null;
-            return;
+    public final boolean b(MotionEvent motionEvent) {
+        lsb lsbVar = this.r;
+        if (lsbVar.w() && !lsbVar.i) {
+            int action = motionEvent.getAction();
+            if (action != 0) {
+                if (action == 1 && System.currentTimeMillis() - this.d < 200 && yze.b((int) this.b, (int) this.c, (int) motionEvent.getX(), (int) motionEvent.getY()) < lsbVar.m) {
+                    lsbVar.J(motionEvent.getRawX(), motionEvent.getRawY());
+                    lsbVar.t();
+                    lsbVar.e(false);
+                    return true;
+                }
+            } else {
+                this.b = motionEvent.getX();
+                this.c = motionEvent.getY();
+                this.d = System.currentTimeMillis();
+            }
         }
-        jsb jsbVar = new jsb(this, matrix, bitmap, runnable, runnable2);
-        getHandler();
-        this.T = true;
-        postRunnable(new isb(this, jsbVar, (byte) 1));
+        return false;
     }
 
-    public final void d(ArrayList arrayList, Runnable runnable) {
-        if (!this.b.get()) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                ((View) arrayList.get(i)).setVisibility(8);
+    public final void c() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            ArrayList arrayList = this.f;
+            if (!arrayList.isEmpty()) {
+                arrayList.clear();
+                setSystemGestureExclusionRects(arrayList);
             }
-            if (runnable != null) {
-                gl.d3(runnable);
-            }
-            hsb hsbVar = this.d;
-            if (hsbVar != null) {
-                gl.d3(hsbVar);
-                this.d = null;
-                return;
-            }
-            return;
         }
-        jsb jsbVar = new jsb(this, arrayList, runnable);
-        this.T = true;
-        postRunnable(new isb(this, jsbVar, (byte) 0));
     }
 
-    public final void e() {
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        long j;
-        double d;
+    @Override
+    public final void invalidate() {
+        ViewGroup viewGroup;
+        super.invalidate();
+        lsb lsbVar = this.r;
+        if (lsbVar.i0 && (viewGroup = lsbVar.F) != null) {
+            viewGroup.invalidate();
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        ocb ocbVar;
+        int i;
+        char c;
+        int i2;
         float f;
         float f2;
-        float f3;
-        float f4;
-        int i;
-        int i2;
         int i3;
-        int j2;
-        int i4;
-        int i5;
-        int i6;
-        if (this.b.get()) {
-            GLES20.glClear(16384);
-            int i7 = 0;
-            int i8 = 0;
-            while (i8 < this.U.size()) {
-                jsb jsbVar = (jsb) this.U.get(i8);
-                if (jsbVar.d) {
-                    ArrayList arrayList3 = this.U;
-                    int i9 = 0;
-                    for (int i10 = 0; i10 < arrayList3.size(); i10++) {
-                        i9 += ((jsb) arrayList3.get(i10)).u;
-                    }
-                    float f5 = jsbVar.u;
-                    float f6 = f5 / i9;
-                    int[] iArr = jsbVar.B;
-                    int i11 = jsbVar.t;
-                    int o = wja.o();
-                    int i12 = 120000;
-                    if (o != 1) {
-                        if (o != 2) {
-                            i3 = 30000;
+        boolean isRtlCharAt;
+        t87 t87Var;
+        boolean isRtlCharAt2;
+        lsb lsbVar = this.r;
+        ocb ocbVar2 = lsbVar.m0;
+        OvershootInterpolator overshootInterpolator = lsbVar.c0;
+        RectF rectF = lsbVar.S;
+        RectF rectF2 = lsbVar.T;
+        sk2 sk2Var = lsbVar.a0;
+        if (lsbVar.w()) {
+            int M = ol.M(22.0f);
+            int i4 = lsbVar.x;
+            lsbVar.M();
+            gsb gsbVar = lsbVar.W;
+            Paint paint = this.a;
+            if (gsbVar != null) {
+                canvas.save();
+                int[] k = lsbVar.k();
+                f = 2.0f;
+                float f3 = k[1] + lsbVar.b;
+                c = 1;
+                float f4 = k[0] + lsbVar.a;
+                canvas.translate(f4, f3);
+                gsb gsbVar2 = lsbVar.W;
+                f2 = 8.0f;
+                if (gsbVar2 instanceof ld2) {
+                    t87Var = ((ld2) gsbVar2).getMessageObject();
+                } else {
+                    t87Var = null;
+                }
+                if (t87Var != null && t87Var.O3()) {
+                    paint.setColor(lsbVar.s(xtb.Nc));
+                } else {
+                    paint.setColor(lsbVar.s(xtb.mg));
+                }
+                int length = lsbVar.r(lsbVar.W, false).length();
+                int i5 = lsbVar.v;
+                if (i5 >= 0 && i5 <= length) {
+                    lsbVar.h(i5, sk2Var, false);
+                    Layout layout = (Layout) sk2Var.d;
+                    if (layout != null) {
+                        i2 = 0;
+                        int i6 = lsbVar.v - sk2Var.a;
+                        int length2 = layout.getText().length();
+                        if (i6 > length2) {
+                            i6 = length2;
+                        }
+                        int lineForOffset = layout.getLineForOffset(i6);
+                        float primaryHorizontal = layout.getPrimaryHorizontal(i6);
+                        ocbVar = ocbVar2;
+                        int lineBottom = (int) (layout.getLineBottom(lineForOffset) + sk2Var.b);
+                        float f5 = primaryHorizontal + sk2Var.c;
+                        Rect rect = (Rect) sk2Var.e;
+                        if (rect != null) {
+                            f5 = rect.right - lsbVar.a;
+                            lineBottom = rect.bottom - lsbVar.b;
+                            isRtlCharAt2 = false;
                         } else {
-                            i3 = 120000;
+                            isRtlCharAt2 = layout.isRtlCharAt(lsbVar.v);
                         }
-                    } else {
-                        i3 = 60000;
-                    }
-                    if (!jsbVar.E.a) {
-                        i12 = i3;
-                    }
-                    if (jsbVar.D) {
-                        i12 /= 2;
-                    }
-                    float max = Math.max(gl.O(0.4f), 1.0f);
-                    jsbVar.s = Utilities.j((int) ((i2 * i11) / (max * max)), (int) (i12 * f6), 10);
-                    float f7 = i11;
-                    float f8 = f7 / f5;
-                    int round = (int) Math.round(Math.sqrt(j2 / f8));
-                    jsbVar.w = round;
-                    jsbVar.v = Math.round(jsbVar.s / round);
-                    while (true) {
-                        i4 = jsbVar.v;
-                        i5 = jsbVar.w;
-                        i6 = i4 * i5;
-                        if (i6 >= jsbVar.s) {
-                            break;
-                        } else if (i4 / i5 < f8) {
-                            jsbVar.v = i4 + 1;
-                        } else {
-                            jsbVar.w = i5 + 1;
-                        }
-                    }
-                    jsbVar.s = i6;
-                    jsbVar.x = Math.max(f7 / i4, f5 / i5);
-                    GLES20.glGenBuffers(2, iArr, 0);
-                    for (int i13 = 0; i13 < 2; i13++) {
-                        GLES20.glBindBuffer(34962, iArr[i13]);
-                        GLES20.glBufferData(34962, jsbVar.s * 28, null, 35048);
-                    }
-                    if (jsbVar.e != null) {
-                        this.V.add(jsbVar);
-                    }
-                }
-                this.W = true;
-                int[] iArr2 = jsbVar.B;
-                boolean z = jsbVar.D;
-                float f9 = jsbVar.m;
-                int i14 = jsbVar.u;
-                int i15 = jsbVar.t;
-                Matrix matrix = jsbVar.r;
-                ksb ksbVar = jsbVar.E;
-                long nanoTime = System.nanoTime();
-                if (jsbVar.b < 0) {
-                    d = 0.0d;
-                } else {
-                    d = (nanoTime - j) / 1.0E9d;
-                }
-                jsbVar.b = nanoTime;
-                if (jsbVar.n && !jsbVar.o) {
-                    matrix.reset();
-                    matrix.postScale(i15, i14);
-                    matrix.postTranslate(jsbVar.i, jsbVar.j);
-                    jsbVar.c();
-                }
-                jsbVar.c = (float) ((f9 * d) + jsbVar.c);
-                GLES20.glUniformMatrix3fv(ksbVar.y, 1, false, jsbVar.p, 0);
-                int i16 = ksbVar.E;
-                if (jsbVar.d) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                GLES20.glUniform1f(i16, f);
-                GLES20.glUniform1f(ksbVar.F, jsbVar.c);
-                GLES20.glUniform1f(ksbVar.G, ((float) d) * f9);
-                GLES20.glUniform1f(ksbVar.H, jsbVar.s);
-                GLES20.glUniform3f(ksbVar.J, jsbVar.v, jsbVar.w, jsbVar.x);
-                GLES20.glUniform2f(ksbVar.Q, jsbVar.g, jsbVar.h);
-                int i17 = ksbVar.R;
-                if (z) {
-                    f2 = 0.8f;
-                } else {
-                    f2 = 1.0f;
-                }
-                GLES20.glUniform1f(i17, f2);
-                int i18 = ksbVar.S;
-                if (z) {
-                    f3 = 1.0f;
-                } else {
-                    f3 = 0.6f;
-                }
-                GLES20.glUniform1f(i18, f3);
-                GLES20.glUniform2f(ksbVar.K, i15, i14);
-                GLES20.glUniform1f(ksbVar.L, jsbVar.y);
-                GLES20.glUniform2f(ksbVar.M, 0.0f, 0.0f);
-                GLES20.glUniform1f(ksbVar.O, jsbVar.k);
-                GLES20.glUniform1f(ksbVar.P, jsbVar.l);
-                GLES20.glActiveTexture(33984);
-                GLES20.glBindTexture(3553, jsbVar.A[0]);
-                GLES20.glUniform1i(ksbVar.N, 0);
-                GLES20.glBindBuffer(34962, iArr2[jsbVar.z]);
-                GLES20.glVertexAttribPointer(0, 2, 5126, false, 28, 0);
-                GLES20.glEnableVertexAttribArray(0);
-                GLES20.glVertexAttribPointer(1, 2, 5126, false, 28, 8);
-                GLES20.glEnableVertexAttribArray(1);
-                GLES20.glVertexAttribPointer(2, 2, 5126, false, 28, 16);
-                GLES20.glEnableVertexAttribArray(2);
-                GLES20.glVertexAttribPointer(3, 1, 5126, false, 28, 24);
-                GLES20.glEnableVertexAttribArray(3);
-                GLES30.glBindBufferBase(35982, 0, iArr2[1 - jsbVar.z]);
-                GLES20.glVertexAttribPointer(0, 2, 5126, false, 28, 0);
-                GLES20.glEnableVertexAttribArray(0);
-                GLES20.glVertexAttribPointer(1, 2, 5126, false, 28, 8);
-                GLES20.glEnableVertexAttribArray(1);
-                GLES20.glVertexAttribPointer(2, 2, 5126, false, 28, 16);
-                GLES20.glEnableVertexAttribArray(2);
-                GLES20.glVertexAttribPointer(3, 1, 5126, false, 28, 24);
-                GLES20.glEnableVertexAttribArray(3);
-                GLES30.glBeginTransformFeedback(0);
-                GLES20.glDrawArrays(0, 0, jsbVar.s);
-                GLES30.glEndTransformFeedback();
-                GLES20.glBindBuffer(34962, 0);
-                GLES20.glBindBuffer(35982, 0);
-                jsbVar.d = false;
-                jsbVar.z = 1 - jsbVar.z;
-                float f10 = jsbVar.c;
-                float f11 = jsbVar.l;
-                if (jsbVar.D) {
-                    f4 = 2.0f;
-                } else {
-                    f4 = 0.9f;
-                }
-                if (f10 > f11 + f4) {
-                    jsbVar.a();
-                    this.U.remove(i8);
-                    i = 1;
-                    this.T = !this.U.isEmpty();
-                    i8--;
-                } else {
-                    i = 1;
-                }
-                i8 += i;
-            }
-            while (true) {
-                int glGetError = GLES20.glGetError();
-                if (glGetError != 0) {
-                    zd4.d("thanos gles error " + glGetError);
-                } else {
-                    try {
-                        break;
-                    } catch (Exception e) {
-                        zd4.g(e, true);
-                        int i19 = 0;
-                        while (true) {
-                            int size = this.V.size();
-                            arrayList = this.V;
-                            if (i19 >= size) {
-                                break;
-                            }
-                            gl.d3(((jsb) arrayList.get(i19)).e);
-                            i19++;
-                        }
-                        arrayList.clear();
-                        while (true) {
-                            int size2 = this.U.size();
-                            ArrayList arrayList4 = this.U;
-                            if (i7 < size2) {
-                                ((jsb) arrayList4.get(i7)).a();
-                                i7++;
+                        float f6 = lineBottom;
+                        float f7 = f3 + f6;
+                        if (f7 > lsbVar.d0 + i4 && f7 < lsbVar.F.getMeasuredHeight()) {
+                            if (!isRtlCharAt2) {
+                                canvas.save();
+                                canvas.translate(f5, f6);
+                                float interpolation = overshootInterpolator.getInterpolation(lsbVar.V);
+                                float f8 = M;
+                                float f9 = f8 / 2.0f;
+                                canvas.scale(interpolation, interpolation, f9, f9);
+                                this.e.reset();
+                                Path path = this.e;
+                                i = i4;
+                                Path.Direction direction = Path.Direction.CCW;
+                                path.addCircle(f9, f9, f9, direction);
+                                this.e.addRect(0.0f, 0.0f, f9, f9, direction);
+                                canvas.drawPath(this.e, paint);
+                                canvas.restore();
+                                float f10 = f4 + f5;
+                                rectF2.set(f10, f7 - f8, f10 + f8, f7 + f8);
+                                rectF2.inset(-ol.M(8.0f), -ol.M(8.0f));
+                                i3 = 1;
+                                canvas.restore();
                             } else {
-                                arrayList4.clear();
-                                gl.d3(new oxa((byte) 7));
-                                h();
-                                return;
+                                i = i4;
+                                canvas.save();
+                                float f11 = M;
+                                canvas.translate(f5 - f11, f6);
+                                float interpolation2 = overshootInterpolator.getInterpolation(lsbVar.V);
+                                float f12 = f11 / 2.0f;
+                                canvas.scale(interpolation2, interpolation2, f12, f12);
+                                this.e.reset();
+                                Path path2 = this.e;
+                                Path.Direction direction2 = Path.Direction.CCW;
+                                path2.addCircle(f12, f12, f12, direction2);
+                                this.e.addRect(f12, 0.0f, f11, f12, direction2);
+                                canvas.drawPath(this.e, paint);
+                                canvas.restore();
+                                float f13 = f4 + f5;
+                                rectF2.set(f13 - f11, f7 - f11, f13, f7 + f11);
+                                rectF2.inset(-ol.M(8.0f), -ol.M(8.0f));
                             }
+                        } else {
+                            i = i4;
+                            rectF2.setEmpty();
                         }
+                        i3 = i2;
+                        canvas.restore();
                     }
                 }
-            }
-            this.h.eglSwapBuffers(this.n, this.s);
-            while (true) {
-                int size3 = this.V.size();
-                arrayList2 = this.V;
-                if (i7 >= size3) {
-                    break;
-                }
-                gl.d3(((jsb) arrayList2.get(i7)).e);
-                i7++;
-            }
-            arrayList2.clear();
-            if (this.U.isEmpty() && this.W) {
-                h();
-            }
-        }
-    }
-
-    public final void f() {
-        EGL10 egl10 = (EGL10) EGLContext.getEGL();
-        this.h = egl10;
-        EGLDisplay eglGetDisplay = egl10.eglGetDisplay(0);
-        this.n = eglGetDisplay;
-        EGL10 egl102 = this.h;
-        if (eglGetDisplay == EGL10.EGL_NO_DISPLAY) {
-            zd4.d("ThanosEffect: eglDisplay == egl.EGL_NO_DISPLAY");
-            h();
-        } else if (!egl102.eglInitialize(eglGetDisplay, new int[2])) {
-            zd4.d("ThanosEffect: failed eglInitialize");
-            h();
-        } else {
-            EGLConfig[] eGLConfigArr = new EGLConfig[1];
-            if (!this.h.eglChooseConfig(this.n, new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12352, 64, 12344}, eGLConfigArr, 1, new int[1])) {
-                zd4.d("ThanosEffect: failed eglChooseConfig");
-                g();
-                return;
-            }
-            EGLConfig eGLConfig = eGLConfigArr[0];
-            this.r = eGLConfig;
-            EGLContext eglCreateContext = this.h.eglCreateContext(this.n, eGLConfig, EGL10.EGL_NO_CONTEXT, new int[]{12440, 3, 12344});
-            this.w = eglCreateContext;
-            if (eglCreateContext == null) {
-                zd4.d("ThanosEffect: eglContext == null");
-                h();
-                return;
-            }
-            EGLSurface eglCreateWindowSurface = this.h.eglCreateWindowSurface(this.n, this.r, this.c, null);
-            this.s = eglCreateWindowSurface;
-            if (eglCreateWindowSurface == null) {
-                zd4.d("ThanosEffect: eglSurface == null");
-                h();
-            } else if (!this.h.eglMakeCurrent(this.n, eglCreateWindowSurface, eglCreateWindowSurface, this.w)) {
-                zd4.d("ThanosEffect: failed eglMakeCurrent");
-                h();
+                ocbVar = ocbVar2;
+                i = i4;
+                i2 = 0;
+                i3 = i2;
+                canvas.restore();
             } else {
-                int glCreateShader = GLES20.glCreateShader(35633);
-                int glCreateShader2 = GLES20.glCreateShader(35632);
-                if (glCreateShader != 0 && glCreateShader2 != 0) {
-                    GLES20.glShaderSource(glCreateShader, gl.w2(null, 2131624286));
-                    GLES20.glCompileShader(glCreateShader);
-                    int[] iArr = new int[1];
-                    GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
-                    if (iArr[0] != 1) {
-                        zd4.d("ThanosEffect, compile vertex shader error: " + GLES20.glGetShaderInfoLog(glCreateShader));
-                        GLES20.glDeleteShader(glCreateShader);
-                        h();
-                        return;
-                    }
-                    GLES20.glShaderSource(glCreateShader2, gl.w2(null, 2131624285));
-                    GLES20.glCompileShader(glCreateShader2);
-                    GLES20.glGetShaderiv(glCreateShader2, 35713, iArr, 0);
-                    if (iArr[0] != 1) {
-                        zd4.d("ThanosEffect, compile fragment shader error: " + GLES20.glGetShaderInfoLog(glCreateShader2));
-                        GLES20.glDeleteShader(glCreateShader2);
-                        h();
-                        return;
-                    }
-                    int glCreateProgram = GLES20.glCreateProgram();
-                    this.x = glCreateProgram;
-                    if (glCreateProgram == 0) {
-                        zd4.d("ThanosEffect: drawProgram == 0");
-                        h();
-                        return;
-                    }
-                    GLES20.glAttachShader(glCreateProgram, glCreateShader);
-                    GLES20.glAttachShader(this.x, glCreateShader2);
-                    GLES30.glTransformFeedbackVaryings(this.x, new String[]{"outUV", "outPosition", "outVelocity", "outTime"}, 35980);
-                    GLES20.glLinkProgram(this.x);
-                    GLES20.glGetProgramiv(this.x, 35714, iArr, 0);
-                    int i = iArr[0];
-                    int i2 = this.x;
-                    if (i != 1) {
-                        zd4.d("ThanosEffect, link program error: " + GLES20.glGetProgramInfoLog(i2));
-                        h();
-                        return;
-                    }
-                    this.y = GLES20.glGetUniformLocation(i2, "matrix");
-                    this.K = GLES20.glGetUniformLocation(this.x, "rectSize");
-                    this.M = GLES20.glGetUniformLocation(this.x, "rectPos");
-                    this.E = GLES20.glGetUniformLocation(this.x, "reset");
-                    this.F = GLES20.glGetUniformLocation(this.x, "time");
-                    this.G = GLES20.glGetUniformLocation(this.x, "deltaTime");
-                    this.H = GLES20.glGetUniformLocation(this.x, "particlesCount");
-                    this.I = GLES20.glGetUniformLocation(this.x, "size");
-                    this.J = GLES20.glGetUniformLocation(this.x, "gridSize");
-                    this.N = GLES20.glGetUniformLocation(this.x, "tex");
-                    this.L = GLES20.glGetUniformLocation(this.x, "seed");
-                    this.O = GLES20.glGetUniformLocation(this.x, "dp");
-                    this.P = GLES20.glGetUniformLocation(this.x, "longevity");
-                    this.Q = GLES20.glGetUniformLocation(this.x, "offset");
-                    this.R = GLES20.glGetUniformLocation(this.x, "scale");
-                    this.S = GLES20.glGetUniformLocation(this.x, "uvOffset");
-                    GLES20.glViewport(0, 0, this.e, this.f);
-                    GLES20.glDisable(3042);
-                    GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-                    GLES20.glUseProgram(this.x);
-                    GLES20.glUniform2f(this.I, this.e, this.f);
-                    return;
-                }
-                zd4.d("ThanosEffect: vertexShader == 0 || fragmentShader == 0");
-                h();
+                ocbVar = ocbVar2;
+                i = i4;
+                c = 1;
+                i2 = 0;
+                f = 2.0f;
+                f2 = 8.0f;
+                i3 = 0;
             }
-        }
-    }
-
-    public final void g() {
-        if (!this.b.get()) {
-            zd4.b("ThanosEffect: kill failed, already dead");
-            return;
-        }
-        zd4.b("ThanosEffect: kill");
-        try {
-            Handler handler = getHandler();
-            if (handler != null) {
-                handler.sendMessage(handler.obtainMessage(2));
-            }
-        } catch (Exception unused) {
-        }
-    }
-
-    public final void h() {
-        ArrayList arrayList;
-        AtomicBoolean atomicBoolean = this.b;
-        if (!atomicBoolean.get()) {
-            zd4.b("ThanosEffect: killInternal failed, already dead");
-            return;
-        }
-        zd4.b("ThanosEffect: killInternal");
-        int i = 0;
-        atomicBoolean.set(false);
-        while (true) {
-            arrayList = this.U;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            ((jsb) arrayList.get(i)).a();
-            i++;
-        }
-        arrayList.clear();
-        SurfaceTexture surfaceTexture = this.c;
-        if (surfaceTexture != null) {
-            surfaceTexture.release();
-        }
-        msb.b(this.d);
-        this.d = null;
-        Looper myLooper = Looper.myLooper();
-        if (myLooper != null) {
-            myLooper.quit();
-        }
-    }
-
-    @Override
-    public final void handleMessage(Message message) {
-        int i = message.what;
-        if (i != 0) {
-            int i2 = 0;
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        ArrayList arrayList = this.U;
-                        if (i != 4) {
-                            if (i == 5) {
-                                View view = (View) message.obj;
-                                while (i2 < arrayList.size()) {
-                                    jsb jsbVar = (jsb) arrayList.get(i2);
-                                    if (jsbVar.a.contains(view)) {
-                                        jsbVar.a();
-                                        arrayList.remove(i2);
-                                        i2--;
-                                    }
-                                    i2++;
-                                }
-                                return;
+            lsbVar.N();
+            if (lsbVar.W != null) {
+                canvas.save();
+                int[] k2 = lsbVar.k();
+                float f14 = k2[c] + lsbVar.b;
+                float f15 = k2[i2] + lsbVar.a;
+                canvas.translate(f15, f14);
+                boolean z = i2;
+                int length3 = lsbVar.r(lsbVar.W, z).length();
+                int i7 = lsbVar.u;
+                if (i7 >= 0 && i7 <= length3) {
+                    lsbVar.h(i7, sk2Var, z);
+                    Layout layout2 = (Layout) sk2Var.d;
+                    if (layout2 != null) {
+                        int i8 = lsbVar.u - sk2Var.a;
+                        int lineForOffset2 = layout2.getLineForOffset(i8);
+                        float primaryHorizontal2 = layout2.getPrimaryHorizontal(i8);
+                        int lineBottom2 = (int) (layout2.getLineBottom(lineForOffset2) + sk2Var.b);
+                        float f16 = primaryHorizontal2 + sk2Var.c;
+                        Rect rect2 = (Rect) sk2Var.e;
+                        if (rect2 != null) {
+                            f16 = rect2.left - lsbVar.a;
+                            lineBottom2 = rect2.bottom - lsbVar.b;
+                            isRtlCharAt = false;
+                        } else {
+                            isRtlCharAt = layout2.isRtlCharAt(lsbVar.u);
+                        }
+                        float f17 = lineBottom2;
+                        float f18 = f14 + f17;
+                        if (f18 > i + lsbVar.d0 && f18 < lsbVar.F.getMeasuredHeight()) {
+                            if (!isRtlCharAt) {
+                                canvas.save();
+                                float f19 = M;
+                                canvas.translate(f16 - f19, f17);
+                                float interpolation3 = overshootInterpolator.getInterpolation(lsbVar.V);
+                                float f20 = f19 / f;
+                                canvas.scale(interpolation3, interpolation3, f20, f20);
+                                this.e.reset();
+                                Path path3 = this.e;
+                                Path.Direction direction3 = Path.Direction.CCW;
+                                path3.addCircle(f20, f20, f20, direction3);
+                                this.e.addRect(f20, 0.0f, f19, f20, direction3);
+                                canvas.drawPath(this.e, paint);
+                                canvas.restore();
+                                float f21 = f15 + f16;
+                                rectF.set(f21 - f19, f18 - f19, f21, f18 + f19);
+                                rectF.inset(-ol.M(f2), -ol.M(f2));
+                                i3++;
+                            } else {
+                                canvas.save();
+                                canvas.translate(f16, f17);
+                                float interpolation4 = overshootInterpolator.getInterpolation(lsbVar.V);
+                                float f22 = M;
+                                float f23 = f22 / f;
+                                canvas.scale(interpolation4, interpolation4, f23, f23);
+                                this.e.reset();
+                                Path path4 = this.e;
+                                Path.Direction direction4 = Path.Direction.CCW;
+                                path4.addCircle(f23, f23, f23, direction4);
+                                this.e.addRect(0.0f, 0.0f, f23, f23, direction4);
+                                canvas.drawPath(this.e, paint);
+                                canvas.restore();
+                                float f24 = f15 + f16;
+                                rectF.set(f24, f18 - f22, f24 + f22, f18 + f22);
+                                rectF.inset(-ol.M(f2), -ol.M(f2));
                             }
-                            return;
+                        } else {
+                            if (f18 > 0.0f && f18 - lsbVar.l() < lsbVar.F.getMeasuredHeight()) {
+                                i3++;
+                            }
+                            rectF.setEmpty();
                         }
-                        while (i2 < arrayList.size()) {
-                            jsb jsbVar2 = (jsb) arrayList.get(i2);
-                            jsbVar2.g += message.arg1;
-                            jsbVar2.h += message.arg2;
-                            i2++;
-                        }
-                        return;
                     }
-                    a((jsb) message.obj);
-                    return;
                 }
-                h();
-                return;
+                canvas.restore();
             }
-            int i3 = message.arg1;
-            int i4 = message.arg2;
-            if (this.b.get()) {
-                this.e = i3;
-                this.f = i4;
-                GLES20.glViewport(0, 0, i3, i4);
-                GLES20.glUniform2f(this.I, i3, i4);
+            if (Build.VERSION.SDK_INT >= 29) {
+                ArrayList arrayList = this.f;
+                arrayList.clear();
+                a(rectF);
+                a(rectF2);
+                setSystemGestureExclusionRects(arrayList);
             }
-            e();
-            return;
+            if (i3 != 0 && lsbVar.i) {
+                if (!lsbVar.j) {
+                    lsbVar.M();
+                }
+                lsbVar.T(lsbVar.b0);
+                if (lsbVar.I != lsbVar.H || lsbVar.L != lsbVar.K) {
+                    invalidate();
+                }
+            }
+            if (!lsbVar.Q) {
+                ol.r(ocbVar);
+                ol.d3(ocbVar);
+            }
+            un4 un4Var = lsbVar.Y;
+            if (un4Var != null) {
+                un4Var.invalidateContentRect();
+                un4 un4Var2 = lsbVar.Y;
+                if (un4Var2 != null) {
+                    un4Var2.c();
+                }
+            }
+            if (lsbVar.k) {
+                invalidate();
+            }
         }
-        e();
     }
 
     @Override
-    public final void run() {
-        ArrayList arrayList = this.X;
-        int i = 0;
-        try {
-            f();
-            if (!arrayList.isEmpty()) {
-                while (i < arrayList.size()) {
-                    a((jsb) arrayList.get(i));
-                    i++;
-                }
-                arrayList.clear();
-            }
-            super.run();
-        } catch (Exception e) {
-            zd4.g(e, true);
-            while (i < arrayList.size()) {
-                jsb jsbVar = (jsb) arrayList.get(i);
-                Runnable runnable = jsbVar.e;
-                if (runnable != null) {
-                    gl.d3(runnable);
-                }
-                jsbVar.a();
-                i++;
-            }
-            arrayList.clear();
-            gl.d3(new oxa((byte) 6));
-            h();
-        }
+    public final boolean onTouchEvent(android.view.MotionEvent r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ksb.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

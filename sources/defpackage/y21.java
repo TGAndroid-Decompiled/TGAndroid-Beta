@@ -1,52 +1,13 @@
 package defpackage;
-
-import android.view.ViewPropertyAnimator;
-public final class y21 extends c21 {
-    public float a;
-    public x21 b;
-    public ne0 c;
-    public hn d;
-    public boolean e;
+public final class y21 extends a31 {
+    public na6 d;
 
     @Override
-    public CharSequence getAccessibilityText() {
-        return this.d.getText();
-    }
-
-    public void setProgress(float f) {
-        boolean z;
-        float f2;
-        boolean z2 = this.e;
-        float f3 = 1.0f;
-        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-        boolean z3 = false;
-        if (i < 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z2 != z) {
-            if (i < 0) {
-                z3 = true;
-            }
-            this.e = z3;
-            ViewPropertyAnimator animate = this.c.animate();
-            if (this.e) {
-                f2 = 0.78f;
-            } else {
-                f2 = 1.0f;
-            }
-            ViewPropertyAnimator scaleX = animate.scaleX(f2);
-            if (this.e) {
-                f3 = 0.78f;
-            }
-            scaleX.scaleY(f3).setDuration(320L).setInterpolator(q53.h).start();
-        }
-        this.a = f;
-        this.b.invalidate();
-    }
-
     public void setTextColor(int i) {
-        this.d.setTextColor(i);
+        super.setTextColor(i);
+        na6 na6Var = this.d;
+        if (na6Var != null) {
+            na6Var.setTextColor(i);
+        }
     }
 }

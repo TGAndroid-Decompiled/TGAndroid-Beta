@@ -1,18 +1,12 @@
 package defpackage;
-
-import android.os.Bundle;
-public interface qp6 {
-    void a(int i, m53 m53Var, long j, int i2);
-
-    void b(int i, int i2, int i3, long j);
-
-    void e();
-
-    void flush();
-
-    void setParameters(Bundle bundle);
-
-    void shutdown();
-
-    void start();
+public final class qp6 {
+    public long a;
+    public long b;
+    public long c;
+    public boolean d;
+    public long e;
+    public String f;
+    public String g;
+    public String h;
+    public String i;
 }

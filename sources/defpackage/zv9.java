@@ -1,17 +1,26 @@
 package defpackage;
-public final class zv9 implements vhc {
-    public final byte a;
-    public final Object b;
-    public final Object c;
 
-    public zv9(Object obj, Object obj2, byte b) {
+import android.content.DialogInterface;
+public final class zv9 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final ow9 b;
+
+    public zv9(ow9 ow9Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = ow9Var;
     }
 
     @Override
-    public final void a(java.lang.Object r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zv9.a(java.lang.Object):void");
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        ow9 ow9Var = this.b;
+        switch (b) {
+            case 0:
+                ow9Var.K0 = null;
+                return;
+            default:
+                ow9Var.dismiss();
+                return;
+        }
     }
 }

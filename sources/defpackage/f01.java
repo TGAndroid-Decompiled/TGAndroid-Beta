@@ -1,19 +1,54 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class f01 {
-    public final long a;
-    public final int b;
-    public final byte[] c;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class f01 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final int c;
     public final int d;
-    public final int e;
-    public final ArrayList f = new ArrayList();
+    public final Object e;
+    public final Object f;
 
-    public f01(long j, int i, byte[] bArr, int i2, int i3) {
-        this.a = j;
-        this.b = i;
-        this.c = bArr;
+    public f01(int i, TLRPC.User user, TLRPC.Document document, int i2, wu0 wu0Var) {
+        this.a = (byte) 9;
+        this.c = i;
+        this.b = user;
+        this.f = document;
         this.d = i2;
-        this.e = i3;
+        this.e = wu0Var;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f01.run():void");
+    }
+
+    public f01(v01 v01Var, int i, Object obj, int i2, m01 m01Var, byte b) {
+        this.a = b;
+        this.b = v01Var;
+        this.c = i;
+        this.f = obj;
+        this.d = i2;
+        this.e = m01Var;
+    }
+
+    public f01(Object obj, Object obj2, int i, Object obj3, int i2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.f = obj2;
+        this.c = i;
+        this.e = obj3;
+        this.d = i2;
+    }
+
+    public f01(MediaController mediaController, int i, TLRPC.TL_error tL_error, TLObject tLObject, int i2) {
+        this.a = (byte) 2;
+        this.b = mediaController;
+        this.c = i;
+        this.f = tL_error;
+        this.e = tLObject;
+        this.d = i2;
     }
 }

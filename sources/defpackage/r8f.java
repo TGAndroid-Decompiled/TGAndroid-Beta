@@ -1,17 +1,28 @@
 package defpackage;
-public final class r8f implements hv7 {
-    public static final r8f a = new Object();
 
-    static {
-        psb.z(psb.q(rsd.class, psb.u(psb.q(rsd.class, new lqd(1)), 2)));
+import java.util.concurrent.Callable;
+public final class r8f implements Callable {
+    public final byte a;
+    public final apa b;
+
+    public r8f(apa apaVar, byte b) {
+        this.a = b;
+        this.b = apaVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
+    public final Object call() {
+        switch (this.a) {
+            case 0:
+                return this.b.a();
+            case 1:
+                return this.b.a();
+            case 2:
+                return this.b.a();
+            case 3:
+                return this.b.a();
+            default:
+                return this.b.a();
         }
-        throw new ClassCastException();
     }
 }

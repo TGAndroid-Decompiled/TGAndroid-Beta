@@ -1,26 +1,47 @@
 package defpackage;
-public final class i21 implements yt3 {
-    public final byte a;
-    public final l21 b;
-    public final su2 c;
 
-    public i21(su2 su2Var, l21 l21Var, byte b) {
+import android.widget.FrameLayout;
+public final class i21 implements Runnable {
+    public final byte a;
+    public final t31 b;
+
+    public i21(t31 t31Var, byte b) {
         this.a = b;
-        this.c = su2Var;
-        this.b = l21Var;
+        this.b = t31Var;
     }
 
     @Override
-    public final void a(uua uuaVar, float f, float f2) {
+    public final void run() {
         byte b = this.a;
-        l21 l21Var = this.b;
-        su2 su2Var = this.c;
+        t31 t31Var = this.b;
         switch (b) {
             case 0:
-                ((fw) su2Var).accept(Float.valueOf(l21Var.getTranslationY()));
+                FrameLayout frameLayout = t31Var.h;
+                x21 x21Var = t31Var.e;
+                p21 p21Var = t31Var.q;
+                if (p21Var != null && !x21Var.top) {
+                    p21Var.b(0.0f);
+                    t31Var.q.c(t31Var);
+                }
+                x21Var.transitionRunningExit = false;
+                x21Var.onExitTransitionEnd();
+                x21Var.onHide();
+                frameLayout.removeView(t31Var.f);
+                frameLayout.removeOnLayoutChangeListener(t31Var.c);
+                x21Var.onDetach();
+                Runnable runnable = t31Var.w;
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 1:
+                FrameLayout frameLayout2 = t31Var.h;
+                frameLayout2.removeView(t31Var.f);
+                frameLayout2.removeOnLayoutChangeListener(t31Var.c);
                 return;
             default:
-                ((w52) su2Var).accept(Float.valueOf(l21Var.getTranslationY()));
+                t31Var.b();
                 return;
         }
     }

@@ -1,84 +1,43 @@
 package defpackage;
-public final class mh0 implements za6 {
-    public final za6 a;
-    public byte b = 0;
-    public int c = -1;
-    public int d = -1;
 
-    public mh0(za6 za6Var) {
-        this.a = za6Var;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public abstract class mh0 extends la {
+    public final boolean d;
+    public final boolean e;
+    public final ArrayList f = new ArrayList();
+    public String h;
+    public lh0 n;
+    public kh0 r;
+    public int s;
+    public boolean w;
+
+    public mh0(boolean z, boolean z2) {
+        this.d = z;
+        this.e = z2;
     }
 
-    @Override
-    public final void J(int i, int i2) {
-        int i3;
-        if (this.b == 1 && i >= (i3 = this.c)) {
-            int i4 = this.d;
-            if (i <= i3 + i4) {
-                this.d = i4 + i2;
-                this.c = Math.min(i, i3);
-                return;
-            }
+    public final void F() {
+        if (this.r != null) {
+            Utilities.g.a(this.r);
+            this.r = null;
         }
-        a();
-        this.c = i;
-        this.d = i2;
-        this.b = (byte) 1;
+        this.s++;
     }
 
-    @Override
-    public final void X(int i, int i2) {
-        int i3;
-        if (this.b == 2 && (i3 = this.c) >= i && i3 <= i + i2) {
-            this.d += i2;
-            this.c = i;
+    public final void G(String str) {
+        F();
+        if (TextUtils.isEmpty(str)) {
+            this.f.clear();
+            this.w = false;
+            f();
             return;
         }
-        a();
-        this.c = i;
-        this.d = i2;
-        this.b = (byte) 2;
-    }
-
-    public final void a() {
-        byte b = this.b;
-        if (b == 0) {
-            return;
-        }
-        za6 za6Var = this.a;
-        if (b != 1) {
-            if (b != 2) {
-                if (b == 3) {
-                    za6Var.g0(this.c, this.d);
-                }
-            } else {
-                za6Var.X(this.c, this.d);
-            }
-        } else {
-            za6Var.J(this.c, this.d);
-        }
-        this.b = (byte) 0;
-    }
-
-    @Override
-    public final void g0(int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        if (this.b == 3 && i <= (i4 = this.d + (i3 = this.c)) && (i5 = i + i2) >= i3) {
-            this.c = Math.min(i, i3);
-            this.d = Math.max(i4, i5) - this.c;
-            return;
-        }
-        a();
-        this.c = i;
-        this.d = i2;
-        this.b = (byte) 3;
-    }
-
-    @Override
-    public final void r(int i, int i2) {
-        a();
-        this.a.r(i, i2);
+        this.w = true;
+        uq3 uq3Var = Utilities.g;
+        kh0 kh0Var = new kh0((xg6) this, str, (byte) 0);
+        this.r = kh0Var;
+        uq3Var.d(kh0Var, 400L);
     }
 }

@@ -1,10 +1,17 @@
 package defpackage;
-public abstract class y2f {
-    public static iu5 a(int i, int i2) {
-        if (i2 <= Integer.MIN_VALUE) {
-            iu5 iu5Var = iu5.d;
-            return iu5.d;
+public final class y2f implements xv7 {
+    public static final y2f a = new Object();
+
+    static {
+        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-        return new iu5(i, i2 - 1, 1);
+        throw new ClassCastException();
     }
 }

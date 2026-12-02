@@ -1,30 +1,16 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.ImageView;
-public final class ac1 extends ImageView {
-    public final float a;
-    public final h51 b;
-
-    public ac1(Context context) {
-        super(context);
-        this.b = new h51(this);
-        this.a = 0.2f;
-    }
+import android.animation.TimeInterpolator;
+public final class ac1 implements TimeInterpolator {
+    public final byte a;
 
     @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        float a = this.b.a(this.a);
-        canvas.scale(a, a, getWidth() / 2.0f, getHeight() / 2.0f);
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-        this.b.c(z);
+    public final float getInterpolation(float f) {
+        switch (this.a) {
+            case 0:
+                return ((((6.0f * f) - 15.0f) * f) + 10.0f) * f * f * f;
+            default:
+                return f;
+        }
     }
 }

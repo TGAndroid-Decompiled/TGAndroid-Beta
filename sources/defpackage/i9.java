@@ -10,88 +10,88 @@ import android.widget.ImageView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
-public final class i9 extends FrameLayout implements xsb {
-    public final o51 a;
-    public final hn b;
-    public final hn c;
-    public final yx4 d;
+public final class i9 extends FrameLayout implements ptb {
+    public final a61 a;
+    public final un b;
+    public final un c;
+    public final ty4 d;
     public final Paint e;
-    public final fz2 f;
-    public final zn2 h;
-    public final zn2[] n;
+    public final yz2 f;
+    public final mo2 h;
+    public final mo2[] n;
 
-    public i9(Context context, yx4 yx4Var) {
+    public i9(Context context, ty4 ty4Var) {
         super(context);
         Paint paint = new Paint(1);
         this.e = paint;
-        this.f = new fz2(new m0(this, (byte) 3));
-        this.h = new zn2(2131231122, 0);
-        this.n = new zn2[1];
-        this.d = yx4Var;
-        setPadding(gl.M(14.0f), gl.M(9.0f), gl.M(14.0f), gl.M(9.0f));
-        paint.setShadowLayer(gl.M(1.0f), 0.0f, 0.0f, 536870912);
-        paint.setColor(etb.w0(null, etb.d6, false));
-        o51 o51Var = new o51(null, context, true);
-        this.a = o51Var;
-        gn gnVar = o51Var.d;
-        gnVar.E = false;
-        gnVar.F = true;
-        gnVar.G = true;
-        gnVar.H = true;
-        gnVar.I = false;
+        this.f = new yz2(new m0(this, (byte) 3));
+        this.h = new mo2(2131231122, 0);
+        this.n = new mo2[1];
+        this.d = ty4Var;
+        setPadding(ol.M(14.0f), ol.M(9.0f), ol.M(14.0f), ol.M(9.0f));
+        paint.setShadowLayer(ol.M(1.0f), 0.0f, 0.0f, 536870912);
+        paint.setColor(xtb.w0(null, xtb.d6, false));
+        a61 a61Var = new a61(null, context, true);
+        this.a = a61Var;
+        tn tnVar = a61Var.d;
+        tnVar.E = false;
+        tnVar.F = true;
+        tnVar.G = true;
+        tnVar.H = true;
+        tnVar.I = false;
         ?? imageView = new ImageView(context);
-        hn hnVar = new hn(context, false, false, false);
-        this.b = hnVar;
-        hnVar.setTextSize(gl.M(14.0f));
-        hnVar.setTypeface(gl.o());
-        cub.U(hnVar, etb.G6, null);
-        hn hnVar2 = new hn(context, false, false, false);
-        this.c = hnVar2;
-        hnVar2.setTextSize(gl.M(12.0f));
-        TLRPC.Document document = yx4Var.d.sticker;
+        un unVar = new un(context, false, false, false);
+        this.b = unVar;
+        unVar.setTextSize(ol.M(14.0f));
+        unVar.setTypeface(ol.o());
+        vub.U(unVar, xtb.G6, null);
+        un unVar2 = new un(context, false, false, false);
+        this.c = unVar2;
+        unVar2.setTextSize(ol.M(12.0f));
+        TLRPC.Document document = ty4Var.d.sticker;
         if (document != null) {
             imageView.g(44, 44, document);
         }
-        addView(hnVar, vxe.d(-1, 18.0f, 51, 64.0f, 15.0f, 15.0f, 0.0f));
-        addView(hnVar2, vxe.d(-1, 17.0f, 51, 64.0f, 34.0f, 15.0f, 0.0f));
-        addView((View) imageView, vxe.d(44, 44.0f, 51, 14.0f, 11.0f, 0.0f, 0.0f));
-        addView(o51Var, vxe.d(-1, 44.0f, 80, 15.0f, 0.0f, 15.0f, 15.0f));
+        addView(unVar, tye.d(-1, 18.0f, 51, 64.0f, 15.0f, 15.0f, 0.0f));
+        addView(unVar2, tye.d(-1, 17.0f, 51, 64.0f, 34.0f, 15.0f, 0.0f));
+        addView((View) imageView, tye.d(44, 44.0f, 51, 14.0f, 11.0f, 0.0f, 0.0f));
+        addView(a61Var, tye.d(-1, 44.0f, 80, 15.0f, 0.0f, 15.0f, 15.0f));
         b(false);
     }
 
     public final void a(long j, boolean z) {
-        String i0 = gl.i0((int) j, false);
+        String i0 = ol.i0((int) j, false);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("*");
         spannableStringBuilder.setSpan(this.h, 0, spannableStringBuilder.length(), 33);
         spannableStringBuilder.append((CharSequence) "  ");
-        spannableStringBuilder.append((CharSequence) ue6.M0(2131750368, null));
+        spannableStringBuilder.append((CharSequence) pf6.M0(2131750368, null));
         spannableStringBuilder.append((CharSequence) "  ");
         spannableStringBuilder.append((CharSequence) i0);
         this.a.i(spannableStringBuilder, z, true);
     }
 
     public final void b(boolean z) {
-        yx4 yx4Var = this.d;
-        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = yx4Var.f;
+        ty4 ty4Var = this.d;
+        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = ty4Var.f;
         if (tL_starGiftAuctionState != null) {
-            this.b.c(ue6.a0(null, null, 2131750367, ue6.E(tL_starGiftAuctionState.current_round, ','), ue6.E(yx4Var.f.total_rounds, ',')), z, true);
+            this.b.c(pf6.a0(null, null, 2131750367, pf6.E(tL_starGiftAuctionState.current_round, ','), pf6.E(ty4Var.f.total_rounds, ',')), z, true);
         }
-        String concat = "⭐️".concat(ue6.E(yx4Var.e.bid_amount, ','));
-        int d = yx4Var.d();
-        zn2[] zn2VarArr = this.n;
-        hn hnVar = this.c;
+        String concat = "⭐️".concat(pf6.E(ty4Var.e.bid_amount, ','));
+        int d = ty4Var.d();
+        mo2[] mo2VarArr = this.n;
+        un unVar = this.c;
         if (d != 2 && d != 3) {
-            hnVar.c(m4b.b1(false, gl.T2(ue6.a0(null, null, 2131750370, concat, Integer.valueOf(yx4Var.i))), 0.66f, zn2VarArr), z, true);
-            cub.U(hnVar, etb.G6, null);
+            unVar.c(f5b.b1(false, ol.T2(pf6.a0(null, null, 2131750370, concat, Integer.valueOf(ty4Var.i))), 0.66f, mo2VarArr), z, true);
+            vub.U(unVar, xtb.G6, null);
             return;
         }
-        hnVar.c(m4b.b1(false, gl.T2(ue6.a0(null, null, 2131750369, concat)), 0.66f, zn2VarArr), z, true);
-        cub.U(hnVar, etb.q7, null);
+        unVar.c(f5b.b1(false, ol.T2(pf6.a0(null, null, 2131750369, concat)), 0.66f, mo2VarArr), z, true);
+        vub.U(unVar, xtb.q7, null);
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        canvas.drawRoundRect(gl.M(14.0f), gl.M(9.0f), getMeasuredWidth() - gl.M(14.0f), getMeasuredHeight() - gl.M(9.0f), gl.M(8.0f), gl.M(8.0f), this.e);
+        canvas.drawRoundRect(ol.M(14.0f), ol.M(9.0f), getMeasuredWidth() - ol.M(14.0f), getMeasuredHeight() - ol.M(9.0f), ol.M(8.0f), ol.M(8.0f), this.e);
         super.dispatchDraw(canvas);
     }
 
@@ -103,16 +103,16 @@ public final class i9 extends FrameLayout implements xsb {
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(146.0f), 1073741824));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(146.0f), 1073741824));
     }
 
     @Override
     public final void updateColors() {
         try {
-            this.e.setColor(etb.w0(null, etb.d6, false));
+            this.e.setColor(xtb.w0(null, xtb.d6, false));
             invalidate();
         } catch (Exception e) {
-            zd4.g(e, true);
+            ve4.g(e, true);
         }
     }
 

@@ -1,54 +1,58 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class lx0 implements Runnable {
-    public final byte a;
-    public final yx0 b;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
+public final class lx0 extends q32 {
+    public final byte d0;
+    public final Object e0;
 
-    public lx0(yx0 yx0Var, byte b) {
-        this.a = b;
-        this.b = yx0Var;
+    public lx0(byte b, Context context, Object obj) {
+        super(context);
+        this.d0 = b;
+        this.e0 = obj;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        yx0 yx0Var = this.b;
-        switch (b) {
+    public final void onMeasure(int r8, int r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lx0.onMeasure(int, int):void");
+    }
+
+    @Override
+    public final void requestLayout() {
+        switch (this.d0) {
             case 0:
-                px0 px0Var = yx0Var.c;
-                gl.C2(px0Var);
-                yx0Var.f1.getLayoutContainer().addView(px0Var);
-                return;
-            case 1:
-                yx0Var.dismiss();
-                return;
-            case 2:
-                try {
-                    yx0Var.F();
-                    return;
-                } catch (Exception e) {
-                    zd4.g(e, true);
+                if (!((ux0) this.e0).H) {
+                    super.requestLayout();
                     return;
                 }
-            case 3:
-                yx0Var.dismiss();
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(new PremiumPreviewFragment(0, "create_bot"));
-                    return;
-                }
-                return;
-            case 4:
-                yx0Var.dismiss();
-                or7.f(dgc.t0).k(191, new Object[0]);
-                gl.e3(new wj6((byte) 18), 220L);
                 return;
             default:
-                yx0Var.b0 = true;
-                yx0Var.c0 = true;
+                super.requestLayout();
+                return;
+        }
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        switch (this.d0) {
+            case 0:
+                super.setTranslationY(f);
+                ux0 ux0Var = (ux0) this.e0;
+                vq0 vq0Var = ux0Var.o0;
+                if (vq0Var != null) {
+                    vq0Var.setTranslationY(ol.M(24.0f) + f);
+                }
+                FrameLayout frameLayout = ux0Var.r0;
+                if (frameLayout != null) {
+                    int currentActionBarHeight = a.getCurrentActionBarHeight() - ol.M(24.0f);
+                    int M = ol.M(70.0f) + ux0Var.n.top;
+                    frameLayout.setTranslationY(ux0Var.x.getTranslationY() + ol.V1(ux0Var.h0, currentActionBarHeight, M));
+                    return;
+                }
+                return;
+            default:
+                super.setTranslationY(f);
                 return;
         }
     }

@@ -1,78 +1,38 @@
 package defpackage;
 
-import j$.time.LocalDate;
-import j$.time.ZoneOffset;
-public final class xd implements lu7, fb9, fb6, ru2 {
+import android.view.View;
+public final class xd implements View.OnClickListener {
     public final byte a;
-    public final int b;
+    public final ii2 b;
 
-    public xd(int i, byte b) {
+    public xd(ii2 ii2Var, byte b) {
         this.a = b;
-        this.b = i;
+        this.b = ii2Var;
     }
 
     @Override
-    public final void accept(Object obj) {
+    public final void onClick(View view) {
         byte b = this.a;
-        int i = this.b;
-        el8 el8Var = (el8) obj;
-        switch (b) {
-            case 6:
-                el8Var.e0(i);
-                return;
-            case 7:
-                el8Var.K(i);
-                return;
-            case 8:
-                el8Var.n0(i);
-                return;
-            default:
-                el8Var.I0(i);
-                return;
-        }
-    }
-
-    @Override
-    public final String c(int i) {
-        byte b = this.a;
-        int i2 = this.b;
+        ii2 ii2Var = this.b;
         switch (b) {
             case 0:
-                if (i == i2) {
-                    return "—";
-                }
-                return String.format("%02d", Integer.valueOf(i));
-            default:
-                if (i == 0) {
-                    return ue6.M0(2131748274, null);
-                }
-                LocalDate plusDays = LocalDate.now().plusDays(i);
-                int year = plusDays.getYear();
-                long epochMilli = plusDays.atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli();
-                if (year == i2) {
-                    return ue6.D0().z0().format(epochMilli) + ", " + ue6.D0().v0().format(epochMilli);
-                }
-                return ue6.D0().x0().format(epochMilli);
-        }
-    }
-
-    @Override
-    public final void invoke(Object obj) {
-        byte b = this.a;
-        int i = this.b;
-        rk8 rk8Var = (rk8) obj;
-        switch (b) {
+                ii2Var.c(!ii2Var.b(), true);
+                return;
+            case 1:
+                ii2Var.c(!ii2Var.b(), true);
+                return;
+            case 2:
+                ii2Var.c(!ii2Var.b(), true);
+                return;
             case 3:
-                rk8Var.g(i);
+                ii2Var.c(!ii2Var.b(), true);
+                return;
+            case 4:
+                ii2Var.c(!ii2Var.b(), true);
                 return;
             default:
-                rk8Var.f(i);
+                ii2Var.c(!ii2Var.b(), true);
                 return;
         }
-    }
-
-    @Override
-    public final int run() {
-        return this.b;
     }
 }

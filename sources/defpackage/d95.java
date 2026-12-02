@@ -1,48 +1,52 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-public final class d95 implements RequestDelegate {
-    public final byte a;
-    public final boolean b;
-    public final int c;
-    public final Object d;
+public final class d95 implements e95 {
+    public final boolean[] a;
+    public final x6d b;
 
-    public d95(ue6 ue6Var, boolean z, int i) {
-        this.a = (byte) 1;
-        this.d = ue6Var;
-        this.b = z;
-        this.c = i;
+    public d95(boolean[] zArr, x6d x6dVar) {
+        this.a = zArr;
+        this.b = x6dVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                gl.d3(new dt1((jc5) obj, tLObject, this.c, this.b, (byte) 5));
-                return;
-            case 1:
-                ue6 ue6Var = (ue6) obj;
-                if (tLObject instanceof Vector) {
-                    gl.d3(new dt1(ue6Var, (Vector) tLObject, this.b, this.c, (byte) 7));
-                    return;
-                }
-                return;
-            default:
-                ((VoIPService) obj).lambda$startGroupCall$32(this.c, this.b, tLObject, tL_error);
-                return;
+    public final void a() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
         }
+        zArr[0] = true;
+        this.b.a();
     }
 
-    public d95(kr7 kr7Var, int i, boolean z, byte b) {
-        this.a = b;
-        this.d = kr7Var;
-        this.c = i;
-        this.b = z;
+    @Override
+    public final void b() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        this.b.b();
+    }
+
+    public final void c() {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        x6d x6dVar = this.b;
+        x6dVar.b.b(4, null, x6dVar.c);
+    }
+
+    public final void d(TLRPC.WidgetQueryType widgetQueryType) {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        x6d x6dVar = this.b;
+        c7d.x(x6dVar.a, x6dVar.b, x6dVar.c, widgetQueryType, x6dVar.d);
     }
 }

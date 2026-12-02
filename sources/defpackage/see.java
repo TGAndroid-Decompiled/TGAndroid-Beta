@@ -1,15 +1,15 @@
 package defpackage;
-public final class see implements hv7 {
+public final class see implements xv7 {
     public static final see a = new Object();
 
     static {
-        psb.z(psb.o(shd.class, new pgd(1)));
+        utb.y(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, utb.s(utb.o(tjd.class, new mid(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
+            yv7 yv7Var = (yv7) obj2;
             throw null;
         }
         throw new ClassCastException();

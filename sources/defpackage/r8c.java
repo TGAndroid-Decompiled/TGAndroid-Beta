@@ -1,76 +1,54 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-public final class r8c extends hn {
-    public final Paint s;
-    public final q96 w;
-    public final t8c x;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.text.TextPaint;
+public final class r8c extends Drawable {
+    public final l79 a;
+    public int b;
+    public final TextPaint c;
 
-    public r8c(t8c t8cVar, Context context) {
-        super(context, false, false, false);
-        this.x = t8cVar;
-        this.s = new Paint(1);
-        this.w = new q96();
+    public r8c(TextPaint textPaint) {
+        vn vnVar = new vn(this, (byte) 12);
+        this.c = textPaint;
+        float textSize = textPaint.getTextSize() * 0.89f;
+        l79 l79Var = new l79(2131624001, (int) textSize, (int) (textSize * 1.25f));
+        this.a = l79Var;
+        l79Var.setCallback(vnVar);
+        l79Var.F(1);
+        l79Var.H((int) ((((float) SystemClock.elapsedRealtime()) / 16.0f) % 60.0f));
+        l79Var.E(true);
+        l79Var.start();
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        RectF rectF;
-        if (ue6.a0) {
-            rectF = gl.P;
-            rectF.set(getWidth() - d(), (getHeight() - gl.M(18.0f)) / 2.0f, getWidth(), (gl.M(18.0f) + getHeight()) / 2.0f);
-        } else {
-            rectF = gl.P;
-            rectF.set(0.0f, (getHeight() - gl.M(18.0f)) / 2.0f, d(), (gl.M(18.0f) + getHeight()) / 2.0f);
+    public final void draw(Canvas canvas) {
+        int color = this.c.getColor();
+        int i = this.b;
+        l79 l79Var = this.a;
+        if (color != i) {
+            l79Var.a0 = true;
+            l79Var.L(color, "Comp 1");
+            l79Var.j();
+            l79Var.E(true);
+            l79Var.Q(0L);
+            this.b = color;
         }
-        w8c w8cVar = this.x.n;
-        int i = etb.Gj;
-        String[] strArr = w8c.N1;
-        int p1 = etb.p1(0.1175f, etb.v0(i, w8cVar.H0));
-        Paint paint = this.s;
-        paint.setColor(p1);
-        canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), paint);
-        if (this.w.g(canvas)) {
-            invalidate();
-        }
-        super.onDraw(canvas);
+        l79Var.draw(canvas);
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        RectF rectF;
-        w8c w8cVar = this.x.n;
-        int action = motionEvent.getAction();
-        q96 q96Var = this.w;
-        if (action == 0) {
-            String[] strArr = w8c.N1;
-            u96 u96Var = new u96(null, w8cVar.H0, motionEvent.getX(), motionEvent.getY(), 0);
-            u96Var.d(etb.p1(0.1175f, etb.v0(etb.Gj, w8cVar.H0)));
-            j96 b = u96Var.b();
-            if (ue6.a0) {
-                rectF = gl.P;
-                rectF.set(getWidth() - d(), (getHeight() - gl.M(18.0f)) / 2.0f, getWidth(), (gl.M(18.0f) + getHeight()) / 2.0f);
-            } else {
-                rectF = gl.P;
-                rectF.set(0.0f, (getHeight() - gl.M(18.0f)) / 2.0f, d(), (gl.M(18.0f) + getHeight()) / 2.0f);
-            }
-            b.addRect(rectF, Path.Direction.CW);
-            q96Var.a(u96Var, null);
-            invalidate();
-            return true;
-        }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (motionEvent.getAction() == 1) {
-                performClick();
-            }
-            q96Var.e(true);
-            invalidate();
-        }
-        return super.onTouchEvent(motionEvent);
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

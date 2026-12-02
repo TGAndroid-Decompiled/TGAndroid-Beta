@@ -1,20 +1,72 @@
 package defpackage;
 
-import android.app.Notification;
-import android.os.Build;
-import android.support.v4.media.session.MediaSessionCompat$Token;
-public final class cs7 extends ks7 {
-    public int[] e;
-    public MediaSessionCompat$Token f;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
+public final class cs7 extends ArrayList {
+    public HashSet a;
 
     @Override
-    public final void b(c41 c41Var) {
-        int i = Build.VERSION.SDK_INT;
-        Notification.Builder builder = (Notification.Builder) c41Var.c;
-        if (i >= 34) {
-            rr7.d(builder, rr7.b(sr7.a(rr7.a(), null, 0, null, Boolean.FALSE), this.e, this.f));
-        } else {
-            rr7.d(builder, rr7.b(rr7.a(), this.e, this.f));
+    public final boolean add(Object obj) {
+        if (this.a.add(obj)) {
+            return super.add(obj);
         }
+        return false;
+    }
+
+    @Override
+    public final boolean addAll(Collection collection) {
+        boolean z = false;
+        for (Object obj : collection) {
+            if (add(obj)) {
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    @Override
+    public final void clear() {
+        this.a.clear();
+        super.clear();
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        return this.a.contains(obj);
+    }
+
+    @Override
+    public final boolean remove(Object obj) {
+        if (this.a.remove(obj)) {
+            return super.remove(obj);
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void add(int i, Object obj) {
+        if (this.a.add(obj)) {
+            super.add(i, obj);
+        }
+    }
+
+    @Override
+    public final Object remove(int i) {
+        Object remove = super.remove(i);
+        if (remove != null) {
+            this.a.remove(remove);
+        }
+        return remove;
+    }
+
+    @Override
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
     }
 }

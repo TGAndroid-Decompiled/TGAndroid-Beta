@@ -1,40 +1,22 @@
 package defpackage;
-public enum m1c extends x1c {
+public enum m1c extends q2c {
     public m1c() {
-        super("AfterDoctypeSystemKeyword", 60);
+        super("MarkupDeclarationOpen", 43);
     }
 
     @Override
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        char d = wk1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    szb szbVar = x1c.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            hzbVar.m(this);
-                            hzbVar.j();
-                            return;
-                        }
-                        hzbVar.l(this);
-                        hzbVar.j();
-                        hzbVar.c = szbVar;
-                        return;
-                    }
-                    hzbVar.m(this);
-                    hzbVar.j();
-                    hzbVar.c = szbVar;
-                    return;
-                }
-                hzbVar.m(this);
-                hzbVar.c = x1c.B0;
-                return;
-            }
-            hzbVar.m(this);
-            hzbVar.c = x1c.A0;
-            return;
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        if (jl1Var.k("--")) {
+            a0cVar.n.s();
+            a0cVar.c = q2c.i0;
+        } else if (jl1Var.l("DOCTYPE")) {
+            a0cVar.c = q2c.o0;
+        } else if (jl1Var.k("[CDATA[")) {
+            a0cVar.e();
+            a0cVar.c = q2c.E0;
+        } else {
+            a0cVar.m(this);
+            a0cVar.a(q2c.g0);
         }
-        hzbVar.c = x1c.z0;
     }
 }

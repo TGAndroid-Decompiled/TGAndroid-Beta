@@ -1,20 +1,17 @@
 package defpackage;
-public interface kle {
-    void a(Object obj, byte[] bArr, int i, int i2, uo6 uo6Var);
+public final class kle implements xv7 {
+    public static final kle a = new Object();
 
-    boolean b(mce mceVar, mce mceVar2);
+    static {
+        utb.y(utb.q(uvd.class, utb.u(utb.q(uvd.class, utb.u(utb.q(uvd.class, utb.u(utb.q(uvd.class, new mud(1)), 2)), 3)), 4)));
+    }
 
-    void c(Object obj, bc9 bc9Var);
-
-    int d(mce mceVar);
-
-    boolean e(Object obj);
-
-    int f(mce mceVar);
-
-    mce zze();
-
-    void zzf(Object obj);
-
-    void zzg(Object obj, Object obj2);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

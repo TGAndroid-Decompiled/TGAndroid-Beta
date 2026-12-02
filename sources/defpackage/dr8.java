@@ -1,134 +1,85 @@
 package defpackage;
-public final class dr8 implements Runnable {
-    public final byte a;
-    public final er8 b;
 
-    public dr8(er8 er8Var, byte b) {
-        this.a = b;
-        this.b = er8Var;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class dr8 extends qq8 {
+    public static dr8 J2;
+    public final n8 H2;
+    public final String I2;
+
+    public dr8(e eVar, int i, TLRPC.User user, yz4 yz4Var, String str, boolean z, stb stbVar) {
+        super(eVar, i, user, yz4Var, null, stbVar);
+        this.I2 = str;
+        t31.a((FrameLayout) this.b, new nz((byte) 12));
+        if (!z) {
+            mc9 mc9Var = this.j1;
+            int i2 = this.s0;
+            mc9Var.setPadding(i2, 0, i2, ol.M(68.0f));
+            n8 n8Var = new n8(getContext(), this.H0);
+            this.H2 = n8Var;
+            n8Var.setOnClickListener(new ov7(this, (byte) 26));
+            n8 n8Var2 = this.H2;
+            n8Var2.e = true;
+            a61 a61Var = n8Var2.a;
+            a61Var.setEnabled(true);
+            a61Var.i(pf6.M0(2131749456, null), false, true);
+            vub.h(xtb.h5, n8Var2.c, n8Var2.b);
+            this.b.addView(this.H2, tye.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        }
+        F();
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        byte b = this.a;
-        boolean z2 = true;
-        er8 er8Var = this.b;
-        switch (b) {
-            case 0:
-            case 5:
-                er8Var.r();
-                return;
-            case 1:
-                er8Var.m(0L);
-                return;
-            case 2:
-                dr8 dr8Var = er8Var.L;
-                rkc rkcVar = er8Var.e;
-                if (rkcVar != null && er8Var.G != null) {
-                    long S = rkcVar.S();
-                    if (er8Var.getDuration() > 1) {
-                        float duration = ((float) S) / ((float) er8Var.getDuration());
-                        if (!er8Var.G.n1) {
-                            ddb ddbVar = er8Var.d;
-                            if ((duration < ddbVar.Z || duration > ddbVar.a0) && System.currentTimeMillis() - er8Var.K > 500) {
-                                er8Var.K = System.currentTimeMillis();
-                                rkc rkcVar2 = er8Var.e;
-                                S = er8Var.d.Z * ((float) er8Var.getDuration());
-                                rkcVar2.p0(S, false);
-                                er8Var.w(true);
-                                er8Var.y(true);
-                                er8Var.G.setProgress(er8Var.e.S());
-                            }
-                        }
-                        if (S < er8Var.J) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        er8Var.w(z);
-                        if (S >= er8Var.J) {
-                            z2 = false;
-                        }
-                        er8Var.y(z2);
-                        er8Var.G.setProgress(er8Var.e.S());
-                    } else {
-                        er8Var.G.setProgress(er8Var.e.S());
-                    }
-                    if (er8Var.e.c0()) {
-                        gl.r(dr8Var);
-                        gl.e3(dr8Var, 1000.0f / gl.r);
-                    }
-                    er8Var.J = S;
-                    return;
-                }
-                return;
-            case 3:
-                dr8 dr8Var2 = er8Var.M;
-                if (er8Var.E != null && er8Var.e == null && er8Var.y == null && er8Var.G != null && !er8Var.i()) {
-                    long S2 = er8Var.E.S();
-                    ddb ddbVar2 = er8Var.d;
-                    if (ddbVar2 != null) {
-                        float f = (float) S2;
-                        float f2 = ddbVar2.E;
-                        float f3 = (float) ddbVar2.C;
-                        if ((f < f2 * f3 || f > ddbVar2.F * f3) && System.currentTimeMillis() - er8Var.K > 500) {
-                            er8Var.K = System.currentTimeMillis();
-                            rkc rkcVar3 = er8Var.E;
-                            ddb ddbVar3 = er8Var.d;
-                            S2 = ddbVar3.E * ((float) ddbVar3.C);
-                            rkcVar3.p0(S2, false);
-                        }
-                    }
-                    er8Var.G.setProgress(S2);
-                    if (er8Var.E.c0()) {
-                        gl.r(dr8Var2);
-                        gl.e3(dr8Var2, 1000.0f / gl.r);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 4:
-                dr8 dr8Var3 = er8Var.N;
-                if (er8Var.y != null && er8Var.e == null && !er8Var.i() && er8Var.G != null) {
-                    long S3 = er8Var.y.S();
-                    ddb ddbVar4 = er8Var.d;
-                    if (ddbVar4 != null) {
-                        float f4 = (float) S3;
-                        float f5 = ddbVar4.s0;
-                        float f6 = (float) ddbVar4.q0;
-                        if ((f4 < f5 * f6 || f4 > ddbVar4.t0 * f6) && System.currentTimeMillis() - er8Var.K > 500) {
-                            er8Var.K = System.currentTimeMillis();
-                            rkc rkcVar4 = er8Var.y;
-                            ddb ddbVar5 = er8Var.d;
-                            S3 = ddbVar5.s0 * ((float) ddbVar5.q0);
-                            rkcVar4.p0(S3, false);
-                            er8Var.w(true);
-                        }
-                    }
-                    er8Var.G.setProgress(S3);
-                    if (er8Var.y.c0()) {
-                        gl.r(dr8Var3);
-                        gl.e3(dr8Var3, 1000.0f / gl.r);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                rjc rjcVar = er8Var.n;
-                if (rjcVar != null) {
-                    qh4 qh4Var = rjcVar.b;
-                    if (qh4Var != null) {
-                        qh4Var.postRunnable(new oh4(qh4Var, (byte) 0));
-                    }
-                    rjcVar.a = null;
-                    er8Var.removeView(er8Var.n);
-                    er8Var.n = null;
-                    return;
-                }
-                return;
+    public final void E() {
+        super.E();
+        J2 = null;
+    }
+
+    @Override
+    public final int V0() {
+        return 6;
+    }
+
+    @Override
+    public final void W0(View view) {
+        ((i96) view).setSlug(this.I2);
+    }
+
+    @Override
+    public final View X0(Context context, int i) {
+        if (i == 6) {
+            i96 i96Var = new i96(context, this.H0);
+            i96Var.setPadding(0, 0, 0, ol.M(8.0f));
+            return i96Var;
         }
+        return null;
+    }
+
+    @Override
+    public final void Z0(boolean z) {
+        super.Z0(z);
+        this.G2.setLineSpacing(ol.M(2.0f), 1.0f);
+        ((ViewGroup.MarginLayoutParams) this.G2.getLayoutParams()).bottomMargin = ol.M(14.0f);
+        ((ViewGroup.MarginLayoutParams) this.G2.getLayoutParams()).topMargin = ol.M(12.0f);
+        this.G2.setText(ol.H2(ol.O2(pf6.M0(2131749460, "GiftPremiumAboutThisLink"), xtb.Xc, 0, new br8(this, (byte) 0), null), ol.T2(pf6.M0(2131749459, "GiftPremiumAboutThisLinkEnd")), "%1$s"));
+    }
+
+    @Override
+    public final void a1() {
+        int i = this.W1;
+        this.X1 = i;
+        this.Y1 = i + 1;
+        int i2 = i + 2;
+        this.W1 = i2;
+        this.Z1 = i2;
+        this.a2 = i2;
+        int size = this.O1.size() + i2;
+        this.b2 = size;
+        this.W1 = size + 1;
+        this.c2 = size;
     }
 }

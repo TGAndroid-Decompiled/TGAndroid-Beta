@@ -1,18 +1,44 @@
 package defpackage;
 public abstract class bpd {
-    public static final ga4 a;
-    public static final ga4 b;
-    public static final ga4[] c;
+    public static final byte[] a = {0, 0, 0, 0, 16, 0, Byte.MIN_VALUE, 0, 0, -86, 0, 56, -101, 113};
+    public static final byte[] b = {0, 0, 33, 7, -45, 17, -122, 68, -56, -63, -54, 0, 0, 0};
 
-    static {
-        ga4 ga4Var = new ga4("GET_CREDENTIAL", 1L);
-        a = ga4Var;
-        ga4 ga4Var2 = new ga4("CREDENTIAL_REGISTRY", 1L);
-        ga4 ga4Var3 = new ga4("CLEAR_REGISTRY", 2L);
-        ga4 ga4Var4 = new ga4("CLEAR_CREATION_OPTIONS", 1L);
-        ga4 ga4Var5 = new ga4("CLEAR_CREDENTIAL_STATE", 1L);
-        ga4 ga4Var6 = new ga4("CREATE_CREDENTIAL", 3L);
-        b = ga4Var6;
-        c = new ga4[]{ga4Var, ga4Var2, ga4Var3, ga4Var4, ga4Var5, ga4Var6, new ga4("REGISTER_CREATION_OPTIONS", 1L), new ga4("REGISTER_EXPORT", 1L), new ga4("IMPORT_CREDENTIALS", 1L), new ga4("SIGNAL_CREDENTIAL_STATE", 1L), new ga4("CLEAR_EXPORT", 1L), new ga4("IMPORT_CREDENTIALS_FOR_DEVICE_SETUP", 3L), new ga4("EXPORT_CREDENTIALS_TO_DEVICE_SETUP", 3L), new ga4("GET_CREDENTIAL_TRANSFER_CAPABILITIES", 3L)};
+    public static boolean a(bd3 bd3Var) {
+        d38 d38Var = new d38(8);
+        int i = x2d.a(bd3Var, d38Var).a;
+        if (i != 1380533830 && i != 1380333108) {
+            return false;
+        }
+        bd3Var.d(d38Var.a, 0, 4, false);
+        d38Var.N(0);
+        int m = d38Var.m();
+        if (m != 1463899717) {
+            bmd.c("WavHeaderReader", "Unsupported form type: " + m);
+            return false;
+        }
+        return true;
+    }
+
+    public static x2d b(int i, bd3 bd3Var, d38 d38Var) {
+        x2d a2 = x2d.a(bd3Var, d38Var);
+        while (true) {
+            int i2 = a2.a;
+            if (i2 != i) {
+                z00.p(i2, "Ignoring unknown WAV chunk: ", "WavHeaderReader");
+                long j = a2.b;
+                long j2 = 8 + j;
+                if (j % 2 != 0) {
+                    j2 = 9 + j;
+                }
+                if (j2 <= 2147483647L) {
+                    bd3Var.l((int) j2, false);
+                    a2 = x2d.a(bd3Var, d38Var);
+                } else {
+                    throw g38.d("Chunk is too large (~2GB+) to skip; id: " + i2);
+                }
+            } else {
+                return a2;
+            }
+        }
     }
 }

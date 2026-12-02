@@ -1,25 +1,17 @@
 package defpackage;
 
-import android.view.View;
-import java.util.regex.Pattern;
-public final class oz3 extends ldc {
-    public final pz3 e;
-
-    public oz3(pz3 pz3Var, String str) {
-        super(str, (wrb) null);
-        this.e = pz3Var;
-    }
+import android.text.Editable;
+public final class oz3 extends Editable.Factory {
+    public static final Object a = new Object();
+    public static volatile oz3 b;
+    public static Class c;
 
     @Override
-    public final void onClick(View view) {
-        pz3 pz3Var = this.e;
-        tz3 tz3Var = pz3Var.y;
-        Pattern pattern = tz3.L1;
-        fg7 s1 = fg7.s1(tz3Var.a);
-        String url = getURL();
-        tz3 tz3Var2 = pz3Var.y;
-        s1.H3(url, tz3Var2.i1, 1, null);
-        tz3Var2.B0();
-        tz3Var2.dismiss();
+    public final Editable newEditable(CharSequence charSequence) {
+        Class cls = c;
+        if (cls != null) {
+            return new cua(cls, charSequence);
+        }
+        return super.newEditable(charSequence);
     }
 }

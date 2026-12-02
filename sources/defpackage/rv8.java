@@ -1,15 +1,27 @@
 package defpackage;
-public final class rv8 extends ag6 {
-    public final byte X0;
 
-    public rv8(int i, byte b) {
-        super(i);
-        this.X0 = b;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class rv8 extends rw8 {
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        ul ulVar;
+        super.dispatchDraw(canvas);
+        dm dmVar = this.e;
+        if (dmVar != null && (ulVar = dmVar.k) != null) {
+            ulVar.w0(false);
+        }
     }
 
     @Override
-    public final boolean j0() {
-        byte b = this.X0;
-        return true;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (getImageReceiver().E()) {
+            accessibilityNodeInfo.setText(pf6.M0(2131754793, null));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, pf6.M0(2131747531, null)));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, pf6.M0(2131754813, null)));
+            return;
+        }
+        accessibilityNodeInfo.setVisibleToUser(false);
     }
 }

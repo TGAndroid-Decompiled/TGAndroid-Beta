@@ -1,96 +1,278 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.Typeface;
 import android.os.Bundle;
+import android.text.TextUtils;
+import android.text.method.PasswordTransformationMethod;
+import android.view.KeyEvent;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import java.util.Locale;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
-public final class kj6 extends csa {
-    public Boolean E;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class kj6 extends vsa {
+    public boolean E;
     public int F;
     public int G;
-    public final xk6 H;
-    public final w69 a;
-    public final TextView b;
+    public final sl6 H;
+    public final iz7[] a;
+    public final EditTextBoldCursor[] b;
     public final TextView c;
     public final TextView d;
     public final TextView e;
-    public final TextView f;
-    public lv3 h;
-    public Bundle n;
+    public final ImageView f;
+    public String h;
+    public String n;
     public String r;
-    public String s;
-    public String w;
-    public int x;
-    public int y;
+    public TL_account.Password s;
+    public Bundle w;
+    public boolean x;
+    public final boolean y;
 
-    public kj6(xk6 xk6Var, Context context) {
+    public kj6(sl6 sl6Var, Context context, int i) {
         super(context);
-        int i;
-        this.H = xk6Var;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        boolean z;
+        this.H = sl6Var;
+        this.y = i;
         setOrientation(1);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setGravity(17);
-        FrameLayout frameLayout = new FrameLayout(context);
-        ?? imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setAutoRepeat(true);
-        imageView.f(2131624186, 120, 120, null);
-        frameLayout.addView((View) imageView, vxe.e(120, 120, 1));
-        Point point = gl.q;
-        if (point.x > point.y && !gl.P1()) {
-            i = 8;
+        if (i == 1) {
+            i2 = 1;
         } else {
-            i = 0;
+            i2 = 2;
         }
-        frameLayout.setVisibility(i);
-        linearLayout.addView(frameLayout, vxe.e(-1, -2, 1));
+        this.b = new EditTextBoldCursor[i2];
+        this.a = new iz7[i2];
         TextView textView = new TextView(context);
-        this.b = textView;
+        this.c = textView;
+        float f = 18.0f;
         textView.setTextSize(1, 18.0f);
-        textView.setTypeface(gl.o());
-        textView.setText(ue6.M0(2131745831, null));
-        textView.setGravity(17);
-        textView.setLineSpacing(gl.M(2.0f), 1.0f);
-        linearLayout.addView(textView, vxe.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
+        textView.setTypeface(ol.o());
+        float f2 = 2.0f;
+        textView.setLineSpacing(ol.M(2.0f), 1.0f);
+        textView.setGravity(49);
+        textView.setText(pf6.M0(2131745237, null));
+        if (ol.N1()) {
+            i3 = 16;
+        } else {
+            i3 = 72;
+        }
+        addView(textView, tye.t(-2, -2, 1, 8, i3, 8, 0));
         TextView textView2 = new TextView(context);
-        this.c = textView2;
-        textView2.setTextSize(1, 14.0f);
+        this.d = textView2;
+        textView2.setTextSize(1, 16.0f);
         textView2.setGravity(1);
-        textView2.setLineSpacing(gl.M(2.0f), 1.0f);
-        linearLayout.addView(textView2, vxe.t(-2, -2, 1, 12, 8, 12, 0));
-        addView(linearLayout, vxe.l(1.0f, -1, 0));
-        TextView textView3 = new TextView(context);
-        this.f = textView3;
-        nm9.p(textView3, 1, "ResetAccountStatus", 2131745827);
-        textView3.setTextSize(1, 14.0f);
-        textView3.setLineSpacing(gl.M(2.0f), 1.0f);
-        addView(textView3, vxe.t(-2, -2, 49, 0, 24, 0, 0));
+        textView2.setLineSpacing(ol.M(2.0f), 1.0f);
+        addView(textView2, tye.t(-2, -2, 1, 8, 6, 8, 16));
+        final int i6 = 0;
+        while (i6 < this.b.length) {
+            iz7 iz7Var = new iz7(context, null);
+            this.a[i6] = iz7Var;
+            if (i == 0) {
+                if (i6 == 0) {
+                    i4 = 2131746924;
+                } else {
+                    i4 = 2131746922;
+                }
+            } else {
+                i4 = 2131747156;
+            }
+            iz7Var.setText(pf6.M0(i4, null));
+            this.b[i6] = new EditTextBoldCursor(context);
+            this.b[i6].setCursorSize(ol.M(20.0f));
+            this.b[i6].setCursorWidth(1.5f);
+            this.b[i6].setImeOptions(268435461);
+            this.b[i6].setTextSize(1, f);
+            this.b[i6].setMaxLines(1);
+            this.b[i6].setBackground(null);
+            int M = ol.M(16.0f);
+            this.b[i6].setPadding(M, M, M, M);
+            if (i == 0) {
+                this.b[i6].setInputType(129);
+                this.b[i6].setTransformationMethod(PasswordTransformationMethod.getInstance());
+            }
+            this.b[i6].setTypeface(Typeface.DEFAULT);
+            EditTextBoldCursor editTextBoldCursor = this.b[i6];
+            if (pf6.a0) {
+                i5 = 5;
+            } else {
+                i5 = 3;
+            }
+            editTextBoldCursor.setGravity(i5);
+            EditTextBoldCursor editTextBoldCursor2 = this.b[i6];
+            if (i6 == 0 && i == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            editTextBoldCursor2.addTextChangedListener(new yy1(this, z));
+            float f3 = f2;
+            this.b[i6].setOnFocusChangeListener(new rt0(iz7Var, (byte) 7));
+            if (z) {
+                LinearLayout linearLayout = new LinearLayout(context);
+                linearLayout.setOrientation(0);
+                linearLayout.setGravity(16);
+                linearLayout.addView(this.b[i6], tye.l(1.0f, 0, -2));
+                ImageView imageView = new ImageView(context);
+                this.f = imageView;
+                imageView.setImageResource(2131232232);
+                ol.U3(imageView, true, 0.1f, true, false);
+                imageView.setOnClickListener(new View.OnClickListener(this) {
+                    public final kj6 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void onClick(View view) {
+                        int i7;
+                        int i8;
+                        byte b = r2;
+                        kj6 kj6Var = this.b;
+                        switch (b) {
+                            case 0:
+                                ImageView imageView2 = kj6Var.f;
+                                EditTextBoldCursor[] editTextBoldCursorArr = kj6Var.b;
+                                kj6Var.E = !kj6Var.E;
+                                for (int i9 = 0; i9 < editTextBoldCursorArr.length; i9++) {
+                                    int selectionStart = editTextBoldCursorArr[i9].getSelectionStart();
+                                    int selectionEnd = editTextBoldCursorArr[i9].getSelectionEnd();
+                                    EditTextBoldCursor editTextBoldCursor3 = editTextBoldCursorArr[i9];
+                                    if (kj6Var.E) {
+                                        i8 = 144;
+                                    } else {
+                                        i8 = 128;
+                                    }
+                                    editTextBoldCursor3.setInputType(i8 | 1);
+                                    editTextBoldCursorArr[i9].setSelection(selectionStart, selectionEnd);
+                                }
+                                imageView2.setTag(Boolean.valueOf(kj6Var.E));
+                                if (kj6Var.E) {
+                                    i7 = xtb.l6;
+                                } else {
+                                    i7 = xtb.H6;
+                                }
+                                vub.s(imageView2, i7, null, PorterDuff.Mode.SRC_ATOP);
+                                return;
+                            default:
+                                if (!kj6Var.y) {
+                                    kj6Var.n(null, null);
+                                    return;
+                                } else {
+                                    kj6Var.n(kj6Var.n, null);
+                                    return;
+                                }
+                        }
+                    }
+                });
+                linearLayout.addView(imageView, tye.u(24.0f, 24.0f, 0, 0.0f, 0.0f, 14.0f, 0.0f));
+                iz7Var.addView(linearLayout, tye.c(-2.0f, -1));
+            } else {
+                iz7Var.addView(this.b[i6], tye.c(-2.0f, -1));
+            }
+            iz7Var.e(this.b[i6]);
+            addView(iz7Var, tye.t(-1, -2, 1, 16, 16, 16, 0));
+            this.b[i6].setOnEditorActionListener(new TextView.OnEditorActionListener() {
+                @Override
+                public final boolean onEditorAction(TextView textView3, int i7, KeyEvent keyEvent) {
+                    kj6 kj6Var = kj6.this;
+                    if (i6 == 0) {
+                        EditTextBoldCursor[] editTextBoldCursorArr = kj6Var.b;
+                        if (editTextBoldCursorArr.length == 2) {
+                            editTextBoldCursorArr[1].requestFocus();
+                            return true;
+                        }
+                    }
+                    if (i7 == 5) {
+                        kj6Var.h(null);
+                        return true;
+                    }
+                    return false;
+                }
+            });
+            i6++;
+            f2 = f3;
+            f = 18.0f;
+        }
+        float f4 = f2;
+        TextView textView3 = this.d;
+        if (i == 0) {
+            textView3.setText(pf6.M0(2131746923, "PleaseEnterNewFirstPasswordLogin"));
+        } else {
+            textView3.setText(pf6.M0(2131747154, "PasswordHintTextLogin"));
+        }
         TextView textView4 = new TextView(context);
         this.e = textView4;
-        textView4.setGravity(1);
-        textView4.setTextSize(1, 20.0f);
-        textView4.setTypeface(gl.o());
-        textView4.setLineSpacing(gl.M(2.0f), 1.0f);
-        addView(textView4, vxe.t(-2, -2, 1, 0, 8, 0, 0));
-        TextView textView5 = new TextView(context);
-        this.d = textView5;
-        textView5.setGravity(17);
-        textView5.setText(ue6.M0(2131745831, null));
-        textView5.setTypeface(gl.o());
-        textView5.setTextSize(1, 15.0f);
-        textView5.setLineSpacing(gl.M(2.0f), 1.0f);
-        textView5.setPadding(gl.M(34.0f), 0, gl.M(34.0f), 0);
-        textView5.setTextColor(-1);
-        addView(textView5, vxe.t(-1, 50, 1, 16, 32, 16, 48));
-        textView5.setOnClickListener(new sd5(this, (byte) 22));
+        textView4.setGravity(19);
+        textView4.setTextSize(1, 15.0f);
+        textView4.setLineSpacing(ol.M(f4), 1.0f);
+        textView4.setPadding(ol.M(16.0f), 0, ol.M(16.0f), 0);
+        textView4.setText(pf6.M0(2131742361, null));
+        FrameLayout frameLayout = new FrameLayout(context);
+        frameLayout.addView(textView4, tye.d(-1, 56.0f, 80, 0.0f, 0.0f, 0.0f, 32.0f));
+        addView(frameLayout, tye.r(-1, -1, 80));
+        ys9.b(textView4);
+        textView4.setOnClickListener(new View.OnClickListener(this) {
+            public final kj6 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view) {
+                int i7;
+                int i8;
+                byte b = r2;
+                kj6 kj6Var = this.b;
+                switch (b) {
+                    case 0:
+                        ImageView imageView2 = kj6Var.f;
+                        EditTextBoldCursor[] editTextBoldCursorArr = kj6Var.b;
+                        kj6Var.E = !kj6Var.E;
+                        for (int i9 = 0; i9 < editTextBoldCursorArr.length; i9++) {
+                            int selectionStart = editTextBoldCursorArr[i9].getSelectionStart();
+                            int selectionEnd = editTextBoldCursorArr[i9].getSelectionEnd();
+                            EditTextBoldCursor editTextBoldCursor3 = editTextBoldCursorArr[i9];
+                            if (kj6Var.E) {
+                                i8 = 144;
+                            } else {
+                                i8 = 128;
+                            }
+                            editTextBoldCursor3.setInputType(i8 | 1);
+                            editTextBoldCursorArr[i9].setSelection(selectionStart, selectionEnd);
+                        }
+                        imageView2.setTag(Boolean.valueOf(kj6Var.E));
+                        if (kj6Var.E) {
+                            i7 = xtb.l6;
+                        } else {
+                            i7 = xtb.H6;
+                        }
+                        vub.s(imageView2, i7, null, PorterDuff.Mode.SRC_ATOP);
+                        return;
+                    default:
+                        if (!kj6Var.y) {
+                            kj6Var.n(null, null);
+                            return;
+                        } else {
+                            kj6Var.n(kj6Var.n, null);
+                            return;
+                        }
+                }
+            }
+        });
     }
 
     @Override
@@ -101,21 +283,70 @@ public final class kj6 extends csa {
     @Override
     public final boolean c(boolean z) {
         this.H.y1(true, true);
-        gl.r(this.h);
-        this.h = null;
-        this.n = null;
+        this.w = null;
+        this.x = false;
         return true;
     }
 
     @Override
+    public final void e() {
+        this.x = false;
+    }
+
+    @Override
     public String getHeaderName() {
-        return ue6.M0(2131745831, "ResetAccount");
+        return pf6.M0(2131748009, "NewPassword");
+    }
+
+    @Override
+    public final void h(String str) {
+        if (!this.x) {
+            EditTextBoldCursor[] editTextBoldCursorArr = this.b;
+            String obj = editTextBoldCursorArr[0].getText().toString();
+            int length = obj.length();
+            sl6 sl6Var = this.H;
+            if (length == 0) {
+                if (sl6Var.getParentActivity() != null) {
+                    try {
+                        editTextBoldCursorArr[0].performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                    ol.A3(editTextBoldCursorArr[0]);
+                }
+            } else if (!this.y) {
+                if (!obj.equals(editTextBoldCursorArr[1].getText().toString())) {
+                    if (sl6Var.getParentActivity() == null) {
+                        return;
+                    }
+                    try {
+                        editTextBoldCursorArr[1].performHapticFeedback(3, 2);
+                    } catch (Exception unused2) {
+                    }
+                    ol.A3(editTextBoldCursorArr[1]);
+                    return;
+                }
+                Bundle bundle = new Bundle();
+                bundle.putString("emailCode", this.h);
+                bundle.putString("new_password", obj);
+                bundle.putString("password", this.r);
+                sl6Var.J1(10, true, bundle, false);
+            } else {
+                this.x = true;
+                sl6Var.B1(0, true);
+                n(this.n, obj);
+            }
+        }
+    }
+
+    @Override
+    public final void j() {
+        ol.e3(new qc6(this, (byte) 7), sl6.A0);
     }
 
     @Override
     public final void k(Bundle bundle) {
-        Bundle bundle2 = bundle.getBundle("resetview_params");
-        this.n = bundle2;
+        Bundle bundle2 = bundle.getBundle("recoveryview_params" + (this.y ? 1 : 0));
+        this.w = bundle2;
         if (bundle2 != null) {
             m(bundle2, true);
         }
@@ -123,107 +354,88 @@ public final class kj6 extends csa {
 
     @Override
     public final void l(Bundle bundle) {
-        Bundle bundle2 = this.n;
-        if (bundle2 != null) {
-            bundle.putBundle("resetview_params", bundle2);
+        if (this.w != null) {
+            bundle.putBundle("recoveryview_params" + (this.y ? 1 : 0), this.w);
         }
     }
 
     @Override
     public final void m(Bundle bundle, boolean z) {
+        EditTextBoldCursor[] editTextBoldCursorArr;
         if (bundle == null) {
             return;
         }
-        this.n = bundle;
-        this.r = bundle.getString("phoneFormated");
-        this.s = bundle.getString("phoneHash");
-        this.w = bundle.getString("code");
-        this.x = bundle.getInt("startTime");
-        this.y = bundle.getInt("waitTime");
-        pb8 f = pb8.f();
-        nm9.q("ResetAccountInfo", null, 2131745828, new Object[]{ue6.a(f.e("+" + this.r))}, this.c);
-        n();
-        lv3 lv3Var = new lv3(this, (byte) 25);
-        this.h = lv3Var;
-        gl.e3(lv3Var, 1000L);
+        int i = 0;
+        while (true) {
+            editTextBoldCursorArr = this.b;
+            if (i >= editTextBoldCursorArr.length) {
+                break;
+            }
+            editTextBoldCursorArr[i].setText("");
+            i++;
+        }
+        this.w = bundle;
+        this.h = bundle.getString("emailCode");
+        String string = this.w.getString("password");
+        this.r = string;
+        if (string != null) {
+            SerializedData serializedData = new SerializedData(Utilities.v(string));
+            TL_account.Password TLdeserialize = TL_account.Password.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+            this.s = TLdeserialize;
+            TwoStepVerificationActivity.f0(TLdeserialize);
+        }
+        this.n = this.w.getString("new_password");
+        this.H.M1(editTextBoldCursorArr[0]);
+        editTextBoldCursorArr[0].requestFocus();
     }
 
-    public final void n() {
-        int i;
-        boolean z;
-        int i2;
-        int i3;
-        int i4 = this.y;
-        i = ((e) this.H).currentAccount;
-        int currentTime = i4 - (ConnectionsManager.getInstance(i).getCurrentTime() - this.x);
-        int i5 = 0;
-        int max = Math.max(0, currentTime);
-        int i6 = max / 86400;
-        int round = Math.round(max / 86400.0f);
-        int i7 = max / 3600;
-        int i8 = (max / 60) % 60;
-        int i9 = max % 60;
-        TextView textView = this.e;
-        if (i6 >= 2) {
-            textView.setText(ue6.G(round, "Days", new Object[0]));
-        } else {
-            textView.setText(String.format(Locale.getDefault(), "%02d:%02d:%02d", Integer.valueOf(i7), Integer.valueOf(i8), Integer.valueOf(i9)));
-        }
-        if (max == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        Boolean bool = this.E;
-        if (bool != null && bool.booleanValue() == z) {
-            return;
-        }
-        w69 w69Var = this.a;
-        if (!z) {
-            w69Var.setAutoRepeat(true);
-            if (!w69Var.b()) {
-                w69Var.d();
+    public final void n(String str, String str2) {
+        String str3;
+        TLRPC.TL_auth_recoverPassword tL_auth_recoverPassword = new TLRPC.TL_auth_recoverPassword();
+        tL_auth_recoverPassword.code = this.h;
+        if (!TextUtils.isEmpty(str)) {
+            tL_auth_recoverPassword.flags |= 1;
+            TL_account.passwordInputSettings passwordinputsettings = new TL_account.passwordInputSettings();
+            tL_auth_recoverPassword.new_settings = passwordinputsettings;
+            passwordinputsettings.flags |= 1;
+            if (str2 != null) {
+                str3 = str2;
+            } else {
+                str3 = "";
             }
-        } else {
-            w69Var.getAnimatedDrawable().F(0);
+            passwordinputsettings.hint = str3;
+            passwordinputsettings.new_algo = this.s.new_algo;
         }
-        if (z) {
-            i2 = 4;
-        } else {
-            i2 = 0;
-        }
-        textView.setVisibility(i2);
-        if (z) {
-            i3 = 4;
-        } else {
-            i3 = 0;
-        }
-        this.f.setVisibility(i3);
-        if (!z) {
-            i5 = 4;
-        }
-        this.d.setVisibility(i5);
-        this.E = Boolean.valueOf(z);
+        Utilities.e.c(new z95(this, str, str2, tL_auth_recoverPassword, (byte) 16));
     }
 
     @Override
     public final void updateColors() {
-        int i = etb.G6;
-        this.b.setTextColor(etb.w0(null, i, false));
-        this.c.setTextColor(etb.w0(null, i, false));
-        this.f.setTextColor(etb.w0(null, i, false));
-        this.e.setTextColor(etb.w0(null, i, false));
-        int w0 = etb.w0(null, etb.Ni, false);
-        int w02 = etb.w0(null, etb.Q9, false);
-        TextView textView = this.d;
-        if (textView.getBackground() == null) {
-            int M = gl.M(6.0f);
-            textView.setBackground(etb.i0(M, M, M, M, w0, w02, w02));
-        } else if (w0 != this.F || w02 != this.G) {
-            etb.F1(textView.getBackground(), w0, false);
-            etb.F1(textView.getBackground(), w02, true);
+        EditTextBoldCursor[] editTextBoldCursorArr;
+        int i;
+        this.c.setTextColor(xtb.w0(null, xtb.G6, false));
+        this.d.setTextColor(xtb.w0(null, xtb.D6, false));
+        for (EditTextBoldCursor editTextBoldCursor : this.b) {
+            editTextBoldCursor.setTextColor(xtb.w0(null, xtb.G6, false));
+            editTextBoldCursor.setCursorColor(xtb.w0(null, xtb.l6, false));
         }
-        this.F = w0;
-        this.G = w02;
+        for (iz7 iz7Var : this.a) {
+            iz7Var.f();
+        }
+        this.e.setTextColor(xtb.w0(null, xtb.q6, false));
+        ImageView imageView = this.f;
+        if (imageView != null) {
+            if (this.E) {
+                i = xtb.l6;
+            } else {
+                i = xtb.H6;
+            }
+            int w0 = xtb.w0(null, i, false);
+            sl6.m1(imageView, w0, this.F, PorterDuff.Mode.SRC_ATOP);
+            this.F = w0;
+            int themedColor = this.H.getThemedColor(xtb.i6);
+            sl6.n1(imageView, themedColor, this.G);
+            this.G = themedColor;
+        }
     }
 }

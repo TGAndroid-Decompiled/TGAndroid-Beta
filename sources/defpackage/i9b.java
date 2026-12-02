@@ -1,33 +1,57 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class i9b extends jja {
-    public final u9b Q2;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class i9b extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final k9b c;
 
-    public i9b(u9b u9bVar, Context context, String str, String str2, atb atbVar) {
-        super(context, null, str, false, str2, false, atbVar);
-        this.Q2 = u9bVar;
+    public i9b(k9b k9bVar, boolean z, byte b) {
+        this.a = b;
+        this.c = k9bVar;
+        this.b = z;
     }
 
     @Override
-    public final void F() {
-        super.F();
-        e eVar = this.Q2.B1;
-        if (eVar instanceof ov1) {
-            gl.W2(eVar.getParentActivity(), eVar.getClassGuid());
-            if (((ov1) eVar).a0.getVisibility() == 0) {
-                eVar.getFragmentView().requestLayout();
-            }
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        k9b k9bVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    k9bVar.h.setVisibility(4);
+                    return;
+                }
+                return;
+            default:
+                if (!z) {
+                    k9bVar.y.setVisibility(4);
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final void G0(fl6 fl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (!z) {
-            return;
+    public final void onAnimationStart(Animator animator) {
+        byte b = this.a;
+        k9b k9bVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (z) {
+                    k9bVar.h.setVisibility(0);
+                    return;
+                }
+                return;
+            default:
+                if (z) {
+                    k9bVar.y.setVisibility(0);
+                    return;
+                }
+                return;
         }
-        gl.e3(new z39(this, fl6Var, i, (byte) 19), 100L);
     }
 }

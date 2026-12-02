@@ -1,84 +1,19 @@
 package defpackage;
 
-import java.util.ArrayList;
-public abstract class wa9 extends tb9 {
-    public boolean c;
-    public boolean d;
-    public ArrayList e;
-    public ArrayList f;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+public final class wa9 extends qfc {
+    public final int n3;
 
-    public final void E() {
-        this.c = false;
-        if (!this.d && this.e.isEmpty() && this.f.isEmpty()) {
-            return;
-        }
-        ((xt1) this).J(false);
+    public wa9(e eVar, va9 va9Var, int i) {
+        super(eVar, va9Var, null, null);
+        this.n3 = i;
     }
 
     @Override
-    public void f() {
-        if (!this.c) {
-            super.f();
-        } else {
-            this.d = true;
-        }
-    }
-
-    @Override
-    public void g(int i) {
-        if (!this.c) {
-            super.g(i);
-        }
-    }
-
-    @Override
-    public void i(int i) {
-        ArrayList arrayList = this.e;
-        if (!this.c) {
-            super.i(i);
-            return;
-        }
-        arrayList.add(Integer.valueOf(i));
-        arrayList.add(1);
-    }
-
-    @Override
-    public void l(int i, int i2) {
-        if (!this.c) {
-            super.l(i, i2);
-        }
-    }
-
-    @Override
-    public void p(int i, int i2) {
-        ArrayList arrayList = this.e;
-        if (!this.c) {
-            super.p(i, i2);
-            return;
-        }
-        arrayList.add(Integer.valueOf(i));
-        arrayList.add(Integer.valueOf(i2));
-    }
-
-    @Override
-    public void q(int i, int i2) {
-        ArrayList arrayList = this.f;
-        if (!this.c) {
-            super.q(i, i2);
-            return;
-        }
-        arrayList.add(Integer.valueOf(i));
-        arrayList.add(Integer.valueOf(i2));
-    }
-
-    @Override
-    public void s(int i) {
-        ArrayList arrayList = this.f;
-        if (!this.c) {
-            super.s(i);
-            return;
-        }
-        arrayList.add(Integer.valueOf(i));
-        arrayList.add(1);
+    public final void onMeasure(int i, int i2) {
+        int min = Math.min(ol.M(220.0f), View.MeasureSpec.getSize(i));
+        View.MeasureSpec.getSize(i2);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(zze.b(this.n3, 1, 5) * 48), 1073741824));
     }
 }

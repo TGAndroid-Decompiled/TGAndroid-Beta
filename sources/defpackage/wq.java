@@ -1,15 +1,18 @@
 package defpackage;
 
-import android.text.StaticLayout;
+import android.graphics.drawable.Drawable;
 import android.widget.TextView;
-public final class wq extends vq {
-    @Override
-    public void a(StaticLayout.Builder builder, TextView textView) {
-        builder.setTextDirection(textView.getTextDirectionHeuristic());
+import java.util.Locale;
+public abstract class wq {
+    public static Drawable[] a(TextView textView) {
+        return textView.getCompoundDrawablesRelative();
     }
 
-    @Override
-    public boolean b(TextView textView) {
-        return textView.isHorizontallyScrollable();
+    public static void b(TextView textView, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        textView.setCompoundDrawablesRelativeWithIntrinsicBounds(drawable, drawable2, drawable3, drawable4);
+    }
+
+    public static void c(TextView textView, Locale locale) {
+        textView.setTextLocale(locale);
     }
 }

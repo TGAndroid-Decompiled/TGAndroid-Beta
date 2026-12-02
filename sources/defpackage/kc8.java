@@ -1,31 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class kc8 extends FrameLayout {
-    public final byte a;
-    public RectF b;
+import android.app.Activity;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.core.widget.NestedScrollView;
+import org.telegram.ui.ActionBar.a;
+public final class kc8 extends NestedScrollView {
+    public View W;
+    public final rc8 a0;
 
-    public kc8(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public kc8(rc8 rc8Var, Activity activity) {
+        super(activity);
+        this.a0 = rc8Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                RectF rectF = this.b;
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF, gl.M(4.0f), gl.M(4.0f), etb.i2);
-                return;
-            default:
-                RectF rectF2 = this.b;
-                rectF2.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                canvas.drawRoundRect(rectF2, gl.M(4.0f), gl.M(4.0f), etb.i2);
-                return;
+    public final int c(Rect rect) {
+        if (this.W != null && this.a0.j1.getTop() == getPaddingTop()) {
+            int c = super.c(rect);
+            int currentActionBarHeight = a.getCurrentActionBarHeight() - (((this.W.getTop() - getScrollY()) + rect.top) + c);
+            if (currentActionBarHeight > 0) {
+                return op8.B(10.0f, currentActionBarHeight, c);
+            }
+            return c;
         }
+        return 0;
+    }
+
+    @Override
+    public final void requestChildFocus(View view, View view2) {
+        this.W = view2;
+        super.requestChildFocus(view, view2);
     }
 }

@@ -1,16 +1,26 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class ysc {
-    public final String a;
-    public final ArrayList b;
-    public final int c;
-    public final cq2 d;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+public final class ysc extends Drawable {
+    public final int a = -15130842;
 
-    public ysc(String str, ArrayList arrayList, int i, cq2 cq2Var) {
-        this.a = str;
-        this.b = arrayList;
-        this.c = i;
-        this.d = cq2Var;
+    @Override
+    public final void draw(Canvas canvas) {
+        canvas.drawColor(this.a);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

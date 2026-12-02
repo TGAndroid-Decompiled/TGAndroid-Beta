@@ -1,6 +1,20 @@
 package defpackage;
-public abstract class k69 {
-    public static final int[] a = {16843036, 16843156, 16843157, 16843158, 16843532, 16843533};
-    public static final int[] b = {16842960, 16843161};
-    public static final int[] c = {16843161, 16843849, 16843850, 16843851};
+
+import java.util.HashSet;
+public final class k69 {
+    public int a;
+    public String b;
+    public int c;
+    public int d;
+    public t87 e;
+    public int f;
+    public boolean g;
+    public final HashSet h = new HashSet();
+
+    public final int a() {
+        if (this.g) {
+            return this.h.size();
+        }
+        return this.f;
+    }
 }

@@ -1,23 +1,22 @@
 package defpackage;
+public final class ny1 implements su3 {
+    public boolean a = false;
+    public final float b;
+    public final mra c;
 
-import android.content.Context;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class ny1 extends z97 {
-    public final tsc E0;
-    public final ChatActivityEnterView F0;
-
-    public ny1(ChatActivityEnterView chatActivityEnterView, Context context, atb atbVar, tsc tscVar) {
-        super(context, atbVar);
-        this.F0 = chatActivityEnterView;
-        this.E0 = tscVar;
+    public ny1(float f, mra mraVar) {
+        this.b = f;
+        this.c = mraVar;
     }
 
     @Override
-    public final void m(long j) {
-        this.F0.setEffectId(j);
-        tsc tscVar = this.E0;
-        if (tscVar != null) {
-            tscVar.invalidate();
+    public final void a(nva nvaVar, float f, float f2) {
+        if (!this.a && f >= this.b) {
+            this.a = true;
+            try {
+                this.c.performHapticFeedback(3, 2);
+            } catch (Exception unused) {
+            }
         }
     }
 }

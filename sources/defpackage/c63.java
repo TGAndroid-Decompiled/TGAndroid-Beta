@@ -1,27 +1,72 @@
 package defpackage;
 
-import android.database.Cursor;
-import android.widget.Filter;
-public final class c63 extends Filter {
-    public b63 a;
+import android.graphics.drawable.Drawable;
+public final class c63 implements Drawable.Callback {
+    public final byte a;
+    public final d63 b;
 
-    @Override
-    public final CharSequence convertResultToString(Object obj) {
-        return this.a.c((Cursor) obj);
+    public c63(d63 d63Var, byte b) {
+        this.a = b;
+        this.b = d63Var;
     }
 
     @Override
-    public final android.widget.Filter.FilterResults performFiltering(java.lang.CharSequence r4) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c63.performFiltering(java.lang.CharSequence):android.widget.Filter$FilterResults");
+    public final void invalidateDrawable(Drawable drawable) {
+        byte b = this.a;
+        d63 d63Var = this.b;
+        switch (b) {
+            case 0:
+                if (d63Var.c < 1.0f) {
+                    d63Var.invalidateSelf();
+                    return;
+                }
+                return;
+            default:
+                if (d63Var.c > 0.0f) {
+                    d63Var.invalidateSelf();
+                    return;
+                }
+                return;
+        }
     }
 
     @Override
-    public final void publishResults(CharSequence charSequence, Filter.FilterResults filterResults) {
-        b63 b63Var = this.a;
-        Cursor cursor = b63Var.c;
-        Object obj = filterResults.values;
-        if (obj != null && obj != cursor) {
-            b63Var.b((Cursor) obj);
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        byte b = this.a;
+        d63 d63Var = this.b;
+        switch (b) {
+            case 0:
+                if (d63Var.c < 1.0f) {
+                    d63Var.scheduleSelf(runnable, j);
+                    return;
+                }
+                return;
+            default:
+                if (d63Var.c > 0.0f) {
+                    d63Var.scheduleSelf(runnable, j);
+                    return;
+                }
+                return;
+        }
+    }
+
+    @Override
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        byte b = this.a;
+        d63 d63Var = this.b;
+        switch (b) {
+            case 0:
+                if (d63Var.c < 1.0f) {
+                    d63Var.unscheduleSelf(runnable);
+                    return;
+                }
+                return;
+            default:
+                if (d63Var.c > 0.0f) {
+                    d63Var.unscheduleSelf(runnable);
+                    return;
+                }
+                return;
         }
     }
 }

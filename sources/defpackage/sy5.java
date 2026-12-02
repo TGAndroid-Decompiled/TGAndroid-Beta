@@ -1,14 +1,22 @@
 package defpackage;
-public final class sy5 extends su4 implements iu4 {
-    public static final sy5 a = new su4(3, uy5.class, "onAwaitInternalProcessResFunc", "onAwaitInternalProcessResFunc(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
+
+import java.util.regex.Pattern;
+public final class sy5 extends qt5 {
+    public static final Pattern e = Pattern.compile("(\\${2})([\\s\\S]+?)\\1");
 
     @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        int i = uy5.c;
-        ((uy5) obj).getClass();
-        if (!(obj3 instanceof br2)) {
-            return obj3;
+    public final ym6 b() {
+        String a = a(e);
+        if (a == null) {
+            return null;
         }
-        throw ((br2) obj3).a;
+        ?? ym6Var = new ym6();
+        ym6Var.g = wt2.n(2, 2, a);
+        return ym6Var;
+    }
+
+    @Override
+    public final char c() {
+        return '$';
     }
 }

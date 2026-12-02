@@ -1,35 +1,107 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class kp5 {
-    public static final kp5 b;
-    public final float a;
+import android.net.Uri;
+import java.util.Map;
+public final class kp5 implements g93 {
+    public final g93 a;
+    public final int b;
+    public final j19 c;
+    public final byte[] d;
+    public int e;
 
-    static {
-        ?? obj = new Object();
-        obj.a = 0.5f;
-        b = new kp5(obj);
+    public kp5(g93 g93Var, int i, j19 j19Var) {
+        boolean z;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        w2f.f(z);
+        this.a = g93Var;
+        this.b = i;
+        this.c = j19Var;
+        this.d = new byte[1];
+        this.e = i;
     }
 
-    public kp5(vm4 vm4Var) {
-        this.a = vm4Var.a;
+    @Override
+    public final void addTransferListener(t8c t8cVar) {
+        t8cVar.getClass();
+        this.a.addTransferListener(t8cVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof kp5)) {
-            return false;
-        }
-        kp5 kp5Var = (kp5) obj;
-        if (kp5.class.equals(kp5.class) && Float.compare(this.a, kp5Var.a) == 0 && s0f.a(null, null)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void close() {
+        throw new UnsupportedOperationException();
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{kp5.class, Float.valueOf(this.a), null});
+    @Override
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
+    }
+
+    @Override
+    public final Uri getUri() {
+        return this.a.getUri();
+    }
+
+    @Override
+    public final long open(m93 m93Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        long max;
+        int i3 = this.e;
+        g93 g93Var = this.a;
+        if (i3 == 0) {
+            byte[] bArr2 = this.d;
+            int i4 = 0;
+            if (g93Var.read(bArr2, 0, 1) != -1) {
+                int i5 = (bArr2[0] & 255) << 4;
+                if (i5 != 0) {
+                    byte[] bArr3 = new byte[i5];
+                    int i6 = i5;
+                    while (i6 > 0) {
+                        int read = g93Var.read(bArr3, i4, i6);
+                        if (read != -1) {
+                            i4 += read;
+                            i6 -= read;
+                        }
+                    }
+                    while (true) {
+                        if (i5 <= 0) {
+                            break;
+                        } else if (bArr3[i5 - 1] == 0) {
+                            i5--;
+                        } else {
+                            d38 d38Var = new d38(i5, bArr3);
+                            j19 j19Var = this.c;
+                            if (!j19Var.y) {
+                                max = j19Var.s;
+                            } else {
+                                max = Math.max(j19Var.E.m(true), j19Var.s);
+                            }
+                            long j = max;
+                            int a = d38Var.a();
+                            v7c v7cVar = j19Var.x;
+                            v7cVar.getClass();
+                            v7cVar.e(a, d38Var);
+                            v7cVar.a(j, 1, a, 0, null);
+                            j19Var.y = true;
+                        }
+                    }
+                }
+                i3 = this.b;
+                this.e = i3;
+            }
+            return -1;
+        }
+        int read2 = g93Var.read(bArr, i, Math.min(i3, i2));
+        if (read2 != -1) {
+            this.e -= read2;
+        }
+        return read2;
     }
 }

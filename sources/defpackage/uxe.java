@@ -1,32 +1,86 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.pm.PackageManager;
-import org.telegram.messenger.a;
+import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.ServiceConfigurationError;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 public abstract class uxe {
-    public static boolean a(i56 i56Var) {
-        Context context = a.b;
-        int componentEnabledSetting = context.getPackageManager().getComponentEnabledSetting(i56Var.a(context));
-        if (componentEnabledSetting == 1 || (componentEnabledSetting == 0 && i56Var == i56.DEFAULT)) {
-            return true;
-        }
-        return false;
-    }
+    public static final Logger a = Logger.getLogger(tue.class.getName());
+    public static final String b = "com.google.protobuf.BlazeGeneratedExtensionRegistryLiteLoader";
 
-    public static void b(i56 i56Var) {
-        i56[] values;
-        int i;
-        Context context = a.b;
-        PackageManager packageManager = context.getPackageManager();
-        for (i56 i56Var2 : i56.values()) {
-            ComponentName a = i56Var2.a(context);
-            if (i56Var2 == i56Var) {
-                i = 1;
-            } else {
-                i = 2;
+    public static zve a() {
+        String str;
+        String str2;
+        ClassLoader classLoader = uxe.class.getClassLoader();
+        if (!zve.class.equals(zve.class)) {
+            if (!zve.class.getPackage().equals(uxe.class.getPackage())) {
+                of6.i(zve.class.getName());
+                return null;
             }
-            packageManager.setComponentEnabledSetting(a, i, 1);
+            str = zve.class.getPackage().getName() + ".BlazeGenerated" + zve.class.getSimpleName() + "Loader";
+        } else {
+            str = b;
+        }
+        try {
+            try {
+                try {
+                    wt2.u(Class.forName(str, true, classLoader).getConstructor(null).newInstance(null));
+                    throw null;
+                } catch (IllegalAccessException e) {
+                    throw new IllegalStateException(e);
+                } catch (InstantiationException e2) {
+                    throw new IllegalStateException(e2);
+                }
+            } catch (NoSuchMethodException e3) {
+                throw new IllegalStateException(e3);
+            } catch (InvocationTargetException e4) {
+                throw new IllegalStateException(e4);
+            }
+        } catch (ClassNotFoundException unused) {
+            try {
+                ArrayList arrayList = new ArrayList();
+                for (Object obj : Arrays.asList(new uxe[0])) {
+                    try {
+                        if (obj == null) {
+                            throw null;
+                        }
+                        throw new ClassCastException();
+                        break;
+                    } catch (ServiceConfigurationError e5) {
+                        Level level = Level.SEVERE;
+                        String simpleName = zve.class.getSimpleName();
+                        if (simpleName.length() != 0) {
+                            str2 = "Unable to load ".concat(simpleName);
+                        } else {
+                            str2 = new String("Unable to load ");
+                        }
+                        a.logp(level, "com.google.protobuf.GeneratedExtensionRegistryLoader", "load", str2, (Throwable) e5);
+                    }
+                }
+                if (arrayList.size() == 1) {
+                    return (zve) arrayList.get(0);
+                }
+                if (arrayList.size() == 0) {
+                    return null;
+                }
+                try {
+                    return (zve) zve.class.getMethod("combine", Collection.class).invoke(null, arrayList);
+                } catch (IllegalAccessException e6) {
+                    cqa.k(e6);
+                    return null;
+                } catch (NoSuchMethodException e7) {
+                    cqa.k(e7);
+                    return null;
+                } catch (InvocationTargetException e8) {
+                    cqa.k(e8);
+                    return null;
+                }
+            } catch (Throwable th) {
+                throw new ServiceConfigurationError(th.getMessage(), th);
+            }
         }
     }
 }

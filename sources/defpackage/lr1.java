@@ -1,63 +1,76 @@
 package defpackage;
-public final class lr1 extends cc2 {
-    public Runnable W;
-    public final ov1 X;
 
-    public lr1(ov1 ov1Var, ov1 ov1Var2, jr1 jr1Var, atb atbVar) {
-        super(ov1Var2, jr1Var, atbVar);
-        this.X = ov1Var;
+import org.telegram.ui.ActionBar.e;
+public final class lr1 extends zl0 {
+    public final byte s;
+    public final bw1 w;
+
+    public lr1(bw1 bw1Var, stb stbVar, int i, byte b) {
+        super(i, stbVar);
+        this.s = b;
+        this.w = bw1Var;
     }
 
     @Override
-    public final void F() {
-        ov1 ov1Var = this.X;
-        if (ov1Var.ga == -1) {
-            ov1Var.ga = ov1Var.getNotificationCenter().p(ov1.Kd, ov1Var.ga, false);
+    public final int Q1() {
+        int i;
+        int i2;
+        byte b = this.s;
+        bw1 bw1Var = this.w;
+        switch (b) {
+            case 0:
+                i = ((e) bw1Var).currentAccount;
+                if (!i0e.d(i, bw1Var.Da)) {
+                    return lo2.o(bw1Var.getThemedColor(xtb.Je), 255);
+                }
+                zv1 zv1Var = bw1Var.Da;
+                if (zv1Var != null && !zv1Var.b()) {
+                    a();
+                    return lo2.o(this.d, 216);
+                }
+                a();
+                return this.d;
+            case 1:
+                return bw1Var.x.Q1();
+            default:
+                i2 = ((e) bw1Var).currentAccount;
+                if (!i0e.d(i2, bw1Var.Da)) {
+                    return lo2.o(bw1Var.getThemedColor(xtb.d6), 255);
+                }
+                zv1 zv1Var2 = bw1Var.Da;
+                if (zv1Var2 != null && !zv1Var2.b()) {
+                    a();
+                    return lo2.o(this.d, 216);
+                }
+                a();
+                return this.d;
         }
     }
 
     @Override
-    public final void N() {
-        super.N();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            gl.r(runnable);
-            this.W = null;
+    public final int V() {
+        zv1 zv1Var;
+        switch (this.s) {
+            case 0:
+                int V = super.V();
+                if (V != 0 && (zv1Var = this.w.Da) != null && zv1Var.b()) {
+                    return 385875967;
+                }
+                return V;
+            case 1:
+                return 0;
+            default:
+                return super.V();
         }
-        kr1 kr1Var = new kr1(this, (byte) 1);
-        this.W = kr1Var;
-        gl.d3(kr1Var);
     }
 
     @Override
-    public final void V() {
-        ov1 ov1Var = this.X;
-        ov1Var.ga = ov1Var.getNotificationCenter().p(ov1.Kd, ov1Var.ga, false);
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            gl.r(runnable);
-            this.W = null;
+    public final int v0() {
+        switch (this.s) {
+            case 1:
+                return 0;
+            default:
+                return super.v0();
         }
-        if (r11.a) {
-            zd4.b("chatItemAnimator disable notifications");
-        }
-        p1 p1Var = ov1Var.a0.getAdjustPanLayoutHelper().h;
-        gl.r(p1Var);
-        p1Var.run();
-        sx1 sx1Var = ov1Var.a0.M4;
-        gl.r(sx1Var);
-        sx1Var.run();
-    }
-
-    @Override
-    public final void g() {
-        super.g();
-        Runnable runnable = this.W;
-        if (runnable != null) {
-            gl.r(runnable);
-        }
-        kr1 kr1Var = new kr1(this, (byte) 0);
-        this.W = kr1Var;
-        gl.d3(kr1Var);
     }
 }

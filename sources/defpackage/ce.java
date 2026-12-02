@@ -1,101 +1,53 @@
 package defpackage;
 
-import android.view.View;
-public final class ce implements View.OnClickListener {
+import android.app.Activity;
+import android.content.Context;
+public final class ce implements Runnable {
     public final byte a;
-    public final boolean[] b;
+    public final pd b;
+    public final Context c;
 
-    public ce(boolean[] zArr, byte b) {
-        this.a = b;
-        this.b = zArr;
+    public ce(pd pdVar, Context context) {
+        this.a = (byte) 2;
+        this.c = context;
+        this.b = pdVar;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void run() {
         byte b = this.a;
-        boolean[] zArr = this.b;
+        pd pdVar = this.b;
+        Context context = this.c;
         switch (b) {
             case 0:
-                boolean z = !zArr[0];
-                zArr[0] = z;
-                ((vh2) view).c(z, true);
+                if (pdVar != null) {
+                    pdVar.dismiss();
+                }
+                k11.u(context, pf6.M0(2131752868, null));
                 return;
             case 1:
-                boolean z2 = !zArr[0];
-                zArr[0] = z2;
-                ((vh2) view).c(z2, true);
-                return;
-            case 2:
-                boolean z3 = !zArr[0];
-                zArr[0] = z3;
-                ((vh2) view).c(z3, true);
-                return;
-            case 3:
-                boolean z4 = !zArr[0];
-                zArr[0] = z4;
-                ((vh2) view).c(z4, true);
-                return;
-            case 4:
-                boolean z5 = !zArr[0];
-                zArr[0] = z5;
-                ((vh2) view).c(z5, true);
-                return;
-            case 5:
-                boolean z6 = !zArr[0];
-                zArr[0] = z6;
-                ((vh2) view).c(z6, true);
-                return;
-            case 6:
-                boolean z7 = !zArr[0];
-                zArr[0] = z7;
-                ((vh2) view).c(z7, true);
-                return;
-            case 7:
-                boolean z8 = !zArr[1];
-                zArr[1] = z8;
-                ((vh2) view).c(z8, true);
-                return;
-            case 8:
-                boolean z9 = !zArr[0];
-                zArr[0] = z9;
-                ((vh2) view).c(z9, true);
-                return;
-            case 9:
-                boolean z10 = !zArr[0];
-                zArr[0] = z10;
-                ((vh2) view).c(z10, true);
-                return;
-            case 10:
-                boolean z11 = !zArr[0];
-                zArr[0] = z11;
-                ((vh2) view).c(z11, true);
-                return;
-            case 11:
-                if (view.isEnabled()) {
-                    boolean z12 = !zArr[0];
-                    zArr[0] = z12;
-                    ((vh2) view).c(z12, true);
-                    return;
+                if (pdVar != null) {
+                    pdVar.dismiss();
                 }
-                return;
-            case 12:
-                boolean z13 = !zArr[0];
-                zArr[0] = z13;
-                ((vh2) view).c(z13, true);
-                return;
-            case 13:
-                if (view.isEnabled()) {
-                    boolean z14 = !zArr[0];
-                    zArr[0] = z14;
-                    ((vh2) view).c(z14, true);
-                    return;
-                }
+                k11.u(context, pf6.M0(2131752868, null));
                 return;
             default:
-                boolean z15 = !zArr[0];
-                zArr[0] = z15;
-                ((vh2) view).c(z15, true);
+                if (!((Activity) context).isFinishing()) {
+                    try {
+                        pdVar.dismiss();
+                        return;
+                    } catch (Exception e) {
+                        ve4.g(e, true);
+                        return;
+                    }
+                }
                 return;
         }
+    }
+
+    public ce(pd pdVar, Context context, byte b) {
+        this.a = b;
+        this.b = pdVar;
+        this.c = context;
     }
 }

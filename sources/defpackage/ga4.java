@@ -1,67 +1,22 @@
 package defpackage;
+public interface ga4 extends y83 {
+    void b(int i, int i2, byte[] bArr);
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class ga4 extends c4 {
-    public static final Parcelable.Creator<ga4> CREATOR = new vjd((byte) 18);
-    public final String a;
-    public final int b;
-    public final long c;
-    public final boolean d;
+    boolean c(byte[] bArr, int i, int i2, boolean z);
 
-    public ga4(String str, int i, long j, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = j;
-        this.d = z;
-    }
+    boolean d(byte[] bArr, int i, int i2, boolean z);
 
-    public final long b() {
-        long j = this.c;
-        if (j == -1) {
-            return this.b;
-        }
-        return j;
-    }
+    long e();
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ga4) {
-            ga4 ga4Var = (ga4) obj;
-            if (s0f.a(this.a, ga4Var.a) && b() == ga4Var.b() && this.d == ga4Var.d) {
-                return true;
-            }
-        }
-        return false;
-    }
+    void g(int i);
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Long.valueOf(b()), Boolean.valueOf(this.d)});
-    }
+    long getLength();
 
-    public final String toString() {
-        zo4 zo4Var = new zo4(this);
-        zo4Var.a(this.a, "name");
-        zo4Var.a(Long.valueOf(b()), "version");
-        zo4Var.a(Boolean.valueOf(this.d), "is_fully_rolled_out");
-        return zo4Var.toString();
-    }
+    long getPosition();
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.l(parcel, 1, this.a);
-        y3f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        long b = b();
-        y3f.q(parcel, 3, 8);
-        parcel.writeLong(b);
-        y3f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        y3f.s(parcel, r);
-    }
+    void h();
 
-    public ga4(String str, long j) {
-        this(str, -1, j, false);
-    }
+    void n(int i);
+
+    void readFully(byte[] bArr, int i, int i2);
 }

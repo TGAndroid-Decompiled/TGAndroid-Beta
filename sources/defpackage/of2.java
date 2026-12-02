@@ -1,40 +1,39 @@
 package defpackage;
 
-import android.widget.Toast;
-import java.util.ArrayList;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
-public final class of2 implements ResultCallback {
-    public final dg2 a;
-    public final rf2 b;
+import org.telegram.tgnet.tl.TL_stories;
+public final class of2 implements qic {
+    public final byte a;
+    public final eg2 b;
 
-    public of2(rf2 rf2Var, dg2 dg2Var) {
-        this.b = rf2Var;
-        this.a = dg2Var;
+    public of2(eg2 eg2Var, byte b) {
+        this.a = b;
+        this.b = eg2Var;
     }
 
     @Override
-    public final void onComplete(Object obj) {
-        int i;
-        Void r6 = (Void) obj;
-        dg2 dg2Var = this.a;
-        if (dg2Var.f.c) {
-            i = 2;
-        } else {
-            i = 0;
+    public final void a(Object obj) {
+        byte b = this.a;
+        eg2 eg2Var = this.b;
+        switch (b) {
+            case 0:
+                eg2Var.U1 = (TL_stories.TL_premium_boostsStatus) obj;
+                eg2Var.T1 = true;
+                eg2Var.P0(true);
+                eg2Var.S1 = false;
+                return;
+            default:
+                xh1 xh1Var = (xh1) obj;
+                if (eg2Var.getContext() != null) {
+                    bw1 bw1Var = eg2Var.q1;
+                    j86 j86Var = new j86(22, eg2Var.a, eg2Var.H0, eg2Var.getContext(), bw1Var);
+                    j86Var.m1(xh1Var);
+                    j86Var.l1(eg2Var.U1, true);
+                    j86Var.n1(eg2Var.q1.a());
+                    j86Var.H2 = new nf2(eg2Var, (byte) 2);
+                    j86Var.show();
+                    return;
+                }
+                return;
         }
-        ArrayList d = dg2Var.d(i | 5);
-        rf2 rf2Var = this.b;
-        or7.f(rf2Var.a).d(new kb2(this, d, (byte) 9));
-        rf2Var.Q1 = false;
-    }
-
-    @Override
-    public final void onError(TLRPC.TL_error tL_error) {
-        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
-    }
-
-    @Override
-    public final void onError(Throwable th) {
     }
 }

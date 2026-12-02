@@ -1,17 +1,8 @@
 package defpackage;
-public final class nud implements hv7 {
-    public static final nud a = new Object();
+public interface nud {
+    public static final int D = 0;
 
     static {
-        psb.z(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, new nhd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        aud.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", lve.PURCHASES_UPDATED_ACTION, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", lve.LOCAL_PURCHASES_UPDATED_ACTION, "com.android.vending.billing.ALTERNATIVE_BILLING", lve.ALTERNATIVE_BILLING_ACTION}, null);
     }
 }

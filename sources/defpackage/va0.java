@@ -1,37 +1,71 @@
 package defpackage;
-
-import java.util.HashMap;
 public final class va0 {
-    public final rk2 a;
-    public final HashMap b;
+    public final String a;
+    public final String b;
+    public final String c;
+    public final pb0 d;
+    public final int e;
 
-    public va0(rk2 rk2Var, HashMap hashMap) {
-        this.a = rk2Var;
-        this.b = hashMap;
-    }
-
-    public final long a(hr8 hr8Var, long j, int i) {
-        long j2;
-        long e = j - this.a.e();
-        wa0 wa0Var = (wa0) this.b.get(hr8Var);
-        long j3 = wa0Var.a;
-        int i2 = i - 1;
-        if (j3 > 1) {
-            j2 = j3;
-        } else {
-            j2 = 2;
-        }
-        return Math.min(Math.max((long) (Math.pow(3.0d, i2) * j3 * Math.max(1.0d, 9.210340371976184d / Math.log(j2 * i2))), e), wa0Var.b);
+    public va0(String str, String str2, String str3, pb0 pb0Var, int i) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = pb0Var;
+        this.e = i;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
             if (obj instanceof va0) {
                 va0 va0Var = (va0) obj;
-                if (this.a.equals(va0Var.a) && this.b.equals(va0Var.b)) {
-                    return true;
+                String str = va0Var.a;
+                String str2 = this.a;
+                if (str2 == null) {
+                    if (str != null) {
+                        return false;
+                    }
+                } else if (!str2.equals(str)) {
+                    return false;
                 }
-                return false;
+                String str3 = va0Var.b;
+                String str4 = this.b;
+                if (str4 == null) {
+                    if (str3 != null) {
+                        return false;
+                    }
+                } else if (!str4.equals(str3)) {
+                    return false;
+                }
+                String str5 = va0Var.c;
+                String str6 = this.c;
+                if (str6 == null) {
+                    if (str5 != null) {
+                        return false;
+                    }
+                } else if (!str6.equals(str5)) {
+                    return false;
+                }
+                pb0 pb0Var = va0Var.d;
+                pb0 pb0Var2 = this.d;
+                if (pb0Var2 == null) {
+                    if (pb0Var != null) {
+                        return false;
+                    }
+                } else if (!pb0Var2.equals(pb0Var)) {
+                    return false;
+                }
+                int i = va0Var.e;
+                int i2 = this.e;
+                if (i2 == 0) {
+                    if (i == 0) {
+                        return true;
+                    }
+                    return false;
+                } else if (op8.c(i2, i)) {
+                    return true;
+                } else {
+                    return false;
+                }
             }
             return false;
         }
@@ -39,10 +73,69 @@ public final class va0 {
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+        int hashCode;
+        int hashCode2;
+        int hashCode3;
+        int hashCode4;
+        int i = 0;
+        String str = this.a;
+        if (str == null) {
+            hashCode = 0;
+        } else {
+            hashCode = str.hashCode();
+        }
+        int i2 = (hashCode ^ 1000003) * 1000003;
+        String str2 = this.b;
+        if (str2 == null) {
+            hashCode2 = 0;
+        } else {
+            hashCode2 = str2.hashCode();
+        }
+        int i3 = (i2 ^ hashCode2) * 1000003;
+        String str3 = this.c;
+        if (str3 == null) {
+            hashCode3 = 0;
+        } else {
+            hashCode3 = str3.hashCode();
+        }
+        int i4 = (i3 ^ hashCode3) * 1000003;
+        pb0 pb0Var = this.d;
+        if (pb0Var == null) {
+            hashCode4 = 0;
+        } else {
+            hashCode4 = pb0Var.hashCode();
+        }
+        int i5 = (i4 ^ hashCode4) * 1000003;
+        int i6 = this.e;
+        if (i6 != 0) {
+            i = op8.F(i6);
+        }
+        return i5 ^ i;
     }
 
     public final String toString() {
-        return "SchedulerConfig{clock=" + this.a + ", values=" + this.b + "}";
+        String str;
+        StringBuilder sb = new StringBuilder("InstallationResponse{uri=");
+        sb.append(this.a);
+        sb.append(", fid=");
+        sb.append(this.b);
+        sb.append(", refreshToken=");
+        sb.append(this.c);
+        sb.append(", authToken=");
+        sb.append(this.d);
+        sb.append(", responseCode=");
+        int i = this.e;
+        if (i != 1) {
+            if (i != 2) {
+                str = "null";
+            } else {
+                str = "BAD_CONFIG";
+            }
+        } else {
+            str = "OK";
+        }
+        sb.append(str);
+        sb.append("}");
+        return sb.toString();
     }
 }

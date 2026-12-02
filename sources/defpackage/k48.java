@@ -2,174 +2,117 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.text.StaticLayout;
-import android.view.KeyEvent;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class k48 extends FrameLayout {
-    public final byte a;
-    public Object b;
-    public float c;
-    public final KeyEvent.Callback d;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class k48 extends FrameLayout implements ptb {
+    public boolean a;
+    public int b;
+    public final int c;
+    public final stb d;
+    public final FrameLayout e;
+    public final af0 f;
+    public final TextView h;
+    public final TextView n;
+    public final ImageView r;
+    public boolean s;
+    public String w;
 
-    public k48(d39 d39Var, Context context, p41 p41Var) {
+    public k48(int i, stb stbVar, Context context) {
         super(context);
-        this.a = (byte) 3;
-        this.d = d39Var;
-        this.b = p41Var;
+        this.c = i;
+        this.d = stbVar;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.e = frameLayout;
+        addView(frameLayout, tye.d(36, 36.0f, 19, 18.5f, 0.0f, 0.0f, 0.0f));
+        af0 af0Var = new af0(context);
+        this.f = af0Var;
+        af0Var.setImageResource(2131232040);
+        a();
+        frameLayout.addView(af0Var, tye.e(36, 36, 17));
+        TextView b = u6f.b(context, 15.0f, xtb.G6, true, null);
+        this.h = b;
+        b.setSingleLine();
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        b.setEllipsize(truncateAt);
+        addView(b, tye.d(-1, -2.0f, 55, 72.0f, 8.0f, 46.0f, 0.0f));
+        int i2 = xtb.y6;
+        TextView b2 = u6f.b(context, 13.0f, i2, false, null);
+        this.n = b2;
+        b2.setSingleLine();
+        b2.setEllipsize(truncateAt);
+        addView(b2, tye.d(-1, -2.0f, 55, 72.0f, 31.0f, 46.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.r = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(2131231250);
+        vub.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
+        int i3 = xtb.i6;
+        eg0 f0 = xtb.f0(xtb.v0(i3, stbVar), 1, -1);
+        rub M = vub.M(i3);
+        imageView.setBackground(f0);
+        vub.j(imageView, f0, null, M, stbVar);
+        addView(imageView, tye.d(32, 32.0f, 21, 0.0f, 0.0f, 13.0f, 0.0f));
+    }
+
+    public final void a() {
+        this.b = xtb.p1(0.3f, xtb.v0(xtb.G6, this.d));
+        this.a = true;
+        this.f.setColorFilter(new PorterDuffColorFilter(this.b, PorterDuff.Mode.SRC_IN));
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.d;
-        switch (b) {
-            case 0:
-                if (((StaticLayout) this.b) != null) {
-                    canvas.save();
-                    canvas.translate(gl.M(21.0f) + this.c, ((EditTextBoldCursor) callback).getLineY() + gl.M(3.0f));
-                    ((StaticLayout) this.b).draw(canvas);
-                    canvas.restore();
-                    return;
-                }
-                return;
-            case 1:
-                if (((StaticLayout) this.b) != null) {
-                    canvas.save();
-                    canvas.translate(gl.M(21.0f) + this.c, ((EditTextBoldCursor) callback).getLineY() + gl.M(3.0f));
-                    ((StaticLayout) this.b).draw(canvas);
-                    canvas.restore();
-                    return;
-                }
-                return;
-            case 2:
-                if (((StaticLayout) this.b) != null) {
-                    canvas.save();
-                    canvas.translate(gl.M(21.0f) + this.c, ((EditTextBoldCursor) callback).getLineY() + gl.M(3.0f));
-                    ((StaticLayout) this.b).draw(canvas);
-                    canvas.restore();
-                    return;
-                }
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
+        float f;
+        super.onDraw(canvas);
+        if (this.s) {
+            Paint U0 = xtb.U0("paintDivider", this.d);
+            if (U0 == null) {
+                U0 = xtb.j0;
+            }
+            Paint paint = U0;
+            float f2 = 72.0f;
+            if (pf6.a0) {
+                f = 0.0f;
+            } else {
+                f = 72.0f;
+            }
+            float M = ol.M(f);
+            float measuredHeight = getMeasuredHeight() - 1;
+            int width = getWidth();
+            if (!pf6.a0) {
+                f2 = 0.0f;
+            }
+            canvas.drawRect(M, measuredHeight, width - ol.M(f2), getMeasuredHeight(), paint);
         }
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        d39 d39Var;
-        byte b = this.a;
-        int i3 = 0;
-        KeyEvent.Callback callback = this.d;
-        switch (b) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i) - gl.M(34.0f);
-                StaticLayout p = ((EditTextBoldCursor) callback).p(size);
-                this.b = p;
-                if (p != null) {
-                    int lineCount = p.getLineCount();
-                    if (lineCount > 1) {
-                        i2 = View.MeasureSpec.makeMeasureSpec((((StaticLayout) this.b).getLineBottom(lineCount - 1) - ((StaticLayout) this.b).getLineBottom(0)) + gl.M(64.0f), 1073741824);
-                    }
-                    if (ue6.a0) {
-                        float f = 0.0f;
-                        while (true) {
-                            if (i3 < lineCount) {
-                                if (((StaticLayout) this.b).getLineLeft(i3) != 0.0f) {
-                                    this.c = 0.0f;
-                                } else {
-                                    f = Math.max(f, ((StaticLayout) this.b).getLineWidth(i3));
-                                    if (i3 == lineCount - 1) {
-                                        this.c = size - f;
-                                    }
-                                    i3++;
-                                }
-                            }
-                        }
-                    }
-                }
-                super.onMeasure(i, i2);
-                return;
-            case 1:
-                int size2 = View.MeasureSpec.getSize(i) - gl.M(34.0f);
-                StaticLayout p2 = ((EditTextBoldCursor) callback).p(size2);
-                this.b = p2;
-                if (p2 != null) {
-                    int lineCount2 = p2.getLineCount();
-                    if (lineCount2 > 1) {
-                        i2 = View.MeasureSpec.makeMeasureSpec((((StaticLayout) this.b).getLineBottom(lineCount2 - 1) - ((StaticLayout) this.b).getLineBottom(0)) + gl.M(64.0f), 1073741824);
-                    }
-                    if (ue6.a0) {
-                        float f2 = 0.0f;
-                        while (true) {
-                            if (i3 < lineCount2) {
-                                if (((StaticLayout) this.b).getLineLeft(i3) != 0.0f) {
-                                    this.c = 0.0f;
-                                } else {
-                                    f2 = Math.max(f2, ((StaticLayout) this.b).getLineWidth(i3));
-                                    if (i3 == lineCount2 - 1) {
-                                        this.c = size2 - f2;
-                                    }
-                                    i3++;
-                                }
-                            }
-                        }
-                    }
-                }
-                super.onMeasure(i, i2);
-                return;
-            case 2:
-                int size3 = View.MeasureSpec.getSize(i) - gl.M(34.0f);
-                StaticLayout p3 = ((EditTextBoldCursor) callback).p(size3);
-                this.b = p3;
-                if (p3 != null) {
-                    int lineCount3 = p3.getLineCount();
-                    if (lineCount3 > 1) {
-                        i2 = View.MeasureSpec.makeMeasureSpec((((StaticLayout) this.b).getLineBottom(lineCount3 - 1) - ((StaticLayout) this.b).getLineBottom(0)) + gl.M(64.0f), 1073741824);
-                    }
-                    if (ue6.a0) {
-                        float f3 = 0.0f;
-                        while (true) {
-                            if (i3 < lineCount3) {
-                                if (((StaticLayout) this.b).getLineLeft(i3) != 0.0f) {
-                                    this.c = 0.0f;
-                                } else {
-                                    f3 = Math.max(f3, ((StaticLayout) this.b).getLineWidth(i3));
-                                    if (i3 == lineCount3 - 1) {
-                                        this.c = size3 - f3;
-                                    }
-                                    i3++;
-                                }
-                            }
-                        }
-                    }
-                }
-                super.onMeasure(i, i2);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                w69 w69Var = ((d39) callback).m1;
-                float measuredHeight = (d39Var.l1 / 768.0f) * ((p41) this.b).getMeasuredHeight();
-                if (this.c != measuredHeight) {
-                    this.c = measuredHeight;
-                    ViewGroup.LayoutParams layoutParams = w69Var.getLayoutParams();
-                    int i4 = (int) measuredHeight;
-                    w69Var.getLayoutParams().width = i4;
-                    layoutParams.height = i4;
-                    super.onMeasure(i, i2);
-                    return;
-                }
-                return;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(56.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        af0 af0Var;
+        int p1;
+        try {
+            if (this.a && (af0Var = this.f) != null && (p1 = xtb.p1(0.3f, xtb.v0(xtb.G6, this.d))) != this.b) {
+                this.b = p1;
+                af0Var.setColorFilter(new PorterDuffColorFilter(p1, PorterDuff.Mode.SRC_IN));
+            }
+        } catch (Exception e) {
+            ve4.g(e, true);
         }
     }
 
-    public k48(Context context, EditTextBoldCursor editTextBoldCursor, byte b) {
-        super(context);
-        this.a = b;
-        this.d = editTextBoldCursor;
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

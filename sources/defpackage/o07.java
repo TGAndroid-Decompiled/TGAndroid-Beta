@@ -1,11 +1,8 @@
 package defpackage;
 
-import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Bundle;
-public final class o07 extends m07 {
-    @Override
-    public final MediaSession a(Context context, String str, Bundle bundle) {
-        return jl1.f(context, str, bundle);
+import android.media.MediaRouter;
+public abstract class o07 {
+    public static MediaRouter.VolumeCallback a(m07 m07Var) {
+        return new n07(m07Var);
     }
 }

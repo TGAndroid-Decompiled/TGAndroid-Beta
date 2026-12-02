@@ -1,284 +1,32 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.ui.Components.CheckBox;
-public abstract class v0d extends FrameLayout implements xsb {
-    public int a;
-    public boolean b;
-    public final u0d[] c;
-    public byte d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public final Paint n;
-    public final Paint r;
-    public final Paint s;
-    public final Drawable w;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class v0d extends AnimatorListenerAdapter {
+    public final w22 a;
+    public final fyc b;
+    public final w0d c;
 
-    public v0d(Context context, int i) {
-        super(context);
-        this.b = true;
-        this.d = (byte) 3;
-        this.c = new u0d[i];
-        final int i2 = 0;
-        while (true) {
-            u0d[] u0dVarArr = this.c;
-            if (i2 < u0dVarArr.length) {
-                final u0d u0dVar = new u0d(this, context);
-                u0dVarArr[i2] = u0dVar;
-                u0dVar.setClipToOutline(true);
-                addView(u0dVar);
-                u0dVar.setOnClickListener(new zd(this, u0dVar, i2, (byte) 22));
-                u0dVar.setOnLongClickListener(new View.OnLongClickListener() {
-                    @Override
-                    public final boolean onLongClick(View view) {
-                        int i3 = i2;
-                        return v0d.this.b(u0dVar.h, i3);
-                    }
-                });
-                i2++;
-            } else {
-                Paint paint = new Paint();
-                this.n = paint;
-                paint.setColor(855638016);
-                this.r = new Paint(1);
-                this.w = m00.e(context, 2131230883);
-                Paint paint2 = new Paint();
-                this.s = paint2;
-                paint2.setColor(etb.w0(null, etb.Ci, false));
-                return;
-            }
-        }
-    }
-
-    public abstract void a(int i, Object obj);
-
-    public boolean b(Object obj, int i) {
-        return false;
-    }
-
-    public final void c(int i, boolean z, boolean z2) {
-        float f;
-        float f2;
-        u0d u0dVar = this.c[i];
-        wb0 wb0Var = u0dVar.a;
-        CheckBox checkBox = u0dVar.c;
-        if (checkBox.getVisibility() != 0) {
-            checkBox.setVisibility(0);
-        }
-        checkBox.b(z, z2);
-        AnimatorSet animatorSet = u0dVar.f;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            u0dVar.f = null;
-        }
-        float f3 = 1.0f;
-        if (z2) {
-            AnimatorSet animatorSet2 = new AnimatorSet();
-            u0dVar.f = animatorSet2;
-            if (z) {
-                f2 = 0.8875f;
-            } else {
-                f2 = 1.0f;
-            }
-            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(wb0Var, "scaleX", f2);
-            if (z) {
-                f3 = 0.8875f;
-            }
-            animatorSet2.playTogether(ofFloat, ObjectAnimator.ofFloat(wb0Var, "scaleY", f3));
-            u0dVar.f.setDuration(200L);
-            u0dVar.f.addListener(new d6a((byte) 16, u0dVar, z));
-            u0dVar.f.start();
-        } else {
-            if (z) {
-                f = 0.8875f;
-            } else {
-                f = 1.0f;
-            }
-            wb0Var.setScaleX(f);
-            if (z) {
-                f3 = 0.8875f;
-            }
-            wb0Var.setScaleY(f3);
-        }
-        u0dVar.invalidate();
-    }
-
-    public final void d(int i, boolean z, boolean z2) {
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        int i2;
-        this.d = i;
-        this.e = z;
-        this.f = z2;
-        int i3 = 0;
-        while (true) {
-            u0d[] u0dVarArr = this.c;
-            if (i3 < u0dVarArr.length) {
-                enc encVar = null;
-                if ((!z && !z2) || (i3 != 0 && i3 != i - 1)) {
-                    u0dVarArr[i3].setOutlineProvider(null);
-                    z5 = z;
-                    z6 = z2;
-                } else {
-                    u0d u0dVar = u0dVarArr[i3];
-                    int M = gl.M(16.0f);
-                    if (i3 == 0) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                    if (i3 == i - 1) {
-                        z4 = true;
-                    } else {
-                        z4 = false;
-                    }
-                    xi xiVar = fnc.a;
-                    if ((!z3 && !z4) || (!z && !z2)) {
-                        z5 = z;
-                        z6 = z2;
-                    } else {
-                        z5 = z;
-                        z6 = z2;
-                        encVar = new enc(M, z3, z5, z4, z6);
-                    }
-                    u0dVar.setOutlineProvider(encVar);
-                }
-                u0d u0dVar2 = u0dVarArr[i3];
-                if (i3 < i) {
-                    i2 = 0;
-                } else {
-                    i2 = 8;
-                }
-                u0dVar2.setVisibility(i2);
-                u0dVarArr[i3].clearAnimation();
-                i3++;
-                z = z5;
-                z2 = z6;
-            } else {
-                return;
-            }
-        }
-    }
-
-    public final void e(Object obj, int i, int i2, Object obj2) {
-        this.h = i;
-        u0d[] u0dVarArr = this.c;
-        if (obj == null) {
-            u0dVarArr[i2].setVisibility(8);
-            u0dVarArr[i2].clearAnimation();
-            return;
-        }
-        u0dVarArr[i2].setVisibility(0);
-        u0dVarArr[i2].a(obj, obj2);
+    public v0d(w0d w0dVar, w22 w22Var, fyc fycVar) {
+        this.c = w0dVar;
+        this.a = w22Var;
+        this.b = fycVar;
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        for (int i = 0; i < this.d; i++) {
-            this.c[i].invalidate();
-        }
+    public final void onAnimationCancel(Animator animator) {
+        this.c.b();
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        if (this.d == 1) {
-            super.onLayout(z, i, i2, i3, i4);
-            return;
-        }
-        int M = gl.M(12.0f);
-        if (this.e) {
-            i5 = gl.M(12.0f);
-        } else {
-            i5 = 0;
-        }
-        for (int i6 = 0; i6 < this.d; i6++) {
-            u0d[] u0dVarArr = this.c;
-            int measuredWidth = u0dVarArr[i6].getMeasuredWidth();
-            u0d u0dVar = u0dVarArr[i6];
-            u0dVar.layout(M, i5, M + measuredWidth, u0dVar.getMeasuredHeight() + i5);
-            M = nm9.v(3.0f, measuredWidth, M);
-        }
+    public final void onAnimationEnd(Animator animator) {
+        this.c.b();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int M;
-        int i3;
-        int i4;
-        float f = 3.0f;
-        int i5 = 0;
-        if (this.d == 1) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.a, 1073741824), zo8.E(3.0f, this.a, 1073741824));
-            setPadding(0, 0, 0, gl.M(3.0f));
-            return;
+    public final void onAnimationStart(Animator animator) {
+        if (this.a != null) {
+            ol.u1(this.b);
         }
-        int size = View.MeasureSpec.getSize(i);
-        int M2 = size - gl.M(pp1.h(this.d, 1, 3, 24));
-        int i6 = M2 / this.d;
-        boolean z = this.h;
-        if (z && !z && !z) {
-            M = i6;
-        } else {
-            M = gl.M(180.0f);
-        }
-        if (this.e) {
-            i3 = gl.M(12.0f);
-        } else {
-            i3 = 0;
-        }
-        int i7 = i3 + M;
-        if (this.f) {
-            f = 12.0f;
-        }
-        setMeasuredDimension(size, gl.M(f) + i7);
-        while (true) {
-            byte b = this.d;
-            if (i5 < b) {
-                u0d u0dVar = this.c[i5];
-                if (i5 == b - 1) {
-                    i4 = M2;
-                } else {
-                    i4 = i6;
-                }
-                u0dVar.measure(View.MeasureSpec.makeMeasureSpec(i4, 1073741824), View.MeasureSpec.makeMeasureSpec(M, 1073741824));
-                M2 -= i6;
-                i5++;
-            } else {
-                return;
-            }
-        }
-    }
-
-    public void setSize(int i) {
-        if (this.a != i) {
-            this.a = i;
-            requestLayout();
-        }
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.s.setColor(etb.w0(null, etb.Ci, false));
-            invalidate();
-        } catch (Exception e) {
-            zd4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

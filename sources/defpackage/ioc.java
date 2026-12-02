@@ -1,143 +1,138 @@
 package defpackage;
 
-import android.graphics.Bitmap;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.animation.BaseInterpolator;
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class ioc implements yof {
-    public long a;
-    public boolean b;
-    public final Object c;
-    public Object d;
-    public Object e;
-    public final Object f;
+import android.view.ViewGroup;
+import org.telegram.ui.ActionBar.e;
+public final class ioc extends woc {
+    public boolean W;
+    private final Path a0;
+    public final joc b0;
 
-    public ioc() {
-        this.a = -1L;
-        this.f = new hoc(this);
-        this.c = new ArrayList();
-    }
-
-    public final void a() {
-        if (!this.b) {
-            return;
-        }
-        ArrayList arrayList = (ArrayList) this.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((goc) obj).b();
-        }
-        this.b = false;
-    }
-
-    public final void b() {
-        View view;
-        if (this.b) {
-            return;
-        }
-        ArrayList arrayList = (ArrayList) this.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            goc gocVar = (goc) obj;
-            long j = this.a;
-            if (j >= 0) {
-                gocVar.c(j);
-            }
-            BaseInterpolator baseInterpolator = (BaseInterpolator) this.d;
-            if (baseInterpolator != null && (view = (View) gocVar.a.get()) != null) {
-                view.animate().setInterpolator(baseInterpolator);
-            }
-            if (((koc) this.e) != null) {
-                gocVar.d((hoc) this.f);
-            }
-            View view2 = (View) gocVar.a.get();
-            if (view2 != null) {
-                view2.animate().start();
-            }
-        }
-        this.b = true;
+    public ioc(joc jocVar, Context context) {
+        super(context, null);
+        this.b0 = jocVar;
+        this.a0 = new Path();
     }
 
     @Override
-    public final px zza() {
-        long j = this.a;
-        boolean z = this.b;
-        bqf bqfVar = (bqf) this.f;
-        dn2 dn2Var = new dn2((byte) 21, false);
-        nxd nxdVar = new nxd((byte) 10);
-        nxdVar.b = Long.valueOf(j & Long.MAX_VALUE);
-        nxdVar.c = (vff) this.d;
-        nxdVar.d = Boolean.valueOf(z);
-        dn2Var.b = new jef(nxdVar);
-        fxe.l.getClass();
-        Bitmap bitmap = ((it5) this.e).a;
-        x1f.h(bitmap);
-        int allocationByteCount = bitmap.getAllocationByteCount();
-        qob qobVar = new qob((byte) 21, false);
-        qobVar.b = wdf.BITMAP;
-        qobVar.c = Integer.valueOf(allocationByteCount & Integer.MAX_VALUE);
-        dn2Var.c = new zdf(qobVar);
-        dn2Var.d = ((fxe) this.c).e.a();
-        if (bqfVar != null) {
-            ArrayList arrayList = bqfVar.d;
-            wjd wjdVar = mkd.f;
-            Object[] array = arrayList.toArray();
-            int length = array.length;
-            waf.a(length, array);
-            dn2Var.f = mkd.m(length, array);
-            ArrayList arrayList2 = bqfVar.a;
-            if (!arrayList2.isEmpty()) {
-                Object[] objArr = new Object[4];
-                int size = arrayList2.size();
-                int i = 0;
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList2.get(i2);
-                    i2++;
-                    zpf zpfVar = (zpf) obj;
-                    e4d e4dVar = new e4d((byte) 20, false);
-                    e4dVar.b = Integer.valueOf(zpfVar.c & Integer.MAX_VALUE);
-                    e4dVar.c = Integer.valueOf(zpfVar.d & Integer.MAX_VALUE);
-                    e4dVar.d = Integer.valueOf(zpfVar.e & Integer.MAX_VALUE);
-                    e4dVar.e = Integer.valueOf(zpfVar.f & Integer.MAX_VALUE);
-                    tmf tmfVar = new tmf(e4dVar);
-                    int i3 = i + 1;
-                    int length2 = objArr.length;
-                    if (length2 < i3) {
-                        int i4 = length2 + (length2 >> 1) + 1;
-                        if (i4 < i3) {
-                            i4 = Integer.highestOneBit(i) << 1;
-                        }
-                        if (i4 < 0) {
-                            i4 = Integer.MAX_VALUE;
-                        }
-                        objArr = Arrays.copyOf(objArr, i4);
-                    }
-                    objArr[i] = tmfVar;
-                    i = i3;
-                }
-                dn2Var.e = mkd.m(i, objArr);
-            }
+    public final boolean d(MotionEvent motionEvent) {
+        e c0 = ((fn6) this.b0).c0();
+        if (!(c0 instanceof en6)) {
+            return false;
         }
-        ?? obj2 = new Object();
-        obj2.c = eff.TYPE_THIN;
-        obj2.f = new rlf(dn2Var);
-        return new px((df4) obj2, 0);
+        return ((en6) c0).X(motionEvent, false);
     }
 
-    public ioc(fxe fxeVar, long j, vff vffVar, boolean z, it5 it5Var, bqf bqfVar) {
-        this.c = fxeVar;
-        this.a = j;
-        this.d = vffVar;
-        this.b = z;
-        this.e = it5Var;
-        this.f = bqfVar;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.W) {
+            this.a0.rewind();
+            float O = ol.O(24.0f);
+            RectF rectF = ol.P;
+            rectF.set(0.0f, ol.m, getWidth(), getHeight());
+            this.a0.addRoundRect(rectF, O, O, Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.a0);
+        }
+        super.dispatchDraw(canvas);
+        if (this.W) {
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final boolean g(MotionEvent motionEvent) {
+        e c0 = ((fn6) this.b0).c0();
+        if (c0 instanceof en6) {
+            return ((en6) c0).X(motionEvent, true);
+        }
+        return false;
+    }
+
+    @Override
+    public float getAvailableTranslationX() {
+        return getMeasuredWidth();
+    }
+
+    @Override
+    public long getManualScrollDuration() {
+        return 320L;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+    }
+
+    @Override
+    public final void r(View view, View view2, int i, int i2) {
+        this.b0.Z();
+    }
+
+    @Override
+    public void setLayoutParams(ViewGroup.LayoutParams layoutParams) {
+        super.setLayoutParams(layoutParams);
+    }
+
+    public void setTabletLayout(boolean z) {
+        if (this.W == z) {
+            return;
+        }
+        this.W = z;
+        invalidate();
+    }
+
+    @Override
+    public final void t() {
+        rl3 rl3Var;
+        joc jocVar = this.b0;
+        fn6 fn6Var = (fn6) jocVar;
+        if (fn6Var.J != null) {
+            fn6Var.u0(fn6Var.c.getCurrentPosition(), true);
+            fn6Var.v0(false, 0.0f);
+        }
+        fn6Var.d0();
+        ioc iocVar = fn6Var.c;
+        if (iocVar != null) {
+            int currentPosition = iocVar.getCurrentPosition();
+            fn6Var.i0(true);
+            if (currentPosition != 3) {
+                fn6Var.b0(3);
+            }
+            Integer num = fn6Var.M;
+            if (num != null && currentPosition == fn6Var.w && (rl3Var = fn6Var.N) != null) {
+                rl3Var.Q4(num.intValue());
+                fn6Var.M = null;
+            }
+        }
+        if (fn6Var.y) {
+            fn6Var.y = false;
+            ol.d3(new an6(fn6Var, (byte) 6));
+        }
+        jocVar.Z();
+    }
+
+    @Override
+    public final void v(boolean z) {
+        joc jocVar = this.b0;
+        fn6 fn6Var = (fn6) jocVar;
+        boolean z2 = !z;
+        if (fn6Var.J != null) {
+            float positionAnimated = fn6Var.c.getPositionAnimated();
+            fn6Var.v0(z2, positionAnimated);
+            if (!z) {
+                fn6Var.u0(Math.round(positionAnimated), true);
+            }
+        }
+        fn6Var.j0();
+        fn6Var.d0();
+        fn6Var.b.invalidate();
+        jocVar.Z();
+        jocVar.checkSystemBarColors();
     }
 }

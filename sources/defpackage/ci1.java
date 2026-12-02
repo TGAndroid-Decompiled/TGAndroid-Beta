@@ -1,22 +1,25 @@
 package defpackage;
+public final class ci1 implements Runnable {
+    public final byte a;
+    public final xi1 b;
 
-import android.content.Context;
-import android.widget.TextView;
-public final class ci1 extends p88 {
-    public final di1 H;
-
-    public ci1(di1 di1Var, Context context, int i, long j, atb atbVar) {
-        super(i, j, atbVar, context);
-        this.H = di1Var;
+    public ci1(xi1 xi1Var, byte b) {
+        this.a = b;
+        this.b = xi1Var;
     }
 
     @Override
-    public final void b(int i, boolean z) {
-        super.b(i, z);
-        di1 di1Var = this.H;
-        TextView textView = di1Var.d;
-        if (textView != null) {
-            textView.setTextColor(di1Var.b.h.getTextColor());
+    public final void run() {
+        byte b = this.a;
+        xi1 xi1Var = this.b;
+        switch (b) {
+            case 0:
+                xi1Var.getClass();
+                wt2.v(null, 2131752217, b41.b0(xi1Var), 2131624000, 36);
+                return;
+            default:
+                xi1Var.Y0();
+                return;
         }
     }
 }

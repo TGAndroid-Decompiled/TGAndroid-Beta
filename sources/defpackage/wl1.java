@@ -1,100 +1,81 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.RadialGradient;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.media.session.MediaSession;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.style.LineHeightSpan;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class wl1 implements Runnable {
-    public final byte a;
-    public final ov1 b;
-    public final boolean c;
-
-    public wl1(ov1 ov1Var, int i) {
-        this.a = (byte) 4;
-        this.b = ov1Var;
-        this.c = i;
-    }
-
-    @Override
-    public final void run() {
-        int i;
-        String str;
-        int i2;
-        int i3;
-        yc2 yc2Var;
-        z77 messageObject;
-        byte b = this.a;
-        boolean z = this.c;
-        ov1 ov1Var = this.b;
-        switch (b) {
-            case 0:
-                ov1Var.e = ov1Var.getMessagesController().M0(Long.valueOf(ov1Var.e.id));
-                if (ov1Var.Y7()) {
-                    TLRPC.Chat chat = ov1Var.e;
-                    if (chat.in_news || !ae2.r0(chat)) {
-                        ov1Var.ub = false;
-                        if (z && !ov1Var.e.in_news) {
-                            ov1Var.P4(true, false, true);
-                            return;
-                        }
-                        if (ov1Var.e.in_news) {
-                            i = 2131752488;
-                        } else {
-                            i = 2131752490;
-                        }
-                        ov1Var.Yb(i);
-                    }
-                }
-                ov1Var.Oc(false);
-                return;
-            case 1:
-                if (z) {
-                    str = "upload_speed";
-                } else {
-                    str = "download_speed";
-                }
-                ov1Var.presentFragment(new PremiumPreviewFragment(0, str));
-                return;
-            case 2:
-                ov1Var.getNotificationsController().G(ov1Var.l6, 0L, !z ? 1 : 0);
-                ov1Var.Oc(false);
-                if (z) {
-                    i2 = 2131752302;
-                } else {
-                    i2 = 2131752380;
-                }
-                ov1Var.Yb(i2);
-                return;
-            case 3:
-                ov1Var.getMessagesController().b(!z ? 1 : 0, 0, ov1Var.l6);
-                if (z) {
-                    i3 = 2131752232;
-                } else {
-                    i3 = 2131752425;
-                }
-                ov1Var.Yb(i3);
-                return;
-            case 4:
-                jr1 jr1Var = ov1Var.A0;
-                if (jr1Var != null) {
-                    int childCount = jr1Var.getChildCount();
-                    for (int i4 = 0; i4 < childCount; i4++) {
-                        View childAt = ov1Var.A0.getChildAt(i4);
-                        if ((childAt instanceof yc2) && (messageObject = (yc2Var = (yc2) childAt).getMessageObject()) != null && messageObject.T(ov1Var.V3)) {
-                            yc2Var.J3(z ? 1 : 0, true, true);
-                        }
-                    }
-                }
-                ov1Var.V3 = null;
-                return;
-            default:
-                ov1Var.fd(0, z);
-                return;
+import android.view.WindowInsets;
+public abstract class wl1 {
+    public static void a(nkb nkbVar, View view) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            nkbVar.a(view.getUniqueDrawingId());
+        } else {
+            nkbVar.b = true;
         }
     }
 
-    public wl1(ov1 ov1Var, boolean z, byte b) {
-        this.a = b;
-        this.b = ov1Var;
-        this.c = z;
+    public static RadialGradient b(float f, float f2, float f3, long[] jArr, float[] fArr) {
+        return new RadialGradient(f, f2, f3, jArr, fArr, Shader.TileMode.CLAMP);
+    }
+
+    public static RenderNode c() {
+        return new RenderNode("WebViewSwipeContainer");
+    }
+
+    public static RenderNode d(String str) {
+        return new RenderNode(str);
+    }
+
+    public static MediaSession e(Context context, String str) {
+        return new MediaSession(context, str, null);
+    }
+
+    public static MediaSession f(Context context, String str, Bundle bundle) {
+        return new MediaSession(context, str, bundle);
+    }
+
+    public static LineHeightSpan.Standard g(int i) {
+        return new LineHeightSpan.Standard(i);
+    }
+
+    public static WindowInsets.Builder h() {
+        return new WindowInsets.Builder();
+    }
+
+    public static WindowInsets.Builder i(WindowInsets windowInsets) {
+        return new WindowInsets.Builder(windowInsets);
+    }
+
+    public static void j() {
+    }
+
+    public static RenderNode k() {
+        return new RenderNode(null);
+    }
+
+    public static void l() {
+    }
+
+    public static RenderNode m() {
+        return new RenderNode("debug");
+    }
+
+    public static void n() {
+    }
+
+    public static RenderNode o() {
+        return new RenderNode("glass-fade-overlay-only");
+    }
+
+    public static void p() {
+    }
+
+    public static RenderNode q() {
+        return new RenderNode("glass-fade-content");
     }
 }

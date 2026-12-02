@@ -1,76 +1,61 @@
 package defpackage;
 
-import android.os.AsyncTask;
-import android.os.SystemClock;
-import java.io.File;
-import java.io.RandomAccessFile;
-import java.net.HttpURLConnection;
-import org.telegram.messenger.Utilities;
-public final class cq5 extends AsyncTask {
-    public final vp5 a;
-    public RandomAccessFile b;
-    public long c;
-    public long d;
-    public boolean e;
-    public final String f;
-    public HttpURLConnection g;
-    public final hq5 h;
+import java.util.Arrays;
+public final class cq5 {
+    public final String a;
+    public final float b;
+    public final int c;
+    public final String d;
 
-    public cq5(hq5 hq5Var, vp5 vp5Var, String str) {
-        this.h = hq5Var;
-        this.e = true;
-        this.a = vp5Var;
-        this.c = 0L;
-        this.f = str;
+    public cq5(float f, int i, String str, String str2) {
+        int i2 = mne.a;
+        this.a = str == null ? "" : str;
+        this.b = f;
+        this.c = i;
+        this.d = str2;
     }
 
-    public final void a(long j, long j2) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (j != j2) {
-            long j3 = this.d;
-            if (j3 != 0 && j3 >= elapsedRealtime - 100) {
-                return;
-            }
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        this.d = elapsedRealtime;
-        Utilities.d.c(new bq5(this, j, j2, (byte) 0));
-    }
-
-    @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cq5.doInBackground(java.lang.Object[]):java.lang.Object");
-    }
-
-    @Override
-    public final void onCancelled() {
-        this.h.s.d(new zp5(this, (byte) 0), this.a.a ? 1L : 0L);
-        Utilities.d.c(new zp5(this, (byte) 1));
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        Boolean bool = (Boolean) obj;
-        if (!bool.booleanValue() && this.e) {
-            hq5 hq5Var = this.h;
-            String str = this.a.e;
-            ThreadLocal threadLocal = hq5.I;
-            hq5Var.s.c(new lp5(hq5Var, str, (byte) 0));
-        } else {
-            hq5 hq5Var2 = this.h;
-            vp5 vp5Var = this.a;
-            String str2 = vp5Var.e;
-            File file = vp5Var.p;
-            ThreadLocal threadLocal2 = hq5.I;
-            hq5Var2.s.c(new ew2(hq5Var2, str2, 0, file, (byte) 1));
+        if (!(obj instanceof cq5)) {
+            return false;
         }
-        Utilities.d.c(new aq5(this, bool, (byte) 0));
-        this.h.s.d(new zp5(this, (byte) 2), this.a.a ? 1L : 0L);
+        cq5 cq5Var = (cq5) obj;
+        if (q1f.a(this.a, cq5Var.a) && Float.compare(this.b, cq5Var.b) == 0 && this.c == cq5Var.c && q1f.a(this.d, cq5Var.d)) {
+            return true;
+        }
+        return false;
     }
 
-    public cq5(hq5 hq5Var, vp5 vp5Var, long j) {
-        this.h = hq5Var;
-        this.e = true;
-        this.a = vp5Var;
-        this.c = j;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Float.valueOf(this.b), Integer.valueOf(this.c), this.d});
+    }
+
+    public final String toString() {
+        nyd nydVar = new nyd(cq5.class.getSimpleName(), (byte) 0);
+        ys9 ys9Var = new ys9((byte) 27, false);
+        ((ys9) nydVar.d).d = ys9Var;
+        nydVar.d = ys9Var;
+        ys9Var.c = this.a;
+        ys9Var.b = "text";
+        String valueOf = String.valueOf(this.b);
+        ys9 ys9Var2 = new ys9((byte) 27, false);
+        ((ys9) nydVar.d).d = ys9Var2;
+        nydVar.d = ys9Var2;
+        ys9Var2.c = valueOf;
+        ys9Var2.b = "confidence";
+        String valueOf2 = String.valueOf(this.c);
+        ys9 ys9Var3 = new ys9((byte) 27, false);
+        ((ys9) nydVar.d).d = ys9Var3;
+        ys9Var3.c = valueOf2;
+        ys9Var3.b = "index";
+        ys9 ys9Var4 = new ys9((byte) 27, false);
+        ys9Var3.d = ys9Var4;
+        nydVar.d = ys9Var4;
+        ys9Var4.c = this.d;
+        ys9Var4.b = "mid";
+        return nydVar.toString();
     }
 }

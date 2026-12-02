@@ -1,3 +1,50 @@
 package defpackage;
-public abstract class yif {
+
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class yif extends n35 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
+        if (queryLocalInterface instanceof ynf) {
+            return (ynf) queryLocalInterface;
+        }
+        return new ynf(iBinder, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
+    }
+
+    @Override
+    public final bb4[] f() {
+        return new bb4[]{qpd.b, qpd.a};
+    }
+
+    @Override
+    public final Bundle h() {
+        Bundle bundle = new Bundle();
+        bundle.putString("FIDO2_ACTION_START_SERVICE", "com.google.android.gms.fido.fido2.regular.START");
+        return bundle;
+    }
+
+    @Override
+    public final int i() {
+        return 13000000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.fido.fido2.regular.START";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
+    }
 }

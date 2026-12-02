@@ -1,65 +1,53 @@
 package defpackage;
 
-import android.os.SystemClock;
-import android.util.Log;
-import java.io.File;
-import java.util.concurrent.CountDownLatch;
-public final class uo3 implements kr7 {
-    public final String a;
-    public final long[] b;
-    public final vo3 c;
-    public final File[] d;
-    public final File e;
-    public final CountDownLatch f;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import org.telegram.ui.Components.d;
+public final class uo3 implements dp3, hz4 {
+    public final byte a;
+    public final cp3 b;
 
-    public uo3(String str, long[] jArr, vo3 vo3Var, File[] fileArr, File file, CountDownLatch countDownLatch) {
-        this.a = str;
-        this.b = jArr;
-        this.c = vo3Var;
-        this.d = fileArr;
-        this.e = file;
-        this.f = countDownLatch;
+    public uo3(cp3 cp3Var, byte b) {
+        this.a = b;
+        this.b = cp3Var;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        Object obj;
-        File file;
-        if (objArr.length != 0) {
-            Object obj2 = objArr[0];
-            String str = this.a;
-            if (str.equals(obj2)) {
-                this.b[0] = SystemClock.elapsedRealtime();
-                if (i == or7.X1) {
-                    this.c.a(((Long) objArr[1]).longValue(), ((Long) objArr[2]).longValue());
-                    return;
-                }
-                if (i == or7.Y1) {
-                    if (objArr.length > 1) {
-                        Object obj3 = objArr[1];
-                        if (obj3 instanceof File) {
-                            file = (File) obj3;
-                            this.d[0] = file;
-                        }
-                    }
-                    file = this.e;
-                    this.d[0] = file;
-                } else if (i == or7.Z1) {
-                    StringBuilder p = zo8.p("speech models: ", str, " download failed (");
-                    if (objArr.length > 1) {
-                        obj = objArr[1];
-                    } else {
-                        obj = "";
-                    }
-                    p.append(obj);
-                    p.append(")");
-                    Log.d("Dictation", p.toString());
-                    fg7.e1().edit().remove("speech_models_checked").apply();
-                } else {
-                    return;
-                }
-                this.f.countDown();
-            }
+    public final void a(Canvas canvas) {
+        byte b = this.a;
+        cp3 cp3Var = this.b;
+        switch (b) {
+            case 3:
+                int[] iArr = new int[2];
+                int[] iArr2 = new int[2];
+                d dVar = cp3Var.f;
+                dVar.a.b2.getLocationInWindow(iArr);
+                cp3Var.w.getLocationInWindow(iArr2);
+                canvas.save();
+                canvas.translate(iArr[0] - iArr2[0], iArr[1] - iArr2[1]);
+                dVar.a(canvas);
+                canvas.restore();
+                return;
+            default:
+                int[] iArr3 = new int[2];
+                int[] iArr4 = new int[2];
+                d dVar2 = cp3Var.f;
+                dVar2.a.b2.getLocationInWindow(iArr3);
+                cp3Var.w.getLocationInWindow(iArr4);
+                canvas.save();
+                canvas.translate(iArr3[0] - iArr4[0], iArr3[1] - iArr4[1]);
+                dVar2.a(canvas);
+                canvas.restore();
+                return;
         }
+    }
+
+    public final int b(float f, float f2) {
+        cp3 cp3Var = this.b;
+        RectF rectF = cp3Var.y;
+        if (cp3Var.p(rectF)) {
+            return cp3Var.x.a(f, f2, rectF);
+        }
+        return 0;
     }
 }

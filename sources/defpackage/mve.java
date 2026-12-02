@@ -1,9 +1,21 @@
 package defpackage;
 
-import android.content.Context;
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class mve {
-    public static aed a(Context context) {
-        x1f.h(context);
-        return new aed(context, new Object());
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
+        }
+        return null;
+    }
+
+    public static void b(Parcel parcel, Parcelable parcelable) {
+        if (parcelable != null) {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
+            return;
+        }
+        parcel.writeInt(0);
     }
 }

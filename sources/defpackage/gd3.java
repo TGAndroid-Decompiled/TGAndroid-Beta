@@ -1,37 +1,64 @@
 package defpackage;
-public abstract class gd3 {
-    public static final int[] a;
 
-    static {
-        int[] iArr = new int[a66.values().length];
-        try {
-            iArr[a66.ON_CREATE.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+import android.content.Context;
+import android.os.Build;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.Set;
+import java.util.concurrent.Executor;
+public final class gd3 implements lj5, mj5 {
+    public final f66 a;
+    public final Context b;
+    public final f29 c;
+    public final Set d;
+    public final Executor e;
+
+    public gd3(Context context, String str, Set set, f29 f29Var, Executor executor) {
+        this.a = new f66(new ms2(context, str, (byte) 1));
+        this.d = set;
+        this.e = executor;
+        this.c = f29Var;
+        this.b = context;
+    }
+
+    public final synchronized int a() {
+        long currentTimeMillis = System.currentTimeMillis();
+        oj5 oj5Var = (oj5) this.a.get();
+        if (oj5Var.g(currentTimeMillis)) {
+            oj5Var.e();
+            return 3;
         }
-        try {
-            iArr[a66.ON_START.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+        return 1;
+    }
+
+    public final Task b() {
+        boolean z;
+        if (Build.VERSION.SDK_INT >= 24) {
+            z = ii0.k(this.b);
+        } else {
+            z = true;
         }
-        try {
-            iArr[a66.ON_RESUME.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
+        if (!z) {
+            return Tasks.forResult("");
         }
-        try {
-            iArr[a66.ON_PAUSE.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
+        return Tasks.call(this.e, new fd3(this, (byte) 0));
+    }
+
+    public final void c() {
+        boolean z;
+        if (this.d.size() <= 0) {
+            Tasks.forResult(null);
+            return;
         }
-        try {
-            iArr[a66.ON_STOP.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            z = ii0.k(this.b);
+        } else {
+            z = true;
         }
-        try {
-            iArr[a66.ON_DESTROY.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
+        if (!z) {
+            Tasks.forResult(null);
+            return;
         }
-        try {
-            iArr[a66.ON_ANY.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        a = iArr;
+        Tasks.call(this.e, new fd3(this, (byte) 1));
     }
 }

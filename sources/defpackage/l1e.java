@@ -1,17 +1,10 @@
 package defpackage;
-public final class l1e implements hv7 {
-    public static final l1e a = new Object();
-
-    static {
-        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
+public abstract class l1e {
+    public static final d16 a(d16 d16Var) {
+        d16Var.getClass();
+        if (d16Var.d().c()) {
+            return d16Var;
         }
-        throw new ClassCastException();
+        return new zu7(d16Var);
     }
 }

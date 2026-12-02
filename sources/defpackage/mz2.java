@@ -1,58 +1,61 @@
 package defpackage;
+public abstract class mz2 extends d2 implements hz2 {
+    public static final lz2 b = new lz2(gl2.b, new kz2((byte) 0));
 
-import java.util.Timer;
-import java.util.TimerTask;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.Utilities;
-public final class mz2 extends TimerTask {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+    public mz2() {
+        super(gl2.b);
+    }
 
-    public mz2(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    public void c(jz2 jz2Var, Runnable runnable) {
+        pd3.d.c(jz2Var, runnable);
+    }
+
+    public boolean d(jz2 jz2Var) {
+        return !(this instanceof qec);
+    }
+
+    public mz2 e(int i) {
+        gze.a(i);
+        return new k86(this, i);
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                try {
-                    ((Timer) ((h42) this.c).h).cancel();
-                    ((h42) this.c).h = null;
-                } catch (Exception e) {
-                    zd4.g(e, true);
-                }
-                Utilities.g.c(new fw2((h42) this.c, (String) this.b, (byte) 2));
-                return;
-            case 1:
-                fv5 fv5Var = (fv5) this.c;
-                try {
-                    fv5Var.f.cancel();
-                    fv5Var.f = null;
-                } catch (Exception e2) {
-                    zd4.g(e2, true);
-                }
-                gl.d3(new ev5(this, (String) this.b, (byte) 0));
-                return;
-            case 2:
-                synchronized (((MediaController) this.c).x1) {
-                    gl.d3(new sq6(this, (z77) this.b, (byte) 3));
-                }
-                return;
-            default:
-                f0a f0aVar = (f0a) this.c;
-                try {
-                    f0aVar.n.cancel();
-                    f0aVar.n = null;
-                } catch (Exception e3) {
-                    zd4.g(e3, true);
-                }
-                f0aVar.getClass();
-                gl.d3(new ko9(f0aVar, (String) this.b, (byte) 17));
-                return;
+    public final hz2 get(iz2 iz2Var) {
+        hz2 hz2Var;
+        iz2Var.getClass();
+        if (iz2Var instanceof lz2) {
+            lz2 lz2Var = (lz2) iz2Var;
+            iz2 iz2Var2 = this.a;
+            if ((iz2Var2 != lz2Var && lz2Var.b != iz2Var2) || (hz2Var = (hz2) lz2Var.a.invoke(this)) == null) {
+                return null;
+            }
+            return hz2Var;
+        } else if (gl2.b != iz2Var) {
+            return null;
+        } else {
+            return this;
         }
+    }
+
+    @Override
+    public final jz2 minusKey(iz2 iz2Var) {
+        iz2Var.getClass();
+        if (iz2Var instanceof lz2) {
+            lz2 lz2Var = (lz2) iz2Var;
+            iz2 iz2Var2 = this.a;
+            if (iz2Var2 != lz2Var && lz2Var.b != iz2Var2) {
+                return this;
+            }
+            if (((hz2) lz2Var.a.invoke(this)) == null) {
+                return this;
+            }
+        } else if (gl2.b != iz2Var) {
+            return this;
+        }
+        return x44.a;
+    }
+
+    public String toString() {
+        return getClass().getSimpleName() + '@' + kb3.a(this);
     }
 }

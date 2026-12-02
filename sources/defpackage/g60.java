@@ -1,10 +1,13 @@
 package defpackage;
-public final class g60 implements hv7 {
+public final class g60 implements xv7 {
     public static final g60 a = new Object();
-    public static final pc4 b = pc4.c("profilingTrigger");
+    public static final ld4 b = ld4.c("privacyContext");
+    public static final ld4 c = ld4.c("productIdOrigin");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((iv7) obj2).a(b, ((u80) ((k03) obj)).a);
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.a(b, ((x80) ((rr2) obj)).a);
+        yv7Var.a(c, qr2.a);
     }
 }

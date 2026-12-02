@@ -1,41 +1,53 @@
 package defpackage;
+public final class g1b implements jic {
+    public final byte a = 0;
+    public final boolean[] b;
+    public final jic c;
+    public final qic d;
 
-import android.content.DialogInterface;
-public final class g1b implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final ohc b;
-    public final boolean[] c;
-
-    public g1b(byte b, ohc ohcVar, boolean[] zArr) {
-        this.a = b;
-        this.b = ohcVar;
-        this.c = zArr;
+    public g1b(qic qicVar, boolean[] zArr, jic jicVar) {
+        this.d = qicVar;
+        this.b = zArr;
+        this.c = jicVar;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        boolean[] zArr = this.c;
-        ohc ohcVar = this.b;
+        String str = "failed";
+        qic qicVar = this.d;
+        jic jicVar = this.c;
+        boolean[] zArr = this.b;
+        Long l = (Long) obj;
+        Boolean bool = (Boolean) obj2;
         switch (b) {
             case 0:
-                if (!zArr[0]) {
-                    ohcVar.a(0L, Boolean.FALSE);
-                    return;
+                if (qicVar != null) {
+                    qicVar.a(Boolean.TRUE);
                 }
-                return;
-            case 1:
-                if (!zArr[0]) {
-                    ohcVar.a(Boolean.FALSE, null);
-                    return;
+                zArr[0] = true;
+                if (bool.booleanValue()) {
+                    str = "paid";
                 }
+                jicVar.a(str, l);
                 return;
             default:
-                if (!zArr[0]) {
-                    ohcVar.a(Boolean.FALSE, null);
+                zArr[0] = true;
+                if (bool.booleanValue()) {
+                    str = "paid";
+                }
+                jicVar.a(str, l);
+                if (qicVar != null) {
+                    qicVar.a(Boolean.TRUE);
                     return;
                 }
                 return;
         }
+    }
+
+    public g1b(boolean[] zArr, jic jicVar, qic qicVar) {
+        this.b = zArr;
+        this.c = jicVar;
+        this.d = qicVar;
     }
 }

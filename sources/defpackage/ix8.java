@@ -1,205 +1,152 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RadialGradient;
 import android.graphics.RectF;
-import android.graphics.Shader;
-public final class ix8 implements b25, vl0, k15 {
-    public final hx8 a;
-    public final Paint b = new Paint(1);
-    public final Paint c = new Paint();
-    public RadialGradient d;
-    public int e;
-    public float f;
-    public final jx8 h;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class ix8 extends View {
+    public static final int r = 0;
+    public final RectF a;
+    public final TextPaint b;
+    public final Paint c;
+    public final ValueAnimator d;
+    public final float[] e;
+    public final tz7 f;
+    public boolean h;
+    public final ProfileActivity n;
 
-    public ix8(jx8 jx8Var, hx8 hx8Var) {
-        this.h = jx8Var;
-        this.a = hx8Var;
+    public ix8(ProfileActivity profileActivity, Context context) {
+        super(context);
+        this.n = profileActivity;
+        this.a = new RectF();
+        this.e = new float[]{0.0f, 1.0f};
+        tz7 adapter = profileActivity.o0.getAdapter();
+        this.f = adapter;
+        setVisibility(8);
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTypeface(Typeface.SANS_SERIF);
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        textPaint.setTextSize(ol.O(15.0f));
+        Paint paint = new Paint(1);
+        this.c = paint;
+        paint.setColor(637534208);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.d = ofFloat;
+        ofFloat.setInterpolator(j63.j);
+        ofFloat.addUpdateListener(new mt7(this, (byte) 22));
+        ofFloat.addListener(new ai4((byte) 25, this, profileActivity.n1));
+        profileActivity.o0.b(new uj2(this, (byte) 1));
+        adapter.a.registerObserver(new t63(this, (byte) 2));
     }
 
-    @Override
-    public final int a() {
-        return j().a();
-    }
-
-    @Override
-    public final ul0 b() {
-        return new ul0(this, this, this);
-    }
-
-    @Override
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        float f3;
-        float f4;
-        int i2;
-        Canvas canvas2;
-        RectF rectF2;
-        hx8 hx8Var;
-        jx8 jx8Var = this.h;
-        hx8 hx8Var2 = this.a;
-        if (hx8Var2 != null) {
-            f3 = jx8Var.l;
-        } else {
-            f3 = 0.0f;
-        }
-        int i3 = (f3 > 1.0f ? 1 : (f3 == 1.0f ? 0 : -1));
-        if (i3 < 0) {
-            w05 w05Var = jx8Var.b;
-            if (w05Var == null) {
-                w05Var = null;
-            }
-            w05Var.d(f, f2, i, canvas, rectF);
-            i2 = i;
-            canvas2 = canvas;
-            rectF2 = rectF;
-            float f5 = 1.0f - jx8Var.k;
-            if (f5 > 0.0f) {
-                canvas2.save();
-                float f6 = 1.0f / i2;
-                canvas2.scale(f6, f6);
-                f4 = f;
-                canvas2.translate(-f4, -f2);
-                i(canvas2, rectF2.left, rectF2.top, rectF2.right, rectF2.bottom, f5, i2 << 1);
-                canvas2.restore();
-            } else {
-                f4 = f;
-            }
-        } else {
-            f4 = f;
-            i2 = i;
-            canvas2 = canvas;
-            rectF2 = rectF;
-        }
-        if (f3 > 0.0f) {
-            if (i3 < 0) {
-                canvas2.saveLayerAlpha(null, (int) (f3 * 255.0f));
-            }
-            if (zo8.A(hx8Var2)) {
-                hx8Var = hx8Var2;
-            } else {
-                hx8Var = null;
-            }
-            hx8Var.d(f4, f2, i2, canvas2, rectF2);
-            if (i3 < 0) {
-                canvas.restore();
-            }
-        }
-    }
-
-    @Override
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        float f5;
-        hx8 hx8Var = this.a;
-        jx8 jx8Var = this.h;
-        if (hx8Var != null) {
-            f5 = jx8Var.l;
-        } else {
-            f5 = 0.0f;
-        }
-        int i = (f5 > 1.0f ? 1 : (f5 == 1.0f ? 0 : -1));
-        if (i < 0) {
-            if (jx8Var.b != null && canvas.isHardwareAccelerated()) {
-                jx8Var.b.e(f, f2, f3, f4, canvas);
-            } else {
-                float f6 = jx8Var.k;
-                if (f6 > 0.0f) {
-                    int p1 = etb.p1(f6 * 0.5f, -16777216);
-                    Paint paint = this.c;
-                    paint.setColor(p1);
-                    canvas.drawRect(f, f2, f3, f4, paint);
-                }
-            }
-            float f7 = 1.0f - jx8Var.k;
-            if (f7 > 0.0f) {
-                i(canvas, f, f2, f3, f4, f7, 0.0f);
-            }
-        }
-        if (f5 > 0.0f) {
-            if (i < 0) {
-                canvas.saveLayerAlpha(f, f2, f3, f4, (int) (f5 * 255.0f));
-            }
-            this.a.e(f, f2, f3, f4, canvas);
-            if (i < 0) {
-                canvas.restore();
-            }
-        }
-    }
-
-    @Override
-    public final int f() {
-        return j().f();
-    }
-
-    @Override
-    public final int g() {
-        return j().g();
-    }
-
-    @Override
-    public final boolean h() {
-        w05 w05Var = this.h.b;
-        hx8 hx8Var = null;
-        if (w05Var == null) {
-            w05Var = null;
-        }
-        hx8 hx8Var2 = this.a;
-        if (zo8.A(hx8Var2)) {
-            hx8Var = hx8Var2;
-        }
-        if (w05Var != null && w05Var.f() > 1) {
-            if (hx8Var2 == null || (hx8Var != null && hx8Var.h())) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final void i(Canvas canvas, float f, float f2, float f3, float f4, float f5, float f6) {
-        jx8 jx8Var = this.h;
-        boolean z = jx8Var.j;
-        Paint paint = this.b;
+    public final void a(boolean z) {
+        a aVar;
+        int i;
+        a aVar2;
+        ProfileActivity profileActivity = this.n;
         if (z) {
-            float f7 = f3 - f;
-            float max = Math.max(1.0f, 0.65f * f7);
-            if (this.d == null || this.e != jx8Var.i || this.f != max) {
-                this.e = jx8Var.i;
-                this.f = max;
-                this.d = new RadialGradient(0.0f, 0.0f, max, etb.p1(0.8f, jx8Var.i), jx8Var.i, Shader.TileMode.CLAMP);
-            }
-            canvas.save();
-            canvas.translate((f + f3) / 2.0f, (f2 + f4) / 2.0f);
-            paint.setShader(this.d);
-            paint.setColor(-16777216);
-            paint.setAlpha((int) (255.0f * f5));
-            canvas.drawRect(((f - f3) / 2.0f) - f6, ((f2 - f4) / 2.0f) - f6, (f7 / 2.0f) + f6, pp1.z(f4, f2, 2.0f, f6), paint);
-            canvas.restore();
-            return;
+            hx8 hx8Var = profileActivity.N;
+            hx8Var.K = hx8Var.M;
+            hx8Var.L = hx8Var.N;
+            hx8Var.O = 0.0f;
+            hx8Var.P = 1;
         }
-        paint.setShader(null);
-        paint.setColor(etb.p1(f5, jx8Var.i));
-        canvas.drawRect(f - f6, f2 - f6, f3 + f6, f4 + f6, paint);
+        profileActivity.N.invalidate();
+        float measureText = this.b.measureText(((String) this.f.d(profileActivity.o0.getCurrentItem())).toString());
+        float measuredWidth = getMeasuredWidth() - ol.M(54.0f);
+        RectF rectF = this.a;
+        rectF.right = measuredWidth;
+        rectF.left = measuredWidth - (ol.O(16.0f) + measureText);
+        aVar = ((e) profileActivity).actionBar;
+        if (aVar != null) {
+            aVar2 = ((e) profileActivity).actionBar;
+            if (aVar2.getOccupyStatusBar()) {
+                i = ol.m;
+                float M = ol.M(15.0f) + i;
+                rectF.top = M;
+                rectF.bottom = M + ol.M(26.0f);
+                setPivotX(rectF.centerX());
+                setPivotY(rectF.centerY());
+                invalidate();
+            }
+        }
+        i = 0;
+        float M2 = ol.M(15.0f) + i;
+        rectF.top = M2;
+        rectF.bottom = M2 + ol.M(26.0f);
+        setPivotX(rectF.centerX());
+        setPivotY(rectF.centerY());
+        invalidate();
     }
 
-    public final k15 j() {
-        w05 w05Var = this.h.b;
-        hx8 hx8Var = null;
-        if (w05Var == null) {
-            w05Var = null;
+    public final void b(float f) {
+        boolean z;
+        ProfileActivity profileActivity = this.n;
+        if (profileActivity.q2 && profileActivity.o0.getRealCount() > 20) {
+            z = true;
+        } else {
+            z = false;
         }
-        hx8 hx8Var2 = this.a;
-        if (zo8.A(hx8Var2)) {
-            hx8Var = hx8Var2;
+        if (z != this.h) {
+            this.h = z;
+            ValueAnimator valueAnimator = this.d;
+            valueAnimator.cancel();
+            float animatedFraction = valueAnimator.getAnimatedFraction();
+            float[] fArr = this.e;
+            float T1 = ol.T1(animatedFraction, fArr);
+            float f2 = 0.0f;
+            if (f <= 0.0f) {
+                valueAnimator.setDuration(0L);
+            } else if (z) {
+                valueAnimator.setDuration(((1.0f - T1) * 250.0f) / f);
+            } else {
+                valueAnimator.setDuration((250.0f * T1) / f);
+            }
+            fArr[0] = T1;
+            if (z) {
+                f2 = 1.0f;
+            }
+            fArr[1] = f2;
+            valueAnimator.start();
         }
-        if (hx8Var != null && w05Var.f() >= hx8Var.f()) {
-            return hx8Var;
+    }
+
+    public final void c() {
+        sv8 sv8Var;
+        ProfileActivity profileActivity = this.n;
+        if (profileActivity.T0 != null && (sv8Var = profileActivity.o0) != null && profileActivity.q2) {
+            int realPosition = sv8Var.getRealPosition();
+            ira iraVar = profileActivity.T0;
+            if (realPosition == 0) {
+                iraVar.u(33);
+                profileActivity.T0.S(36);
+                return;
+            }
+            iraVar.S(33);
+            profileActivity.T0.u(36);
         }
-        return w05Var;
     }
 
     @Override
-    public final void c(ul0 ul0Var) {
+    public final void onDraw(Canvas canvas) {
+        float O = ol.O(12.0f);
+        Paint paint = this.c;
+        RectF rectF = this.a;
+        canvas.drawRoundRect(rectF, O, O, paint);
+        canvas.drawText(((String) this.f.d(this.n.o0.getCurrentItem())).toString(), rectF.centerX(), ol.O(18.5f) + rectF.top, this.b);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        a(false);
     }
 }

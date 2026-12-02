@@ -1,279 +1,124 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.SystemClock;
-import android.util.Pair;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
-import java.util.List;
+import org.telegram.messenger.Utilities;
 public final class sj5 {
-    public final oc3 a;
-    public final n83 b;
-    public final n83 c;
-    public final xm8 d;
-    public final qk5[] e;
-    public final jq4[] f;
-    public final sc3 g;
-    public final uj5 h;
-    public final y6c i;
-    public final List j;
-    public final yk8 l;
-    public boolean m;
-    public uh0 o;
-    public Uri p;
-    public Uri q;
-    public boolean r;
-    public k84 s;
-    public final li4 k = new li4((byte) 3);
-    public byte[] n = mhc.b;
-    public long t = -9223372036854775807L;
+    public boolean a;
+    public float b;
+    public float c;
+    public int d;
+    public StaticLayout e;
+    public Bitmap f;
+    public int g;
+    public int h;
+    public int i;
+    public long j;
+    public float k;
+    public float l;
+    public final tj5 m;
 
-    public sj5(oc3 oc3Var, sc3 sc3Var, qk5[] qk5VarArr, jq4[] jq4VarArr, l25 l25Var, a8c a8cVar, xm8 xm8Var, List list, yk8 yk8Var) {
-        this.a = oc3Var;
-        this.g = sc3Var;
-        this.h = sc3Var.y;
-        this.e = qk5VarArr;
-        this.f = jq4VarArr;
-        this.d = xm8Var;
-        this.j = list;
-        this.l = yk8Var;
-        l83 l83Var = (l83) l25Var.a;
-        n83 createDataSource = l83Var.createDataSource();
-        this.b = createDataSource;
-        if (a8cVar != null) {
-            createDataSource.addTransferListener(a8cVar);
-        }
-        this.c = l83Var.createDataSource();
-        this.i = new y6c("", jq4VarArr);
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < qk5VarArr.length; i++) {
-            if ((jq4VarArr[i].f & 16384) == 0) {
-                arrayList.add(Integer.valueOf(i));
-            }
-        }
-        y6c y6cVar = this.i;
-        int[] e = wve.e(arrayList);
-        ?? gh0Var = new gh0(0, y6cVar, e);
-        gh0Var.h = gh0Var.e(y6cVar.d[e[0]]);
-        this.s = gh0Var;
+    public sj5(tj5 tj5Var) {
+        this.m = tj5Var;
     }
 
-    public static rj5 f(fk5 fk5Var, long j, int i) {
-        long j2 = fk5Var.k;
-        or5 or5Var = fk5Var.s;
-        int i2 = (int) (j - j2);
-        or5 or5Var2 = fk5Var.r;
-        if (i2 == or5Var2.size()) {
-            if (i == -1) {
-                i = 0;
-            }
-            if (i < or5Var.size()) {
-                return new rj5((dk5) or5Var.get(i), j, i);
-            }
-            return null;
+    public final void a(int i, boolean z) {
+        float f;
+        ArrayList arrayList;
+        tj5 tj5Var = this.m;
+        ArrayList arrayList2 = tj5Var.g;
+        HashMap hashMap = tj5Var.c;
+        RectF rectF = tj5Var.d;
+        had hadVar = Utilities.c;
+        this.j = Math.abs(hadVar.nextLong() % 2250) + 2250;
+        this.k = (Math.abs(hadVar.nextFloat()) * 0.45f) + 0.6f;
+        String str = jld.a[Math.abs(((int) hadVar.nextLong()) % 49)];
+        if (str.length() > 7) {
+            this.k *= 0.6f;
+        } else if (str.length() > 5) {
+            this.k *= 0.75f;
         }
-        ck5 ck5Var = (ck5) or5Var2.get(i2);
-        if (i == -1) {
-            return new rj5(ck5Var, j, -1);
-        }
-        if (i < ck5Var.y.size()) {
-            return new rj5((dk5) ck5Var.y.get(i), j, i);
-        }
-        int i3 = i2 + 1;
-        if (i3 < or5Var2.size()) {
-            return new rj5((dk5) or5Var2.get(i3), j + 1, -1);
-        }
-        if (!or5Var.isEmpty()) {
-            return new rj5((dk5) or5Var.get(0), j + 1, 0);
-        }
-        return null;
-    }
-
-    public final ld6 a(Uri uri) {
-        qk5 qk5Var;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        sc3 sc3Var = this.g;
-        rc3 rc3Var = (rc3) sc3Var.d.get(uri);
-        if (rc3Var != null) {
-            qk5Var = rc3Var.a;
+        StaticLayout staticLayout = new StaticLayout(str, tj5Var.a, ol.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.e = staticLayout;
+        if (staticLayout.getLineCount() <= 0) {
+            this.i = 0;
+            this.h = 0;
+            this.g = 0;
         } else {
-            qk5Var = null;
+            this.g = (int) this.e.getLineLeft(0);
+            this.h = (int) this.e.getLineWidth(0);
+            this.i = this.e.getHeight();
         }
-        qk5Var.getClass();
-        HashMap hashMap = qk5Var.b;
-        int size = hashMap.size();
-        afc n = as5.q(hashMap.values()).n();
-        boolean z = false;
-        int i = 0;
-        while (n.hasNext()) {
-            if (sc3Var.e(elapsedRealtime, (Uri) n.next())) {
-                i++;
-            }
+        Bitmap bitmap = (Bitmap) hashMap.get(str);
+        this.f = bitmap;
+        if (bitmap == null) {
+            this.f = Bitmap.createBitmap(Math.max(1, this.h - Math.max(0, this.g)), Math.max(1, this.i), Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(this.f);
+            canvas.translate(-this.g, 0.0f);
+            this.e.draw(canvas);
+            hashMap.put(str, this.f);
         }
-        int length = this.s.length();
-        uj5 uj5Var = this.h;
-        if (uj5Var != null && uj5Var.k) {
-            z = true;
-        }
-        boolean z2 = z;
-        return new ld6(z2, size, i, length, d(elapsedRealtime, z2));
-    }
-
-    public final lp6[] b(vj5 vj5Var, long j) {
-        int a;
-        boolean z;
-        List list;
-        sj5 sj5Var = this;
-        vj5 vj5Var2 = vj5Var;
-        if (vj5Var2 == null) {
-            a = -1;
+        float f2 = this.h / 4.0f;
+        float f3 = rectF.left + f2;
+        float f4 = rectF.right - f2;
+        if (i % 2 == 0) {
+            f4 = rectF.centerX() - (this.h / 2.0f);
         } else {
-            a = sj5Var.i.a(vj5Var2.d);
+            f3 = rectF.centerX() + (this.h / 2.0f);
         }
-        int length = sj5Var.s.length();
-        lp6[] lp6VarArr = new lp6[length];
-        boolean z2 = false;
-        int i = 0;
-        while (i < length) {
-            int j2 = sj5Var.s.j(i);
-            Uri b = sj5Var.e[j2].b();
-            sc3 sc3Var = sj5Var.g;
-            if (!sc3Var.g(b)) {
-                lp6VarArr[i] = lp6.z;
-            } else {
-                fk5 b2 = sc3Var.b(b, z2);
-                b2.getClass();
-                long j3 = b2.h - sc3Var.M;
-                if (j2 != a) {
-                    z = true;
+        float f5 = f4 - f3;
+        float abs = Math.abs(((int) hadVar.nextLong()) % f5) + f3;
+        float abs2 = Math.abs(((int) hadVar.nextLong()) % rectF.height()) + rectF.top;
+        int i2 = 0;
+        float f6 = 0.0f;
+        while (i2 < 10) {
+            had hadVar2 = Utilities.c;
+            float abs3 = Math.abs(((int) hadVar2.nextLong()) % f5) + f3;
+            float abs4 = Math.abs(((int) hadVar2.nextLong()) % rectF.height()) + rectF.top;
+            float f7 = 2.1474836E9f;
+            int i3 = 0;
+            while (i3 < arrayList2.size()) {
+                sj5 sj5Var = (sj5) arrayList2.get(i3);
+                if (!sj5Var.a) {
+                    arrayList = arrayList2;
                 } else {
-                    z = z2;
-                }
-                Pair e = sj5Var.e(vj5Var2, z, b2, j3, j);
-                long longValue = ((Long) e.first).longValue();
-                int intValue = ((Integer) e.second).intValue();
-                long j4 = b2.k;
-                or5 or5Var = b2.s;
-                or5 or5Var2 = b2.r;
-                int i2 = (int) (longValue - j4);
-                if (i2 >= 0 && or5Var2.size() >= i2) {
-                    ArrayList arrayList = new ArrayList();
-                    if (i2 < or5Var2.size()) {
-                        if (intValue != -1) {
-                            ck5 ck5Var = (ck5) or5Var2.get(i2);
-                            if (intValue == 0) {
-                                arrayList.add(ck5Var);
-                            } else if (intValue < ck5Var.y.size()) {
-                                or5 or5Var3 = ck5Var.y;
-                                arrayList.addAll(or5Var3.subList(intValue, or5Var3.size()));
-                            }
-                            i2++;
-                        }
-                        arrayList.addAll(or5Var2.subList(i2, or5Var2.size()));
-                        intValue = 0;
+                    arrayList = arrayList2;
+                    float min = Math.min(Math.abs(((((this.k / tj5Var.b) * sj5Var.h) * 1.1f) + sj5Var.b) - abs3), Math.abs(sj5Var.b - abs3));
+                    float f8 = sj5Var.c - abs4;
+                    float f9 = (f8 * f8) + (min * min);
+                    if (f9 < f7) {
+                        f7 = f9;
                     }
-                    if (b2.n != -9223372036854775807L) {
-                        if (intValue == -1) {
-                            intValue = 0;
-                        }
-                        if (intValue < or5Var.size()) {
-                            arrayList.addAll(or5Var.subList(intValue, or5Var.size()));
-                        }
-                    }
-                    list = DesugarCollections.unmodifiableList(arrayList);
-                } else {
-                    mr5 mr5Var = or5.b;
-                    list = de9.e;
                 }
-                lp6VarArr[i] = new pj5(j3, list);
+                i3++;
+                arrayList2 = arrayList;
             }
-            i++;
-            sj5Var = this;
-            vj5Var2 = vj5Var;
-            z2 = false;
-        }
-        return lp6VarArr;
-    }
-
-    public final int c(vj5 vj5Var) {
-        or5 or5Var;
-        int i = vj5Var.F;
-        if (i != -1) {
-            fk5 b = this.g.b(vj5Var.y, false);
-            b.getClass();
-            or5 or5Var2 = b.r;
-            int i2 = (int) (vj5Var.s - b.k);
-            if (i2 >= 0) {
-                if (i2 < or5Var2.size()) {
-                    or5Var = ((ck5) or5Var2.get(i2)).y;
-                } else {
-                    or5Var = b.s;
-                }
-                if (i < or5Var.size()) {
-                    ak5 ak5Var = (ak5) or5Var.get(i);
-                    if (ak5Var.y) {
-                        return 0;
-                    }
-                    if (Objects.equals(Uri.parse(a8f.c(b.a, ak5Var.a)), vj5Var.b.a)) {
-                        return 1;
-                    }
-                    return 2;
-                }
-                return 2;
+            ArrayList arrayList3 = arrayList2;
+            if (f7 > f6) {
+                abs2 = abs4;
+                f6 = f7;
+                abs = abs3;
             }
-            return 1;
+            i2++;
+            arrayList2 = arrayList3;
         }
-        return 1;
-    }
-
-    public final int d(long j, boolean z) {
-        k84 k84Var = this.s;
-        int length = k84Var.length();
-        int i = 0;
-        for (int i2 = 0; i2 < length; i2++) {
-            int j2 = k84Var.j(i2);
-            qk5[] qk5VarArr = this.e;
-            sc3 sc3Var = this.g;
-            if (z) {
-                if (!k84Var.a(i2, j) && !sc3Var.e(j, qk5VarArr[j2].b())) {
-                }
-                i++;
-            } else {
-                if (!k84Var.a(i2, j) && !sc3Var.f(qk5VarArr[j2], j)) {
-                }
-                i++;
-            }
+        this.b = abs;
+        this.c = abs2;
+        rectF.centerX();
+        rectF.centerY();
+        had hadVar3 = Utilities.c;
+        this.d = (int) (((hadVar3.nextInt(50) + 50) / 100.0f) * 255.0f);
+        if (z) {
+            f = Math.abs((hadVar3.nextFloat() % 1.0f) * 0.9f);
+        } else {
+            f = 0.0f;
         }
-        return i;
-    }
-
-    public final android.util.Pair e(defpackage.vj5 r17, boolean r18, defpackage.fk5 r19, long r20, long r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.sj5.e(vj5, boolean, fk5, long, long):android.util.Pair");
-    }
-
-    public final oj5 g(Uri uri, int i, boolean z) {
-        pt4 pt4Var = (pt4) this.k.b;
-        if (uri == null) {
-            return null;
-        }
-        byte[] bArr = (byte[]) pt4Var.remove(uri);
-        if (bArr != null) {
-            byte[] bArr2 = (byte[]) pt4Var.put(uri, bArr);
-            return null;
-        }
-        t83 t83Var = new t83(uri, 1, null, Collections.EMPTY_MAP, 0L, -1L, null, 1);
-        jq4 jq4Var = this.f[i];
-        int o = this.s.o();
-        Object r = this.s.r();
-        byte[] bArr3 = this.n;
-        ?? ti2Var = new ti2(this.c, t83Var, 3, jq4Var, o, r, -9223372036854775807L, -9223372036854775807L, null);
-        if (bArr3 == null) {
-            bArr3 = mhc.b;
-        }
-        ti2Var.s = bArr3;
-        return ti2Var;
+        this.l = f;
+        this.a = true;
     }
 }

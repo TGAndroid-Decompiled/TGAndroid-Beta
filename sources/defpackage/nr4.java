@@ -1,29 +1,69 @@
 package defpackage;
 
-import org.telegram.ui.Components.FragmentContextView;
-public final class nr4 implements Runnable {
-    public final byte a;
-    public final FragmentContextView b;
+import android.view.View;
+import android.view.ViewConfiguration;
+public abstract class nr4 implements View.OnTouchListener, View.OnAttachStateChangeListener {
+    public final float a;
+    public final int b;
+    public final int c;
+    public final View d;
+    public mr4 e;
+    public mr4 f;
+    public boolean h;
+    public int n;
+    public final int[] r = new int[2];
 
-    public nr4(FragmentContextView fragmentContextView, byte b) {
-        this.a = b;
-        this.b = fragmentContextView;
+    public nr4(View view) {
+        this.d = view;
+        view.setLongClickable(true);
+        view.addOnAttachStateChangeListener(this);
+        this.a = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
+        int tapTimeout = ViewConfiguration.getTapTimeout();
+        this.b = tapTimeout;
+        this.c = (ViewConfiguration.getLongPressTimeout() + tapTimeout) / 2;
+    }
+
+    public final void a() {
+        mr4 mr4Var = this.f;
+        View view = this.d;
+        if (mr4Var != null) {
+            view.removeCallbacks(mr4Var);
+        }
+        mr4 mr4Var2 = this.e;
+        if (mr4Var2 != null) {
+            view.removeCallbacks(mr4Var2);
+        }
+    }
+
+    public abstract fqa b();
+
+    public abstract boolean c();
+
+    public boolean d() {
+        fqa b = b();
+        if (b != null && b.a()) {
+            b.dismiss();
+            return true;
+        }
+        return true;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        FragmentContextView fragmentContextView = this.b;
-        switch (b) {
-            case 0:
-                float[] fArr = FragmentContextView.W0;
-                fragmentContextView.O.g = 0.0f;
-                fragmentContextView.M.invalidate();
-                return;
-            default:
-                float[] fArr2 = FragmentContextView.W0;
-                fragmentContextView.o(true);
-                return;
+    public final boolean onTouch(android.view.View r13, android.view.MotionEvent r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nr4.onTouch(android.view.View, android.view.MotionEvent):boolean");
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        this.h = false;
+        this.n = -1;
+        mr4 mr4Var = this.e;
+        if (mr4Var != null) {
+            this.d.removeCallbacks(mr4Var);
         }
+    }
+
+    @Override
+    public final void onViewAttachedToWindow(View view) {
     }
 }

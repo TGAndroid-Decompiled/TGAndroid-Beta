@@ -1,16 +1,17 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.o;
-public final class mu extends View {
-    @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.drawLine(0.0f, 0.0f, getMeasuredWidth(), 0.0f, o.t1);
+public final class mu extends AnimatorListenerAdapter {
+    public final o a;
+
+    public mu(o oVar) {
+        this.a = oVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), gl.M(4.0f) + 1);
+    public final void onAnimationEnd(Animator animator) {
+        ol.d3(new c1(this, (byte) 20));
     }
 }

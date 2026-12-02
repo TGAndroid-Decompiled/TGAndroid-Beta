@@ -1,78 +1,62 @@
 package defpackage;
-public final class z90 {
-    public final Integer a;
-    public final Object b;
-    public final hr8 c;
-    public final ta0 d;
+public final class z90 extends k13 {
+    public final long a;
+    public final String b;
+    public final String c;
+    public final long d;
+    public final int e;
 
-    public z90(Integer num, Object obj, hr8 hr8Var, ta0 ta0Var) {
-        this.a = num;
-        if (obj != null) {
-            this.b = obj;
-            this.c = hr8Var;
-            this.d = ta0Var;
-            return;
-        }
-        u5d.j("Null payload");
-        throw null;
-    }
-
-    public static z90 a(Object obj) {
-        return new z90(null, obj, hr8.a, null);
+    public z90(String str, int i, String str2, long j, long j2) {
+        this.a = j;
+        this.b = str;
+        this.c = str2;
+        this.d = j2;
+        this.e = i;
     }
 
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof z90) {
-                z90 z90Var = (z90) obj;
-                Integer num = z90Var.a;
-                Integer num2 = this.a;
-                if (num2 == null) {
-                    if (num != null) {
-                        return false;
-                    }
-                } else if (!num2.equals(num)) {
-                    return false;
-                }
-                if (this.b.equals(z90Var.b) && this.c.equals(z90Var.c)) {
-                    ta0 ta0Var = z90Var.d;
-                    ta0 ta0Var2 = this.d;
-                    if (ta0Var2 == null) {
-                        if (ta0Var == null) {
-                            return true;
-                        }
-                        return false;
-                    } else if (ta0Var2.equals(ta0Var)) {
-                        return true;
-                    } else {
-                        return false;
-                    }
-                }
-                return false;
-            }
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return true;
+        if (obj instanceof k13) {
+            z90 z90Var = (z90) ((k13) obj);
+            if (this.a == z90Var.a && this.b.equals(z90Var.b)) {
+                String str = z90Var.c;
+                String str2 = this.c;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    if (this.d == z90Var.d && this.e == z90Var.e) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     public final int hashCode() {
         int hashCode;
-        int i = 0;
-        Integer num = this.a;
-        if (num == null) {
+        long j = this.a;
+        int hashCode2 = (((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003;
+        String str = this.c;
+        if (str == null) {
             hashCode = 0;
         } else {
-            hashCode = num.hashCode();
+            hashCode = str.hashCode();
         }
-        int hashCode2 = (((((hashCode ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003;
-        ta0 ta0Var = this.d;
-        if (ta0Var != null) {
-            i = ta0Var.hashCode();
-        }
-        return (hashCode2 ^ i) * 1000003;
+        long j2 = this.d;
+        return ((((hashCode2 ^ hashCode) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.e;
     }
 
     public final String toString() {
-        return "Event{code=" + this.a + ", payload=" + this.b + ", priority=" + this.c + ", productData=" + this.d + ", eventContext=null}";
+        StringBuilder sb = new StringBuilder("Frame{pc=");
+        sb.append(this.a);
+        sb.append(", symbol=");
+        sb.append(this.b);
+        sb.append(", file=");
+        sb.append(this.c);
+        sb.append(", offset=");
+        sb.append(this.d);
+        sb.append(", importance=");
+        return dn9.l(sb, this.e, "}");
     }
 }

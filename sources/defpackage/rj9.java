@@ -1,28 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class rj9 extends gdc {
-    public static final int b = 0;
+import java.io.Serializable;
+public final class rj9 implements Serializable {
+    public final Throwable a;
 
-    static {
-        gdc.h(new gdc());
+    public rj9(Throwable th) {
+        th.getClass();
+        this.a = th;
     }
 
-    @Override
-    public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
-        ((sj9) view).i((xk0) hdcVar.H, (cn9) hdcVar.I);
-    }
-
-    @Override
-    public final View d(Context context, ub9 ub9Var, int i, atb atbVar) {
-        sj9 sj9Var = new sj9(i, atbVar, context);
-        sj9Var.setBackground(new ol9(etb.v0(etb.d6, atbVar)));
-        return sj9Var;
-    }
-
-    @Override
-    public final boolean f() {
+    public final boolean equals(Object obj) {
+        if (obj instanceof rj9) {
+            if (pv5.a(this.a, ((rj9) obj).a)) {
+                return true;
+            }
+            return false;
+        }
         return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "Failure(" + this.a + ')';
     }
 }

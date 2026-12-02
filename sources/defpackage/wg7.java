@@ -1,33 +1,9 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class wg7 implements Runnable {
-    public final byte a;
-    public final vi7 b;
-    public final TLRPC.TL_chatFull c;
-
-    public wg7(vi7 vi7Var, TLRPC.TL_chatFull tL_chatFull, byte b) {
-        this.a = b;
-        this.b = vi7Var;
-        this.c = tL_chatFull;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_chatFull tL_chatFull = this.c;
-        vi7 vi7Var = this.b;
-        switch (b) {
-            case 0:
-                or7 notificationCenter = vi7Var.getNotificationCenter();
-                Boolean bool = Boolean.FALSE;
-                notificationCenter.k(31, tL_chatFull, 0, bool, bool);
-                return;
-            default:
-                or7 notificationCenter2 = vi7Var.getNotificationCenter();
-                Boolean bool2 = Boolean.FALSE;
-                notificationCenter2.k(31, tL_chatFull, 0, bool2, bool2);
-                return;
-        }
-    }
+import java.util.ArrayList;
+public final class wg7 {
+    public ArrayList a;
+    public Integer b;
+    public long c;
+    public boolean d;
 }

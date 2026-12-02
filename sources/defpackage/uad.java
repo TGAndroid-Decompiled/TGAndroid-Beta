@@ -1,63 +1,83 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.Set;
-public final class uad extends s25 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        iBinder.getClass();
-        int i = dbd.b;
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.firebase.pnv.internal.IFpnvService");
-        if (queryLocalInterface instanceof fbd) {
-            return (fbd) queryLocalInterface;
+import java.util.ListIterator;
+public final class uad extends vfc implements ListIterator {
+    public final int b;
+    public int c;
+    public final wad d;
+
+    public uad(wad wadVar, int i) {
+        super((byte) 1);
+        int size = wadVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = wadVar;
+            return;
         }
-        return new bbd(iBinder);
+        xt3.g(haf.c(i, size, "index"));
+        throw null;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override
-    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        if (fileDescriptor != null && strArr != null) {
-            super.e(str, fileDescriptor, printWriter, strArr);
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
+        return false;
     }
 
     @Override
-    public final ga4[] f() {
-        return hod.b;
-    }
-
-    @Override
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override
-    public final void j(wl5 wl5Var, Set set) {
-        if (set != null) {
-            super.j(wl5Var, set);
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
         }
+        return false;
     }
 
     @Override
-    public final String l() {
-        return "com.google.firebase.pnv.internal.IFpnvService";
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        v95.m();
+        return null;
     }
 
     @Override
-    public final String n() {
-        return "com.google.android.gms.firebase.fpnv.service.START";
+    public final int nextIndex() {
+        return this.c;
     }
 
     @Override
-    public final boolean p() {
-        return true;
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        v95.m();
+        return null;
     }
 
     @Override
-    public final boolean x() {
-        return true;
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

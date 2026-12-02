@@ -1,30 +1,121 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.Log;
-public abstract class hqe {
-    public static String a(Context context, int i) {
-        if (context == null) {
-            return "";
+import sun.misc.Unsafe;
+public final class hqe extends cgc {
+    public final byte b;
+
+    public hqe(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
+    }
+
+    @Override
+    public final double k(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+            default:
+                return Double.longBitsToDouble(unsafe.getLong(obj, j));
         }
-        if (i != 1) {
-            if (i != 7) {
-                switch (i) {
-                    case 9:
-                        break;
-                    case 10:
-                        return context.getString(2131689613);
-                    case 11:
-                        return context.getString(2131689612);
-                    case 12:
-                        return context.getString(2131689610);
-                    default:
-                        Log.e("BiometricUtils", "Unknown error code: " + i);
-                        return context.getString(2131689578);
+    }
+
+    @Override
+    public final float p(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+            default:
+                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+        }
+    }
+
+    @Override
+    public final void s(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (vqe.g) {
+                    vqe.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    vqe.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
                 }
-            }
-            return context.getString(2131689611);
+            default:
+                if (vqe.g) {
+                    vqe.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    vqe.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
         }
-        return context.getString(2131689609);
+    }
+
+    @Override
+    public final void u(Object obj, long j, byte b) {
+        switch (this.b) {
+            case 0:
+                if (vqe.g) {
+                    vqe.c(obj, j, b);
+                    return;
+                } else {
+                    vqe.d(obj, j, b);
+                    return;
+                }
+            default:
+                if (vqe.g) {
+                    vqe.c(obj, j, b);
+                    return;
+                } else {
+                    vqe.d(obj, j, b);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void v(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+        }
+    }
+
+    @Override
+    public final void w(Object obj, long j, float f) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+            default:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+        }
+    }
+
+    @Override
+    public final boolean x(Object obj, long j) {
+        switch (this.b) {
+            case 0:
+                if (vqe.g) {
+                    return vqe.j(obj, j);
+                }
+                return vqe.k(obj, j);
+            default:
+                if (vqe.g) {
+                    return vqe.j(obj, j);
+                }
+                return vqe.k(obj, j);
+        }
     }
 }

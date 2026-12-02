@@ -1,50 +1,22 @@
 package defpackage;
-
-import android.content.Context;
-import android.view.View;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-public final class z11 extends FrameLayout {
-    public final a21 a;
-
-    public z11(a21 a21Var, Context context) {
-        super(context);
-        this.a = a21Var;
-    }
-
-    @Override
-    public final void addView(View view) {
-        super.addView(view);
-        this.a.show();
-    }
-
-    public WindowManager.LayoutParams getLayout() {
-        return this.a.b;
-    }
-
-    @Override
-    public final void removeView(View view) {
-        a21 a21Var = this.a;
-        super.removeView(view);
-        try {
-            a21Var.dismiss();
-        } catch (Exception unused) {
-        }
-        h31.h(a21Var.a);
-    }
-
-    public void setTouchable(boolean z) {
-        a21 a21Var = this.a;
-        WindowManager.LayoutParams layoutParams = a21Var.b;
-        if (layoutParams == null) {
-            return;
-        }
-        int i = layoutParams.flags;
-        if (!z) {
-            layoutParams.flags = i | 16;
-        } else {
-            layoutParams.flags = i & (-17);
-        }
-        a21Var.getWindow().setAttributes(layoutParams);
-    }
+public abstract class z11 {
+    public static final rk1 a = new rk1(-1, null, null, 0);
+    public static final int b = m6f.b(32, 12, "kotlinx.coroutines.bufferedChannel.segmentSize");
+    public static final int c = m6f.b(10000, 12, "kotlinx.coroutines.bufferedChannel.expandBufferCompletionWaitIterations");
+    public static final iu5 d = new iu5("BUFFERED");
+    public static final iu5 e = new iu5("SHOULD_BUFFER");
+    public static final iu5 f = new iu5("S_RESUMING_BY_RCV");
+    public static final iu5 g = new iu5("RESUMING_BY_EB");
+    public static final iu5 h = new iu5("POISONED");
+    public static final iu5 i = new iu5("DONE_RCV");
+    public static final iu5 j = new iu5("INTERRUPTED_SEND");
+    public static final iu5 k = new iu5("INTERRUPTED_RCV");
+    public static final iu5 l = new iu5("CHANNEL_CLOSED");
+    public static final iu5 m = new iu5("SUSPEND");
+    public static final iu5 n = new iu5("SUSPEND_NO_WAITER");
+    public static final iu5 o = new iu5("FAILED");
+    public static final iu5 p = new iu5("NO_RECEIVE_RESULT");
+    public static final iu5 q = new iu5("CLOSE_HANDLER_CLOSED");
+    public static final iu5 r = new iu5("CLOSE_HANDLER_INVOKED");
+    public static final iu5 s = new iu5("NO_CLOSE_CAUSE");
 }

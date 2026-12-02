@@ -1,34 +1,23 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class hh0 {
-    public final String a;
-    public final String b;
-    public final int c;
-    public final int d;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+public abstract class hh0 extends BasePendingResult implements ih0 {
+    public final ko o;
+    public final mo p;
 
-    public hh0(int i, int i2, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = i2;
+    public hh0(mo moVar, gdd gddVar) {
+        super(gddVar);
+        v2f.i(gddVar, "GoogleApiClient must not be null");
+        v2f.i(moVar, "Api must not be null");
+        this.o = moVar.b;
+        this.p = moVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof hh0)) {
-            return false;
-        }
-        hh0 hh0Var = (hh0) obj;
-        if (this.c == hh0Var.c && this.d == hh0Var.d && Objects.equals(this.a, hh0Var.a) && Objects.equals(this.b, hh0Var.b)) {
-            return true;
-        }
-        return false;
-    }
+    public abstract void n(n35 n35Var);
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, Integer.valueOf(this.c), Integer.valueOf(this.d));
+    public final void o(Status status) {
+        v2f.a("Failed result must not be success", !status.b());
+        a(d(status));
     }
 }

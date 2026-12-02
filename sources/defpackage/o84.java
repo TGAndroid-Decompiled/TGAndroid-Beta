@@ -1,34 +1,102 @@
 package defpackage;
 
-import android.content.Context;
-public final class o84 extends qec {
-    public final byte Q;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
+import android.view.SurfaceHolder;
+import android.view.TextureView;
+import java.util.ArrayList;
+public final class o84 implements xlc, l40, SurfaceHolder.Callback, TextureView.SurfaceTextureListener {
+    public final t84 a;
 
-    public o84(ub9 ub9Var, Context context, int i, int i2, boolean z, ohc ohcVar, atb atbVar, byte b) {
-        super(ub9Var, context, i, i2, z, ohcVar, atbVar);
-        this.Q = b;
+    public o84(t84 t84Var) {
+        this.a = t84Var;
     }
 
     @Override
-    public final boolean D(zc9 zc9Var) {
-        switch (this.Q) {
-            case 0:
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        t84 t84Var = this.a;
+        fg2 fg2Var = t84Var.s0;
+        if (fg2Var != null) {
+            fg2Var.execute(new br1(this, surfaceTexture, i, i2, (byte) 5));
+            return;
+        }
+        Surface surface = new Surface(surfaceTexture);
+        t84Var.q1(surface);
+        t84Var.U = surface;
+        t84Var.f1(i, i2);
+    }
+
+    @Override
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        t84 t84Var = this.a;
+        ArrayList arrayList = t84Var.t0;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (((mlc) ((elc) obj)).K.onSurfaceDestroyed(surfaceTexture)) {
                 return false;
-            default:
-                return super.D(zc9Var);
+            }
+        }
+        fg2 fg2Var = t84Var.s0;
+        if (fg2Var != null) {
+            fg2Var.execute(new xx3(this, surfaceTexture));
+            return true;
+        }
+        t84Var.q1(null);
+        t84Var.f1(0, 0);
+        return true;
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        t84 t84Var = this.a;
+        fg2 fg2Var = t84Var.s0;
+        if (fg2Var != null) {
+            fg2Var.execute(new nt(this, surfaceTexture, i, i2));
+        } else {
+            t84Var.f1(i, i2);
         }
     }
 
     @Override
-    public final int I(int i) {
-        switch (this.Q) {
-            case 1:
-                if (i == etb.i5) {
-                    return -15921907;
-                }
-                return etb.v0(i, this.x);
-            default:
-                return super.I(i);
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        t84 t84Var = this.a;
+        fg2 fg2Var = t84Var.s0;
+        if (fg2Var != null) {
+            fg2Var.execute(new c24(this, surfaceTexture, (byte) 9));
+            return;
         }
+        ArrayList arrayList = t84Var.t0;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((mlc) ((elc) obj)).K.onSurfaceTextureUpdated(surfaceTexture);
+        }
+    }
+
+    @Override
+    public final void surfaceChanged(SurfaceHolder surfaceHolder, int i, int i2, int i3) {
+        this.a.f1(i2, i3);
+    }
+
+    @Override
+    public final void surfaceCreated(SurfaceHolder surfaceHolder) {
+        t84 t84Var = this.a;
+        if (t84Var.W) {
+            t84Var.q1(surfaceHolder.getSurface());
+        }
+    }
+
+    @Override
+    public final void surfaceDestroyed(SurfaceHolder surfaceHolder) {
+        t84 t84Var = this.a;
+        if (t84Var.W) {
+            t84Var.q1(null);
+        }
+        t84Var.f1(0, 0);
     }
 }

@@ -1,20 +1,15 @@
 package defpackage;
+public abstract class x6f {
+    public static final b7f a;
+    public static final b7f b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class x6f extends c4 {
-    public static final Parcelable.Creator<x6f> CREATOR = new laf((byte) 3);
-    public final int a;
-
-    public x6f(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        y3f.s(parcel, r);
+    static {
+        b7f b7fVar = null;
+        try {
+            b7fVar = (b7f) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        a = b7fVar;
+        b = new Object();
     }
 }

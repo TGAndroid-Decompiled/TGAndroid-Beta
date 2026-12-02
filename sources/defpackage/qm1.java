@@ -1,88 +1,77 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.TextView;
-import java.util.ArrayList;
-public final class qm1 implements Runnable {
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import org.telegram.tgnet.TLRPC;
+public final class qm1 implements jic {
     public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final long d;
-    public final kr7 e;
+    public final bw1 b;
 
-    public qm1(ov1 ov1Var, long j, boolean z, boolean z2) {
-        this.a = (byte) 0;
-        this.e = ov1Var;
-        this.d = j;
-        this.b = z;
-        this.c = z2;
+    public qm1(bw1 bw1Var, byte b) {
+        this.a = b;
+        this.b = bw1Var;
     }
 
     @Override
-    public final void run() {
-        ArrayList arrayList;
+    public final void a(Object obj, Object obj2) {
+        b41 Y;
         byte b = this.a;
-        int i = 2131751871;
-        long j = this.d;
-        boolean z = this.c;
-        boolean z2 = this.b;
-        kr7 kr7Var = this.e;
+        bw1 bw1Var = this.b;
         switch (b) {
             case 0:
-                ((ov1) kr7Var).c9(j, z2, z);
+                Bitmap bitmap = (Bitmap) obj;
+                x25 x25Var = bw1Var.R8;
+                x25Var.a((Bitmap) obj2);
+                rl0.d(x25Var, bw1Var.fragmentView);
+                bw1Var.S8.d();
                 return;
             case 1:
-                ap2 ap2Var = (ap2) kr7Var;
-                String M0 = ue6.M0(2131751872, null);
-                if (z2) {
-                    i = 2131751874;
-                } else if (z) {
-                    i = 2131751873;
-                }
-                ij.s0(ap2Var, M0, ue6.M0(i, null), ue6.M0(2131746035, null), true, new uo2(ap2Var, j, (byte) 0));
+                bw1Var.T8 = (Bitmap) obj;
+                Paint paint = new Paint(1);
+                bw1Var.V8 = paint;
+                Bitmap bitmap2 = bw1Var.T8;
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader(bitmap2, tileMode, tileMode);
+                bw1Var.U8 = bitmapShader;
+                paint.setShader(bitmapShader);
+                bw1Var.W8 = new Matrix();
+                x25 x25Var2 = bw1Var.R8;
+                x25Var2.a((Bitmap) obj2);
+                rl0.d(x25Var2, bw1Var.fragmentView);
+                bw1Var.S8.d();
                 return;
             case 2:
-                aq2 aq2Var = (aq2) kr7Var;
-                Context context = aq2Var.getContext();
-                atb atbVar = aq2Var.H0;
-                String M02 = ue6.M0(2131751872, null);
-                if (z2) {
-                    i = 2131751874;
-                } else if (z) {
-                    i = 2131751873;
-                }
-                hd M = ij.M(context, atbVar, M02, ue6.M0(i, null), ue6.M0(2131746035, null), new ht(aq2Var, j, (byte) 10));
-                M.show();
-                TextView textView = (TextView) M.c(-1);
-                if (textView != null) {
-                    cub.X(textView, etb.q7, null);
-                    return;
-                }
-                return;
-            default:
-                fg7 fg7Var = (fg7) kr7Var;
-                if (z2) {
-                    arrayList = fg7Var.m0;
-                } else {
-                    arrayList = fg7Var.l0;
+                Boolean bool = (Boolean) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                boolean z = false;
+                bw1Var.Uc = false;
+                if (!bw1Var.isFinished && b41.a(bw1Var)) {
+                    z = true;
                 }
                 if (z) {
-                    if (!arrayList.contains(Long.valueOf(j))) {
-                        arrayList.add(Long.valueOf(j));
-                        return;
-                    }
+                    Y = b41.b0(bw1Var);
+                } else {
+                    Y = b41.Y();
+                }
+                if (bool.booleanValue()) {
+                    Y.I(2131623990, pf6.M0(2131747837, null), pf6.M0(2131747838, null)).j();
+                } else {
+                    Y.Z(tL_error).j();
+                }
+                if (z) {
+                    bw1Var.zd(true);
                     return;
                 }
-                arrayList.remove(Long.valueOf(j));
+                return;
+            case 3:
+                bw1Var.z8((Integer) obj, (Boolean) obj2);
+                return;
+            default:
+                bw1Var.A8((Long) obj, (Boolean) obj2);
                 return;
         }
-    }
-
-    public qm1(kr7 kr7Var, boolean z, boolean z2, long j, byte b) {
-        this.a = b;
-        this.e = kr7Var;
-        this.b = z;
-        this.c = z2;
-        this.d = j;
     }
 }

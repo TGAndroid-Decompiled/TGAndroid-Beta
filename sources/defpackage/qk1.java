@@ -1,47 +1,27 @@
 package defpackage;
-public final class qk1 extends pk1 {
-    public final byte a;
-    public final char b;
+public final class qk1 {
+    public static final pk1 b = new Object();
+    public final Object a;
 
-    public qk1(char c, byte b) {
-        this.a = b;
-        this.b = c;
+    public final boolean equals(Object obj) {
+        if (obj instanceof qk1) {
+            if (!this.a.equals(((qk1) obj).a)) {
+                return false;
+            }
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final boolean b(char c) {
-        switch (this.a) {
-            case 0:
-                if (c == this.b) {
-                    return true;
-                }
-                return false;
-            default:
-                if (c != this.b) {
-                    return true;
-                }
-                return false;
-        }
-    }
-
-    @Override
-    public final tk1 c() {
-        switch (this.a) {
-            case 0:
-                return new qk1(this.b, (byte) 1);
-            default:
-                return new qk1(this.b, (byte) 0);
-        }
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
     public final String toString() {
-        byte b = this.a;
-        char c = this.b;
-        switch (b) {
-            case 0:
-                return "CharMatcher.is('" + tk1.d(c) + "')";
-            default:
-                return "CharMatcher.isNot('" + tk1.d(c) + "')";
+        Object obj = this.a;
+        if (obj instanceof ok1) {
+            return ((ok1) obj).toString();
         }
+        return "Value(" + obj + ')';
     }
 }

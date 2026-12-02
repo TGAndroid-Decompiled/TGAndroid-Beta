@@ -1,37 +1,34 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class f48 implements RequestDelegate {
-    public final byte a;
-    public final l58 b;
+import org.telegram.ui.LaunchActivity;
+public final class f48 extends e48 {
+    public final g48 k0;
 
-    public f48(l58 l58Var, byte b) {
-        this.a = b;
-        this.b = l58Var;
+    public f48(g48 g48Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.k0 = g48Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        l58 l58Var = this.b;
-        switch (b) {
-            case 0:
-                l58Var.getClass();
-                gl.d3(new ah7(l58Var, tL_error, tLObject, (byte) 22));
-                return;
-            case 1:
-                l58Var.getClass();
-                gl.d3(new cp7(l58Var, tL_error, (byte) 27));
-                return;
-            case 2:
-                l58Var.getClass();
-                gl.d3(new b48(l58Var, (byte) 5));
-                return;
-            default:
-                gl.d3(new cp7(l58Var, tLObject, (byte) 26));
-                return;
+    public final void h(float f) {
+        LaunchActivity launchActivity = LaunchActivity.H1;
+        if (launchActivity == null) {
+            return;
         }
+        et3 et3Var = launchActivity.y0;
+        et3Var.setScaleX(ol.S1(1.0f, 1.25f, f));
+        et3Var.setScaleY(ol.S1(1.0f, 1.25f, f));
+    }
+
+    @Override
+    public final void j() {
+        g48.a(this.k0);
+        LaunchActivity launchActivity = LaunchActivity.H1;
+        if (launchActivity == null) {
+            return;
+        }
+        et3 et3Var = launchActivity.y0;
+        et3Var.setScaleX(1.0f);
+        et3Var.setScaleY(1.0f);
     }
 }

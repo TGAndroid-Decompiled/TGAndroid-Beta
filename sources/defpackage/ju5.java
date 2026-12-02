@@ -1,20 +1,30 @@
 package defpackage;
-public final class ju5 implements i06 {
-    public static final ju5 a = new Object();
-    public static final gr8 b = new gr8("kotlin.Int", fr8.d);
+public final class ju5 implements d29, p7a {
+    public final Object a;
 
-    @Override
-    public final void b(m30 m30Var, Object obj) {
-        m30Var.d(((Number) obj).intValue());
+    public ju5(Object obj) {
+        this.a = obj;
+    }
+
+    public static ju5 a(Object obj) {
+        if (obj != null) {
+            return new ju5(obj);
+        }
+        h7d.j("instance cannot be null");
+        return null;
+    }
+
+    public final Object b() {
+        if (vpd.b == null) {
+            vpd.b = new Exception();
+        }
+        synchronized (vpd.a) {
+        }
+        throw new IllegalStateException("Must call PhenotypeContext.setContext() first");
     }
 
     @Override
-    public final Object c(qqf qqfVar) {
-        return Integer.valueOf(qqfVar.c());
-    }
-
-    @Override
-    public final mda d() {
-        return b;
+    public final Object mo11get() {
+        return this.a;
     }
 }

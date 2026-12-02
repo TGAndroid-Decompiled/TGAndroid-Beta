@@ -1,14 +1,8 @@
 package defpackage;
-public final class dp4 extends ey2 {
-    public jd9 a;
-    public bp4 b;
-    public Object c;
-    public int d;
+public interface dp4 {
+    void a(int i, int i2, int i3);
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.d |= Integer.MIN_VALUE;
-        return sse.b(null, this);
-    }
+    void b(int i, int i2, int i3);
+
+    int c(int i, int i2);
 }

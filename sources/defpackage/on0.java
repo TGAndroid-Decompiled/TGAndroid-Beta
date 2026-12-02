@@ -1,140 +1,180 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.res.Configuration;
-import java.util.HashSet;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-public final class on0 extends yx0 {
-    public static on0 k1;
-    public final ln0 h1;
-    public final p7a i1;
-    public boolean j1;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.scilab.forge.jlatexmath.ParseException;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.voip.CallAudioDevice;
+import org.webrtc.CallSessionFileRotatingLogSink;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.audio.JavaAudioDeviceModule;
+public final class on0 implements bv7, md, pic, pra, qra, j01, rsa, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, of9, lqa, xoc, zb9, km0, oj, ir5 {
+    public final byte a;
 
-    public on0(Activity activity, lo0 lo0Var, p7a p7aVar, atb atbVar, boolean z) {
-        super(1, atbVar, (Context) activity, true);
-        boolean z2;
-        boolean z3;
-        this.i1 = p7aVar;
-        this.u0 = false;
-        this.t0 = false;
-        this.R0 = false;
-        o0(0);
-        G();
-        if (yn2.h(etb.v0(etb.h5, this.H0)) > 0.699999988079071d) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        gl.m3(this, z2);
-        if (getContext().getResources().getConfiguration().orientation == 2) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        this.j1 = z3;
-        ln0 ln0Var = new ln0(this, getContext(), p7aVar, atbVar, lo0Var);
-        this.h1 = ln0Var;
-        ln0Var.setOverScrollMode(2);
-        ln0Var.setClipToPadding(false);
-        ln0Var.setAdapter(new mn0(lo0Var, p7aVar));
-        ln0Var.setPosition(0);
-        this.N = ln0Var;
-        lo0Var.k2 = new kn0(this, (byte) 0);
-        lo0Var.i2 = new t07(this, p7aVar, (byte) 9);
-        p7aVar.l2 = new nn0(this, lo0Var, atbVar);
-        p7aVar.j2 = new kn0(this, (byte) 1);
-        if (!z) {
-            fg7.s1(this.a).O1().T();
-        }
-        h31.a(this.c, new az((byte) 1));
+    public static RenderNode g(Object obj) {
+        return (RenderNode) obj;
     }
 
-    public static void y0(e eVar, atb atbVar, long j, TL_stories.PrepaidGiveaway prepaidGiveaway) {
-        e eVar2;
-        if (k1 != null) {
-            return;
-        }
-        boolean z = atbVar instanceof d73;
-        if (z) {
-            eVar2 = new cv0(eVar);
-        } else {
-            eVar2 = eVar;
-        }
-        on0 on0Var = new on0(eVar.getParentActivity(), new lo0(eVar2, j, prepaidGiveaway), new p7a(eVar2, j), eVar2.getResourceProvider(), z);
-        on0Var.show();
-        k1 = on0Var;
+    public static Shader.TileMode h() {
+        return Shader.TileMode.DECAL;
+    }
+
+    public static void j(String str) {
+        throw new ParseException(str);
     }
 
     @Override
-    public final boolean A() {
-        return false;
-    }
-
-    @Override
-    public final void F() {
-        super.F();
-        k1 = null;
-    }
-
-    @Override
-    public final void W(Configuration configuration) {
-        boolean z;
-        this.i1.W(configuration);
-        if (getContext().getResources().getConfiguration().orientation == 2) {
-            z = true;
-        } else {
-            z = false;
+    public final void E(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        Drawable t = imageReceiver.t();
+        if (t instanceof l79) {
+            l79 l79Var = (l79) t;
+            l79Var.K(0);
+            l79Var.stop();
+            l79Var.O(false, 0.0f);
         }
-        this.j1 = z;
     }
 
     @Override
-    public final void onBackPressed() {
-        String M0;
-        ln0 ln0Var = this.h1;
-        if (ln0Var.getCurrentPosition() > 0) {
-            p7a p7aVar = this.i1;
-            HashSet hashSet = p7aVar.V1;
-            int size = hashSet.size();
-            HashSet hashSet2 = p7aVar.W1;
-            if (size == hashSet2.size() && hashSet2.containsAll(hashSet) && hashSet.containsAll(hashSet2)) {
-                if (this.d) {
-                    gl.u1(p7aVar.b);
-                }
-                ln0Var.E(0);
+    public final void a(View view, RectF rectF) {
+        view.invalidate();
+    }
+
+    @Override
+    public final float b(RecyclerView recyclerView) {
+        return nqa.j(recyclerView);
+    }
+
+    @Override
+    public final String c(int i) {
+        return String.format("%02d", Integer.valueOf(i * 5));
+    }
+
+    @Override
+    public final void mo19call() {
+        throw null;
+    }
+
+    @Override
+    public final void d(Object obj, float f) {
+        ux0 ux0Var = (ux0) obj;
+        ux0Var.c = f;
+        ux0Var.f.invalidate();
+        ux0Var.Y.setAlpha(f);
+        ux0Var.J();
+        ux0Var.H();
+    }
+
+    @Override
+    public final void dispose(long j) {
+        CallSessionFileRotatingLogSink.lambda$dispose$0(j);
+    }
+
+    @Override
+    public final Boolean e(cec cecVar, View view, Integer num, Float f, Float f2) {
+        byte b = this.a;
+        return Boolean.FALSE;
+    }
+
+    @Override
+    public final float get(Object obj) {
+        return ((ux0) obj).c;
+    }
+
+    @Override
+    public final RecyclerView i(View view) {
+        return ((dk1) view).a;
+    }
+
+    @Override
+    public final void k(int i) {
+        if (i == 0) {
+            mka.z(3);
+        } else if (i == 1) {
+            mka.z(0);
+        } else if (i == 2) {
+            mka.z(1);
+        } else if (i == 3) {
+            mka.z(2);
+        }
+    }
+
+    @Override
+    public final int l(stb stbVar, boolean z) {
+        return Integer.MIN_VALUE;
+    }
+
+    @Override
+    public final void n(pd pdVar, int i) {
+        switch (this.a) {
+            case 1:
+                pdVar.dismiss();
                 return;
-            }
-            byte b = p7aVar.i2;
-            Context context = p7aVar.getContext();
-            atb atbVar = p7aVar.H0;
-            k7a k7aVar = new k7a(p7aVar, (byte) 0);
-            k7a k7aVar2 = new k7a(p7aVar, (byte) 6);
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, context);
-            String M02 = ue6.M0(2131743477, "UnsavedChanges");
-            hd hdVar = alertDialog$Builder.a;
-            hdVar.S = M02;
-            if (b != 1) {
-                if (b != 2) {
-                    if (b != 3) {
-                        M0 = "";
-                    } else {
-                        M0 = ue6.M0(2131753581, "BoostingApplyChangesCountries");
-                    }
-                } else {
-                    M0 = ue6.M0(2131753582, "BoostingApplyChangesChannels");
-                }
-            } else {
-                M0 = ue6.M0(2131753580, "BoostingApplyChangesUsers");
-            }
-            hdVar.U = M0;
-            alertDialog$Builder.j(ue6.M0(2131754201, "ApplyTheme"), new ng0(k7aVar, (byte) 4));
-            alertDialog$Builder.g(ue6.M0(2131751363, "Discard"), new ng0(k7aVar2, (byte) 5));
-            alertDialog$Builder.o();
-            return;
+            case 2:
+                pdVar.dismiss();
+                return;
+            case 6:
+                pdVar.dismiss();
+                return;
+            case 7:
+                pdVar.dismiss();
+                return;
+            case 14:
+                pdVar.dismiss();
+                return;
+            default:
+                pdVar.dismiss();
+                return;
         }
-        super.onBackPressed();
+    }
+
+    @Override
+    public final void onWebRtcAudioRecordSamplesReady(JavaAudioDeviceModule.AudioSamples audioSamples) {
+        CallAudioDevice.lambda$createJavaModule$0(audioSamples);
+    }
+
+    @Override
+    public final void q(RecyclerView recyclerView) {
+        dn9.d(recyclerView);
+    }
+
+    @Override
+    public final void y(int i, int i2, boolean z) {
+        switch (this.a) {
+            case 27:
+                MediaController.y().E0(1, i, z, false);
+                return;
+            default:
+                MediaController.y().E0(1, i, z, false);
+                return;
+        }
+    }
+
+    public on0(byte b) {
+        this.a = b;
+    }
+
+    public on0(Object obj, byte b) {
+        this.a = b;
+    }
+
+    @Override
+    public final void cancel() {
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void w(ImageReceiver imageReceiver) {
+    }
+
+    @Override
+    public final void H(int i, Drawable drawable) {
     }
 }

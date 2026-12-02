@@ -1,68 +1,83 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.messenger.a;
-public final class tk extends ClickableSpan {
+import android.util.Log;
+import java.io.File;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.concurrent.Callable;
+import org.chromium.support_lib_boundary.JsReplyProxyBoundaryInterface;
+import org.webrtc.TextureBufferImpl;
+import org.webrtc.VideoFrame;
+public final class tk implements Callable {
     public final byte a;
     public final Object b;
-    public final Object c;
-    public final Object d;
 
-    public tk(hd[] hdVarArr, Context context, String str) {
-        this.a = (byte) 2;
-        this.b = hdVarArr;
-        this.d = context;
-        this.c = str;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                hi0 hi0Var = (hi0) this.b;
-                if (hi0Var != null) {
-                    hi0Var.run();
-                }
-                y01.u(a.b, (String) this.c);
-                return;
-            case 1:
-                ((xl5) this.b).a((cx) this.c, (uqb) this.d);
-                return;
-            default:
-                hd hdVar = ((hd[]) this.b)[0];
-                if (hdVar != null) {
-                    hdVar.dismiss();
-                }
-                y01.u((Context) this.d, "https://t.me/" + ((String) this.c));
-                return;
-        }
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                textPaint.setColor(etb.v0(etb.Xc, (atb) this.d));
-                textPaint.setUnderlineText(false);
-                return;
-            case 1:
-            default:
-                super.updateDrawState(textPaint);
-                return;
-            case 2:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                return;
-        }
-    }
-
-    public tk(Object obj, Object obj2, Object obj3, byte b) {
+    public tk(Object obj, byte b) {
         this.a = b;
         this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    }
+
+    @Override
+    public final Object call() {
+        VideoFrame.I420Buffer lambda$toI420$1;
+        byte b = this.a;
+        boolean z = true;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    return (Boolean) ((yk) obj).run();
+                } catch (Exception e) {
+                    ve4.g(e, true);
+                    return Boolean.FALSE;
+                }
+            case 1:
+                u03 u03Var = (u03) ((zd1) obj).f;
+                u03Var.getClass();
+                o17.y();
+                n17 n17Var = u03Var.c;
+                String str = (String) n17Var.b;
+                if (!new File((File) ((zf4) n17Var.c).c, str).exists()) {
+                    if (u03Var.e() == null || !u03Var.j.c()) {
+                        z = false;
+                    }
+                } else {
+                    if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+                        Log.v("FirebaseCrashlytics", "Found previous crash marker.", null);
+                    }
+                    new File((File) ((zf4) n17Var.c).c, str).delete();
+                }
+                return Boolean.valueOf(z);
+            case 2:
+                return new zy5((JsReplyProxyBoundaryInterface) obj);
+            case 3:
+                gd1 gd1Var = (gd1) ((tp4) obj).c;
+                re3 re3Var = (re3) gd1Var.a;
+                oha ohaVar = (oha) gd1Var.c;
+                String str2 = re3Var.a;
+                o17.z();
+                try {
+                    HashMap c = re3.c(ohaVar);
+                    no3 no3Var = new no3(str2, c);
+                    no3Var.A("User-Agent", "Crashlytics Android SDK/20.1.1");
+                    no3Var.A("X-CRASHLYTICS-DEVELOPER-TOKEN", "470fa2b4ae81cd56ecbcda9735803434cec591fa");
+                    re3.b(no3Var, ohaVar);
+                    String concat = "Requesting settings from ".concat(str2);
+                    if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                        Log.d("FirebaseCrashlytics", concat, null);
+                    }
+                    String str3 = "Settings query params were: " + c;
+                    if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+                        Log.v("FirebaseCrashlytics", str3, null);
+                    }
+                    return re3Var.d(no3Var.s());
+                } catch (IOException e2) {
+                    Log.e("FirebaseCrashlytics", "Settings request failed.", e2);
+                    return null;
+                }
+            default:
+                lambda$toI420$1 = ((TextureBufferImpl) obj).lambda$toI420$1();
+                return lambda$toI420$1;
+        }
     }
 }

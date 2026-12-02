@@ -1,12 +1,8 @@
 package defpackage;
+public abstract class a6b {
+    public final int a;
 
-import android.graphics.Canvas;
-public final class a6b extends el1 {
-    @Override
-    public final void onDraw(Canvas canvas) {
-        if (getTranslationY() != 0.0f) {
-            canvas.drawColor(etb.w0(null, etb.d6, false));
-        }
-        super.onDraw(canvas);
+    public a6b(int i) {
+        this.a = i;
     }
 }

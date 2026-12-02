@@ -1,48 +1,39 @@
 package defpackage;
-public enum y0c extends x1c {
+public enum y0c extends q2c {
     public y0c() {
-        super("CommentEnd", 48);
+        super("ScriptDataDoubleEscapedDashDash", 30);
     }
 
     @Override
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        xyb xybVar = hzbVar.n;
-        char d = wk1Var.d();
-        w0c w0cVar = x1c.k0;
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        char d = jl1Var.d();
+        v0c v0cVar = q2c.S;
         if (d != 0) {
-            if (d != '!') {
-                if (d != '-') {
-                    szb szbVar = x1c.a;
+            if (d != '-') {
+                if (d != '<') {
                     if (d != '>') {
                         if (d != 65535) {
-                            hzbVar.m(this);
-                            StringBuilder sb = xybVar.e;
-                            sb.append("--");
-                            sb.append(d);
-                            hzbVar.c = w0cVar;
+                            a0cVar.f(d);
+                            a0cVar.c = v0cVar;
                             return;
                         }
-                        hzbVar.l(this);
-                        hzbVar.i();
-                        hzbVar.c = szbVar;
+                        a0cVar.l(this);
+                        a0cVar.c = q2c.a;
                         return;
                     }
-                    hzbVar.i();
-                    hzbVar.c = szbVar;
+                    a0cVar.f(d);
+                    a0cVar.c = q2c.f;
                     return;
                 }
-                hzbVar.m(this);
-                xybVar.e.append('-');
+                a0cVar.f(d);
+                a0cVar.c = q2c.V;
                 return;
             }
-            hzbVar.m(this);
-            hzbVar.c = x1c.n0;
+            a0cVar.f(d);
             return;
         }
-        hzbVar.m(this);
-        StringBuilder sb2 = xybVar.e;
-        sb2.append("--");
-        sb2.append((char) 65533);
-        hzbVar.c = w0cVar;
+        a0cVar.m(this);
+        a0cVar.f((char) 65533);
+        a0cVar.c = v0cVar;
     }
 }

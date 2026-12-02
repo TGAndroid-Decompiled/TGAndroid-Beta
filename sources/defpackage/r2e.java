@@ -1,32 +1,17 @@
 package defpackage;
+public final class r2e implements xv7 {
+    public static final r2e a = new Object();
 
-import java.util.Arrays;
-public final class r2e {
-    public final vff a;
-    public final Boolean b;
-    public final wmf c;
-
-    public r2e(nxd nxdVar) {
-        this.a = (vff) nxdVar.b;
-        this.b = (Boolean) nxdVar.c;
-        this.c = (wmf) nxdVar.d;
+    static {
+        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
         }
-        if (!(obj instanceof r2e)) {
-            return false;
-        }
-        r2e r2eVar = (r2e) obj;
-        if (s0f.a(this.a, r2eVar.a) && s0f.a(this.b, r2eVar.b) && s0f.a(null, null) && s0f.a(this.c, r2eVar.c)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        throw new ClassCastException();
     }
 }

@@ -1,182 +1,79 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Message;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-public final class m25 extends Handler {
-    public final ArrayList a = new ArrayList();
-    public final ArrayList b = new ArrayList();
-    public final p25 c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import java.lang.reflect.Array;
+public abstract class m25 {
+    public static final Paint a;
+    public static final LinearGradient b;
+    public static final Matrix c;
+    public static final RectF d;
+    public static int e;
+    public static int f;
+    public static final ColorFilter[][] g;
 
-    public m25(p25 p25Var) {
-        this.c = p25Var;
+    static {
+        Paint paint = new Paint(1);
+        a = paint;
+        Paint paint2 = new Paint(1);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, 16777215, -1, tileMode);
+        b = linearGradient;
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{-637534209, 872415231, 234881023, 654311423}, new float[]{0.0f, 0.4f, 0.75f, 1.0f}, tileMode);
+        c = new Matrix();
+        d = new RectF();
+        paint.setShader(linearGradient);
+        paint2.setShader(linearGradient2);
+        paint2.setStyle(Paint.Style.STROKE);
+        e = -16733772;
+        f = -14774554;
+        g = (ColorFilter[][]) Array.newInstance(ColorFilter.class, 2, 49);
     }
 
-    public static void a(iz6 iz6Var, int i, Object obj, int i2) {
-        mz6 mz6Var;
-        mz6 mz6Var2;
-        boolean z;
-        oz6 oz6Var = iz6Var.a;
-        hz6 hz6Var = iz6Var.b;
-        int i3 = 65280 & i;
-        if (i3 != 256) {
-            if (i3 != 512) {
-                if (i3 == 768 && i == 769) {
-                    hz6Var.l((qz6) obj);
-                    return;
-                }
-                return;
-            }
-            lz6 lz6Var = (lz6) obj;
-            switch (i) {
-                case 513:
-                    hz6Var.a();
-                    return;
-                case 514:
-                    hz6Var.c();
-                    return;
-                case 515:
-                    hz6Var.b();
-                    return;
-                default:
-                    return;
-            }
+    public static void a(Canvas canvas, float f2, float f3, float f4, float f5, float f6, boolean z, float f7, float f8) {
+        float f9;
+        int f10;
+        if (f7 <= 0.01f) {
+            return;
         }
-        if (i != 264 && i != 262) {
-            mz6Var = (mz6) obj;
-        } else {
-            mz6Var = (mz6) ((b28) obj).b;
-        }
-        if (i != 264 && i != 262) {
-            mz6Var2 = null;
-        } else {
-            mz6Var2 = (mz6) ((b28) obj).a;
-        }
-        if (mz6Var != null) {
-            boolean z2 = true;
-            if ((iz6Var.d & 2) == 0 && !mz6Var.h(iz6Var.c)) {
-                qz6 qz6Var = oz6.c().u;
-                if (qz6Var == null) {
-                    z = false;
-                } else {
-                    z = qz6Var.d;
-                }
-                z2 = (z && mz6Var.d() && i == 262 && i2 == 3 && mz6Var2 != null) ? true ^ mz6Var2.d() : false;
-            }
-            if (z2) {
-                switch (i) {
-                    case 257:
-                        hz6Var.d(mz6Var);
-                        return;
-                    case 258:
-                        hz6Var.f(mz6Var);
-                        return;
-                    case 259:
-                        hz6Var.e(mz6Var);
-                        return;
-                    case 260:
-                        hz6Var.k(mz6Var);
-                        return;
-                    case 261:
-                        hz6Var.getClass();
-                        return;
-                    case 262:
-                        hz6Var.h(oz6Var, mz6Var, i2);
-                        return;
-                    case 263:
-                        hz6Var.j(oz6Var, mz6Var, i2);
-                        return;
-                    case 264:
-                        hz6Var.h(oz6Var, mz6Var, i2);
-                        return;
-                    default:
-                        return;
-                }
-            }
-        }
-    }
-
-    public final void b(int i, Object obj) {
-        obtainMessage(i, obj).sendToTarget();
-    }
-
-    @Override
-    public final void handleMessage(Message message) {
-        int q;
-        ArrayList arrayList = this.a;
-        p25 p25Var = this.c;
-        ArrayList arrayList2 = p25Var.i;
-        ak8 ak8Var = p25Var.s;
-        int i = message.what;
-        Object obj = message.obj;
-        int i2 = message.arg1;
-        if (i == 259 && p25Var.e().c.equals(((mz6) obj).c)) {
-            p25Var.o(true);
-        }
-        int i3 = 0;
-        ArrayList arrayList3 = this.b;
-        if (i != 262) {
-            if (i != 264) {
-                switch (i) {
-                    case 257:
-                        ak8Var.v((mz6) obj);
-                        break;
-                    case 258:
-                        ak8Var.w((mz6) obj);
-                        break;
-                    case 259:
-                        mz6 mz6Var = (mz6) obj;
-                        ak8Var.getClass();
-                        if (mz6Var.c() != ak8Var && (q = ak8Var.q(mz6Var)) >= 0) {
-                            ak8Var.C((zj8) ak8Var.I.get(q));
-                            break;
-                        }
-                        break;
-                }
+        int round = Math.round(((((float) Math.sin(((SystemClock.uptimeMillis() / 1000.0d) * 0.9d) + 1.3d)) * 0.5f) + 0.5f) * 48.0f);
+        ColorFilter[][] colorFilterArr = g;
+        ColorFilter colorFilter = colorFilterArr[z ? 1 : 0][round];
+        if (colorFilter == null) {
+            float f11 = round / 48.0f;
+            if (z) {
+                f10 = gp3.e(lo2.f(f11, -14717953, -7447553));
             } else {
-                mz6 mz6Var2 = (mz6) ((b28) obj).b;
-                arrayList3.add(mz6Var2);
-                ak8Var.v(mz6Var2);
-                ak8Var.x(mz6Var2);
+                f10 = lo2.f(f11, e, f);
             }
+            ColorFilter[] colorFilterArr2 = colorFilterArr[z ? 1 : 0];
+            colorFilter = new PorterDuffColorFilter(f10, PorterDuff.Mode.SRC_IN);
+            colorFilterArr2[round] = colorFilter;
+        }
+        Paint paint = a;
+        paint.setColorFilter(colorFilter);
+        float f12 = f5 - f3;
+        Matrix matrix = c;
+        matrix.setScale(1.0f, 0.65f * f12);
+        matrix.postTranslate(0.0f, (f12 * 0.35f) + f3);
+        b.setLocalMatrix(matrix);
+        float f13 = f7 * 255.0f;
+        if (z) {
+            f9 = 0.26f;
         } else {
-            mz6 mz6Var3 = (mz6) ((b28) obj).b;
-            ak8Var.x(mz6Var3);
-            if (p25Var.v != null && mz6Var3.d()) {
-                int size = arrayList3.size();
-                int i4 = 0;
-                while (i4 < size) {
-                    Object obj2 = arrayList3.get(i4);
-                    i4++;
-                    ak8Var.w((mz6) obj2);
-                }
-                arrayList3.clear();
-            }
+            f9 = 0.2f;
         }
-        try {
-            int size2 = arrayList2.size();
-            while (true) {
-                size2--;
-                if (size2 >= 0) {
-                    oz6 oz6Var = (oz6) ((WeakReference) arrayList2.get(size2)).get();
-                    if (oz6Var == null) {
-                        arrayList2.remove(size2);
-                    } else {
-                        arrayList.addAll(oz6Var.b);
-                    }
-                } else {
-                    int size3 = arrayList.size();
-                    while (i3 < size3) {
-                        Object obj3 = arrayList.get(i3);
-                        i3++;
-                        a((iz6) obj3, i, obj, i2);
-                    }
-                    return;
-                }
-            }
-        } finally {
-            arrayList.clear();
-        }
+        paint.setAlpha((int) (Math.min(1.0f, (f8 * 0.11f) + f9) * f13));
+        RectF rectF = d;
+        rectF.set(f2, f3, f4, f5);
+        canvas.drawRoundRect(rectF, f6, f6, paint);
     }
 }

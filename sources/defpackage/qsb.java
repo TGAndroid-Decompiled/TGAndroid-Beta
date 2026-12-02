@@ -1,36 +1,57 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class qsb extends Drawable {
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+public final class qsb extends MetricAffectingSpan {
     public final int a;
-    public final int b;
+    public final psb b;
 
-    public qsb(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public qsb(psb psbVar, int i) {
+        this.b = psbVar;
+        if (i > 0) {
+            this.a = i;
+        }
+    }
+
+    public final void a(TextPaint textPaint) {
+        psb psbVar = this.b;
+        if (b0e.a(psbVar.a, 49152)) {
+            float textSize = textPaint.getTextSize();
+            textPaint.setTextSize(0.75f * textSize);
+            if (b0e.a(psbVar.a, 32768)) {
+                textPaint.baselineShift -= (int) (textSize * 0.35f);
+            } else if (b0e.a(psbVar.a, 16384)) {
+                textPaint.baselineShift += (int) (textSize * 0.12f);
+            }
+        }
+    }
+
+    public final boolean b() {
+        if ((this.b.a & 256) > 0) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
+    public final void updateDrawState(TextPaint textPaint) {
         int i = this.a;
-        int i2 = this.b;
-        canvas.drawCircle((bounds.centerX() - i) + i2, bounds.centerY(), (Math.max(bounds.width(), bounds.height()) / 2) + i + i2, etb.z);
+        if (i != 0) {
+            textPaint.setTextSize(i);
+        }
+        a(textPaint);
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        this.b.a(textPaint);
     }
 
     @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void updateMeasureState(TextPaint textPaint) {
+        int i = this.a;
+        if (i != 0) {
+            textPaint.setTextSize(i);
+        }
+        a(textPaint);
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        this.b.a(textPaint);
     }
 }

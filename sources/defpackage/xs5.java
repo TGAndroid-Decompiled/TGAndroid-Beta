@@ -1,29 +1,31 @@
 package defpackage;
-public final class xs5 implements Runnable {
-    public final byte a;
-    public final at5 b;
 
-    public xs5(at5 at5Var, byte b) {
-        this.a = b;
-        this.b = at5Var;
-    }
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+public final class xs5 extends FrameLayout {
+    public View a;
+    public TextView b;
+    public o79 c;
+    public LinearLayout d;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        at5 at5Var = this.b;
-        switch (b) {
-            case 0:
-                h11 h11Var = at5Var.A;
-                if (h11Var != null) {
-                    at5Var.a.g(h11Var);
-                    at5Var.A = null;
-                    return;
-                }
-                return;
-            default:
-                at5Var.a(null, true, null);
-                return;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(80.0f), 1073741824));
+    }
+
+    public void setGravity(int i) {
+        this.b.setGravity(i);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        TextView textView = this.b;
+        vub.q(textView);
+        textView.setTextColor(i);
     }
 }

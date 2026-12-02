@@ -1,7 +1,11 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.HashSet;
-public abstract class ao {
-    public static final HashSet a = new HashSet(Arrays.asList(w4d.a.R0()));
+import java.util.ArrayList;
+public final class ao {
+    public static final ThreadLocal f = new ThreadLocal();
+    public o17 d;
+    public final lra a = new lra(0);
+    public final ArrayList b = new ArrayList();
+    public final uu2 c = new uu2(this);
+    public boolean e = false;
 }

@@ -1,8 +1,6 @@
 package defpackage;
+public interface ajc {
+    ajc b(String str);
 
-import j$.util.DesugarCollections;
-import java.util.Map;
-import java.util.WeakHashMap;
-public abstract class ajc {
-    public static final Map a = DesugarCollections.synchronizedMap(new WeakHashMap());
+    ajc c(boolean z);
 }

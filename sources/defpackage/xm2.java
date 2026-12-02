@@ -1,12 +1,15 @@
 package defpackage;
+public final class xm2 implements Runnable {
+    public final byte a;
+    public final bn2 b;
 
-import java.util.Collection;
-public abstract class xm2 extends wm2 {
-    public static int c(Iterable iterable, int i) {
-        iterable.getClass();
-        if (iterable instanceof Collection) {
-            return ((Collection) iterable).size();
-        }
-        return i;
+    public xm2(bn2 bn2Var, byte b) {
+        this.a = b;
+        this.b = bn2Var;
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xm2.run():void");
     }
 }

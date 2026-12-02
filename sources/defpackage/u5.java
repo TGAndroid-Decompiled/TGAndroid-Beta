@@ -21,7 +21,7 @@ public final class u5 extends r6 {
             aVar.O0.set(0, 0, getMeasuredWidth(), getMeasuredHeight());
             paint.setColor(aVar.x);
             canvas2 = canvas;
-            aVar.L0.H(canvas2, 0.0f, aVar.O0, paint, true);
+            aVar.L0.I(canvas2, 0.0f, aVar.O0, paint, true);
         } else {
             canvas2 = canvas;
         }
@@ -31,18 +31,18 @@ public final class u5 extends r6 {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        wra wraVar = this.h.L0;
-        if (wraVar != null) {
-            wraVar.P.add(this);
+        psa psaVar = this.h.L0;
+        if (psaVar != null) {
+            psaVar.R.add(this);
         }
     }
 
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        wra wraVar = this.h.L0;
-        if (wraVar != null) {
-            wraVar.P.remove(this);
+        psa psaVar = this.h.L0;
+        if (psaVar != null) {
+            psaVar.R.remove(this);
         }
     }
 

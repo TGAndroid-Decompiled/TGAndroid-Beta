@@ -1,53 +1,98 @@
 package defpackage;
 
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import java.util.Random;
 public final class nj2 {
-    public final HashMap a = new HashMap();
-    public final HashMap b;
+    public float g;
+    public float j;
+    private Path a = new Path();
+    public final float[] b = new float[4];
+    public final float[] c = new float[4];
+    public final Matrix d = new Matrix();
+    public final Random h = new Random();
+    public final byte f = 6;
+    public final float e = (float) (Math.tan(0.2617993877991494d) * 1.3333333333333333d);
+    public final float[] i = new float[6];
 
-    public nj2(HashMap hashMap) {
-        this.b = hashMap;
-        for (Map.Entry entry : hashMap.entrySet()) {
-            a66 a66Var = (a66) entry.getValue();
-            List list = (List) this.a.get(a66Var);
-            if (list == null) {
-                list = new ArrayList();
-                this.a.put(a66Var, list);
-            }
-            list.add((oj2) entry.getKey());
+    public nj2() {
+        for (int i = 0; i < this.f; i++) {
+            this.i[i] = (this.h.nextInt() % 100) / 100.0f;
         }
     }
 
-    public static void a(List list, k66 k66Var, a66 a66Var, Object obj) {
-        if (list != null) {
-            for (int size = list.size() - 1; size >= 0; size--) {
-                oj2 oj2Var = (oj2) list.get(size);
-                Method method = oj2Var.b;
-                try {
-                    byte b = oj2Var.a;
-                    if (b != 0) {
-                        if (b != 1) {
-                            if (b == 2) {
-                                method.invoke(obj, k66Var, a66Var);
-                            }
-                        } else {
-                            method.invoke(obj, k66Var);
-                        }
-                    } else {
-                        method.invoke(obj, null);
-                    }
-                } catch (IllegalAccessException e) {
-                    rmb.h(e);
-                    return;
-                } catch (InvocationTargetException e2) {
-                    nic.g("Failed to call observer method", e2.getCause());
-                    return;
+    public final void a(float f, float f2, Canvas canvas, Paint paint) {
+        float f3;
+        int i;
+        float f4;
+        float f5 = this.g;
+        float f6 = (f5 - 0.0f) - 0.0f;
+        float f7 = f5 + 0.0f + 0.0f;
+        float max = Math.max(f6, f7);
+        float f8 = this.e;
+        float f9 = max * f8 * 1.0f;
+        this.a.reset();
+        byte b = 0;
+        while (true) {
+            byte b2 = this.f;
+            if (b < b2) {
+                Matrix matrix = this.d;
+                matrix.reset();
+                float f10 = 360.0f / b2;
+                matrix.setRotate(b * f10, f, f2);
+                if (b % 2 == 0) {
+                    f3 = f6;
+                } else {
+                    f3 = f7;
                 }
+                float f11 = this.j;
+                float[] fArr = this.i;
+                float f12 = (fArr[b] * f11) + f3;
+                float[] fArr2 = this.b;
+                fArr2[0] = f;
+                float f13 = f2 - f12;
+                fArr2[1] = f13;
+                float f14 = f7;
+                fArr2[2] = z00.x(f11, fArr[b], f8, f + f9);
+                fArr2[3] = f13;
+                matrix.mapPoints(fArr2);
+                int i2 = b + 1;
+                if (i2 >= b2) {
+                    i = 0;
+                } else {
+                    i = i2;
+                }
+                if (i % 2 == 0) {
+                    f4 = f6;
+                } else {
+                    f4 = f14;
+                }
+                float f15 = this.j;
+                float[] fArr3 = this.c;
+                fArr3[0] = f;
+                float f16 = f2 - ((fArr[i] * f15) + f4);
+                fArr3[1] = f16;
+                float f17 = f6;
+                fArr3[2] = z00.x(f15, fArr[i], f8, f - f9);
+                fArr3[3] = f16;
+                matrix.reset();
+                matrix.setRotate(f10 * i, f, f2);
+                matrix.mapPoints(fArr3);
+                if (b == 0) {
+                    this.a.moveTo(fArr2[0], fArr2[1]);
+                }
+                this.a.cubicTo(fArr2[2], fArr2[3], fArr3[2], fArr3[3], fArr3[0], fArr3[1]);
+                b = i2;
+                f7 = f14;
+                f6 = f17;
+            } else {
+                canvas.save();
+                canvas.rotate(0.0f, f, f2);
+                canvas.drawPath(this.a, paint);
+                canvas.restore();
+                return;
             }
         }
     }

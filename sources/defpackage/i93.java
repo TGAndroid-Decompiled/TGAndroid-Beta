@@ -1,21 +1,36 @@
 package defpackage;
-public final class i93 extends ey2 {
-    public Object a;
-    public u93 b;
-    public yq2 c;
-    public Object d;
-    public final u93 e;
-    public int f;
 
-    public i93(u93 u93Var, ey2 ey2Var) {
-        super(ey2Var);
-        this.e = u93Var;
+import android.content.Context;
+import android.net.Uri;
+public final class i93 implements vk0 {
+    public static final ilb d = j6f.a(new i50((byte) 1));
+    public final fl7 a;
+    public final n17 b;
+    public final int c;
+
+    public i93(ld ldVar) {
+        this.b = new n17((Context) ldVar.c, (byte) 20);
+        fl7 fl7Var = (fl7) d.get();
+        fl7Var.getClass();
+        this.a = fl7Var;
+        this.c = ldVar.b;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= Integer.MIN_VALUE;
-        return this.e.d(null, this);
+    public final vb6 F(kx6 kx6Var) {
+        byte[] bArr = kx6Var.k;
+        if (bArr != null) {
+            return O(bArr);
+        }
+        Uri uri = kx6Var.n;
+        if (uri != null) {
+            return this.a.a(new h93(this, uri, (byte) 1));
+        }
+        return null;
+    }
+
+    @Override
+    public final vb6 O(byte[] bArr) {
+        return this.a.a(new h93(this, bArr, (byte) 0));
     }
 }

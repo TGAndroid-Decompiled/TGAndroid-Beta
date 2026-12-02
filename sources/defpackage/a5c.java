@@ -1,24 +1,24 @@
 package defpackage;
 
+import android.content.Context;
 import org.telegram.tgnet.TLRPC;
-public final class a5c implements rz8 {
-    public final TLRPC.TL_forumTopic a;
-    public final b5c b;
+import org.telegram.ui.ActionBar.e;
+public final class a5c extends hx5 {
+    public final long q2;
+    public final c5c r2;
 
-    public a5c(b5c b5cVar, TLRPC.TL_forumTopic tL_forumTopic) {
-        this.b = b5cVar;
-        this.a = tL_forumTopic;
+    public a5c(c5c c5cVar, Context context, int i, am6 am6Var, long j, e eVar, long j2) {
+        super(context, i, am6Var, j, eVar, null);
+        this.r2 = c5cVar;
+        this.q2 = j2;
     }
 
     @Override
-    public final void m() {
-        e5c e5cVar = this.b.a;
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        e5cVar.Z(tL_forumTopic.id);
-        gl.e3(new pdb(this, tL_forumTopic, (byte) 23), 300L);
-    }
-
-    @Override
-    public final void e(du7 du7Var) {
+    public final boolean H0() {
+        TLRPC.Chat M0 = this.r2.b.getMessagesController().M0(Long.valueOf(this.q2));
+        if (M0 != null && ne2.y(3, M0)) {
+            return true;
+        }
+        return false;
     }
 }

@@ -1,26 +1,45 @@
 package defpackage;
+public abstract class ojc extends njc {
+    public q68[] a;
+    public String b;
+    public int c;
 
-import org.telegram.messenger.voip.VideoCapturerDevice;
-public final class ojc implements Runnable {
-    public final byte a;
-    public final VideoCapturerDevice b;
-
-    public ojc(VideoCapturerDevice videoCapturerDevice, byte b) {
-        this.a = b;
-        this.b = videoCapturerDevice;
+    public ojc(ojc ojcVar) {
+        this.a = null;
+        this.c = 0;
+        this.b = ojcVar.b;
+        this.a = e2f.e(ojcVar.a);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        VideoCapturerDevice videoCapturerDevice = this.b;
-        switch (b) {
-            case 0:
-                videoCapturerDevice.lambda$onDestroy$8();
-                return;
-            default:
-                videoCapturerDevice.lambda$onDestroy$9();
-                return;
+    public q68[] getPathData() {
+        return this.a;
+    }
+
+    public String getPathName() {
+        return this.b;
+    }
+
+    public void setPathData(q68[] q68VarArr) {
+        if (!e2f.a(this.a, q68VarArr)) {
+            this.a = e2f.e(q68VarArr);
+            return;
         }
+        q68[] q68VarArr2 = this.a;
+        for (int i = 0; i < q68VarArr.length; i++) {
+            q68VarArr2[i].a = q68VarArr[i].a;
+            int i2 = 0;
+            while (true) {
+                float[] fArr = q68VarArr[i].b;
+                if (i2 < fArr.length) {
+                    q68VarArr2[i].b[i2] = fArr[i2];
+                    i2++;
+                }
+            }
+        }
+    }
+
+    public ojc() {
+        this.a = null;
+        this.c = 0;
     }
 }

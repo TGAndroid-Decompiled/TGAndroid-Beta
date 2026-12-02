@@ -1,46 +1,29 @@
 package defpackage;
+public final class vr7 implements Runnable {
+    public final byte a;
+    public final es7 b;
 
-import android.app.Notification;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.os.Build;
-import androidx.core.graphics.drawable.IconCompat;
-public final class vr7 extends ks7 {
-    public IconCompat e;
-    public IconCompat f;
-    public boolean g;
-
-    @Override
-    public final void b(c41 c41Var) {
-        Context context = (Context) c41Var.b;
-        Notification.BigPictureStyle bigContentTitle = new Notification.BigPictureStyle((Notification.Builder) c41Var.c).setBigContentTitle(this.b);
-        IconCompat iconCompat = this.e;
-        if (iconCompat != null) {
-            if (Build.VERSION.SDK_INT >= 31) {
-                ur7.a(bigContentTitle, lve.a(iconCompat, context));
-            } else if (iconCompat.i() == 1) {
-                bigContentTitle = bigContentTitle.bigPicture(this.e.f());
-            }
-        }
-        if (this.g) {
-            IconCompat iconCompat2 = this.f;
-            if (iconCompat2 == null) {
-                bigContentTitle.bigLargeIcon((Bitmap) null);
-            } else {
-                tr7.a(bigContentTitle, lve.a(iconCompat2, context));
-            }
-        }
-        if (this.d) {
-            bigContentTitle.setSummaryText(this.c);
-        }
-        if (Build.VERSION.SDK_INT >= 31) {
-            ur7.c(bigContentTitle, false);
-            ur7.b(bigContentTitle, null);
-        }
+    public vr7(es7 es7Var, byte b) {
+        this.a = b;
+        this.b = es7Var;
     }
 
     @Override
-    public final String c() {
-        return "androidx.core.app.NotificationCompat$BigPictureStyle";
+    public final void run() {
+        byte b = this.a;
+        es7 es7Var = this.b;
+        switch (b) {
+            case 0:
+            case 2:
+                es7Var.c();
+                return;
+            case 1:
+                es7Var.getClass();
+                es7Var.i = new vr7(es7Var, (byte) 2);
+                return;
+            default:
+                es7Var.o();
+                return;
+        }
     }
 }

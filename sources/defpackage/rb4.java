@@ -1,52 +1,25 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.TextPaint;
-import android.text.style.LeadingMarginSpan;
-import android.text.style.LineHeightSpan;
-import android.text.style.MetricAffectingSpan;
-public final class rb4 extends MetricAffectingSpan implements LeadingMarginSpan, LineHeightSpan {
-    public final float a;
+import android.text.TextUtils;
+public final class rb4 {
+    public boolean a = true;
+    public byte b = 0;
+    public String c = "Ad";
+    public boolean d = true;
 
-    public rb4(float f) {
-        this.a = f;
-    }
-
-    @Override
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        if (charSequence instanceof Spanned) {
-            Spanned spanned = (Spanned) charSequence;
-            if (i <= spanned.getSpanStart(this)) {
-                fontMetricsInt.ascent -= gl.M(10.0f);
-                fontMetricsInt.top -= gl.M(10.0f);
+    public final boolean equals(Object obj) {
+        if (obj instanceof rb4) {
+            rb4 rb4Var = (rb4) obj;
+            if (this.a == rb4Var.a && this.b == rb4Var.b && this.d == rb4Var.d && TextUtils.equals(this.c, rb4Var.c)) {
+                return true;
             }
-            if (i2 >= spanned.getSpanEnd(this)) {
-                fontMetricsInt.descent = gl.M(10.0f) + fontMetricsInt.descent;
-                fontMetricsInt.bottom = gl.M(10.0f) + fontMetricsInt.bottom;
-            }
+            return false;
         }
+        return false;
     }
 
-    @Override
-    public final int getLeadingMargin(boolean z) {
-        return gl.M(2.0f);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setTextSize(this.a);
-    }
-
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTextSize(this.a);
-        textPaint.setTextScaleX(1.0f);
-    }
-
-    @Override
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
+    public final int hashCode() {
+        int i = this.b * 7;
+        return this.c.hashCode() + i + ((this.a ? 1 : 0) * 31) + (this.d ? 1 : 0) + 2;
     }
 }

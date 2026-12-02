@@ -1,8 +1,36 @@
 package defpackage;
-public abstract class yqd {
-    public static final int a = 0;
 
-    static {
-        yqd.class.getClassLoader();
+import java.io.Serializable;
+import java.util.Comparator;
+public final class yqd extends uwd implements Serializable {
+    public final Comparator a;
+
+    public yqd(Comparator comparator) {
+        comparator.getClass();
+        this.a = comparator;
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof yqd) {
+            return this.a.equals(((yqd) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

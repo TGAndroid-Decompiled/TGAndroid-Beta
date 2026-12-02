@@ -1,35 +1,68 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class ma8 implements Runnable {
-    public final byte a;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout b;
-    public final int c;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class ma8 extends zja {
+    public final ob8 Q2;
 
-    public ma8(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int i, byte b) {
-        this.a = b;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.c = i;
+    public ma8(ob8 ob8Var, Context context, String str, String str2, boolean z, nv0 nv0Var) {
+        super(context, null, null, str, null, false, str2, null, false, false, z, null, nv0Var);
+        this.Q2 = ob8Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
-        switch (b) {
-            case 0:
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
-                    return;
-                }
-                return;
-            default:
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
-                    return;
-                }
-                return;
+    public final void E() {
+        super.E();
+        this.Q2.T2 = null;
+    }
+
+    @Override
+    public final void G0(am6 am6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        String str;
+        if (!z) {
+            return;
         }
+        ob8 ob8Var = this.Q2;
+        b41 b41Var = new b41(ob8Var.W0, this.H0);
+        if (am6Var.m() == 1) {
+            long j = am6Var.j(0);
+            if (j == ygc.h(this.a).n) {
+                t31 G = b41Var.G(2131624187, 5000, ol.T2(pf6.a0(null, null, 2131744103, new Object[0])));
+                G.s = false;
+                G.j();
+            } else {
+                int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+                int i3 = this.a;
+                if (i2 < 0) {
+                    TLRPC.Chat M0 = zg7.s1(i3).M0(Long.valueOf(-j));
+                    if (tL_forumTopic != null) {
+                        str = tL_forumTopic.title;
+                    } else {
+                        str = M0.title;
+                    }
+                    t31 G2 = b41Var.G(2131624029, 5000, ol.T2(pf6.a0(null, null, 2131744116, str)));
+                    G2.s = false;
+                    G2.j();
+                } else {
+                    t31 G3 = b41Var.G(2131624029, 5000, ol.T2(pf6.a0(null, null, 2131744116, zg7.s1(i3).X1(Long.valueOf(j)).first_name)));
+                    G3.s = false;
+                    G3.j();
+                }
+            }
+        } else {
+            t31 Q = b41Var.Q(2131624029, 36, ol.T2(pf6.G(am6Var.m(), "StorySharedToManyChats", Integer.valueOf(am6Var.m()))));
+            Q.s = false;
+            Q.j();
+        }
+        try {
+            ob8Var.performHapticFeedback(3);
+        } catch (Exception unused) {
+        }
+    }
+
+    @Override
+    public final void H0(View view) {
+        this.Q2.d1();
     }
 }

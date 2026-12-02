@@ -1,35 +1,31 @@
 package defpackage;
-public enum h1c extends x1c {
+public enum h1c extends q2c {
     public h1c() {
-        super("DoctypePublicIdentifier_doubleQuoted", 56);
+        super("Rcdata", 2);
     }
 
     @Override
-    public final void c(hzb hzbVar, wk1 wk1Var) {
-        yyb yybVar = hzbVar.m;
-        char d = wk1Var.d();
-        if (d != 0) {
-            if (d != '\"') {
-                szb szbVar = x1c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        yybVar.f.append(d);
+    public final void c(a0c a0cVar, jl1 jl1Var) {
+        char i = jl1Var.i();
+        if (i != 0) {
+            if (i != '&') {
+                if (i != '<') {
+                    if (i != 65535) {
+                        a0cVar.h(jl1Var.g('&', '<', 0));
+                        return;
+                    } else {
+                        a0cVar.g(new szb());
                         return;
                     }
-                    hzbVar.l(this);
-                    hzbVar.j();
-                    hzbVar.c = szbVar;
-                    return;
                 }
-                hzbVar.m(this);
-                hzbVar.j();
-                hzbVar.c = szbVar;
+                a0cVar.a(q2c.s);
                 return;
             }
-            hzbVar.c = x1c.w0;
+            a0cVar.a(q2c.d);
             return;
         }
-        hzbVar.m(this);
-        yybVar.f.append((char) 65533);
+        a0cVar.m(this);
+        jl1Var.a();
+        a0cVar.f((char) 65533);
     }
 }

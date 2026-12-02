@@ -1,137 +1,112 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class cja extends tb9 {
-    public final Context c;
-    public final ArrayList d = new ArrayList();
-    public final fl6 e = new fl6();
-    public final jja f;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import android.widget.FrameLayout;
+public final class cja extends FrameLayout {
+    public final byte a;
+    public final zja b;
 
-    public cja(jja jjaVar, Context context) {
-        this.f = jjaVar;
-        this.c = context;
-        E();
+    public cja(zja zjaVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = zjaVar;
     }
 
     @Override
-    public final boolean D(zc9 zc9Var) {
-        if (zc9Var.f != 1) {
-            return true;
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                zja zjaVar = this.b;
+                gm0 gm0Var = zjaVar.N2;
+                gm0Var.setBounds(0, (int) zjaVar.l2, getMeasuredWidth(), getMeasuredHeight());
+                gm0Var.draw(canvas);
+                canvas.save();
+                canvas.clipRect(0.0f, zjaVar.l2, getMeasuredWidth(), getMeasuredHeight());
+                super.dispatchDraw(canvas);
+                canvas.restore();
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
         }
-        return false;
     }
 
-    public final void E() {
-        TLRPC.TL_chatAdminRights tL_chatAdminRights;
-        ArrayList arrayList = this.d;
-        arrayList.clear();
-        fl6 fl6Var = this.e;
-        fl6Var.b();
-        jja jjaVar = this.f;
-        long j = dgc.h(jjaVar.a).n;
-        if (jjaVar.Q1) {
-            TLRPC.Dialog dialog = new TLRPC.Dialog();
-            dialog.id = Long.MAX_VALUE;
-            arrayList.add(dialog);
-            fl6Var.k(dialog.id, dialog);
-        }
-        if (!fg7.s1(jjaVar.a).E.isEmpty()) {
-            TLRPC.Dialog dialog2 = (TLRPC.Dialog) fg7.s1(jjaVar.a).E.get(0);
-            arrayList.add(dialog2);
-            fl6Var.k(dialog2.id, dialog2);
-        }
-        ArrayList arrayList2 = new ArrayList();
-        ArrayList arrayList3 = fg7.s1(jjaVar.a).y;
-        for (int i = 0; i < arrayList3.size(); i++) {
-            TLRPC.Dialog dialog3 = (TLRPC.Dialog) arrayList3.get(i);
-            if (dialog3 instanceof TLRPC.TL_dialog) {
-                long j2 = dialog3.id;
-                if (j2 != j && !bh3.B(j2)) {
-                    if (bh3.D(dialog3.id)) {
-                        if (dialog3.folder_id == 1) {
-                            arrayList2.add(dialog3);
-                        } else {
-                            arrayList.add(dialog3);
-                        }
-                        fl6Var.k(dialog3.id, dialog3);
-                    } else {
-                        TLRPC.Chat M0 = fg7.s1(jjaVar.a).M0(Long.valueOf(-dialog3.id));
-                        if (M0 != null && !ae2.r0(M0) && ((!M0.gigagroup || ae2.N(M0)) && (!ae2.T(M0) || M0.creator || (((tL_chatAdminRights = M0.admin_rights) != null && tL_chatAdminRights.post_messages) || M0.megagroup)))) {
-                            if (dialog3.folder_id == 1) {
-                                arrayList2.add(dialog3);
-                            } else {
-                                arrayList.add(dialog3);
-                            }
-                            fl6Var.k(dialog3.id, dialog3);
-                        }
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                zja zjaVar = this.b;
+                cja cjaVar = zjaVar.i1;
+                float f = zjaVar.m2;
+                if (f != 0.0f && f != cjaVar.getTop() + zjaVar.m2) {
+                    ValueAnimator valueAnimator = zjaVar.n2;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
                     }
+                    float top = zjaVar.m2 - (cjaVar.getTop() + zjaVar.l2);
+                    zjaVar.l2 = top;
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(top, 0.0f);
+                    zjaVar.n2 = ofFloat;
+                    ofFloat.addUpdateListener(new p89(this, (byte) 29));
+                    zjaVar.n2.setInterpolator(j63.f);
+                    zjaVar.n2.setDuration(200L);
+                    zjaVar.n2.start();
+                    zjaVar.m2 = 0.0f;
                 }
-            }
+                zjaVar.J1[1].setTranslationY((-(cjaVar.getMeasuredHeight() - ol.M(48.0f))) + zjaVar.l2 + zjaVar.k2 + ((1.0f - getAlpha()) * (cjaVar.getMeasuredHeight() - ol.M(48.0f))));
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
         }
-        arrayList.addAll(arrayList2);
-        ov1 ov1Var = jjaVar.W1;
-        if (ov1Var != null) {
-            int i2 = ov1Var.a;
-            if (i2 != 1) {
-                if (i2 == 2) {
-                    while (!arrayList.isEmpty() && arrayList.size() < 80) {
-                        arrayList.add((TLRPC.Dialog) m00.g(1, arrayList));
-                    }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(pf6.G(this.b.L1.m(), "AccDescrShareInChats", new Object[0]));
+                accessibilityNodeInfo.setClassName(Button.class.getName());
+                accessibilityNodeInfo.setLongClickable(true);
+                accessibilityNodeInfo.setClickable(true);
+                return;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                return;
+        }
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        switch (this.a) {
+            case 0:
+                super.setAlpha(f);
+                invalidate();
+                return;
+            default:
+                super.setAlpha(f);
+                return;
+        }
+    }
+
+    @Override
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 0:
+                super.setVisibility(i);
+                if (i != 0) {
+                    this.b.J1[1].setTranslationY(0.0f);
+                    return;
                 }
-            } else {
-                ArrayList arrayList4 = new ArrayList(arrayList.subList(0, Math.min(4, arrayList.size())));
-                arrayList.clear();
-                arrayList.addAll(arrayList4);
-            }
+                return;
+            default:
+                super.setVisibility(i);
+                return;
         }
-        f();
-    }
-
-    @Override
-    public final int b() {
-        int size = this.d.size();
-        if (size != 0) {
-            return size + 1;
-        }
-        return size;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 1;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void t(defpackage.zc9 r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cja.t(zc9, int):void");
-    }
-
-    @Override
-    public final zc9 x(ViewGroup viewGroup, int i) {
-        View view;
-        float f;
-        jja jjaVar = this.f;
-        Context context = this.c;
-        if (i != 0) {
-            view = new View(context);
-            if (jjaVar.Y1 && jjaVar.f2[1] != null) {
-                f = 109.0f;
-            } else {
-                f = 56.0f;
-            }
-            view.setLayoutParams(new lc9(-1, gl.M(f)));
-        } else {
-            aja ajaVar = new aja(this, context, jjaVar.H0);
-            ajaVar.setLayoutParams(new lc9(-1, gl.M(100.0f)));
-            view = ajaVar;
-        }
-        return new zc9(view);
     }
 }

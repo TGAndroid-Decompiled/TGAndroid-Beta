@@ -1,35 +1,41 @@
 package defpackage;
-public final class df9 implements Runnable {
-    public final byte a;
-    public final jf9 b;
 
-    public df9(jf9 jf9Var, byte b) {
-        this.a = b;
-        this.b = jf9Var;
+import android.app.RemoteInput;
+import android.os.Build;
+import android.os.Bundle;
+import java.util.HashSet;
+import java.util.Iterator;
+public final class df9 {
+    public final String a;
+    public final Bundle b;
+    public final HashSet c;
+
+    public df9(String str, Bundle bundle, HashSet hashSet) {
+        this.a = str;
+        this.b = bundle;
+        this.c = hashSet;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        jf9 jf9Var = this.b;
-        switch (b) {
-            case 0:
-                if9 if9Var = jf9Var.a;
-                if (if9Var != null) {
-                    if9Var.i();
-                    return;
-                }
-                return;
-            case 1:
-                jf9Var.c.a(jf9Var.r);
-                hf9 hf9Var = jf9Var.d;
-                hf9Var.getClass();
-                hf9Var.postRunnable(new gf9(hf9Var, (byte) 1));
-                jf9Var.d = null;
-                return;
-            default:
-                jf9Var.c.q(jf9Var.y);
-                return;
+    public static RemoteInput[] a(df9[] df9VarArr) {
+        if (df9VarArr == null) {
+            return null;
         }
+        RemoteInput[] remoteInputArr = new RemoteInput[df9VarArr.length];
+        for (int i = 0; i < df9VarArr.length; i++) {
+            df9 df9Var = df9VarArr[i];
+            df9Var.getClass();
+            RemoteInput.Builder addExtras = new RemoteInput.Builder("extra_voice_reply").setLabel(df9Var.a).setChoices(null).setAllowFreeFormInput(true).addExtras(df9Var.b);
+            if (Build.VERSION.SDK_INT >= 26) {
+                Iterator it = df9Var.c.iterator();
+                while (it.hasNext()) {
+                    g10.j(addExtras, (String) it.next());
+                }
+            }
+            if (Build.VERSION.SDK_INT >= 29) {
+                ds.s(addExtras);
+            }
+            remoteInputArr[i] = addExtras.build();
+        }
+        return remoteInputArr;
     }
 }

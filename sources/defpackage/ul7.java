@@ -1,27 +1,47 @@
 package defpackage;
-public final class ul7 implements Runnable {
+public final class ul7 {
     public final byte a;
-    public final bm7 b;
+    public final byte b;
+    public final float c;
 
-    public ul7(bm7 bm7Var, byte b) {
-        this.a = b;
-        this.b = bm7Var;
+    public ul7(float f, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        bm7 bm7Var = this.b;
-        switch (b) {
-            case 0:
-                bm7Var.dismiss();
-                return;
-            case 1:
-                bm7Var.W0(true, false);
-                return;
-            default:
-                bm7Var.W0(true, false);
-                return;
+    public static ul7 a(int i) {
+        int i2;
+        int i3 = (i >> 13) & 7;
+        if (i3 == 0) {
+            return null;
         }
+        int i4 = (i >> 10) & 7;
+        int i5 = i & 511;
+        if ((i & 512) != 0) {
+            i2 = -1;
+        } else {
+            i2 = 1;
+        }
+        return new ul7((i5 * i2) / 10.0f, i3, i4);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof ul7) {
+            ul7 ul7Var = (ul7) obj;
+            if (this.a == ul7Var.a && this.b == ul7Var.b && Float.compare(this.c, ul7Var.c) == 0) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToIntBits(this.c) + (((this.a * 31) + this.b) * 31);
+    }
+
+    public final String toString() {
+        return "GainField{name=" + ((int) this.a) + ", originator=" + ((int) this.b) + ", gain=" + this.c + '}';
     }
 }

@@ -1,55 +1,53 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-public final class ec6 implements Runnable {
-    public final byte a;
-    public final l98 b;
+import java.io.Serializable;
+import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+public final class ec6 extends AbstractList implements RandomAccess, Serializable {
+    public final List a;
+    public final wu4 b;
 
-    public ec6(l98 l98Var, byte b) {
-        this.a = b;
-        this.b = l98Var;
+    public ec6(List list, wu4 wu4Var) {
+        list.getClass();
+        this.a = list;
+        this.b = wu4Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        l98 l98Var = this.b;
-        switch (b) {
-            case 0:
-                l98Var.a();
-                return;
-            case 1:
-                if (l98Var.P != null && !l98Var.V) {
-                    gl.r(l98Var.W);
-                    l98Var.V = true;
-                    TL_phone.getGroupCallStars getgroupcallstars = new TL_phone.getGroupCallStars();
-                    getgroupcallstars.call = l98Var.P;
-                    ConnectionsManager.getInstance(l98Var.O).sendRequestTyped(getgroupcallstars, new hc((byte) 0), new tf2(l98Var, getgroupcallstars, (byte) 27));
-                    return;
-                }
-                return;
-            case 2:
-                gl.r(l98Var.e0);
-                h31 h31Var = l98Var.a0;
-                if (h31Var != null) {
-                    h31Var.b();
-                    l98Var.a0 = null;
-                }
-                long j = l98Var.S;
-                if (j > 0) {
-                    l98Var.S = 0L;
-                    l98Var.T = true;
-                    l98Var.n(new TLRPC.TL_textWithEntities(), j);
-                    return;
-                }
-                l98Var.i();
-                return;
-            default:
-                l98Var.e.O(true);
-                l98Var.n.O(true);
-                return;
-        }
+    public final Object get(int i) {
+        return this.b.apply(this.a.get(i));
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        return this.a.isEmpty();
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return listIterator();
+    }
+
+    @Override
+    public final ListIterator listIterator(int i) {
+        return new dc6(this, this.a.listIterator(i), (byte) 0);
+    }
+
+    @Override
+    public final Object remove(int i) {
+        return this.b.apply(this.a.remove(i));
+    }
+
+    @Override
+    public final void removeRange(int i, int i2) {
+        this.a.subList(i, i2).clear();
+    }
+
+    @Override
+    public final int size() {
+        return this.a.size();
     }
 }

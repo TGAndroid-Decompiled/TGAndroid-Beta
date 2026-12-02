@@ -1,988 +1,608 @@
 package defpackage;
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
-import android.graphics.Canvas;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Paint;
 import android.graphics.RectF;
-import android.graphics.drawable.GradientDrawable;
+import android.graphics.Typeface;
+import android.os.Build;
 import android.os.SystemClock;
-import android.text.SpannableStringBuilder;
+import android.os.Vibrator;
+import android.provider.Settings;
 import android.text.TextUtils;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
-import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.messenger.a;
+import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.LaunchActivity;
-public abstract class me5 extends FrameLayout {
-    public boolean A0;
-    public boolean B0;
-    public ValueAnimator C0;
-    public long D0;
-    public kd5 E;
-    public boolean E0;
-    public kd5 F;
-    public float F0;
-    public final rb5 G;
-    public float G0;
-    public final aa5 H;
-    public boolean H0;
-    public final ArrayList I;
-    public boolean I0;
-    public final rt J;
-    public float J0;
-    public final tc0 K;
-    public ValueAnimator K0;
-    public final TextView L;
-    public final UndoView[] L0;
-    public boolean M;
-    public boolean M0;
-    public long N;
-    public boolean N0;
-    public float O;
-    public ValueAnimator O0;
-    public float P;
-    public long P0;
+public final class me5 implements as7 {
+    public static me5 f0 = null;
+    public static boolean g0 = true;
+    public boolean E;
+    public boolean F;
+    public boolean H;
+    public int K;
+    public int L;
+    public int O;
+    public int P;
     public float Q;
-    public tb5 Q0;
     public float R;
     public float S;
-    public boolean T;
-    public boolean U;
-    public boolean V;
-    public boolean W;
-    public final int a;
-    public float a0;
-    public boolean b;
-    public final GradientDrawable b0;
-    public float c;
-    public final GradientDrawable c0;
-    public long d;
-    public final i53 d0;
-    public zd2 e;
-    public final TextView e0;
-    public boolean f;
-    public final TextView f0;
-    public final m81 g0;
-    public long h;
-    public boolean h0;
-    public final lv3 i0;
-    public yd2 j0;
-    public final jc5 k0;
-    public final p41 l0;
-    public final c7 m0;
-    public float n;
-    public final View n0;
-    public final View o0;
-    public float p0;
-    public float q0;
-    public ValueAnimator r;
-    public float r0;
-    public boolean s;
-    public float s0;
-    public float t0;
-    public boolean u0;
-    public float v0;
-    public final ImageView w;
-    public float w0;
-    public final LongSparseIntArray x;
-    public int x0;
-    public final on y;
-    public int y0;
-    public float z0;
+    public float T;
+    public final se5 W;
+    public final o79 X;
+    public boolean Y;
+    public boolean Z;
+    public final ke5 a;
+    public boolean a0;
+    public final gd b;
+    public AnimatorSet b0;
+    public final y81 c;
+    public final FrameLayout d;
+    public final x81 e;
+    public ValueAnimator e0;
+    public final qe5 f;
+    public final int h;
+    public WindowManager n;
+    public boolean r;
+    public WindowManager.LayoutParams s;
+    public final gd0 w;
+    public final l79 x;
+    public boolean y;
+    public float G = 0.0f;
+    public final int[] I = new int[2];
+    public final float[] J = new float[2];
+    public float M = -1.0f;
+    public float N = -1.0f;
+    public final ie5 U = new ie5(this, (byte) 0);
+    public final ie5 V = new ie5(this, (byte) 1);
+    public boolean c0 = false;
+    public float d0 = 0.0f;
 
-    public me5(LaunchActivity launchActivity, rb5 rb5Var, aa5 aa5Var, ArrayList arrayList, yd2 yd2Var, jc5 jc5Var) {
-        super(launchActivity);
-        this.x = new LongSparseIntArray();
-        this.y = new on((int[]) null);
-        this.P = 1.0f;
-        this.W = true;
-        final ea5 ea5Var = (ea5) this;
-        this.i0 = new lv3(ea5Var, (byte) 15);
-        this.z0 = 1.0f;
-        this.L0 = new UndoView[2];
-        this.G = rb5Var;
-        this.H = aa5Var;
-        this.I = arrayList;
-        this.j0 = yd2Var;
-        this.k0 = jc5Var;
-        p41 p41Var = new p41(launchActivity, (byte) 2);
-        this.l0 = p41Var;
-        qd0 qd0Var = new qd0(false);
-        qd0Var.a(-1);
-        p41Var.setImageDrawable(qd0Var);
-        p41Var.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        p41Var.setPadding(gl.M(16.0f), 0, gl.M(16.0f), 0);
-        p41Var.setBackground(etb.f0(yn2.o(-1, 55), 1, -1));
-        View view = new View(launchActivity);
-        this.n0 = view;
-        GradientDrawable gradientDrawable = new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, new int[]{0, yn2.o(-16777216, 114)});
-        this.b0 = gradientDrawable;
-        view.setBackground(gradientDrawable);
-        addView(view, vxe.c(120.0f, -1));
-        View view2 = new View(launchActivity);
-        this.o0 = view2;
-        GradientDrawable gradientDrawable2 = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, new int[]{0, yn2.o(-16777216, 114)});
-        this.c0 = gradientDrawable2;
-        view2.setBackground(gradientDrawable2);
-        view2.setVisibility(8);
-        addView(view2, vxe.e(160, -1, 5));
-        addView(p41Var, vxe.e(56, -1, 51));
-        p41Var.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public final void onClick(View view3) {
-                byte b = r2;
-                ea5 ea5Var2 = ea5Var;
-                switch (b) {
-                    case 0:
-                        ea5Var2.R0.onBackPressed();
-                        return;
-                    default:
-                        if (ea5Var2.b) {
-                            boolean z = !ea5Var2.f;
-                            ea5Var2.f = z;
-                            ea5Var2.d0.a(z, true);
-                            ea5Var2.requestLayout();
-                            return;
-                        }
-                        return;
-                }
-            }
-        });
-        c7 c7Var = new c7((byte) 2, launchActivity, ea5Var);
-        this.m0 = c7Var;
-        int M = gl.M(20.0f);
-        int o = yn2.o(-1, 100);
-        rf0 i0 = etb.i0(M, M, M, M, 0, o, o);
-        m81 m81Var = new m81(ea5Var, launchActivity, i0, (byte) 9);
-        this.g0 = m81Var;
-        m81Var.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public final void onClick(View view3) {
-                byte b = r2;
-                ea5 ea5Var2 = ea5Var;
-                switch (b) {
-                    case 0:
-                        ea5Var2.R0.onBackPressed();
-                        return;
-                    default:
-                        if (ea5Var2.b) {
-                            boolean z = !ea5Var2.f;
-                            ea5Var2.f = z;
-                            ea5Var2.d0.a(z, true);
-                            ea5Var2.requestLayout();
-                            return;
-                        }
-                        return;
-                }
-            }
-        });
-        i0.setCallback(m81Var);
-        addView(m81Var);
-        i53 i53Var = new i53(launchActivity, 2131232303, -1);
-        this.d0 = i53Var;
-        i53Var.i = -gl.M(1.0f);
-        i53Var.j = gl.M(2.0f);
-        i53Var.k = gl.M(1.0f);
-        i53Var.invalidateSelf();
-        c7Var.setImageDrawable(i53Var);
-        c7Var.setPadding(gl.M(16.0f), 0, gl.M(16.0f), 0);
-        addView(c7Var, vxe.e(56, -1, 51));
-        TextView textView = new TextView(launchActivity);
-        this.e0 = textView;
+    public me5(final Context context, int i) {
+        this.h = i;
+        ke5 ke5Var = new ke5(this, context, ViewConfiguration.get(context).getScaledTouchSlop());
+        this.a = ke5Var;
+        ke5Var.setAlpha(0.7f);
+        se5 se5Var = new se5(context, i);
+        this.W = se5Var;
+        ke5Var.addView(se5Var, tye.e(-1, -1, 17));
+        gd0 gd0Var = new gd0(context, true);
+        this.w = gd0Var;
+        gd0Var.setStyle(5);
+        gd0Var.setCentered(true);
+        gd0Var.setVisibility(8);
+        gd0Var.setDelegate(new rc5(this, (byte) 4));
+        h(false);
+        ke5Var.addView(gd0Var, tye.e(108, 36, 49));
+        gd gdVar = new gd((byte) 24, context, this);
+        this.b = gdVar;
+        y81 y81Var = new y81(this, context);
+        this.c = y81Var;
+        gdVar.addView(y81Var);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.d = frameLayout;
+        ?? imageView = new ImageView(context);
+        this.X = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        l79 l79Var = new l79(2131624043, ol.M(40.0f), ol.M(40.0f), true, null);
+        this.x = l79Var;
+        l79Var.h = true;
+        imageView.setAnimation(l79Var);
+        imageView.setColorFilter(-1);
+        frameLayout.addView((View) imageView, tye.d(40, 40.0f, 17, 0.0f, 0.0f, 0.0f, 25.0f));
+        x81 x81Var = new x81(this, context, (byte) 2);
+        this.e = x81Var;
+        x81Var.setOnClickListener(new kj3(this, (byte) 29));
+        x81Var.setClipChildren(false);
+        final ?? linearLayout = new LinearLayout(context);
+        linearLayout.f = new RectF();
+        Paint paint = new Paint(1);
+        linearLayout.h = paint;
+        linearLayout.x = true;
+        linearLayout.setOrientation(1);
+        linearLayout.y = i;
+        paint.setAlpha(234);
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        frameLayout2.setPadding(ol.M(8.0f), ol.M(8.0f), ol.M(8.0f), ol.M(8.0f));
+        af0 af0Var = new af0(context);
+        linearLayout.e = af0Var;
+        af0Var.setRoundRadius(ol.M(22.0f));
+        frameLayout2.addView(af0Var, tye.c(44.0f, 44));
+        int M = ol.M(6.0f);
+        int o = lo2.o(-1, 76);
+        frameLayout2.setBackground(xtb.i0(M, M, M, M, 0, o, o));
+        frameLayout2.setOnClickListener(new ne5(linearLayout, (byte) 0));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        linearLayout2.setOrientation(1);
+        TextView textView = new TextView(context);
+        linearLayout.a = textView;
         textView.setTextColor(-1);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(gl.o());
-        textView.setText(ue6.M0(2131752572, null));
-        TextView textView2 = new TextView(launchActivity);
-        this.f0 = textView2;
-        textView2.setTextColor(-1);
-        textView2.setTextSize(1, 15.0f);
-        textView2.setTypeface(gl.o());
-        textView2.setText(ue6.M0(2131752571, null));
-        addView(textView, vxe.e(-2, -2, 51));
-        addView(textView2, vxe.e(-2, -2, 51));
-        ImageView imageView = new ImageView(launchActivity);
-        this.w = imageView;
-        imageView.setVisibility(4);
-        imageView.setAlpha(0.0f);
-        imageView.setImageResource(2131231280);
-        imageView.setContentDescription(ue6.M0(2131754803, null));
-        int M2 = gl.M(4.0f);
-        imageView.setPadding(M2, M2, M2, M2);
-        imageView.setBackground(etb.f0(yn2.o(-1, 55), 1, -1));
-        imageView.setOnClickListener(new pf3(ea5Var, jc5Var, (byte) 25));
-        addView(imageView, vxe.d(32, 32.0f, 53, 12.0f, 12.0f, 12.0f, 12.0f));
-        rt rtVar = new rt(ea5Var, launchActivity, etb.b0(gl.M(18.0f), yn2.o(etb.w0(null, etb.kh, false), 204)), (byte) 18);
-        this.J = rtVar;
-        tc0 tc0Var = new tc0(launchActivity, true);
-        this.K = tc0Var;
-        tc0Var.setStyle(10);
-        rtVar.setClipChildren(false);
-        rtVar.setClipToPadding(false);
-        rtVar.addView(tc0Var, vxe.d(100, 32.0f, 16, 0.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView3 = new TextView(launchActivity);
-        this.L = textView3;
-        textView3.setTextSize(1, 14.0f);
-        textView3.setTextColor(-1);
-        textView3.setLines(1);
-        textView3.setEllipsize(TextUtils.TruncateAt.END);
-        rtVar.addView(textView3, vxe.e(-2, -2, 16));
-        addView(rtVar, vxe.d(-2, 36.0f, 1, 0.0f, 0.0f, 0.0f, 0.0f));
-        this.a = ViewConfiguration.get(getContext()).getScaledTouchSlop();
-        for (int i = 0; i < 2; i++) {
-            this.L0[i] = new zs1(ea5Var, launchActivity);
-            this.L0[i].setHideAnimationType(2);
-            this.L0[i].setAdditionalTranslationY(gl.M(10.0f));
-            addView(this.L0[i], vxe.d(-1, -2.0f, 80, 16.0f, 0.0f, 0.0f, 8.0f));
-        }
-        this.g0.setVisibility(8);
-        setIsTablet(jc5.r5);
-    }
-
-    public void setUiVisible(boolean z) {
-        if (this.W != z) {
-            this.W = z;
-            jc5 jc5Var = ((ea5) this).R0;
-            ea5 ea5Var = jc5Var.P3;
-            if (ea5Var != null) {
-                jc5Var.k5.a(!ea5Var.W, true);
-            }
-            lv3 lv3Var = this.i0;
-            if (z && this.b) {
-                if (!this.h0) {
-                    this.h0 = true;
-                    gl.e3(lv3Var, 3000L);
-                }
-            } else {
-                this.h0 = false;
-                gl.r(lv3Var);
-            }
-            kd5 kd5Var = this.E;
-            if (kd5Var != null) {
-                kd5Var.requestLayout();
-            }
-        }
-    }
-
-    public final void b(boolean z) {
-        ValueAnimator ofFloat;
-        long j;
-        if (this.H0) {
-            this.H0 = false;
-            float f = this.J0;
-            float[] fArr = new float[2];
-            if (z) {
-                fArr[0] = f;
-                fArr[1] = 0.0f;
-                ofFloat = ValueAnimator.ofFloat(fArr);
-            } else {
-                fArr[0] = f;
-                fArr[1] = 0.0f;
-                ofFloat = ValueAnimator.ofFloat(fArr);
-            }
-            this.K0 = ofFloat;
-            ofFloat.addUpdateListener(new je5(this, (byte) 0));
-            this.K0.addListener(new le5(this, (byte) 1));
-            ValueAnimator valueAnimator = this.K0;
-            q53 q53Var = q53.f;
-            valueAnimator.setInterpolator(q53Var);
-            ValueAnimator valueAnimator2 = this.K0;
-            if (z) {
-                j = 350;
-            } else {
-                j = 200;
-            }
-            valueAnimator2.setDuration(j);
-            this.K0.setInterpolator(q53Var);
-            kd5 kd5Var = this.E;
-            if (kd5Var != null) {
-                gd5 gd5Var = kd5Var.a;
-                ValueAnimator valueAnimator3 = this.K0;
-                if (gd5Var.F) {
-                    gd5Var.H.add(valueAnimator3);
-                } else {
-                    valueAnimator3.start();
-                }
-            } else {
-                this.K0.start();
-            }
-            this.h = System.currentTimeMillis();
-        }
-        this.I0 = false;
-    }
-
-    public final boolean c() {
-        if (!this.f && System.currentTimeMillis() - this.h > 2000 && !this.H0 && !this.u0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void d() {
-        kd5 kd5Var = this.E;
-        if (kd5Var != null) {
-            if (kd5Var.o0 || kd5Var.p0 != 0.0f) {
-                kd5Var.o0 = false;
-                kd5Var.p0 = 0.0f;
-                kd5Var.a.invalidate();
-                kd5Var.invalidate();
-            }
-            this.E.i(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, false);
-        }
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z;
-        boolean z2;
-        int i;
-        kd5 kd5Var;
-        int i2;
-        kd5 kd5Var2;
-        kd5 kd5Var3;
-        float f;
-        float alpha;
-        float f2;
-        int M;
-        int M2;
-        UndoView[] undoViewArr;
-        if (jc5.r5) {
-            this.T = true;
-            super.dispatchDraw(canvas);
-            this.T = false;
-        }
-        this.U = true;
-        super.dispatchDraw(canvas);
-        this.U = false;
-        if (this.F != null || this.E != null) {
-            rb5 rb5Var = this.G;
-            float y = rb5Var.getY() - getTop();
-            float measuredHeight = (rb5Var.getMeasuredHeight() + y) - rb5Var.getTranslationY();
-            float f3 = this.c;
-            canvas.save();
-            boolean z3 = jc5.r5;
-            if (!z3 && (kd5Var = this.E) != null && !kd5Var.P && kd5Var.c != null) {
-                float f4 = 1.0f - f3;
-                canvas.clipRect(0.0f, y * f4, getMeasuredWidth(), (getMeasuredHeight() * f3) + (measuredHeight * f4));
-            } else if (z3) {
-                canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            }
-            kd5 kd5Var4 = this.F;
-            if (kd5Var4 != null && kd5Var4.getParent() != null) {
-                canvas.save();
-                canvas.translate(this.F.getX(), this.F.getY());
-                this.F.draw(canvas);
-                canvas.restore();
-            }
-            kd5 kd5Var5 = this.E;
-            if (kd5Var5 != null && kd5Var5.getParent() != null) {
-                if (this.E.getAlpha() != 1.0f) {
-                    RectF rectF = gl.P;
-                    rectF.set(this.E.getX(), this.E.getY(), this.E.getX() + this.E.getMeasuredWidth(), this.E.getY() + this.E.getMeasuredHeight());
-                    canvas.saveLayerAlpha(rectF, (int) (this.E.getAlpha() * 255.0f), 31);
-                } else {
-                    canvas.save();
-                }
-                if (!this.H0 && this.K0 == null) {
-                    z = false;
-                } else {
-                    z = true;
-                }
-                if (z) {
-                    int measuredWidth = getMeasuredWidth();
-                    int measuredHeight2 = getMeasuredHeight();
-                    if (!jc5.q5 && !jc5.r5) {
-                        i = gl.M(90.0f);
-                    } else {
-                        i = 0;
-                    }
-                    canvas.clipRect(0, 0, measuredWidth, measuredHeight2 - i);
-                }
-                canvas.translate(this.E.getX(), this.E.getY());
-                kd5 kd5Var6 = this.E;
-                float f5 = this.J0;
-                if (kd5Var6.o0 != z || kd5Var6.p0 != f5) {
-                    kd5Var6.o0 = z;
-                    kd5Var6.p0 = f5;
-                    kd5Var6.a.invalidate();
-                    kd5Var6.invalidate();
-                }
-                kd5 kd5Var7 = this.E;
-                if (!this.A0 && this.C0 == null) {
-                    z2 = false;
-                } else {
-                    z2 = true;
-                }
-                kd5Var7.i(this.z0, this.v0, this.w0, this.s0, this.t0, z2);
-                this.E.draw(canvas);
-                canvas.restore();
-            }
-            canvas.restore();
-        }
-        for (int i3 = 0; i3 < 2; i3++) {
-            UndoView[] undoViewArr2 = this.L0;
-            if (undoViewArr2[i3].getVisibility() == 0) {
-                canvas.save();
-                if (jc5.q5) {
-                    f2 = 0.0f;
-                } else {
-                    f2 = (1.0f - this.a0) * (-gl.M(90.0f));
-                }
-                float measuredWidth2 = getMeasuredWidth();
-                int measuredHeight3 = getMeasuredHeight();
-                if (jc5.q5) {
-                    M = 0;
-                } else {
-                    M = gl.M(90.0f);
-                }
-                canvas.clipRect(0.0f, 0.0f, measuredWidth2, ((measuredHeight3 - M) + f2) - gl.M(18.0f));
-                if (this.N0) {
-                    canvas.translate(undoViewArr2[i3].getX() - gl.M(8.0f), undoViewArr2[i3].getY() - gl.M(8.0f));
-                } else {
-                    float x = undoViewArr2[i3].getX() - gl.M(8.0f);
-                    float y2 = undoViewArr2[i3].getY();
-                    if (jc5.q5) {
-                        M2 = 0;
-                    } else {
-                        M2 = gl.M(90.0f);
-                    }
-                    canvas.translate(x, ((y2 - M2) + f2) - gl.M(26.0f));
-                }
-                if (undoViewArr2[i3].getAlpha() != 1.0f) {
-                    undoViewArr = undoViewArr2;
-                    canvas.saveLayerAlpha(0.0f, 0.0f, undoViewArr2[i3].getMeasuredWidth(), undoViewArr2[i3].getMeasuredHeight(), (int) (undoViewArr2[i3].getAlpha() * 255.0f), 31);
-                } else {
-                    undoViewArr = undoViewArr2;
-                    canvas.save();
-                }
-                canvas.scale(undoViewArr[i3].getScaleX(), undoViewArr[i3].getScaleY(), undoViewArr[i3].getMeasuredWidth() / 2.0f, undoViewArr[i3].getMeasuredHeight() / 2.0f);
-                undoViewArr[i3].draw(canvas);
-                canvas.restore();
-                canvas.restore();
-            }
-        }
-        float f6 = (1.0f - this.a0) * this.c;
-        ValueAnimator valueAnimator = this.O0;
-        GradientDrawable gradientDrawable = this.b0;
-        GradientDrawable gradientDrawable2 = this.c0;
-        if (valueAnimator != null && (kd5Var2 = this.F) != null && (kd5Var3 = this.E) != null) {
-            boolean z4 = kd5Var2.W;
-            boolean z5 = kd5Var3.W;
-            if (z4 != z5) {
-                if (!z5) {
-                    alpha = 1.0f - kd5Var3.getAlpha();
-                } else {
-                    alpha = kd5Var3.getAlpha();
-                }
-                f = alpha * f6;
-            } else if (!z5) {
-                f = 0.0f;
-            } else {
-                f = f6;
-            }
-            int i4 = (int) (f * 255.0f);
-            gradientDrawable.setAlpha(i4);
-            gradientDrawable2.setAlpha(i4);
-        } else {
-            kd5 kd5Var8 = this.E;
-            float f7 = 255.0f * f6;
-            if (kd5Var8 != null) {
-                gradientDrawable.setAlpha((int) ((1.0f - kd5Var8.a0) * f7));
-                gradientDrawable2.setAlpha((int) ((1.0f - this.E.a0) * f7));
-            } else {
-                int i5 = (int) f7;
-                gradientDrawable.setAlpha(i5);
-                gradientDrawable2.setAlpha(i5);
-            }
-        }
-        this.l0.setAlpha(f6);
-        yd2 yd2Var = this.j0;
-        c7 c7Var = this.m0;
-        ImageView imageView = this.w;
-        if (yd2Var != null && yd2Var.b.rtmp_stream) {
-            c7Var.setAlpha(0.0f);
-            c7Var.setVisibility(4);
-            imageView.setAlpha(f6);
-            imageView.setVisibility(0);
-            if (jc5.q5) {
-                imageView.setTranslationX((1.0f - this.a0) * (-gl.M(72.0f)));
-            } else {
-                imageView.setTranslationX(0.0f);
-            }
-        } else {
-            c7Var.setAlpha(f6);
-            c7Var.setVisibility(0);
-            imageView.setAlpha(0.0f);
-            imageView.setVisibility(4);
-        }
-        int measuredWidth3 = getMeasuredWidth();
-        TextView textView = this.e0;
-        int measuredWidth4 = getMeasuredWidth();
-        TextView textView2 = this.f0;
-        float currentActionBarHeight = ((a.getCurrentActionBarHeight() - textView.getMeasuredHeight()) / 2.0f) - gl.M(1.0f);
-        i53 i53Var = this.d0;
-        float f8 = i53Var.g;
-        float A = nf4.A(1.0f, f8, measuredWidth3 - textView.getMeasuredWidth(), (measuredWidth4 - textView2.getMeasuredWidth()) * f8) - gl.M(21.0f);
-        if (jc5.r5) {
-            i2 = gl.M(328.0f);
-        } else if (jc5.q5) {
-            i2 = gl.M(180.0f);
-        } else {
-            i2 = 0;
-        }
-        float f9 = A - i2;
-        textView.setTranslationX(f9);
-        textView2.setTranslationX(f9);
-        textView.setTranslationY(currentActionBarHeight);
-        textView2.setTranslationY(currentActionBarHeight);
-        m81 m81Var = this.g0;
-        m81Var.setTranslationX(f9 - gl.M(36.0f));
-        m81Var.setTranslationY((a.getCurrentActionBarHeight() - m81Var.getMeasuredHeight()) / 2.0f);
-        c7Var.setTranslationX(f9 - gl.M(44.0f));
-        textView.setAlpha((1.0f - i53Var.g) * f6);
-        textView2.setAlpha(i53Var.g * f6);
-        m81Var.setAlpha(f6);
-        float f10 = this.P;
-        int i6 = (f10 > 1.0f ? 1 : (f10 == 1.0f ? 0 : -1));
-        rt rtVar = this.J;
-        if (i6 != 0) {
-            float f11 = f10 + 0.07272727f;
-            this.P = f11;
-            if (f11 > 1.0f) {
-                this.P = 1.0f;
-            } else {
-                invalidate();
-            }
-            rtVar.invalidate();
-        }
-        boolean z6 = this.M;
-        float f12 = this.O;
-        if (z6) {
-            if (f12 != 1.0f) {
-                float f13 = f12 + 0.10666667f;
-                this.O = f13;
-                if (f13 > 1.0f) {
-                    this.O = 1.0f;
-                } else {
-                    invalidate();
-                }
-            }
-        } else if (f12 != 0.0f) {
-            float f14 = f12 - 0.10666667f;
-            this.O = f14;
-            if (f14 < 0.0f) {
-                this.O = 0.0f;
-            } else {
-                invalidate();
-            }
-        }
-        if (jc5.q5) {
-            rtVar.setTranslationY(gl.M(16.0f));
-        } else {
-            rtVar.setTranslationY((gl.M(8.0f) * this.a0) + ((1.0f - this.a0) * a.getCurrentActionBarHeight()) + gl.M(8.0f));
-        }
-        rtVar.setAlpha(this.O * this.c);
-        rtVar.setScaleX((this.O * 0.5f) + 0.5f);
-        rtVar.setScaleY((this.O * 0.5f) + 0.5f);
-        if (jc5.r5) {
-            this.V = true;
-            super.dispatchDraw(canvas);
-            this.V = false;
-        } else {
-            super.dispatchDraw(canvas);
-        }
-        aa5 aa5Var = this.H;
-        if (aa5Var.getVisibility() == 0) {
-            for (int i7 = 0; i7 < aa5Var.getChildCount(); i7++) {
-                oc5 oc5Var = (oc5) aa5Var.getChildAt(i7);
-                if (oc5Var.getVisibility() == 0 && oc5Var.getAlpha() != 0.0f) {
-                    canvas.save();
-                    canvas.translate(aa5Var.getX() + oc5Var.getX(), aa5Var.getY() + oc5Var.getY());
-                    canvas.scale(oc5Var.getScaleX(), oc5Var.getScaleY(), oc5Var.getMeasuredWidth() / 2.0f, oc5Var.getMeasuredHeight() / 2.0f);
-                    oc5Var.c(canvas);
-                    canvas.restore();
-                }
-            }
-        }
-    }
-
-    @Override
-    public boolean drawChild(Canvas canvas, View view, long j) {
-        boolean z = this.U;
-        rb5 rb5Var = this.G;
-        if (z) {
-            if ((view instanceof kd5) && ((kd5) view).y0) {
-                float y = rb5Var.getY() - getTop();
-                float measuredHeight = (rb5Var.getMeasuredHeight() + y) - rb5Var.getTranslationY();
-                canvas.save();
-                canvas.clipRect(0.0f, y, getMeasuredWidth(), measuredHeight);
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            }
-        } else {
-            UndoView[] undoViewArr = this.L0;
-            if (view != undoViewArr[0] && view != undoViewArr[1]) {
-                if (view instanceof kd5) {
-                    kd5 kd5Var = (kd5) view;
-                    if (kd5Var != this.E && kd5Var != this.F && !this.V && !kd5Var.y0) {
-                        if (kd5Var.c != null) {
-                            float y2 = rb5Var.getY() - getTop();
-                            float measuredHeight2 = (rb5Var.getMeasuredHeight() + y2) - rb5Var.getTranslationY();
-                            float f = this.c;
-                            if (kd5Var.d == null) {
-                                f = 0.0f;
-                            }
-                            canvas.save();
-                            float f2 = 1.0f - f;
-                            canvas.clipRect(0.0f, y2 * f2, getMeasuredWidth(), (getMeasuredHeight() * f) + (measuredHeight2 * f2));
-                            boolean drawChild2 = super.drawChild(canvas, view, j);
-                            canvas.restore();
-                            return drawChild2;
-                        } else if (jc5.r5) {
-                            canvas.save();
-                            canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
-                            boolean drawChild3 = super.drawChild(canvas, view, j);
-                            canvas.restore();
-                            return drawChild3;
-                        } else {
-                            return super.drawChild(canvas, view, j);
+        textView.setTextSize(15.0f);
+        textView.setMaxLines(2);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setTypeface(ol.o());
+        TextView m = op8.m(linearLayout2, textView, tye.o(-1, -2), context);
+        linearLayout.b = m;
+        m.setTextSize(12.0f);
+        m.setTextColor(lo2.o(-1, 153));
+        linearLayout2.addView(m, tye.o(-1, -2));
+        frameLayout2.addView(linearLayout2, tye.d(-1, -2.0f, 16, 55.0f, 0.0f, 0.0f, 0.0f));
+        linearLayout.addView(frameLayout2, tye.t(-1, -2, 0, 10, 10, 10, 10));
+        nsc nscVar = new nsc(context, 44.0f);
+        linearLayout.c = nscVar;
+        nscVar.setTextSize(12);
+        nscVar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view) {
+                byte b = r3;
+                Context context2 = context;
+                qe5 qe5Var = linearLayout;
+                switch (b) {
+                    case 0:
+                        if (VoIPService.getSharedInstance() != null) {
+                            VoIPService.getSharedInstance().toggleSpeakerphoneOrShowRouteSheet(qe5Var.getContext(), Settings.canDrawOverlays(context2));
+                            return;
                         }
-                    }
-                } else if (!this.T) {
-                    return super.drawChild(canvas, view, j);
+                        return;
+                    case 1:
+                        if (VoIPService.getSharedInstance() != null) {
+                            if (VoIPService.getSharedInstance().mutedByAdmin()) {
+                                TextView[] textViewArr = qe5Var.d.h;
+                                ol.A3(textViewArr[0]);
+                                ol.A3(textViewArr[1]);
+                                try {
+                                    Vibrator vibrator = (Vibrator) context2.getSystemService("vibrator");
+                                    if (vibrator != null) {
+                                        vibrator.vibrate(200L);
+                                        return;
+                                    }
+                                    return;
+                                } catch (Exception e) {
+                                    ve4.g(e, true);
+                                    return;
+                                }
+                            }
+                            VoIPService.getSharedInstance().setMicMute(!VoIPService.getSharedInstance().isMicMute(), false, true);
+                            return;
+                        }
+                        return;
+                    default:
+                        ed5.g1(qe5Var.getContext(), new yg1(context2, (byte) 3), Settings.canDrawOverlays(context2), false);
+                        return;
                 }
             }
+        });
+        nscVar.setCheckable(true);
+        nscVar.a(lo2.o(-1, 38), lo2.o(-1, 76));
+        nsc nscVar2 = new nsc(context, 44.0f);
+        linearLayout.d = nscVar2;
+        nscVar2.setTextSize(12);
+        nscVar2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view) {
+                byte b = r3;
+                Context context2 = context;
+                qe5 qe5Var = linearLayout;
+                switch (b) {
+                    case 0:
+                        if (VoIPService.getSharedInstance() != null) {
+                            VoIPService.getSharedInstance().toggleSpeakerphoneOrShowRouteSheet(qe5Var.getContext(), Settings.canDrawOverlays(context2));
+                            return;
+                        }
+                        return;
+                    case 1:
+                        if (VoIPService.getSharedInstance() != null) {
+                            if (VoIPService.getSharedInstance().mutedByAdmin()) {
+                                TextView[] textViewArr = qe5Var.d.h;
+                                ol.A3(textViewArr[0]);
+                                ol.A3(textViewArr[1]);
+                                try {
+                                    Vibrator vibrator = (Vibrator) context2.getSystemService("vibrator");
+                                    if (vibrator != null) {
+                                        vibrator.vibrate(200L);
+                                        return;
+                                    }
+                                    return;
+                                } catch (Exception e) {
+                                    ve4.g(e, true);
+                                    return;
+                                }
+                            }
+                            VoIPService.getSharedInstance().setMicMute(!VoIPService.getSharedInstance().isMicMute(), false, true);
+                            return;
+                        }
+                        return;
+                    default:
+                        ed5.g1(qe5Var.getContext(), new yg1(context2, (byte) 3), Settings.canDrawOverlays(context2), false);
+                        return;
+                }
+            }
+        });
+        nsc nscVar3 = new nsc(context, 44.0f);
+        nscVar3.setTextSize(12);
+        nscVar3.c(2131230921, -1, -3257782, 0.3f, false, pf6.M0(2131743002, null), false, false);
+        nscVar3.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public final void onClick(View view) {
+                byte b = r3;
+                Context context2 = context;
+                qe5 qe5Var = linearLayout;
+                switch (b) {
+                    case 0:
+                        if (VoIPService.getSharedInstance() != null) {
+                            VoIPService.getSharedInstance().toggleSpeakerphoneOrShowRouteSheet(qe5Var.getContext(), Settings.canDrawOverlays(context2));
+                            return;
+                        }
+                        return;
+                    case 1:
+                        if (VoIPService.getSharedInstance() != null) {
+                            if (VoIPService.getSharedInstance().mutedByAdmin()) {
+                                TextView[] textViewArr = qe5Var.d.h;
+                                ol.A3(textViewArr[0]);
+                                ol.A3(textViewArr[1]);
+                                try {
+                                    Vibrator vibrator = (Vibrator) context2.getSystemService("vibrator");
+                                    if (vibrator != null) {
+                                        vibrator.vibrate(200L);
+                                        return;
+                                    }
+                                    return;
+                                } catch (Exception e) {
+                                    ve4.g(e, true);
+                                    return;
+                                }
+                            }
+                            VoIPService.getSharedInstance().setMicMute(!VoIPService.getSharedInstance().isMicMute(), false, true);
+                            return;
+                        }
+                        return;
+                    default:
+                        ed5.g1(qe5Var.getContext(), new yg1(context2, (byte) 3), Settings.canDrawOverlays(context2), false);
+                        return;
+                }
+            }
+        });
+        npc npcVar = new npc(context);
+        npcVar.setChildSize(68);
+        npcVar.setUseStartPadding(false);
+        npcVar.addView(nscVar, tye.c(63.0f, 68));
+        npcVar.addView(nscVar2, tye.c(63.0f, 68));
+        npcVar.addView(nscVar3, tye.c(63.0f, 68));
+        linearLayout.setWillNotDraw(false);
+        linearLayout.addView(npcVar, tye.t(-1, -2, 0, 6, 0, 6, 0));
+        this.f = linearLayout;
+        x81Var.addView((View) linearLayout, tye.c(-2.0f, -2));
+    }
+
+    public static WindowManager.LayoutParams b(Context context) {
+        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
+        layoutParams.height = ol.M(105.0f);
+        layoutParams.width = ol.M(105.0f);
+        layoutParams.gravity = 51;
+        layoutParams.format = -3;
+        if (Settings.canDrawOverlays(context)) {
+            if (Build.VERSION.SDK_INT >= 26) {
+                layoutParams.type = 2038;
+            } else {
+                layoutParams.type = 2003;
+            }
+        } else {
+            layoutParams.type = 99;
+        }
+        layoutParams.flags = 520;
+        return layoutParams;
+    }
+
+    public static void c() {
+        me5 me5Var = f0;
+        if (me5Var != null) {
+            me5Var.f(false);
+            me5 me5Var2 = f0;
+            WindowManager windowManager = me5Var2.n;
+            ke5 ke5Var = me5Var2.a;
+            ke5Var.animate().scaleX(0.5f).scaleY(0.5f).alpha(0.0f).setListener(new ge5(ke5Var, me5Var2.b, me5Var2.d, windowManager, me5Var2.e)).start();
+            f0.e();
+            f0 = null;
+            xe5.e();
+            es7.e().k(es7.E2, new Object[0]);
+        }
+    }
+
+    public static boolean d() {
+        VoIPService sharedInstance;
+        if (!tw9.e() && f0 == null) {
+            if (a.G && (sharedInstance = VoIPService.getSharedInstance()) != null && sharedInstance.groupCall != null && !sharedInstance.isHangingUp() && !g0) {
+                if (a.y || !ed5.p5) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
         return true;
     }
 
-    public final void e(kd5 kd5Var) {
-        this.I.remove(kd5Var);
-        long B1 = z77.B1(kd5Var.x.a.peer);
-        LongSparseIntArray longSparseIntArray = this.x;
-        longSparseIntArray.put(B1, longSparseIntArray.get(B1, 0) - 1);
-    }
-
-    public final void f() {
-        me5 me5Var;
-        if (this.A0) {
-            this.A0 = false;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
-            this.C0 = ofFloat;
-            me5Var = this;
-            ofFloat.addUpdateListener(new zu4(me5Var, this.z0, this.s0, this.t0, (byte) 1));
-            me5Var.C0.addListener(new le5(me5Var, (byte) 2));
-            me5Var.C0.setDuration(350L);
-            me5Var.C0.setInterpolator(q53.f);
-            me5Var.C0.start();
-            me5Var.h = System.currentTimeMillis();
-        } else {
-            me5Var = this;
-        }
-        me5Var.B0 = false;
-        me5Var.u0 = false;
-    }
-
-    public abstract void g(boolean z);
-
-    public UndoView getUndoView() {
-        View[] viewArr = this.L0;
-        if (viewArr[0].getVisibility() == 0) {
-            UndoView undoView = viewArr[0];
-            viewArr[0] = viewArr[1];
-            viewArr[1] = undoView;
-            undoView.d(2, true);
-            removeView(viewArr[0]);
-            addView(viewArr[0]);
-        }
-        return viewArr[0];
-    }
-
-    public final void h(defpackage.zd2 r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.me5.h(zd2):void");
-    }
-
-    public final void i(TLRPC.GroupCallParticipant groupCallParticipant, float f) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.I;
-            if (i < arrayList.size()) {
-                if (z77.B1(((kd5) arrayList.get(i)).x.a.peer) == z77.B1(groupCallParticipant.peer)) {
-                    ((kd5) arrayList.get(i)).setAmplitude(f);
-                }
-                i++;
-            } else {
-                return;
-            }
-        }
-    }
-
-    public abstract void j();
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return onTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int measuredWidth;
-        int i4;
-        int i5;
-        boolean z = jc5.r5;
-        View view = this.n0;
-        if (z) {
-            ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).rightMargin = gl.M(328.0f);
-        } else if (jc5.q5) {
-            ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).rightMargin = gl.M(90.0f);
-        } else {
-            ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).rightMargin = 0;
-        }
-        if (jc5.q5 && !jc5.r5) {
-            i3 = 0;
-        } else {
-            i3 = 8;
-        }
-        this.o0.setVisibility(i3);
-        m81 m81Var = this.g0;
-        m81Var.getLayoutParams().height = gl.M(40.0f);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0);
-        TextView textView = this.e0;
-        textView.measure(makeMeasureSpec, i2);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0);
-        TextView textView2 = this.f0;
-        textView2.measure(makeMeasureSpec2, i2);
-        ViewGroup.LayoutParams layoutParams = m81Var.getLayoutParams();
-        int M = gl.M(46.0f);
-        if (!this.f) {
-            measuredWidth = textView.getMeasuredWidth();
-        } else {
-            measuredWidth = textView2.getMeasuredWidth();
-        }
-        layoutParams.width = M + measuredWidth;
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) this.J.getLayoutParams();
-        if (jc5.q5) {
-            i4 = gl.M(45.0f);
-        } else {
-            i4 = 0;
-        }
-        marginLayoutParams.rightMargin = i4;
-        for (int i6 = 0; i6 < 2; i6++) {
-            ViewGroup.MarginLayoutParams marginLayoutParams2 = (ViewGroup.MarginLayoutParams) this.L0[i6].getLayoutParams();
-            if (this.N0) {
-                marginLayoutParams2.rightMargin = gl.M(344.0f);
-            } else {
-                if (jc5.q5) {
-                    i5 = gl.M(180.0f);
-                } else {
-                    i5 = 0;
-                }
-                marginLayoutParams2.rightMargin = i5;
-            }
-        }
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.me5.onTouchEvent(android.view.MotionEvent):boolean");
-    }
-
-    public void setGroupCall(yd2 yd2Var) {
-        this.j0 = yd2Var;
-    }
-
-    public void setIsTablet(boolean z) {
-        int i;
-        int i2;
-        int i3;
-        if (this.N0 != z) {
-            this.N0 = z;
-            p41 p41Var = this.l0;
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) p41Var.getLayoutParams();
-            if (z) {
-                i = 85;
-            } else {
-                i = 51;
-            }
-            layoutParams.gravity = i;
-            if (z) {
-                i2 = gl.M(328.0f);
-            } else {
-                i2 = 0;
-            }
-            layoutParams.rightMargin = i2;
-            if (z) {
-                i3 = -gl.M(8.0f);
-            } else {
-                i3 = 0;
-            }
-            layoutParams.bottomMargin = i3;
-            if (this.N0) {
-                p41Var.setImageDrawable(getContext().getDrawable(2131232092));
-                return;
-            }
-            qd0 qd0Var = new qd0(false);
-            qd0Var.a(-1);
-            p41Var.setImageDrawable(qd0Var);
-        }
-    }
-
-    public void setProgressToHideUi(float f) {
-        if (this.a0 != f) {
-            this.a0 = f;
-            invalidate();
-            kd5 kd5Var = this.E;
-            if (kd5Var != null) {
-                kd5Var.invalidate();
-            }
-        }
-    }
-
-    public void setVisibleParticipant(boolean z) {
-        tc0 tc0Var;
+    public static void k(Context context) {
+        boolean z;
         boolean z2;
-        boolean z3;
-        int i;
-        long j;
-        TLRPC.Chat M0;
-        TLRPC.User user;
-        int i2 = 0;
-        if (this.b && !this.N0 && this.e != null && this.r == null && this.j0 != null) {
-            int i3 = this.k0.a;
-            long j2 = 500;
-            if (System.currentTimeMillis() - this.P0 < 500) {
-                if (this.Q0 == null) {
-                    tb5 tb5Var = new tb5(this, (byte) 7);
-                    this.Q0 = tb5Var;
-                    gl.e3(tb5Var, (System.currentTimeMillis() - this.P0) + 50);
+        WindowManager windowManager;
+        me5 me5Var;
+        xe5 xe5Var;
+        xe5.f();
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null && sharedInstance.groupCall != null && !sharedInstance.isHangingUp()) {
+            z = true;
+        } else {
+            z = false;
+        }
+        Context context2 = a.b;
+        Typeface typeface = ol.a;
+        boolean canDrawOverlays = Settings.canDrawOverlays(context2);
+        Activity X = ol.X(context);
+        if (!tw9.e() && (!canDrawOverlays ? !(!z || g0 || X == null || a.y || ed5.p5 || ol.G1(X) || ((xe5Var = xe5.e) != null && xe5Var.b != null)) : !(!z || g0 || (!a.y && ed5.p5)))) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z2 && (me5Var = f0) != null && me5Var.r != canDrawOverlays) {
+            c();
+        }
+        if (z2) {
+            int account = sharedInstance.getAccount();
+            if (f0 == null) {
+                boolean canDrawOverlays2 = Settings.canDrawOverlays(a.b);
+                Activity X2 = ol.X(context);
+                if (canDrawOverlays2 || X2 != null) {
+                    me5 me5Var2 = new me5(context, account);
+                    f0 = me5Var2;
+                    me5Var2.r = canDrawOverlays2;
+                    if (canDrawOverlays2) {
+                        windowManager = (WindowManager) a.b.getSystemService("window");
+                    } else {
+                        windowManager = X2.getWindowManager();
+                    }
+                    f0.n = windowManager;
+                    WindowManager.LayoutParams b = b(context);
+                    b.width = -1;
+                    b.height = -1;
+                    b.dimAmount = 0.25f;
+                    b.flags = 522;
+                    windowManager.addView(f0.e, b);
+                    f0.e.setVisibility(8);
+                    WindowManager.LayoutParams b2 = b(context);
+                    b2.gravity = 81;
+                    b2.width = ol.M(100.0f);
+                    b2.height = ol.M(150.0f);
+                    windowManager.addView(f0.b, b2);
+                    WindowManager.LayoutParams b3 = b(context);
+                    me5 me5Var3 = f0;
+                    me5Var3.s = b3;
+                    windowManager.addView(me5Var3.a, b3);
+                    WindowManager.LayoutParams b4 = b(context);
+                    b4.gravity = 81;
+                    b4.width = ol.M(100.0f);
+                    b4.height = ol.M(150.0f);
+                    windowManager.addView(f0.d, b4);
+                    f0.b.setVisibility(8);
+                    f0.a.setScaleX(0.5f);
+                    f0.a.setScaleY(0.5f);
+                    f0.a.setAlpha(0.0f);
+                    f0.a.animate().alpha(0.7f).scaleY(1.0f).scaleX(1.0f).setDuration(350L).setInterpolator(new OvershootInterpolator()).start();
+                    es7.f(f0.h).a(f0, es7.v2);
+                    es7.e().a(f0, es7.R4);
+                    es7.e().a(f0, es7.C2);
+                    xe5.e();
+                }
+            }
+            me5 me5Var4 = f0;
+            if (me5Var4 != null) {
+                gd0 gd0Var = me5Var4.w;
+                if (gd0Var.getTag() == null) {
+                    gd0Var.animate().setListener(null).cancel();
+                    if (gd0Var.getVisibility() != 0) {
+                        gd0Var.setVisibility(0);
+                        gd0Var.setAlpha(0.0f);
+                        gd0Var.setScaleX(0.5f);
+                        gd0Var.setScaleY(0.5f);
+                    }
+                    gd0Var.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
+                    gd0Var.setTag(1);
                     return;
                 }
                 return;
             }
-            this.P0 = System.currentTimeMillis();
-            int i4 = 0;
-            int i5 = 0;
-            SpannableStringBuilder spannableStringBuilder = null;
-            while (true) {
-                int m = this.j0.P.m();
-                tc0Var = this.K;
-                if (i4 >= m) {
-                    break;
+            return;
+        }
+        me5 me5Var5 = f0;
+        if (me5Var5 != null && !me5Var5.r) {
+            me5Var5.a.setVisibility(8);
+        }
+        c();
+    }
+
+    public final void a() {
+        boolean z;
+        if (!this.Z && !this.y) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (this.a0 != z) {
+            this.a0 = z;
+            ke5 ke5Var = this.a;
+            if (z) {
+                ke5Var.animate().alpha(1.0f).start();
+            } else {
+                ke5Var.animate().alpha(0.7f).start();
+            }
+            this.W.setPressedState(z);
+        }
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i != es7.v2 && i != es7.R4) {
+            if (i == es7.C2) {
+                k(a.b);
+                return;
+            }
+            return;
+        }
+        h(true);
+    }
+
+    public final void e() {
+        es7.f(this.h).n(this, es7.v2);
+        es7.e().n(this, es7.R4);
+        es7.e().n(this, es7.E2);
+        es7.e().n(this, es7.C2);
+    }
+
+    public final void f(boolean z) {
+        if (z != this.y) {
+            this.y = z;
+            x81 x81Var = this.e;
+            x81Var.animate().setListener(null).cancel();
+            boolean z2 = this.y;
+            qe5 qe5Var = this.f;
+            if (z2) {
+                if (x81Var.getVisibility() != 0) {
+                    x81Var.setVisibility(0);
+                    x81Var.setAlpha(0.0f);
+                    qe5Var.setScaleX(0.7f);
+                    qe5Var.setScaleY(0.7f);
                 }
-                TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) this.j0.P.f(this.j0.P.j(i4));
-                if (!groupCallParticipant.self && !groupCallParticipant.muted_by_you) {
-                    j = j2;
-                    if (z77.B1(this.e.a.peer) == z77.B1(groupCallParticipant.peer)) {
-                        i = i4;
-                    } else {
-                        long B1 = z77.B1(groupCallParticipant.peer);
-                        i = i4;
-                        if (SystemClock.uptimeMillis() - groupCallParticipant.lastSpeakTime >= j) {
-                            continue;
-                        } else {
-                            if (spannableStringBuilder == null) {
-                                spannableStringBuilder = new SpannableStringBuilder();
-                            }
-                            if (i5 == 0) {
-                                this.N = z77.B1(groupCallParticipant.peer);
-                            }
-                            if (i5 < 3) {
-                                if (B1 > 0) {
-                                    user = fg7.s1(i3).X1(Long.valueOf(B1));
-                                    M0 = null;
-                                } else {
-                                    M0 = fg7.s1(i3).M0(Long.valueOf(B1));
-                                    user = null;
-                                }
-                                if (user != null || M0 != null) {
-                                    tc0Var.b(i5, i3, groupCallParticipant);
-                                    if (i5 != 0) {
-                                        spannableStringBuilder.append((CharSequence) ", ");
-                                    }
-                                    if (user != null) {
-                                        spannableStringBuilder.append(rgc.k(user, true), new edc(gl.o()), 0);
-                                    } else {
-                                        spannableStringBuilder.append(M0.title, new edc(gl.o()), 0);
-                                    }
-                                }
-                            }
-                            i5++;
-                            if (i5 == 3) {
-                                break;
-                            }
+                x81Var.getViewTreeObserver().addOnPreDrawListener(new gb(this, (byte) 4));
+                x81Var.animate().alpha(1.0f).setDuration(150L).start();
+                qe5Var.animate().scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
+            } else {
+                qe5Var.animate().scaleX(0.7f).scaleY(0.7f).setDuration(150L).start();
+                x81Var.animate().alpha(0.0f).setDuration(150L).setListener(new he5(this, (byte) 1)).start();
+            }
+        }
+        a();
+    }
+
+    public final void g(boolean z) {
+        if (this.E != z) {
+            this.E = z;
+            AnimatorSet animatorSet = this.b0;
+            if (animatorSet != null) {
+                animatorSet.removeAllListeners();
+                this.b0.cancel();
+            }
+            y81 y81Var = this.c;
+            if (z) {
+                gd gdVar = this.b;
+                if (gdVar.getVisibility() != 0) {
+                    gdVar.setVisibility(0);
+                    y81Var.setAlpha(0.0f);
+                    y81Var.setScaleX(0.5f);
+                    y81Var.setScaleY(0.5f);
+                    this.x.H(0);
+                }
+                AnimatorSet animatorSet2 = new AnimatorSet();
+                this.b0 = animatorSet2;
+                animatorSet2.playTogether(ObjectAnimator.ofFloat(y81Var, View.ALPHA, y81Var.getAlpha(), 1.0f), ObjectAnimator.ofFloat(y81Var, View.SCALE_X, y81Var.getScaleX(), 1.0f), ObjectAnimator.ofFloat(y81Var, View.SCALE_Y, y81Var.getScaleY(), 1.0f));
+                this.b0.setDuration(150L).start();
+                return;
+            }
+            AnimatorSet animatorSet3 = new AnimatorSet();
+            this.b0 = animatorSet3;
+            animatorSet3.playTogether(ObjectAnimator.ofFloat(y81Var, View.ALPHA, y81Var.getAlpha(), 0.0f), ObjectAnimator.ofFloat(y81Var, View.SCALE_X, y81Var.getScaleX(), 0.5f), ObjectAnimator.ofFloat(y81Var, View.SCALE_Y, y81Var.getScaleY(), 0.5f));
+            this.b0.addListener(new he5(this, (byte) 0));
+            this.b0.setDuration(150L);
+            this.b0.start();
+        }
+    }
+
+    public final void h(boolean z) {
+        le2 le2Var;
+        gd0 gd0Var = this.w;
+        fd0 fd0Var = gd0Var.a;
+        if (fd0Var.f == null) {
+            VoIPService sharedInstance = VoIPService.getSharedInstance();
+            if (sharedInstance != null) {
+                le2Var = sharedInstance.groupCall;
+            } else {
+                le2Var = null;
+            }
+            int i = 0;
+            int i2 = this.h;
+            if (le2Var != null) {
+                ArrayList arrayList = le2Var.e;
+                long selfId = sharedInstance.getSelfId();
+                int size = arrayList.size();
+                int i3 = 0;
+                while (i < 2) {
+                    if (i3 < size) {
+                        TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) arrayList.get(i3);
+                        if (t87.B1(groupCallParticipant.peer) != selfId && SystemClock.uptimeMillis() - groupCallParticipant.lastSpeakTime <= 500) {
+                            gd0Var.b(i, i2, groupCallParticipant);
                         }
+                        i3++;
+                    } else {
+                        gd0Var.b(i, i2, null);
                     }
-                } else {
-                    i = i4;
-                    j = j2;
+                    i++;
+                    i3++;
                 }
-                i4 = i + 1;
-                j2 = j;
-            }
-            if (i5 == 0) {
-                z2 = false;
-            } else {
-                z2 = true;
-            }
-            boolean z4 = this.M;
-            TextView textView = this.L;
-            if (!z4 && z2) {
-                z3 = false;
-            } else if (!z2 && z4) {
-                this.M = z2;
-                invalidate();
-                return;
-            } else {
-                if (z4 && z2) {
-                    rt rtVar = this.J;
-                    this.Q = rtVar.getLeft();
-                    this.S = rtVar.getRight();
-                    this.R = textView.getLeft();
-                    this.P = 0.0f;
-                }
-                z3 = z;
-            }
-            if (!z2) {
-                this.M = z2;
-                invalidate();
+                gd0Var.b(2, i2, null);
+                gd0Var.a(z);
                 return;
             }
-            String J0 = ue6.J0(i5, "MembersAreSpeakingToast");
-            int indexOf = J0.indexOf("un1");
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(J0);
-            spannableStringBuilder2.replace(indexOf, indexOf + 3, (CharSequence) spannableStringBuilder);
-            textView.setText(spannableStringBuilder2);
-            if (i5 != 0) {
-                if (i5 == 1) {
-                    i2 = gl.M(40.0f);
-                } else if (i5 == 2) {
-                    i2 = gl.M(64.0f);
-                } else {
-                    i2 = gl.M(88.0f);
-                }
+            while (i < 3) {
+                gd0Var.b(i, i2, null);
+                i++;
             }
-            ((FrameLayout.LayoutParams) textView.getLayoutParams()).leftMargin = i2;
-            ((FrameLayout.LayoutParams) textView.getLayoutParams()).rightMargin = gl.M(16.0f);
-            this.M = z2;
-            invalidate();
-            while (i5 < 3) {
-                tc0Var.b(i5, i3, null);
-                i5++;
-            }
-            tc0Var.a(z3);
-        } else if (this.M) {
-            this.M = false;
-            this.O = 0.0f;
+            gd0Var.a(z);
+            return;
+        }
+        fd0Var.g = true;
+    }
+
+    public final void i() {
+        int i = ol.q.x;
+        ke5 ke5Var = this.a;
+        float min = Math.min(Math.max(this.s.x, -ol.M(36.0f)), ol.M(36.0f) + (i - ke5Var.getMeasuredWidth()));
+        int i2 = (min > 0.0f ? 1 : (min == 0.0f ? 0 : -1));
+        gd0 gd0Var = this.w;
+        if (i2 < 0) {
+            gd0Var.setTranslationX(Math.abs(min) / 3.0f);
+        } else if (min > i - ke5Var.getMeasuredWidth()) {
+            gd0Var.setTranslationX((-Math.abs(min - (i - ke5Var.getMeasuredWidth()))) / 3.0f);
+        } else {
+            gd0Var.setTranslationX(0.0f);
+        }
+    }
+
+    public final void j() {
+        float f = this.P - this.S;
+        gd gdVar = this.b;
+        float measuredWidth = (gdVar.getMeasuredWidth() / 2.0f) + f;
+        ke5 ke5Var = this.a;
+        float measuredWidth2 = measuredWidth - (ke5Var.getMeasuredWidth() / 2.0f);
+        float measuredHeight = (((gdVar.getMeasuredHeight() / 2.0f) + (this.O - this.T)) - (ke5Var.getMeasuredHeight() / 2.0f)) - ol.M(25.0f);
+        WindowManager.LayoutParams layoutParams = this.s;
+        float f2 = this.Q;
+        float f3 = this.d0;
+        float f4 = 1.0f - f3;
+        layoutParams.x = (int) ((measuredWidth2 * f3) + (f2 * f4));
+        layoutParams.y = (int) ((measuredHeight * f3) + (f4 * this.R));
+        i();
+        if (ke5Var.getParent() != null) {
+            this.n.updateViewLayout(ke5Var, this.s);
         }
     }
 }

@@ -1,23 +1,10 @@
 package defpackage;
 
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
-public abstract class hdd {
-    public final byte a;
+import android.os.Bundle;
+public interface hdd {
+    void f(ru2 ru2Var);
 
-    public hdd(int i) {
-        this.a = i;
-    }
+    void g1(Bundle bundle);
 
-    public static Status e(RemoteException remoteException) {
-        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
-    }
-
-    public abstract void a(Status status);
-
-    public abstract void b(RuntimeException runtimeException);
-
-    public abstract void c(qob qobVar, boolean z);
-
-    public abstract void d(ecd ecdVar);
+    void z0(int i);
 }

@@ -1,84 +1,134 @@
 package defpackage;
 
 import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.text.TextWatcher;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.LaunchActivity;
-public final class zy1 implements Runnable {
-    public final z77 a;
-    public final long b;
-    public final TL_keyboard.KeyboardButtonProto c;
-    public final z77 d;
-    public final TLRPC.User e;
+public final class zy1 implements TextWatcher {
+    public boolean a;
+    public boolean b;
+    public String c;
+    public boolean d;
+    public boolean e;
     public final ChatActivityEnterView f;
 
-    public zy1(ChatActivityEnterView chatActivityEnterView, z77 z77Var, long j, TL_keyboard.KeyboardButtonProto keyboardButtonProto, z77 z77Var2, TLRPC.User user) {
+    public zy1(ChatActivityEnterView chatActivityEnterView) {
         this.f = chatActivityEnterView;
-        this.a = z77Var;
-        this.b = j;
-        this.c = keyboardButtonProto;
-        this.d = z77Var2;
-        this.e = user;
     }
 
     @Override
-    public final void run() {
-        int i;
-        long j7;
-        String E1;
-        ChatActivityEnterView chatActivityEnterView = this.f;
-        ov1 ov1Var = chatActivityEnterView.E3;
-        if (chatActivityEnterView.b2.Q() <= gl.M(20.0f) && !chatActivityEnterView.U0()) {
-            if (ov1Var != null) {
-                int i2 = chatActivityEnterView.R;
-                long j = this.a.k.dialog_id;
-                TL_keyboard.KeyboardButtonProto keyboardButtonProto = this.c;
-                String text = keyboardButtonProto.getText();
-                String url = keyboardButtonProto.getUrl();
-                boolean c = hmb.c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
-                z77 z77Var = this.d;
-                if (z77Var != null) {
-                    i = z77Var.k.id;
+    public final void afterTextChanged(android.text.Editable r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.zy1.afterTextChanged(android.text.Editable):void");
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        if (!this.d) {
+            ChatActivityEnterView chatActivityEnterView = this.f;
+            if (chatActivityEnterView.u3 && !chatActivityEnterView.s0()) {
+                this.c = charSequence.toString();
+            }
+        }
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        int currentPage;
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        boolean z6;
+        boolean z7;
+        if (!this.d) {
+            ChatActivityEnterView chatActivityEnterView = this.f;
+            oz1 oz1Var = chatActivityEnterView.V0;
+            if (oz1Var == null) {
+                currentPage = zg7.d1().getInt("selected_page", 0);
+            } else {
+                currentPage = oz1Var.getCurrentPage();
+            }
+            if (currentPage != 0 && (chatActivityEnterView.y3 || chatActivityEnterView.z3)) {
+                z = true;
+            } else {
+                z = false;
+            }
+            boolean isEmpty = TextUtils.isEmpty(charSequence);
+            if (i2 != 0 ? isEmpty : !isEmpty) {
+                if (z) {
+                    chatActivityEnterView.O1(false, true);
+                }
+            }
+            if (chatActivityEnterView.U != chatActivityEnterView.F0.getLineCount()) {
+                if (chatActivityEnterView.F0.getLineCount() >= 4) {
+                    z3 = true;
                 } else {
-                    i = 0;
+                    z3 = false;
                 }
-                if (ov1Var == null) {
-                    j7 = 0;
+                if (chatActivityEnterView.U >= 4) {
+                    z4 = true;
                 } else {
-                    j7 = ov1Var.j7();
+                    z4 = false;
                 }
-                z4d b = z4d.b(i2, j, this.b, text, url, c ? 1 : 0, i, j7, null, false, null, null, 0, false, false);
-                LaunchActivity launchActivity = LaunchActivity.H1;
-                if (launchActivity != null && launchActivity.O() != null && LaunchActivity.H1.O().l(b) != null) {
-                    pp0 pp0Var = chatActivityEnterView.m0;
-                    if (pp0Var != null) {
-                        pp0Var.setOpened(false);
-                        return;
-                    }
-                    return;
-                }
-                TLRPC.User user = this.e;
-                if (user == null) {
-                    E1 = null;
+                if (z3 != z4) {
+                    z5 = true;
                 } else {
-                    E1 = fg7.s1(chatActivityEnterView.R).E1(user.restriction_reason);
+                    z5 = false;
                 }
-                if (!TextUtils.isEmpty(E1)) {
-                    fg7.s1(chatActivityEnterView.R);
-                    fg7.f5(E1, ov1Var);
-                    return;
+                this.e = z5;
+                if (!chatActivityEnterView.T && chatActivityEnterView.F0.getMeasuredWidth() > 0) {
+                    chatActivityEnterView.h1(chatActivityEnterView.U, chatActivityEnterView.F0.getLineCount());
                 }
-                ix0 ix0Var = new ix0(chatActivityEnterView.getContext(), chatActivityEnterView.K4);
-                ix0Var.m0 = chatActivityEnterView.D3;
-                ix0Var.x(ov1Var, b);
-                ix0Var.show();
+                int lineCount = chatActivityEnterView.F0.getLineCount();
+                chatActivityEnterView.U = lineCount;
+                if (lineCount > 2 && charSequence != null && !TextUtils.isEmpty(charSequence.toString().trim())) {
+                    z6 = true;
+                } else {
+                    z6 = false;
+                }
+                chatActivityEnterView.d2(z6);
+                if (chatActivityEnterView.U > 2 && charSequence != null && !TextUtils.isEmpty(charSequence.toString().trim())) {
+                    z7 = true;
+                } else {
+                    z7 = false;
+                }
+                chatActivityEnterView.k2(z7);
+            } else {
+                this.e = false;
+            }
+            if (chatActivityEnterView.H3 == 1) {
                 return;
             }
-            return;
+            if (chatActivityEnterView.q3 && !chatActivityEnterView.D0 && !chatActivityEnterView.E0 && !chatActivityEnterView.G3 && !chatActivityEnterView.M2 && chatActivityEnterView.O2 == null && i3 > i2 && charSequence.length() > 0 && charSequence.length() == i + i3 && charSequence.charAt(charSequence.length() - 1) == '\n') {
+                this.b = true;
+            }
+            chatActivityEnterView.M2 = false;
+            chatActivityEnterView.Q(true);
+            CharSequence n1 = ol.n1(charSequence.toString());
+            if (chatActivityEnterView.O3 != null && !chatActivityEnterView.G3) {
+                int i4 = i3 + 1;
+                if (i2 > i4 || i3 - i2 > 2 || TextUtils.isEmpty(charSequence)) {
+                    chatActivityEnterView.N3 = true;
+                }
+                zz1 zz1Var = chatActivityEnterView.O3;
+                if (i2 <= i4 && i3 - i2 <= 2) {
+                    z2 = false;
+                } else {
+                    z2 = true;
+                }
+                zz1Var.L0(charSequence, z2, false);
+            }
+            if (chatActivityEnterView.H3 != 2 && i3 - i2 > 1) {
+                this.a = true;
+            }
+            if (chatActivityEnterView.O2 == null && !chatActivityEnterView.W2 && n1.length() != 0 && chatActivityEnterView.r3 < System.currentTimeMillis() - 5000 && !chatActivityEnterView.G3) {
+                chatActivityEnterView.r3 = System.currentTimeMillis();
+                zz1 zz1Var2 = chatActivityEnterView.O3;
+                if (zz1Var2 != null) {
+                    zz1Var2.o1();
+                }
+            }
+            chatActivityEnterView.J2();
         }
-        chatActivityEnterView.N0(false);
-        gl.u1(chatActivityEnterView);
-        gl.e3(this, 150L);
     }
 }

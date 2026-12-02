@@ -1,36 +1,11 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class f65 implements Runnable {
-    public final byte a = 0;
-    public final vhc b;
-    public final long c;
-    public final long d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
-
-    public f65(i65 i65Var, String str, r55 r55Var, long j, long j2, vhc vhcVar) {
-        this.e = i65Var;
-        this.f = str;
-        this.h = r55Var;
-        this.c = j;
-        this.d = j2;
-        this.b = vhcVar;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f65.run():void");
-    }
-
-    public f65(xza xzaVar, vhc vhcVar, TLRPC.TL_error tL_error, TLObject tLObject, long j, long j2) {
-        this.e = xzaVar;
-        this.b = vhcVar;
-        this.f = tL_error;
-        this.h = tLObject;
-        this.c = j;
-        this.d = j2;
-    }
+import java.util.ArrayList;
+public final class f65 {
+    public String a;
+    public long b;
+    public byte[] c;
+    public int d;
+    public boolean e;
+    public ArrayList f;
 }

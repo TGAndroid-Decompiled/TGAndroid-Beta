@@ -1,17 +1,23 @@
 package defpackage;
-public final class dyd implements hv7 {
-    public static final dyd a = new Object();
 
-    static {
-        psb.z(psb.o(shd.class, psb.s(psb.o(shd.class, psb.s(psb.o(shd.class, new pgd(1)), 2)), 3)));
-    }
+import j$.util.DesugarCollections;
+import java.util.List;
+public abstract class dyd {
+    public static final gzd a = new Object();
+    public static final hzd b = new Object();
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) dbe.l(j, obj);
+        if (list instanceof yxd) {
+            unmodifiableList = ((yxd) list).g();
+        } else if (gzd.c.isAssignableFrom(list.getClass())) {
+            return;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
-        throw new ClassCastException();
+        dbe.d(j, obj, unmodifiableList);
     }
+
+    public abstract void b(fud fudVar, fud fudVar2, long j);
 }

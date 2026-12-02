@@ -1,52 +1,45 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.ui.NotificationsSettingsActivity;
-public final class ya7 implements Runnable {
-    public final byte a;
-    public final kr7 b;
-    public final Cloneable c;
-    public final Cloneable d;
-    public final Cloneable e;
-    public final Cloneable f;
-    public final Cloneable h;
-    public final Cloneable n;
-    public final Cloneable r;
-    public final Object s;
-    public final Cloneable w;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+public final class ya7 extends t92 {
+    public final cb7 B0;
 
-    public ya7(NotificationsSettingsActivity notificationsSettingsActivity, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5, ArrayList arrayList6, ArrayList arrayList7, ArrayList arrayList8, ew2 ew2Var) {
-        this.a = (byte) 2;
-        this.b = notificationsSettingsActivity;
-        this.c = arrayList;
-        this.d = arrayList2;
-        this.w = arrayList3;
-        this.e = arrayList4;
-        this.f = arrayList5;
-        this.h = arrayList6;
-        this.n = arrayList7;
-        this.r = arrayList8;
-        this.s = ew2Var;
+    public ya7(cb7 cb7Var, Context context) {
+        super(context, null, false, null);
+        this.B0 = cb7Var;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ya7.run():void");
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        cb7 cb7Var = this.B0;
+        cb7Var.X.i0(cb7Var.c0.getAvatarImageView().getX(), cb7Var.c0.getAvatarImageView().getY(), cb7Var.c0.getAvatarImageView().getWidth(), cb7Var.c0.getAvatarImageView().getHeight());
+        if (cb7Var.Z) {
+            canvas.save();
+            canvas.scale(0.9f, 0.9f, cb7Var.X.r(), cb7Var.X.s());
+            cb7Var.X.h(canvas, null);
+            canvas.restore();
+        }
+        if (cb7Var.Y) {
+            int r = (int) (cb7Var.X.r() - (xtb.T0.getIntrinsicWidth() / 2));
+            int s = (int) (cb7Var.X.s() - (xtb.T0.getIntrinsicHeight() / 2));
+            Drawable drawable = xtb.T0;
+            drawable.setBounds(r, s, drawable.getIntrinsicWidth() + r, xtb.T0.getIntrinsicHeight() + s);
+            xtb.T0.draw(canvas);
+        }
     }
 
-    public ya7(fg7 fg7Var, LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, SparseIntArray sparseIntArray, fl6 fl6Var, fl6 fl6Var2, fl6 fl6Var3, fl6 fl6Var4, fl6 fl6Var5, LongSparseIntArray longSparseIntArray3, byte b) {
-        this.a = b;
-        this.b = fg7Var;
-        this.c = longSparseIntArray;
-        this.d = longSparseIntArray2;
-        this.e = sparseIntArray;
-        this.f = fl6Var;
-        this.h = fl6Var2;
-        this.n = fl6Var3;
-        this.r = fl6Var4;
-        this.s = fl6Var5;
-        this.w = longSparseIntArray3;
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.B0.X.I();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.B0.X.K();
     }
 }

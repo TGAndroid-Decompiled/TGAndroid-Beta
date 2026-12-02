@@ -1,33 +1,53 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import android.util.SparseArray;
-public abstract class ah3 {
-    public static final SparseArray a = new SparseArray(6);
+import android.content.Context;
+import android.graphics.RectF;
+import android.os.Bundle;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ProfileActivity;
+public final class ah3 extends wab {
+    public final n17 J;
 
-    public static SpannableStringBuilder a(int i, CharSequence charSequence, boolean z) {
-        SpannableStringBuilder spannableStringBuilder;
-        if (charSequence instanceof SpannableStringBuilder) {
-            spannableStringBuilder = (SpannableStringBuilder) charSequence;
+    public ah3(Context context, long j, n17 n17Var) {
+        super(context);
+        this.J = n17Var;
+        this.a = new RectF();
+        this.f = 0.0f;
+        tn tnVar = new tn(false, true, true);
+        this.r = tnVar;
+        tn tnVar2 = new tn(false, true, false);
+        this.s = tnVar2;
+        tnVar.setCallback(this);
+        tnVar2.setCallback(this);
+        this.n = Long.valueOf(j);
+        oc0 oc0Var = new oc0((stb) null);
+        oc0Var.p = 1.5f;
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.h = imageReceiver;
+        imageReceiver.p0(this);
+        if (j == Long.MAX_VALUE) {
+            this.w = pf6.M0(2131752620, null);
+            oc0Var.f(14);
+            imageReceiver.U(null, oc0Var, null);
+            return;
+        }
+        String G = uh3.G(imageReceiver, oc0Var, zg7.s1(ygc.t0).b2(j));
+        this.w = G;
+        this.w = sx3.m(G, null, false, null, 0);
+    }
+
+    @Override
+    public final void b() {
+        n17 n17Var = this.J;
+        x71 x71Var = (x71) n17Var.c;
+        x71Var.a0.dismiss();
+        Bundle bundle = new Bundle();
+        long j = ((r71) n17Var.b).a;
+        if (j > 0) {
+            bundle.putLong("user_id", j);
         } else {
-            spannableStringBuilder = new SpannableStringBuilder(charSequence);
+            bundle.putLong("chat_id", -j);
         }
-        if (z) {
-            spannableStringBuilder.insert(0, (CharSequence) "* \u2068");
-        } else {
-            spannableStringBuilder.insert(0, (CharSequence) "* ");
-        }
-        SparseArray sparseArray = a;
-        zn2 zn2Var = (zn2) sparseArray.get(i);
-        if (zn2Var == null) {
-            zn2Var = new zn2(i, 0);
-            zn2Var.a(etb.Zl);
-            sparseArray.put(i, zn2Var);
-        }
-        spannableStringBuilder.setSpan(zn2Var, 0, 1, 33);
-        if (z) {
-            spannableStringBuilder.append((char) 8297);
-        }
-        return spannableStringBuilder;
+        x71Var.presentFragment(new ProfileActivity(bundle, null));
     }
 }

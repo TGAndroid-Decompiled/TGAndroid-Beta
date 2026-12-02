@@ -1,335 +1,91 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.content.pm.ShortcutInfo;
-import android.content.pm.ShortcutManager;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.drawable.Icon;
-import android.media.MediaRoute2Info;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.ext.SdkExtensions;
-import android.view.Surface;
-import android.view.View;
-import android.view.Window;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.view.inputmethod.EditorInfo;
-import androidx.core.graphics.drawable.IconCompat;
-import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-public abstract class npa {
-    public static volatile kpa a;
-    public static volatile ArrayList b;
+import android.util.Log;
+import java.util.Map;
+public final class npa {
+    public final oga a;
+    public final mfa b;
+    public final lfa c;
+    public final pxb d;
+    public final n93 e;
+    public final st8 f;
+    public final jz2 g;
+    public bfa h;
+    public boolean i;
+    public boolean j;
+    public String k;
 
-    public static void a(Context context, ArrayList arrayList) {
-        List p = p(arrayList);
-        int i = Build.VERSION.SDK_INT;
-        if (i <= 29) {
-            c(context, p);
+    public npa(oga ogaVar, mfa mfaVar, lfa lfaVar, pxb pxbVar, n93 n93Var, st8 st8Var, jz2 jz2Var) {
+        ogaVar.getClass();
+        mfaVar.getClass();
+        lfaVar.getClass();
+        pxbVar.getClass();
+        n93Var.getClass();
+        st8Var.getClass();
+        jz2Var.getClass();
+        this.a = ogaVar;
+        this.b = mfaVar;
+        this.c = lfaVar;
+        this.d = pxbVar;
+        this.e = n93Var;
+        this.f = st8Var;
+        this.g = jz2Var;
+        this.k = "";
+        k1e.b(ile.a(jz2Var), new jpa(this, null, (byte) 0));
+    }
+
+    public final void a() {
+        this.i = false;
+        if (this.h == null) {
+            Log.d("FirebaseSessions", "App backgrounded, but local SessionData not initialized");
+            return;
         }
-        if (i >= 25) {
-            ArrayList arrayList2 = new ArrayList();
-            ArrayList arrayList3 = (ArrayList) p;
-            int size = arrayList3.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList3.get(i2);
-                i2++;
-                arrayList2.add(((ipa) obj).c());
-            }
-            if (!((ShortcutManager) context.getSystemService(ShortcutManager.class)).addDynamicShortcuts(arrayList2)) {
+        Log.d("FirebaseSessions", "App backgrounded on " + this.f.a());
+        k1e.b(ile.a(this.g), new jpa(this, null, (byte) 1));
+    }
+
+    public final void b() {
+        this.i = true;
+        bfa bfaVar = this.h;
+        if (bfaVar == null) {
+            this.j = true;
+            Log.d("FirebaseSessions", "App foregrounded, but local SessionData not initialized");
+        } else if (bfaVar != null) {
+            Log.d("FirebaseSessions", "App foregrounded on " + this.f.a());
+            if (!d(bfaVar) && !c(bfaVar)) {
                 return;
             }
-        }
-        j(context).a(p);
-        Iterator it = ((ArrayList) i(context)).iterator();
-        if (!it.hasNext()) {
-            return;
-        }
-        throw rw6.l(it);
-    }
-
-    public static boolean b(Context context, ipa ipaVar) {
-        Bitmap decodeStream;
-        IconCompat c;
-        IconCompat iconCompat = ipaVar.h;
-        if (iconCompat != null) {
-            int i = iconCompat.a;
-            if (i != 6 && i != 4) {
-                return true;
-            }
-            InputStream k = iconCompat.k(context);
-            if (k == null || (decodeStream = BitmapFactory.decodeStream(k)) == null) {
-                return false;
-            }
-            if (i == 6) {
-                c = new IconCompat(5);
-                c.b = decodeStream;
-            } else {
-                c = IconCompat.c(decodeStream);
-            }
-            ipaVar.h = c;
-            return true;
-        }
-        return false;
-    }
-
-    public static void c(Context context, List list) {
-        ArrayList arrayList = new ArrayList(list);
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ipa ipaVar = (ipa) obj;
-            if (!b(context, ipaVar)) {
-                list.remove(ipaVar);
-            }
-        }
-    }
-
-    public static Icon d(Uri uri) {
-        return Icon.createWithAdaptiveBitmapContentUri(uri);
-    }
-
-    public static List e(Context context) {
-        if (Build.VERSION.SDK_INT >= 25) {
-            List<ShortcutInfo> dynamicShortcuts = wka.c(context.getSystemService(wka.f())).getDynamicShortcuts();
-            ArrayList arrayList = new ArrayList(dynamicShortcuts.size());
-            for (ShortcutInfo shortcutInfo : dynamicShortcuts) {
-                arrayList.add(new hpa(context, shortcutInfo).a());
-            }
-            return arrayList;
-        }
-        try {
-            return j(context).b();
-        } catch (Exception unused) {
-            return new ArrayList();
-        }
-    }
-
-    public static void f(int i) {
-        SdkExtensions.getExtensionVersion(i);
-    }
-
-    public static int g(Context context) {
-        context.getClass();
-        if (Build.VERSION.SDK_INT >= 25) {
-            return wka.c(context.getSystemService(wka.f())).getMaxShortcutCountPerActivity();
-        }
-        return 5;
-    }
-
-    public static ArrayList h(List list) {
-        if (list == null) {
-            return new ArrayList();
-        }
-        ArrayList arrayList = new ArrayList();
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            MediaRoute2Info mediaRoute2Info = (MediaRoute2Info) it.next();
-            if (mediaRoute2Info != null) {
-                arrayList.add(mediaRoute2Info.getId());
-            }
-        }
-        return arrayList;
-    }
-
-    public static List i(Context context) {
-        Bundle bundle;
-        String string;
-        if (b == null) {
-            ArrayList arrayList = new ArrayList();
-            PackageManager packageManager = context.getPackageManager();
-            Intent intent = new Intent("androidx.core.content.pm.SHORTCUT_LISTENER");
-            intent.setPackage(context.getPackageName());
-            for (ResolveInfo resolveInfo : packageManager.queryIntentActivities(intent, 128)) {
-                ActivityInfo activityInfo = resolveInfo.activityInfo;
-                if (activityInfo != null && (bundle = activityInfo.metaData) != null && (string = bundle.getString("androidx.core.content.pm.shortcut_listener_impl")) != null) {
-                    try {
-                        if (Class.forName(string, false, npa.class.getClassLoader()).getMethod("getInstance", Context.class).invoke(null, context) == null) {
-                            arrayList.add(null);
-                        } else {
-                            throw new ClassCastException();
-                            break;
-                        }
-                    } catch (Exception unused) {
-                        continue;
-                    }
-                }
-            }
-            if (b == null) {
-                b = arrayList;
-            }
-        }
-        return b;
-    }
-
-    public static kpa j(Context context) {
-        if (a == null) {
-            try {
-                a = (kpa) Class.forName("androidx.sharetarget.ShortcutInfoCompatSaverImpl", false, npa.class.getClassLoader()).getMethod("getInstance", Context.class).invoke(null, context);
-            } catch (Exception unused) {
-            }
-            if (a == null) {
-                a = new Object();
-            }
-        }
-        return a;
-    }
-
-    public static List k(Context context) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 30) {
-            return ipa.a(context, ((ShortcutManager) context.getSystemService(ShortcutManager.class)).getShortcuts(4));
-        }
-        if (i >= 25) {
-            ArrayList arrayList = new ArrayList();
-            arrayList.addAll(((ShortcutManager) context.getSystemService(ShortcutManager.class)).getPinnedShortcuts());
-            return ipa.a(context, arrayList);
-        }
-        return Collections.EMPTY_LIST;
-    }
-
-    public static CharSequence l(AccessibilityNodeInfo accessibilityNodeInfo) {
-        return accessibilityNodeInfo.getStateDescription();
-    }
-
-    public static void m(android.content.Context r11, defpackage.ipa r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.npa.m(android.content.Context, ipa):void");
-    }
-
-    public static void n(Context context) {
-        if (Build.VERSION.SDK_INT >= 25) {
-            wka.c(context.getSystemService(wka.f())).removeAllDynamicShortcuts();
-        }
-        j(context).c();
-        Iterator it = ((ArrayList) i(context)).iterator();
-        if (!it.hasNext()) {
-            return;
-        }
-        throw rw6.l(it);
-    }
-
-    public static void o(Context context, ArrayList arrayList) {
-        if (Build.VERSION.SDK_INT >= 25) {
-            ((ShortcutManager) context.getSystemService(ShortcutManager.class)).removeDynamicShortcuts(arrayList);
-        }
-        j(context).d(arrayList);
-        Iterator it = ((ArrayList) i(context)).iterator();
-        if (!it.hasNext()) {
-            return;
-        }
-        throw rw6.l(it);
-    }
-
-    public static List p(ArrayList arrayList) {
-        if (Build.VERSION.SDK_INT > 32) {
-            return arrayList;
-        }
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((ipa) obj).getClass();
-        }
-        return arrayList2;
-    }
-
-    public static void q(Context context, String str) {
-        context.getClass();
-        str.getClass();
-        if (Build.VERSION.SDK_INT >= 25) {
-            wka.c(context.getSystemService(wka.f())).reportShortcutUsed(str);
-        }
-        Iterator it = ((ArrayList) i(context)).iterator();
-        if (!it.hasNext()) {
-            return;
-        }
-        if (it.next() != null) {
-            nic.d();
+            k1e.b(ile.a(this.g), new zl4(this, bfaVar, null, (byte) 1));
         } else {
-            Collections.singletonList(str);
+            pv5.e("localSessionData");
             throw null;
         }
     }
 
-    public static void r(android.content.Context r17, defpackage.ipa r18, android.content.IntentSender r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.npa.r(android.content.Context, ipa, android.content.IntentSender):void");
-    }
-
-    public static void s(Window window) {
-        View decorView = window.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | 256);
-        window.setDecorFitsSystemWindows(false);
-    }
-
-    public static void t(Window window) {
-        window.setDecorFitsSystemWindows(false);
-    }
-
-    public static void u(EditorInfo editorInfo, CharSequence charSequence) {
-        editorInfo.setInitialSurroundingSubText(charSequence, 0);
-    }
-
-    public static void v(AccessibilityNodeInfo accessibilityNodeInfo, CharSequence charSequence) {
-        accessibilityNodeInfo.setStateDescription(charSequence);
-    }
-
-    public static void w(Surface surface, float f) {
-        int i;
-        if (f == 0.0f) {
-            i = 0;
-        } else {
-            i = 1;
-        }
-        try {
-            surface.setFrameRate(f, i);
-        } catch (IllegalStateException e) {
-            bld.d("VideoFrameReleaseHelper", "Failed to call Surface.setFrameRate", e);
-        }
-    }
-
-    public static defpackage.hy6 x(android.media.MediaRoute2Info r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.npa.x(android.media.MediaRoute2Info):hy6");
-    }
-
-    public static void y(Context context, ArrayList arrayList) {
-        List p = p(arrayList);
-        int i = Build.VERSION.SDK_INT;
-        if (i <= 29) {
-            c(context, p);
-        }
-        if (i >= 25) {
-            ArrayList arrayList2 = new ArrayList();
-            ArrayList arrayList3 = (ArrayList) p;
-            int size = arrayList3.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList3.get(i2);
-                i2++;
-                arrayList2.add(((ipa) obj).c());
+    public final boolean c(bfa bfaVar) {
+        Map map = bfaVar.c;
+        boolean z = true;
+        st8 st8Var = this.f;
+        if (map != null) {
+            st8Var.getClass();
+            qt8 qt8Var = (qt8) map.get(st8Var.a());
+            if (qt8Var != null && qt8Var.a == st8Var.c && pv5.a(qt8Var.b, (String) st8Var.d.getValue())) {
+                z = false;
             }
-            if (!((ShortcutManager) context.getSystemService(ShortcutManager.class)).updateShortcuts(arrayList2)) {
-                return;
+            if (z) {
+                Log.d("FirebaseSessions", "Process " + st8Var.a() + " is stale");
             }
+            return z;
         }
-        j(context).a(p);
-        Iterator it = ((ArrayList) i(context)).iterator();
-        if (!it.hasNext()) {
-            return;
-        }
-        throw rw6.l(it);
+        Log.d("FirebaseSessions", "No process data for " + st8Var.a());
+        return true;
+    }
+
+    public final boolean d(defpackage.bfa r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.npa.d(bfa):boolean");
+    }
+
+    public final java.lang.Object e(java.lang.String r6, defpackage.kpa r7, defpackage.wy2 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.npa.e(java.lang.String, kpa, wy2):java.lang.Object");
     }
 }

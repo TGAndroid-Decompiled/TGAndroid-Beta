@@ -1,8 +1,17 @@
 package defpackage;
-public abstract class lie {
-    public static final int a = 0;
+public final class lie implements xv7 {
+    public static final lie a = new Object();
 
     static {
-        ske skeVar = ske.c;
+        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

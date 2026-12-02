@@ -2,160 +2,221 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
 import android.view.View;
-import org.telegram.ui.Components.FragmentContextView;
-public final class k02 extends om {
-    public ul0 s;
-    private final Path w;
-    public final RectF x;
-    public FragmentContextView y;
+import java.util.HashSet;
+public final class k02 extends View implements ptb {
+    public LinearGradient E;
+    public int F;
+    public int G;
+    public int H;
+    public int I;
+    public int J;
+    public om0 a;
+    public om0 b;
+    public int c;
+    public int d;
+    public y25 e;
+    public int f;
+    public int h;
+    public final Paint n;
+    public LinearGradient r;
+    public LinearGradient s;
+    public stb w;
+    public final Paint x;
+    public LinearGradient y;
 
     public k02(Context context) {
         super(context);
-        this.w = new Path();
-        this.x = new RectF();
-        setOrientation(1);
-        ul0 ul0Var = this.s;
-        if (ul0Var != null) {
-            ul0Var.updateColors();
-        }
-        etb.w0(null, etb.d6, false);
-        invalidate();
+        this.n = new Paint();
+        this.x = new Paint();
+    }
+
+    public final void a() {
+        this.a.setBounds(0, 0, getMeasuredWidth(), this.c);
+        this.b.setBounds(0, getMeasuredHeight() - this.d, getMeasuredWidth(), getMeasuredHeight());
+        this.s = null;
+        this.r = null;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z;
-        FragmentContextView fragmentContextView;
-        int currentStyle;
-        FragmentContextView fragmentContextView2;
-        Canvas canvas2 = canvas;
-        if (getMetadata().c.a == 0.0f) {
-            return;
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(this.f));
+    }
+
+    public final LinearGradient b(boolean z) {
+        int i = this.h;
+        int o = lo2.o(i, (Color.alpha(i) << 1) / 3);
+        int o2 = lo2.o(this.h, 0);
+        if (z) {
+            return new LinearGradient(0.0f, 0.0f, 0.0f, this.c, new int[]{i, o, o2}, new float[]{0.0f, 0.82f, 1.0f}, Shader.TileMode.CLAMP);
         }
-        ul0 ul0Var = this.s;
-        if (ul0Var != null) {
-            ul0Var.draw(canvas2);
-        }
-        FragmentContextView fragmentContextView3 = this.y;
-        fa6 fa6Var = this.c;
-        if (fragmentContextView3 != null && ((currentStyle = fragmentContextView3.getCurrentStyle()) == 3 || currentStyle == 1)) {
-            int entriesCount = getEntriesCount();
-            boolean z2 = false;
-            for (int i = 0; i < entriesCount; i++) {
-                ca6 i2 = fa6Var.i(i);
-                float paddingTop = getPaddingTop() + i2.b().top;
-                View view = ((nm) i2.a).a;
-                float c = i2.c();
-                if (c > 0.0f && ((fragmentContextView2 = this.y) == view || fragmentContextView2.getParent() == view)) {
-                    qb1 capsuleBlobDrawable = this.y.getCapsuleBlobDrawable();
-                    int M = gl.M(1.0f) + ((int) capsuleBlobDrawable.d());
-                    int i3 = -M;
-                    capsuleBlobDrawable.setBounds(getPaddingLeft() - M, i3, (getMeasuredWidth() - getPaddingRight()) + M, gl.M(36.0f) + (M << 1) + i3);
-                    capsuleBlobDrawable.setAlpha((int) (c * 255.0f));
-                    canvas2.save();
-                    canvas2.translate(0.0f, paddingTop);
-                    capsuleBlobDrawable.draw(canvas2);
-                    canvas2.restore();
-                    z2 = true;
-                }
+        return new LinearGradient(0.0f, getMeasuredHeight() - this.d, 0.0f, getMeasuredHeight(), new int[]{o2, o, i}, new float[]{0.0f, 0.18f, 1.0f}, Shader.TileMode.CLAMP);
+    }
+
+    public final void c(im0 im0Var, lm0 lm0Var) {
+        gm0 c = im0Var.c(this, null, false);
+        c.q(lm0Var);
+        om0 om0Var = new om0(c);
+        this.a = om0Var;
+        om0Var.b(-ol.M(30.0f), true);
+        gm0 c2 = im0Var.c(this, null, false);
+        c2.q(lm0Var);
+        om0 om0Var2 = new om0(c2);
+        this.b = om0Var2;
+        om0Var2.b(ol.M(30.0f), true);
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        Paint paint;
+        super.onDraw(canvas);
+        if (xtb.g1(this.w)) {
+            int w0 = xtb.w0(null, xtb.Ca, false);
+            int w02 = xtb.w0(null, xtb.Da, false);
+            int measuredHeight = getMeasuredHeight();
+            if (this.y == null || this.G != w0 || this.F != w02 || this.H != this.c || this.I != this.d || this.J != measuredHeight) {
+                this.G = w0;
+                this.F = w02;
+                this.H = this.c;
+                this.I = this.d;
+                this.J = measuredHeight;
+                int[] iArr = {w0, w02, lo2.o(w02, 0)};
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                this.y = new LinearGradient(0.0f, 0.0f, 0.0f, Math.max(1, this.c), iArr, new float[]{0.0f, 0.557f, 1.0f}, tileMode);
+                this.E = new LinearGradient(0.0f, measuredHeight, 0.0f, measuredHeight - Math.max(1, this.d), iArr, new float[]{0.0f, 0.557f, 1.0f}, tileMode);
             }
-            z = z2;
+            int i = this.c;
+            Paint paint2 = this.x;
+            if (i > 0 && this.a.H > 0) {
+                paint2.setShader(this.y);
+                paint2.setAlpha(this.a.H);
+                canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.c, paint2);
+            }
+            if (this.d > 0) {
+                paint2.setShader(this.E);
+                paint2.setAlpha(255);
+                canvas2 = canvas;
+                canvas2.drawRect(0.0f, measuredHeight - this.d, getMeasuredWidth(), measuredHeight, paint2);
+            } else {
+                canvas2 = canvas;
+            }
         } else {
-            z = false;
-        }
-        canvas2.save();
-        canvas2.clipPath(this.w);
-        int entriesCount2 = getEntriesCount();
-        int i4 = 0;
-        while (i4 < entriesCount2) {
-            ca6 i5 = fa6Var.i(i4);
-            float paddingTop2 = getPaddingTop() + i5.b().top;
-            View view2 = ((nm) i5.a).a;
-            float min = Math.min(1.0f, i5.c.a) * i5.c();
-            if (min > 0.0f && (!z || (fragmentContextView = this.y) == null || (fragmentContextView != view2 && fragmentContextView.getParent() != view2))) {
-                int alpha = etb.j0.getAlpha();
-                etb.j0.setAlpha((int) (alpha * min));
-                float f = 1.0f - min;
-                canvas2.drawLine(getPaddingLeft() + (gl.M(16.0f) * f), paddingTop2, getWidth() - ((gl.M(16.0f) * f) + getPaddingRight()), paddingTop2, etb.j0);
-                etb.j0.setAlpha(alpha);
-            }
-            i4++;
             canvas2 = canvas;
+            this.a.draw(canvas2);
+            this.b.draw(canvas2);
         }
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        ul0 ul0Var;
-        if (!super.dispatchTouchEvent(motionEvent)) {
-            if (motionEvent.getAction() != 0 || (ul0Var = this.s) == null || !ul0Var.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                return false;
+        if (Color.alpha(this.h) != 0) {
+            int i2 = this.c;
+            Paint paint3 = this.n;
+            if (i2 > 0 && this.a.H > 0) {
+                LinearGradient linearGradient = this.r;
+                if (linearGradient == null) {
+                    linearGradient = b(true);
+                    this.r = linearGradient;
+                }
+                paint3.setShader(linearGradient);
+                paint3.setAlpha(this.a.H);
+                paint = paint3;
+                canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.c, paint);
+            } else {
+                paint = paint3;
             }
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final void e() {
-        k();
-        invalidate();
-    }
-
-    public final void k() {
-        float f = getMetadata().g.a;
-        float f2 = getMetadata().c.a;
-        RectF rectF = this.x;
-        rectF.set(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getPaddingTop() + f);
-        float min = Math.min(gl.M(18.0f), Math.min(rectF.width(), rectF.height()) / 2.0f);
-        this.w.rewind();
-        this.w.addRoundRect(rectF, min, min, Path.Direction.CW);
-        ul0 ul0Var = this.s;
-        if (ul0Var != null) {
-            ul0Var.setAlpha((int) (f2 * 255.0f));
-            this.s.setBounds(getPaddingLeft() - gl.M(7.0f), 0, gl.M(7.0f) + (getMeasuredWidth() - getPaddingRight()), getPaddingBottom() + getPaddingTop() + ((int) f));
-            this.s.s(Math.min(gl.M(18.0f), f / 2.0f));
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        k();
-    }
-
-    public void setBlurredBackground(ul0 ul0Var) {
-        this.s = ul0Var;
-    }
-
-    public void setCallFragmentContextView(FragmentContextView fragmentContextView) {
-        this.y = fragmentContextView;
-        fragmentContextView.getCapsuleBlobDrawable().setCallback(this);
-    }
-
-    @Override
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        super.setPadding(i, i2, i3, i4);
-        k();
-        invalidate();
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (!super.verifyDrawable(drawable)) {
-            FragmentContextView fragmentContextView = this.y;
-            if (fragmentContextView == null || fragmentContextView.getCapsuleBlobDrawable() != drawable) {
-                return false;
+            if (this.d > 0) {
+                LinearGradient linearGradient2 = this.s;
+                if (linearGradient2 == null) {
+                    linearGradient2 = b(false);
+                    this.s = linearGradient2;
+                }
+                paint.setShader(linearGradient2);
+                paint.setAlpha(255);
+                canvas.drawRect(0.0f, getMeasuredHeight() - this.d, getMeasuredWidth(), getMeasuredHeight(), paint);
             }
-            return true;
         }
-        return true;
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        a();
+    }
+
+    public void setFadeHeightBottom(int i) {
+        this.b.b(i, true);
+    }
+
+    public void setFadeHeightTop(int i) {
+        this.a.b(-i, true);
+    }
+
+    public void setFadeTopAlpha(int i) {
+        om0 om0Var = this.a;
+        if (om0Var.H != i) {
+            om0Var.H = i;
+            invalidate();
+        }
+    }
+
+    public void setFadeZoneBottom(int i) {
+        if (this.d != i) {
+            this.d = i;
+            a();
+            invalidate();
+        }
+    }
+
+    public void setFadeZoneTop(int i) {
+        if (this.c != i) {
+            this.c = i;
+            a();
+            invalidate();
+        }
+    }
+
+    public void setIgnoreFastWay(boolean z) {
+        this.a.G = z;
+        this.b.G = z;
+    }
+
+    public void setOverlayColor(int i) {
+        if (this.h != i) {
+            this.h = i;
+            this.s = null;
+            this.r = null;
+            invalidate();
+        }
+    }
+
+    public void setResourcesProvider(stb stbVar) {
+        this.w = stbVar;
+    }
+
+    public void setup(im0 im0Var) {
+        c(im0Var, null);
+    }
+
+    public void setupColorKey(int i) {
+        this.f = i;
+        if (this.e == null) {
+            y25 y25Var = new y25();
+            this.e = y25Var;
+            y25Var.a(xtb.w0(null, i, false));
+            y25 y25Var2 = this.e;
+            setup(new im0(y25Var2, y25Var2, y25Var2));
+        }
+    }
+
+    @Override
+    public final void updateColors() {
+        int i;
+        y25 y25Var = this.e;
+        if (y25Var != null && (i = this.f) != -1) {
+            y25Var.a(xtb.w0(null, i, false));
+            invalidate();
+        }
     }
 }

@@ -1,33 +1,43 @@
 package defpackage;
 
-import android.view.ViewTreeObserver;
-import android.widget.TextView;
-public final class gbb implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final TextView a;
-    public final chb b;
-    public final TextView c;
-    public final mj9 d;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class gbb implements RequestDelegate {
+    public final byte a = 1;
+    public final boolean b;
+    public final boolean c;
+    public final Object d;
+    public final Object e;
 
-    public gbb(mj9 mj9Var, TextView textView, chb chbVar, TextView textView2) {
-        this.d = mj9Var;
-        this.a = textView;
-        this.b = chbVar;
-        this.c = textView2;
+    public gbb(xbb xbbVar, boolean z, TL_stories.TL_stories_getAllStories tL_stories_getAllStories, boolean z2) {
+        this.d = xbbVar;
+        this.b = z;
+        this.e = tL_stories_getAllStories;
+        this.c = z2;
     }
 
     @Override
-    public final void onGlobalLayout() {
-        int[] iArr = new int[2];
-        TextView textView = this.a;
-        textView.getLocationOnScreen(iArr);
-        int M = gl.M(24.0f) + iArr[1];
-        int measuredHeight = this.b.getMeasuredHeight();
-        mj9 mj9Var = this.d;
-        if (M > measuredHeight) {
-            textView.setLayoutParams(vxe.k(0.0f, 13.0f, 0.0f, 0.0f, -2, -2));
-            this.c.setLayoutParams(vxe.k(68.0f, 8.0f, 68.0f, 13.0f, -2, -2));
-            mj9Var.requestLayout();
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.e;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                ol.d3(new j27((xbb) obj2, this.b, (TL_stories.TL_stories_getAllStories) obj, tLObject, this.c));
+                return;
+            default:
+                ol.d3(new qe7((TwoStepVerificationActivity) obj2, tL_error, tLObject, this.b, this.c, (Runnable) obj, (byte) 3));
+                return;
         }
-        mj9Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+    }
+
+    public gbb(TwoStepVerificationActivity twoStepVerificationActivity, boolean z, boolean z2, Runnable runnable) {
+        this.d = twoStepVerificationActivity;
+        this.b = z;
+        this.c = z2;
+        this.e = runnable;
     }
 }

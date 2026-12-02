@@ -1,14 +1,18 @@
 package defpackage;
+public final class x4f {
+    public final mcf a;
+    public final m4f b;
+    public final b4f c;
+    public final j8f d;
+    public final y7f e;
+    public final x0e f;
 
-import android.text.Spannable;
-public abstract class x4f {
-    public static void a(Spannable spannable, Object obj, int i, int i2) {
-        Object[] spans;
-        for (Object obj2 : spannable.getSpans(i, i2, obj.getClass())) {
-            if (spannable.getSpanStart(obj2) == i && spannable.getSpanEnd(obj2) == i2 && spannable.getSpanFlags(obj2) == 33) {
-                spannable.removeSpan(obj2);
-            }
-        }
-        spannable.setSpan(obj, i, i2, 33);
+    public x4f(qp qpVar) {
+        this.a = (mcf) qpVar.a;
+        this.b = (m4f) qpVar.b;
+        this.c = (b4f) qpVar.c;
+        this.d = (j8f) qpVar.d;
+        this.e = (y7f) qpVar.e;
+        this.f = (x0e) qpVar.f;
     }
 }

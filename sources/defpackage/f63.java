@@ -1,27 +1,28 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class f63 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final k63 b;
+import android.media.MediaCodec;
+import android.os.Build;
+public final class f63 {
+    public byte[] a;
+    public byte[] b;
+    public byte c;
+    public int[] d;
+    public int[] e;
+    public int f;
+    public int g;
+    public int h;
+    public final MediaCodec.CryptoInfo i;
+    public final e63 j;
 
-    public f63(k63 k63Var, byte b) {
-        this.a = b;
-        this.b = k63Var;
-    }
-
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        k63 k63Var = this.b;
-        switch (b) {
-            case 0:
-                k63Var.getClass();
-                k63Var.a.setAlpha(1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            default:
-                k63Var.a.invalidate();
-                return;
+    public f63() {
+        e63 e63Var;
+        MediaCodec.CryptoInfo cryptoInfo = new MediaCodec.CryptoInfo();
+        this.i = cryptoInfo;
+        if (Build.VERSION.SDK_INT >= 24) {
+            e63Var = new e63(cryptoInfo);
+        } else {
+            e63Var = null;
         }
+        this.j = e63Var;
     }
 }

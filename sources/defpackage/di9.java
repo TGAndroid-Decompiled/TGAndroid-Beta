@@ -1,51 +1,59 @@
 package defpackage;
-public final class di9 implements Runnable {
-    public final byte a;
-    public final gi9 b;
 
-    public di9(gi9 gi9Var, byte b) {
-        this.a = b;
-        this.b = gi9Var;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class di9 extends bec {
+    public static final int b = 0;
+
+    static {
+        bec.h(new bec());
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        gi9 gi9Var = this.b;
-        switch (b) {
-            case 0:
-                zh9 zh9Var = gi9Var.c;
-                if (!zh9Var.k.isEmpty()) {
-                    zh9Var.k.clear();
-                    zh9Var.p();
-                    return;
-                }
-                return;
-            case 1:
-                zh9 zh9Var2 = gi9Var.c;
-                if (!zh9Var2.l.isEmpty()) {
-                    zh9Var2.l.clear();
-                    zh9Var2.p();
-                    return;
-                }
-                return;
-            case 2:
-                zh9 zh9Var3 = gi9Var.c;
-                if (!zh9Var3.m.isEmpty()) {
-                    zh9Var3.m.clear();
-                    zh9Var3.p();
-                    return;
-                }
-                return;
-            case 3:
-                gi9Var.c.t(yh9.a);
-                return;
-            case 4:
-                gi9Var.c.t(yh9.b);
-                return;
-            default:
-                gi9Var.c.t(yh9.c);
-                return;
+    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+        ci9 ci9Var;
+        ei9 ei9Var = (ei9) view;
+        TL_stars.StarGift starGift = (TL_stars.StarGift) cecVar.H;
+        String str = (String) cecVar.m;
+        boolean z2 = cecVar.e;
+        o79 o79Var = ei9Var.c;
+        TLRPC.Document document = starGift.getDocument();
+        if (document != null && ((ci9Var = ei9Var.b0) == null || ei9Var.a0 != document.id)) {
+            ei9Var.a0 = document.id;
+            if (ci9Var != null) {
+                ci9Var.o(o79Var);
+            }
+            ei9Var.b0 = new dm(3, ei9Var.W, document);
         }
+        if (ei9Var.b0 != null && o79Var.isAttachedToWindow()) {
+            ei9Var.b0.b(o79Var);
+        }
+        CharSequence charSequence = starGift.title;
+        if (charSequence == null) {
+            charSequence = "";
+        }
+        if (!TextUtils.isEmpty(str)) {
+            charSequence = ol.v1(charSequence, str, ei9Var.P);
+        }
+        SpannableStringBuilder spannableStringBuilder = charSequence;
+        if (starGift.availability_resale > 0) {
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(charSequence);
+            spannableStringBuilder2.append((CharSequence) "  ");
+            int length = spannableStringBuilder2.length();
+            spannableStringBuilder2.append((CharSequence) pf6.E(starGift.availability_resale, ','));
+            spannableStringBuilder2.setSpan(new zdc(ol.o()), length, spannableStringBuilder2.length(), 33);
+            spannableStringBuilder = spannableStringBuilder2;
+        }
+        ei9Var.j(spannableStringBuilder, 0, ei9Var.b0);
+        ei9Var.setChecked(z2);
+    }
+
+    @Override
+    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+        return new ei9(i, stbVar, context);
     }
 }

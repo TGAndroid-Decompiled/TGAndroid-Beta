@@ -1,208 +1,120 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.Bitmap;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.RippleDrawable;
-import android.net.Uri;
-import android.util.AttributeSet;
-import android.widget.ImageView;
-public class kp extends ImageView {
-    public final ow4 a;
-    public final jp b;
-    public boolean c;
+import android.content.IntentFilter;
+import android.util.SparseIntArray;
+import android.view.MenuItem;
+public abstract class kp {
+    public Object a;
+    public Object b;
 
-    public kp(Context context, AttributeSet attributeSet, int i) {
-        super(context, attributeSet, i);
-        dyb.a(context);
-        this.c = false;
-        gwb.a(getContext(), this);
-        ow4 ow4Var = new ow4(this);
-        this.a = ow4Var;
-        ow4Var.h(attributeSet, i);
-        jp jpVar = new jp(this);
-        this.b = jpVar;
-        jpVar.t(attributeSet, i);
+    public kp() {
+        this.a = new SparseIntArray();
+        this.b = new SparseIntArray();
     }
 
-    @Override
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        ow4 ow4Var = this.a;
-        if (ow4Var != null) {
-            ow4Var.b();
-        }
-        jp jpVar = this.b;
-        if (jpVar != null) {
-            jpVar.d();
+    public final void c() {
+        hk hkVar = (hk) this.a;
+        if (hkVar != null) {
+            try {
+                ((np) this.b).e.unregisterReceiver(hkVar);
+            } catch (IllegalArgumentException unused) {
+            }
+            this.a = null;
         }
     }
 
-    public ColorStateList getSupportBackgroundTintList() {
-        ow4 ow4Var = this.a;
-        if (ow4Var != null) {
-            return ow4Var.f();
+    public abstract IntentFilter d();
+
+    public abstract int e();
+
+    public final MenuItem f(MenuItem menuItem) {
+        if (menuItem instanceof qlb) {
+            qlb qlbVar = (qlb) menuItem;
+            lra lraVar = (lra) this.b;
+            if (lraVar == null) {
+                lraVar = new lra(0);
+                this.b = lraVar;
+            }
+            MenuItem menuItem2 = (MenuItem) lraVar.get(qlbVar);
+            if (menuItem2 == null) {
+                l67 l67Var = new l67((Context) this.a, qlbVar);
+                ((lra) this.b).put(qlbVar, l67Var);
+                return l67Var;
+            }
+            return menuItem2;
         }
-        return null;
+        return menuItem;
     }
 
-    public PorterDuff.Mode getSupportBackgroundTintMode() {
-        ow4 ow4Var = this.a;
-        if (ow4Var != null) {
-            return ow4Var.g();
+    public final int g(int i, int i2) {
+        int i3 = i(i);
+        int i4 = 0;
+        int i5 = 0;
+        for (int i6 = 0; i6 < i; i6++) {
+            int i7 = i(i6);
+            i4 += i7;
+            if (i4 == i2) {
+                i5++;
+                i4 = 0;
+            } else if (i4 > i2) {
+                i5++;
+                i4 = i7;
+            }
         }
-        return null;
+        if (i4 + i3 > i2) {
+            return i5 + 1;
+        }
+        return i5;
     }
 
-    public ColorStateList getSupportImageTintList() {
-        k44 k44Var;
-        jp jpVar = this.b;
-        if (jpVar == null || (k44Var = (k44) jpVar.d) == null) {
-            return null;
-        }
-        return (ColorStateList) k44Var.c;
-    }
-
-    public PorterDuff.Mode getSupportImageTintMode() {
-        k44 k44Var;
-        jp jpVar = this.b;
-        if (jpVar == null || (k44Var = (k44) jpVar.d) == null) {
-            return null;
-        }
-        return (PorterDuff.Mode) k44Var.d;
-    }
-
-    @Override
-    public final boolean hasOverlappingRendering() {
-        if (!(((ImageView) this.b.c).getBackground() instanceof RippleDrawable) && super.hasOverlappingRendering()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public void setBackgroundDrawable(Drawable drawable) {
-        super.setBackgroundDrawable(drawable);
-        ow4 ow4Var = this.a;
-        if (ow4Var != null) {
-            ow4Var.i();
-        }
-    }
-
-    @Override
-    public void setBackgroundResource(int i) {
-        super.setBackgroundResource(i);
-        ow4 ow4Var = this.a;
-        if (ow4Var != null) {
-            ow4Var.j(i);
-        }
-    }
-
-    @Override
-    public void setImageBitmap(Bitmap bitmap) {
-        super.setImageBitmap(bitmap);
-        jp jpVar = this.b;
-        if (jpVar != null) {
-            jpVar.d();
-        }
-    }
-
-    @Override
-    public void setImageDrawable(Drawable drawable) {
-        jp jpVar = this.b;
-        if (jpVar != null && drawable != null && !this.c) {
-            jpVar.b = drawable.getLevel();
-        }
-        super.setImageDrawable(drawable);
-        if (jpVar != null) {
-            jpVar.d();
-            if (!this.c) {
-                ImageView imageView = (ImageView) jpVar.c;
-                if (imageView.getDrawable() != null) {
-                    imageView.getDrawable().setLevel(jpVar.b);
+    public int h(int i, int i2) {
+        int i3 = i(i);
+        if (i3 != i2) {
+            int i4 = 0;
+            for (int i5 = 0; i5 < i; i5++) {
+                int i6 = i(i5);
+                i4 += i6;
+                if (i4 == i2) {
+                    i4 = 0;
+                } else if (i4 > i2) {
+                    i4 = i6;
                 }
             }
-        }
-    }
-
-    @Override
-    public void setImageLevel(int i) {
-        super.setImageLevel(i);
-        this.c = true;
-    }
-
-    @Override
-    public void setImageResource(int i) {
-        jp jpVar = this.b;
-        if (jpVar != null) {
-            ImageView imageView = (ImageView) jpVar.c;
-            if (i != 0) {
-                Drawable a = wwd.a(imageView.getContext(), i);
-                if (a != null) {
-                    js3.a(a);
-                }
-                imageView.setImageDrawable(a);
-            } else {
-                imageView.setImageDrawable(null);
+            if (i3 + i4 <= i2) {
+                return i4;
             }
-            jpVar.d();
         }
+        return 0;
     }
 
-    @Override
-    public void setImageURI(Uri uri) {
-        super.setImageURI(uri);
-        jp jpVar = this.b;
-        if (jpVar != null) {
-            jpVar.d();
-        }
+    public abstract int i(int i);
+
+    public final void j() {
+        ((SparseIntArray) this.a).clear();
     }
 
-    public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        ow4 ow4Var = this.a;
-        if (ow4Var != null) {
-            ow4Var.p(colorStateList);
+    public abstract void k();
+
+    public final void l() {
+        c();
+        IntentFilter d = d();
+        if (d.countActions() == 0) {
+            return;
         }
+        hk hkVar = (hk) this.a;
+        if (hkVar == null) {
+            hkVar = new hk(this, (byte) 1);
+            this.a = hkVar;
+        }
+        ((np) this.b).e.registerReceiver(hkVar, d);
     }
 
-    public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        ow4 ow4Var = this.a;
-        if (ow4Var != null) {
-            ow4Var.q(mode);
-        }
+    public kp(Context context) {
+        this.a = context;
     }
 
-    public void setSupportImageTintList(ColorStateList colorStateList) {
-        jp jpVar = this.b;
-        if (jpVar != null) {
-            k44 k44Var = (k44) jpVar.d;
-            k44 k44Var2 = k44Var;
-            if (k44Var == null) {
-                Object obj = new Object();
-                jpVar.d = obj;
-                k44Var2 = obj;
-            }
-            k44Var2.c = colorStateList;
-            k44Var2.b = true;
-            jpVar.d();
-        }
-    }
-
-    public void setSupportImageTintMode(PorterDuff.Mode mode) {
-        jp jpVar = this.b;
-        if (jpVar != null) {
-            k44 k44Var = (k44) jpVar.d;
-            k44 k44Var2 = k44Var;
-            if (k44Var == null) {
-                Object obj = new Object();
-                jpVar.d = obj;
-                k44Var2 = obj;
-            }
-            k44Var2.d = mode;
-            k44Var2.a = true;
-            jpVar.d();
-        }
+    public kp(np npVar) {
+        this.b = npVar;
     }
 }

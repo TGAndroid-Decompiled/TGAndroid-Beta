@@ -1,80 +1,56 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_keyboard;
-public final class hp0 {
-    public final Runnable a;
-    public boolean b;
-    public float c;
-    public int d;
-    public float e;
-    public int f;
-    public int g;
-    public upb h;
-    public TL_keyboard.KeyboardInlineButton i;
-    public tq0 j;
-    public rq0 k;
-    public boolean l;
-    public boolean m;
-    private final Path n = new Path();
-    public final Paint o = new Paint(1);
-    public final RectF p = new RectF();
-    public final float[] q = new float[8];
-    public ae6 r;
-    public rf0 s;
-    public Drawable t;
-    public vl u;
-    public boolean v;
-    public float w;
-    public ValueAnimator x;
+import j$.util.Objects;
+import org.telegram.tgnet.tl.TL_stories;
+public final class hp0 extends ka {
+    public final String c;
+    public final TL_stories.Boost d;
+    public TL_stories.PrepaidGiveaway e;
+    public boolean f;
+    public final int g;
 
-    public hp0(Runnable runnable) {
-        this.a = runnable;
+    public hp0(TL_stories.Boost boost, boolean z, int i) {
+        super(5, true);
+        this.d = boost;
+        this.f = z;
+        this.g = i;
     }
 
-    public final boolean a(android.graphics.Canvas r18, android.graphics.RectF r19, boolean r20, boolean r21, boolean r22, defpackage.atb r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hp0.a(android.graphics.Canvas, android.graphics.RectF, boolean, boolean, boolean, atb):boolean");
-    }
-
-    public final float b() {
-        if (this.v) {
-            float f = this.w;
-            if (f != 1.0f) {
-                float min = (Math.min(40.0f, 1000.0f / gl.r) / 100.0f) + f;
-                this.w = min;
-                this.w = Utilities.i(min, 1.0f, 0.0f);
-                this.a.run();
-            }
-        }
-        return nf4.A(1.0f, this.w, 0.04f, 0.96f);
-    }
-
-    public final void c(boolean z) {
-        ValueAnimator valueAnimator;
-        if (this.v != z) {
-            this.v = z;
-            this.a.run();
-            if (z && (valueAnimator = this.x) != null) {
-                valueAnimator.removeAllListeners();
-                this.x.cancel();
-            }
-            if (!z) {
-                float f = this.w;
-                if (f != 0.0f) {
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                    this.x = ofFloat;
-                    ofFloat.addUpdateListener(new g0(this, (byte) 17));
-                    this.x.addListener(new h0(this, (byte) 24));
-                    m00.o(2.0f, this.x);
-                    this.x.setDuration(350L);
-                    this.x.start();
+    public final boolean equals(Object obj) {
+        TL_stories.PrepaidGiveaway prepaidGiveaway;
+        boolean z = this.f;
+        if (this != obj) {
+            if (obj != null && hp0.class == obj.getClass()) {
+                hp0 hp0Var = (hp0) obj;
+                TL_stories.Boost boost = hp0Var.d;
+                boolean z2 = hp0Var.f;
+                TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
+                if (prepaidGiveaway2 != null && (prepaidGiveaway = hp0Var.e) != null) {
+                    if (prepaidGiveaway2.id == prepaidGiveaway.id && z == z2) {
+                        return true;
+                    }
+                    return false;
                 }
+                TL_stories.Boost boost2 = this.d;
+                if (boost2 != null && boost != null) {
+                    if (boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == hp0Var.g) {
+                        return true;
+                    }
+                    return false;
+                }
+                return true;
             }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
+    }
+
+    public hp0(int i, String str) {
+        super(i, false);
+        this.c = str;
     }
 }

@@ -1,44 +1,24 @@
 package defpackage;
 
-import android.os.Build;
-public final class cy extends d7d {
-    public final jy g;
+import android.os.HandlerThread;
+public final class cy implements ilb {
+    public final byte a;
+    public final int b;
 
-    public cy(jy jyVar, gy gyVar) {
-        super(gyVar);
-        this.g = jyVar;
+    public cy(int i, byte b) {
+        this.a = b;
+        this.b = i;
     }
 
     @Override
-    public final void b(q7d q7dVar) {
-        if ((q7dVar.a.c() & 8) != 0) {
-            jy jyVar = this.g;
-            jyVar.U = false;
-            jyVar.b.removeCallbacks(jyVar.V);
+    public final Object get() {
+        byte b = this.a;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                return new HandlerThread(ey.o(i, "ExoPlayer:MediaCodecAsyncAdapter:"));
+            default:
+                return new HandlerThread(ey.o(i, "ExoPlayer:MediaCodecQueueingThread:"));
         }
-        super.b(q7dVar);
-    }
-
-    @Override
-    public final void c(q7d q7dVar) {
-        jy jyVar = this.g;
-        zx zxVar = jyVar.V;
-        gy gyVar = jyVar.b;
-        if (Build.VERSION.SDK_INT >= 30 && (q7dVar.a.c() & 8) != 0) {
-            jyVar.U = true;
-            gyVar.removeCallbacks(zxVar);
-            gyVar.postDelayed(zxVar, 150L);
-        }
-    }
-
-    @Override
-    public final xhb e(q7d q7dVar, xhb xhbVar) {
-        if ((q7dVar.a.c() & 8) != 0) {
-            jy jyVar = this.g;
-            jyVar.U = false;
-            jyVar.b.removeCallbacks(jyVar.V);
-        }
-        super.e(q7dVar, xhbVar);
-        return xhbVar;
     }
 }

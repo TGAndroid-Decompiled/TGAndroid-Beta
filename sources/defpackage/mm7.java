@@ -1,74 +1,43 @@
 package defpackage;
 
-import java.io.File;
-public final class mm7 implements nu5 {
-    public static final nge j = new Object();
-    public final qy2 a;
-    public final File b;
-    public final xi1 c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final jn7 g;
-    public final wlb h;
-    public final wlb i;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
+public final class mm7 implements View.OnClickListener {
+    public final byte a;
+    public final rm7 b;
 
-    public mm7(qy2 qy2Var, File file) {
-        qy2Var.getClass();
-        this.a = qy2Var;
-        this.b = file;
-        Object obj = pm7.b;
-        this.c = new xi1(new g93(file, null, (byte) 1), c44.a, -2, j11.a, (byte) 0);
-        this.d = ".lock";
-        this.e = ".version";
-        this.f = "fcntl failed: EAGAIN";
-        this.g = new jn7();
-        this.h = new wlb(new jm7(this, (byte) 1));
-        this.i = new wlb(new jm7(this, (byte) 0));
+    public mm7(rm7 rm7Var, byte b) {
+        this.a = b;
+        this.b = rm7Var;
     }
 
-    public static void f(File file) {
-        File parentFile = file.getCanonicalFile().getParentFile();
-        if (parentFile != null) {
-            parentFile.mkdirs();
-            if (!parentFile.isDirectory()) {
-                ag.f(file, "Unable to create parent directories of ");
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        rm7 rm7Var = this.b;
+        switch (b) {
+            case 0:
+                qm7 qm7Var = rm7Var.h2;
+                HashSet hashSet = rm7Var.U1;
+                if (hashSet.size() != 0 && qm7Var != null) {
+                    ArrayList arrayList = new ArrayList();
+                    for (TLRPC.User user : rm7Var.Z1.values()) {
+                        if (hashSet.contains(Long.valueOf(user.id))) {
+                            arrayList.add(Long.valueOf(user.id));
+                        }
+                    }
+                    qm7Var.a(arrayList);
+                    rm7Var.dismiss();
+                    return;
+                }
                 return;
-            }
+            default:
+                rm7Var.U1.clear();
+                rm7Var.P1.d.b(true);
+                rm7Var.W0(true, false);
+                return;
         }
-        if (!file.exists()) {
-            file.createNewFile();
-        }
-    }
-
-    @Override
-    public final Object a(t93 t93Var) {
-        if (this.i.b != pi5.d) {
-            return new Integer(xja.b.nativeIncrementAndGetCounterValue(((xja) this.i.getValue()).a));
-        }
-        return k0e.c(this.a, new im7(this, null, (byte) 1), t93Var);
-    }
-
-    @Override
-    public final Object b(dy2 dy2Var) {
-        if (this.i.b != pi5.d) {
-            return new Integer(xja.b.nativeGetCounterValue(((xja) this.i.getValue()).a));
-        }
-        return k0e.c(this.a, new im7(this, null, (byte) 0), dy2Var);
-    }
-
-    @Override
-    public final java.lang.Object c(defpackage.st4 r9, defpackage.dy2 r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mm7.c(st4, dy2):java.lang.Object");
-    }
-
-    @Override
-    public final lo4 d() {
-        return this.c;
-    }
-
-    @Override
-    public final java.lang.Object e(defpackage.gu4 r18, defpackage.dy2 r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mm7.e(gu4, dy2):java.lang.Object");
     }
 }

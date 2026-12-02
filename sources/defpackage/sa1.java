@@ -1,34 +1,115 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class sa1 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final za1 b;
+import java.io.Serializable;
+import java.lang.annotation.Annotation;
+import java.util.List;
+import java.util.Map;
+public abstract class sa1 implements z06, Serializable {
+    public static final Object NO_RECEIVER = ra1.a;
+    private final boolean isTopLevel;
+    private final String name;
+    private final Class owner;
+    protected final Object receiver;
+    private transient z06 reflected;
+    private final String signature;
 
-    public sa1(za1 za1Var, byte b) {
-        this.a = b;
-        this.b = za1Var;
+    public sa1(Object obj, Class cls, String str, String str2, boolean z) {
+        this.receiver = obj;
+        this.owner = cls;
+        this.name = str;
+        this.signature = str2;
+        this.isTopLevel = z;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        za1 za1Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                za1Var.a0 = floatValue;
-                za1Var.b.setAlpha(1.0f - floatValue);
-                if (za1Var.Y == 3) {
-                    za1Var.c.setAlpha(1.0f - za1Var.a0);
-                }
-                za1Var.w.setAlpha(1.0f - za1Var.a0);
-                za1Var.y = (za1Var.a0 * 0.25f) + 0.5f;
-                za1Var.fragmentView.invalidate();
-                return;
-            default:
-                za1Var.w.invalidate();
-                return;
+    public Object call(Object... objArr) {
+        return getReflected().call(objArr);
+    }
+
+    @Override
+    public Object callBy(Map map) {
+        return getReflected().callBy(map);
+    }
+
+    public z06 compute() {
+        z06 z06Var = this.reflected;
+        if (z06Var == null) {
+            z06 computeReflected = computeReflected();
+            this.reflected = computeReflected;
+            return computeReflected;
         }
+        return z06Var;
+    }
+
+    public z06 computeReflected() {
+        ce9.a.getClass();
+        return this;
+    }
+
+    @Override
+    public List<Annotation> getAnnotations() {
+        return getReflected().getAnnotations();
+    }
+
+    public Object getBoundReceiver() {
+        return this.receiver;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public a16 getOwner() {
+        Class cls = this.owner;
+        if (cls == null) {
+            return null;
+        }
+        if (this.isTopLevel) {
+            ce9.a.getClass();
+            return new nz7(cls);
+        }
+        return ce9.a(cls);
+    }
+
+    @Override
+    public List<Object> getParameters() {
+        return getReflected().getParameters();
+    }
+
+    public abstract z06 getReflected();
+
+    @Override
+    public e16 getReturnType() {
+        getReflected().getReturnType();
+        return null;
+    }
+
+    public String getSignature() {
+        return this.signature;
+    }
+
+    @Override
+    public List<Object> getTypeParameters() {
+        return getReflected().getTypeParameters();
+    }
+
+    @Override
+    public f16 getVisibility() {
+        return getReflected().getVisibility();
+    }
+
+    @Override
+    public boolean isAbstract() {
+        return getReflected().isAbstract();
+    }
+
+    @Override
+    public boolean isFinal() {
+        return getReflected().isFinal();
+    }
+
+    @Override
+    public boolean isOpen() {
+        return getReflected().isOpen();
     }
 }

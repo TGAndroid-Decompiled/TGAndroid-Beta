@@ -1,37 +1,62 @@
 package defpackage;
-public final class wx9 {
-    public final long a;
-    public final long b;
-    public final long c;
 
-    public wx9(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+import java.util.Iterator;
+public final class wx9 extends xx9 implements Iterator {
+    public vx9 a;
+    public boolean b = true;
+    public final yx9 c;
+
+    public wx9(yx9 yx9Var) {
+        this.c = yx9Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void a(vx9 vx9Var) {
+        boolean z;
+        vx9 vx9Var2 = this.a;
+        if (vx9Var == vx9Var2) {
+            vx9 vx9Var3 = vx9Var2.d;
+            this.a = vx9Var3;
+            if (vx9Var3 == null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.b = z;
         }
-        if (obj == null || wx9.class != obj.getClass()) {
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.b) {
+            if (this.c.a != null) {
+                return true;
+            }
             return false;
         }
-        wx9 wx9Var = (wx9) obj;
-        if (this.a == wx9Var.a && this.c == wx9Var.c && this.b == wx9Var.b) {
+        vx9 vx9Var = this.a;
+        if (vx9Var != null && vx9Var.c != null) {
             return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        long j3 = this.c;
-        return (((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)));
-    }
-
-    public final String toString() {
-        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
+    @Override
+    public final Object next() {
+        vx9 vx9Var;
+        if (this.b) {
+            this.b = false;
+            vx9 vx9Var2 = this.c.a;
+            this.a = vx9Var2;
+            return vx9Var2;
+        }
+        vx9 vx9Var3 = this.a;
+        if (vx9Var3 != null) {
+            vx9Var = vx9Var3.c;
+        } else {
+            vx9Var = null;
+        }
+        this.a = vx9Var;
+        return vx9Var;
     }
 }

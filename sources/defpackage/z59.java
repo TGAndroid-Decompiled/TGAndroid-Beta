@@ -1,50 +1,120 @@
 package defpackage;
 
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.LinearInterpolator;
-public abstract class z59 {
-    public static final DecelerateInterpolator a = new DecelerateInterpolator();
-    public static final LinearInterpolator b;
-    public static final y59 c;
-    public static final y59 d;
-    public static final y59 e;
-    public static final y59 f;
-    public static final y59 g;
-    public static final y59 h;
-    public static final y59 i;
-    public static final y59 j;
-    public static final y59 k;
-    public static final y59 l;
-    public static final y59 m;
-    public static final y59 n;
-    public static final y59 o;
-    public static final y59 p;
-    public static final y59 q;
-    public static final y59 r;
-    public static final y59 s;
-    public static final y59 t;
+import java.io.Closeable;
+import java.io.File;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public final class z59 implements Closeable {
+    public static final Logger h = Logger.getLogger(z59.class.getName());
+    public final RandomAccessFile a;
+    public final int b;
+    public final int c;
+    public final w59 d;
+    public final w59 e;
+    public final byte[] f = new byte[16];
 
-    static {
-        LinearInterpolator linearInterpolator = new LinearInterpolator();
-        b = linearInterpolator;
-        c = a69.j(new DecelerateInterpolator(), 0, 240, 240, false);
-        d = a69.j(linearInterpolator, 0, 240, 240, false);
-        e = a69.j(new DecelerateInterpolator(), 220, 240, 240, false);
-        f = a69.j(new q53(0.7f, -0.6f, 0.4f, 1.0f), 0, 200, 560, false);
-        g = a69.j(new q53(0.7f, -0.6f, 0.4f, 1.0f), 200, 400, 560, true);
-        h = a69.j(new DecelerateInterpolator(), 0, 150, 560, false);
-        i = a69.j(new DecelerateInterpolator(), 210, 425, 560, false);
-        q53 q53Var = q53.h;
-        j = a69.j(q53Var, 0, 320, 560, false);
-        k = a69.j(q53Var, 40, 320, 560, false);
-        l = a69.j(new DecelerateInterpolator(), 0, 250, 560, false);
-        m = a69.j(q53Var, 0, 460, 560, false);
-        n = a69.j(q53Var, 0, 325, 560, false);
-        o = a69.j(new DecelerateInterpolator(), 150, 250, 560, false);
-        p = a69.j(new DecelerateInterpolator(), 200, 480, 560, false);
-        q = a69.j(q53Var, 60, 320, 560, false);
-        r = a69.j(q53Var, 90, 380, 560, false);
-        s = a69.j(q53Var, 110, 440, 560, false);
-        t = a69.j(new DecelerateInterpolator(), 200, 460, 560, false);
+    public z59(File file) {
+        if (!file.exists()) {
+            File file2 = new File(file.getPath() + ".tmp");
+            RandomAccessFile randomAccessFile = new RandomAccessFile(file2, "rwd");
+            try {
+                randomAccessFile.setLength(4096L);
+                randomAccessFile.seek(0L);
+                byte[] bArr = new byte[16];
+                int[] iArr = {4096, 0, 0, 0};
+                int i = 0;
+                for (int i2 = 0; i2 < 4; i2++) {
+                    int i3 = iArr[i2];
+                    bArr[i] = (byte) (i3 >> 24);
+                    bArr[i + 1] = (byte) (i3 >> 16);
+                    bArr[i + 2] = (byte) (i3 >> 8);
+                    bArr[i + 3] = (byte) i3;
+                    i += 4;
+                }
+                randomAccessFile.write(bArr);
+                randomAccessFile.close();
+                if (!file2.renameTo(file)) {
+                    xt3.e("Rename failed!");
+                    throw null;
+                }
+            } catch (Throwable th) {
+                randomAccessFile.close();
+                throw th;
+            }
+        }
+        RandomAccessFile randomAccessFile2 = new RandomAccessFile(file, "rwd");
+        this.a = randomAccessFile2;
+        randomAccessFile2.seek(0L);
+        byte[] bArr2 = this.f;
+        randomAccessFile2.readFully(bArr2);
+        int c = c(0, bArr2);
+        this.b = c;
+        if (c <= randomAccessFile2.length()) {
+            this.c = c(4, bArr2);
+            int c2 = c(8, bArr2);
+            int c3 = c(12, bArr2);
+            this.d = b(c2);
+            this.e = b(c3);
+            return;
+        }
+        throw new IOException("File is truncated. Expected length: " + this.b + ", Actual length: " + randomAccessFile2.length());
+    }
+
+    public static int c(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) + ((bArr[i + 1] & 255) << 16) + ((bArr[i + 2] & 255) << 8) + (bArr[i + 3] & 255);
+    }
+
+    public final synchronized void a(y59 y59Var) {
+        int i = this.d.b;
+        for (int i2 = 0; i2 < this.c; i2++) {
+            w59 b = b(i);
+            y59Var.a(new x59(this, b), b.c);
+            i = d(b.b + 4 + b.c);
+        }
+    }
+
+    public final w59 b(int i) {
+        if (i == 0) {
+            return w59.d;
+        }
+        RandomAccessFile randomAccessFile = this.a;
+        randomAccessFile.seek(i);
+        return new w59(i, randomAccessFile.readInt(), (byte) 0);
+    }
+
+    @Override
+    public final synchronized void close() {
+        this.a.close();
+    }
+
+    public final int d(int i) {
+        int i2 = this.b;
+        if (i < i2) {
+            return i;
+        }
+        return (i + 16) - i2;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(z59.class.getSimpleName());
+        sb.append("[fileLength=");
+        sb.append(this.b);
+        sb.append(", size=");
+        sb.append(this.c);
+        sb.append(", first=");
+        sb.append(this.d);
+        sb.append(", last=");
+        sb.append(this.e);
+        sb.append(", element lengths=[");
+        try {
+            a(new l41(sb, (byte) 10));
+        } catch (IOException e) {
+            h.log(Level.WARNING, "read error", (Throwable) e);
+        }
+        sb.append("]]");
+        return sb.toString();
     }
 }

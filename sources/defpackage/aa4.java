@@ -1,78 +1,35 @@
 package defpackage;
 
-import java.util.Hashtable;
-import java.util.StringTokenizer;
-public final class aa4 {
-    public static final Hashtable b;
-    public static final Object[] c;
-    public static Class d;
-    public final ClassLoader a;
+import android.content.DialogInterface;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ExternalActionActivity;
+import org.telegram.ui.LaunchActivity;
+public final class aa4 implements DialogInterface.OnCancelListener {
+    public final byte a;
+    public final int b;
+    public final int[] c;
 
-    static {
-        Hashtable hashtable = new Hashtable();
-        b = hashtable;
-        hashtable.put("void", Void.TYPE);
-        hashtable.put("boolean", Boolean.TYPE);
-        hashtable.put("byte", Byte.TYPE);
-        hashtable.put("char", Character.TYPE);
-        hashtable.put("short", Short.TYPE);
-        hashtable.put("int", Integer.TYPE);
-        hashtable.put("long", Long.TYPE);
-        hashtable.put("float", Float.TYPE);
-        hashtable.put("double", Double.TYPE);
-        c = new Object[0];
+    public aa4(byte b, int i, int[] iArr) {
+        this.a = b;
+        this.b = i;
+        this.c = iArr;
     }
 
-    public aa4(Class cls, String str) {
-        this.a = cls.getClassLoader();
-    }
-
-    public static java.lang.Class a(java.lang.ClassLoader r1, java.lang.String r2) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.aa4.a(java.lang.ClassLoader, java.lang.String):java.lang.Class");
-    }
-
-    public static e4d b(li4 li4Var, Object obj, Object obj2) {
-        return new e4d(li4Var, obj, obj2, c, false, (byte) 6);
-    }
-
-    public static e4d c(li4 li4Var, Object obj, Object obj2, Object obj3) {
-        return new e4d(li4Var, obj, obj2, new Object[]{obj3}, false, (byte) 6);
-    }
-
-    public final ha d(String str, String str2, String str3, String str4, String str5) {
-        ClassLoader classLoader = this.a;
-        Class a = a(classLoader, str2);
-        StringTokenizer stringTokenizer = new StringTokenizer(str3, ":");
-        int countTokens = stringTokenizer.countTokens();
-        Class[] clsArr = new Class[countTokens];
-        for (int i = 0; i < countTokens; i++) {
-            clsArr[i] = a(classLoader, stringTokenizer.nextToken());
+    @Override
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int[] iArr = this.c;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = ExternalActionActivity.y;
+                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
+                return;
+            default:
+                String str = LaunchActivity.C1;
+                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
+                return;
         }
-        StringTokenizer stringTokenizer2 = new StringTokenizer(str4, ":");
-        int countTokens2 = stringTokenizer2.countTokens();
-        String[] strArr = new String[countTokens2];
-        for (int i2 = 0; i2 < countTokens2; i2++) {
-            strArr[i2] = stringTokenizer2.nextToken();
-        }
-        StringTokenizer stringTokenizer3 = new StringTokenizer("", ":");
-        int countTokens3 = stringTokenizer3.countTokens();
-        Class[] clsArr2 = new Class[countTokens3];
-        for (int i3 = 0; i3 < countTokens3; i3++) {
-            clsArr2[i3] = a(classLoader, stringTokenizer3.nextToken());
-        }
-        Class a2 = a(classLoader, str5);
-        ha haVar = new ha((byte) 2);
-        haVar.b = 1;
-        haVar.c = str;
-        haVar.e = a;
-        haVar.g = clsArr;
-        haVar.h = a2;
-        return haVar;
-    }
-
-    public final li4 e(ha haVar) {
-        li4 li4Var = new li4((byte) 9, false);
-        li4Var.b = haVar;
-        return li4Var;
     }
 }

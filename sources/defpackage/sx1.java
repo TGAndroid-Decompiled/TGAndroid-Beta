@@ -1,107 +1,90 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.os.SystemClock;
-import org.telegram.ui.ActionBar.e;
+import android.util.Property;
+import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class sx1 implements Runnable {
+public final class sx1 extends Property {
     public final byte a;
     public final ChatActivityEnterView b;
 
     public sx1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        super(Float.class, "attach_scale");
         this.a = b;
-        this.b = chatActivityEnterView;
+        switch (b) {
+            case 1:
+                this.b = chatActivityEnterView;
+                super(Float.class, "emoji_button_alpha");
+                return;
+            case 2:
+                this.b = chatActivityEnterView;
+                super(Float.class, "attach_layout_translation_x");
+                return;
+            case 3:
+                this.b = chatActivityEnterView;
+                super(Float.class, "message_text_translation_x");
+                return;
+            case 4:
+                this.b = chatActivityEnterView;
+                super(Float.class, "emoji_button_scale");
+                return;
+            default:
+                this.b = chatActivityEnterView;
+                return;
+        }
     }
 
     @Override
-    public final void run() {
-        long j;
-        long j2;
-        long j3;
+    public final Object get(Object obj) {
         byte b = this.a;
         ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
-                sx1 sx1Var = chatActivityEnterView.g4;
-                if ((!chatActivityEnterView.K0() || !chatActivityEnterView.A()) && !e.hasSheets(chatActivityEnterView.E3) && !chatActivityEnterView.N2 && chatActivityEnterView.F0 != null && chatActivityEnterView.Z3 && !chatActivityEnterView.o3 && !gl.D && !gl.E) {
-                    mz1 mz1Var = chatActivityEnterView.O3;
-                    if (mz1Var != null) {
-                        mz1Var.W0();
-                    }
-                    chatActivityEnterView.F0.requestFocus();
-                    gl.F3(chatActivityEnterView.F0);
-                    gl.r(sx1Var);
-                    gl.e3(sx1Var, 100L);
-                    return;
-                }
+                View view = (View) obj;
+                return Float.valueOf(chatActivityEnterView.F);
+            case 1:
+                View view2 = (View) obj;
+                return Float.valueOf(chatActivityEnterView.n);
+            case 2:
+                View view3 = (View) obj;
+                return Float.valueOf(chatActivityEnterView.y);
+            case 3:
+                View view4 = (View) obj;
+                return Float.valueOf(chatActivityEnterView.H);
+            default:
+                View view5 = (View) obj;
+                return Float.valueOf(chatActivityEnterView.h);
+        }
+    }
+
+    @Override
+    public final void set(Object obj, Object obj2) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                View view = (View) obj;
+                chatActivityEnterView.F = ((Float) obj2).floatValue();
+                chatActivityEnterView.s2();
                 return;
             case 1:
-                yo3 yo3Var = chatActivityEnterView.z6;
-                if (yo3Var != null && yo3Var.d) {
-                    long j4 = yo3Var.e;
-                    if (j4 == 0) {
-                        j3 = 0;
-                    } else {
-                        long j5 = j4 + yo3Var.a;
-                        if (yo3Var.C) {
-                            j2 = 180;
-                        } else {
-                            j2 = 0;
-                        }
-                        j3 = j5 + j2;
-                    }
-                    j = j3 - SystemClock.uptimeMillis();
-                } else {
-                    j = 0;
-                }
-                if (j > 0) {
-                    gl.e3(this, j + 16);
-                    return;
-                }
-                chatActivityEnterView.D6 = null;
-                chatActivityEnterView.B6 = false;
-                chatActivityEnterView.C6 = true;
-                chatActivityEnterView.E6 = SystemClock.uptimeMillis();
-                yo3 yo3Var2 = chatActivityEnterView.z6;
-                if (yo3Var2 != null) {
-                    yo3Var2.c();
-                }
-                try {
-                    chatActivityEnterView.E1();
-                    return;
-                } finally {
-                    chatActivityEnterView.C6 = false;
-                    gl.e3(new uw1(chatActivityEnterView, (byte) 26), 450L);
-                }
+                View view2 = (View) obj;
+                chatActivityEnterView.n = ((Float) obj2).floatValue();
+                chatActivityEnterView.x2();
+                return;
             case 2:
-                qx1 qx1Var = chatActivityEnterView.K0;
-                if (!chatActivityEnterView.N2 && !chatActivityEnterView.u3 && chatActivityEnterView.F0 != null && qx1Var != null) {
-                    ho3 ho3Var = chatActivityEnterView.j1;
-                    if (ho3Var == null || !ho3Var.s()) {
-                        if (chatActivityEnterView.F0.length() != 0) {
-                            if (qx1Var.getVisibility() == 0 && qx1Var.getAlpha() >= 0.99f && chatActivityEnterView.p2.getVisibility() == 0 && chatActivityEnterView.g3 == null) {
-                                chatActivityEnterView.k1(qx1Var);
-                                return;
-                            }
-                        } else {
-                            return;
-                        }
-                    }
-                    int i = chatActivityEnterView.Y6 + 1;
-                    chatActivityEnterView.Y6 = i;
-                    if (i < 40) {
-                        gl.e3(this, 50L);
-                        return;
-                    }
-                    return;
-                }
+                View view3 = (View) obj;
+                chatActivityEnterView.y = ((Float) obj2).floatValue();
+                chatActivityEnterView.s2();
+                return;
+            case 3:
+                View view4 = (View) obj;
+                chatActivityEnterView.H = ((Float) obj2).floatValue();
+                chatActivityEnterView.B2();
                 return;
             default:
-                AnimatorSet animatorSet = chatActivityEnterView.W0;
-                if (animatorSet != null && !animatorSet.isRunning()) {
-                    chatActivityEnterView.W0.start();
-                    return;
-                }
+                View view5 = (View) obj;
+                chatActivityEnterView.h = ((Float) obj2).floatValue();
+                chatActivityEnterView.x2();
                 return;
         }
     }

@@ -1,34 +1,36 @@
 package defpackage;
-public final class zfa {
-    public final yga a;
-    public final yga b;
 
-    public zfa(yga ygaVar, yga ygaVar2) {
-        ygaVar.getClass();
-        ygaVar2.getClass();
-        this.a = ygaVar;
-        this.b = ygaVar2;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.SessionsActivity;
+public final class zfa implements qic {
+    public final byte a;
+    public final SessionsActivity b;
+
+    public zfa(SessionsActivity sessionsActivity, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
     }
 
-    public final double a() {
-        Double d = this.a.d();
-        if (d != null) {
-            double doubleValue = d.doubleValue();
-            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
-                return doubleValue;
-            }
+    @Override
+    public final void a(Object obj) {
+        byte b = this.a;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                TL_account.connectedBots connectedbots = (TL_account.connectedBots) obj;
+                if (connectedbots != null) {
+                    sessionsActivity.f = connectedbots.connected_bots;
+                    if (sessionsActivity.a != null) {
+                        sessionsActivity.r0();
+                        sessionsActivity.a.f();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                sessionsActivity.n0((Boolean) obj);
+                return;
         }
-        Double d2 = this.b.d();
-        if (d2 != null) {
-            double doubleValue2 = d2.doubleValue();
-            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
-                return doubleValue2;
-            }
-        }
-        return 1.0d;
-    }
-
-    public final java.lang.Object b(defpackage.ey2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zfa.b(ey2):java.lang.Object");
     }
 }

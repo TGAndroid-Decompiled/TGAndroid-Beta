@@ -1,60 +1,44 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-public final class aa8 implements z89 {
-    public final ya8 a;
+import org.telegram.tgnet.tl.TL_stories;
+public final class aa8 implements qic {
+    public final byte a;
+    public final ob8 b;
 
-    public aa8(ya8 ya8Var) {
-        this.a = ya8Var;
+    public aa8(ob8 ob8Var, byte b) {
+        this.a = b;
+        this.b = ob8Var;
     }
 
     @Override
-    public final void j(View view, o99 o99Var, boolean z, boolean z2) {
-        ya8 ya8Var = this.a;
-        if (!z) {
-            ya8Var.d0(new we7(this, view, o99Var, z, z2));
-        } else {
-            ij.X(ya8Var.s2, ya8Var.r1, 1, new lw1(this, z, o99Var, view));
+    public final void a(Object obj) {
+        byte b = this.a;
+        ob8 ob8Var = this.b;
+        switch (b) {
+            case 0:
+                ob8Var.getClass();
+                ob8Var.E3 = ((Long) obj).longValue();
+                ga8 ga8Var = ob8Var.V1;
+                if (ga8Var != null) {
+                    ga8Var.Q(true);
+                    ob8Var.V1.J2();
+                }
+                ob8Var.j0(true);
+                return;
+            default:
+                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
+                if (tL_premium_boostsStatus == null) {
+                    hib hibVar = ob8Var.D0;
+                    if (hibVar != null) {
+                        hibVar.k1 = false;
+                        hibVar.U();
+                        return;
+                    }
+                    return;
+                }
+                ob8Var.C3 = tL_premium_boostsStatus;
+                zg7.s1(ob8Var.w2).G0().b(ob8Var.v1, tL_premium_boostsStatus, new u65(ob8Var, tL_premium_boostsStatus, (byte) 19));
+                return;
         }
-    }
-
-    @Override
-    public final boolean k() {
-        return true;
-    }
-
-    @Override
-    public final boolean l() {
-        return this.a.G0();
-    }
-
-    @Override
-    public final void q(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
-        ya8 ya8Var = this.a;
-        Paint paint = ya8Var.d2;
-        dp dpVar = ya8Var.F1;
-        float f4 = -f2;
-        float f5 = -f3;
-        dpVar.j(f4, f5, ya8Var.getMeasuredWidth() + f4, ya8Var.getMeasuredHeight() + f5);
-        if (f > 0.0f) {
-            canvas.drawRoundRect(rectF, f, f, (Paint) dpVar.a);
-            canvas.drawRoundRect(rectF, f, f, paint);
-            return;
-        }
-        canvas.drawRect(rectF, (Paint) dpVar.a);
-        canvas.drawRect(rectF, paint);
-    }
-
-    @Override
-    public final void r() {
-        ((fhb) this.a.G1).b(false);
-    }
-
-    @Override
-    public final boolean t() {
-        return false;
     }
 }

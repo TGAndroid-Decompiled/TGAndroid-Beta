@@ -1,17 +1,31 @@
 package defpackage;
 
-import android.util.FloatProperty;
-public final class hf8 extends FloatProperty {
-    public hf8() {
-        super("progress");
+import android.graphics.drawable.Drawable;
+import android.text.style.ClickableSpan;
+import android.widget.TextView;
+import org.telegram.ui.PhotoViewer;
+public final class hf8 implements jic {
+    public final byte a;
+    public final PhotoViewer b;
+
+    public hf8(PhotoViewer photoViewer, byte b) {
+        this.a = b;
+        this.b = photoViewer;
     }
 
     @Override
-    public final Object get(Object obj) {
-        return Float.valueOf(((xh8) obj).a);
-    }
-
-    public final void setValue(Object obj, float f) {
-        ((xh8) obj).b(f);
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        PhotoViewer photoViewer = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.e9;
+                photoViewer.b1((ClickableSpan) obj, (TextView) obj2);
+                return;
+            default:
+                Drawable[] drawableArr2 = PhotoViewer.e9;
+                photoViewer.w(((Boolean) obj2).booleanValue(), false, (((Float) obj).floatValue() * 2.8f) + 0.2f);
+                return;
+        }
     }
 }

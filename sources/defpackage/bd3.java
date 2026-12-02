@@ -1,107 +1,234 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-public final class bd3 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final zc9 b;
-    public final int c;
-    public final View d;
-    public final int e;
-    public final ViewPropertyAnimator f;
-    public final cra h;
+import java.io.EOFException;
+import java.io.InterruptedIOException;
+import java.util.Arrays;
+public final class bd3 implements ga4 {
+    public final y83 b;
+    public final long c;
+    public long d;
+    public int f;
+    public int h;
+    public byte[] e = new byte[65536];
+    public final byte[] a = new byte[4096];
 
-    public bd3(cra craVar, zc9 zc9Var, int i, View view, int i2, ViewPropertyAnimator viewPropertyAnimator, byte b) {
-        this.a = b;
-        this.h = craVar;
-        this.b = zc9Var;
-        this.c = i;
-        this.d = view;
-        this.e = i2;
-        this.f = viewPropertyAnimator;
+    static {
+        dx6.a("media3.extractor");
+    }
+
+    public bd3(y83 y83Var, long j, long j2) {
+        this.b = y83Var;
+        this.d = j;
+        this.c = j2;
+    }
+
+    public final boolean a(int i, boolean z) {
+        f(i);
+        int i2 = this.h - this.f;
+        while (i2 < i) {
+            bd3 bd3Var = this;
+            int i3 = i;
+            boolean z2 = z;
+            i2 = bd3Var.j(this.e, this.f, i3, i2, z2);
+            if (i2 == -1) {
+                return false;
+            }
+            bd3Var.h = bd3Var.f + i2;
+            this = bd3Var;
+            i = i3;
+            z = z2;
+        }
+        this.f += i;
+        return true;
     }
 
     @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        int i = this.e;
-        int i2 = this.c;
-        View view = this.d;
-        switch (b) {
-            case 0:
-                if (i2 != 0) {
-                    view.setTranslationX(0.0f);
-                }
-                if (i != 0) {
-                    view.setTranslationY(0.0f);
-                    return;
-                }
-                return;
-            default:
-                if (i2 != 0) {
-                    view.setTranslationX(0.0f);
-                }
-                if (i != 0) {
-                    view.setTranslationY(0.0f);
-                }
-                View view2 = this.b.a;
-                if (view2 instanceof tg3) {
-                    ((tg3) view2).setMoving(false);
-                    return;
-                } else if (view2 instanceof il3) {
-                    ((il3) view2).a = false;
-                    return;
-                } else {
-                    return;
-                }
+    public final void b(int i, int i2, byte[] bArr) {
+        d(bArr, i, i2, false);
+    }
+
+    @Override
+    public final boolean c(byte[] bArr, int i, int i2, boolean z) {
+        int min;
+        int i3 = this.h;
+        if (i3 == 0) {
+            min = 0;
+        } else {
+            min = Math.min(i3, i2);
+            System.arraycopy(this.e, 0, bArr, i, min);
+            m(min);
+        }
+        int i4 = min;
+        while (i4 < i2 && i4 != -1) {
+            i4 = j(bArr, i, i2, i4, z);
+        }
+        if (i4 != -1) {
+            this.d += i4;
+        }
+        if (i4 == -1) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean d(byte[] bArr, int i, int i2, boolean z) {
+        if (!a(i2, z)) {
+            return false;
+        }
+        System.arraycopy(this.e, this.f - i2, bArr, i, i2);
+        return true;
+    }
+
+    @Override
+    public final long e() {
+        return this.d + this.f;
+    }
+
+    public final void f(int i) {
+        int i2 = this.f + i;
+        byte[] bArr = this.e;
+        if (i2 > bArr.length) {
+            this.e = Arrays.copyOf(this.e, hic.i(bArr.length << 1, 65536 + i2, i2 + 524288));
         }
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        zc9 zc9Var = this.b;
-        cra craVar = this.h;
-        ViewPropertyAnimator viewPropertyAnimator = this.f;
-        switch (b) {
-            case 0:
-                viewPropertyAnimator.setListener(null);
-                fd3 fd3Var = (fd3) craVar;
-                fd3Var.P(zc9Var);
-                fd3Var.v(zc9Var);
-                fd3Var.z.remove(zc9Var);
-                fd3Var.G();
-                fd3Var.z(zc9Var);
-                return;
-            default:
-                viewPropertyAnimator.setListener(null);
-                xi3 xi3Var = (xi3) craVar;
-                xi3Var.v(zc9Var);
-                xi3Var.w.remove(zc9Var);
-                xi3Var.A();
-                View view = zc9Var.a;
-                if (view instanceof tg3) {
-                    ((tg3) view).setMoving(false);
-                } else if (view instanceof il3) {
-                    ((il3) view).a = false;
-                }
-                View view2 = this.d;
-                view2.setTranslationX(0.0f);
-                view2.setTranslationY(0.0f);
-                return;
-        }
+    public final void g(int i) {
+        a(i, false);
     }
 
     @Override
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
+    public final long getLength() {
+        return this.c;
     }
 
-    private final void a(Animator animator) {
+    @Override
+    public final long getPosition() {
+        return this.d;
     }
 
-    private final void b(Animator animator) {
+    @Override
+    public final void h() {
+        this.f = 0;
+    }
+
+    public final int i(int i, int i2, byte[] bArr) {
+        bd3 bd3Var;
+        int min;
+        f(i2);
+        int i3 = this.h;
+        int i4 = this.f;
+        int i5 = i3 - i4;
+        if (i5 == 0) {
+            bd3Var = this;
+            min = bd3Var.j(this.e, i4, i2, 0, true);
+            if (min == -1) {
+                return -1;
+            }
+            bd3Var.h += min;
+        } else {
+            bd3Var = this;
+            min = Math.min(i2, i5);
+        }
+        System.arraycopy(bd3Var.e, bd3Var.f, bArr, i, min);
+        bd3Var.f += min;
+        return min;
+    }
+
+    public final int j(byte[] bArr, int i, int i2, int i3, boolean z) {
+        if (!Thread.interrupted()) {
+            int read = this.b.read(bArr, i + i3, i2 - i3);
+            if (read == -1) {
+                if (i3 == 0 && z) {
+                    return -1;
+                }
+                throw new EOFException();
+            }
+            return i3 + read;
+        }
+        throw new InterruptedIOException();
+    }
+
+    public final int k(int i) {
+        bd3 bd3Var;
+        int min = Math.min(this.h, i);
+        m(min);
+        if (min == 0) {
+            byte[] bArr = this.a;
+            bd3Var = this;
+            min = bd3Var.j(bArr, 0, Math.min(i, bArr.length), 0, true);
+        } else {
+            bd3Var = this;
+        }
+        if (min != -1) {
+            bd3Var.d += min;
+        }
+        return min;
+    }
+
+    public final boolean l(int i, boolean z) {
+        int min = Math.min(this.h, i);
+        m(min);
+        int i2 = min;
+        while (i2 < i && i2 != -1) {
+            byte[] bArr = this.a;
+            i2 = j(bArr, -i2, Math.min(i, bArr.length + i2), i2, z);
+        }
+        if (i2 != -1) {
+            this.d += i2;
+        }
+        if (i2 != -1) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void m(int i) {
+        byte[] bArr;
+        int i2 = this.h - i;
+        this.h = i2;
+        this.f = 0;
+        byte[] bArr2 = this.e;
+        if (i2 < bArr2.length - 524288) {
+            bArr = new byte[65536 + i2];
+        } else {
+            bArr = bArr2;
+        }
+        System.arraycopy(bArr2, i, bArr, 0, i2);
+        this.e = bArr;
+    }
+
+    @Override
+    public final void n(int i) {
+        l(i, false);
+    }
+
+    @Override
+    public final int read(byte[] bArr, int i, int i2) {
+        bd3 bd3Var;
+        int i3 = this.h;
+        int i4 = 0;
+        if (i3 != 0) {
+            int min = Math.min(i3, i2);
+            System.arraycopy(this.e, 0, bArr, i, min);
+            m(min);
+            i4 = min;
+        }
+        if (i4 == 0) {
+            bd3Var = this;
+            i4 = bd3Var.j(bArr, i, i2, 0, true);
+        } else {
+            bd3Var = this;
+        }
+        if (i4 != -1) {
+            bd3Var.d += i4;
+        }
+        return i4;
+    }
+
+    @Override
+    public final void readFully(byte[] bArr, int i, int i2) {
+        c(bArr, i, i2, false);
     }
 }

@@ -1,198 +1,70 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
-import org.telegram.ui.ActionBar.e;
-public abstract class jq2 {
-    public static SpannableStringBuilder a(z77 z77Var, String str, String str2, boolean z, boolean z2) {
-        boolean z3;
-        boolean z4;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        TLRPC.Message message = z77Var.k;
-        TLRPC.TL_messageActionChangeCommunity tL_messageActionChangeCommunity = (TLRPC.TL_messageActionChangeCommunity) message.action;
-        if (bh3.n(message.peer_id) == bh3.n(message.from_id)) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        if (tL_messageActionChangeCommunity.community_id == 0) {
-            z4 = true;
-        } else {
-            z4 = false;
-        }
-        if (z3) {
-            if (z4) {
-                if (z2) {
-                    i6 = 2131751825;
-                } else if (z) {
-                    i6 = 2131751819;
-                } else {
-                    i6 = 2131751813;
-                }
-                return gl.T2(ue6.M0(i6, null));
-            }
-            if (z2) {
-                i5 = 2131751827;
-            } else if (z) {
-                i5 = 2131751821;
-            } else {
-                i5 = 2131751815;
-            }
-            return gl.T2(ue6.a0(null, null, i5, str));
-        } else if (z77Var.N3()) {
-            if (z4) {
-                if (z2) {
-                    i4 = 2131751823;
-                } else if (z) {
-                    i4 = 2131751817;
-                } else {
-                    i4 = 2131751811;
-                }
-                return gl.T2(ue6.M0(i4, null));
-            }
-            if (z2) {
-                i3 = 2131751824;
-            } else if (z) {
-                i3 = 2131751818;
-            } else {
-                i3 = 2131751812;
-            }
-            return gl.T2(ue6.a0(null, null, i3, str));
-        } else if (z4) {
-            if (z2) {
-                i2 = 2131751826;
-            } else if (z) {
-                i2 = 2131751820;
-            } else {
-                i2 = 2131751814;
-            }
-            return gl.T2(ue6.a0(null, null, i2, str2));
-        } else {
-            if (z2) {
-                i = 2131751828;
-            } else if (z) {
-                i = 2131751822;
-            } else {
-                i = 2131751816;
-            }
-            return gl.T2(ue6.a0(null, null, i, str2, str));
-        }
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+public final class jq2 extends FrameLayout {
+    public final tm a;
+    public float b;
+    private final Path c;
+    public final nq2 d;
+
+    public jq2(nq2 nq2Var, Context context) {
+        super(context);
+        this.d = nq2Var;
+        this.a = new tm(250L, this, j63.h);
+        this.c = new Path();
     }
 
-    public static int b(int i, long j) {
-        TLRPC.Chat M0;
-        long j2;
-        TLRPC.User user;
-        TLRPC.ChatFull N0;
-        ArrayList<TL_communities.CommunityPeer> arrayList;
-        TLRPC.Dialog dialog = null;
-        if (j > 0) {
-            TLRPC.User X1 = fg7.s1(i).X1(Long.valueOf(j));
-            if (X1 == null) {
-                return 0;
-            }
-            j2 = X1.linked_community_id;
-            user = X1;
-            M0 = null;
-        } else {
-            M0 = fg7.s1(i).M0(Long.valueOf(-j));
-            if (M0 == null) {
-                return 0;
-            }
-            j2 = M0.linked_community_id;
-            user = null;
-        }
-        if (j2 != 0 && (N0 = fg7.s1(i).N0(j2)) != null && (arrayList = N0.linked_peers) != null) {
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                TL_communities.CommunityPeer communityPeer = arrayList.get(i2);
-                i2++;
-                TL_communities.CommunityPeer communityPeer2 = communityPeer;
-                if (bh3.n(communityPeer2.peer) == j) {
-                    if (user != null) {
-                        dialog = fg7.s1(i).S0(user.id);
-                    }
-                    return c(M0, dialog, user, communityPeer2);
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        nq2 nq2Var = this.d;
+        View[] viewPages = nq2Var.j1.getViewPages();
+        float f = 0.0f;
+        this.b = 0.0f;
+        for (View view : viewPages) {
+            if (view != null) {
+                lq2 lq2Var = (lq2) view;
+                this.b = (lq2Var.b() * Utilities.i(1.0f - Math.abs(lq2Var.getTranslationX() / lq2Var.getMeasuredWidth()), 1.0f, 0.0f)) + this.b;
+                if (lq2Var.getVisibility() == 0) {
+                    lq2Var.c();
                 }
             }
         }
-        return 0;
+        if (this.b <= ol.m) {
+            f = 1.0f;
+        }
+        float e = this.a.e(false, f);
+        float max = (Math.max(ol.m, this.b) - (ol.m * e)) - (ol.M(10.0f) * Math.max(nq2Var.h1.e, nq2Var.i1.e));
+        this.b = max;
+        RectF rectF = ol.P;
+        rectF.set(nq2Var.s0, max, getWidth() - nq2Var.s0, ol.M(8.0f) + getHeight());
+        float V1 = ol.V1(e, ol.M(14.0f), 0);
+        canvas.drawRoundRect(rectF, V1, V1, nq2Var.F1);
+        canvas.save();
+        this.c.rewind();
+        this.c.addRoundRect(rectF, V1, V1, Path.Direction.CW);
+        canvas.clipPath(this.c);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    public static int c(TLRPC.Chat chat, TLRPC.Dialog dialog, TLRPC.User user, TL_communities.CommunityPeer communityPeer) {
-        if (user != null) {
-            if (dialog == null) {
-                return 2;
-            }
-        } else if (chat != null) {
-            if (!ae2.j0(chat)) {
-                if (!ae2.t0(chat) && !communityPeer.can_view_history) {
-                    if (bzd.a(communityPeer.flags, 1) && !communityPeer.visible) {
-                        return 4;
-                    }
-                    return 3;
-                }
-                return 2;
-            }
-        } else {
-            return 0;
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && motionEvent.getY() < this.b) {
+            this.d.dismiss();
+            return true;
         }
-        return 1;
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public static void d(int r8, long r9, org.telegram.ui.ActionBar.e r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jq2.d(int, long, org.telegram.ui.ActionBar.e):void");
-    }
-
-    public static void e(hd[] hdVarArr, e eVar, int i, TLRPC.Chat chat) {
-        if (hdVarArr[0] != null) {
-            return;
-        }
-        fg7 s1 = fg7.s1(i);
-        f fVar = new f(hdVarArr, eVar, i, chat, (byte) 5);
-        TLRPC.TL_channels_getAdminedPublicChannels tL_channels_getAdminedPublicChannels = new TLRPC.TL_channels_getAdminedPublicChannels();
-        tL_channels_getAdminedPublicChannels.for_community_peer = true;
-        int sendRequestTyped = s1.getConnectionsManager().sendRequestTyped(tL_channels_getAdminedPublicChannels, new hc((byte) 0), new tf2(s1, fVar, (byte) 28));
-        ConnectionsManager.getInstance(i).bindRequestToGuid(sendRequestTyped, eVar.getClassGuid());
-        hd hdVar = new hd(3, null, eVar.getContext());
-        hdVarArr[0] = hdVar;
-        hdVar.q(500L);
-        hdVarArr[0].setOnCancelListener(new bq2(i, sendRequestTyped, hdVarArr, (byte) 0));
-    }
-
-    public static void f(p31 p31Var, int i, boolean z) {
-        int i2;
-        int i3;
-        String M0;
-        int i4;
-        if (i == 2) {
-            i2 = 2131624290;
-            i3 = 24;
-        } else {
-            i2 = 2131623990;
-            i3 = 36;
-        }
-        if (i == 0) {
-            M0 = ue6.M0(2131751900, null);
-        } else if (i == 1) {
-            if (z) {
-                i4 = 2131751899;
-            } else {
-                i4 = 2131751898;
-            }
-            M0 = ue6.M0(i4, null);
-        } else {
-            M0 = ue6.M0(2131751897, null);
-        }
-        p31Var.G(i2, i3, M0).j();
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
     }
 }

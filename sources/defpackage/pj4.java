@@ -1,122 +1,188 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class pj4 extends FrameLayout implements xsb {
-    public final atb a;
-    public final ne0 b;
-    public final TextView c;
-    public co2 d;
-    public qj4 e;
+import java.util.ArrayList;
+public final class pj4 extends hc9 {
+    public final Context r;
+    public final byte s;
+    public final uj4 w;
 
-    public pj4(Context context, atb atbVar) {
-        super(context);
-        this.a = atbVar;
-        ne0 ne0Var = new ne0(context);
-        this.b = ne0Var;
-        addView(ne0Var, vxe.c(30.0f, 30));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 14.0f);
-        addView(textView, vxe.d(-2, -2.0f, 16, 36.0f, 0.0f, 14.0f, 0.0f));
-        updateColors();
-    }
-
-    public void setData(qj4 qj4Var) {
-        this.e = qj4Var;
-        ne0 ne0Var = this.b;
-        ne0Var.getImageReceiver().f();
-        byte b = qj4Var.d;
-        String str = qj4Var.c;
-        TextView textView = this.c;
-        atb atbVar = this.a;
-        float f = 16.0f;
-        if (b == 7) {
-            co2 M = etb.M(gl.M(32.0f), 2131230998);
-            this.d = M;
-            int M2 = gl.M(16.0f);
-            int M3 = gl.M(16.0f);
-            M.e = M2;
-            M.f = M3;
-            etb.z1(this.d, etb.v0(etb.Fi, atbVar), false);
-            etb.z1(this.d, etb.v0(etb.Ji, atbVar), true);
-            ne0Var.setImageDrawable(this.d);
-            textView.setText(str);
-            return;
-        }
-        co2 M4 = etb.M(gl.M(32.0f), qj4Var.a);
-        this.d = M4;
-        int i = etb.Fi;
-        etb.z1(M4, etb.v0(i, atbVar), false);
-        co2 co2Var = this.d;
-        int i2 = etb.Ji;
-        etb.z1(co2Var, etb.v0(i2, atbVar), true);
-        if (qj4Var.d == 4) {
-            TLObject tLObject = qj4Var.f;
-            if (tLObject instanceof TLRPC.User) {
-                TLRPC.User user = (TLRPC.User) tLObject;
-                if (dgc.h(dgc.t0).f().id == user.id) {
-                    co2 M5 = etb.M(gl.M(32.0f), 2131231005);
-                    int M6 = gl.M(16.0f);
-                    int M7 = gl.M(16.0f);
-                    M5.e = M6;
-                    M5.f = M7;
-                    etb.z1(M5, etb.v0(i, atbVar), false);
-                    etb.z1(M5, etb.v0(i2, atbVar), true);
-                    ne0Var.setImageDrawable(M5);
-                } else {
-                    ne0Var.getImageReceiver().q0(gl.M(16.0f));
-                    ne0Var.getImageReceiver().U(user, this.d, null);
-                }
-            } else if (tLObject instanceof TLRPC.Chat) {
-                TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-                ImageReceiver imageReceiver = ne0Var.getImageReceiver();
-                if (ae2.Y(chat)) {
-                    f = 10.0f;
-                }
-                imageReceiver.q0(gl.M(f));
-                ne0Var.getImageReceiver().U(chat, this.d, null);
-            }
-        } else {
-            ne0Var.setImageDrawable(this.d);
-        }
-        textView.setText(str);
+    public pj4(uj4 uj4Var, Context context, int i) {
+        this.w = uj4Var;
+        this.r = context;
+        this.s = i;
     }
 
     @Override
-    public final void updateColors() {
-        qj4 qj4Var;
-        boolean z = getBackground() instanceof ShapeDrawable;
-        atb atbVar = this.a;
-        if (z) {
-            etb.A1(etb.v0(etb.Ti, atbVar), getBackground());
-            invalidate();
-        } else {
-            setBackground(etb.b0(gl.M(28.0f), etb.v0(etb.Ti, atbVar)));
+    public final String F(int i) {
+        return null;
+    }
+
+    @Override
+    public final void G(mc9 mc9Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
+    }
+
+    @Override
+    public final int M(int i) {
+        uj4 uj4Var = this.w;
+        ArrayList arrayList = uj4Var.n;
+        int i2 = 1;
+        if (i >= arrayList.size()) {
+            return 1;
         }
-        TextView textView = this.c;
-        if (textView != null) {
-            textView.setTextColor(etb.v0(etb.G6, atbVar));
+        int size = ((ArrayList) uj4Var.r.get(arrayList.get(i))).size();
+        if (i == 0) {
+            i2 = 0;
         }
-        co2 co2Var = this.d;
-        if (co2Var != null && (qj4Var = this.e) != null) {
-            if (qj4Var.d == 7) {
-                etb.z1(co2Var, etb.v0(etb.Fi, atbVar), false);
-                etb.z1(this.d, etb.v0(etb.Ji, atbVar), true);
+        return size + i2;
+    }
+
+    @Override
+    public final int P(int i, int i2) {
+        if (i >= this.w.n.size()) {
+            return 2;
+        }
+        if (i != 0 && i2 == 0) {
+            return 0;
+        }
+        byte b = this.s;
+        if (b != 2 && b != 4) {
+            return 1;
+        }
+        return 3;
+    }
+
+    @Override
+    public final int R() {
+        uj4 uj4Var = this.w;
+        ArrayList arrayList = uj4Var.n;
+        int i = 0;
+        if (arrayList.isEmpty()) {
+            return 0;
+        }
+        int size = arrayList.size();
+        if (!arrayList.isEmpty() && !uj4Var.O) {
+            i = 1;
+        }
+        return size + i;
+    }
+
+    @Override
+    public final View T(int i, View view) {
+        uj4 uj4Var = this.w;
+        ArrayList arrayList = uj4Var.n;
+        if (view == null) {
+            view = new h95(this.r, null);
+            view.setBackgroundColor(xtb.w0(null, xtb.e7, false) & (-218103809));
+        }
+        if (i == 0) {
+            view.setAlpha(0.0f);
+            return view;
+        }
+        if (i < arrayList.size()) {
+            view.setAlpha(1.0f);
+            h95 h95Var = (h95) view;
+            h95Var.setText(pf6.e0(((t87) ((ArrayList) uj4Var.r.get((String) arrayList.get(i))).get(0)).k.date, false));
+        }
+        return view;
+    }
+
+    @Override
+    public final boolean V(int i, int i2, pd9 pd9Var) {
+        if (i != 0 && i2 == 0) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void W(int i, int i2, pd9 pd9Var) {
+        boolean z;
+        boolean z2;
+        uj4 uj4Var = this.w;
+        ArrayList arrayList = uj4Var.n;
+        int i3 = pd9Var.f;
+        View view = pd9Var.a;
+        if (i3 != 2) {
+            ArrayList arrayList2 = (ArrayList) uj4Var.r.get((String) arrayList.get(i));
+            int i4 = pd9Var.f;
+            boolean z3 = false;
+            if (i4 != 0) {
+                if (i4 != 1) {
+                    if (i4 == 3) {
+                        if (i != 0) {
+                            i2--;
+                        }
+                        kka kkaVar = (kka) view;
+                        t87 t87Var = (t87) arrayList2.get(i2);
+                        if (kkaVar.getMessage() != null && kkaVar.getMessage().e1() == t87Var.e1()) {
+                            z2 = true;
+                        } else {
+                            z2 = false;
+                        }
+                        if (i2 != arrayList2.size() - 1 || (i == arrayList.size() - 1 && uj4Var.N)) {
+                            z3 = true;
+                        }
+                        kkaVar.f(t87Var, z3);
+                        kkaVar.getViewTreeObserver().addOnPreDrawListener(new a52(this, kkaVar, t87Var, z2, (byte) 3));
+                        return;
+                    }
+                    return;
+                }
+                if (i != 0) {
+                    i2--;
+                }
+                oka okaVar = (oka) view;
+                t87 t87Var2 = (t87) arrayList2.get(i2);
+                if (okaVar.getMessage() != null && okaVar.getMessage().e1() == t87Var2.e1()) {
+                    z = false;
+                    z3 = true;
+                } else {
+                    z = false;
+                }
+                if (i2 != arrayList2.size() - 1 || (i == arrayList.size() - 1 && uj4Var.N)) {
+                    z = true;
+                }
+                okaVar.c(t87Var2, z);
+                okaVar.getViewTreeObserver().addOnPreDrawListener(new a52(this, okaVar, t87Var2, z3, (byte) 2));
                 return;
             }
-            etb.z1(co2Var, etb.v0(etb.Fi, atbVar), false);
-            etb.z1(this.d, etb.v0(etb.Ji, atbVar), true);
+            ((h95) view).setText(pf6.e0(((t87) arrayList2.get(0)).k.date, false));
         }
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public final pd9 x(ViewGroup viewGroup, int i) {
+        FrameLayout h95Var;
+        FrameLayout frameLayout;
+        Context context = this.r;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    frameLayout = new oj4(this, context);
+                } else {
+                    ln4 ln4Var = new ln4(context, null);
+                    byte b = this.s;
+                    if (b != 2 && b != 4) {
+                        ln4Var.setViewType(3);
+                    } else {
+                        ln4Var.setViewType(4);
+                    }
+                    ln4Var.setIsSingleCell(true);
+                    frameLayout = ln4Var;
+                }
+                return ny6.h(frameLayout, frameLayout, -1, -2);
+            }
+            h95Var = new oka(2, null, context);
+        } else {
+            h95Var = new h95(context, null);
+        }
+        frameLayout = h95Var;
+        return ny6.h(frameLayout, frameLayout, -1, -2);
     }
 }

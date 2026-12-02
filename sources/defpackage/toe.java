@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class toe {
-    public boolean a(int i, int i2) {
-        return true;
+public final class toe implements xv7 {
+    public static final toe a = new Object();
+
+    static {
+        utb.y(utb.p(qtd.class, new lrd(1)));
     }
 
-    public abstract boolean b(int i, int i2);
-
-    public abstract int c();
-
-    public abstract int d();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

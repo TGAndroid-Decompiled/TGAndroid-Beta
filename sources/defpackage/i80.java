@@ -1,28 +1,14 @@
 package defpackage;
+public final class i80 implements xv7 {
+    public static final i80 a = new Object();
+    public static final ld4 b = new ld4("currentCacheSizeBytes", z00.n(z00.m(x19.class, new iy(1))));
+    public static final ld4 c = new ld4("maxCacheSizeBytes", z00.n(z00.m(x19.class, new iy(2))));
 
-import java.util.ArrayList;
-public final class i80 extends lh0 {
-    public final ArrayList a;
-
-    public i80(ArrayList arrayList) {
-        this.a = arrayList;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof lh0) {
-            return this.a.equals(((i80) ((lh0) obj)).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "BatchedLogRequest{logRequests=" + this.a + "}";
+    @Override
+    public final void a(Object obj, Object obj2) {
+        xab xabVar = (xab) obj;
+        yv7 yv7Var = (yv7) obj2;
+        yv7Var.g(b, xabVar.a);
+        yv7Var.g(c, xabVar.b);
     }
 }

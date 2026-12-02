@@ -1,25 +1,46 @@
 package defpackage;
+public final class tpf extends rqf {
+    public final transient int h;
+    public final transient int n;
+    public final rqf r;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class tpf extends o9d {
-    public final bqf Z(jv7 jv7Var, npf npfVar) {
-        bqf createFromParcel;
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        int i = grd.a;
-        obtain.writeStrongBinder(jv7Var);
-        obtain.writeInt(1);
-        npfVar.writeToParcel(obtain, 0);
-        Parcel T = T(obtain, 3);
-        Parcelable.Creator<bqf> creator = bqf.CREATOR;
-        if (T.readInt() == 0) {
-            createFromParcel = null;
-        } else {
-            createFromParcel = creator.createFromParcel(T);
-        }
-        bqf bqfVar = createFromParcel;
-        T.recycle();
-        return bqfVar;
+    public tpf(rqf rqfVar, int i, int i2) {
+        super((byte) 3);
+        this.r = rqfVar;
+        this.h = i;
+        this.n = i2;
+    }
+
+    @Override
+    public final Object get(int i) {
+        oef.a(i, this.n);
+        return this.r.get(i + this.h);
+    }
+
+    @Override
+    public final int i() {
+        return this.r.j() + this.h + this.n;
+    }
+
+    @Override
+    public final int j() {
+        return this.r.j() + this.h;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override
+    public final rqf subList(int i, int i2) {
+        oef.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

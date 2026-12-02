@@ -1,28 +1,20 @@
 package defpackage;
-public final class zl6 {
-    public short a;
+public final class zl6 implements d16 {
+    public static final zl6 a = new Object();
+    public static final vr8 b = new vr8("kotlin.Long", ur8.e);
 
-    public final void a(byte b) {
-        boolean z;
-        int i = 128;
-        do {
-            short s = this.a;
-            boolean z2 = false;
-            if ((32768 & s) == 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if ((b & i) == 0) {
-                z2 = true;
-            }
-            short s2 = (short) (s << 1);
-            if (z ^ z2) {
-                this.a = (short) (s2 ^ 32773);
-            } else {
-                this.a = s2;
-            }
-            i >>>= 1;
-        } while (i != 0);
+    @Override
+    public final void b(z30 z30Var, Object obj) {
+        z30Var.e(((Number) obj).longValue());
+    }
+
+    @Override
+    public final Object c(qrf qrfVar) {
+        return Long.valueOf(qrfVar.g());
+    }
+
+    @Override
+    public final bea d() {
+        return b;
     }
 }

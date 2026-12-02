@@ -1,211 +1,150 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.view.ContextThemeWrapper;
-public final class gi2 extends Drawable {
-    public final atb a;
-    public final Paint b = new Paint(1);
-    public final Paint c;
-    public final Drawable d;
-    public final RectF e;
-    public final gn f;
-    public final gn g;
-    public final Paint h;
-    private final Path i;
-    public final Drawable j;
-    public int k;
-    public boolean l;
-    public final lm m;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class gi2 extends un {
+    public final byte s;
+    public Object w;
 
-    public gi2(ContextThemeWrapper contextThemeWrapper, int i, atb atbVar) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.e = new RectF();
-        gn gnVar = new gn(false, false, false);
-        this.f = gnVar;
-        gn gnVar2 = new gn(false, false, false);
-        this.g = gnVar2;
-        Paint paint2 = new Paint(1);
-        this.h = paint2;
-        Path path = new Path();
-        this.i = path;
-        this.m = new lm(new od2(this, (byte) 6), 320L, q53.h, 0);
-        in inVar = new in(this, (byte) 2);
-        this.a = atbVar;
-        this.d = contextThemeWrapper.getResources().getDrawable(i).mutate();
-        this.j = contextThemeWrapper.getResources().getDrawable(2131231943).mutate();
-        paint.setColor(-1);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        gnVar.x(gl.o1("fonts/num.otf"));
-        gnVar.u(-16777216);
-        gnVar.w(gl.M(7.0f));
-        gnVar.setCallback(inVar);
-        gnVar.b = 17;
-        Point point = gl.q;
-        gnVar.N = point.x;
-        gnVar2.x(gl.o1("fonts/num.otf"));
-        gnVar2.u(-16777216);
-        gnVar2.w(gl.M(7.0f));
-        gnVar2.setCallback(inVar);
-        gnVar2.b = 17;
-        gnVar2.N = point.x;
-        RectF rectF = gl.P;
-        rectF.set(gl.M(0.66f), gl.M(4.0f), gl.M(13.0f), gl.M(13.33f));
-        path.addRoundRect(rectF, gl.M(2.66f), gl.M(2.66f), Path.Direction.CW);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-    }
-
-    public final void a(boolean z) {
-        if (this.l == z) {
-            return;
-        }
-        this.l = z;
-        invalidateSelf();
+    public gi2(FrameLayout frameLayout, Context context, byte b) {
+        super(context, false, false, false);
+        this.s = b;
+        this.w = frameLayout;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        float f;
-        float f2;
-        float f3;
-        int i;
-        float f4;
-        float d = this.m.d(this.l);
-        gn gnVar = this.f;
-        float c = gnVar.c() + (gnVar.i() * gl.M(5.0f));
-        gn gnVar2 = this.g;
-        float c2 = gnVar2.c() + (gnVar2.i() * gl.M(5.0f));
-        int saveCount = canvas.getSaveCount();
-        Rect bounds = getBounds();
-        int i2 = (c > 0.0f ? 1 : (c == 0.0f ? 0 : -1));
-        if (i2 <= 0 && c2 <= 0.0f && d <= 0.0f) {
-            canvas2 = canvas;
-        } else {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, 255, 31);
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.s) {
+            case 4:
+                int measuredWidth = (int) ((getMeasuredWidth() - getDrawable().c()) - ol.M(20.0f));
+                Drawable drawable = (Drawable) this.w;
+                drawable.setBounds(measuredWidth, op8.D(17.0f, getMeasuredHeight(), 2), ol.M(17.0f) + measuredWidth, (ol.M(17.0f) + getMeasuredHeight()) / 2);
+                drawable.draw(canvas);
+                super.dispatchDraw(canvas);
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
         }
-        Rect rect = gl.Q;
-        rect.set(gl.M(6.0f), gl.M(6.0f), (bounds.width() + gl.M(6.0f)) - gl.M(12.0f), (bounds.height() + gl.M(6.0f)) - gl.M(12.0f));
-        rect.offset(bounds.left, bounds.top);
-        Drawable drawable = this.d;
-        drawable.setBounds(rect);
-        canvas2.save();
-        canvas2.rotate(-0.0f, bounds.centerX(), bounds.centerY());
-        drawable.draw(canvas2);
-        canvas2.restore();
-        Paint paint = this.b;
-        paint.setColor(-1);
-        float width = (bounds.width() * 0.98f) + bounds.left;
-        float height = (bounds.height() * 0.18f) + bounds.top;
-        float height2 = (bounds.height() * 0.78f) + bounds.top;
-        float M = gl.M(10.0f);
-        Paint paint2 = this.c;
-        RectF rectF = this.e;
-        if (i2 > 0) {
-            f = M;
-            float f5 = f / 2.0f;
-            f2 = height;
-            f3 = height2;
-            rectF.set(width - c, f2 - f5, width, f2 + f5);
-            canvas2.drawRoundRect(rectF, gl.M(3.0f), gl.M(3.0f), paint2);
-        } else {
-            f = M;
-            f2 = height;
-            f3 = height2;
-        }
-        int i3 = (c2 > 0.0f ? 1 : (c2 == 0.0f ? 0 : -1));
-        if (i3 > 0) {
-            float f6 = f / 2.0f;
-            i = i3;
-            rectF.set(width - c2, f3 - f6, width, f3 + f6);
-            canvas2.drawRoundRect(rectF, gl.M(3.0f), gl.M(3.0f), paint2);
-        } else {
-            i = i3;
-        }
-        float f7 = 1.0f - d;
-        if (c * f7 > 0.0f) {
-            paint.setAlpha((int) (gnVar.i() * 255.0f * f7));
-            gnVar.C = (int) (gnVar.i() * 255.0f * f7);
-            float f8 = f / 2.0f;
-            rectF.set(width - c, f2 - f8, width, f2 + f8);
-            rectF.inset(gl.M(1.0f), gl.M(1.0f));
-            canvas2.drawRoundRect(rectF, gl.M(3.0f), gl.M(3.0f), paint);
-            rectF.inset(-gl.M(1.0f), -gl.M(1.0f));
-            gnVar.p(rectF);
-            gnVar.draw(canvas2);
-        }
-        if (d > 0.0f) {
-            canvas2.save();
-            int v0 = etb.v0(etb.Fi, this.a);
-            int i4 = this.k;
-            Drawable drawable2 = this.j;
-            if (i4 != v0) {
-                this.k = v0;
-                drawable2.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-            }
-            f4 = 255.0f;
-            drawable2.setBounds((bounds.right - drawable2.getIntrinsicWidth()) - gl.M(3.0f), gl.M(0.66f) + bounds.top, bounds.right - gl.M(3.0f), drawable2.getIntrinsicHeight() + gl.M(0.66f) + bounds.top);
-            drawable2.setAlpha((int) (d * 255.0f));
-            float S1 = gl.S1(0.8f, 1.0f, d);
-            canvas2.scale(S1, S1, drawable2.getBounds().centerX(), drawable2.getBounds().centerY());
-            if (d > 0.5f) {
-                canvas2.save();
-                canvas2.translate(drawable2.getBounds().left, drawable2.getBounds().top);
-                canvas2.drawPath(this.i, this.h);
-                canvas2.restore();
-            }
-            drawable2.draw(canvas2);
-            canvas2.restore();
-        } else {
-            f4 = 255.0f;
-        }
-        if (i > 0) {
-            paint.setAlpha((int) (gnVar2.i() * f4));
-            gnVar2.C = (int) (gnVar2.i() * f4);
-            float f9 = f / 2.0f;
-            rectF.set(width - c2, f3 - f9, width, f3 + f9);
-            rectF.inset(gl.M(1.0f), gl.M(1.0f));
-            canvas2.drawRoundRect(rectF, gl.M(3.0f), gl.M(3.0f), paint);
-            rectF.inset(-gl.M(1.0f), -gl.M(1.0f));
-            gnVar2.p(rectF);
-            gnVar2.draw(canvas2);
-        }
-        canvas2.restoreToCount(saveCount);
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return gl.M(12.0f) + this.d.getIntrinsicHeight();
+    public final void invalidate() {
+        switch (this.s) {
+            case 3:
+                super.invalidate();
+                zn8 zn8Var = (zn8) this.w;
+                bo8 bo8Var = zn8Var.d;
+                if (zn8Var == bo8Var.h1.getPinnedHeader()) {
+                    bo8Var.h1.invalidate();
+                    return;
+                }
+                return;
+            default:
+                super.invalidate();
+                return;
+        }
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return gl.M(12.0f) + this.d.getIntrinsicWidth();
+    public final void onDraw(Canvas canvas) {
+        int p1;
+        switch (this.s) {
+            case 0:
+                super.onDraw(canvas);
+                ((ii2) this.w).f();
+                return;
+            case 1:
+                ShapeDrawable shapeDrawable = (ShapeDrawable) this.w;
+                if (shapeDrawable != null && shapeDrawable.getPaint().getColor() != (p1 = xtb.p1(0.15f, xtb.w0(null, xtb.L6, false)))) {
+                    shapeDrawable.getPaint().setColor(p1);
+                }
+                shapeDrawable.setBounds(0, 0, (int) (getDrawable().c() + getPaddingLeft() + getPaddingRight()), getMeasuredHeight());
+                shapeDrawable.draw(canvas);
+                super.onDraw(canvas);
+                return;
+            case 5:
+                canvas.save();
+                canvas.translate(ol.M(15.0f), 0.0f);
+                super.onDraw(canvas);
+                canvas.translate(((getMeasuredWidth() - d()) / 2.0f) - ol.M(30.0f), ol.M(11.0f));
+                ((kgc) this.w).b.draw(canvas);
+                canvas.restore();
+                return;
+            default:
+                super.onDraw(canvas);
+                return;
+        }
     }
 
     @Override
-    public final int getOpacity() {
-        return this.d.getOpacity();
+    public final void onMeasure(int i, int i2) {
+        switch (this.s) {
+            case 2:
+                mc6 mc6Var = (mc6) this.w;
+                TextView textView = mc6Var.f;
+                TextView textView2 = mc6Var.d;
+                int size = View.MeasureSpec.getSize(i);
+                if (size <= 0) {
+                    size = ol.q.x - ol.M(20.0f);
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) ((size - textView2.getPaint().measureText(textView2.getText().toString())) - textView.getPaint().measureText(textView.getText().toString())), 1073741824), View.MeasureSpec.makeMeasureSpec(ol.M(24.0f), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.d.setAlpha(i);
+    public final boolean post(Runnable runnable) {
+        switch (this.s) {
+            case 3:
+                bo8 bo8Var = ((zn8) this.w).d;
+                cn cnVar = bo8.H1;
+                return bo8Var.b.post(runnable);
+            default:
+                return super.post(runnable);
+        }
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.d.setColorFilter(colorFilter);
+    public final boolean postDelayed(Runnable runnable, long j) {
+        switch (this.s) {
+            case 3:
+                bo8 bo8Var = ((zn8) this.w).d;
+                cn cnVar = bo8.H1;
+                return bo8Var.b.postDelayed(runnable, j);
+            default:
+                return super.postDelayed(runnable, j);
+        }
+    }
+
+    public gi2(Context context, boolean z, boolean z2, boolean z3) {
+        super(context, z, z2, z3);
+        this.s = (byte) 1;
+    }
+
+    public gi2(kgc kgcVar, Context context) {
+        super(context, true, true, true);
+        this.s = (byte) 5;
+        this.w = kgcVar;
+    }
+
+    public gi2(mc6 mc6Var, Context context) {
+        super(context, false, true, true);
+        this.s = (byte) 2;
+        this.w = mc6Var;
+    }
+
+    public gi2(u4b u4bVar, Context context, Drawable drawable) {
+        super(context, false, false, false);
+        this.s = (byte) 4;
+        this.w = drawable;
     }
 }

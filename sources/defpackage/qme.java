@@ -1,16 +1,17 @@
 package defpackage;
+public final class qme implements xv7 {
+    public static final qme a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class qme implements IInterface {
-    public final IBinder a;
-
-    public qme(IBinder iBinder) {
-        this.a = iBinder;
+    static {
+        utb.y(utb.n(rid.class, new ohd(1)));
     }
 
     @Override
-    public final IBinder asBinder() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

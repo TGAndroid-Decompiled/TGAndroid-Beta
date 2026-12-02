@@ -1,31 +1,125 @@
 package defpackage;
 
-import android.content.Context;
-public final class fpf implements uof {
-    public final k56 a;
-    public final oof b;
+import java.io.Serializable;
+import java.nio.charset.Charset;
+import java.util.Iterator;
+import java.util.Locale;
+public class fpf implements Iterable, Serializable {
+    public static final fpf c = new fpf(mqf.b);
+    public int a = 0;
+    public final byte[] b;
 
-    public fpf(Context context, oof oofVar) {
-        this.b = oofVar;
-        c61 c61Var = c61.e;
-        nac.b(context);
-        lac c = nac.a().c(c61Var);
-        if (c61.d.contains(new v44("json"))) {
-            new k56(new s8f(c, (byte) 6));
+    static {
+        int i = vof.a;
+    }
+
+    public fpf(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
+    }
+
+    public static void k(int i) {
+        if ((47 | (i - 47)) >= 0) {
+            return;
         }
-        this.a = new k56(new s8f(c, (byte) 7));
+        xt3.g(dn9.k(i, "End index: 47 >= "));
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if ((obj instanceof fpf) && j() == ((fpf) obj).j()) {
+                if (j() != 0) {
+                    if (obj instanceof fpf) {
+                        fpf fpfVar = (fpf) obj;
+                        int i = this.a;
+                        int i2 = fpfVar.a;
+                        if (i == 0 || i2 == 0 || i == i2) {
+                            int j = j();
+                            if (j <= fpfVar.j()) {
+                                if (j <= fpfVar.j()) {
+                                    byte[] bArr = fpfVar.b;
+                                    int i3 = 0;
+                                    int i4 = 0;
+                                    while (i3 < j) {
+                                        if (this.b[i3] == bArr[i4]) {
+                                            i3++;
+                                            i4++;
+                                        }
+                                    }
+                                    return true;
+                                }
+                                of6.i(z00.h(j, fpfVar.j(), "Ran off end of other: 0, ", ", "));
+                                return false;
+                            }
+                            h7d.c(j, j());
+                            return false;
+                        }
+                    } else {
+                        return obj.equals(this);
+                    }
+                } else {
+                    return true;
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public byte h(int i) {
+        return this.b[i];
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i == 0) {
+            int j = j();
+            Charset charset = mqf.a;
+            int i2 = j;
+            for (int i3 = 0; i3 < j; i3++) {
+                i2 = (i2 * 31) + this.b[i3];
+            }
+            if (i2 == 0) {
+                i2 = 1;
+            }
+            this.a = i2;
+            return i2;
+        }
+        return i;
+    }
+
+    public byte i(int i) {
+        return this.b[i];
     }
 
     @Override
-    public final void a(px pxVar) {
-        z90 z90Var;
-        this.b.getClass();
-        mac macVar = (mac) this.a.get();
-        if (pxVar.b) {
-            z90Var = z90.a(pxVar.k());
+    public final Iterator iterator() {
+        return new i61(this);
+    }
+
+    public int j() {
+        return this.b.length;
+    }
+
+    public final String toString() {
+        String concat;
+        Locale locale = Locale.ROOT;
+        String hexString = Integer.toHexString(System.identityHashCode(this));
+        int j = j();
+        if (j() <= 50) {
+            concat = ihf.a(this);
         } else {
-            z90Var = new z90(null, pxVar.k(), hr8.b, null);
+            k(j());
+            byte[] bArr = this.b;
+            fpf fpfVar = new fpf(bArr);
+            k(bArr.length);
+            concat = ihf.a(fpfVar).concat("...");
         }
-        macVar.a(z90Var, new rmb((byte) 21));
+        StringBuilder sb = new StringBuilder("<ByteString@");
+        sb.append(hexString);
+        sb.append(" size=");
+        sb.append(j);
+        sb.append(" contents=\"");
+        return z00.k(sb, concat, "\">");
     }
 }

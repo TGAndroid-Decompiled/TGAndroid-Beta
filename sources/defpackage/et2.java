@@ -1,217 +1,67 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.util.Log;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.SQLite.SQLiteDatabase;
+import android.graphics.Paint;
+import android.util.Pair;
+import java.util.Arrays;
+import java.util.List;
 public abstract class et2 {
-    public static void A(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3, String str4) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-        sQLiteDatabase.executeFast(str2).stepThis().dispose();
-        sQLiteDatabase.executeFast(str3).stepThis().dispose();
-        sQLiteDatabase.executeFast(str4).stepThis().dispose();
-    }
+    public static final List a = Arrays.asList("🏻", "🏼", "🏽", "🏾", "🏿");
+    public static final Paint b = new Paint(2);
 
-    public static float B(float f, float f2, float f3, float f4) {
-        return f4 - ((f + f2) / f3);
-    }
-
-    public static void C(qs3 qs3Var, qs3 qs3Var2) {
-        if (qs3Var != qs3Var2) {
-            if (qs3Var2 != null) {
-                qs3Var2.d(null);
+    public static ct2 a(String str, Integer num, Integer num2) {
+        Pair c;
+        if (str != null && (c = c(str)) != null) {
+            if (num == null) {
+                num = (Integer) c.first;
             }
-            if (qs3Var != null) {
-                qs3Var.c(null);
+            dt2 dt2Var = new dt2(num.intValue(), 0);
+            if (num2 == null) {
+                num2 = (Integer) c.second;
             }
+            dt2 dt2Var2 = new dt2(num2.intValue(), 1);
+            ?? ox3Var = new ox3();
+            ox3Var.c = dt2Var;
+            ox3Var.d = dt2Var2;
+            return ox3Var;
         }
+        return null;
     }
 
-    public static boolean a(int i, int i2, int i3) {
-        switch (i) {
-            case 1:
-                if (((i2 + i3) & 1) == 0) {
-                    return true;
-                }
-                return false;
-            case 2:
-                if ((i2 & 1) == 0) {
-                    return true;
-                }
-                return false;
-            case 3:
-                if (i3 % 3 == 0) {
-                    return true;
-                }
-                return false;
-            case 4:
-                if ((i2 + i3) % 3 == 0) {
-                    return true;
-                }
-                return false;
-            case 5:
-                if ((((i3 / 3) + (i2 / 2)) & 1) == 0) {
-                    return true;
-                }
-                return false;
-            case 6:
-                if ((i2 * i3) % 6 == 0) {
-                    return true;
-                }
-                return false;
-            case 7:
-                if ((i2 * i3) % 6 < 3) {
-                    return true;
-                }
-                return false;
-            default:
-                if (((((i2 * i3) % 3) + i2 + i3) & 1) == 0) {
-                    return true;
-                }
-                return false;
+    public static int b(String str) {
+        if (str == null) {
+            return -1;
         }
+        return a.indexOf(str.substring(str.length() - 2));
     }
 
-    public static ft2 b() {
-        ?? ys2Var = new ys2();
-        ys2Var.f = Integer.MIN_VALUE;
-        ys2Var.g = Integer.MAX_VALUE;
-        return ys2Var;
-    }
-
-    public static it2 c() {
-        ?? ys2Var = new ys2();
-        ys2Var.e = Long.MIN_VALUE;
-        ys2Var.f = Long.MAX_VALUE;
-        return ys2Var;
-    }
-
-    public static kt2 d() {
-        ?? ys2Var = new ys2();
-        ys2Var.d = Collections.EMPTY_SET;
-        return ys2Var;
-    }
-
-    public static qt2 e() {
-        return new ys2();
-    }
-
-    public static kt2 f() {
-        return new ys2();
-    }
-
-    public static kt2 g() {
-        ?? ys2Var = new ys2();
-        ys2Var.d = Collections.EMPTY_SET;
-        return ys2Var;
-    }
-
-    public static byte h(int i) {
-        byte b = 1;
-        if (i != 1) {
-            b = 2;
-            if (i != 2) {
-                b = 3;
-                if (i != 3) {
-                    if (i == 4) {
-                        return (byte) 4;
+    public static Pair c(String str) {
+        int i;
+        String[] split;
+        int i2 = -1;
+        if (str.startsWith("🤝")) {
+            if (str.length() != 2) {
+                if (str.length() == 4) {
+                    i = b(str);
+                    if (i >= 0) {
+                        i2 = i;
                     }
-                    throw null;
+                    split = str.split("\u200d");
+                    if (split.length != 2 && split[0].startsWith("🫱") && split[1].startsWith("🫲")) {
+                        if (split[0].length() == 2 || (split[0].length() == 4 && (i = b(split[0])) >= 0)) {
+                            if (split[1].length() == 2 || (split[1].length() == 4 && (i2 = b(split[1])) >= 0)) {
+                                return new Pair(Integer.valueOf(i), Integer.valueOf(i2));
+                            }
+                            return null;
+                        }
+                        return null;
+                    }
+                    return null;
                 }
             }
+            return new Pair(Integer.valueOf(i2), Integer.valueOf(i2));
         }
-        return b;
-    }
-
-    public static float i(float f, float f2, float f3, float f4) {
-        return (f * f2) + f3 + f4;
-    }
-
-    public static int j(int i, int i2, String str) {
-        return (str.hashCode() + i) * i2;
-    }
-
-    public static int k(int i, int i2, ArrayList arrayList) {
-        return i2 - (arrayList.size() + i);
-    }
-
-    public static Bundle l(String str, boolean z) {
-        Bundle bundle = new Bundle();
-        bundle.putBoolean(str, z);
-        return bundle;
-    }
-
-    public static String m(int i, int i2, String str) {
-        return str.substring(i2, str.length() - i);
-    }
-
-    public static String n(String str, StringBuilder sb) {
-        return str + ((Object) sb);
-    }
-
-    public static StringBuilder o(String str, int i, String str2, int i2, String str3) {
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(i);
-        sb.append(str2);
-        sb.append(i2);
-        sb.append(str3);
-        return sb;
-    }
-
-    public static void p() {
-    }
-
-    public static void q(float f, int i, int i2, TextView textView, String str) {
-        textView.setTextSize(i, f);
-        textView.setText(ue6.M0(i2, str));
-    }
-
-    public static void r(jl3 jl3Var, int i, ArrayList arrayList) {
-        arrayList.add(new hl3(jl3Var, i));
-    }
-
-    public static void s(TextView textView, int i, float f) {
-        textView.setTextSize(i, f);
-        textView.setTypeface(gl.o());
-    }
-
-    public static void t(Object obj) {
-        if (obj == null) {
-            return;
-        }
-        nic.d();
-    }
-
-    public static void u(String str, int i, p31 p31Var, int i2, int i3) {
-        p31Var.Q(i2, i3, ue6.M0(i, str)).j();
-    }
-
-    public static void v(StringBuilder sb, int i, String str, int i2, String str2) {
-        sb.append(i);
-        sb.append(str);
-        sb.append(i2);
-        sb.append(str2);
-    }
-
-    public static void w(StringBuilder sb, String str, String str2) {
-        sb.append(str);
-        Log.d(str2, sb.toString());
-    }
-
-    public static void x(SQLiteDatabase sQLiteDatabase, String str) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-    }
-
-    public static void y(SQLiteDatabase sQLiteDatabase, String str, String str2) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-        sQLiteDatabase.executeFast(str2).stepThis().dispose();
-    }
-
-    public static void z(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-        sQLiteDatabase.executeFast(str2).stepThis().dispose();
-        sQLiteDatabase.executeFast(str3).stepThis().dispose();
+        i = -1;
+        split = str.split("\u200d");
+        return split.length != 2 ? null : null;
     }
 }

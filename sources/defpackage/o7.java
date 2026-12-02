@@ -1,6 +1,6 @@
 package defpackage;
 public interface o7 {
-    void h2();
+    void J();
 
-    void z0();
+    void Z();
 }

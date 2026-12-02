@@ -1,45 +1,56 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-public final class de5 extends FrameLayout {
-    public final fb5 a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class de5 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final fe5 b;
 
-    public de5(fb5 fb5Var, Context context) {
-        super(context);
-        this.a = fb5Var;
+    public de5(fe5 fe5Var, byte b) {
+        this.a = b;
+        this.b = fe5Var;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a.y0();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        boolean z;
-        if (View.MeasureSpec.getSize(i) > View.MeasureSpec.getSize(i2)) {
-            z = true;
-        } else {
-            z = false;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        float f = 0.0f;
+        int i = 0;
+        fe5 fe5Var = this.b;
+        switch (b) {
+            case 0:
+                fe5Var.F = false;
+                fe5Var.invalidate();
+                return;
+            case 1:
+                ee5 ee5Var = fe5Var.b0;
+                if (!fe5Var.W) {
+                    f = 1.0f;
+                }
+                fe5Var.a0 = f;
+                ee5Var.setAlpha(f);
+                if (fe5Var.W) {
+                    i = 8;
+                }
+                ee5Var.setVisibility(i);
+                fe5Var.a.invalidate();
+                return;
+            case 2:
+                super.onAnimationEnd(animator);
+                fe5Var.H0 = null;
+                be5 be5Var = fe5Var.a;
+                be5Var.setRotationY(0.0f);
+                if (!fe5Var.I0) {
+                    be5Var.d.a();
+                    return;
+                }
+                return;
+            case 3:
+                fe5Var.F = false;
+                return;
+            default:
+                fe5Var.F = false;
+                return;
         }
-        fb5 fb5Var = this.a;
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) fb5Var.i1.getLayoutParams();
-        if (z) {
-            int M = gl.M(80.0f);
-            marginLayoutParams.leftMargin = M;
-            marginLayoutParams.rightMargin = M;
-        } else {
-            int M2 = gl.M(16.0f);
-            marginLayoutParams.leftMargin = M2;
-            marginLayoutParams.rightMargin = M2;
-        }
-        int D = zo8.D(200.0f, View.MeasureSpec.getSize(i), 2);
-        fb5Var.h1.setPadding(D, 0, D, 0);
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(gl.M(370.0f), 1073741824));
-        measureChildWithMargins(fb5Var.j1, 0, 0, View.MeasureSpec.makeMeasureSpec(gl.M(64.0f), 1073741824), 0);
     }
 }

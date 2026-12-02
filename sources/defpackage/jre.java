@@ -1,11 +1,17 @@
 package defpackage;
-public final class jre {
-    public static final a7a a;
+public final class jre implements xv7 {
+    public static final jre a = new Object();
 
     static {
-        int i = xsd.r;
-        Object[] objArr = fwd.F;
-        new jxd("FIDO");
-        a = new a7a(Boolean.FALSE);
+        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

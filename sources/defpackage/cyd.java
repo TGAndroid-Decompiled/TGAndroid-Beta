@@ -1,17 +1,31 @@
 package defpackage;
-public final class cyd implements hv7 {
-    public static final cyd a = new Object();
-
-    static {
-        psb.z(psb.p(uid.class, psb.t(psb.p(uid.class, psb.t(psb.p(uid.class, new nhd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            iv7 iv7Var = (iv7) obj2;
-            throw null;
+public abstract class cyd {
+    public static final int a(dt dtVar, Object obj, int i) {
+        int i2 = dtVar.c;
+        if (i2 == 0) {
+            return -1;
         }
-        throw new ClassCastException();
+        try {
+            int a = qs3.a(i2, i, dtVar.a);
+            if (a < 0 || pv5.a(obj, dtVar.b[a])) {
+                return a;
+            }
+            int i3 = a + 1;
+            while (i3 < i2 && dtVar.a[i3] == i) {
+                if (pv5.a(obj, dtVar.b[i3])) {
+                    return i3;
+                }
+                i3++;
+            }
+            for (int i4 = a - 1; i4 >= 0 && dtVar.a[i4] == i; i4--) {
+                if (pv5.a(obj, dtVar.b[i4])) {
+                    return i4;
+                }
+            }
+            return ~i3;
+        } catch (IndexOutOfBoundsException unused) {
+            ig.b();
+            return 0;
+        }
     }
 }

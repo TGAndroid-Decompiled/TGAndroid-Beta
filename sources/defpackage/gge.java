@@ -1,25 +1,17 @@
 package defpackage;
+public final class gge implements xv7 {
+    public static final gge a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-public final class gge extends c4 implements dj9 {
-    public static final Parcelable.Creator<gge> CREATOR = new a9e((byte) 20);
-    public final Status a;
-
-    public gge(Status status) {
-        this.a = status;
+    static {
+        utb.y(utb.n(rid.class, new ohd(1)));
     }
 
     @Override
-    public final Status a() {
-        return this.a;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = y3f.r(parcel, 20293);
-        y3f.k(parcel, 1, this.a, i);
-        y3f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            yv7 yv7Var = (yv7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

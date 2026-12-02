@@ -1,7 +1,11 @@
 package defpackage;
-public abstract class ga6 extends sk0 {
+public final class ga6 extends ym6 {
+    public String g;
+    public String h;
+    public String i;
+
     @Override
-    public void a(cwd cwdVar) {
-        cwdVar.k(this);
+    public final void a(bxd bxdVar) {
+        bxdVar.v(this);
     }
 }

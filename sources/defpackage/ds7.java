@@ -1,16 +1,39 @@
 package defpackage;
 
-import android.app.Notification;
-public abstract class ds7 {
-    public static Notification.MessagingStyle a(Notification.MessagingStyle messagingStyle, Notification.MessagingStyle.Message message) {
-        return messagingStyle.addMessage(message);
+import java.lang.ref.WeakReference;
+public final class ds7 implements as7 {
+    public final es7 a;
+    public final WeakReference b;
+    public final int c;
+
+    public ds7(es7 es7Var, as7 as7Var) {
+        this.a = es7Var;
+        this.b = new WeakReference(as7Var);
+        this.c = System.identityHashCode(as7Var);
     }
 
-    public static Notification.MessagingStyle b(CharSequence charSequence) {
-        return new Notification.MessagingStyle(charSequence);
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        as7 as7Var = (as7) this.b.get();
+        if (as7Var != null) {
+            as7Var.didReceivedNotification(i, i2, objArr);
+        } else {
+            this.a.n(this, i);
+        }
     }
 
-    public static Notification.MessagingStyle c(Notification.MessagingStyle messagingStyle, CharSequence charSequence) {
-        return messagingStyle.setConversationTitle(charSequence);
+    public final boolean equals(Object obj) {
+        as7 as7Var;
+        if (this != obj) {
+            if ((obj instanceof ds7) && (as7Var = (as7) this.b.get()) != null && as7Var == ((ds7) obj).b.get()) {
+                return true;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.c;
     }
 }

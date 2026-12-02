@@ -1,7 +1,7 @@
 package org.telegram.ui.Wallet;
 public final class a {
     public String a;
-    public r55 b;
+    public m65 b;
     public byte[] c;
     public final c d;
 
@@ -10,12 +10,12 @@ public final class a {
     }
 
     public final void a() {
-        r55 r55Var = this.b;
+        m65 m65Var = this.b;
         this.b = null;
         try {
-            this.d.h0(r55Var, false, new n55(this, (byte) 0));
+            this.d.h0(m65Var, false, new i65(this, (byte) 0));
         } finally {
-            r55Var.close();
+            m65Var.close();
         }
     }
 }
