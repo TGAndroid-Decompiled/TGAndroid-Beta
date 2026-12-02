@@ -135,13 +135,13 @@ public final class ft0 implements View.OnFocusChangeListener {
                 return;
             case 15:
                 hq7 hq7Var = (hq7) obj;
-                if (z && hq7Var.y != null) {
-                    hq7Var.l1(true);
-                    hq7Var.y.setCloseButtonVisible(true);
-                    if (!hq7Var.y.r.isFocused()) {
-                        hq7Var.y.r.requestFocus();
+                if (z && hq7Var.E != null) {
+                    hq7Var.m1(true);
+                    hq7Var.E.setCloseButtonVisible(true);
+                    if (!hq7Var.E.r.isFocused()) {
+                        hq7Var.E.r.requestFocus();
                     }
-                    gl.F3(hq7Var.y.r);
+                    gl.F3(hq7Var.E.r);
                     return;
                 }
                 return;

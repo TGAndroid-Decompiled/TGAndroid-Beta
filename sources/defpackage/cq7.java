@@ -11,7 +11,7 @@ public final class cq7 extends a86 {
 
     @Override
     public final boolean e() {
-        if (!this.J.v3.D0(this.I) && super.e()) {
+        if (!this.J.v3.E0(this.I) && super.e()) {
             return true;
         }
         return false;

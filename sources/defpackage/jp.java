@@ -103,7 +103,7 @@ public class jp implements zi0, uu4, zia {
     @Override
     public final boolean G() {
         hq7 hq7Var = (hq7) this.d;
-        hq7Var.c1(hq7Var.s0(this.b, (z77) this.c, "forward", "copy_link"));
+        hq7Var.d1(hq7Var.t0(this.b, (z77) this.c, "forward", "copy_link"));
         return false;
     }
 

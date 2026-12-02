@@ -79,8 +79,8 @@ public final class og0 implements yl5 {
                     if (dq7Var != null && dq7Var.H && dq7Var.getVisibility() == 0 && dq7Var.getAlpha() > 0.0f) {
                         float alpha = dq7Var.getAlpha();
                         if (eq7Var != eq7VarArr[2]) {
-                            if (hq7Var.w.getVisibility() == 0 && hq7Var.w.getAlpha() > 0.0f) {
-                                alpha *= hq7Var.w.getAlpha();
+                            if (hq7Var.x.getVisibility() == 0 && hq7Var.x.getAlpha() > 0.0f) {
+                                alpha *= hq7Var.x.getAlpha();
                             }
                         }
                         rectF2 = rectF3;

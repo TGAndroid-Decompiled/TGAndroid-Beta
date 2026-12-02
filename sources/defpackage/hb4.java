@@ -15,19 +15,19 @@ public final class hb4 extends gdc {
     public final void b(View view, hdc hdcVar, boolean z, qec qecVar, vec vecVar) {
         jb4 jb4Var;
         mb4 mb4Var = (mb4) view;
-        mb4Var.Q = z;
+        mb4Var.R = z;
         if (vecVar instanceof jb4) {
             jb4Var = (jb4) vecVar;
         } else {
             jb4Var = null;
         }
         mb4Var.setHost(jb4Var);
-        if (mb4Var.h0 != 0.0f) {
-            mb4Var.h0 = 0.0f;
+        if (mb4Var.k0 != 0.0f) {
+            mb4Var.k0 = 0.0f;
             mb4Var.invalidate();
         }
         mb4Var.setScrimHidden(false);
-        mb4Var.o((z77) hdcVar.H, (ArrayList) hdcVar.I);
+        mb4Var.r((z77) hdcVar.H, (ArrayList) hdcVar.I);
         mb4Var.invalidate();
     }
 

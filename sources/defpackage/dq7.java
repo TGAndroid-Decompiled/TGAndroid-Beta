@@ -38,8 +38,8 @@ public final class dq7 extends vec implements jb4, va4 {
     public final boolean L0(View view, float f, float f2) {
         if (view instanceof mb4) {
             mb4 mb4Var = (mb4) view;
-            fb4 fb4Var = mb4Var.y;
-            if (mb4Var.S > 0.0f && fb4Var.getVisibility() == 0 && f2 >= fb4Var.getTop() && f2 <= fb4Var.getBottom()) {
+            fb4 fb4Var = mb4Var.E;
+            if (mb4Var.T > 0.0f && fb4Var.getVisibility() == 0 && f2 >= fb4Var.getTop() && f2 <= fb4Var.getBottom()) {
                 return false;
             }
             return true;
@@ -53,18 +53,18 @@ public final class dq7 extends vec implements jb4, va4 {
         float top;
         float f;
         hq7 hq7Var = this.v3;
-        boolean F0 = hq7Var.F0();
-        if ((!F0 && !this.s3) || (childCount = getChildCount()) == 0) {
+        boolean G0 = hq7Var.G0();
+        if ((!G0 && !this.s3) || (childCount = getChildCount()) == 0) {
             return;
         }
-        if (!F0) {
+        if (!G0) {
             for (int i = 0; i < childCount; i++) {
                 getChildAt(i).setTranslationY(0.0f);
             }
             this.s3 = false;
             return;
         }
-        aq7 aq7Var = hq7Var.X[this.n3];
+        aq7 aq7Var = hq7Var.Y[this.n3];
         if (aq7Var != null && aq7Var.c) {
             view = this.f3.m(aq7Var.e);
         } else {
@@ -81,11 +81,11 @@ public final class dq7 extends vec implements jb4, va4 {
         for (int i2 = indexOfChild; i2 < childCount; i2++) {
             View childAt = getChildAt(i2);
             childAt.setTranslationY(f2 - childAt.getTop());
-            f2 += hq7.B0(childAt, -1.0f);
+            f2 += hq7.C0(childAt, -1.0f);
         }
         for (int i3 = indexOfChild - 1; i3 >= 0; i3--) {
             View childAt2 = getChildAt(i3);
-            top -= hq7.B0(childAt2, -1.0f);
+            top -= hq7.C0(childAt2, -1.0f);
             childAt2.setTranslationY(top - childAt2.getTop());
         }
         this.s3 = true;
@@ -124,7 +124,7 @@ public final class dq7 extends vec implements jb4, va4 {
                 if (z != this.p3) {
                     this.p3 = z;
                     if (z) {
-                        this.v3.A0();
+                        this.v3.B0();
                     }
                 }
                 throw null;
@@ -144,7 +144,7 @@ public final class dq7 extends vec implements jb4, va4 {
         String str2;
         String str3;
         hq7 hq7Var = this.v3;
-        kc4 kc4Var = hq7Var.a0;
+        kc4 kc4Var = hq7Var.b0;
         boolean z3 = clickableSpan instanceof odc;
         if (z3) {
             user = hq7Var.getMessagesController().X1(Utilities.A(((odc) clickableSpan).getURL()));
@@ -167,7 +167,7 @@ public final class dq7 extends vec implements jb4, va4 {
             z = false;
         }
         String b = zqe.b(str, z);
-        if (b != null && kc4Var.b != null && str.equals(hq7Var.b0) && SystemClock.uptimeMillis() - kc4Var.c < 1000) {
+        if (b != null && kc4Var.b != null && str.equals(hq7Var.c0) && SystemClock.uptimeMillis() - kc4Var.c < 1000) {
             z2 = true;
         } else {
             z2 = false;
@@ -180,14 +180,14 @@ public final class dq7 extends vec implements jb4, va4 {
             } else {
                 str2 = "open_link";
             }
-            ec4 s0 = hq7Var.s0(this.n3, z77Var, str2, b);
+            ec4 t0 = hq7Var.t0(this.n3, z77Var, str2, b);
             if (equals) {
                 str3 = y01.C(Uri.parse(str)).toString();
             } else {
                 str3 = null;
             }
-            hq7Var.j0(s0, false, str3);
-            hq7Var.b0 = str;
+            hq7Var.j0(t0, false, str3);
+            hq7Var.c0 = str;
         }
         if (!z3) {
             return false;
@@ -224,7 +224,7 @@ public final class dq7 extends vec implements jb4, va4 {
     @Override
     public final boolean drawChild(Canvas canvas, View view, long j) {
         boolean z = this.r3;
-        if (z || !(view instanceof mb4) || !((mb4) view).o0) {
+        if (z || !(view instanceof mb4) || !((mb4) view).r0) {
             if (!z && (view instanceof xa4) && ((xa4) view).P) {
                 return false;
             }
@@ -237,7 +237,16 @@ public final class dq7 extends vec implements jb4, va4 {
     public final void i0(View view) {
         super.i0(view);
         if (view instanceof mb4) {
-            ((mb4) view).r();
+            mb4 mb4Var = (mb4) view;
+            if (mb4Var.g0 != wja.S0) {
+                z77 z77Var = mb4Var.K;
+                if (z77Var != null) {
+                    mb4Var.r(z77Var, mb4Var.L);
+                } else {
+                    mb4Var.a();
+                }
+            }
+            mb4Var.u();
         } else if (view instanceof xa4) {
             ((xa4) view).p();
         }

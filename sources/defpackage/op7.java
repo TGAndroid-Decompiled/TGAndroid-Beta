@@ -19,7 +19,7 @@ public final class op7 implements Runnable {
         hq7 hq7Var = this.b;
         switch (b) {
             case 0:
-                hq7Var.R0(eq7Var);
+                hq7Var.S0(eq7Var);
                 return;
             default:
                 hq7Var.getClass();

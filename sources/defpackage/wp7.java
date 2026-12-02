@@ -14,7 +14,7 @@ public final class wp7 extends tb4 {
 
     @Override
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (!((hq7) this.G.c).D0(this.F) && super.onInterceptTouchEvent(motionEvent)) {
+        if (!((hq7) this.G.c).E0(this.F) && super.onInterceptTouchEvent(motionEvent)) {
             return true;
         }
         return false;

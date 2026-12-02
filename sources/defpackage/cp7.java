@@ -81,7 +81,7 @@ public final class cp7 implements Runnable {
                     hq7Var.n = false;
                     if (!(tLObject instanceof TL_feed.TL_interestCategories)) {
                         hq7Var.r = true;
-                        hq7.p1(eq7VarArr[0]);
+                        hq7.q1(eq7VarArr[0]);
                         return;
                     }
                     TL_feed.TL_interestCategories tL_interestCategories = (TL_feed.TL_interestCategories) tLObject;
@@ -93,8 +93,8 @@ public final class cp7 implements Runnable {
                         hashSet.clear();
                         hashSet.addAll(tL_interestCategories.selected);
                     }
-                    hq7Var.q1(false);
-                    hq7.p1(eq7VarArr[0]);
+                    hq7Var.r1(false);
+                    hq7.q1(eq7VarArr[0]);
                     return;
                 }
                 return;

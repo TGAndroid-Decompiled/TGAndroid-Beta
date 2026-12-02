@@ -277,7 +277,7 @@ public final class f56 extends FrameLayout {
         switch (this.a) {
             case 5:
                 if (motionEvent.getActionMasked() == 8) {
-                    for (ac4 ac4Var : ((hq7) this.b).Y) {
+                    for (ac4 ac4Var : ((hq7) this.b).Z) {
                         ac4Var.a.e();
                     }
                 }
@@ -293,7 +293,7 @@ public final class f56 extends FrameLayout {
         Object obj = this.b;
         switch (b) {
             case 5:
-                for (ac4 ac4Var : ((hq7) obj).Y) {
+                for (ac4 ac4Var : ((hq7) obj).Z) {
                     ac4Var.a.e();
                 }
                 return super.dispatchKeyEvent(keyEvent);
@@ -351,10 +351,10 @@ public final class f56 extends FrameLayout {
                 return super.dispatchTouchEvent(motionEvent);
             case 5:
                 hq7 hq7Var = (hq7) obj;
-                for (ac4 ac4Var : hq7Var.Y) {
+                for (ac4 ac4Var : hq7Var.Z) {
                     ac4Var.a.e();
                 }
-                hq7Var.a0.d(motionEvent.getDownTime());
+                hq7Var.b0.d(motionEvent.getDownTime());
                 return super.dispatchTouchEvent(motionEvent);
             case 25:
                 xpa xpaVar = (xpa) obj;
@@ -733,7 +733,7 @@ public final class f56 extends FrameLayout {
     @Override
     public final void onMeasure(int i, int i2) {
         csa[] csaVarArr;
-        int w0;
+        int x0;
         float f;
         float top;
         int measuredHeight;
@@ -758,18 +758,18 @@ public final class f56 extends FrameLayout {
                 return;
             case 5:
                 hq7 hq7Var = (hq7) obj;
-                int w02 = hq7Var.w0();
+                int x02 = hq7Var.x0();
                 int i4 = 0;
                 while (true) {
                     eq7[] eq7VarArr = hq7Var.b;
                     if (i4 < eq7VarArr.length) {
                         eq7 eq7Var = eq7VarArr[i4];
                         if (i4 == 2) {
-                            w0 = hq7Var.z0();
+                            x0 = hq7Var.A0();
                         } else {
-                            w0 = hq7Var.w0() - gl.M(9.0f);
+                            x0 = hq7Var.x0() - gl.M(9.0f);
                         }
-                        int M2 = gl.M(48.0f) + w0;
+                        int M2 = gl.M(48.0f) + x0;
                         dq7 dq7Var = eq7Var.g;
                         if (dq7Var != null && dq7Var.getPaddingTop() != M2) {
                             dq7 dq7Var2 = eq7Var.g;
@@ -781,11 +781,11 @@ public final class f56 extends FrameLayout {
                         }
                         i4++;
                     } else {
-                        hq7Var.v1();
-                        xp7 xp7Var = hq7Var.K;
-                        if (xp7Var != null && xp7Var.getLayoutParams().height != gl.M(8.0f) + w02) {
-                            hq7Var.K.getLayoutParams().height = gl.M(8.0f) + w02;
-                            hq7Var.K.requestLayout();
+                        hq7Var.w1();
+                        xp7 xp7Var = hq7Var.L;
+                        if (xp7Var != null && xp7Var.getLayoutParams().height != gl.M(8.0f) + x02) {
+                            hq7Var.L.getLayoutParams().height = gl.M(8.0f) + x02;
+                            hq7Var.L.requestLayout();
                         }
                         super.onMeasure(i, i2);
                         return;

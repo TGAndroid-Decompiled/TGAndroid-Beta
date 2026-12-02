@@ -14,7 +14,7 @@ public final class cb4 implements Runnable {
         mb4 mb4Var = this.b;
         switch (b) {
             case 0:
-                mb4Var.s();
+                mb4Var.v();
                 return;
             default:
                 mb4Var.requestLayout();

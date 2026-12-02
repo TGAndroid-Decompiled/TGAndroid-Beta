@@ -80,10 +80,10 @@ public final class mn0 extends tnc {
                             messagesStorage.a.c(new j95(messagesStorage, i, new u61(hq7Var, eq7Var, i, (byte) 3), (byte) 15));
                         }
                     } else {
-                        hq7Var.Q0(i, false);
+                        hq7Var.R0(i, false);
                     }
                 }
-                hq7Var.s1(i, false);
+                hq7Var.t1(i, false);
                 return;
             case 4:
                 return;
@@ -214,7 +214,7 @@ public final class mn0 extends tnc {
                 hq7 hq7Var = (hq7) obj;
                 eq7 eq7Var = hq7Var.b[i];
                 Context context2 = (Context) obj2;
-                eq7Var.g = hq7Var.q0(context2, i);
+                eq7Var.g = hq7Var.r0(context2, i);
                 eq7Var.h = null;
                 dq7 dq7Var = eq7Var.g;
                 atbVar = ((e) hq7Var).resourceProvider;
@@ -232,9 +232,9 @@ public final class mn0 extends tnc {
                 view.setClipToOutline(false);
                 wp7Var.setClipChildren(false);
                 wp7Var.setClipToPadding(false);
-                hq7Var.r0(context2, i);
+                hq7Var.s0(context2, i);
                 eq7Var.i.addView(eq7Var.j, vxe.e(-2, 52, 49));
-                hq7Var.t1(i);
+                hq7Var.u1(i);
                 return eq7Var.i;
             case 4:
                 FrameLayout frameLayout = new FrameLayout((Activity) obj2);

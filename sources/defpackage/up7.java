@@ -37,7 +37,7 @@ public final class up7 extends lh8 {
                             for (int i4 = 0; i4 < media.size(); i4++) {
                                 z77 z77Var2 = media.get(i4);
                                 if (z77Var2.e1() == z77Var.e1() && z77.B0(z77Var2.k) == z77.B0(z77Var.k)) {
-                                    ArrayList arrayList = mb4Var.F;
+                                    ArrayList arrayList = mb4Var.G;
                                     if (i4 >= 0 && i4 < arrayList.size()) {
                                         ne0Var = (ne0) arrayList.get(i4);
                                     } else {
@@ -57,7 +57,7 @@ public final class up7 extends lh8 {
                                         sh8Var.e = imageReceiver.p();
                                         sh8Var.h = sh8Var.a.z();
                                         sh8Var.f = z77.B0(z77Var.k);
-                                        sh8Var.j = hq7Var.w0();
+                                        sh8Var.j = hq7Var.x0();
                                         return sh8Var;
                                     }
                                 }
@@ -75,6 +75,6 @@ public final class up7 extends lh8 {
 
     @Override
     public final void Y(ov1 ov1Var) {
-        this.c.a1(ov1Var, this.a, this.b);
+        this.c.b1(ov1Var, this.a, this.b);
     }
 }

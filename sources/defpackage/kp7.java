@@ -34,11 +34,11 @@ public final class kp7 implements Runnable {
         hq7 hq7Var = this.b;
         switch (b) {
             case 0:
-                hq7Var.m0();
+                hq7Var.n0();
                 return;
             case 1:
-                hq7Var.R = null;
-                hq7Var.Q0(2, true);
+                hq7Var.S = null;
+                hq7Var.R0(2, true);
                 return;
             case 2:
                 LaunchActivity launchActivity = LaunchActivity.H1;
@@ -47,28 +47,28 @@ public final class kp7 implements Runnable {
                 } else {
                     d7dVar = null;
                 }
-                if ((d7dVar == null || d7dVar.c <= 0) && hq7Var.O != (i = hq7Var.P)) {
-                    hq7Var.O = i;
-                    hq7Var.q1(false);
+                if ((d7dVar == null || d7dVar.c <= 0) && hq7Var.P != (i = hq7Var.Q)) {
+                    hq7Var.P = i;
+                    hq7Var.r1(false);
                     return;
                 }
                 return;
             case 3:
-                hq7Var.M0();
+                hq7Var.N0();
                 return;
             case 4:
-                hq7Var.v1();
-                hq7Var.n1(0);
-                hq7Var.s1(0, true);
-                hq7Var.Z0(0);
-                hq7Var.X0(0);
+                hq7Var.w1();
+                hq7Var.o1(0);
+                hq7Var.t1(0, true);
+                hq7Var.a1(0);
+                hq7Var.Y0(0);
                 return;
             case 5:
-                hq7Var.v1();
-                hq7Var.n1(1);
-                hq7Var.s1(1, true);
-                hq7Var.Z0(1);
-                hq7Var.X0(1);
+                hq7Var.w1();
+                hq7Var.o1(1);
+                hq7Var.t1(1, true);
+                hq7Var.a1(1);
+                hq7Var.Y0(1);
                 return;
             case 6:
                 hq7Var.getClass();
@@ -76,8 +76,8 @@ public final class kp7 implements Runnable {
                 return;
             case 7:
                 eq7[] eq7VarArr2 = hq7Var.b;
-                kc4 kc4Var = hq7Var.a0;
-                ac4[] ac4VarArr = hq7Var.Y;
+                kc4 kc4Var = hq7Var.b0;
+                ac4[] ac4VarArr = hq7Var.Z;
                 if (hq7Var.getParentLayout() != null) {
                     lm6Var = null;
                     for (e eVar : hq7Var.getParentLayout().getFragmentStack()) {
@@ -109,17 +109,17 @@ public final class kp7 implements Runnable {
                     z4 = false;
                 }
                 kc4Var.c(z2, z3, z4, bc4.l(hq7Var));
-                if (!z && hq7Var.c0) {
+                if (!z && hq7Var.d0) {
                     kc4Var.b();
                 }
-                if (z && !hq7Var.c0) {
-                    for (jq7 jq7Var : hq7Var.e0) {
+                if (z && !hq7Var.d0) {
+                    for (jq7 jq7Var : hq7Var.f0) {
                         if (jq7Var != null) {
                             jq7Var.h = false;
                         }
                     }
                 }
-                hq7Var.c0 = z;
+                hq7Var.d0 = z;
                 int i2 = 0;
                 boolean z7 = false;
                 while (i2 < ac4VarArr.length) {
@@ -155,14 +155,14 @@ public final class kp7 implements Runnable {
                             }
                         }
                     }
-                    hq7Var.u1(i2);
+                    hq7Var.v1(i2);
                     ac4VarArr[i2].a.b(z5);
                     ac4VarArr[i2].a.c();
                     i2++;
                     eq7VarArr2 = eq7VarArr2;
                     z6 = false;
                 }
-                kp7 kp7Var = hq7Var.Z;
+                kp7 kp7Var = hq7Var.a0;
                 if (!z7 && !z3) {
                     j = 400;
                 } else {
@@ -171,7 +171,7 @@ public final class kp7 implements Runnable {
                 gl.e3(kp7Var, j);
                 return;
             default:
-                hq7Var.H.setVisibility(8);
+                hq7Var.I.setVisibility(8);
                 return;
         }
     }

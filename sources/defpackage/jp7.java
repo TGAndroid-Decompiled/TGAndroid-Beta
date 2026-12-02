@@ -16,7 +16,7 @@ public final class jp7 implements View.OnClickListener {
         hq7 hq7Var = this.b;
         switch (b) {
             case 0:
-                hq7Var.e1();
+                hq7Var.f1();
                 return;
             default:
                 hq7Var.finishPreviewFragment();

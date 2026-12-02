@@ -356,8 +356,8 @@ public final class uk6 implements TextWatcher {
                 return;
             case 3:
                 hq7 hq7Var = (hq7) this.b;
-                if (hq7Var.M) {
-                    hq7Var.h1(editable.toString().trim());
+                if (hq7Var.N) {
+                    hq7Var.i1(editable.toString().trim());
                     return;
                 }
                 return;

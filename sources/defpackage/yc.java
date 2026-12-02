@@ -576,14 +576,14 @@ public final class yc extends FrameLayout {
                     View childAt2 = getChildAt(i18);
                     if (childAt2.getVisibility() != 8) {
                         int intValue = ((Integer) childAt2.getTag()).intValue();
-                        int h = mb4.h() + mb4Var.e0[intValue];
+                        int j = mb4.j() + mb4Var.h0[intValue];
                         boolean z2 = childAt2 instanceof ne0;
-                        int[] iArr = mb4Var.f0;
+                        int[] iArr = mb4Var.i0;
                         if (z2) {
-                            childAt2.layout(h, 0, iArr[intValue] + h, mb4Var.d0);
+                            childAt2.layout(j, 0, iArr[intValue] + j, mb4Var.f0);
                         } else {
-                            int M6 = (h + iArr[intValue]) - gl.M(6.0f);
-                            childAt2.layout(M6 - childAt2.getMeasuredWidth(), mb4Var.d0 - gl.M(22.0f), M6, mb4Var.d0 - gl.M(6.0f));
+                            int M6 = (j + iArr[intValue]) - gl.M(6.0f);
+                            childAt2.layout(M6 - childAt2.getMeasuredWidth(), mb4Var.f0 - gl.M(22.0f), M6, mb4Var.f0 - gl.M(6.0f));
                         }
                     }
                 }
@@ -630,9 +630,9 @@ public final class yc extends FrameLayout {
     public final void onMeasure(int i, int i2) {
         View view;
         int M;
-        float f;
-        int i3;
         int M2;
+        int i3;
+        int M3;
         int i4 = 0;
         switch (this.a) {
             case 0:
@@ -721,41 +721,41 @@ public final class yc extends FrameLayout {
                 return;
             case 20:
                 mb4 mb4Var = (mb4) this.b;
-                int h = mb4.h();
+                int j = mb4.j();
                 if (ue6.a0) {
-                    f = 60.0f;
+                    M2 = mb4.i();
                 } else {
-                    f = 14.0f;
+                    M2 = gl.M(14.0f);
                 }
-                int M3 = h + gl.M(f);
-                int i6 = 0;
+                int i6 = j + M2;
+                int i7 = 0;
                 while (true) {
-                    int[] iArr = mb4Var.f0;
-                    if (i6 < iArr.length) {
-                        int i7 = iArr[i6];
-                        if (i6 > 0) {
+                    int[] iArr = mb4Var.i0;
+                    if (i7 < iArr.length) {
+                        int i8 = iArr[i7];
+                        if (i7 > 0) {
                             i3 = gl.M(4.0f);
                         } else {
                             i3 = 0;
                         }
-                        M3 += i7 + i3;
-                        i6++;
+                        i6 += i8 + i3;
+                        i7++;
                     } else {
                         while (i4 < getChildCount()) {
                             View childAt3 = getChildAt(i4);
                             if (childAt3.getVisibility() != 8) {
                                 int intValue = ((Integer) childAt3.getTag()).intValue();
                                 boolean z = childAt3 instanceof ne0;
-                                int[] iArr2 = mb4Var.f0;
+                                int[] iArr2 = mb4Var.i0;
                                 if (z) {
-                                    childAt3.measure(View.MeasureSpec.makeMeasureSpec(iArr2[intValue], 1073741824), View.MeasureSpec.makeMeasureSpec(mb4Var.d0, 1073741824));
+                                    childAt3.measure(View.MeasureSpec.makeMeasureSpec(iArr2[intValue], 1073741824), View.MeasureSpec.makeMeasureSpec(mb4Var.f0, 1073741824));
                                 } else {
                                     childAt3.measure(View.MeasureSpec.makeMeasureSpec(iArr2[intValue], Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(gl.M(16.0f), 1073741824));
                                 }
                             }
                             i4++;
                         }
-                        setMeasuredDimension(M3, mb4Var.d0);
+                        setMeasuredDimension(i6, mb4Var.f0);
                         return;
                     }
                 }
@@ -793,11 +793,11 @@ public final class yc extends FrameLayout {
                 int size5 = View.MeasureSpec.getSize(i2);
                 iv5 iv5Var = (iv5) this.b;
                 if (!gl.P1() && size5 <= size4) {
-                    M2 = gl.M(78.0f);
+                    M3 = gl.M(78.0f);
                 } else {
-                    M2 = gl.M(144.0f);
+                    M3 = gl.M(144.0f);
                 }
-                iv5Var.x = M2;
+                iv5Var.x = M3;
                 super.onMeasure(i, i2);
                 return;
             default:

@@ -20,10 +20,10 @@ public final class qp7 implements Runnable {
     public final void run() {
         switch (this.a) {
             case 0:
-                this.b.v0(this.c, this.d, this.e);
+                this.b.w0(this.c, this.d, this.e);
                 return;
             default:
-                this.b.v0(this.c, this.d, this.e);
+                this.b.w0(this.c, this.d, this.e);
                 return;
         }
     }

@@ -17,7 +17,7 @@ public final class jx3 extends a3f {
                 ((nx3) obj).j3 = false;
                 return;
             case 1:
-                ((hq7) obj).v1();
+                ((hq7) obj).w1();
                 return;
             case 2:
                 ((j49) obj).w = false;

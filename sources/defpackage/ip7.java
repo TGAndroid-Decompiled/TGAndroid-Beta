@@ -10,7 +10,7 @@ public final class ip7 implements xa9, vv7 {
 
     @Override
     public final void e() {
-        this.a.v1();
+        this.a.w1();
     }
 
     @Override
@@ -18,10 +18,10 @@ public final class ip7 implements xa9, vv7 {
         kt5 I0 = gl.I0(f8dVar, false);
         int i = I0.d;
         hq7 hq7Var = this.a;
-        hq7Var.G = i;
-        hq7Var.P = f8dVar.a.f(8).d;
+        hq7Var.H = i;
+        hq7Var.Q = f8dVar.a.f(8).d;
         view.setPadding(I0.a, view.getPaddingTop(), I0.c, 0);
-        hq7Var.q1(false);
+        hq7Var.r1(false);
         view.post(new kp7(hq7Var, (byte) 2));
         return f8d.b;
     }

@@ -242,8 +242,8 @@ public final class fy implements d21 {
                 break;
             case 13:
                 hq7 hq7Var = (hq7) obj;
-                int i5 = hq7Var.G;
-                if (hq7Var.E0()) {
+                int i5 = hq7Var.H;
+                if (hq7Var.F0()) {
                     i4 = 60;
                 }
                 return gl.M(i4 + 72) + i5;

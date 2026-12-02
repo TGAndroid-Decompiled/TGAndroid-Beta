@@ -24,17 +24,17 @@ public final class lp7 implements Runnable {
                 }
                 return;
             case 1:
-                hq7Var.Z0(i);
-                hq7Var.X0(i);
+                hq7Var.a1(i);
+                hq7Var.Y0(i);
                 return;
             case 2:
-                hq7Var.X0(i);
+                hq7Var.Y0(i);
                 return;
             default:
-                hq7Var.Z0(i);
-                hq7Var.X0(i);
-                hq7Var.v1();
-                hq7Var.s1(i, false);
+                hq7Var.a1(i);
+                hq7Var.Y0(i);
+                hq7Var.w1();
+                hq7Var.t1(i, false);
                 return;
         }
     }

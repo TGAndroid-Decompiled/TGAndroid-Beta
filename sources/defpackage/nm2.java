@@ -524,13 +524,11 @@ public abstract class nm2 extends FrameLayout implements gx5 {
     }
 
     public Object getBlurRenderNode() {
-        Shader.TileMode tileMode;
         if (this.O == null && Build.VERSION.SDK_INT >= 31) {
             this.O = new RenderNode("CameraViewRenderNode");
             RenderNode renderNode = new RenderNode("CameraViewRenderNodeBlur");
             this.P = renderNode;
-            tileMode = Shader.TileMode.DECAL;
-            renderNode.setRenderEffect(RenderEffect.createBlurEffect(gl.M(32.0f), gl.M(32.0f), tileMode));
+            renderNode.setRenderEffect(RenderEffect.createBlurEffect(gl.M(32.0f), gl.M(32.0f), cn0.h()));
         }
         return this.P;
     }

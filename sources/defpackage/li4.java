@@ -237,7 +237,7 @@ public final class li4 implements lb9, xjc, znc, rm5, ym5, j70, y94, m19, o18, e
             case 4:
                 return true;
             default:
-                return !((hq7) this.b).M;
+                return !((hq7) this.b).N;
         }
     }
 
@@ -601,7 +601,7 @@ public final class li4 implements lb9, xjc, znc, rm5, ym5, j70, y94, m19, o18, e
 
     @Override
     public final void z(bi4 bi4Var, boolean z) {
-        vr1 vr1Var = ((hq7) this.b).w;
+        vr1 vr1Var = ((hq7) this.b).x;
         if (vr1Var != null) {
             vr1Var.E(bi4Var.a);
         }

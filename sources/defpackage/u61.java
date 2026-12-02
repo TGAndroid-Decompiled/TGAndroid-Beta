@@ -74,15 +74,15 @@ public final class u61 implements vhc {
                                 dq7Var.g3.O(false);
                                 eq7Var.g.post(new lp7(hq7Var, i2, (byte) 3));
                             }
-                            hq7Var.S0(i2);
+                            hq7Var.T0(i2);
                             return;
                         }
                     }
                     if (!eq7Var.t) {
-                        hq7Var.Q0(i2, false);
+                        hq7Var.R0(i2, false);
                         return;
                     } else if (eq7Var.C) {
-                        hq7Var.S0(i2);
+                        hq7Var.T0(i2);
                         return;
                     } else {
                         return;

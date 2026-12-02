@@ -25,11 +25,11 @@ public final class cv implements View.OnScrollChangeListener {
                 return;
             default:
                 mb4 mb4Var = (mb4) obj;
-                float f = mb4Var.S;
+                float f = mb4Var.T;
                 if (f <= 0.0f || f >= 1.0f) {
                     if (f >= 1.0f) {
-                        for (int i5 = 0; i5 < mb4Var.P; i5++) {
-                            if (mb4Var.j(i5)) {
+                        for (int i5 = 0; i5 < mb4Var.Q; i5++) {
+                            if (mb4Var.l(i5)) {
                             }
                         }
                         return;

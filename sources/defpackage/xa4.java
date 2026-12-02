@@ -599,7 +599,7 @@ public final class xa4 extends View implements gx5 {
     public final void p() {
         va4 va4Var = this.I;
         if (va4Var != null) {
-            setProgress(((dq7) va4Var).v3.U.a);
+            setProgress(((dq7) va4Var).v3.V.a);
         }
     }
 

@@ -71,11 +71,11 @@ public final class tw0 implements xt3 {
                 fq7Var.e = false;
                 hq7 hq7Var = fq7Var.f;
                 eq7[] eq7VarArr = hq7Var.b;
-                fq7 fq7Var2 = hq7Var.U;
+                fq7 fq7Var2 = hq7Var.V;
                 if (!hq7Var.h) {
-                    hq7Var.T0();
+                    hq7Var.U0();
                     if (!fq7Var2.b()) {
-                        Iterator it = hq7Var.V.values().iterator();
+                        Iterator it = hq7Var.W.values().iterator();
                         boolean z2 = false;
                         while (it.hasNext()) {
                             fq7 fq7Var3 = (fq7) it.next();
@@ -85,11 +85,11 @@ public final class tw0 implements xt3 {
                                 it.remove();
                             }
                         }
-                        for (fq7 fq7Var4 : hq7Var.W.values()) {
+                        for (fq7 fq7Var4 : hq7Var.X.values()) {
                             z2 |= fq7Var4.b();
                         }
                         if (!z2) {
-                            Arrays.fill(hq7Var.X, (Object) null);
+                            Arrays.fill(hq7Var.Y, (Object) null);
                             for (eq7 eq7Var : eq7VarArr) {
                                 dq7 dq7Var = eq7Var.g;
                                 if (zo8.A(dq7Var)) {
@@ -98,8 +98,8 @@ public final class tw0 implements xt3 {
                                 }
                             }
                             for (int i2 = 0; i2 < eq7VarArr.length; i2++) {
-                                hq7Var.Z0(i2);
-                                hq7Var.X0(i2);
+                                hq7Var.a1(i2);
+                                hq7Var.Y0(i2);
                             }
                             return;
                         }

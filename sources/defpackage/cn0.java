@@ -2,6 +2,7 @@ package defpackage;
 
 import android.graphics.RectF;
 import android.graphics.RenderNode;
+import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
@@ -17,6 +18,10 @@ public final class cn0 implements lu7, ed, uhc, zqa, ara, xz0, yra, JavaAudioDev
 
     public static RenderNode g(Object obj) {
         return (RenderNode) obj;
+    }
+
+    public static Shader.TileMode h() {
+        return Shader.TileMode.DECAL;
     }
 
     public static void j(String str) {

@@ -69,7 +69,7 @@ public final class vr1 extends boc {
                 }
                 return false;
             case 4:
-                return !((hq7) this.a0).I0(false);
+                return !((hq7) this.a0).J0(false);
             default:
                 return super.d(motionEvent);
         }
@@ -132,8 +132,8 @@ public final class vr1 extends boc {
         switch (this.W) {
             case 4:
                 hq7 hq7Var = (hq7) this.a0;
-                if (hq7Var.M && TextUtils.isEmpty(hq7Var.Q)) {
-                    hq7Var.m0();
+                if (hq7Var.N && TextUtils.isEmpty(hq7Var.R)) {
+                    hq7Var.n0();
                     return;
                 }
                 return;
@@ -181,14 +181,14 @@ public final class vr1 extends boc {
                 return;
             case 4:
                 hq7 hq7Var = (hq7) obj;
-                vp7 vp7Var = hq7Var.x;
-                if (vp7Var != null && (vr1Var = hq7Var.w) != null && !vp7Var.Q) {
+                vp7 vp7Var = hq7Var.y;
+                if (vp7Var != null && (vr1Var = hq7Var.x) != null && !vp7Var.Q) {
                     int currentPosition = vr1Var.getCurrentPosition();
-                    float positionAnimated = hq7Var.w.getPositionAnimated();
+                    float positionAnimated = hq7Var.x.getPositionAnimated();
                     float f = currentPosition;
                     float abs = Math.abs(positionAnimated - f);
                     int i2 = (abs > 0.001f ? 1 : (abs == 0.001f ? 0 : -1));
-                    vp7 vp7Var2 = hq7Var.x;
+                    vp7 vp7Var2 = hq7Var.y;
                     if (i2 < 0) {
                         vp7Var2.j(1.0f, currentPosition);
                     } else {
@@ -200,14 +200,14 @@ public final class vr1 extends boc {
                         vp7Var2.j(abs, i);
                     }
                 }
-                hq7Var.v1();
+                hq7Var.w1();
                 int currentPosition2 = getCurrentPosition();
-                hq7Var.Z0(currentPosition2);
-                if (currentPosition2 != hq7Var.d0) {
-                    hq7Var.d0 = currentPosition2;
-                    hq7Var.S0(currentPosition2);
-                    hq7Var.n1(currentPosition2);
-                    hq7Var.s1(currentPosition2, true);
+                hq7Var.a1(currentPosition2);
+                if (currentPosition2 != hq7Var.e0) {
+                    hq7Var.e0 = currentPosition2;
+                    hq7Var.T0(currentPosition2);
+                    hq7Var.o1(currentPosition2);
+                    hq7Var.t1(currentPosition2, true);
                     return;
                 }
                 return;

@@ -17,13 +17,13 @@ public final class sp7 implements Runnable {
         hq7 hq7Var = this.b;
         switch (b) {
             case 0:
-                hq7Var.n0(iq7Var.g);
+                hq7Var.o0(iq7Var.g);
                 return;
             case 1:
-                hq7Var.n0(iq7Var.h);
+                hq7Var.o0(iq7Var.h);
                 return;
             case 2:
-                hq7Var.n0(iq7Var.d);
+                hq7Var.o0(iq7Var.d);
                 return;
             default:
                 hq7Var.getClass();

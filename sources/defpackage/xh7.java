@@ -58,9 +58,9 @@ public final class xh7 implements Runnable {
             case 1:
                 int i5 = this.b;
                 hq7 hq7Var = (hq7) ((mn0) this.c).c;
-                hq7Var.Q0(i5, true);
+                hq7Var.R0(i5, true);
                 if (i5 == 0) {
-                    hq7Var.P0();
+                    hq7Var.Q0();
                     return;
                 }
                 return;

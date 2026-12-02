@@ -16,11 +16,11 @@ public final class mp7 implements ValueAnimator.AnimatorUpdateListener {
         hq7 hq7Var = this.b;
         switch (b) {
             case 0:
-                hq7Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hq7Var.v1();
+                hq7Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hq7Var.w1();
                 return;
             default:
-                hq7Var.O0();
+                hq7Var.P0();
                 return;
         }
     }

@@ -13,7 +13,7 @@ public final class db4 implements qb4, nq5 {
     public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
         if (z && !z2) {
             mb4 mb4Var = this.a;
-            if (mb4Var.S >= 1.0f) {
+            if (mb4Var.T >= 1.0f) {
                 mb4Var.post(new cb4(mb4Var, (byte) 1));
             }
         }
