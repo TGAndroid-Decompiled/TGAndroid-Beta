@@ -57,11 +57,11 @@ public final class mdb extends Dialog {
         frameLayout.setBackgroundColor(-14737633);
         jdbVar.addView(frameLayout, vxe.e(-1, 56, 55));
         TextView textView = new TextView(context);
-        textView.setText(ue6.M0(2131744277, null));
+        textView.setText(ue6.M0(2131744274, null));
         textView.setTextColor(-1);
         et2.s(textView, 1, 18.0f);
         TextView l = zo8.l(frameLayout, textView, vxe.d(-1, -2.0f, 55, 18.0f, 8.33f, 18.0f, 0.0f), context);
-        l.setText(ue6.M0(2131744278, null));
+        l.setText(ue6.M0(2131744275, null));
         l.setTextColor(-8421505);
         l.setTextSize(1, 14.0f);
         frameLayout.addView(l, vxe.d(-1, -2.0f, 55, 18.0f, 31.0f, 18.0f, 0.0f));
@@ -76,7 +76,7 @@ public final class mdb extends Dialog {
         this.f = kdbVar;
         o81Var.addView(kdbVar, vxe.e(-2, -2, 17));
         hx5 I = hx5.I(idbVar, d73Var, idbVar);
-        a97 a97Var = new a97(getContext(), 2131624141, ue6.M0(2131744288, null), 2131624140, ue6.M0(2131744287, null), d73Var);
+        a97 a97Var = new a97(getContext(), 2131624141, ue6.M0(2131744285, null), 2131624140, ue6.M0(2131744284, null), d73Var);
         this.x = a97Var;
         a97Var.setOnClickListener(new View.OnClickListener(this) {
             public final mdb b;
@@ -109,7 +109,7 @@ public final class mdb extends Dialog {
             }
         });
         I.q(a97Var);
-        a97 a97Var2 = new a97(context, 2131624090, ue6.M0(2131748645, null), 2131624087, ue6.M0(2131748644, null), d73Var);
+        a97 a97Var2 = new a97(context, 2131624090, ue6.M0(2131748642, null), 2131624087, ue6.M0(2131748641, null), d73Var);
         this.y = a97Var2;
         a97Var2.setOnClickListener(new View.OnClickListener(this) {
             public final mdb b;

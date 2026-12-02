@@ -187,7 +187,7 @@ public final class mn8 extends yx0 {
         cub.l(h20Var, 6, etb.Gj, null);
         h20Var.setOccupyStatusBar(false);
         h20Var.setAlpha(0.0f);
-        h20Var.setTitle(ue6.M0(2131746878, null));
+        h20Var.setTitle(ue6.M0(2131746875, null));
         boolean z = this.o1.quiz;
         TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
         if (z) {

@@ -950,7 +950,7 @@ public final class bq9 {
             }
             int v0 = etb.v0(i4, this.D);
             if (this.I == null) {
-                this.I = new upb(ue6.M0(2131745057, null), 16.0f, gl.o());
+                this.I = new upb(ue6.M0(2131745054, null), 16.0f, gl.o());
             }
             h51 h51Var = this.G;
             if (h51Var == null) {

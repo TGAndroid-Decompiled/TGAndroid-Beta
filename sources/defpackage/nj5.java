@@ -91,7 +91,7 @@ public final class nj5 extends sec {
 
     @Override
     public final CharSequence a0() {
-        return ue6.M0(2131742468, null);
+        return ue6.M0(2131742465, null);
     }
 
     @Override
@@ -136,8 +136,8 @@ public final class nj5 extends sec {
         b.N();
         b.I = new nm0(this);
         this.x = b;
-        b.setSearchFieldHint(ue6.M0(2131745554, null));
-        this.x.setContentDescription(ue6.M0(2131745554, null));
+        b.setSearchFieldHint(ue6.M0(2131745551, null));
+        this.x.setContentDescription(ue6.M0(2131745551, null));
         EditTextBoldCursor searchField = this.x.getSearchField();
         cub.X(searchField, i3, getResourceProvider());
         cub.D(searchField, etb.Jj, getResourceProvider());
@@ -145,9 +145,9 @@ public final class nj5 extends sec {
         a8b a8bVar = new a8b(context, null, 1, null);
         this.y = a8bVar;
         if (TextUtils.isEmpty(this.r)) {
-            i = 2131742466;
+            i = 2131742463;
         } else {
-            i = 2131742465;
+            i = 2131742462;
         }
         a8bVar.d.setText(ue6.M0(i, null));
         this.y.e.setVisibility(8);

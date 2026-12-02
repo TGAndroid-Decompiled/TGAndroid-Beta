@@ -27,7 +27,7 @@ public final class pv1 extends LinearLayout {
         dn2Var2.b = c2;
         c2.setOnClickListener(new i10((byte) 1));
         g4f.b((qv1) dn2Var2.b, 0.065f, 2.0f);
-        a(dn2Var, ue6.M0(2131745980, null), 2131231517, false);
+        a(dn2Var, ue6.M0(2131745977, null), 2131231517, false);
         a(dn2Var2, ue6.M0(2131750539, null), 2131231509, true);
         setOrientation(0);
         setClipChildren(false);

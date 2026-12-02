@@ -40,12 +40,12 @@ public final class fj1 implements RequestDelegate {
                             case 0:
                                 if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
                                     TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) tLObject2;
-                                    wj1Var2.l1 = w6b.g0(tL_payments_starsRevenueStats.top_hours_graph, ue6.M0(2131748148, null), 0, false);
+                                    wj1Var2.l1 = w6b.g0(tL_payments_starsRevenueStats.top_hours_graph, ue6.M0(2131748145, null), 0, false);
                                     TL_stats.StatsGraph statsGraph = tL_payments_starsRevenueStats.revenue_graph;
                                     if (statsGraph != null) {
                                         statsGraph.rate = (float) (1.0E7d / tL_payments_starsRevenueStats.usd_rate);
                                     }
-                                    wj1Var2.m1 = w6b.g0(statsGraph, ue6.M0(2131748147, null), 2, false);
+                                    wj1Var2.m1 = w6b.g0(statsGraph, ue6.M0(2131748144, null), 2, false);
                                     i6b i6bVar = wj1Var2.l1;
                                     if (i6bVar != null) {
                                         i6bVar.n = true;
@@ -78,12 +78,12 @@ public final class fj1 implements RequestDelegate {
                             case 0:
                                 if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
                                     TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) tLObject2;
-                                    wj1Var2.l1 = w6b.g0(tL_payments_starsRevenueStats.top_hours_graph, ue6.M0(2131748148, null), 0, false);
+                                    wj1Var2.l1 = w6b.g0(tL_payments_starsRevenueStats.top_hours_graph, ue6.M0(2131748145, null), 0, false);
                                     TL_stats.StatsGraph statsGraph = tL_payments_starsRevenueStats.revenue_graph;
                                     if (statsGraph != null) {
                                         statsGraph.rate = (float) (1.0E7d / tL_payments_starsRevenueStats.usd_rate);
                                     }
-                                    wj1Var2.m1 = w6b.g0(statsGraph, ue6.M0(2131748147, null), 2, false);
+                                    wj1Var2.m1 = w6b.g0(statsGraph, ue6.M0(2131748144, null), 2, false);
                                     i6b i6bVar = wj1Var2.l1;
                                     if (i6bVar != null) {
                                         i6bVar.n = true;

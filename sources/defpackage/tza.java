@@ -248,7 +248,7 @@ public class tza extends FrameLayout {
         }
         rt rtVar2 = new rt(context);
         this.K = rtVar2;
-        rtVar2.e(2131231098, ue6.M0(2131742749, null), false);
+        rtVar2.e(2131231098, ue6.M0(2131742746, null), false);
         rtVar2.setBackground(etb.Z(0, 285212671, 16, 16));
         g4f.b(rtVar2, 0.075f, 1.5f);
         rtVar2.setVisibility(8);
@@ -1173,10 +1173,10 @@ public class tza extends FrameLayout {
         rt rtVar = this.J[1];
         if (z) {
             i = 2131231100;
-            i2 = 2131742742;
+            i2 = 2131742739;
         } else {
             i = 2131231097;
-            i2 = 2131742750;
+            i2 = 2131742747;
         }
         rtVar.e(i, ue6.M0(i2, null), false);
     }
@@ -1198,7 +1198,7 @@ public class tza extends FrameLayout {
         String str2;
         if (tLObject instanceof TLRPC.User) {
             str2 = rgc.r((TLRPC.User) tLObject);
-            str = ue6.M0(2131747543, null);
+            str = ue6.M0(2131747540, null);
         } else if (tLObject instanceof TLRPC.Chat) {
             TLRPC.Chat chat = (TLRPC.Chat) tLObject;
             String str3 = chat.title;

@@ -155,7 +155,7 @@ public final class fv2 extends e implements kr7, xq5 {
         boolean z = this.J;
         lqa lqaVar = this.simpleActionBar;
         if (z) {
-            lqaVar.setTitle(ue6.M0(2131748029, null));
+            lqaVar.setTitle(ue6.M0(2131748026, null));
         } else {
             lqaVar.setTitle(ue6.M0(2131751239, null));
         }
@@ -164,7 +164,7 @@ public final class fv2 extends e implements kr7, xq5 {
         if (this.J) {
             i = 2131751710;
         } else {
-            i = 2131745664;
+            i = 2131745661;
         }
         this.a = lqaVar2.C(1, ue6.M0(i, null), null, null);
         FrameLayout frameLayout = new FrameLayout(context);
@@ -326,7 +326,7 @@ public final class fv2 extends e implements kr7, xq5 {
         });
         this.b.d.setOnFocusChangeListener(new Object());
         this.b.setText(this.N);
-        hv3 hv3Var2 = new hv3(context, ue6.M0(2131748778, null), false, false, -1, this.r);
+        hv3 hv3Var2 = new hv3(context, ue6.M0(2131748775, null), false, false, -1, this.r);
         this.c = hv3Var2;
         hv3Var2.d.setImeOptions(5);
         cub.h(i8, atbVar, this.c);
@@ -418,7 +418,7 @@ public final class fv2 extends e implements kr7, xq5 {
             final TLRPC.User X1 = getMessagesController().X1(Long.valueOf(this.I));
             xpb xpbVar = new xpb(context, atbVar);
             this.y = xpbVar;
-            xpbVar.o(2131232055, ue6.a0(null, null, 2131744041, X1.first_name), true);
+            xpbVar.o(2131232055, ue6.a0(null, null, 2131744038, X1.first_name), true);
             this.y.setBackground(etb.K0(atbVar, true));
             xpb xpbVar2 = this.y;
             int i12 = etb.v6;
@@ -535,7 +535,7 @@ public final class fv2 extends e implements kr7, xq5 {
             });
             xpb xpbVar3 = new xpb(context, atbVar);
             this.E = xpbVar3;
-            xpbVar3.o(2131232055, ue6.a0(null, null, 2131743324, X1.first_name), false);
+            xpbVar3.o(2131232055, ue6.a0(null, null, 2131743321, X1.first_name), false);
             this.E.setBackground(etb.K0(atbVar, true));
             this.E.g(i12, i13);
             final t69 t69Var2 = new t69(2131623965, gl.M(50.0f), gl.M(50.0f), false, null);
@@ -656,14 +656,14 @@ public final class fv2 extends e implements kr7, xq5 {
             }
             this.V.g(X1.photo, bc0Var);
             this.F.addView(this.V, vxe.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
-            this.F.k(ue6.M0(2131745805, null), false);
+            this.F.k(ue6.M0(2131745802, null), false);
             this.F.getImageView().setVisibility(0);
             this.F.setBackground(etb.K0(atbVar, true));
             this.F.g(i12, i13);
             this.F.setOnClickListener(new c0(this, context, X1, (byte) 26));
             xpb xpbVar4 = new xpb(context, atbVar);
             this.G = xpbVar4;
-            xpbVar4.o(2131231774, ue6.a0(null, null, 2131743323, new Object[0]), false);
+            xpbVar4.o(2131231774, ue6.a0(null, null, 2131743320, new Object[0]), false);
             this.G.setBackground(etb.K0(atbVar, true));
             this.G.g(i12, i13);
             this.G.setNeedDivider(true);
@@ -929,9 +929,9 @@ public final class fv2 extends e implements kr7, xq5 {
                     getNotificationCenter().k(2, 2);
                     if (getParentActivity() != null) {
                         if (i == 2) {
-                            p31.b0(this).V(arrayList2, gl.T2(ue6.a0("UserCustomPhotoSeted", null, 2131743388, X1.first_name)), null, null).j();
+                            p31.b0(this).V(arrayList2, gl.T2(ue6.a0("UserCustomPhotoSeted", null, 2131743385, X1.first_name)), null, null).j();
                         } else {
-                            p31.b0(this).V(arrayList2, gl.T2(ue6.a0("UserCustomPhotoSeted", null, 2131743388, X1.first_name)), null, null).j();
+                            p31.b0(this).V(arrayList2, gl.T2(ue6.a0("UserCustomPhotoSeted", null, 2131743385, X1.first_name)), null, null).j();
                         }
                     }
                 }
@@ -1052,7 +1052,7 @@ public final class fv2 extends e implements kr7, xq5 {
             boolean isEmpty = TextUtils.isEmpty(b0());
             TextView textView = this.f;
             if (isEmpty) {
-                textView.setText(ue6.M0(2131748156, null));
+                textView.setText(ue6.M0(2131748153, null));
             } else {
                 pb8 f = pb8.f();
                 textView.setText(f.e("+" + b0()));

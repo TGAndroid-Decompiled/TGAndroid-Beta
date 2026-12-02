@@ -215,7 +215,7 @@ public final class wo0 extends b45 implements kr7 {
         this.d0.clear();
         this.d0.add(new ja(14, false));
         if (this.U != null) {
-            this.d0.add(new vo0(16, ue6.M0(2131744542, null)));
+            this.d0.add(new vo0(16, ue6.M0(2131744539, null)));
             this.d0.add(new ja(0, false));
             this.d0.add(new ja(2, false));
             if (this.U.prepaid_giveaways.size() > 0) {
@@ -292,7 +292,7 @@ public final class wo0 extends b45 implements kr7 {
                 }
                 arrayList8.add(new vo0(6, ue6.M0(i4, null)));
             }
-            this.d0.add(new vo0(1, ue6.M0(2131748660, null)));
+            this.d0.add(new vo0(1, ue6.M0(2131748657, null)));
             this.d0.add(new vo0(3, this.U.boost_url));
             if (fg7.s1(this.T).l4.X1.f && ae2.N(this.j0)) {
                 ArrayList arrayList9 = this.d0;

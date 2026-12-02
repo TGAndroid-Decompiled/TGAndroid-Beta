@@ -108,7 +108,7 @@ public final class fg1 implements ol1 {
         } else if (obj instanceof TLRPC.TL_messages_exportedChatInvite) {
             kg1Var.e1((TLRPC.TL_messages_exportedChatInvite) obj, kg1Var.B0);
         } else {
-            et2.u(null, 2131748659, p31.b0(kg1Var), 2131624080, 36);
+            et2.u(null, 2131748656, p31.b0(kg1Var), 2131624080, 36);
         }
     }
 

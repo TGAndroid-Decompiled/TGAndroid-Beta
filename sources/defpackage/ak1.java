@@ -632,9 +632,9 @@ public final class ak1 {
         }
         if (this.u == null) {
             if (this.c > 0) {
-                i = 2131745037;
+                i = 2131745034;
             } else {
-                i = 2131745035;
+                i = 2131745032;
             }
             upb upbVar = new upb(ue6.M0(i, null), 14.0f, gl.o());
             upbVar.o = true;

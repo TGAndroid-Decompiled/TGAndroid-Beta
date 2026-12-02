@@ -70,7 +70,7 @@ public final class s13 implements Runnable {
             final nqb nqbVar = this.r;
             final atb atbVar = this.s;
             if (length >= 4 && sb.length() <= 32) {
-                nqbVar.setText(ue6.M0(2131743311, null));
+                nqbVar.setText(ue6.M0(2131743308, null));
                 cub.X(nqbVar.getTextView(), etb.B6, atbVar);
                 final int[] iArr = this.w;
                 final int i2 = iArr[0];
@@ -159,9 +159,9 @@ public final class s13 implements Runnable {
                 return;
             }
             if (sb.length() < 4) {
-                i = 2131743299;
+                i = 2131743296;
             } else {
-                i = 2131743300;
+                i = 2131743297;
             }
             nqbVar.setText(ue6.M0(i, null));
             cub.X(nqbVar.getTextView(), etb.q7, atbVar);

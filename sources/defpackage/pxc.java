@@ -86,10 +86,10 @@ public final class pxc implements Runnable {
             case 4:
                 syc sycVar = (syc) this.b;
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, sycVar.getResourceProvider(), sycVar.getParentActivity());
-                alertDialog$Builder.a.S = ue6.M0(2131742772, null);
-                alertDialog$Builder.a.U = ue6.M0(2131742775, null);
+                alertDialog$Builder.a.S = ue6.M0(2131742769, null);
+                alertDialog$Builder.a.U = ue6.M0(2131742772, null);
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-                alertDialog$Builder.j(ue6.M0(2131742777, null), new y88(sycVar, (c) this.d, (o55) this.c, (byte) 23));
+                alertDialog$Builder.j(ue6.M0(2131742774, null), new y88(sycVar, (c) this.d, (o55) this.c, (byte) 23));
                 alertDialog$Builder.c(-1);
                 alertDialog$Builder.o();
                 return;
@@ -206,13 +206,13 @@ public final class pxc implements Runnable {
                         nv6.d0(i3).f2(ne0Var2, "Utya3D", "😎", "130_130");
                         int i7 = etb.j5;
                         TextView b = v5f.b(context, 20.0f, i7, true, atbVar);
-                        nm9.p(b, 17, null, 2131742492);
+                        nm9.p(b, 17, null, 2131742489);
                         i6.addView(b, vxe.s(-1, -2, 49, 32.0f, 24.0f, 32.0f, 9.66f));
                         TextView b2 = v5f.b(context, 14.0f, i7, false, null);
-                        nm9.p(b2, 17, null, 2131742493);
+                        nm9.p(b2, 17, null, 2131742490);
                         i6.addView(b2, vxe.t(-1, -2, 49, 32, 0, 32, 24));
                         o51 i8 = psb.i(24, atbVar, context, true);
-                        i8.setText(ue6.M0(2131747971, null));
+                        i8.setText(ue6.M0(2131747968, null));
                         i6.addView(i8, vxe.t(-1, 48, 7, 12, 12, 12, 8));
                         int i9 = etb.a7;
                         h.p0(i9);

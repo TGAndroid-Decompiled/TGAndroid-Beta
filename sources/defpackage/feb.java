@@ -64,9 +64,9 @@ public final class feb extends yx0 implements kr7 {
         cub.h(etb.h5, atbVar, textView);
         textView.setTypeface(gl.o());
         if (z) {
-            i2 = 2131744161;
+            i2 = 2131744158;
         } else {
-            i2 = 2131744162;
+            i2 = 2131744159;
         }
         textView.setText(ue6.M0(i2, null));
         this.b.addView(textView, vxe.c(-2.0f, -1));

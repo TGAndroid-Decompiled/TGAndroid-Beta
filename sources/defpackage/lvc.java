@@ -18,9 +18,9 @@ public final class lvc extends TextView {
         removeCallbacks(lpcVar);
         int k = this.b.k();
         if (k > 0) {
-            M0 = ue6.a0(null, null, 2131742581, e65.a(k));
+            M0 = ue6.a0(null, null, 2131742578, e65.a(k));
         } else {
-            M0 = ue6.M0(2131742580, null);
+            M0 = ue6.M0(2131742577, null);
         }
         setText(M0);
         if (k > 0 && isAttachedToWindow()) {

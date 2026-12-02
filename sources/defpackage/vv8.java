@@ -78,8 +78,8 @@ public final class vv8 extends d6 {
                 String str3 = null;
                 if (i == 3) {
                     Bundle j2 = nf4.j(3, "onlySelect", "dialogsType", true);
-                    j2.putString("selectAlertString", ue6.M0(2131745348, null));
-                    j2.putString("selectAlertStringGroup", ue6.M0(2131745349, null));
+                    j2.putString("selectAlertString", ue6.M0(2131745345, null));
+                    j2.putString("selectAlertStringGroup", ue6.M0(2131745346, null));
                     yk3 yk3Var = new yk3(j2);
                     yk3Var.E2 = profileActivity;
                     profileActivity.presentFragment(yk3Var);
@@ -306,7 +306,7 @@ public final class vv8 extends d6 {
                                 hd hdVar3 = alertDialog$Builder3.a;
                                 hdVar3.S = M02;
                                 hdVar3.U = ue6.M0(2131754064, null);
-                                alertDialog$Builder3.j(ue6.M0(2131744562, null), new ed(this) {
+                                alertDialog$Builder3.j(ue6.M0(2131744559, null), new ed(this) {
                                     public final vv8 b;
 
                                     {

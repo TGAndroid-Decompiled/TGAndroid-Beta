@@ -233,7 +233,7 @@ public final class v32 extends FrameLayout {
         TLRPC.User user = this.f;
         if (user != null) {
             if (TextUtils.isEmpty(user.phone)) {
-                this.c.l(ue6.M0(2131747549, null), false);
+                this.c.l(ue6.M0(2131747546, null), false);
             } else if (this.s != this.f && (str = this.w) != null) {
                 this.c.l(str, false);
             } else {

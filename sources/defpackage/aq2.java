@@ -87,7 +87,7 @@ public final class aq2 extends yx0 implements kr7, y94, pg3 {
         ps4Var.setCloseButtonVisible(true);
         ps4Var.y = true;
         ps4Var.updateColors();
-        String M0 = ue6.M0(2131745554, null);
+        String M0 = ue6.M0(2131745551, null);
         l7 l7Var = ps4Var.r;
         l7Var.setHint(M0);
         l7Var.addTextChangedListener(new sp2(this, (byte) 0));
@@ -97,7 +97,7 @@ public final class aq2 extends yx0 implements kr7, y94, pg3 {
         ps4Var2.setCloseButtonVisible(true);
         ps4Var2.y = true;
         ps4Var2.updateColors();
-        String M02 = ue6.M0(2131745554, null);
+        String M02 = ue6.M0(2131745551, null);
         l7 l7Var2 = ps4Var2.r;
         l7Var2.setHint(M02);
         l7Var2.addTextChangedListener(new sp2(this, (byte) 1));

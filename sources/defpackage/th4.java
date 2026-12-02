@@ -595,9 +595,9 @@ public final class th4 implements kv7, o3a, qp4, r9, za6, fda, g54, ex4, xn6, l0
         ud8 ud8Var = (ud8) this.b;
         a8 a8Var = ud8Var.R;
         if (ud8Var.Z) {
-            i = 2131745064;
+            i = 2131745061;
         } else {
-            i = 2131745063;
+            i = 2131745060;
         }
         a8Var.setText(ue6.M0(i, null));
         a8 a8Var2 = ud8Var.R;
@@ -842,11 +842,11 @@ public final class th4 implements kv7, o3a, qp4, r9, za6, fda, g54, ex4, xn6, l0
                     if (i != 1) {
                         if (i == 2) {
                             l58Var.x = "female";
-                            l58Var.Z[4].setText(ue6.M0(2131747286, null));
+                            l58Var.Z[4].setText(ue6.M0(2131747283, null));
                         }
                     } else {
                         l58Var.x = "male";
-                        l58Var.Z[4].setText(ue6.M0(2131747225, null));
+                        l58Var.Z[4].setText(ue6.M0(2131747222, null));
                     }
                 }
                 if (!TextUtils.isEmpty(rl7Var.m)) {

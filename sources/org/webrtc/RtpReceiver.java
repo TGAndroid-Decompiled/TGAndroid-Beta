@@ -31,6 +31,14 @@ public class RtpReceiver {
         this.cachedTrack = MediaStreamTrack.createMediaStreamTrack(RtpReceiverJni.get().getTrack(j));
     }
 
+    public static String b(long j) {
+        return lambda$id$1(j);
+    }
+
+    public static RtpParameters d(long j) {
+        return lambda$getParameters$0(j);
+    }
+
     public void lambda$SetObserver$3(long j) {
         if (this.nativeObserver != 0) {
             RtpReceiverJni.get().unsetObserver(j, this.nativeObserver);

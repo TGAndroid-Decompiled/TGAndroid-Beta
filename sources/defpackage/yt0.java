@@ -23,7 +23,7 @@ public final class yt0 extends FrameLayout {
         b.setText(zt0Var.c);
         addView(b, vxe.t(-1, -2, 7, 62, 9, 8, 0));
         TextView b2 = v5f.b(context, 14.0f, etb.y6, false, null);
-        b2.setText(ue6.a0(null, null, 2131752966, ue6.a0(null, null, 2131742331, ue6.T(zt0Var.d / 1000), ue6.D0().o0().format(new Date(zt0Var.d / 1000)))));
+        b2.setText(ue6.a0(null, null, 2131752966, ue6.a0(null, null, 2131742328, ue6.T(zt0Var.d / 1000), ue6.D0().o0().format(new Date(zt0Var.d / 1000)))));
         addView(b2, vxe.t(-1, -2, 7, 62, 32, 8, 0));
         this.c = z;
         setWillNotDraw(!z);

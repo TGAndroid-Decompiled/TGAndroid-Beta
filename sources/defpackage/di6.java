@@ -77,21 +77,21 @@ public final class di6 implements Runnable {
                     ki6Var.F = false;
                     xk6Var.K1(false, true);
                     if (tL_error.text.contains("EMAIL_ADDRESS_INVALID")) {
-                        xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131751161, null));
+                        xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131751161, null));
                     } else if (tL_error.text.contains("PHONE_NUMBER_INVALID")) {
-                        xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131748925, "InvalidPhoneNumber"));
+                        xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131748925, "InvalidPhoneNumber"));
                     } else if (!tL_error.text.contains("CODE_EMPTY") && !tL_error.text.contains("CODE_INVALID") && !tL_error.text.contains("EMAIL_CODE_INVALID") && !tL_error.text.contains("PHONE_CODE_INVALID")) {
                         if (tL_error.text.contains("EMAIL_NOT_ALLOWED")) {
-                            xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131751157, null));
+                            xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131751157, null));
                         } else if (tL_error.text.contains("EMAIL_TOKEN_INVALID")) {
-                            xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131751154, null));
+                            xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131751154, null));
                         } else if (tL_error.text.contains("EMAIL_VERIFY_EXPIRED")) {
                             xk6Var.J1(0, true, null, true);
-                            xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131751978, "CodeExpired"));
+                            xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131751978, "CodeExpired"));
                         } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
-                            xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131750639, "FloodWait"));
+                            xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131750639, "FloodWait"));
                         } else {
-                            xk6Var.z1(ue6.M0(2131745788, null), ue6.M0(2131751062, "ErrorOccurred") + "\n" + tL_error.text);
+                            xk6Var.z1(ue6.M0(2131745785, null), ue6.M0(2131751062, "ErrorOccurred") + "\n" + tL_error.text);
                         }
                     } else {
                         ei6 ei6Var = ki6Var.T;
@@ -144,7 +144,7 @@ public final class di6 implements Runnable {
                 if (tL_error == null) {
                     TL_account.Password password = (TL_account.Password) this.d;
                     if (!TwoStepVerificationActivity.b0(password, true)) {
-                        ij.u0(xk6Var2.getParentActivity(), ue6.M0(2131743465, "UpdateAppAlert"), true);
+                        ij.u0(xk6Var2.getParentActivity(), ue6.M0(2131743462, "UpdateAppAlert"), true);
                         return;
                     }
                     final Bundle bundle2 = new Bundle();
@@ -172,7 +172,7 @@ public final class di6 implements Runnable {
                     });
                     return;
                 }
-                xk6Var2.z1(ue6.M0(2131745788, null), tL_error.text);
+                xk6Var2.z1(ue6.M0(2131745785, null), tL_error.text);
                 return;
         }
     }

@@ -50,12 +50,12 @@ public abstract class b97 extends FrameLayout {
         int i3 = 0;
         for (int i4 = 0; i4 < 3; i4++) {
             if (i4 == 0 && d87Var.a != null) {
-                this.e.a(0, ue6.M0(2131748293, null));
+                this.e.a(0, ue6.M0(2131748290, null));
             } else if (i4 == 1 && d87Var.b != null && !z) {
-                this.e.a(1, ue6.M0(2131748297, null));
+                this.e.a(1, ue6.M0(2131748294, null));
             } else {
                 if (i4 == 2 && d87Var.c != null && !z) {
-                    this.e.a(2, ue6.M0(2131748296, null));
+                    this.e.a(2, ue6.M0(2131748293, null));
                 }
             }
             if (i4 == i2) {

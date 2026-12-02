@@ -184,11 +184,11 @@ public final class j02 extends FrameLayout implements y94 {
                         a8 a8Var = new a8(0, resourceProvider, parentActivity, true, true);
                         a8Var.setMinimumWidth(gl.M(200.0f));
                         if (!z3) {
-                            M0 = ue6.M0(2131746089, null);
+                            M0 = ue6.M0(2131746086, null);
                         } else if (z3) {
-                            M0 = ue6.M0(2131746091, null);
+                            M0 = ue6.M0(2131746088, null);
                         } else {
-                            M0 = ue6.M0(2131746090, null);
+                            M0 = ue6.M0(2131746087, null);
                         }
                         a8Var.j(M0, 2131232364, null);
                         a8Var.setOnClickListener(new im3(vm1Var, (byte) 6));

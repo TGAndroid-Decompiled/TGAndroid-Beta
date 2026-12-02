@@ -24,7 +24,7 @@ public final class d4b extends zy0 implements kr7 {
         int i2 = etb.d6;
         p0(i2);
         I(i2);
-        this.k1.setTitle(ue6.M0(2131744798, null));
+        this.k1.setTitle(ue6.M0(2131744795, null));
         FrameLayout frameLayout = new FrameLayout(context);
         this.O1 = frameLayout;
         t96 t96Var = new t96(context, atbVar);
@@ -32,7 +32,7 @@ public final class d4b extends zy0 implements kr7 {
         t96Var.setTextSize(1, 12.0f);
         cub.X(t96Var, etb.B6, atbVar);
         cub.G(t96Var, etb.Xc, atbVar);
-        t96Var.setText(gl.O2(ue6.M0(2131744614, null), -1, 0, new ona(this, (byte) 20), null));
+        t96Var.setText(gl.O2(ue6.M0(2131744611, null), -1, 0, new ona(this, (byte) 20), null));
         t96Var.setGravity(17);
         t96Var.setMaxWidth(kj5.a(t96Var.getText(), t96Var.getPaint()));
         frameLayout.addView(t96Var, vxe.e(-2, -1, 17));
@@ -54,7 +54,7 @@ public final class d4b extends zy0 implements kr7 {
 
     @Override
     public final CharSequence E0() {
-        return ue6.M0(2131744798, null);
+        return ue6.M0(2131744795, null);
     }
 
     @Override

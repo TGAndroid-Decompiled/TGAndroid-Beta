@@ -1317,7 +1317,7 @@ public class LaunchActivity extends eh0 implements sn5, kr7, sk3 {
             TextView textView = new TextView(this);
             int i3 = etb.G6;
             nf4.x(textView, i3, null, 1, 17.0f);
-            textView.setText(ue6.M0(2131746501, null));
+            textView.setText(ue6.M0(2131746498, null));
             linearLayout.addView(textView, vxe.t(-2, -2, 3, 0, 20, 0, 0));
             TextView textView2 = new TextView(this);
             frameLayout.a = textView2;
@@ -1356,23 +1356,23 @@ public class LaunchActivity extends eh0 implements sn5, kr7, sk3 {
                     switch (b) {
                         case 0:
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(view2.getContext());
-                            String M0 = ue6.M0(2131743841, null);
+                            String M0 = ue6.M0(2131743838, null);
                             hd hdVar = alertDialog$Builder.a;
                             hdVar.S = M0;
                             alertDialog$Builder.j(ue6.M0(2131751559, null), new rpb(tpbVar, (byte) 1));
                             alertDialog$Builder.g(ue6.M0(2131753741, null), null);
-                            hdVar.U = ue6.M0(2131743620, null);
+                            hdVar.U = ue6.M0(2131743617, null);
                             alertDialog$Builder.o();
                             return;
                         default:
                             if (tpbVar.c.min_age_confirm != 0) {
                                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(view2.getContext());
-                                String M02 = ue6.M0(2131743623, null);
+                                String M02 = ue6.M0(2131743620, null);
                                 hd hdVar2 = alertDialog$Builder2.a;
                                 hdVar2.S = M02;
                                 alertDialog$Builder2.j(ue6.M0(2131754291, null), new rpb(tpbVar, (byte) 0));
                                 alertDialog$Builder2.g(ue6.M0(2131752562, null), null);
-                                hdVar2.U = ue6.a0("TosAgeText", null, 2131743624, ue6.G(tpbVar.c.min_age_confirm, "Years", new Object[0]));
+                                hdVar2.U = ue6.a0("TosAgeText", null, 2131743621, ue6.G(tpbVar.c.min_age_confirm, "Years", new Object[0]));
                                 alertDialog$Builder2.o();
                                 return;
                             }
@@ -1399,23 +1399,23 @@ public class LaunchActivity extends eh0 implements sn5, kr7, sk3 {
                     switch (b) {
                         case 0:
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(view2.getContext());
-                            String M0 = ue6.M0(2131743841, null);
+                            String M0 = ue6.M0(2131743838, null);
                             hd hdVar = alertDialog$Builder.a;
                             hdVar.S = M0;
                             alertDialog$Builder.j(ue6.M0(2131751559, null), new rpb(tpbVar, (byte) 1));
                             alertDialog$Builder.g(ue6.M0(2131753741, null), null);
-                            hdVar.U = ue6.M0(2131743620, null);
+                            hdVar.U = ue6.M0(2131743617, null);
                             alertDialog$Builder.o();
                             return;
                         default:
                             if (tpbVar.c.min_age_confirm != 0) {
                                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(view2.getContext());
-                                String M02 = ue6.M0(2131743623, null);
+                                String M02 = ue6.M0(2131743620, null);
                                 hd hdVar2 = alertDialog$Builder2.a;
                                 hdVar2.S = M02;
                                 alertDialog$Builder2.j(ue6.M0(2131754291, null), new rpb(tpbVar, (byte) 0));
                                 alertDialog$Builder2.g(ue6.M0(2131752562, null), null);
-                                hdVar2.U = ue6.a0("TosAgeText", null, 2131743624, ue6.G(tpbVar.c.min_age_confirm, "Years", new Object[0]));
+                                hdVar2.U = ue6.a0("TosAgeText", null, 2131743621, ue6.G(tpbVar.c.min_age_confirm, "Years", new Object[0]));
                                 alertDialog$Builder2.o();
                                 return;
                             }
@@ -1578,10 +1578,10 @@ public class LaunchActivity extends eh0 implements sn5, kr7, sk3 {
             u26 u26Var = null;
             if (connectionState == 2) {
                 str = "WaitingForNetwork";
-                i = 2131742854;
+                i = 2131742851;
             } else if (connectionState == 5) {
                 str = "Updating";
-                i = 2131743455;
+                i = 2131743452;
             } else if (connectionState == 4) {
                 str = "ConnectingToProxyWithDots";
                 i = 2131751762;
@@ -2803,10 +2803,10 @@ public class LaunchActivity extends eh0 implements sn5, kr7, sk3 {
                     int i2 = etb.L5;
                     alertDialog$Builder.l(2131624121, 72, etb.w0(null, i2, false), null);
                     alertDialog$Builder.m(i2, null);
-                    SpannableStringBuilder T2 = gl.T2(ue6.M0(2131747016, null));
+                    SpannableStringBuilder T2 = gl.T2(ue6.M0(2131747013, null));
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.U = T2;
-                    alertDialog$Builder.j(ue6.M0(2131747017, null), new lfb(vgbVar, (byte) 1));
+                    alertDialog$Builder.j(ue6.M0(2131747014, null), new lfb(vgbVar, (byte) 1));
                     alertDialog$Builder.g(ue6.M0(2131751729, null), null);
                     hdVar.show();
                 }
@@ -2816,10 +2816,10 @@ public class LaunchActivity extends eh0 implements sn5, kr7, sk3 {
                     int i3 = etb.L5;
                     alertDialog$Builder2.l(2131624119, 72, etb.w0(null, i3, false), null);
                     alertDialog$Builder2.m(i3, null);
-                    SpannableStringBuilder T22 = gl.T2(ue6.M0(2131747026, null));
+                    SpannableStringBuilder T22 = gl.T2(ue6.M0(2131747023, null));
                     hd hdVar2 = alertDialog$Builder2.a;
                     hdVar2.U = T22;
-                    alertDialog$Builder2.j(ue6.M0(2131747017, null), new lfb(vgbVar, (byte) 3));
+                    alertDialog$Builder2.j(ue6.M0(2131747014, null), new lfb(vgbVar, (byte) 3));
                     alertDialog$Builder2.g(ue6.M0(2131751729, null), null);
                     hdVar2.show();
                 }
@@ -2829,10 +2829,10 @@ public class LaunchActivity extends eh0 implements sn5, kr7, sk3 {
                     int i4 = etb.L5;
                     alertDialog$Builder3.l(2131624121, 72, etb.w0(null, i4, false), null);
                     alertDialog$Builder3.m(i4, null);
-                    SpannableStringBuilder T23 = gl.T2(ue6.M0(2131747030, null));
+                    SpannableStringBuilder T23 = gl.T2(ue6.M0(2131747027, null));
                     hd hdVar3 = alertDialog$Builder3.a;
                     hdVar3.U = T23;
-                    alertDialog$Builder3.j(ue6.M0(2131747017, null), new lfb(vgbVar, (byte) 6));
+                    alertDialog$Builder3.j(ue6.M0(2131747014, null), new lfb(vgbVar, (byte) 6));
                     alertDialog$Builder3.g(ue6.M0(2131751729, null), null);
                     hdVar3.show();
                 } else {
@@ -2924,7 +2924,7 @@ public class LaunchActivity extends eh0 implements sn5, kr7, sk3 {
         org.telegram.messenger.a.x = false;
         fg7.s1(this.P).h5(null);
         I0();
-        Utilities.d.c(new on3((byte) 21));
+        Utilities.d.c(new nn3((byte) 21));
         D(0);
         nw4 nw4Var = nw4.n;
         if (nw4Var != null) {
@@ -3041,7 +3041,7 @@ public class LaunchActivity extends eh0 implements sn5, kr7, sk3 {
                     textView.setTextSize(1, 20.0f);
                     textView.setGravity(49);
                     textView.setTypeface(gl.o());
-                    textView.setText(ue6.M0(2131743461, null));
+                    textView.setText(ue6.M0(2131743458, null));
                     frameLayout3.addView(textView, vxe.e(-2, -2, 49));
                     TextView textView2 = new TextView(this);
                     frameLayout.a = textView2;
@@ -3098,9 +3098,9 @@ public class LaunchActivity extends eh0 implements sn5, kr7, sk3 {
                 boolean z3 = tL_help_appUpdate.document instanceof TLRPC.TL_document;
                 TextView textView4 = dl0Var.b;
                 if (z3) {
-                    textView4.setText(ue6.M0(2131743467, null).concat(String.format(Locale.US, " (%1$s)", gl.j0(tL_help_appUpdate.document.size, false, false))));
+                    textView4.setText(ue6.M0(2131743464, null).concat(String.format(Locale.US, " (%1$s)", gl.j0(tL_help_appUpdate.document.size, false, false))));
                 } else {
-                    textView4.setText(ue6.M0(2131743467, null));
+                    textView4.setText(ue6.M0(2131743464, null));
                 }
                 or7.f(dl0Var.s).b(dl0Var, or7.Y1);
                 or7.f(dl0Var.s).b(dl0Var, or7.Z1);

@@ -18,8 +18,8 @@ public final class t8 extends TextView {
         this.b = new RectF();
         this.c = rocVar;
         rocVar.a(this);
-        setText(ue6.M0(2131742945, null));
-        setContentDescription(ue6.M0(2131742945, null));
+        setText(ue6.M0(2131742942, null));
+        setContentDescription(ue6.M0(2131742942, null));
         setTextColor(-1);
         setTypeface(gl.o());
         setPadding(gl.M(14.0f), gl.M(4.0f), gl.M(14.0f), gl.M(4.0f));

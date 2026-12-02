@@ -37,7 +37,7 @@ public final class df1 extends FrameLayout implements xsb {
         editTextBoldCursor.setGravity(i | 48);
         editTextBoldCursor.setInputType(180224);
         editTextBoldCursor.setImeOptions(6);
-        editTextBoldCursor.setHint(ue6.M0(2131743293, null));
+        editTextBoldCursor.setHint(ue6.M0(2131743290, null));
         cub.l(editTextBoldCursor, 30, i2, null);
         editTextBoldCursor.setCursorSize(gl.M(19.0f));
         editTextBoldCursor.setCursorWidth(1.5f);

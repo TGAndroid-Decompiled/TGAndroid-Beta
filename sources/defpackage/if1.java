@@ -61,7 +61,7 @@ public final class if1 extends FrameLayout {
             t96Var.setText(spannableStringBuilder);
             return;
         }
-        t96Var.setText(gl.T2(ue6.M0(2131743305, null)));
+        t96Var.setText(gl.T2(ue6.M0(2131743302, null)));
     }
 
     public final void a() {

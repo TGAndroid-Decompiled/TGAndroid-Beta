@@ -149,7 +149,7 @@ public final class s5c extends FrameLayout implements kr7 {
             bc0Var.f(1);
             bc0Var.p = 0.75f;
             ne0Var.setImageDrawable(bc0Var);
-            String M03 = ue6.M0(2131745619, null);
+            String M03 = ue6.M0(2131745616, null);
             i2 = i3;
             M0 = ue6.G(s1.F1().j.size(), "Chats", new Object[0]);
             z2 = p0;
@@ -173,7 +173,7 @@ public final class s5c extends FrameLayout implements kr7 {
                     ne0Var.g(chat, bc0Var);
                     str = chat.title;
                 }
-                M0 = ue6.M0(2131743628, null);
+                M0 = ue6.M0(2131743625, null);
             } else if (M02 != null) {
                 bc0Var.p(M02);
                 ne0Var.g(M02, bc0Var);
@@ -183,7 +183,7 @@ public final class s5c extends FrameLayout implements kr7 {
                 if (i4 > 0) {
                     M0 = ue6.H(',', "Members", i4);
                 } else {
-                    M0 = ue6.M0(2131743641, null);
+                    M0 = ue6.M0(2131743638, null);
                 }
             } else {
                 TLRPC.User X1 = s1.X1(Long.valueOf(j));
@@ -194,7 +194,7 @@ public final class s5c extends FrameLayout implements kr7 {
                     ne0Var.g(X1, bc0Var);
                     str = rgc.r(X1);
                 }
-                M0 = ue6.M0(2131743641, null);
+                M0 = ue6.M0(2131743638, null);
             }
         }
         idb idbVar = new idb(activity);
@@ -463,7 +463,7 @@ public final class s5c extends FrameLayout implements kr7 {
         editText.setTextSize(1, 15.0f);
         editText.setSingleLine();
         editText.setImeOptions(268435459);
-        editText.setHint(ue6.M0(2131745554, null));
+        editText.setHint(ue6.M0(2131745551, null));
         editText.setHintTextColor(etb.v0(i6, atbVar));
         editText.setTextColor(etb.v0(i5, atbVar));
         editText.addTextChangedListener(new uk6(this, (byte) 20));
@@ -540,7 +540,7 @@ public final class s5c extends FrameLayout implements kr7 {
             textView3.setTypeface(gl.o());
             int i8 = etb.Ji;
             textView3.setTextColor(etb.v0(i8, atbVar));
-            textView3.setText(ue6.M0(2131747997, null));
+            textView3.setText(ue6.M0(2131747994, null));
             textView3.setGravity(17);
             textView3.setPadding(gl.M(20.0f), 0, gl.M(22.0f), 0);
             textView3.setCompoundDrawablePadding(gl.M(8.0f));
@@ -717,7 +717,7 @@ public final class s5c extends FrameLayout implements kr7 {
         int i = this.a;
         fg7 s1 = fg7.s1(i);
         if (j == dgc.h(i).e()) {
-            return ue6.M0(2131748049, null);
+            return ue6.M0(2131748046, null);
         }
         if (j == 2666000) {
             return ue6.M0(2131754237, null);

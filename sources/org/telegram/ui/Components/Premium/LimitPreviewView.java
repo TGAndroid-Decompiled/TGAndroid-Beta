@@ -98,7 +98,7 @@ public class LimitPreviewView extends LinearLayout implements xsb {
         this.O = hnVar;
         hnVar.setTextSize(gl.M(14.0f));
         hnVar.setTypeface(gl.o());
-        hnVar.setText(ue6.M0(2131748727, null));
+        hnVar.setText(ue6.M0(2131748724, null));
         hnVar.setGravity(16);
         setDefaultTextColor(false);
         TextView textView = new TextView(context);
@@ -119,7 +119,7 @@ public class LimitPreviewView extends LinearLayout implements xsb {
         TextView textView2 = new TextView(context);
         this.P = textView2;
         textView2.setTypeface(gl.o());
-        textView2.setText(ue6.M0(2131748725, null));
+        textView2.setText(ue6.M0(2131748722, null));
         textView2.setGravity(16);
         textView2.setTextColor(-1);
         hn hnVar2 = new hn(context, false, false, false);
@@ -211,7 +211,7 @@ public class LimitPreviewView extends LinearLayout implements xsb {
             if (j <= 0) {
                 this.a = 0.0f;
                 hnVar2.setText("");
-                hnVar.setText(ue6.M0(2131744820, null));
+                hnVar.setText(ue6.M0(2131744817, null));
                 setRatingPaintColorKey(etb.nk);
                 this.M = true;
                 z = false;
@@ -220,13 +220,13 @@ public class LimitPreviewView extends LinearLayout implements xsb {
                 long j2 = tl_starsRating2.next_level_stars;
                 if (j2 == 0) {
                     this.a = 1.0f;
-                    hnVar2.setText(ue6.a0(null, null, 2131744821, Integer.valueOf(i3 - 1)));
-                    hnVar.setText(ue6.a0(null, null, 2131744821, Integer.valueOf(tl_starsRating2.level)));
+                    hnVar2.setText(ue6.a0(null, null, 2131744818, Integer.valueOf(i3 - 1)));
+                    hnVar.setText(ue6.a0(null, null, 2131744818, Integer.valueOf(tl_starsRating2.level)));
                 } else {
                     long j3 = tl_starsRating2.current_level_stars;
                     this.a = bze.a(((float) (j - j3)) / ((float) (j2 - j3)), 0.0f, 1.0f);
-                    hnVar2.setText(ue6.a0(null, null, 2131744821, Integer.valueOf(tl_starsRating2.level)));
-                    hnVar.setText(ue6.a0(null, null, 2131744821, Integer.valueOf(tl_starsRating2.level + 1)));
+                    hnVar2.setText(ue6.a0(null, null, 2131744818, Integer.valueOf(tl_starsRating2.level)));
+                    hnVar.setText(ue6.a0(null, null, 2131744818, Integer.valueOf(tl_starsRating2.level + 1)));
                 }
             }
             this.U = true;
@@ -381,21 +381,21 @@ public class LimitPreviewView extends LinearLayout implements xsb {
         if (i <= 0) {
             this.a = 0.0f;
             hnVar2.setText("");
-            hnVar.setText(ue6.M0(2131744820, null));
+            hnVar.setText(ue6.M0(2131744817, null));
             setRatingPaintColorKey(etb.nk);
             this.M = true;
         } else {
             long j2 = tl_starsRating.next_level_stars;
             if (j2 == 0) {
                 this.a = 1.0f;
-                hnVar2.setText(ue6.a0(null, null, 2131744821, Integer.valueOf(tl_starsRating.level - 1)));
-                hnVar.setText(ue6.a0(null, null, 2131744821, Integer.valueOf(tl_starsRating.level)));
+                hnVar2.setText(ue6.a0(null, null, 2131744818, Integer.valueOf(tl_starsRating.level - 1)));
+                hnVar.setText(ue6.a0(null, null, 2131744818, Integer.valueOf(tl_starsRating.level)));
             } else {
                 long j3 = tl_starsRating.current_level_stars;
                 z = false;
                 this.a = bze.a(((float) (j - j3)) / ((float) (j2 - j3)), 0.0f, 1.0f);
-                hnVar2.setText(ue6.a0(null, null, 2131744821, Integer.valueOf(tl_starsRating.level)));
-                hnVar.setText(ue6.a0(null, null, 2131744821, Integer.valueOf(tl_starsRating.level + 1)));
+                hnVar2.setText(ue6.a0(null, null, 2131744818, Integer.valueOf(tl_starsRating.level)));
+                hnVar.setText(ue6.a0(null, null, 2131744818, Integer.valueOf(tl_starsRating.level + 1)));
                 setArrowX(0.0f);
                 u66 u66Var = this.e;
                 u66Var.setScaleX(0.6f);
@@ -456,21 +456,21 @@ public class LimitPreviewView extends LinearLayout implements xsb {
         if (i <= 0) {
             this.a = 0.5f;
             hnVar2.setText("");
-            hnVar.setText(ue6.M0(2131744820, null));
+            hnVar.setText(ue6.M0(2131744817, null));
             setRatingPaintColorKey(etb.nk);
             this.M = true;
         } else {
             long j2 = tl_starsRating.next_level_stars;
             if (j2 == 0) {
                 this.a = 1.0f;
-                hnVar2.setText(ue6.a0(null, null, 2131744821, Integer.valueOf(tl_starsRating.level - 1)));
-                hnVar.setText(ue6.a0(null, null, 2131744821, Integer.valueOf(tl_starsRating.level)));
+                hnVar2.setText(ue6.a0(null, null, 2131744818, Integer.valueOf(tl_starsRating.level - 1)));
+                hnVar.setText(ue6.a0(null, null, 2131744818, Integer.valueOf(tl_starsRating.level)));
             } else {
                 long j3 = tl_starsRating.current_level_stars;
                 z = false;
                 this.a = bze.a(((float) (j - j3)) / ((float) (j2 - j3)), 0.0f, 1.0f);
-                hnVar2.setText(ue6.a0(null, null, 2131744821, Integer.valueOf(tl_starsRating.level)));
-                hnVar.setText(ue6.a0(null, null, 2131744821, Integer.valueOf(tl_starsRating.level + 1)));
+                hnVar2.setText(ue6.a0(null, null, 2131744818, Integer.valueOf(tl_starsRating.level)));
+                hnVar.setText(ue6.a0(null, null, 2131744818, Integer.valueOf(tl_starsRating.level + 1)));
                 setArrowX(1.0f);
                 u66 u66Var = this.e;
                 u66Var.setScaleX(0.6f);
@@ -697,19 +697,19 @@ public class LimitPreviewView extends LinearLayout implements xsb {
         if (i <= 0) {
             this.a = 0.5f;
             hnVar.setText("");
-            hnVar2.setText(ue6.M0(2131744820, null));
+            hnVar2.setText(ue6.M0(2131744817, null));
             setRatingPaintColorKey(etb.nk);
             this.M = true;
         } else {
             long j3 = tl_starsRating.next_level_stars;
             if (j3 == 0) {
                 this.a = 1.0f;
-                hnVar.setText(ue6.a0(null, null, 2131744821, Integer.valueOf(tl_starsRating.level - 1)));
-                hnVar2.setText(ue6.a0(null, null, 2131744821, Integer.valueOf(tl_starsRating.level)));
+                hnVar.setText(ue6.a0(null, null, 2131744818, Integer.valueOf(tl_starsRating.level - 1)));
+                hnVar2.setText(ue6.a0(null, null, 2131744818, Integer.valueOf(tl_starsRating.level)));
             } else {
                 this.a = bze.a(((float) (j2 - j)) / ((float) (j3 - j)), 0.0f, 1.0f);
-                hnVar.setText(ue6.a0(null, null, 2131744821, Integer.valueOf(tl_starsRating.level)));
-                hnVar2.setText(ue6.a0(null, null, 2131744821, Integer.valueOf(tl_starsRating.level + 1)));
+                hnVar.setText(ue6.a0(null, null, 2131744818, Integer.valueOf(tl_starsRating.level)));
+                hnVar2.setText(ue6.a0(null, null, 2131744818, Integer.valueOf(tl_starsRating.level + 1)));
             }
         }
         ((FrameLayout.LayoutParams) hnVar2.getLayoutParams()).gravity = 5;

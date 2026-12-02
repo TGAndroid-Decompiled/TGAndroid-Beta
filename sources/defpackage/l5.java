@@ -37,7 +37,7 @@ public final class l5 extends FrameLayout {
         if (z) {
             addView(eraVar, vxe.d(-2, -2.0f, 51, 61.0f, 7.0f, 8.0f, 0.0f));
             cub.W(eraVar, etb.eh, null);
-            eraVar.l(ue6.M0(2131743028, null), false);
+            eraVar.l(ue6.M0(2131743025, null), false);
             TextView textView = new TextView(activity);
             this.b = textView;
             cub.X(textView, etb.fh, null);

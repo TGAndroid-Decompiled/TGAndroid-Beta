@@ -45,9 +45,9 @@ public final class r98 implements mz1 {
         }
         lj5 lj5Var2 = ya8Var.M2;
         if (ya8Var.R1.d1) {
-            i = 2131743239;
+            i = 2131743236;
         } else {
-            i = 2131743162;
+            i = 2131743159;
         }
         lj5Var2.setText(gl.T2(ue6.a0(null, null, i, str)));
         ya8Var.M2.c(ya8Var.R1.getAudioVideoButtonContainer());

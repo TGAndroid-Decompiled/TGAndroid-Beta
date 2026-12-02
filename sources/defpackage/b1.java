@@ -873,7 +873,7 @@ public final class b1 extends zy0 implements kr7 {
                 }
                 int M2 = gl.M((int) (Math.random() * 50.0d));
                 int length = spannableStringBuilder.length();
-                spannableStringBuilder.append((CharSequence) ue6.M0(2131748525, null));
+                spannableStringBuilder.append((CharSequence) ue6.M0(2131748522, null));
                 de6 de6Var = new de6(null, M2, 0, null);
                 de6Var.f = gl.M(6.0f);
                 de6Var.h = 0.5f;
@@ -1073,7 +1073,7 @@ public final class b1 extends zy0 implements kr7 {
         int i3 = 0;
         o51 o51Var = this.x2;
         if (z2) {
-            o51Var.setText(ue6.M0(2131747548, null));
+            o51Var.setText(ue6.M0(2131747545, null));
             o51Var.setOnClickListener(new b(this, (byte) 0));
         } else {
             a1 a1Var = this.p2;
@@ -1086,7 +1086,7 @@ public final class b1 extends zy0 implements kr7 {
                 o51Var.setText(ue6.M0(2131754044, null));
                 o51Var.setOnClickListener(new b(this, (byte) 1));
             } else if (this.b2 == null && this.a2 == null) {
-                o51Var.setText(ue6.M0(2131747548, null));
+                o51Var.setText(ue6.M0(2131747545, null));
                 o51Var.setOnClickListener(new b(this, (byte) 3));
             } else {
                 o51Var.setText(ue6.M0(2131754999, null));
@@ -1222,7 +1222,7 @@ public final class b1 extends zy0 implements kr7 {
         o51 o51Var = this.y2;
         o51Var.setVisibility(i);
         String str2 = null;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131745358, null));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131745355, null));
         if (this.d2) {
             i2 = 2131231157;
         } else {

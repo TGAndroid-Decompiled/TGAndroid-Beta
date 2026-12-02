@@ -92,8 +92,8 @@ public final class an8 extends Dialog {
         wm8Var2.addView(wm8Var3, vxe.e(-1, -1, 119));
         z87 z87Var = new z87(activity, atbVar);
         this.n = z87Var;
-        z87Var.a(0, ue6.M0(2131746885, null));
-        z87Var.a(1, ue6.M0(2131746884, null));
+        z87Var.a(0, ue6.M0(2131746882, null));
+        z87Var.a(1, ue6.M0(2131746881, null));
         wm8Var2.addView(z87Var, vxe.e(-1, 66, 80));
         z87Var.setOnTabClick(new vl7(vr1Var, (byte) 16));
         ul0 c = wl0Var.c(z87Var, null, false);
@@ -106,7 +106,7 @@ public final class an8 extends Dialog {
         this.h = textView;
         textView.setTextSize(1, 13.0f);
         textView.setTextColor(z87Var.getColor());
-        textView.setText(ue6.M0(2131746886, null));
+        textView.setText(ue6.M0(2131746883, null));
         textView.setGravity(17);
         wm8Var2.addView(textView, vxe.d(-1, -2.0f, 80, 0.0f, 0.0f, 0.0f, 66.0f));
         xm8 xm8Var = new xm8(this, (byte) 0);

@@ -308,7 +308,7 @@ public final class li7 implements Runnable {
                         arrayList3.remove(i22);
                         sr3Var.getNotificationCenter().k(308, new Object[0]);
                         if (i21 == 0) {
-                            or7.e().k(296, 1, ue6.a0("MessageNotFound", null, 2131748298, new Object[0]));
+                            or7.e().k(296, 1, ue6.a0("MessageNotFound", null, 2131748295, new Object[0]));
                             return;
                         } else if (i21 == -1) {
                             LaunchActivity.E(2);

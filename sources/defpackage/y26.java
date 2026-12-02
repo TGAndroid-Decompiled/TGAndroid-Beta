@@ -35,14 +35,14 @@ public final class y26 implements vhc {
                 if (storyItem == null) {
                     p31 Y = p31.Y();
                     if (Y != null) {
-                        et2.u(null, 2131744250, Y, 2131624233, 36);
+                        et2.u(null, 2131744247, Y, 2131624233, 36);
                         return;
                     }
                     return;
                 } else if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
                     p31 Y2 = p31.Y();
                     if (Y2 != null) {
-                        et2.u(null, 2131744250, Y2, 2131624232, 36);
+                        et2.u(null, 2131744247, Y2, 2131624232, 36);
                         return;
                     }
                     return;
@@ -66,14 +66,14 @@ public final class y26 implements vhc {
                 if (storyItem == null) {
                     p31 Y3 = p31.Y();
                     if (Y3 != null) {
-                        et2.u(null, 2131744250, Y3, 2131624233, 36);
+                        et2.u(null, 2131744247, Y3, 2131624233, 36);
                         return;
                     }
                     return;
                 } else if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
                     p31 Y4 = p31.Y();
                     if (Y4 != null) {
-                        et2.u(null, 2131744250, Y4, 2131624232, 36);
+                        et2.u(null, 2131744247, Y4, 2131624232, 36);
                         return;
                     }
                     return;

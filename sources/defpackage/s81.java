@@ -127,7 +127,7 @@ public final class s81 extends GestureDetector.SimpleOnGestureListener {
             actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var);
             if (x81Var.e0) {
                 a8 a8Var2 = new a8(x81Var.getParentActivity(), false, false);
-                a8Var2.j(ue6.M0(2131745368, null), 2131232365, null);
+                a8Var2.j(ue6.M0(2131745365, null), 2131232365, null);
                 a8Var2.setMinimumWidth(160);
                 a8Var2.setOnClickListener(new View.OnClickListener(this) {
                     public final s81 b;

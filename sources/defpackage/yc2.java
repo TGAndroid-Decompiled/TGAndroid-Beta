@@ -6775,7 +6775,7 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
         }
         String N3 = N3(z77Var3, z77Var, z6, i);
         if (this.Q5.k.video_processing_pending) {
-            N3 = ue6.a0(null, null, 2131745564, N3);
+            N3 = ue6.a0(null, null, 2131745561, N3);
         }
         if (replace != null) {
             TLRPC.Message message3 = z77Var.k;
@@ -6817,21 +6817,21 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
         TLRPC.Message message4 = this.Q5.k;
         if (message4 != null && (i3 = message4.schedule_repeat_period) != 0) {
             if (i3 == 31536000) {
-                this.R9 = TextUtils.concat(ue6.M0(2131748240, null), ", ", this.R9);
+                this.R9 = TextUtils.concat(ue6.M0(2131748237, null), ", ", this.R9);
             } else if (i3 == 15724800) {
                 this.R9 = TextUtils.concat(ue6.G(6, "MessageScheduledRepeatMonthlyMany", new Object[0]), ", ", this.R9);
             } else if (i3 == 7862400) {
                 this.R9 = TextUtils.concat(ue6.G(3, "MessageScheduledRepeatMonthlyMany", new Object[0]), ", ", this.R9);
             } else if (i3 == 2592000) {
-                this.R9 = TextUtils.concat(ue6.M0(2131748256, null), ", ", this.R9);
+                this.R9 = TextUtils.concat(ue6.M0(2131748253, null), ", ", this.R9);
             } else if (i3 == 1209600) {
-                this.R9 = TextUtils.concat(ue6.M0(2131748272, null), ", ", this.R9);
+                this.R9 = TextUtils.concat(ue6.M0(2131748269, null), ", ", this.R9);
             } else if (i3 == 604800) {
-                this.R9 = TextUtils.concat(ue6.M0(2131748241, null), ", ", this.R9);
+                this.R9 = TextUtils.concat(ue6.M0(2131748238, null), ", ", this.R9);
             } else if (i3 == 86400) {
-                this.R9 = TextUtils.concat(ue6.M0(2131748271, null), ", ", this.R9);
+                this.R9 = TextUtils.concat(ue6.M0(2131748268, null), ", ", this.R9);
             } else {
-                this.R9 = TextUtils.concat(ue6.a0(null, null, 2131748242, Integer.valueOf(i3)), ", ", this.R9);
+                this.R9 = TextUtils.concat(ue6.a0(null, null, 2131748239, Integer.valueOf(i3)), ", ", this.R9);
             }
         }
         TextPaint textPaint = etb.T2;
@@ -6863,7 +6863,7 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
         if (z77Var.D == 20) {
             ue6 D0 = ue6.D0();
             TLRPC.MessageMedia messageMedia = z77Var.k.media;
-            String a0 = ue6.a0(null, null, 2131747128, D0.p(messageMedia.total_amount, messageMedia.currency).toUpperCase(Locale.ROOT));
+            String a0 = ue6.a0(null, null, 2131747125, D0.p(messageMedia.total_amount, messageMedia.currency).toUpperCase(Locale.ROOT));
             if (a0.length() >= 2) {
                 a0 = a0.substring(0, 1).toUpperCase(locale) + a0.substring(1).toLowerCase(locale);
             }
@@ -12944,62 +12944,62 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
             if (charSequence == null) {
                 byte b = this.y2;
                 if (b == 12) {
-                    charSequence = ue6.M0(2131747525, null);
+                    charSequence = ue6.M0(2131747522, null);
                 } else if (b == 1) {
-                    charSequence = ue6.M0(2131747529, null);
-                } else if (b == 29) {
                     charSequence = ue6.M0(2131747526, null);
+                } else if (b == 29) {
+                    charSequence = ue6.M0(2131747523, null);
                 } else if (b == 13) {
-                    charSequence = ue6.M0(2131745319, null).toUpperCase();
+                    charSequence = ue6.M0(2131745316, null).toUpperCase();
                 } else if (b == 32) {
-                    charSequence = ue6.M0(2131747503, null).toUpperCase();
+                    charSequence = ue6.M0(2131747500, null).toUpperCase();
                 } else if (b == 85) {
-                    charSequence = ue6.M0(2131747533, null);
-                } else if (b == 10) {
                     charSequence = ue6.M0(2131747530, null);
+                } else if (b == 10) {
+                    charSequence = ue6.M0(2131747527, null);
                 } else if (b == 2) {
-                    charSequence = ue6.M0(2131747517, null);
+                    charSequence = ue6.M0(2131747514, null);
                 } else if (b == 3) {
-                    charSequence = ue6.M0(2131747504, null);
-                } else if (b == 5) {
-                    charSequence = ue6.M0(2131743198, null);
-                } else if (b == 6) {
-                    charSequence = ue6.M0(2131747531, null);
-                } else if (b == 7) {
                     charSequence = ue6.M0(2131747501, null);
+                } else if (b == 5) {
+                    charSequence = ue6.M0(2131743195, null);
+                } else if (b == 6) {
+                    charSequence = ue6.M0(2131747528, null);
+                } else if (b == 7) {
+                    charSequence = ue6.M0(2131747498, null);
                 } else if (b != 9 && b != 11) {
                     if (b == 25) {
-                        charSequence = ue6.M0(2131743009, null);
+                        charSequence = ue6.M0(2131743006, null);
                     } else if (b == 14) {
-                        charSequence = ue6.M0(2131743200, null).toUpperCase();
+                        charSequence = ue6.M0(2131743197, null).toUpperCase();
                     } else if (b == 15) {
                         charSequence = ue6.M0(2131752891, null).toUpperCase();
                     } else if (b == 16) {
-                        charSequence = ue6.M0(2131747506, null).toUpperCase();
+                        charSequence = ue6.M0(2131747503, null).toUpperCase();
                     } else if (b == 17) {
-                        charSequence = ue6.M0(2131743183, null).toUpperCase();
+                        charSequence = ue6.M0(2131743180, null).toUpperCase();
                     } else if (b != 18 && b != 22) {
                         if (b == 19) {
                             charSequence = ue6.M0(2131753331, null);
                         } else if (b == 20) {
-                            charSequence = ue6.M0(2131747521, null);
+                            charSequence = ue6.M0(2131747518, null);
                         } else if (b == 21) {
                             charSequence = ue6.M0(2131754215, null);
                         } else if (b == 23) {
-                            charSequence = ue6.M0(2131747502, null);
+                            charSequence = ue6.M0(2131747499, null);
                         } else if (b == 24) {
-                            charSequence = ue6.M0(2131747524, null);
+                            charSequence = ue6.M0(2131747521, null);
                         } else if (b == 26) {
                             TL_stars.StarGift starGift = this.Id;
                             if (starGift != null) {
                                 if (starGift.auction_start_date > ConnectionsManager.getInstance(this.a6).getCurrentTime()) {
-                                    charSequence = ue6.M0(2131747518, null);
+                                    charSequence = ue6.M0(2131747515, null);
                                     z = false;
                                 } else {
                                     if (this.Id.sold_out) {
-                                        charSequence = ue6.M0(2131747519, null);
+                                        charSequence = ue6.M0(2131747516, null);
                                     } else {
-                                        charSequence = ue6.M0(2131747520, null);
+                                        charSequence = ue6.M0(2131747517, null);
                                     }
                                     z = true;
                                 }
@@ -13009,12 +13009,12 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
                                     charSequence = TextUtils.concat(spannableString, " ", charSequence);
                                 }
                             } else {
-                                charSequence = ue6.M0(2131747500, null);
+                                charSequence = ue6.M0(2131747497, null);
                             }
                         } else if (b == 27) {
                             charSequence = ue6.M0(2131748826, null).toUpperCase();
                         } else if (b == 28) {
-                            charSequence = ue6.M0(2131743199, null);
+                            charSequence = ue6.M0(2131743196, null);
                         } else {
                             charSequence = ue6.M0(2131748939, null);
                         }
@@ -13024,9 +13024,9 @@ public class yc2 extends tf0 implements l3a, nq5, qr3, nrb, kr7, y94, pn5, gx5 {
                 } else {
                     TLRPC.TL_webPage tL_webPage = (TLRPC.TL_webPage) z77.n1(this.Q5.k).webpage;
                     if (tL_webPage != null && tL_webPage.url.contains("voicechat=")) {
-                        charSequence = ue6.M0(2131743008, null);
+                        charSequence = ue6.M0(2131743005, null);
                     } else {
-                        charSequence = ue6.M0(2131743009, null);
+                        charSequence = ue6.M0(2131743006, null);
                     }
                 }
             }

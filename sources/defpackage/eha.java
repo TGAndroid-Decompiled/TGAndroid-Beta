@@ -44,11 +44,11 @@ public abstract class eha extends LinearLayout {
             textView3.setVisibility(0);
             textView3.setText(ue6.M0(2131752110, null));
         } else if (i == 1) {
-            textView2.setText(ue6.M0(2131742351, null));
-            t96Var.setText(ue6.M0(2131742350, null));
-            textView.setText(ue6.M0(2131742348, null));
+            textView2.setText(ue6.M0(2131742348, null));
+            t96Var.setText(ue6.M0(2131742347, null));
+            textView.setText(ue6.M0(2131742345, null));
             textView3.setVisibility(0);
-            textView3.setText(ue6.M0(2131742349, null));
+            textView3.setText(ue6.M0(2131742346, null));
         } else if (i == 2) {
             textView2.setText(ue6.M0(2131749289, null));
             t96Var.setText(ue6.M0(2131749290, null));

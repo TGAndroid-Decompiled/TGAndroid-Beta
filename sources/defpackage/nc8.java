@@ -267,7 +267,7 @@ public final class nc8 extends FrameLayout {
             kc8Var.setVisibility(0);
             imageView.setVisibility(8);
             ((FrameLayout.LayoutParams) textView.getLayoutParams()).leftMargin = gl.M(0.0f);
-            textView.setText(ue6.M0(2131745083, null));
+            textView.setText(ue6.M0(2131745080, null));
         } else {
             imageView.setVisibility(8);
             kc8Var.setVisibility(4);
@@ -511,7 +511,7 @@ public final class nc8 extends FrameLayout {
         if (this.d.a.q) {
             accessibilityNodeInfo.setSelected(true);
         }
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(2131296266, ue6.M0(2131747534, null)));
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(2131296266, ue6.M0(2131747531, null)));
     }
 
     @Override
@@ -587,7 +587,7 @@ public final class nc8 extends FrameLayout {
                     kc8Var.setVisibility(0);
                     imageView.setVisibility(8);
                     ((FrameLayout.LayoutParams) textView.getLayoutParams()).leftMargin = gl.M(0.0f);
-                    textView.setText(ue6.M0(2131745083, null));
+                    textView.setText(ue6.M0(2131745080, null));
                 } else {
                     imageView.setVisibility(8);
                     kc8Var.setVisibility(4);

@@ -46,7 +46,7 @@ public final class z8c implements ohc {
                 qecVar.U();
                 arrayList.add(hdc.D(null));
                 qecVar.V();
-                arrayList.add(hdc.c(1, 2131232111, ue6.M0(2131743603, null)));
+                arrayList.add(hdc.c(1, 2131232111, ue6.M0(2131743600, null)));
                 qecVar.U();
                 return;
             default:
@@ -57,7 +57,7 @@ public final class z8c implements ohc {
                 o51Var.setLoading(false);
                 if (tL_error != null) {
                     zo8.u(g9cVar.E, g9cVar.H0, tL_error, false);
-                    o51Var.setText(ue6.M0(2131747548, null));
+                    o51Var.setText(ue6.M0(2131747545, null));
                     o51Var.setOnClickListener(new y8c(g9cVar, (byte) 0));
                     return;
                 } else if (tL_messages_translateResult != null && !tL_messages_translateResult.result.isEmpty()) {
@@ -66,7 +66,7 @@ public final class z8c implements ohc {
                     g9cVar.a2.O(true);
                     return;
                 } else {
-                    o51Var.setText(ue6.M0(2131747548, null));
+                    o51Var.setText(ue6.M0(2131747545, null));
                     o51Var.setOnClickListener(new y8c(g9cVar, (byte) 1));
                     return;
                 }

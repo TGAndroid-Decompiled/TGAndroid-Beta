@@ -52,7 +52,7 @@ public final class d3c extends e {
         if (tL_forumTopic != null) {
             aVar.setTitle(ue6.M0(2131751173, null));
         } else {
-            aVar.setTitle(ue6.M0(2131747997, null));
+            aVar.setTitle(ue6.M0(2131747994, null));
         }
         this.actionBar.setBackButtonImage(2131231246);
         this.actionBar.setActionBarMenuOnItemClick(new z2c(this));
@@ -285,7 +285,7 @@ public final class d3c extends e {
                 if (!z && longValue != 0 && !getUserConfig().p()) {
                     TLRPC.Document e = vl.e(this.currentAccount, l.longValue());
                     if (e != null) {
-                        p31.b0(this).r(e, gl.T2(ue6.M0(2131743509, null)), ue6.M0(2131746752, null), new y2c(this, (byte) 0)).j();
+                        p31.b0(this).r(e, gl.T2(ue6.M0(2131743506, null)), ue6.M0(2131746749, null), new y2c(this, (byte) 0)).j();
                         return;
                     }
                     return;

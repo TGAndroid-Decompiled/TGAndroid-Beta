@@ -88,7 +88,7 @@ public abstract class a5b extends View {
         this.K = new zn2[1];
         Paint paint = new Paint(1);
         this.L = paint;
-        this.M = new upb(ue6.M0(2131744684, null), 14.0f, gl.o1("fonts/rcondensedbold.ttf"));
+        this.M = new upb(ue6.M0(2131744681, null), 14.0f, gl.o1("fonts/rcondensedbold.ttf"));
         q53 q53Var = q53.h;
         this.N = new lm(this, 0L, 320L, q53Var);
         this.O = new lm(this, 0L, 320L, q53Var);

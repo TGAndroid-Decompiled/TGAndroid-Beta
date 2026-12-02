@@ -375,9 +375,9 @@ public final class ah implements ed, xe9, jb9, Continuation, pv2, NativeLifecycl
                     return;
                 } catch (Exception unused) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar2.getParentActivity());
-                    alertDialog$Builder.a.S = ue6.M0(2131745788, null);
-                    alertDialog$Builder.a.U = ue6.M0(2131747920, "NoMailInstalled");
-                    alertDialog$Builder.j(ue6.M0(2131747548, "OK"), null);
+                    alertDialog$Builder.a.S = ue6.M0(2131745785, null);
+                    alertDialog$Builder.a.U = ue6.M0(2131747917, "NoMailInstalled");
+                    alertDialog$Builder.j(ue6.M0(2131747545, "OK"), null);
                     eVar2.showDialog(alertDialog$Builder.a);
                     return;
                 }

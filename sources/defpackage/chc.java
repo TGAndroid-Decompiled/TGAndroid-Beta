@@ -12,7 +12,7 @@ public final class chc extends ps4 {
         l7 l7Var = this.r;
         this.L = l7Var;
         l7Var.setImeOptions(268435459);
-        l7Var.setHint(ue6.M0(2131742981, null));
+        l7Var.setHint(ue6.M0(2131742978, null));
         l7Var.addTextChangedListener(new uk6(this, (byte) 22));
         l7Var.setOnEditorActionListener(new j(this, (byte) 28));
     }

@@ -27,9 +27,9 @@ public final class ufb implements Runnable {
                 vgb vgbVar = vfbVar.a;
                 gj5 gj5Var = vgbVar.U0;
                 if (z) {
-                    i = 2131744304;
+                    i = 2131744301;
                 } else {
-                    i = 2131744305;
+                    i = 2131744302;
                 }
                 gj5Var.a.t(ue6.M0(i, null), false, true);
                 gj5Var.invalidate();

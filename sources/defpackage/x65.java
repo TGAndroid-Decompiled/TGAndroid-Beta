@@ -142,17 +142,17 @@ public final class x65 implements ohc {
                         SpannableStringBuilder r = c.r(wallettransaction.fee, true);
                         CharSequence q = cVar2.q(wallettransaction.fee, true);
                         if (TextUtils.isEmpty(q)) {
-                            V = ue6.V(null, null, 2131742760, r);
+                            V = ue6.V(null, null, 2131742757, r);
                         } else {
-                            V = ue6.V(null, null, 2131742759, r, q);
+                            V = ue6.V(null, null, 2131742756, r, q);
                         }
                         textView.setText(V);
                     } else if (cVar2.A() < w75Var.c) {
                         iArr[0] = 2;
-                        textView.setText(ue6.M0(2131742706, null));
+                        textView.setText(ue6.M0(2131742703, null));
                     } else {
                         iArr[0] = 3;
-                        textView.setText(ue6.M0(2131742548, null));
+                        textView.setText(ue6.M0(2131742545, null));
                         if (str9 != null) {
                             x75.m("widget preview", str9);
                         }

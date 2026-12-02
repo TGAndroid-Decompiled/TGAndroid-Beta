@@ -221,7 +221,7 @@ public final class pxb extends View {
         paint3.setColor(-16777216);
         paint5.setColor(-1);
         paint4.setColor(637534208);
-        this.r0 = new upb(ue6.M0(2131744100, null), 12.0f, gl.o());
+        this.r0 = new upb(ue6.M0(2131744097, null), 12.0f, gl.o());
         Drawable mutate = getContext().getResources().getDrawable(2131232808).mutate();
         this.s0 = mutate;
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
@@ -499,7 +499,7 @@ public final class pxb extends View {
                 hx5 I = hx5.I(viewGroup, atbVar, this);
                 I.q(esaVar);
                 I.o(true);
-                I.b(2131232116, ue6.M0(2131744367, null), new fxb(this, (byte) 1), false);
+                I.b(2131232116, ue6.M0(2131744364, null), new fxb(this, (byte) 1), false);
                 I.Y(5);
                 I.f0 = true;
                 I.d0((-(this.w1 - min2)) + gl.M(18.0f), this.G0.top);
@@ -561,7 +561,7 @@ public final class pxb extends View {
                 hx5 I2 = hx5.I(viewGroup, atbVar, this);
                 I2.q(esaVar2);
                 I2.o(true);
-                I2.b(2131232116, ue6.M0(2131744131, null), new fxb(this, (byte) 2), false);
+                I2.b(2131232116, ue6.M0(2131744128, null), new fxb(this, (byte) 2), false);
                 I2.Y(5);
                 I2.f0 = true;
                 I2.d0((-(this.w1 - min4)) + gl.M(18.0f), this.y0.top);

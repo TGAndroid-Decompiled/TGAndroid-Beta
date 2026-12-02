@@ -135,7 +135,7 @@ public final class c5d extends e {
         this.actionBar.setActionBarMenuOnItemClick(new a5d(this));
         r6 x = this.actionBar.x();
         this.b = x.g(1, 2131232746, gl.M(54.0f));
-        x.a(0, 2131231250).e(2, 2131232273, ue6.M0(2131747513, null));
+        x.a(0, 2131231250).e(2, 2131232273, ue6.M0(2131747510, null));
         this.actionBar.setTitle(this.f);
         org.telegram.ui.ActionBar.a aVar = this.actionBar;
         aVar.setSubtitle("@" + this.e);

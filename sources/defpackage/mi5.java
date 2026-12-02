@@ -117,7 +117,7 @@ public final class mi5 extends sec {
             lqaVar.r();
             lqaVar.requestLayout();
         }
-        this.simpleActionBar.C(1, ue6.M0(2131745664, null), null, null).a(this.e, false);
+        this.simpleActionBar.C(1, ue6.M0(2131745661, null), null, null).a(this.e, false);
     }
 
     @Override

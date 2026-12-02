@@ -96,7 +96,7 @@ public final class al6 extends e {
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(ue6.M0(2131748487, null));
+        this.simpleActionBar.setTitle(ue6.M0(2131748484, null));
         wn5 wn5Var = this.parentLayout;
         if (wn5Var != null && ((ActionBarLayout) wn5Var).T0) {
             this.simpleActionBar.setOccupyStatusBar(false);

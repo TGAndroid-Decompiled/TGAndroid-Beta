@@ -91,7 +91,7 @@ public final class u implements ib9 {
                     } else if (b2 == 7) {
                         if (!bsVar.getUserConfig().p() && !bsVar.getMessagesController().l4.U0.f && !bsVar.d.archive_and_mute_new_noncontact_peers) {
                             z21 z21Var = new z21(bsVar.getParentActivity(), bsVar.getResourceProvider());
-                            z21Var.b.setText(gl.O2(ue6.M0(2131743511, null), etb.xj, 0, new c1(bsVar, (byte) 18), null));
+                            z21Var.b.setText(gl.O2(ue6.M0(2131743508, null), etb.xj, 0, new c1(bsVar, (byte) 18), null));
                             z21Var.b.setSingleLine(false);
                             z21Var.b.setPadding(0, gl.M(4.0f), 0, gl.M(4.0f));
                             z21Var.a.setImageResource(2131232370);
@@ -223,7 +223,7 @@ public final class u implements ib9 {
                     FrameLayout frameLayout = new FrameLayout(yb0Var.getParentActivity());
                     frameLayout.setBackground(wsb.f(etb.Fi, 8.0f));
                     TextView textView = new TextView(yb0Var.getParentActivity());
-                    et2.q(14.0f, 1, 2131745256, textView, null);
+                    et2.q(14.0f, 1, 2131745253, textView, null);
                     textView.setGravity(17);
                     textView.setTypeface(gl.o());
                     cub.X(textView, etb.Ji, null);
@@ -577,9 +577,9 @@ public final class u implements ib9 {
                     return;
                 } else if (view instanceof xpb) {
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(ga3Var.getParentActivity());
-                    alertDialog$Builder2.a.S = ue6.M0(2131745806, null);
-                    alertDialog$Builder2.a.U = ue6.M0(2131745807, null);
-                    alertDialog$Builder2.j(ue6.M0(2131745835, null), new z93(da3Var));
+                    alertDialog$Builder2.a.S = ue6.M0(2131745803, null);
+                    alertDialog$Builder2.a.U = ue6.M0(2131745804, null);
+                    alertDialog$Builder2.j(ue6.M0(2131745832, null), new z93(da3Var));
                     alertDialog$Builder2.g(ue6.M0(2131752562, null), null);
                     hd hdVar2 = alertDialog$Builder2.a;
                     ga3Var.showDialog(hdVar2);

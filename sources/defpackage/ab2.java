@@ -77,8 +77,8 @@ public abstract class ab2 extends LinearLayout implements xsb {
         g4f.a(this.n);
         e();
         updateColors();
-        String M0 = ue6.M0(2131747914, null);
-        String M02 = ue6.M0(2131747912, null);
+        String M0 = ue6.M0(2131747911, null);
+        String M02 = ue6.M0(2131747909, null);
         textView.setText(M0);
         textView2.setText(M02);
         textView2.setMaxWidth(kj5.a(textView2.getText(), textView2.getPaint()));
@@ -210,7 +210,7 @@ public abstract class ab2 extends LinearLayout implements xsb {
             trim = charSequence.toString().trim();
         }
         if (TextUtils.isEmpty(trim)) {
-            charSequence = ue6.M0(2131747914, null);
+            charSequence = ue6.M0(2131747911, null);
         }
         this.b.setText(charSequence);
         if (charSequence2 == null) {
@@ -219,7 +219,7 @@ public abstract class ab2 extends LinearLayout implements xsb {
             trim2 = charSequence2.toString().trim();
         }
         if (TextUtils.isEmpty(trim2)) {
-            charSequence2 = ue6.M0(2131747912, null);
+            charSequence2 = ue6.M0(2131747909, null);
         }
         TextView textView = this.c;
         textView.setText(charSequence2);

@@ -86,7 +86,7 @@ public final class wka implements ed, phc, ztb, aub, vpa, OnFailureListener, xhc
             default:
                 if (num.intValue() == 0) {
                     if (num2.intValue() == 0) {
-                        return ue6.M0(2131748551, null);
+                        return ue6.M0(2131748548, null);
                     }
                     return ue6.H(',', "Stars", num2.intValue());
                 }

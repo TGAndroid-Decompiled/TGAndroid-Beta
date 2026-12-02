@@ -44,7 +44,7 @@ public final class xia extends FrameLayout {
         cub.W(eraVar, i3, jjaVar.H0);
         eraVar.setTextSize(13);
         eraVar.setLeftDrawable(2131232404);
-        eraVar.l(ue6.M0(2131743017, null), false);
+        eraVar.l(ue6.M0(2131743014, null), false);
         eraVar.setGravity(17);
         addView(eraVar, vxe.d(-1, -1.0f, 51, 14.0f, 0.0f, 0.0f, 0.0f));
         eraVar.setOnClickListener(new View.OnClickListener(this) {
@@ -73,7 +73,7 @@ public final class xia extends FrameLayout {
         cub.W(eraVar2, i3, jjaVar.H0);
         eraVar2.setTextSize(13);
         eraVar2.setLeftDrawable(2131232405);
-        eraVar2.l(ue6.M0(2131743016, null), false);
+        eraVar2.l(ue6.M0(2131743013, null), false);
         eraVar2.setGravity(17);
         addView(eraVar2, vxe.d(-1, -1.0f, 51, 0.0f, 0.0f, 14.0f, 0.0f));
         eraVar2.setOnClickListener(new View.OnClickListener(this) {

@@ -127,14 +127,14 @@ public final class pb2 extends e implements kr7 {
         a.N();
         a.E0 = new b20(this, (byte) 4);
         this.c = a;
-        a.setSearchFieldHint(ue6.M0(2131745554, null));
+        a.setSearchFieldHint(ue6.M0(2131745551, null));
         this.e = new ob2(this, context);
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
         j44 j44Var = new j44(context, null);
         this.d = j44Var;
         j44Var.b();
-        this.d.setText(ue6.M0(2131747888, null));
+        this.d.setText(ue6.M0(2131747885, null));
         ub9 ub9Var = new ub9(context, null);
         this.b = ub9Var;
         ub9Var.x1();

@@ -30,7 +30,7 @@ public final class n65 {
                 KeyguardManager keyguardManager = (KeyguardManager) this.e.getSystemService("keyguard");
                 Intent intent = null;
                 if (keyguardManager != null) {
-                    intent = keyguardManager.createConfirmDeviceCredentialIntent(ue6.M0(2131742532, null), null);
+                    intent = keyguardManager.createConfirmDeviceCredentialIntent(ue6.M0(2131742529, null), null);
                 }
                 if (intent == null) {
                     c("AUTH_UNAVAILABLE");
@@ -55,7 +55,7 @@ public final class n65 {
         FingerprintManager fingerprintManager = (FingerprintManager) this.e.getSystemService("fingerprint");
         if (fingerprintManager != null && fingerprintManager.isHardwareDetected() && fingerprintManager.hasEnrolledFingerprints()) {
             this.h = new CancellationSignal();
-            this.i = new AlertDialog.Builder(this.e).setTitle(ue6.M0(2131742532, null)).setMessage(ue6.M0(2131742551, null)).setNegativeButton(ue6.M0(2131752562, null), new DialogInterface.OnClickListener(this) {
+            this.i = new AlertDialog.Builder(this.e).setTitle(ue6.M0(2131742529, null)).setMessage(ue6.M0(2131742548, null)).setNegativeButton(ue6.M0(2131752562, null), new DialogInterface.OnClickListener(this) {
                 public final n65 b;
 
                 {
@@ -75,7 +75,7 @@ public final class n65 {
                             return;
                     }
                 }
-            }).setPositiveButton(ue6.M0(2131742513, null), new DialogInterface.OnClickListener(this) {
+            }).setPositiveButton(ue6.M0(2131742510, null), new DialogInterface.OnClickListener(this) {
                 public final n65 b;
 
                 {
@@ -113,7 +113,7 @@ public final class n65 {
 
     public final void d() {
         this.h = new CancellationSignal();
-        new BiometricPrompt.Builder(this.e).setTitle(ue6.M0(2131742532, null)).setAllowedAuthenticators(32783).build().authenticate(this.h, this.e.getMainExecutor(), new l65(this));
+        new BiometricPrompt.Builder(this.e).setTitle(ue6.M0(2131742529, null)).setAllowedAuthenticators(32783).build().authenticate(this.h, this.e.getMainExecutor(), new l65(this));
     }
 
     public final void e() {

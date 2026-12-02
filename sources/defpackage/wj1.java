@@ -104,21 +104,21 @@ public final class wj1 extends xpa implements xsb {
         this.j1 = false;
         this.k1 = false;
         this.o1 = false;
-        String M0 = ue6.M0(2131748130, null);
+        String M0 = ue6.M0(2131748127, null);
         tj1 tj1Var = new tj1();
         tj1Var.a = false;
         tj1Var.b = "TON";
         tj1Var.h = "XTR";
         tj1Var.c = M0;
         this.p1 = tj1Var;
-        String M02 = ue6.M0(2131748129, null);
+        String M02 = ue6.M0(2131748126, null);
         tj1 tj1Var2 = new tj1();
         tj1Var2.a = false;
         tj1Var2.b = "TON";
         tj1Var2.h = "XTR";
         tj1Var2.c = M02;
         this.q1 = tj1Var2;
-        String M03 = ue6.M0(2131748128, null);
+        String M03 = ue6.M0(2131748125, null);
         tj1 tj1Var3 = new tj1();
         tj1Var3.a = false;
         tj1Var3.b = "TON";
@@ -161,10 +161,10 @@ public final class wj1 extends xpa implements xsb {
             ConnectionsManager.getInstance(i).sendRequest(tL_payments_getStarsRevenueStats, new fj1(this, (byte) 1), null, null, 0, Integer.MAX_VALUE, 1, true);
         }
         TLRPC.Chat M05 = fg7.s1(i).M0(Long.valueOf(j2));
-        this.s0 = gl.E2(gl.O2(ue6.a0(null, null, 2131748145, 50), -1, 3, new fv0(w6bVar, activity, atbVar, (byte) 21), atbVar), true);
-        this.t0 = gl.E2(gl.O2(ue6.M0(fg7.s1(i).l4.c3.f ? 2131748151 : 2131748149, null), -1, 3, new bj1(this, (byte) 0), null), true);
-        this.u0 = gl.E2(gl.O2(ue6.M0(z2 ? z ? 2131748125 : 2131748127 : 2131748123, null), -1, 3, new cj1(this, z2 ? z ? 2131748124 : 2131748126 : 2131748122, (byte) 0), atbVar), true);
-        this.v0 = gl.E2(gl.O2(ue6.M0(ae2.V(M05) ? 2131748118 : 2131748117, null), -1, 0, new bj1(this, (byte) 1), null), true);
+        this.s0 = gl.E2(gl.O2(ue6.a0(null, null, 2131748142, 50), -1, 3, new fv0(w6bVar, activity, atbVar, (byte) 21), atbVar), true);
+        this.t0 = gl.E2(gl.O2(ue6.M0(fg7.s1(i).l4.c3.f ? 2131748148 : 2131748146, null), -1, 3, new bj1(this, (byte) 0), null), true);
+        this.u0 = gl.E2(gl.O2(ue6.M0(z2 ? z ? 2131748122 : 2131748124 : 2131748120, null), -1, 3, new cj1(this, z2 ? z ? 2131748121 : 2131748123 : 2131748119, (byte) 0), atbVar), true);
+        this.v0 = gl.E2(gl.O2(ue6.M0(ae2.V(M05) ? 2131748115 : 2131748114, null), -1, 0, new bj1(this, (byte) 1), null), true);
         setCommonInsetsManagedExternally(true);
         setGeometry(new xl6(this, (byte) 16));
         this.T0 = new iv8((byte) 8, activity, this);
@@ -196,7 +196,7 @@ public final class wj1 extends xpa implements xsb {
         o51Var.setRoundRadius(24);
         this.A0 = o51Var;
         o51Var.setEnabled(fg7.s1(i).l4.c3.f);
-        o51Var.i(ue6.M0(2131748097, null), false, true);
+        o51Var.i(ue6.M0(2131748094, null), false, true);
         o51Var.setVisibility(8);
         o51Var.setOnClickListener(new fc1(this, w6bVar, (byte) 3));
         u1Var.addView(o51Var, vxe.d(-1, 48.0f, 55, 18.0f, 13.0f, 18.0f, 0.0f));
@@ -266,7 +266,7 @@ public final class wj1 extends xpa implements xsb {
         o51Var3.setRoundRadius(24);
         this.J0 = o51Var3;
         o51Var3.setEnabled(false);
-        o51Var3.i(ue6.M0(2131748120, null), false, true);
+        o51Var3.i(ue6.M0(2131748117, null), false, true);
         o51Var3.setOnClickListener(new ih(this, i, j, activity));
         linearLayout2.addView((View) o51Var2, vxe.p(-1, 48, 1.0f, 119));
         if (ae2.V(M05)) {
@@ -307,14 +307,14 @@ public final class wj1 extends xpa implements xsb {
         int i5 = etb.Fj;
         cub.X(textView, i5, null);
         textView.setTag(Integer.valueOf(i5));
-        textView.setText(ue6.M0(2131748523, "LoadingStats"));
+        textView.setText(ue6.M0(2131748520, "LoadingStats"));
         textView.setGravity(1);
         TextView textView2 = new TextView(activity);
         textView2.setTextSize(1, 15.0f);
         int i6 = etb.Gj;
         cub.X(textView2, i6, null);
         textView2.setTag(Integer.valueOf(i6));
-        textView2.setText(ue6.M0(2131748522, null));
+        textView2.setText(ue6.M0(2131748519, null));
         textView2.setGravity(1);
         l.addView((View) imageView2, vxe.t(120, 120, 1, 0, 0, 0, 20));
         l.addView(textView, vxe.t(-2, -2, 1, 0, 0, 0, 10));
@@ -354,44 +354,44 @@ public final class wj1 extends xpa implements xsb {
         if (z) {
             i = 2131753011;
         } else {
-            i = 2131748135;
+            i = 2131748132;
         }
         textView.setText(ue6.M0(i, null));
         i10.addView(textView, vxe.k(8.0f, 0.0f, 8.0f, 25.0f, -1, -2));
         if (z) {
             i2 = 2131753020;
         } else {
-            i2 = 2131748144;
+            i2 = 2131748141;
         }
         String M0 = ue6.M0(i2, null);
         if (z) {
             i3 = 2131753019;
         } else {
-            i3 = 2131748143;
+            i3 = 2131748140;
         }
         i10.addView(new b6(context, 2131232096, M0, ue6.M0(i3, null), atbVar), vxe.t(-1, -2, 49, 8, 0, 8, 16));
         if (z) {
             i4 = 2131753018;
         } else {
-            i4 = 2131748142;
+            i4 = 2131748139;
         }
         String M02 = ue6.M0(i4, null);
         if (z) {
             i5 = 2131753017;
         } else {
-            i5 = 2131748141;
+            i5 = 2131748138;
         }
         i10.addView(new b6(context, 2131231821, M02, ue6.M0(i5, null), atbVar), vxe.t(-1, -2, 49, 8, 0, 8, 16));
         if (z) {
             i6 = 2131753016;
         } else {
-            i6 = 2131748140;
+            i6 = 2131748137;
         }
         String M03 = ue6.M0(i6, null);
         if (z) {
             i7 = 2131753015;
         } else {
-            i7 = 2131748139;
+            i7 = 2131748136;
         }
         i10.addView(new b6(context, 2131231831, M03, ue6.M0(i7, null), atbVar), vxe.t(-1, -2, 49, 8, 0, 8, 16));
         View view = new View(context);
@@ -413,7 +413,7 @@ public final class wj1 extends xpa implements xsb {
         if (z) {
             i8 = 2131753012;
         } else {
-            i8 = 2131748136;
+            i8 = 2131748133;
         }
         fmVar.setText(gl.H2(ue6.M0(i8, null), spannableString, "💎"));
         i10.addView(fmVar, vxe.k(8.0f, 20.0f, 8.0f, 0.0f, -1, -2));
@@ -425,7 +425,7 @@ public final class wj1 extends xpa implements xsb {
         if (z) {
             i9 = 2131753013;
         } else {
-            i9 = 2131748137;
+            i9 = 2131748134;
         }
         t96Var.setText(gl.Y3(gl.T2(ue6.M0(i9, null)), new cgc((byte) 8, context, z)));
         i10.addView(t96Var, vxe.k(28.0f, 9.0f, 28.0f, 0.0f, -1, -2));
@@ -493,7 +493,7 @@ public final class wj1 extends xpa implements xsb {
         boolean z3 = broadcastRevenueTransaction instanceof TL_stats.TL_broadcastRevenueTransactionWithdrawal;
         if (z3) {
             TL_stats.TL_broadcastRevenueTransactionWithdrawal tL_broadcastRevenueTransactionWithdrawal = (TL_stats.TL_broadcastRevenueTransactionWithdrawal) broadcastRevenueTransaction;
-            M0 = ue6.M0(2131748107, null);
+            M0 = ue6.M0(2131748104, null);
             j2 = 0;
             j3 = tL_broadcastRevenueTransactionWithdrawal.date;
             j4 = tL_broadcastRevenueTransactionWithdrawal.amount;
@@ -506,13 +506,13 @@ public final class wj1 extends xpa implements xsb {
             j2 = 0;
             if (broadcastRevenueTransaction instanceof TL_stats.TL_broadcastRevenueTransactionProceeds) {
                 TL_stats.TL_broadcastRevenueTransactionProceeds tL_broadcastRevenueTransactionProceeds = (TL_stats.TL_broadcastRevenueTransactionProceeds) broadcastRevenueTransaction;
-                M0 = ue6.M0(2131748109, null);
+                M0 = ue6.M0(2131748106, null);
                 j3 = tL_broadcastRevenueTransactionProceeds.from_date;
                 j5 = tL_broadcastRevenueTransactionProceeds.to_date;
                 j4 = tL_broadcastRevenueTransactionProceeds.amount;
             } else if (broadcastRevenueTransaction instanceof TL_stats.TL_broadcastRevenueTransactionRefund) {
                 TL_stats.TL_broadcastRevenueTransactionRefund tL_broadcastRevenueTransactionRefund = (TL_stats.TL_broadcastRevenueTransactionRefund) broadcastRevenueTransaction;
-                M0 = ue6.M0(2131748108, null);
+                M0 = ue6.M0(2131748105, null);
                 j3 = tL_broadcastRevenueTransactionRefund.from_date;
                 j4 = tL_broadcastRevenueTransactionRefund.amount;
                 j5 = 0;
@@ -560,7 +560,7 @@ public final class wj1 extends xpa implements xsb {
         textView2.setTextSize(1, 13.0f);
         cub.X(textView2, etb.y6, atbVar);
         if (z) {
-            textView2.setText(ue6.M0(2131748104, null));
+            textView2.setText(ue6.M0(2131748101, null));
         } else if (j7 == j2) {
             textView2.setText(ue6.Q(j5));
         } else if (j5 == j2) {
@@ -570,7 +570,7 @@ public final class wj1 extends xpa implements xsb {
         }
         if (z2) {
             cub.X(textView2, etb.q7, atbVar);
-            textView2.setText(TextUtils.concat(textView2.getText(), " — ", ue6.M0(2131748105, null)));
+            textView2.setText(TextUtils.concat(textView2.getText(), " — ", ue6.M0(2131748102, null)));
         }
         i3.addView(textView2, vxe.t(-1, -2, 49, 0, 0, 0, 0));
         TextView textView3 = new TextView(context);
@@ -620,14 +620,14 @@ public final class wj1 extends xpa implements xsb {
         if (z3) {
             TL_stats.TL_broadcastRevenueTransactionWithdrawal tL_broadcastRevenueTransactionWithdrawal2 = (TL_stats.TL_broadcastRevenueTransactionWithdrawal) broadcastRevenueTransaction;
             if ((tL_broadcastRevenueTransactionWithdrawal2.flags & 2) != 0) {
-                i5.i(ue6.M0(2131748106, null), false, true);
+                i5.i(ue6.M0(2131748103, null), false, true);
                 i5.setOnClickListener(new fc1(context, tL_broadcastRevenueTransactionWithdrawal2, (byte) 4));
                 i3.addView(i5, vxe.t(-1, 48, 55, 18, 30, 18, 14));
                 h.N = i3;
                 h.show();
             }
         }
-        i5.i(ue6.M0(2131747548, null), false, true);
+        i5.i(ue6.M0(2131747545, null), false, true);
         i5.setOnClickListener(new qg(h, (byte) 3));
         i3.addView(i5, vxe.t(-1, 48, 55, 18, 30, 18, 14));
         h.N = i3;
@@ -645,7 +645,7 @@ public final class wj1 extends xpa implements xsb {
             z = false;
         }
         this.h1 = tL_payments_starsRevenueStats.usd_rate;
-        i6b g0 = w6b.g0(tL_payments_starsRevenueStats.revenue_graph, ue6.M0(2131748146, null), 2, false);
+        i6b g0 = w6b.g0(tL_payments_starsRevenueStats.revenue_graph, ue6.M0(2131748143, null), 2, false);
         this.n1 = g0;
         if (g0 != null && (cl1Var = g0.d) != null && (arrayList = cl1Var.d) != null && !arrayList.isEmpty() && this.n1.d.d.get(0) != null) {
             ((bl1) this.n1.d.d.get(0)).g = etb.bk;

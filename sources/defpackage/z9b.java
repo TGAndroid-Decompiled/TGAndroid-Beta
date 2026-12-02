@@ -25,10 +25,10 @@ public abstract class z9b {
     public static void b(TLRPC.StickerSet stickerSet, atb atbVar, Context context, Runnable runnable) {
         if (stickerSet != null) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, context);
-            String M0 = ue6.M0(2131744506, null);
+            String M0 = ue6.M0(2131744503, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = ue6.M0(2131744507, null);
+            hdVar.U = ue6.M0(2131744504, null);
             alertDialog$Builder.j(ue6.M0(2131751555, null), new u1a(runnable, stickerSet, (byte) 6));
             alertDialog$Builder.g(ue6.M0(2131752562, null), null);
             hdVar.show();
@@ -54,12 +54,12 @@ public abstract class z9b {
         if (z) {
             i = 2131751179;
         } else {
-            i = 2131748008;
+            i = 2131748005;
         }
         String M0 = ue6.M0(i, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
-        hdVar.U = ue6.M0(2131744511, null);
+        hdVar.U = ue6.M0(2131744508, null);
         FrameLayout frameLayout = new FrameLayout(context);
         frameLayout.setPadding(gl.M(24.0f), 0, gl.M(20.0f), 0);
         ?? editTextBoldCursor = new EditTextBoldCursor(context);

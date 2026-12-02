@@ -82,7 +82,7 @@ public final class ak9 extends uj9 implements xsb {
         addView(nl9Var, vxe.e(38, 38, 21));
         TextView textView = new TextView(context);
         this.y = textView;
-        textView.setText(ue6.M0(2131745729, null));
+        textView.setText(ue6.M0(2131745726, null));
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(gl.o());
         textView.setGravity(17);

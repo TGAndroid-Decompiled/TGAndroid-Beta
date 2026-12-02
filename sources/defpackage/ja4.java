@@ -131,12 +131,12 @@ public final class ja4 extends FrameLayout implements kr7, xsb {
         this.h = textView3;
         textView3.setGravity(17);
         nf4.x(textView3, etb.Ii, null, 1, 14.0f);
-        textView3.setText(ue6.M0(2131744502, null));
+        textView3.setText(ue6.M0(2131744499, null));
         addView(textView3, vxe.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f));
         fp8 fp8Var = new fp8(gl.M(4.0f), atbVar, context, false);
         this.n = fp8Var;
         fp8Var.setIcon(2131624312);
-        fp8Var.b(ue6.M0(2131743521, null), new i10(this, (byte) 5), false);
+        fp8Var.b(ue6.M0(2131743518, null), new i10(this, (byte) 5), false);
         fp8Var.setVisibility(8);
         try {
             ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) fp8Var.getIconView().getLayoutParams();

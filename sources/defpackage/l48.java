@@ -38,7 +38,7 @@ public final class l48 implements TextWatcher {
         this.a = false;
         EditTextBoldCursor editTextBoldCursor = this.b;
         if (z) {
-            editTextBoldCursor.setErrorText(ue6.M0(2131747166, null));
+            editTextBoldCursor.setErrorText(ue6.M0(2131747163, null));
         } else {
             this.d.P0(editTextBoldCursor, this.c, editable, false);
         }

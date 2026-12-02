@@ -83,11 +83,11 @@ public final class u67 extends FrameLayout implements kr7, xsb {
             }
         } else if (arrayList.size() == 1) {
             if (i2 == 0) {
-                M0 = ue6.M0(2131748343, null);
+                M0 = ue6.M0(2131748340, null);
             } else if (i2 == 3) {
-                M0 = ue6.M0(2131748339, null);
+                M0 = ue6.M0(2131748336, null);
             } else {
-                M0 = ue6.M0(2131748338, null);
+                M0 = ue6.M0(2131748335, null);
             }
             String[] split = M0.split("%s");
             if (split.length <= 1) {
@@ -140,7 +140,7 @@ public final class u67 extends FrameLayout implements kr7, xsb {
             ae6Var.m = etb.i6;
             ae6Var.j(4.0f);
         } else if (i2 == 4) {
-            this.n = gl.O2(ue6.M0(2131744512, null), etb.Xc, 2, null, atbVar);
+            this.n = gl.O2(ue6.M0(2131744509, null), etb.Xc, 2, null, atbVar);
         }
     }
 

@@ -147,13 +147,13 @@ public final class sg3 {
                     this.g = spannableStringBuilder;
                 } else if (!fg7.s1(i).h4.e(chat.id)) {
                     fg7.s1(i).h4.n(0, chat.id, true);
-                    this.g = ue6.M0(2131748525, null);
+                    this.g = ue6.M0(2131748522, null);
                     this.e = true;
                 } else {
                     if (ae2.p0(chat)) {
-                        i3 = 2131747911;
+                        i3 = 2131747908;
                     } else {
-                        i3 = 2131747858;
+                        i3 = 2131747855;
                     }
                     this.g = ue6.M0(i3, null);
                 }

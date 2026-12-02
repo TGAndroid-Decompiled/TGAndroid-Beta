@@ -152,7 +152,7 @@ public abstract class oe5 {
             if ("GROUPCALL_INVALID".equalsIgnoreCase(tL_error.text)) {
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    et2.u(null, 2131748647, p31.b0(S), 2131624012, 36);
+                    et2.u(null, 2131748644, p31.b0(S), 2131624012, 36);
                     return;
                 }
                 return;

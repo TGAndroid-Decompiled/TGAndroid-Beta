@@ -192,7 +192,7 @@ public final class mq7 implements vhc {
                 yab yabVar = (yab) obj;
                 ya8 ya8Var2 = ((sa8) this.c).x;
                 ya8Var2.I1.b(yabVar.a, ya8Var2.r1, (TL_stories.StoryItem) this.d);
-                m00.v(ue6.a0(null, null, 2131744378, yabVar.b), new p31(ya8Var2.S0, (d73) this.b), 2131623990, 36);
+                m00.v(ue6.a0(null, null, 2131744375, yabVar.b), new p31(ya8Var2.S0, (d73) this.b), 2131623990, 36);
                 return;
             case 5:
                 dx8 dx8Var = (dx8) this.c;
@@ -430,7 +430,7 @@ public final class mq7 implements vhc {
                     xzcVar.a0.setLoading(false);
                     p31 b0 = p31.b0(xzcVar);
                     if (TextUtils.isEmpty(str11)) {
-                        str = ue6.M0(2131742660, null);
+                        str = ue6.M0(2131742657, null);
                     } else {
                         str = "WALLET_CHANGED";
                     }

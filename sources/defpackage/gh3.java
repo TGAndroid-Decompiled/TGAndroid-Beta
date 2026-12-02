@@ -85,7 +85,7 @@ public final class gh3 extends e {
         a.N();
         a.I = new b20(this, (byte) 9);
         this.c = a;
-        a.setSearchFieldHint(ue6.M0(2131745554, null));
+        a.setSearchFieldHint(ue6.M0(2131745551, null));
         ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = new ScrollSlidingTextTabStrip(context, null);
         this.e = scrollSlidingTextTabStrip;
         scrollSlidingTextTabStrip.setUseSameWidth(true);
@@ -193,7 +193,7 @@ public final class gh3 extends e {
             ij.t0(ue6.M0(2131751062, null), this);
         } else {
             fg7.s1(this.currentAccount).u(user.id);
-            ij.t0(ue6.M0(2131743406, null), this);
+            ij.t0(ue6.M0(2131743403, null), this);
         }
         finishFragment();
     }

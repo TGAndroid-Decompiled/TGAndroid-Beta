@@ -283,24 +283,24 @@ public class bg6 extends zg0 {
                 } else if (!TextUtils.isEmpty(this.J)) {
                     M0 = this.J;
                 } else if (this.R) {
-                    M0 = ue6.M0(2131748525, null);
+                    M0 = ue6.M0(2131748522, null);
                 } else {
-                    M0 = ue6.M0(2131743522, null);
+                    M0 = ue6.M0(2131743519, null);
                 }
-                x9aVar.b(ue6.M0(2131745229, null), M0);
+                x9aVar.b(ue6.M0(2131745226, null), M0);
                 x9aVar.setHasLocation(true);
                 return;
             }
             String str = "";
             if (b != 4 && this.H == null) {
                 if (this.G != null) {
-                    x9aVar.b(ue6.M0(2131745329, null), ue6.a0(null, null, 2131754688, ue6.G((int) this.G.getAccuracy(), "Meters", new Object[0])));
+                    x9aVar.b(ue6.M0(2131745326, null), ue6.a0(null, null, 2131754688, ue6.G((int) this.G.getAccuracy(), "Meters", new Object[0])));
                     x9aVar.setHasLocation(true);
                     return;
                 }
-                String M02 = ue6.M0(2131745329, null);
+                String M02 = ue6.M0(2131745326, null);
                 if (!this.b0) {
-                    str = ue6.M0(2131748525, null);
+                    str = ue6.M0(2131748522, null);
                 }
                 x9aVar.b(M02, str);
                 x9aVar.setHasLocation(!this.b0);
@@ -313,7 +313,7 @@ public class bg6 extends zg0 {
             } else {
                 Location location = this.H;
                 if ((location == null && this.G == null) || this.R) {
-                    str = ue6.M0(2131748525, null);
+                    str = ue6.M0(2131748522, null);
                 } else if (location != null) {
                     str = String.format(Locale.US, "(%f,%f)", Double.valueOf(location.getLatitude()), Double.valueOf(this.H.getLongitude()));
                 } else {
@@ -321,7 +321,7 @@ public class bg6 extends zg0 {
                     if (location2 != null) {
                         str = String.format(Locale.US, "(%f,%f)", Double.valueOf(location2.getLatitude()), Double.valueOf(this.G.getLongitude()));
                     } else if (!this.b0) {
-                        str = ue6.M0(2131748525, null);
+                        str = ue6.M0(2131748522, null);
                     }
                 }
             }
@@ -330,7 +330,7 @@ public class bg6 extends zg0 {
             } else if (b == 4) {
                 x9aVar.b(ue6.M0(2131752168, null), str);
             } else {
-                x9aVar.b(ue6.M0(2131745308, null), str);
+                x9aVar.b(ue6.M0(2131745305, null), str);
             }
             x9aVar.setHasLocation(true);
         }
@@ -603,7 +603,7 @@ public class bg6 extends zg0 {
                     x9aVar2.invalidate();
                     return;
                 }
-                ((li5) view).setText(ue6.M0(2131748583, null));
+                ((li5) view).setText(ue6.M0(2131748580, null));
                 return;
             }
             x9a x9aVar3 = (x9a) view;

@@ -70,12 +70,12 @@ public final class vz2 extends zy0 implements y94 {
         this.V1 = o51Var;
         o51Var.f();
         o51Var.setCountFilled(true);
-        o51Var.setText(ue6.M0(2131745664, null));
+        o51Var.setText(ue6.M0(2131745661, null));
         o51Var.setOnClickListener(new pz2(this, (byte) 0));
         t8 t8Var = new t8(this, context);
         this.W1 = t8Var;
         cub.X(t8Var, etb.Ji, atbVar);
-        t8Var.setText(ue6.M0(2131745664, null));
+        t8Var.setText(ue6.M0(2131745661, null));
         t8Var.setTypeface(gl.o());
         t8Var.setTextSize(1, 14.0f);
         t8Var.setGravity(17);
@@ -85,7 +85,7 @@ public final class vz2 extends zy0 implements y94 {
         this.k1.x().addView(t8Var, vxe.t(-2, 48, 16, 12, 0, 12, 0));
         t8Var.setOnClickListener(new pz2(this, (byte) 1));
         ps4 ps4Var = new ps4(context, atbVar);
-        String M0 = ue6.M0(2131746844, null);
+        String M0 = ue6.M0(2131746841, null);
         l7 l7Var = ps4Var.r;
         l7Var.setHint(M0);
         l7Var.addTextChangedListener(new b7(this, (byte) 16));
@@ -101,7 +101,7 @@ public final class vz2 extends zy0 implements y94 {
         m85 m85Var = new m85(18, atbVar, context);
         this.Z1 = m85Var;
         m85Var.setTranslationY(gl.M(48.0f));
-        m85Var.b(ue6.M0(2131745528, null), ue6.M0(2131751414, null), new pz2(this, (byte) 2));
+        m85Var.b(ue6.M0(2131745525, null), ue6.M0(2131751414, null), new pz2(this, (byte) 2));
         uo0Var.addView(m85Var, vxe.e(-1, 32, 48));
         this.b.addView(uo0Var, vxe.e(-1, 216, 48));
         FrameLayout frameLayout = new FrameLayout(context);

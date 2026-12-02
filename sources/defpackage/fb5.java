@@ -32,9 +32,9 @@ public final class fb5 extends he5 {
         viewGroup.setPadding(i5, 0, i5, 0);
         TextView textView = new TextView(getContext());
         if (ae2.W(chat)) {
-            textView.setText(ue6.M0(2131743108, null));
+            textView.setText(ue6.M0(2131743105, null));
         } else {
-            textView.setText(ue6.M0(2131742890, null));
+            textView.setText(ue6.M0(2131742887, null));
         }
         textView.setTextColor(-1);
         textView.setTextSize(1, 20.0f);
@@ -53,7 +53,7 @@ public final class fb5 extends he5 {
         }
         viewGroup2.addView(textView, vxe.d(-2, -2.0f, i2 | 48, 24.0f, 29.0f, 24.0f, 0.0f));
         TextView textView2 = new TextView(getContext());
-        textView2.setText(ue6.M0(2131742889, null));
+        textView2.setText(ue6.M0(2131742886, null));
         textView2.setTextColor(-1);
         textView2.setTextSize(1, 14.0f);
         if (ue6.a0) {
@@ -90,7 +90,7 @@ public final class fb5 extends he5 {
         cub.X(fe5Var, i6, null);
         fe5Var.setGravity(17);
         fe5Var.setTypeface(gl.o());
-        fe5Var.setText(ue6.M0(2131742891, null));
+        fe5Var.setText(ue6.M0(2131742888, null));
         int M = gl.M(6.0f);
         int o = yn2.o(etb.w0(null, i6, false), 76);
         fe5Var.setForeground(etb.i0(M, M, M, M, 0, o, o));
@@ -116,11 +116,11 @@ public final class fb5 extends he5 {
             this.j1.addView(this.k1[i7], vxe.o(-2, -1));
             TextView[] textViewArr2 = this.k1;
             if (i7 == 0) {
-                textViewArr2[i7].setText(ue6.M0(2131742894, null));
+                textViewArr2[i7].setText(ue6.M0(2131742891, null));
             } else if (i7 == 1) {
-                textViewArr2[i7].setText(ue6.M0(2131742892, null));
+                textViewArr2[i7].setText(ue6.M0(2131742889, null));
             } else {
-                textViewArr2[i7].setText(ue6.M0(2131742893, null));
+                textViewArr2[i7].setText(ue6.M0(2131742890, null));
             }
             this.k1[i7].setOnClickListener(new w0(this, i7, (byte) 8));
             i7++;
@@ -138,24 +138,24 @@ public final class fb5 extends he5 {
         hdVar.J = i3;
         jc5 jc5Var = this.n1.b;
         jc5Var.m2 = false;
-        hdVar.S = ue6.M0(2131742968, null);
+        hdVar.S = ue6.M0(2131742965, null);
         if (i == 0) {
             if (jc5Var.P2.b.rtmp_stream) {
-                i2 = 2131742971;
+                i2 = 2131742968;
             } else {
-                i2 = 2131742969;
+                i2 = 2131742966;
             }
             hdVar.U = ue6.M0(i2, null);
         } else {
-            int i4 = 2131742970;
+            int i4 = 2131742967;
             if (ae2.W(jc5Var.O2)) {
                 if (!jc5Var.P2.b.rtmp_stream) {
-                    i4 = 2131743099;
+                    i4 = 2131743096;
                 }
                 hdVar.U = ue6.M0(i4, null);
             } else {
                 if (!jc5Var.P2.b.rtmp_stream) {
-                    i4 = 2131742967;
+                    i4 = 2131742964;
                 }
                 hdVar.U = ue6.M0(i4, null);
             }
@@ -174,7 +174,7 @@ public final class fb5 extends he5 {
         editTextBoldCursor.setInputType(16385);
         editTextBoldCursor.setGravity(51);
         editTextBoldCursor.setSingleLine(true);
-        editTextBoldCursor.setHint(ue6.M0(2131742985, null));
+        editTextBoldCursor.setHint(ue6.M0(2131742982, null));
         editTextBoldCursor.setImeOptions(6);
         cub.D(editTextBoldCursor, etb.fh, null);
         cub.l(editTextBoldCursor, 30, i5, null);
@@ -186,7 +186,7 @@ public final class fb5 extends he5 {
         hdVar.j(etb.w0(null, etb.Wg, false));
         hdVar.setOnShowListener(new eb5(this, hdVar, editTextBoldCursor, (byte) 1));
         hdVar.setOnDismissListener(new dg4(editTextBoldCursor, (byte) 2));
-        alertDialog$Builder.j(ue6.M0(2131744562, null), new af(this, editTextBoldCursor, i, (byte) 6));
+        alertDialog$Builder.j(ue6.M0(2131744559, null), new af(this, editTextBoldCursor, i, (byte) 6));
         alertDialog$Builder.g(ue6.M0(2131752562, null), new ag4(editTextBoldCursor, (byte) 2));
         hdVar.j(etb.w0(null, etb.lh, false));
         hdVar.show();

@@ -283,16 +283,16 @@ public final class f0 extends tb9 {
                                             i11 = themeActivity.stickersRow;
                                             if (i == i11) {
                                                 xpbVar.g(etb.J5, etb.G6);
-                                                xpbVar.o(2131232046, ue6.M0(2131744504, null), true);
-                                                xpbVar.setSubtitle(ue6.M0(2131744503, null));
+                                                xpbVar.o(2131232046, ue6.M0(2131744501, null), true);
+                                                xpbVar.setSubtitle(ue6.M0(2131744500, null));
                                                 xpbVar.s = 64;
                                                 xpbVar.w = (byte) 60;
                                                 xpbVar.x = 20;
                                                 return;
                                             } else if (i == themeActivity.B0) {
                                                 xpbVar.g(etb.J5, etb.G6);
-                                                xpbVar.o(2131232045, ue6.M0(2131744948, null), false);
-                                                xpbVar.setSubtitle(ue6.M0(2131744974, null));
+                                                xpbVar.o(2131232045, ue6.M0(2131744945, null), false);
+                                                xpbVar.setSubtitle(ue6.M0(2131744971, null));
                                                 xpbVar.s = 64;
                                                 xpbVar.w = (byte) 60;
                                                 xpbVar.x = 20;
@@ -302,8 +302,8 @@ public final class f0 extends tb9 {
                                             }
                                         }
                                         xpbVar.g(etb.J5, etb.G6);
-                                        xpbVar.o(2131232022, ue6.M0(2131748612, null), true);
-                                        xpbVar.setSubtitle(ue6.M0(2131748611, null));
+                                        xpbVar.o(2131232022, ue6.M0(2131748609, null), true);
+                                        xpbVar.setSubtitle(ue6.M0(2131748608, null));
                                         xpbVar.w = (byte) 60;
                                         xpbVar.s = 64;
                                         xpbVar.x = 20;
@@ -330,24 +330,24 @@ public final class f0 extends tb9 {
                                 bqbVar.f(ue6.M0(2131751114, "EnableAnimations"), fg7.e1().getBoolean("view_animations", true), true);
                                 return;
                             } else if (i == themeActivity.H) {
-                                bqbVar.f(ue6.M0(2131745350, "SendByEnter"), fg7.e1().getBoolean("send_by_enter", false), true);
+                                bqbVar.f(ue6.M0(2131745347, "SendByEnter"), fg7.e1().getBoolean("send_by_enter", false), true);
                                 return;
                             } else if (i != themeActivity.F) {
                                 i4 = themeActivity.raiseToListenRow;
                                 if (i == i4) {
-                                    bqbVar.g(ue6.M0(2131746144, "RaiseToListen"), ue6.M0(2131746143, "RaiseToListenInfo"), wja.p0, true, true);
+                                    bqbVar.g(ue6.M0(2131746141, "RaiseToListen"), ue6.M0(2131746140, "RaiseToListenInfo"), wja.p0, true, true);
                                     return;
                                 } else if (i != themeActivity.G) {
                                     i5 = themeActivity.pauseOnRecordRow;
                                     if (i != i5) {
                                         i6 = themeActivity.pauseOnMediaRow;
                                         if (i == i6) {
-                                            bqbVar.f(ue6.M0(2131747149, null), wja.C0, true);
+                                            bqbVar.f(ue6.M0(2131747146, null), wja.C0, true);
                                             return;
                                         } else if (i != themeActivity.E) {
                                             i7 = themeActivity.sensitiveContentRow;
                                             if (i == i7) {
-                                                bqbVar.g(ue6.M0(2131745048, null), ue6.M0(2131745047, null), themeActivity.getMessagesController().g5(), true, true);
+                                                bqbVar.g(ue6.M0(2131745045, null), ue6.M0(2131745044, null), themeActivity.getMessagesController().g5(), true, true);
                                                 return;
                                             } else if (i == themeActivity.t0) {
                                                 bqbVar.f(ue6.M0(2131753660, "BlurInChat"), wja.f(), true);
@@ -360,14 +360,14 @@ public final class f0 extends tb9 {
                                             return;
                                         }
                                     }
-                                    bqbVar.g(ue6.M0(2131747148, null), ue6.M0(2131747147, "PauseMusicOnRecordInfo"), wja.B0, true, true);
+                                    bqbVar.g(ue6.M0(2131747145, null), ue6.M0(2131747144, "PauseMusicOnRecordInfo"), wja.B0, true, true);
                                     return;
                                 } else {
-                                    bqbVar.g(ue6.M0(2131747970, "NextMediaTap"), ue6.M0(2131747969, "NextMediaTapInfo"), wja.q0, true, true);
+                                    bqbVar.g(ue6.M0(2131747967, "NextMediaTap"), ue6.M0(2131747966, "NextMediaTapInfo"), wja.q0, true, true);
                                     return;
                                 }
                             } else {
-                                bqbVar.g(ue6.M0(2131746142, "RaiseToSpeak"), ue6.M0(2131746141, "RaiseToSpeakInfo"), wja.o0, true, true);
+                                bqbVar.g(ue6.M0(2131746139, "RaiseToSpeak"), ue6.M0(2131746138, "RaiseToSpeakInfo"), wja.o0, true, true);
                                 return;
                             }
                         }
@@ -385,7 +385,7 @@ public final class f0 extends tb9 {
                         li5Var.setText(ue6.M0(2131753774, "AutoNightPreferred"));
                         return;
                     } else if (i == themeActivity.y) {
-                        li5Var.setText(ue6.M0(2131745701, "SETTINGS"));
+                        li5Var.setText(ue6.M0(2131745698, "SETTINGS"));
                         return;
                     } else if (i == themeActivity.j0) {
                         if (themeActivity.f == 3) {
@@ -396,7 +396,7 @@ public final class f0 extends tb9 {
                             return;
                         }
                     } else if (i == themeActivity.x) {
-                        li5Var.setText(ue6.M0(2131743834, "TextSizeHeader"));
+                        li5Var.setText(ue6.M0(2131743831, "TextSizeHeader"));
                         return;
                     } else if (i == themeActivity.m0) {
                         li5Var.setText(ue6.M0(2131752182, "ChatList"));
@@ -408,16 +408,16 @@ public final class f0 extends tb9 {
                         li5Var.setText(ue6.M0(2131752179, "ChatListSwipeGesture"));
                         return;
                     } else if (i == themeActivity.x0) {
-                        li5Var.setText(ue6.M0(2131745369, "SelectTheme"));
+                        li5Var.setText(ue6.M0(2131745366, "SelectTheme"));
                         return;
                     } else if (i == themeActivity.J0) {
                         li5Var.setText(ue6.M0(2131754225, null));
                         return;
                     } else if (i == themeActivity.H0) {
-                        li5Var.setText(ue6.M0(2131747482, "OtherSettings"));
+                        li5Var.setText(ue6.M0(2131747479, "OtherSettings"));
                         return;
                     } else if (i == themeActivity.G0) {
-                        li5Var.setText(ue6.M0(2131748406, "MediaAndSoundSettings"));
+                        li5Var.setText(ue6.M0(2131748403, "MediaAndSoundSettings"));
                         return;
                     } else {
                         return;
@@ -473,7 +473,7 @@ public final class f0 extends tb9 {
                 nqbVar.setText(ue6.M0(2131752178, "ChatListSwipeGestureInfo"));
                 return;
             } else if (i == themeActivity.I0) {
-                nqbVar.setText(ue6.M0(2131748611, "LiteModeInfo"));
+                nqbVar.setText(ue6.M0(2131748608, "LiteModeInfo"));
                 return;
             } else {
                 nqbVar.setFixedSize(12);
@@ -504,11 +504,11 @@ public final class f0 extends tb9 {
             if (i24 == 0) {
                 M02 = ue6.M0(2131751557, "Default");
             } else if (i24 == 1) {
-                M02 = ue6.M0(2131745005, "FirstName");
+                M02 = ue6.M0(2131745002, "FirstName");
             } else {
-                M02 = ue6.M0(2131745004, "LastName");
+                M02 = ue6.M0(2131745001, "LastName");
             }
-            vrbVar.c(ue6.M0(2131745009, "SortBy"), M02, false, true);
+            vrbVar.c(ue6.M0(2131745006, "SortBy"), M02, false, true);
         } else if (i == themeActivity.Q) {
             vrbVar.b(ue6.M0(2131749010, "ImportContacts"), true);
         } else if (i == themeActivity.L) {
@@ -528,13 +528,13 @@ public final class f0 extends tb9 {
             vrbVar.c(M010, M0, z4, z3);
             themeActivity.Q0 = false;
         } else if (i == themeActivity.M) {
-            vrbVar.c(ue6.M0(2131745517, null), w0a.a().a, themeActivity.R0, false);
+            vrbVar.c(ue6.M0(2131745514, null), w0a.a().a, themeActivity.R0, false);
         } else if (i == themeActivity.N) {
-            String M011 = ue6.M0(2131748185, null);
+            String M011 = ue6.M0(2131748182, null);
             if (wja.r0) {
-                i3 = 2131748183;
+                i3 = 2131748180;
             } else {
-                i3 = 2131748184;
+                i3 = 2131748181;
             }
             vrbVar.c(M011, ue6.M0(i3, null), themeActivity.P0, false);
             themeActivity.P0 = false;

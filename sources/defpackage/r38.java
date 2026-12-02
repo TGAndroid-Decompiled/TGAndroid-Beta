@@ -22,7 +22,7 @@ public final class r38 implements ohc {
                 qec qecVar = (qec) obj2;
                 ArrayList arrayList2 = passkeysActivity.b;
                 passkeysActivity.addPasskeyRow = -1;
-                String M0 = ue6.M0(2131747346, null);
+                String M0 = ue6.M0(2131747343, null);
                 hdc hdcVar = new hdc(2);
                 hdcVar.m = M0;
                 hdcVar.k = 2131624116;
@@ -37,11 +37,11 @@ public final class r38 implements ohc {
                 }
                 if (arrayList2.size() + 1 <= passkeysActivity.getMessagesController().l4.F.f()) {
                     passkeysActivity.addPasskeyRow = arrayList.size();
-                    hdc c = hdc.c(-1, 2131231852, ue6.M0(2131747367, null));
+                    hdc c = hdc.c(-1, 2131231852, ue6.M0(2131747364, null));
                     c.r = true;
                     arrayList.add(c);
                 }
-                arrayList.add(hdc.D(gl.E2(gl.O2(ue6.M0(2131747352, null), -1, 0, new ja7(passkeysActivity, (byte) 27), null), true)));
+                arrayList.add(hdc.D(gl.E2(gl.O2(ue6.M0(2131747349, null), -1, 0, new ja7(passkeysActivity, (byte) 27), null), true)));
                 return;
             default:
                 passkeysActivity.b0((TL_account.Passkey) obj, (String) obj2);

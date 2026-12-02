@@ -290,17 +290,17 @@ public final class f3a extends Dialog {
         } else if (!this.c0 && (z77Var = this.N) != null && !z77Var.O3()) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.M, getContext());
             if (this.T) {
-                i = 2131743237;
+                i = 2131743234;
             } else {
-                i = 2131743159;
+                i = 2131743156;
             }
             String M0 = ue6.M0(i, null);
             hd hdVar2 = alertDialog$Builder.a;
             hdVar2.S = M0;
             if (this.T) {
-                i2 = 2131743238;
+                i2 = 2131743235;
             } else {
-                i2 = 2131743160;
+                i2 = 2131743157;
             }
             hdVar2.U = ue6.M0(i2, null);
             alertDialog$Builder.j(ue6.M0(2131751728, null), new c3a(this, (byte) 1));

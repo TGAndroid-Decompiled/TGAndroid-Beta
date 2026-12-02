@@ -42,9 +42,9 @@ public final class rj1 extends tnc {
             if (h != 1) {
                 return "";
             }
-            return ue6.M0(2131748098, null);
+            return ue6.M0(2131748095, null);
         }
-        return ue6.M0(2131748099, null);
+        return ue6.M0(2131748096, null);
     }
 
     @Override

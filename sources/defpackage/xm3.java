@@ -962,19 +962,19 @@ public abstract class xm3 extends tb9 {
                 int i3 = etb.G6;
                 cub.X(textView2, i3, null);
                 textView2.setTypeface(gl.o());
-                textView2.setText(ue6.M0(2131745467, null));
+                textView2.setText(ue6.M0(2131745464, null));
                 textView2.setGravity(17);
                 stbVar2.addView(textView2, vxe.t(-1, -2, 1, 0, 8, 0, 9));
                 TextView textView3 = new TextView(activity);
                 stbVar2.b = textView3;
                 textView3.setTextSize(1, 14.0f);
                 cub.X(textView3, i3, null);
-                textView3.setText(ue6.a0(null, null, 2131745468, ""));
+                textView3.setText(ue6.a0(null, null, 2131745465, ""));
                 textView3.setGravity(17);
                 stbVar2.addView(textView3, vxe.t(-1, -2, 1, 0, 0, 0, 14));
                 TextView textView4 = new TextView(activity);
                 textView4.setPadding(gl.M(12.0f), gl.M(4.0f), gl.M(12.0f), gl.M(4.0f));
-                et2.q(14.0f, 1, 2131745469, textView4, null);
+                et2.q(14.0f, 1, 2131745466, textView4, null);
                 int i4 = etb.Fi;
                 cub.X(textView4, i4, null);
                 int p1 = etb.p1(0.15f, etb.w0(null, i4, false));
@@ -985,7 +985,7 @@ public abstract class xm3 extends tb9 {
                 textView4.setOnClickListener(new ri3(ie3Var, (byte) 3));
                 stbVar2.addView(textView4, vxe.t(-2, -2, 1, 0, 0, 0, 38));
                 this.F0 = stbVar2;
-                textView3.setText(ue6.a0(null, null, 2131745468, this.a0));
+                textView3.setText(ue6.a0(null, null, 2131745465, this.a0));
                 stbVar = stbVar2;
                 break;
         }

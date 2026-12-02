@@ -286,7 +286,7 @@ public final class tb6 extends FrameLayout {
         sb.append(this.c.getText());
         if (this.w) {
             sb.append('\n');
-            sb.append(ue6.a0("Of", null, 2131747546, Integer.valueOf(this.x), Integer.valueOf(this.y)));
+            sb.append(ue6.a0("Of", null, 2131747543, Integer.valueOf(this.x), Integer.valueOf(this.y)));
         }
         accessibilityNodeInfo.setContentDescription(sb);
     }

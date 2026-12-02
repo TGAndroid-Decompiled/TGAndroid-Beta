@@ -235,7 +235,7 @@ public final class v4c extends tg3 {
                 this.N1 = etb.d9;
                 this.O1 = etb.c9;
                 this.P1 = "Unhide";
-                this.Q1 = 2131743529;
+                this.Q1 = 2131743526;
                 this.R1 = etb.y1;
             } else {
                 this.M1 = true;

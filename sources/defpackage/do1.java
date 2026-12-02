@@ -133,7 +133,7 @@ public final class do1 implements ohc {
                     return;
                 } else if (tL_error3 != null) {
                     if ("SUMMARY_FLOOD_PREMIUM".equalsIgnoreCase(tL_error3.text) && (S = LaunchActivity.S()) != null) {
-                        h31 K = p31.b0(S).K(2131624213, ue6.M0(2131743974, null), ue6.M0(2131743973, null), new ww8(S, (byte) 28));
+                        h31 K = p31.b0(S).K(2131624213, ue6.M0(2131743971, null), ue6.M0(2131743970, null), new ww8(S, (byte) 28));
                         K.j = 5000;
                         K.k(true);
                     }

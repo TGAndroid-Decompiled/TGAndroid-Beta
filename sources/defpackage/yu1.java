@@ -141,15 +141,15 @@ public final class yu1 implements sc2 {
                 Pattern pattern = ij.a;
                 Activity parentActivity = ov1Var.getParentActivity();
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, parentActivity);
-                String M0 = ue6.M0(2131744030, null);
+                String M0 = ue6.M0(2131744027, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                hdVar.U = gl.T2(ue6.a0(null, null, 2131744029, fg7.s1(dgc.t0).A1(n, false)));
+                hdVar.U = gl.T2(ue6.a0(null, null, 2131744026, fg7.s1(dgc.t0).A1(n, false)));
                 FrameLayout frameLayout = new FrameLayout(parentActivity);
                 frameLayout.setClipChildren(false);
                 EditText editText = new EditText(parentActivity);
                 cub.X(editText, etb.G6, null);
-                editText.setHint(ue6.M0(2131744028, null));
+                editText.setHint(ue6.M0(2131744025, null));
                 cub.D(editText, etb.H6, null);
                 editText.setTextSize(1, 16.0f);
                 editText.setBackground(etb.T(parentActivity));
@@ -281,9 +281,9 @@ public final class yu1 implements sc2 {
                 yc2Var.setScrimBlockBounds(rectF);
                 hx5 K = hx5.K(ov1Var, yc2Var);
                 if (J3) {
-                    i = 2131745629;
+                    i = 2131745626;
                 } else {
-                    i = 2131745649;
+                    i = 2131745646;
                 }
                 K.b(2131232122, ue6.M0(i, null), new co1(this, yc2Var, document, (byte) 6), false);
                 K.p = new ju1(yc2Var, rectF, (byte) 0);
@@ -344,12 +344,12 @@ public final class yu1 implements sc2 {
                 ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(2131232587, 2, ov1Var.getResourceProvider(), ov1Var.getParentActivity());
                 cub.h(etb.G8, ov1Var.getResourceProvider(), actionBarPopupWindow$ActionBarPopupWindowLayout);
                 a8 a8Var = new a8(ov1Var.getParentActivity(), false, false);
-                a8Var.j(ue6.M0(2131747528, null), 2131232096, null);
+                a8Var.j(ue6.M0(2131747525, null), 2131232096, null);
                 a8Var.setMinimumWidth(160);
                 a8Var.setOnClickListener(new f91(this, (byte) 9));
                 actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var);
                 a8 a8Var2 = new a8(ov1Var.getParentActivity(), false, false);
-                a8Var2.j(ue6.M0(2131746379, null), 2131232052, null);
+                a8Var2.j(ue6.M0(2131746376, null), 2131232052, null);
                 a8Var2.setMinimumWidth(160);
                 a8Var2.setOnClickListener(new c0(this, (TLRPC.Chat) tLObject, yc2Var, (byte) 19));
                 actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a8Var2);
@@ -400,7 +400,7 @@ public final class yu1 implements sc2 {
             long n = bh3.n(peer2);
             p31 b0 = p31.b0(ov1Var);
             i2 = ((e) ov1Var).currentAccount;
-            b0.Q(2131624115, 36, gl.T2(ue6.a0(null, null, 2131743730, bh3.k(i2, n)))).k(true);
+            b0.Q(2131624115, 36, gl.T2(ue6.a0(null, null, 2131743727, bh3.k(i2, n)))).k(true);
             return false;
         } else if (!yc2Var.getMessageObject().q()) {
             TLRPC.Message message2 = yc2Var.getMessageObject().k;
@@ -412,10 +412,10 @@ public final class yu1 implements sc2 {
             long n2 = bh3.n(peer);
             p31 b02 = p31.b0(ov1Var);
             i = ((e) ov1Var).currentAccount;
-            b02.Q(2131624115, 36, gl.T2(ue6.a0(null, null, 2131743731, bh3.k(i, n2)))).k(true);
+            b02.Q(2131624115, 36, gl.T2(ue6.a0(null, null, 2131743728, bh3.k(i, n2)))).k(true);
             return false;
         } else if (!ov1Var.getUserConfig().p()) {
-            p31.b0(ov1Var).Q(2131624213, 36, gl.O2(ue6.M0(2131743707, null), -1, 2, new hu1(this, (byte) 9), null)).k(true);
+            p31.b0(ov1Var).Q(2131624213, 36, gl.O2(ue6.M0(2131743704, null), -1, 2, new hu1(this, (byte) 9), null)).k(true);
             return false;
         } else {
             final long M = ae2.M(ov1Var.e, ov1Var.s8, true);
@@ -1163,11 +1163,11 @@ public final class yu1 implements sc2 {
                 p31 b0 = p31.b0(ov1Var);
                 SpannableStringBuilder append = new SpannableStringBuilder().append((CharSequence) gl.T2(ue6.G(ov1Var.getMessagesController().H3, "TranscriptionTrialEnd", new Object[0]))).append((CharSequence) " ");
                 if (i == 2) {
-                    O2 = gl.O2(ue6.M0(2131743613, null), -1, 0, new hu1(this, (byte) 2), null);
+                    O2 = gl.O2(ue6.M0(2131743610, null), -1, 0, new hu1(this, (byte) 2), null);
                 } else if (ov1Var.getMessagesController().I3 <= 0) {
                     O2 = "";
                 } else {
-                    O2 = gl.O2(ue6.a0(null, null, 2131743612, x2), -1, 0, new hu1(this, (byte) 3), null);
+                    O2 = gl.O2(ue6.a0(null, null, 2131743609, x2), -1, 0, new hu1(this, (byte) 3), null);
                 }
                 SpannableStringBuilder append2 = append.append(O2);
                 b0.getClass();
@@ -1246,7 +1246,7 @@ public final class yu1 implements sc2 {
             return true;
         }
         hx5 K = hx5.K(ov1Var, yc2Var);
-        K.b(2131232274, ue6.M0(2131747503, null), new Runnable(this) {
+        K.b(2131232274, ue6.M0(2131747500, null), new Runnable(this) {
             public final yu1 b;
 
             {
@@ -1271,8 +1271,8 @@ public final class yu1 implements sc2 {
                 }
             }
         }, false);
-        K.b(2131232121, ue6.M0(2131745319, null), new co1(this, yc2Var, user, (byte) 7), false);
-        K.l(2131232230, ue6.M0(2131748355, null), new Runnable(this) {
+        K.b(2131232121, ue6.M0(2131745316, null), new co1(this, yc2Var, user, (byte) 7), false);
+        K.l(2131232230, ue6.M0(2131748352, null), new Runnable(this) {
             public final yu1 b;
 
             {
@@ -1880,7 +1880,7 @@ public final class yu1 implements sc2 {
         if (messageFwdHeader != null && !TextUtils.isEmpty(messageFwdHeader.psa_type)) {
             String N0 = ue6.N0("PsaMessageInfo_" + messageObject.k.fwd_from.psa_type);
             if (TextUtils.isEmpty(N0)) {
-                N0 = ue6.M0(2131746311, null);
+                N0 = ue6.M0(2131746308, null);
             }
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(N0);
             z77.d(spannableStringBuilder, false);
@@ -2322,7 +2322,7 @@ public final class yu1 implements sc2 {
                     if (streamVolume == 0) {
                         audioManager.adjustStreamVolume(3, streamVolume, 1);
                         if (!z77Var.O3()) {
-                            p31.b0(this.a).w(2131232815, ue6.M0(2131743155, null)).k(true);
+                            p31.b0(this.a).w(2131232815, ue6.M0(2131743152, null)).k(true);
                             return false;
                         }
                     }
@@ -2510,17 +2510,17 @@ public final class yu1 implements sc2 {
                         }
                         kj5 kj5Var4 = f3aVar2.y;
                         if (f3aVar2.T) {
-                            i4 = 2131743235;
+                            i4 = 2131743232;
                         } else {
-                            i4 = 2131743156;
+                            i4 = 2131743153;
                         }
                         kj5Var4.u(gl.T2(ue6.a0(null, null, i4, str)));
                     } else {
                         kj5 kj5Var5 = f3aVar2.y;
                         if (f3aVar2.T) {
-                            i3 = 2131743236;
+                            i3 = 2131743233;
                         } else {
-                            i3 = 2131743157;
+                            i3 = 2131743154;
                         }
                         kj5Var5.u(gl.T2(ue6.M0(i3, null)));
                     }
@@ -2576,9 +2576,9 @@ public final class yu1 implements sc2 {
                 g4f.a(f3aVar2.E);
                 TextView textView4 = f3aVar2.E;
                 if (z2) {
-                    i2 = 2131743161;
-                } else {
                     i2 = 2131743158;
+                } else {
+                    i2 = 2131743155;
                 }
                 textView4.setText(ue6.M0(i2, null));
                 f3aVar2.E.setOnClickListener(new b3a(f3aVar2, (byte) 1));
@@ -2785,16 +2785,16 @@ public final class yu1 implements sc2 {
             return true;
         }
         hx5 K = hx5.K(ov1Var, yc2Var);
-        K.b(2131232274, ue6.M0(2131747503, str2), new ku1(this, chat, (byte) 1), false);
+        K.b(2131232274, ue6.M0(2131747500, str2), new ku1(this, chat, (byte) 1), false);
         if (chat.broadcast) {
             i9 = 2131232096;
-            i10 = 2131747528;
+            i10 = 2131747525;
         } else {
             i9 = 2131232121;
-            i10 = 2131747516;
+            i10 = 2131747513;
         }
         K.l(i9, ue6.M0(i10, str2), new co1(this, yc2Var, chat, (byte) 8), i6);
-        K.l(2131232230, ue6.M0(2131748355, str2), new ku1(this, chat, (byte) 2), i7);
+        K.l(2131232230, ue6.M0(2131748352, str2), new ku1(this, chat, (byte) 2), i7);
         K.l(2131232362, ue6.M0(2131753743, str2), new ku1(this, chat, (byte) 3), i8);
         K.t = false;
         K.i = (byte) 3;
@@ -2896,7 +2896,7 @@ public final class yu1 implements sc2 {
             }
             TLRPC.TL_forumTopic tL_forumTopic = ov1Var.r4;
             if (tL_forumTopic != null && (peer = tL_forumTopic.from_id) != null && (peer.user_id == j || peer.channel_id == j || peer.chat_id == j)) {
-                return ue6.M0(2131743667, null);
+                return ue6.M0(2131743664, null);
             }
         }
         return null;
@@ -3096,7 +3096,7 @@ public final class yu1 implements sc2 {
                     if (!TextUtils.isEmpty(str6)) {
                         M0 = pb8.f().e(str6);
                     } else {
-                        M0 = ue6.M0(2131747549, null);
+                        M0 = ue6.M0(2131747546, null);
                     }
                 }
                 Bundle bundle2 = new Bundle();

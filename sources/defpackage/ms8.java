@@ -189,7 +189,7 @@ public final class ms8 extends d6 {
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.S = G;
                     hdVar.U = ue6.G(arrayList.size(), "BusinessRepliesDeleteMessage", new Object[0]);
-                    alertDialog$Builder.j(ue6.M0(2131746038, null), new s38(this, (byte) 23));
+                    alertDialog$Builder.j(ue6.M0(2131746035, null), new s38(this, (byte) 23));
                     alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                     p59Var.showDialog(hdVar);
                     return;

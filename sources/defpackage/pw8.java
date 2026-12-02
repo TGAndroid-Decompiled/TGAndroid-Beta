@@ -85,7 +85,7 @@ public final class pw8 extends tb9 {
                         spannableStringBuilder.append((CharSequence) ", ");
                     }
                 }
-                String M0 = ue6.M0(2131743313, null);
+                String M0 = ue6.M0(2131743310, null);
                 SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(M0);
                 int indexOf = M0.indexOf("%1$s");
                 if (indexOf >= 0) {
@@ -356,7 +356,7 @@ public final class pw8 extends tb9 {
                 FrameLayout frameLayout = new FrameLayout(context);
                 o51 o51Var = new o51(profileActivity.A0, context, true);
                 o51Var.f();
-                o51Var.i(ue6.M0(2131746425, null), false, true);
+                o51Var.i(ue6.M0(2131746422, null), false, true);
                 o51Var.setOnClickListener(new dw8(this, (byte) 0));
                 frameLayout.addView(o51Var, vxe.d(-1, 48.0f, 119, 18.0f, 14.0f, 18.0f, 14.0f));
                 cub.h(etb.d6, profileActivity.A0, frameLayout);

@@ -25,7 +25,7 @@ public final class m52 extends cg6 {
                 }
                 TextView textView = p52Var.M;
                 if (textView != null) {
-                    textView.setText(ue6.a0(null, null, 2131747886, m52Var.h));
+                    textView.setText(ue6.a0(null, null, 2131747883, m52Var.h));
                 }
                 super.f();
                 return;
@@ -37,7 +37,7 @@ public final class m52 extends cg6 {
                 }
                 TextView textView2 = ag6Var.n;
                 if (textView2 != null) {
-                    textView2.setText(ue6.a0(null, null, 2131747886, ag6Var.T.h));
+                    textView2.setText(ue6.a0(null, null, 2131747883, ag6Var.T.h));
                 }
                 super.f();
                 return;

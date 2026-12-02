@@ -354,11 +354,11 @@ public final class w6b extends e implements kr7 {
         }
         ArrayList arrayList = new ArrayList(3);
         if (z) {
-            arrayList.add(j25.c(context, w6bVar.resourceProvider, i25.K, 2131744539));
+            arrayList.add(j25.c(context, w6bVar.resourceProvider, i25.K, 2131744536));
         }
         arrayList.add(j25.c(context, w6bVar.resourceProvider, i25.Q, 2131753148));
         if (z2) {
-            arrayList.add(j25.c(context, w6bVar.resourceProvider, i25.R, 2131748153));
+            arrayList.add(j25.c(context, w6bVar.resourceProvider, i25.R, 2131748150));
         }
         w6bVar.r0 = (j25[]) arrayList.toArray(new j25[0]);
         nm6 nm6Var = new nm6(context, w6bVar.resourceProvider);
@@ -473,14 +473,14 @@ public final class w6b extends e implements kr7 {
         int i5 = etb.Fj;
         cub.X(textView, i5, null);
         textView.setTag(Integer.valueOf(i5));
-        textView.setText(ue6.M0(2131748523, null));
+        textView.setText(ue6.M0(2131748520, null));
         textView.setGravity(1);
         TextView textView2 = new TextView(context);
         textView2.setTextSize(1, 15.0f);
         int i6 = etb.Gj;
         cub.X(textView2, i6, null);
         textView2.setTag(Integer.valueOf(i6));
-        textView2.setText(ue6.M0(2131748522, null));
+        textView2.setText(ue6.M0(2131748519, null));
         textView2.setGravity(1);
         w6bVar.b0.addView(w6bVar.W, vxe.t(120, 120, 1, 0, 0, 0, 20));
         w6bVar.b0.addView(textView, vxe.t(-2, -2, 1, 0, 0, 0, 10));
@@ -890,7 +890,7 @@ public final class w6b extends e implements kr7 {
         int i = 10;
         if (tLObject instanceof TL_stats.TL_broadcastStats) {
             TL_stats.TL_broadcastStats tL_broadcastStats = (TL_stats.TL_broadcastStats) tLObject;
-            final i6b[] i6bVarArr = {g0(tL_broadcastStats.iv_interactions_graph, ue6.M0(2131749019, "IVInteractionsChartTitle"), 1, false), g0(tL_broadcastStats.followers_graph, ue6.M0(2131750562, "FollowersChartTitle"), 0, false), g0(tL_broadcastStats.top_hours_graph, ue6.M0(2131743677, "TopHoursChartTitle"), 0, false), g0(tL_broadcastStats.interactions_graph, ue6.M0(2131743172, "ViewsAndSharesChartTitle"), 1, false), g0(tL_broadcastStats.growth_graph, ue6.M0(2131749121, "GrowthChartTitle"), 0, false), g0(tL_broadcastStats.views_by_source_graph, ue6.M0(2131743171, "ViewsBySourceChartTitle"), 2, false), g0(tL_broadcastStats.new_followers_by_source_graph, ue6.M0(2131748020, "NewFollowersBySourceChartTitle"), 2, false), g0(tL_broadcastStats.languages_graph, ue6.M0(2131748787, "LanguagesChartTitle"), 4, true), g0(tL_broadcastStats.mute_graph, ue6.M0(2131747637, "NotificationsChartTitle"), 0, false), g0(tL_broadcastStats.reactions_by_emotion_graph, ue6.M0(2131746102, "ReactionsByEmotionChartTitle"), 2, false), g0(tL_broadcastStats.story_interactions_graph, ue6.M0(2131744303, "StoryInteractionsChartTitle"), 1, false), g0(tL_broadcastStats.story_reactions_by_emotion_graph, ue6.M0(2131744148, "StoryReactionsByEmotionChartTitle"), 2, false)};
+            final i6b[] i6bVarArr = {g0(tL_broadcastStats.iv_interactions_graph, ue6.M0(2131749019, "IVInteractionsChartTitle"), 1, false), g0(tL_broadcastStats.followers_graph, ue6.M0(2131750562, "FollowersChartTitle"), 0, false), g0(tL_broadcastStats.top_hours_graph, ue6.M0(2131743674, "TopHoursChartTitle"), 0, false), g0(tL_broadcastStats.interactions_graph, ue6.M0(2131743169, "ViewsAndSharesChartTitle"), 1, false), g0(tL_broadcastStats.growth_graph, ue6.M0(2131749121, "GrowthChartTitle"), 0, false), g0(tL_broadcastStats.views_by_source_graph, ue6.M0(2131743168, "ViewsBySourceChartTitle"), 2, false), g0(tL_broadcastStats.new_followers_by_source_graph, ue6.M0(2131748017, "NewFollowersBySourceChartTitle"), 2, false), g0(tL_broadcastStats.languages_graph, ue6.M0(2131748784, "LanguagesChartTitle"), 4, true), g0(tL_broadcastStats.mute_graph, ue6.M0(2131747634, "NotificationsChartTitle"), 0, false), g0(tL_broadcastStats.reactions_by_emotion_graph, ue6.M0(2131746099, "ReactionsByEmotionChartTitle"), 2, false), g0(tL_broadcastStats.story_interactions_graph, ue6.M0(2131744300, "StoryInteractionsChartTitle"), 1, false), g0(tL_broadcastStats.story_reactions_by_emotion_graph, ue6.M0(2131744145, "StoryReactionsByEmotionChartTitle"), 2, false)};
             i6b i6bVar = i6bVarArr[2];
             if (i6bVar != null) {
                 i6bVar.n = true;
@@ -898,25 +898,25 @@ public final class w6b extends e implements kr7 {
             ?? obj = new Object();
             e4d a = r6b.a(tL_broadcastStats.reactions_per_post);
             str2 = "+";
-            obj.o = ue6.M0(2131746095, "ReactionsPerPost");
+            obj.o = ue6.M0(2131746092, "ReactionsPerPost");
             obj.p = (String) a.b;
             obj.q = (String) a.c;
             obj.r = ((Boolean) a.d).booleanValue();
             obj.s = ((Boolean) a.e).booleanValue();
             e4d a2 = r6b.a(tL_broadcastStats.reactions_per_story);
-            obj.t = ue6.M0(2131746094, "ReactionsPerStory");
+            obj.t = ue6.M0(2131746091, "ReactionsPerStory");
             obj.u = (String) a2.b;
             obj.v = (String) a2.c;
             obj.w = ((Boolean) a2.d).booleanValue();
             obj.x = ((Boolean) a2.e).booleanValue();
             e4d a3 = r6b.a(tL_broadcastStats.views_per_story);
-            obj.y = ue6.M0(2131743169, "ViewsPerStory");
+            obj.y = ue6.M0(2131743166, "ViewsPerStory");
             obj.z = (String) a3.b;
             obj.A = (String) a3.c;
             obj.B = ((Boolean) a3.d).booleanValue();
             obj.C = ((Boolean) a3.e).booleanValue();
             e4d a4 = r6b.a(tL_broadcastStats.shares_per_story);
-            obj.D = ue6.M0(2131745115, "SharesPerStory");
+            obj.D = ue6.M0(2131745112, "SharesPerStory");
             obj.E = (String) a4.b;
             obj.F = (String) a4.c;
             obj.G = ((Boolean) a4.d).booleanValue();
@@ -970,7 +970,7 @@ public final class w6b extends e implements kr7 {
             } else {
                 abs6 = Math.abs((i4 / ((float) d4)) * 100.0f);
             }
-            obj.i = ue6.M0(2131745116, "SharesPerPost");
+            obj.i = ue6.M0(2131745113, "SharesPerPost");
             obj.j = gl.p0((int) tL_broadcastStats.shares_per_post.current, 0);
             if (i4 != 0 && abs6 != 0.0f) {
                 int i5 = (int) abs6;
@@ -1009,7 +1009,7 @@ public final class w6b extends e implements kr7 {
             } else {
                 abs7 = Math.abs((i6 / ((float) d6)) * 100.0f);
             }
-            obj.e = ue6.M0(2131743170, "ViewsPerPost");
+            obj.e = ue6.M0(2131743167, "ViewsPerPost");
             obj.f = gl.p0((int) tL_broadcastStats.views_per_post.current, 0);
             if (i6 != 0 && abs7 != 0.0f) {
                 int i7 = (int) abs7;
@@ -1153,12 +1153,12 @@ public final class w6b extends e implements kr7 {
             TL_stats.TL_megagroupStats tL_megagroupStats = (TL_stats.TL_megagroupStats) tLObject;
             i6b g0 = g0(tL_megagroupStats.growth_graph, ue6.M0(2131749121, "GrowthChartTitle"), r10, r10);
             i6b g02 = g0(tL_megagroupStats.members_graph, ue6.M0(2131749173, "GroupMembersChartTitle"), r10, r10);
-            i6b g03 = g0(tL_megagroupStats.new_members_by_source_graph, ue6.M0(2131748017, "NewMembersBySourceChartTitle"), 2, r10);
-            i6b g04 = g0(tL_megagroupStats.languages_graph, ue6.M0(2131748364, "MembersLanguageChartTitle"), 4, true);
-            i6b g05 = g0(tL_megagroupStats.messages_graph, ue6.M0(2131748208, "MessagesChartTitle"), 2, r10);
+            i6b g03 = g0(tL_megagroupStats.new_members_by_source_graph, ue6.M0(2131748014, "NewMembersBySourceChartTitle"), 2, r10);
+            i6b g04 = g0(tL_megagroupStats.languages_graph, ue6.M0(2131748361, "MembersLanguageChartTitle"), 4, true);
+            i6b g05 = g0(tL_megagroupStats.messages_graph, ue6.M0(2131748205, "MessagesChartTitle"), 2, r10);
             i6b g06 = g0(tL_megagroupStats.actions_graph, ue6.M0(2131754482, "ActionsChartTitle"), 1, r10);
-            i6b g07 = g0(tL_megagroupStats.top_hours_graph, ue6.M0(2131743677, str), r10, r10);
-            i6b g08 = g0(tL_megagroupStats.weekdays_graph, ue6.M0(2131743678, "TopDaysOfWeekChartTitle"), 4, r10);
+            i6b g07 = g0(tL_megagroupStats.top_hours_graph, ue6.M0(2131743674, str), r10, r10);
+            i6b g08 = g0(tL_megagroupStats.weekdays_graph, ue6.M0(2131743675, "TopDaysOfWeekChartTitle"), 4, r10);
             final i6b[] i6bVarArr2 = new i6b[8];
             i6bVarArr2[r10] = g0;
             i6bVarArr2[1] = g02;
@@ -1186,7 +1186,7 @@ public final class w6b extends e implements kr7 {
             } else {
                 abs = Math.abs((i15 / ((float) d8)) * 100.0f);
             }
-            obj3.a = ue6.M0(2131748363, "MembersOverviewTitle");
+            obj3.a = ue6.M0(2131748360, "MembersOverviewTitle");
             obj3.b = gl.p0((int) tL_megagroupStats.members.current, 0);
             if (i15 != 0 && abs != 0.0f) {
                 int i16 = (int) abs;
@@ -1225,7 +1225,7 @@ public final class w6b extends e implements kr7 {
             } else {
                 abs2 = Math.abs((i17 / ((float) d10)) * 100.0f);
             }
-            obj3.i = ue6.M0(2131743174, "ViewingMembers");
+            obj3.i = ue6.M0(2131743171, "ViewingMembers");
             obj3.j = gl.p0((int) tL_megagroupStats.viewers.current, 0);
             if (i17 != 0 && abs2 != 0.0f) {
                 Locale locale10 = Locale.ENGLISH;
@@ -1253,7 +1253,7 @@ public final class w6b extends e implements kr7 {
             } else {
                 abs3 = Math.abs((i18 / ((float) d12)) * 100.0f);
             }
-            obj3.m = ue6.M0(2131746786, "PostingMembers");
+            obj3.m = ue6.M0(2131746783, "PostingMembers");
             obj3.n = gl.p0((int) tL_megagroupStats.posters.current, 0);
             if (i18 != 0 && abs3 != 0.0f) {
                 Locale locale11 = Locale.ENGLISH;
@@ -1281,7 +1281,7 @@ public final class w6b extends e implements kr7 {
             } else {
                 abs4 = Math.abs((i19 / ((float) d14)) * 100.0f);
             }
-            obj3.e = ue6.M0(2131748199, "MessagesOverview");
+            obj3.e = ue6.M0(2131748196, "MessagesOverview");
             obj3.f = gl.p0((int) tL_megagroupStats.messages.current, 0);
             if (i19 != 0 && abs4 != 0.0f) {
                 Locale locale12 = Locale.ENGLISH;

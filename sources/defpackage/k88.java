@@ -286,12 +286,12 @@ public final class k88 extends FrameLayout {
         if (r88Var.a) {
             i2 = 2131752401;
         } else {
-            i2 = 2131743400;
+            i2 = 2131743397;
         }
         String M0 = ue6.M0(i2, null);
         this.P = M0;
         this.O = new SpannableStringBuilder(spannableStringBuilder).append((CharSequence) " ").append((CharSequence) M0);
-        this.Q = ue6.M0(2131743399, null);
+        this.Q = ue6.M0(2131743396, null);
         f(false);
         fd3 fd3Var = new fd3();
         fd3Var.n(350L);
@@ -450,7 +450,7 @@ public final class k88 extends FrameLayout {
         if (tL_starGiftUnique != null) {
             nj resellAmount = tL_starGiftUnique.getResellAmount(oj.a);
             if (tL_starGiftUnique.resale_ton_only) {
-                jl4Var.b = m4b.t1(m4b.V0(ue6.a0(null, null, 2131745863, tL_starGiftUnique.getResellAmount(oj.b).d()), true), true);
+                jl4Var.b = m4b.t1(m4b.V0(ue6.a0(null, null, 2131745860, tL_starGiftUnique.getResellAmount(oj.b).d()), true), true);
                 jl4Var.c = m4b.T0(ue6.H(',', "ResellGiftBuyEq", (int) resellAmount.a()));
             } else {
                 jl4Var.b = m4b.T0(ue6.H(',', "ResellGiftBuy", (int) resellAmount.a()));

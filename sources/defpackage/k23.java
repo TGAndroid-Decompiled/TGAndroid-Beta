@@ -65,7 +65,7 @@ public final class k23 extends tb9 {
             int i4 = l23Var.a;
             if (i3 > 0) {
                 M0 = fg7.s1(i4).X1(Long.valueOf(B1));
-                str = ue6.M0(2131742991, null);
+                str = ue6.M0(2131742988, null);
             } else {
                 M0 = fg7.s1(i4).M0(Long.valueOf(-B1));
                 str = null;
@@ -85,9 +85,9 @@ public final class k23 extends tb9 {
             li5 li5Var = (li5) view;
             li5Var.setTextSize(15.0f);
             li5Var.setPadding(0, 0, 0, gl.M(2.0f));
-            li5Var.setText(ue6.M0(2131743085, null).replace(":", ""));
+            li5Var.setText(ue6.M0(2131743082, null).replace(":", ""));
         } else if (i2 == 1) {
-            ((nqb) view).setText(gl.F2(gl.O2(ue6.M0(2131743072, null), etb.L6, 0, new od2(this, (byte) 21), null), true, gl.M(1.0f), gl.M(1.0f)));
+            ((nqb) view).setText(gl.F2(gl.O2(ue6.M0(2131743069, null), etb.L6, 0, new od2(this, (byte) 21), null), true, gl.M(1.0f), gl.M(1.0f)));
         }
     }
 
@@ -112,9 +112,9 @@ public final class k23 extends tb9 {
                     TextView textView = new TextView(context);
                     textView.setTypeface(gl.o());
                     if (z) {
-                        a0 = ue6.a0(null, null, 2131744550, new Object[0]);
-                    } else {
                         a0 = ue6.a0(null, null, 2131744547, new Object[0]);
+                    } else {
+                        a0 = ue6.a0(null, null, 2131744544, new Object[0]);
                     }
                     textView.setText(a0);
                     textView.setTextSize(1, 20.0f);
@@ -125,9 +125,9 @@ public final class k23 extends tb9 {
                     textView2.setGravity(1);
                     cub.X(textView2, etb.j5, null);
                     if (z) {
-                        a02 = ue6.a0(null, null, 2131743100, new Object[0]);
+                        a02 = ue6.a0(null, null, 2131743097, new Object[0]);
                     } else {
-                        a02 = ue6.a0(null, null, 2131742975, new Object[0]);
+                        a02 = ue6.a0(null, null, 2131742972, new Object[0]);
                     }
                     textView2.setText(a02);
                     textView2.setLineSpacing(textView2.getLineSpacingExtra(), textView2.getLineSpacingMultiplier() * 1.1f);

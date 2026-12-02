@@ -244,7 +244,7 @@ public final class dy7 extends e implements kr7 {
         this.simpleActionBar.setBackButtonImage(2131231246);
         this.simpleActionBar.setTitle(ue6.M0(2131752737, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new dv5(this, (byte) 14));
-        this.b = this.simpleActionBar.C(1, ue6.M0(2131745664, null), null, null);
+        this.b = this.simpleActionBar.C(1, ue6.M0(2131745661, null), null, null);
         a0(false);
         FrameLayout frameLayout = new FrameLayout(context);
         vec vecVar = new vec(this, new ew4(this, (byte) 24), new gp6(this, (byte) 23), null);
@@ -298,7 +298,7 @@ public final class dy7 extends e implements kr7 {
         } else if (tLObject instanceof TLRPC.TL_boolFalse) {
             if (getParentActivity() != null) {
                 this.b.b(false);
-                psb.y(null, 2131743524, p31.b0(this), null);
+                psb.y(null, 2131743521, p31.b0(this), null);
             }
         } else if (!this.isFinished && !this.finishing) {
             finishFragment();

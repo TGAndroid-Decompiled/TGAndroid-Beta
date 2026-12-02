@@ -62,20 +62,20 @@ public class FilesMigrationService extends Service {
                 textView.setGravity(8388611);
                 int i2 = etb.j5;
                 nf4.x(textView, i2, null, 1, 20.0f);
-                textView.setText(ue6.M0(2131748177, null));
+                textView.setText(ue6.M0(2131748174, null));
                 l.addView(textView, vxe.d(-1, -2.0f, 0, 21.0f, 30.0f, 21.0f, 0.0f));
                 TextView textView2 = new TextView(parentActivity);
                 textView2.setGravity(8388611);
                 textView2.setTextSize(1, 15.0f);
                 cub.X(textView2, i2, null);
-                textView2.setText(gl.T2(ue6.M0(2131748178, null)));
+                textView2.setText(gl.T2(ue6.M0(2131748175, null)));
                 l.addView(textView2, vxe.d(-1, -2.0f, 0, 21.0f, 15.0f, 21.0f, 16.0f));
                 TextView textView3 = new TextView(parentActivity);
                 textView3.setPadding(gl.M(34.0f), 0, gl.M(34.0f), 0);
                 textView3.setGravity(17);
                 textView3.setTextSize(1, 14.0f);
                 textView3.setTypeface(gl.o());
-                textView3.setText(ue6.M0(2131748179, null));
+                textView3.setText(ue6.M0(2131748176, null));
                 cub.X(textView3, etb.Ji, null);
                 textView3.setBackground(wsb.f(etb.Fi, 6.0f));
                 l.addView(textView3, vxe.d(-1, 48.0f, 0, 16.0f, 15.0f, 16.0f, 16.0f));
@@ -138,7 +138,7 @@ public class FilesMigrationService extends Service {
     public final int onStartCommand(Intent intent, int i, int i2) {
         pt7.c();
         et2.p();
-        Notification build = fk.b(this, pt7.k0).setContentTitle(ue6.M0(2131748176, null)).setAutoCancel(false).setSmallIcon(2131232472).build();
+        Notification build = fk.b(this, pt7.k0).setContentTitle(ue6.M0(2131748173, null)).setAutoCancel(false).setSmallIcon(2131232472).build();
         d = true;
         new of4(this).start();
         try {

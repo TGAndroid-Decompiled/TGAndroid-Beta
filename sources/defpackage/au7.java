@@ -114,7 +114,7 @@ public final class au7 extends tb9 {
         int k = et2.k(1, i, arrayList);
         ArrayList arrayList2 = this.h.e;
         TLObject tLObject = (TLObject) arrayList2.get(k);
-        String M0 = ue6.M0(2131747609, "NotificationsOn");
+        String M0 = ue6.M0(2131747606, "NotificationsOn");
         if (k != arrayList2.size() - 1) {
             z2 = true;
         }

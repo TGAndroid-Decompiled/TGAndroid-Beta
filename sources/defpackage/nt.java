@@ -516,12 +516,12 @@ public final class nt implements ed, sk3, gj, OnFailureListener, pe3, nu7, kv6, 
                         return;
                     } else if (cVar.A() < l.longValue()) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, sycVar.getResourceProvider(), sycVar.getParentActivity());
-                        String M0 = ue6.M0(2131742706, null);
+                        String M0 = ue6.M0(2131742703, null);
                         hd hdVar2 = alertDialog$Builder.a;
                         hdVar2.S = M0;
-                        hdVar2.U = ue6.V(null, null, 2131742514, c.r(l.longValue(), false), cVar.q(l.longValue(), true));
-                        alertDialog$Builder.g(ue6.M0(2131742704, null), new ew9((byte) 27));
-                        alertDialog$Builder.j(ue6.M0(2131742552, null), new lyb(sycVar, (byte) 18));
+                        hdVar2.U = ue6.V(null, null, 2131742511, c.r(l.longValue(), false), cVar.q(l.longValue(), true));
+                        alertDialog$Builder.g(ue6.M0(2131742701, null), new ew9((byte) 27));
+                        alertDialog$Builder.j(ue6.M0(2131742549, null), new lyb(sycVar, (byte) 18));
                         alertDialog$Builder.o();
                         return;
                     } else {

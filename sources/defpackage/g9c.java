@@ -85,7 +85,7 @@ public final class g9c extends zy0 {
             this.Q1.setLoading(true);
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) ue6.M0(2131748525, null));
+        spannableStringBuilder.append((CharSequence) ue6.M0(2131748522, null));
         spannableStringBuilder.setSpan(new de6(null, gl.M(120.0f), 0, null), 0, spannableStringBuilder.length(), 33);
         this.T1 = spannableStringBuilder;
         this.S1 = true;

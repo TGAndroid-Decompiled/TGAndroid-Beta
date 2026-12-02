@@ -73,26 +73,26 @@ public final class ys7 extends yx0 implements kr7 {
         textView.setTypeface(gl.o());
         textView.setTextSize(1, 20.0f);
         textView.setGravity(1);
-        textView.setText(ue6.M0(2131747603, null));
+        textView.setText(ue6.M0(2131747600, null));
         textView.setPadding(gl.M(30.0f), 0, gl.M(30.0f), 0);
         i2.addView(textView, vxe.o(-1, -2));
         TextView textView2 = new TextView(context);
         cub.X(textView2, i4, null);
         textView2.setTextSize(1, 14.0f);
         textView2.setGravity(1);
-        textView2.setText(ue6.M0(2131747604, null));
+        textView2.setText(ue6.M0(2131747601, null));
         textView2.setPadding(gl.M(30.0f), gl.M(10.0f), gl.M(30.0f), gl.M(21.0f));
         i2.addView(textView2, vxe.o(-1, -2));
-        i2.addView(new b6(2131232233, context, ue6.M0(2131747607, null)), vxe.o(-1, -2));
-        i2.addView(new b6(2131232229, context, ue6.M0(2131747606, null)), vxe.o(-1, -2));
-        i2.addView(new b6(2131232115, context, ue6.M0(2131747605, null)), vxe.o(-1, -2));
+        i2.addView(new b6(2131232233, context, ue6.M0(2131747604, null)), vxe.o(-1, -2));
+        i2.addView(new b6(2131232229, context, ue6.M0(2131747603, null)), vxe.o(-1, -2));
+        i2.addView(new b6(2131232115, context, ue6.M0(2131747602, null)), vxe.o(-1, -2));
         this.N = i2;
         I(etb.h5);
         TextView textView3 = new TextView(context);
         if (z) {
-            i = 2131747601;
+            i = 2131747598;
         } else {
-            i = 2131747602;
+            i = 2131747599;
         }
         textView3.setText(ue6.M0(i, null));
         textView3.setGravity(17);

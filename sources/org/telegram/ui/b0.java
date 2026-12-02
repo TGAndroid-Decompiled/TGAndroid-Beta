@@ -88,13 +88,13 @@ public final class b0 extends tb9 {
             nqbVar.setFixedSize(12);
         } else if (i != premiumPreviewFragment.E && i != premiumPreviewFragment.F && i != premiumPreviewFragment.I) {
             if (i == premiumPreviewFragment.s) {
-                ((li5) view).setText(ue6.M0(2131746713, null));
+                ((li5) view).setText(ue6.M0(2131746710, null));
             } else if (i == premiumPreviewFragment.H) {
-                ((li5) view).setText(ue6.M0(2131745068, null));
+                ((li5) view).setText(ue6.M0(2131745065, null));
             } else if (i == premiumPreviewFragment.showAdsRow) {
                 TLRPC.UserFull Y1 = premiumPreviewFragment.getMessagesController().Y1(premiumPreviewFragment.getUserConfig().e());
                 xpb xpbVar = (xpb) view;
-                String M0 = ue6.M0(2131745070, null);
+                String M0 = ue6.M0(2131745067, null);
                 if (Y1 != null && !Y1.sponsored_enabled) {
                     z2 = false;
                 }
@@ -109,10 +109,10 @@ public final class b0 extends tb9 {
             }
             nqbVar2.setFixedSize(0);
             if (i == premiumPreviewFragment.I) {
-                nqbVar2.setText(gl.E2(gl.O2(ue6.M0(2131745069, null), -1, 0, new bj8(this, (byte) 7), null), true));
+                nqbVar2.setText(gl.E2(gl.O2(ue6.M0(2131745066, null), -1, 0, new bj8(this, (byte) 7), null), true));
             } else if (i == premiumPreviewFragment.E) {
                 if (premiumPreviewFragment.h0) {
-                    nqbVar2.setText(ue6.M0(2131746712, null));
+                    nqbVar2.setText(ue6.M0(2131746709, null));
                     return;
                 }
                 TLRPC.TL_help_premiumPromo tL_help_premiumPromo = premiumPreviewFragment.getMediaDataController().E;

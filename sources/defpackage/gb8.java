@@ -72,9 +72,9 @@ public final class gb8 extends yx0 {
         cub.X(textView, etb.G6, null);
         TextView textView2 = new TextView(context);
         if (z) {
-            i = 2131748656;
+            i = 2131748653;
         } else {
-            i = 2131748657;
+            i = 2131748654;
         }
         textView2.setText(ue6.M0(i, null));
         textView2.setTextSize(1, 14.0f);
@@ -83,7 +83,7 @@ public final class gb8 extends yx0 {
         textView2.setLineSpacing(textView2.getLineSpacingExtra(), textView2.getLineSpacingMultiplier() * 1.1f);
         TextView textView3 = new TextView(context);
         this.h1 = textView3;
-        textView3.setText(ue6.M0(2131748441, null));
+        textView3.setText(ue6.M0(2131748438, null));
         textView3.setGravity(17);
         textView3.setEllipsize(TextUtils.TruncateAt.END);
         textView3.setSingleLine(true);

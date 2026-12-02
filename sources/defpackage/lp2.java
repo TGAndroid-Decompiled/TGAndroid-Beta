@@ -148,8 +148,8 @@ public final class lp2 extends e implements y94 {
         this.c.addView(this.f, vxe.e(-1, -2, 80));
         a8b a8bVar = new a8b(getParentActivity(), null, 16, this.resourceProvider);
         this.r = a8bVar;
-        a8bVar.d.setText(ue6.M0(2131747946, null));
-        this.r.e.setText(ue6.M0(2131747945, null));
+        a8bVar.d.setText(ue6.M0(2131747943, null));
+        this.r.e.setText(ue6.M0(2131747942, null));
         this.r.setAnimateLayoutChange(true);
         this.r.setVisibility(8);
         this.c.addView(this.r, vxe.e(-2, -2, 17));

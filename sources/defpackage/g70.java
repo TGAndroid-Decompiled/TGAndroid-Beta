@@ -163,11 +163,11 @@ public final class g70 extends e implements kr7 {
         cub.h(etb.d6, null, this.f);
         u1Var.addView(this.f, vxe.o(-1, -2));
         li5 li5Var = new li5(getParentActivity());
-        li5Var.setText(ue6.M0(2131748333, null));
+        li5Var.setText(ue6.M0(2131748330, null));
         this.f.addView(li5Var);
         ?? a79Var = new a79(getParentActivity(), null);
         this.a = a79Var;
-        a79Var.c(ue6.M0(2131745079, null), false, true);
+        a79Var.c(ue6.M0(2131745076, null), false, true);
         f70 f70Var = this.a;
         f70Var.e = 0;
         this.f.addView(f70Var);
@@ -191,7 +191,7 @@ public final class g70 extends e implements kr7 {
         this.f.addView(f70Var4);
         ?? a79Var5 = new a79(getParentActivity(), null);
         this.e = a79Var5;
-        a79Var5.c(ue6.M0(2131745252, null), false, false);
+        a79Var5.c(ue6.M0(2131745249, null), false, false);
         this.e.b.setVisibility(8);
         this.f.addView(this.e);
         f70 f70Var5 = this.a;

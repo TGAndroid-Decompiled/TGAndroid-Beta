@@ -64,7 +64,7 @@ public final class rx7 {
         } else {
             j4 = j;
         }
-        return new rx7(i, 2131232870, true, 0, j4, j2, 0L, j3, 0, str, 2131742661);
+        return new rx7(i, 2131232870, true, 0, j4, j2, 0L, j3, 0, str, 2131742658);
     }
 
     public static SpannableStringBuilder f(int i, long j) {
@@ -80,31 +80,31 @@ public final class rx7 {
                 if (j2 == 0) {
                     j2 = Math.abs(j);
                 }
-                return f(2131742701, j2);
+                return f(2131742698, j2);
             case 1:
                 if (j != 0) {
                     j2 = Math.abs(j);
                 }
-                return f(2131742690, j2);
+                return f(2131742687, j2);
             case 2:
-                return f(2131742700, Math.abs(j));
+                return f(2131742697, Math.abs(j));
             case 3:
                 if (j2 != 0) {
-                    return f(2131742694, j2);
+                    return f(2131742691, j2);
                 }
-                return ue6.M0(2131742695, null);
+                return ue6.M0(2131742692, null);
             case 4:
-                return ue6.M0(2131742693, null);
+                return ue6.M0(2131742690, null);
             case 5:
-                return ue6.M0(2131742696, null);
+                return ue6.M0(2131742693, null);
             case 6:
-                return ue6.M0(2131742699, null);
+                return ue6.M0(2131742696, null);
             case 7:
-                return ue6.M0(2131742698, null);
+                return ue6.M0(2131742695, null);
             case 8:
-                return ue6.M0(2131742697, null);
+                return ue6.M0(2131742694, null);
             case 9:
-                return f(2131742692, j2);
+                return f(2131742689, j2);
             default:
                 return "";
         }
@@ -113,25 +113,25 @@ public final class rx7 {
     public final String e() {
         switch (this.a) {
             case 0:
-                return ue6.M0(2131742687, null);
-            case 1:
                 return ue6.M0(2131742684, null);
+            case 1:
+                return ue6.M0(2131742681, null);
             case 2:
-                return ue6.M0(2131742689, null);
-            case 3:
                 return ue6.M0(2131742686, null);
+            case 3:
+                return ue6.M0(2131742683, null);
             case 4:
-                return ue6.M0(2131742685, null);
+                return ue6.M0(2131742682, null);
             case 5:
-                return ue6.M0(2131742696, null);
+                return ue6.M0(2131742693, null);
             case 6:
-                return ue6.M0(2131742699, null);
+                return ue6.M0(2131742696, null);
             case 7:
-                return ue6.M0(2131742698, null);
+                return ue6.M0(2131742695, null);
             case 8:
-                return ue6.M0(2131742697, null);
+                return ue6.M0(2131742694, null);
             case 9:
-                return ue6.M0(2131742688, null);
+                return ue6.M0(2131742685, null);
             default:
                 return "";
         }

@@ -59,7 +59,7 @@ public class mw5 extends dhc implements kr7 {
         this.g2 = eVar;
         this.l2 = j;
         G();
-        this.r1.L.setHint(ue6.M0(2131745488, null));
+        this.r1.L.setHint(ue6.M0(2131745485, null));
         this.f2 = ViewConfiguration.get(context).getScaledTouchSlop();
         iw5 iw5Var = new iw5(this);
         this.M1 = iw5Var;
@@ -100,7 +100,7 @@ public class mw5 extends dhc implements kr7 {
         xr4Var.setImageResource(2131231201);
         xr4Var.setOnClickListener(new cg(this, context, j, (byte) 4));
         xr4Var.e(false, false);
-        xr4Var.setContentDescription(ue6.M0(2131747971, null));
+        xr4Var.setContentDescription(ue6.M0(2131747968, null));
         this.b.addView(xr4Var, xr4.b());
         ((ViewGroup.MarginLayoutParams) this.p1.getLayoutParams()).topMargin = gl.M(20.0f);
         ((ViewGroup.MarginLayoutParams) this.p1.getLayoutParams()).leftMargin = gl.M(4.0f);

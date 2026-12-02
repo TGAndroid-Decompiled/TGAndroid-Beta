@@ -57,7 +57,7 @@ public final class ox7 implements ohc {
             hdVar.S = M0;
             hdVar.U = gl.T2(ue6.a0(null, null, 2131749270, ue6.a0(null, null, 2131749572, c.s(longValue, false))));
             alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-            alertDialog$Builder.j(ue6.M0(2131746462, null), new fu0(longValue, uwaVar, i2, j, x36Var));
+            alertDialog$Builder.j(ue6.M0(2131746459, null), new fu0(longValue, uwaVar, i2, j, x36Var));
             alertDialog$Builder.o();
             return;
         }

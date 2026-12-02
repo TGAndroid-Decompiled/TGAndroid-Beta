@@ -117,7 +117,7 @@ public final class xyc extends FrameLayout {
                 cub.x(ne0Var, K, etb.Fi, this.a, PorterDuff.Mode.SRC_IN);
             }
             ne0Var.setImageDrawable(new co2(this.e, getContext().getResources().getDrawable(2131231836).mutate()));
-            textView.setText(ue6.M0(2131742739, null));
+            textView.setText(ue6.M0(2131742736, null));
             wycVar.c(str, z);
             imageView.setVisibility(8);
         } else {

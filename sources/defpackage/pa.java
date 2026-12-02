@@ -29,7 +29,7 @@ public final class pa extends ReplacementSpan {
     public final void a() {
         Layout.Alignment alignment;
         if (this.c == null) {
-            String M0 = ue6.M0(2131746125, null);
+            String M0 = ue6.M0(2131746122, null);
             int i = gl.q.x;
             if (ue6.a0) {
                 alignment = Layout.Alignment.ALIGN_OPPOSITE;

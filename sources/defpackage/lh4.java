@@ -248,13 +248,13 @@ public final class lh4 extends e {
             } else if ("CHATLISTS_TOO_MUCH".equals(tL_error.text)) {
                 new o76(13, eVar.getCurrentAccount(), null, eVar.getContext(), eVar).show();
             } else if ("INVITE_SLUG_EXPIRED".equals(tL_error.text)) {
-                psb.y(null, 2131747930, p31Var, null);
+                psb.y(null, 2131747927, p31Var, null);
             } else if ("FILTER_INCLUDE_TOO_MUCH".equals(tL_error.text)) {
                 new o76(4, eVar.getCurrentAccount(), null, eVar.getContext(), eVar).show();
             } else if ("DIALOG_FILTERS_TOO_MUCH".equals(tL_error.text)) {
                 new o76(3, eVar.getCurrentAccount(), null, eVar.getContext(), eVar).show();
             } else {
-                psb.y(null, 2131743524, p31Var, null);
+                psb.y(null, 2131743521, p31Var, null);
             }
         }
     }
@@ -454,7 +454,7 @@ public final class lh4 extends e {
             }
         }
         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-        alertDialog$Builder.j(ue6.M0(2131744502, null), new ah(this, bh4Var, z, (byte) 8));
+        alertDialog$Builder.j(ue6.M0(2131744499, null), new ah(this, bh4Var, z, (byte) 8));
         showDialog(hdVar);
         TextView textView = (TextView) hdVar.c(-1);
         if (textView != null) {
@@ -1074,7 +1074,7 @@ public final class lh4 extends e {
         if (this.s) {
             i2 = 2131751710;
         } else {
-            i2 = 2131745664;
+            i2 = 2131745661;
         }
         this.c = lqaVar3.C(1, ue6.M0(i2, null), null, null);
         k91 k91Var = new k91((byte) 2, context, this);
@@ -1148,7 +1148,7 @@ public final class lh4 extends e {
                     hdVar.U = ue6.M0(2131750743, null);
                     alertDialog$Builder.j(ue6.M0(2131754201, null), new ig4(this, (byte) 3));
                 }
-                alertDialog$Builder.g(ue6.M0(2131747297, null), new ig4(this, (byte) 4));
+                alertDialog$Builder.g(ue6.M0(2131747294, null), new ig4(this, (byte) 4));
                 showDialog(hdVar);
             }
             return false;

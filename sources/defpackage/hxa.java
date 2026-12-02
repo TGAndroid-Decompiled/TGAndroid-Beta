@@ -65,10 +65,10 @@ public final class hxa implements Runnable {
         }
         if (w8cVar.K1) {
             w8cVar.dismiss();
-            or7.e().k(or7.S4, 1, ue6.M0(2131743591, null));
+            or7.e().k(or7.S4, 1, ue6.M0(2131743588, null));
             return;
         }
-        psb.y(null, 2131743591, new p31((FrameLayout) w8cVar.b, w8cVar.H0), null);
+        psb.y(null, 2131743588, new p31((FrameLayout) w8cVar.b, w8cVar.H0), null);
         r8c r8cVar = w8cVar.s1.e;
         String str = w8cVar.r1;
         w8cVar.q1 = str;
@@ -113,10 +113,10 @@ public final class hxa implements Runnable {
                 } else {
                     G = ue6.G(intValue / 60, "Minutes", new Object[0]);
                 }
-                uccVar.L0(ue6.M0(2131743576, null), ue6.a0("FloodWaitTime", null, 2131750638, G));
+                uccVar.L0(ue6.M0(2131743573, null), ue6.a0("FloodWaitTime", null, 2131750638, G));
                 return;
             }
-            uccVar.L0(ue6.M0(2131743576, null), tL_error.text);
+            uccVar.L0(ue6.M0(2131743573, null), tL_error.text);
         } else {
             uccVar.D0();
         }

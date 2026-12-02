@@ -223,12 +223,12 @@ public final class ih4 extends ka {
                         if (ae2.T(M03) && !M03.megagroup) {
                             M0 = ue6.M0(2131752291, null);
                         } else {
-                            M0 = ue6.M0(2131748387, null);
+                            M0 = ue6.M0(2131748384, null);
                         }
                     } else if (ae2.T(M03) && !M03.megagroup) {
                         M0 = ue6.M0(2131752280, null);
                     } else {
-                        M0 = ue6.M0(2131748384, null);
+                        M0 = ue6.M0(2131748381, null);
                     }
                     agcVar.d(M03, null, M0, z);
                     return;

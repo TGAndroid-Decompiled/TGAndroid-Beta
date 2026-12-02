@@ -62,7 +62,7 @@ public abstract class DictationLid {
                     } else {
                         j2 = 0;
                     }
-                    DictationAsr.h.putIfAbsent("tinylid.bin", new long[]{0, Math.max(j2, 4400000L)});
+                    DictationAsr.i.putIfAbsent("tinylid.bin", new long[]{0, Math.max(j2, 4400000L)});
                     DictationAsr.o();
                 }
                 b.execute(new po3(file3, (byte) 0));

@@ -72,7 +72,7 @@ public final class x6a extends zy0 {
         editTextBoldCursor.setTextIsSelectable(false);
         editTextBoldCursor.setOnEditorActionListener(new j(this, (byte) 23));
         editTextBoldCursor.addTextChangedListener(new q6a(this));
-        editTextBoldCursor.setHint(ue6.M0(2131745475, null));
+        editTextBoldCursor.setHint(ue6.M0(2131745472, null));
         frameLayout2.addView((View) editTextBoldCursor, vxe.e(-1, -1, 119));
         frameLayout.addView(frameLayout2, vxe.d(-1, 40.0f, 23, 11.0f, 0.0f, 11.0f, 0.0f));
         ViewGroup viewGroup = this.b;
@@ -176,9 +176,9 @@ public final class x6a extends zy0 {
         int M;
         String str;
         if (ae2.V(this.O1)) {
-            i = 2131748749;
+            i = 2131748746;
         } else {
-            i = 2131748740;
+            i = 2131748737;
         }
         float M2 = gl.M(32.0f);
         o51 o51Var = this.Y1;

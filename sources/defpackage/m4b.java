@@ -352,7 +352,7 @@ public final class m4b extends b45 implements kr7 {
                 spannableStringBuilder.append((CharSequence) format2.substring(indexOf2));
                 spannableStringBuilder.setSpan(new RelativeSizeSpan(0.777f), length + 1, spannableStringBuilder.length(), 33);
             }
-            spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ue6.M0(2131744731, null));
+            spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ue6.M0(2131744728, null));
             return spannableStringBuilder;
         }
         spannableStringBuilder.append((CharSequence) ue6.H(',', "Stars", (int) j));
@@ -383,34 +383,34 @@ public final class m4b extends b45 implements kr7 {
         int i4;
         int i5;
         if (starsTransaction.stargift_drop_original_details) {
-            return ue6.M0(2131744579, null);
+            return ue6.M0(2131744576, null);
         }
         if (starsTransaction.posts_search) {
-            return ue6.M0(2131744583, null);
+            return ue6.M0(2131744580, null);
         }
         if (starsTransaction.premium_gift) {
-            return ue6.M0(2131744582, null);
+            return ue6.M0(2131744579, null);
         }
         if (starsTransaction.phonegroup_message) {
             if (starsTransaction.reaction) {
-                i5 = 2131744591;
+                i5 = 2131744588;
             } else {
-                i5 = 2131744592;
+                i5 = 2131744589;
             }
             return ue6.M0(i5, null);
         } else if (starsTransaction.paid_message) {
             return ue6.H(',', "StarsTransactionMessageFee", starsTransaction.paid_messages);
         } else {
             if (starsTransaction.floodskip) {
-                return ue6.M0(2131744606, null);
+                return ue6.M0(2131744603, null);
             }
             if (!starsTransaction.extended_media.isEmpty()) {
-                return ue6.M0(2131744851, null);
+                return ue6.M0(2131744848, null);
             }
             TL_stars.StarsAmount starsAmount = starsTransaction.amount;
             int i6 = starsTransaction.flags;
             if ((131072 & i6) == 0 && (65536 & i6) != 0) {
-                return ue6.a0(null, null, 2131744808, bc.J0(starsTransaction.starref_commission_permille));
+                return ue6.a0(null, null, 2131744805, bc.J0(starsTransaction.starref_commission_permille));
             }
             if (starsTransaction.stargift != null) {
                 if (starsTransaction.stargift_prepaid_upgrade) {
@@ -446,7 +446,7 @@ public final class m4b extends b45 implements kr7 {
             if (starsTransaction.subscription) {
                 int i7 = starsTransaction.subscription_period;
                 if (i7 == 2592000) {
-                    return ue6.M0(2131744810, null);
+                    return ue6.M0(2131744807, null);
                 }
                 if (i7 == 300) {
                     return "5-minute subscription fee";
@@ -456,17 +456,17 @@ public final class m4b extends b45 implements kr7 {
                 }
             }
             if ((i6 & 8192) != 0) {
-                return ue6.M0(2131744740, null);
+                return ue6.M0(2131744737, null);
             }
             if (starsTransaction.gift) {
-                int i8 = 2131744749;
+                int i8 = 2131744746;
                 if (starsTransaction.sent_by != null) {
                     if (rgc.D(fg7.s1(i).X1(Long.valueOf(bh3.n(starsTransaction.sent_by))))) {
-                        i8 = 2131744748;
+                        i8 = 2131744745;
                     }
                     return ue6.M0(i8, null);
                 }
-                return ue6.M0(2131744749, null);
+                return ue6.M0(2131744746, null);
             }
             String str = starsTransaction.title;
             if (str != null) {
@@ -491,19 +491,19 @@ public final class m4b extends b45 implements kr7 {
                     boolean z4 = starsTransaction.refund;
                     TL_stars.StarsAmount starsAmount2 = starsTransaction.amount;
                     if (!z4 ? !starsAmount2.negative() : !starsAmount2.positive()) {
-                        i2 = 2131744598;
+                        i2 = 2131744595;
                         return ue6.M0(i2, null);
                     }
                 }
-                i2 = 2131744568;
+                i2 = 2131744565;
                 return ue6.M0(i2, null);
             } else if (starsTransactionPeer instanceof TL_stars.TL_starsTransactionPeerPremiumBot) {
-                return ue6.M0(2131744608, null);
+                return ue6.M0(2131744605, null);
             } else {
                 if (starsTransactionPeer instanceof TL_stars.TL_starsTransactionPeerAds) {
-                    return ue6.M0(2131744609, null);
+                    return ue6.M0(2131744606, null);
                 }
-                return ue6.M0(2131744570, null);
+                return ue6.M0(2131744567, null);
             }
         }
     }
@@ -829,24 +829,24 @@ public final class m4b extends b45 implements kr7 {
         Object[] objArr = new Object[2];
         objArr[0] = format;
         objArr[i2] = format2;
-        lobVar.g(M03, ue6.a0(null, null, 2131742331, objArr), null, null);
+        lobVar.g(M03, ue6.a0(null, null, 2131742328, objArr), null, null);
         String M04 = ue6.M0(2131753592, null);
         String format3 = ue6.D0().r0().format(new Date(boost.expires * 1000));
         String format4 = ue6.D0().o0().format(new Date(boost.expires * 1000));
         Object[] objArr2 = new Object[2];
         objArr2[0] = format3;
         objArr2[i2] = format4;
-        lobVar.g(M04, ue6.a0(null, null, 2131742331, objArr2), null, null);
+        lobVar.g(M04, ue6.a0(null, null, 2131742328, objArr2), null, null);
         i3.addView(lobVar, vxe.k(16.0f, 17.0f, 16.0f, 0.0f, -1, -2));
         t96 t96Var = new t96(context, atbVar);
         cub.X(t96Var, etb.z6, atbVar);
         cub.G(t96Var, etb.Xc, atbVar);
         t96Var.setTextSize(i2, 14.0f);
-        t96Var.setText(gl.O2(ue6.M0(2131744573, null), -1, 0, new lg1(context, (byte) 17), null));
+        t96Var.setText(gl.O2(ue6.M0(2131744570, null), -1, 0, new lg1(context, (byte) 17), null));
         t96Var.setGravity(17);
         i3.addView(t96Var, vxe.k(14.0f, 15.0f, 14.0f, 7.0f, -1, -2));
         o51 o51Var = new o51(atbVar, context, true);
-        o51Var.i(ue6.M0(2131747548, null), false, true);
+        o51Var.i(ue6.M0(2131747545, null), false, true);
         o51Var.setOnClickListener(new g5(yx0VarArr, (byte) 5));
         i3.addView(o51Var, vxe.k(16.0f, 8.0f, 16.0f, 0.0f, -1, 48));
         h.N = i3;
@@ -894,7 +894,7 @@ public final class m4b extends b45 implements kr7 {
         TextView textView = new TextView(context);
         textView.setTypeface(gl.o());
         o51 o51Var = null;
-        textView.setText(ue6.M0(2131747449, null));
+        textView.setText(ue6.M0(2131747446, null));
         textView.setTextSize(1, 20.0f);
         int i3 = etb.G6;
         cub.X(textView, i3, atbVar);
@@ -902,7 +902,7 @@ public final class m4b extends b45 implements kr7 {
         final EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
         sy7 sy7Var = new sy7(context, atbVar);
         sy7Var.setForceForceUseCenter(true);
-        sy7Var.setText(ue6.M0(2131747450, null));
+        sy7Var.setText(ue6.M0(2131747447, null));
         sy7Var.setLeftPadding(gl.M(36.0f));
         cub.X(editTextBoldCursor, i3, atbVar);
         editTextBoldCursor.setCursorSize(gl.M(20.0f));
@@ -939,7 +939,7 @@ public final class m4b extends b45 implements kr7 {
         cub.X(textView2, etb.A6, null);
         sy7Var.addView(textView2, vxe.d(-2, -2.0f, 21, 0.0f, 0.0f, 14.0f, 0.0f));
         t96 t96Var = new t96(context, null);
-        t96Var.setText(gl.E2(gl.O2(ue6.M0(2131747452, null), -1, 0, new lg1(context, (byte) 18), null), true));
+        t96Var.setText(gl.E2(gl.O2(ue6.M0(2131747449, null), -1, 0, new lg1(context, (byte) 18), null), true));
         t96Var.setTextSize(1, 12.0f);
         cub.X(t96Var, etb.z6, atbVar);
         cub.G(t96Var, etb.Xc, atbVar);
@@ -947,15 +947,15 @@ public final class m4b extends b45 implements kr7 {
         final o51 i4 = psb.i(24, atbVar, context, true);
         int i5 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
         if (i5 > 0) {
-            i2 = 2131747448;
+            i2 = 2131747445;
         } else {
-            i2 = 2131747454;
+            i2 = 2131747451;
         }
         i4.i(ue6.M0(i2, null), false, true);
         linearLayout.addView(i4, vxe.o(-1, 48));
         if (i5 > 0 && z) {
             o51 i6 = psb.i(24, atbVar, context, false);
-            i6.i(ue6.M0(2131747453, null), false, false);
+            i6.i(ue6.M0(2131747450, null), false, false);
             linearLayout.addView(i6, vxe.k(0.0f, 4.0f, 0.0f, 0.0f, -1, 48));
             o51Var = i6;
         }
@@ -1108,11 +1108,11 @@ public final class m4b extends b45 implements kr7 {
         }
         arrayList.add(hdc.D(null));
         if (getMessagesController().l4.L2.f) {
-            arrayList.add(xb.i(-4, getThemedColor(etb.lk), ha2.b0(ue6.M0(2131743411, null)), ue6.M0(2131743412, null)));
+            arrayList.add(xb.i(-4, getThemedColor(etb.lk), ha2.b0(ue6.M0(2131743408, null)), ue6.M0(2131743409, null)));
             arrayList.add(hdc.D(null));
         }
         if (v.e && !v.v.isEmpty()) {
-            pp1.o(2131744850, null, arrayList);
+            pp1.o(2131744847, null, arrayList);
             for (int i2 = 0; i2 < v.v.size(); i2++) {
                 int i3 = e4b.b;
                 hdc L = hdc.L(e4b.class);
@@ -1122,7 +1122,7 @@ public final class m4b extends b45 implements kr7 {
             if (v.x) {
                 arrayList.add(hdc.q(arrayList.size(), 33));
             } else if (!v.y) {
-                hdc c = hdc.c(-3, 2131230874, ue6.M0(2131744849, null));
+                hdc c = hdc.c(-3, 2131230874, ue6.M0(2131744846, null));
                 c.r = true;
                 arrayList.add(c);
             }
@@ -1167,11 +1167,11 @@ public final class m4b extends b45 implements kr7 {
     public final void Q0(hdc hdcVar, Boolean bool, String str) {
         if (getParentActivity() != null) {
             if (bool.booleanValue()) {
-                p31.b0(this).I(2131624223, ue6.M0(2131744806, null), gl.T2(ue6.G((int) hdcVar.C, "StarsAcquiredInfo", new Object[0]))).j();
+                p31.b0(this).I(2131624223, ue6.M0(2131744803, null), gl.T2(ue6.G((int) hdcVar.C, "StarsAcquiredInfo", new Object[0]))).j();
                 this.i0.c(true);
                 j2b.v(this.currentAccount, false).Q(true);
             } else if (str != null) {
-                p31.b0(this).Q(2131624012, 36, ue6.a0(null, null, 2131743523, str)).j();
+                p31.b0(this).Q(2131624012, 36, ue6.a0(null, null, 2131743520, str)).j();
             }
         }
     }
@@ -1257,7 +1257,7 @@ public final class m4b extends b45 implements kr7 {
         wu4Var.b();
         this.T.setStarParticlesView(this.e);
         this.S.addView(this.T, vxe.d(190, 190.0f, 17, 0.0f, 12.0f, 0.0f, 24.0f));
-        j0(ue6.M0(2131743858, null), gl.E2(gl.O2(ue6.M0(2131743855, null), -1, 0, new lg1(context, (byte) 15), null), true), this.S, null);
+        j0(ue6.M0(2131743855, null), gl.E2(gl.O2(ue6.M0(2131743852, null), -1, 0, new lg1(context, (byte) 15), null), true), this.S, null);
         this.c.setOverScrollMode(2);
         fd3 fd3Var = new fd3();
         fd3Var.m = false;
@@ -1294,7 +1294,7 @@ public final class m4b extends b45 implements kr7 {
         this.m0 = textView;
         textView.setTextSize(1, 14.0f);
         this.m0.setGravity(17);
-        this.m0.setText(ue6.M0(2131742338, null));
+        this.m0.setText(ue6.M0(2131742335, null));
         cub.X(this.m0, etb.z6, this.resourceProvider);
         this.j0.addView(this.m0, vxe.d(-1, -2.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
         FrameLayout frameLayout3 = new FrameLayout(getParentActivity());
@@ -1336,7 +1336,7 @@ public final class m4b extends b45 implements kr7 {
         o51Var2.f();
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("x  ");
         spannableStringBuilder.setSpan(new zn2(2131231984, 2), 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) ue6.M0(2131744612, null));
+        spannableStringBuilder.append((CharSequence) ue6.M0(2131744609, null));
         this.r0.i(spannableStringBuilder, false, true);
         this.r0.setOnClickListener(new View.OnClickListener(this) {
             public final m4b b;
@@ -1366,7 +1366,7 @@ public final class m4b extends b45 implements kr7 {
         o51Var3.f();
         SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("x  ");
         spannableStringBuilder2.setSpan(new zn2(2131231980, 2), 0, 1, 33);
-        spannableStringBuilder2.append((CharSequence) ue6.M0(2131744669, null));
+        spannableStringBuilder2.append((CharSequence) ue6.M0(2131744666, null));
         this.n0.i(spannableStringBuilder2, false, true);
         this.n0.setOnClickListener(new View.OnClickListener(this) {
             public final m4b b;
@@ -1397,7 +1397,7 @@ public final class m4b extends b45 implements kr7 {
         SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder();
         spannableStringBuilder3.append((CharSequence) "G  ");
         spannableStringBuilder3.setSpan(new zn2(2131231898, 0), 0, 1, 33);
-        spannableStringBuilder3.append((CharSequence) ue6.M0(2131743856, null));
+        spannableStringBuilder3.append((CharSequence) ue6.M0(2131743853, null));
         this.s0.i(spannableStringBuilder3, false, true);
         this.s0.setOnClickListener(new View.OnClickListener(this) {
             public final m4b b;
@@ -1644,9 +1644,9 @@ public final class m4b extends b45 implements kr7 {
         this.l0.setText(spannableStringBuilder);
         o51 o51Var = this.p0;
         if (v.m().amount > 0) {
-            i = 2131744797;
+            i = 2131744794;
         } else {
-            i = 2131744798;
+            i = 2131744795;
         }
         o51Var.i(ue6.M0(i, null), true, true);
         TLRPC.TL_payments_starsRevenueStats h = wt0.g(this.currentAccount).h(getUserConfig().e(), false);

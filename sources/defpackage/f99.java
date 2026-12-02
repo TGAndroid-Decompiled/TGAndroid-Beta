@@ -34,7 +34,7 @@ public final class f99 extends e implements kr7 {
     @Override
     public final View createView(Context context) {
         setHasOwnBackground(true);
-        this.simpleActionBar.setTitle(ue6.M0(2131746104, null));
+        this.simpleActionBar.setTitle(ue6.M0(2131746101, null));
         this.simpleActionBar.setBackButtonImage(2131231246);
         this.simpleActionBar.setActionBarMenuOnItemClick(new ms8(this, (byte) 7));
         FrameLayout frameLayout = new FrameLayout(context);

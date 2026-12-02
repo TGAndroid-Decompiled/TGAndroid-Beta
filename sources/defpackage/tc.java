@@ -58,7 +58,7 @@ public final class tc implements Runnable {
                 hdVar.dismiss();
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    h31 Q = p31.b0(S).Q(2131624012, 36, ue6.M0(2131748298, null));
+                    h31 Q = p31.b0(S).Q(2131624012, 36, ue6.M0(2131748295, null));
                     Q.u = true;
                     Q.j();
                     return;

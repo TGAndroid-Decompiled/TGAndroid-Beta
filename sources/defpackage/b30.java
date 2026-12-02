@@ -95,11 +95,11 @@ public final class b30 implements DialogInterface.OnClickListener {
                 l58 l58Var = (l58) obj;
                 if (i == 0) {
                     l58Var.x = "male";
-                    l58Var.Z[4].setText(ue6.M0(2131747225, null));
+                    l58Var.Z[4].setText(ue6.M0(2131747222, null));
                     return;
                 } else if (i == 1) {
                     l58Var.x = "female";
-                    l58Var.Z[4].setText(ue6.M0(2131747286, null));
+                    l58Var.Z[4].setText(ue6.M0(2131747283, null));
                     return;
                 } else {
                     return;

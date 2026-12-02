@@ -328,7 +328,7 @@ public class u9b extends yx0 implements kr7 {
         int i4 = etb.Ej;
         cub.R(r7Var2, etb.f0(etb.v0(i4, this.H0), 1, -1), null, cub.M(i4), this.H0);
         this.b.addView(this.n1, vxe.d(40, 40.0f, 53, 0.0f, 5.0f, 5.0f, 0.0f));
-        this.n1.e(1, 2131232371, ue6.M0(2131744493, null));
+        this.n1.e(1, 2131232371, ue6.M0(2131744490, null));
         this.n1.e(2, 2131232211, ue6.M0(2131751719, null));
         this.n1.setOnClickListener(new e9b(this, (byte) 1));
         this.n1.setDelegate(new f9b(this));
@@ -724,7 +724,7 @@ public class u9b extends yx0 implements kr7 {
                             this.q1.setVisibility(0);
                             this.p1.setBackground(null);
                             J0(null, null, -1);
-                            this.q1.b(ue6.M0(2131743510, null), new e9b(this, (byte) 8), false);
+                            this.q1.b(ue6.M0(2131743507, null), new e9b(this, (byte) 8), false);
                             return;
                         }
                     }
@@ -756,16 +756,16 @@ public class u9b extends yx0 implements kr7 {
                 boolean z4 = hg5Var.a;
                 if (z3) {
                     if (z4) {
-                        i6 = 2131746027;
+                        i6 = 2131746024;
                     } else {
-                        i6 = 2131745262;
+                        i6 = 2131745259;
                     }
                     M0 = ue6.M0(i6, null);
                 } else {
                     if (z4) {
-                        i3 = 2131746026;
+                        i3 = 2131746023;
                     } else {
-                        i3 = 2131745261;
+                        i3 = 2131745258;
                     }
                     M0 = ue6.M0(i3, null);
                 }
@@ -956,7 +956,7 @@ public class u9b extends yx0 implements kr7 {
             this.t1.setVisibility(0);
             this.u1.setVisibility(0);
         } else if (this.R1 != null && ((tL_messages_stickerSet = this.I1) == null || !tL_messages_stickerSet.set.masks)) {
-            this.t1.setText(ue6.M0(2131745307, null));
+            this.t1.setText(ue6.M0(2131745304, null));
             float f2 = min;
             this.v1.setLayoutParams(vxe.d(min, f2, 17, 0.0f, 0.0f, 0.0f, 30.0f));
             this.w1.setLayoutParams(vxe.d(min, f2, 17, 0.0f, 0.0f, 0.0f, 30.0f));

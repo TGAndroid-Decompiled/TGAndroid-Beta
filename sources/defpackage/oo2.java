@@ -50,7 +50,7 @@ public final class oo2 implements ohc {
                             }
                             M0 = ue6.G(i, "Chats", new Object[0]);
                         } else {
-                            M0 = ue6.M0(2131748525, null);
+                            M0 = ue6.M0(2131748522, null);
                         }
                         x.n = M0;
                         arrayList.add(x);

@@ -96,7 +96,7 @@ public final class iu7 extends e implements f42, kr7 {
             str = str.substring(0, lastIndexOf);
         }
         if (TextUtils.isEmpty(str) && document != null) {
-            return ue6.a0("SoundNameEmpty", null, 2131744996, ue6.u(document.date, true));
+            return ue6.a0("SoundNameEmpty", null, 2131744993, ue6.u(document.date, true));
         }
         return str;
     }
@@ -126,15 +126,15 @@ public final class iu7 extends e implements f42, kr7 {
         if (this.L == 0) {
             int i = this.M;
             if (i == 1) {
-                this.simpleActionBar.setTitle(ue6.M0(2131747585, null));
+                this.simpleActionBar.setTitle(ue6.M0(2131747582, null));
             } else if (i == 0) {
-                this.simpleActionBar.setTitle(ue6.M0(2131747586, null));
-            } else if (i == 2) {
-                this.simpleActionBar.setTitle(ue6.M0(2131747587, null));
-            } else if (i == 3) {
                 this.simpleActionBar.setTitle(ue6.M0(2131747583, null));
-            } else if (i == 5 || i == 4) {
+            } else if (i == 2) {
                 this.simpleActionBar.setTitle(ue6.M0(2131747584, null));
+            } else if (i == 3) {
+                this.simpleActionBar.setTitle(ue6.M0(2131747580, null));
+            } else if (i == 5 || i == 4) {
+                this.simpleActionBar.setTitle(ue6.M0(2131747581, null));
             }
         } else {
             this.K = new g92(context, null, false, this.f);
@@ -155,12 +155,12 @@ public final class iu7 extends e implements f42, kr7 {
                     this.simpleActionBar.setTitle(pw2.m(0, X1.first_name, X1.last_name));
                 }
             }
-            this.simpleActionBar.setSubtitle(ue6.M0(2131747588, null));
+            this.simpleActionBar.setSubtitle(ue6.M0(2131747585, null));
             gl.C2(this.K.e);
             this.simpleActionBar.addView(this.K.e, vxe.d(42, 42.0f, 5, 0.0f, 0.0f, 8.0f, 0.0f));
         }
         rqa A = this.simpleActionBar.A();
-        A.c(2, 2131232173, gl.M(54.0f), ue6.M0(2131745177, null));
+        A.c(2, 2131232173, gl.M(54.0f), ue6.M0(2131745174, null));
         A.c(1, 2131232116, gl.M(54.0f), ue6.M0(2131751555, null));
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
@@ -209,7 +209,7 @@ public final class iu7 extends e implements f42, kr7 {
         int i4 = this.G;
         this.G = i4 + 1;
         obj2.c = i4;
-        obj2.f = ue6.M0(2131747872, null);
+        obj2.f = ue6.M0(2131747869, null);
         this.b.add(obj2);
         ?? obj3 = new Object();
         int i5 = this.G;

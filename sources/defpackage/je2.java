@@ -37,7 +37,7 @@ public final class je2 extends FrameLayout implements xsb {
         era eraVar3 = new era(context);
         this.e = eraVar3;
         eraVar3.setTextSize(14);
-        eraVar3.l(ue6.M0(2131743915, null), false);
+        eraVar3.l(ue6.M0(2131743912, null), false);
         eraVar3.setAlpha(0.0f);
         addView(eraVar3, vxe.d(-1, 18.0f, 51, 52.0f, 24.0f, 0.0f, 0.0f));
         ie2 ie2Var = new ie2(this, context, new mua());

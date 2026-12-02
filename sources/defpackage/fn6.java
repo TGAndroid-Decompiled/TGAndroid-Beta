@@ -158,7 +158,7 @@ public final class fn6 extends FrameLayout {
             int i6 = tL_chatInviteExported.subscription_pricing.period;
             TextView textView2 = this.h;
             if (i6 == 2592000) {
-                textView2.setText(ue6.M0(2131744703, null));
+                textView2.setText(ue6.M0(2131744700, null));
             } else if (i6 == 300) {
                 textView2.setText("per 5 minutes");
             } else if (i6 == 60) {
@@ -200,12 +200,12 @@ public final class fn6 extends FrameLayout {
             }
         }
         int i7 = tL_chatInviteExported.usage;
-        int i8 = 2131747908;
+        int i8 = 2131747905;
         if (i7 == 0 && tL_chatInviteExported.usage_limit == 0 && tL_chatInviteExported.requested == 0) {
             if (tL_chatInviteExported.subscription_pricing != null) {
-                i5 = 2131747906;
+                i5 = 2131747903;
             } else {
-                i5 = 2131747908;
+                i5 = 2131747905;
             }
             str = ue6.M0(i5, null);
         } else {
@@ -233,7 +233,7 @@ public final class fn6 extends FrameLayout {
             uq3 uq3Var = new uq3();
             uq3Var.b = gl.M(1.5f);
             spannableStringBuilder2.append((CharSequence) "  .  ").setSpan(uq3Var, spannableStringBuilder2.length() - 3, spannableStringBuilder2.length() - 2, 0);
-            spannableStringBuilder2.append((CharSequence) ue6.M0(2131747038, null));
+            spannableStringBuilder2.append((CharSequence) ue6.M0(2131747035, null));
         } else if (!tL_chatInviteExported.expired && !tL_chatInviteExported.revoked) {
             if (tL_chatInviteExported.expire_date > 0) {
                 uq3 uq3Var2 = new uq3();
@@ -257,7 +257,7 @@ public final class fn6 extends FrameLayout {
         } else {
             if (tL_chatInviteExported.revoked && tL_chatInviteExported.usage == 0) {
                 if (tL_chatInviteExported.subscription_pricing != null) {
-                    i8 = 2131747906;
+                    i8 = 2131747903;
                 }
                 String M0 = ue6.M0(i8, null);
                 spannableStringBuilder2.clear();
@@ -268,10 +268,10 @@ public final class fn6 extends FrameLayout {
             spannableStringBuilder2.append((CharSequence) "  .  ").setSpan(uq3Var3, spannableStringBuilder2.length() - 3, spannableStringBuilder2.length() - 2, 0);
             boolean z = tL_chatInviteExported.revoked;
             if (!z && (i4 = tL_chatInviteExported.usage_limit) > 0 && tL_chatInviteExported.usage >= i4) {
-                spannableStringBuilder2.append((CharSequence) ue6.M0(2131748646, null));
+                spannableStringBuilder2.append((CharSequence) ue6.M0(2131748643, null));
             } else {
                 if (z) {
-                    i3 = 2131745732;
+                    i3 = 2131745729;
                 } else {
                     i3 = 2131750833;
                 }

@@ -20,7 +20,7 @@ public final class bb4 extends ViewGroup implements kr7 {
         setWillNotDraw(false);
         TextView textView = new TextView(context);
         this.b = textView;
-        textView.setText(ue6.M0(2131747981, null));
+        textView.setText(ue6.M0(2131747978, null));
         textView.setTextSize(13.0f);
         textView.setTypeface(gl.o());
         textView.setIncludeFontPadding(false);

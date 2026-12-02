@@ -34,9 +34,9 @@ public final class cna extends FrameLayout implements xsb {
         o51 o51Var = new o51(atbVar, context, true);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         if (z) {
-            i2 = 2131748075;
+            i2 = 2131748072;
         } else {
-            i2 = 2131748073;
+            i2 = 2131748070;
         }
         spannableStringBuilder.append((CharSequence) ue6.M0(i2, null));
         spannableStringBuilder.append((CharSequence) " ");
@@ -54,9 +54,9 @@ public final class cna extends FrameLayout implements xsb {
         cub.G(t96Var, etb.n6, atbVar);
         t96Var.setLineSpacing(gl.M(3.0f), 1.0f);
         if (z) {
-            i3 = 2131748074;
+            i3 = 2131748071;
         } else {
-            i3 = 2131748072;
+            i3 = 2131748069;
         }
         SpannableStringBuilder O2 = gl.O2(ue6.M0(i3, null), -1, 2, new n0a(n0aVar, (byte) 29), null);
         SpannableString spannableString2 = new SpannableString(String.valueOf(fg7.s1(i).l4.a2.f()));

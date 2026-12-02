@@ -13,7 +13,7 @@ public final class rd8 implements mc8 {
         TLRPC.Chat chat;
         ud8 ud8Var = (ud8) this.a.e;
         if (ud8Var.J && (ov1Var = ud8Var.V) != null && (chat = ov1Var.e) != null && !ae2.N(chat) && chat.slowmode_enabled && ud8Var.X != 2) {
-            ij.r0(ud8Var, ue6.M0(2131745028, null), ue6.M0(2131745021, null), null);
+            ij.r0(ud8Var, ue6.M0(2131745025, null), ue6.M0(2131745018, null), null);
             if (ud8Var.X == 1) {
                 ud8Var.X = (byte) 2;
             }

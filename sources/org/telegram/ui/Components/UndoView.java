@@ -140,7 +140,7 @@ public class UndoView extends FrameLayout implements xsb {
         TextView textView2 = new TextView(context);
         this.d = textView2;
         et2.s(textView2, 1, 14.0f);
-        zo8.x(textView2, i2, atbVar, null, 2131743530);
+        zo8.x(textView2, i2, atbVar, null, 2131743527);
         linearLayout.addView(textView2, vxe.t(-2, -2, 19, 6, 4, 8, 4));
         this.G = new RectF(gl.M(15.0f), gl.M(15.0f), gl.M(33.0f), gl.M(33.0f));
         Paint paint = new Paint(1);

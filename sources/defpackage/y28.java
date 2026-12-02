@@ -69,9 +69,9 @@ public final class y28 extends d6 {
                             intent.setType("text/plain");
                             intent.putExtra("android.intent.extra.TEXT", sb.toString());
                             if (arrayList.size() > 1) {
-                                i3 = 2131745175;
+                                i3 = 2131745172;
                             } else {
-                                i3 = 2131745176;
+                                i3 = 2131745173;
                             }
                             Intent createChooser = Intent.createChooser(intent, ue6.M0(i3, null));
                             createChooser.setFlags(268435456);

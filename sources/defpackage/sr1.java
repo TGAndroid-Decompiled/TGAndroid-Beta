@@ -71,7 +71,7 @@ public final class sr1 extends f57 {
             } else {
                 String str2 = adapter.r0;
                 if (str2 != null && str2.equals("gif")) {
-                    str = ue6.M0(2131745482, null);
+                    str = ue6.M0(2131745479, null);
                 } else {
                     str = null;
                 }
@@ -100,8 +100,8 @@ public final class sr1 extends f57 {
                 String M0 = ue6.M0(2131689472, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                hdVar.U = ue6.M0(2131745412, null);
-                alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                hdVar.U = ue6.M0(2131745409, null);
+                alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                 ov1Var.showDialog(hdVar);
                 e1.edit().putBoolean("secretbot", true).commit();
             }

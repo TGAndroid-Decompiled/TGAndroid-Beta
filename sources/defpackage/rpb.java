@@ -22,7 +22,7 @@ public final class rpb implements ed {
                 return;
             case 1:
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(tpbVar.getContext());
-                String M0 = ue6.M0(2131743621, null);
+                String M0 = ue6.M0(2131743618, null);
                 hd hdVar2 = alertDialog$Builder.a;
                 hdVar2.U = M0;
                 hdVar2.S = ue6.M0(2131689472, null);

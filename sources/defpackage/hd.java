@@ -1141,12 +1141,12 @@ public class hd extends Dialog implements Drawable.Callback, kr7 {
     public final void p() {
         if (this.j0 && this.L == null) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.S0, getContext());
-            String M0 = ue6.M0(2131744479, null);
+            String M0 = ue6.M0(2131744476, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = ue6.M0(2131744480, null);
-            alertDialog$Builder.j(ue6.M0(2131742855, null), null);
-            alertDialog$Builder.g(ue6.M0(2131744488, null), new m0(this, (byte) 8));
+            hdVar.U = ue6.M0(2131744477, null);
+            alertDialog$Builder.j(ue6.M0(2131742852, null), null);
+            alertDialog$Builder.g(ue6.M0(2131744485, null), new m0(this, (byte) 8));
             alertDialog$Builder.i(new o1(this, (byte) 1));
             try {
                 this.L = alertDialog$Builder.o();

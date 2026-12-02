@@ -22,7 +22,7 @@ public final class p5 extends zy0 {
         this.j1.setOverScrollMode(2);
         o51 o51Var = new o51(atbVar, context, true);
         o51Var.setOnClickListener(new k1(this, (byte) 2));
-        o51Var.i(ue6.M0(2131747548, null), false, true);
+        o51Var.i(ue6.M0(2131747545, null), false, true);
         FrameLayout.LayoutParams d = vxe.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f);
         int i = d.leftMargin;
         int i2 = this.s0;

@@ -96,7 +96,7 @@ public final class cg1 implements sc2 {
             if (characterStyle instanceof kdc) {
                 ((kdc) characterStyle).a();
                 if (gl.D3()) {
-                    Toast.makeText(kg1Var.getParentActivity(), ue6.M0(2131743837, null), 0).show();
+                    Toast.makeText(kg1Var.getParentActivity(), ue6.M0(2131743834, null), 0).show();
                 }
             } else if (characterStyle instanceof odc) {
                 Long A = Utilities.A(((odc) characterStyle).getURL());
@@ -128,7 +128,7 @@ public final class cg1 implements sc2 {
                     yx0 i = zo8.i(kg1Var.getParentActivity(), false, 1, null);
                     i.O = url2;
                     i.P = false;
-                    CharSequence[] charSequenceArr = {ue6.M0(2131747534, null), ue6.M0(2131751724, null)};
+                    CharSequence[] charSequenceArr = {ue6.M0(2131747531, null), ue6.M0(2131751724, null)};
                     nh nhVar = new nh(this, url2, (byte) 2);
                     i.L = charSequenceArr;
                     i.K = nhVar;
@@ -137,11 +137,11 @@ public final class cg1 implements sc2 {
                     String url3 = ((ndc) characterStyle).getURL();
                     if (!y01.h(url3)) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(kg1Var.getParentActivity());
-                        String M02 = ue6.M0(2131747496, null);
+                        String M02 = ue6.M0(2131747493, null);
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.S = M02;
-                        hdVar.U = ue6.a0(null, null, 2131747499, url3);
-                        alertDialog$Builder.j(ue6.M0(2131747534, null), new t01(kg1Var, url3, (byte) 6));
+                        hdVar.U = ue6.a0(null, null, 2131747496, url3);
+                        alertDialog$Builder.j(ue6.M0(2131747531, null), new t01(kg1Var, url3, (byte) 6));
                         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                         kg1Var.showDialog(hdVar);
                         return;

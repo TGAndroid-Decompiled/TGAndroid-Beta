@@ -158,9 +158,9 @@ public final class sg1 implements Runnable {
                     o42Var.T = false;
                     c42 c42Var = p42Var.a0;
                     if (tL_error != null) {
-                        c42Var.d.setText(ue6.M0(2131745518, null));
+                        c42Var.d.setText(ue6.M0(2131745515, null));
                         c42Var.e.setVisibility(0);
-                        c42Var.e.setText(ue6.M0(2131745525, null));
+                        c42Var.e.setText(ue6.M0(2131745522, null));
                         c42Var.e(false, true);
                         return;
                     }
@@ -214,15 +214,15 @@ public final class sg1 implements Runnable {
                         if (TextUtils.isEmpty(o42Var.L) && this.f == 0 && j == 0) {
                             sua suaVar = c42Var.d;
                             t96 t96Var = c42Var.e;
-                            suaVar.setText(ue6.M0(2131745519, null));
+                            suaVar.setText(ue6.M0(2131745516, null));
                             t96Var.setVisibility(0);
-                            t96Var.setText(ue6.M0(2131745524, null));
+                            t96Var.setText(ue6.M0(2131745521, null));
                         } else {
                             sua suaVar2 = c42Var.d;
                             t96 t96Var2 = c42Var.e;
-                            suaVar2.setText(ue6.M0(2131745518, null));
+                            suaVar2.setText(ue6.M0(2131745515, null));
                             t96Var2.setVisibility(0);
-                            t96Var2.setText(ue6.M0(2131745525, null));
+                            t96Var2.setText(ue6.M0(2131745522, null));
                         }
                     }
                     if (!z3) {
@@ -230,7 +230,7 @@ public final class sg1 implements Runnable {
                         if (arrayList5 != null) {
                             arrayList9.addAll(arrayList5);
                         }
-                        if (str.length() >= 3 && (ue6.M0(2131745619, null).toLowerCase().startsWith(str) || "saved messages".startsWith(str))) {
+                        if (str.length() >= 3 && (ue6.M0(2131745616, null).toLowerCase().startsWith(str) || "saved messages".startsWith(str))) {
                             int i8 = 0;
                             while (true) {
                                 if (i8 < arrayList9.size()) {

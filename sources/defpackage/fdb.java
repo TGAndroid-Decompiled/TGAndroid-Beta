@@ -23,7 +23,7 @@ public final class fdb {
         textPaint.setTextSize(gl.M(14.0f));
         textPaint.setColor(-1);
         textPaint.setShadowLayer(gl.M(3.0f), 0.0f, gl.M(1.0f), 805306368);
-        StaticLayout staticLayout = new StaticLayout(ue6.M0(2131744124, null), textPaint, gl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        StaticLayout staticLayout = new StaticLayout(ue6.M0(2131744121, null), textPaint, gl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
         this.d = staticLayout;
         if (staticLayout.getLineCount() > 0) {
             f = staticLayout.getLineLeft(0);

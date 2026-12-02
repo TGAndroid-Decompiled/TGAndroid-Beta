@@ -485,7 +485,7 @@ public final class m05 extends zy0 implements kr7 {
                         dismiss();
                         e S = LaunchActivity.S();
                         if (S != null) {
-                            m00.v(ue6.a0(null, null, 2131743387, bh3.s(j)), p31.b0(S), 2131624012, 36);
+                            m00.v(ue6.a0(null, null, 2131743384, bh3.s(j)), p31.b0(S), 2131624012, 36);
                             return;
                         }
                         return;
@@ -549,7 +549,7 @@ public final class m05 extends zy0 implements kr7 {
         if (disallowedGiftsSettings != null && disallowedGiftsSettings.disallow_premium_gifts && disallowedGiftsSettings.disallow_unique_stargifts && disallowedGiftsSettings.disallow_limited_stargifts && disallowedGiftsSettings.disallow_unlimited_stargifts) {
             e S = LaunchActivity.S();
             if (S != null) {
-                m00.v(ue6.a0(null, null, 2131743387, bh3.s(this.S1)), p31.b0(S), 2131624012, 36);
+                m00.v(ue6.a0(null, null, 2131743384, bh3.s(this.S1)), p31.b0(S), 2131624012, 36);
                 return;
             }
             return;

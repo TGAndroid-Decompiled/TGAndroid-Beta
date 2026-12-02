@@ -74,7 +74,7 @@ public final class m9 implements Runnable {
                 y01.u(activity, "https://promote.telegram.org/guidelines");
                 return;
             default:
-                y01.u(activity, ue6.M0(2131744613, null));
+                y01.u(activity, ue6.M0(2131744610, null));
                 return;
         }
     }

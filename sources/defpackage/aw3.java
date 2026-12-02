@@ -33,7 +33,7 @@ public final class aw3 extends FrameLayout {
         LinearLayout i2 = nm9.i(context, 1);
         addView(i2, vxe.e(-2, -2, 17));
         rl1 rl1Var = new rl1(context);
-        rl1Var.setCustomText(ue6.M0(2131742417, null));
+        rl1Var.setCustomText(ue6.M0(2131742414, null));
         i2.addView(rl1Var, vxe.t(-2, -2, 17, 0, 0, 0, 4));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);

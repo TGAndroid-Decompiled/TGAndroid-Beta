@@ -295,7 +295,7 @@ public final class wp6 implements aq6, lx, ru2, s27, ed, rf7, jb9, xe3, nz2, Nat
                 iArr[2] = 0;
                 iArr[1] = 0;
                 iArr[0] = 0;
-                ((EditTextBoldCursor) obj).setText(ue6.M0(2131747211, null));
+                ((EditTextBoldCursor) obj).setText(ue6.M0(2131747208, null));
                 return;
             case 15:
                 ((l58) obj2).u1((TLRPC.TL_auth_passwordRecovery) obj);

@@ -546,7 +546,7 @@ public abstract class y16 extends xra implements xz7, m54, tz7, vra, kr7 {
         textView.setTextColor(-1);
         textView.setTypeface(gl.o());
         textView.setTextSize(1, 16.0f);
-        textView.setText(ue6.M0(2131746984, null));
+        textView.setText(ue6.M0(2131746981, null));
         linearLayout.addView(nf4.k(context, 2131232552), vxe.t(24, 24, 16, 0, 0, 8, 0));
         linearLayout.addView(textView, vxe.r(-2, -2, 16));
         linearLayout.setAlpha(0.0f);
@@ -556,7 +556,7 @@ public abstract class y16 extends xra implements xz7, m54, tz7, vra, kr7 {
         this.o1 = textView2;
         textView2.setBackground(etb.f0(822083583, 7, -1));
         textView2.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
-        textView2.setText(ue6.M0(2131746996, null));
+        textView2.setText(ue6.M0(2131746993, null));
         textView2.setGravity(16);
         textView2.setTextColor(-1);
         textView2.setTypeface(gl.o());
@@ -906,7 +906,7 @@ public abstract class y16 extends xra implements xz7, m54, tz7, vra, kr7 {
         this.S0.addView(this.V0, vxe.d(-1, 40.0f, 80, 52.0f, 0.0f, 52.0f, 0.0f));
         TextView textView = new TextView(context);
         this.g1 = textView;
-        textView.setText(ue6.M0(2131746994, null).toUpperCase());
+        textView.setText(ue6.M0(2131746991, null).toUpperCase());
         TextView textView2 = this.g1;
         int i = etb.i6;
         z06 z06Var = this.G1;
@@ -921,7 +921,7 @@ public abstract class y16 extends xra implements xz7, m54, tz7, vra, kr7 {
         this.V0.addView(this.g1, vxe.l(1.0f, 0, -2));
         TextView textView3 = new TextView(context);
         this.h1 = textView3;
-        textView3.setText(ue6.M0(2131746993, null).toUpperCase());
+        textView3.setText(ue6.M0(2131746990, null).toUpperCase());
         cub.R(this.h1, etb.f0(etb.v0(i, z06Var), 7, -1), null, cub.M(i), z06Var);
         this.h1.setPadding(0, gl.M(8.0f), 0, gl.M(8.0f));
         this.h1.setOnClickListener(new y06(this, (byte) 1));
@@ -934,7 +934,7 @@ public abstract class y16 extends xra implements xz7, m54, tz7, vra, kr7 {
         this.V0.addView(this.h1, vxe.l(1.0f, 0, -2));
         TextView textView4 = new TextView(context);
         this.i1 = textView4;
-        textView4.setText(ue6.M0(2131746992, null).toUpperCase());
+        textView4.setText(ue6.M0(2131746989, null).toUpperCase());
         cub.R(this.i1, etb.f0(etb.v0(i, z06Var), 7, -1), null, cub.M(i), z06Var);
         this.i1.setPadding(0, gl.M(8.0f), 0, gl.M(8.0f));
         this.i1.setTextColor(-1);
@@ -1062,7 +1062,7 @@ public abstract class y16 extends xra implements xz7, m54, tz7, vra, kr7 {
         this.M0.h();
         this.P0.setVisibility(8);
         this.O0.setVisibility(8);
-        this.w0.postRunnable(new on3((byte) 20));
+        this.w0.postRunnable(new nn3((byte) 20));
     }
 
     @Override

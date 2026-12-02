@@ -36,7 +36,7 @@ public final class un2 extends LinearLayout {
         TextView textView = new TextView(context);
         textView.setTextColor(-1711276033);
         textView.setTextSize(1, 16.0f);
-        textView.setText(ue6.M0(2131747382, null).toUpperCase());
+        textView.setText(ue6.M0(2131747379, null).toUpperCase());
         textView.setTypeface(gl.o());
         linearLayout.addView(textView, vxe.k(0.0f, 0.0f, 8.0f, 0.0f, -2, -2));
         EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);

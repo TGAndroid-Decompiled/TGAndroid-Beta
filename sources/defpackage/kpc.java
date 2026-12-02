@@ -58,7 +58,7 @@ public final class kpc extends AnimatorListenerAdapter {
                 vpcVar.S.setVisibility(8);
                 return;
             case 5:
-                vpcVar.F.setText(ue6.M0(2131743132, null));
+                vpcVar.F.setText(ue6.M0(2131743129, null));
                 vpcVar.F.animate().alpha(1.0f).setDuration(70L).setListener(null).start();
                 return;
             case 6:

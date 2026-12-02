@@ -1399,7 +1399,7 @@ public final class dn2 implements y94, n19, xm5, m19, tr2, o3a, ljb {
             by9Var.e(false, isAttachedToWindow);
             gl.U3(by9Var3, false, 0.8f, true, isAttachedToWindow);
         } else {
-            by9Var3.c(ue6.a0("UpToFileSize", null, 2131743468, gl.j0(j, true, false)), false, true);
+            by9Var3.c(ue6.a0("UpToFileSize", null, 2131743465, gl.j0(j, true, false)), false, true);
             by9Var2.e(false, isAttachedToWindow);
             by9Var3.e(true, isAttachedToWindow);
             by9Var.e(false, isAttachedToWindow);

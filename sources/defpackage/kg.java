@@ -95,13 +95,13 @@ public final class kg implements Runnable {
                             textView.setText(ue6.M0(i, null));
                             return;
                         } else if (chat.monoforum) {
-                            textView.setText(ue6.M0(2131748741, null));
+                            textView.setText(ue6.M0(2131748738, null));
                             return;
                         } else if (chat.megagroup) {
-                            textView.setText(ue6.M0(2131748737, null));
+                            textView.setText(ue6.M0(2131748734, null));
                             return;
                         } else {
-                            textView.setText(ue6.M0(2131748750, null));
+                            textView.setText(ue6.M0(2131748747, null));
                             return;
                         }
                     }
@@ -187,7 +187,7 @@ public final class kg implements Runnable {
                 z77 z77Var = (z77) this.e;
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                 ov1 ov1Var = yu1Var.a;
-                rw6.t(null, null, 2131744037, new Object[]{ov1Var.getMessagesController().A1(bh3.n(message.from_id), false)}, spannableStringBuilder);
+                rw6.t(null, null, 2131744034, new Object[]{ov1Var.getMessagesController().A1(bh3.n(message.from_id), false)}, spannableStringBuilder);
                 spannableStringBuilder.append((CharSequence) "\n\n");
                 nj n = nj.n(message.suggested_post.price);
                 if (n.a == oj.b) {
@@ -200,26 +200,26 @@ public final class kg implements Runnable {
                 }
                 if (message.suggested_post.schedule_date == 0) {
                     if (z8) {
-                        rw6.t(null, null, 2131744034, new Object[]{n.g(), bc.J0(f)}, spannableStringBuilder);
+                        rw6.t(null, null, 2131744031, new Object[]{n.g(), bc.J0(f)}, spannableStringBuilder);
                     } else {
-                        rw6.t(null, null, 2131744033, new Object[]{n.g()}, spannableStringBuilder);
+                        rw6.t(null, null, 2131744030, new Object[]{n.g()}, spannableStringBuilder);
                     }
                 } else if (z8) {
-                    rw6.t(null, null, 2131744035, new Object[]{n.g(), ka7.A0(message.suggested_post.schedule_date), bc.J0(f)}, spannableStringBuilder);
+                    rw6.t(null, null, 2131744032, new Object[]{n.g(), ka7.A0(message.suggested_post.schedule_date), bc.J0(f)}, spannableStringBuilder);
                 } else {
-                    rw6.t(null, null, 2131744032, new Object[]{n.g(), ka7.A0(message.suggested_post.schedule_date)}, spannableStringBuilder);
+                    rw6.t(null, null, 2131744029, new Object[]{n.g(), ka7.A0(message.suggested_post.schedule_date)}, spannableStringBuilder);
                 }
                 spannableStringBuilder.append(' ');
                 i4 = ((e) ov1Var).currentAccount;
-                rw6.t(null, null, 2131744036, new Object[]{Long.valueOf(fg7.s1(i4).l4.h.g(TimeUnit.HOURS))}, spannableStringBuilder);
+                rw6.t(null, null, 2131744033, new Object[]{Long.valueOf(fg7.s1(i4).l4.h.g(TimeUnit.HOURS))}, spannableStringBuilder);
                 h31[] h31VarArr = new h31[1];
                 o1 o1Var = new o1(h31VarArr, (byte) 13);
                 hd[] hdVarArr = new hd[1];
-                String M03 = ue6.M0(2131744017, null);
+                String M03 = ue6.M0(2131744014, null);
                 if (message.suggested_post.schedule_date == 0) {
-                    i5 = 2131747971;
+                    i5 = 2131747968;
                 } else {
-                    i5 = 2131744016;
+                    i5 = 2131744013;
                 }
                 hd s0 = ij.s0(ov1Var, M03, spannableStringBuilder, ue6.M0(i5, null), false, new wd7(yu1Var, message, hdVarArr, z77Var, o1Var, (byte) 19));
                 hdVarArr[0] = s0;
@@ -227,7 +227,7 @@ public final class kg implements Runnable {
                 if (z8 && n.a == oj.a) {
                     z11 a = a21.a(ov1Var.getParentActivity());
                     atbVar = ((e) ov1Var).resourceProvider;
-                    h31 G = new p31(a, atbVar).G(2131624068, 10, ue6.M0(2131744031, null));
+                    h31 G = new p31(a, atbVar).G(2131624068, 10, ue6.M0(2131744028, null));
                     G.j = 60000;
                     G.k(true);
                     h31VarArr[0] = G;
@@ -312,9 +312,9 @@ public final class kg implements Runnable {
                     if (z10) {
                         if (wa2Var.getParentActivity() != null) {
                             AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(wa2Var.getParentActivity());
-                            alertDialog$Builder2.a.U = ue6.M0(2131745742, null);
-                            alertDialog$Builder2.a.S = ue6.M0(2131745740, null);
-                            alertDialog$Builder2.g(ue6.M0(2131747548, null), null);
+                            alertDialog$Builder2.a.U = ue6.M0(2131745739, null);
+                            alertDialog$Builder2.a.S = ue6.M0(2131745737, null);
+                            alertDialog$Builder2.g(ue6.M0(2131747545, null), null);
                             wa2Var.showDialog(alertDialog$Builder2.a);
                         } else {
                             return;
@@ -477,7 +477,7 @@ public final class kg implements Runnable {
                 gl.g((String) this.c);
                 px0 px0Var = ((yx0) this.d).c;
                 if (z20) {
-                    new p31(px0Var, atbVar3).i(ue6.M0(2131747012, null)).j();
+                    new p31(px0Var, atbVar3).i(ue6.M0(2131747009, null)).j();
                     return;
                 } else {
                     new p31(px0Var, atbVar3).k(false).j();
@@ -533,9 +533,9 @@ public final class kg implements Runnable {
                     if (z23) {
                         if (cg5Var.getParentActivity() != null) {
                             AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(cg5Var.getParentActivity());
-                            alertDialog$Builder3.a.U = ue6.M0(2131745742, null);
-                            alertDialog$Builder3.a.S = ue6.M0(2131745740, null);
-                            alertDialog$Builder3.g(ue6.M0(2131747548, null), null);
+                            alertDialog$Builder3.a.U = ue6.M0(2131745739, null);
+                            alertDialog$Builder3.a.S = ue6.M0(2131745737, null);
+                            alertDialog$Builder3.g(ue6.M0(2131747545, null), null);
                             cg5Var.showDialog(alertDialog$Builder3.a);
                         } else {
                             return;

@@ -187,13 +187,13 @@ public final class k0d extends e {
         textView.setTextSize(1, 20.0f);
         textView.setTypeface(gl.o());
         textView.setGravity(1);
-        zo8.x(textView, i2, this.resourceProvider, null, 2131742567);
+        zo8.x(textView, i2, this.resourceProvider, null, 2131742564);
         TextView m = zo8.m(linearLayout, textView, vxe.t(-1, -2, 1, 32, 0, 32, 10), context);
         m.setTextSize(1, 14.0f);
         m.setGravity(1);
         cub.X(m, etb.z6, this.resourceProvider);
         int[] iArr = this.b;
-        nm9.q(null, null, 2131742566, new Object[]{Integer.valueOf(iArr[0] + 1), Integer.valueOf(iArr[1] + 1), Integer.valueOf(iArr[2] + 1)}, m);
+        nm9.q(null, null, 2131742563, new Object[]{Integer.valueOf(iArr[0] + 1), Integer.valueOf(iArr[1] + 1), Integer.valueOf(iArr[2] + 1)}, m);
         linearLayout.addView(m, vxe.t(-1, -2, 1, 32, 0, 32, 8));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(1);
@@ -229,7 +229,7 @@ public final class k0d extends e {
         o51 o51Var = new o51(this.resourceProvider, context, true);
         this.h = o51Var;
         o51Var.f();
-        this.h.setText(ue6.M0(2131742795, null));
+        this.h.setText(ue6.M0(2131742792, null));
         this.h.setOnClickListener(new View.OnClickListener(this) {
             public final k0d b;
 

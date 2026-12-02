@@ -130,13 +130,13 @@ public final class afb extends View {
 
     public final void c(float f, int i) {
         if (i == 2131232394) {
-            setContentDescription(ue6.M0(2131744176, null));
+            setContentDescription(ue6.M0(2131744173, null));
         } else if (i == 2131232170) {
-            setContentDescription(ue6.M0(2131744174, null));
+            setContentDescription(ue6.M0(2131744171, null));
         } else if (i == 2131232168) {
-            setContentDescription(ue6.M0(2131744164, null));
+            setContentDescription(ue6.M0(2131744161, null));
         } else if (i == 2131232167) {
-            setContentDescription(ue6.M0(2131744172, null));
+            setContentDescription(ue6.M0(2131744169, null));
         }
         Drawable[] drawableArr = this.n;
         Drawable drawable = drawableArr[0];

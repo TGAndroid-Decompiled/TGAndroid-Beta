@@ -29,7 +29,7 @@ public final class cx8 extends mz8 {
         this.b0 = new DecimalFormat("#,##0.#########", new DecimalFormatSymbols(Locale.US));
         this.R = m00.e(context, 2131232600);
         this.S = m00.e(context, 2131232601);
-        this.T = new upb(ue6.M0(2131744802, null).concat(":"), 11.0f, null);
+        this.T = new upb(ue6.M0(2131744799, null).concat(":"), 11.0f, null);
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeJoin(Paint.Join.ROUND);
@@ -81,7 +81,7 @@ public final class cx8 extends mz8 {
     public void setBalance(long j) {
         String format = this.b0.format(new BigDecimal(c.t(j, false)));
         this.U = new upb(format, 11.0f, gl.o());
-        setContentDescription(ue6.M0(2131744802, null) + ": " + format);
+        setContentDescription(ue6.M0(2131744799, null) + ": " + format);
         invalidate();
     }
 

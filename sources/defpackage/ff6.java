@@ -30,7 +30,7 @@ public final class ff6 implements thc, ed {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(zf6Var.getParentActivity());
                 alertDialog$Builder.a.S = ue6.M0(2131752667, null);
                 alertDialog$Builder.a.U = ue6.M0(2131752668, null);
-                alertDialog$Builder.j(ue6.M0(2131746038, null), new ff6(zf6Var, (byte) 3));
+                alertDialog$Builder.j(ue6.M0(2131746035, null), new ff6(zf6Var, (byte) 3));
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 zf6Var.showDialog(alertDialog$Builder.a);
             }

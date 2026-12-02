@@ -32,7 +32,7 @@ public final class a78 implements j78 {
             } else {
                 str3 = pVar.y0;
             }
-            iqbVar2.b(2131232281, str3, ue6.M0(2131747131, null), true);
+            iqbVar2.b(2131232281, str3, ue6.M0(2131747128, null), true);
             iqb iqbVar3 = iqbVarArr[1];
             if (iqbVar3 != null) {
                 iqbVar3.setVisibility(0);

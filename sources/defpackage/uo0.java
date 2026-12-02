@@ -41,14 +41,14 @@ public final class uo0 extends FrameLayout {
         imageView.setOnClickListener(new f91(this, (byte) 1));
         TextView textView = new TextView(context);
         this.b = textView;
-        zo8.x(textView, etb.G6, null, null, 2131748445);
+        zo8.x(textView, etb.G6, null, null, 2131748442);
         textView.setTextSize(1, 20.0f);
         textView.setTypeface(gl.o());
         textView.setGravity(17);
         addView(textView, vxe.d(-1, -2.0f, 17, 17.0f, 40.0f, 17.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.c = textView2;
-        String a0 = ue6.a0(null, null, 2131748444, Integer.valueOf(w91Var.getMessagesController().l4.F3.f()));
+        String a0 = ue6.a0(null, null, 2131748441, Integer.valueOf(w91Var.getMessagesController().l4.F3.f()));
         if (gl.P1() && !gl.O1()) {
             a0 = a0.replace('\n', ' ');
         }

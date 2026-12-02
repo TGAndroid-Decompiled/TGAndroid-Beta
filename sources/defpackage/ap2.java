@@ -209,7 +209,7 @@ public final class ap2 extends e implements xq5, kr7, y94 {
         t8 t8Var = new t8(this, context);
         this.I = t8Var;
         cub.X(t8Var, etb.Ji, getResourceProvider());
-        this.I.setText(ue6.M0(2131745664, null));
+        this.I.setText(ue6.M0(2131745661, null));
         this.I.setTypeface(gl.o());
         this.I.setTextSize(1, 14.0f);
         this.I.setGravity(17);

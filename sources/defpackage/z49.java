@@ -644,7 +644,7 @@ public final class z49 extends View {
         this.H1 = new RectF();
         this.K1 = -1;
         this.W1 = new Paint(1);
-        this.X1 = ue6.M0(2131746187, null);
+        this.X1 = ue6.M0(2131746184, null);
         this.a2 = new Paint(1);
         this.c2 = 1;
         this.e2 = new HashMap();
@@ -904,8 +904,8 @@ public final class z49 extends View {
         TextPaint textPaint2 = new TextPaint(129);
         this.f8 = textPaint2;
         textPaint2.setXfermode(new PorterDuffXfermode(mode2));
-        this.j8 = ue6.M0(2131746209, null);
-        this.k8 = ue6.M0(2131746219, null);
+        this.j8 = ue6.M0(2131746206, null);
+        this.k8 = ue6.M0(2131746216, null);
         int[] iArr = xd0.b;
         this.s8 = new LinearGradient[iArr.length];
         this.t8 = new int[iArr.length];
@@ -2048,7 +2048,7 @@ public final class z49 extends View {
         }
         if (i == 2) {
             if (!dgc.h(this.b).p()) {
-                d1(0, ue6.M0(2131746191, null), ue6.M0(2131746190, null));
+                d1(0, ue6.M0(2131746188, null), ue6.M0(2131746187, null));
                 i0();
                 return;
             } else if (this.i1 != i || this.g1 < 0.5f) {
@@ -2535,17 +2535,17 @@ public final class z49 extends View {
         textPaint.setSubpixelText(true);
         textPaint.setLinearText(false);
         boolean z2 = this.y0;
-        String M0 = ue6.M0(2131746202, null);
+        String M0 = ue6.M0(2131746199, null);
         if (z2) {
-            i = 2131746206;
+            i = 2131746203;
         } else {
-            i = 2131746204;
+            i = 2131746201;
         }
-        String[] strArr = {M0, ue6.M0(i, null), ue6.M0(2131746201, null)};
+        String[] strArr = {M0, ue6.M0(i, null), ue6.M0(2131746198, null)};
         if (this.y0) {
-            i2 = 2131746205;
+            i2 = 2131746202;
         } else {
-            i2 = 2131746203;
+            i2 = 2131746200;
         }
         String[] strArr2 = {null, ue6.M0(i2, null), null};
         int i6 = 0;
@@ -3334,7 +3334,7 @@ public final class z49 extends View {
     }
 
     public final String a0() {
-        String M0 = ue6.M0(2131746196, null);
+        String M0 = ue6.M0(2131746193, null);
         if (!M0.equals(this.w2)) {
             this.w2 = M0;
             Matcher matcher = Pattern.compile("\\d+").matcher(M0);
@@ -4171,7 +4171,7 @@ public final class z49 extends View {
         if (i <= 0) {
             str = "";
         } else {
-            str = ue6.a0(null, null, 2131746198, ue6.E(j, ','));
+            str = ue6.a0(null, null, 2131746195, ue6.E(j, ','));
         }
         int indexOf = str.indexOf(9733);
         if (indexOf >= 0) {
@@ -4376,7 +4376,7 @@ public final class z49 extends View {
         String str;
         if (this.w0) {
             if (!this.x0) {
-                str = ue6.M0(2131746207, null) + " · " + ue6.M0(2131746200, null);
+                str = ue6.M0(2131746204, null) + " · " + ue6.M0(2131746197, null);
                 this.C2 = -1;
             } else {
                 long currentTimeMillis = System.currentTimeMillis();
@@ -4388,7 +4388,7 @@ public final class z49 extends View {
                 int ceil = (int) Math.ceil(max / 1000.0d);
                 if (ceil != this.C2 || this.B2 == null) {
                     this.C2 = ceil;
-                    str = ue6.M0(2131746207, null) + " · " + ue6.a0(null, null, 2131746208, String.format(Locale.US, "%d:%02d", Integer.valueOf(ceil / 60), Integer.valueOf(ceil % 60)));
+                    str = ue6.M0(2131746204, null) + " · " + ue6.a0(null, null, 2131746205, String.format(Locale.US, "%d:%02d", Integer.valueOf(ceil / 60), Integer.valueOf(ceil % 60)));
                 } else {
                     return;
                 }

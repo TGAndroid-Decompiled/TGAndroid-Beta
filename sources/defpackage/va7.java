@@ -230,7 +230,7 @@ public final class va7 implements Runnable {
             } else {
                 hdVar.U = ue6.M0(2131748821, null);
             }
-            alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+            alertDialog$Builder.j(ue6.M0(2131747545, null), null);
             launchActivity.F0(alertDialog$Builder);
         }
     }
@@ -323,7 +323,7 @@ public final class va7 implements Runnable {
             zd4.g(e, true);
             return;
         }
-        psb.y(null, 2131747930, b0, null);
+        psb.y(null, 2131747927, b0, null);
     }
 
     private final void h() {
@@ -465,7 +465,7 @@ public final class va7 implements Runnable {
         j2b.v(this.b, false).P();
         e S = LaunchActivity.S();
         if (S != null) {
-            p31.b0(S).V(Collections.singletonList(tLObject), ue6.M0(2131744626, null), gl.T2(ue6.a0(null, null, 2131744625, str)), null).k(false);
+            p31.b0(S).V(Collections.singletonList(tLObject), ue6.M0(2131744623, null), gl.T2(ue6.a0(null, null, 2131744622, str)), null).k(false);
         }
     }
 

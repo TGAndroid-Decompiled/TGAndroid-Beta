@@ -110,10 +110,10 @@ public final class pz4 extends zy0 implements kr7 {
         }
         lqaVar.setActionBarMenuOnItemClick(new ro2(this, (byte) 19));
         sqa a = lqaVar.F().a(2, 2131232506);
-        a.setContentDescription(ue6.M0(2131745554, null));
+        a.setContentDescription(ue6.M0(2131745551, null));
         a.N();
         a.E0 = new b20(this, (byte) 11);
-        lqaVar.setSearchFieldHint(ue6.M0(2131745554, null));
+        lqaVar.setSearchFieldHint(ue6.M0(2131745551, null));
         pg0Var.j((FrameLayout) this.b, this.j1, lqaVar, atbVar);
         int i4 = this.s0;
         gl.w3(lqaVar, i4, 0, i4, 0);

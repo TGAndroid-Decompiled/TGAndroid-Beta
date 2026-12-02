@@ -61,11 +61,11 @@ public final class li6 implements Runnable {
                     boolean isEmpty = TextUtils.isEmpty(str2);
                     hd hdVar = alertDialog$Builder.a;
                     if (isEmpty) {
-                        hdVar.U = ue6.M0(2131742347, null);
+                        hdVar.U = ue6.M0(2131742344, null);
                     } else {
-                        hdVar.U = ue6.M0(2131742352, null);
+                        hdVar.U = ue6.M0(2131742349, null);
                     }
-                    hdVar.S = ue6.M0(2131743576, null);
+                    hdVar.S = ue6.M0(2131743573, null);
                     Dialog showDialog = xk6Var.showDialog(hdVar);
                     if (showDialog != null) {
                         showDialog.setCanceledOnTouchOutside(false);
@@ -82,10 +82,10 @@ public final class li6 implements Runnable {
                         } else {
                             G = ue6.G(intValue / 60, "Minutes", new Object[0]);
                         }
-                        xk6Var.z1(ue6.M0(2131745788, null), ue6.a0("FloodWaitTime", null, 2131750638, G));
+                        xk6Var.z1(ue6.M0(2131745785, null), ue6.a0("FloodWaitTime", null, 2131750638, G));
                         return;
                     }
-                    xk6Var.z1(ue6.M0(2131745788, null), tL_error.text);
+                    xk6Var.z1(ue6.M0(2131745785, null), tL_error.text);
                     return;
                 } else {
                     return;

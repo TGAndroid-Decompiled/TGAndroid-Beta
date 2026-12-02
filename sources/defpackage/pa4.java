@@ -35,7 +35,7 @@ public final class pa4 extends FrameLayout {
             ne0Var.getImageReceiver().U(f, bc0Var, null);
             TextView textView = new TextView(context);
             et2.s(textView, 1, 20.0f);
-            zo8.x(textView, etb.G6, atbVar, null, 2131743450);
+            zo8.x(textView, etb.G6, atbVar, null, 2131743447);
             addView(textView, vxe.d(-2, -2.0f, 1, 0.0f, 111.0f, 0.0f, 0.0f));
             d45Var.m = true;
             d45Var.a = true;
@@ -64,12 +64,12 @@ public final class pa4 extends FrameLayout {
             TextView textView2 = new TextView(context);
             textView2.setTextSize(1, 20.0f);
             textView2.setTypeface(gl.o());
-            zo8.x(textView2, etb.G6, atbVar, null, 2131743895);
+            zo8.x(textView2, etb.G6, atbVar, null, 2131743892);
             textView2.setGravity(17);
             addView(textView2, vxe.d(-2, -2.0f, 1, 33.0f, 150.0f, 33.0f, 0.0f));
             TextView textView3 = new TextView(context);
             textView3.setTextSize(1, 14.0f);
-            zo8.x(textView3, etb.z6, atbVar, null, 2131743891);
+            zo8.x(textView3, etb.z6, atbVar, null, 2131743888);
             textView3.setGravity(17);
             addView(textView3, vxe.d(-2, -2.0f, 1, 33.0f, 183.0f, 33.0f, 20.0f));
         }

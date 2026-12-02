@@ -506,17 +506,17 @@ public class ze5 extends FrameLayout implements xsb {
             } else {
                 if (i13 == 0) {
                     cub.W(this.d[i13], etb.gh, null);
-                    this.d[i13].k(ue6.M0(2131748623, null));
+                    this.d[i13].k(ue6.M0(2131748620, null));
                 } else if (i13 == 1) {
                     cub.W(this.d[i13], etb.hh, null);
-                    this.d[i13].k(ue6.M0(2131744989, null));
+                    this.d[i13].k(ue6.M0(2131744986, null));
                     this.d[i13].setDrawablePadding(gl.M(2.0f));
                 } else if (i13 == 2) {
                     cub.W(this.d[i13], etb.jh, null);
-                    this.d[i13].k(ue6.M0(2131742999, null));
+                    this.d[i13].k(ue6.M0(2131742996, null));
                 } else if (i13 == 3) {
                     cub.W(this.d[i13], etb.gh, null);
-                    this.d[i13].k(ue6.M0(2131742498, null));
+                    this.d[i13].k(ue6.M0(2131742495, null));
                 }
                 era eraVar4 = this.d[i13];
                 boolean z5 = ue6.a0;
@@ -817,9 +817,9 @@ public class ze5 extends FrameLayout implements xsb {
         if (accessibilityNodeInfo.isEnabled()) {
             TLRPC.GroupCallParticipant groupCallParticipant = this.G;
             if (groupCallParticipant.muted && !groupCallParticipant.can_self_unmute) {
-                i = 2131742872;
+                i = 2131742869;
             } else {
-                i = 2131742935;
+                i = 2131742932;
             }
             accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ue6.M0(i, null)));
         }

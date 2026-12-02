@@ -1058,7 +1058,7 @@ public class w34 extends FrameLayout implements xsb, y94, kr7, es5 {
                 imageView.setColorFilter(new PorterDuffColorFilter(z7 ? t(0.6f) : y(etb.Jf), mode));
                 imageView.setScaleType(scaleType);
                 imageView.setFocusable(true);
-                imageView.setContentDescription(ue6.M0(2131745213, null));
+                imageView.setContentDescription(ue6.M0(2131745210, null));
                 g4f.a(imageView);
                 frameLayout3.addView(imageView, vxe.d(48, 48.0f, 85, 2.0f, 0.0f, 2.0f, 0.0f));
                 imageView.setOnClickListener(new View.OnClickListener(this) {
@@ -1144,7 +1144,7 @@ public class w34 extends FrameLayout implements xsb, y94, kr7, es5 {
             imageView2.setImageResource(2131232761);
             imageView2.setColorFilter(new PorterDuffColorFilter(z7 ? t(0.6f) : y(etb.Jf), mode));
             imageView2.setScaleType(scaleType);
-            imageView2.setContentDescription(ue6.M0(2131745554, null));
+            imageView2.setContentDescription(ue6.M0(2131745551, null));
             imageView2.setFocusable(true);
             imageView2.setVisibility(8);
             frameLayout3.addView(imageView2, vxe.d(48, 48.0f, 83, 2.0f, 0.0f, 2.0f, 0.0f));
@@ -1649,9 +1649,9 @@ public class w34 extends FrameLayout implements xsb, y94, kr7, es5 {
                             p31Var = new p31(this.r, this.a2);
                         }
                         if (!this.i2 && eVar != null) {
-                            p31Var.K(2131624187, gl.T2(ue6.M0(2131743508, null)), ue6.M0(2131747534, null), new o04(this, (byte) 5)).j();
+                            p31Var.K(2131624187, gl.T2(ue6.M0(2131743505, null)), ue6.M0(2131747531, null), new o04(this, (byte) 5)).j();
                         } else {
-                            p31Var.r(document, gl.T2(ue6.M0(2131743509, null)), ue6.M0(2131746752, null), new o04(this, (byte) 4)).j();
+                            p31Var.r(document, gl.T2(ue6.M0(2131743506, null)), ue6.M0(2131746749, null), new o04(this, (byte) 4)).j();
                         }
                         this.i2 = !this.i2;
                         return;
@@ -2615,7 +2615,7 @@ public class w34 extends FrameLayout implements xsb, y94, kr7, es5 {
         Drawable[] drawableArr = this.a1;
         if (!isEmpty) {
             this.s0 = 0;
-            e24Var.b(0, drawableArr[0]).setContentDescription(ue6.M0(2131746081, null));
+            e24Var.b(0, drawableArr[0]).setContentDescription(ue6.M0(2131746078, null));
             i = 1;
         } else {
             i = 0;
@@ -2792,8 +2792,8 @@ public class w34 extends FrameLayout implements xsb, y94, kr7, es5 {
                 this.G1 = i6;
                 this.F1 = i6 + 1;
                 w8b c3 = j14Var.c(0, drawableArr[0]);
-                c3.h.setText(ue6.M0(2131746080, null));
-                c3.setContentDescription(ue6.M0(2131746081, null));
+                c3.h.setText(ue6.M0(2131746077, null));
+                c3.setContentDescription(ue6.M0(2131746078, null));
             }
             ArrayList arrayList5 = this.e1;
             arrayList5.clear();

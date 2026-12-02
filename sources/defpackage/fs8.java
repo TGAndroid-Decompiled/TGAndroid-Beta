@@ -196,9 +196,9 @@ public final class fs8 extends tb9 {
                 xpb xpbVar = new xpb(privacyControlActivity.getParentActivity());
                 privacyControlActivity.w0 = xpbVar;
                 if (privacyControlActivity.z0 == null) {
-                    xpbVar.o(2131232055, ue6.a0(null, null, 2131745235, new Object[0]), false);
+                    xpbVar.o(2131232055, ue6.a0(null, null, 2131745232, new Object[0]), false);
                 } else {
-                    xpbVar.o(2131232055, ue6.a0("UpdatePhotoForRest", null, 2131743462, new Object[0]), true);
+                    xpbVar.o(2131232055, ue6.a0("UpdatePhotoForRest", null, 2131743459, new Object[0]), true);
                 }
                 privacyControlActivity.w0.setBackgroundDrawable(etb.L0(false));
                 privacyControlActivity.w0.g(etb.v6, etb.u6);
@@ -225,7 +225,7 @@ public final class fs8 extends tb9 {
                     }
                 }
                 privacyControlActivity.y0.addView(privacyControlActivity.x0, vxe.d(30, 30.0f, 16, 21.0f, 0.0f, 21.0f, 0.0f));
-                privacyControlActivity.y0.k(ue6.M0(2131746006, null), false);
+                privacyControlActivity.y0.k(ue6.M0(2131746003, null), false);
                 privacyControlActivity.y0.getImageView().setVisibility(0);
                 privacyControlActivity.y0.setBackgroundDrawable(etb.L0(false));
                 dv2 dv2Var = privacyControlActivity.y0;
@@ -247,7 +247,7 @@ public final class fs8 extends tb9 {
                 o51 o51Var = new o51(atbVar3, context, true);
                 o51Var.setRoundRadius(24);
                 zn2 zn2Var = new zn2(2131232251, 0);
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131746471, null));
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131746468, null));
                 spannableStringBuilder.append((CharSequence) " l");
                 spannableStringBuilder.setSpan(zn2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
                 o51Var.i(spannableStringBuilder, false, true);

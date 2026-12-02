@@ -19,10 +19,10 @@ public final class bj1 implements Runnable {
         wj1 wj1Var = this.b;
         switch (b) {
             case 0:
-                y01.u(wj1Var.getContext(), ue6.M0(2131748150, null));
+                y01.u(wj1Var.getContext(), ue6.M0(2131748147, null));
                 return;
             case 1:
-                y01.u(wj1Var.getContext(), ue6.M0(2131748116, null));
+                y01.u(wj1Var.getContext(), ue6.M0(2131748113, null));
                 return;
             case 2:
                 vec vecVar = wj1Var.X0;

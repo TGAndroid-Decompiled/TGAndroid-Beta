@@ -118,7 +118,7 @@ public abstract class o45 {
             return true;
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) ue6.M0(2131742412, null));
+        spannableStringBuilder.append((CharSequence) ue6.M0(2131742409, null));
         spannableStringBuilder.append((CharSequence) "\n\n• ").append((CharSequence) gl.T2(ue6.M0(2131751257, null)));
         spannableStringBuilder.append((CharSequence) "\n• ").append((CharSequence) gl.T2(ue6.M0(2131751256, null)));
         spannableStringBuilder.append((CharSequence) "\n\n").append((CharSequence) ue6.M0(2131751255, null));
@@ -127,7 +127,7 @@ public abstract class o45 {
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
         hdVar.U = spannableStringBuilder;
-        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
         twoStepVerificationActivity.showDialog(hdVar);
         return true;
     }

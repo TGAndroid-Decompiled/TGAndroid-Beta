@@ -28,7 +28,7 @@ public final class ima implements aka {
             yx0 i = zo8.i(eVar.getParentActivity(), false, 1, null);
             i.O = str;
             i.P = false;
-            CharSequence[] charSequenceArr = {ue6.M0(2131747534, "Open"), ue6.M0(2131751724, "Copy")};
+            CharSequence[] charSequenceArr = {ue6.M0(2131747531, "Open"), ue6.M0(2131751724, "Copy")};
             nh nhVar = new nh(this, str, (byte) 13);
             i.L = charSequenceArr;
             i.K = nhVar;

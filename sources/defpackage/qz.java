@@ -181,7 +181,7 @@ public final class qz extends zy0 implements by4 {
                 Object[] objArr = new Object[2];
                 objArr[i5] = E;
                 objArr[1] = E2;
-                lobVar.g(M02, ue6.a0(null, null, 2131747545, objArr), null, null);
+                lobVar.g(M02, ue6.a0(null, null, 2131747542, objArr), null, null);
             }
         }
         yx4 yx4Var = this.d2;
@@ -322,9 +322,9 @@ public final class qz extends zy0 implements by4 {
         aVar.setActionBarMenuOnItemClick(new pz(atbVar, context, starGift));
         r7 a = aVar.x().a(0, 2131231250);
         a.setContentDescription(ue6.M0(2131754834, "AccDescrMoreOptions"));
-        a.e(4, 2131232193, ue6.M0(2131748077, null));
+        a.e(4, 2131232193, ue6.M0(2131748074, null));
         a.e(3, 2131231812, ue6.M0(2131751719, null));
-        a.e(2, 2131232371, ue6.M0(2131745176, null));
+        a.e(2, 2131232371, ue6.M0(2131745173, null));
     }
 
     public static void U0(Context context, atb atbVar, int i, long j, long j2, sz4 sz4Var) {
@@ -405,7 +405,7 @@ public final class qz extends zy0 implements by4 {
             linearLayout.addView(pp8Var3, vxe.k(6.0f, 0.0f, 6.0f, 8.0f, -1, -2));
             o51 o51Var = new o51(atbVar, context, true);
             o51Var.setOnClickListener(new iz(lx0Var, (byte) 0));
-            o51Var.i(xza.f2(ue6.M0(2131743533, null)), false, true);
+            o51Var.i(xza.f2(ue6.M0(2131743530, null)), false, true);
             linearLayout.addView(o51Var, vxe.k(16.0f, 10.0f, 16.0f, 8.0f, -1, 48));
             h.N = linearLayout;
             h.show();

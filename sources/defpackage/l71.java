@@ -200,7 +200,7 @@ public final class l71 extends e implements kr7 {
         this.simpleActionBar.setBackground(null);
         this.simpleActionBar.setTitlesAlpha(0.0f);
         this.simpleActionBar.setBackButtonDrawable(new qd0(false));
-        this.simpleActionBar.setTitle(ue6.M0(2131744463, null));
+        this.simpleActionBar.setTitle(ue6.M0(2131744460, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 14));
         this.simpleActionBar.A().b(1, 0, ue6.M0(2131752622, null), null, 0, null).getTextView().setTextColor(etb.w0(null, etb.Fi, false));
         a8 e = this.simpleActionBar.F().a(2, 2131231250).e(3, 2131232116, ue6.M0(2131752033, null));
@@ -478,13 +478,13 @@ public final class l71 extends e implements kr7 {
 
     public final void h0(boolean z) {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = ue6.M0(2131748517, null);
+        String M0 = ue6.M0(2131748514, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) ue6.M0(2131748519, null));
+        spannableStringBuilder.append((CharSequence) ue6.M0(2131748516, null));
         spannableStringBuilder.append((CharSequence) "\n\n");
-        rw6.t("LocalDatabaseClearText2", null, 2131748518, new Object[]{gl.j0(this.e, false, false)}, spannableStringBuilder);
+        rw6.t("LocalDatabaseClearText2", null, 2131748515, new Object[]{gl.j0(this.e, false, false)}, spannableStringBuilder);
         hdVar.U = spannableStringBuilder;
         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
         alertDialog$Builder.j(ue6.M0(2131752622, null), new f51((byte) 1, this, z));

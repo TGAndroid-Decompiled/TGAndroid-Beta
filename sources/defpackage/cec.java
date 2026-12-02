@@ -28,7 +28,7 @@ public final class cec extends FrameLayout implements xsb {
         textView.setGravity(17);
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(gl.o());
-        textView.setText(ue6.M0(2131743536, null));
+        textView.setText(ue6.M0(2131743533, null));
         linearLayout.addView(textView, vxe.q(-1, -2, 0.0f, 55, 28, 8, 28, 0));
         TextView textView2 = new TextView(activity);
         this.c = textView2;
@@ -45,7 +45,7 @@ public final class cec extends FrameLayout implements xsb {
         becVar.setPadding(gl.M(10.0f), gl.M(5.0f), gl.M(10.0f), gl.M(7.0f));
         becVar.setTypeface(gl.o());
         becVar.setTextSize(1, 14.22f);
-        becVar.setText(ue6.M0(2131743555, null));
+        becVar.setText(ue6.M0(2131743552, null));
         linearLayout2.addView(becVar, vxe.o(-2, 30));
         linearLayout2.addView(new Space(activity), vxe.p(-2, 1, 17.0f, 1));
         bec becVar2 = new bec(activity);
@@ -53,7 +53,7 @@ public final class cec extends FrameLayout implements xsb {
         becVar2.setPadding(gl.M(10.0f), gl.M(5.0f), gl.M(10.0f), gl.M(7.0f));
         becVar2.setTypeface(gl.o());
         becVar2.setTextSize(1, 14.22f);
-        becVar2.setText(ue6.M0(2131743545, null));
+        becVar2.setText(ue6.M0(2131743542, null));
         linearLayout2.addView(becVar2, vxe.o(-2, 30));
         linearLayout2.addView(new Space(activity), vxe.p(-2, 1, 17.0f, 1));
         linearLayout.addView(linearLayout2, vxe.k(28.0f, 4.0f, 28.0f, 8.0f, -1, -2));

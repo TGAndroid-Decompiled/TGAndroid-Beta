@@ -58,7 +58,7 @@ public abstract class ac0 extends FrameLayout {
         cub.X(textView, etb.J7, null);
         textView.setTypeface(gl.o());
         textView.setGravity(17);
-        textView.setText(ue6.M0(2131743442, null));
+        textView.setText(ue6.M0(2131743439, null));
         addView(textView, vxe.d(-1, 28.0f, 80, 10.0f, 10.0f, 10.0f, 10.0f));
     }
 

@@ -188,7 +188,7 @@ public final class pzc extends sec implements kr7 {
         this.n = str;
         a aVar = this.actionBar;
         if (aVar != null) {
-            aVar.setTitle(ue6.M0(2131742637, null));
+            aVar.setTitle(ue6.M0(2131742634, null));
         }
     }
 
@@ -197,10 +197,10 @@ public final class pzc extends sec implements kr7 {
         float f2 = 0.0f;
         if (z) {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            spannableStringBuilder.append((CharSequence) ue6.M0(2131742724, null));
+            spannableStringBuilder.append((CharSequence) ue6.M0(2131742721, null));
             spannableStringBuilder.append((CharSequence) " ");
             int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) ue6.M0(2131742778, null));
+            spannableStringBuilder.append((CharSequence) ue6.M0(2131742775, null));
             spannableStringBuilder.append((CharSequence) " >");
             zn2 zn2Var = new zn2(2131232717, 0);
             float O = gl.O(0.66f);
@@ -287,9 +287,9 @@ public final class pzc extends sec implements kr7 {
             o51Var.setLoading(z3);
             o51 o51Var2 = this.e0;
             if (TextUtils.isEmpty(str)) {
-                V = ue6.M0(2131742641, null);
+                V = ue6.M0(2131742638, null);
             } else {
-                V = ue6.V(null, null, 2131742642, c.x(str));
+                V = ue6.V(null, null, 2131742639, c.x(str));
             }
             o51Var2.i(V, true, true);
             this.e0.setEnabled(z);
@@ -325,7 +325,7 @@ public final class pzc extends sec implements kr7 {
         float f;
         if (this.S != null) {
             c D = c.D(this.currentAccount);
-            this.S.setText(ue6.V(null, null, 2131742826, c.x(c.t(D.A(), false))));
+            this.S.setText(ue6.V(null, null, 2131742823, c.x(c.t(D.A(), false))));
             boolean z3 = this.X;
             EditTextBoldCursor editTextBoldCursor = this.I;
             if (editTextBoldCursor != null && !TextUtils.isEmpty(editTextBoldCursor.getText())) {
@@ -344,9 +344,9 @@ public final class pzc extends sec implements kr7 {
                 int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
                 qx0 qx0Var = this.U;
                 if (i >= 0) {
-                    qx0Var.setText(ue6.V(null, null, 2131742712, c.w(j, false)));
+                    qx0Var.setText(ue6.V(null, null, 2131742709, c.w(j, false)));
                 } else {
-                    qx0Var.setText(ue6.V(null, null, 2131742712, this.V));
+                    qx0Var.setText(ue6.V(null, null, 2131742709, this.V));
                 }
             }
             if (this.W == z2) {
@@ -526,7 +526,7 @@ public final class pzc extends sec implements kr7 {
 
     @Override
     public final CharSequence a0() {
-        return ue6.M0(2131742637, null);
+        return ue6.M0(2131742634, null);
     }
 
     @Override
@@ -548,8 +548,8 @@ public final class pzc extends sec implements kr7 {
         this.actionBar.setCastShadows(false);
         r7 a = this.actionBar.x().a(1, 2131231250);
         a.setContentDescription(ue6.M0(2131754834, null));
-        a.e(2, 2131232052, ue6.M0(2131742778, null));
-        a.e(3, 2131231785, ue6.M0(2131742846, null));
+        a.e(2, 2131232052, ue6.M0(2131742775, null));
+        a.e(3, 2131231785, ue6.M0(2131742843, null));
         this.actionBar.setActionBarMenuOnItemClick(new ms8(this, (byte) 27));
         FrameLayout frameLayout = (FrameLayout) this.fragmentView;
         frameLayout.setClipChildren(false);
@@ -684,7 +684,7 @@ public final class pzc extends sec implements kr7 {
         this.P.setPadding(gl.M(10.0f), 0, gl.M(10.0f), 0);
         this.P.setGravity(17);
         this.P.setTypeface(gl.o());
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131742778, null));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131742775, null));
         spannableStringBuilder.append((CharSequence) " >");
         zn2 zn2Var3 = new zn2(2131232717, 0);
         float O = gl.O(0.66f);
@@ -853,13 +853,13 @@ public final class pzc extends sec implements kr7 {
         this.U.setPadding(0, gl.M(4.0f), 0, gl.M(4.0f));
         this.U.setVisibility(8);
         this.a0.addView(this.U, vxe.t(-1, -2, 55, 16, 0, 16, 0));
-        SpannableString spannableString4 = new SpannableString(ue6.M0(2131748525, null));
+        SpannableString spannableString4 = new SpannableString(ue6.M0(2131748522, null));
         this.V = spannableString4;
         spannableString4.setSpan(new de6(gl.M(80.0f), this.U), 0, this.V.length(), 33);
         o51 o51Var = new o51(getResourceProvider(), context, true);
         o51Var.setRoundRadius(24);
         this.e0 = o51Var;
-        o51Var.setText(ue6.M0(2131742641, null));
+        o51Var.setText(ue6.M0(2131742638, null));
         this.e0.setEnabled(false);
         this.e0.setOnClickListener(new View.OnClickListener(this) {
             public final pzc b;
@@ -1353,14 +1353,14 @@ public final class pzc extends sec implements kr7 {
             } else {
                 alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), parentActivity);
             }
-            String M0 = ue6.M0(2131742846, null);
+            String M0 = ue6.M0(2131742843, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
             a52 a52Var = new a52(this, parentActivity);
             a52Var.setTextSize(1, 18.0f);
             cub.X(a52Var, etb.j5, getResourceProvider());
             cub.D(a52Var, etb.t5, getResourceProvider());
-            a52Var.setHint(ue6.M0(2131742810, null));
+            a52Var.setHint(ue6.M0(2131742807, null));
             a52Var.setText(this.h0);
             a52Var.setSelection(a52Var.length());
             a52Var.setInputType(147457);
@@ -1376,7 +1376,7 @@ public final class pzc extends sec implements kr7 {
             atb atbVar = this.resourceProvider;
             vh2Var.setBackground(f0);
             cub.j(vh2Var, f0, null, M2, atbVar);
-            String M02 = ue6.M0(2131742717, null);
+            String M02 = ue6.M0(2131742714, null);
             if (this.i0 && n0() != null) {
                 z2 = false;
             } else {

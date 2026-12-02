@@ -210,7 +210,7 @@ public final class oh2 extends e {
         this.simpleActionBar.setBackButtonImage(2131231246);
         this.simpleActionBar.setTitle(ue6.M0(2131752756, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 29));
-        this.a = this.simpleActionBar.C(1, ue6.M0(2131745664, null), null, null);
+        this.a = this.simpleActionBar.C(1, ue6.M0(2131745661, null), null, null);
         a0(false);
         FrameLayout frameLayout = new FrameLayout(context);
         new LinearLayout(getParentActivity()).setOrientation(0);
@@ -314,7 +314,7 @@ public final class oh2 extends e {
             p31.e0(tL_error);
         } else if (tLObject instanceof TLRPC.TL_boolFalse) {
             this.a.b(false);
-            psb.y(null, 2131743524, p31.b0(this), null);
+            psb.y(null, 2131743521, p31.b0(this), null);
         } else {
             if (tLObject instanceof TLRPC.Updates) {
                 Utilities.d.c(new kb2(this, tLObject, (byte) 17));
@@ -367,7 +367,7 @@ public final class oh2 extends e {
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.S = M0;
                         hdVar.U = gl.T2(ue6.M0(2131752783, null));
-                        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                         showDialog(hdVar);
                         return;
                     }
@@ -957,12 +957,12 @@ public final class oh2 extends e {
         if (b0()) {
             if (z) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = ue6.M0(2131743480, null);
+                String M0 = ue6.M0(2131743477, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
                 hdVar.U = ue6.M0(2131752759, null);
                 alertDialog$Builder.j(ue6.M0(2131754201, null), new lh2(this, (byte) 0));
-                alertDialog$Builder.g(ue6.M0(2131747297, null), new lh2(this, (byte) 1));
+                alertDialog$Builder.g(ue6.M0(2131747294, null), new lh2(this, (byte) 1));
                 showDialog(hdVar);
                 return false;
             }

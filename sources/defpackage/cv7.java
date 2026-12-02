@@ -115,7 +115,7 @@ public abstract class cv7 {
                 if (z5) {
                     TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest = (TLRPC.TL_urlAuthResultRequest) urlAuthResult2;
                     if (tL_urlAuthResultRequest.is_app) {
-                        str5 = !TextUtils.isEmpty(tL_urlAuthResultRequest.verified_app_name) ? tL_urlAuthResultRequest.verified_app_name : ue6.M0(2131743470, null);
+                        str5 = !TextUtils.isEmpty(tL_urlAuthResultRequest.verified_app_name) ? tL_urlAuthResultRequest.verified_app_name : ue6.M0(2131743467, null);
                     } else {
                         str5 = tL_urlAuthResultRequest.domain;
                     }
@@ -207,7 +207,7 @@ public abstract class cv7 {
             if (tL_urlAuthResultRequest2.is_app) {
                 if (TextUtils.isEmpty(tL_urlAuthResultRequest2.verified_app_name)) {
                     atbVar = null;
-                    str3 = ue6.M0(2131743470, null);
+                    str3 = ue6.M0(2131743467, null);
                 } else {
                     str3 = tL_urlAuthResultRequest2.verified_app_name;
                     atbVar = null;

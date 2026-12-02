@@ -129,14 +129,14 @@ public final class qy7 extends ta9 implements qr3 {
         canvas.drawText(this.F, (width - ((int) Math.ceil(textPaint2.measureText(str2)))) / 2, gl.M(96.0f) + D, L);
         canvas.drawText(this.G, (width - ((int) Math.ceil(textPaint3.measureText(str3)))) / 2, gl.M(125.0f) + D, M);
         if (this.x) {
-            M0 = ue6.M0(2131747523, null);
+            M0 = ue6.M0(2131747520, null);
             textPaint4 = P;
             M2 = 0;
         } else {
             if (this.w) {
                 M0 = ue6.M0(2131752562, null).toUpperCase();
             } else {
-                M0 = ue6.M0(2131743901, null);
+                M0 = ue6.M0(2131743898, null);
             }
             M2 = gl.M(28.0f);
             textPaint4 = N;

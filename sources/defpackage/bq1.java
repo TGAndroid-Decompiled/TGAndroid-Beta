@@ -48,7 +48,7 @@ public final class bq1 implements View.OnClickListener {
                 return;
             }
             if (wja.Y0 > 0 && ov1Var.m1.getKeyboardHeight() < gl.M(20.0f)) {
-                h31 t = new p31(a21.a(ov1Var.getParentActivity()), ov1Var.Da).t(gl.T2(ue6.M0(2131748234, null)), null);
+                h31 t = new p31(a21.a(ov1Var.getParentActivity()), ov1Var.Da).t(gl.T2(ue6.M0(2131748231, null)), null);
                 ov1Var.C1 = t;
                 t.j = 4000;
                 t.j();

@@ -230,8 +230,8 @@ public final class j7a extends ka {
             atb atbVar = this.d;
             if (i == 5) {
                 a8b a8bVar = new a8b(context, null, 1, atbVar);
-                a8bVar.d.setText(ue6.M0(2131747888, null));
-                a8bVar.e.setText(ue6.M0(2131745525, null));
+                a8bVar.d.setText(ue6.M0(2131747885, null));
+                a8bVar.e.setText(ue6.M0(2131745522, null));
                 a8bVar.a.setTranslationY(gl.M(24.0f));
                 a8aVar = a8bVar;
             } else {

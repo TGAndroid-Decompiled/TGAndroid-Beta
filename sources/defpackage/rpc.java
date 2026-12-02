@@ -23,9 +23,9 @@ public final class rpc extends LinearLayout {
             StringBuilder sb = new StringBuilder(text);
             sb.append(", ");
             if (sharedState.getPrivateCall() != null && sharedState.getPrivateCall().video) {
-                sb.append(ue6.M0(2131742939, null));
+                sb.append(ue6.M0(2131742936, null));
             } else {
-                sb.append(ue6.M0(2131742942, null));
+                sb.append(ue6.M0(2131742939, null));
             }
             long callDuration = sharedState.getCallDuration();
             if (callDuration > 0) {

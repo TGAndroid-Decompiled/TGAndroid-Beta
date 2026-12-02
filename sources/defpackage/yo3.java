@@ -223,7 +223,7 @@ public final class yo3 {
         for (int i13 = 0; i13 < i8; i13++) {
             numArr[i13] = Integer.valueOf(i13);
         }
-        Arrays.sort(numArr, new in3(fArr, (byte) 2));
+        Arrays.sort(numArr, new qn3(fArr, (byte) 2));
         float[] copyOf = Arrays.copyOf(fArr, i8 * 3);
         for (int i14 = 0; i14 < i8; i14++) {
             int i15 = i14 * 3;

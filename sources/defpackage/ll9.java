@@ -72,7 +72,7 @@ public final class ll9 extends wra {
         rl9 rl9Var = this.q0;
         if (action == 0 && keyEvent.getKeyCode() == 47 && keyEvent.isCtrlPressed()) {
             if (rl9Var.s0()) {
-                et2.u(null, 2131745720, new p31(rl9Var.Y, rl9Var.getResourceProvider()), 2131623990, 36);
+                et2.u(null, 2131745717, new p31(rl9Var.Y, rl9Var.getResourceProvider()), 2131623990, 36);
                 return true;
             }
         } else if (!rl9Var.Q.j3(keyEvent)) {

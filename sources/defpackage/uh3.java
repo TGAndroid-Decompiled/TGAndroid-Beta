@@ -963,7 +963,7 @@ public abstract class uh3 extends FrameLayout implements kr7, y94 {
         if (H) {
             arrayList2 = arrayList4;
             if (ebbVar.L(dgc.h(i2).e())) {
-                String M02 = ue6.M0(2131743445, null);
+                String M02 = ue6.M0(2131743442, null);
                 if (M02.indexOf("…") > 0) {
                     SpannableStringBuilder spannableStringBuilder = this.j0;
                     if (spannableStringBuilder == null) {
@@ -982,7 +982,7 @@ public abstract class uh3 extends FrameLayout implements kr7, y94 {
                 if (this.t0 < gl.M(50.0f)) {
                     M0 = null;
                 } else {
-                    M0 = ue6.M0(2131748047, null);
+                    M0 = ue6.M0(2131748044, null);
                 }
                 this.g0 = M0;
             }

@@ -447,7 +447,7 @@ public abstract class gl {
                 str = "store bundled " + Build.CPU_ABI + " " + Build.CPU_ABI2;
             }
             Locale locale = Locale.US;
-            return ue6.a0("TelegramVersion", null, 2131743853, "v" + packageInfo.versionName + " (" + i3 + ") " + str);
+            return ue6.a0("TelegramVersion", null, 2131743850, "v" + packageInfo.versionName + " (" + i3 + ") " + str);
         } catch (Exception e2) {
             zd4.g(e2, true);
             return null;
@@ -806,33 +806,33 @@ public abstract class gl {
         linearLayout.setOrientation(1);
         yx0Var.N = linearLayout;
         TextView b2 = v5f.b(launchActivity, 20.0f, etb.j5, true, null);
-        b2.setText(ue6.M0(2131743420, null));
+        b2.setText(ue6.M0(2131743417, null));
         linearLayout.addView(b2, vxe.t(-1, -2, 55, 22, 18, 22, 0));
         lob lobVar = new lob(launchActivity, null);
         linearLayout.addView(lobVar, vxe.t(-1, -2, 55, 14, 18, 14, 0));
         if (!TextUtils.isEmpty(str)) {
-            lobVar.g(ue6.M0(2131743436, null), str, null, null);
+            lobVar.g(ue6.M0(2131743433, null), str, null, null);
         }
         if (i2 != 0) {
-            lobVar.g(ue6.M0(2131743431, null), Integer.toString(i2), null, null);
+            lobVar.g(ue6.M0(2131743428, null), Integer.toString(i2), null, null);
         }
         if (!TextUtils.isEmpty(str4)) {
-            lobVar.g(ue6.M0(2131743429, null), str4, null, null);
+            lobVar.g(ue6.M0(2131743426, null), str4, null, null);
         }
         if (!TextUtils.isEmpty(str2)) {
-            lobVar.g(ue6.M0(2131743419, null), str2, null, null);
+            lobVar.g(ue6.M0(2131743416, null), str2, null, null);
         }
         if (!TextUtils.isEmpty(str3)) {
-            lobVar.g(ue6.M0(2131743432, null), str3, null, null);
+            lobVar.g(ue6.M0(2131743429, null), str3, null, null);
         }
         k51[] k51VarArr = new k51[1];
-        lobVar.g(ue6.M0(2131746317, null), "", null, k51VarArr);
+        lobVar.g(ue6.M0(2131746314, null), "", null, k51VarArr);
         ((View) k51VarArr[0].getParent()).setPadding(0, 0, 0, 0);
         k51VarArr[0].setDisablePaddingsOffsetY(true);
         k51VarArr[0].setPadding(M(12.66f), M(9.33f), M(12.66f), M(9.33f));
-        k51VarArr[0].setText(L2(ue6.M0(2131746326, null), etb.w0(null, etb.Xc, false), new yc7(new boolean[1], k51VarArr, c29Var, launchActivity, (byte) 8)));
+        k51VarArr[0].setText(L2(ue6.M0(2131746323, null), etb.w0(null, etb.Xc, false), new yc7(new boolean[1], k51VarArr, c29Var, launchActivity, (byte) 8)));
         if (!TextUtils.isEmpty(str4)) {
-            job b3 = lobVar.b(ue6.M0(2131743421, null));
+            job b3 = lobVar.b(ue6.M0(2131743418, null));
             b3.setFilled(true);
             sua suaVar = (sua) b3.getChildAt(0);
             suaVar.setTextSize(1, 11.0f);
@@ -1024,7 +1024,7 @@ public abstract class gl {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar.getParentActivity());
             a.j();
             alertDialog$Builder.a.U = ue6.M0(2131748942, null);
-            alertDialog$Builder.j(ue6.M0(2131747548, null), new ye((byte) 1, "com.google.android.apps.maps", eVar));
+            alertDialog$Builder.j(ue6.M0(2131747545, null), new ye((byte) 1, "com.google.android.apps.maps", eVar));
             alertDialog$Builder.g(ue6.M0(2131752562, null), null);
             eVar.showDialog(alertDialog$Builder.a);
             return false;
@@ -2355,7 +2355,7 @@ public abstract class gl {
     }
 
     public static SpannableStringBuilder Y3(CharSequence charSequence, Runnable runnable) {
-        SpannableString spannableString = new SpannableString(ue6.M0(2131748755, null));
+        SpannableString spannableString = new SpannableString(ue6.M0(2131748752, null));
         spannableString.setSpan(new vk(runnable, (byte) 0), 0, spannableString.length(), 33);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
         spannableStringBuilder.append((CharSequence) " ");
@@ -3987,7 +3987,7 @@ public abstract class gl {
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.X = true;
                     hdVar.U = ue6.M0(2131748946, null);
-                    alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                    alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                     eVar.showDialog(hdVar);
                     return;
                 }
@@ -4045,10 +4045,10 @@ public abstract class gl {
                             alertDialog$Builder2.l(2131624110, 52, eVar.getThemedColor(i3), hashMap2);
                             hd hdVar2 = alertDialog$Builder2.a;
                             hdVar2.X = true;
-                            alertDialog$Builder2.j(ue6.M0(2131747548, null), null);
+                            alertDialog$Builder2.j(ue6.M0(2131747545, null), null);
                             Object[] objArr = new Object[1];
                             objArr[c2] = z77Var.F0().mime_type;
-                            hdVar2.U = ue6.a0("NoHandleAppInstalled", null, 2131747926, objArr);
+                            hdVar2.U = ue6.a0("NoHandleAppInstalled", null, 2131747923, objArr);
                             eVar.showDialog(hdVar2);
                         }
                     }

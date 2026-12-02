@@ -40,7 +40,7 @@ public final class j16 implements Runnable {
                 textView.setPadding(gl.M(16.0f), 0, gl.M(14.0f), 0);
                 textView.setTextSize(1, 14.0f);
                 textView.setTag(0);
-                textView.setText(ue6.M0(2131747389, null));
+                textView.setText(ue6.M0(2131747386, null));
                 TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
                 textView.setEllipsize(truncateAt);
                 textView.setOnClickListener(new View.OnClickListener() {
@@ -79,7 +79,7 @@ public final class j16 implements Runnable {
                     textView2.setTextSize(1, 14.0f);
                     textView2.setEllipsize(truncateAt);
                     textView2.setTag(1);
-                    textView2.setText(ue6.M0(2131747387, null));
+                    textView2.setText(ue6.M0(2131747384, null));
                     textView2.setOnClickListener(new y06(y16Var, (byte) 2));
                     linearLayout.addView(textView2, vxe.o(-2, 48));
                 }
@@ -130,7 +130,7 @@ public final class j16 implements Runnable {
                     textView4.setPadding(gl.M(14.0f), 0, gl.M(16.0f), 0);
                     textView4.setTextSize(1, 14.0f);
                     textView4.setTag(2);
-                    textView4.setText(ue6.M0(2131747388, null));
+                    textView4.setText(ue6.M0(2131747385, null));
                     textView4.setOnClickListener(new y06(y16Var, (byte) 3));
                     linearLayout.addView(textView4, vxe.o(-2, 48));
                 }

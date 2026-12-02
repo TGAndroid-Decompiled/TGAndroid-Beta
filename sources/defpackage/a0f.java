@@ -34,7 +34,7 @@ public abstract class a0f {
             numArr[i3] = Integer.valueOf(i3);
         }
         if (iArr != null) {
-            Arrays.sort(numArr, new vz0(iArr, (byte) 6));
+            Arrays.sort(numArr, new vz0(iArr, (byte) 7));
         }
         int[] iArr4 = new int[length];
         for (int i4 = 0; i4 < length; i4++) {
@@ -48,7 +48,7 @@ public abstract class a0f {
             for (int i6 = 0; i6 < length; i6++) {
                 numArr2[i6] = Integer.valueOf(iArr4[i6]);
             }
-            Arrays.sort(numArr2, new in3(fArr, (byte) 3));
+            Arrays.sort(numArr2, new qn3(fArr, (byte) 3));
             int[] iArr5 = new int[length];
             int[] iArr6 = new int[length];
             for (int i7 = 0; i7 < length; i7++) {

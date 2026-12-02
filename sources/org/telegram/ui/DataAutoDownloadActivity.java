@@ -654,7 +654,7 @@ public class DataAutoDownloadActivity extends org.telegram.ui.ActionBar.e {
                 cub.X(textView3, i20, null);
                 textView3.setGravity(17);
                 textView3.setTypeface(gl.o());
-                textView3.setText(ue6.M0(2131745664, null).toUpperCase());
+                textView3.setText(ue6.M0(2131745661, null).toUpperCase());
                 textView3.setPadding(gl.M(10.0f), 0, gl.M(10.0f), 0);
                 frameLayout2.addView(textView3, vxe.e(-2, 36, 53));
                 final String str3 = str;

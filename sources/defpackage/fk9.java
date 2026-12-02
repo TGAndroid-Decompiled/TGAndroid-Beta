@@ -45,7 +45,7 @@ public final class fk9 {
             d.add(new fk9(2131231583, ue6.M0(2131754033, null), "1."));
             d.add(new fk9(2131231604, ue6.M0(2131753989, null), "[]", "/todo", "/checklist"));
             d.add(new fk9(2131231559, ue6.M0(2131754031, null), ">", "/toggle", "/details"));
-            d.add(new fk9(2131231555, ue6.M0(2131745728, null), "/button"));
+            d.add(new fk9(2131231555, ue6.M0(2131745725, null), "/button"));
             d.add(new fk9(2131231591, ue6.M0(2131754032, null), "/table"));
             d.add(new fk9(2131231576, ue6.M0(2131754034, null), "/math", "/latex", "/expression"));
             d.add(new fk9(2131231560, ue6.M0(2131754038, null), "---"));

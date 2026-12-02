@@ -270,12 +270,12 @@ public final class uw7 extends by0 {
         String a0 = ue6.a0(null, null, i2, c.r(j, false));
         HashMap hashMap = qx7.a;
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, context);
-        String M0 = ue6.M0(2131742706, null);
+        String M0 = ue6.M0(2131742703, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
         hdVar.U = a0;
-        alertDialog$Builder.g(ue6.M0(2131742704, null), null);
-        alertDialog$Builder.j(ue6.M0(2131742552, null), new af(context, i, atbVar, (byte) 11));
+        alertDialog$Builder.g(ue6.M0(2131742701, null), null);
+        alertDialog$Builder.j(ue6.M0(2131742549, null), new af(context, i, atbVar, (byte) 11));
         alertDialog$Builder.o();
         return false;
     }
@@ -410,12 +410,12 @@ public final class uw7 extends by0 {
                 atb atbVar = this.H0;
                 String a0 = ue6.a0(null, null, this.l2, c.r(j, false));
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, context);
-                String M0 = ue6.M0(2131742706, null);
+                String M0 = ue6.M0(2131742703, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
                 hdVar.U = a0;
-                alertDialog$Builder.g(ue6.M0(2131742704, null), null);
-                alertDialog$Builder.j(ue6.M0(2131742552, null), new af(context, i, atbVar, (byte) 11));
+                alertDialog$Builder.g(ue6.M0(2131742701, null), null);
+                alertDialog$Builder.j(ue6.M0(2131742549, null), new af(context, i, atbVar, (byte) 11));
                 alertDialog$Builder.o();
                 return;
             }

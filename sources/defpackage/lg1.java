@@ -41,7 +41,7 @@ public final class lg1 implements Runnable {
                 rd5.k(context);
                 return;
             case 4:
-                y01.u(context, ue6.M0(2131744613, null));
+                y01.u(context, ue6.M0(2131744610, null));
                 return;
             case 5:
                 Activity X = gl.X(context);
@@ -89,22 +89,22 @@ public final class lg1 implements Runnable {
                 new wg5(context).show();
                 return;
             case 16:
-                y01.u(context, ue6.M0(2131744613, null));
+                y01.u(context, ue6.M0(2131744610, null));
                 return;
             case 17:
-                y01.u(context, ue6.M0(2131744613, null));
+                y01.u(context, ue6.M0(2131744610, null));
                 return;
             case 18:
-                y01.u(context, ue6.M0(2131747451, null));
+                y01.u(context, ue6.M0(2131747448, null));
                 return;
             case 19:
-                y01.u(context, ue6.M0(2131744666, null));
+                y01.u(context, ue6.M0(2131744663, null));
                 return;
             case 20:
-                y01.u(context, ue6.M0(2131744613, null));
+                y01.u(context, ue6.M0(2131744610, null));
                 return;
             case 21:
-                y01.u(context, ue6.M0(2131744691, null));
+                y01.u(context, ue6.M0(2131744688, null));
                 return;
             case 22:
                 Activity X2 = gl.X(context);
@@ -124,16 +124,16 @@ public final class lg1 implements Runnable {
                 new wg5(context).show();
                 return;
             case 25:
-                y01.w(context, ue6.M0(2131743839, null), false);
+                y01.w(context, ue6.M0(2131743836, null), false);
                 return;
             case 26:
-                y01.w(context, ue6.M0(2131743839, null), false);
+                y01.w(context, ue6.M0(2131743836, null), false);
                 return;
             case 27:
                 new fwc(context.getApplicationContext(), 2131232839, 46, new jc((byte) 10));
                 return;
             case 28:
-                y01.u(context, ue6.M0(2131742491, null));
+                y01.u(context, ue6.M0(2131742488, null));
                 return;
             default:
                 z.d(context);

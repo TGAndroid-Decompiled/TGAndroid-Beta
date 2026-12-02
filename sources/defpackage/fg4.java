@@ -75,7 +75,7 @@ public final class fg4 extends zf4 {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         spannableStringBuilder.append((CharSequence) "..").setSpan(new zn2(0, activity.getDrawable(2131232112)), 0, 1, 0);
         spannableStringBuilder.setSpan(new rg3(gl.M(8.0f)), 1, 2, 0);
-        spannableStringBuilder.append((CharSequence) ue6.M0(2131748672, null));
+        spannableStringBuilder.append((CharSequence) ue6.M0(2131748669, null));
         spannableStringBuilder.append((CharSequence) ".").setSpan(new rg3(gl.M(5.0f)), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 0);
         wbVar.setText(spannableStringBuilder);
         wbVar.setOnClickListener(new wf4(this, (byte) 2));
@@ -92,7 +92,7 @@ public final class fg4 extends zf4 {
         SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
         spannableStringBuilder2.append((CharSequence) "..").setSpan(new zn2(0, activity.getDrawable(2131232372)), 0, 1, 0);
         spannableStringBuilder2.setSpan(new rg3(gl.M(8.0f)), 1, 2, 0);
-        spannableStringBuilder2.append((CharSequence) ue6.M0(2131748671, null));
+        spannableStringBuilder2.append((CharSequence) ue6.M0(2131748668, null));
         spannableStringBuilder2.append((CharSequence) ".").setSpan(new rg3(gl.M(5.0f)), spannableStringBuilder2.length() - 1, spannableStringBuilder2.length(), 0);
         wbVar2.setText(spannableStringBuilder2);
         wbVar2.setOnClickListener(new wf4(this, (byte) 3));

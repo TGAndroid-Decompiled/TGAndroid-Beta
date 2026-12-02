@@ -169,12 +169,12 @@ public final class uob implements sc2 {
         int i;
         if (this.a) {
             if (this.b) {
-                i = 2131743920;
+                i = 2131743917;
             } else {
-                i = 2131743928;
+                i = 2131743925;
             }
         } else {
-            i = 2131743922;
+            i = 2131743919;
         }
         return ue6.M0(i, null);
     }

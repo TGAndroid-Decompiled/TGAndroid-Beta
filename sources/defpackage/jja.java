@@ -359,7 +359,7 @@ public class jja extends yx0 implements kr7 {
                         TLRPC.Chat M02 = fg7.s1(this.a).M0(Long.valueOf(-dialog.id));
                         if ((!ae2.n(M02) && !M02.megagroup) || b == 2 || b == 3) {
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-                            String M03 = ue6.M0(2131745314, null);
+                            String M03 = ue6.M0(2131745311, null);
                             hd hdVar = alertDialog$Builder.a;
                             hdVar.S = M03;
                             if (b == 3) {
@@ -370,7 +370,7 @@ public class jja extends yx0 implements kr7 {
                                 }
                             } else if (b == 2) {
                                 if (this.e2) {
-                                    hdVar.U = ue6.M0(2131746304, null);
+                                    hdVar.U = ue6.M0(2131746301, null);
                                 } else if (ae2.P(10, M0)) {
                                     hdVar.U = ue6.M0(2131751049, null);
                                 } else {
@@ -379,23 +379,23 @@ public class jja extends yx0 implements kr7 {
                             } else {
                                 hdVar.U = ue6.M0(2131752406, null);
                             }
-                            zo8.y(null, 2131747548, alertDialog$Builder, null);
+                            zo8.y(null, 2131747545, alertDialog$Builder, null);
                             return;
                         }
                     }
                 } else if (bh3.B(dialog.id) && b != 0) {
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(activity);
-                    String M04 = ue6.M0(2131745314, null);
+                    String M04 = ue6.M0(2131745311, null);
                     hd hdVar2 = alertDialog$Builder2.a;
                     hdVar2.S = M04;
                     if (b == 3) {
-                        hdVar2.U = ue6.M0(2131743733, null);
+                        hdVar2.U = ue6.M0(2131743730, null);
                     } else if (b != 0) {
-                        hdVar2.U = ue6.M0(2131746893, null);
+                        hdVar2.U = ue6.M0(2131746890, null);
                     } else {
                         hdVar2.U = ue6.M0(2131748850, null);
                     }
-                    zo8.y(null, 2131747548, alertDialog$Builder2, null);
+                    zo8.y(null, 2131747545, alertDialog$Builder2, null);
                     return;
                 }
                 long j = dialog.id;
@@ -1075,9 +1075,9 @@ public class jja extends yx0 implements kr7 {
         atb atbVar = this.H0;
         FrameLayout frameLayout = this.r1;
         if (M3) {
-            K = new p31(frameLayout, atbVar).Q(2131624213, 36, gl.T2(ue6.a0(null, null, 2131743405, str)));
+            K = new p31(frameLayout, atbVar).Q(2131624213, 36, gl.T2(ue6.a0(null, null, 2131743402, str)));
         } else {
-            K = new p31(frameLayout, atbVar).K(2131624213, gl.T2(ue6.a0(null, null, 2131743405, str)), ue6.M0(2131743404, null), new eia(this, (byte) 1));
+            K = new p31(frameLayout, atbVar).K(2131624213, gl.T2(ue6.a0(null, null, 2131743402, str)), ue6.M0(2131743401, null), new eia(this, (byte) 1));
         }
         K.j();
     }

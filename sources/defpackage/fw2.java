@@ -363,10 +363,10 @@ public final class fw2 implements Runnable {
                 boolean i1 = etb.i1();
                 xpb xpbVar = ge3Var.e;
                 if (i1) {
-                    xpbVar.p(ue6.M0(2131745184, null), t69Var, true);
+                    xpbVar.p(ue6.M0(2131745181, null), t69Var, true);
                     xpbVar.x += 2;
                 } else {
-                    xpbVar.p(ue6.M0(2131745185, null), t69Var, true);
+                    xpbVar.p(ue6.M0(2131745182, null), t69Var, true);
                     xpbVar.x += 2;
                 }
                 etb.K1(eVar);

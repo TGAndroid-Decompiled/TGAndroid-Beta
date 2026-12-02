@@ -62,7 +62,7 @@ public final class u4c extends boc implements yi4 {
         rm4Var.setUseHeaderOffset(true);
         a8b a8bVar = new a8b(context, rm4Var, 1, null);
         this.q0 = a8bVar;
-        a8bVar.d.setText(ue6.M0(2131747888, null));
+        a8bVar.d.setText(ue6.M0(2131747885, null));
         a8bVar.e.setVisibility(8);
         a8bVar.setVisibility(8);
         a8bVar.addView(rm4Var, 0);

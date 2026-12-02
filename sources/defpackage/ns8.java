@@ -65,7 +65,7 @@ public final class ns8 extends tb9 {
                                 li5Var.setText(ue6.G(os8Var.getMessagesController().y0, "BlockedUsersCount", new Object[0]));
                                 return;
                             } else {
-                                li5Var.setText(ue6.M0(2131746559, null));
+                                li5Var.setText(ue6.M0(2131746556, null));
                                 return;
                             }
                         }
@@ -79,7 +79,7 @@ public final class ns8 extends tb9 {
                     om6Var.b(2131232107, 5, ue6.M0(2131753677, null), false);
                     return;
                 } else {
-                    ue6.M0(2131746587, null);
+                    ue6.M0(2131746584, null);
                     throw null;
                 }
             }
@@ -115,7 +115,7 @@ public final class ns8 extends tb9 {
                         if (str != null && str.length() != 0) {
                             M02 = psb.l(new StringBuilder("+"), X1.phone, pb8.f());
                         } else {
-                            M02 = ue6.M0(2131747549, null);
+                            M02 = ue6.M0(2131747546, null);
                         }
                     }
                     if (i != os8Var.s - 1) {
@@ -132,11 +132,11 @@ public final class ns8 extends tb9 {
                 if (i3 != 0) {
                     M0 = ue6.G(i3, "Members", new Object[0]);
                 } else if (M03.has_geo) {
-                    M0 = ue6.M0(2131748388, null);
+                    M0 = ue6.M0(2131748385, null);
                 } else if (!ae2.t0(M03)) {
-                    M0 = ue6.M0(2131748387, null);
-                } else {
                     M0 = ue6.M0(2131748384, null);
+                } else {
+                    M0 = ue6.M0(2131748381, null);
                 }
                 if (i != os8Var.s - 1) {
                     z2 = true;
@@ -163,7 +163,7 @@ public final class ns8 extends tb9 {
                         li5Var = li5Var2;
                     } else {
                         xpb xpbVar = new xpb(viewGroup.getContext());
-                        xpbVar.k(ue6.M0(2131747632, null), false);
+                        xpbVar.k(ue6.M0(2131747629, null), false);
                         xpbVar.g(-1, etb.p7);
                         li5Var = xpbVar;
                     }

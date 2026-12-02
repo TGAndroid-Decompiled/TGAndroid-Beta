@@ -168,7 +168,7 @@ public final class cgc implements Runnable {
                 boolean z7 = this.b;
                 bla blaVar = rr0Var.a0;
                 if (z7) {
-                    new ur0(blaVar.a, ue6.M0(2131746410, null), new wf2(blaVar, (byte) 8)).show();
+                    new ur0(blaVar.a, ue6.M0(2131746407, null), new wf2(blaVar, (byte) 8)).show();
                     return;
                 } else {
                     blaVar.b(rr0Var.a.E);
@@ -213,7 +213,7 @@ public final class cgc implements Runnable {
                 if (this.b) {
                     i = 2131753014;
                 } else {
-                    i = 2131748138;
+                    i = 2131748135;
                 }
                 y01.u(context, ue6.M0(i, null));
                 return;

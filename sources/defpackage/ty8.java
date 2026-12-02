@@ -82,7 +82,7 @@ public final class ty8 extends FrameLayout implements kr7 {
             textView.setTextSize(1, 17.0f);
             this.w.setTypeface(gl.o());
             cub.X(this.w, etb.G6, atbVar);
-            this.w.setText(ue6.M0(2131746386, null));
+            this.w.setText(ue6.M0(2131746383, null));
             this.s.addView(this.w, vxe.t(-2, -2, 1, 0, 12, 0, 0));
             TextView textView2 = new TextView(getContext());
             this.x = textView2;
@@ -90,7 +90,7 @@ public final class ty8 extends FrameLayout implements kr7 {
             TextView textView3 = this.x;
             int i2 = etb.Fi;
             cub.X(textView3, i2, atbVar);
-            this.x.setText(ue6.M0(2131746387, null));
+            this.x.setText(ue6.M0(2131746384, null));
             this.x.setOnClickListener(new View.OnClickListener(this) {
                 public final ty8 b;
 

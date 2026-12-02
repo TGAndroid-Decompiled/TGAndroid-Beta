@@ -375,6 +375,10 @@ public class EglBase10Impl implements EglBase10 {
             this.refCountDelegate = new RefCountDelegate(new ie3(this, (byte) 24));
         }
 
+        public static void a() {
+            lambda$new$1();
+        }
+
         public static void b(EglConnection eglConnection) {
             eglConnection.lambda$new$0();
         }
@@ -459,7 +463,7 @@ public class EglBase10Impl implements EglBase10 {
             this.eglContext = EGL10.EGL_NO_CONTEXT;
             this.eglDisplay = EGL10.EGL_NO_DISPLAY;
             this.eglConfig = null;
-            this.refCountDelegate = new RefCountDelegate(new on3((byte) 4));
+            this.refCountDelegate = new RefCountDelegate(new nn3((byte) 4));
         }
 
         public static void lambda$new$1() {

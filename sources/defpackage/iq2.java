@@ -220,7 +220,7 @@ public final class iq2 implements fp2 {
             tc0Var.setTranslationX(gl.M(32 - ((i2 - 1) * 12)));
         }
         f31 f31Var = new f31(atbVar, context, true, true);
-        f31Var.e(ue6.M0(2131743530, null));
+        f31Var.e(ue6.M0(2131743527, null));
         f31Var.b = new ht(this, j, (byte) 11);
         f31Var.c = this.i;
         g31Var.setButton(f31Var);

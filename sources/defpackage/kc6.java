@@ -16,12 +16,12 @@ public final class kc6 extends ReplacementSpan {
             case 1:
                 this.b = new RectF();
                 this.c = new Paint(1);
-                this.d = new upb(ue6.M0(2131748571, null), 9.0f, gl.o());
+                this.d = new upb(ue6.M0(2131748568, null), 9.0f, gl.o());
                 return;
             default:
                 this.b = new RectF();
                 this.c = new Paint(1);
-                this.d = new upb(ue6.M0(2131748571, null), 8.0f, gl.o());
+                this.d = new upb(ue6.M0(2131748568, null), 8.0f, gl.o());
                 return;
         }
     }
@@ -75,7 +75,7 @@ public final class kc6 extends ReplacementSpan {
     public kc6(atb atbVar) {
         this.a = (byte) 2;
         this.b = atbVar;
-        this.d = new upb(ue6.M0(2131744884, null), 12.0f, gl.o());
+        this.d = new upb(ue6.M0(2131744881, null), 12.0f, gl.o());
         this.c = new Paint(1);
     }
 }

@@ -27,7 +27,7 @@ public final class m65 extends FingerprintManager.AuthenticationCallback {
     public final void onAuthenticationFailed() {
         AlertDialog alertDialog;
         if (this.a.f() && (alertDialog = this.a.i) != null) {
-            alertDialog.setMessage(ue6.M0(2131742757, null));
+            alertDialog.setMessage(ue6.M0(2131742754, null));
         }
     }
 

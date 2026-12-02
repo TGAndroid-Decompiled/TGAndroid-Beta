@@ -89,14 +89,14 @@ public final class hh1 extends FrameLayout {
         int i2 = etb.Fj;
         cub.X(textView, i2, null);
         textView.setTag(Integer.valueOf(i2));
-        textView.setText(ue6.M0(2131748523, null));
+        textView.setText(ue6.M0(2131748520, null));
         textView.setGravity(1);
         TextView textView2 = new TextView(context);
         textView2.setTextSize(1, 15.0f);
         int i3 = etb.Gj;
         cub.X(textView2, i3, null);
         textView2.setTag(Integer.valueOf(i3));
-        textView2.setText(ue6.M0(2131748522, null));
+        textView2.setText(ue6.M0(2131748519, null));
         textView2.setGravity(1);
         this.I.addView((View) imageView, vxe.t(120, 120, 1, 0, 0, 0, 20));
         this.I.addView(textView, vxe.t(-2, -2, 1, 0, 0, 0, 10));
@@ -150,7 +150,7 @@ public final class hh1 extends FrameLayout {
         this.y.clear();
         if (this.d != null) {
             this.y.add(new ja(4, false));
-            this.y.add(new gh1(1, ue6.M0(2131744542, null)));
+            this.y.add(new gh1(1, ue6.M0(2131744539, null)));
             this.y.add(new ja(0, false));
             this.y.add(new ja(2, false));
             if (this.d.prepaid_giveaways.size() > 0) {
@@ -227,7 +227,7 @@ public final class hh1 extends FrameLayout {
                 }
                 arrayList8.add(new gh1(6, ue6.M0(i4, null)));
             }
-            this.y.add(new gh1(1, ue6.M0(2131748660, null)));
+            this.y.add(new gh1(1, ue6.M0(2131748657, null)));
             this.y.add(new gh1(3, this.d.boost_url));
             if (fg7.s1(this.b).l4.X1.f && ae2.N(this.J)) {
                 ArrayList arrayList9 = this.y;

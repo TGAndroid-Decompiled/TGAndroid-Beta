@@ -147,10 +147,10 @@ public final class h42 extends tb9 {
                 }
                 li5 li5Var = (li5) view;
                 if (p42Var.q0) {
-                    li5Var.setText(ue6.M0(2131746084, null));
+                    li5Var.setText(ue6.M0(2131746081, null));
                     return;
                 } else {
-                    li5Var.setText(ue6.M0(2131746085, null));
+                    li5Var.setText(ue6.M0(2131746082, null));
                     return;
                 }
             default:

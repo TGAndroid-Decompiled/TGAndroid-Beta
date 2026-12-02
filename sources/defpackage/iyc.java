@@ -1062,9 +1062,9 @@ public final class iyc extends View {
         L.s = (short) 51;
         if (m(w) || str.equals(this.Q0)) {
             if (str.equals(this.Q0)) {
-                i = 2131742743;
+                i = 2131742740;
             } else {
-                i = 2131742749;
+                i = 2131742746;
             }
             L.b(2131232105, ue6.M0(i, null), new Runnable(this) {
                 public final iyc b;
@@ -1090,9 +1090,9 @@ public final class iyc extends View {
             }, false);
         }
         if (w.b()) {
-            i2 = 2131742742;
+            i2 = 2131742739;
         } else {
-            i2 = 2131742750;
+            i2 = 2131742747;
         }
         L.b(2131232390, ue6.M0(i2, null), new Runnable(this) {
             public final iyc b;
@@ -1677,7 +1677,7 @@ public final class iyc extends View {
                 paint3.setTextSize(gl.M(15.0f));
                 f2 = 0.0f;
                 f3 = 2.0f;
-                float measureText = (((paint3.measureText(ue6.M0(2131746038, null)) + gl.M(72.0f)) - gl.M(56.0f)) * max) + gl.M(56.0f);
+                float measureText = (((paint3.measureText(ue6.M0(2131746035, null)) + gl.M(72.0f)) - gl.M(56.0f)) * max) + gl.M(56.0f);
                 canvas2.save();
                 f4 = 0.6f;
                 canvas2.translate(iycVar.getWidth() / 2.0f, ((1.0f - f8) * gl.M(90.0f)) + iycVar.h());
@@ -1715,7 +1715,7 @@ public final class iyc extends View {
                     Paint.FontMetrics fontMetrics = paint3.getFontMetrics();
                     canvas2.save();
                     canvas2.clipRect(gl.M(22.0f) + M, -gl.M(28.0f), f11 - gl.M(16.0f), gl.M(28.0f));
-                    canvas2.drawText(ue6.M0(2131746038, null), M + gl.M(22.0f), (-(fontMetrics.ascent + fontMetrics.descent)) / 2.0f, paint3);
+                    canvas2.drawText(ue6.M0(2131746035, null), M + gl.M(22.0f), (-(fontMetrics.ascent + fontMetrics.descent)) / 2.0f, paint3);
                     canvas2.restore();
                 }
                 canvas2.restore();

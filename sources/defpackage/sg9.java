@@ -38,36 +38,36 @@ public final class sg9 extends LinearLayout {
             removeAllViews();
             arrayList.clear();
             if (requestPeerType instanceof TLRPC.TL_requestPeerTypeUser) {
-                a(((TLRPC.TL_requestPeerTypeUser) requestPeerType).premium, 2131747056, 2131747057);
+                a(((TLRPC.TL_requestPeerTypeUser) requestPeerType).premium, 2131747053, 2131747054);
             } else {
                 boolean z = requestPeerType instanceof TLRPC.TL_requestPeerTypeBroadcast;
                 if (z) {
-                    a(requestPeerType.has_username, 2131747064, 2131747065);
+                    a(requestPeerType.has_username, 2131747061, 2131747062);
                     Boolean bool = requestPeerType.bot_participant;
                     if (bool != null && bool.booleanValue()) {
-                        arrayList.add(tg9.a(gl.T2(ue6.M0(2131747067, null))));
+                        arrayList.add(tg9.a(gl.T2(ue6.M0(2131747064, null))));
                     }
                     Boolean bool2 = requestPeerType.creator;
                     if (bool2 != null && bool2.booleanValue()) {
-                        arrayList.add(tg9.a(gl.T2(ue6.M0(2131747066, null))));
+                        arrayList.add(tg9.a(gl.T2(ue6.M0(2131747063, null))));
                     }
                 } else {
-                    a(requestPeerType.has_username, 2131747058, 2131747059);
-                    a(requestPeerType.forum, 2131747062, 2131747063);
+                    a(requestPeerType.has_username, 2131747055, 2131747056);
+                    a(requestPeerType.forum, 2131747059, 2131747060);
                     Boolean bool3 = requestPeerType.bot_participant;
                     if (bool3 != null && bool3.booleanValue()) {
-                        arrayList.add(tg9.a(gl.T2(ue6.M0(2131747061, null))));
+                        arrayList.add(tg9.a(gl.T2(ue6.M0(2131747058, null))));
                     }
                     Boolean bool4 = requestPeerType.creator;
                     if (bool4 != null && bool4.booleanValue()) {
-                        arrayList.add(tg9.a(gl.T2(ue6.M0(2131747060, null))));
+                        arrayList.add(tg9.a(gl.T2(ue6.M0(2131747057, null))));
                     }
                 }
                 Boolean bool5 = requestPeerType.creator;
                 if (bool5 == null || !bool5.booleanValue()) {
                     TLRPC.TL_chatAdminRights tL_chatAdminRights = requestPeerType.user_admin_rights;
-                    SpannableStringBuilder T2 = gl.T2(ue6.M0(2131747054, null));
-                    SpannableStringBuilder T22 = gl.T2(ue6.M0(2131747055, null));
+                    SpannableStringBuilder T2 = gl.T2(ue6.M0(2131747051, null));
+                    SpannableStringBuilder T22 = gl.T2(ue6.M0(2131747052, null));
                     if (tL_chatAdminRights != null) {
                         ArrayList arrayList2 = new ArrayList();
                         if (tL_chatAdminRights.change_info) {
@@ -108,10 +108,10 @@ public final class sg9 extends LinearLayout {
                             rw6.r(1, ue6.M0(2131751260, null), arrayList2);
                         }
                         if (tL_chatAdminRights.manage_call) {
-                            rw6.r(1, ue6.M0(2131744548, null), arrayList2);
+                            rw6.r(1, ue6.M0(2131744545, null), arrayList2);
                         }
                         if (tL_chatAdminRights.manage_topics && !z) {
-                            rw6.r(1, ue6.M0(2131748438, null), arrayList2);
+                            rw6.r(1, ue6.M0(2131748435, null), arrayList2);
                         }
                         if (arrayList2.size() == 1) {
                             arrayList.add(tg9.a(TextUtils.concat(T22, " ", ((tg9) arrayList2.get(0)).b)));
@@ -132,7 +132,7 @@ public final class sg9 extends LinearLayout {
             }
             if (!arrayList.isEmpty()) {
                 li5 li5Var = new li5(getContext(), 20);
-                li5Var.setText(ue6.M0(2131747053, null));
+                li5Var.setText(ue6.M0(2131747050, null));
                 int i4 = etb.d6;
                 cub.h(i4, null, li5Var);
                 addView(li5Var, vxe.o(-1, -2));

@@ -352,7 +352,7 @@ public class EglBase14Impl implements EglBase14 {
             this.eglContext = EGL14.EGL_NO_CONTEXT;
             this.eglDisplay = EGL14.EGL_NO_DISPLAY;
             this.eglConfig = null;
-            this.refCountDelegate = new RefCountDelegate(new on3((byte) 5));
+            this.refCountDelegate = new RefCountDelegate(new nn3((byte) 5));
         }
 
         public static void lambda$new$1() {

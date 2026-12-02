@@ -437,7 +437,7 @@ public final class vgb implements kr7 {
         this.q0.setGravity(19);
         this.q0.setTextColor(-1);
         this.q0.setTypeface(gl.o());
-        this.q0.l(ue6.M0(2131746070, null), false);
+        this.q0.l(ue6.M0(2131746067, null), false);
         this.q0.getPaint().setShadowLayer(gl.O(1.0f), 0.0f, 1.0f, 1073741824);
         this.q0.setAlpha(0.0f);
         this.q0.setVisibility(8);
@@ -563,7 +563,7 @@ public final class vgb implements kr7 {
         kj5Var2.o(1.0f, -20.0f);
         kj5Var2.d = 5000L;
         kj5Var2.j(true);
-        kj5Var2.u(ue6.M0(2131744360, null));
+        kj5Var2.u(ue6.M0(2131744357, null));
         kj5Var2.r0 = new oxa((byte) 4);
         this.m1 = kj5Var2;
         kj5Var2.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
@@ -577,7 +577,7 @@ public final class vgb implements kr7 {
         kj5 kj5Var4 = new kj5(activity, 1);
         kj5Var4.o(1.0f, -20.0f);
         kj5Var4.d = 5000L;
-        kj5Var4.u(ue6.M0(2131744348, null));
+        kj5Var4.u(ue6.M0(2131744345, null));
         this.o1 = kj5Var4;
         kj5Var4.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
         this.j0.addView(this.o1, vxe.d(-1, -1.0f, 48, 0.0f, 52.0f, 0.0f, 0.0f));
@@ -628,7 +628,7 @@ public final class vgb implements kr7 {
         this.Q0 = o51Var;
         o51Var.setRoundRadius(24);
         this.Q0.setColor(-2473124);
-        this.Q0.i(ue6.M0(2131748534, null), false, true);
+        this.Q0.i(ue6.M0(2131748531, null), false, true);
         this.Q0.setAlpha(0.0f);
         this.Q0.setScaleX(0.8f);
         this.Q0.setScaleY(0.8f);
@@ -637,7 +637,7 @@ public final class vgb implements kr7 {
         this.Q0.setOnClickListener(new ffb(this, (byte) 10));
         kj5 kj5Var5 = new kj5(activity, 3);
         kj5Var5.q(true);
-        kj5Var5.u(ue6.M0(2131744358, null));
+        kj5Var5.u(ue6.M0(2131744355, null));
         kj5Var5.h = gl.M(320.0f);
         kj5Var5.d = 5000L;
         kj5Var5.L = Layout.Alignment.ALIGN_CENTER;
@@ -674,7 +674,7 @@ public final class vgb implements kr7 {
         this.S0.setOnClickListener(new ffb(this, (byte) 11));
         ?? imageView5 = new ImageView(activity);
         this.T0 = imageView5;
-        imageView5.setContentDescription(ue6.M0(2131748536, null));
+        imageView5.setContentDescription(ue6.M0(2131748533, null));
         this.T0.setImageResource(2131232795);
         this.T0.setScaleType(scaleType);
         this.T0.setColorFilter(new PorterDuffColorFilter(-1, mode));
@@ -688,7 +688,7 @@ public final class vgb implements kr7 {
         this.s.a(this.U0);
         gj5 gj5Var2 = new gj5(activity);
         this.V0 = gj5Var2;
-        gj5Var2.a.t(ue6.M0(2131744347, null), false, true);
+        gj5Var2.a.t(ue6.M0(2131744344, null), false, true);
         gj5Var2.invalidate();
         this.V0.setAlpha(0.0f);
         this.n0.addView(this.V0, vxe.d(-1, 32.0f, 17, 8.0f, 0.0f, 8.0f, 8.0f));
@@ -698,7 +698,7 @@ public final class vgb implements kr7 {
         this.v1 = o51Var2;
         o51Var2.setVisibility(8);
         this.v1.setAlpha(0.0f);
-        this.v1.i(ue6.M0(2131744333, null), false, true);
+        this.v1.i(ue6.M0(2131744330, null), false, true);
         this.v1.setOnClickListener(new ffb(this, (byte) 13));
         this.n0.addView(this.v1, vxe.d(-1, 48.0f, 119, 10.0f, 10.0f, 10.0f, 10.0f));
         ?? frameLayout5 = new FrameLayout(activity);
@@ -714,12 +714,12 @@ public final class vgb implements kr7 {
         frameLayout5.a(1, 2131232294, ue6.M0(2131754802, null));
         frameLayout5.a(3, 2131231736, ue6.M0(2131751656, null));
         frameLayout5.a(4, 2131232291, ue6.M0(2131754806, null));
-        String M0 = ue6.M0(2131745358, null);
+        String M0 = ue6.M0(2131745355, null);
         frameLayout5.d = M0;
         frameLayout5.e = true;
         zq8 zq8Var = new zq8(frameLayout5, activity, M0, true);
         frameLayout5.c = zq8Var;
-        zq8Var.setContentDescription(ue6.M0(2131745358, null));
+        zq8Var.setContentDescription(ue6.M0(2131745355, null));
         frameLayout5.addView(frameLayout5.c, vxe.c(-2.0f, -2));
         frameLayout5.e();
         this.c1 = frameLayout5;
@@ -1716,7 +1716,7 @@ public final class vgb implements kr7 {
             if (text instanceof Spannable) {
                 Spannable spannable = (Spannable) text;
                 if (((xrb[]) spannable.getSpans(0, text.length(), xrb.class)).length > 0 || ((URLSpan[]) spannable.getSpans(0, text.length(), URLSpan.class)).length > 0) {
-                    new p31(this.n, d73Var).Q(2131624343, 36, gl.O2(ue6.M0(2131744225, null), etb.Xc, 0, new pfb(this, (byte) 2), d73Var)).k(true);
+                    new p31(this.n, d73Var).Q(2131624343, 36, gl.O2(ue6.M0(2131744222, null), etb.Xc, 0, new pfb(this, (byte) 2), d73Var)).k(true);
                     int i5 = -this.V1;
                     this.V1 = i5;
                     gl.B3(i5, lgbVar, null);
@@ -1916,10 +1916,10 @@ public final class vgb implements kr7 {
                         int i = etb.L5;
                         alertDialog$Builder.l(2131624119, 72, etb.w0(null, i, false), null);
                         alertDialog$Builder.m(i, null);
-                        SpannableStringBuilder T2 = gl.T2(ue6.M0(2131747025, null));
+                        SpannableStringBuilder T2 = gl.T2(ue6.M0(2131747022, null));
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.U = T2;
-                        alertDialog$Builder.j(ue6.M0(2131747017, null), new lfb(this, (byte) 5));
+                        alertDialog$Builder.j(ue6.M0(2131747014, null), new lfb(this, (byte) 5));
                         alertDialog$Builder.g(ue6.M0(2131751729, null), null);
                         hdVar.show();
                         return;

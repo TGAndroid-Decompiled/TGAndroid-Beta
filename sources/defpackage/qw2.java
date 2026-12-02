@@ -20,14 +20,14 @@ public final class qw2 extends LinearLayout {
         textView.setTextSize(1, 20.0f);
         cub.X(textView, etb.G6, null);
         textView.setGravity(1);
-        textView.setText(ue6.M0(2131747940, null));
+        textView.setText(ue6.M0(2131747937, null));
         textView.setTypeface(gl.o());
         addView(textView, vxe.t(-2, -2, 49, 0, 15, 0, 7));
         TextView textView2 = new TextView(context);
         textView2.setTextSize(1, 14.0f);
         cub.X(textView2, etb.c7, null);
         textView2.setGravity(1);
-        textView2.setText(ue6.M0(2131747939, null));
+        textView2.setText(ue6.M0(2131747936, null));
         textView2.setMaxWidth(gl.M(260.0f));
         textView2.setLineSpacing(gl.M(2.0f), 1.0f);
         addView(textView2, vxe.t(-2, -2, 49, 0, 0, 0, 19));
@@ -37,7 +37,7 @@ public final class qw2 extends LinearLayout {
         o51Var.setPadding(gl.M(28.0f), 0, gl.M(28.0f), 0);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("c");
         spannableStringBuilder.setSpan(new zn2(2131231137, 0), 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) ue6.M0(2131748029, null));
+        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) ue6.M0(2131748026, null));
         o51Var.i(spannableStringBuilder, false, true);
         addView(o51Var, vxe.r(-2, 44, 49));
     }

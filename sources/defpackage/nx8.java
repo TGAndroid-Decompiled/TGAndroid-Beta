@@ -38,7 +38,7 @@ public abstract class nx8 extends FrameLayout implements xsb {
         this.b = textView;
         textView.setTypeface(gl.o());
         textView.setTextSize(1, 14.0f);
-        textView.setText(ue6.M0(2131746402, null));
+        textView.setText(ue6.M0(2131746399, null));
         i.addView(textView, vxe.r(-2, -2, 51));
         gk2 gk2Var = new gk2(context);
         this.c = gk2Var;

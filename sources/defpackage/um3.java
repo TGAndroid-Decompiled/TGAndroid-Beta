@@ -1,9 +1,9 @@
 package defpackage;
 public enum um3 {
-    d(2131745473, 2131745472, "All"),
-    EF30(2131745464, 2131745463, "Private"),
-    EF45(2131745466, 2131745465, "Groups"),
-    EF60(2131745471, 2131745470, "Channels");
+    d(2131745470, 2131745469, "All"),
+    EF30(2131745461, 2131745460, "Private"),
+    EF45(2131745463, 2131745462, "Groups"),
+    EF60(2131745468, 2131745467, "Channels");
     
     public final byte a;
     public final int b;

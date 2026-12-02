@@ -57,9 +57,9 @@ public final class p0a implements Runnable {
                     if (v0aVar.r == 0) {
                         a8bVar.e(false, true);
                         t96 t96Var = a8bVar.e;
-                        a8bVar.d.setText(ue6.M0(2131745518, null));
+                        a8bVar.d.setText(ue6.M0(2131745515, null));
                         t96Var.setVisibility(0);
-                        t96Var.setText(ue6.M0(2131745525, null));
+                        t96Var.setText(ue6.M0(2131745522, null));
                         return;
                     }
                     return;

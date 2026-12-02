@@ -75,9 +75,9 @@ public final class bw3 extends e {
         }
         a aVar = this.actionBar;
         if (this.x == 0) {
-            aVar.setTitle(ue6.M0(2131742425, null));
+            aVar.setTitle(ue6.M0(2131742422, null));
         } else {
-            aVar.setTitle(ue6.M0(2131742416, null));
+            aVar.setTitle(ue6.M0(2131742413, null));
         }
         this.actionBar.x().e(1, ue6.M0(2131751311, null).toUpperCase());
         this.actionBar.setActionBarMenuOnItemClick(new ro2(this, (byte) 13));

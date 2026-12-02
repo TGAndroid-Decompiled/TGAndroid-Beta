@@ -632,7 +632,7 @@ public final class nn9 extends FrameLayout implements xsb {
         nl9 nl9Var = new nl9(2131231587, atbVar, context);
         this.T = nl9Var;
         nl9Var.c(i4);
-        nl9Var.setContentDescription(ue6.M0(2131746157, null));
+        nl9Var.setContentDescription(ue6.M0(2131746154, null));
         nl9Var.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view3) {
@@ -712,7 +712,7 @@ public final class nn9 extends FrameLayout implements xsb {
         nl9 nl9Var2 = new nl9(2131231555, atbVar, context);
         this.Q = nl9Var2;
         nl9Var2.c(i4);
-        nl9Var2.setContentDescription(ue6.M0(2131745728, null));
+        nl9Var2.setContentDescription(ue6.M0(2131745725, null));
         nl9Var2.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view3) {

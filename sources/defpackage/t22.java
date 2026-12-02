@@ -636,7 +636,7 @@ public final class t22 extends x12 implements kr7, y94 {
         this.N = h22Var;
         b22Var.setPadding(gl.M(4.0f), gl.M(4.0f), gl.M(4.0f), gl.M(4.0f));
         b22Var.r.addTextChangedListener(new b7(this, (byte) 7));
-        b22Var.r.setHint(ue6.M0(2131745458, null));
+        b22Var.r.setHint(ue6.M0(2131745455, null));
         frameLayout2.addView(h22Var, vxe.g());
         FrameLayout.LayoutParams d = vxe.d(-1, 48.0f, 51, 7.0f, 8.0f, 7.0f, 4.0f);
         ((ViewGroup.MarginLayoutParams) d).topMargin += this.d.T.c;
@@ -944,13 +944,13 @@ public final class t22 extends x12 implements kr7, y94 {
                     int size = hashSet.size();
                     int i3 = this.Q;
                     if (size >= i3) {
-                        String a0 = ue6.a0(null, null, 2131747168, ue6.G(i3, "Files", new Object[0]));
+                        String a0 = ue6.a0(null, null, 2131747165, ue6.G(i3, "Files", new Object[0]));
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.c, getContext());
                         String M0 = ue6.M0(2131689472, null);
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.S = M0;
                         hdVar.U = a0;
-                        m00.u(null, 2131747548, alertDialog$Builder, null);
+                        m00.u(null, 2131747545, alertDialog$Builder, null);
                         return;
                     }
                 }

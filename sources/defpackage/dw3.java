@@ -82,7 +82,7 @@ public final class dw3 extends sua {
                 j96 b = this.W.b();
                 b.d(layout, spanStart, getPaddingTop());
                 layout.getSelectionPath(spanStart, spanEnd, b);
-                gl.e3(new on3(this, u96Var, a, (byte) 3), ViewConfiguration.getLongPressTimeout());
+                gl.e3(new nn3(this, u96Var, a, (byte) 3), ViewConfiguration.getLongPressTimeout());
                 return true;
             }
             if (motionEvent.getAction() == 1) {

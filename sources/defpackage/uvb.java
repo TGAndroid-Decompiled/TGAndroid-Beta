@@ -805,7 +805,7 @@ public class uvb extends e implements qr3, kr7 {
                     alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 } else {
                     hdVar.U = ue6.M0(2131752522, null);
-                    alertDialog$Builder.j(ue6.M0(2131745835, null), new kub(this, (byte) 5));
+                    alertDialog$Builder.j(ue6.M0(2131745832, null), new kub(this, (byte) 5));
                     alertDialog$Builder.g(ue6.M0(2131751728, null), new kub(this, (byte) 6));
                 }
                 showDialog(hdVar);
@@ -1825,7 +1825,7 @@ public class uvb extends e implements qr3, kr7 {
         } else {
             sr3.q(i2).a(str, null, this);
             if (b == 2 && this.L1 == 0) {
-                this.u0.setSubtitle(ue6.M0(2131748524, null));
+                this.u0.setSubtitle(ue6.M0(2131748521, null));
             }
             this.z0.invalidate();
         }

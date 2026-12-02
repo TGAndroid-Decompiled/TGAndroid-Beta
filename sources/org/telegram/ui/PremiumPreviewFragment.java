@@ -329,18 +329,18 @@ public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implemen
         fg7 s1 = fg7.s1(i);
         SparseIntArray sparseIntArray = s1.F0;
         if (!z) {
-            arrayList.add(new kq8(29, 2131231134, ue6.M0(2131746772, null), ue6.M0(2131746771, null)));
-            arrayList.add(new kq8(30, 2131231153, ue6.M0(2131746770, null), ue6.M0(2131746769, null)));
-            arrayList.add(new kq8(31, 2131231138, ue6.M0(2131746768, null), ue6.M0(2131746767, null)));
-            arrayList.add(new kq8(32, 2131232591, ue6.M0(2131746776, null), ue6.M0(2131746775, null)));
-            arrayList.add(new kq8(33, 2131231148, ue6.M0(2131746783, null), ue6.M0(2131746782, null)));
-            arrayList.add(new kq8(34, 2131231149, ue6.M0(2131746778, null), ue6.M0(2131746777, null)));
-            arrayList.add(new kq8(37, 2131231152, ue6.M0(2131746781, null), ue6.M0(2131746780, null)));
-            arrayList.add(new kq8(36, 2131231154, ue6.M0(2131746774, null), ue6.M0(2131746773, null)));
+            arrayList.add(new kq8(29, 2131231134, ue6.M0(2131746769, null), ue6.M0(2131746768, null)));
+            arrayList.add(new kq8(30, 2131231153, ue6.M0(2131746767, null), ue6.M0(2131746766, null)));
+            arrayList.add(new kq8(31, 2131231138, ue6.M0(2131746765, null), ue6.M0(2131746764, null)));
+            arrayList.add(new kq8(32, 2131232591, ue6.M0(2131746773, null), ue6.M0(2131746772, null)));
+            arrayList.add(new kq8(33, 2131231148, ue6.M0(2131746780, null), ue6.M0(2131746779, null)));
+            arrayList.add(new kq8(34, 2131231149, ue6.M0(2131746775, null), ue6.M0(2131746774, null)));
+            arrayList.add(new kq8(37, 2131231152, ue6.M0(2131746778, null), ue6.M0(2131746777, null)));
+            arrayList.add(new kq8(36, 2131231154, ue6.M0(2131746771, null), ue6.M0(2131746770, null)));
         } else {
-            arrayList.add(new kq8(12, 2131231155, ue6.M0(2131746735, null), ue6.M0(2131746734, null)));
-            arrayList.add(new kq8(35, 2131232592, ue6.M0(2131746721, null), ue6.M0(2131746720, null)));
-            arrayList.add(new kq8(14, 2131231151, ue6.M0(2131746733, null), ue6.M0(2131746732, null)));
+            arrayList.add(new kq8(12, 2131231155, ue6.M0(2131746732, null), ue6.M0(2131746731, null)));
+            arrayList.add(new kq8(35, 2131232592, ue6.M0(2131746718, null), ue6.M0(2131746717, null)));
+            arrayList.add(new kq8(14, 2131231151, ue6.M0(2131746730, null), ue6.M0(2131746729, null)));
         }
         if (sparseIntArray.size() > 0) {
             for (int i2 = 0; i2 < arrayList.size(); i2++) {
@@ -354,34 +354,34 @@ public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implemen
 
     public static void r0(int i, ArrayList arrayList) {
         fg7 s1 = fg7.s1(i);
-        String M0 = ue6.M0(2131746717, null);
+        String M0 = ue6.M0(2131746714, null);
         fr frVar = s1.l4;
-        arrayList.add(new kq8(0, 2131232314, M0, ue6.a0(null, null, 2131746716, Integer.valueOf(frVar.v3.f()), Integer.valueOf(frVar.j1.f()), Integer.valueOf(frVar.n1.f()), Integer.valueOf(frVar.o1.f()), 4)));
-        arrayList.add(new kq8(14, 2131232162, ue6.M0(2131746693, null), ue6.a0(null, null, 2131746692, new Object[0])));
-        arrayList.add(new kq8(1, 2131232323, ue6.M0(2131746683, null), ue6.M0(2131746682, null)));
-        arrayList.add(new kq8(2, 2131232320, ue6.M0(2131746731, null), ue6.M0(2131746730, null)));
-        arrayList.add(new kq8(8, 2131232324, ue6.M0(2131746681, null), ue6.M0(2131746680, null)));
-        arrayList.add(new kq8(3, 2131232309, ue6.M0(2131746711, null), ue6.M0(2131746710, null)));
-        arrayList.add(new kq8(4, 2131232319, ue6.M0(2131746701, null), ue6.M0(2131746700, null)));
-        arrayList.add(new kq8(5, 2131232321, ue6.M0(2131746695, null), ue6.M0(2131746694, null)));
-        arrayList.add(new kq8(11, 2131232312, ue6.M0(2131746726, null), ue6.M0(2131746725, null)));
-        arrayList.add(new kq8(9, 2131231866, ue6.M0(2131746744, null), ue6.M0(2131746743, null)));
-        arrayList.add(new kq8(6, 2131232311, ue6.M0(2131746706, null), ue6.M0(2131746705, null)));
-        arrayList.add(new kq8(27, 2131231136, ue6.M0(2131746708, null), ue6.M0(2131746707, null)));
-        arrayList.add(new kq8(7, 2131232310, ue6.M0(2131746741, null), ue6.M0(2131746740, null)));
-        arrayList.add(new kq8(24, 2131232592, ue6.M0(2131746690, null), ue6.M0(2131746688, null)));
-        arrayList.add(new kq8(10, 2131232313, ue6.M0(2131746739, null), ue6.M0(2131746738, null)));
-        arrayList.add(new kq8(12, 2131232591, ue6.M0(2131746723, null), ue6.M0(2131746722, null)));
-        arrayList.add(new kq8(13, 2131232322, ue6.M0(2131746685, null), ue6.M0(2131746684, null)));
-        arrayList.add(new kq8(22, 2131232593, ue6.M0(2131746678, null), ue6.M0(2131746677, null)));
-        arrayList.add(new kq8(23, 2131232589, ue6.M0(2131746704, null), ue6.M0(2131746703, null)));
-        arrayList.add(new kq8(26, 2131231865, ue6.M0(2131746719, null), ue6.M0(2131746718, null)));
-        arrayList.add(new kq8(28, 2131231150, ue6.M0(2131743895, null), ue6.M0(2131746736, null)));
-        arrayList.add(new kq8(38, 2131231862, ue6.M0(2131746728, null), ue6.M0(2131746727, null)));
-        arrayList.add(new kq8(39, 2131232313, ue6.M0(2131746687, null), ue6.M0(2131746686, null)));
-        arrayList.add(new kq8(41, 2131231175, ue6.M0(2131746697, null), ue6.M0(2131746696, null)));
-        arrayList.add(new kq8(42, 2131232588, ue6.M0(2131746746, null), ue6.M0(2131746745, null)));
-        arrayList.add(new kq8(43, 2131232590, ue6.M0(2131746699, null), ue6.M0(2131746698, null)));
+        arrayList.add(new kq8(0, 2131232314, M0, ue6.a0(null, null, 2131746713, Integer.valueOf(frVar.v3.f()), Integer.valueOf(frVar.j1.f()), Integer.valueOf(frVar.n1.f()), Integer.valueOf(frVar.o1.f()), 4)));
+        arrayList.add(new kq8(14, 2131232162, ue6.M0(2131746690, null), ue6.a0(null, null, 2131746689, new Object[0])));
+        arrayList.add(new kq8(1, 2131232323, ue6.M0(2131746680, null), ue6.M0(2131746679, null)));
+        arrayList.add(new kq8(2, 2131232320, ue6.M0(2131746728, null), ue6.M0(2131746727, null)));
+        arrayList.add(new kq8(8, 2131232324, ue6.M0(2131746678, null), ue6.M0(2131746677, null)));
+        arrayList.add(new kq8(3, 2131232309, ue6.M0(2131746708, null), ue6.M0(2131746707, null)));
+        arrayList.add(new kq8(4, 2131232319, ue6.M0(2131746698, null), ue6.M0(2131746697, null)));
+        arrayList.add(new kq8(5, 2131232321, ue6.M0(2131746692, null), ue6.M0(2131746691, null)));
+        arrayList.add(new kq8(11, 2131232312, ue6.M0(2131746723, null), ue6.M0(2131746722, null)));
+        arrayList.add(new kq8(9, 2131231866, ue6.M0(2131746741, null), ue6.M0(2131746740, null)));
+        arrayList.add(new kq8(6, 2131232311, ue6.M0(2131746703, null), ue6.M0(2131746702, null)));
+        arrayList.add(new kq8(27, 2131231136, ue6.M0(2131746705, null), ue6.M0(2131746704, null)));
+        arrayList.add(new kq8(7, 2131232310, ue6.M0(2131746738, null), ue6.M0(2131746737, null)));
+        arrayList.add(new kq8(24, 2131232592, ue6.M0(2131746687, null), ue6.M0(2131746685, null)));
+        arrayList.add(new kq8(10, 2131232313, ue6.M0(2131746736, null), ue6.M0(2131746735, null)));
+        arrayList.add(new kq8(12, 2131232591, ue6.M0(2131746720, null), ue6.M0(2131746719, null)));
+        arrayList.add(new kq8(13, 2131232322, ue6.M0(2131746682, null), ue6.M0(2131746681, null)));
+        arrayList.add(new kq8(22, 2131232593, ue6.M0(2131746675, null), ue6.M0(2131746674, null)));
+        arrayList.add(new kq8(23, 2131232589, ue6.M0(2131746701, null), ue6.M0(2131746700, null)));
+        arrayList.add(new kq8(26, 2131231865, ue6.M0(2131746716, null), ue6.M0(2131746715, null)));
+        arrayList.add(new kq8(28, 2131231150, ue6.M0(2131743892, null), ue6.M0(2131746733, null)));
+        arrayList.add(new kq8(38, 2131231862, ue6.M0(2131746725, null), ue6.M0(2131746724, null)));
+        arrayList.add(new kq8(39, 2131232313, ue6.M0(2131746684, null), ue6.M0(2131746683, null)));
+        arrayList.add(new kq8(41, 2131231175, ue6.M0(2131746694, null), ue6.M0(2131746693, null)));
+        arrayList.add(new kq8(42, 2131232588, ue6.M0(2131746743, null), ue6.M0(2131746742, null)));
+        arrayList.add(new kq8(43, 2131232590, ue6.M0(2131746696, null), ue6.M0(2131746695, null)));
         SparseIntArray sparseIntArray = s1.E0;
         if (sparseIntArray.size() > 0) {
             for (int i2 = 0; i2 < arrayList.size(); i2++) {
@@ -904,7 +904,7 @@ public class PremiumPreviewFragment extends org.telegram.ui.ActionBar.e implemen
                     z = false;
                 }
                 if (!r11.b() && (!ni0.h().j() || arrayList.isEmpty() || this.e >= arrayList.size() || ((lq8) arrayList.get(this.e)).f == null)) {
-                    this.f0.b(ue6.M0(2131748525, null), null, z);
+                    this.f0.b(ue6.M0(2131748522, null), null, z);
                     this.L.setOnClickListener(new i10((byte) 1));
                     this.f0.setFlickerDisabled(true);
                 } else if (!arrayList.isEmpty() && this.e < arrayList.size()) {

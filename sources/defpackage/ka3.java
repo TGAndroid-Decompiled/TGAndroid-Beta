@@ -85,6 +85,6 @@ public final class ka3 extends FrameLayout {
     public void setDate(long j) {
         this.b = j;
         Date date = new Date(j);
-        this.a.l(ue6.a0("formatDateAtTime", null, 2131742331, ue6.D0().p0().format(date), ue6.D0().o0().format(date)), false);
+        this.a.l(ue6.a0("formatDateAtTime", null, 2131742328, ue6.D0().p0().format(date), ue6.D0().o0().format(date)), false);
     }
 }

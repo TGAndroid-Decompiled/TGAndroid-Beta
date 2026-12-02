@@ -128,11 +128,11 @@ public final class myc extends e {
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-        String M0 = ue6.M0(2131742723, null);
+        String M0 = ue6.M0(2131742720, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
-        hdVar.U = ue6.M0(2131742722, null);
-        m00.u(null, 2131742703, alertDialog$Builder, null);
+        hdVar.U = ue6.M0(2131742719, null);
+        m00.u(null, 2131742700, alertDialog$Builder, null);
     }
 
     public final void c0() {
@@ -193,9 +193,9 @@ public final class myc extends e {
                         this.d.setLoading(false);
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
                         hd hdVar = alertDialog$Builder.a;
-                        hdVar.S = ue6.M0(2131742723, null);
-                        hdVar.U = ue6.M0(2131742722, null);
-                        alertDialog$Builder.j(ue6.M0(2131742703, null), null);
+                        hdVar.S = ue6.M0(2131742720, null);
+                        hdVar.U = ue6.M0(2131742719, null);
+                        alertDialog$Builder.j(ue6.M0(2131742700, null), null);
                         alertDialog$Builder.o();
                     } else if (!Arrays.equals(bArr, this.s)) {
                         try {
@@ -227,10 +227,10 @@ public final class myc extends e {
                         this.d.setLoading(false);
                         AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
                         hd hdVar2 = alertDialog$Builder2.a;
-                        hdVar2.S = ue6.M0(2131742505, null);
-                        hdVar2.U = ue6.M0(2131742504, null);
+                        hdVar2.S = ue6.M0(2131742502, null);
+                        hdVar2.U = ue6.M0(2131742501, null);
                         alertDialog$Builder2.n(frameLayout);
-                        alertDialog$Builder2.j(ue6.M0(2131747548, null), null);
+                        alertDialog$Builder2.j(ue6.M0(2131747545, null), null);
                         alertDialog$Builder2.o();
                     } else {
                         c D = c.D(this.currentAccount);
@@ -331,9 +331,9 @@ public final class myc extends e {
         textView.setGravity(1);
         cub.X(textView, i2, this.resourceProvider);
         if (this.s != null) {
-            i = 2131742645;
+            i = 2131742642;
         } else {
-            i = 2131742735;
+            i = 2131742732;
         }
         textView.setText(ue6.M0(i, null));
         linearLayout.addView(textView, vxe.t(-1, -2, 1, 32, 0, 32, 10));
@@ -346,9 +346,9 @@ public final class myc extends e {
         byte[] bArr = this.s;
         t96 t96Var2 = this.h;
         if (bArr != null) {
-            t96Var2.setText(gl.O2(ue6.M0(2131742766, null), -1, 0, new kyc(this, (byte) 0), null));
+            t96Var2.setText(gl.O2(ue6.M0(2131742763, null), -1, 0, new kyc(this, (byte) 0), null));
         } else {
-            t96Var2.setText(ue6.V(null, null, 2131742731, 12));
+            t96Var2.setText(ue6.V(null, null, 2131742728, 12));
         }
         linearLayout.addView(this.h, vxe.t(-1, -2, 1, 32, 0, 32, 8));
         yvc yvcVar = new yvc(context, new CharSequence[]{ue6.G(12, "WalletPhraseWords", new Object[0]), ue6.G(24, "WalletPhraseWords", new Object[0])}, new lm9(this, (byte) 28), this.resourceProvider);
@@ -367,7 +367,7 @@ public final class myc extends e {
         o51 o51Var = new o51(this.resourceProvider, context, true);
         this.d = o51Var;
         o51Var.f();
-        this.d.setText(ue6.M0(2131742734, null));
+        this.d.setText(ue6.M0(2131742731, null));
         this.d.setEnabled(false);
         this.d.setOnClickListener(new View.OnClickListener(this) {
             public final myc b;

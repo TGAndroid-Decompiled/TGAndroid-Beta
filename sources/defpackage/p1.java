@@ -100,7 +100,7 @@ public final class p1 implements Runnable {
                         yx0 h = nm9.h(1, null, t1Var.getContext(), false);
                         h.O = str;
                         h.P = false;
-                        CharSequence[] charSequenceArr = {ue6.M0(2131747534, null), ue6.M0(2131751724, null)};
+                        CharSequence[] charSequenceArr = {ue6.M0(2131747531, null), ue6.M0(2131751724, null)};
                         DialogInterface.OnClickListener onClickListener = new DialogInterface.OnClickListener() {
                             @Override
                             public final void onClick(DialogInterface dialogInterface, int i8) {
@@ -113,9 +113,9 @@ public final class p1 implements Runnable {
                                     gl.g(str2);
                                     if (gl.D3()) {
                                         if (str2.startsWith("@")) {
-                                            et2.u(null, 2131743310, p31.b0(eVar), 2131623994, 36);
+                                            et2.u(null, 2131743307, p31.b0(eVar), 2131623994, 36);
                                         } else if (!str2.startsWith("#") && !str2.startsWith("$")) {
-                                            et2.u(null, 2131748667, p31.b0(eVar), 2131623994, 36);
+                                            et2.u(null, 2131748664, p31.b0(eVar), 2131623994, 36);
                                         } else {
                                             et2.u(null, 2131749108, p31.b0(eVar), 2131623994, 36);
                                         }

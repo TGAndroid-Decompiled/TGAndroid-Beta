@@ -89,7 +89,7 @@ public final class ha8 extends icb {
             M(2, ((URLSpan) characterStyle).getURL(), characterStyle, characterStyle instanceof ndc);
         } else if (characterStyle instanceof kdc) {
             ((kdc) characterStyle).a();
-            new p31(ya8Var.S0, this.y0).i(ue6.M0(2131743837, null)).j();
+            new p31(ya8Var.S0, this.y0).i(ue6.M0(2131743834, null)).j();
         } else if (characterStyle instanceof ClickableSpan) {
             ((ClickableSpan) characterStyle).onClick(view);
         }
@@ -125,7 +125,7 @@ public final class ha8 extends icb {
         yx0Var.Q = true;
         ya8 ya8Var = this.z0;
         xa8 xa8Var = ya8Var.E1;
-        CharSequence[] charSequenceArr = (xa8Var == null || xa8Var.a()) ? new CharSequence[]{ue6.M0(2131747534, null), ue6.M0(2131751724, null)} : new CharSequence[]{ue6.M0(2131747534, null)};
+        CharSequence[] charSequenceArr = (xa8Var == null || xa8Var.a()) ? new CharSequence[]{ue6.M0(2131747531, null), ue6.M0(2131751724, null)} : new CharSequence[]{ue6.M0(2131747531, null)};
         DialogInterface.OnClickListener onClickListener = new DialogInterface.OnClickListener() {
             @Override
             public final void onClick(DialogInterface dialogInterface, int i) {
@@ -158,7 +158,7 @@ public final class ha8 extends icb {
             hx5 I = hx5.I(ohbVar.w, d73Var, ya8Var.A0);
             I.i = (byte) 3;
             I.d0(-gl.M(8.0f), 0.0f);
-            I.l(2131232359, ue6.M0(2131744369, null), new Runnable(this) {
+            I.l(2131232359, ue6.M0(2131744366, null), new Runnable(this) {
                 public final ha8 b;
 
                 {
@@ -185,7 +185,7 @@ public final class ha8 extends icb {
                                 storyItem = null;
                             }
                             B.q0(mca.f(tL_document, null, null, e, null, null, null, null, null, null, false, 0, 0, 0, storyItem, null, false));
-                            new p31(ya8Var2.S0, d73Var2).Q(2131624187, 36, gl.O2(ue6.M0(2131744368, null), -1, 2, new jc((byte) 15), null)).k(true);
+                            new p31(ya8Var2.S0, d73Var2).Q(2131624187, 36, gl.O2(ue6.M0(2131744365, null), -1, 2, new jc((byte) 15), null)).k(true);
                             return;
                         default:
                             ya8 ya8Var3 = ha8Var.z0;
@@ -201,12 +201,12 @@ public final class ha8 extends icb {
                                 ag7Var.e();
                             }
                             ConnectionsManager.getInstance(ya8Var3.s2).sendRequest(tL_account_saveMusic, null);
-                            new p31(ya8Var3.S0, d73Var2).Q(2131624058, 36, ue6.M0(2131744370, null)).k(true);
+                            new p31(ya8Var3.S0, d73Var2).Q(2131624058, 36, ue6.M0(2131744367, null)).k(true);
                             return;
                     }
                 }
             }, document instanceof TLRPC.TL_document);
-            I.b(2131232409, ue6.M0(2131744371, null), new Runnable(this) {
+            I.b(2131232409, ue6.M0(2131744368, null), new Runnable(this) {
                 public final ha8 b;
 
                 {
@@ -233,7 +233,7 @@ public final class ha8 extends icb {
                                 storyItem = null;
                             }
                             B.q0(mca.f(tL_document, null, null, e, null, null, null, null, null, null, false, 0, 0, 0, storyItem, null, false));
-                            new p31(ya8Var2.S0, d73Var2).Q(2131624187, 36, gl.O2(ue6.M0(2131744368, null), -1, 2, new jc((byte) 15), null)).k(true);
+                            new p31(ya8Var2.S0, d73Var2).Q(2131624187, 36, gl.O2(ue6.M0(2131744365, null), -1, 2, new jc((byte) 15), null)).k(true);
                             return;
                         default:
                             ya8 ya8Var3 = ha8Var.z0;
@@ -249,7 +249,7 @@ public final class ha8 extends icb {
                                 ag7Var.e();
                             }
                             ConnectionsManager.getInstance(ya8Var3.s2).sendRequest(tL_account_saveMusic, null);
-                            new p31(ya8Var3.S0, d73Var2).Q(2131624058, 36, ue6.M0(2131744370, null)).k(true);
+                            new p31(ya8Var3.S0, d73Var2).Q(2131624058, 36, ue6.M0(2131744367, null)).k(true);
                             return;
                     }
                 }
@@ -269,7 +269,7 @@ public final class ha8 extends icb {
         } else if (dcbVar.b != null && dcbVar.c != null) {
             fg7.s1(ya8Var.s2).O1().f0(dcbVar.c.intValue(), dcbVar.b.longValue(), new wu0(this, dcbVar, ohbVar, d73Var, (byte) 14));
         } else {
-            h31 Q = new p31(ya8Var.S0, d73Var).Q(2131624012, 36, ue6.M0(2131744308, null));
+            h31 Q = new p31(ya8Var.S0, d73Var).Q(2131624012, 36, ue6.M0(2131744305, null));
             Q.a = 3;
             Q.k(true);
         }

@@ -134,15 +134,15 @@ public class p88 extends FrameLayout implements xsb {
                     eraVar4.l(ue6.M0(i3, null).toLowerCase(), false);
                 } else {
                     if (t0) {
-                        i2 = 2131748384;
+                        i2 = 2131748381;
                     } else {
-                        i2 = 2131748387;
+                        i2 = 2131748384;
                     }
                     eraVar4.l(ue6.M0(i2, null).toLowerCase(), false);
                 }
             }
         } else {
-            this.h.l(ue6.M0(2131747543, null), false);
+            this.h.l(ue6.M0(2131747540, null), false);
         }
         setWillNotDraw(false);
     }

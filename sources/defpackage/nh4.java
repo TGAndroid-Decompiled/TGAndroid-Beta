@@ -209,7 +209,7 @@ public final class nh4 implements Runnable {
                                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131749262, null));
                                     o45.f(spannableStringBuilder, "⚙", 2131232368, -1);
                                     o45.f(spannableStringBuilder, "💎", 2131231962, etb.v6);
-                                    h31 L = b0.L(2131623990, a0, spannableStringBuilder, ue6.M0(2131747534, null), new nw1(eVar, (byte) 2));
+                                    h31 L = b0.L(2131623990, a0, spannableStringBuilder, ue6.M0(2131747531, null), new nw1(eVar, (byte) 2));
                                     L.j = 5000;
                                     L.j();
                                     return;

@@ -1248,7 +1248,7 @@ public final class btc implements hp3 {
         long[] jArr = new long[2];
         String str = null;
         if (DictationAsr.L(jArr)) {
-            str = ue6.a0(null, null, 2131744970, Long.valueOf(Math.round(jArr[0] / 1048576.0d)), Long.valueOf(Math.max(1L, Math.round(jArr[1] / 1048576.0d))));
+            str = ue6.a0(null, null, 2131744967, Long.valueOf(Math.round(jArr[0] / 1048576.0d)), Long.valueOf(Math.max(1L, Math.round(jArr[1] / 1048576.0d))));
         }
         etc etcVar = this.h;
         if (etcVar != null) {

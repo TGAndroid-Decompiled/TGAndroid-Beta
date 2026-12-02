@@ -853,9 +853,9 @@ public class SecretMediaViewer implements kr7, GestureDetector.OnGestureListener
         int i;
         this.r.q(true);
         if (this.K) {
-            i = 2131743222;
+            i = 2131743219;
         } else {
-            i = 2131746979;
+            i = 2131746976;
         }
         String M0 = ue6.M0(i, null);
         kj5 kj5Var = this.r;

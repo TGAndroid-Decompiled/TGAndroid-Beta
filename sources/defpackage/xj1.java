@@ -141,7 +141,7 @@ public final class xj1 implements Runnable {
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
                 ov1Var5.getClass();
                 if (tL_error.text.startsWith("SLOWMODE_WAIT_")) {
-                    ij.t0(ue6.M0(2131745020, null), ov1Var5);
+                    ij.t0(ue6.M0(2131745017, null), ov1Var5);
                     return;
                 } else if (tL_error.text.equals("CHAT_SEND_MEDIA_FORBIDDEN")) {
                     ij.t0(ue6.M0(2131753940, null), ov1Var5);
@@ -247,9 +247,9 @@ public final class xj1 implements Runnable {
                 }
                 p31 b0 = p31.b0(ov1Var11);
                 if (TextUtils.isEmpty(str)) {
-                    a0 = ue6.M0(2131745899, null);
+                    a0 = ue6.M0(2131745896, null);
                 } else {
-                    a0 = ue6.a0(null, null, 2131745900, str);
+                    a0 = ue6.a0(null, null, 2131745897, str);
                 }
                 m00.v(a0, b0, 2131623990, 36);
                 return;

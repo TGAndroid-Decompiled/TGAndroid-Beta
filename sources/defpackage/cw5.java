@@ -144,7 +144,7 @@ public final class cw5 extends yx0 {
             if (tL_chatInviteExported.expired) {
                 textView.setText(ue6.M0(2131750832, null));
             } else if (tL_chatInviteExported.revoked) {
-                textView.setText(ue6.M0(2131745731, null));
+                textView.setText(ue6.M0(2131745728, null));
             } else {
                 textView.setText(ue6.M0(2131748895, null));
             }
@@ -227,7 +227,7 @@ public final class cw5 extends yx0 {
         imageView2.setTranslationY(gl.M(35.0f));
         TextView textView = new TextView(context);
         nf4.x(textView, etb.j5, atbVar, 1, 20.0f);
-        nm9.p(textView, 17, null, 2131744618);
+        nm9.p(textView, 17, null, 2131744615);
         TextView m = zo8.m(i3, textView, vxe.t(-1, -2, 17, 20, 0, 20, 4), context);
         m.setTextSize(1, 14.0f);
         m.setGravity(17);
@@ -237,7 +237,7 @@ public final class cw5 extends yx0 {
         if (i6 == 2592000) {
             Object[] objArr = new Object[1];
             objArr[r16] = Long.valueOf(tL_starsSubscriptionPricing.amount);
-            m.setText(m4b.b1(r16, ue6.a0(null, null, 2131744630, objArr), 0.8f, null));
+            m.setText(m4b.b1(r16, ue6.a0(null, null, 2131744627, objArr), 0.8f, null));
             i2 = i5;
         } else {
             boolean z = r16;
@@ -255,7 +255,7 @@ public final class cw5 extends yx0 {
         cub.X(m2, i2, atbVar);
         int i7 = tL_starsSubscriptionPricing.period;
         if (i7 == 2592000) {
-            m2.setText(ue6.a0(null, null, 2131744705, ni0.h().e((int) ((tL_starsSubscriptionPricing.amount / 1000.0d) * fg7.s1(i).l4.B3.i), "USD")));
+            m2.setText(ue6.a0(null, null, 2131744702, ni0.h().e((int) ((tL_starsSubscriptionPricing.amount / 1000.0d) * fg7.s1(i).l4.B3.i), "USD")));
         } else {
             m2.setText(String.format(Locale.US, "appx. %1$s per %2$s", ni0.h().e((int) (fg7.s1(i).l4.B3.i * (tL_starsSubscriptionPricing.amount / 1000.0d)), "USD"), i7 == 300 ? "5min" : "min"));
         }
@@ -283,23 +283,23 @@ public final class cw5 extends yx0 {
             str = null;
         } else {
             str = null;
-            lobVar.m(t96Var, ue6.M0(2131744706, null));
+            lobVar.m(t96Var, ue6.M0(2131744703, null));
         }
-        lobVar.g(ue6.M0(2131744701, str), ue6.a0(null, null, 2131742331, ue6.D0().r0().format(new Date(tL_chatInviteImporter.date * 1000)), ue6.D0().o0().format(new Date(tL_chatInviteImporter.date * 1000))), null, null);
+        lobVar.g(ue6.M0(2131744698, str), ue6.a0(null, null, 2131742328, ue6.D0().r0().format(new Date(tL_chatInviteImporter.date * 1000)), ue6.D0().o0().format(new Date(tL_chatInviteImporter.date * 1000))), null, null);
         int currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
         if (channelParticipant != null) {
-            lobVar.g(ue6.M0(channelParticipant.subscription_until_date > currentTime ? 2131744702 : 2131744704, null), ue6.a0(null, null, 2131742331, ue6.D0().r0().format(new Date(channelParticipant.subscription_until_date * 1000)), ue6.D0().o0().format(new Date(channelParticipant.subscription_until_date * 1000))), null, null);
+            lobVar.g(ue6.M0(channelParticipant.subscription_until_date > currentTime ? 2131744699 : 2131744701, null), ue6.a0(null, null, 2131742328, ue6.D0().r0().format(new Date(channelParticipant.subscription_until_date * 1000)), ue6.D0().o0().format(new Date(channelParticipant.subscription_until_date * 1000))), null, null);
         }
         i3.addView(lobVar, vxe.k(0.0f, 17.0f, 0.0f, 0.0f, -1, -2));
         t96 t96Var2 = new t96(context, atbVar);
         cub.X(t96Var2, etb.z6, atbVar);
         cub.G(t96Var2, i8, atbVar);
         t96Var2.setTextSize(1, 14.0f);
-        t96Var2.setText(gl.O2(ue6.M0(2131744573, null), -1, 0, new lg1(context, (byte) 4), null));
+        t96Var2.setText(gl.O2(ue6.M0(2131744570, null), -1, 0, new lg1(context, (byte) 4), null));
         t96Var2.setGravity(17);
         i3.addView(t96Var2, vxe.k(14.0f, 15.0f, 14.0f, 15.0f, -1, -2));
         o51 o51Var = new o51(atbVar, context, true);
-        o51Var.i(ue6.M0(2131747548, null), false, true);
+        o51Var.i(ue6.M0(2131747545, null), false, true);
         i3.addView(o51Var, vxe.o(-1, 48));
         o51Var.setOnClickListener(new g5(yx0VarArr, (byte) 2));
         h.N = i3;

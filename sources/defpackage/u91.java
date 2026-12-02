@@ -26,11 +26,11 @@ public final class u91 extends gdc {
                 lowerCase = ue6.M0(2131752280, null).toLowerCase();
             }
         } else if (chat.has_geo) {
-            lowerCase = ue6.M0(2131748388, null);
+            lowerCase = ue6.M0(2131748385, null);
         } else if (!ae2.t0(chat)) {
-            lowerCase = ue6.M0(2131748387, null).toLowerCase();
-        } else {
             lowerCase = ue6.M0(2131748384, null).toLowerCase();
+        } else {
+            lowerCase = ue6.M0(2131748381, null).toLowerCase();
         }
         v91Var.a.y(chat, null, null, lowerCase, false, false);
         n09Var.setOnClickListener(onClickListener);

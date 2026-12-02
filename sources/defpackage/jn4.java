@@ -50,7 +50,7 @@ public final class jn4 extends FrameLayout implements kr7 {
         String str;
         ArrayList arrayList = new ArrayList();
         arrayList.add(new bn4("Theme"));
-        arrayList.add(new bn4("Draw action bar shadow", new on3((byte) 7)));
+        arrayList.add(new bn4("Draw action bar shadow", new nn3((byte) 7)));
         arrayList.add(new bn4("Show blur settings", new en4(this, (byte) 0)));
         arrayList.add(new bn4(ue6.M0(2131751604, null)));
         if (wja.F0) {
@@ -64,7 +64,7 @@ public final class jn4 extends FrameLayout implements kr7 {
         } else {
             str = "Switch to dark theme";
         }
-        arrayList.add(new bn4(str, new on3((byte) 8)));
+        arrayList.add(new bn4(str, new nn3((byte) 8)));
         arrayList.add(new bn4(ue6.M0(2131751570, null), new en4(this, (byte) 2)));
         return arrayList;
     }

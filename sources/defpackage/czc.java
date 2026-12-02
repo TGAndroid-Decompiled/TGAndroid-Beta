@@ -55,7 +55,7 @@ public final class czc implements Runnable {
                 pzcVar.presentFragment(ov1.ga(pzcVar.f.id));
                 return;
             default:
-                et2.u(null, 2131742842, p31.b0(pzcVar), 2131623994, 36);
+                et2.u(null, 2131742839, p31.b0(pzcVar), 2131623994, 36);
                 return;
         }
     }

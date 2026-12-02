@@ -56,10 +56,10 @@ public final class s4c extends tb9 {
         if (d(i) == 1) {
             m85 m85Var = (m85) view;
             if (i == u4cVar.h0) {
-                m85Var.setText(ue6.M0(2131743641, null));
+                m85Var.setText(ue6.M0(2131743638, null));
             }
             if (i == u4cVar.k0) {
-                m85Var.setText(ue6.M0(2131745474, null));
+                m85Var.setText(ue6.M0(2131745471, null));
             }
         }
         if (d(i) == 2) {

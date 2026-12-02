@@ -28,7 +28,7 @@ public final class s95 extends w69 {
         }
         accessibilityNodeInfo.setEnabled(z);
         if (jc5Var.v3 == 1) {
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ue6.M0(2131742935, null)));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ue6.M0(2131742932, null)));
         }
     }
 

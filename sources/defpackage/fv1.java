@@ -72,9 +72,9 @@ public final class fv1 extends n7 {
             }
             r7 r7Var = ov1Var.k0;
             if (ov1Var.i8()) {
-                i = 2131745586;
+                i = 2131745583;
             } else {
-                i = 2131745554;
+                i = 2131745551;
             }
             r7Var.setSearchFieldHint(ue6.M0(i, null));
             ov1Var.h3.setVisibility(0);
@@ -123,9 +123,9 @@ public final class fv1 extends n7 {
         ov1Var.J3 = null;
         r7 r7Var = ov1Var.k0;
         if (ov1Var.i8()) {
-            i = 2131745586;
+            i = 2131745583;
         } else {
-            i = 2131745554;
+            i = 2131745551;
         }
         r7Var.setSearchFieldHint(ue6.M0(i, null));
         ov1Var.k0.setSearchFieldCaption(null);
@@ -405,7 +405,7 @@ public final class fv1 extends n7 {
         ov1Var.c6();
         if (ov1Var.C3) {
             ov1Var.X1.getAdapter().U("@" + editTextBoldCursor.getText().toString(), 0, ov1Var.M6, true, true);
-        } else if (ov1Var.D3 == null && ov1Var.E3 == null && ov1Var.i3 != null && TextUtils.equals(editTextBoldCursor.getText(), ue6.M0(2131745484, null))) {
+        } else if (ov1Var.D3 == null && ov1Var.E3 == null && ov1Var.i3 != null && TextUtils.equals(editTextBoldCursor.getText(), ue6.M0(2131745481, null))) {
             ov1Var.i3.callOnClick();
         }
         if (ov1Var.J3 != null) {

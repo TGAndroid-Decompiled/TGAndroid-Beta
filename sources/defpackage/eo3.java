@@ -176,7 +176,7 @@ public final class eo3 implements jo3, hoa, m19, r9, tm5, sc1, pm5, if9, vv7, sd
         if (!(exc instanceof f1) && !(exc instanceof g1)) {
             ij.t0(exc.getMessage(), pVar);
         } else {
-            ij.t0(ue6.M0(2131747121, null), pVar);
+            ij.t0(ue6.M0(2131747118, null), pVar);
         }
     }
 
@@ -361,9 +361,9 @@ public final class eo3 implements jo3, hoa, m19, r9, tm5, sc1, pm5, if9, vv7, sd
         ce8Var.w = z;
         r7 r7Var = ce8Var.c;
         if (i == 0) {
-            r7Var.setSearchFieldHint(ue6.M0(2131745479, null));
+            r7Var.setSearchFieldHint(ue6.M0(2131745476, null));
         } else {
-            r7Var.setSearchFieldHint(ue6.M0(2131745482, null));
+            r7Var.setSearchFieldHint(ue6.M0(2131745479, null));
         }
     }
 

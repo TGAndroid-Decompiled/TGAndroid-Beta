@@ -59,7 +59,7 @@ public final class ki6 extends csa {
 
     @Override
     public String getHeaderName() {
-        return ue6.M0(2131743264, null);
+        return ue6.M0(2131743261, null);
     }
 
     @Override
@@ -200,7 +200,7 @@ public final class ki6 extends csa {
                 suaVar.setText(ue6.a0(null, null, 2131752099, this.L));
                 gl.U3(frameLayout, false, 1.0f, true, false);
             } else if (this.Q) {
-                suaVar.setText(ue6.a0(null, null, 2131743263, this.L));
+                suaVar.setText(ue6.a0(null, null, 2131743260, this.L));
                 gl.U3(frameLayout, false, 1.0f, true, false);
             } else {
                 gl.U3(frameLayout, true, 1.0f, true, false);
@@ -340,7 +340,7 @@ public final class ki6 extends csa {
                 i2++;
             }
             if (i2 != 0) {
-                a0 = ue6.a0(null, null, 2131748480, ue6.G(i2, "Days", new Object[0]));
+                a0 = ue6.a0(null, null, 2131748477, ue6.G(i2, "Days", new Object[0]));
             } else {
                 if (i4 == 0) {
                     str = "";
@@ -351,9 +351,9 @@ public final class ki6 extends csa {
                 Locale locale = Locale.ROOT;
                 sb.append(String.format(locale, "%02d:", Integer.valueOf(i6)));
                 sb.append(String.format(locale, "%02d", Integer.valueOf(i7)));
-                a0 = ue6.a0(null, null, 2131748480, sb.toString());
+                a0 = ue6.a0(null, null, 2131748477, sb.toString());
             }
-            String a02 = ue6.a0(null, null, 2131748479, a0);
+            String a02 = ue6.a0(null, null, 2131748476, a0);
             SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(a02);
             int indexOf = a02.indexOf(42);
             int lastIndexOf = a02.lastIndexOf(42);
@@ -367,7 +367,7 @@ public final class ki6 extends csa {
             return;
         }
         wbVar.setVisibility(0);
-        wbVar.setText(ue6.M0(2131748477, null));
+        wbVar.setText(ue6.M0(2131748474, null));
         gl.e3(new ei6(this, (byte) 0), 1000L);
     }
 

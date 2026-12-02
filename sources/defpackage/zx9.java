@@ -52,13 +52,13 @@ public final class zx9 extends ka {
             bqb bqbVar = (bqb) view;
             dy9 c0 = saveToGallerySettingsActivity.c0();
             if (i == saveToGallerySettingsActivity.e) {
-                bqbVar.f(ue6.M0(2131745638, null), c0.a, true);
+                bqbVar.f(ue6.M0(2131745635, null), c0.a, true);
                 int i2 = etb.ck;
                 bqbVar.c(saveToGallerySettingsActivity.getThemedColor(i2), 2131232146);
                 saveToGallerySettingsActivity.b0(bqbVar, i2);
                 return;
             }
-            bqbVar.f(ue6.M0(2131745631, null), c0.b, false);
+            bqbVar.f(ue6.M0(2131745628, null), c0.b, false);
             int i3 = etb.Zj;
             bqbVar.c(saveToGallerySettingsActivity.getThemedColor(i3), 2131232149);
             saveToGallerySettingsActivity.b0(bqbVar, i3);
@@ -67,18 +67,18 @@ public final class zx9 extends ka {
             if (i == saveToGallerySettingsActivity.h) {
                 long j = saveToGallerySettingsActivity.c0().c;
                 if (saveToGallerySettingsActivity.c != null) {
-                    nqbVar.setText(ue6.a0("SaveToGalleryVideoHintCurrent", null, 2131745634, new Object[0]));
+                    nqbVar.setText(ue6.a0("SaveToGalleryVideoHintCurrent", null, 2131745631, new Object[0]));
                     return;
                 }
                 int i4 = saveToGallerySettingsActivity.a;
                 if (i4 == 1) {
-                    nqbVar.setText(ue6.a0("SaveToGalleryVideoHintUser", null, 2131745632, new Object[0]));
+                    nqbVar.setText(ue6.a0("SaveToGalleryVideoHintUser", null, 2131745629, new Object[0]));
                     return;
                 } else if (i4 == 4) {
-                    nqbVar.setText(ue6.a0("SaveToGalleryVideoHintChannels", null, 2131745635, new Object[0]));
+                    nqbVar.setText(ue6.a0("SaveToGalleryVideoHintChannels", null, 2131745632, new Object[0]));
                     return;
                 } else if (i4 == 2) {
-                    nqbVar.setText(ue6.a0("SaveToGalleryVideoHintGroup", null, 2131745633, new Object[0]));
+                    nqbVar.setText(ue6.a0("SaveToGalleryVideoHintGroup", null, 2131745630, new Object[0]));
                     return;
                 } else {
                     return;
@@ -94,7 +94,7 @@ public final class zx9 extends ka {
             if (b2 instanceof TLRPC.User) {
                 TLRPC.User user = (TLRPC.User) b2;
                 if (user.self) {
-                    str = ue6.M0(2131745619, null);
+                    str = ue6.M0(2131745616, null);
                 } else {
                     str = pw2.m(0, user.first_name, user.last_name);
                 }
@@ -107,7 +107,7 @@ public final class zx9 extends ka {
             StringBuilder sb = new StringBuilder();
             if (cy9Var.a()) {
                 if (cy9Var.a) {
-                    sb.append(ue6.M0(2131745638, null));
+                    sb.append(ue6.M0(2131745635, null));
                 }
                 if (cy9Var.b) {
                     if (sb.length() != 0) {
@@ -115,13 +115,13 @@ public final class zx9 extends ka {
                     }
                     long j2 = cy9Var.c;
                     if (j2 > 0 && j2 < 4194304000L) {
-                        sb.append(ue6.a0("SaveToGalleryVideosUpTo", null, 2131745630, gl.j0(j2, true, false)));
+                        sb.append(ue6.a0("SaveToGalleryVideosUpTo", null, 2131745627, gl.j0(j2, true, false)));
                     } else {
-                        sb.append(ue6.a0("SaveToGalleryVideos", null, 2131745631, new Object[0]));
+                        sb.append(ue6.a0("SaveToGalleryVideos", null, 2131745628, new Object[0]));
                     }
                 }
             } else {
-                sb.append(ue6.M0(2131745639, null));
+                sb.append(ue6.M0(2131745636, null));
             }
             if (i == arrayList.size() - 1 || ((ay9) arrayList.get(i + 1)).a == 2) {
                 z = true;
@@ -143,7 +143,7 @@ public final class zx9 extends ka {
         switch (i) {
             case 1:
                 xpb xpbVar = new xpb(viewGroup.getContext());
-                xpbVar.o(2131232107, ue6.M0(2131747640, null), true);
+                xpbVar.o(2131232107, ue6.M0(2131747637, null), true);
                 xpbVar.g(etb.v6, etb.u6);
                 cub.h(etb.d6, null, xpbVar);
                 view = xpbVar;
@@ -160,7 +160,7 @@ public final class zx9 extends ka {
                 break;
             case 4:
                 xpb xpbVar2 = new xpb(viewGroup.getContext());
-                xpbVar2.k(ue6.M0(2131747632, null), false);
+                xpbVar2.k(ue6.M0(2131747629, null), false);
                 xpbVar2.g(-1, etb.p7);
                 cub.h(etb.d6, null, xpbVar2);
                 zfcVar = xpbVar2;

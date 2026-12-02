@@ -57,7 +57,7 @@ public final class c92 extends ne0 {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         if (this.J && getImageReceiver().E()) {
             accessibilityNodeInfo.setText(ue6.M0(2131754793, null));
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ue6.M0(2131747534, null)));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ue6.M0(2131747531, null)));
             return;
         }
         accessibilityNodeInfo.setVisibleToUser(false);

@@ -38,7 +38,7 @@ public final class fv9 implements Runnable {
                 TextView textView = yv9Var.x;
                 if (!yv9Var.u0 && !yv9Var.J0) {
                     if (ae2.w(14, yv9Var.d)) {
-                        textView.setText(gl.T2(ue6.M0(2131747884, null)));
+                        textView.setText(gl.T2(ue6.M0(2131747881, null)));
                     } else {
                         TLRPC.Chat chat = yv9Var.d;
                         if (chat != null) {
@@ -46,7 +46,7 @@ public final class fv9 implements Runnable {
                         } else {
                             str = "";
                         }
-                        textView.setText(ue6.a0(null, null, 2131747883, str));
+                        textView.setText(ue6.a0(null, null, 2131747880, str));
                     }
                     yv9Var.w.setVisibility(8);
                     textView.setAlpha(0.0f);

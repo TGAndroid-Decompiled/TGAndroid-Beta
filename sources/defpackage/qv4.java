@@ -26,10 +26,10 @@ public final class qv4 extends xv4 {
         a8b a8bVar = this.y.s;
         if (isEmpty) {
             a8bVar.setStickerType(11);
-            a8bVar.d.setText(ue6.M0(2131745478, null));
+            a8bVar.d.setText(ue6.M0(2131745475, null));
             return;
         }
         a8bVar.setStickerType(1);
-        a8bVar.d.setText(ue6.a0(null, null, 2131747887, this.f));
+        a8bVar.d.setText(ue6.a0(null, null, 2131747884, this.f));
     }
 }

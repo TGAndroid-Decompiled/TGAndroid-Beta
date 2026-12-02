@@ -77,11 +77,11 @@ public final class ah7 implements Runnable {
         if (tL_error == null) {
             TLRPC.TL_auth_passwordRecovery tL_auth_passwordRecovery = (TLRPC.TL_auth_passwordRecovery) tLObject;
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(l58Var.getParentActivity());
-            String a0 = ue6.a0("RestoreEmailSent", null, 2131745797, tL_auth_passwordRecovery.email_pattern);
+            String a0 = ue6.a0("RestoreEmailSent", null, 2131745794, tL_auth_passwordRecovery.email_pattern);
             hd hdVar = alertDialog$Builder.a;
             hdVar.U = a0;
-            hdVar.S = ue6.M0(2131745795, null);
-            alertDialog$Builder.j(ue6.M0(2131747548, null), new wp6(l58Var, tL_auth_passwordRecovery, (byte) 15));
+            hdVar.S = ue6.M0(2131745792, null);
+            alertDialog$Builder.j(ue6.M0(2131747545, null), new wp6(l58Var, tL_auth_passwordRecovery, (byte) 15));
             Dialog showDialog = l58Var.showDialog(hdVar);
             if (showDialog != null) {
                 showDialog.setCanceledOnTouchOutside(false);

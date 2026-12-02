@@ -35,13 +35,13 @@ public final class vta extends sec {
             linearLayout = new LinearLayout(getParentActivity());
             linearLayout.setOrientation(1);
             linearLayout.setPadding(gl.M(21.0f), gl.M(16.0f), gl.M(21.0f), gl.M(13.0f));
-            FrameLayout d0 = d0(2131232773, ue6.M0(2131744964, null), ue6.M0(2131744965, null));
+            FrameLayout d0 = d0(2131232773, ue6.M0(2131744961, null), ue6.M0(2131744962, null));
             TextView textView = new TextView(getParentActivity());
             textView.setTextSize(1, 14.0f);
             int i = etb.q6;
             int v0 = etb.v0(i, getResourceProvider());
             textView.setTextColor(v0);
-            SpannableStringBuilder append = new SpannableStringBuilder(ue6.M0(2131744958, null)).append((CharSequence) " >");
+            SpannableStringBuilder append = new SpannableStringBuilder(ue6.M0(2131744955, null)).append((CharSequence) " >");
             zn2 zn2Var = new zn2(2131232067, 0);
             zn2Var.a(i);
             zn2Var.c(gl.M(16.0f));
@@ -57,20 +57,20 @@ public final class vta extends sec {
             textView.setBackground(new RippleDrawable(ColorStateList.valueOf(etb.p1(0.14f, v0)), null, gradientDrawable));
             textView.setOnClickListener(new tta(this, (byte) 1));
             ((LinearLayout) d0.getChildAt(1)).addView(textView, vxe.s(-2, -2, 3, -6.75f, -1.0f, 0.0f, 0.0f));
-            linearLayout.addView(d0(2131232774, ue6.M0(2131744947, null), ue6.M0(2131744966, null)));
-            linearLayout.addView(d0(2131232772, ue6.M0(2131744979, null), ue6.M0(2131744967, null)), vxe.k(0.0f, 16.0f, 0.0f, 0.0f, -1, -2));
+            linearLayout.addView(d0(2131232774, ue6.M0(2131744944, null), ue6.M0(2131744963, null)));
+            linearLayout.addView(d0(2131232772, ue6.M0(2131744976, null), ue6.M0(2131744964, null)), vxe.k(0.0f, 16.0f, 0.0f, 0.0f, -1, -2));
             linearLayout.addView(d0, vxe.k(0.0f, 16.0f, 0.0f, 0.0f, -1, -2));
             linearLayout.setBackgroundColor(etb.v0(etb.d6, getResourceProvider()));
             this.w = linearLayout;
         }
         arrayList.add(hdc.j(12, linearLayout));
         arrayList.add(hdc.D(null));
-        hdc i2 = hdc.i(6, ue6.M0(2131744953, null));
+        hdc i2 = hdc.i(6, ue6.M0(2131744950, null));
         i2.M(fg7.e1().getBoolean("asr_live_text", true));
         arrayList.add(i2);
-        arrayList.add(hdc.D(ue6.M0(2131744952, null)));
+        arrayList.add(hdc.D(ue6.M0(2131744949, null)));
         qecVar.V();
-        pp1.o(2131744961, null, arrayList);
+        pp1.o(2131744958, null, arrayList);
         uta utaVar = this.f;
         if (utaVar != null) {
             arrayList.add(hdc.j(1, utaVar));
@@ -99,7 +99,7 @@ public final class vta extends sec {
             }
         }
         if (this.s) {
-            hdc e = hdc.e(4, ue6.M0(2131744978, null));
+            hdc e = hdc.e(4, ue6.M0(2131744975, null));
             e.s = true;
             arrayList.add(e);
         }
@@ -107,11 +107,11 @@ public final class vta extends sec {
         arrayList.add(hdc.D(null));
         boolean C = DictationAsr.C(this.currentAccount);
         qecVar.V();
-        arrayList.add(hdc.v(ue6.M0(2131744925, null)));
-        hdc y = hdc.y(10, ue6.M0(2131744923, null));
+        arrayList.add(hdc.v(ue6.M0(2131744922, null)));
+        hdc y = hdc.y(10, ue6.M0(2131744920, null));
         y.M(C);
         arrayList.add(y);
-        SpannableStringBuilder append2 = new SpannableStringBuilder(ue6.M0(2131744927, null)).append((CharSequence) "  *");
+        SpannableStringBuilder append2 = new SpannableStringBuilder(ue6.M0(2131744924, null)).append((CharSequence) "  *");
         qp8 qp8Var = sp8.d().f;
         if (qp8Var != null) {
             ul ulVar = new ul(gl.M(18.0f), gl.M(18.0f), qp8Var);
@@ -122,7 +122,7 @@ public final class vta extends sec {
         y2.M(!C);
         arrayList.add(y2);
         qecVar.U();
-        arrayList.add(hdc.D(ue6.M0(2131744924, null)));
+        arrayList.add(hdc.D(ue6.M0(2131744921, null)));
         boolean z = r11.a;
         hdc i4 = hdc.i(8, "Show Detected Languages");
         i4.M(DictationAsr.E());
@@ -133,7 +133,7 @@ public final class vta extends sec {
 
     @Override
     public final CharSequence a0() {
-        return ue6.M0(2131744948, null);
+        return ue6.M0(2131744945, null);
     }
 
     @Override
@@ -155,7 +155,7 @@ public final class vta extends sec {
                             z2 = true;
                         }
                         if (!z2 && !dgc.h(this.currentAccount).p()) {
-                            h31 J = p31.b0(this).J(2131624213, gl.T2(ue6.M0(2131744926, null)), ue6.M0(2131743205, null), 2750, false, new rta(this, (byte) 1));
+                            h31 J = p31.b0(this).J(2131624213, gl.T2(ue6.M0(2131744923, null)), ue6.M0(2131743202, null), 2750, false, new rta(this, (byte) 1));
                             l21 l21Var = J.e;
                             if (l21Var instanceof o21) {
                                 ((o21) l21Var).b.setMaxLines(5);
@@ -208,7 +208,7 @@ public final class vta extends sec {
     @Override
     public final View createView(Context context) {
         setHasOwnBackground(true);
-        uta utaVar = new uta(context, null, ue6.M0(2131744980, null), false, true);
+        uta utaVar = new uta(context, null, ue6.M0(2131744977, null), false, true);
         this.f = utaVar;
         utaVar.setOnClickListener(new tta(this, (byte) 0));
         e0(context);

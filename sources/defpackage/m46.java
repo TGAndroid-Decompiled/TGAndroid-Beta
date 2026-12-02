@@ -55,7 +55,7 @@ public final class m46 implements vhc {
                 }
                 e Q = LaunchActivity.Q();
                 if (Q != null) {
-                    psb.y(null, 2131747855, p31.b0(Q), null);
+                    psb.y(null, 2131747852, p31.b0(Q), null);
                     return;
                 }
                 return;

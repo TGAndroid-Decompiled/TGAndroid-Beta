@@ -389,7 +389,7 @@ public final class rw3 extends yx0 {
         textView5.setBackground(f05);
         cub.j(textView5, f05, null, M5, null);
         textView5.setPadding(gl.M(f), 0, gl.M(f), 0);
-        textView5.setText(ue6.M0(2131747515, null).toUpperCase());
+        textView5.setText(ue6.M0(2131747512, null).toUpperCase());
         textView5.setTypeface(gl.o());
         linearLayout.addView(textView5, vxe.e(-2, -1, 51));
         textView5.setOnClickListener(new View.OnClickListener(this) {

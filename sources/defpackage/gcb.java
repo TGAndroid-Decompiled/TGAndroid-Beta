@@ -326,7 +326,7 @@ public final class gcb {
         if (hcbVar.b) {
             float topPadding = this.e.getTopPadding() + this.e.getLineTop(2);
             if (this == gcbVarArr[0]) {
-                String M0 = ue6.M0(2131745057, null);
+                String M0 = ue6.M0(2131745054, null);
                 hcbVar.w = hcb.a(i, textPaint, M0);
                 hcbVar.h = ((hcbVar.H + i2) + topPadding) - gl.O(0.3f);
                 hcbVar.n = (hcbVar.G + i) - textPaint.measureText(M0);

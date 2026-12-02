@@ -54,7 +54,7 @@ public final class xx1 extends yca {
         this.p = textView;
         cub.X(textView, etb.m5, atbVar);
         textView.setTextSize(1, 16.0f);
-        textView.setText(ue6.M0(2131745318, null));
+        textView.setText(ue6.M0(2131745315, null));
         textView.setTypeface(gl.o(), 1);
         int M2 = gl.M(18.0f);
         textView.setPadding(M2, gl.M(12.0f), M2, gl.M(12.0f));

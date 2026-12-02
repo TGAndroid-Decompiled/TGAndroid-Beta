@@ -816,7 +816,7 @@ public class VideoAds {
         public final int color;
         public final Drawable icon;
         public final Paint backgroundPaint = new Paint(1);
-        public final upb text = new upb(ue6.M0(2131744905, null), 11.0f, gl.o());
+        public final upb text = new upb(ue6.M0(2131744902, null), 11.0f, gl.o());
         private float alpha = 1.0f;
 
         public AdOptionsDrawable(Context context, int i) {

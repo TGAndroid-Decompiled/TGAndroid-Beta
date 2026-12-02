@@ -175,7 +175,7 @@ public class pp6 extends vp6 implements mp6 {
         de9 L0 = L0(jq4Var, z, this.c1);
         HashMap hashMap = bq6.a;
         ArrayList arrayList = new ArrayList(L0);
-        Collections.sort(arrayList, new vz0(new wp6(this.a1, jq4Var, (byte) 0), (byte) 5));
+        Collections.sort(arrayList, new vz0(new wp6(this.a1, jq4Var, (byte) 0), (byte) 6));
         return arrayList;
     }
 

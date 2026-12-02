@@ -205,7 +205,7 @@ public final class zfc extends FrameLayout implements xsb {
                     eraVar.l(ue6.d0(i, user, null, null), false);
                 } else {
                     eraVar.setTextColor(this.w);
-                    eraVar.l(ue6.M0(2131747543, null), false);
+                    eraVar.l(ue6.M0(2131747540, null), false);
                 }
             }
             ne0Var.g(user, bc0Var);
@@ -225,11 +225,11 @@ public final class zfc extends FrameLayout implements xsb {
                 if (i3 != 0) {
                     eraVar.l(ue6.G(i3, "Members", new Object[0]), false);
                 } else if (chat.has_geo) {
-                    eraVar.l(ue6.M0(2131748388, null), false);
+                    eraVar.l(ue6.M0(2131748385, null), false);
                 } else if (!ae2.t0(chat)) {
-                    eraVar.l(ue6.M0(2131748387, null), false);
-                } else {
                     eraVar.l(ue6.M0(2131748384, null), false);
+                } else {
+                    eraVar.l(ue6.M0(2131748381, null), false);
                 }
             }
             ne0Var.g(chat, bc0Var);

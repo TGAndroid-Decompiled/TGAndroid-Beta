@@ -45,7 +45,7 @@ public final class pac extends View {
         gnVar.w(gl.M(14.0f));
         gnVar.u(-1);
         gnVar.s(gl.O(1.33f), gl.M(1.0f), 1073741824);
-        gnVar.t(ue6.M0(2131743590, null), true, true);
+        gnVar.t(ue6.M0(2131743587, null), true, true);
         gnVar.b = 17;
     }
 
@@ -53,9 +53,9 @@ public final class pac extends View {
         int i;
         this.e.c(z);
         if (!z && !z2) {
-            i = 2131743590;
+            i = 2131743587;
         } else {
-            i = 2131743589;
+            i = 2131743586;
         }
         boolean z3 = true;
         this.b.t(ue6.M0(i, null), true, true);

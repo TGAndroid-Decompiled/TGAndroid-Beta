@@ -90,7 +90,7 @@ public final class oz2 extends e {
         r7 a = this.actionBar.x().a(0, 2131232506);
         a.N();
         a.I = new b20(this, (byte) 8);
-        a.setSearchFieldHint(ue6.M0(2131745554, null));
+        a.setSearchFieldHint(ue6.M0(2131745551, null));
         this.actionBar.P(etb.w0(null, etb.y6, false), true);
         this.actionBar.P(etb.w0(null, i, false), false);
         this.actionBar.setSearchCursorColor(etb.w0(null, i, false));
@@ -105,7 +105,7 @@ public final class oz2 extends e {
         this.b = j44Var;
         j44Var.c();
         this.b.setShowAtCenter(true);
-        this.b.setText(ue6.M0(2131747888, null));
+        this.b.setText(ue6.M0(2131747885, null));
         ub9 ub9Var = new ub9(context, null);
         this.a = ub9Var;
         ub9Var.setSectionsType(3);

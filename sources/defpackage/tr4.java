@@ -136,9 +136,9 @@ public final class tr4 extends w69 {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setClassName(Button.class.getName());
         if (this.y.P) {
-            i = 2131742872;
+            i = 2131742869;
         } else {
-            i = 2131742935;
+            i = 2131742932;
         }
         accessibilityNodeInfo.setText(ue6.M0(i, null));
     }

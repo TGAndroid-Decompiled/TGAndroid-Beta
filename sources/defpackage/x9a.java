@@ -43,7 +43,7 @@ public final class x9a extends FrameLayout implements xsb {
         ng6 h = og6.f(this.d).h(this.n);
         if (h != null) {
             if (this.w) {
-                String M0 = ue6.M0(2131744485, null);
+                String M0 = ue6.M0(2131744482, null);
                 TLRPC.Message message = h.h.k;
                 int i = message.edit_date;
                 if (i != 0) {
@@ -54,10 +54,10 @@ public final class x9a extends FrameLayout implements xsb {
                 b(M0, ue6.D(j));
                 return;
             }
-            b(ue6.M0(2131745112, null), ue6.M0(2131745111, null));
+            b(ue6.M0(2131745109, null), ue6.M0(2131745108, null));
             return;
         }
-        b(ue6.M0(2131745336, null), ue6.M0(2131745331, null));
+        b(ue6.M0(2131745333, null), ue6.M0(2131745328, null));
     }
 
     @Override

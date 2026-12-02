@@ -125,7 +125,7 @@ public final class c0 implements View.OnClickListener {
                         return;
                     }
                 }
-                or7.e().k(296, 6, ue6.M0(2131746327, null));
+                or7.e().k(296, 6, ue6.M0(2131746324, null));
                 lx0Var.run();
                 return;
             case 6:
@@ -485,7 +485,7 @@ public final class c0 implements View.OnClickListener {
             case 26:
                 fv2 fv2Var = (fv2) obj3;
                 TLRPC.User user = (TLRPC.User) obj;
-                ij.L((Context) obj2, ue6.M0(2131745803, null), ue6.a0(null, null, 2131745804, user.first_name), ue6.M0(2131745835, null), new vu2(fv2Var, user, (byte) 1), fv2Var.r).o();
+                ij.L((Context) obj2, ue6.M0(2131745800, null), ue6.a0(null, null, 2131745801, user.first_name), ue6.M0(2131745832, null), new vu2(fv2Var, user, (byte) 1), fv2Var.r).o();
                 return;
             case 27:
                 fv3 fv3Var = (fv3) obj3;

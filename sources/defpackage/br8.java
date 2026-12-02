@@ -36,7 +36,7 @@ public final class br8 extends FrameLayout {
         String r = rgc.r(f);
         pf0 pf0Var = va8Var.b;
         pf0Var.l(yw3.m(r, pf0Var.getPaint().getFontMetricsInt(), false, null, 0), false);
-        va8Var.b(ue6.M0(2131745715, null), false);
+        va8Var.b(ue6.M0(2131745712, null), false);
         o81Var.addView(va8Var, vxe.d(-1, -2.0f, 55, 0.0f, 17.0f, 0.0f, 0.0f));
         ImageView imageView = new ImageView(activity);
         imageView.setImageDrawable(getContext().getResources().getDrawable(2131231275).mutate());
@@ -60,7 +60,7 @@ public final class br8 extends FrameLayout {
         TextView textView = new TextView(activity);
         textView.setTextSize(1, 18.0f);
         textView.setTextColor(1694498815);
-        textView.setText(ue6.M0(2131745972, null));
+        textView.setText(ue6.M0(2131745969, null));
         frameLayout2.addView(textView, vxe.d(-2, -2.0f, 19, 24.0f, 0.0f, 24.0f, 0.0f));
         ImageView imageView3 = new ImageView(activity);
         imageView3.setImageResource(2131231501);

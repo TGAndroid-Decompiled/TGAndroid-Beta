@@ -112,14 +112,14 @@ public final class ht implements Runnable {
                     }
                     if (context != null) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar2, context);
-                        String M0 = ue6.M0(2131742846, null);
+                        String M0 = ue6.M0(2131742843, null);
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.S = M0;
                         a52 a52Var = new a52(c52Var, context);
                         a52Var.setTextSize(1, 18.0f);
                         cub.X(a52Var, etb.j5, atbVar2);
                         cub.D(a52Var, etb.t5, atbVar2);
-                        a52Var.setHint(ue6.M0(2131742810, null));
+                        a52Var.setHint(ue6.M0(2131742807, null));
                         a52Var.setText(c52Var.E0);
                         a52Var.setSelection(a52Var.length());
                         a52Var.setInputType(147457);
@@ -134,7 +134,7 @@ public final class ht implements Runnable {
                         ytb M2 = cub.M(i6);
                         vh2Var.setBackground(f0);
                         cub.j(vh2Var, f0, null, M2, atbVar2);
-                        String M02 = ue6.M0(2131742717, null);
+                        String M02 = ue6.M0(2131742714, null);
                         if (c52Var.F0 && c52Var.getPublicKey() != null) {
                             z = false;
                         } else {

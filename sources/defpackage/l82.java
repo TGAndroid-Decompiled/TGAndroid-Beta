@@ -97,9 +97,9 @@ public final class l82 implements ohc {
                             SpannableStringBuilder r = c.r(wallettransaction.fee, true);
                             CharSequence q = cVar.q(wallettransaction.fee, true);
                             if (TextUtils.isEmpty(q)) {
-                                V = ue6.V(null, null, 2131742760, r);
+                                V = ue6.V(null, null, 2131742757, r);
                             } else {
-                                V = ue6.V(null, null, 2131742759, r, q);
+                                V = ue6.V(null, null, 2131742756, r, q);
                             }
                             textView.setText(V);
                             return;
@@ -107,7 +107,7 @@ public final class l82 implements ohc {
                         return;
                     }
                     if (str == null) {
-                        str = ue6.M0(2131742548, null);
+                        str = ue6.M0(2131742545, null);
                         x75.m("preview", str);
                     }
                     p31.d0(str, fo7Var.E, atbVar);

@@ -198,7 +198,7 @@ public abstract class s58 {
                                                         i4 = 3;
                                                     }
                                                     textView.setGravity(i4 | 48);
-                                                    textView.setText(gl.T2(ue6.M0(2131742412, null)));
+                                                    textView.setText(gl.T2(ue6.M0(2131742409, null)));
                                                     linearLayout.addView(textView, vxe.o(-1, -2));
                                                     LinearLayout linearLayout2 = new LinearLayout(activity3);
                                                     linearLayout2.setOrientation(0);
@@ -286,7 +286,7 @@ public abstract class s58 {
                                                         }
                                                         nm9.p(textView4, i9 | 48, null, 2131751255);
                                                         linearLayout.addView(textView4, vxe.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-                                                        alertDialog$Builder.g(ue6.M0(2131747548, null), null);
+                                                        alertDialog$Builder.g(ue6.M0(2131747545, null), null);
                                                     }
                                                     r58 r58Var5 = r58Var3;
                                                     if (r58Var5 != null) {

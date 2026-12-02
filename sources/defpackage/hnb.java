@@ -164,7 +164,7 @@ public final class hnb implements View.OnClickListener {
                 final ygc ygcVar2 = (ygc) this.b;
                 final TLRPC.User user = (TLRPC.User) this.c;
                 hx5 I = hx5.I(ygcVar2.c, ygcVar2.H0, (View) view.getParent());
-                I.b(2131232602, ue6.M0(2131745319, null), new Runnable() {
+                I.b(2131232602, ue6.M0(2131745316, null), new Runnable() {
                     @Override
                     public final void run() {
                         byte b = r3;
@@ -216,7 +216,7 @@ public final class hnb implements View.OnClickListener {
                         }
                     }
                 }, false);
-                I.b(2131232274, ue6.M0(2131747503, null), new Runnable() {
+                I.b(2131232274, ue6.M0(2131747500, null), new Runnable() {
                     @Override
                     public final void run() {
                         byte b = r3;

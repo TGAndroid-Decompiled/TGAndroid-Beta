@@ -229,7 +229,7 @@ public final class zf6 extends e implements kr7 {
         this.simpleActionBar.setBackButtonImage(2131231246);
         this.simpleActionBar.setTitle(ue6.M0(2131752671, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new dv5(this, (byte) 4));
-        this.b = this.simpleActionBar.C(1, ue6.M0(2131745664, null), null, null);
+        this.b = this.simpleActionBar.C(1, ue6.M0(2131745661, null), null, null);
         Z(false);
         FrameLayout frameLayout = new FrameLayout(context);
         a52 a52Var = new a52(this, getParentActivity());
@@ -357,12 +357,12 @@ public final class zf6 extends e implements kr7 {
         if (a0() && !z2) {
             if (z) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = ue6.M0(2131743480, null);
+                String M0 = ue6.M0(2131743477, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
                 hdVar.U = ue6.M0(2131752663, null);
                 alertDialog$Builder.j(ue6.M0(2131754201, null), new ff6(this, (byte) 1));
-                alertDialog$Builder.g(ue6.M0(2131747297, null), new ff6(this, (byte) 2));
+                alertDialog$Builder.g(ue6.M0(2131747294, null), new ff6(this, (byte) 2));
                 showDialog(hdVar);
             }
             return false;

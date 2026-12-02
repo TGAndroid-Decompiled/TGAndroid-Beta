@@ -158,12 +158,12 @@ public final class zi4 extends FrameLayout implements xsb, kr7, y94 {
             CharSequence charSequence = null;
             if (z77Var.q4()) {
                 if (z77Var.b1) {
-                    return ue6.M0(2131744905, null);
+                    return ue6.M0(2131744902, null);
                 }
                 if (z77Var.U0) {
-                    return ue6.M0(2131744906, null);
+                    return ue6.M0(2131744903, null);
                 }
-                return ue6.M0(2131744907, null);
+                return ue6.M0(2131744904, null);
             }
             SpannableStringBuilder[] spannableStringBuilderArr = t0;
             if (spannableStringBuilderArr[i] == null) {

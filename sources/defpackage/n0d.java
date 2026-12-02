@@ -20,7 +20,7 @@ public final class n0d extends sec implements kr7 {
     public final void Z(ArrayList arrayList, qec qecVar) {
         x75 x75Var = c.D(this.currentAccount).g;
         if (!x75Var.d.isEmpty()) {
-            pp1.o(2131742847, null, arrayList);
+            pp1.o(2131742844, null, arrayList);
         }
         ArrayList arrayList2 = x75Var.d;
         int size = arrayList2.size();
@@ -33,12 +33,12 @@ public final class n0d extends sec implements kr7 {
             L.H = (TL_wallet.tonConnectSession) obj;
             arrayList.add(L);
         }
-        arrayList.add(hdc.D(ue6.M0(2131742796, null)));
+        arrayList.add(hdc.D(ue6.M0(2131742793, null)));
     }
 
     @Override
     public final CharSequence a0() {
-        return ue6.M0(2131742797, null);
+        return ue6.M0(2131742794, null);
     }
 
     @Override
@@ -82,7 +82,7 @@ public final class n0d extends sec implements kr7 {
             if (tonconnectmanifest2 != null) {
                 M0 = tonconnectmanifest2.name;
             } else {
-                M0 = ue6.M0(2131742799, null);
+                M0 = ue6.M0(2131742796, null);
             }
             textView.setText(M0);
             cub.X(textView, i2, resourceProvider);
@@ -106,12 +106,12 @@ public final class n0d extends sec implements kr7 {
             TextView textView3 = new TextView(parentActivity);
             textView3.setTextSize(1, 14.0f);
             textView3.setGravity(17);
-            textView3.setText(ue6.M0(2131742798, null));
+            textView3.setText(ue6.M0(2131742795, null));
             cub.X(textView3, i2, resourceProvider);
             l.addView(textView3, vxe.t(-2, -2, 49, 36, 16, 36, 28));
             o51 o51Var = new o51(resourceProvider, parentActivity, true);
             o51Var.setRoundRadius(24);
-            o51Var.setText(ue6.M0(2131742771, null));
+            o51Var.setText(ue6.M0(2131742768, null));
             int i3 = etb.q7;
             o51Var.setColor(etb.v0(i3, resourceProvider));
             if (o51Var.getBackground() != null) {

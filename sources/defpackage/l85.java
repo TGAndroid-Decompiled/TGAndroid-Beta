@@ -61,7 +61,7 @@ public abstract class l85 {
         fo7Var.z0(etb.v0(etb.a7, atbVar));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        a(context, linearLayout, user, ue6.V(null, null, 2131742837, rgc.r(user)), atbVar);
+        a(context, linearLayout, user, ue6.V(null, null, 2131742834, rgc.r(user)), atbVar);
         LinearLayout i5 = nm9.i(context, 1);
         i5.setPadding(gl.M(20.0f), gl.M(16.0f), gl.M(20.0f), gl.M(16.0f));
         int M = gl.M(16.0f);
@@ -71,9 +71,9 @@ public abstract class l85 {
         i5.setBackground(b0);
         cub.j(i5, b0, M2, null, atbVar);
         if (equals) {
-            i2 = 2131742631;
+            i2 = 2131742628;
         } else {
-            i2 = 2131742825;
+            i2 = 2131742822;
         }
         TextView v = x75.v(context, ue6.M0(i2, null), 14, atbVar);
         v.setGravity(3);
@@ -94,7 +94,7 @@ public abstract class l85 {
             M0 = jSONObject.optString("text");
             i4 = 14;
         } else {
-            M0 = ue6.M0(2131742824, null);
+            M0 = ue6.M0(2131742821, null);
             i4 = 16;
         }
         TextView v2 = x75.v(context, M0, i4, atbVar);
@@ -111,7 +111,7 @@ public abstract class l85 {
         fo7Var.y0(eo7Var);
         LinearLayout i7 = nm9.i(context, 1);
         if (equals) {
-            TextView v3 = x75.v(context, ue6.M0(2131742650, null), 14, atbVar);
+            TextView v3 = x75.v(context, ue6.M0(2131742647, null), 14, atbVar);
             v3.setGravity(3);
             cub.X(v3, etb.z6, atbVar);
             i7.addView(v3, vxe.k(36.0f, 12.0f, 36.0f, 0.0f, -1, -2));
@@ -123,7 +123,7 @@ public abstract class l85 {
         o51Var.e();
         o51Var.setText(ue6.M0(2131752562, null));
         final o51 i8 = psb.i(24, atbVar, context, true);
-        i8.setText(ue6.M0(2131742633, null));
+        i8.setText(ue6.M0(2131742630, null));
         linearLayout2.addView(o51Var, vxe.m(1.0f, 0, 44, 0, 6, 0));
         linearLayout2.addView(i8, vxe.m(1.0f, 0, 44, 6, 0, 0));
         i7.addView(linearLayout2);
@@ -174,7 +174,7 @@ public abstract class l85 {
                                         Utilities.e.c(new g94(b, str3, bArr3, jSONObject3, "bot" + user3.id, currentTime, k85Var3, cVar2));
                                         return;
                                     }
-                                    p31.c0(ue6.M0(2131742507, null));
+                                    p31.c0(ue6.M0(2131742504, null));
                                     k85Var3.d = false;
                                     if (!k85Var3.f) {
                                         k85Var3.f = true;
@@ -210,7 +210,7 @@ public abstract class l85 {
         fo7Var.z0(etb.v0(etb.a7, atbVar));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        a(context, linearLayout, user, ue6.V(null, null, 2131742836, rgc.r(user)), atbVar);
+        a(context, linearLayout, user, ue6.V(null, null, 2131742833, rgc.r(user)), atbVar);
         pwc pwcVar = new pwc(context, 2131232838, 24);
         pwcVar.getCardHolderView().setMaxLines(2);
         pwcVar.getCardHolderView().setSingleLine(false);
@@ -221,18 +221,18 @@ public abstract class l85 {
         balanceView.setText(x75.j(j));
         pwcVar.getUsdBalanceView().setText(D.q(j, false));
         linearLayout.addView(pwcVar, vxe.o(-1, -2));
-        LinearLayout F = x75.F(context, ue6.M0(2131742848, null), atbVar);
+        LinearLayout F = x75.F(context, ue6.M0(2131742845, null), atbVar);
         for (v75 v75Var : list) {
             if (v75Var.b != null && v75Var.d == null) {
-                i2 = 2131742794;
+                i2 = 2131742791;
             } else {
-                i2 = 2131742543;
+                i2 = 2131742540;
             }
             String M0 = ue6.M0(i2, null);
             Object[] objArr = new Object[1];
             objArr[c] = x75.C(v75Var.a);
             LinearLayout linearLayout2 = F;
-            linearLayout2.addView(x75.b(context, M0, ue6.V(null, null, 2131742538, objArr), x75.a(-v75Var.e), v75Var.d, atbVar), vxe.o(-1, -2));
+            linearLayout2.addView(x75.b(context, M0, ue6.V(null, null, 2131742535, objArr), x75.a(-v75Var.e), v75Var.d, atbVar), vxe.o(-1, -2));
             F = linearLayout2;
             c = 0;
         }
@@ -252,10 +252,10 @@ public abstract class l85 {
         o51 o51Var = new o51(atbVar, context, true);
         o51Var.setRoundRadius(24);
         o51Var.e();
-        o51Var.setText(ue6.M0(2131742784, null));
+        o51Var.setText(ue6.M0(2131742781, null));
         linearLayout4.addView(o51Var, vxe.m(1.0f, 0, 44, 0, 6, 0));
         final o51 i4 = psb.i(24, atbVar, context, true);
-        i4.setText(ue6.M0(2131742809, null));
+        i4.setText(ue6.M0(2131742806, null));
         linearLayout4.addView(i4, vxe.m(1.0f, 0, 44, 6, 0, 0));
         i3.addView(linearLayout4);
         fo7Var.A0(i3);
@@ -290,7 +290,7 @@ public abstract class l85 {
                         final w75 w75Var2 = w75Var;
                         long j2 = w75Var2.a;
                         if (j2 != 0 && j2 <= connectionsManager.getCurrentTime()) {
-                            p31.c0(ue6.M0(2131742506, null));
+                            p31.c0(ue6.M0(2131742503, null));
                             k85Var2.d = false;
                             if (!k85Var2.f) {
                                 k85Var2.f = true;
@@ -333,7 +333,7 @@ public abstract class l85 {
                                         if (str3.equals(cVar2.y()) && Arrays.equals(bArr3, cVar2.E())) {
                                             final WalletEngine2 walletEngine2 = cVar2.b;
                                             if (walletEngine2 == null) {
-                                                tu0Var2.a(ue6.M0(2131742507, null));
+                                                tu0Var2.a(ue6.M0(2131742504, null));
                                                 return;
                                             }
                                             final r55 b = r55Var.b();
@@ -380,7 +380,7 @@ public abstract class l85 {
                                             });
                                             return;
                                         }
-                                        p31.c0(ue6.M0(2131742507, null));
+                                        p31.c0(ue6.M0(2131742504, null));
                                         k85Var3.d = false;
                                         if (!k85Var3.f) {
                                             k85Var3.f = true;

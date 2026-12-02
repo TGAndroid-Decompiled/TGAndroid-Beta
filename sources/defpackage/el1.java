@@ -54,7 +54,7 @@ public class el1 extends FrameLayout {
         addView(textView4, vxe.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
         textView4.setVisibility(8);
         textView2.setVisibility(8);
-        textView2.setText(ue6.M0(2131742335, null));
+        textView2.setText(ue6.M0(2131742332, null));
         Drawable drawable = getContext().getDrawable(2131232448);
         this.h = drawable;
         textView2.setCompoundDrawablesWithIntrinsicBounds(drawable, (Drawable) null, (Drawable) null, (Drawable) null);

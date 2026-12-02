@@ -43,16 +43,16 @@ public final class t38 extends gdc {
         boolean isEmpty = TextUtils.isEmpty(passkey.name);
         TextView textView = u38Var.h;
         if (isEmpty) {
-            textView.setText(ue6.M0(2131747345, null));
+            textView.setText(ue6.M0(2131747342, null));
         } else {
             textView.setText(passkey.name);
         }
         int i2 = passkey.last_usage_date;
         TextView textView2 = u38Var.n;
         if (i2 != 0) {
-            textView2.setText(ue6.a0(null, null, 2131747351, ue6.x(i2, false)));
+            textView2.setText(ue6.a0(null, null, 2131747348, ue6.x(i2, false)));
         } else {
-            textView2.setText(ue6.a0(null, null, 2131747364, ue6.x(passkey.date, false)));
+            textView2.setText(ue6.a0(null, null, 2131747361, ue6.x(passkey.date, false)));
         }
         u38Var.r.setOnClickListener(onClickListener);
         u38Var.s = z;

@@ -31,7 +31,7 @@ public final class m68 implements Runnable {
                     TL_account.Password password = (TL_account.Password) tLObject;
                     pVar.b0 = password;
                     if (!TwoStepVerificationActivity.b0(password, false)) {
-                        ij.u0(pVar.getParentActivity(), ue6.M0(2131743465, null), true);
+                        ij.u0(pVar.getParentActivity(), ue6.M0(2131743462, null), true);
                         return;
                     }
                     TLRPC.PaymentForm paymentForm = pVar.D0;

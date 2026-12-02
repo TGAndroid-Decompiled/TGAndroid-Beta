@@ -136,7 +136,7 @@ public final class xu extends FrameLayout implements frb {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(ue6.M0(2131748436, null));
+        StringBuilder sb = new StringBuilder(ue6.M0(2131748433, null));
         if (this.d != null) {
             sb.append(", ");
             sb.append(this.d.d.getText());

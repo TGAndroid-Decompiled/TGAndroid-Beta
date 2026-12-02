@@ -148,7 +148,7 @@ public final class wmb extends b45 implements kr7 {
         if (i > 0) {
             hnVar.setText("≈" + ni0.h().e(i, "USD"));
         } else {
-            hnVar.setText(ue6.M0(2131742337, null));
+            hnVar.setText(ue6.M0(2131742334, null));
         }
         int i2 = 0;
         TLRPC.TL_payments_starsRevenueStats j = wt0.g(this.currentAccount).j(getUserConfig().e(), false);
@@ -330,7 +330,7 @@ public final class wmb extends b45 implements kr7 {
         this.m0 = hnVar2;
         hnVar2.setTextSize(gl.M(14.0f));
         this.m0.setGravity(17);
-        this.m0.setText(ue6.M0(2131742337, null));
+        this.m0.setText(ue6.M0(2131742334, null));
         cub.U(this.m0, etb.z6, this.resourceProvider);
         this.j0.addView(this.m0, vxe.d(-1, 20.0f, 17, 24.0f, 0.0f, 24.0f, 8.0f));
         LinearLayout linearLayout2 = new LinearLayout(getParentActivity());
@@ -381,7 +381,7 @@ public final class wmb extends b45 implements kr7 {
             o51Var2.setRoundRadius(24);
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("x  ");
             spannableStringBuilder.setSpan(new zn2(2131231980, 2), 0, 1, 33);
-            spannableStringBuilder.append((CharSequence) ue6.M0(2131743687, null));
+            spannableStringBuilder.append((CharSequence) ue6.M0(2131743684, null));
             o51Var2.i(spannableStringBuilder, false, true);
             o51Var2.setOnClickListener(new View.OnClickListener(this) {
                 public final wmb b;

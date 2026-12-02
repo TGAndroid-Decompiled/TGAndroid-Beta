@@ -1838,7 +1838,7 @@ public final class fg7 extends bg0 implements kr7 {
                                 if (z) {
                                     M06 = ue6.a0("IsRecordingAudio", null, 2131748845, Z1(X12));
                                 } else {
-                                    M06 = ue6.M0(2131746068, null);
+                                    M06 = ue6.M0(2131746065, null);
                                 }
                                 str = M06;
                                 i = 1;
@@ -1847,51 +1847,51 @@ public final class fg7 extends bg0 implements kr7 {
                                     if (z) {
                                         M05 = ue6.a0("IsRecordingRound", null, 2131748844, Z1(X12));
                                     } else {
-                                        M05 = ue6.M0(2131746067, null);
+                                        M05 = ue6.M0(2131746064, null);
                                     }
                                     str = M05;
                                 } else if (sendMessageAction instanceof TLRPC.TL_sendMessageUploadRoundAction) {
                                     if (z) {
                                         str = ue6.a0("IsSendingVideo", null, 2131748836, Z1(X12));
                                     } else {
-                                        str = ue6.M0(2131745293, null);
+                                        str = ue6.M0(2131745290, null);
                                     }
                                 } else {
                                     if (sendMessageAction instanceof TLRPC.TL_sendMessageUploadAudioAction) {
                                         if (z) {
                                             M04 = ue6.a0("IsSendingAudio", null, 2131748840, Z1(X12));
                                         } else {
-                                            M04 = ue6.M0(2131745300, null);
+                                            M04 = ue6.M0(2131745297, null);
                                         }
                                     } else if (sendMessageAction instanceof TLRPC.TL_sendMessageUploadVideoAction) {
                                         if (z) {
                                             M04 = ue6.a0("IsSendingVideo", null, 2131748836, Z1(X12));
                                         } else {
-                                            M04 = ue6.M0(2131745293, null);
+                                            M04 = ue6.M0(2131745290, null);
                                         }
                                     } else if (sendMessageAction instanceof TLRPC.TL_sendMessageRecordVideoAction) {
                                         if (z) {
                                             M04 = ue6.a0("IsRecordingVideo", null, 2131748843, Z1(X12));
                                         } else {
-                                            M04 = ue6.M0(2131746064, null);
+                                            M04 = ue6.M0(2131746061, null);
                                         }
                                     } else if (sendMessageAction instanceof TLRPC.TL_sendMessageUploadDocumentAction) {
                                         if (z) {
                                             M04 = ue6.a0("IsSendingFile", null, 2131748839, Z1(X12));
                                         } else {
-                                            M04 = ue6.M0(2131745299, null);
+                                            M04 = ue6.M0(2131745296, null);
                                         }
                                     } else if (sendMessageAction instanceof TLRPC.TL_sendMessageUploadPhotoAction) {
                                         if (z) {
                                             M04 = ue6.a0("IsSendingPhoto", null, 2131748837, Z1(X12));
                                         } else {
-                                            M04 = ue6.M0(2131745296, null);
+                                            M04 = ue6.M0(2131745293, null);
                                         }
                                     } else if (sendMessageAction instanceof TLRPC.TL_sendMessageGamePlayAction) {
                                         if (z) {
                                             M03 = ue6.a0("IsSendingGame", null, 2131748838, Z1(X12));
                                         } else {
-                                            M03 = ue6.M0(2131745298, null);
+                                            M03 = ue6.M0(2131745295, null);
                                         }
                                         i = 3;
                                         str = M03;
@@ -1900,13 +1900,13 @@ public final class fg7 extends bg0 implements kr7 {
                                             if (z) {
                                                 M0 = ue6.a0("IsSelectingLocation", null, 2131748841, Z1(X12));
                                             } else {
-                                                M0 = ue6.M0(2131745364, null);
+                                                M0 = ue6.M0(2131745361, null);
                                             }
                                         } else if (sendMessageAction instanceof TLRPC.TL_sendMessageChooseContactAction) {
                                             if (z) {
                                                 M0 = ue6.a0("IsSelectingContact", null, 2131748842, Z1(X12));
                                             } else {
-                                                M0 = ue6.M0(2131745365, null);
+                                                M0 = ue6.M0(2131745362, null);
                                             }
                                         } else {
                                             if (sendMessageAction instanceof TLRPC.TL_sendMessageEmojiInteractionSeen) {
@@ -1925,7 +1925,7 @@ public final class fg7 extends bg0 implements kr7 {
                                             } else if (z) {
                                                 M0 = ue6.a0("IsTypingGroup", null, 2131748834, Z1(X12));
                                             } else {
-                                                M0 = ue6.M0(2131743563, null);
+                                                M0 = ue6.M0(2131743560, null);
                                             }
                                             str = M02;
                                             i = 5;
@@ -3406,7 +3406,7 @@ public final class fg7 extends bg0 implements kr7 {
                                     if (eVar2 instanceof ov1) {
                                         ((ov1) eVar2).Qb();
                                     }
-                                    p31.b0(eVar2).t(ue6.M0(2131747855, null), null).j();
+                                    p31.b0(eVar2).t(ue6.M0(2131747852, null), null).j();
                                 } catch (Exception e) {
                                     zd4.g(e, true);
                                 }

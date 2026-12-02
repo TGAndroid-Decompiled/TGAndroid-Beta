@@ -46,7 +46,7 @@ public final class qta extends View {
         this.e = textPaint;
         this.f = new Path();
         this.h = new Paint(1);
-        this.E = ue6.M0(2131744944, null).concat(" · ");
+        this.E = ue6.M0(2131744941, null).concat(" · ");
         this.F = new rk0(12, -1);
         this.G = new rk0(11, -1);
         int v0 = etb.v0(i, atbVar);

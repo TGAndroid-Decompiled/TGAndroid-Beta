@@ -407,9 +407,9 @@ public final class g24 extends tb9 {
                     }
                     textView.setVisibility(i6);
                     if (k24Var3.f && !k24Var3.b.official) {
-                        fp8Var.b(ue6.M0(2131745799, null), new n24(o24Var, (byte) 5), false);
+                        fp8Var.b(ue6.M0(2131745796, null), new n24(o24Var, (byte) 5), false);
                     } else {
-                        fp8Var.b(ue6.M0(2131743521, null), new n24(o24Var, (byte) 6), false);
+                        fp8Var.b(ue6.M0(2131743518, null), new n24(o24Var, (byte) 6), false);
                     }
                     o24Var.a(false);
                     return;
@@ -423,7 +423,7 @@ public final class g24 extends tb9 {
                 v8bVar.b(ue6.M0(2131750792, null), 2131232104, ue6.M0(2131754895, null), 0, 0);
                 return;
             } else if (i3 == this.f) {
-                v8bVar.a(0, ue6.M0(2131746078, null));
+                v8bVar.a(0, ue6.M0(2131746075, null));
                 return;
             } else if (i10 >= strArr.length) {
                 try {

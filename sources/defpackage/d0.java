@@ -63,7 +63,7 @@ public final class d0 implements ohc {
                     if (z) {
                         long f = dwcVar.getMessagesController().l4.x0.f();
                         if (f > 0) {
-                            arrayList.add(hdc.D(ue6.V(null, null, 2131742738, c.w(f, false))));
+                            arrayList.add(hdc.D(ue6.V(null, null, 2131742735, c.w(f, false))));
                             return;
                         }
                         return;
@@ -100,7 +100,7 @@ public final class d0 implements ohc {
                     if (arrayList.isEmpty() && !dwcVar.q0.isEmpty()) {
                         m55 m55Var2 = dwcVar.M0;
                         if (!m55Var2.i && m55Var2.g) {
-                            arrayList.add(hdc.s(ue6.M0(2131747888, null)));
+                            arrayList.add(hdc.s(ue6.M0(2131747885, null)));
                         }
                     }
                     m55 m55Var3 = dwcVar.M0;
@@ -114,7 +114,7 @@ public final class d0 implements ohc {
                         }
                         return;
                     } else if (m55Var3.m != null) {
-                        arrayList.add(hdc.e(-10001, ue6.M0(2131745769, null)));
+                        arrayList.add(hdc.e(-10001, ue6.M0(2131745766, null)));
                         return;
                     } else {
                         return;

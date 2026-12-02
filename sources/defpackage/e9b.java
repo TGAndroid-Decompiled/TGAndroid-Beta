@@ -45,7 +45,7 @@ public final class e9b implements View.OnClickListener {
                 }
                 TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = u9bVar.I1;
                 if (tL_messages_stickerSet2 != null && (stickerSet = tL_messages_stickerSet2.set) != null && stickerSet.creator && u9bVar.o1 == null) {
-                    u9bVar.n1.e(3, 2131232801, ue6.M0(2131744498, null));
+                    u9bVar.n1.e(3, 2131232801, ue6.M0(2131744495, null));
                     u9bVar.n1.e(4, 2131232124, ue6.M0(2131751221, null));
                     if (z) {
                         u9bVar.o1 = u9bVar.n1.e(5, 2131232116, ue6.M0(2131751555, null));
@@ -53,12 +53,12 @@ public final class e9b implements View.OnClickListener {
                         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(0, 0, u9bVar.H0, u9bVar.getContext());
                         actionBarPopupWindow$ActionBarPopupWindowLayout.setFitItems(true);
                         r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232065, ue6.M0(2131753741, null), false, u9bVar.H0).setOnClickListener(new e9b(u9bVar, (byte) 4));
-                        a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, ue6.M0(2131744508, null), false, u9bVar.H0);
+                        a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, ue6.M0(2131744505, null), false, u9bVar.H0);
                         int i2 = etb.q7;
                         u9bVar.Q(i2);
                         c.c(i2, i2);
                         c.h(0.1f, i2);
-                        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, ue6.M0(2131744501, null), false, u9bVar.H0).setOnClickListener(new e9b(u9bVar, (byte) 5));
+                        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, ue6.M0(2131744498, null), false, u9bVar.H0).setOnClickListener(new e9b(u9bVar, (byte) 5));
                         c.setOnClickListener(new e9b(u9bVar, (byte) 6));
                         u9bVar.o1 = u9bVar.n1.i(2131232116, null, ue6.M0(2131751555, null), actionBarPopupWindow$ActionBarPopupWindowLayout);
                     }
@@ -222,7 +222,7 @@ public final class e9b implements View.OnClickListener {
                 String M0 = ue6.M0(2131748985, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                alertDialog$Builder.j(ue6.M0(2131747971, null), new ew9((byte) 27));
+                alertDialog$Builder.j(ue6.M0(2131747968, null), new ew9((byte) 27));
                 LinearLayout linearLayout = new LinearLayout(context);
                 linearLayout.setOrientation(1);
                 alertDialog$Builder.n(linearLayout);

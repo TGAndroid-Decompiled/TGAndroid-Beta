@@ -49,10 +49,10 @@ public final class js8 implements ed {
                     zd4.g(e, true);
                 }
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(privacySettingsActivity.getParentActivity());
-                String M02 = ue6.M0(2131746513, "PrivacyPaymentsClearAlertTitle");
+                String M02 = ue6.M0(2131746510, "PrivacyPaymentsClearAlertTitle");
                 hd hdVar2 = alertDialog$Builder.a;
                 hdVar2.S = M02;
-                hdVar2.U = ue6.M0(2131746515, "PrivacyPaymentsClearAlert");
+                hdVar2.U = ue6.M0(2131746512, "PrivacyPaymentsClearAlert");
                 alertDialog$Builder.j(ue6.M0(2131752056, "ClearButton"), new js8(privacySettingsActivity, (byte) 1));
                 alertDialog$Builder.g(ue6.M0(2131752562, "Cancel"), null);
                 privacySettingsActivity.showDialog(hdVar2);
@@ -74,12 +74,12 @@ public final class js8 implements ed {
                 privacySettingsActivity.getConnectionsManager().sendRequest(tL_payments_clearSavedInfo, new ag2((byte) 0));
                 if (zArr[0]) {
                     if (zArr[1]) {
-                        M0 = ue6.M0(2131746511, "PrivacyPaymentsPaymentShippingCleared");
+                        M0 = ue6.M0(2131746508, "PrivacyPaymentsPaymentShippingCleared");
                     } else {
-                        M0 = ue6.M0(2131746510, "PrivacyPaymentsShippingInfoCleared");
+                        M0 = ue6.M0(2131746507, "PrivacyPaymentsShippingInfoCleared");
                     }
                 } else if (zArr[1]) {
-                    M0 = ue6.M0(2131746512, "PrivacyPaymentsPaymentInfoCleared");
+                    M0 = ue6.M0(2131746509, "PrivacyPaymentsPaymentInfoCleared");
                 } else {
                     return;
                 }

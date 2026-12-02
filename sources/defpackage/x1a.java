@@ -22,7 +22,7 @@ public final class x1a extends ql3 {
             z2 = true;
         }
         w1aVar.e(z2, z);
-        w1aVar.d.setText(ue6.M0(2131747888, null));
+        w1aVar.d.setText(ue6.M0(2131747885, null));
         w1aVar.e.setVisibility(8);
     }
 }

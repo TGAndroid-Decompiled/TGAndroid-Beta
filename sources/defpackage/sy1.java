@@ -196,7 +196,7 @@ public final class sy1 implements Runnable {
                 j22Var4.k1.presentFragment(ov1.ga(((TLRPC.User) this.c).id));
                 return;
             case 17:
-                et2.u(null, 2131742842, new p31((c52) this.b, (atb) this.c), 2131623994, 36);
+                et2.u(null, 2131742839, new p31((c52) this.b, (atb) this.c), 2131623994, 36);
                 return;
             case 18:
                 float[] fArr = (float[]) this.c;

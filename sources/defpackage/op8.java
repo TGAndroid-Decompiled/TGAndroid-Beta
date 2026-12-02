@@ -170,9 +170,9 @@ public final class op8 extends yx0 implements kr7 {
         cub.h(etb.h5, atbVar, frameLayout2);
         linearLayout.addView(frameLayout2, vxe.r(-1, 68, 80));
         if (i2 == 40) {
-            fp8Var.c(xza.f2(ue6.M0(2131743533, null)), true, false);
+            fp8Var.c(xza.f2(ue6.M0(2131743530, null)), true, false);
         } else if (dgc.h(i).p()) {
-            fp8Var.c(ue6.M0(2131747548, null), false, false);
+            fp8Var.c(ue6.M0(2131747545, null), false, false);
         }
         ScrollView scrollView = new ScrollView(getContext());
         scrollView.addView(linearLayout);
@@ -220,7 +220,7 @@ public final class op8 extends yx0 implements kr7 {
                 boolean p = dgc.h(this.a).p();
                 fp8 fp8Var = this.i1;
                 if (p) {
-                    fp8Var.c(ue6.M0(2131747548, null), false, true);
+                    fp8Var.c(ue6.M0(2131747545, null), false, true);
                     return;
                 }
                 fp8Var.r = false;
@@ -288,10 +288,10 @@ public final class op8 extends yx0 implements kr7 {
         int i2 = this.w1;
         ArrayList arrayList = this.j1;
         if (((kq8) arrayList.get(i2)).a == 14) {
-            this.D1.setTitle(ue6.M0(2131743450, null));
+            this.D1.setTitle(ue6.M0(2131743447, null));
             this.D1.requestLayout();
         } else if (((kq8) arrayList.get(this.w1)).a == 28) {
-            this.D1.setTitle(ue6.M0(2131743895, null));
+            this.D1.setTitle(ue6.M0(2131743892, null));
             this.D1.requestLayout();
         } else {
             byte b = ((kq8) arrayList.get(this.w1)).a;
@@ -393,10 +393,10 @@ public final class op8 extends yx0 implements kr7 {
         } else if (this.u1) {
             byte b = this.t1;
             if (b == 4) {
-                fp8Var.f.setText(ue6.M0(2131743504, null));
+                fp8Var.f.setText(ue6.M0(2131743501, null));
                 fp8Var.setIcon(2131624312);
             } else if (b == 10) {
-                fp8Var.f.setText(ue6.M0(2131743505, null));
+                fp8Var.f.setText(ue6.M0(2131743502, null));
                 fp8Var.setIcon(2131624312);
             } else {
                 fp8Var.f.setText(ue6.M0(2131754938, null));

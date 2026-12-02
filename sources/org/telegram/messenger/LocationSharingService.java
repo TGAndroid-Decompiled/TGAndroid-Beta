@@ -61,18 +61,18 @@ public class LocationSharingService extends Service implements kr7 {
                     intent.addCategory("android.intent.category.LAUNCHER");
                     PendingIntent activity = PendingIntent.getActivity(context, 0, intent, 167772160);
                     Intent intent2 = new Intent(context, StopLiveLocationReceiver.class);
-                    String M0 = ue6.M0(2131748585, null);
+                    String M0 = ue6.M0(2131748582, null);
                     pt7.c();
                     bs7 bs7Var = new bs7(context, pt7.k0);
                     bs7Var.F.icon = 2131231639;
-                    bs7Var.e(ue6.M0(2131748584, null));
+                    bs7Var.e(ue6.M0(2131748581, null));
                     bs7Var.d(M0);
                     wr7 wr7Var = new wr7((byte) 0);
                     wr7Var.f = bs7.c(M0);
                     bs7Var.i(wr7Var);
                     bs7Var.g = activity;
                     bs7Var.f(16, true);
-                    bs7Var.a(0, PendingIntent.getBroadcast(context, 2, intent2, 167772160), ue6.M0(2131744485, null));
+                    bs7Var.a(0, PendingIntent.getBroadcast(context, 2, intent2, 167772160), ue6.M0(2131744482, null));
                     if (!z2) {
                         bs7Var.B = j;
                     }
@@ -176,7 +176,7 @@ public class LocationSharingService extends Service implements kr7 {
                 bs7Var3.y = pt7.k0;
                 bs7Var3.e(ue6.M0(2131689472, null));
                 Intent intent3 = new Intent(a.b, StopLiveLocationReceiver.class);
-                this.a.a(0, PendingIntent.getBroadcast(a.b, 2, intent3, 167772160), ue6.M0(2131744485, null));
+                this.a.a(0, PendingIntent.getBroadcast(a.b, 2, intent3, 167772160), ue6.M0(2131744482, null));
             }
             c(false);
             Notification b = this.a.b();

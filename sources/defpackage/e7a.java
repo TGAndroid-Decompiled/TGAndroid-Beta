@@ -34,7 +34,7 @@ public final class e7a extends FrameLayout {
         textView2.setTextSize(1, 12.0f);
         textView2.setTextColor(etb.p1(0.85f, -1));
         addView(textView2, vxe.d(-1, -2.0f, 51, 53.0f, 29.33f, 12.0f, 0.0f));
-        textView2.setText(gl.G2(ue6.M0(2131748553, null), false, gl.M(2.6666667f), gl.M(0.33f), 1.0f, 2131232249));
+        textView2.setText(gl.G2(ue6.M0(2131748550, null), false, gl.M(2.6666667f), gl.M(0.33f), 1.0f, 2131232249));
         set(null);
     }
 

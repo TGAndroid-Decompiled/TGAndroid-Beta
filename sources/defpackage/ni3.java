@@ -45,9 +45,9 @@ public final class ni3 implements Runnable {
                     chat = M0;
                 }
                 if (yk3Var2.F3()) {
-                    T2 = gl.T2(ue6.a0("StoriesMovedToDialogs", null, 2131744405, str));
+                    T2 = gl.T2(ue6.a0("StoriesMovedToDialogs", null, 2131744402, str));
                 } else {
-                    T2 = gl.T2(ue6.a0("StoriesMovedToContacts", null, 2131744406, pw2.m(15, str, null)));
+                    T2 = gl.T2(ue6.a0("StoriesMovedToContacts", null, 2131744403, pw2.m(15, str, null)));
                 }
                 yk3Var2.T = p31.Y().V(Collections.singletonList(chat), T2, null, t07Var).j();
                 return;

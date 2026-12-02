@@ -255,7 +255,7 @@ public abstract class uc6 extends FrameLayout implements kr7 {
     }
 
     private String getStarsToastTitle() {
-        return ue6.M0(2131744672, null);
+        return ue6.M0(2131744669, null);
     }
 
     private int getTotalMyStars() {
@@ -883,7 +883,7 @@ public abstract class uc6 extends FrameLayout implements kr7 {
             this.b0.b.setText(getStarsToastTitle());
             f31 f31Var = new f31(d73Var, getContext(), true, false);
             this.c0 = f31Var;
-            f31Var.e(ue6.M0(2131744670, null));
+            f31Var.e(ue6.M0(2131744667, null));
             this.c0.b = new ec6((l98) this, (byte) 0);
             a31 a31Var = new a31(getContext(), d73Var);
             this.d0 = a31Var;

@@ -38,7 +38,7 @@ public final class y48 implements Runnable {
                     return;
                 }
                 if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
-                    ij.u0(l58Var.getParentActivity(), ue6.M0(2131743465, null), true);
+                    ij.u0(l58Var.getParentActivity(), ue6.M0(2131743462, null), true);
                 } else {
                     l58Var.P1(ue6.M0(2131689472, null), tL_error.text);
                 }

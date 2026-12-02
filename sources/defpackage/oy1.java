@@ -275,7 +275,7 @@ public final class oy1 implements Runnable {
                 } catch (Exception e) {
                     zd4.g(e, true);
                 }
-                launchActivity.F0(ij.E(launchActivity, ue6.M0(2131751411, null), ue6.M0(2131748641, null)));
+                launchActivity.F0(ij.E(launchActivity, ue6.M0(2131751411, null), ue6.M0(2131748638, null)));
                 return;
             case 3:
                 LaunchActivity launchActivity2 = (LaunchActivity) obj8;
@@ -311,9 +311,9 @@ public final class oy1 implements Runnable {
                 o51 o51Var = fk6Var.b;
                 zd4.b("LoginBilling canPurchaseStore returned " + tLObject3 + " " + tL_error);
                 if (tLObject3 instanceof TLRPC.TL_boolTrue) {
-                    o51Var.i(ue6.a0(null, null, 2131745685, mt8Var.a), false, true);
+                    o51Var.i(ue6.a0(null, null, 2131745682, mt8Var.a), false, true);
                     if (i == 7) {
-                        H = ue6.M0(2131745689, null);
+                        H = ue6.M0(2131745686, null);
                     } else {
                         H = ue6.H(',', "SMSFeePurchaseTextDays", i);
                     }
@@ -323,7 +323,7 @@ public final class oy1 implements Runnable {
                     return;
                 } else if (tLObject3 instanceof TLRPC.TL_boolFalse) {
                     fk6Var.e = "RESPONSE_FALSE";
-                    new p31(xk6Var.a0, null).H(2131624012, ue6.a0(null, null, 2131743523, "RESPONSE_FALSE"));
+                    new p31(xk6Var.a0, null).H(2131624012, ue6.a0(null, null, 2131743520, "RESPONSE_FALSE"));
                     return;
                 } else if (tL_error != null) {
                     fk6Var.e = tL_error.text;

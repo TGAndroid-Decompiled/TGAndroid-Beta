@@ -114,14 +114,14 @@ public abstract class h0d {
             d = 0.0d;
         }
         String b3 = b(d);
-        LinearLayout g = g(2131742579, atbVar, context);
-        g.addView(a(context, 2131232502, ue6.M0(2131742601, null), ue6.a0(null, null, 2131742600, b3), atbVar), vxe.k(16.0f, 0.0f, 16.0f, 18.0f, -1, -2));
-        g.addView(a(context, 2131231831, ue6.M0(2131742599, null), ue6.M0(2131742598, null), atbVar), vxe.k(16.0f, 0.0f, 16.0f, 8.0f, -1, -2));
+        LinearLayout g = g(2131742576, atbVar, context);
+        g.addView(a(context, 2131232502, ue6.M0(2131742598, null), ue6.a0(null, null, 2131742597, b3), atbVar), vxe.k(16.0f, 0.0f, 16.0f, 18.0f, -1, -2));
+        g.addView(a(context, 2131231831, ue6.M0(2131742596, null), ue6.M0(2131742595, null), atbVar), vxe.k(16.0f, 0.0f, 16.0f, 8.0f, -1, -2));
         o51 i2 = psb.i(24, atbVar, context, true);
         if (lucVar != null) {
-            f2 = ue6.M0(2131742602, null);
+            f2 = ue6.M0(2131742599, null);
         } else {
-            f2 = xza.f2(ue6.M0(2131743533, null));
+            f2 = xza.f2(ue6.M0(2131743530, null));
         }
         i2.i(f2, false, true);
         i2.setOnClickListener(new hnb(h, lucVar, (byte) 24));

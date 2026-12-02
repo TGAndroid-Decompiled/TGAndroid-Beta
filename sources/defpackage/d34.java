@@ -29,7 +29,7 @@ public final class d34 extends FrameLayout implements xsb {
         addView(imageView, vxe.d(-2, -2.0f, 17, 0.0f, 8.0f, 0.0f, 0.0f));
         TextView textView = new TextView(getContext());
         this.b = textView;
-        nf4.v(16.0f, 2131747928, 1, textView, null);
+        nf4.v(16.0f, 2131747925, 1, textView, null);
         cub.X(textView, i, atbVar);
         addView(textView, vxe.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 0.0f));
         RadialProgressView radialProgressView = new RadialProgressView(context, atbVar);

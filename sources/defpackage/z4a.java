@@ -128,7 +128,7 @@ public final class z4a extends FrameLayout implements xsb {
         bzVar.setBackground(null);
         bzVar.setPadding(0, 0, gl.M(4.0f), 0);
         bzVar.setTextSize(1, 16.0f);
-        bzVar.setHint(ue6.M0(2131745554, null));
+        bzVar.setHint(ue6.M0(2131745551, null));
         cub.D(bzVar, i2, atbVar);
         cub.X(bzVar, etb.G6, atbVar);
         bzVar.setImeOptions(268435459);

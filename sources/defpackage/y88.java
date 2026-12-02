@@ -252,7 +252,7 @@ public final class y88 implements NativeLifecycleLock.NativeCallable, ti7, sk3, 
                 LinearLayout i2 = nm9.i(context, 1);
                 frameLayout.addView(i2, vxe.e(-1, -1, 119));
                 TextView b = v5f.b(context, 20.0f, etb.j5, true, atbVar);
-                nm9.p(b, 17, null, 2131742495);
+                nm9.p(b, 17, null, 2131742492);
                 i2.addView(b, vxe.s(-1, -2, 49, 32.0f, 24.0f, 32.0f, 9.66f));
                 LinearLayout linearLayout = new LinearLayout(context);
                 linearLayout.setOrientation(0);
@@ -276,7 +276,7 @@ public final class y88 implements NativeLifecycleLock.NativeCallable, ti7, sk3, 
                 }
                 i2.addView(linearLayout, vxe.t(-2, -2, 49, 32, 12, 32, 12));
                 o51 i5 = psb.i(24, atbVar, context, true);
-                i5.setText(ue6.M0(2131742494, null));
+                i5.setText(ue6.M0(2131742491, null));
                 i2.addView(i5, vxe.t(-1, 48, 7, 12, 12, 12, 8));
                 int i6 = etb.a7;
                 h.p0(i6);

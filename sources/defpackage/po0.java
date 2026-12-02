@@ -47,14 +47,14 @@ public final class po0 extends ka {
                     q6bVar.a(Integer.toString(this.d.U.level), 0, null, ue6.M0(2131753144, null));
                     wo0 wo0Var2 = this.d;
                     TL_stats.TL_statsPercentValue tL_statsPercentValue = wo0Var2.U.premium_audience;
-                    int i4 = 2131746758;
+                    int i4 = 2131746755;
                     if (tL_statsPercentValue != null) {
                         double d = tL_statsPercentValue.total;
                         if (d != 0.0d) {
                             String str = "≈" + ((int) this.d.U.premium_audience.part);
                             String concat = String.format(Locale.US, "%.1f", Float.valueOf((((float) tL_statsPercentValue.part) / ((float) d)) * 100.0f)).concat("%");
                             if (ae2.V(this.d.j0)) {
-                                i4 = 2131746648;
+                                i4 = 2131746645;
                             }
                             q6bVar.a(str, 1, concat, ue6.M0(i4, null));
                             q6bVar.a(String.valueOf(this.d.U.boosts), 2, null, ue6.M0(2131753147, null));
@@ -65,7 +65,7 @@ public final class po0 extends ka {
                         }
                     }
                     if (ae2.V(wo0Var2.j0)) {
-                        i4 = 2131746648;
+                        i4 = 2131746645;
                     }
                     q6bVar.a("~0", 1, "0%", ue6.M0(i4, null));
                     q6bVar.a(String.valueOf(this.d.U.boosts), 2, null, ue6.M0(2131753147, null));
@@ -197,9 +197,9 @@ public final class po0 extends ka {
                 q6bVar = new b6(wo0Var.getParentActivity(), (byte) 2);
                 TextView textView = new TextView(wo0Var.getParentActivity());
                 if (ae2.V(wo0Var.j0)) {
-                    i2 = 2131747955;
+                    i2 = 2131747952;
                 } else {
-                    i2 = 2131747956;
+                    i2 = 2131747953;
                 }
                 nf4.v(14.0f, i2, 1, textView, null);
                 cub.X(textView, etb.y6, null);

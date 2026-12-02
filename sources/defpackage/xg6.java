@@ -19,7 +19,7 @@ public final class xg6 implements Runnable {
             case 0:
                 int i = LocationSharingService.d;
                 locationSharingService.b.postDelayed(locationSharingService.c, 1000L);
-                Utilities.d.c(new on3((byte) 27));
+                Utilities.d.c(new nn3((byte) 27));
                 return;
             default:
                 if (LocationSharingService.a().isEmpty()) {

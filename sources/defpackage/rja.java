@@ -141,7 +141,7 @@ public final class rja extends FrameLayout implements kr7 {
                 sb.append(", ");
             }
             if (longValue == this.d) {
-                sb.append(ue6.M0(2131745619, null));
+                sb.append(ue6.M0(2131745616, null));
             } else {
                 int size2 = arrayList.size();
                 int i2 = this.c;
@@ -153,7 +153,7 @@ public final class rja extends FrameLayout implements kr7 {
                 sb.append(r);
             }
         }
-        String a0 = ue6.a0(null, null, 2131745157, sb.toString());
+        String a0 = ue6.a0(null, null, 2131745154, sb.toString());
         era eraVar = (era) ix3Var.e;
         if (eraVar.getMeasuredWidth() <= 0) {
             measuredWidth = gl.q.x - gl.M(140.0f);
@@ -323,9 +323,9 @@ public final class rja extends FrameLayout implements kr7 {
             int size2 = arrayList2.size();
             if (size2 == 1) {
                 if (((rr6) arrayList2.get(0)).b) {
-                    i2 = 2131745151;
+                    i2 = 2131745148;
                 } else {
-                    i2 = 2131745162;
+                    i2 = 2131745159;
                 }
                 eraVar2.l(ue6.M0(i2, null), false);
             } else if (i3 == 0) {

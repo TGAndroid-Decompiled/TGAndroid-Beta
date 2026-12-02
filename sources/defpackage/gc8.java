@@ -307,11 +307,11 @@ public final class gc8 extends e implements kr7 {
         this.actionBar.setActionBarMenuOnItemClick(new dv5(this, (byte) 18));
         r6 x = this.actionBar.x();
         if (this.F) {
-            x.a(2, 2131232506).setContentDescription(ue6.M0(2131745554, null));
+            x.a(2, 2131232506).setContentDescription(ue6.M0(2131745551, null));
         }
         r7 a = x.a(0, 2131231250);
         a.setContentDescription(ue6.M0(2131754834, null));
-        a.e(1, 2131232273, ue6.M0(2131747513, null));
+        a.e(1, 2131232273, ue6.M0(2131747510, null));
         ec8 ec8Var = new ec8(this, context);
         this.S = ec8Var;
         cub.h(i, null, ec8Var);
@@ -337,7 +337,7 @@ public final class gc8 extends e implements kr7 {
         this.x.setTextSize(1, 20.0f);
         this.x.setGravity(17);
         this.x.setVisibility(8);
-        this.x.setText(ue6.M0(2131747901, null));
+        this.x.setText(ue6.M0(2131747898, null));
         this.S.addView(this.x, vxe.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 48.0f));
         this.x.setOnTouchListener(new q02((byte) 18));
         FrameLayout frameLayout = new FrameLayout(context);

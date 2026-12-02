@@ -74,7 +74,7 @@ public class o38 extends FrameLayout implements kr7 {
     public o38(Context context) {
         super(context);
         int i;
-        String M0 = ue6.M0(2131743495, null);
+        String M0 = ue6.M0(2131743492, null);
         int i2 = 0;
         this.H = 0;
         c25 c25Var = new c25();
@@ -1135,8 +1135,8 @@ public class o38 extends FrameLayout implements kr7 {
                 if (new qj0(new pj0(getContext())).a(15) == 0 && fre.d() && !fre.a()) {
                     sed sedVar = new sed(LaunchActivity.H1, qr.g(getContext()), new dp0(this, (byte) 1));
                     tj0 tj0Var = new tj0();
-                    tj0Var.a = ue6.M0(2131743495, null);
-                    tj0Var.c = ue6.M0(2131743437, null);
+                    tj0Var.a = ue6.M0(2131743492, null);
+                    tj0Var.c = ue6.M0(2131743434, null);
                     tj0Var.d = (byte) 15;
                     sedVar.E0(tj0Var.a(), null);
                     o(false);
@@ -1191,7 +1191,7 @@ public class o38 extends FrameLayout implements kr7 {
         if (i > 0) {
             int max = Math.max(1, (int) Math.ceil(j2 / 1000.0d));
             if (max != this.e0) {
-                textView.setText(ue6.a0(null, null, 2131743680, ue6.G(max, "Seconds", new Object[0])));
+                textView.setText(ue6.a0(null, null, 2131743677, ue6.G(max, "Seconds", new Object[0])));
                 this.e0 = max;
             }
             if (textView.getVisibility() != 0) {

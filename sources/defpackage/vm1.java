@@ -154,7 +154,7 @@ public final class vm1 implements Runnable {
                         ov1Var.v2 = x4;
                         x4.v0 = 0.0f;
                         x4.w0 = gl.M(56.0f) / 2.0f;
-                        ov1Var.v2.u(ue6.M0(2131745565, null));
+                        ov1Var.v2.u(ue6.M0(2131745562, null));
                     }
                     ov1Var.v2.y(sendButton, true);
                     ov1Var.w2 = true;
@@ -194,7 +194,7 @@ public final class vm1 implements Runnable {
                         kj5 x42 = ov1Var.x4(280.0f, 3, -1, true);
                         ov1Var.x2 = x42;
                         x42.v0 = 0.0f;
-                        x42.u(ue6.M0(2131745567, null));
+                        x42.u(ue6.M0(2131745564, null));
                     }
                     ov1Var.x2.y(sendButton2, true);
                     ov1Var.y2 = true;

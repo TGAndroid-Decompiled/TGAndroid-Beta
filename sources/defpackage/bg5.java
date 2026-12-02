@@ -81,7 +81,7 @@ public final class bg5 extends tb9 {
                     nqbVar.setText(ue6.M0(2131752350, null));
                     return;
                 } else {
-                    nqbVar.setText(ue6.M0(2131748657, null));
+                    nqbVar.setText(ue6.M0(2131748654, null));
                     return;
                 }
             } else {
@@ -92,9 +92,9 @@ public final class bg5 extends tb9 {
         if (i == cg5Var.n) {
             vrbVar.b(ue6.M0(2131751719, null), true);
         } else if (i == cg5Var.s) {
-            vrbVar.b(ue6.M0(2131745176, null), false);
+            vrbVar.b(ue6.M0(2131745173, null), false);
         } else if (i == cg5Var.r) {
-            vrbVar.b(ue6.M0(2131745740, null), true);
+            vrbVar.b(ue6.M0(2131745737, null), true);
         }
     }
 

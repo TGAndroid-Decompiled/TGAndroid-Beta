@@ -150,10 +150,10 @@ public final class ko9 implements Runnable {
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) this.c;
                 int i9 = ((tr9) this.b).a;
                 if (tL_error.text.equals("RINGTONE_DURATION_TOO_LONG")) {
-                    or7.e().k(296, 4, ue6.a0("TooLongError", null, 2131743685, new Object[0]), ue6.a0("ErrorRingtoneDurationTooLong", null, 2131751061, Integer.valueOf(fg7.s1(i9).l4.b1.f())));
+                    or7.e().k(296, 4, ue6.a0("TooLongError", null, 2131743682, new Object[0]), ue6.a0("ErrorRingtoneDurationTooLong", null, 2131751061, Integer.valueOf(fg7.s1(i9).l4.b1.f())));
                     return;
                 } else if (tL_error.text.equals("RINGTONE_SIZE_TOO_BIG")) {
-                    or7.e().k(296, 4, ue6.a0("TooLargeError", null, 2131743686, new Object[0]), ue6.a0("ErrorRingtoneSizeTooBig", null, 2131751059, Integer.valueOf(fg7.s1(i9).l4.a1.f() / 1024)));
+                    or7.e().k(296, 4, ue6.a0("TooLargeError", null, 2131743683, new Object[0]), ue6.a0("ErrorRingtoneSizeTooBig", null, 2131751059, Integer.valueOf(fg7.s1(i9).l4.a1.f() / 1024)));
                     return;
                 } else {
                     or7.e().k(296, 4, ue6.a0("InvalidFormatError", null, 2131748927, new Object[0]), ue6.M0(2131751060, null));

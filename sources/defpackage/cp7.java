@@ -274,9 +274,9 @@ public final class cp7 implements Runnable {
                 a8 a8Var = (a8) this.c;
                 PasscodeActivity passcodeActivity = (PasscodeActivity) ((y28) this.b).c;
                 if (!passcodeActivity.E) {
-                    i = 2131747370;
+                    i = 2131747367;
                 } else {
-                    i = 2131747371;
+                    i = 2131747368;
                 }
                 a8Var.setText(ue6.M0(i, null));
                 if (!passcodeActivity.E) {
@@ -383,11 +383,11 @@ public final class cp7 implements Runnable {
                     if (i11 != 1) {
                         if (i11 == 2) {
                             l58Var.x = "female";
-                            l58Var.Z[4].setText(ue6.M0(2131747286, null));
+                            l58Var.Z[4].setText(ue6.M0(2131747283, null));
                         }
                     } else {
                         l58Var.x = "male";
-                        l58Var.Z[4].setText(ue6.M0(2131747225, null));
+                        l58Var.Z[4].setText(ue6.M0(2131747222, null));
                     }
                 }
                 if (!TextUtils.isEmpty(rl7Var.m)) {
@@ -421,7 +421,7 @@ public final class cp7 implements Runnable {
                 iArr[2] = 0;
                 iArr[1] = 0;
                 iArr[0] = 0;
-                l58Var.Z[8].setText(ue6.M0(2131747211, null));
+                l58Var.Z[8].setText(ue6.M0(2131747208, null));
                 return;
             case 26:
                 l58 l58Var2 = (l58) this.b;
@@ -430,7 +430,7 @@ public final class cp7 implements Runnable {
                     TL_account.Password password = (TL_account.Password) tLObject2;
                     l58Var2.K = password;
                     if (!TwoStepVerificationActivity.b0(password, false)) {
-                        ij.u0(l58Var2.getParentActivity(), ue6.M0(2131743465, null), true);
+                        ij.u0(l58Var2.getParentActivity(), ue6.M0(2131743462, null), true);
                         return;
                     }
                     TwoStepVerificationActivity.f0(l58Var2.K);
@@ -457,7 +457,7 @@ public final class cp7 implements Runnable {
                 }
                 l58Var3.Q1(false, false);
                 if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
-                    ij.u0(l58Var3.getParentActivity(), ue6.M0(2131743465, null), true);
+                    ij.u0(l58Var3.getParentActivity(), ue6.M0(2131743462, null), true);
                     return;
                 } else {
                     l58Var3.P1(ue6.M0(2131689472, null), tL_error.text);

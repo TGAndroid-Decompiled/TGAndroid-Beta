@@ -2242,7 +2242,7 @@ public abstract class etb {
                     } else {
                         M02 = ue6.M0(2131753775, "AutoNightModeOff");
                     }
-                    b02.J(2131623938, M02, ue6.M0(2131745213, "Settings"), 5000, false, new ww8(eVar, (byte) 27)).j();
+                    b02.J(2131623938, M02, ue6.M0(2131745210, "Settings"), 5000, false, new ww8(eVar, (byte) 27)).j();
                 } catch (Exception e10) {
                     zd4.g(e10, true);
                 }

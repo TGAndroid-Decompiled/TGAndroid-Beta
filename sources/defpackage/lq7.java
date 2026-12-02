@@ -25,7 +25,7 @@ public final class lq7 implements Runnable {
             case 1:
                 qq7 qq7Var = this.b;
                 gl.g(this.c);
-                p31.b0(qq7Var.a).i(ue6.M0(2131747012, null)).j();
+                p31.b0(qq7Var.a).i(ue6.M0(2131747009, null)).j();
                 return;
             case 2:
                 y01.u(this.b.a.getParentActivity(), "tel:".concat(this.c));
@@ -33,7 +33,7 @@ public final class lq7 implements Runnable {
             case 3:
                 qq7 qq7Var2 = this.b;
                 gl.g(this.c);
-                p31.b0(qq7Var2.a).i(ue6.M0(2131747012, null)).j();
+                p31.b0(qq7Var2.a).i(ue6.M0(2131747009, null)).j();
                 return;
             case 4:
                 this.b.a.presentFragment(new pzc(this.c));

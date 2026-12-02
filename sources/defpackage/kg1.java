@@ -423,11 +423,11 @@ public final class kg1 extends e implements kr7 {
         String M0 = ue6.M0(2131689472, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
-        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
         if (z77Var.D == 3) {
-            hdVar.U = ue6.M0(2131747899, null);
+            hdVar.U = ue6.M0(2131747896, null);
         } else {
-            hdVar.U = ue6.a0(null, null, 2131747926, z77Var.F0().mime_type);
+            hdVar.U = ue6.a0(null, null, 2131747923, z77Var.F0().mime_type);
         }
         showDialog(hdVar);
     }
@@ -1239,7 +1239,7 @@ public final class kg1 extends e implements kr7 {
         a.N();
         a.I = new b20(this, (byte) 1);
         this.O = a;
-        a.setSearchFieldHint(ue6.M0(2131745554, null));
+        a.setSearchFieldHint(ue6.M0(2131745551, null));
         this.O.setSearchPaddingStart(7);
         this.J.setEnabled(false);
         g92 g92Var2 = this.J;
@@ -1391,7 +1391,7 @@ public final class kg1 extends e implements kr7 {
                         } else {
                             hdVar.U = gl.T2(ue6.M0(2131750933, null));
                         }
-                        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                         hdVar.S = ue6.M0(2131750932, null);
                         kg1Var.showDialog(hdVar);
                         return;
@@ -1408,7 +1408,7 @@ public final class kg1 extends e implements kr7 {
         this.G.setTextSize(1, 15.0f);
         this.G.setTypeface(gl.o());
         cub.X(this.G, etb.sf, null);
-        this.G.setText(ue6.M0(2131745701, null));
+        this.G.setText(ue6.M0(2131745698, null));
         this.G.setPadding(gl.M(24.0f), 0, gl.M(24.0f), 0);
         this.H.getContainer().addView(this.G, vxe.e(-2, -2, 17));
         this.H.f.add(this.G);
@@ -1443,7 +1443,7 @@ public final class kg1 extends e implements kr7 {
                         } else {
                             hdVar.U = gl.T2(ue6.M0(2131750933, null));
                         }
-                        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                         hdVar.S = ue6.M0(2131750932, null);
                         kg1Var.showDialog(hdVar);
                         return;
@@ -1502,7 +1502,7 @@ public final class kg1 extends e implements kr7 {
                         } else {
                             hdVar.U = gl.T2(ue6.M0(2131750933, null));
                         }
-                        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                         hdVar.S = ue6.M0(2131750932, null);
                         kg1Var.showDialog(hdVar);
                         return;
@@ -1689,7 +1689,7 @@ public final class kg1 extends e implements kr7 {
         if (!TextUtils.isEmpty(this.x0)) {
             this.L.setVisibility(8);
             this.M.setPadding(gl.M(8.0f), gl.M(3.0f), gl.M(8.0f), gl.M(3.0f));
-            this.M.setText(gl.T2(ue6.M0(2131747922, null)));
+            this.M.setText(gl.T2(ue6.M0(2131747919, null)));
         } else if (this.y0 == null && this.w0 == null) {
             this.L.setVisibility(0);
             this.M.setPadding(gl.M(16.0f), gl.M(16.0f), gl.M(16.0f), gl.M(16.0f));
@@ -1707,7 +1707,7 @@ public final class kg1 extends e implements kr7 {
         } else {
             this.L.setVisibility(8);
             this.M.setPadding(gl.M(8.0f), gl.M(3.0f), gl.M(8.0f), gl.M(3.0f));
-            this.M.setText(gl.T2(ue6.M0(2131747921, null)));
+            this.M.setText(gl.T2(ue6.M0(2131747918, null)));
         }
     }
 

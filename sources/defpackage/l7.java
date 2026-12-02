@@ -192,7 +192,7 @@ public final class l7 extends EditTextBoldCursor {
             case 4:
                 if (i == 16908322 || i == 16908337) {
                     ((zi6) this.O1).E = true;
-                    postDelayed(new on3(this, (byte) 28), 1000L);
+                    postDelayed(new nn3(this, (byte) 28), 1000L);
                 }
                 return super.onTextContextMenuItem(i);
             default:

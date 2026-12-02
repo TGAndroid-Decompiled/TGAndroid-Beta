@@ -91,7 +91,7 @@ public final class b20 extends n7 {
                 t1d t1dVar = wallpapersListActivity.I;
                 t1dVar.n = null;
                 t1dVar.E(null, true);
-                wallpapersListActivity.K.setSearchFieldHint(ue6.M0(2131745534, null));
+                wallpapersListActivity.K.setSearchFieldHint(ue6.M0(2131745531, null));
                 return;
             default:
                 return;
@@ -301,7 +301,7 @@ public final class b20 extends n7 {
                 NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = (NotificationsCustomSettingsActivity) obj;
                 notificationsCustomSettingsActivity.d.F(null);
                 notificationsCustomSettingsActivity.f = false;
-                notificationsCustomSettingsActivity.c.setText(ue6.M0(2131747932, "NoExceptions"));
+                notificationsCustomSettingsActivity.c.setText(ue6.M0(2131747929, "NoExceptions"));
                 notificationsCustomSettingsActivity.a.setAdapter(notificationsCustomSettingsActivity.b);
                 notificationsCustomSettingsActivity.b.f();
                 notificationsCustomSettingsActivity.a.setFastScrollVisible(true);
@@ -644,8 +644,8 @@ public final class b20 extends n7 {
                     iv5Var.h.setVerticalScrollBarEnabled(true);
                     iv5Var.r.e(true, true);
                     iv5Var.r.setStickerType(1);
-                    iv5Var.r.d.setText(ue6.M0(2131747888, null));
-                    iv5Var.r.e.setText(ue6.M0(2131745525, null));
+                    iv5Var.r.d.setText(ue6.M0(2131747885, null));
+                    iv5Var.r.e.setText(ue6.M0(2131745522, null));
                     return;
                 }
                 iv5Var.c0();
@@ -716,7 +716,7 @@ public final class b20 extends n7 {
                 if (notificationsCustomSettingsActivity.d != null) {
                     String obj11 = editTextBoldCursor.getText().toString();
                     if (obj11.length() != 0 && notificationsCustomSettingsActivity.a != null) {
-                        notificationsCustomSettingsActivity.c.setText(ue6.M0(2131747888, "NoResult"));
+                        notificationsCustomSettingsActivity.c.setText(ue6.M0(2131747885, "NoResult"));
                         notificationsCustomSettingsActivity.c.b();
                         notificationsCustomSettingsActivity.a.setAdapter(notificationsCustomSettingsActivity.d);
                         notificationsCustomSettingsActivity.d.f();

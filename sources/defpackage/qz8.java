@@ -104,13 +104,13 @@ public final class qz8 extends tb9 {
                     li5Var.setText(ue6.M0(2131750427, null));
                     return;
                 } else if (i == sz8Var.M) {
-                    li5Var.setText(ue6.M0(2131746356, null));
+                    li5Var.setText(ue6.M0(2131746353, null));
                     return;
                 } else if (i == sz8Var.V) {
-                    li5Var.setText(ue6.M0(2131747621, null));
+                    li5Var.setText(ue6.M0(2131747618, null));
                     return;
                 } else if (i == sz8Var.R) {
-                    li5Var.setText(ue6.M0(2131742921, null));
+                    li5Var.setText(ue6.M0(2131742918, null));
                     return;
                 } else {
                     return;
@@ -121,13 +121,13 @@ public final class qz8 extends tb9 {
                 i2 = ((e) sz8Var).currentAccount;
                 SharedPreferences sharedPreferences = fg7.s1(i2).X3;
                 if (i == sz8Var.Y) {
-                    vrbVar.b(ue6.M0(2131745821, null), false);
+                    vrbVar.b(ue6.M0(2131745818, null), false);
                     cub.X(vrbVar.getTextView(), etb.q7, atbVar);
                     return;
                 }
                 cub.X(vrbVar.getTextView(), etb.G6, atbVar);
                 if (i == sz8Var.H) {
-                    String string = sharedPreferences.getString(m00.i("sound_", p), ue6.M0(2131744998, null));
+                    String string = sharedPreferences.getString(m00.i("sound_", p), ue6.M0(2131744995, null));
                     long j3 = sharedPreferences.getLong("sound_document_id_" + p, 0L);
                     if (j3 != 0) {
                         TLRPC.Document c = sz8Var.getMediaDataController().A0.c(j3);
@@ -138,41 +138,41 @@ public final class qz8 extends tb9 {
                         }
                         string = g0;
                     } else if (string.equals("NoSound")) {
-                        string = ue6.M0(2131747872, null);
+                        string = ue6.M0(2131747869, null);
                     } else if (string.equals("Default")) {
-                        string = ue6.M0(2131744998, null);
+                        string = ue6.M0(2131744995, null);
                     }
-                    vrbVar.c(ue6.M0(2131745001, null), string, false, true);
+                    vrbVar.c(ue6.M0(2131744998, null), string, false, true);
                     return;
                 } else if (i == sz8Var.S) {
                     String string2 = sharedPreferences.getString(m00.i("ringtone_", p), ue6.M0(2131751556, null));
                     if (string2.equals("NoSound")) {
-                        string2 = ue6.M0(2131747872, null);
+                        string2 = ue6.M0(2131747869, null);
                     }
-                    vrbVar.c(ue6.M0(2131742883, null), string2, false, false);
+                    vrbVar.c(ue6.M0(2131742880, null), string2, false, false);
                     return;
                 } else if (i == sz8Var.I) {
                     int g = rw6.g("vibrate_", p, sharedPreferences, 0);
                     if (g != 0 && g != 4) {
                         if (g == 1) {
-                            String M02 = ue6.M0(2131743259, null);
-                            String M03 = ue6.M0(2131745084, null);
+                            String M02 = ue6.M0(2131743256, null);
+                            String M03 = ue6.M0(2131745081, null);
                             if (sz8Var.J == -1 && sz8Var.K == -1) {
                                 z2 = false;
                             }
                             vrbVar.c(M02, M03, false, z2);
                             return;
                         } else if (g == 2) {
-                            String M04 = ue6.M0(2131743259, null);
-                            String M05 = ue6.M0(2131743257, null);
+                            String M04 = ue6.M0(2131743256, null);
+                            String M05 = ue6.M0(2131743254, null);
                             if (sz8Var.J == -1 && sz8Var.K == -1) {
                                 z2 = false;
                             }
                             vrbVar.c(M04, M05, false, z2);
                             return;
                         } else if (g == 3) {
-                            String M06 = ue6.M0(2131743259, null);
-                            String M07 = ue6.M0(2131748469, null);
+                            String M06 = ue6.M0(2131743256, null);
+                            String M07 = ue6.M0(2131748466, null);
                             if (sz8Var.J == -1 && sz8Var.K == -1) {
                                 z2 = false;
                             }
@@ -182,8 +182,8 @@ public final class qz8 extends tb9 {
                             return;
                         }
                     }
-                    String M08 = ue6.M0(2131743259, null);
-                    String M09 = ue6.M0(2131743258, null);
+                    String M08 = ue6.M0(2131743256, null);
+                    String M09 = ue6.M0(2131743255, null);
                     if (sz8Var.J == -1 && sz8Var.K == -1) {
                         z2 = false;
                     }
@@ -192,31 +192,31 @@ public final class qz8 extends tb9 {
                 } else if (i == sz8Var.K) {
                     int g2 = rw6.g("priority_", p, sharedPreferences, 3);
                     if (g2 == 0) {
-                        vrbVar.c(ue6.M0(2131747623, null), ue6.M0(2131747600, null), false, false);
+                        vrbVar.c(ue6.M0(2131747620, null), ue6.M0(2131747597, null), false, false);
                         return;
                     } else if (g2 != 1 && g2 != 2) {
                         if (g2 == 3) {
-                            vrbVar.c(ue6.M0(2131747623, null), ue6.M0(2131747597, null), false, false);
+                            vrbVar.c(ue6.M0(2131747620, null), ue6.M0(2131747594, null), false, false);
                             return;
                         } else if (g2 == 4) {
-                            vrbVar.c(ue6.M0(2131747623, null), ue6.M0(2131747599, null), false, false);
+                            vrbVar.c(ue6.M0(2131747620, null), ue6.M0(2131747596, null), false, false);
                             return;
                         } else if (g2 == 5) {
-                            vrbVar.c(ue6.M0(2131747623, null), ue6.M0(2131747598, null), false, false);
+                            vrbVar.c(ue6.M0(2131747620, null), ue6.M0(2131747595, null), false, false);
                             return;
                         } else {
                             return;
                         }
                     } else {
-                        vrbVar.c(ue6.M0(2131747623, null), ue6.M0(2131747596, null), false, false);
+                        vrbVar.c(ue6.M0(2131747620, null), ue6.M0(2131747593, null), false, false);
                         return;
                     }
                 } else if (i == sz8Var.J) {
                     int g3 = rw6.g("smart_max_count_", p, sharedPreferences, 2);
                     int g4 = rw6.g("smart_delay_", p, sharedPreferences, 180);
                     if (g3 == 0) {
-                        String M010 = ue6.M0(2131745018, null);
-                        String M011 = ue6.M0(2131745017, null);
+                        String M010 = ue6.M0(2131745015, null);
+                        String M011 = ue6.M0(2131745014, null);
                         if (sz8Var.K == -1) {
                             z2 = false;
                         }
@@ -224,8 +224,8 @@ public final class qz8 extends tb9 {
                         return;
                     }
                     String G = ue6.G(g4 / 60, "Minutes", new Object[0]);
-                    String M012 = ue6.M0(2131745018, null);
-                    String a0 = ue6.a0("SmartNotificationsInfo", null, 2131745016, Integer.valueOf(g3), G);
+                    String M012 = ue6.M0(2131745015, null);
+                    String a0 = ue6.a0("SmartNotificationsInfo", null, 2131745013, Integer.valueOf(g3), G);
                     if (sz8Var.K == -1) {
                         z2 = false;
                     }
@@ -235,19 +235,19 @@ public final class qz8 extends tb9 {
                     int g5 = rw6.g("calls_vibrate_", p, sharedPreferences, 0);
                     if (g5 != 0 && g5 != 4) {
                         if (g5 == 1) {
-                            vrbVar.c(ue6.M0(2131743259, null), ue6.M0(2131745084, null), false, true);
+                            vrbVar.c(ue6.M0(2131743256, null), ue6.M0(2131745081, null), false, true);
                             return;
                         } else if (g5 == 2) {
-                            vrbVar.c(ue6.M0(2131743259, null), ue6.M0(2131743257, null), false, true);
+                            vrbVar.c(ue6.M0(2131743256, null), ue6.M0(2131743254, null), false, true);
                             return;
                         } else if (g5 == 3) {
-                            vrbVar.c(ue6.M0(2131743259, null), ue6.M0(2131748469, null), false, true);
+                            vrbVar.c(ue6.M0(2131743256, null), ue6.M0(2131748466, null), false, true);
                             return;
                         } else {
                             return;
                         }
                     }
-                    vrbVar.c(ue6.M0(2131743259, null), ue6.M0(2131743258, null), false, true);
+                    vrbVar.c(ue6.M0(2131743256, null), ue6.M0(2131743255, null), false, true);
                     return;
                 } else {
                     return;
@@ -256,21 +256,21 @@ public final class qz8 extends tb9 {
                 nqb nqbVar = (nqb) view;
                 nqbVar.setFixedSize(0);
                 if (i == sz8Var.P) {
-                    nqbVar.setText(ue6.M0(2131746355, null));
+                    nqbVar.setText(ue6.M0(2131746352, null));
                     return;
                 } else if (i == sz8Var.X) {
-                    nqbVar.setText(ue6.M0(2131747619, null));
+                    nqbVar.setText(ue6.M0(2131747616, null));
                     return;
                 } else if (i == sz8Var.L) {
                     if (sz8Var.K == -1) {
                         nqbVar.setText("");
                         return;
                     } else {
-                        nqbVar.setText(ue6.M0(2131746588, null));
+                        nqbVar.setText(ue6.M0(2131746585, null));
                         return;
                     }
                 } else if (i == sz8Var.U) {
-                    nqbVar.setText(ue6.M0(2131742886, null));
+                    nqbVar.setText(ue6.M0(2131742883, null));
                     return;
                 } else {
                     return;
@@ -297,7 +297,7 @@ public final class qz8 extends tb9 {
                         }
                     }
                 }
-                dqbVar.b(i4, ue6.M0(2131747620, null), false);
+                dqbVar.b(i4, ue6.M0(2131747617, null), false);
                 return;
             case 4:
                 a79 a79Var = (a79) view;
@@ -317,7 +317,7 @@ public final class qz8 extends tb9 {
                     }
                 }
                 if (i == sz8Var.N) {
-                    String M013 = ue6.M0(2131746816, null);
+                    String M013 = ue6.M0(2131746813, null);
                     if (g6 == 1) {
                         z3 = true;
                     }
@@ -325,7 +325,7 @@ public final class qz8 extends tb9 {
                     a79Var.setTag(1);
                     return;
                 } else if (i == sz8Var.O) {
-                    String M014 = ue6.M0(2131746817, null);
+                    String M014 = ue6.M0(2131746814, null);
                     if (g6 != 2) {
                         z2 = false;
                     }
@@ -374,18 +374,18 @@ public final class qz8 extends tb9 {
                 i8 = ((e) sz8Var).currentAccount;
                 SharedPreferences sharedPreferences4 = fg7.s1(i8).X3;
                 if (i == sz8Var.F) {
-                    bqbVar.f(ue6.M0(2131747641, null), sz8Var.r, true);
+                    bqbVar.f(ue6.M0(2131747638, null), sz8Var.r, true);
                     return;
                 } else if (i == sz8Var.G) {
                     String p3 = pt7.p(j2, j, false);
-                    bqbVar.f(ue6.M0(2131748283, null), sharedPreferences4.getBoolean("content_preview_" + p3, true), true);
+                    bqbVar.f(ue6.M0(2131748280, null), sharedPreferences4.getBoolean("content_preview_" + p3, true), true);
                     return;
                 } else if (i == sz8Var.Q) {
                     String i12 = m00.i("stories_", pt7.p(j2, j, false));
                     if (sz8Var.b0 || (sharedPreferences4.contains("EnableAllStories") && sharedPreferences4.getBoolean("EnableAllStories", true))) {
                         z3 = true;
                     }
-                    bqbVar.f(ue6.M0(2131744391, null), sharedPreferences4.getBoolean(i12, z3), true);
+                    bqbVar.f(ue6.M0(2131744388, null), sharedPreferences4.getBoolean(i12, z3), true);
                     return;
                 } else {
                     return;

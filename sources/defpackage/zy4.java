@@ -77,7 +77,7 @@ public final class zy4 implements View.OnClickListener {
                 fo7 fo7Var = (fo7) this.c;
                 atb atbVar2 = (atb) this.d;
                 if (gl.g(((JSONObject) this.b).optString("text"))) {
-                    new p31(fo7Var.E, atbVar2).i(ue6.M0(2131742630, null)).j();
+                    new p31(fo7Var.E, atbVar2).i(ue6.M0(2131742627, null)).j();
                     return;
                 }
                 return;
@@ -222,7 +222,7 @@ public final class zy4 implements View.OnClickListener {
                 ((a8) this.c).performHapticFeedback(3);
                 p31 Y = p31.Y();
                 if (Y != null) {
-                    Y.Q(2131624056, 36, gl.O2(ue6.M0(2131745651, null), -1, 0, new n68(sa8Var2, ohbVar, (byte) 6), null)).j();
+                    Y.Q(2131624056, 36, gl.O2(ue6.M0(2131745648, null), -1, 0, new n68(sa8Var2, ohbVar, (byte) 6), null)).j();
                     return;
                 }
                 return;
@@ -235,7 +235,7 @@ public final class zy4 implements View.OnClickListener {
                 atb atbVar3 = (atb) this.d;
                 gw4 gw4Var = yh8Var.h;
                 if (gw4Var == null) {
-                    gw4 gw4Var2 = new gw4(context4, atbVar3, ue6.M0(2131743252, null), yh8Var.f);
+                    gw4 gw4Var2 = new gw4(context4, atbVar3, ue6.M0(2131743249, null), yh8Var.f);
                     yh8Var.h = gw4Var2;
                     gw4Var2.n(new f58(yh8Var, (byte) 26));
                     gw4Var = yh8Var.h;
@@ -446,14 +446,14 @@ public final class zy4 implements View.OnClickListener {
                 TLRPC.Chat M02 = fg7.s1(ns1Var.a).M0(Long.valueOf(-j));
                 if (M02 != null) {
                     if (ae2.V(M02)) {
-                        M0 = ue6.M0(2131743595, null);
+                        M0 = ue6.M0(2131743592, null);
                     } else {
-                        M0 = ue6.M0(2131743593, null);
+                        M0 = ue6.M0(2131743590, null);
                     }
                 } else {
-                    M0 = ue6.M0(2131743594, null);
+                    M0 = ue6.M0(2131743591, null);
                 }
-                p31.b0(ns1Var.c).K(2131624104, gl.T2(M0), ue6.M0(2131743530, null), new j9c(ns1Var, gacVar, (byte) 0)).j();
+                p31.b0(ns1Var.c).K(2131624104, gl.T2(M0), ue6.M0(2131743527, null), new j9c(ns1Var, gacVar, (byte) 0)).j();
                 m8Var.d(true);
                 return;
             case 26:

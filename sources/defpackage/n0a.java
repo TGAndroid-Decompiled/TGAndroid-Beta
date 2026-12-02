@@ -23,7 +23,7 @@ public final class n0a implements Runnable {
             case 0:
                 wg5 wg5Var = (wg5) obj;
                 wg5Var.dismiss();
-                y01.u(wg5Var.getContext(), ue6.M0(2131746335, null));
+                y01.u(wg5Var.getContext(), ue6.M0(2131746332, null));
                 return;
             case 1:
                 v0a v0aVar = (v0a) obj;

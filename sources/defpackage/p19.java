@@ -17,7 +17,7 @@ public final class p19 implements lu7, nu7 {
         switch (b) {
             case 0:
                 if (u19Var.P) {
-                    return ue6.a0("MilesShort", null, 2131748173, Integer.valueOf(i));
+                    return ue6.a0("MilesShort", null, 2131748170, Integer.valueOf(i));
                 }
                 return ue6.a0("KMetersShort", null, 2131748807, Integer.valueOf(i));
             default:
@@ -31,12 +31,12 @@ public final class p19 implements lu7, nu7 {
                     Locale locale = Locale.US;
                     return nm9.j(i, ".");
                 } else if (i == 1) {
-                    return ue6.a0("MetersShort", null, 2131748188, 50);
+                    return ue6.a0("MetersShort", null, 2131748185, 50);
                 } else {
                     if (i > 1) {
                         i--;
                     }
-                    return ue6.a0("MetersShort", null, 2131748188, Integer.valueOf(i * 100));
+                    return ue6.a0("MetersShort", null, 2131748185, Integer.valueOf(i * 100));
                 }
         }
     }

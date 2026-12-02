@@ -68,16 +68,16 @@ public final class gi3 implements View.OnLongClickListener {
                 }
                 hx5 K = hx5.K(yk3Var, view);
                 if (z2) {
-                    i = 2131745353;
+                    i = 2131745350;
                 } else {
-                    i = 2131745354;
+                    i = 2131745351;
                 }
                 K.l(2131232367, ue6.M0(i, null), new wh3(yk3Var, (byte) 22), z);
-                K.b(2131231515, ue6.M0(2131745301, null), new wh3(yk3Var, (byte) 23), false);
+                K.b(2131231515, ue6.M0(2131745298, null), new wh3(yk3Var, (byte) 23), false);
                 if (z3) {
-                    i2 = 2131745232;
+                    i2 = 2131745229;
                 } else {
-                    i2 = 2131745577;
+                    i2 = 2131745574;
                 }
                 K.l(2131232085, ue6.M0(i2, null), new cgc((byte) 15, yk3Var, z3), z4);
                 K.c0();

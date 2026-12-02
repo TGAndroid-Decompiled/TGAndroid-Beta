@@ -26,7 +26,7 @@ public final class hs8 implements Runnable {
                 privacySettingsActivity.getClass();
                 o21 o21Var = new o21(privacySettingsActivity.getParentActivity(), null);
                 o21Var.h(2131624009, new String[0]);
-                o21Var.b.setText(ue6.M0(2131742359, null));
+                o21Var.b.setText(ue6.M0(2131742356, null));
                 h31.g(privacySettingsActivity, o21Var, 1500).j();
                 try {
                     privacySettingsActivity.fragmentView.performHapticFeedback(3, 2);

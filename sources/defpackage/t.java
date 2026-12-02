@@ -393,7 +393,7 @@ public final class t implements View.OnClickListener {
                                     bitmap = null;
                                 }
                                 if (TextUtils.isEmpty(str)) {
-                                    str = ue6.M0(2131742474, null);
+                                    str = ue6.M0(2131742471, null);
                                 }
                                 if (TextUtils.isEmpty(r)) {
                                     str3 = "about:blank";
@@ -509,7 +509,7 @@ public final class t implements View.OnClickListener {
                         ?? lj5Var = new lj5(5, null, s20Var.getContext(), false);
                         s20Var.E2 = lj5Var;
                         lj5Var.setExtraTranslationY(gl.M(6.0f));
-                        s20Var.E2.setText(ue6.M0(2131744916, null));
+                        s20Var.E2.setText(ue6.M0(2131744913, null));
                         s20Var.t1.addView(s20Var.E2, vxe.d(-2, -2.0f, 48, 0.0f, 0.0f, 6.0f, 0.0f));
                         s20Var.E2.c(s20Var.K1);
                     }

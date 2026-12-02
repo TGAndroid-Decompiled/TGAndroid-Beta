@@ -845,11 +845,11 @@ public class dx3 implements kr7 {
         if (ov1Var != null && !fg7.s1(this.b).M3() && ov1Var.getParentActivity() != null) {
             n8b n8bVar = new n8b(this.H.getContext(), null, 1, -1, z77Var.F0(), ov1Var.getResourceProvider());
             n8bVar.b.setText(tL_messages_stickerSet.set.title);
-            n8bVar.c.setText(ue6.M0(2131746667, null));
+            n8bVar.c.setText(ue6.M0(2131746664, null));
             f31 f31Var = new f31(ov1Var.getResourceProvider(), ov1Var.getParentActivity(), true);
             n8bVar.setButton(f31Var);
             f31Var.b = new bi3(this, z77Var, (byte) 27);
-            f31Var.e(ue6.M0(2131743205, null));
+            f31Var.e(ue6.M0(2131743202, null));
             h31 g = h31.g(ov1Var, n8bVar, 2750);
             g.b = z77Var.e1();
             g.j();

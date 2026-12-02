@@ -114,7 +114,7 @@ public final class rf2 extends yx0 implements kr7 {
         textView.setEllipsize(TextUtils.TruncateAt.MIDDLE);
         textView.setLines(1);
         textView.setSingleLine(true);
-        textView.setText(ue6.M0(2131745369, null));
+        textView.setText(ue6.M0(2131745366, null));
         nf4.x(textView, etb.j5, this.H0, 1, 20.0f);
         textView.setPadding(gl.M(12.0f), gl.M(6.0f), gl.M(12.0f), gl.M(8.0f));
         ImageView imageView = new ImageView(getContext());
@@ -223,7 +223,7 @@ public final class rf2 extends yx0 implements kr7 {
             textView3.setGravity(17);
             textView3.setLines(1);
             textView3.setSingleLine(true);
-            textView3.setText(ue6.M0(2131745802, null));
+            textView3.setText(ue6.M0(2131745799, null));
             textView3.setTextSize(1, 15.0f);
             textView3.setOnClickListener(new fc1(this, ov1Var, (byte) 20));
             frameLayout.addView(textView3, vxe.d(-1, 48.0f, 8388611, 16.0f, 214.0f, 16.0f, 12.0f));

@@ -71,7 +71,7 @@ public final class jv4 extends LinearLayout {
         } else {
             this.d = 0L;
         }
-        spannableStringBuilder2.append((CharSequence) ue6.M0(2131743442, null));
+        spannableStringBuilder2.append((CharSequence) ue6.M0(2131743439, null));
         o51Var3.i(spannableStringBuilder2, false, true);
         addView(o51Var3, vxe.t(-2, 44, 49, 0, 1, 0, 0));
     }

@@ -38,7 +38,7 @@ public final class e98 implements Runnable {
                         kj5Var.i(yn2.o(yn2.f(0.13f, -16777216, -1), 240));
                         kj5 kj5Var2 = ya8Var.x0;
                         kj5Var2.V = false;
-                        kj5Var2.u(ue6.M0(2131746116, null));
+                        kj5Var2.u(ue6.M0(2131746113, null));
                         ya8Var.x0.setPadding(gl.M(8.0f), 0, gl.M(8.0f), gl.M(1.0f));
                         da8 da8Var = ya8Var.S0;
                         kj5 kj5Var3 = ya8Var.x0;

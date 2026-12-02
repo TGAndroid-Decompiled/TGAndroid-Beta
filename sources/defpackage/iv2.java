@@ -65,7 +65,7 @@ public final class iv2 implements ed, Continuation, OnFailureListener, vlb, pe3,
     public final void a(long j, long j2) {
         sn3 sn3Var = (sn3) this.c;
         long[] jArr = (long[]) this.d;
-        long[] jArr2 = (long[]) DictationAsr.h.get((String) this.b);
+        long[] jArr2 = (long[]) DictationAsr.i.get((String) this.b);
         if (jArr2 != null) {
             jArr2[0] = j;
             if (j2 > 0) {

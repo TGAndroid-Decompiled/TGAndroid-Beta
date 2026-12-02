@@ -314,7 +314,7 @@ public final class n6a implements Runnable {
                                 }
                                 nm9.p(textView4, i7 | 48, null, 2131751255);
                                 linearLayout.addView(textView4, vxe.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-                                alertDialog$Builder2.g(ue6.M0(2131747548, null), new ed() {
+                                alertDialog$Builder2.g(ue6.M0(2131747545, null), new ed() {
                                     @Override
                                     public final void r(hd hdVar2, int i92) {
                                         byte b2 = r2;
@@ -543,7 +543,7 @@ public final class n6a implements Runnable {
                     fg7.s1(xzaVar2.a).c4(tL_users_userFull.chats, false);
                     TLRPC.UserFull userFull = tL_users_userFull.full_user;
                     if (userFull != null && (disallowedGiftsSettings = userFull.disallowed_stargifts) != null && disallowedGiftsSettings.disallow_unique_stargifts) {
-                        m00.v(ue6.a0(null, null, 2131743387, bh3.s(l.longValue())), new p31(pz4VarArr[0].c, xzaVar2.H0), 2131624012, 36);
+                        m00.v(ue6.a0(null, null, 2131743384, bh3.s(l.longValue())), new p31(pz4VarArr[0].c, xzaVar2.H0), 2131624012, 36);
                         return;
                     } else {
                         sr9Var.run();

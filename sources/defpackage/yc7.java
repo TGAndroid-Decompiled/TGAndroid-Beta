@@ -243,7 +243,7 @@ public final class yc7 implements Runnable {
                 String[] strArr = (String[]) obj2;
                 ?? r9 = (TextView) obj;
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                spannableStringBuilder.append((CharSequence) ue6.M0(2131748252, null));
+                spannableStringBuilder.append((CharSequence) ue6.M0(2131748249, null));
                 spannableStringBuilder.append((CharSequence) " ");
                 int length = spannableStringBuilder.length();
                 int i8 = 0;
@@ -316,11 +316,11 @@ public final class yc7 implements Runnable {
                         return;
                     }
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(launchActivity);
-                    String M0 = ue6.M0(2131746325, null);
+                    String M0 = ue6.M0(2131746322, null);
                     hd hdVar2 = alertDialog$Builder.a;
                     hdVar2.S = M0;
-                    hdVar2.U = ue6.M0(2131746324, null);
-                    alertDialog$Builder.j(ue6.M0(2131746462, null), new o(e1, gv6Var, (byte) 11));
+                    hdVar2.U = ue6.M0(2131746321, null);
+                    alertDialog$Builder.j(ue6.M0(2131746459, null), new o(e1, gv6Var, (byte) 11));
                     zo8.y(null, 2131752562, alertDialog$Builder, null);
                     return;
                 }

@@ -92,7 +92,7 @@ public final class y53 {
         TL_wallet.currencyRate currencyrate = new TL_wallet.currencyRate();
         currencyrate.currency = "USD";
         currencyrate.rate = 1.0d;
-        currencyrate.title = ue6.M0(2131742788, null);
+        currencyrate.title = ue6.M0(2131742785, null);
         currencyrate.symbol = "$";
         currencyrate.thousandsSeparator = ",";
         currencyrate.decimalSeparator = ".";

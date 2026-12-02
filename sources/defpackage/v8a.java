@@ -107,7 +107,7 @@ public abstract class v8a extends FrameLayout implements xsb, kr7 {
         frameLayout.addView(textView);
         i8a i8aVar = new i8a(this, getContext(), d73Var);
         this.M = i8aVar;
-        i8aVar.setHint(ue6.M0(2131745554, null));
+        i8aVar.setHint(ue6.M0(2131745551, null));
         frameLayout.addView(i8aVar, vxe.d(-1, -1.0f, 51, 0.0f, 36.0f, 0.0f, 0.0f));
         addView(frameLayout);
     }

@@ -135,7 +135,7 @@ public final class vba implements Runnable {
                 }
                 return;
             case 11:
-                p31.b0(((qma) this.b).f.y1).Q(2131623990, 36, ue6.a0(null, null, 2131742384, ((TLRPC.Chat) this.c).title)).k(true);
+                p31.b0(((qma) this.b).f.y1).Q(2131623990, 36, ue6.a0(null, null, 2131742381, ((TLRPC.Chat) this.c).title)).k(true);
                 return;
             case 12:
                 bna bnaVar = (bna) this.b;
@@ -179,7 +179,7 @@ public final class vba implements Runnable {
                         zma zmaVar2 = zmaVarArr[i2];
                         if (zmaVar2.F == bnaVar2.r) {
                             if (bnaVar2.s == 0 && b4 == 0) {
-                                zmaVar2.w.d.setText(ue6.M0(2131747888, "NoResult"));
+                                zmaVar2.w.d.setText(ue6.M0(2131747885, "NoResult"));
                                 zmaVarArr[i2].w.f.setVisibility(8);
                                 zmaVarArr[i2].w.e(false, true);
                             } else if (b3 == 0) {
@@ -254,7 +254,7 @@ public final class vba implements Runnable {
             case 19:
                 xza xzaVar2 = (xza) this.b;
                 if (!((j2b) this.c).e) {
-                    h31 Q2 = xzaVar2.j().Q(2131624012, 36, ue6.a0(null, null, 2131743523, "NO_BALANCE"));
+                    h31 Q2 = xzaVar2.j().Q(2131624012, 36, ue6.a0(null, null, 2131743520, "NO_BALANCE"));
                     Q2.u = true;
                     Q2.j();
                     return;
@@ -270,7 +270,7 @@ public final class vba implements Runnable {
                 return;
             case 22:
                 xza xzaVar3 = (xza) this.b;
-                p31.b0((ov1) this.c).L(2131624034, ue6.M0(2131744743, null), gl.T2(ue6.a0(null, null, 2131744741, bh3.s(xzaVar3.O1))), ue6.M0(2131744742, null), new iwa(xzaVar3, (byte) 10)).k(true);
+                p31.b0((ov1) this.c).L(2131624034, ue6.M0(2131744740, null), gl.T2(ue6.a0(null, null, 2131744738, bh3.s(xzaVar3.O1))), ue6.M0(2131744739, null), new iwa(xzaVar3, (byte) 10)).k(true);
                 return;
             case 23:
                 xza xzaVar4 = (xza) this.b;
@@ -294,10 +294,10 @@ public final class vba implements Runnable {
                 e S = LaunchActivity.S();
                 if (S != null) {
                     if (tL_error != null && "STARGIFT_ALREADY_BURNED".equalsIgnoreCase(tL_error.text)) {
-                        et2.u(null, 2131743525, p31.b0(S), 2131624021, 36);
+                        et2.u(null, 2131743522, p31.b0(S), 2131624021, 36);
                         return;
                     } else {
-                        et2.u(null, 2131743526, p31.b0(S), 2131624012, 36);
+                        et2.u(null, 2131743523, p31.b0(S), 2131624012, 36);
                         return;
                     }
                 }

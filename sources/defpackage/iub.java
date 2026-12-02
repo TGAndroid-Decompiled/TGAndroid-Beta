@@ -170,9 +170,9 @@ public final class iub implements Runnable {
                     lj5Var.setShowingDuration(4000L);
                     uvbVar.m0.addView(lj5Var, vxe.d(-2, -2.0f, 51, 4.0f, 0.0f, 4.0f, 0.0f));
                     if (uvbVar.r1.b()) {
-                        lj5Var.setText(ue6.M0(2131746597, null));
+                        lj5Var.setText(ue6.M0(2131746594, null));
                     } else {
-                        lj5Var.setText(ue6.M0(2131746596, null));
+                        lj5Var.setText(ue6.M0(2131746593, null));
                     }
                     lj5Var.b();
                     lj5Var.c(uvbVar.Q1);

@@ -846,7 +846,7 @@ public final class l58 extends e implements kr7 {
         }
         if (getParentActivity() != null && !arrayList.isEmpty()) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = ue6.M0(2131747213, null);
+            String M0 = ue6.M0(2131747210, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
             alertDialog$Builder.e((CharSequence[]) arrayList.toArray(new CharSequence[0]), new nh((Object) this, arrayList2, (byte) 7));
@@ -864,7 +864,7 @@ public final class l58 extends e implements kr7 {
         ArrayList arrayList = this.j1;
         int i = 1;
         if (b == 0 && arrayList.size() >= 20) {
-            P1(ue6.M0(2131689472, null), ue6.a0("PassportUploadMaxReached", null, 2131747168, ue6.G(20, "Files", new Object[0])));
+            P1(ue6.M0(2131689472, null), ue6.a0("PassportUploadMaxReached", null, 2131747165, ue6.G(20, "Files", new Object[0])));
             return;
         }
         V0();
@@ -1008,7 +1008,7 @@ public final class l58 extends e implements kr7 {
         this.o1.put(j3aVar, j58Var);
         String g1 = g1(j3aVar);
         if (i == 1) {
-            M0 = ue6.M0(2131747180, null);
+            M0 = ue6.M0(2131747177, null);
             this.h0.addView(j58Var, vxe.o(-1, -2));
             str = "selfie" + g1;
         } else if (i == 4) {
@@ -1018,14 +1018,14 @@ public final class l58 extends e implements kr7 {
         } else if (i == 2) {
             TLRPC.SecureValueType secureValueType = this.G.type;
             if (!(secureValueType instanceof TLRPC.TL_secureValueTypePassport) && !(secureValueType instanceof TLRPC.TL_secureValueTypeInternalPassport)) {
-                M0 = ue6.M0(2131747285, null);
+                M0 = ue6.M0(2131747282, null);
             } else {
-                M0 = ue6.M0(2131747227, null);
+                M0 = ue6.M0(2131747224, null);
             }
             this.f0.addView(j58Var, vxe.o(-1, -2));
             str = "front" + g1;
         } else if (i == 3) {
-            M0 = ue6.M0(2131747189, null);
+            M0 = ue6.M0(2131747186, null);
             this.g0.addView(j58Var, vxe.o(-1, -2));
             str = "reverse" + g1;
         } else {
@@ -1060,13 +1060,13 @@ public final class l58 extends e implements kr7 {
                 final byte b = i;
                 hd hdVar = alertDialog$Builder.a;
                 if (b == 1) {
-                    hdVar.U = ue6.M0(2131747299, null);
+                    hdVar.U = ue6.M0(2131747296, null);
                 } else {
-                    hdVar.U = ue6.M0(2131747301, null);
+                    hdVar.U = ue6.M0(2131747298, null);
                 }
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 hdVar.S = ue6.M0(2131689472, null);
-                String M02 = ue6.M0(2131747548, null);
+                String M02 = ue6.M0(2131747545, null);
                 final j58 j58Var2 = j58Var;
                 final j3a j3aVar2 = j3aVar;
                 final String str3 = str2;
@@ -1240,11 +1240,11 @@ public final class l58 extends e implements kr7 {
                 case 1:
                     if ("male".equals(str2)) {
                         this.x = str2;
-                        editTextBoldCursor.setText(ue6.M0(2131747225, null));
+                        editTextBoldCursor.setText(ue6.M0(2131747222, null));
                         break;
                     } else if ("female".equals(str2)) {
                         this.x = str2;
-                        editTextBoldCursor.setText(ue6.M0(2131747286, null));
+                        editTextBoldCursor.setText(ue6.M0(2131747283, null));
                         break;
                     }
                     break;
@@ -1264,7 +1264,7 @@ public final class l58 extends e implements kr7 {
                     iArr[2] = 0;
                     iArr[1] = 0;
                     iArr[0] = 0;
-                    editTextBoldCursor.setText(ue6.M0(2131747211, null));
+                    editTextBoldCursor.setText(ue6.M0(2131747208, null));
                     break;
                 case 3:
                     this.s = str2;
@@ -1357,12 +1357,12 @@ public final class l58 extends e implements kr7 {
         if (str != null && !str.equals(f1())) {
             if (z) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                alertDialog$Builder.j(ue6.M0(2131747297, null), new e48(this, (byte) 1));
+                alertDialog$Builder.j(ue6.M0(2131747294, null), new e48(this, (byte) 1));
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 String M0 = ue6.M0(2131751362, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                hdVar.U = ue6.M0(2131747296, null);
+                hdVar.U = ue6.M0(2131747293, null);
                 showDialog(hdVar);
             }
             return true;
@@ -1413,7 +1413,7 @@ public final class l58 extends e implements kr7 {
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = str;
         hdVar.U = str2;
@@ -1535,7 +1535,7 @@ public final class l58 extends e implements kr7 {
                     }
                     cub.Z(this.n0, getParentActivity(), 2131231235, etb.b7);
                 }
-                this.r0.setText(ue6.a0("PassportNativeInfo", null, 2131747215, str2));
+                this.r0.setText(ue6.a0("PassportNativeInfo", null, 2131747212, str2));
                 if (str3 != null) {
                     str = ue6.K0("PassportLanguage_".concat(str3));
                 } else {
@@ -1543,9 +1543,9 @@ public final class l58 extends e implements kr7 {
                 }
                 li5 li5Var = this.k0;
                 if (str != null) {
-                    li5Var.setText(ue6.a0("PassportNativeHeaderLang", null, 2131747216, str));
+                    li5Var.setText(ue6.a0("PassportNativeHeaderLang", null, 2131747213, str));
                 } else {
-                    li5Var.setText(ue6.M0(2131747217, null));
+                    li5Var.setText(ue6.M0(2131747214, null));
                 }
                 for (int i4 = 0; i4 < 3; i4++) {
                     if (i4 != 0) {
@@ -1553,25 +1553,25 @@ public final class l58 extends e implements kr7 {
                             if (i4 == 2) {
                                 EditTextBoldCursor[] editTextBoldCursorArr2 = this.b0;
                                 if (str != null) {
-                                    editTextBoldCursorArr2[i4].setHintText(ue6.M0(2131747175, null));
+                                    editTextBoldCursorArr2[i4].setHintText(ue6.M0(2131747172, null));
                                 } else {
-                                    editTextBoldCursorArr2[i4].setHintText(ue6.a0("PassportSurnameCountry", null, 2131747174, str2));
+                                    editTextBoldCursorArr2[i4].setHintText(ue6.a0("PassportSurnameCountry", null, 2131747171, str2));
                                 }
                             }
                         } else {
                             EditTextBoldCursor[] editTextBoldCursorArr3 = this.b0;
                             if (str != null) {
-                                editTextBoldCursorArr3[i4].setHintText(ue6.M0(2131747224, null));
+                                editTextBoldCursorArr3[i4].setHintText(ue6.M0(2131747221, null));
                             } else {
-                                editTextBoldCursorArr3[i4].setHintText(ue6.a0("PassportMidnameCountry", null, 2131747223, str2));
+                                editTextBoldCursorArr3[i4].setHintText(ue6.a0("PassportMidnameCountry", null, 2131747220, str2));
                             }
                         }
                     } else {
                         EditTextBoldCursor[] editTextBoldCursorArr4 = this.b0;
                         if (str != null) {
-                            editTextBoldCursorArr4[i4].setHintText(ue6.M0(2131747221, null));
+                            editTextBoldCursorArr4[i4].setHintText(ue6.M0(2131747218, null));
                         } else {
-                            editTextBoldCursorArr4[i4].setHintText(ue6.a0("PassportNameCountry", null, 2131747219, str2));
+                            editTextBoldCursorArr4[i4].setHintText(ue6.a0("PassportNameCountry", null, 2131747216, str2));
                         }
                     }
                 }
@@ -1624,7 +1624,7 @@ public final class l58 extends e implements kr7 {
                     if (getParentActivity().shouldShowRequestPermissionRationale("android.permission.READ_PHONE_STATE")) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
                         alertDialog$Builder.a.S = ue6.M0(2131689472, null);
-                        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                         String M0 = ue6.M0(2131754260, null);
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.U = M0;
@@ -1726,7 +1726,7 @@ public final class l58 extends e implements kr7 {
         if (tL_secureRequiredType != null) {
             aVar.setTitle(k1(tL_secureRequiredType.type));
         } else {
-            aVar.setTitle(ue6.M0(2131747209, null));
+            aVar.setTitle(ue6.M0(2131747206, null));
         }
         W1(2);
         W1(3);
@@ -1777,7 +1777,7 @@ public final class l58 extends e implements kr7 {
             }
             li5 li5Var = new li5(context);
             this.k0 = li5Var;
-            li5Var.setText(ue6.M0(2131747293, null));
+            li5Var.setText(ue6.M0(2131747290, null));
             li5 li5Var2 = this.k0;
             int i2 = etb.d6;
             cub.h(i2, null, li5Var2);
@@ -1801,29 +1801,29 @@ public final class l58 extends e implements kr7 {
             this.o0 = nqbVar2;
             cub.Z(nqbVar2, context, 2131231235, i);
             if (this.c != 0) {
-                String M0 = ue6.M0(2131747344, null);
+                String M0 = ue6.M0(2131747341, null);
                 this.A1 = M0;
                 str2 = M0;
             } else {
                 TLRPC.SecureValueType secureValueType2 = this.G.type;
                 if (secureValueType2 instanceof TLRPC.TL_secureValueTypeRentalAgreement) {
-                    String M02 = ue6.M0(2131747342, null);
+                    String M02 = ue6.M0(2131747339, null);
                     this.A1 = M02;
                     str2 = M02;
                 } else if (secureValueType2 instanceof TLRPC.TL_secureValueTypeUtilityBill) {
-                    String M03 = ue6.M0(2131747338, null);
+                    String M03 = ue6.M0(2131747335, null);
                     this.A1 = M03;
                     str2 = M03;
                 } else if (secureValueType2 instanceof TLRPC.TL_secureValueTypePassportRegistration) {
-                    String M04 = ue6.M0(2131747328, null);
+                    String M04 = ue6.M0(2131747325, null);
                     this.A1 = M04;
                     str2 = M04;
                 } else if (secureValueType2 instanceof TLRPC.TL_secureValueTypeTemporaryRegistration) {
-                    String M05 = ue6.M0(2131747326, null);
+                    String M05 = ue6.M0(2131747323, null);
                     this.A1 = M05;
                     str2 = M05;
                 } else if (secureValueType2 instanceof TLRPC.TL_secureValueTypeBankStatement) {
-                    String M06 = ue6.M0(2131747340, null);
+                    String M06 = ue6.M0(2131747337, null);
                     this.A1 = M06;
                     str2 = M06;
                 } else {
@@ -1851,7 +1851,7 @@ public final class l58 extends e implements kr7 {
             if (this.G.translation_required) {
                 li5 li5Var3 = new li5(context);
                 this.k0 = li5Var3;
-                li5Var3.setText(ue6.M0(2131747172, null));
+                li5Var3.setText(ue6.M0(2131747169, null));
                 cub.h(i2, null, this.k0);
                 this.d0.addView(this.k0, vxe.o(-1, -2));
                 LinearLayout linearLayout2 = new LinearLayout(context);
@@ -1871,29 +1871,29 @@ public final class l58 extends e implements kr7 {
                 this.p0 = nqbVar3;
                 cub.Z(nqbVar3, context, 2131231235, i);
                 if (this.c != 0) {
-                    String M07 = ue6.M0(2131747320, null);
+                    String M07 = ue6.M0(2131747317, null);
                     this.B1 = M07;
                     str3 = M07;
                 } else {
                     TLRPC.SecureValueType secureValueType3 = this.G.type;
                     if (secureValueType3 instanceof TLRPC.TL_secureValueTypeRentalAgreement) {
-                        String M08 = ue6.M0(2131747325, null);
+                        String M08 = ue6.M0(2131747322, null);
                         this.B1 = M08;
                         str3 = M08;
                     } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeUtilityBill) {
-                        String M09 = ue6.M0(2131747323, null);
+                        String M09 = ue6.M0(2131747320, null);
                         this.B1 = M09;
                         str3 = M09;
                     } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypePassportRegistration) {
-                        String M010 = ue6.M0(2131747322, null);
+                        String M010 = ue6.M0(2131747319, null);
                         this.B1 = M010;
                         str3 = M010;
                     } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeTemporaryRegistration) {
-                        String M011 = ue6.M0(2131747321, null);
+                        String M011 = ue6.M0(2131747318, null);
                         this.B1 = M011;
                         str3 = M011;
                     } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeBankStatement) {
-                        String M012 = ue6.M0(2131747324, null);
+                        String M012 = ue6.M0(2131747321, null);
                         this.B1 = M012;
                         str3 = M012;
                     } else {
@@ -1920,11 +1920,11 @@ public final class l58 extends e implements kr7 {
             }
         } else {
             j = 0;
-            this.actionBar.setTitle(ue6.M0(2131747319, null));
+            this.actionBar.setTitle(ue6.M0(2131747316, null));
         }
         li5 li5Var4 = new li5(context);
         this.k0 = li5Var4;
-        li5Var4.setText(ue6.M0(2131747318, null));
+        li5Var4.setText(ue6.M0(2131747315, null));
         cub.h(etb.d6, null, this.k0);
         this.d0.addView(this.k0, vxe.o(-1, -2));
         this.Z = new EditTextBoldCursor[6];
@@ -1979,27 +1979,27 @@ public final class l58 extends e implements kr7 {
                         if (i4 != 3) {
                             if (i4 != 4) {
                                 if (i4 == 5) {
-                                    this.Z[i4].setHintText(ue6.M0(2131747311, null));
+                                    this.Z[i4].setHintText(ue6.M0(2131747308, null));
                                     str = "country_code";
                                 }
                             } else {
-                                this.Z[i4].setHintText(ue6.M0(2131747178, null));
+                                this.Z[i4].setHintText(ue6.M0(2131747175, null));
                                 str = "state";
                             }
                         } else {
-                            this.Z[i4].setHintText(ue6.M0(2131747312, null));
+                            this.Z[i4].setHintText(ue6.M0(2131747309, null));
                             str = "city";
                         }
                     } else {
-                        this.Z[i4].setHintText(ue6.M0(2131747197, null));
+                        this.Z[i4].setHintText(ue6.M0(2131747194, null));
                         str = "post_code";
                     }
                 } else {
-                    this.Z[i4].setHintText(ue6.M0(2131747176, null));
+                    this.Z[i4].setHintText(ue6.M0(2131747173, null));
                     str = "street_line2";
                 }
             } else {
-                this.Z[i4].setHintText(ue6.M0(2131747177, null));
+                this.Z[i4].setHintText(ue6.M0(2131747174, null));
                 str = "street_line1";
             }
             M1(this.t1, this.Z[i4], str);
@@ -2046,9 +2046,9 @@ public final class l58 extends e implements kr7 {
             vrbVar3.setBackground(L03);
             cub.j(vrbVar3, L03, M5, M6, null);
             if (this.G == null) {
-                vrbVar3.b(ue6.M0(2131747304, null), false);
+                vrbVar3.b(ue6.M0(2131747301, null), false);
             } else {
-                vrbVar3.b(ue6.M0(2131747309, null), false);
+                vrbVar3.b(ue6.M0(2131747306, null), false);
             }
             this.d0.addView(vrbVar3, vxe.o(-1, -2));
             vrbVar3.setOnClickListener(new c48(this, (byte) 9));
@@ -2138,7 +2138,7 @@ public final class l58 extends e implements kr7 {
                         this.Z[0].setHint(this.K.hint);
                         return;
                     } else {
-                        this.Z[0].setHint(ue6.M0(2131748472, null));
+                        this.Z[0].setHint(ue6.M0(2131748469, null));
                         return;
                     }
                 }
@@ -2162,7 +2162,7 @@ public final class l58 extends e implements kr7 {
         int M2;
         boolean[] zArr = {true};
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        alertDialog$Builder.j(ue6.M0(2131747548, null), new wp6(this, zArr, (byte) 12));
+        alertDialog$Builder.j(ue6.M0(2131747545, null), new wp6(this, zArr, (byte) 12));
         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
         String M0 = ue6.M0(2131689472, null);
         hd hdVar = alertDialog$Builder.a;
@@ -2170,11 +2170,11 @@ public final class l58 extends e implements kr7 {
         boolean z = this.w0;
         TLRPC.TL_secureRequiredType tL_secureRequiredType = this.F;
         if (z && this.G == null && (tL_secureRequiredType.type instanceof TLRPC.TL_secureValueTypeAddress)) {
-            hdVar.U = ue6.M0(2131747310, null);
-        } else if (z && this.G == null && (tL_secureRequiredType.type instanceof TLRPC.TL_secureValueTypePersonalDetails)) {
-            hdVar.U = ue6.M0(2131747303, null);
-        } else {
             hdVar.U = ue6.M0(2131747307, null);
+        } else if (z && this.G == null && (tL_secureRequiredType.type instanceof TLRPC.TL_secureValueTypePersonalDetails)) {
+            hdVar.U = ue6.M0(2131747300, null);
+        } else {
+            hdVar.U = ue6.M0(2131747304, null);
         }
         if (!this.w0 && this.G != null) {
             FrameLayout frameLayout = new FrameLayout(getParentActivity());
@@ -2185,9 +2185,9 @@ public final class l58 extends e implements kr7 {
             cub.j(vh2Var, L0, null, M3, null);
             TLRPC.SecureValueType secureValueType = tL_secureRequiredType.type;
             if (secureValueType instanceof TLRPC.TL_secureValueTypeAddress) {
-                vh2Var.e(ue6.M0(2131747308, null), "", true, false, false);
+                vh2Var.e(ue6.M0(2131747305, null), "", true, false, false);
             } else if (secureValueType instanceof TLRPC.TL_secureValueTypePersonalDetails) {
-                vh2Var.e(ue6.M0(2131747306, null), "", true, false, false);
+                vh2Var.e(ue6.M0(2131747303, null), "", true, false, false);
             }
             if (ue6.a0) {
                 M = gl.M(16.0f);
@@ -2250,9 +2250,9 @@ public final class l58 extends e implements kr7 {
             li5 li5Var = new li5(context);
             this.k0 = li5Var;
             if (this.w0) {
-                li5Var.setText(ue6.M0(2131747293, null));
+                li5Var.setText(ue6.M0(2131747290, null));
             } else {
-                li5Var.setText(ue6.M0(2131747192, null));
+                li5Var.setText(ue6.M0(2131747189, null));
             }
             li5 li5Var2 = this.k0;
             i = etb.d6;
@@ -2284,7 +2284,7 @@ public final class l58 extends e implements kr7 {
             ytb M4 = cub.M(i7);
             iqbVar2.setBackground(L02);
             cub.j(iqbVar2, L02, M3, M4, null);
-            this.W.a(ue6.M0(2131747189, null), ue6.M0(2131747188, null), z);
+            this.W.a(ue6.M0(2131747186, null), ue6.M0(2131747185, null), z);
             this.d0.addView(this.W, vxe.o(-1, -2));
             this.W.setOnClickListener(new c48(this, (byte) 2));
             if (this.G.selfie_required) {
@@ -2299,19 +2299,19 @@ public final class l58 extends e implements kr7 {
                 ytb M6 = cub.M(i7);
                 iqbVar3.setBackground(L03);
                 cub.j(iqbVar3, L03, M5, M6, null);
-                this.X.a(ue6.M0(2131747180, null), ue6.M0(2131747179, null), tL_secureRequiredType2.translation_required);
+                this.X.a(ue6.M0(2131747177, null), ue6.M0(2131747176, null), tL_secureRequiredType2.translation_required);
                 this.d0.addView(this.X, vxe.o(-1, -2));
                 this.X.setOnClickListener(new c48(this, (byte) 3));
             }
             nqb nqbVar2 = new nqb(context);
             this.o0 = nqbVar2;
             cub.Z(nqbVar2, context, 2131231235, i5);
-            this.o0.setText(ue6.M0(2131747206, null));
+            this.o0.setText(ue6.M0(2131747203, null));
             this.d0.addView(this.o0, vxe.o(-1, -2));
             if (this.G.translation_required) {
                 li5 li5Var3 = new li5(context);
                 this.k0 = li5Var3;
-                li5Var3.setText(ue6.M0(2131747172, null));
+                li5Var3.setText(ue6.M0(2131747169, null));
                 cub.h(i, null, this.k0);
                 this.d0.addView(this.k0, vxe.o(-1, -2));
                 LinearLayout linearLayout4 = new LinearLayout(context);
@@ -2331,25 +2331,25 @@ public final class l58 extends e implements kr7 {
                 this.p0 = nqbVar3;
                 cub.Z(nqbVar3, context, 2131231235, i5);
                 if (this.c != 0) {
-                    String M0 = ue6.M0(2131747320, null);
+                    String M0 = ue6.M0(2131747317, null);
                     this.B1 = M0;
                     str4 = M0;
                 } else {
                     TLRPC.SecureValueType secureValueType = this.G.type;
                     if (secureValueType instanceof TLRPC.TL_secureValueTypePassport) {
-                        String M02 = ue6.M0(2131747330, null);
+                        String M02 = ue6.M0(2131747327, null);
                         this.B1 = M02;
                         str4 = M02;
                     } else if (secureValueType instanceof TLRPC.TL_secureValueTypeInternalPassport) {
-                        String M03 = ue6.M0(2131747333, null);
+                        String M03 = ue6.M0(2131747330, null);
                         this.B1 = M03;
                         str4 = M03;
                     } else if (secureValueType instanceof TLRPC.TL_secureValueTypeIdentityCard) {
-                        String M04 = ue6.M0(2131747335, null);
+                        String M04 = ue6.M0(2131747332, null);
                         this.B1 = M04;
                         str4 = M04;
                     } else if (secureValueType instanceof TLRPC.TL_secureValueTypeDriverLicense) {
-                        String M05 = ue6.M0(2131747336, null);
+                        String M05 = ue6.M0(2131747333, null);
                         this.B1 = M05;
                         str4 = M05;
                     } else {
@@ -2383,21 +2383,21 @@ public final class l58 extends e implements kr7 {
             ytb M10 = cub.M(etb.i6);
             vrbVar2.setBackground(L05);
             cub.j(vrbVar2, L05, M9, M10, null);
-            this.s0.b(ue6.M0(2131747187, null), false);
+            this.s0.b(ue6.M0(2131747184, null), false);
             this.d0.addView(this.s0, vxe.o(-1, -2));
             this.s0.setOnClickListener(new c48(this, (byte) 5));
             nqb nqbVar4 = new nqb(context);
             this.o0 = nqbVar4;
             cub.Z(nqbVar4, context, 2131231235, i5);
-            this.o0.setText(ue6.M0(2131747186, null));
+            this.o0.setText(ue6.M0(2131747183, null));
             this.d0.addView(this.o0, vxe.o(-1, -2));
         }
         li5 li5Var4 = new li5(context);
         this.k0 = li5Var4;
         if (this.w0) {
-            li5Var4.setText(ue6.M0(2131747295, null));
+            li5Var4.setText(ue6.M0(2131747292, null));
         } else {
-            li5Var4.setText(ue6.M0(2131747209, null));
+            li5Var4.setText(ue6.M0(2131747206, null));
         }
         cub.h(i, null, this.k0);
         this.d0.addView(this.k0, vxe.o(-1, -2));
@@ -2472,9 +2472,9 @@ public final class l58 extends e implements kr7 {
                         boolean z2 = tL_secureRequiredType2.native_names;
                         EditTextBoldCursor[] editTextBoldCursorArr2 = this.Z;
                         if (z2) {
-                            editTextBoldCursorArr2[i9].setHintText(ue6.M0(2131747218, null));
+                            editTextBoldCursorArr2[i9].setHintText(ue6.M0(2131747215, null));
                         } else {
-                            editTextBoldCursorArr2[i9].setHintText(ue6.M0(2131747221, null));
+                            editTextBoldCursorArr2[i9].setHintText(ue6.M0(2131747218, null));
                         }
                         str2 = "first_name";
                         break;
@@ -2482,9 +2482,9 @@ public final class l58 extends e implements kr7 {
                         boolean z3 = tL_secureRequiredType2.native_names;
                         EditTextBoldCursor[] editTextBoldCursorArr3 = this.Z;
                         if (z3) {
-                            editTextBoldCursorArr3[i9].setHintText(ue6.M0(2131747222, null));
+                            editTextBoldCursorArr3[i9].setHintText(ue6.M0(2131747219, null));
                         } else {
-                            editTextBoldCursorArr3[i9].setHintText(ue6.M0(2131747224, null));
+                            editTextBoldCursorArr3[i9].setHintText(ue6.M0(2131747221, null));
                         }
                         str2 = "middle_name";
                         break;
@@ -2492,36 +2492,36 @@ public final class l58 extends e implements kr7 {
                         boolean z4 = tL_secureRequiredType2.native_names;
                         EditTextBoldCursor[] editTextBoldCursorArr4 = this.Z;
                         if (z4) {
-                            editTextBoldCursorArr4[i9].setHintText(ue6.M0(2131747173, null));
+                            editTextBoldCursorArr4[i9].setHintText(ue6.M0(2131747170, null));
                         } else {
-                            editTextBoldCursorArr4[i9].setHintText(ue6.M0(2131747175, null));
+                            editTextBoldCursorArr4[i9].setHintText(ue6.M0(2131747172, null));
                         }
                         str2 = "last_name";
                         break;
                     case 3:
-                        this.Z[i9].setHintText(ue6.M0(2131747314, null));
+                        this.Z[i9].setHintText(ue6.M0(2131747311, null));
                         str2 = "birth_date";
                         break;
                     case 4:
-                        this.Z[i9].setHintText(ue6.M0(2131747283, null));
+                        this.Z[i9].setHintText(ue6.M0(2131747280, null));
                         str2 = "gender";
                         break;
                     case 5:
-                        this.Z[i9].setHintText(ue6.M0(2131747313, null));
+                        this.Z[i9].setHintText(ue6.M0(2131747310, null));
                         str2 = "country_code";
                         break;
                     case 6:
-                        this.Z[i9].setHintText(ue6.M0(2131747191, null));
+                        this.Z[i9].setHintText(ue6.M0(2131747188, null));
                         str2 = "residence_country_code";
                         break;
                     case 7:
-                        this.Z[i9].setHintText(ue6.M0(2131747294, null));
+                        this.Z[i9].setHintText(ue6.M0(2131747291, null));
                         str3 = "document_no";
                         str2 = str3;
                         hashMap2 = hashMap3;
                         break;
                     case 8:
-                        this.Z[i9].setHintText(ue6.M0(2131747287, null));
+                        this.Z[i9].setHintText(ue6.M0(2131747284, null));
                         str3 = "expiry_date";
                         str2 = str3;
                         hashMap2 = hashMap3;
@@ -2655,9 +2655,9 @@ public final class l58 extends e implements kr7 {
                     vrbVar3.setBackground(L06);
                     cub.j(vrbVar3, L06, M11, M12, null);
                     if (this.G == null) {
-                        vrbVar3.b(ue6.M0(2131747304, null), false);
+                        vrbVar3.b(ue6.M0(2131747301, null), false);
                     } else {
-                        vrbVar3.b(ue6.M0(2131747309, null), false);
+                        vrbVar3.b(ue6.M0(2131747306, null), false);
                     }
                     this.d0.addView(vrbVar3, vxe.o(-1, -2));
                     vrbVar3.setOnClickListener(new c48(this, (byte) 1));
@@ -2687,7 +2687,7 @@ public final class l58 extends e implements kr7 {
         String str2;
         TelephonyManager telephonyManager;
         ViewGroup frameLayout;
-        this.actionBar.setTitle(ue6.M0(2131747205, null));
+        this.actionBar.setTitle(ue6.M0(2131747202, null));
         this.Z0 = new HashMap();
         try {
             BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(context.getResources().getAssets().open("countries.txt")));
@@ -2719,17 +2719,17 @@ public final class l58 extends e implements kr7 {
         ytb M2 = cub.M(etb.i6);
         vrbVar.setBackground(L0);
         cub.j(vrbVar, L0, M, M2, null);
-        vrbVar.b(ue6.a0("PassportPhoneUseSame", null, 2131747201, pb8.f().e("+" + str3)), false);
+        vrbVar.b(ue6.a0("PassportPhoneUseSame", null, 2131747198, pb8.f().e("+" + str3)), false);
         this.d0.addView(vrbVar, vxe.o(-1, -2));
         vrbVar.setOnClickListener(new c48(this, (byte) 16));
         nqb nqbVar = new nqb(context);
         this.o0 = nqbVar;
         cub.Z(nqbVar, context, 2131231236, etb.b7);
-        this.o0.setText(ue6.M0(2131747199, null));
+        this.o0.setText(ue6.M0(2131747196, null));
         this.d0.addView(this.o0, vxe.o(-1, -2));
         li5 li5Var = new li5(context);
         this.k0 = li5Var;
-        li5Var.setText(ue6.M0(2131747202, null));
+        li5Var.setText(ue6.M0(2131747199, null));
         cub.h(i, null, this.k0);
         this.d0.addView(this.k0, vxe.o(-1, -2));
         this.Z = new EditTextBoldCursor[3];
@@ -2797,7 +2797,7 @@ public final class l58 extends e implements kr7 {
                     editTextBoldCursorArr4[i2].setPadding(0, 0, 0, 0);
                     this.Z[i2].setGravity(19);
                     this.Z[i2].setHintText(null);
-                    this.Z[i2].setHint(ue6.M0(2131747089, null));
+                    this.Z[i2].setHint(ue6.M0(2131747086, null));
                     frameLayout.addView(this.Z[i2], vxe.k(0.0f, 12.0f, 21.0f, 6.0f, -1, -2));
                     this.Z[i2].addTextChangedListener(new cl2(this, (byte) 3));
                 } else {
@@ -2834,7 +2834,7 @@ public final class l58 extends e implements kr7 {
             nqb nqbVar2 = new nqb(context);
             this.o0 = nqbVar2;
             cub.Z(nqbVar2, context, 2131231236, etb.b7);
-            this.o0.setText(ue6.M0(2131747203, null));
+            this.o0.setText(ue6.M0(2131747200, null));
             this.d0.addView(this.o0, vxe.o(-1, -2));
         }
         str = null;
@@ -2844,7 +2844,7 @@ public final class l58 extends e implements kr7 {
         nqb nqbVar22 = new nqb(context);
         this.o0 = nqbVar22;
         cub.Z(nqbVar22, context, 2131231236, etb.b7);
-        this.o0.setText(ue6.M0(2131747203, null));
+        this.o0.setText(ue6.M0(2131747200, null));
         this.d0.addView(this.o0, vxe.o(-1, -2));
     }
 
@@ -3273,7 +3273,7 @@ public final class l58 extends e implements kr7 {
                         J1(arrayList);
                         return;
                     } else if (getParentActivity() != null) {
-                        Toast.makeText(getParentActivity(), ue6.M0(2131743478, null), 0).show();
+                        Toast.makeText(getParentActivity(), ue6.M0(2131743475, null), 0).show();
                         return;
                     } else {
                         return;
@@ -3394,9 +3394,9 @@ public final class l58 extends e implements kr7 {
                     String M0 = ue6.M0(2131689472, null);
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.S = M0;
-                    hdVar.U = ue6.M0(2131747029, null);
-                    alertDialog$Builder.g(ue6.M0(2131747017, null), new e48(this, (byte) 0));
-                    alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                    hdVar.U = ue6.M0(2131747026, null);
+                    alertDialog$Builder.g(ue6.M0(2131747014, null), new e48(this, (byte) 0));
+                    alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                     alertDialog$Builder.o();
                 }
             } else if (i == 19 && iArr != null && iArr.length > 0 && iArr[0] == 0) {
@@ -3560,12 +3560,12 @@ public final class l58 extends e implements kr7 {
         } else if (getParentActivity() == null) {
         } else {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            alertDialog$Builder.j(ue6.M0(2131747548, null), null);
-            alertDialog$Builder.g(ue6.M0(2131745787, null), new e48(this, (byte) 4));
-            String M0 = ue6.M0(2131745788, null);
+            alertDialog$Builder.j(ue6.M0(2131747545, null), null);
+            alertDialog$Builder.g(ue6.M0(2131745784, null), new e48(this, (byte) 4));
+            String M0 = ue6.M0(2131745785, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = ue6.M0(2131745790, null);
+            hdVar.U = ue6.M0(2131745787, null);
             showDialog(hdVar);
         }
     }

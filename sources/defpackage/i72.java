@@ -69,7 +69,7 @@ public final class i72 implements ib9 {
                             I.a(0, a, ue6.G(i6 / 3600, "Hours", new Object[0]), null, i7, etb.E8, new li7(b82Var, i6, view, (byte) 16));
                             i5++;
                         } else {
-                            I.b(2131232114, ue6.M0(2131746848, null), new po1(b82Var, context, view, atbVar, (byte) 6), false);
+                            I.b(2131232114, ue6.M0(2131746845, null), new po1(b82Var, context, view, atbVar, (byte) 6), false);
                             I.t = false;
                             I.s = (short) 0;
                             I.c0();
@@ -286,7 +286,7 @@ public final class i72 implements ib9 {
                                     pm8Var.n(b82Var.o0, true);
                                     pm8Var.r.a(zArr[i22 - b82Var.F0], z5);
                                     if (pm8Var.getTop() > gl.M(40.0f) && i == b82Var.S0 && !b82Var.p0) {
-                                        lj5Var.setText(ue6.M0(2131746872, null));
+                                        lj5Var.setText(ue6.M0(2131746869, null));
                                         lj5Var.c(pm8Var.getCheckBox());
                                         b82Var.p0 = true;
                                     }

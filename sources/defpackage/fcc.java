@@ -50,7 +50,7 @@ public final class fcc extends tb9 {
             if (i4 == 1) {
                 nqb nqbVar = (nqb) view;
                 if (i == twoStepVerificationActivity.Q) {
-                    nqbVar.setText(ue6.M0(2131745266, null));
+                    nqbVar.setText(ue6.M0(2131745263, null));
                     return;
                 } else if (i == twoStepVerificationActivity.T) {
                     nqbVar.setText(ue6.M0(2131751099, null));
@@ -71,14 +71,14 @@ public final class fcc extends tb9 {
         } else if (i != twoStepVerificationActivity.P) {
             i3 = twoStepVerificationActivity.turnPasswordOffRow;
             if (i == i3) {
-                vrbVar.b(ue6.M0(2131743587, null), true);
+                vrbVar.b(ue6.M0(2131743584, null), true);
             } else if (i == twoStepVerificationActivity.S) {
                 vrbVar.b(ue6.M0(2131752504, null), false);
             } else if (i == twoStepVerificationActivity.R) {
-                vrbVar.b(ue6.M0(2131745233, null), false);
+                vrbVar.b(ue6.M0(2131745230, null), false);
             }
         } else {
-            vrbVar.b(ue6.M0(2131745267, null), true);
+            vrbVar.b(ue6.M0(2131745264, null), true);
         }
     }
 

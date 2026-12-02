@@ -315,14 +315,14 @@ public final class r8a extends tb9 {
                 sua suaVar = c42Var.d;
                 if (i == 7) {
                     suaVar.setVisibility(8);
-                    c42Var.setSubtitle(ue6.M0(2131747888, null));
+                    c42Var.setSubtitle(ue6.M0(2131747885, null));
                 } else if (i == 8) {
                     suaVar.setVisibility(8);
-                    c42Var.setSubtitle(ue6.M0(2131747943, null));
+                    c42Var.setSubtitle(ue6.M0(2131747940, null));
                 } else if (i == 10) {
                     suaVar.setVisibility(0);
-                    suaVar.setText(ue6.M0(2131745280, null));
-                    c42Var.setSubtitle(ue6.M0(2131745282, null));
+                    suaVar.setText(ue6.M0(2131745277, null));
+                    c42Var.setSubtitle(ue6.M0(2131745279, null));
                 } else if (v8aVar.G.j) {
                     suaVar.setVisibility(8);
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
@@ -332,7 +332,7 @@ public final class r8a extends tb9 {
                     if (!M3) {
                         spannableStringBuilder.append((CharSequence) "\n\n");
                         spannableStringBuilder.append((CharSequence) gl.O2(ue6.M0(2131750827, null), -1, 0, new n0a(v8aVar, (byte) 16), null));
-                        String M0 = ue6.M0(2131748756, null);
+                        String M0 = ue6.M0(2131748753, null);
                         n0a n0aVar = new n0a(v8aVar, (byte) 16);
                         ((LinearLayout.LayoutParams) t96Var2.getLayoutParams()).topMargin = gl.M(12.0f);
                         TextView textView = new TextView(c42Var.getContext());
@@ -365,11 +365,11 @@ public final class r8a extends tb9 {
                 } else {
                     suaVar.setVisibility(0);
                     if (v8aVar.G.f) {
-                        suaVar.setText(ue6.M0(2131747896, null));
-                        c42Var.setSubtitle(ue6.M0(2131747894, null));
+                        suaVar.setText(ue6.M0(2131747893, null));
+                        c42Var.setSubtitle(ue6.M0(2131747891, null));
                     } else {
-                        suaVar.setText(ue6.M0(2131747853, null));
-                        c42Var.setSubtitle(ue6.M0(2131747852, null));
+                        suaVar.setText(ue6.M0(2131747850, null));
+                        c42Var.setSubtitle(ue6.M0(2131747849, null));
                     }
                 }
                 c42Var.e(false, false);
@@ -397,9 +397,9 @@ public final class r8a extends tb9 {
                 t96Var3.setGravity(17);
                 t96Var3.setDisablePaddingsOffsetY(true);
                 if (i == 11) {
-                    t96Var3.setText(gl.O2(ue6.M0(2131744090, null), -1, 0, new n0a(this, (byte) 15), null));
+                    t96Var3.setText(gl.O2(ue6.M0(2131744087, null), -1, 0, new n0a(this, (byte) 15), null));
                 } else {
-                    t96Var3.setText(ue6.M0(2131745281, null));
+                    t96Var3.setText(ue6.M0(2131745278, null));
                 }
                 t96Var3.setLayoutParams(new lc9(-1, -2));
                 t96Var = t96Var3;

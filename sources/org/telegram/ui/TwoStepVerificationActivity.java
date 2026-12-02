@@ -125,7 +125,7 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = str;
         hdVar.U = str2;
@@ -134,11 +134,11 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
 
     public final void C0() {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = ue6.M0(2131742496, null);
+        String M0 = ue6.M0(2131742493, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
         hdVar.U = ue6.G(this.Y, "ForceSetPasswordAlertMessageShort", new Object[0]);
-        alertDialog$Builder.j(ue6.M0(2131743578, null), null);
+        alertDialog$Builder.j(ue6.M0(2131743575, null), null);
         alertDialog$Builder.g(ue6.M0(2131750546, null), new i45(this, (byte) 1));
         cub.X((TextView) alertDialog$Builder.o().c(-2), etb.q7, null);
     }
@@ -417,13 +417,13 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
             if (i != this.R && i != this.S) {
                 if (i == this.turnPasswordOffRow) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                    String M0 = ue6.M0(2131743585, null);
+                    String M0 = ue6.M0(2131743582, null);
                     if (this.J.has_secure_values) {
                         StringBuilder l = m00.l(M0, "\n\n");
-                        l.append(ue6.M0(2131743586, null));
+                        l.append(ue6.M0(2131743583, null));
                         M0 = l.toString();
                     }
-                    String M02 = ue6.M0(2131743584, null);
+                    String M02 = ue6.M0(2131743581, null);
                     String M03 = ue6.M0(2131751392, null);
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.U = M0;
@@ -459,7 +459,7 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
             TL_account.Password password = (TL_account.Password) tLObject;
             this.J = password;
             if (!b0(password, false)) {
-                ij.u0(getParentActivity(), ue6.M0(2131743465, null), true);
+                ij.u0(getParentActivity(), ue6.M0(2131743462, null), true);
                 return;
             }
             if (!z || z2) {
@@ -531,7 +531,7 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
                 return;
             }
         }
-        ij.u0(getParentActivity(), ue6.M0(2131743465, null), true);
+        ij.u0(getParentActivity(), ue6.M0(2131743462, null), true);
     }
 
     public final void o0(byte[] bArr, TLObject tLObject, byte[] bArr2) {
@@ -816,12 +816,12 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
             if (this.J.pending_reset_date != 0) {
                 if (getConnectionsManager().getCurrentTime() > this.J.pending_reset_date) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                    alertDialog$Builder.j(ue6.M0(2131745835, null), new i45(this, (byte) 4));
+                    alertDialog$Builder.j(ue6.M0(2131745832, null), new i45(this, (byte) 4));
                     alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-                    String M0 = ue6.M0(2131745810, null);
+                    String M0 = ue6.M0(2131745807, null);
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.S = M0;
-                    hdVar.U = ue6.M0(2131745783, null);
+                    hdVar.U = ue6.M0(2131745780, null);
                     showDialog(hdVar);
                     TextView textView = (TextView) hdVar.c(-1);
                     if (textView != null) {
@@ -834,12 +834,12 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
                 return;
             }
             AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-            alertDialog$Builder2.j(ue6.M0(2131745835, null), new i45(this, (byte) 5));
+            alertDialog$Builder2.j(ue6.M0(2131745832, null), new i45(this, (byte) 5));
             alertDialog$Builder2.g(ue6.M0(2131752562, null), null);
-            String M02 = ue6.M0(2131745810, null);
+            String M02 = ue6.M0(2131745807, null);
             hd hdVar2 = alertDialog$Builder2.a;
             hdVar2.S = M02;
-            hdVar2.U = ue6.M0(2131745789, null);
+            hdVar2.U = ue6.M0(2131745786, null);
             showDialog(hdVar2);
         }
     }

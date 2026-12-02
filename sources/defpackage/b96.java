@@ -49,7 +49,7 @@ public final class b96 implements Runnable {
                 TLRPC.UserFull userFull = profileActivity.w2;
                 if (userFull != null) {
                     gl.g(z77.h0(userFull.note, false));
-                    p31.b0(profileActivity).i(ue6.M0(2131743837, null)).j();
+                    p31.b0(profileActivity).i(ue6.M0(2131743834, null)).j();
                     return;
                 }
                 return;

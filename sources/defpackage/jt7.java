@@ -130,7 +130,7 @@ public final class jt7 implements Runnable {
                     pdbVar.run();
                 }
                 if (tL_error3 != null && !"STORY_NOT_MODIFIED".equals(tL_error3.text)) {
-                    et2.u(null, 2131743524, new p31(da8Var, d73Var), 2131624012, 36);
+                    et2.u(null, 2131743521, new p31(da8Var, d73Var), 2131624012, 36);
                     z4 = false;
                 } else {
                     storyItem.parsedPrivacy = xebVar;
@@ -368,7 +368,7 @@ public final class jt7 implements Runnable {
                 TLRPC.TL_error tL_error5 = (TLRPC.TL_error) this.f;
                 PrivacyControlActivity privacyControlActivity2 = ((fs8) this.b).d;
                 if (((TLObject) this.c) instanceof TLRPC.TL_boolTrue) {
-                    h31 Q = p31.b0(privacyControlActivity2).Q(2131623990, 36, ue6.M0(2131746575, null));
+                    h31 Q = p31.b0(privacyControlActivity2).Q(2131623990, 36, ue6.M0(2131746572, null));
                     Q.j = 5000;
                     Q.j();
                     return;
@@ -388,15 +388,15 @@ public final class jt7 implements Runnable {
                         Activity parentActivity = privacyControlActivity2.getParentActivity();
                         atbVar = ((e) privacyControlActivity2).resourceProvider;
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, parentActivity);
-                        alertDialog$Builder.a.S = ue6.M0(2131746571, null);
-                        alertDialog$Builder.a.U = ue6.M0(2131746572, null);
-                        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                        alertDialog$Builder.a.S = ue6.M0(2131746568, null);
+                        alertDialog$Builder.a.U = ue6.M0(2131746569, null);
+                        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                         privacyControlActivity2.showDialog(alertDialog$Builder.a);
                         return;
                     }
                     return;
                 }
-                et2.u(null, 2131743524, p31.b0(privacyControlActivity2), 2131624012, 36);
+                et2.u(null, 2131743521, p31.b0(privacyControlActivity2), 2131624012, 36);
                 return;
             case 10:
                 ProfileActivity profileActivity = (ProfileActivity) this.b;
@@ -411,7 +411,7 @@ public final class jt7 implements Runnable {
                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, profileActivity.A0, profileActivity.getParentActivity());
                 alertDialog$Builder2.a.S = ue6.M0(2131689472, null);
                 alertDialog$Builder2.a.U = ue6.a0(null, null, 2131754343, pw2.m(0, user.first_name, user.last_name));
-                alertDialog$Builder2.j(ue6.M0(2131747548, null), new s38(vt8Var, (byte) 18));
+                alertDialog$Builder2.j(ue6.M0(2131747545, null), new s38(vt8Var, (byte) 18));
                 alertDialog$Builder2.g(ue6.M0(2131752562, null), null);
                 profileActivity.showDialog(alertDialog$Builder2.a);
                 return;
@@ -478,7 +478,7 @@ public final class jt7 implements Runnable {
                     if (!yw8Var.x && (eVar instanceof ProfileActivity)) {
                         try {
                             ((ProfileActivity) eVar).P.b.getImageReceiver().w0(false);
-                            ((ProfileActivity) eVar).P.d.setText(ue6.M0(2131745194, null));
+                            ((ProfileActivity) eVar).P.d.setText(ue6.M0(2131745191, null));
                         } catch (Exception e3) {
                             zd4.g(e3, true);
                         }

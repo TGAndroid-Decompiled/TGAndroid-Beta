@@ -66,7 +66,7 @@ public final class b18 extends iy3 {
                     px0Var.performHapticFeedback(3);
                 } catch (Exception unused2) {
                 }
-                new p31(px0Var, this.H0).I(2131623982, ue6.M0(2131748724, "LimitReached"), ue6.G(fg7.s1(this.a).l4.H1.f(), "StoryReactionsWidgetLimit2", new Object[0])).k(true);
+                new p31(px0Var, this.H0).I(2131623982, ue6.M0(2131748721, "LimitReached"), ue6.G(fg7.s1(this.a).l4.H1.f(), "StoryReactionsWidgetLimit2", new Object[0])).k(true);
                 return false;
             }
         }

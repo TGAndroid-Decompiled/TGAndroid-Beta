@@ -48,14 +48,14 @@ public final class fh1 extends ka {
                     q6bVar.a(Integer.toString(this.f.d.level), 0, null, ue6.M0(2131753144, null));
                     hh1 hh1Var2 = this.f;
                     TL_stats.TL_statsPercentValue tL_statsPercentValue = hh1Var2.d.premium_audience;
-                    int i4 = 2131746758;
+                    int i4 = 2131746755;
                     if (tL_statsPercentValue != null) {
                         double d = tL_statsPercentValue.total;
                         if (d != 0.0d) {
                             String str = "≈" + ((int) this.f.d.premium_audience.part);
                             String concat = String.format(Locale.US, "%.1f", Float.valueOf((((float) tL_statsPercentValue.part) / ((float) d)) * 100.0f)).concat("%");
                             if (ae2.V(this.f.J)) {
-                                i4 = 2131746648;
+                                i4 = 2131746645;
                             }
                             q6bVar.a(str, 1, concat, ue6.M0(i4, null));
                             q6bVar.a(String.valueOf(this.f.d.boosts), 2, null, ue6.M0(2131753147, null));
@@ -65,7 +65,7 @@ public final class fh1 extends ka {
                         }
                     }
                     if (ae2.V(hh1Var2.J)) {
-                        i4 = 2131746648;
+                        i4 = 2131746645;
                     }
                     q6bVar.a("≈0", 1, "0%", ue6.M0(i4, null));
                     q6bVar.a(String.valueOf(this.f.d.boosts), 2, null, ue6.M0(2131753147, null));
@@ -200,9 +200,9 @@ public final class fh1 extends ka {
                 b6 b6Var = new b6(hh1Var.getContext(), (byte) 3);
                 TextView textView = new TextView(hh1Var.getContext());
                 if (ae2.V(hh1Var.J)) {
-                    i2 = 2131747955;
+                    i2 = 2131747952;
                 } else {
-                    i2 = 2131747956;
+                    i2 = 2131747953;
                 }
                 nf4.v(14.0f, i2, 1, textView, null);
                 cub.X(textView, etb.y6, null);

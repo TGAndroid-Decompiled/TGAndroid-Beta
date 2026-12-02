@@ -29,7 +29,7 @@ public final class vi4 implements aka {
             i.O = str;
             i.P = false;
             nh nhVar = new nh(this, str, (byte) 5);
-            i.L = new CharSequence[]{ue6.M0(2131747534, null), ue6.M0(2131751724, null)};
+            i.L = new CharSequence[]{ue6.M0(2131747531, null), ue6.M0(2131751724, null)};
             i.K = nhVar;
             zi4Var.M.showDialog(i);
             return;

@@ -54,7 +54,7 @@ public final class wl3 extends LinearLayout {
         }
         this.d = true;
         if (z) {
-            String M0 = ue6.M0(2131747950, null);
+            String M0 = ue6.M0(2131747947, null);
             if (gl.P1() && !gl.O1()) {
                 M0 = M0.replace('\n', ' ');
             }

@@ -649,7 +649,7 @@ public class g05 extends FrameLayout implements xsb {
             this.P = z;
             if (getUniqueStarGift() != null) {
                 if (z) {
-                    concat = ue6.M0(2131742744, null);
+                    concat = ue6.M0(2131742741, null);
                 } else {
                     concat = "#".concat(ue6.E(uniqueStarGift.num, ','));
                 }

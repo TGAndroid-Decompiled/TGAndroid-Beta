@@ -52,14 +52,14 @@ public final class g0 implements TextWatcher {
         if (length != 0) {
             j44 j44Var = editorAlert.k1;
             if (j44Var != null) {
-                j44Var.setText(ue6.M0(2131747888, null));
+                j44Var.setText(ue6.M0(2131747885, null));
             }
         } else {
             cc9 adapter = editorAlert.i1.getAdapter();
             ThemeEditorView.EditorAlert editorAlert2 = this.a.c;
             if (adapter != editorAlert2.n1) {
                 int y0 = editorAlert2.y0();
-                this.a.c.k1.setText(ue6.M0(2131747951, null));
+                this.a.c.k1.setText(ue6.M0(2131747948, null));
                 this.a.c.k1.c();
                 ThemeEditorView.EditorAlert editorAlert3 = this.a.c;
                 editorAlert3.i1.setAdapter(editorAlert3.n1);

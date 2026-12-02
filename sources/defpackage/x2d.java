@@ -12,7 +12,7 @@ public final class x2d {
     public static void a(Context context, vhc vhcVar, Runnable runnable) {
         ?? obj = new Object();
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
-        String M0 = ue6.M0(2131743838, null);
+        String M0 = ue6.M0(2131743835, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
         LinearLayout i = nm9.i(context, 1);

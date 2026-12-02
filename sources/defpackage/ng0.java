@@ -138,7 +138,7 @@ public final class ng0 implements f15, ed, y94, v66, thc, phc, kb9, vv7, r4d, m3
         bla blaVar = (bla) this.b;
         Integer num2 = (Integer) obj;
         if (num.intValue() == -1) {
-            new ur0(blaVar.a, ue6.M0(2131746410, null), new wf2(blaVar, (byte) 8)).show();
+            new ur0(blaVar.a, ue6.M0(2131746407, null), new wf2(blaVar, (byte) 8)).show();
             return Boolean.TRUE;
         }
         return Boolean.FALSE;
@@ -171,7 +171,7 @@ public final class ng0 implements f15, ed, y94, v66, thc, phc, kb9, vv7, r4d, m3
             p06Var.setParentWindow(ij.N(p61Var, p06Var, view, f, f2));
             p06Var.setCallback(new m61(p61Var, g61Var, (byte) 1));
         } else if (((o61) arrayList.get(i)).a == 4) {
-            hd hdVar = ij.L(p61Var.getParentActivity(), ue6.M0(2131747630, null), ue6.M0(2131747631, null), ue6.M0(2131751555, null), new gs0(p61Var, (byte) 13), null).a;
+            hd hdVar = ij.L(p61Var.getParentActivity(), ue6.M0(2131747627, null), ue6.M0(2131747628, null), ue6.M0(2131751555, null), new gs0(p61Var, (byte) 13), null).a;
             hdVar.show();
             hdVar.h();
         }

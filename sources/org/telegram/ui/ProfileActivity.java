@@ -1160,7 +1160,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
     public final void D2(TLObject tLObject, TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLRPC.TL_error tL_error) {
         String str;
         if (tLObject instanceof TLRPC.TL_boolTrue) {
-            h31 Q = p31.b0(this).Q(2131623990, 36, ue6.M0(2131746575, null));
+            h31 Q = p31.b0(this).Q(2131623990, 36, ue6.M0(2131746572, null));
             Q.j = 5000;
             Q.j();
             return;
@@ -1176,17 +1176,17 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
         if (tL_error != null && (str = tL_error.text) != null && str.startsWith("FLOOD_WAIT_")) {
             if (getParentActivity() != null) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.resourceProvider, getParentActivity());
-                String M0 = ue6.M0(2131746571, null);
+                String M0 = ue6.M0(2131746568, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                hdVar.U = ue6.M0(2131746572, null);
-                alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                hdVar.U = ue6.M0(2131746569, null);
+                alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                 showDialog(hdVar);
                 return;
             }
             return;
         }
-        et2.u(null, 2131743524, p31.b0(this), 2131624012, 36);
+        et2.u(null, 2131743521, p31.b0(this), 2131624012, 36);
     }
 
     public final void D3() {
@@ -1294,7 +1294,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                         CompoundButton compoundButton = objArr[b5];
                         Object[] objArr2 = new Object[1];
                         objArr2[b5] = bh3.k(dgc.t0, a());
-                        compoundButton.setText(gl.T2(ue6.a0(null, null, 2131744819, objArr2)));
+                        compoundButton.setText(gl.T2(ue6.a0(null, null, 2131744816, objArr2)));
                     }
                     lx0Var = lx0Var2;
                     b2 = b5;
@@ -1311,7 +1311,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                     spannableStringBuilder.append(TextUtils.concat(charSequenceArr));
                     spannableStringBuilder.append((CharSequence) " ");
                     lx0Var = lx0Var2;
-                    spannableStringBuilder.append((CharSequence) gl.E2(gl.O2(ue6.M0(2131744833, null), -1, i6, new Runnable() {
+                    spannableStringBuilder.append((CharSequence) gl.E2(gl.O2(ue6.M0(2131744830, null), -1, i6, new Runnable() {
                         @Override
                         public final void run() {
                             byte b7 = b5;
@@ -1365,7 +1365,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                 charSequenceArr2[2] = H4;
                 spannableStringBuilder2.append(TextUtils.concat(charSequenceArr2));
                 spannableStringBuilder2.append((CharSequence) " ");
-                spannableStringBuilder2.append((CharSequence) gl.E2(gl.O2(ue6.M0(2131744832, null), -1, 2, new Runnable() {
+                spannableStringBuilder2.append((CharSequence) gl.E2(gl.O2(ue6.M0(2131744829, null), -1, 2, new Runnable() {
                     @Override
                     public final void run() {
                         byte b7 = b5;
@@ -1415,7 +1415,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
             TextView textView = new TextView(parentActivity);
             textView.setTypeface(gl.o());
             textView.setGravity(17);
-            textView.setText(ue6.M0(2131744814, null));
+            textView.setText(ue6.M0(2131744811, null));
             textView.setTextSize(1, 20.0f);
             int i7 = etb.G6;
             cub.X(textView, i7, this.A0);
@@ -1423,20 +1423,20 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
             TextView textView2 = new TextView(parentActivity);
             textView2.setGravity(17);
             if (userFull.id == dgc.h(this.currentAccount).e()) {
-                textView2.setText(gl.T2(ue6.M0(2131744815, null)));
+                textView2.setText(gl.T2(ue6.M0(2131744812, null)));
                 i = 1;
             } else {
                 i = 1;
-                nm9.q(null, null, 2131744845, new Object[]{bh3.k(dgc.t0, a())}, textView2);
+                nm9.q(null, null, 2131744842, new Object[]{bh3.k(dgc.t0, a())}, textView2);
             }
             textView2.setTextSize(i, 14.0f);
             cub.X(textView2, i7, this.A0);
             linearLayout.addView(textView2, vxe.t(-1, -2, 17, 20, 0, 20, 12));
             pp8 pp8Var = new pp8(parentActivity, this.A0);
-            pp8Var.a.l(ue6.M0(2131744813, null), false);
-            String M0 = ue6.M0(2131744848, null);
+            pp8Var.a.l(ue6.M0(2131744810, null), false);
+            String M0 = ue6.M0(2131744845, null);
             int i8 = etb.Fi;
-            pp8Var.b.setText(ue6.V(null, null, 2131744844, P1(M0, i8, this.A0)));
+            pp8Var.b.setText(ue6.V(null, null, 2131744841, P1(M0, i8, this.A0)));
             pp8Var.d.setVisibility(8);
             ImageView imageView = pp8Var.c;
             imageView.setImageResource(2131231834);
@@ -1445,16 +1445,16 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
             cub.s(imageView, i7, atbVar, mode);
             linearLayout.addView(pp8Var, vxe.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
             pp8 pp8Var2 = new pp8(parentActivity, this.A0);
-            pp8Var2.a.l(ue6.M0(2131744812, null), false);
-            pp8Var2.b.setText(ue6.V(null, null, 2131744843, P1(ue6.M0(2131744848, null), i8, this.A0)));
+            pp8Var2.a.l(ue6.M0(2131744809, null), false);
+            pp8Var2.b.setText(ue6.V(null, null, 2131744840, P1(ue6.M0(2131744845, null), i8, this.A0)));
             pp8Var2.d.setVisibility(8);
             ImageView imageView2 = pp8Var2.c;
             imageView2.setImageResource(2131231898);
             cub.s(imageView2, i7, this.A0, mode);
             linearLayout.addView(pp8Var2, vxe.k(6.0f, 0.0f, 6.0f, -2.0f, -1, -2));
             pp8 pp8Var3 = new pp8(parentActivity, this.A0);
-            pp8Var3.a.l(ue6.M0(2131744811, null), false);
-            String M02 = ue6.M0(2131744846, null);
+            pp8Var3.a.l(ue6.M0(2131744808, null), false);
+            String M02 = ue6.M0(2131744843, null);
             if (etb.I.o()) {
                 v0 = yn2.f(0.25f, etb.v0(etb.m6, this.A0), -16777216);
             } else {
@@ -1470,7 +1470,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
             jh4Var.f = v0;
             jh4Var.n = false;
             spannableStringBuilder3.setSpan(jh4Var, 0, spannableStringBuilder3.length(), 0);
-            pp8Var3.b.setText(ue6.V(null, null, 2131744842, spannableStringBuilder3));
+            pp8Var3.b.setText(ue6.V(null, null, 2131744839, spannableStringBuilder3));
             pp8Var3.d.setVisibility(8);
             ImageView imageView3 = pp8Var3.c;
             imageView3.setImageResource(2131231882);
@@ -1478,7 +1478,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
             linearLayout.addView(pp8Var3, vxe.k(6.0f, 0.0f, 6.0f, 8.0f, -1, -2));
             o51 o51Var = new o51(this.A0, parentActivity, true);
             o51Var.setOnClickListener(new iz(lx0Var, (byte) 1));
-            o51Var.i(xza.f2(ue6.M0(2131743533, null)), false, true);
+            o51Var.i(xza.f2(ue6.M0(2131743530, null)), false, true);
             linearLayout.addView(o51Var, vxe.k(16.0f, 10.0f, 16.0f, 8.0f, -1, 48));
             yx0 yx0Var2 = yx0Var;
             yx0Var2.N = linearLayout;
@@ -2412,7 +2412,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
         lqa lqaVar2 = this.simpleActionBar;
         if (z) {
             lqaVar2.setBackButtonImage(2131232505);
-            this.simpleActionBar.setBackButtonContentDescription(ue6.M0(2131746217, null));
+            this.simpleActionBar.setBackButtonContentDescription(ue6.M0(2131746214, null));
         } else {
             lqaVar2.setBackButtonImage(2131231246);
         }
@@ -3039,7 +3039,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
         }
         K.l(2131232111, ue6.M0(2131751724, null), new b96(this, (byte) 4), z);
         K.b(2131232124, ue6.M0(2131751292, null), new b96(this, (byte) 5), false);
-        K.b(2131232116, ue6.M0(2131746038, null), new xh7(this, i, (byte) 8), true);
+        K.b(2131232116, ue6.M0(2131746035, null), new xh7(this, i, (byte) 8), true);
         K.c0();
     }
 
@@ -3124,26 +3124,26 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
             }
             if (userFull != null) {
                 String M0 = ue6.M0(2131751724, null);
-                String M02 = ue6.M0(2131743837, null);
+                String M02 = ue6.M0(2131743834, null);
                 if (i != this.L3 && i != this.K3 && i != this.X2) {
                     if (i == this.P3) {
                         str = dy7.k0(this.currentAccount, f, userFull.business_work_hours);
-                        M0 = ue6.M0(2131746382, null);
+                        M0 = ue6.M0(2131746379, null);
                         M02 = ue6.M0(2131752734, null);
                     } else if (i == this.Q3) {
                         str = userFull.business_location.address;
-                        M0 = ue6.M0(2131746377, null);
+                        M0 = ue6.M0(2131746374, null);
                         M02 = ue6.M0(2131752666, null);
                     } else if (i == this.M3) {
                         str = rgc.p(f);
                         if (str != null) {
                             str = "@".concat(str);
                         }
-                        M0 = ue6.M0(2131746395, null);
-                        M02 = ue6.M0(2131743310, null);
+                        M0 = ue6.M0(2131746392, null);
+                        M02 = ue6.M0(2131743307, null);
                     } else if (i == this.H3) {
                         str = f.phone;
-                        M02 = ue6.M0(2131747012, null);
+                        M02 = ue6.M0(2131747009, null);
                     } else if (i == this.V2) {
                         str = UserInfoActivity.d0(this.w2.birthday);
                         M02 = ue6.M0(2131753701, null);
@@ -3162,16 +3162,16 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                 K.i = (byte) 3;
                 if (i == this.Q3 && (tL_businessLocation = userFull.business_location) != null) {
                     if (tL_businessLocation.geo_point != null) {
-                        K.b(2131232428, ue6.M0(2131746373, null), new b96(this, (byte) 6), false);
+                        K.b(2131232428, ue6.M0(2131746370, null), new b96(this, (byte) 6), false);
                     }
-                    K.b(2131232221, ue6.M0(2131746375, null), new b96(this, (byte) 8), false);
+                    K.b(2131232221, ue6.M0(2131746372, null), new b96(this, (byte) 8), false);
                 }
                 if (str != null) {
                     K.b(2131232111, M0, new la8(this, str, M02, (byte) 11), false);
                 }
                 if (i == this.P3) {
-                    K.b(2131232124, ue6.M0(2131746381, null), new b96(this, (byte) 9), false);
-                    K.b(2131232116, ue6.M0(2131746380, null), new Runnable(this) {
+                    K.b(2131232124, ue6.M0(2131746378, null), new b96(this, (byte) 9), false);
+                    K.b(2131232116, ue6.M0(2131746377, null), new Runnable(this) {
                         public final ProfileActivity b;
 
                         {
@@ -3192,7 +3192,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                                     hd hdVar = alertDialog$Builder.a;
                                     hdVar.S = M03;
                                     hdVar.U = ue6.M0(2131752736, null);
-                                    alertDialog$Builder.j(ue6.M0(2131746038, null), new ed() {
+                                    alertDialog$Builder.j(ue6.M0(2131746035, null), new ed() {
                                         @Override
                                         public final void r(hd hdVar2, int i3) {
                                             byte b2 = r4;
@@ -3233,7 +3233,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                                     hd hdVar2 = alertDialog$Builder2.a;
                                     hdVar2.S = M04;
                                     hdVar2.U = ue6.M0(2131752668, null);
-                                    alertDialog$Builder2.j(ue6.M0(2131746038, null), new ed() {
+                                    alertDialog$Builder2.j(ue6.M0(2131746035, null), new ed() {
                                         @Override
                                         public final void r(hd hdVar22, int i3) {
                                             byte b2 = r4;
@@ -3271,8 +3271,8 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                         }
                     }, true);
                 } else if (i == this.Q3) {
-                    K.b(2131232124, ue6.M0(2131746376, null), new b96(this, (byte) 10), false);
-                    K.b(2131232116, ue6.M0(2131746374, null), new Runnable(this) {
+                    K.b(2131232124, ue6.M0(2131746373, null), new b96(this, (byte) 10), false);
+                    K.b(2131232116, ue6.M0(2131746371, null), new Runnable(this) {
                         public final ProfileActivity b;
 
                         {
@@ -3293,7 +3293,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                                     hd hdVar = alertDialog$Builder.a;
                                     hdVar.S = M03;
                                     hdVar.U = ue6.M0(2131752736, null);
-                                    alertDialog$Builder.j(ue6.M0(2131746038, null), new ed() {
+                                    alertDialog$Builder.j(ue6.M0(2131746035, null), new ed() {
                                         @Override
                                         public final void r(hd hdVar22, int i3) {
                                             byte b2 = r4;
@@ -3334,7 +3334,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                                     hd hdVar2 = alertDialog$Builder2.a;
                                     hdVar2.S = M04;
                                     hdVar2.U = ue6.M0(2131752668, null);
-                                    alertDialog$Builder2.j(ue6.M0(2131746038, null), new ed() {
+                                    alertDialog$Builder2.j(ue6.M0(2131746035, null), new ed() {
                                         @Override
                                         public final void r(hd hdVar22, int i3) {
                                             byte b2 = r4;
@@ -3372,12 +3372,12 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                         }
                     }, true);
                 } else if (i == this.M3) {
-                    K.b(2131232124, ue6.M0(2131746337, null), new b96(this, (byte) 11), false);
+                    K.b(2131232124, ue6.M0(2131746334, null), new b96(this, (byte) 11), false);
                 } else if (i != this.L3 && i != this.K3 && i != this.X2) {
                     if (i == this.H3) {
-                        K.b(2131231901, ue6.M0(2131746363, null), new b96(this, (byte) 13), false);
+                        K.b(2131231901, ue6.M0(2131746360, null), new b96(this, (byte) 13), false);
                     } else if (i == this.V2) {
-                        K.b(2131232124, ue6.M0(2131746442, null), new Runnable(this) {
+                        K.b(2131232124, ue6.M0(2131746439, null), new Runnable(this) {
                             public final ProfileActivity b;
 
                             {
@@ -3401,7 +3401,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                                         hd hdVar = alertDialog$Builder.a;
                                         hdVar.S = M03;
                                         hdVar.U = ue6.M0(2131753703, null);
-                                        alertDialog$Builder.j(ue6.M0(2131746038, null), new ed() {
+                                        alertDialog$Builder.j(ue6.M0(2131746035, null), new ed() {
                                             @Override
                                             public final void r(hd hdVar2, int i2) {
                                                 byte b2 = r3;
@@ -3438,11 +3438,11 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                                     default:
                                         RectF rectF3 = ProfileActivity.Z6;
                                         AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(profileActivity.getParentActivity());
-                                        String M04 = ue6.M0(2131746399, null);
+                                        String M04 = ue6.M0(2131746396, null);
                                         hd hdVar2 = alertDialog$Builder2.a;
                                         hdVar2.S = M04;
-                                        hdVar2.U = ue6.M0(2131746400, null);
-                                        alertDialog$Builder2.j(ue6.M0(2131746038, null), new ed() {
+                                        hdVar2.U = ue6.M0(2131746397, null);
+                                        alertDialog$Builder2.j(ue6.M0(2131746035, null), new ed() {
                                             @Override
                                             public final void r(hd hdVar22, int i2) {
                                                 byte b2 = r3;
@@ -3479,7 +3479,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                                 }
                             }
                         }, false);
-                        K.b(2131232116, ue6.M0(2131746038, null), new Runnable(this) {
+                        K.b(2131232116, ue6.M0(2131746035, null), new Runnable(this) {
                             public final ProfileActivity b;
 
                             {
@@ -3503,7 +3503,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                                         hd hdVar = alertDialog$Builder.a;
                                         hdVar.S = M03;
                                         hdVar.U = ue6.M0(2131753703, null);
-                                        alertDialog$Builder.j(ue6.M0(2131746038, null), new ed() {
+                                        alertDialog$Builder.j(ue6.M0(2131746035, null), new ed() {
                                             @Override
                                             public final void r(hd hdVar22, int i2) {
                                                 byte b2 = r3;
@@ -3540,11 +3540,11 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                                     default:
                                         RectF rectF3 = ProfileActivity.Z6;
                                         AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(profileActivity.getParentActivity());
-                                        String M04 = ue6.M0(2131746399, null);
+                                        String M04 = ue6.M0(2131746396, null);
                                         hd hdVar2 = alertDialog$Builder2.a;
                                         hdVar2.S = M04;
-                                        hdVar2.U = ue6.M0(2131746400, null);
-                                        alertDialog$Builder2.j(ue6.M0(2131746038, null), new ed() {
+                                        hdVar2.U = ue6.M0(2131746397, null);
+                                        alertDialog$Builder2.j(ue6.M0(2131746035, null), new ed() {
                                             @Override
                                             public final void r(hd hdVar22, int i2) {
                                                 byte b2 = r3;
@@ -3584,10 +3584,10 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                     } else if (i == this.R2) {
                         TLRPC.Chat M03 = getMessagesController().M0(Long.valueOf(userFull.personal_channel_id));
                         if (M03 != null && ae2.K(M03, false) != null) {
-                            K.b(2131232111, ue6.M0(2131746398, null), new yr8(this, M03, (byte) 8), false);
+                            K.b(2131232111, ue6.M0(2131746395, null), new yr8(this, M03, (byte) 8), false);
                         }
-                        K.b(2131232124, ue6.M0(2131746401, null), new b96(this, (byte) 7), false);
-                        K.b(2131232116, ue6.M0(2131746038, null), new Runnable(this) {
+                        K.b(2131232124, ue6.M0(2131746398, null), new b96(this, (byte) 7), false);
+                        K.b(2131232116, ue6.M0(2131746035, null), new Runnable(this) {
                             public final ProfileActivity b;
 
                             {
@@ -3611,7 +3611,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                                         hd hdVar = alertDialog$Builder.a;
                                         hdVar.S = M032;
                                         hdVar.U = ue6.M0(2131753703, null);
-                                        alertDialog$Builder.j(ue6.M0(2131746038, null), new ed() {
+                                        alertDialog$Builder.j(ue6.M0(2131746035, null), new ed() {
                                             @Override
                                             public final void r(hd hdVar22, int i2) {
                                                 byte b2 = r3;
@@ -3648,11 +3648,11 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                                     default:
                                         RectF rectF3 = ProfileActivity.Z6;
                                         AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(profileActivity.getParentActivity());
-                                        String M04 = ue6.M0(2131746399, null);
+                                        String M04 = ue6.M0(2131746396, null);
                                         hd hdVar2 = alertDialog$Builder2.a;
                                         hdVar2.S = M04;
-                                        hdVar2.U = ue6.M0(2131746400, null);
-                                        alertDialog$Builder2.j(ue6.M0(2131746038, null), new ed() {
+                                        hdVar2.U = ue6.M0(2131746397, null);
+                                        alertDialog$Builder2.j(ue6.M0(2131746035, null), new ed() {
                                             @Override
                                             public final void r(hd hdVar22, int i2) {
                                                 byte b2 = r3;
@@ -3691,7 +3691,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                         }, true);
                     }
                 } else {
-                    K.b(2131232124, ue6.M0(2131746394, null), new b96(this, (byte) 12), false);
+                    K.b(2131232124, ue6.M0(2131746391, null), new b96(this, (byte) 12), false);
                 }
                 if (K.A() > 0) {
                     K.c0();
@@ -3787,7 +3787,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
         if (userFull != null && rgc.c(userFull)) {
             org.telegram.ui.ActionBar.e S = LaunchActivity.S();
             if (S != null) {
-                m00.v(ue6.a0(null, null, 2131743387, bh3.s(a())), p31.b0(S), 2131624012, 36);
+                m00.v(ue6.a0(null, null, 2131743384, bh3.s(a())), p31.b0(S), 2131624012, 36);
                 return;
             }
             return;
@@ -3956,7 +3956,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                 if (iArr[7] <= 0 && iArr[6] <= 0) {
                     int i4 = iArr[0];
                     if (i4 <= 0) {
-                        x3(ue6.M0(2131745127, null));
+                        x3(ue6.M0(2131745124, null));
                     } else {
                         x3(ue6.G(i4, "Media", new Object[0]));
                     }
@@ -3979,21 +3979,21 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
             } else if (closestTab == 2) {
                 int i6 = iArr[2];
                 if (i6 <= 0) {
-                    x3(ue6.M0(2131743165, null));
+                    x3(ue6.M0(2131743162, null));
                 } else {
                     x3(ue6.G(i6, "Voice", new Object[0]));
                 }
             } else if (closestTab == 3) {
                 int i7 = iArr[3];
                 if (i7 <= 0) {
-                    x3(ue6.M0(2131745129, null));
+                    x3(ue6.M0(2131745126, null));
                 } else {
                     x3(ue6.G(i7, "Links", new Object[0]));
                 }
             } else if (closestTab == 4) {
                 int i8 = iArr[4];
                 if (i8 <= 0) {
-                    x3(ue6.M0(2131748065, null));
+                    x3(ue6.M0(2131748062, null));
                 } else {
                     x3(ue6.G(i8, "MusicFiles", new Object[0]));
                 }
@@ -4054,7 +4054,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                 } else if (closestTab == 15) {
                     int i11 = iArr[8];
                     if (i11 <= 0) {
-                        x3(ue6.M0(2131745121, null));
+                        x3(ue6.M0(2131745118, null));
                     } else {
                         x3(ue6.H(',', "ProfilePollsCount", i11));
                     }
@@ -4067,7 +4067,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                 } else if (zv8Var2.W(closestTab) > 0) {
                     x3(ue6.G(this.O.W(closestTab), "ProfileStoriesCount", new Object[0]));
                 } else {
-                    x3(ue6.M0(2131746342, null));
+                    x3(ue6.M0(2131746339, null));
                 }
             }
         }
@@ -4170,7 +4170,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
             if (this.e1 == getUserConfig().e()) {
                 presentFragment(new PremiumPreviewFragment(0, "my_profile_gift"));
             } else if (rgc.c(this.w2)) {
-                m00.v(ue6.a0(null, null, 2131743387, bh3.s(this.e1)), p31.b0(this), 2131624012, 36);
+                m00.v(ue6.a0(null, null, 2131743384, bh3.s(this.e1)), p31.b0(this), 2131624012, 36);
             } else {
                 showDialog(new m05(getParentActivity(), this.currentAccount, this.e1, null, null));
             }
@@ -4320,9 +4320,9 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
             a8Var.setIcon(i);
             a8 a8Var2 = this.X0;
             if (z) {
-                i2 = 2131746337;
+                i2 = 2131746334;
             } else {
-                i2 = 2131746336;
+                i2 = 2131746333;
             }
             a8Var2.setText(ue6.M0(i2, null));
             a8 a8Var3 = this.W0;
@@ -5448,7 +5448,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                         hx5 K = hx5.K(this, view);
                         K.Z(drawable);
                         K.w = false;
-                        K.l(2131232121, ue6.M0(2131745319, null), new wt8(this, X1, (byte) 0), !z4);
+                        K.l(2131232121, ue6.M0(2131745316, null), new wt8(this, X1, (byte) 0), !z4);
                         if (!z4 && (z10 || z11 || z12 || z13)) {
                             K.k();
                         }
@@ -5469,7 +5469,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                         if (z15) {
                             i3 = 2131751261;
                         } else {
-                            i3 = 2131745265;
+                            i3 = 2131745262;
                         }
                         K.l(2131232057, ue6.M0(i3, null), new bj8(vt8Var, (byte) 10), z10);
                         K.l(2131232284, ue6.M0(2131752513, null), new jt7(this, channelParticipant2, chatParticipant, X1, vt8Var, (byte) 10), z12);
@@ -6855,7 +6855,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
         yq5 yq5Var = this.r0;
         if (yq5Var != null) {
             yq5Var.k();
-            setParentActivityTitle(ue6.M0(2131745213, null));
+            setParentActivityTitle(ue6.M0(2131745210, null));
         }
         e4(true);
         View view = this.fragmentView;
@@ -7552,9 +7552,9 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                     hx5 K = hx5.K(this, this.a0);
                     K.w = false;
                     K.i = (byte) 3;
-                    K.b(2131232328, ue6.M0(2131746217, null), new b96(this, (byte) 26), false);
-                    K.b(2131232111, ue6.M0(2131746395, null), new pu8(f3, (byte) 0), false);
-                    K.b(2131232124, ue6.M0(2131746337, null), new b96(this, (byte) 27), false);
+                    K.b(2131232328, ue6.M0(2131746214, null), new b96(this, (byte) 26), false);
+                    K.b(2131232111, ue6.M0(2131746392, null), new pu8(f3, (byte) 0), false);
+                    K.b(2131232124, ue6.M0(2131746334, null), new b96(this, (byte) 27), false);
                     K.h0 = true;
                     K.d0(f - gl.M(8.0f), this.a0.getMeasuredHeight() - gl.M(16.0f));
                     K.c0();
@@ -7603,7 +7603,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
         Z3(false, false);
         o21 o21Var = new o21(getParentActivity(), this.A0);
         o21Var.h(2131623982, new String[0]);
-        o21Var.b.setText(ue6.M0(2131746121, null));
+        o21Var.b.setText(ue6.M0(2131746118, null));
         p31.b0(this).b(o21Var, 1500).j();
     }
 
@@ -7684,10 +7684,10 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                 }
             } else if (i == this.Y3) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.A0, getParentActivity());
-                String M0 = ue6.M0(2131745928, null);
+                String M0 = ue6.M0(2131745925, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                hdVar.U = ue6.M0(2131745949, null);
+                hdVar.U = ue6.M0(2131745946, null);
                 TLRPC.Chat M02 = getMessagesController().M0(Long.valueOf(-this.f5));
                 vh2[] vh2VarArr = new vh2[1];
                 if (M02 != null && ae2.w(2, M02)) {
@@ -7713,7 +7713,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                     vh2VarArr[0].setOnClickListener(new ie(vh2VarArr, (byte) 4));
                     alertDialog$Builder.n(linearLayout);
                 }
-                alertDialog$Builder.j(ue6.M0(2131745947, null), new wc8(this, vh2VarArr, (byte) 12));
+                alertDialog$Builder.j(ue6.M0(2131745944, null), new wc8(this, vh2VarArr, (byte) 12));
                 alertDialog$Builder.g(ue6.M0(2131752562, null), new af8((byte) 5));
                 TextView textView2 = (TextView) alertDialog$Builder.o().c(-1);
                 if (textView2 != null) {
@@ -7831,9 +7831,9 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
             } else if (i == this.r3) {
                 showDialog(ij.R(this, this.A0));
             } else if (i == this.s3) {
-                y01.u(getParentActivity(), ue6.M0(2131743883, null));
+                y01.u(getParentActivity(), ue6.M0(2131743880, null));
             } else if (i == this.t3) {
-                y01.u(getParentActivity(), ue6.M0(2131746500, null));
+                y01.u(getParentActivity(), ue6.M0(2131746497, null));
             } else if (i == this.w3) {
                 m3(getParentActivity(), false);
             } else if (i == this.x3) {
@@ -7847,7 +7847,7 @@ public class ProfileActivity extends org.telegram.ui.ActionBar.e implements kr7,
                     hd hdVar2 = alertDialog$Builder2.a;
                     hdVar2.U = M03;
                     hdVar2.S = ue6.M0(2131689472, null);
-                    alertDialog$Builder2.j(ue6.M0(2131747548, null), new ut8(this, (byte) 2));
+                    alertDialog$Builder2.j(ue6.M0(2131747545, null), new ut8(this, (byte) 2));
                     alertDialog$Builder2.g(ue6.M0(2131752562, null), null);
                     showDialog(hdVar2);
                 }

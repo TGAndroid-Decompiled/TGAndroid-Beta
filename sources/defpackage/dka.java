@@ -77,7 +77,7 @@ public final class dka implements Runnable {
                                 zma zmaVar = zmaVarArr[i3];
                                 if (zmaVar.F == bnaVar.r) {
                                     if (bnaVar.s == 0 && b3 == 0) {
-                                        zmaVar.w.d.setText(ue6.a0("NoResultFoundFor", null, 2131747887, str));
+                                        zmaVar.w.d.setText(ue6.a0("NoResultFoundFor", null, 2131747884, str));
                                         zmaVarArr[i3].w.f.setVisibility(8);
                                         zmaVarArr[i3].w.e(false, true);
                                     } else if (b2 == 0) {

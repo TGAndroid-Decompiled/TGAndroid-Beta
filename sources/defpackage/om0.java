@@ -208,15 +208,15 @@ public final class om0 extends sec {
         b.N();
         b.I = new nm0(this);
         this.r = b;
-        b.setSearchFieldHint(ue6.M0(2131745554, null));
-        this.r.setContentDescription(ue6.M0(2131745554, null));
+        b.setSearchFieldHint(ue6.M0(2131745551, null));
+        this.r.setContentDescription(ue6.M0(2131745551, null));
         EditTextBoldCursor searchField = this.r.getSearchField();
         cub.X(searchField, i2, getResourceProvider());
         cub.D(searchField, etb.Jj, getResourceProvider());
         cub.v(searchField, i2, getResourceProvider());
         this.a.j(new y(this, (byte) 6));
         a8b a8bVar = new a8b(context, null, 1, null);
-        a8bVar.d.setText(ue6.M0(2131742467, null));
+        a8bVar.d.setText(ue6.M0(2131742464, null));
         a8bVar.e.setVisibility(8);
         a8bVar.e(false, false);
         a8bVar.setAnimateLayoutChange(true);

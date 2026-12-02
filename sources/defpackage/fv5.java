@@ -126,7 +126,7 @@ public final class fv5 extends tb9 {
             xpb xpbVar2 = new xpb(context);
             int i2 = etb.G6;
             xpbVar2.g(i2, i2);
-            xpbVar2.u(ue6.M0(2131745145, null), "", false, 2131232373, false);
+            xpbVar2.u(ue6.M0(2131745142, null), "", false, 2131232373, false);
             xpbVar = xpbVar2;
         } else if (i == 2) {
             xpbVar = new pha(context, (nm9) null);

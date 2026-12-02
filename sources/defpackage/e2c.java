@@ -161,17 +161,17 @@ public final class e2c extends tb9 {
             o81Var.setWillNotDraw(false);
             o81Var.addView(imageView, vxe.e(-2, -2, 1));
             frameLayout.addView(o81Var, vxe.d(-2, -2.0f, 49, 0.0f, 12.0f, 0.0f, 6.0f));
-            textView.setText(ue6.M0(2131743684, null));
+            textView.setText(ue6.M0(2131743681, null));
             imageView.setImageResource(2131231240);
             h2c h2cVar = this.r;
             h2cVar.y = frameLayout;
             int i4 = h2cVar.H;
             if (i4 == 0) {
-                M0 = ue6.M0(2131743681, null);
+                M0 = ue6.M0(2131743678, null);
             } else if (i4 == 1) {
-                M0 = ue6.M0(2131743682, null);
+                M0 = ue6.M0(2131743679, null);
             } else {
-                M0 = ue6.M0(2131743683, null);
+                M0 = ue6.M0(2131743680, null);
             }
             h2cVar.y.setMessageText(M0);
             lc9 lc9Var = new lc9(-1, -2);

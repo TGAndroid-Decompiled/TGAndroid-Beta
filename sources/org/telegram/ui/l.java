@@ -33,12 +33,12 @@ public final class l extends cw0 {
                 str2 = null;
             }
             TextView textView = bwVar2.e;
-            bwVar2.d.setText(ue6.M0(2131742470, null));
+            bwVar2.d.setText(ue6.M0(2131742467, null));
             String r = cw0.r(str2);
             if (r != null && Uri.parse(r) != null && Uri.parse(r).getAuthority() != null) {
-                M0 = ue6.a0(null, null, 2131742471, Uri.parse(r).getAuthority());
+                M0 = ue6.a0(null, null, 2131742468, Uri.parse(r).getAuthority());
             } else {
-                M0 = ue6.M0(2131742473, null);
+                M0 = ue6.M0(2131742470, null);
             }
             textView.setText(yw3.m(gl.T2(M0), textView.getPaint().getFontMetricsInt(), false, null, 0));
             bwVar2.f.setText(str);

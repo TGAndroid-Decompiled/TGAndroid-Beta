@@ -24,10 +24,10 @@ public final class a46 implements Runnable {
         switch (b) {
             case 0:
                 String str = LaunchActivity.C1;
-                p31.b0(ov1Var).I(2131624222, ue6.M0(2131744641, null), gl.T2(ue6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
+                p31.b0(ov1Var).I(2131624222, ue6.M0(2131744638, null), gl.T2(ue6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
                 return;
             default:
-                p31.b0(ov1Var).I(2131624222, ue6.M0(2131744641, null), gl.T2(ue6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
+                p31.b0(ov1Var).I(2131624222, ue6.M0(2131744638, null), gl.T2(ue6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
                 return;
         }
     }

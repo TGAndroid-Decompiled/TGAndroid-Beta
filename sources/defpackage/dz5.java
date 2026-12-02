@@ -166,18 +166,18 @@ public final class dz5 extends yx0 {
         textView.setEllipsize(TextUtils.TruncateAt.END);
         if (i == 0) {
             if (ae2.W(M0)) {
-                textView.setText(ue6.M0(2131744550, null));
-            } else {
                 textView.setText(ue6.M0(2131744547, null));
+            } else {
+                textView.setText(ue6.M0(2131744544, null));
             }
             yy5Var.addView(textView, vxe.t(-2, -2, 49, 23, 16, 23, 0));
         } else {
             if (i == 2) {
-                textView.setText(ue6.M0(2131743028, null));
+                textView.setText(ue6.M0(2131743025, null));
             } else if (ae2.W(M0)) {
-                textView.setText(ue6.M0(2131743118, null));
+                textView.setText(ue6.M0(2131743115, null));
             } else {
-                textView.setText(ue6.M0(2131743010, null));
+                textView.setText(ue6.M0(2131743007, null));
             }
             yy5Var.addView(textView, vxe.d(-2, -2.0f, 51, 23.0f, 8.0f, 23.0f, 0.0f));
         }
@@ -206,13 +206,13 @@ public final class dz5 extends yx0 {
         if (i == 0) {
             StringBuilder sb = new StringBuilder();
             if (ae2.T(M0) && !M0.megagroup) {
-                sb.append(ue6.M0(2131743100, null));
+                sb.append(ue6.M0(2131743097, null));
             } else {
-                sb.append(ue6.M0(2131742975, null));
+                sb.append(ue6.M0(2131742972, null));
             }
             if (yx0Var.o1.size() > 1) {
                 sb.append("\n\n");
-                sb.append(ue6.M0(2131743085, null));
+                sb.append(ue6.M0(2131743082, null));
             } else {
                 yx0Var.l1.setVisibility(8);
             }
@@ -222,9 +222,9 @@ public final class dz5 extends yx0 {
         } else {
             TextView textView3 = yx0Var.n1;
             if (z) {
-                textView3.setText(ue6.M0(2131742973, null));
+                textView3.setText(ue6.M0(2131742970, null));
             } else {
-                textView3.setText(ue6.M0(2131742974, null));
+                textView3.setText(ue6.M0(2131742971, null));
             }
             yx0Var.n1.setGravity((ue6.a0 ? 5 : 3) | 48);
             yy5Var.addView(yx0Var.n1, vxe.d(-2, -2.0f, 51, 23.0f, 0.0f, 23.0f, 5.0f));
@@ -239,9 +239,9 @@ public final class dz5 extends yx0 {
             yy5Var.addView(rb2Var, vxe.t(-1, 50, 51, 0, 0, 0, 0));
             rb2 rb2Var2 = new rb2(yx0Var, context, true);
             if (ae2.W(M0)) {
-                rb2Var2.a(ue6.M0(2131743104, null), false);
+                rb2Var2.a(ue6.M0(2131743101, null), false);
             } else {
-                rb2Var2.a(ue6.M0(2131742983, null), false);
+                rb2Var2.a(ue6.M0(2131742980, null), false);
             }
             ((View) rb2Var2.d).setOnClickListener(new sd5(yx0Var, (byte) 12));
             yy5Var.addView(rb2Var2, vxe.t(-1, 50, 51, 0, 0, 0, 0));
@@ -314,10 +314,10 @@ public final class dz5 extends yx0 {
         rb2 rb2Var = this.k1;
         if (this.r1 == 0) {
             if (ae2.W(chat)) {
-                rb2Var.a(ue6.a0("VoipChannelStartVoiceChat", null, 2131743097, new Object[0]), z);
+                rb2Var.a(ue6.a0("VoipChannelStartVoiceChat", null, 2131743094, new Object[0]), z);
                 return;
             } else {
-                rb2Var.a(ue6.a0("VoipGroupStartVoiceChat", null, 2131742966, new Object[0]), z);
+                rb2Var.a(ue6.a0("VoipGroupStartVoiceChat", null, 2131742963, new Object[0]), z);
                 return;
             }
         }
@@ -325,7 +325,7 @@ public final class dz5 extends yx0 {
         boolean D = bh3.D(B12);
         int i = this.a;
         if (D) {
-            rb2Var.a(ue6.a0("VoipGroupContinueAs", null, 2131743033, rgc.k(fg7.s1(i).X1(Long.valueOf(B12)), true)), z);
+            rb2Var.a(ue6.a0("VoipGroupContinueAs", null, 2131743030, rgc.k(fg7.s1(i).X1(Long.valueOf(B12)), true)), z);
             return;
         }
         TLRPC.Chat M0 = fg7.s1(i).M0(Long.valueOf(-B12));
@@ -334,7 +334,7 @@ public final class dz5 extends yx0 {
         } else {
             str = "";
         }
-        rb2Var.a(ue6.a0("VoipGroupContinueAs", null, 2131743033, str), z);
+        rb2Var.a(ue6.a0("VoipGroupContinueAs", null, 2131743030, str), z);
     }
 
     public final void C0() {

@@ -31,7 +31,7 @@ public final class og implements lu7 {
             default:
                 int i3 = iArr[i];
                 if (i3 == 0) {
-                    return ue6.M0(2131748053, null);
+                    return ue6.M0(2131748050, null);
                 }
                 if (i3 < 60) {
                     return ue6.G(i3, "Minutes", new Object[0]);

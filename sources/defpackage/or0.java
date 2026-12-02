@@ -119,12 +119,12 @@ public final class or0 extends LinearLayout {
         tb tbVar = new tb(context, true, atbVar, (byte) 2);
         this.c = tbVar;
         tbVar.setMinWidth(gl.M(200.0f));
-        tbVar.i(ue6.M0(2131746434, null), false, true);
+        tbVar.i(ue6.M0(2131746431, null), false, true);
         addView(tbVar, vxe.r(-2, 44, 17));
         t8 t8Var = new t8(context, atbVar);
         this.d = t8Var;
         cub.X(t8Var, i, atbVar);
-        t8Var.setText(ue6.M0(2131746420, null));
+        t8Var.setText(ue6.M0(2131746417, null));
         t8Var.setTextSize(1, 14.0f);
         t8Var.setTextAlignment(4);
         t8Var.setGravity(17);

@@ -200,7 +200,7 @@ public abstract class jn0 {
             }
         }
         hdVar.U = spannableStringBuilder;
-        alertDialog$Builder.j(ue6.M0(2131747548, "OK"), new ew9((byte) 27));
+        alertDialog$Builder.j(ue6.M0(2131747545, "OK"), new ew9((byte) 27));
         a(alertDialog$Builder.o(), false);
     }
 
@@ -391,7 +391,7 @@ public abstract class jn0 {
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
         hdVar.U = gl.T2(ue6.a0("CantBoostTooOftenDescription", null, 2131752537, str));
-        alertDialog$Builder.j(ue6.M0(2131747548, null), new cn0((byte) 2));
+        alertDialog$Builder.j(ue6.M0(2131747545, null), new cn0((byte) 2));
         alertDialog$Builder.o();
     }
 

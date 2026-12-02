@@ -323,7 +323,7 @@ public final class tsc extends View {
         this.u1 = new Paint(1);
         this.v1 = new Paint(1);
         this.y1 = Float.NaN;
-        this.A1 = ue6.M0(2131744976, null);
+        this.A1 = ue6.M0(2131744973, null);
         this.O1 = new RectF();
         this.P1 = new RectF();
         this.Q1 = new RectF();
@@ -1285,7 +1285,7 @@ public final class tsc extends View {
             f5 = 22.0f;
             float M = rectF.right - (((rectF.left + gl.M(2.0f)) + i) + gl.M(8.0f));
             if (!this.T && z) {
-                f10 = textPaint.measureText(ue6.M0(2131745358, null)) + gl.M(8.0f) + gl.M(22.0f) + gl.M(12.0f) + gl.M(8.0f) + gl.M(16.0f);
+                f10 = textPaint.measureText(ue6.M0(2131745355, null)) + gl.M(8.0f) + gl.M(22.0f) + gl.M(12.0f) + gl.M(8.0f) + gl.M(16.0f);
             } else {
                 f10 = 0.0f;
             }
@@ -1413,7 +1413,7 @@ public final class tsc extends View {
         int i3 = (a > f6 ? 1 : (a == f6 ? 0 : -1));
         RectF rectF4 = this.Q1;
         if (i3 > 0) {
-            String M0 = ue6.M0(2131745358, null);
+            String M0 = ue6.M0(2131745355, null);
             float M9 = s + gl.M(8.0f);
             rectF4.set(M9, M6, textPaint.measureText(M0) + gl.M(12.0f) + M9 + gl.M(f5) + gl.M(8.0f) + gl.M(16.0f), M4);
             if (this.d2 == null) {
@@ -1460,9 +1460,9 @@ public final class tsc extends View {
         float f4 = this.a0;
         float M2 = gl.M(36.0f);
         if (this.q2) {
-            i = 2131744968;
+            i = 2131744965;
         } else {
-            i = 2131744969;
+            i = 2131744966;
         }
         String M0 = ue6.M0(i, null);
         float m = m();
@@ -1703,9 +1703,9 @@ public final class tsc extends View {
         boolean z = this.q2;
         float M = gl.M(6.0f) + gl.M(24.0f) + gl.M(12.0f);
         if (z) {
-            i = 2131744968;
+            i = 2131744965;
         } else {
-            i = 2131744969;
+            i = 2131744966;
         }
         return this.n.measureText(ue6.M0(i, null)) + M + gl.M(12.0f) + gl.M(1.0f) + gl.M(8.0f) + gl.M(14.0f) + gl.M(10.0f);
     }
@@ -1879,7 +1879,7 @@ public final class tsc extends View {
                         if (btcVar4.L != null && ((b = btcVar4.c) == 2 || b == 4)) {
                             String[] I = DictationAsr.I();
                             ArrayList arrayList = new ArrayList();
-                            arrayList.add(ue6.M0(2131744980, null));
+                            arrayList.add(ue6.M0(2131744977, null));
                             boolean y2 = DictationAsr.y();
                             if (y2) {
                                 i = 0;
@@ -2433,7 +2433,7 @@ public final class tsc extends View {
         for (int i10 = 0; i10 < i5; i10++) {
             numArr[i10] = Integer.valueOf(i10);
         }
-        Arrays.sort(numArr, new in3(fArr, (byte) 4));
+        Arrays.sort(numArr, new qn3(fArr, (byte) 4));
         float[] copyOf = Arrays.copyOf(fArr, i5 * 3);
         for (int i11 = 0; i11 < i5; i11++) {
             int i12 = i11 * 3;

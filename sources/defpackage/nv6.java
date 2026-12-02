@@ -1320,7 +1320,7 @@ public final class nv6 extends bg0 {
             linearLayout.addView(ub9Var, vxe.k(0.0f, 10.0f, 0.0f, 0.0f, -1, -2));
             alertDialog$Builder.g(ue6.M0(2131751998, null), new wka((byte) 13));
             if (eVar2 != null) {
-                alertDialog$Builder.j(ue6.M0(2131745213, null), new ioa(alertDialog$Builder, (byte) 15));
+                alertDialog$Builder.j(ue6.M0(2131745210, null), new ioa(alertDialog$Builder, (byte) 15));
             }
             eVar.showDialog(hdVar);
         }

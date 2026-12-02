@@ -272,17 +272,17 @@ public final class vfa extends tb9 {
                     return;
                 } else if (i == sessionsActivity3.J) {
                     if (!sessionsActivity3.w) {
-                        li5Var.setText(ue6.M0(2131747483, null));
+                        li5Var.setText(ue6.M0(2131747480, null));
                         return;
                     } else {
-                        li5Var.setText(ue6.M0(2131747480, null));
+                        li5Var.setText(ue6.M0(2131747477, null));
                         return;
                     }
                 } else if (i == sessionsActivity3.F) {
-                    li5Var.setText(ue6.M0(2131748485, null));
+                    li5Var.setText(ue6.M0(2131748482, null));
                     return;
                 } else if (i == sessionsActivity3.T) {
-                    li5Var.setText(ue6.M0(2131743849, null));
+                    li5Var.setText(ue6.M0(2131743846, null));
                     return;
                 } else {
                     return;
@@ -305,14 +305,14 @@ public final class vfa extends tb9 {
                         nqbVar.setText("");
                         return;
                     } else {
-                        nqbVar.setText(ue6.M0(2131745272, null));
+                        nqbVar.setText(ue6.M0(2131745269, null));
                         return;
                     }
                 }
-                nqbVar.setText(ue6.M0(2131743846, null));
+                nqbVar.setText(ue6.M0(2131743843, null));
                 return;
             } else if (i == sessionsActivity4.I) {
-                nqbVar.setText(ue6.M0(2131748484, null));
+                nqbVar.setText(ue6.M0(2131748481, null));
                 return;
             } else if (i == sessionsActivity4.R || i == sessionsActivity4.U || i == sessionsActivity4.P) {
                 nqbVar.setText("");
@@ -329,9 +329,9 @@ public final class vfa extends tb9 {
             xpbVar.g(i9, i9);
             xpbVar.setTag(Integer.valueOf(i9));
             if (!this.d.w) {
-                xpbVar.o(2131232076, ue6.M0(2131743851, null), false);
+                xpbVar.o(2131232076, ue6.M0(2131743848, null), false);
             } else {
-                xpbVar.o(2131232076, ue6.M0(2131743850, null), false);
+                xpbVar.o(2131232076, ue6.M0(2131743847, null), false);
             }
         } else if (i == this.d.Q) {
             int i10 = etb.q6;

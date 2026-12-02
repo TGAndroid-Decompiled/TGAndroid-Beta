@@ -62,7 +62,7 @@ public final class ke8 implements View.OnClickListener {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, photoViewer2.w2, activity);
                         alertDialog$Builder.a.U = ue6.M0(2131751362, "DiscardChanges");
                         alertDialog$Builder.a.S = ue6.M0(2131689472, "AppName");
-                        alertDialog$Builder.j(ue6.M0(2131747548, "OK"), new qe8(photoViewer2));
+                        alertDialog$Builder.j(ue6.M0(2131747545, "OK"), new qe8(photoViewer2));
                         alertDialog$Builder.g(ue6.M0(2131752562, "Cancel"), null);
                         photoViewer2.b2(alertDialog$Builder);
                         return;
@@ -274,9 +274,9 @@ public final class ke8 implements View.OnClickListener {
                 }
                 final kj5 kj5Var2 = new kj5(photoViewer13.E, 3);
                 if (photoViewer13.U0()) {
-                    i2 = 2131748582;
+                    i2 = 2131748579;
                 } else {
-                    i2 = 2131748581;
+                    i2 = 2131748578;
                 }
                 kj5Var2.u(gl.T2(ue6.M0(i2, null)));
                 kj5Var2.setPadding(gl.M(6.0f), 0, gl.M(6.0f), gl.M(6.0f));
@@ -352,7 +352,7 @@ public final class ke8 implements View.OnClickListener {
                             m8bVar.getClass();
                             m8bVar.setOnClickListener(new f29(m8bVar, b62Var, (byte) 25));
                             TextView textView = m8bVar.N;
-                            textView.setText(ue6.M0(2131745393, null));
+                            textView.setText(ue6.M0(2131745390, null));
                             textView.animate().cancel();
                             textView.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(240L).setInterpolator(q53.h).start();
                             ValueAnimator valueAnimator = m8bVar.O;

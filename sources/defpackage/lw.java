@@ -19,9 +19,9 @@ public final class lw extends FrameLayout {
         TextView textView = new TextView(activity);
         this.a = textView;
         if (z) {
-            i = 2131746635;
+            i = 2131746632;
         } else {
-            i = 2131746636;
+            i = 2131746633;
         }
         nf4.v(12.0f, i, 1, textView, null);
         textView.setGravity(17);

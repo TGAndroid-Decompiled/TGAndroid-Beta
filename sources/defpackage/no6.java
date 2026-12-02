@@ -98,7 +98,7 @@ public abstract class no6 extends FrameLayout {
         l.setBackground(f0);
         cub.j(l, f0, null, K, null);
         l.setPadding(gl.M(28.0f), 0, gl.M(28.0f), 0);
-        l.setText(ue6.M0(2131745664, null).toUpperCase());
+        l.setText(ue6.M0(2131745661, null).toUpperCase());
         cub.X(l, i3, null);
         l.setGravity(17);
         frameLayout.addView(l, vxe.d(-2, 44.0f, 5, 0.0f, 0.0f, -8.0f, 0.0f));

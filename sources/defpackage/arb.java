@@ -161,9 +161,9 @@ public final class arb extends FrameLayout {
         RadioButton radioButton = this.c;
         accessibilityNodeInfo.setChecked(radioButton.f);
         if (radioButton.f) {
-            i = 2131747609;
+            i = 2131747606;
         } else {
-            i = 2131747611;
+            i = 2131747608;
         }
         accessibilityNodeInfo.setContentDescription(ue6.M0(i, null));
         StringBuilder sb = new StringBuilder();

@@ -101,10 +101,10 @@ public final class b3d extends sec implements kr7 {
         int i = 0;
         if (!S2) {
             getMessagesController().U2();
-            hdc i2 = hdc.i(17, ue6.M0(2131742482, null));
+            hdc i2 = hdc.i(17, ue6.M0(2131742479, null));
             i2.M(getMessagesController().U2());
             arrayList.add(i2);
-            arrayList.add(hdc.D(ue6.M0(2131742481, null)));
+            arrayList.add(hdc.D(ue6.M0(2131742478, null)));
             arrayList.add(hdc.v(ue6.M0(2131752838, null)));
             arrayList.size();
             m98 m98Var = this.e;
@@ -213,7 +213,7 @@ public final class b3d extends sec implements kr7 {
             arrayList.add(hdc.D(null));
         }
         arrayList.size();
-        arrayList.add(hdc.d(6, 2131232362, ue6.M0(2131745517, null), w0a.a().a));
+        arrayList.add(hdc.d(6, 2131232362, ue6.M0(2131745514, null), w0a.a().a));
         arrayList.add(hdc.D(ue6.M0(2131752815, null)));
         boolean z = r11.a;
     }
@@ -615,10 +615,10 @@ public final class b3d extends sec implements kr7 {
                 presentFragment(nj5Var);
             } else if (i4 == 5) {
                 AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-                String M04 = ue6.M0(2131742485, null);
+                String M04 = ue6.M0(2131742482, null);
                 hd hdVar4 = alertDialog$Builder4.a;
                 hdVar4.S = M04;
-                hdVar4.U = ue6.M0(2131742486, null);
+                hdVar4.U = ue6.M0(2131742483, null);
                 alertDialog$Builder4.j(ue6.M0(2131751555, null), new ed(this) {
                     public final b3d b;
 
@@ -722,7 +722,7 @@ public final class b3d extends sec implements kr7 {
                 String str2 = a3dVar.e;
                 hx5 I = hx5.I((ViewGroup) this.fragmentView, null, a3dVar);
                 I.s = (short) 40;
-                I.b(2131231792, ue6.M0(2131746038, null), new vyc(this, str2, (byte) 8), false);
+                I.b(2131231792, ue6.M0(2131746035, null), new vyc(this, str2, (byte) 8), false);
                 I.c0();
             } else {
                 int i6 = hdcVar.d;
@@ -755,7 +755,7 @@ public final class b3d extends sec implements kr7 {
                             b79Var.setOnClickListener(new zd(i7, view, atomicReference));
                         }
                         AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(getParentActivity());
-                        String M05 = ue6.M0(2131745517, null);
+                        String M05 = ue6.M0(2131745514, null);
                         hd hdVar5 = alertDialog$Builder5.a;
                         hdVar5.S = M05;
                         alertDialog$Builder5.n(linearLayout);
@@ -766,7 +766,7 @@ public final class b3d extends sec implements kr7 {
                 } else if (i6 == 15 || i6 == 16) {
                     boolean S22 = getMessagesController().S2();
                     if (getMessagesController().R2(S22)) {
-                        ij.r0(this, ue6.M0(2131742483, null), ue6.M0(2131742484, null), null);
+                        ij.r0(this, ue6.M0(2131742480, null), ue6.M0(2131742481, null), null);
                         return;
                     }
                     Activity parentActivity = getParentActivity();

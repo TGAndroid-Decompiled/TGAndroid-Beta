@@ -34,7 +34,7 @@ public final class f31 extends b21 implements xsb {
             textView.setBackground(etb.f0((w0 & 16777215) | 419430400, 7, -1));
             this.h = textView.getBackground();
             et2.s(textView, 1, 14.0f);
-            zo8.x(textView, i, atbVar, null, 2131743530);
+            zo8.x(textView, i, atbVar, null, 2131743527);
             textView.setGravity(16);
             if (z2) {
                 f = 34.0f;

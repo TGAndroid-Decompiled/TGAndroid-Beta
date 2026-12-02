@@ -239,7 +239,7 @@ public final class wc8 implements yc8, OnFailureListener, ed, gj, bx4, sk3, jya,
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hi9Var.H0, hi9Var.getContext());
                     alertDialog$Builder.a.S = ue6.M0(2131749730, null);
                     alertDialog$Builder.a.U = ue6.M0(2131749731, null);
-                    m00.u(null, 2131747548, alertDialog$Builder, null);
+                    m00.u(null, 2131747545, alertDialog$Builder, null);
                     return;
                 }
                 if (z) {
@@ -278,7 +278,7 @@ public final class wc8 implements yc8, OnFailureListener, ed, gj, bx4, sk3, jya,
                         AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(hi9Var.getContext());
                         alertDialog$Builder2.a.S = ue6.M0(2131749693, null);
                         alertDialog$Builder2.a.U = gl.T2(ue6.a0(null, null, 2131749694, ue6.x(savedStarGift.can_craft_at, true)));
-                        m00.u(null, 2131747548, alertDialog$Builder2, null);
+                        m00.u(null, 2131747545, alertDialog$Builder2, null);
                         return;
                     }
                 }

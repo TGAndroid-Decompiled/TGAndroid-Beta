@@ -184,7 +184,7 @@ public final class b7 implements TextWatcher {
                 }
                 if (jf1Var.r.length() > 0) {
                     String str4 = "https://" + fg7.s1(jf1.b0(jf1Var)).N2 + "/" + jf1Var.r;
-                    String a0 = ue6.a0("UsernameHelpLink", null, 2131743304, str4);
+                    String a0 = ue6.a0("UsernameHelpLink", null, 2131743301, str4);
                     int indexOf = a0.indexOf(str4);
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(a0);
                     if (indexOf >= 0) {
@@ -239,14 +239,14 @@ public final class b7 implements TextWatcher {
                 if (!isEmpty) {
                     j44 j44Var = w32Var.S;
                     if (j44Var != null) {
-                        j44Var.setText(ue6.M0(2131747888, null));
+                        j44Var.setText(ue6.M0(2131747885, null));
                     }
                 } else {
                     cc9 adapter = w32Var.L.getAdapter();
                     w32 w32Var2 = (w32) this.b;
                     if (adapter != w32Var2.Q) {
                         int c0 = w32.c0(w32Var2);
-                        ((w32) this.b).S.setText(ue6.M0(2131747944, null));
+                        ((w32) this.b).S.setText(ue6.M0(2131747941, null));
                         ((w32) this.b).S.c();
                         w32 w32Var3 = (w32) this.b;
                         w32Var3.L.setAdapter(w32Var3.Q);
@@ -280,7 +280,7 @@ public final class b7 implements TextWatcher {
                 d82 d82Var = g82Var.O;
                 if (!isEmpty2) {
                     if (j44Var2 != null) {
-                        j44Var2.setText(ue6.M0(2131747888, null));
+                        j44Var2.setText(ue6.M0(2131747885, null));
                     }
                 } else if (euVar.getAdapter() != d82Var) {
                     int c02 = g82.c0(g82Var);

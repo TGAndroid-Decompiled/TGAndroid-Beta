@@ -483,7 +483,7 @@ public class j22 extends jy implements kr7, tx0, y94 {
         b.Y(false, false);
         sqa a2 = lqaVar.getMenu().a(-102, 2131232506);
         this.n2 = a2;
-        a2.setContentDescription(ue6.M0(2131745554, null));
+        a2.setContentDescription(ue6.M0(2131745551, null));
         a2.Y(false, false);
         sqa a3 = lqaVar.getMenu().a(-103, 2131231250);
         this.o2 = a3;
@@ -604,9 +604,9 @@ public class j22 extends jy implements kr7, tx0, y94 {
                             kj5 kj5Var2 = new kj5(j22Var.getContext(), 1);
                             j22Var.t2 = kj5Var2;
                             if (!h0) {
-                                i7 = 2131748578;
+                                i7 = 2131748575;
                             } else {
-                                i7 = 2131748579;
+                                i7 = 2131748576;
                             }
                             kj5Var2.u(gl.T2(ue6.M0(i7, null)));
                             j22Var.t2.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
@@ -628,7 +628,7 @@ public class j22 extends jy implements kr7, tx0, y94 {
             this.u2 = r7Var3;
             r7Var3.setLongClickEnabled(false);
             r7Var3.setIcon(2131232506);
-            r7Var3.setContentDescription(ue6.M0(2131745554, null));
+            r7Var3.setContentDescription(ue6.M0(2131745551, null));
             r7Var3.setVisibility(4);
             r7Var3.setAlpha(0.0f);
             r7Var3.setTranslationX(-gl.M(42.0f));
@@ -650,7 +650,7 @@ public class j22 extends jy implements kr7, tx0, y94 {
         ytb M6 = cub.M(i6);
         r7Var4.setBackground(f04);
         cub.j(r7Var4, f04, null, M6, atbVar);
-        r7Var4.e(1, 2131232052, ue6.M0(2131744524, null)).setOnClickListener(new View.OnClickListener(this) {
+        r7Var4.e(1, 2131232052, ue6.M0(2131744521, null)).setOnClickListener(new View.OnClickListener(this) {
             public final j22 b;
 
             {
@@ -938,9 +938,9 @@ public class j22 extends jy implements kr7, tx0, y94 {
                             kj5 kj5Var2 = new kj5(j22Var.getContext(), 1);
                             j22Var.t2 = kj5Var2;
                             if (!h0) {
-                                i7 = 2131748578;
+                                i7 = 2131748575;
                             } else {
-                                i7 = 2131748579;
+                                i7 = 2131748576;
                             }
                             kj5Var2.u(gl.T2(ue6.M0(i7, null)));
                             j22Var.t2.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
@@ -1055,9 +1055,9 @@ public class j22 extends jy implements kr7, tx0, y94 {
                             kj5 kj5Var2 = new kj5(j22Var.getContext(), 1);
                             j22Var.t2 = kj5Var2;
                             if (!h0) {
-                                i72 = 2131748578;
+                                i72 = 2131748575;
                             } else {
-                                i72 = 2131748579;
+                                i72 = 2131748576;
                             }
                             kj5Var2.u(gl.T2(ue6.M0(i72, null)));
                             j22Var.t2.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
@@ -1393,9 +1393,9 @@ public class j22 extends jy implements kr7, tx0, y94 {
                             kj5 kj5Var2 = new kj5(j22Var.getContext(), 1);
                             j22Var.t2 = kj5Var2;
                             if (!h0) {
-                                i72 = 2131748578;
+                                i72 = 2131748575;
                             } else {
-                                i72 = 2131748579;
+                                i72 = 2131748576;
                             }
                             kj5Var2.u(gl.T2(ue6.M0(i72, null)));
                             j22Var.t2.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
@@ -1669,9 +1669,9 @@ public class j22 extends jy implements kr7, tx0, y94 {
                             kj5 kj5Var2 = new kj5(j22Var.getContext(), 1);
                             j22Var.t2 = kj5Var2;
                             if (!h0) {
-                                i72 = 2131748578;
+                                i72 = 2131748575;
                             } else {
-                                i72 = 2131748579;
+                                i72 = 2131748576;
                             }
                             kj5Var2.u(gl.T2(ue6.M0(i72, null)));
                             j22Var.t2.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
@@ -1965,7 +1965,7 @@ public class j22 extends jy implements kr7, tx0, y94 {
             a0 = ue6.a0("BotRemoveInlineFromMenu", null, 2131752973, r);
         }
         hdVar.U = gl.T2(a0);
-        alertDialog$Builder.j(ue6.M0(2131747548, "OK"), new he(this, tL_attachMenuBot, user, (byte) 20));
+        alertDialog$Builder.j(ue6.M0(2131747545, "OK"), new he(this, tL_attachMenuBot, user, (byte) 20));
         zo8.y("Cancel", 2131752562, alertDialog$Builder, null);
     }
 

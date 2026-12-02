@@ -46,7 +46,7 @@ public final class os8 extends e implements kr7 {
         } else {
             z = false;
         }
-        K.l(0, ue6.M0(2131743556, null), new yr8(this, l, (byte) 3), z);
+        K.l(0, ue6.M0(2131743553, null), new yr8(this, l, (byte) 3), z);
         if (!z3) {
             z2 = true;
         } else {
@@ -55,7 +55,7 @@ public final class os8 extends e implements kr7 {
         if (!z3) {
             i = 2131232423;
         }
-        K.m(i, new wj6(this, l), ue6.M0(2131746038, null), z2, true);
+        K.m(i, new wj6(this, l), ue6.M0(2131746035, null), z2, true);
         K.d0 = 190;
         K.c0();
     }
@@ -146,7 +146,7 @@ public final class os8 extends e implements kr7 {
         } else if (z) {
             lqaVar.setTitle(ue6.M0(2131750686, null));
         } else {
-            lqaVar.setTitle(ue6.M0(2131748036, null));
+            lqaVar.setTitle(ue6.M0(2131748033, null));
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new ms8(this, (byte) 0));
         FrameLayout frameLayout = new FrameLayout(context);
@@ -154,9 +154,9 @@ public final class os8 extends e implements kr7 {
         j44 j44Var = new j44(context, null);
         this.d = j44Var;
         if (z) {
-            j44Var.setText(ue6.M0(2131747960, null));
+            j44Var.setText(ue6.M0(2131747957, null));
         } else {
-            j44Var.setText(ue6.M0(2131747944, null));
+            j44Var.setText(ue6.M0(2131747941, null));
         }
         ub9 ub9Var = new ub9(context, null);
         this.a = ub9Var;

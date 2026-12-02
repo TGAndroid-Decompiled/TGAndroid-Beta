@@ -1383,7 +1383,7 @@ public class ConnectionsManager extends bg0 {
             requestDelegateTimestamp.run(tLObject, tL_error, j);
         } else if (tLObject instanceof TLRPC.Updates) {
             CountDownLatch countDownLatch = KeepAliveJob.a;
-            Utilities.e.c(new on3((byte) 18));
+            Utilities.e.c(new nn3((byte) 18));
             fg7.s1(k5.a(this.currentAccount).a).Y3((TLRPC.Updates) tLObject, false);
         }
         if (tLObject != null) {
@@ -1602,7 +1602,7 @@ public class ConnectionsManager extends bg0 {
 
     public static void onInternalPushReceived(int i) {
         CountDownLatch countDownLatch = KeepAliveJob.a;
-        Utilities.e.c(new on3((byte) 19));
+        Utilities.e.c(new nn3((byte) 19));
     }
 
     public static void onLogout(int i) {
@@ -1687,7 +1687,7 @@ public class ConnectionsManager extends bg0 {
                     zd4.b("java received " + TLdeserialize);
                 }
                 CountDownLatch countDownLatch = KeepAliveJob.a;
-                Utilities.e.c(new on3((byte) 18));
+                Utilities.e.c(new nn3((byte) 18));
                 Utilities.d.c(new me(i, TLdeserialize, (byte) 1));
             } else if (r11.a) {
                 zd4.b(String.format("java received unknown constructor 0x%x", Integer.valueOf(readInt32)));

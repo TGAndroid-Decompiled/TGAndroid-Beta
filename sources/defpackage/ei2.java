@@ -126,8 +126,8 @@ public final class ei2 extends sec {
         a.N();
         a.E0 = new b20(this, (byte) 6);
         this.r = a;
-        a.setSearchFieldHint(ue6.M0(2131745554, null));
-        this.r.setContentDescription(ue6.M0(2131745554, null));
+        a.setSearchFieldHint(ue6.M0(2131745551, null));
+        this.r.setContentDescription(ue6.M0(2131745551, null));
         this.r.setVisibility(8);
         setHasOwnBackground(true);
         super.createView(context);

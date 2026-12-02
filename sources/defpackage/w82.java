@@ -505,7 +505,7 @@ public final class w82 extends x12 implements kr7 {
         in9 in9Var = this.K;
         if (action == 0 && keyEvent.getKeyCode() == 47 && keyEvent.isCtrlPressed()) {
             if ((this.d.k1 instanceof ov1) && in9Var.s2() && l0()) {
-                et2.u(null, 2131745720, new p31(this.L, this.c), 2131623990, 36);
+                et2.u(null, 2131745717, new p31(this.L, this.c), 2131623990, 36);
                 return true;
             }
         } else if (!in9Var.j3(keyEvent)) {
@@ -584,7 +584,7 @@ public final class w82 extends x12 implements kr7 {
                 }
             }
         });
-        alertDialog$Builder.j(ue6.M0(2131745664, null), new ed(this) {
+        alertDialog$Builder.j(ue6.M0(2131745661, null), new ed(this) {
             public final w82 b;
 
             {

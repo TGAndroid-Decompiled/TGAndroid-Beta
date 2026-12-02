@@ -57,9 +57,9 @@ public final class sja extends FrameLayout {
     public void setAsNewBotForumTopic(boolean z) {
         int i;
         if (z) {
-            i = 2131745153;
+            i = 2131745150;
         } else {
-            i = 2131745152;
+            i = 2131745149;
         }
         this.c.setText(ue6.M0(i, null));
         ne0 ne0Var = this.a;

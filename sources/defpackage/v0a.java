@@ -146,13 +146,13 @@ public final class v0a extends FrameLayout implements kr7 {
                     if (!this.H.hasStoryViewer()) {
                         p31 b0 = p31.b0(this.H);
                         if (z) {
-                            i = 2131743447;
+                            i = 2131743444;
                         } else {
                             i = 2131751305;
                         }
                         String M0 = ue6.M0(i, null);
                         if (z) {
-                            i2 = 2131743446;
+                            i2 = 2131743443;
                         } else {
                             i2 = 2131751304;
                         }
@@ -219,7 +219,7 @@ public final class v0a extends FrameLayout implements kr7 {
         e(this.h, this.n, z);
         if (this.r == 0) {
             this.a.e(false, false);
-            this.a.d.setText(ue6.M0(2131745526, null));
+            this.a.d.setText(ue6.M0(2131745523, null));
             this.a.e.setVisibility(8);
         }
         this.a.setStickerType(9);

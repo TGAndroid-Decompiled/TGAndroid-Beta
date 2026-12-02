@@ -53,7 +53,7 @@ public final class zn8 extends e {
 
     public final String a0() {
         int f = getMessagesController().l4.R1.f();
-        return ue6.a0(null, null, 2131746792, bc.J0(f), String.valueOf(((int) (((((float) this.r) * (f / 1000.0f)) / 1000.0d) * getMessagesController().l4.B3.i)) / 100.0d));
+        return ue6.a0(null, null, 2131746789, bc.J0(f), String.valueOf(((int) (((((float) this.r) * (f / 1000.0f)) / 1000.0d) * getMessagesController().l4.B3.i)) / 100.0d));
     }
 
     public final boolean b0() {
@@ -90,9 +90,9 @@ public final class zn8 extends e {
     @Override
     public final View createView(Context context) {
         this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(ue6.M0(2131746813, null));
+        this.simpleActionBar.setTitle(ue6.M0(2131746810, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new dv5(this, (byte) 25));
-        this.e = this.simpleActionBar.C(1, ue6.M0(2131745664, null), null, null);
+        this.e = this.simpleActionBar.C(1, ue6.M0(2131745661, null), null, null);
         Z(false);
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
@@ -195,10 +195,10 @@ public final class zn8 extends e {
         if (b0()) {
             if (z) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = ue6.M0(2131743480, null);
+                String M0 = ue6.M0(2131743477, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                hdVar.U = ue6.M0(2131748216, null);
+                hdVar.U = ue6.M0(2131748213, null);
                 alertDialog$Builder.j(ue6.M0(2131754201, null), new yn8(this, (byte) 0));
                 alertDialog$Builder.g(ue6.M0(2131751363, null), new yn8(this, (byte) 1));
                 showDialog(hdVar);

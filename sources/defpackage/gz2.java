@@ -22,7 +22,7 @@ public final class gz2 extends Drawable {
         TextPaint textPaint = new TextPaint(1);
         this.b = textPaint;
         this.f = new Paint(1);
-        String M0 = ue6.M0(2131743116, null);
+        String M0 = ue6.M0(2131743113, null);
         this.c = M0;
         this.d = new RectF();
         textPaint.setTextSize(gl.M(11.0f));

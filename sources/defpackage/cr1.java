@@ -395,7 +395,7 @@ public final class cr1 extends d6 {
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.S = M0;
                         hdVar.U = ue6.M0(2131752681, null);
-                        alertDialog$Builder.j(ue6.M0(2131746038, null), new fe1(this, (byte) 8));
+                        alertDialog$Builder.j(ue6.M0(2131746035, null), new fe1(this, (byte) 8));
                         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                         ov1Var.showDialog(hdVar);
                         TextView textView2 = (TextView) hdVar.c(-1);

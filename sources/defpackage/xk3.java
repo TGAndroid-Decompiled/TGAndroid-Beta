@@ -2,7 +2,6 @@ package defpackage;
 
 import android.content.Context;
 import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
 public final class xk3 extends FrameLayout {
     public static final int M = 0;
     public ya9 E;
@@ -43,7 +42,7 @@ public final class xk3 extends FrameLayout {
     }
 
     public final void b(boolean z) {
-        if (!((e) this.L).isPaused) {
+        if (!yk3.V0(this.L)) {
             yi3 yi3Var = this.K;
             if (z) {
                 gl.r(yi3Var);
@@ -75,14 +74,14 @@ public final class xk3 extends FrameLayout {
             if (yk3Var.j3 && (xk3Var = yk3Var.f0[0]) == this) {
                 yk3Var.A0.j(Math.abs(xk3Var.getTranslationX()) / yk3Var.f0[0].getMeasuredWidth(), yk3Var.f0[1].h);
             }
-            ((e) yk3Var).glassEngine.g();
+            yk3.a0(yk3Var).g();
         }
     }
 
     @Override
     public void setTranslationY(float f) {
         if (getTranslationY() != f) {
-            ((e) this.L).glassEngine.g();
+            yk3.Z(this.L).g();
         }
         super.setTranslationY(f);
     }

@@ -276,7 +276,7 @@ public class l49 extends e {
             this.d.setScanHidden(true);
             d49 d49Var = new d49(getParentActivity(), rectF, rectF2, new xm8(this, (byte) 4));
             this.G = d49Var;
-            d49Var.setButtonLabel(ue6.M0(2131746187, null));
+            d49Var.setButtonLabel(ue6.M0(2131746184, null));
             d49 d49Var2 = this.G;
             d49Var2.setOnGallery(new b49(this, d49Var2, (byte) 3));
             this.f.addView(this.G, vxe.c(-1.0f, -1));
@@ -752,8 +752,8 @@ public class l49 extends e {
                 return;
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            alertDialog$Builder.a.U = gl.T2(ue6.M0(2131746220, null));
-            alertDialog$Builder.j(ue6.M0(2131747017, null), new e49(this));
+            alertDialog$Builder.a.U = gl.T2(ue6.M0(2131746217, null));
+            alertDialog$Builder.j(ue6.M0(2131747014, null), new e49(this));
             alertDialog$Builder.g(ue6.M0(2131751729, null), null);
             int i2 = etb.L5;
             alertDialog$Builder.l(2131624119, 72, etb.w0(null, i2, false), null);

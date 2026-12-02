@@ -235,7 +235,7 @@ public final class dl3 implements vhc {
                     vq0.a(LaunchActivity.S(), i3, user);
                     return;
                 } else {
-                    psb.y(null, 2131747855, i96.d(), null);
+                    psb.y(null, 2131747852, i96.d(), null);
                     return;
                 }
             case 23:

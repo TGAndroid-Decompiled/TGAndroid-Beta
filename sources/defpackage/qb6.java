@@ -142,13 +142,13 @@ public final class qb6 extends n3a {
         switch (this.d) {
             case 0:
                 super.onPopulateAccessibilityEvent(view, accessibilityEvent);
-                StringBuilder sb = new StringBuilder(ue6.M0(2131748614, null));
+                StringBuilder sb = new StringBuilder(ue6.M0(2131748611, null));
                 sb.append(", ");
                 int c = mb6.c();
                 if (c <= 0) {
-                    sb.append(ue6.M0(2131748622, null));
+                    sb.append(ue6.M0(2131748619, null));
                 } else if (c >= 100) {
-                    sb.append(ue6.M0(2131748621, null));
+                    sb.append(ue6.M0(2131748618, null));
                 } else {
                     sb.append(ue6.a0(null, null, 2131754844, Integer.valueOf(Math.round(c))));
                 }

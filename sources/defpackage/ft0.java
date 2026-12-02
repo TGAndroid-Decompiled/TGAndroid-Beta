@@ -161,10 +161,10 @@ public final class ft0 implements View.OnFocusChangeListener {
             case 19:
                 nqb nqbVar = ((cwb) obj).d;
                 if (z) {
-                    nqbVar.setText(gl.T2(ue6.M0(2131743827, null)));
+                    nqbVar.setText(gl.T2(ue6.M0(2131743824, null)));
                     return;
                 } else {
-                    nqbVar.setText(gl.T2(ue6.M0(2131743828, null)));
+                    nqbVar.setText(gl.T2(ue6.M0(2131743825, null)));
                     return;
                 }
             case 20:

@@ -165,7 +165,7 @@ public final class f96 implements Runnable {
                     int i9 = zi6Var.F;
                     if (i9 != 4 && i9 != 3 && i9 != 11) {
                         if (i9 == 2) {
-                            yj6Var.setText(ue6.a0(null, null, 2131745014, Integer.valueOf(i7), Integer.valueOf(i8)));
+                            yj6Var.setText(ue6.a0(null, null, 2131745011, Integer.valueOf(i7), Integer.valueOf(i8)));
                             return;
                         }
                         return;
@@ -179,13 +179,13 @@ public final class f96 implements Runnable {
                     yj6Var.setTextSize(1, 15.0f);
                     int i11 = zi6Var.F;
                     if (i11 == 4) {
-                        yj6Var.setText(ue6.M0(2131745894, null));
+                        yj6Var.setText(ue6.M0(2131745891, null));
                     } else if (i11 == 15) {
                         yj6Var.setText(ue6.M0(2131751404, null));
                     } else if (i11 != 11 && i11 != 3) {
-                        yj6Var.setText(gl.F2(ue6.M0(2131745895, null), true, 0.0f, 0.0f));
+                        yj6Var.setText(gl.F2(ue6.M0(2131745892, null), true, 0.0f, 0.0f));
                     } else {
-                        yj6Var.setText(ue6.M0(2131745893, null));
+                        yj6Var.setText(ue6.M0(2131745890, null));
                     }
                     int i12 = etb.P9;
                     cub.X(yj6Var, i12, null);
@@ -226,10 +226,10 @@ public final class f96 implements Runnable {
                     int i18 = ak6Var2.j0;
                     if (i18 != 4 && i18 != 3 && i18 != 11) {
                         if (ak6Var2.i0 == 2 && (i18 == 2 || i18 == 17 || i18 == 16)) {
-                            yj6Var3.setText(ue6.a0("ResendSmsAvailableIn", null, 2131745836, Integer.valueOf(i16), Integer.valueOf(i17)));
+                            yj6Var3.setText(ue6.a0("ResendSmsAvailableIn", null, 2131745833, Integer.valueOf(i16), Integer.valueOf(i17)));
                             return;
                         } else if (i18 == 2 || i18 == 17 || i18 == 16) {
-                            yj6Var3.setText(ue6.a0("SmsAvailableIn", null, 2131745015, Integer.valueOf(i16), Integer.valueOf(i17)));
+                            yj6Var3.setText(ue6.a0("SmsAvailableIn", null, 2131745012, Integer.valueOf(i16), Integer.valueOf(i17)));
                             return;
                         } else {
                             return;
@@ -242,11 +242,11 @@ public final class f96 implements Runnable {
                 int i19 = ak6Var2.j0;
                 if (i19 == 3 || i19 == 4 || i19 == 2 || i19 == 17 || i19 == 16 || i19 == 11) {
                     if (i19 == 4) {
-                        yj6Var3.setText(ue6.M0(2131745894, "RequestCallButton"));
+                        yj6Var3.setText(ue6.M0(2131745891, "RequestCallButton"));
                     } else if (i19 != 11 && i19 != 3) {
-                        yj6Var3.setText(ue6.M0(2131745892, "RequestSmsButton"));
+                        yj6Var3.setText(ue6.M0(2131745889, "RequestSmsButton"));
                     } else {
-                        yj6Var3.setText(ue6.M0(2131745893, null));
+                        yj6Var3.setText(ue6.M0(2131745890, null));
                     }
                     int i20 = etb.P9;
                     cub.X(yj6Var3, i20, null);

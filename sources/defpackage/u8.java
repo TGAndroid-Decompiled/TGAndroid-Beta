@@ -279,8 +279,8 @@ public final class u8 extends e {
                                     }
                                 }
                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(u8Var.getParentActivity());
-                                alertDialog$Builder.a.S = ue6.M0(2131747004, null);
-                                alertDialog$Builder.a.U = ue6.M0(2131747006, null);
+                                alertDialog$Builder.a.S = ue6.M0(2131747001, null);
+                                alertDialog$Builder.a.U = ue6.M0(2131747003, null);
                                 alertDialog$Builder.j(ue6.M0(2131752525, null), new o8(u8Var, (byte) 1));
                                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                                 u8Var.showDialog(alertDialog$Builder.a);
@@ -358,8 +358,8 @@ public final class u8 extends e {
                                                     }
                                                 }
                                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(u8Var.getParentActivity());
-                                                alertDialog$Builder.a.S = ue6.M0(2131747004, null);
-                                                alertDialog$Builder.a.U = ue6.M0(2131747006, null);
+                                                alertDialog$Builder.a.S = ue6.M0(2131747001, null);
+                                                alertDialog$Builder.a.U = ue6.M0(2131747003, null);
                                                 alertDialog$Builder.j(ue6.M0(2131752525, null), new o8(u8Var, (byte) 1));
                                                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                                                 u8Var.showDialog(alertDialog$Builder.a);
@@ -389,7 +389,7 @@ public final class u8 extends e {
                                 }
                             }
                         });
-                        this.e.setText(ue6.M0(2131747374, null));
+                        this.e.setText(ue6.M0(2131747371, null));
                         this.f.setText(ue6.M0(2131752515, null));
                         this.c.setText(ue6.M0(2131751112, null));
                         this.a.d();
@@ -449,8 +449,8 @@ public final class u8 extends e {
                                             }
                                         }
                                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(u8Var.getParentActivity());
-                                        alertDialog$Builder.a.S = ue6.M0(2131747004, null);
-                                        alertDialog$Builder.a.U = ue6.M0(2131747006, null);
+                                        alertDialog$Builder.a.S = ue6.M0(2131747001, null);
+                                        alertDialog$Builder.a.U = ue6.M0(2131747003, null);
                                         alertDialog$Builder.j(ue6.M0(2131752525, null), new o8(u8Var, (byte) 1));
                                         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                                         u8Var.showDialog(alertDialog$Builder.a);
@@ -486,7 +486,7 @@ public final class u8 extends e {
                     X1 = userConfig.f();
                 }
                 if (X1 != null) {
-                    this.d.setText(ue6.a0("PhoneNumberKeepButton", null, 2131747001, psb.l(new StringBuilder("+"), X1.phone, pb8.f())));
+                    this.d.setText(ue6.a0("PhoneNumberKeepButton", null, 2131746998, psb.l(new StringBuilder("+"), X1.phone, pb8.f())));
                 }
                 this.d.setOnClickListener(new View.OnClickListener(this) {
                     public final u8 b;
@@ -529,8 +529,8 @@ public final class u8 extends e {
                                             }
                                         }
                                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(u8Var.getParentActivity());
-                                        alertDialog$Builder.a.S = ue6.M0(2131747004, null);
-                                        alertDialog$Builder.a.U = ue6.M0(2131747006, null);
+                                        alertDialog$Builder.a.S = ue6.M0(2131747001, null);
+                                        alertDialog$Builder.a.U = ue6.M0(2131747003, null);
                                         alertDialog$Builder.j(ue6.M0(2131752525, null), new o8(u8Var, (byte) 1));
                                         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                                         u8Var.showDialog(alertDialog$Builder.a);
@@ -560,9 +560,9 @@ public final class u8 extends e {
                         }
                     }
                 });
-                this.e.setText(ue6.M0(2131747005, null));
-                this.f.setText(gl.T2(ue6.M0(2131747002, null)));
-                this.c.setText(ue6.M0(2131747005, null));
+                this.e.setText(ue6.M0(2131747002, null));
+                this.f.setText(gl.T2(ue6.M0(2131746999, null)));
+                this.c.setText(ue6.M0(2131747002, null));
                 this.a.d();
                 this.x = true;
             }
@@ -661,8 +661,8 @@ public final class u8 extends e {
                 return;
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            alertDialog$Builder.a.U = gl.T2(ue6.M0(2131746220, null));
-            alertDialog$Builder.j(ue6.M0(2131747017, null), new o8(this, (byte) 0));
+            alertDialog$Builder.a.U = gl.T2(ue6.M0(2131746217, null));
+            alertDialog$Builder.j(ue6.M0(2131747014, null), new o8(this, (byte) 0));
             alertDialog$Builder.g(ue6.M0(2131751729, null), null);
             int i2 = etb.L5;
             alertDialog$Builder.l(2131624119, 72, etb.w0(null, i2, false), null);

@@ -209,9 +209,9 @@ public final class gt0 implements Runnable {
                     }
                 };
                 if (!z6) {
-                    T2 = gl.T2(ue6.a0(null, null, 2131744405, pw2.m(10, str3, null)));
+                    T2 = gl.T2(ue6.a0(null, null, 2131744402, pw2.m(10, str3, null)));
                 } else {
-                    T2 = gl.T2(ue6.a0(null, null, 2131744406, pw2.m(10, str3, null)));
+                    T2 = gl.T2(ue6.a0(null, null, 2131744403, pw2.m(10, str3, null)));
                 }
                 h31 V = new p31(ya8Var.T0, ya8Var.r0).V(Arrays.asList(tLObject3), T2, null, t07Var);
                 V.a = 2;
@@ -277,9 +277,9 @@ public final class gt0 implements Runnable {
                         e Q = LaunchActivity.Q();
                         if (z10 && Q != null) {
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, atbVar, Q.getContext());
-                            alertDialog$Builder.a.S = ue6.M0(2131748572, null);
-                            alertDialog$Builder.a.U = ue6.M0(2131748573, null);
-                            m00.u(null, 2131747548, alertDialog$Builder, null);
+                            alertDialog$Builder.a.S = ue6.M0(2131748569, null);
+                            alertDialog$Builder.a.U = ue6.M0(2131748570, null);
+                            m00.u(null, 2131747545, alertDialog$Builder, null);
                         }
                         vhcVar2.a(Boolean.FALSE);
                         return;

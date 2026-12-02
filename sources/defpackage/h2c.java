@@ -123,13 +123,13 @@ public final class h2c extends e {
         this.H = this.arguments.getInt("type", 0);
         this.actionBar.setBackButtonImage(2131231246);
         this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setTitle(ue6.M0(2131748724, null));
+        this.actionBar.setTitle(ue6.M0(2131748721, null));
         this.actionBar.setActionBarMenuOnItemClick(new ms8(this, (byte) 21));
         r7 a = this.actionBar.x().a(0, 2131232506);
         a.N();
         a.I = new c2c(this);
-        a.setContentDescription(ue6.M0(2131745554, null));
-        a.setSearchFieldHint(ue6.M0(2131745554, null));
+        a.setContentDescription(ue6.M0(2131745551, null));
+        a.setSearchFieldHint(ue6.M0(2131745551, null));
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
         ub9 ub9Var = new ub9(context, null);
@@ -159,7 +159,7 @@ public final class h2c extends e {
         j44 j44Var = new j44(context, null);
         this.r = j44Var;
         j44Var.setShowAtCenter(true);
-        this.r.setText(ue6.M0(2131747888, null));
+        this.r.setText(ue6.M0(2131747885, null));
         this.r.c();
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         this.G = radialProgressView;

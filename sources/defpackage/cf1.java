@@ -105,7 +105,7 @@ public final class cf1 extends tb9 {
             if (j != 0) {
                 i3 = 2131752910;
             } else {
-                i3 = 2131743286;
+                i3 = 2131743283;
             }
             nqbVar.setText(ue6.M0(i3, null));
             return;
@@ -115,10 +115,10 @@ public final class cf1 extends tb9 {
             if (j != 0) {
                 i2 = 2131752958;
             } else {
-                i2 = 2131745216;
+                i2 = 2131745213;
             }
         } else {
-            i2 = 2131743287;
+            i2 = 2131743284;
         }
         li5Var.setText(ue6.M0(i2, null));
     }

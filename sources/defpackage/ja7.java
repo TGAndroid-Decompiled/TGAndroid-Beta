@@ -215,7 +215,7 @@ public final class ja7 implements Runnable {
                 ((v48) obj).a.finishFragment();
                 return;
             default:
-                ij.u0(((a58) obj).e.getParentActivity(), ue6.M0(2131743465, null), true);
+                ij.u0(((a58) obj).e.getParentActivity(), ue6.M0(2131743462, null), true);
                 return;
         }
     }

@@ -31,14 +31,14 @@ public final class j88 extends FrameLayout implements xsb {
             if (z2) {
                 i2 = 2131752270;
             } else {
-                i2 = 2131743375;
+                i2 = 2131743372;
             }
             textView.setText(ue6.M0(i2, null));
         } else {
             if (z2) {
                 i = 2131752283;
             } else {
-                i = 2131743378;
+                i = 2131743375;
             }
             textView.setText(ue6.M0(i, null));
         }
@@ -108,7 +108,7 @@ public final class j88 extends FrameLayout implements xsb {
             if (k88Var.q0.a) {
                 i = 2131752269;
             } else {
-                i = 2131743374;
+                i = 2131743371;
             }
             this.b = new upb(ue6.M0(i, null), 16.0f, null);
         }

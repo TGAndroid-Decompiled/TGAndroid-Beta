@@ -148,7 +148,7 @@ public final class rt6 implements Runnable {
                 TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession3.manifest;
                 if (tonconnectmanifest != null) {
                     str = null;
-                    textView.setText(ue6.V(null, null, 2131742801, tonconnectmanifest.name));
+                    textView.setText(ue6.V(null, null, 2131742798, tonconnectmanifest.name));
                     TLRPC.WebDocument webDocument = tonconnectsession3.manifest.icon;
                     if (webDocument != null) {
                         ne0Var.q(iq5.p(c3d.c(webDocument)), "76_76", null, tonconnectsession3.manifest);
@@ -158,22 +158,22 @@ public final class rt6 implements Runnable {
                 }
                 Integer num = tonconnectsession3.manifest_error;
                 if (num != null) {
-                    textView2.setText(ue6.a0(str, str, 2131742564, num));
+                    textView2.setText(ue6.a0(str, str, 2131742561, num));
                     return;
                 } else if (!z2) {
                     if (!tonconnectsession3.closed && !tonconnectsession3.closing) {
-                        i2 = 2131748525;
+                        i2 = 2131748522;
                     } else {
-                        i2 = 2131742554;
+                        i2 = 2131742551;
                     }
                     textView2.setText(ue6.M0(i2, str));
                     return;
                 } else {
                     x75Var.getClass();
                     if (x75.w(s75Var)) {
-                        i = 2131742802;
+                        i = 2131742799;
                     } else {
-                        i = 2131742804;
+                        i = 2131742801;
                     }
                     textView2.setText(ue6.M0(i, str));
                     return;

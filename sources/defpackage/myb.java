@@ -51,7 +51,7 @@ public final class myb implements View.OnClickListener {
                 return;
             }
             if (wja.Y0 > 0 && ov1Var.m1.getKeyboardHeight() < gl.M(20.0f)) {
-                h31 t = new p31(a21.a(qybVar.getContext()), qybVar.a).t(gl.T2(ue6.M0(2131748234, null)), null);
+                h31 t = new p31(a21.a(qybVar.getContext()), qybVar.a).t(gl.T2(ue6.M0(2131748231, null)), null);
                 ov1Var.C1 = t;
                 t.j = 4000;
                 t.j();

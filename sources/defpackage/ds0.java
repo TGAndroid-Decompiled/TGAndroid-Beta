@@ -221,12 +221,12 @@ public final class ds0 extends FrameLayout implements o6d, yl5 {
             cs0 cs0Var2 = zr0Var.a;
             TLRPC.User X1 = cs0Var2.getMessagesController().X1(Long.valueOf(cs0Var2.a));
             if (X1 != null && X1.bot_has_main_app) {
-                M0 = ue6.M0(2131746425, null);
+                M0 = ue6.M0(2131746422, null);
             } else {
                 M0 = ue6.M0(2131752985, null);
             }
         } else {
-            M0 = ue6.M0(2131744562, null);
+            M0 = ue6.M0(2131744559, null);
         }
         this.r.i(M0, false, true);
     }

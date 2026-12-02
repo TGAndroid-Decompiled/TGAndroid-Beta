@@ -93,7 +93,7 @@ public final class o24 extends FrameLayout implements xsb, kr7 {
         this.n = textView3;
         textView3.setTextSize(1, 14.0f);
         textView3.setTypeface(gl.o());
-        textView3.setText(ue6.M0(2131744502, null));
+        textView3.setText(ue6.M0(2131744499, null));
         cub.X(textView3, etb.Ii, atbVar);
         textView3.setBackground(wsb.d(0, w34Var.y(i3) & 452984831, 16.0f));
         textView3.setPadding(gl.M(12.0f), 0, gl.M(12.0f), 0);
@@ -104,7 +104,7 @@ public final class o24 extends FrameLayout implements xsb, kr7 {
         fp8 fp8Var = new fp8(gl.M(16.0f), atbVar, context, false);
         this.r = fp8Var;
         fp8Var.setIcon(2131624312);
-        fp8Var.b(ue6.M0(2131743521, null), new n24(this, (byte) 4), false);
+        fp8Var.b(ue6.M0(2131743518, null), new n24(this, (byte) 4), false);
         try {
             ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) fp8Var.getIconView().getLayoutParams();
             marginLayoutParams.leftMargin = gl.M(1.0f);

@@ -175,8 +175,8 @@ public final class p52 extends x12 implements xsb, kr7 {
         a.E0 = new b20(this, (byte) 3);
         this.N = a;
         a.setVisibility(8);
-        a.setSearchFieldHint(ue6.M0(2131745554, null));
-        a.setContentDescription(ue6.M0(2131745554, null));
+        a.setSearchFieldHint(ue6.M0(2131745551, null));
+        a.setContentDescription(ue6.M0(2131745551, null));
         EditTextBoldCursor searchField = a.getSearchField();
         int i2 = etb.j5;
         cub.X(searchField, i2, atbVar);
@@ -196,8 +196,8 @@ public final class p52 extends x12 implements xsb, kr7 {
         r7Var.setSubMenuOpenSide(2);
         r7Var.setAdditionalXOffset(gl.M(10.0f));
         r7Var.setAdditionalYOffset(-gl.M(10.0f));
-        r7Var.d(2, 2131232221, null, ue6.M0(2131748436, null), true, false, atbVar);
-        r7Var.d(3, 2131232357, null, ue6.M0(2131745666, null), true, false, atbVar);
+        r7Var.d(2, 2131232221, null, ue6.M0(2131748433, null), true, false, atbVar);
+        r7Var.d(3, 2131232357, null, ue6.M0(2131745663, null), true, false, atbVar);
         r7Var.d(4, 2131232192, null, ue6.M0(2131749021, null), true, false, atbVar);
         r7Var.setContentDescription(ue6.M0(2131754834, null));
         int M2 = gl.M(40.0f);
@@ -253,7 +253,7 @@ public final class p52 extends x12 implements xsb, kr7 {
         cub.X(textView, i6, atbVar);
         textView.setGravity(17);
         textView.setTypeface(gl.o());
-        et2.q(17.0f, 1, 2131747900, textView, null);
+        et2.q(17.0f, 1, 2131747897, textView, null);
         TextView m = zo8.m(linearLayout, textView, vxe.t(-2, -2, 17, 0, 11, 0, 0), context);
         this.M = m;
         cub.X(m, i6, atbVar);
@@ -538,7 +538,7 @@ public final class p52 extends x12 implements xsb, kr7 {
     @Override
     public final void T(x12 x12Var) {
         long j;
-        setHeaderTitle(ue6.M0(2131745174, null));
+        setHeaderTitle(ue6.M0(2131745171, null));
         if (((rt) ((dn2) this.W).b).getParent() == null) {
             FrameLayout.LayoutParams e = vxe.e(-1, gl.M(10.0f) + this.H0, 51);
             yc ycVar = this.e0;

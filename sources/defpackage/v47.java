@@ -404,13 +404,13 @@ public final class v47 extends tb9 implements kr7 {
                 if (!sharedPreferences.getBoolean("inlinegeo_" + this.x0.id, false) && (ov1Var = this.H0) != null && ov1Var.getParentActivity() != null) {
                     TLRPC.User user2 = this.x0;
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.H0.getParentActivity());
-                    String M0 = ue6.M0(2131745141, null);
+                    String M0 = ue6.M0(2131745138, null);
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.S = M0;
-                    hdVar.U = ue6.M0(2131745142, null);
+                    hdVar.U = ue6.M0(2131745139, null);
                     boolean[] zArr = new boolean[1];
                     v47Var = this;
-                    alertDialog$Builder.j(ue6.M0(2131747548, null), new iv2(v47Var, zArr, user2, false, (byte) 19));
+                    alertDialog$Builder.j(ue6.M0(2131747545, null), new iv2(v47Var, zArr, user2, false, (byte) 19));
                     alertDialog$Builder.g(ue6.M0(2131752562, null), new wp6(v47Var, zArr, (byte) 8));
                     v47Var.H0.showDialog(hdVar, new ff(v47Var, zArr, (byte) 11));
                 } else {

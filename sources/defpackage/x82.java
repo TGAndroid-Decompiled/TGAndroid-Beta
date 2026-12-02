@@ -16,7 +16,7 @@ public final class x82 extends x12 {
         this.L = i;
         j44 j44Var = new j44(context, atbVar);
         this.J = j44Var;
-        j44Var.setText(ue6.M0(2131747901, null));
+        j44Var.setText(ue6.M0(2131747898, null));
         j44Var.setOnTouchListener(null);
         j44Var.setTextSize(16);
         addView(j44Var, vxe.c(-2.0f, -1));

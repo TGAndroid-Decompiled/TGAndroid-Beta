@@ -31,8 +31,8 @@ public final class l46 implements vhc {
                     int b2 = mb6.b();
                     p31 b0 = p31.b0(lastFragment);
                     nh0 nh0Var = new nh0(b2 / 100.0f, lastFragment.getThemedColor(etb.Y5));
-                    String M0 = ue6.M0(2131748461, null);
-                    String a0 = ue6.a0("LowPowerEnabledSubtitle", null, 2131748462, String.format("%d%%", Integer.valueOf(b2)));
+                    String M0 = ue6.M0(2131748458, null);
+                    String a0 = ue6.a0("LowPowerEnabledSubtitle", null, 2131748459, String.format("%d%%", Integer.valueOf(b2)));
                     String M02 = ue6.M0(2131751392, null);
                     u26 u26Var = new u26(launchActivity, (byte) 9);
                     b0.getClass();

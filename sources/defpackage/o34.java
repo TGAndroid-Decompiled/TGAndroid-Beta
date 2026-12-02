@@ -260,13 +260,13 @@ public final class o34 extends tb9 {
                     }
                     return;
                 } else if (obj == w34Var.k1) {
-                    v8bVar2.b(ue6.M0(2131746081, null), 2131232104, ue6.M0(2131752020, null), 0, 0);
+                    v8bVar2.b(ue6.M0(2131746078, null), 2131232104, ue6.M0(2131752020, null), 0, 0);
                     return;
                 } else if (obj == w34Var.l1) {
                     v8bVar2.a(0, ue6.M0(2131750798, null));
                     return;
                 } else if (obj == w34Var.m1) {
-                    v8bVar2.a(0, ue6.M0(2131746666, null));
+                    v8bVar2.a(0, ue6.M0(2131746663, null));
                     return;
                 } else {
                     return;

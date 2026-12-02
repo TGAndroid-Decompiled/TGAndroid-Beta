@@ -290,7 +290,7 @@ public abstract class it3 extends CameraView {
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
                 hdVar.U = ue6.M0(2131751298, null);
-                m00.u(null, 2131747548, alertDialog$Builder, null);
+                m00.u(null, 2131747545, alertDialog$Builder, null);
             }
             j0(false);
             toggleDual();

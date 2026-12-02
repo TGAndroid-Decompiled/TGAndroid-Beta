@@ -51,7 +51,7 @@ public abstract class bh3 {
         if (tLObject instanceof TLRPC.User) {
             TLRPC.User user = (TLRPC.User) tLObject;
             if (rgc.B(user)) {
-                String M0 = ue6.M0(2131745983, null);
+                String M0 = ue6.M0(2131745980, null);
                 if (bc0Var != null) {
                     bc0Var.f(12);
                 }
@@ -60,7 +60,7 @@ public abstract class bh3 {
                 }
                 return M0;
             } else if (rgc.D(user)) {
-                String M02 = ue6.M0(2131745619, null);
+                String M02 = ue6.M0(2131745616, null);
                 if (bc0Var != null) {
                     bc0Var.f(1);
                 }

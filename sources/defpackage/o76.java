@@ -180,87 +180,87 @@ public class o76 extends zy0 implements kr7 {
             obj.e = fg7.s1(i2).l4.m1.f();
             obj.f = fg7.s1(i2).l4.n1.f();
             obj.a = 2131232209;
-            obj.b = ue6.a0("LimitReachedPinDialogs", null, 2131748700, Integer.valueOf(obj.e), Integer.valueOf(obj.f));
-            obj.c = ue6.a0("LimitReachedPinDialogsPremium", null, 2131748698, Integer.valueOf(obj.f));
-            obj.d = ue6.a0("LimitReachedPinDialogsLocked", null, 2131748699, Integer.valueOf(obj.e));
+            obj.b = ue6.a0("LimitReachedPinDialogs", null, 2131748697, Integer.valueOf(obj.e), Integer.valueOf(obj.f));
+            obj.c = ue6.a0("LimitReachedPinDialogsPremium", null, 2131748695, Integer.valueOf(obj.f));
+            obj.d = ue6.a0("LimitReachedPinDialogsLocked", null, 2131748696, Integer.valueOf(obj.e));
             return obj;
         } else if (i == 33) {
             obj.e = fg7.s1(i2).l4.q2.f();
             obj.f = fg7.s1(i2).l4.r2.f();
             obj.a = 2131232209;
-            obj.b = ue6.a0(null, null, 2131748697, Integer.valueOf(obj.e), Integer.valueOf(obj.f));
-            obj.c = ue6.a0(null, null, 2131748695, Integer.valueOf(obj.f));
-            obj.d = ue6.a0(null, null, 2131748696, Integer.valueOf(obj.e));
+            obj.b = ue6.a0(null, null, 2131748694, Integer.valueOf(obj.e), Integer.valueOf(obj.f));
+            obj.c = ue6.a0(null, null, 2131748692, Integer.valueOf(obj.f));
+            obj.d = ue6.a0(null, null, 2131748693, Integer.valueOf(obj.e));
             return obj;
         } else if (i == 2) {
             obj.e = fg7.s1(i2).l4.q3.f();
             obj.f = fg7.s1(i2).l4.o1.f();
             obj.a = 2131232208;
-            obj.b = ue6.a0("LimitReachedPublicLinks", null, 2131748693, Integer.valueOf(obj.e), Integer.valueOf(obj.f));
-            obj.c = ue6.a0("LimitReachedPublicLinksPremium", null, 2131748691, Integer.valueOf(obj.f));
-            obj.d = ue6.a0("LimitReachedPublicLinksLocked", null, 2131748692, Integer.valueOf(obj.e));
+            obj.b = ue6.a0("LimitReachedPublicLinks", null, 2131748690, Integer.valueOf(obj.e), Integer.valueOf(obj.f));
+            obj.c = ue6.a0("LimitReachedPublicLinksPremium", null, 2131748688, Integer.valueOf(obj.f));
+            obj.d = ue6.a0("LimitReachedPublicLinksLocked", null, 2131748689, Integer.valueOf(obj.e));
             return obj;
         } else if (i == 12) {
             obj.e = fg7.s1(i2).l4.D1.f();
             obj.f = fg7.s1(i2).l4.C3.f();
             obj.a = 2131232208;
-            obj.b = ue6.a0("LimitReachedFolderLinks", null, 2131748706, Integer.valueOf(obj.e), Integer.valueOf(obj.f));
-            obj.c = ue6.a0("LimitReachedFolderLinksPremium", null, 2131748704, Integer.valueOf(obj.f));
-            obj.d = ue6.a0("LimitReachedFolderLinksLocked", null, 2131748705, Integer.valueOf(obj.e));
+            obj.b = ue6.a0("LimitReachedFolderLinks", null, 2131748703, Integer.valueOf(obj.e), Integer.valueOf(obj.f));
+            obj.c = ue6.a0("LimitReachedFolderLinksPremium", null, 2131748701, Integer.valueOf(obj.f));
+            obj.d = ue6.a0("LimitReachedFolderLinksLocked", null, 2131748702, Integer.valueOf(obj.e));
             return obj;
         } else if (i == 13) {
             obj.e = fg7.s1(i2).l4.M1.f();
             obj.f = fg7.s1(i2).l4.D3.f();
             obj.a = 2131232206;
-            obj.b = ue6.a0("LimitReachedSharedFolders", null, 2131748689, Integer.valueOf(obj.e), Integer.valueOf(obj.f));
-            obj.c = ue6.a0("LimitReachedSharedFoldersPremium", null, 2131748687, Integer.valueOf(obj.f));
-            obj.d = ue6.a0("LimitReachedSharedFoldersLocked", null, 2131748688, Integer.valueOf(obj.e));
+            obj.b = ue6.a0("LimitReachedSharedFolders", null, 2131748686, Integer.valueOf(obj.e), Integer.valueOf(obj.f));
+            obj.c = ue6.a0("LimitReachedSharedFoldersPremium", null, 2131748684, Integer.valueOf(obj.f));
+            obj.d = ue6.a0("LimitReachedSharedFoldersLocked", null, 2131748685, Integer.valueOf(obj.e));
             return obj;
         } else if (i == 3) {
             obj.e = fg7.s1(i2).l4.i1.f();
             obj.f = fg7.s1(i2).l4.j1.f();
             obj.a = 2131232206;
-            obj.b = ue6.a0("LimitReachedFolders", null, 2131748703, Integer.valueOf(obj.e), Integer.valueOf(obj.f));
-            obj.c = ue6.a0("LimitReachedFoldersPremium", null, 2131748701, Integer.valueOf(obj.f));
-            obj.d = ue6.a0("LimitReachedFoldersLocked", null, 2131748702, Integer.valueOf(obj.e));
+            obj.b = ue6.a0("LimitReachedFolders", null, 2131748700, Integer.valueOf(obj.e), Integer.valueOf(obj.f));
+            obj.c = ue6.a0("LimitReachedFoldersPremium", null, 2131748698, Integer.valueOf(obj.f));
+            obj.d = ue6.a0("LimitReachedFoldersLocked", null, 2131748699, Integer.valueOf(obj.e));
             return obj;
         } else if (i == 4) {
             obj.e = fg7.s1(i2).l4.k1.f();
             obj.f = fg7.s1(i2).l4.l1.f();
             obj.a = 2131232205;
-            obj.b = ue6.a0("LimitReachedChatInFolders", null, 2131748721, Integer.valueOf(obj.e), Integer.valueOf(obj.f));
-            obj.c = ue6.a0("LimitReachedChatInFoldersPremium", null, 2131748719, Integer.valueOf(obj.f));
-            obj.d = ue6.a0("LimitReachedChatInFoldersLocked", null, 2131748720, Integer.valueOf(obj.e));
+            obj.b = ue6.a0("LimitReachedChatInFolders", null, 2131748718, Integer.valueOf(obj.e), Integer.valueOf(obj.f));
+            obj.c = ue6.a0("LimitReachedChatInFoldersPremium", null, 2131748716, Integer.valueOf(obj.f));
+            obj.d = ue6.a0("LimitReachedChatInFoldersLocked", null, 2131748717, Integer.valueOf(obj.e));
             return obj;
         } else if (i == 5) {
             obj.e = fg7.s1(i2).l4.u3.f();
             obj.f = fg7.s1(i2).l4.v3.f();
             obj.a = 2131232207;
-            obj.b = ue6.a0("LimitReachedCommunities", null, 2131748718, Integer.valueOf(obj.e), Integer.valueOf(obj.f));
-            obj.c = ue6.a0("LimitReachedCommunitiesPremium", null, 2131748716, Integer.valueOf(obj.f));
-            obj.d = ue6.a0("LimitReachedCommunitiesLocked", null, 2131748717, Integer.valueOf(obj.e));
+            obj.b = ue6.a0("LimitReachedCommunities", null, 2131748715, Integer.valueOf(obj.e), Integer.valueOf(obj.f));
+            obj.c = ue6.a0("LimitReachedCommunitiesPremium", null, 2131748713, Integer.valueOf(obj.f));
+            obj.d = ue6.a0("LimitReachedCommunitiesLocked", null, 2131748714, Integer.valueOf(obj.e));
             return obj;
         } else if (i == 6) {
             obj.e = 100;
             obj.f = 200;
             obj.a = 2131232206;
-            obj.b = ue6.a0("LimitReachedFileSize", null, 2131748709, "2 GB", "4 GB");
-            obj.c = ue6.a0("LimitReachedFileSizePremium", null, 2131748707, "4 GB");
-            obj.d = ue6.a0("LimitReachedFileSizeLocked", null, 2131748708, "2 GB");
+            obj.b = ue6.a0("LimitReachedFileSize", null, 2131748706, "2 GB", "4 GB");
+            obj.c = ue6.a0("LimitReachedFileSizePremium", null, 2131748704, "4 GB");
+            obj.d = ue6.a0("LimitReachedFileSizeLocked", null, 2131748705, "2 GB");
             return obj;
         } else if (i == 7) {
             obj.e = 3;
             obj.f = 4;
             obj.a = 2131232204;
-            obj.b = ue6.a0("LimitReachedAccounts", null, 2131748723, 3, Integer.valueOf(obj.f));
-            obj.c = ue6.a0("LimitReachedAccountsPremium", null, 2131748722, Integer.valueOf(obj.f));
-            obj.d = ue6.a0("LimitReachedAccountsPremium", null, 2131748722, Integer.valueOf(obj.e));
+            obj.b = ue6.a0("LimitReachedAccounts", null, 2131748720, 3, Integer.valueOf(obj.f));
+            obj.c = ue6.a0("LimitReachedAccountsPremium", null, 2131748719, Integer.valueOf(obj.f));
+            obj.d = ue6.a0("LimitReachedAccountsPremium", null, 2131748719, Integer.valueOf(obj.e));
             return obj;
         } else if (i == 11) {
             obj.e = 0;
             obj.f = 0;
             obj.a = 2131232208;
-            obj.b = ue6.a0("LimitReachedAccounts", null, 2131748723, 0, Integer.valueOf(obj.f));
+            obj.b = ue6.a0("LimitReachedAccounts", null, 2131748720, 0, Integer.valueOf(obj.f));
             obj.c = "";
             obj.d = "";
             return obj;
@@ -276,17 +276,17 @@ public class o76 extends zy0 implements kr7 {
             obj.e = fg7.s1(i2).l4.I1.f();
             obj.f = fg7.s1(i2).l4.J1.f();
             obj.a = 2131232210;
-            obj.b = ue6.a0("LimitReachedStoriesWeekly", null, 2131748675, Integer.valueOf(obj.e), Integer.valueOf(obj.f));
-            obj.c = ue6.a0("LimitReachedStoriesWeeklyPremium", null, 2131748674, Integer.valueOf(obj.f));
-            obj.d = ue6.a0("LimitReachedStoriesWeeklyPremium", null, 2131748674, Integer.valueOf(obj.e));
+            obj.b = ue6.a0("LimitReachedStoriesWeekly", null, 2131748672, Integer.valueOf(obj.e), Integer.valueOf(obj.f));
+            obj.c = ue6.a0("LimitReachedStoriesWeeklyPremium", null, 2131748671, Integer.valueOf(obj.f));
+            obj.d = ue6.a0("LimitReachedStoriesWeeklyPremium", null, 2131748671, Integer.valueOf(obj.e));
             return obj;
         } else if (i == 16) {
             obj.e = fg7.s1(i2).l4.K1.f();
             obj.f = fg7.s1(i2).l4.L1.f();
             obj.a = 2131232210;
-            obj.b = ue6.a0("LimitReachedStoriesMonthly", null, 2131748677, Integer.valueOf(obj.e), Integer.valueOf(obj.f));
-            obj.c = ue6.a0("LimitReachedStoriesMonthlyPremium", null, 2131748676, Integer.valueOf(obj.f));
-            obj.d = ue6.a0("LimitReachedStoriesMonthlyPremium", null, 2131748676, Integer.valueOf(obj.e));
+            obj.b = ue6.a0("LimitReachedStoriesMonthly", null, 2131748674, Integer.valueOf(obj.e), Integer.valueOf(obj.f));
+            obj.c = ue6.a0("LimitReachedStoriesMonthlyPremium", null, 2131748673, Integer.valueOf(obj.f));
+            obj.d = ue6.a0("LimitReachedStoriesMonthlyPremium", null, 2131748673, Integer.valueOf(obj.e));
             return obj;
         } else if (i != 18 && i != 32 && i != 20 && i != 24 && i != 27 && i != 28 && i != 25 && i != 30 && i != 35 && i != 29 && i != 22 && i != 23 && i != 19 && i != 21 && i != 26) {
             return obj;
@@ -294,9 +294,9 @@ public class o76 extends zy0 implements kr7 {
             obj.e = fg7.s1(i2).l4.K1.f();
             obj.f = fg7.s1(i2).l4.L1.f();
             obj.a = 2131231132;
-            obj.b = ue6.a0("LimitReachedStoriesMonthly", null, 2131748677, Integer.valueOf(obj.e), Integer.valueOf(obj.f));
-            obj.c = ue6.a0("LimitReachedStoriesMonthlyPremium", null, 2131748676, Integer.valueOf(obj.f));
-            obj.d = ue6.a0("LimitReachedStoriesMonthlyPremium", null, 2131748676, Integer.valueOf(obj.e));
+            obj.b = ue6.a0("LimitReachedStoriesMonthly", null, 2131748674, Integer.valueOf(obj.e), Integer.valueOf(obj.f));
+            obj.c = ue6.a0("LimitReachedStoriesMonthlyPremium", null, 2131748673, Integer.valueOf(obj.f));
+            obj.d = ue6.a0("LimitReachedStoriesMonthlyPremium", null, 2131748673, Integer.valueOf(obj.e));
             return obj;
         }
     }
@@ -378,7 +378,7 @@ public class o76 extends zy0 implements kr7 {
                         case 27:
                         case 28:
                         case 29:
-                            return ue6.M0(2131743519, null);
+                            return ue6.M0(2131743516, null);
                         case 19:
                         case 30:
                             if (!d1()) {
@@ -390,10 +390,10 @@ public class o76 extends zy0 implements kr7 {
                         case 32:
                             return ue6.M0(2131753610, null);
                         default:
-                            return ue6.M0(2131748724, null);
+                            return ue6.M0(2131748721, null);
                     }
                 }
-                return ue6.M0(2131743519, null);
+                return ue6.M0(2131743516, null);
             }
             return ue6.M0(2131752595, null);
         }
@@ -665,7 +665,7 @@ public class o76 extends zy0 implements kr7 {
             }
             TLRPC.Chat M0 = fg7.s1(this.a).M0(Long.valueOf(-this.R1));
             if (this.T1.d) {
-                return ue6.a0("YouBoostedChannel2", null, 2131742388, M0.title);
+                return ue6.a0("YouBoostedChannel2", null, 2131742385, M0.title);
             }
             if (d1()) {
                 i3 = 2131753610;
@@ -678,9 +678,9 @@ public class o76 extends zy0 implements kr7 {
             return ue6.M0(i3, null);
         } else if (this.T1.d) {
             if (d1()) {
-                i2 = 2131742387;
+                i2 = 2131742384;
             } else {
-                i2 = 2131742389;
+                i2 = 2131742386;
             }
             return ue6.M0(i2, null);
         } else {
@@ -1051,17 +1051,17 @@ public class o76 extends zy0 implements kr7 {
             boolean z = this.m2;
             int i = this.a;
             if (z) {
-                hdVar.U = gl.T2(ue6.a0("RevokeLinkAlertChannel", null, 2131745738, fg7.s1(i).N2 + "/" + ae2.K(chat, false), chat.title));
+                hdVar.U = gl.T2(ue6.a0("RevokeLinkAlertChannel", null, 2131745735, fg7.s1(i).N2 + "/" + ae2.K(chat, false), chat.title));
             } else {
-                hdVar.U = gl.T2(ue6.a0("RevokeLinkAlert", null, 2131745739, fg7.s1(i).N2 + "/" + ae2.K(chat, false), chat.title));
+                hdVar.U = gl.T2(ue6.a0("RevokeLinkAlert", null, 2131745736, fg7.s1(i).N2 + "/" + ae2.K(chat, false), chat.title));
             }
         } else if (this.m2) {
-            hdVar.U = gl.T2(ue6.a0("RevokeLinksAlertChannel", null, 2131745735, new Object[0]));
+            hdVar.U = gl.T2(ue6.a0("RevokeLinksAlertChannel", null, 2131745732, new Object[0]));
         } else {
-            hdVar.U = gl.T2(ue6.a0("RevokeLinksAlert", null, 2131745736, new Object[0]));
+            hdVar.U = gl.T2(ue6.a0("RevokeLinksAlert", null, 2131745733, new Object[0]));
         }
         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-        alertDialog$Builder.j(ue6.M0(2131745741, null), new c54(this, arrayList, (byte) 17));
+        alertDialog$Builder.j(ue6.M0(2131745738, null), new c54(this, arrayList, (byte) 17));
         hdVar.show();
         TextView textView = (TextView) hdVar.c(-1);
         if (textView != null) {
@@ -1439,7 +1439,7 @@ public class o76 extends zy0 implements kr7 {
                 int size = hashSet.size();
                 c76 c76Var3 = this.v2;
                 if (size > 0) {
-                    c76Var3.c(ue6.M0(2131745337, null), true, true);
+                    c76Var3.c(ue6.M0(2131745334, null), true, true);
                 } else {
                     c76Var3.c(ue6.M0(2131754550, null), true, true);
                 }
@@ -1454,7 +1454,7 @@ public class o76 extends zy0 implements kr7 {
             boolean z2 = kh1Var.m;
             c76 c76Var4 = this.v2;
             if (z2) {
-                c76Var4.c(ue6.M0(2131747548, null), true, true);
+                c76Var4.c(ue6.M0(2131747545, null), true, true);
                 return;
             }
             c76Var4.r = false;
@@ -1480,11 +1480,11 @@ public class o76 extends zy0 implements kr7 {
                 o51Var.i(ue6.M0(2131753610, null), true, true);
             }
         } else if (kh1Var.m) {
-            this.x2.i(ue6.M0(2131747548, null), true, true);
+            this.x2.i(ue6.M0(2131747545, null), true, true);
             if (o51Var != null) {
-                o51Var.i(ue6.M0(2131747548, null), true, true);
+                o51Var.i(ue6.M0(2131747545, null), true, true);
             }
-            this.v2.c(ue6.M0(2131747548, null), true, true);
+            this.v2.c(ue6.M0(2131747545, null), true, true);
         } else if (zn0.k()) {
             if (o51Var != null) {
                 o51Var.i(ue6.M0(2131753610, null), true, true);
@@ -1493,10 +1493,10 @@ public class o76 extends zy0 implements kr7 {
             this.v2.c(ue6.M0(2131753576, null), true, true);
         } else {
             if (o51Var != null) {
-                o51Var.i(ue6.M0(2131747548, null), true, true);
+                o51Var.i(ue6.M0(2131747545, null), true, true);
             }
-            this.x2.i(ue6.M0(2131747548, null), true, true);
-            this.v2.c(ue6.M0(2131747548, null), true, true);
+            this.x2.i(ue6.M0(2131747545, null), true, true);
+            this.v2.c(ue6.M0(2131747545, null), true, true);
         }
     }
 
@@ -1537,7 +1537,7 @@ public class o76 extends zy0 implements kr7 {
                     c76Var2.G.setVisibility(8);
                     return;
                 }
-                this.v2.f.setText(ue6.M0(2131747548, null));
+                this.v2.f.setText(ue6.M0(2131747545, null));
                 c76 c76Var3 = this.v2;
                 c76Var3.E.p = null;
                 c76Var3.G.setVisibility(8);
@@ -1566,7 +1566,7 @@ public class o76 extends zy0 implements kr7 {
             dp8Var.setText(M0);
             kh1 kh1Var2 = this.T1;
             if (kh1Var2 != null && kh1Var2.m) {
-                this.v2.f.setText(ue6.M0(2131747548, null));
+                this.v2.f.setText(ue6.M0(2131747545, null));
                 return;
             }
             return;

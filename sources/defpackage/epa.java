@@ -92,14 +92,14 @@ public final class epa extends yx0 implements kr7 {
         cub.X(m, i3, null);
         m.setGravity(17);
         m.setCompoundDrawablePadding(gl.M(8.0f));
-        m.setText(ue6.M0(2131745358, null).toUpperCase());
+        m.setText(ue6.M0(2131745355, null).toUpperCase());
         m.setTypeface(gl.o());
         i4.addView(m, vxe.r(-2, -2, 16));
         cub.h(i, atbVar, b6Var);
         this.b.addView(b6Var, vxe.e(-1, 48, 83));
         textView.setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
         cub.X(textView, etb.q7, atbVar);
-        textView.setText(ue6.M0(2131744487, null));
+        textView.setText(ue6.M0(2131744484, null));
         textView.setOnClickListener(new View.OnClickListener(this) {
             public final epa b;
 

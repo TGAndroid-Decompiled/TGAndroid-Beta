@@ -415,10 +415,10 @@ public class jl3 extends tb9 implements pg3 {
                 break;
             case 2:
                 ?? li5Var = new li5(context);
-                li5Var.setText(ue6.M0(2131746077, null));
+                li5Var.setText(ue6.M0(2131746074, null));
                 TextView textView = new TextView(context);
                 et2.s(textView, 1, 15.0f);
-                zo8.x(textView, etb.L6, null, null, 2131746076);
+                zo8.x(textView, etb.L6, null, null, 2131746073);
                 int i6 = 3;
                 if (ue6.a0) {
                     i2 = 3;

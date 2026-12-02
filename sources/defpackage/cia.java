@@ -47,7 +47,7 @@ public final class cia implements View.OnClickListener {
                         PhotoViewer.r0().A(true, false);
                         if (strArr[0] == null && jjaVar.c2) {
                             jjaVar.d2 = true;
-                            Toast.makeText(jjaVar.getContext(), ue6.M0(2131748525, null), 0).show();
+                            Toast.makeText(jjaVar.getContext(), ue6.M0(2131748522, null), 0).show();
                             return;
                         }
                         jjaVar.getContext();
@@ -64,7 +64,7 @@ public final class cia implements View.OnClickListener {
                         jjaVar.dismiss();
                         if (strArr2[0] == null && jjaVar.c2) {
                             jjaVar.d2 = true;
-                            Toast.makeText(jjaVar.getContext(), ue6.M0(2131748525, null), 0).show();
+                            Toast.makeText(jjaVar.getContext(), ue6.M0(2131748522, null), 0).show();
                             return;
                         }
                         jjaVar.getContext();
@@ -81,7 +81,7 @@ public final class cia implements View.OnClickListener {
                         jjaVar.dismiss();
                         if (strArr3[0] == null && jjaVar.c2) {
                             jjaVar.d2 = true;
-                            Toast.makeText(jjaVar.getContext(), ue6.M0(2131748525, null), 0).show();
+                            Toast.makeText(jjaVar.getContext(), ue6.M0(2131748522, null), 0).show();
                             return;
                         }
                         jjaVar.getContext();

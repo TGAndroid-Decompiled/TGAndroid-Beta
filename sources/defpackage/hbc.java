@@ -161,7 +161,7 @@ public final class hbc extends tb9 {
                             return;
                         }
                     } else {
-                        ((m85) view).setText(ue6.M0(2131747481, null));
+                        ((m85) view).setText(ue6.M0(2131747478, null));
                         return;
                     }
                 }

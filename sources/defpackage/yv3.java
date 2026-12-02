@@ -92,7 +92,7 @@ public final class yv3 extends tb9 {
             cub.x(xpbVar, drawable, i3, null, mode);
             cub.x(xpbVar, drawable2, etb.k7, null, mode);
             co2 co2Var = new co2(drawable, drawable2);
-            String M02 = ue6.M0(2131745386, null);
+            String M02 = ue6.M0(2131745383, null);
             if (bw3Var.n == -1) {
                 z = false;
             }
@@ -110,7 +110,7 @@ public final class yv3 extends tb9 {
                 spannableStringBuilder.append((CharSequence) ue6.M0(2131751168, null));
             }
             if (wja.r.length() > 0) {
-                spannableStringBuilder.append((CharSequence) "\n\n").append((CharSequence) gl.T2(ue6.M0(2131742419, null)));
+                spannableStringBuilder.append((CharSequence) "\n\n").append((CharSequence) gl.T2(ue6.M0(2131742416, null)));
             }
             nqbVar.setText(spannableStringBuilder);
         }

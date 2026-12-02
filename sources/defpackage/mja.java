@@ -171,11 +171,11 @@ public class mja extends FrameLayout implements kr7 {
                 kjaVar.q(this.h);
                 if (this.n != 2) {
                     if (rgc.B(this.h)) {
-                        u59Var.setText(ue6.M0(2131745983, null));
+                        u59Var.setText(ue6.M0(2131745980, null));
                         kjaVar.f(12);
                         ne0Var.n(null, null, kjaVar, this.h);
                     } else if (rgc.D(this.h)) {
-                        u59Var.setText(ue6.M0(2131745619, null));
+                        u59Var.setText(ue6.M0(2131745616, null));
                         kjaVar.f(1);
                         ne0Var.n(null, null, kjaVar, this.h);
                     }

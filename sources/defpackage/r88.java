@@ -426,13 +426,13 @@ public final class r88 extends e implements kr7 {
             if (z) {
                 i = 2131752394;
             } else {
-                i = 2131743391;
+                i = 2131743388;
             }
             String M0 = ue6.M0(i, null);
             if (z) {
                 i2 = 2131752395;
             } else {
-                i2 = 2131743392;
+                i2 = 2131743389;
             }
             rf4Var.setTabs(M0, ue6.M0(i2, null));
             this.N.r = new o78(this, (byte) 0);
@@ -689,7 +689,7 @@ public final class r88 extends e implements kr7 {
                 if (z2) {
                     i = 2131752392;
                 } else {
-                    i = 2131743390;
+                    i = 2131743387;
                 }
                 String M0 = ue6.M0(i, null);
                 hd hdVar = alertDialog$Builder.a;
@@ -697,7 +697,7 @@ public final class r88 extends e implements kr7 {
                 if (z2) {
                     i2 = 2131752391;
                 } else {
-                    i2 = 2131743389;
+                    i2 = 2131743386;
                 }
                 hdVar.U = ue6.M0(i2, null);
                 alertDialog$Builder.g(ue6.M0(2131751326, null), new s78(this, (byte) 1));

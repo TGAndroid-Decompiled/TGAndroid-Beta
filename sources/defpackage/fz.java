@@ -387,7 +387,7 @@ public final class fz extends zy0 implements by4 {
         int i = (value > j ? 1 : (value == j ? 0 : -1));
         tb tbVar = this.R1;
         if (i == 0) {
-            tbVar.i(ue6.M0(2131747548, null), z, true);
+            tbVar.i(ue6.M0(2131747545, null), z, true);
             tbVar.setOnClickListener(new uy(this, (byte) 0));
             return;
         }

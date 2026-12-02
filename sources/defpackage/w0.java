@@ -238,7 +238,7 @@ public final class w0 implements View.OnClickListener {
                     if (!arrayList2.isEmpty()) {
                         bb7 bb7Var = new bb7(profileActivity, a, s1, arrayList2, (byte) 16);
                         profileActivity.getMessagesController().O1().e0(s1, a, arrayList2);
-                        p31.b0(profileActivity).K(2131623980, gl.T2(ue6.G(arrayList2.size(), "StoryRemovedFromAlbumTitle", v)), ue6.M0(2131743530, null), bb7Var).j();
+                        p31.b0(profileActivity).K(2131623980, gl.T2(ue6.G(arrayList2.size(), "StoryRemovedFromAlbumTitle", v)), ue6.M0(2131743527, null), bb7Var).j();
                         return;
                     }
                     return;
@@ -287,9 +287,9 @@ public final class w0 implements View.OnClickListener {
                     profileActivity.D5 = new v61(profileActivity, e, arrayList3, z2, (byte) 9);
                     od7 od7Var = new od7(profileActivity, zArr3, arrayList3, zArr2, e, (byte) 13);
                     if (z5) {
-                        j = p31.b0(profileActivity).L(2131623990, ue6.G(i, "StorySavedTitle", new Object[0]), ue6.M0(2131744128, null), ue6.M0(2131743530, null), od7Var).j();
+                        j = p31.b0(profileActivity).L(2131623990, ue6.G(i, "StorySavedTitle", new Object[0]), ue6.M0(2131744125, null), ue6.M0(2131743527, null), od7Var).j();
                     } else {
-                        j = p31.b0(profileActivity).J(2131623980, ue6.G(i, "StoryArchived", new Object[0]), ue6.M0(2131743530, null), 5000, false, od7Var).j();
+                        j = p31.b0(profileActivity).J(2131623980, ue6.G(i, "StoryArchived", new Object[0]), ue6.M0(2131743527, null), 5000, false, od7Var).j();
                     }
                     j.w = new yr8(profileActivity, zArr3, (byte) 14);
                     return;

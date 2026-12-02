@@ -75,9 +75,9 @@ public final class q42 extends x12 {
         } catch (Exception unused) {
         }
         if (this.N) {
-            i = 2131745370;
+            i = 2131745367;
         } else {
-            i = 2131745376;
+            i = 2131745373;
         }
         setHeaderTitle(ue6.M0(i, null));
         this.L.g1(0, 0);

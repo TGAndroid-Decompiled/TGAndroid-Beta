@@ -81,7 +81,7 @@ public abstract class qq4 {
         if (tL_forumTopic != null) {
             TLRPC.MessageAction messageAction = z77Var.k.action;
             if (messageAction instanceof TLRPC.TL_messageActionTopicCreate) {
-                return gl.H2(ue6.M0(2131743646, null), k(tL_forumTopic, null, null), "%s");
+                return gl.H2(ue6.M0(2131743643, null), k(tL_forumTopic, null, null), "%s");
             }
             if (messageAction instanceof TLRPC.TL_messageActionTopicEdit) {
                 TLRPC.TL_messageActionTopicEdit tL_messageActionTopicEdit = (TLRPC.TL_messageActionTopicEdit) messageAction;
@@ -105,16 +105,16 @@ public abstract class qq4 {
                 int i4 = tL_messageActionTopicEdit.flags;
                 if ((i4 & 8) != 0) {
                     if (tL_messageActionTopicEdit.hidden) {
-                        i2 = 2131743664;
+                        i2 = 2131743661;
                     } else {
-                        i2 = 2131743650;
+                        i2 = 2131743647;
                     }
                     return gl.H2(ue6.M0(i2, null), str, "%s");
                 } else if ((i4 & 4) != 0) {
                     if (tL_messageActionTopicEdit.closed) {
-                        i = 2131743647;
+                        i = 2131743644;
                     } else {
-                        i = 2131743642;
+                        i = 2131743639;
                     }
                     return gl.H2(gl.H2(ue6.M0(i, null), k(tL_forumTopic, null, null), "%2$s"), str, "%1$s");
                 } else {
@@ -125,14 +125,14 @@ public abstract class qq4 {
                             TLRPC.TL_forumTopic tL_forumTopic2 = new TLRPC.TL_forumTopic();
                             tL_forumTopic2.icon_emoji_id = tL_messageActionTopicEdit.icon_emoji_id;
                             tL_forumTopic2.title = tL_messageActionTopicEdit.title;
-                            return gl.H2(gl.H2(ue6.M0(2131743643, null), k(tL_forumTopic2, null, null), "%2$s"), str, "%1$s");
+                            return gl.H2(gl.H2(ue6.M0(2131743640, null), k(tL_forumTopic2, null, null), "%2$s"), str, "%1$s");
                         }
-                        return gl.H2(gl.H2(ue6.M0(2131743644, null), tL_messageActionTopicEdit.title, "%2$s"), str, "%1$s");
+                        return gl.H2(gl.H2(ue6.M0(2131743641, null), tL_messageActionTopicEdit.title, "%2$s"), str, "%1$s");
                     } else if (i6 != 0) {
                         TLRPC.TL_forumTopic tL_forumTopic3 = new TLRPC.TL_forumTopic();
                         tL_forumTopic3.icon_emoji_id = tL_messageActionTopicEdit.icon_emoji_id;
                         tL_forumTopic3.title = "";
-                        return gl.H2(gl.H2(ue6.M0(2131743645, null), k(tL_forumTopic3, null, null), "%2$s"), str, "%1$s");
+                        return gl.H2(gl.H2(ue6.M0(2131743642, null), k(tL_forumTopic3, null, null), "%2$s"), str, "%1$s");
                     }
                 }
             }
@@ -241,14 +241,14 @@ public abstract class qq4 {
                 if (z) {
                     return str;
                 }
-                return ue6.a0(null, null, 2131748092, str);
+                return ue6.a0(null, null, 2131748089, str);
             }
         } else if (chat != null && chat.linked_monoforum_id != 0) {
             String str2 = chat.title;
             if (z) {
                 return str2;
             }
-            return ue6.a0(null, null, 2131748092, str2);
+            return ue6.a0(null, null, 2131748089, str2);
         }
         if (chat == null) {
             return null;

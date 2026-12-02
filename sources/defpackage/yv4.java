@@ -293,7 +293,7 @@ public abstract class yv4 extends FrameLayout implements kr7 {
         a8bVar.d.setTextSize(1, 16.0f);
         cub.X(a8bVar.d, etb.y6, d73Var);
         a8bVar.d.setTypeface(null);
-        a8bVar.d.setText(ue6.M0(2131745478, null));
+        a8bVar.d.setText(ue6.M0(2131745475, null));
         this.w = new s06(this, false, new dl3(this, (byte) 10));
         frameLayout.addView(a8bVar, vxe.e(-1, -1, 119));
         ub9Var.setEmptyView(a8bVar);
@@ -302,7 +302,7 @@ public abstract class yv4 extends FrameLayout implements kr7 {
         a.I = new nm0(this);
         this.H = a;
         a.setVisibility(8);
-        a.setSearchFieldHint(ue6.M0(2131745479, null));
+        a.setSearchFieldHint(ue6.M0(2131745476, null));
         ub9Var.setOnItemClickListener(new ib9(this) {
             public final yv4 b;
 
@@ -455,7 +455,7 @@ public abstract class yv4 extends FrameLayout implements kr7 {
             zn2Var.r = -gl.M(1.33f);
             zn2Var.s = gl.M(0.66f);
             spannableStringBuilder.setSpan(zn2Var, 0, 1, 33);
-            spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ue6.M0(2131744426, null));
+            spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ue6.M0(2131744423, null));
             o51Var2.i(spannableStringBuilder, false, true);
             linearLayout.addView(o51Var2, vxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, 48));
             o51Var2.setOnClickListener(new View.OnClickListener(this) {
@@ -576,7 +576,7 @@ public abstract class yv4 extends FrameLayout implements kr7 {
         hr6 hr6Var4 = m0;
         TextView textView2 = this.E;
         if (hr6Var3 == hr6Var4) {
-            textView2.setText(ue6.M0(2131744323, null));
+            textView2.setText(ue6.M0(2131744320, null));
         } else {
             textView2.setText(hr6Var3.c);
         }
@@ -753,7 +753,7 @@ public abstract class yv4 extends FrameLayout implements kr7 {
         if (hr6Var2 == hr6Var3) {
             textView.setText(ue6.M0(2131752195, null));
         } else if (hr6Var2 == m0) {
-            textView.setText(ue6.M0(2131744323, null));
+            textView.setText(ue6.M0(2131744320, null));
         } else {
             textView.setText(hr6Var2.c);
         }

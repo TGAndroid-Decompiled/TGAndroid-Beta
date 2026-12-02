@@ -47,7 +47,7 @@ public final class nl8 extends FrameLayout implements ViewTreeObserver.OnPreDraw
         cub.X(bzVar, etb.G6, atbVar);
         cub.G(bzVar, etb.Xc, atbVar);
         cub.D(bzVar, etb.H6, atbVar);
-        bzVar.setHint(ue6.M0(2131746900, null));
+        bzVar.setHint(ue6.M0(2131746897, null));
         bzVar.setTextSize(1, 15.0f);
         bzVar.setMaxLines(Integer.MAX_VALUE);
         bzVar.setBackground(null);

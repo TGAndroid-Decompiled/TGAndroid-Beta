@@ -160,11 +160,11 @@ public final class yeb extends FrameLayout implements xsb {
         } else if (i >= 1) {
             lowerCase = ue6.H(',', "Members", i - 1);
         } else if (chat.has_geo) {
-            lowerCase = ue6.M0(2131748388, null);
+            lowerCase = ue6.M0(2131748385, null);
         } else if (!ae2.t0(chat)) {
-            lowerCase = ue6.M0(2131748387, null).toLowerCase();
-        } else {
             lowerCase = ue6.M0(2131748384, null).toLowerCase();
+        } else {
+            lowerCase = ue6.M0(2131748381, null).toLowerCase();
         }
         setSubtitle(lowerCase);
         if (zArr[0]) {
@@ -251,49 +251,49 @@ public final class yeb extends FrameLayout implements xsb {
         bc0 bc0Var = this.b;
         int i3 = 0;
         if (i == 4) {
-            eraVar.l(ue6.M0(2131744172, null), false);
+            eraVar.l(ue6.M0(2131744169, null), false);
             if (i2 == 1 && user != null) {
-                setSubtitle(g(m00.f(eraVar2, ue6.a0(null, null, 2131744168, rgc.r(user)), false, null, 0)));
+                setSubtitle(g(m00.f(eraVar2, ue6.a0(null, null, 2131744165, rgc.r(user)), false, null, 0)));
             } else if (i2 > 0) {
                 setSubtitle(g(ue6.G(i2, "StoryPrivacyOptionExcludePeople", new Object[0])));
             } else {
-                setSubtitle(g(ue6.M0(2131744173, null)));
+                setSubtitle(g(ue6.M0(2131744170, null)));
             }
             cub.W(eraVar2, etb.n5, atbVar);
             bc0Var.f(7);
             bc0Var.h(-15292942, -15630089);
         } else if (i == 2) {
-            eraVar.l(ue6.M0(2131744174, null), false);
+            eraVar.l(ue6.M0(2131744171, null), false);
             if (i2 == 1 && user != null) {
-                setSubtitle(g(m00.f(eraVar2, ue6.a0(null, null, 2131744168, rgc.r(user)), false, null, 0)));
+                setSubtitle(g(m00.f(eraVar2, ue6.a0(null, null, 2131744165, rgc.r(user)), false, null, 0)));
             } else if (i2 > 0) {
                 setSubtitle(g(ue6.G(i2, "StoryPrivacyOptionExcludePeople", new Object[0])));
             } else {
-                setSubtitle(g(ue6.M0(2131744173, null)));
+                setSubtitle(g(ue6.M0(2131744170, null)));
             }
             cub.W(eraVar2, etb.n5, atbVar);
             bc0Var.f(4);
             bc0Var.h(-3905294, -6923014);
         } else if (i == 1) {
-            eraVar.l(ue6.M0(2131744176, null), false);
+            eraVar.l(ue6.M0(2131744173, null), false);
             if (i2 == 1 && user != null) {
                 setSubtitle(g(m00.f(eraVar2, rgc.r(user), false, null, 0)));
             } else if (i2 > 0) {
                 setSubtitle(g(ue6.G(i2, "StoryPrivacyOptionPeople", new Object[0])));
             } else {
-                setSubtitle(g(ue6.M0(2131744175, null)));
+                setSubtitle(g(ue6.M0(2131744172, null)));
             }
             cub.W(eraVar2, etb.n5, atbVar);
             bc0Var.f(15);
             bc0Var.h(-7808710, -13781445);
         } else if (i == 3) {
-            eraVar.l(ue6.M0(2131744164, null), false);
+            eraVar.l(ue6.M0(2131744161, null), false);
             if (i2 == 1 && user != null) {
                 setSubtitle(g(m00.f(eraVar2, rgc.r(user), false, null, 0)));
             } else if (i2 > 0) {
                 setSubtitle(g(ue6.G(i2, "StoryPrivacyOptionPeople", new Object[0])));
             } else {
-                setSubtitle(g(ue6.M0(2131744163, null)));
+                setSubtitle(g(ue6.M0(2131744160, null)));
             }
             cub.W(eraVar2, etb.n5, atbVar);
             bc0Var.f(6);
@@ -564,7 +564,7 @@ public final class yeb extends FrameLayout implements xsb {
         atb atbVar = this.a;
         era eraVar2 = this.e;
         if (z) {
-            setSubtitle(ue6.M0(2131742991, null));
+            setSubtitle(ue6.M0(2131742988, null));
             cub.W(eraVar2, etb.r5, atbVar);
         } else {
             setSubtitle(ue6.d0(dgc.t0, user, zArr, null));

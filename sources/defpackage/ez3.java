@@ -173,7 +173,7 @@ public final class ez3 implements tx2 {
         bi3 bi3Var = new bi3(this, obj, (byte) 29);
         if (document == null) {
             z21 z21Var = new z21(tz3Var.getContext(), tz3Var.H0);
-            z21Var.b.setText(ue6.M0(2131746004, null));
+            z21Var.b.setText(ue6.M0(2131746001, null));
             z21Var.a.setImageResource(2131232370);
             f31 f31Var = new f31(tz3Var.H0, tz3Var.getContext(), true);
             f31Var.b = bi3Var;
@@ -181,7 +181,7 @@ public final class ez3 implements tx2 {
             h31.f((FrameLayout) tz3Var.b, z21Var, 1500).j();
             return;
         }
-        new p31((FrameLayout) tz3Var.b, tz3Var.H0).r(document, ue6.M0(2131745263, null), ue6.M0(2131743530, null), bi3Var).j();
+        new p31((FrameLayout) tz3Var.b, tz3Var.H0).r(document, ue6.M0(2131745260, null), ue6.M0(2131743527, null), bi3Var).j();
     }
 
     @Override

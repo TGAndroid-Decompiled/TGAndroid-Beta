@@ -116,10 +116,10 @@ public final class u92 extends e implements kr7 {
         }
         if (z && z2) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
-            String M0 = ue6.M0(2131743480, "UnsavedChanges");
+            String M0 = ue6.M0(2131743477, "UnsavedChanges");
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = ue6.M0(2131746124, "ReactionApplyChangesDialog");
+            hdVar.U = ue6.M0(2131746121, "ReactionApplyChangesDialog");
             alertDialog$Builder.j(ue6.M0(2131754201, "ApplyTheme"), new ed(this) {
                 public final u92 b;
 

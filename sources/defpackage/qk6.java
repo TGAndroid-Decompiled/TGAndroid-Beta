@@ -135,7 +135,7 @@ public final class qk6 implements RequestDelegate {
                                 if (tL_error2 == null) {
                                     TL_account.Password password = (TL_account.Password) tLObject2;
                                     if (!TwoStepVerificationActivity.b0(password, true)) {
-                                        ij.u0(xk6Var2.getParentActivity(), ue6.M0(2131743465, "UpdateAppAlert"), true);
+                                        ij.u0(xk6Var2.getParentActivity(), ue6.M0(2131743462, "UpdateAppAlert"), true);
                                         return;
                                     }
                                     Bundle bundle = new Bundle();
@@ -145,7 +145,7 @@ public final class qk6 implements RequestDelegate {
                                     xk6Var2.J1(6, true, bundle, false);
                                     return;
                                 }
-                                xk6Var2.z1(ue6.M0(2131745788, null), tL_error2.text);
+                                xk6Var2.z1(ue6.M0(2131745785, null), tL_error2.text);
                                 return;
                         }
                     }
@@ -258,7 +258,7 @@ public final class qk6 implements RequestDelegate {
                                 if (tL_error2 == null) {
                                     TL_account.Password password = (TL_account.Password) tLObject2;
                                     if (!TwoStepVerificationActivity.b0(password, true)) {
-                                        ij.u0(xk6Var2.getParentActivity(), ue6.M0(2131743465, "UpdateAppAlert"), true);
+                                        ij.u0(xk6Var2.getParentActivity(), ue6.M0(2131743462, "UpdateAppAlert"), true);
                                         return;
                                     }
                                     Bundle bundle = new Bundle();
@@ -268,7 +268,7 @@ public final class qk6 implements RequestDelegate {
                                     xk6Var2.J1(6, true, bundle, false);
                                     return;
                                 }
-                                xk6Var2.z1(ue6.M0(2131745788, null), tL_error2.text);
+                                xk6Var2.z1(ue6.M0(2131745785, null), tL_error2.text);
                                 return;
                         }
                     }

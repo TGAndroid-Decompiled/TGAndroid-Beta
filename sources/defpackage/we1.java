@@ -157,7 +157,7 @@ public final class we1 extends e {
         ve1Var7.setGravity(i2);
         this.b.setInputType(49152);
         this.b.setImeOptions(6);
-        this.b.setHint(ue6.M0(2131748778, null));
+        this.b.setHint(ue6.M0(2131748775, null));
         cub.v(this.b, i4, atbVar);
         this.b.setCursorSize(gl.M(20.0f));
         this.b.setCursorWidth(1.5f);

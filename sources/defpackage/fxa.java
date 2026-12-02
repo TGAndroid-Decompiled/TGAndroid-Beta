@@ -44,12 +44,12 @@ public final class fxa implements vhc {
         if (i < 0) {
             x01Var.b();
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, xzaVar.H0, xzaVar.getContext());
-            String M0 = ue6.M0(2131742706, null);
+            String M0 = ue6.M0(2131742703, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = ue6.V(null, null, 2131742705, c.r(max, false));
-            alertDialog$Builder.g(ue6.M0(2131742704, null), null);
-            alertDialog$Builder.j(ue6.M0(2131742552, null), new xwa(xzaVar, (byte) 1));
+            hdVar.U = ue6.V(null, null, 2131742702, c.r(max, false));
+            alertDialog$Builder.g(ue6.M0(2131742701, null), null);
+            alertDialog$Builder.j(ue6.M0(2131742549, null), new xwa(xzaVar, (byte) 1));
             alertDialog$Builder.o();
             return;
         }

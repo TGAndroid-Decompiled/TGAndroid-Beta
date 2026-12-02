@@ -33,9 +33,9 @@ public final class gf8 implements tc8 {
         photoViewer.q7.a(z2, true);
         a8 a8Var = photoViewer.p7;
         if (z2) {
-            i = 2131743231;
+            i = 2131743228;
         } else {
-            i = 2131743232;
+            i = 2131743229;
         }
         a8Var.setSubtext(ue6.M0(i, null));
     }

@@ -46,7 +46,7 @@ public final class o08 implements Runnable {
                     textView.setPadding(gl.M(14.0f), 0, gl.M(14.0f), 0);
                     textView.setTextSize(1, 14.0f);
                     textView.setTag(0);
-                    textView.setText(ue6.M0(2131747389, "PaintDelete"));
+                    textView.setText(ue6.M0(2131747386, "PaintDelete"));
                     textView.setOnClickListener(new View.OnClickListener() {
                         @Override
                         public final void onClick(View view) {
@@ -180,7 +180,7 @@ public final class o08 implements Runnable {
                     textView2.setTextSize(1, 14.0f);
                     if ((x08Var.c() && !x08Var.d) || m18Var.n2 > 0) {
                         textView2.setTag(3);
-                        textView2.setText(ue6.M0(2131747152, null));
+                        textView2.setText(ue6.M0(2131747149, null));
                         textView2.setOnClickListener(new View.OnClickListener() {
                             @Override
                             public final void onClick(View view) {
@@ -302,7 +302,7 @@ public final class o08 implements Runnable {
                         });
                     } else {
                         textView2.setTag(1);
-                        textView2.setText(ue6.M0(2131747387, null));
+                        textView2.setText(ue6.M0(2131747384, null));
                         textView2.setOnClickListener(new View.OnClickListener() {
                             @Override
                             public final void onClick(View view) {
@@ -425,7 +425,7 @@ public final class o08 implements Runnable {
                     }
                     linearLayout.addView(textView2, vxe.o(-2, 44));
                 } else if (o54Var instanceof zg6) {
-                    TextView d0 = m18Var.d0(1, ue6.M0(2131747387, null));
+                    TextView d0 = m18Var.d0(1, ue6.M0(2131747384, null));
                     d0.setOnClickListener(new View.OnClickListener() {
                         @Override
                         public final void onClick(View view) {
@@ -547,7 +547,7 @@ public final class o08 implements Runnable {
                     });
                     linearLayout.addView(d0, vxe.o(-2, 44));
                 } else if (o54Var instanceof w96) {
-                    TextView d02 = m18Var.d0(1, ue6.M0(2131747387, null));
+                    TextView d02 = m18Var.d0(1, ue6.M0(2131747384, null));
                     d02.setOnClickListener(new View.OnClickListener() {
                         @Override
                         public final void onClick(View view) {
@@ -804,7 +804,7 @@ public final class o08 implements Runnable {
                     textView3.setPadding(gl.M(14.0f), 0, gl.M(14.0f), 0);
                     textView3.setTextSize(1, 14.0f);
                     textView3.setTag(2);
-                    textView3.setText(ue6.M0(2131747392, null));
+                    textView3.setText(ue6.M0(2131747389, null));
                     textView3.setOnClickListener(new View.OnClickListener() {
                         @Override
                         public final void onClick(View view) {
@@ -936,7 +936,7 @@ public final class o08 implements Runnable {
                     textView4.setPadding(gl.M(14.0f), 0, gl.M(14.0f), 0);
                     textView4.setTextSize(1, 14.0f);
                     textView4.setTag(2);
-                    textView4.setText(ue6.M0(2131747388, "PaintDuplicate"));
+                    textView4.setText(ue6.M0(2131747385, "PaintDuplicate"));
                     textView4.setOnClickListener(new View.OnClickListener() {
                         @Override
                         public final void onClick(View view) {

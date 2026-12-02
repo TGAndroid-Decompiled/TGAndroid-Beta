@@ -799,12 +799,12 @@ public class te2 extends e implements kr7 {
             if (!equals) {
                 if (z) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                    String M0 = ue6.M0(2131743371, null);
+                    String M0 = ue6.M0(2131743368, null);
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.S = M0;
-                    hdVar.U = gl.T2(ue6.a0("UserRestrictionsApplyChangesText", null, 2131743370, fg7.s1(this.currentAccount).M0(Long.valueOf(this.s)).title));
+                    hdVar.U = gl.T2(ue6.a0("UserRestrictionsApplyChangesText", null, 2131743367, fg7.s1(this.currentAccount).M0(Long.valueOf(this.s)).title));
                     alertDialog$Builder.j(ue6.M0(2131754201, null), new ke2(this, (byte) 0));
-                    alertDialog$Builder.g(ue6.M0(2131747297, null), new ke2(this, (byte) 4));
+                    alertDialog$Builder.g(ue6.M0(2131747294, null), new ke2(this, (byte) 4));
                     showDialog(hdVar);
                 }
                 return false;
@@ -826,11 +826,11 @@ public class te2 extends e implements kr7 {
         } else if (i2 == 2) {
             lqaVar.setTitle(ue6.M0(2131754456, null));
         } else {
-            lqaVar.setTitle(ue6.M0(2131743372, null));
+            lqaVar.setTitle(ue6.M0(2131743369, null));
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 27));
         if (this.J || (!this.F && this.x.creator && rgc.D(this.w))) {
-            this.h = this.simpleActionBar.C(1, ue6.M0(2131745664, null), null, null);
+            this.h = this.simpleActionBar.C(1, ue6.M0(2131745661, null), null, null);
         }
         l81 l81Var = new l81(this, context, (byte) 1);
         this.fragmentView = l81Var;
@@ -1013,7 +1013,7 @@ public class te2 extends e implements kr7 {
                                                     te2Var2.a.g(te2Var2.N0);
                                                 }
                                             }, 0, 0, true);
-                                            timePickerDialog.setButton(-1, ue6.M0(2131745268, null), timePickerDialog);
+                                            timePickerDialog.setButton(-1, ue6.M0(2131745265, null), timePickerDialog);
                                             timePickerDialog.setButton(-2, ue6.M0(2131752562, null), (DialogInterface.OnClickListener) new Object());
                                             te2Var.showDialog(timePickerDialog);
                                         } catch (Exception e) {
@@ -1035,7 +1035,7 @@ public class te2 extends e implements kr7 {
                                 calendar2.set(13, calendar2.getMaximum(13));
                                 calendar2.set(14, calendar2.getMaximum(14));
                                 datePicker.setMaxDate(calendar2.getTimeInMillis());
-                                datePickerDialog.setButton(-1, ue6.M0(2131745268, null), datePickerDialog);
+                                datePickerDialog.setButton(-1, ue6.M0(2131745265, null), datePickerDialog);
                                 datePickerDialog.setButton(-2, ue6.M0(2131752562, null), (DialogInterface.OnClickListener) new Object());
                                 datePickerDialog.setOnShowListener(new hg(datePicker, (byte) 4));
                                 showDialog(datePickerDialog);
@@ -1263,7 +1263,7 @@ public class te2 extends e implements kr7 {
                         }
                         nm9.p(textView4, i7 | 48, null, 2131751255);
                         linearLayout.addView(textView4, vxe.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-                        alertDialog$Builder2.g(ue6.M0(2131747548, null), null);
+                        alertDialog$Builder2.g(ue6.M0(2131747545, null), null);
                     }
                     showDialog(hdVar2);
                 }

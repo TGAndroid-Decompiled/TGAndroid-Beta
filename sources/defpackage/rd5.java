@@ -231,7 +231,7 @@ public final class rd5 implements kr7 {
         });
         src srcVar3 = new src(context, 44.0f);
         srcVar3.setTextSize(12);
-        srcVar3.c(2131230921, -1, -3257782, 0.3f, false, ue6.M0(2131743006, null), false, false);
+        srcVar3.c(2131230921, -1, -3257782, 0.3f, false, ue6.M0(2131743003, null), false, false);
         srcVar3.setOnClickListener(new View.OnClickListener() {
             @Override
             public final void onClick(View view) {

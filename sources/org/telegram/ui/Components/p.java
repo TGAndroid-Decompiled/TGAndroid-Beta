@@ -573,8 +573,8 @@ public class p extends FrameLayout implements xsb {
             r7Var.setLongClickEnabled(false);
             r7Var.setIcon(2131231250);
             r7Var.setContentDescription(ue6.M0(2131754834, null));
-            r7Var.e(1, 2131232124, ue6.M0(2131747514, null));
-            r7Var.e(2, 2131232371, ue6.M0(2131745144, null));
+            r7Var.e(1, 2131232124, ue6.M0(2131747511, null));
+            r7Var.e(2, 2131232371, ue6.M0(2131745141, null));
             r7Var.e(3, 2131232116, ue6.M0(2131751443, null));
             r7Var.setMenuYOffset(-gl.M(80.0f));
             r7Var.setSubMenuOpenSide(2);

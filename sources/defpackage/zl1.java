@@ -64,8 +64,8 @@ public final class zl1 implements View.OnClickListener {
                 ov1Var5.C3 = true;
                 ov1Var5.D3 = null;
                 ov1Var5.E3 = null;
-                ov1Var5.k0.setSearchFieldHint(ue6.M0(2131745475, null));
-                ov1Var5.k0.setSearchFieldCaption(ue6.M0(2131745484, null));
+                ov1Var5.k0.setSearchFieldHint(ue6.M0(2131745472, null));
+                ov1Var5.k0.setSearchFieldCaption(ue6.M0(2131745481, null));
                 gl.F3(ov1Var5.k0.getSearchField());
                 ov1Var5.k0.o();
                 return;
@@ -220,14 +220,14 @@ public final class zl1 implements View.OnClickListener {
             case 24:
                 ov1 ov1Var15 = this.b;
                 if (gl.g(ov1Var15.v5.W0)) {
-                    new p31(a21.a(ov1Var15.getParentActivity()), ov1Var15.Da).i(ue6.M0(2131743837, null)).j();
+                    new p31(a21.a(ov1Var15.getParentActivity()), ov1Var15.Da).i(ue6.M0(2131743834, null)).j();
                     return;
                 }
                 return;
             case 25:
                 ov1 ov1Var16 = this.b;
                 if (gl.g(ov1Var16.v5.X0)) {
-                    new p31(a21.a(ov1Var16.getParentActivity()), ov1Var16.Da).i(ue6.M0(2131743837, null)).j();
+                    new p31(a21.a(ov1Var16.getParentActivity()), ov1Var16.Da).i(ue6.M0(2131743834, null)).j();
                     return;
                 }
                 return;
@@ -240,7 +240,7 @@ public final class zl1 implements View.OnClickListener {
                     final bw8 bw8Var = new bw8(parentActivity, (byte) 11);
                     LinearLayout l = nf4.l(parentActivity, 1);
                     TextView textView = new TextView(parentActivity);
-                    textView.setText(ue6.M0(2131744901, null));
+                    textView.setText(ue6.M0(2131744898, null));
                     textView.setTypeface(gl.o());
                     int i6 = etb.G6;
                     cub.X(textView, i6, mv1Var);
@@ -323,7 +323,7 @@ public final class zl1 implements View.OnClickListener {
                     qx0 qx0Var = new qx0(parentActivity, paint);
                     qx0Var.setOnClickListener(new g6(parentActivity, (byte) 15));
                     qx0Var.setPadding(gl.M(12.0f), 0, gl.M(12.0f), 0);
-                    qx0Var.setText(ue6.M0(2131744902, null));
+                    qx0Var.setText(ue6.M0(2131744899, null));
                     cub.X(qx0Var, i7, mv1Var);
                     int i8 = etb.h5;
                     rf0 e = wsb.e(etb.v0(i8, mv1Var), 4.0f);

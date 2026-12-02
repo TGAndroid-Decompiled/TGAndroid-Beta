@@ -55,7 +55,7 @@ public final class xg1 extends gdc {
             }
             int i7 = connectedbotstarref.duration_months;
             if (i7 == 0) {
-                spannableStringBuilder.append((CharSequence) ue6.M0(2131748732, null));
+                spannableStringBuilder.append((CharSequence) ue6.M0(2131748729, null));
             } else if (i7 >= 12 && i7 % 12 == 0) {
                 spannableStringBuilder.append((CharSequence) ue6.G(i7 / 12, "Years", new Object[0]));
             } else {
@@ -133,7 +133,7 @@ public final class xg1 extends gdc {
             }
             int i9 = starrefprogram.duration_months;
             if (i9 == 0) {
-                spannableStringBuilder2.append((CharSequence) ue6.M0(2131748732, null));
+                spannableStringBuilder2.append((CharSequence) ue6.M0(2131748729, null));
             } else if (i9 >= 12 && i9 % 12 == 0) {
                 spannableStringBuilder2.append((CharSequence) ue6.G(i9 / 12, "Years", new Object[0]));
             } else {

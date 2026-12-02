@@ -80,7 +80,7 @@ public final class lj4 implements Runnable {
                                     filtersSetupActivity.fragmentView.performHapticFeedback(3, 1);
                                 } catch (Exception unused) {
                                 }
-                                p31.b0(filtersSetupActivity).J(2131624018, gl.T2(ue6.a0("LimitReachedReorderFolder", null, 2131748690, ue6.M0(2131750764, null))), ue6.M0(2131746752, null), 5000, false, new cj4(filtersSetupActivity, (byte) 2)).j();
+                                p31.b0(filtersSetupActivity).J(2131624018, gl.T2(ue6.a0("LimitReachedReorderFolder", null, 2131748687, ue6.M0(2131750764, null))), ue6.M0(2131746749, null), 5000, false, new cj4(filtersSetupActivity, (byte) 2)).j();
                             } else {
                                 i++;
                             }

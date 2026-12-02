@@ -353,7 +353,7 @@ public class xza extends zy0 implements kr7 {
         frameLayout.addView(view4, vxe.a(-1.0f, 1.0f / gl.p, 55));
         o51 i13 = psb.i(24, atbVar, context, true);
         this.b2 = i13;
-        i13.i(ue6.M0(2131747548, null), false, true);
+        i13.i(ue6.M0(2131747545, null), false, true);
         i13.g(null, false);
         FrameLayout.LayoutParams d = vxe.d(-1, 48.0f, 119, 0.0f, 12.0f, 0.0f, 12.0f);
         d.leftMargin = gl.M(14.0f) + this.s0;
@@ -594,7 +594,7 @@ public class xza extends zy0 implements kr7 {
         } else {
             r0 = D0.r0();
         }
-        return ue6.a0(null, null, 2131742331, r0.format(date), D0.o0().format(date));
+        return ue6.a0(null, null, 2131742328, r0.format(date), D0.o0().format(date));
     }
 
     public static String o1(TL_stars.StarGift starGift) {
@@ -732,7 +732,7 @@ public class xza extends zy0 implements kr7 {
         hdVar.dismiss();
         e S = LaunchActivity.S();
         if (S != null) {
-            h31 Q = p31.b0(S).Q(2131624012, 36, ue6.M0(2131748298, null));
+            h31 Q = p31.b0(S).Q(2131624012, 36, ue6.M0(2131748295, null));
             Q.u = true;
             Q.j();
         }
@@ -945,7 +945,7 @@ public class xza extends zy0 implements kr7 {
                 }
                 nm9.p(textView4, i7 | 48, null, 2131749839);
                 linearLayout.addView(textView4, vxe.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-                alertDialog$Builder.g(ue6.M0(2131747548, null), null);
+                alertDialog$Builder.g(ue6.M0(2131747545, null), null);
             }
             if (twoStepVerificationActivity != null) {
                 twoStepVerificationActivity.showDialog(hdVar);
@@ -1036,7 +1036,7 @@ public class xza extends zy0 implements kr7 {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.H0, getContext());
             alertDialog$Builder.a.S = ue6.M0(2131749715, null);
             alertDialog$Builder.a.U = ue6.a0(null, null, 2131749716, ue6.x(i, true));
-            m00.u(null, 2131747548, alertDialog$Builder, null);
+            m00.u(null, 2131747545, alertDialog$Builder, null);
             return;
         }
         TL_stars.TL_starGiftUnique v1 = v1();
@@ -1047,7 +1047,7 @@ public class xza extends zy0 implements kr7 {
             AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, this.H0, getContext());
             alertDialog$Builder2.a.S = ue6.M0(2131749730, null);
             alertDialog$Builder2.a.U = ue6.M0(2131749731, null);
-            m00.u(null, 2131747548, alertDialog$Builder2, null);
+            m00.u(null, 2131747545, alertDialog$Builder2, null);
             return;
         }
         if (z) {
@@ -1096,7 +1096,7 @@ public class xza extends zy0 implements kr7 {
 
     public final void P1(long j) {
         if (j > 0 && rgc.c(fg7.s1(this.a).Y1(j))) {
-            j().Q(2131624012, 36, gl.T2(ue6.a0(null, null, 2131743387, bh3.s(j)))).k(false);
+            j().Q(2131624012, 36, gl.T2(ue6.a0(null, null, 2131743384, bh3.s(j)))).k(false);
         } else {
             new m05(getContext(), this.a, j, null, new lwa(this, (byte) 0)).show();
         }
@@ -1778,7 +1778,7 @@ public class xza extends zy0 implements kr7 {
         hdVar.U = ue6.M0(2131750218, null);
         TL_stars.TL_starGiftUnique v1 = v1();
         if (v1 != null && !TextUtils.isEmpty(v1.slug)) {
-            alertDialog$Builder.j(ue6.M0(2131747522, null), new uxa(this, v1, (byte) 1));
+            alertDialog$Builder.j(ue6.M0(2131747519, null), new uxa(this, v1, (byte) 1));
         }
         zo8.y(null, 2131752562, alertDialog$Builder, null);
     }
@@ -2085,7 +2085,7 @@ public class xza extends zy0 implements kr7 {
         SpannableStringBuilder spannableStringBuilder = null;
         o51 o51Var = this.b2;
         if (z) {
-            o51Var.i(m4b.t1(m4b.V0(ue6.a0(null, null, 2131745863, tL_starGiftUnique.getResellAmount(oj.b).d()), true), true), !this.V2, true);
+            o51Var.i(m4b.t1(m4b.V0(ue6.a0(null, null, 2131745860, tL_starGiftUnique.getResellAmount(oj.b).d()), true), true), !this.V2, true);
             if (!qx7.n(tL_starGiftUnique)) {
                 spannableStringBuilder = m4b.T0(ue6.H(',', "ResellGiftBuyEq", (int) resellAmount.a()));
             }
@@ -2615,7 +2615,7 @@ public class xza extends zy0 implements kr7 {
         i4.addView(b2, vxe.t(-1, -2, 48, 24, 6, 24, 6));
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.H0, context);
         alertDialog$Builder.n(i4);
-        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
         alertDialog$Builder.o();
     }
 
@@ -2680,7 +2680,7 @@ public class xza extends zy0 implements kr7 {
             alertDialog$Builder.j(ue6.M0(2131750385, null), new xwa(this, (byte) 2));
             alertDialog$Builder.g(ue6.M0(2131752562, null), null);
         } else {
-            alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+            alertDialog$Builder.j(ue6.M0(2131747545, null), null);
         }
         alertDialog$Builder.o();
         return true;
@@ -2887,7 +2887,7 @@ public class xza extends zy0 implements kr7 {
         } else {
             u2(0, true, b88Var);
         }
-        o51Var.i(ue6.M0(2131747548, null), !this.V2, true);
+        o51Var.i(ue6.M0(2131747545, null), !this.V2, true);
         o51Var.g(null, !this.V2);
         o51Var.setOnClickListener(new gwa(this, (byte) 13));
     }

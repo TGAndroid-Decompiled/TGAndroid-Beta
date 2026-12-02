@@ -53,15 +53,15 @@ public final class zc2 {
                 }
                 if (this.d) {
                     this.f |= 1;
-                    this.g.add(yc2.w0(5, ue6.M0(2131743198, "ViewContact"), D, O));
+                    this.g.add(yc2.w0(5, ue6.M0(2131743195, "ViewContact"), D, O));
                 }
                 if (this.c) {
                     this.f |= 2;
-                    this.g.add(yc2.w0(30, ue6.M0(2131745135, "SharedContactMessage"), D, O));
+                    this.g.add(yc2.w0(30, ue6.M0(2131745132, "SharedContactMessage"), D, O));
                 }
                 if (this.e) {
                     this.f |= 4;
-                    this.g.add(yc2.w0(31, ue6.M0(2131745136, "SharedContactAdd"), D, O));
+                    this.g.add(yc2.w0(31, ue6.M0(2131745133, "SharedContactAdd"), D, O));
                 }
             }
         }

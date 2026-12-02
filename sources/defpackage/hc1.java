@@ -77,10 +77,10 @@ public abstract class hc1 extends dc1 {
         gnVar.u(-1);
         boolean z = this instanceof cg8;
         if (z) {
-            gnVar.t(ue6.M0(2131748071, null), true, true);
+            gnVar.t(ue6.M0(2131748068, null), true, true);
             this.g1 = context.getResources().getDrawable(2131231846);
         } else {
-            gnVar.t(ue6.M0(2131748070, null), true, true);
+            gnVar.t(ue6.M0(2131748067, null), true, true);
             this.g1 = context.getResources().getDrawable(2131231845);
         }
         ImageView imageView = new ImageView(context);
@@ -485,9 +485,9 @@ public abstract class hc1 extends dc1 {
             if (motionEvent.getAction() == 1) {
                 A();
                 if (this instanceof cg8) {
-                    i = 2131748071;
+                    i = 2131748068;
                 } else {
-                    i = 2131748070;
+                    i = 2131748067;
                 }
                 this.h1.t(ue6.M0(i, null), true, true);
             }

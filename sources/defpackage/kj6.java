@@ -56,7 +56,7 @@ public final class kj6 extends csa {
         this.b = textView;
         textView.setTextSize(1, 18.0f);
         textView.setTypeface(gl.o());
-        textView.setText(ue6.M0(2131745834, null));
+        textView.setText(ue6.M0(2131745831, null));
         textView.setGravity(17);
         textView.setLineSpacing(gl.M(2.0f), 1.0f);
         linearLayout.addView(textView, vxe.d(-1, -2.0f, 1, 32.0f, 16.0f, 32.0f, 0.0f));
@@ -69,7 +69,7 @@ public final class kj6 extends csa {
         addView(linearLayout, vxe.l(1.0f, -1, 0));
         TextView textView3 = new TextView(context);
         this.f = textView3;
-        nm9.p(textView3, 1, "ResetAccountStatus", 2131745830);
+        nm9.p(textView3, 1, "ResetAccountStatus", 2131745827);
         textView3.setTextSize(1, 14.0f);
         textView3.setLineSpacing(gl.M(2.0f), 1.0f);
         addView(textView3, vxe.t(-2, -2, 49, 0, 24, 0, 0));
@@ -83,7 +83,7 @@ public final class kj6 extends csa {
         TextView textView5 = new TextView(context);
         this.d = textView5;
         textView5.setGravity(17);
-        textView5.setText(ue6.M0(2131745834, null));
+        textView5.setText(ue6.M0(2131745831, null));
         textView5.setTypeface(gl.o());
         textView5.setTextSize(1, 15.0f);
         textView5.setLineSpacing(gl.M(2.0f), 1.0f);
@@ -109,7 +109,7 @@ public final class kj6 extends csa {
 
     @Override
     public String getHeaderName() {
-        return ue6.M0(2131745834, "ResetAccount");
+        return ue6.M0(2131745831, "ResetAccount");
     }
 
     @Override
@@ -141,7 +141,7 @@ public final class kj6 extends csa {
         this.x = bundle.getInt("startTime");
         this.y = bundle.getInt("waitTime");
         pb8 f = pb8.f();
-        nm9.q("ResetAccountInfo", null, 2131745831, new Object[]{ue6.a(f.e("+" + this.r))}, this.c);
+        nm9.q("ResetAccountInfo", null, 2131745828, new Object[]{ue6.a(f.e("+" + this.r))}, this.c);
         n();
         lv3 lv3Var = new lv3(this, (byte) 25);
         this.h = lv3Var;

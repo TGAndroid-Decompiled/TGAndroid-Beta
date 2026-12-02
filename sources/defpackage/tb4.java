@@ -74,7 +74,7 @@ public abstract class tb4 extends FrameLayout implements xsb {
         imageView.setImageDrawable(gj2Var);
         frameLayout.addView(imageView, vxe.e(32, 32, 17));
         frameLayout.setImportantForAccessibility(2);
-        String M0 = ue6.M0(2131746057, null);
+        String M0 = ue6.M0(2131746054, null);
         c54 c54Var = new c54((wp7) this, xh7Var, (byte) 1);
         ArrayList f3 = pmc.f(dq7Var);
         int i3 = 0;

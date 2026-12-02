@@ -27,7 +27,7 @@ public final class hqa extends View implements y94 {
         this.c = new Matrix();
         this.d = new Paint(1);
         this.e = new Paint(1);
-        this.f = new upb(ue6.M0(2131744683, null), 14.16f, gl.o());
+        this.f = new upb(ue6.M0(2131744680, null), 14.16f, gl.o());
     }
 
     public static void a(Canvas canvas, Drawable drawable, float f, float f2, float f3, float f4) {

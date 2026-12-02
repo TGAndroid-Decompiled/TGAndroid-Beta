@@ -106,7 +106,7 @@ public final class f8 implements View.OnTouchListener {
                     if (intValue == 8) {
                         try {
                             i2 = 0;
-                            M0 = ue6.M0(2131747184, null);
+                            M0 = ue6.M0(2131747181, null);
                             i3 = 20;
                             i = 0;
                         } catch (Exception e2) {
@@ -118,7 +118,7 @@ public final class f8 implements View.OnTouchListener {
                     } else {
                         i = -120;
                         i2 = -18;
-                        M0 = ue6.M0(2131747185, null);
+                        M0 = ue6.M0(2131747182, null);
                         i3 = 0;
                     }
                     String[] split = editTextBoldCursor.getText().toString().split("\\.");
@@ -136,7 +136,7 @@ public final class f8 implements View.OnTouchListener {
                     }
                     AlertDialog$Builder w = ij.w(context, i, i3, i2, i4, i6, i5, M0, z2, new af(l58Var, intValue, editTextBoldCursor, (byte) 13));
                     if (intValue == 8) {
-                        w.g(ue6.M0(2131747182, null), new wp6(l58Var, editTextBoldCursor, (byte) 13));
+                        w.g(ue6.M0(2131747179, null), new wp6(l58Var, editTextBoldCursor, (byte) 13));
                     }
                     l58Var.showDialog(w.a);
                     return true;

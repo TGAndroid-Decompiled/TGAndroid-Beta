@@ -33,7 +33,7 @@ public final class u26 implements Runnable {
                 launchActivity.getClass();
                 o21 o21Var = new o21(launchActivity, null);
                 o21Var.h(2131624009, new String[0]);
-                o21Var.b.setText(ue6.M0(2131742359, null));
+                o21Var.b.setText(ue6.M0(2131742356, null));
                 e Q = LaunchActivity.Q();
                 if (Q != null) {
                     h31.g(Q, o21Var, 1500).j();

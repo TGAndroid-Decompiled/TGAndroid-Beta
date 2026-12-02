@@ -20,9 +20,9 @@ public final class m3b extends ClickableSpan {
         int i;
         this.a[0].dismiss();
         if (this.c) {
-            i = 2131744574;
-        } else {
             i = 2131744571;
+        } else {
+            i = 2131744568;
         }
         y01.u(this.b, ue6.M0(i, null));
     }

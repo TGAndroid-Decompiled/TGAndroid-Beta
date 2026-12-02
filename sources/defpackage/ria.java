@@ -52,14 +52,14 @@ public final class ria implements kr7 {
                 aVar.setAlpha(0.0f);
                 if (rgc.w(fg7.s1(jjaVar.a).X1(Long.valueOf(dialog.id)))) {
                     aVar.setTitle(bh3.t(fg7.s1(jjaVar.a).X1(Long.valueOf(dialog.id))));
-                    aVar.setSubtitle(ue6.M0(2131745387, null));
+                    aVar.setSubtitle(ue6.M0(2131745384, null));
                 } else if (ae2.o0(jjaVar.a, dialog.id)) {
                     int i3 = jjaVar.a;
                     aVar.setTitle(qq4.j(i3, fg7.s1(i3).M0(Long.valueOf(-dialog.id)), false));
-                    aVar.setSubtitle(ue6.M0(2131745387, null));
+                    aVar.setSubtitle(ue6.M0(2131745384, null));
                 } else {
                     aVar.setTitle(fg7.s1(jjaVar.a).M0(Long.valueOf(-dialog.id)).title);
-                    aVar.setSubtitle(ue6.M0(2131745367, null));
+                    aVar.setSubtitle(ue6.M0(2131745364, null));
                 }
                 jjaVar.D2 = jjaVar.C2;
                 uua uuaVar = jjaVar.s2;

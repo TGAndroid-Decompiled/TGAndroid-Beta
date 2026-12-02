@@ -193,7 +193,7 @@ public final class zjb implements tx2 {
         if (parentFragment != null) {
             if (document == null) {
                 z21 z21Var = new z21(dkbVar.getContext(), atbVar);
-                z21Var.b.setText(ue6.M0(2131746004, null));
+                z21Var.b.setText(ue6.M0(2131746001, null));
                 z21Var.a.setImageResource(2131232370);
                 f31 f31Var = new f31(atbVar, dkbVar.getContext(), true);
                 f31Var.b = pdbVar;
@@ -201,7 +201,7 @@ public final class zjb implements tx2 {
                 h31.g(parentFragment, z21Var, 1500).j();
                 return;
             }
-            p31.b0(parentFragment).r(document, ue6.M0(2131745263, null), ue6.M0(2131743530, null), pdbVar).j();
+            p31.b0(parentFragment).r(document, ue6.M0(2131745260, null), ue6.M0(2131743527, null), pdbVar).j();
         }
     }
 

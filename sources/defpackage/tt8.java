@@ -485,11 +485,11 @@ public final class tt8 extends View {
         boolean z2 = this.H;
         if (z) {
             if (z2) {
-                qt8Var.c(ue6.M0(2131746404, null));
+                qt8Var.c(ue6.M0(2131746401, null));
                 qt8Var.d(2131624167, 2131231160, 2131232515);
                 return;
             }
-            qt8Var.c(ue6.M0(2131746403, null));
+            qt8Var.c(ue6.M0(2131746400, null));
             qt8Var.d(2131624166, 2131231166, 2131232520);
             return;
         }

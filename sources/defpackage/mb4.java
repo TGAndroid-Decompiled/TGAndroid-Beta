@@ -367,7 +367,7 @@ public final class mb4 extends FrameLayout implements gx5 {
         TextView textView4 = new TextView(context);
         q(textView4, 15, i6);
         this.s = textView4;
-        textView4.setText(ue6.M0(2131745057, null));
+        textView4.setText(ue6.M0(2131745054, null));
         textView4.setSingleLine(true);
         addView(textView4);
         yc ycVar = new yc((byte) 20, context, this);
@@ -608,7 +608,7 @@ public final class mb4 extends FrameLayout implements gx5 {
             this.k0 = mutate;
             mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
         }
-        String M0 = ue6.M0(2131747989, null);
+        String M0 = ue6.M0(2131747986, null);
         float f7 = 1.0f;
         float min = Math.min(1.0f, f4 / gl.M(88.0f));
         if (z) {

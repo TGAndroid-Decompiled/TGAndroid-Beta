@@ -103,9 +103,9 @@ public final class yla extends k1a {
         r7 r7Var2 = foaVar.q0;
         if (r7Var2 != null) {
             if (ylaVar != null && ylaVar.a() && foaVar.getSelectedTab() == 11) {
-                i = 2131745586;
+                i = 2131745583;
             } else {
-                i = 2131745554;
+                i = 2131745551;
             }
             r7Var2.setSearchFieldHint(ue6.M0(i, null));
         }

@@ -24,12 +24,12 @@ public final class ma2 implements View.OnClickListener {
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
                 if (wa2Var.b0) {
-                    hdVar.U = gl.T2(ue6.a0("RevokeLinkAlertChannel", null, 2131745738, wa2Var.getMessagesController().N2 + "/" + ae2.K(currentChannel, false), currentChannel.title));
+                    hdVar.U = gl.T2(ue6.a0("RevokeLinkAlertChannel", null, 2131745735, wa2Var.getMessagesController().N2 + "/" + ae2.K(currentChannel, false), currentChannel.title));
                 } else {
-                    hdVar.U = gl.T2(ue6.a0("RevokeLinkAlert", null, 2131745739, wa2Var.getMessagesController().N2 + "/" + ae2.K(currentChannel, false), currentChannel.title));
+                    hdVar.U = gl.T2(ue6.a0("RevokeLinkAlert", null, 2131745736, wa2Var.getMessagesController().N2 + "/" + ae2.K(currentChannel, false), currentChannel.title));
                 }
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-                alertDialog$Builder.j(ue6.M0(2131745741, null), new r82(wa2Var, currentChannel, (byte) 2));
+                alertDialog$Builder.j(ue6.M0(2131745738, null), new r82(wa2Var, currentChannel, (byte) 2));
                 wa2Var.showDialog(hdVar);
                 return;
             case 1:

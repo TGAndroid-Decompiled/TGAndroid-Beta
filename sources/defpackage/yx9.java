@@ -58,7 +58,7 @@ public final class yx9 implements jb9, lb9, sk3 {
             bundle2.putInt("type", saveToGallerySettingsActivity.a);
             saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle2));
         } else if (((ay9) arrayList.get(i)).a == 4) {
-            hd hdVar = ij.L(saveToGallerySettingsActivity.getParentActivity(), ue6.M0(2131747630, null), ue6.M0(2131747631, null), ue6.M0(2131751555, null), new v89(saveToGallerySettingsActivity, (byte) 28), null).a;
+            hd hdVar = ij.L(saveToGallerySettingsActivity.getParentActivity(), ue6.M0(2131747627, null), ue6.M0(2131747628, null), ue6.M0(2131751555, null), new v89(saveToGallerySettingsActivity, (byte) 28), null).a;
             hdVar.show();
             hdVar.h();
         }

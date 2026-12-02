@@ -274,8 +274,8 @@ public class za1 extends e {
         this.h.setGravity(81);
         this.h.setAlpha(0.0f);
         if (b == 0) {
-            this.b.setText(ue6.M0(2131747187, null));
-            this.c.setText(ue6.M0(2131747186, null));
+            this.b.setText(ue6.M0(2131747184, null));
+            this.c.setText(ue6.M0(2131747183, null));
             cub.X(this.b, etb.G6, null);
             this.h.setTypeface(Typeface.MONOSPACE);
         } else {

@@ -1,123 +1,98 @@
 package defpackage;
 
-import android.util.Log;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import java.util.concurrent.Callable;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 import org.telegram.ui.Dictation.DictationAsr;
 public final class kn3 implements Runnable {
-    public final byte a = 1;
-    public final float[] b;
-    public final un3 c;
-    public final x7c d;
-    public final boolean[] e;
+    public final byte a;
+    public final boolean b;
+    public final sn3 c;
 
-    public kn3(float[] fArr, un3 un3Var, x7c x7cVar, boolean[] zArr) {
-        this.b = fArr;
-        this.c = un3Var;
-        this.d = x7cVar;
-        this.e = zArr;
+    public kn3(boolean z, sn3 sn3Var, byte b) {
+        this.a = b;
+        this.b = z;
+        this.c = sn3Var;
     }
 
     @Override
     public final void run() {
+        int i;
+        CountDownLatch e;
+        int i2 = 0;
+        boolean z = true;
         switch (this.a) {
             case 0:
-                final boolean[] zArr = this.e;
-                final un3 un3Var = this.c;
-                final x7c x7cVar = this.d;
-                final float[] fArr = this.b;
+                boolean z2 = this.b;
+                sn3 sn3Var = this.c;
                 sn3[] sn3VarArr = DictationAsr.a;
-                if (!zArr[0]) {
-                    if (un3Var == null) {
-                        z77 z77Var = x7cVar.b;
-                        Integer valueOf = Integer.valueOf(z7c.v(z77Var));
-                        int i = z77Var.K1;
-                        z7c.q(valueOf);
-                        z7c.T.remove(valueOf);
-                        z7c.U.remove(valueOf);
-                        HashMap hashMap = z7c.Q;
-                        if (hashMap != null) {
-                            hashMap.remove(valueOf);
-                        }
-                        if (r11.a) {
-                            zd4.b("local transcription of msg_id=" + z77Var.e1() + ": unknown language, no words");
-                        }
-                        TLRPC.Message message = z77Var.k;
-                        message.voiceTranscription = "";
-                        message.voiceTranscriptionWords = null;
-                        message.voiceTranscriptionLocal = true;
-                        message.voiceTranscriptionFinal = true;
-                        message.voiceTranscriptionOpen = true;
-                        message.voiceTranscriptionId = 0L;
-                        z7c.u(z77Var);
-                        or7 f = or7.f(i);
-                        Boolean bool = Boolean.TRUE;
-                        f.k(116, z77Var, null, null, bool, bool);
-                        return;
+                if (sn3Var.f == 0) {
+                    z = false;
+                }
+                if (z2 == z) {
+                    ArrayList arrayList = new ArrayList(sn3Var.l);
+                    sn3Var.l.clear();
+                    int size = arrayList.size();
+                    while (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        ((tn3) obj).a(z2);
                     }
-                    sn3 sn3Var = (sn3) un3Var.b;
-                    final Runnable[] runnableArr = {null};
-                    if (!DictationAsr.B(sn3Var) && !DictationAsr.z(sn3Var) && !DictationAsr.Q(sn3Var)) {
-                        jc7 jc7Var = new jc7(runnableArr, zArr, un3Var, x7cVar, ho3.t(un3Var.u()), new long[2]);
-                        runnableArr[0] = jc7Var;
-                        DictationAsr.i(jc7Var);
-                    }
-                    DictationAsr.l0(sn3Var, false, new tn3() {
-                        @Override
-                        public final void a(boolean z) {
-                            Runnable[] runnableArr2 = runnableArr;
-                            x7c x7cVar2 = x7cVar;
-                            boolean[] zArr2 = zArr;
-                            un3 un3Var2 = un3Var;
-                            float[] fArr2 = fArr;
-                            sn3[] sn3VarArr2 = DictationAsr.a;
-                            Runnable runnable = runnableArr2[0];
-                            if (runnable != null) {
-                                DictationAsr.W(runnable);
-                                runnableArr2[0] = null;
-                                x7cVar2.b(false, null, 0L, 0L);
-                            }
-                            if (zArr2[0]) {
-                                return;
-                            }
-                            if (!z) {
-                                if (DictationAsr.Q((sn3) un3Var2.b)) {
-                                    HashMap hashMap2 = z7c.U;
-                                    Integer num = x7cVar2.a;
-                                    hashMap2.remove(num);
-                                    z7c.T.remove(num);
-                                    z7c.s(x7cVar2.b);
-                                    return;
-                                }
-                                x7cVar2.a(null, null, true);
-                                return;
-                            }
-                            new Thread(new kn3(fArr2, un3Var2, x7cVar2, zArr2), "DictationAsrFile").start();
-                        }
-                    });
                     return;
                 }
                 return;
             default:
-                float[] fArr2 = this.b;
-                un3 un3Var2 = this.c;
-                x7c x7cVar2 = this.d;
-                boolean[] zArr2 = this.e;
-                try {
-                    DictationAsr.g0(fArr2, un3Var2, x7cVar2, zArr2);
-                    return;
-                } catch (Throwable th) {
-                    Log.e("Dictation", "tinyasr: transcription failed", th);
-                    gl.d3(new jn3(zArr2, x7cVar2, (byte) 1));
-                    return;
+                final boolean z3 = this.b;
+                sn3 sn3Var2 = this.c;
+                DictationAsr.s().mkdirs();
+                if (wo3.d() && (e = wo3.e()) != null) {
+                    try {
+                        e.await(20000L, TimeUnit.MILLISECONDS);
+                    } catch (InterruptedException unused) {
+                    }
                 }
+                final ArrayList a = wo3.a();
+                Future submit = DictationAsr.g.submit(new Callable() {
+                    @Override
+                    public final Object call() {
+                        ArrayList arrayList2 = a;
+                        boolean z4 = z3;
+                        sn3[] sn3VarArr2 = DictationAsr.a;
+                        return Integer.valueOf(DictationAsr.v("silero_vad.onnx", wo3.f(arrayList2, "silero-vad"), null, z4));
+                    }
+                });
+                int v = DictationAsr.v(sn3Var2.b(), wo3.f(a, sn3Var2.c), sn3Var2, z3);
+                try {
+                    i = ((Integer) submit.get()).intValue();
+                } catch (Exception unused2) {
+                    i = -1;
+                }
+                int[] iArr = {i, v};
+                boolean z4 = false;
+                boolean z5 = true;
+                for (int i3 = 0; i3 < 2; i3++) {
+                    int i4 = iArr[i3];
+                    if (i4 < 0) {
+                        z5 = false;
+                    }
+                    if (i4 > 0) {
+                        z4 = true;
+                    }
+                }
+                sn3Var2.j = false;
+                if (z5) {
+                    fg7.e1().edit().putLong("tinyasr_checked_" + sn3Var2.a, System.currentTimeMillis()).apply();
+                }
+                if (DictationAsr.z(sn3Var2) && (z4 || sn3Var2.f == 0)) {
+                    sn3Var2.i = true;
+                    DictationAsr.e.execute(new on3(sn3Var2, (byte) 1));
+                } else if (!DictationAsr.z(sn3Var2)) {
+                    gl.d3(new kn3(false, sn3Var2, (byte) 0));
+                }
+                DictationAsr.o();
+                return;
         }
-    }
-
-    public kn3(boolean[] zArr, un3 un3Var, x7c x7cVar, float[] fArr) {
-        this.e = zArr;
-        this.c = un3Var;
-        this.d = x7cVar;
-        this.b = fArr;
     }
 }

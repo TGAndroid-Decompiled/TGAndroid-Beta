@@ -144,9 +144,9 @@ public final class h5a extends tb9 {
                 u59 u59Var2 = new u59(i6aVar.getContext(), (byte) 1);
                 u59Var2.setTextSize(1, 13.0f);
                 if (i2 == 3) {
-                    u59Var2.setText(ue6.M0(2131745366, null));
+                    u59Var2.setText(ue6.M0(2131745363, null));
                 } else if (i2 != 0 && i2 != 12 && i2 != 9 && i2 != 10) {
-                    u59Var2.setText(ue6.M0(2131746097, null));
+                    u59Var2.setText(ue6.M0(2131746094, null));
                 } else {
                     u59Var2.setText(ue6.M0(2131751133, null));
                 }

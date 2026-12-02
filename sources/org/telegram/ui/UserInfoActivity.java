@@ -114,11 +114,11 @@ public class UserInfoActivity extends sec implements kr7 {
         pp1.o(2131751290, null, arrayList);
         if (f != null) {
             this.numberRow = arrayList.size();
-            arrayList.add(nga.i(7, -11154873, -14175180, 2131232720, psb.l(new StringBuilder("+"), f.phone, pb8.f()), ue6.M0(2131743903, null), null));
+            arrayList.add(nga.i(7, -11154873, -14175180, 2131232720, psb.l(new StringBuilder("+"), f.phone, pb8.f()), ue6.M0(2131743900, null), null));
         }
         this.usernameRow = arrayList.size();
         if (rgc.p(f) != null) {
-            arrayList.add(nga.i(8, -1007845, -1996271, 2131231103, "@" + rgc.p(f), ue6.M0(2131743319, null), null));
+            arrayList.add(nga.i(8, -1007845, -1996271, 2131231103, "@" + rgc.p(f), ue6.M0(2131743316, null), null));
         } else {
             arrayList.add(nga.i(8, -1007845, -1996271, 2131231103, ue6.M0(2131754356, null), null, null));
         }
@@ -208,7 +208,7 @@ public class UserInfoActivity extends sec implements kr7 {
         }
         if (!arrayList2.isEmpty()) {
             if (!z) {
-                pp1.o(2131745210, null, arrayList);
+                pp1.o(2131745207, null, arrayList);
             }
             for (int i6 = 0; i6 < arrayList2.size(); i6++) {
                 int intValue = ((Integer) arrayList2.get(i6)).intValue();
@@ -240,7 +240,7 @@ public class UserInfoActivity extends sec implements kr7 {
             }
         }
         this.logoutRow = arrayList.size();
-        String M03 = ue6.M0(2131748489, null);
+        String M03 = ue6.M0(2131748486, null);
         int i9 = igc.b;
         hdc L3 = hdc.L(igc.class);
         L3.d = 11;
@@ -392,7 +392,7 @@ public class UserInfoActivity extends sec implements kr7 {
             this.simpleActionBar.setBackButtonImage(2131231247);
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new ms8(this, (byte) 25));
-        this.x = this.simpleActionBar.C(1, ue6.M0(2131745664, null), null, null);
+        this.x = this.simpleActionBar.C(1, ue6.M0(2131745661, null), null, null);
         f0(false);
         i0();
         return this.fragmentView;
@@ -475,11 +475,11 @@ public class UserInfoActivity extends sec implements kr7 {
             if (z && (str = tL_error.text) != null && str.startsWith("FLOOD_WAIT_")) {
                 if (getParentActivity() != null) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.resourceProvider, getParentActivity());
-                    String M0 = ue6.M0(2131746571, null);
+                    String M0 = ue6.M0(2131746568, null);
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.S = M0;
-                    hdVar.U = ue6.M0(2131746572, null);
-                    alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                    hdVar.U = ue6.M0(2131746569, null);
+                    alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                     showDialog(hdVar);
                 }
             } else {
@@ -497,7 +497,7 @@ public class UserInfoActivity extends sec implements kr7 {
             }
         } else if (tLObject2 instanceof TLRPC.TL_boolFalse) {
             this.x.b(false);
-            psb.y(null, 2131743524, p31.b0(this), null);
+            psb.y(null, 2131743521, p31.b0(this), null);
         } else {
             this.Q = true;
             int i2 = iArr[0] + 1;

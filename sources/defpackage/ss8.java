@@ -79,7 +79,7 @@ public abstract class ss8 extends FrameLayout implements VoIPService.StateListen
         cub.X(t8Var, i2, null);
         t8Var.setGravity(17);
         t8Var.setTypeface(gl.o());
-        t8Var.setText(ue6.M0(2131742882, null));
+        t8Var.setText(ue6.M0(2131742879, null));
         int M = gl.M(6.0f);
         int o = yn2.o(etb.w0(null, i2, false), 76);
         t8Var.setForeground(etb.i0(M, M, M, M, 0, o, o));
@@ -105,14 +105,14 @@ public abstract class ss8 extends FrameLayout implements VoIPService.StateListen
             this.d.addView(this.f[i3], vxe.o(-2, -1));
             if (i3 == 0) {
                 if (this.E) {
-                    this.f[i3].setText(ue6.M0(2131742901, null));
+                    this.f[i3].setText(ue6.M0(2131742898, null));
                 }
-                this.f[i3].setText(ue6.M0(2131743047, null));
+                this.f[i3].setText(ue6.M0(2131743044, null));
             } else {
                 if (i3 != 1 || !this.E) {
-                    this.f[i3].setText(ue6.M0(2131743135, null));
+                    this.f[i3].setText(ue6.M0(2131743132, null));
                 }
-                this.f[i3].setText(ue6.M0(2131743047, null));
+                this.f[i3].setText(ue6.M0(2131743044, null));
             }
             this.f[i3].setOnClickListener(new w0(this, i3, (byte) 18));
             i3++;

@@ -323,7 +323,7 @@ public final class vpc implements VoIPService.StateListener, kr7 {
                 stbVar.setOrientation(0);
                 vpcVar3.O.setPadding(0, 0, 0, gl.M(30.0f));
                 vpcVar3.O.setClipToPadding(false);
-                vpcVar3.O.setContentDescription(ue6.M0(2131742944, null));
+                vpcVar3.O.setContentDescription(ue6.M0(2131742941, null));
                 vpcVar3.O.setOnClickListener(new gpc(vpcVar3, (byte) 3));
                 vpcVar3.Q = new t8(activity, rocVar);
                 FrameLayout frameLayout = new FrameLayout(activity);
@@ -336,7 +336,7 @@ public final class vpc implements VoIPService.StateListener, kr7 {
                 f7Var.setOrientation(1);
                 TextView textView = new TextView(activity);
                 vpcVar3.T = textView;
-                textView.setText(ue6.M0(2131743133, null));
+                textView.setText(ue6.M0(2131743130, null));
                 vpcVar3.T.setTextSize(1, 15.0f);
                 vpcVar3.T.setTypeface(gl.o());
                 vpcVar3.T.setTextColor(-1);
@@ -405,7 +405,7 @@ public final class vpc implements VoIPService.StateListener, kr7 {
                 ws8Var.setTextColor(-1);
                 ws8Var.setGravity(1);
                 ws8Var.setPadding(gl.M(12.0f), gl.M(2.0f), gl.M(12.0f), gl.M(2.0f));
-                ws8Var.setText(ue6.M0(2131742859, null));
+                ws8Var.setText(ue6.M0(2131742856, null));
                 frameLayout3.addView(ws8Var, vxe.d(-2, -2.0f, 1, 0.0f, 0.0f, 0.0f, 0.0f));
                 frameLayout3.setVisibility(8);
                 frameLayout2.addView(frameLayout3, vxe.d(-1, -2.0f, 0, 0.0f, 44.0f, 0.0f, 0.0f));
@@ -415,7 +415,7 @@ public final class vpc implements VoIPService.StateListener, kr7 {
                 textView3.setTextColor(-1);
                 textView3.setGravity(1);
                 frameLayout2.addView(textView3, vxe.d(-1, -2.0f, 0, 0.0f, 22.0f, 0.0f, 0.0f));
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131742895, null));
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131742892, null));
                 SpannableString spannableString = new SpannableString(".");
                 spannableString.setSpan(new zoc(new View[]{textView3}), 0, 1, 33);
                 spannableStringBuilder.append((CharSequence) spannableString);
@@ -539,7 +539,7 @@ public final class vpc implements VoIPService.StateListener, kr7 {
                 g4f.a(vpcVar3.I);
                 p41 p41Var = new p41(activity, (byte) 5);
                 vpcVar3.L = p41Var;
-                p41Var.setContentDescription(ue6.M0(2131742881, null));
+                p41Var.setContentDescription(ue6.M0(2131742878, null));
                 vpcVar3.L.setBackground(etb.f0(yn2.o(-1, 76), 1, -1));
                 vpcVar3.L.setPadding(gl.M(12.0f), gl.M(12.0f), gl.M(12.0f), gl.M(12.0f));
                 qpcVar.addView(vpcVar3.L, vxe.d(56, 56.0f, 53, 0.0f, 56.0f, 0.0f, 0.0f));
@@ -580,7 +580,7 @@ public final class vpc implements VoIPService.StateListener, kr7 {
                 fscVar.n(10.0f, 6.0f, 10.0f, 6.0f);
                 fscVar.r(8.0f);
                 vpcVar3.N0 = fscVar;
-                fscVar.u(ue6.M0(2131743897, null));
+                fscVar.u(ue6.M0(2131743894, null));
                 qpcVar.addView(vpcVar3.N0, vxe.d(-2, -2.0f, 80, 19.0f, 0.0f, 19.0f, 0.0f));
                 fsc fscVar2 = new fsc(activity, 1, rocVar, false);
                 fscVar2.q(true);
@@ -592,7 +592,7 @@ public final class vpc implements VoIPService.StateListener, kr7 {
                 fscVar2.n(10.0f, 6.0f, 10.0f, 6.0f);
                 fscVar2.r(8.0f);
                 vpcVar3.O0 = fscVar2;
-                fscVar2.u(ue6.M0(2131742944, null));
+                fscVar2.u(ue6.M0(2131742941, null));
                 qpcVar.addView(vpcVar3.O0, vxe.d(-2, -2.0f, 1, 0.0f, 0.0f, 0.0f, 0.0f));
                 vpcVar3.y();
                 VoIPService sharedInstance = VoIPService.getSharedInstance();
@@ -996,7 +996,7 @@ public final class vpc implements VoIPService.StateListener, kr7 {
             o4Var2.c0 = null;
             o4Var2.V.stop();
         }
-        this.n.c(2131230921, -1, -1041108, 1.0f, true, ue6.M0(2131743053, null), false, false);
+        this.n.c(2131230921, -1, -1041108, 1.0f, true, ue6.M0(2131743050, null), false, false);
         this.e.d(5, false, false);
         this.h.d(1, false, false);
         this.f.d(3, true, false);
@@ -1261,9 +1261,9 @@ public final class vpc implements VoIPService.StateListener, kr7 {
         }
         hd hdVar = new hd(0, null, this.b);
         boolean[] zArr = new boolean[3];
-        hdVar.S = ue6.M0(2131743050, null);
+        hdVar.S = ue6.M0(2131743047, null);
         hdVar.U = charSequence;
-        hdVar.m0 = ue6.M0(2131747548, null);
+        hdVar.m0 = ue6.M0(2131747545, null);
         hdVar.n0 = null;
         hdVar.show();
         for (int i = 0; i < 3; i++) {
@@ -1458,7 +1458,7 @@ public final class vpc implements VoIPService.StateListener, kr7 {
                 }
                 m(this.f, sharedInstance, false);
                 k(this.h, sharedInstance, z);
-                this.n.c(2131230921, -1, -1041108, 1.0f, true, ue6.M0(2131743053, null), false, z);
+                this.n.c(2131230921, -1, -1041108, 1.0f, true, ue6.M0(2131743050, null), false, z);
                 this.n.setOnClickListener(new gpc(this, (byte) 0));
             } else {
                 TL_phone.PhoneCall phoneCall = sharedInstance.privateCall;

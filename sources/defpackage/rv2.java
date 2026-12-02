@@ -296,10 +296,10 @@ public abstract class rv2 extends pb9 {
                             li5Var.setText(ue6.M0(2131748897, null));
                             return;
                         } else if (this.G == 1) {
-                            li5Var.setText(ue6.M0(2131745002, null));
+                            li5Var.setText(ue6.M0(2131744999, null));
                             return;
                         } else {
-                            li5Var.setText(ue6.M0(2131745003, null));
+                            li5Var.setText(ue6.M0(2131745000, null));
                             return;
                         }
                     }
@@ -317,10 +317,10 @@ public abstract class rv2 extends pb9 {
                     m85Var.setText(ue6.M0(2131751737, null));
                     return;
                 } else if (b == 1) {
-                    m85Var.setText(ue6.M0(2131745002, null));
+                    m85Var.setText(ue6.M0(2131744999, null));
                     return;
                 } else {
-                    m85Var.setText(ue6.M0(2131745003, null));
+                    m85Var.setText(ue6.M0(2131745000, null));
                     return;
                 }
             }
@@ -339,7 +339,7 @@ public abstract class rv2 extends pb9 {
                         xpbVar.r(ue6.M0(2131748897, null), "", false, 2131232731, -14899731, -15431455, false);
                         return;
                     } else if (i2 == 1) {
-                        xpbVar.r(ue6.M0(2131746086, null), "", false, 2131232720, -11154873, -14175180, false);
+                        xpbVar.r(ue6.M0(2131746083, null), "", false, 2131232720, -11154873, -14175180, false);
                         return;
                     } else {
                         return;
@@ -353,10 +353,10 @@ public abstract class rv2 extends pb9 {
                         return;
                     }
                 } else if (i2 == 0) {
-                    xpbVar.r(ue6.M0(2131748019, null), "", false, 2131232730, -14899731, -15431455, false);
+                    xpbVar.r(ue6.M0(2131748016, null), "", false, 2131232730, -14899731, -15431455, false);
                     return;
                 } else if (i2 == 1) {
-                    xpbVar.r(ue6.M0(2131748032, null), "", false, 2131232721, -11154873, -14175180, false);
+                    xpbVar.r(ue6.M0(2131748029, null), "", false, 2131232721, -11154873, -14175180, false);
                     return;
                 } else {
                     return;

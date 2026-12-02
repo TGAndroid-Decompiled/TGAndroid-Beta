@@ -164,7 +164,7 @@ public abstract class k34 extends FrameLayout implements xsb, y94 {
         i34Var2.setLines(1);
         i34Var2.setSingleLine(true);
         i34Var2.setImeOptions(268435459);
-        i34Var2.setHint(ue6.M0(2131745554, null));
+        i34Var2.setHint(ue6.M0(2131745551, null));
         cub.l(i34Var2, 30, etb.Di, atbVar);
         i34Var2.setCursorSize(gl.M(20.0f));
         i34Var2.setCursorWidth(1.5f);

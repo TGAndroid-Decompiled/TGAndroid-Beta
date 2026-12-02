@@ -60,14 +60,14 @@ public final class jk3 implements xq5 {
         Activity parentActivity2 = yk3Var.getParentActivity();
         atbVar2 = ((e) yk3Var).resourceProvider;
         f31 f31Var = new f31(atbVar2, parentActivity2, true);
-        f31Var.e(ue6.M0(2131743205, null));
+        f31Var.e(ue6.M0(2131743202, null));
         f31Var.b = new ie3(this, (byte) 8);
         c21Var.setButton(f31Var);
         c21Var.getButton().setVisibility(8);
         if (z2) {
-            i = 2131742340;
+            i = 2131742337;
         } else {
-            i = 2131742342;
+            i = 2131742339;
         }
         hnVar.c(ue6.M0(i, null), true, true);
         h31 b = p31.b0(yk3Var).b(c21Var, -1);

@@ -22,9 +22,9 @@ public final class gd2 extends View implements xsb {
         kfc kfcVar = new kfc();
         this.a = kfcVar;
         kfcVar.setCallback(this);
-        kfcVar.n = ue6.M0(2131743472, null);
-        kfcVar.o = ue6.M0(2131743473, null);
-        kfcVar.p = ue6.M0(2131743471, null);
+        kfcVar.n = ue6.M0(2131743469, null);
+        kfcVar.o = ue6.M0(2131743470, null);
+        kfcVar.p = ue6.M0(2131743468, null);
         kfcVar.j = new no1(this, (byte) 29);
     }
 

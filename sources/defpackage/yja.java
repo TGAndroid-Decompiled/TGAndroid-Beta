@@ -852,7 +852,7 @@ public final class yja extends FrameLayout implements xsb, qr3 {
                 this.r.setText(ue6.e1(this.F.k.date));
                 return;
             }
-            String a0 = ue6.a0("formatDateAtTime", null, 2131742331, ue6.D0().B0().format(new Date(j)), ue6.D0().o0().format(new Date(j)));
+            String a0 = ue6.a0("formatDateAtTime", null, 2131742328, ue6.D0().B0().format(new Date(j)), ue6.D0().o0().format(new Date(j)));
             fmVar.setText(o + ", " + a0);
         }
     }

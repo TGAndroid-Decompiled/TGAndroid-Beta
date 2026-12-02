@@ -85,8 +85,8 @@ public class ExternalActionActivity extends Activity implements sn5 {
                     String M0 = ue6.M0(2131689472, null);
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.S = M0;
-                    hdVar.U = ue6.M0(2131746923, null);
-                    m00.u(null, 2131747548, alertDialog$Builder, null);
+                    hdVar.U = ue6.M0(2131746920, null);
+                    m00.u(null, 2131747545, alertDialog$Builder, null);
                     return;
                 } else if (c >= 2) {
                     hd i3 = ij.i(this, new ej() {

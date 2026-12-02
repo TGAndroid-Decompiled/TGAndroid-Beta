@@ -228,13 +228,13 @@ public final class dwc extends sec implements kr7 {
         frameLayout.addView(linearLayout, vxe.c(-2.0f, -1));
         linearLayout.addView(new jxc(160, context, false), vxe.t(160, 160, 1, 0, -12, 0, -8));
         TextView textView = new TextView(context);
-        textView.setText(ue6.M0(2131742737, null));
+        textView.setText(ue6.M0(2131742734, null));
         cub.X(textView, etb.j5, atbVar);
         textView.setTextSize(1, 17.0f);
         textView.setTypeface(gl.o1("fonts/rmedium.ttf"));
         textView.setGravity(17);
         TextView m = zo8.m(linearLayout, textView, vxe.t(-1, -2, 1, 0, 0, 0, 6), context);
-        m.setText(ue6.M0(2131742736, null));
+        m.setText(ue6.M0(2131742733, null));
         int i2 = etb.z6;
         cub.X(m, i2, atbVar);
         m.setTextSize(1, 14.0f);
@@ -243,25 +243,25 @@ public final class dwc extends sec implements kr7 {
         linearLayout.addView(m, vxe.t(-1, -2, 1, 0, 0, 0, 24));
         wvc wvcVar = new wvc(context, atbVar);
         wvcVar.setPadding(gl.M(0.0f), gl.M(8.0f), gl.M(0.0f), gl.M(8.0f));
-        wvcVar.a(2131232858, ue6.M0(2131742640, null), ue6.M0(2131742639, null));
+        wvcVar.a(2131232858, ue6.M0(2131742637, null), ue6.M0(2131742636, null));
         linearLayout.addView(wvcVar, vxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
         wvc wvcVar2 = new wvc(context, atbVar);
         wvcVar2.setPadding(gl.M(0.0f), gl.M(8.0f), gl.M(0.0f), gl.M(8.0f));
-        wvcVar2.a(2131232856, ue6.M0(2131742708, null), ue6.M0(2131742707, null));
+        wvcVar2.a(2131232856, ue6.M0(2131742705, null), ue6.M0(2131742704, null));
         linearLayout.addView(wvcVar2, vxe.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
         wvc wvcVar3 = new wvc(context, atbVar);
         wvcVar3.setPadding(gl.M(0.0f), gl.M(8.0f), gl.M(0.0f), gl.M(8.0f));
-        wvcVar3.a(2131232860, ue6.M0(2131742823, null), ue6.M0(2131742822, null));
+        wvcVar3.a(2131232860, ue6.M0(2131742820, null), ue6.M0(2131742819, null));
         linearLayout.addView(wvcVar3, vxe.k(0.0f, 0.0f, 0.0f, 14.0f, -1, -2));
         o51 i3 = psb.i(24, atbVar, context, true);
-        i3.setText(ue6.M0(2131742741, null));
+        i3.setText(ue6.M0(2131742738, null));
         linearLayout.addView(i3, vxe.t(-1, 48, 1, 0, 0, 0, 0));
         g4f.b(i3, 0.02f, 1.1f);
         t96 t96Var = new t96(context, null);
         cub.X(t96Var, i2, atbVar);
         t96Var.setTextSize(1, 13.0f);
         t96Var.setGravity(17);
-        t96Var.setText(Y0(ue6.M0(2131742568, null), etb.Xc, atbVar, new lg1(context, (byte) 26)));
+        t96Var.setText(Y0(ue6.M0(2131742565, null), etb.Xc, atbVar, new lg1(context, (byte) 26)));
         linearLayout.addView(t96Var, vxe.k(0.0f, 12.0f, 0.0f, 6.0f, -1, -2));
         h.N = frameLayout;
         yx0[] yx0VarArr = {h};
@@ -295,11 +295,11 @@ public final class dwc extends sec implements kr7 {
         frameLayout.addView(linearLayout, vxe.f(-2.0f, -1, 55, gl.M(12.0f), gl.M(30.0f), gl.M(12.0f), gl.M(12.0f) + gl.n));
         bwc bwcVar = new bwc(context, str);
         if (!z) {
-            bwcVar.b.setText(ue6.M0(2131746217, null));
+            bwcVar.b.setText(ue6.M0(2131746214, null));
         }
         linearLayout.addView(bwcVar, vxe.r(288, 302, 1));
         TextView textView = new TextView(context);
-        textView.setText(ue6.M0(2131742662, null));
+        textView.setText(ue6.M0(2131742659, null));
         textView.setTextColor(-1);
         textView.setTextSize(1, 14.0f);
         textView.setGravity(17);
@@ -313,13 +313,13 @@ public final class dwc extends sec implements kr7 {
         if (z) {
             spannableStringBuilder.append((CharSequence) "$");
             spannableStringBuilder.setSpan(new zn2(2131232836, 0), 0, spannableStringBuilder.length(), 33);
-            spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ue6.M0(2131742821, null));
+            spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ue6.M0(2131742818, null));
         } else {
             zn2 zn2Var = new zn2(2131231963, 0);
             zn2Var.c(gl.M(20.0f));
             spannableStringBuilder.append((CharSequence) "G");
             spannableStringBuilder.setSpan(zn2Var, 0, spannableStringBuilder.length(), 33);
-            spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) ue6.M0(2131742638, null));
+            spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) ue6.M0(2131742635, null));
         }
         o51Var.setText(spannableStringBuilder);
         linearLayout.addView(o51Var, vxe.t(-1, 48, 1, 0, 0, 0, 0));
@@ -430,7 +430,7 @@ public final class dwc extends sec implements kr7 {
 
     public static CharSequence o0(String str, Runnable runnable) {
         if (TextUtils.isEmpty(str)) {
-            return ue6.M0(2131742535, null);
+            return ue6.M0(2131742532, null);
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         int i = 0;
@@ -762,7 +762,7 @@ public final class dwc extends sec implements kr7 {
 
     public final void K0(boolean z) {
         if (e65.c(this.currentAccount).f()) {
-            et2.u(null, 2131742575, p31.b0(this), 2131624012, 36);
+            et2.u(null, 2131742572, p31.b0(this), 2131624012, 36);
         } else {
             presentFragment(new e0d(z));
         }
@@ -822,7 +822,7 @@ public final class dwc extends sec implements kr7 {
             linearLayout.addView(ne0Var, vxe.r(120, 120, 1));
             TextView textView = new TextView(parentActivity);
             if (TextUtils.isEmpty(nftitem.name)) {
-                str = ue6.M0(2131742817, null);
+                str = ue6.M0(2131742814, null);
             } else {
                 str = nftitem.name;
             }
@@ -864,9 +864,9 @@ public final class dwc extends sec implements kr7 {
                 linearLayout3.setClickable(true);
                 linearLayout3.setFocusable(true);
                 if (i10 == 0) {
-                    i2 = 2131742543;
+                    i2 = 2131742540;
                 } else {
-                    i2 = 2131742644;
+                    i2 = 2131742641;
                 }
                 String M0 = ue6.M0(i2, null);
                 linearLayout3.setContentDescription(M0);
@@ -922,7 +922,7 @@ public final class dwc extends sec implements kr7 {
             }
             o51 o51Var = new o51(resourceProvider, parentActivity, true);
             o51Var.setRoundRadius(24);
-            o51Var.setText(ue6.M0(2131742703, null));
+            o51Var.setText(ue6.M0(2131742700, null));
             linearLayout.addView(o51Var, vxe.o(-1, 48));
             yx0Var.N = scrollView;
             yx0Var.R0 = false;
@@ -1112,23 +1112,23 @@ public final class dwc extends sec implements kr7 {
         boolean T0 = T0();
         this.w0 = T0;
         if (T0) {
-            String M0 = ue6.M0(2131742640, null);
-            String M02 = ue6.M0(2131742639, null);
+            String M0 = ue6.M0(2131742637, null);
+            String M02 = ue6.M0(2131742636, null);
             int i = vvc.b;
             hdc L = hdc.L(vvc.class);
             L.k = 2131232858;
             L.m = M0;
             L.n = M02;
             arrayList.add(L);
-            String M03 = ue6.M0(2131742708, null);
-            String M04 = ue6.M0(2131742707, null);
+            String M03 = ue6.M0(2131742705, null);
+            String M04 = ue6.M0(2131742704, null);
             hdc L2 = hdc.L(vvc.class);
             L2.k = 2131232856;
             L2.m = M03;
             L2.n = M04;
             arrayList.add(L2);
-            String M05 = ue6.M0(2131742823, null);
-            String M06 = ue6.M0(2131742822, null);
+            String M05 = ue6.M0(2131742820, null);
+            String M06 = ue6.M0(2131742819, null);
             hdc L3 = hdc.L(vvc.class);
             L3.k = 2131232860;
             L3.m = M05;
@@ -1216,7 +1216,7 @@ public final class dwc extends sec implements kr7 {
 
     @Override
     public final CharSequence a0() {
-        return ue6.M0(2131742565, null);
+        return ue6.M0(2131742562, null);
     }
 
     public final void a1() {
@@ -1638,7 +1638,7 @@ public final class dwc extends sec implements kr7 {
         this.T.setOnAnimatedHeightChangedListener(new luc(this, (byte) 18));
         TextView textView = new TextView(context);
         this.V = textView;
-        textView.setText(ue6.M0(2131742510, null));
+        textView.setText(ue6.M0(2131742507, null));
         this.U = l0(this.V, new luc(this, (byte) 19));
         TextView textView2 = new TextView(context);
         this.X = textView2;
@@ -1660,7 +1660,7 @@ public final class dwc extends sec implements kr7 {
         cub.X(t96Var2, i, this.resourceProvider);
         this.f0.setTextSize(1, 13.0f);
         this.f0.setGravity(17);
-        this.f0.setText(Y0(ue6.M0(2131742568, null), etb.Xc, this.resourceProvider, new lg1(context, (byte) 25)));
+        this.f0.setText(Y0(ue6.M0(2131742565, null), etb.Xc, this.resourceProvider, new lg1(context, (byte) 25)));
         this.f0.setVisibility(4);
         if (((FrameLayout) createView) != null) {
             ((FrameLayout) createView).addView(this.f0, vxe.d(-1, -2.0f, 81, 12.0f, 0.0f, 12.0f, 24.0f));
@@ -1692,7 +1692,7 @@ public final class dwc extends sec implements kr7 {
         this.j0.addView(imageView, vxe.d(28, 28.0f, 19, 14.0f, 11.0f, 16.0f, 11.0f));
         TextView textView5 = new TextView(context);
         cub.X(textView5, etb.q7, this.resourceProvider);
-        et2.q(16.0f, 1, 2131742665, textView5, null);
+        et2.q(16.0f, 1, 2131742662, textView5, null);
         this.j0.addView(textView5, vxe.d(-1, -2.0f, 19, 58.0f, 0.0f, 32.0f, 0.0f));
         this.j0.setOnClickListener(new View.OnClickListener(this) {
             public final dwc b;
@@ -1797,7 +1797,7 @@ public final class dwc extends sec implements kr7 {
         o51 o51Var = new o51(this.resourceProvider, context, true);
         o51Var.setRoundRadius(24);
         this.J0 = o51Var;
-        o51Var.setText(ue6.M0(2131742845, null));
+        o51Var.setText(ue6.M0(2131742842, null));
         this.H0.addView(this.J0, vxe.m(1.0f, 0, 48, 0, 4, 0));
         this.J0.setOnClickListener(new View.OnClickListener(this) {
             public final dwc b;
@@ -1832,7 +1832,7 @@ public final class dwc extends sec implements kr7 {
         o51 o51Var2 = new o51(this.resourceProvider, context, true);
         o51Var2.setRoundRadius(24);
         this.K0 = o51Var2;
-        o51Var2.setText(ue6.M0(2131742643, null));
+        o51Var2.setText(ue6.M0(2131742640, null));
         this.K0.setEnabled(c.D(this.currentAccount).e());
         this.K0.setOnClickListener(new View.OnClickListener(this) {
             public final dwc b;
@@ -2307,9 +2307,9 @@ public final class dwc extends sec implements kr7 {
             int k = c.k();
             TextView textView = this.b0;
             if (k > 0) {
-                V = ue6.V(null, null, 2131742578, spannableStringBuilder, e65.a(k));
+                V = ue6.V(null, null, 2131742575, spannableStringBuilder, e65.a(k));
             } else {
-                V = ue6.V(null, null, 2131742577, spannableStringBuilder);
+                V = ue6.V(null, null, 2131742574, spannableStringBuilder);
             }
             textView.setText(V);
             if (k > 0) {
@@ -2394,7 +2394,7 @@ public final class dwc extends sec implements kr7 {
             z3 = false;
         }
         if (z3) {
-            this.X.setText(q0(2131742702, j));
+            this.X.setText(q0(2131742699, j));
         }
         this.T.j(this.W, z3, z);
         long j3 = j2b.v(this.currentAccount, true).m().amount;
@@ -2404,7 +2404,7 @@ public final class dwc extends sec implements kr7 {
             z4 = false;
         }
         if (z4) {
-            this.Z.setText(q0(2131742740, j3));
+            this.Z.setText(q0(2131742737, j3));
         }
         this.T.j(this.Y, z4, z);
         TL_wallet.walletStakingInfo b = e65.c(this.currentAccount).b();
@@ -2575,8 +2575,8 @@ public final class dwc extends sec implements kr7 {
                 return;
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            alertDialog$Builder.a.U = gl.T2(ue6.M0(2131746220, null));
-            alertDialog$Builder.j(ue6.M0(2131747017, null), new muc(this));
+            alertDialog$Builder.a.U = gl.T2(ue6.M0(2131746217, null));
+            alertDialog$Builder.j(ue6.M0(2131747014, null), new muc(this));
             alertDialog$Builder.g(ue6.M0(2131751729, null), null);
             int i2 = etb.L5;
             alertDialog$Builder.l(2131624119, 72, etb.w0(null, i2, false), null);
@@ -2739,7 +2739,7 @@ public final class dwc extends sec implements kr7 {
         L.s = (short) 0;
         L.Y(5);
         hx5 M = L.M();
-        M.b(2131231246, ue6.M0(2131742833, null), new jo1(L, (byte) 0), false);
+        M.b(2131231246, ue6.M0(2131742830, null), new jo1(L, (byte) 0), false);
         M.k();
         ScrollView scrollView = new ScrollView(context);
         LinearLayout linearLayout = new LinearLayout(context);
@@ -2747,7 +2747,7 @@ public final class dwc extends sec implements kr7 {
         scrollView.addView(linearLayout);
         ruc rucVar = new ruc(this, linearLayout, D, L, (byte) 0);
         M.r(scrollView, vxe.o(-1, 350));
-        L.b(2131232844, ue6.M0(2131742789, null), new byb(rucVar, L, M, (byte) 23), false);
+        L.b(2131232844, ue6.M0(2131742786, null), new byb(rucVar, L, M, (byte) 23), false);
         a8 B = L.B();
         y53 y53Var = D.h;
         String i = y53Var.i();
@@ -2755,7 +2755,7 @@ public final class dwc extends sec implements kr7 {
         String str = i;
         if (isEmpty) {
             B.setSubtext("USD");
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131748525, null));
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131748522, null));
             spannableStringBuilder.setSpan(new de6(gl.M(75.0f), B.b), 0, spannableStringBuilder.length(), 33);
             str = spannableStringBuilder;
         }
@@ -2768,7 +2768,7 @@ public final class dwc extends sec implements kr7 {
         final ruc rucVar2 = new ruc(D, new boolean[]{z}, B, rucVar);
         this.Y0.add(rucVar2);
         rucVar.run();
-        L.b(2131232862, ue6.M0(2131747374, null), new Runnable(this) {
+        L.b(2131232862, ue6.M0(2131747371, null), new Runnable(this) {
             public final dwc b;
 
             {
@@ -2801,7 +2801,7 @@ public final class dwc extends sec implements kr7 {
                 }
             }
         }, false);
-        L.b(2131232855, ue6.M0(2131742720, null), new Runnable(this) {
+        L.b(2131232855, ue6.M0(2131742717, null), new Runnable(this) {
             public final dwc b;
 
             {
@@ -2834,7 +2834,7 @@ public final class dwc extends sec implements kr7 {
                 }
             }
         }, false);
-        L.l(2131232835, ue6.M0(2131742797, null), new Runnable(this) {
+        L.l(2131232835, ue6.M0(2131742794, null), new Runnable(this) {
             public final dwc b;
 
             {
@@ -2868,7 +2868,7 @@ public final class dwc extends sec implements kr7 {
             }
         }, !D.g.d.isEmpty());
         L.k();
-        L.b(2131232848, ue6.M0(2131742508, null), new Runnable(this) {
+        L.b(2131232848, ue6.M0(2131742505, null), new Runnable(this) {
             public final dwc b;
 
             {

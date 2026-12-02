@@ -140,7 +140,7 @@ public final class j97 extends FrameLayout implements xsb {
         if (arrayList2.size() == 1 && arrayList.get(0) != null) {
             eraVar.l(pw2.o((TLObject) arrayList.get(0)), false);
         } else if (arrayList2.size() == 0) {
-            eraVar.l(ue6.M0(2131747845, null), false);
+            eraVar.l(ue6.M0(2131747842, null), false);
         } else {
             if (this.h) {
                 str = "MessagePlayed";

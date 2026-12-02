@@ -401,10 +401,10 @@ public final class nc6 extends FrameLayout implements gx5 {
             spannableStringBuilder2.append((CharSequence) bh3.k(i6, sc6Var.c));
             spannableStringBuilder2.append((CharSequence) str2);
             int length2 = spannableStringBuilder2.length();
-            spannableStringBuilder2.append((CharSequence) ue6.M0(2131748571, null));
+            spannableStringBuilder2.append((CharSequence) ue6.M0(2131748568, null));
             spannableStringBuilder2.setSpan(new kc6((byte) 0), length2, spannableStringBuilder2.length(), 33);
             this.r.setText(spannableStringBuilder2);
-            this.s.setText(ue6.M0(2131748574, null));
+            this.s.setText(ue6.M0(2131748571, null));
             textView.setVisibility(8);
             textView2.setVisibility(8);
         } else {

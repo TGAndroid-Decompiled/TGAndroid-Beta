@@ -104,7 +104,7 @@ public final class op9 extends xo9 {
             return null;
         }
         int max = Math.max(0, Math.min(this.d0, arrayList.size() - 1));
-        return TextUtils.concat(((ro9) arrayList.get(max)).f(), ", ", ue6.a0(null, null, 2131747546, Integer.valueOf(max + 1), Integer.valueOf(arrayList.size())));
+        return TextUtils.concat(((ro9) arrayList.get(max)).f(), ", ", ue6.a0(null, null, 2131747543, Integer.valueOf(max + 1), Integer.valueOf(arrayList.size())));
     }
 
     @Override

@@ -24,7 +24,7 @@ public final class s21 extends o21 implements kr7 {
         this.d.setClipToPadding(false);
         this.d.setVisibility(0);
         this.d.setBubbleOffset(-gl.M(80.0f));
-        this.d.setHint(ue6.M0(2131745593, null));
+        this.d.setHint(ue6.M0(2131745590, null));
         addView(this.d, vxe.d(-2, 92.5f, 1, 0.0f, 36.0f, 0.0f, 0.0f));
         this.d.m(null, null, true);
     }

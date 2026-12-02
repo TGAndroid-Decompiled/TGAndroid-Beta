@@ -117,10 +117,10 @@ public final class qr4 extends FrameLayout {
                         p31 b0 = p31.b0(eVar);
                         if (fragmentContextView.i0) {
                             i = 2131624191;
-                            i2 = 2131748526;
+                            i2 = 2131748523;
                         } else {
                             i = 2131624190;
-                            i2 = 2131748527;
+                            i2 = 2131748524;
                         }
                         et2.u(null, i2, b0, i, 36);
                     }

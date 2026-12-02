@@ -94,7 +94,7 @@ public final class b implements View.OnClickListener {
                 EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(b1Var2.getContext());
                 editTextBoldCursor.setTextSize(1, 16.0f);
                 editTextBoldCursor.setTextColor(v0);
-                editTextBoldCursor.setHintText(ue6.M0(2131745554, null));
+                editTextBoldCursor.setHintText(ue6.M0(2131745551, null));
                 editTextBoldCursor.setHintColor(etb.p1(0.45f, v0));
                 editTextBoldCursor.setCursorColor(etb.v0(etb.Fi, b1Var2.H0));
                 editTextBoldCursor.setCursorSize(gl.M(18.0f));
@@ -126,7 +126,7 @@ public final class b implements View.OnClickListener {
                 textView.setTextSize(1, 15.0f);
                 textView.setTextColor(etb.p1(0.5f, v0));
                 textView.setGravity(17);
-                textView.setText(ue6.M0(2131747888, null));
+                textView.setText(ue6.M0(2131747885, null));
                 textView.setVisibility(8);
                 linearLayout2.addView(textView, vxe.o(-1, 96));
                 I.r(linearLayout3, new LinearLayout.LayoutParams(gl.M(196.0f), min));

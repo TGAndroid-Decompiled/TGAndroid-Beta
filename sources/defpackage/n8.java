@@ -69,7 +69,7 @@ public final class n8 extends FrameLayout {
         if (z) {
             a0 = ue6.a0("BoostingUseLink", null, 2131753159, new Object[0]);
         } else {
-            a0 = ue6.a0("OK", null, 2131747548, new Object[0]);
+            a0 = ue6.a0("OK", null, 2131747545, new Object[0]);
         }
         o51Var.i(a0, false, true);
     }

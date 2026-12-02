@@ -138,9 +138,9 @@ public final class ge7 implements Runnable {
             y21 y21Var = (y21) h31Var.e;
             hn hnVar = y21Var.d;
             if (this.b) {
-                i2 = 2131742341;
+                i2 = 2131742338;
             } else {
-                i2 = 2131742343;
+                i2 = 2131742340;
             }
             hnVar.c(ue6.M0(i2, null), true, true);
             y21Var.setProgress(1.0f);

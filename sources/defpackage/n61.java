@@ -45,7 +45,7 @@ public final class n61 extends ka {
             if (b2 instanceof TLRPC.User) {
                 TLRPC.User user = (TLRPC.User) b2;
                 if (user.self) {
-                    m = ue6.M0(2131745619, null);
+                    m = ue6.M0(2131745616, null);
                 } else {
                     m = pw2.m(0, user.first_name, user.last_name);
                 }
@@ -71,7 +71,7 @@ public final class n61 extends ka {
                 if (i != 3) {
                     if (i == 4) {
                         xpb xpbVar2 = new xpb(viewGroup.getContext());
-                        xpbVar2.k(ue6.M0(2131747632, null), false);
+                        xpbVar2.k(ue6.M0(2131747629, null), false);
                         xpbVar2.g(-1, etb.p7);
                         cub.h(etb.d6, null, xpbVar2);
                         xpbVar = xpbVar2;
@@ -87,7 +87,7 @@ public final class n61 extends ka {
             return rw6.h(view, view, -1, -2);
         }
         xpb xpbVar3 = new xpb(viewGroup.getContext());
-        xpbVar3.o(2131232107, ue6.M0(2131747640, null), true);
+        xpbVar3.o(2131232107, ue6.M0(2131747637, null), true);
         xpbVar3.g(etb.v6, etb.u6);
         cub.h(etb.d6, null, xpbVar3);
         xpbVar = xpbVar3;

@@ -27,11 +27,11 @@ public final class dj6 implements ed {
             case 2:
                 xk6 xk6Var = jj6Var.Q;
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(xk6Var.getParentActivity());
-                String M0 = ue6.M0(2131743841, "TermsOfService");
+                String M0 = ue6.M0(2131743838, "TermsOfService");
                 hd hdVar2 = alertDialog$Builder.a;
                 hdVar2.S = M0;
-                hdVar2.U = ue6.M0(2131743622, "TosDecline");
-                alertDialog$Builder.j(ue6.M0(2131745038, "SignUp"), new dj6(jj6Var, (byte) 3));
+                hdVar2.U = ue6.M0(2131743619, "TosDecline");
+                alertDialog$Builder.j(ue6.M0(2131745035, "SignUp"), new dj6(jj6Var, (byte) 3));
                 alertDialog$Builder.g(ue6.M0(2131751561, "Decline"), new dj6(jj6Var, (byte) 4));
                 xk6Var.showDialog(hdVar2);
                 return;

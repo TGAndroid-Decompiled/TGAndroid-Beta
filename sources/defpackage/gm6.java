@@ -56,7 +56,7 @@ public final class gm6 implements Runnable {
                     lm6Var.U.setPadding(gl.M(7.33f), 0, gl.M(7.33f), 0);
                     lm6Var.U.q(false);
                     lm6Var.U.j(true);
-                    lm6Var.U.u(ue6.M0(2131743944, null));
+                    lm6Var.U.u(ue6.M0(2131743941, null));
                     lm6Var.U.o(1.0f, (-width) + 7.33f);
                     lm6Var.b.addView(lm6Var.U, vxe.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 72.0f));
                     kj5 kj5Var2 = lm6Var.U;

@@ -52,9 +52,9 @@ public final class l23 extends zy0 {
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(gl.o());
         if (W) {
-            a0 = ue6.a0(null, null, 2131743097, new Object[0]);
+            a0 = ue6.a0(null, null, 2131743094, new Object[0]);
         } else {
-            a0 = ue6.a0(null, null, 2131742966, new Object[0]);
+            a0 = ue6.a0(null, null, 2131742963, new Object[0]);
         }
         textView.setText(a0);
         cub.X(textView, etb.Ji, null);
@@ -77,10 +77,10 @@ public final class l23 extends zy0 {
         textView2.setTypeface(gl.o());
         if (W) {
             z2 = false;
-            a02 = ue6.a0(null, null, 2131743104, new Object[0]);
+            a02 = ue6.a0(null, null, 2131743101, new Object[0]);
         } else {
             z2 = false;
-            a02 = ue6.a0(null, null, 2131742983, new Object[0]);
+            a02 = ue6.a0(null, null, 2131742980, new Object[0]);
         }
         textView2.setText(a02);
         textView2.setLetterSpacing(0.025f);
@@ -156,9 +156,9 @@ public final class l23 extends zy0 {
     @Override
     public final CharSequence E0() {
         if (this.S1) {
-            return ue6.M0(2131744550, null);
+            return ue6.M0(2131744547, null);
         }
-        return ue6.M0(2131744547, null);
+        return ue6.M0(2131744544, null);
     }
 
     @Override

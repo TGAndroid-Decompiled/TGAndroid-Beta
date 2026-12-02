@@ -134,7 +134,7 @@ public class ThemeEditorView {
             this.k1 = j44Var;
             j44Var.setShowAtCenter(true);
             j44Var.c();
-            j44Var.setText(ue6.M0(2131747888, null));
+            j44Var.setText(ue6.M0(2131747885, null));
             this.i1.setEmptyView(j44Var);
             this.b.addView(j44Var, vxe.d(-1, -1.0f, 51, 0.0f, 52.0f, 0.0f, 0.0f));
             FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, gl.f1(), 51);
@@ -228,7 +228,7 @@ public class ThemeEditorView {
             textView2.setGravity(17);
             textView2.setBackgroundDrawable(etb.f0(788529152, 0, -1));
             textView2.setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
-            textView2.setText(ue6.M0(2131745650, null).toUpperCase());
+            textView2.setText(ue6.M0(2131745647, null).toUpperCase());
             textView2.setTypeface(gl.o());
             frameLayout2.addView(textView2, vxe.e(-2, -1, 53));
             textView2.setOnClickListener(new View.OnClickListener(this) {
@@ -428,7 +428,7 @@ public class ThemeEditorView {
             textView5.setGravity(17);
             textView5.setBackgroundDrawable(etb.f0(788529152, 0, -1));
             textView5.setPadding(gl.M(18.0f), 0, gl.M(18.0f), 0);
-            textView5.setText(ue6.M0(2131745664, null).toUpperCase());
+            textView5.setText(ue6.M0(2131745661, null).toUpperCase());
             textView5.setTypeface(gl.o());
             linearLayout.addView(textView5, vxe.e(-2, -1, 51));
             textView5.setOnClickListener(new View.OnClickListener(this) {

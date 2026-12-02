@@ -35,15 +35,15 @@ public final class cv0 extends e {
                 a aVar = this.actionBar;
                 x37 x37Var = (x37) this.b;
                 if (x37Var.a) {
-                    i = 2131744079;
+                    i = 2131744076;
                 } else {
-                    i = 2131748381;
+                    i = 2131748378;
                 }
                 aVar.setTitle(ue6.M0(i, null));
                 r7 a = this.actionBar.x().a(0, 2131232506);
                 a.N();
                 a.I = new b20(this, (byte) 16);
-                a.setSearchFieldHint(ue6.M0(2131745554, null));
+                a.setSearchFieldHint(ue6.M0(2131745551, null));
                 a.setVisibility(8);
                 e eVar = x37Var.g;
                 if (x37Var.m == null) {

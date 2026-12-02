@@ -65,10 +65,10 @@ public final class hg4 extends e {
         }
         if (z) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = ue6.M0(2131743480, null);
+            String M0 = ue6.M0(2131743477, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = ue6.M0(2131743479, null);
+            hdVar.U = ue6.M0(2131743476, null);
             alertDialog$Builder.j(ue6.M0(2131754201, null), new ed(this) {
                 public final hg4 b;
 
@@ -90,7 +90,7 @@ public final class hg4 extends e {
                     }
                 }
             });
-            alertDialog$Builder.g(ue6.M0(2131747297, null), new ed(this) {
+            alertDialog$Builder.g(ue6.M0(2131747294, null), new ed(this) {
                 public final hg4 b;
 
                 {
@@ -164,7 +164,7 @@ public final class hg4 extends e {
         if (arrayList.size() >= Math.min(d0(), arrayList2.size())) {
             i = 2131751414;
         } else {
-            i = 2131745388;
+            i = 2131745385;
         }
         lp4Var.a(ue6.M0(i, null), new kd7(this, lp4Var, z, (byte) 19));
         this.G = true;
@@ -409,7 +409,7 @@ public final class hg4 extends e {
                 }
                 lp4 lp4Var2 = this.P;
                 if (!z2) {
-                    i = 2131745388;
+                    i = 2131745385;
                 } else {
                     i = 2131751414;
                 }

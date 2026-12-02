@@ -13,7 +13,7 @@ public final class vi extends pu7 {
     public final CharSequence d(int i) {
         int i2 = this.z0[i];
         if (i2 == 0) {
-            return ue6.M0(2131748053, null);
+            return ue6.M0(2131748050, null);
         }
         if (i2 < 60) {
             return ue6.G(i2, "Minutes", new Object[0]);

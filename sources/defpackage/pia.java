@@ -30,11 +30,11 @@ public final class pia implements TextWatcher {
                     String obj = ps4Var.r.getText().toString();
                     if (obj.length() != 0) {
                         if (a8bVar != null) {
-                            a8bVar.d.setText(ue6.M0(2131747888, null));
+                            a8bVar.d.setText(ue6.M0(2131747885, null));
                         }
                     } else if (jjaVar.w1.getAdapter() != cjaVar) {
                         int C0 = jjaVar.C0();
-                        a8bVar.d.setText(ue6.M0(2131747888, null));
+                        a8bVar.d.setText(ue6.M0(2131747885, null));
                         a8bVar.e(false, true);
                         jjaVar.y0(false);
                         cjaVar.f();

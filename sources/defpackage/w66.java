@@ -110,7 +110,7 @@ public final class w66 implements View.OnClickListener {
                                 hdVar.U = gl.T2(ue6.a0("ChatsLeaveAlert", null, 2131752133, new Object[0]));
                             }
                             alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-                            alertDialog$Builder.j(ue6.M0(2131743006, null), new iv2(o76Var2, arrayList2, X1, false, (byte) 15));
+                            alertDialog$Builder.j(ue6.M0(2131743003, null), new iv2(o76Var2, arrayList2, X1, false, (byte) 15));
                             hdVar.show();
                             TextView textView = (TextView) hdVar.c(-1);
                             if (textView != null) {

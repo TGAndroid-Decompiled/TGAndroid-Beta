@@ -86,8 +86,8 @@ public final class o48 extends lh8 {
     @Override
     public final String c0() {
         if (this.a.T0 == 1) {
-            return ue6.a0("PassportDeleteSelfieAlert", null, 2131747298, new Object[0]);
+            return ue6.a0("PassportDeleteSelfieAlert", null, 2131747295, new Object[0]);
         }
-        return ue6.a0("PassportDeleteScanAlert", null, 2131747300, new Object[0]);
+        return ue6.a0("PassportDeleteScanAlert", null, 2131747297, new Object[0]);
     }
 }

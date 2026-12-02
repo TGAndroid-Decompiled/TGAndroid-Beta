@@ -133,7 +133,7 @@ public final class h47 extends Dialog {
         a8 a8Var2 = new a8(0, atbVar, activity, false, false);
         a8Var2.c(i3, i4);
         a8Var2.h(1.0f, i5);
-        a8Var2.j(ue6.M0(2131745319, null), 2131232263, null);
+        a8Var2.j(ue6.M0(2131745316, null), 2131232263, null);
         a8Var2.setOnClickListener(new View.OnClickListener(this) {
             public final h47 b;
 

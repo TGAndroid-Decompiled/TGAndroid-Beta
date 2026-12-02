@@ -2022,9 +2022,9 @@ public class ag6 extends e implements kr7 {
         if (imageView != null && imageView.getVisibility() == 0 && !this.E && (i = (e1 = fg7.e1()).getInt("proximityhint", 0)) < 3) {
             e1.edit().putInt("proximityhint", i + 1).commit();
             if (bh3.D(this.m0)) {
-                this.s.u(ue6.a0("ProximityTooltioUser", null, 2131746329, rgc.k(getMessagesController().X1(Long.valueOf(this.m0)), true)));
+                this.s.u(ue6.a0("ProximityTooltioUser", null, 2131746326, rgc.k(getMessagesController().X1(Long.valueOf(this.m0)), true)));
             } else {
-                this.s.u(ue6.M0(2131746330, null));
+                this.s.u(ue6.M0(2131746327, null));
             }
             this.s.w();
         }

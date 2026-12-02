@@ -61,7 +61,7 @@ public final class vl1 implements Runnable {
             case 7:
                 ov1 ov1Var4 = this.b;
                 gl.g(this.c);
-                p31.b0(ov1Var4).i(ue6.M0(2131747012, null)).j();
+                p31.b0(ov1Var4).i(ue6.M0(2131747009, null)).j();
                 return;
             case 8:
                 this.b.W8(this.c);
@@ -72,7 +72,7 @@ public final class vl1 implements Runnable {
             case 10:
                 ov1 ov1Var5 = this.b;
                 gl.g(this.c);
-                p31.b0(ov1Var5).i(ue6.M0(2131747012, null)).j();
+                p31.b0(ov1Var5).i(ue6.M0(2131747009, null)).j();
                 return;
             default:
                 y01.u(this.b.getParentActivity(), "https://fragment.com/username/".concat(this.c));

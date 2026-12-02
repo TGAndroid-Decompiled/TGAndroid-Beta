@@ -88,7 +88,7 @@ public final class okc {
             if (!z2) {
                 str = "";
             } else {
-                str = " (" + ue6.M0(2131746167, null) + ")";
+                str = " (" + ue6.M0(2131746164, null) + ")";
             }
             sb.append(str);
             sb.append("\n");
@@ -105,7 +105,7 @@ public final class okc {
         sb2.append(b());
         sb2.append("p");
         if (z2) {
-            str2 = " (" + ue6.M0(2131746167, null) + ")";
+            str2 = " (" + ue6.M0(2131746164, null) + ")";
         }
         sb2.append(str2);
         return sb2.toString();

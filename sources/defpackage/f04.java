@@ -92,7 +92,7 @@ public abstract class f04 extends wz9 {
             c04 c04Var2 = new c04(this, context, i3, false);
             this.y = c04Var2;
             linearLayout2.addView(c04Var2);
-            c04Var2.setContentDescription(ue6.M0(2131746078, null));
+            c04Var2.setContentDescription(ue6.M0(2131746075, null));
             c04Var2.a = -934918565L;
         }
         if (z2) {
@@ -132,7 +132,7 @@ public abstract class f04 extends wz9 {
             c04 c04Var5 = new c04(this, context, 2131232762, true);
             this.F = c04Var5;
             linearLayout5.addView(c04Var5);
-            c04Var5.setContentDescription(ue6.M0(2131745213, null));
+            c04Var5.setContentDescription(ue6.M0(2131745210, null));
             c04Var5.a = 1434631203L;
             c04Var5.setAlpha(0.0f);
         }

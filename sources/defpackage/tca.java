@@ -94,7 +94,7 @@ public final class tca extends tb9 {
         TLRPC.User X1 = fg7Var.X1(Long.valueOf(j));
         if (X1 != null) {
             xcaVar.b.setText(rgc.r(X1));
-            xcaVar.c.setText(ue6.M0(2131742991, null));
+            xcaVar.c.setText(ue6.M0(2131742988, null));
             xcaVar.a.setAvatar(X1);
         }
         wqa wqaVar2 = xcaVar.a;

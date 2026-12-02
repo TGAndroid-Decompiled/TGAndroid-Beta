@@ -104,7 +104,7 @@ public final class q0d extends FrameLayout {
             textView2.setTextSize(14.0f);
             textView2.setTypeface(gl.o());
             textView2.setGravity(17);
-            zo8.x(textView2, etb.q6, atbVar, null, 2131742676);
+            zo8.x(textView2, etb.q6, atbVar, null, 2131742673);
             textView2.setPadding(gl.M(12.0f), gl.M(6.0f), gl.M(12.0f), gl.M(6.0f));
             int M2 = gl.M(28.0f);
             int i3 = etb.d6;

@@ -151,7 +151,7 @@ public final class up2 extends yp2 {
                 o51 o51Var3 = new o51(aq2Var.H0, getContext(), true);
                 aq2Var.o1 = o51Var3;
                 o51Var3.f();
-                aq2Var.o1.setText(ue6.M0(2131747548, null));
+                aq2Var.o1.setText(ue6.M0(2131747545, null));
                 aq2Var.o1.setOnClickListener(new f91(this, (byte) 19));
                 if (z) {
                     aq2Var.o1.setVisibility(8);

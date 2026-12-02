@@ -47,7 +47,7 @@ public final class o2a implements Runnable {
                     hd hdVar2 = alertDialog$Builder.a;
                     hdVar2.S = M0;
                     hdVar2.U = ue6.M0(2131751707, null);
-                    alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                    alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                     alertDialog$Builder.o().setCanceledOnTouchOutside(true);
                     return;
                 }

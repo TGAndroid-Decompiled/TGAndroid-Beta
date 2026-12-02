@@ -33,22 +33,22 @@ public class PasskeysActivity extends org.telegram.ui.ActionBar.e {
         i2.addView((View) imageView, vxe.t(115, 115, 17, 0, 0, 0, 9));
         int i3 = etb.j5;
         TextView b = v5f.b(context, 18.0f, i3, true, atbVar);
-        nm9.p(b, 17, null, 2131747353);
+        nm9.p(b, 17, null, 2131747350);
         i2.addView(b, vxe.k(32.0f, 0.0f, 32.0f, 6.0f, -1, -2));
         TextView b2 = v5f.b(context, 14.0f, i3, false, atbVar);
-        nm9.p(b2, 17, null, 2131747354);
+        nm9.p(b2, 17, null, 2131747351);
         i2.addView(b2, vxe.k(32.0f, 0.0f, 32.0f, 24.0f, -1, -2));
         q84 q84Var = new q84(1, atbVar, context);
-        q84Var.a(2131232040, ue6.M0(2131747360, null), ue6.M0(2131747361, null));
+        q84Var.a(2131232040, ue6.M0(2131747357, null), ue6.M0(2131747358, null));
         i2.addView(q84Var, vxe.k(0.0f, 0.0f, 0.0f, 8.0f, -1, -2));
         q84 q84Var2 = new q84(1, atbVar, context);
-        q84Var2.a(2131231800, ue6.M0(2131747358, null), ue6.M0(2131747359, null));
+        q84Var2.a(2131231800, ue6.M0(2131747355, null), ue6.M0(2131747356, null));
         i2.addView(q84Var2, vxe.k(0.0f, 0.0f, 0.0f, 8.0f, -1, -2));
         q84 q84Var3 = new q84(1, atbVar, context);
-        q84Var3.a(2131231867, ue6.M0(2131747356, null), ue6.M0(2131747357, null));
+        q84Var3.a(2131231867, ue6.M0(2131747353, null), ue6.M0(2131747354, null));
         i2.addView(q84Var3, vxe.k(0.0f, 0.0f, 0.0f, 8.0f, -1, -2));
         o51 i4 = psb.i(24, atbVar, context, true);
-        i4.i(ue6.M0(2131747355, null), false, true);
+        i4.i(ue6.M0(2131747352, null), false, true);
         i4.setOnClickListener(new hf(i4, context, i, h, (byte) 5));
         if (z) {
             i2.addView(i4, vxe.k(0.0f, 16.0f, 0.0f, 8.0f, -1, 48));
@@ -64,7 +64,7 @@ public class PasskeysActivity extends org.telegram.ui.ActionBar.e {
         if (vecVar != null && (qecVar = vecVar.g3) != null) {
             qecVar.O(true);
         }
-        h31 I = p31.b0(this).I(2131624115, ue6.M0(2131747365, null), ue6.a0(null, null, 2131747366, passkey.name));
+        h31 I = p31.b0(this).I(2131624115, ue6.M0(2131747362, null), ue6.a0(null, null, 2131747363, passkey.name));
         I.j = 5000;
         I.k(true);
     }
@@ -85,11 +85,11 @@ public class PasskeysActivity extends org.telegram.ui.ActionBar.e {
             if (!"CANCELLED".equalsIgnoreCase(str)) {
                 if ("EMPTY".equalsIgnoreCase(str)) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                    String M0 = ue6.M0(2131747349, null);
+                    String M0 = ue6.M0(2131747346, null);
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.S = M0;
-                    hdVar.U = ue6.M0(2131747350, null);
-                    m00.u(null, 2131747548, alertDialog$Builder, null);
+                    hdVar.U = ue6.M0(2131747347, null);
+                    m00.u(null, 2131747545, alertDialog$Builder, null);
                     return;
                 }
                 p31.b0(this).f0(str, true);
@@ -112,7 +112,7 @@ public class PasskeysActivity extends org.telegram.ui.ActionBar.e {
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(ue6.M0(2131747368, null));
+        this.simpleActionBar.setTitle(ue6.M0(2131747365, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new dv5(this, (byte) 17));
         FrameLayout frameLayout = new FrameLayout(context);
         vec vecVar = new vec(this, new r38(this, (byte) 0), new s38(this, (byte) 0), null);

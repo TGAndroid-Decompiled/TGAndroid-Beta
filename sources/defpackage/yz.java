@@ -259,7 +259,7 @@ public final class yz extends zy0 implements by4 {
                 cub.s(imageView4, i10, atbVar3, mode);
                 linearLayout.addView(pp8Var3, vxe.k(6.0f, 0.0f, 6.0f, 14.0f, -1, -2));
             }
-            o51Var.i(xza.f2(ue6.M0(2131743533, null)), false, true);
+            o51Var.i(xza.f2(ue6.M0(2131743530, null)), false, true);
             o51Var.setOnClickListener(new k1(this, (byte) 12));
             return;
         }

@@ -35,9 +35,9 @@ public final class rv9 extends d6 {
             AlertDialog$Builder c = yv9Var.c();
             hd hdVar = c.a;
             if (ae2.W(yv9Var.d)) {
-                i5 = 2131743095;
+                i5 = 2131743092;
             } else {
-                i5 = 2131742962;
+                i5 = 2131742959;
             }
             hdVar.S = ue6.M0(i5, null);
             TLRPC.Chat chat = yv9Var.d;
@@ -52,7 +52,7 @@ public final class rv9 extends d6 {
                 d.setText(yd2Var.b.title);
                 d.setSelection(d.length());
             }
-            c.j(ue6.M0(2131745664, null), new ed() {
+            c.j(ue6.M0(2131745661, null), new ed() {
                 @Override
                 public final void r(hd hdVar2, int i6) {
                     byte b = r3;
@@ -84,22 +84,22 @@ public final class rv9 extends d6 {
             hd hdVar2 = c2.a;
             if (yd2Var.w) {
                 boolean z = yd2Var.b.record_video_active;
-                hdVar2.S = ue6.M0(2131742963, null);
+                hdVar2.S = ue6.M0(2131742960, null);
                 if (ae2.W(yv9Var.d)) {
-                    i4 = 2131743096;
+                    i4 = 2131743093;
                 } else {
-                    i4 = 2131742964;
+                    i4 = 2131742961;
                 }
                 hdVar2.U = ue6.M0(i4, null);
-                c2.j(ue6.M0(2131744488, null), new f51((byte) 13, yv9Var, z));
+                c2.j(ue6.M0(2131744485, null), new f51((byte) 13, yv9Var, z));
                 c2.g(ue6.M0(2131752562, null), null);
                 yv9.o(hdVar2);
                 return;
             }
-            hdVar2.S = ue6.M0(2131742968, null);
-            hdVar2.U = ue6.M0(2131742970, null);
-            final EditTextBoldCursor d2 = yv9Var.d(c2, ue6.M0(2131742985, null));
-            c2.j(ue6.M0(2131744562, null), new ed() {
+            hdVar2.S = ue6.M0(2131742965, null);
+            hdVar2.U = ue6.M0(2131742967, null);
+            final EditTextBoldCursor d2 = yv9Var.d(c2, ue6.M0(2131742982, null));
+            c2.j(ue6.M0(2131744559, null), new ed() {
                 @Override
                 public final void r(hd hdVar22, int i6) {
                     byte b = r3;
@@ -131,18 +131,18 @@ public final class rv9 extends d6 {
             hd hdVar3 = c3.a;
             boolean W = ae2.W(yv9Var.d);
             if (W) {
-                i2 = 2131743124;
+                i2 = 2131743121;
             } else {
-                i2 = 2131743023;
+                i2 = 2131743020;
             }
             hdVar3.S = ue6.M0(i2, null);
             if (W) {
-                i3 = 2131743125;
+                i3 = 2131743122;
             } else {
-                i3 = 2131743024;
+                i3 = 2131743021;
             }
             hdVar3.U = ue6.M0(i3, null);
-            c3.j(ue6.M0(2131743025, null), new lv9(yv9Var));
+            c3.j(ue6.M0(2131743022, null), new lv9(yv9Var));
             c3.g(ue6.M0(2131752562, null), null);
             yv9.o(hdVar3);
             View c4 = hdVar3.c(-1);

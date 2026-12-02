@@ -33,11 +33,11 @@ public final class ybc implements RequestDelegate {
                                 twoStepVerificationActivity2.t0();
                                 if (tLObject2 instanceof TL_account.resetPasswordOk) {
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(twoStepVerificationActivity2.getParentActivity());
-                                    alertDialog$Builder.g(ue6.M0(2131747548, null), null);
-                                    String M0 = ue6.M0(2131745810, null);
+                                    alertDialog$Builder.g(ue6.M0(2131747545, null), null);
+                                    String M0 = ue6.M0(2131745807, null);
                                     hd hdVar = alertDialog$Builder.a;
                                     hdVar.S = M0;
-                                    hdVar.U = ue6.M0(2131745784, null);
+                                    hdVar.U = ue6.M0(2131745781, null);
                                     twoStepVerificationActivity2.showDialog(hdVar, new te8(twoStepVerificationActivity2, (byte) 14));
                                     return;
                                 } else if (tLObject2 instanceof TL_account.resetPasswordRequestedWait) {
@@ -55,7 +55,7 @@ public final class ybc implements RequestDelegate {
                                     } else {
                                         G = ue6.G(Math.max(1, currentTime), "Seconds", new Object[0]);
                                     }
-                                    twoStepVerificationActivity2.B0(ue6.M0(2131745810, null), ue6.a0("ResetPasswordWait", null, 2131745809, G));
+                                    twoStepVerificationActivity2.B0(ue6.M0(2131745807, null), ue6.a0("ResetPasswordWait", null, 2131745806, G));
                                     return;
                                 } else {
                                     return;
@@ -112,11 +112,11 @@ public final class ybc implements RequestDelegate {
                                 twoStepVerificationActivity2.t0();
                                 if (tLObject2 instanceof TL_account.resetPasswordOk) {
                                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(twoStepVerificationActivity2.getParentActivity());
-                                    alertDialog$Builder.g(ue6.M0(2131747548, null), null);
-                                    String M0 = ue6.M0(2131745810, null);
+                                    alertDialog$Builder.g(ue6.M0(2131747545, null), null);
+                                    String M0 = ue6.M0(2131745807, null);
                                     hd hdVar = alertDialog$Builder.a;
                                     hdVar.S = M0;
-                                    hdVar.U = ue6.M0(2131745784, null);
+                                    hdVar.U = ue6.M0(2131745781, null);
                                     twoStepVerificationActivity2.showDialog(hdVar, new te8(twoStepVerificationActivity2, (byte) 14));
                                     return;
                                 } else if (tLObject2 instanceof TL_account.resetPasswordRequestedWait) {
@@ -134,7 +134,7 @@ public final class ybc implements RequestDelegate {
                                     } else {
                                         G = ue6.G(Math.max(1, currentTime), "Seconds", new Object[0]);
                                     }
-                                    twoStepVerificationActivity2.B0(ue6.M0(2131745810, null), ue6.a0("ResetPasswordWait", null, 2131745809, G));
+                                    twoStepVerificationActivity2.B0(ue6.M0(2131745807, null), ue6.a0("ResetPasswordWait", null, 2131745806, G));
                                     return;
                                 } else {
                                     return;

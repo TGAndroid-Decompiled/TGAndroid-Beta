@@ -33,7 +33,7 @@ public final class g63 extends i6a {
                 rtVar.performHapticFeedback(3);
             } catch (Exception unused) {
             }
-            new p31(rtVar, null).r(document, gl.T2(ue6.M0(2131743506, null)), ue6.M0(2131746752, null), new od2(this, (byte) 25)).j();
+            new p31(rtVar, null).r(document, gl.T2(ue6.M0(2131743503, null)), ue6.M0(2131746749, null), new od2(this, (byte) 25)).j();
         } else if (l == null && document == null) {
         } else {
             if (document != null) {

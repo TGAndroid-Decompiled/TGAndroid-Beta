@@ -48,28 +48,28 @@ public final class ig3 extends zy0 {
         vh2 vh2Var = null;
         while (i3 < i2) {
             if (i3 == 0) {
-                M0 = ue6.M0(2131748509, str2);
+                M0 = ue6.M0(2131748506, str2);
                 i = etb.ck;
             } else if (i3 == r6) {
-                M0 = ue6.M0(2131748505, str2);
+                M0 = ue6.M0(2131748502, str2);
                 i = etb.Yj;
             } else if (i3 == 2) {
-                M0 = ue6.M0(2131748514, str2);
+                M0 = ue6.M0(2131748511, str2);
                 i = etb.Zj;
             } else if (i3 == 3) {
-                M0 = ue6.M0(2131748511, str2);
+                M0 = ue6.M0(2131748508, str2);
                 i = etb.ak;
             } else if (i3 == 4) {
-                M0 = ue6.M0(2131748521, str2);
+                M0 = ue6.M0(2131748518, str2);
                 i = etb.dk;
             } else if (i3 == 5) {
-                M0 = ue6.M0(2131748507, str2);
+                M0 = ue6.M0(2131748504, str2);
                 i = etb.ek;
             } else if (i3 == 7) {
-                M0 = ue6.M0(2131748506, str2);
+                M0 = ue6.M0(2131748503, str2);
                 i = etb.fk;
             } else {
-                M0 = ue6.M0(2131748512, str2);
+                M0 = ue6.M0(2131748509, str2);
                 i = etb.gk;
             }
             String str3 = M0;

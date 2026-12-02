@@ -349,7 +349,7 @@ public final class bab extends tb9 {
                                 linearLayout.addView(new Space(context), vxe.o(-1, 15));
                                 TextView textView = new TextView(context);
                                 this.N = textView;
-                                textView.setText(ue6.M0(2131747870, null));
+                                textView.setText(ue6.M0(2131747867, null));
                                 this.N.setTextSize(1, 16.0f);
                                 cub.X(this.N, i2, atbVar);
                                 linearLayout.addView(this.N, vxe.o(-2, -2));

@@ -24,7 +24,7 @@ public final class i implements Runnable {
                         p31Var = p31.b0(LaunchActivity.S());
                     }
                     if (p31Var != null) {
-                        h31 I = p31Var.I(2131624092, ue6.M0(2131745939, null), ue6.M0(2131745902, null));
+                        h31 I = p31Var.I(2131624092, ue6.M0(2131745936, null), ue6.M0(2131745899, null));
                         I.j = 5000;
                         I.j();
                         return;

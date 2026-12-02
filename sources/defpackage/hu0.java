@@ -68,7 +68,7 @@ public abstract class hu0 {
         hdVar.U = ue6.M0(i2, null);
         alertDialog$Builder.n(frameLayout);
         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-        alertDialog$Builder.j(ue6.M0(2131746038, null), new fu0(zArr, i, j, j2, cu0Var));
+        alertDialog$Builder.j(ue6.M0(2131746035, null), new fu0(zArr, i, j, j2, cu0Var));
         alertDialog$Builder.c(-1);
         alertDialog$Builder.o();
     }

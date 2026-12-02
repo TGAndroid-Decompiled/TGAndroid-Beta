@@ -47,7 +47,7 @@ public final class yyc extends FrameLayout {
         cub.X(editTextBoldCursor, i, atbVar);
         cub.D(editTextBoldCursor, etb.H6, atbVar);
         cub.l(editTextBoldCursor, 30, i, atbVar);
-        editTextBoldCursor.setHint(ue6.M0(2131742647, null));
+        editTextBoldCursor.setHint(ue6.M0(2131742644, null));
         editTextBoldCursor.setBackground(null);
         editTextBoldCursor.setPadding(0, 0, 0, 0);
         editTextBoldCursor.setGravity(16);
@@ -59,7 +59,7 @@ public final class yyc extends FrameLayout {
         addView(editTextBoldCursor, vxe.d(-1, 40.0f, 48, 40.0f, 0.0f, 44.0f, 0.0f));
         View view2 = new View(context);
         this.c = view2;
-        view2.setContentDescription(ue6.M0(2131745554, null));
+        view2.setContentDescription(ue6.M0(2131745551, null));
         int i2 = etb.i6;
         Drawable f0 = etb.f0(etb.v0(i2, atbVar), 1, -1);
         ytb M = cub.M(i2);
@@ -104,7 +104,7 @@ public final class yyc extends FrameLayout {
         if (z) {
             i = 2131751998;
         } else {
-            i = 2131745554;
+            i = 2131745551;
         }
         this.c.setContentDescription(ue6.M0(i, null));
         if (!z) {
@@ -248,7 +248,7 @@ public final class yyc extends FrameLayout {
         TextPaint textPaint = this.n;
         textPaint.setTextSize(gl.M(14.0f));
         textPaint.setTypeface(gl.o());
-        int M = gl.M(62.0f) + ((int) Math.ceil(textPaint.measureText(ue6.M0(2131742544, null)))) + ((int) Math.ceil(textPaint.measureText(ue6.M0(2131742811, null))));
+        int M = gl.M(62.0f) + ((int) Math.ceil(textPaint.measureText(ue6.M0(2131742541, null)))) + ((int) Math.ceil(textPaint.measureText(ue6.M0(2131742808, null))));
         int size = View.MeasureSpec.getSize(i);
         int min = Math.min(M, Math.max(0, size - gl.M(48.0f)));
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.a.getLayoutParams();

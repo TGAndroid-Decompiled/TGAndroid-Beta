@@ -301,7 +301,7 @@ public final class s14 implements tx2 {
         h14 h14Var = new h14(this, obj, (byte) 0);
         if (document == null) {
             z21 z21Var = new z21(w34Var.getContext(), atbVar);
-            z21Var.b.setText(ue6.M0(2131746004, null));
+            z21Var.b.setText(ue6.M0(2131746001, null));
             ImageView imageView = z21Var.a;
             imageView.setImageResource(2131232370);
             imageView.setScaleX(0.8f);
@@ -323,7 +323,7 @@ public final class s14 implements tx2 {
         } else {
             p31Var = new p31(frameLayout, atbVar);
         }
-        p31Var.r(document, ue6.M0(2131745263, null), ue6.M0(2131743530, null), h14Var).j();
+        p31Var.r(document, ue6.M0(2131745260, null), ue6.M0(2131743527, null), h14Var).j();
     }
 
     @Override

@@ -43,7 +43,7 @@ public final class pz3 extends FrameLayout {
                 f2 = 28.0f;
                 fp8 fp8Var = new fp8(gl.M(4.0f), tz3Var.H0, context, false);
                 this.e = fp8Var;
-                fp8Var.b(ue6.M0(2131743521, null), new View.OnClickListener(this) {
+                fp8Var.b(ue6.M0(2131743518, null), new View.OnClickListener(this) {
                     public final pz3 b;
 
                     {
@@ -160,7 +160,7 @@ public final class pz3 extends FrameLayout {
             atb atbVar2 = tz3Var.H0;
             textView2.setBackground(Y);
             cub.j(textView2, Y, null, g, atbVar2);
-            textView2.setText(ue6.M0(2131744502, null));
+            textView2.setText(ue6.M0(2131744499, null));
             textView2.setPadding(gl.M(12.0f), 0, gl.M(12.0f), 0);
             textView2.setGravity(17);
             textView2.setOnClickListener(new View.OnClickListener(this) {
@@ -237,7 +237,7 @@ public final class pz3 extends FrameLayout {
             r7Var.setBackground(f0);
             cub.j(r7Var, f0, null, M3, atbVar3);
             addView(r7Var, vxe.d(40, 40.0f, 53, 0.0f, 5.0f, 5.0f - (tz3Var.s0 / gl.p), 0.0f));
-            r7Var.e(1, 2131232371, ue6.M0(2131744493, null));
+            r7Var.e(1, 2131232371, ue6.M0(2131744490, null));
             r7Var.e(2, 2131232211, ue6.M0(2131751719, null));
             r7Var.setOnClickListener(new View.OnClickListener(this) {
                 public final pz3 b;

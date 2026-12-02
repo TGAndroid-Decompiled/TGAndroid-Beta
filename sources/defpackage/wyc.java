@@ -47,7 +47,7 @@ public final class wyc extends View {
         this.h = f2;
         this.r = (fontMetrics.bottom - f) + f2;
         setImportantForAccessibility(1);
-        setContentDescription(ue6.M0(2131748525, null));
+        setContentDescription(ue6.M0(2131748522, null));
     }
 
     public final float a() {
@@ -88,7 +88,7 @@ public final class wyc extends View {
         }
         this.y = z2;
         if (str2 == null) {
-            str2 = ue6.M0(2131748525, null);
+            str2 = ue6.M0(2131748522, null);
         }
         setContentDescription(str2);
         requestLayout();

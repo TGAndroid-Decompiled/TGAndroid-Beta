@@ -537,7 +537,7 @@ public final class eh2 extends e implements kr7 {
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 28));
         if (i2 == 0 && i3 != 2 && i3 != 0 && i3 != 3) {
             if (i3 == 1 && ae2.V(this.n) && ae2.N(this.n)) {
-                this.simpleActionBar.C(1, ue6.M0(2131745664, null), null, null);
+                this.simpleActionBar.C(1, ue6.M0(2131745661, null), null, null);
             }
         } else {
             this.e = new dh2(this, context);
@@ -552,13 +552,13 @@ public final class eh2 extends e implements kr7 {
             if (i3 == 3) {
                 sqaVar.setSearchFieldHint(ue6.M0(2131752265, "ChannelSearchException"));
             } else {
-                sqaVar.setSearchFieldHint(ue6.M0(2131745554, "Search"));
+                sqaVar.setSearchFieldHint(ue6.M0(2131745551, "Search"));
             }
             if (!ae2.T(this.n) && !this.n.creator) {
                 this.f.setVisibility(8);
             }
             if (i3 == 3) {
-                this.simpleActionBar.C(1, ue6.M0(2131745664, null), null, null);
+                this.simpleActionBar.C(1, ue6.M0(2131745661, null), null, null);
             }
         }
         FrameLayout frameLayout = new FrameLayout(context);
@@ -582,8 +582,8 @@ public final class eh2 extends e implements kr7 {
         this.D1.setVisibility(8);
         a8b a8bVar = new a8b(context, frameLayout2, 1, null);
         this.b = a8bVar;
-        a8bVar.d.setText(ue6.M0(2131747888, null));
-        this.b.e.setText(ue6.M0(2131745525, null));
+        a8bVar.d.setText(ue6.M0(2131747885, null));
+        this.b.e.setText(ue6.M0(2131745522, null));
         this.b.setVisibility(8);
         this.b.setAnimateLayoutChange(true);
         this.b.e(true, false);
@@ -824,7 +824,7 @@ public final class eh2 extends e implements kr7 {
                                         str4 = null;
                                     } else {
                                         str4 = null;
-                                        i5 = 2131745265;
+                                        i5 = 2131745262;
                                     }
                                     K.l(2131232057, ue6.M0(i5, str4), new od2(keVar, (byte) 3), z14);
                                     K.l(2131232284, ue6.M0(2131752513, "ChangePermissions"), new po1(this, tLObject, X1, keVar, (byte) 10), z15);

@@ -27,7 +27,7 @@ public final class b4b extends LinearLayout implements kr7 {
         TextView textView = new TextView(context);
         int i2 = etb.G6;
         cub.X(textView, i2, atbVar);
-        et2.q(13.0f, 1, 2131744802, textView, null);
+        et2.q(13.0f, 1, 2131744799, textView, null);
         textView.setGravity(5);
         textView.setTypeface(gl.o());
         addView(textView, vxe.r(-2, -2, 5));

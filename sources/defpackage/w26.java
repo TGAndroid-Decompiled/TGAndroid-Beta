@@ -44,11 +44,11 @@ public final class w26 implements Runnable {
                         if ("STARGIFT_ALREADY_BURNED".equalsIgnoreCase(tL_error.text)) {
                             b0 = p31.b0(S);
                             i = 2131624021;
-                            i2 = 2131743525;
+                            i2 = 2131743522;
                         } else {
                             b0 = p31.b0(S);
                             i = 2131624012;
-                            i2 = 2131743526;
+                            i2 = 2131743523;
                         }
                         et2.u(null, i2, b0, i, 36);
                     } else {
@@ -101,7 +101,7 @@ public final class w26 implements Runnable {
                     }
                     p.append(str);
                     zd4.d(p.toString());
-                    psb.y(null, 2131747855, p31.b0((e) m00.g(1, launchActivity2.e0)), null);
+                    psb.y(null, 2131747852, p31.b0((e) m00.g(1, launchActivity2.e0)), null);
                 }
                 try {
                     tj5Var.run();

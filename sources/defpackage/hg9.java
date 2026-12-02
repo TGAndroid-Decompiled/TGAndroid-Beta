@@ -32,11 +32,11 @@ public final class hg9 extends FrameLayout implements xsb {
         this.h = uo0Var;
         uo0Var.e = new fg9(this, (byte) 0);
         if (ig9Var.k1) {
-            textView.setText(ue6.M0(2131745951, null));
+            textView.setText(ue6.M0(2131745948, null));
         } else if (ig9Var.l1) {
-            textView.setText(ue6.M0(2131745912, null));
+            textView.setText(ue6.M0(2131745909, null));
         } else {
-            textView.setText(ue6.M0(2131745960, null));
+            textView.setText(ue6.M0(2131745957, null));
         }
         ((qd0) uo0Var.d).a(etb.v0(etb.G6, ig9Var.H0));
         cub.h(etb.h5, ig9Var.H0, uo0Var);

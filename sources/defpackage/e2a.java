@@ -29,12 +29,12 @@ public final class e2a extends sl3 {
         }
         w1aVar.e(z2, z);
         if (TextUtils.isEmpty(this.e0)) {
-            w1aVar.d.setText(ue6.M0(2131747952, null));
+            w1aVar.d.setText(ue6.M0(2131747949, null));
             w1aVar.e.setVisibility(0);
-            w1aVar.e.setText(ue6.M0(2131747953, null));
+            w1aVar.e.setText(ue6.M0(2131747950, null));
             return;
         }
-        w1aVar.d.setText(ue6.M0(2131747888, null));
+        w1aVar.d.setText(ue6.M0(2131747885, null));
         w1aVar.e.setVisibility(8);
     }
 }

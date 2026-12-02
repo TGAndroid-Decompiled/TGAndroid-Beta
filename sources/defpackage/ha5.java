@@ -29,7 +29,7 @@ public final class ha5 implements tx0 {
                     jc5Var.c2.setVisibility(4);
                     jc5Var.c2.setShowingDuration(4000L);
                     jc5Var.b.addView(jc5Var.c2, vxe.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
-                    jc5Var.c2.setText(ue6.M0(2131743080, null));
+                    jc5Var.c2.setText(ue6.M0(2131743077, null));
                     jc5Var.c2.b();
                 }
                 jc5Var.c2.setExtraTranslationY(-gl.m);

@@ -107,7 +107,7 @@ public final class yu5 extends e implements kr7 {
         Drawable e = m00.e(context, 2131232802);
         this.F = e;
         e.setBounds(0, gl.M(8.666f), gl.M(115.0f), gl.M(35.0f));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131747465, null));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131747462, null));
         spannableStringBuilder.setSpan(new ImageSpan(this.F), 0, spannableStringBuilder.length(), 33);
         this.G[0] = spannableStringBuilder;
         this.actionBar.setAddToContainer(false);
@@ -163,7 +163,7 @@ public final class yu5 extends e implements kr7 {
         t8 t8Var = new t8(this, context);
         this.n = t8Var;
         g4f.b(t8Var, 0.02f, 1.2f);
-        this.n.setText(ue6.M0(2131744558, null));
+        this.n.setText(ue6.M0(2131744555, null));
         this.n.setGravity(17);
         this.n.setTypeface(gl.o());
         this.n.setTextSize(1, 15.0f);
@@ -297,8 +297,8 @@ public final class yu5 extends e implements kr7 {
     @Override
     public final boolean onFragmentCreate() {
         fg7.e1().edit().putLong("intro_crashed_time", System.currentTimeMillis()).apply();
-        this.G = new CharSequence[]{null, ue6.M0(2131747463, null), ue6.M0(2131747461, null), ue6.M0(2131747457, null), ue6.M0(2131747459, null), ue6.M0(2131747455, null)};
-        this.H = new String[]{ue6.M0(2131747466, null), ue6.M0(2131747464, null), ue6.M0(2131747462, null), ue6.M0(2131747458, null), ue6.M0(2131747460, null), ue6.M0(2131747456, null)};
+        this.G = new CharSequence[]{null, ue6.M0(2131747460, null), ue6.M0(2131747458, null), ue6.M0(2131747454, null), ue6.M0(2131747456, null), ue6.M0(2131747452, null)};
+        this.H = new String[]{ue6.M0(2131747463, null), ue6.M0(2131747461, null), ue6.M0(2131747459, null), ue6.M0(2131747455, null), ue6.M0(2131747457, null), ue6.M0(2131747453, null)};
         return true;
     }
 

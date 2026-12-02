@@ -251,7 +251,7 @@ public class MusicPlayerService extends Service implements kr7 {
                     i3 = 2131232578;
                 }
                 f fVar2 = this.c;
-                String M0 = ue6.M0(2131745040, null);
+                String M0 = ue6.M0(2131745037, null);
                 if (!TextUtils.isEmpty(M0)) {
                     fVar2.a(new PlaybackStateCompat.CustomAction("org.telegram.android.musicplayer.shuffle", M0, i3, null));
                     j2 = 2360118;
@@ -282,7 +282,7 @@ public class MusicPlayerService extends Service implements kr7 {
                     i2 = 2131232575;
                 }
                 f fVar4 = this.c;
-                String M02 = ue6.M0(2131745990, null);
+                String M02 = ue6.M0(2131745987, null);
                 if (!TextUtils.isEmpty(M02)) {
                     fVar4.a(new PlaybackStateCompat.CustomAction("org.telegram.android.musicplayer.repeat", M02, i2, null));
                 } else {

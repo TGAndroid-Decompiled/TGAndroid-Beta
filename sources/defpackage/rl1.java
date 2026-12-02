@@ -1685,7 +1685,7 @@ public class rl1 extends tf0 implements qr3, kr7, pn5 {
                 if (((TLRPC.TL_messageActionStarGiftUnique) messageAction).gift.burned) {
                     e S = LaunchActivity.S();
                     if (S != null) {
-                        et2.u(null, 2131743525, p31.b0(S), 2131624021, 36);
+                        et2.u(null, 2131743522, p31.b0(S), 2131624021, 36);
                         return;
                     }
                     return;
@@ -1863,9 +1863,9 @@ public class rl1 extends tf0 implements qr3, kr7, pn5 {
         if (i2 != i && i2 / 3600 != i / 3600) {
             if (z) {
                 if (i == 2147483646) {
-                    u = ue6.M0(2131748238, "MessageScheduledUntilOnline");
+                    u = ue6.M0(2131748235, "MessageScheduledUntilOnline");
                 } else {
-                    u = ue6.a0("MessageScheduledOn", null, 2131748274, ue6.u(i, false));
+                    u = ue6.a0("MessageScheduledOn", null, 2131748271, ue6.u(i, false));
                 }
             } else {
                 u = ue6.u(i, false);
@@ -2476,7 +2476,7 @@ public class rl1 extends tf0 implements qr3, kr7, pn5 {
                                     }
                                 }
                             } else {
-                                int i10 = 2131745092;
+                                int i10 = 2131745089;
                                 if (b == 7) {
                                     ol1 ol1Var2 = this.g1;
                                     if (ol1Var2 != null) {
@@ -2489,15 +2489,15 @@ public class rl1 extends tf0 implements qr3, kr7, pn5 {
                                         if (messageAction2 instanceof TLRPC.TL_messageActionNoForwardsRequest) {
                                             final TLRPC.TL_messageActionNoForwardsRequest tL_messageActionNoForwardsRequest = (TLRPC.TL_messageActionNoForwardsRequest) messageAction2;
                                             if (tL_messageActionNoForwardsRequest.prev_value) {
-                                                i10 = 2131745103;
+                                                i10 = 2131745100;
                                             }
                                             String M02 = ue6.M0(i10, null);
                                             if (tL_messageActionNoForwardsRequest.prev_value) {
-                                                i4 = 2131745104;
+                                                i4 = 2131745101;
                                             } else {
-                                                i4 = 2131745093;
+                                                i4 = 2131745090;
                                             }
-                                            ij.s0(eVar2, M02, ue6.M0(i4, null), ue6.M0(2131745109, null), false, new Runnable(this) {
+                                            ij.s0(eVar2, M02, ue6.M0(i4, null), ue6.M0(2131745106, null), false, new Runnable(this) {
                                                 public final rl1 b;
 
                                                 {
@@ -2533,15 +2533,15 @@ public class rl1 extends tf0 implements qr3, kr7, pn5 {
                                         if (messageAction3 instanceof TLRPC.TL_messageActionNoForwardsRequest) {
                                             final TLRPC.TL_messageActionNoForwardsRequest tL_messageActionNoForwardsRequest2 = (TLRPC.TL_messageActionNoForwardsRequest) messageAction3;
                                             if (tL_messageActionNoForwardsRequest2.new_value) {
-                                                i10 = 2131745103;
+                                                i10 = 2131745100;
                                             }
                                             String M03 = ue6.M0(i10, null);
                                             if (tL_messageActionNoForwardsRequest2.new_value) {
-                                                i3 = 2131745102;
+                                                i3 = 2131745099;
                                             } else {
-                                                i3 = 2131745091;
+                                                i3 = 2131745088;
                                             }
-                                            ij.s0(eVar, M03, ue6.M0(i3, null), ue6.M0(2131745109, null), false, new Runnable(this) {
+                                            ij.s0(eVar, M03, ue6.M0(i3, null), ue6.M0(2131745106, null), false, new Runnable(this) {
                                                 public final rl1 b;
 
                                                 {

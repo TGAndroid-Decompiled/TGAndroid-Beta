@@ -88,7 +88,7 @@ public final class ml8 extends bm8 implements y94 {
             return;
         }
         this.r = width;
-        this.n = new StaticLayout(ue6.M0(2131746901, null), this.h, width, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.n = new StaticLayout(ue6.M0(2131746898, null), this.h, width, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
     }
 
     @Override

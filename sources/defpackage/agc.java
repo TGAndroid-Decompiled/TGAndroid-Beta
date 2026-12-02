@@ -562,47 +562,47 @@ public class agc extends FrameLayout implements kr7, xsb {
         if (z2) {
             if (du7Var.c <= 0) {
                 if (du7Var.f) {
-                    M0 = ue6.M0(2131747757, null);
+                    M0 = ue6.M0(2131747754, null);
                 } else {
-                    M0 = ue6.M0(2131747758, null);
+                    M0 = ue6.M0(2131747755, null);
                 }
             } else {
-                M0 = ue6.M0(2131747762, null);
+                M0 = ue6.M0(2131747759, null);
             }
         } else {
             boolean z3 = du7Var.b;
             int i2 = du7Var.c;
             int i3 = du7Var.a;
-            int i4 = 2131747573;
+            int i4 = 2131747570;
             if (i2 == 3 && i3 != Integer.MAX_VALUE) {
                 int currentTime = i3 - ConnectionsManager.getInstance(i).getCurrentTime();
                 if (currentTime <= 0) {
                     if (z3) {
-                        M0 = ue6.M0(2131747635, null);
+                        M0 = ue6.M0(2131747632, null);
                     } else {
-                        M0 = ue6.M0(2131747573, null);
+                        M0 = ue6.M0(2131747570, null);
                     }
                 } else if (currentTime < 3600) {
-                    M0 = ue6.a0("WillUnmuteIn", null, 2131742413, ue6.G(currentTime / 60, "Minutes", new Object[0]));
+                    M0 = ue6.a0("WillUnmuteIn", null, 2131742410, ue6.G(currentTime / 60, "Minutes", new Object[0]));
                 } else if (currentTime < 86400) {
-                    M0 = ue6.a0("WillUnmuteIn", null, 2131742413, ue6.G((int) Math.ceil((currentTime / 60.0f) / 60.0f), "Hours", new Object[0]));
+                    M0 = ue6.a0("WillUnmuteIn", null, 2131742410, ue6.G((int) Math.ceil((currentTime / 60.0f) / 60.0f), "Hours", new Object[0]));
                 } else if (currentTime < 31536000) {
-                    M0 = ue6.a0("WillUnmuteIn", null, 2131742413, ue6.G((int) Math.ceil(((currentTime / 60.0f) / 60.0f) / 24.0f), "Days", new Object[0]));
+                    M0 = ue6.a0("WillUnmuteIn", null, 2131742410, ue6.G((int) Math.ceil(((currentTime / 60.0f) / 60.0f) / 24.0f), "Days", new Object[0]));
                 } else {
                     M0 = null;
                 }
             } else {
                 if (i2 == 0 || i2 == 1) {
                     if (z3) {
-                        M0 = ue6.M0(2131747635, null);
+                        M0 = ue6.M0(2131747632, null);
                     }
                 } else {
-                    i4 = 2131747618;
+                    i4 = 2131747615;
                 }
                 M0 = ue6.M0(i4, null);
             }
             if (M0 == null) {
-                M0 = ue6.M0(2131747611, null);
+                M0 = ue6.M0(2131747608, null);
             }
             if (du7Var.f) {
                 M0 = M0.concat(", Auto");
@@ -662,12 +662,12 @@ public class agc extends FrameLayout implements kr7, xsb {
                 if (ae2.T(M03) && !M03.megagroup) {
                     M0 = ue6.M0(2131752291, null);
                 } else {
-                    M0 = ue6.M0(2131748387, null);
+                    M0 = ue6.M0(2131748384, null);
                 }
             } else if (ae2.T(M03) && !M03.megagroup) {
                 M0 = ue6.M0(2131752280, null);
             } else {
-                M0 = ue6.M0(2131748384, null);
+                M0 = ue6.M0(2131748381, null);
             }
             d(M03, null, M0, z);
         }

@@ -64,19 +64,19 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
             boolean z = this.d;
             lqa lqaVar = this.simpleActionBar;
             if (z) {
-                lqaVar.setTitle(ue6.M0(2131747612, null));
+                lqaVar.setTitle(ue6.M0(2131747609, null));
             } else {
-                lqaVar.setTitle(ue6.M0(2131745645, null));
+                lqaVar.setTitle(ue6.M0(2131745642, null));
             }
         } else {
             int i2 = this.a;
             lqa lqaVar2 = this.simpleActionBar;
             if (i2 == 1) {
-                lqaVar2.setTitle(ue6.M0(2131745637, null));
+                lqaVar2.setTitle(ue6.M0(2131745634, null));
             } else if (i2 == 2) {
-                lqaVar2.setTitle(ue6.M0(2131745644, null));
+                lqaVar2.setTitle(ue6.M0(2131745641, null));
             } else {
-                lqaVar2.setTitle(ue6.M0(2131745646, null));
+                lqaVar2.setTitle(ue6.M0(2131745643, null));
             }
         }
         ub9 ub9Var = new ub9(context, null);
@@ -105,7 +105,7 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
             if (this.d) {
                 i = 2131754425;
             } else {
-                i = 2131745661;
+                i = 2131745658;
             }
             textView.setText(ue6.M0(i, null));
             textView.setGravity(17);
@@ -152,28 +152,28 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
             arrayList2.add(new ay9(9));
             arrayList2.add(new ay9(3));
         }
-        arrayList2.add(new ay9(5, ue6.M0(2131745647, null)));
+        arrayList2.add(new ay9(5, ue6.M0(2131745644, null)));
         this.e = arrayList2.size();
         arrayList2.add(new ay9(6));
         this.f = arrayList2.size();
         arrayList2.add(new ay9(6));
         if (this.c != null) {
-            str = ue6.M0(2131745642, null);
+            str = ue6.M0(2131745639, null);
         } else {
             int i = this.a;
             if (i == 1) {
-                str = ue6.M0(2131745640, null);
+                str = ue6.M0(2131745637, null);
             } else if (i == 4) {
-                str = ue6.M0(2131745643, null);
+                str = ue6.M0(2131745640, null);
             } else if (i == 2) {
-                str = ue6.M0(2131745641, null);
+                str = ue6.M0(2131745638, null);
             } else {
                 str = null;
             }
         }
         arrayList2.add(new ay9(7, str));
         if (c0().b) {
-            arrayList2.add(new ay9(5, ue6.M0(2131748414, null)));
+            arrayList2.add(new ay9(5, ue6.M0(2131748411, null)));
             this.maxVideoSizeRow = arrayList2.size();
             arrayList2.add(new ay9(8));
             this.h = arrayList2.size();

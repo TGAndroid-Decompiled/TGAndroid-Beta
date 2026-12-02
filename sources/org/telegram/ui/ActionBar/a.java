@@ -786,7 +786,7 @@ public class a extends FrameLayout implements y94, xsb, s57 {
                 tl tlVar = null;
                 if (this.A1 != null) {
                     if (i == 2131751762) {
-                        spannableStringBuilder = gl.F2(ue6.M0(2131743756, null), true, gl.M(2.6666667f), gl.M(2.0f));
+                        spannableStringBuilder = gl.F2(ue6.M0(2131743753, null), true, gl.M(2.6666667f), gl.M(2.0f));
                     } else {
                         spannableStringBuilder = null;
                     }

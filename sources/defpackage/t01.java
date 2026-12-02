@@ -163,7 +163,7 @@ public final class t01 implements RequestDelegateTimestamp, rhc, ed, sk3, ye9, r
                     int i2 = 2;
                     if (!containsKey && j22Var.W2 >= 0 && hashMap.size() >= j22Var.W2) {
                         if (j22Var.X2 && (eVar instanceof ov1) && (chat = ((ov1) eVar).e) != null && !ae2.N(chat) && chat.slowmode_enabled && chatAttachAlertPhotoLayout.a0 != 2) {
-                            ij.L(chatAttachAlertPhotoLayout.getContext(), ue6.M0(2131745028, null), ue6.M0(2131745021, null), null, null, chatAttachAlertPhotoLayout.c).o();
+                            ij.L(chatAttachAlertPhotoLayout.getContext(), ue6.M0(2131745025, null), ue6.M0(2131745018, null), null, null, chatAttachAlertPhotoLayout.c).o();
                             if (chatAttachAlertPhotoLayout.a0 == 1) {
                                 chatAttachAlertPhotoLayout.a0 = (byte) 2;
                                 return;

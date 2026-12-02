@@ -693,7 +693,7 @@ public final class r05 {
             String format = ue6.D0().r0().format(date);
             String format2 = ue6.D0().o0().format(date);
             spannableStringBuilder4.append((CharSequence) "\n");
-            spannableStringBuilder4.append((CharSequence) ue6.a0("formatDateAtTime", null, 2131742331, format, format2));
+            spannableStringBuilder4.append((CharSequence) ue6.a0("formatDateAtTime", null, 2131742328, format, format2));
             TextPaint textPaint2 = this.E;
             Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
             TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;

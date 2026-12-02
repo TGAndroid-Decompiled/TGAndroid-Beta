@@ -361,7 +361,7 @@ public final class og6 extends bg0 implements kr7, nm5, om5 {
         if (location == null || (SystemClock.elapsedRealtimeNanos() - location.getElapsedRealtimeNanos()) / 1000000000 <= 300) {
             this.s = location;
             if (location != null) {
-                gl.d3(new on3((byte) 26));
+                gl.d3(new nn3((byte) 26));
             }
         }
     }

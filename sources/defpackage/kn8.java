@@ -109,9 +109,9 @@ public abstract class kn8 extends FrameLayout {
                 th2Var.c(ue6.G(i2, "Vote", new Object[0]), z, true);
             }
         } else if (i3 == 1) {
-            th2Var.c(ue6.M0(2131746888, null), z, true);
+            th2Var.c(ue6.M0(2131746885, null), z, true);
         } else {
-            th2Var.c(ue6.M0(2131746892, null), z, true);
+            th2Var.c(ue6.M0(2131746889, null), z, true);
         }
     }
 

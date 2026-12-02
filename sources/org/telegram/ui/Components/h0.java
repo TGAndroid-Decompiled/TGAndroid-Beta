@@ -46,7 +46,7 @@ public final class h0 extends FrameLayout {
         f0Var.setLines(1);
         f0Var.setSingleLine(true);
         f0Var.setImeOptions(268435459);
-        f0Var.setHint(ue6.M0(2131745554, null));
+        f0Var.setHint(ue6.M0(2131745551, null));
         f0Var.setCursorColor(-11491093);
         f0Var.setCursorSize(gl.M(20.0f));
         f0Var.setCursorWidth(1.5f);

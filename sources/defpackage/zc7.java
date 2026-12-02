@@ -113,7 +113,7 @@ public final class zc7 implements RequestDelegate {
                             }
                             ohcVar2.a(Long.valueOf(j2), Boolean.TRUE);
                             if (j2 == 0) {
-                                Y.I(2131624222, ue6.M0(2131744641, null), gl.T2(ue6.G((int) j3, "StarsSubscriptionCompletedText", str4))).j();
+                                Y.I(2131624222, ue6.M0(2131744638, null), gl.T2(ue6.G((int) j3, "StarsSubscriptionCompletedText", str4))).j();
                             }
                             LaunchActivity launchActivity = LaunchActivity.H1;
                             if (launchActivity != null && (a56Var = launchActivity.w0) != null) {
@@ -138,7 +138,7 @@ public final class zc7 implements RequestDelegate {
                             } else {
                                 str3 = "FAILED_SEND_STARS";
                             }
-                            Y.Q(2131624012, 36, ue6.a0(null, null, 2131743523, str3)).j();
+                            Y.Q(2131624012, 36, ue6.a0(null, null, 2131743520, str3)).j();
                         }
                     }
                 });

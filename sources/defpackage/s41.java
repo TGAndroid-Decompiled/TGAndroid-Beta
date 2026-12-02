@@ -185,7 +185,7 @@ public final class s41 extends sec implements kr7 {
         this.a.setSectionsDrawBackground(true);
         this.a.g3.r = false;
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 12));
-        this.f = this.simpleActionBar.C(1, ue6.M0(2131745664, null), null, null);
+        this.f = this.simpleActionBar.C(1, ue6.M0(2131745661, null), null, null);
         g0(false);
         this.a.addOnLayoutChangeListener(new uw0(this, (byte) 1));
         this.a.j(new y(this, (byte) 10));
@@ -509,7 +509,7 @@ public final class s41 extends sec implements kr7 {
         if (h0()) {
             if (z) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = ue6.M0(2131743480, null);
+                String M0 = ue6.M0(2131743477, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
                 hdVar.U = ue6.M0(2131752690, null);
@@ -534,7 +534,7 @@ public final class s41 extends sec implements kr7 {
                         }
                     }
                 });
-                alertDialog$Builder.g(ue6.M0(2131747297, null), new ed(this) {
+                alertDialog$Builder.g(ue6.M0(2131747294, null), new ed(this) {
                     public final s41 b;
 
                     {

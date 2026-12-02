@@ -58,7 +58,7 @@ public final class ge2 extends cc9 {
                 }
                 return;
             }
-            ((li5) view).setText(ue6.M0(2131747539, null));
+            ((li5) view).setText(ue6.M0(2131747536, null));
             return;
         }
         nqb nqbVar = (nqb) view;

@@ -234,12 +234,12 @@ public class ha2 extends e implements xq5, kr7 {
             if ((tv3Var2 != null && !this.D0.first_name.equals(tv3Var2.getText().toString())) || ((editTextBoldCursor2 = this.F) != null && !str3.equals(editTextBoldCursor2.getText().toString()))) {
                 if (z) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                    String M0 = ue6.M0(2131743371, null);
+                    String M0 = ue6.M0(2131743368, null);
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.S = M0;
                     hdVar.U = ue6.M0(2131752956, null);
                     alertDialog$Builder.j(ue6.M0(2131754201, null), new ba2(this, (byte) 0));
-                    alertDialog$Builder.g(ue6.M0(2131747297, null), new ba2(this, (byte) 1));
+                    alertDialog$Builder.g(ue6.M0(2131747294, null), new ba2(this, (byte) 1));
                     showDialog(hdVar);
                     return false;
                 }
@@ -254,7 +254,7 @@ public class ha2 extends e implements xq5, kr7 {
         if ((chatFull != null && ae2.T(this.x0) && this.y0.hidden_prehistory != this.K0) || (((tv3Var = this.w) != null && !this.x0.title.equals(tv3Var.getText().toString())) || (((editTextBoldCursor = this.F) != null && !str3.equals(editTextBoldCursor.getText().toString())) || this.F0 != this.x0.forum))) {
             if (z) {
                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-                String M02 = ue6.M0(2131743371, "UserRestrictionsApplyChanges");
+                String M02 = ue6.M0(2131743368, "UserRestrictionsApplyChanges");
                 hd hdVar2 = alertDialog$Builder2.a;
                 hdVar2.S = M02;
                 if (this.J0) {
@@ -263,7 +263,7 @@ public class ha2 extends e implements xq5, kr7 {
                     hdVar2.U = ue6.M0(2131749147, "GroupSettingsChangedAlert");
                 }
                 alertDialog$Builder2.j(ue6.M0(2131754201, "ApplyTheme"), new ba2(this, (byte) 2));
-                alertDialog$Builder2.g(ue6.M0(2131747297, "PassportDiscard"), new ba2(this, (byte) 3));
+                alertDialog$Builder2.g(ue6.M0(2131747294, "PassportDiscard"), new ba2(this, (byte) 3));
                 showDialog(hdVar2);
             }
             return false;
@@ -301,9 +301,9 @@ public class ha2 extends e implements xq5, kr7 {
         }
         TLRPC.ChatFull chatFull = this.y0;
         if (chatFull != null && !chatFull.has_welcome_messages && str == null) {
-            str = ue6.M0(2131742440, null);
+            str = ue6.M0(2131742437, null);
         }
-        this.f0.u(ue6.M0(2131742446, null), str, false, 2131231933, true);
+        this.f0.u(ue6.M0(2131742443, null), str, false, 2131231933, true);
     }
 
     @Override
@@ -1172,7 +1172,7 @@ public class ha2 extends e implements xq5, kr7 {
                         boolean isEmpty2 = TextUtils.isEmpty(K2);
                         xpb xpbVar14 = this.K;
                         if (isEmpty2) {
-                            String M04 = ue6.M0(2131748629, "LinkedChannel");
+                            String M04 = ue6.M0(2131748626, "LinkedChannel");
                             String str4 = M03.title;
                             xpb xpbVar15 = this.R;
                             if (xpbVar15 != null && xpbVar15.getVisibility() == 0) {
@@ -1182,7 +1182,7 @@ public class ha2 extends e implements xq5, kr7 {
                             }
                             xpbVar14.u(M04, str4, false, 2131232096, z17);
                         } else {
-                            String M05 = ue6.M0(2131748629, "LinkedChannel");
+                            String M05 = ue6.M0(2131748626, "LinkedChannel");
                             String i14 = m00.i("@", K2);
                             xpb xpbVar16 = this.R;
                             if (xpbVar16 != null && xpbVar16.getVisibility() == 0) {
@@ -1219,13 +1219,13 @@ public class ha2 extends e implements xq5, kr7 {
             TLRPC.ChatFull chatFull4 = this.y0;
             if (chatFull4 != null && (chatFull4.location instanceof TLRPC.TL_channelLocation)) {
                 if (!t0) {
-                    format = ue6.M0(2131743574, "TypeLocationGroupEdit");
+                    format = ue6.M0(2131743571, "TypeLocationGroupEdit");
                 } else {
                     format = String.format(m00.k(new StringBuilder("https://"), getMessagesController().N2, "/%s"), ae2.K(this.x0, false));
                 }
                 String str5 = format;
                 xpb xpbVar19 = this.J;
-                String M06 = ue6.M0(2131743575, "TypeLocationGroup");
+                String M06 = ue6.M0(2131743572, "TypeLocationGroup");
                 xpb xpbVar20 = this.O;
                 if ((xpbVar20 != null && xpbVar20.getVisibility() == 0) || (((xpbVar6 = this.K) != null && xpbVar6.getVisibility() == 0) || ((xpbVar7 = this.R) != null && xpbVar7.getVisibility() == 0))) {
                     z15 = true;
@@ -1239,28 +1239,28 @@ public class ha2 extends e implements xq5, kr7 {
                     if (!t0) {
                         if (z19) {
                             str3 = "TypePrivateRestrictedForwards";
-                            i11 = 2131743566;
+                            i11 = 2131743563;
                         } else {
                             str3 = "TypePrivate";
-                            i11 = 2131743569;
+                            i11 = 2131743566;
                         }
                     } else {
                         str3 = "TypePublic";
-                        i11 = 2131743565;
+                        i11 = 2131743562;
                     }
                     M0 = ue6.M0(i11, str3);
                 } else {
                     if (!t0) {
                         if (z19) {
                             str2 = "TypePrivateGroupRestrictedForwards";
-                            i10 = 2131743567;
+                            i10 = 2131743564;
                         } else {
                             str2 = "TypePrivateGroup";
-                            i10 = 2131743568;
+                            i10 = 2131743565;
                         }
                     } else {
                         str2 = "TypePublicGroup";
-                        i10 = 2131743564;
+                        i10 = 2131743561;
                     }
                     M0 = ue6.M0(i10, str2);
                 }
@@ -1526,7 +1526,7 @@ public class ha2 extends e implements xq5, kr7 {
                     }
                     xpb xpbVar38 = this.V;
                     if (xpbVar38 != null) {
-                        CharSequence M017 = ue6.M0(2131748381, "MemberRequests");
+                        CharSequence M017 = ue6.M0(2131748378, "MemberRequests");
                         Object[] objArr7 = new Object[1];
                         objArr7[i] = Integer.valueOf(this.y0.requests_pending);
                         CharSequence format5 = String.format("%d", objArr7);
@@ -1727,32 +1727,32 @@ public class ha2 extends e implements xq5, kr7 {
                         i++;
                     }
                     if (i == 0) {
-                        str2 = ue6.M0(2131746096, null);
+                        str2 = ue6.M0(2131746093, null);
                     } else {
                         str2 = String.valueOf(i);
                     }
                 } else {
                     int min = Math.min(getMediaDataController().n.size(), i);
                     if (min == 0) {
-                        str2 = ue6.M0(2131746096, null);
+                        str2 = ue6.M0(2131746093, null);
                     } else {
-                        str2 = ue6.a0(null, null, 2131746101, Integer.valueOf(min), Integer.valueOf(getMediaDataController().n.size()));
+                        str2 = ue6.a0(null, null, 2131746098, Integer.valueOf(min), Integer.valueOf(getMediaDataController().n.size()));
                     }
                 }
             } else {
-                str2 = ue6.M0(2131746103, null);
+                str2 = ue6.M0(2131746100, null);
             }
         } else {
-            String M0 = ue6.M0(2131746096, null);
+            String M0 = ue6.M0(2131746093, null);
             if (N0 != null && N0.paid_reactions_available) {
                 str2 = "1";
             } else {
                 str = M0;
-                this.P.u(ue6.M0(2131746104, null), str, z, 2131232332, true);
+                this.P.u(ue6.M0(2131746101, null), str, z, 2131232332, true);
             }
         }
         str = str2;
-        this.P.u(ue6.M0(2131746104, null), str, z, 2131232332, true);
+        this.P.u(ue6.M0(2131746101, null), str, z, 2131232332, true);
     }
 
     public final void y0(Long l) {
@@ -1776,10 +1776,10 @@ public class ha2 extends e implements xq5, kr7 {
                 } else if (M0 != null) {
                     j = M0.send_paid_messages_stars;
                 }
-                this.L.u(ue6.M0(2131746813, null), m4b.b1(false, ue6.a0(null, null, 2131746787, Long.valueOf(j)), 0.66f, null), false, 2131232224, true);
+                this.L.u(ue6.M0(2131746810, null), m4b.b1(false, ue6.a0(null, null, 2131746784, Long.valueOf(j)), 0.66f, null), false, 2131232224, true);
                 return;
             }
-            this.L.u(ue6.M0(2131746813, null), ue6.M0(2131746803, null), false, 2131232224, true);
+            this.L.u(ue6.M0(2131746810, null), ue6.M0(2131746800, null), false, 2131232224, true);
         }
     }
 

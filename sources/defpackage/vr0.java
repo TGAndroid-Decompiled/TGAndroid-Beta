@@ -382,7 +382,7 @@ public abstract class vr0 extends FrameLayout implements xsb, kr7 {
         }
         fr0 fr0Var = this.n;
         fr0Var.l(true);
-        SpannableString spannableString = new SpannableString("+ ".concat(ue6.M0(2131746428, null)));
+        SpannableString spannableString = new SpannableString("+ ".concat(ue6.M0(2131746425, null)));
         zn2 zn2Var = new zn2(2131232158, 0);
         zn2Var.I = 0.9f;
         zn2Var.J = 0.9f;

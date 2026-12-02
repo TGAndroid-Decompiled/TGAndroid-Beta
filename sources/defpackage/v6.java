@@ -153,15 +153,15 @@ public final class v6 implements View.OnClickListener {
                 }
                 p31 p31Var = new p31(ya8Var.S0, ya8Var.r0);
                 if (!z2) {
-                    i = 2131744151;
+                    i = 2131744148;
                 } else {
-                    i = 2131744154;
+                    i = 2131744151;
                 }
                 String M0 = ue6.M0(i, null);
                 if (!z2) {
-                    i2 = 2131744152;
+                    i2 = 2131744149;
                 } else {
-                    i2 = 2131744155;
+                    i2 = 2131744152;
                 }
                 p31Var.I(2131623982, M0, ue6.M0(i2, null)).j();
                 sa8 sa8Var = ya8Var.j1;

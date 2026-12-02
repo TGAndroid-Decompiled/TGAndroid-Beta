@@ -43,7 +43,7 @@ public final class gp0 extends e {
                 arrayList.add(i2);
                 i++;
             } else {
-                arrayList.add(hdc.D(ue6.M0(2131746580, null)));
+                arrayList.add(hdc.D(ue6.M0(2131746577, null)));
                 return;
             }
         }
@@ -81,7 +81,7 @@ public final class gp0 extends e {
     public final View createView(Context context) {
         this.actionBar.setBackButtonDrawable(new qd0(false));
         this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setTitle(ue6.M0(2131746582, null));
+        this.actionBar.setTitle(ue6.M0(2131746579, null));
         this.actionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 8));
         FrameLayout frameLayout = new FrameLayout(context);
         cub.h(etb.a7, this.resourceProvider, frameLayout);

@@ -124,7 +124,7 @@ public final class wk6 extends csa implements AdapterView.OnItemSelectedListener
         if (xk6Var.G == 2) {
             i = 2131752511;
         } else {
-            i = 2131742354;
+            i = 2131742351;
         }
         textView.setText(ue6.M0(i, null));
         textView.setGravity(17);
@@ -136,7 +136,7 @@ public final class wk6 extends csa implements AdapterView.OnItemSelectedListener
         if (xk6Var.G == 2) {
             i2 = 2131752512;
         } else {
-            i2 = 2131744554;
+            i2 = 2131744551;
         }
         t96Var.setText(ue6.M0(i2, null));
         t96Var.setTextSize(1, 14.0f);
@@ -193,12 +193,12 @@ public final class wk6 extends csa implements AdapterView.OnItemSelectedListener
                             if (z2) {
                                 p31Var = new p31(f56Var, null);
                                 str = "SyncContactsOn";
-                                i5 = 2131743933;
+                                i5 = 2131743930;
                                 i6 = 2131623992;
                             } else {
                                 p31Var = new p31(f56Var, null);
                                 str = "SyncContactsOff";
-                                i5 = 2131743934;
+                                i5 = 2131743931;
                                 i6 = 2131623991;
                             }
                             et2.u(str, i5, p31Var, i6, 36);
@@ -231,7 +231,7 @@ public final class wk6 extends csa implements AdapterView.OnItemSelectedListener
         sy7 sy7Var2 = new sy7(context, null);
         this.f = sy7Var2;
         sy7Var2.addView(linearLayout2, vxe.d(-1, -2.0f, 16, 16.0f, 8.0f, 16.0f, 8.0f));
-        sy7Var2.setText(ue6.M0(2131747007, null));
+        sy7Var2.setText(ue6.M0(2131747004, null));
         addView(sy7Var2, vxe.k(16.0f, 8.0f, 16.0f, 8.0f, -1, 58));
         TextView textView2 = new TextView(context);
         this.h = textView2;
@@ -251,7 +251,7 @@ public final class wk6 extends csa implements AdapterView.OnItemSelectedListener
         tk6Var.setImeOptions(268435461);
         tk6Var.setBackground(null);
         tk6Var.setShowSoftInputOnFocus(gl.B1());
-        tk6Var.setContentDescription(ue6.M0(2131748486, null));
+        tk6Var.setContentDescription(ue6.M0(2131748483, null));
         linearLayout2.addView(tk6Var, vxe.k(-9.0f, 0.0f, 0.0f, 0.0f, 55, 36));
         tk6Var.addTextChangedListener(new uk6(this, (byte) 0));
         tk6Var.setOnEditorActionListener(new TextView.OnEditorActionListener(this) {
@@ -305,7 +305,7 @@ public final class wk6 extends csa implements AdapterView.OnItemSelectedListener
         tk6Var2.setImeOptions(268435461);
         tk6Var2.setBackground(null);
         tk6Var2.setShowSoftInputOnFocus(gl.B1());
-        tk6Var2.setContentDescription(ue6.M0(2131747007, null));
+        tk6Var2.setContentDescription(ue6.M0(2131747004, null));
         linearLayout2.addView(tk6Var2, vxe.c(36.0f, -1));
         tk6Var2.addTextChangedListener(new cl2(this, (byte) 1));
         tk6Var2.setOnEditorActionListener(new TextView.OnEditorActionListener(this) {
@@ -346,7 +346,7 @@ public final class wk6 extends csa implements AdapterView.OnItemSelectedListener
         if (xk6Var.y && xk6Var.G == 0) {
             vh2 vh2Var = new vh2(context, 2);
             this.y = vh2Var;
-            vh2Var.e(ue6.M0(2131743941, "SyncContacts"), "", xk6Var.E, false, false);
+            vh2Var.e(ue6.M0(2131743938, "SyncContacts"), "", xk6Var.E, false, false);
             if (ue6.a0 && gl.N1()) {
                 i4 = 56;
             } else {
@@ -380,12 +380,12 @@ public final class wk6 extends csa implements AdapterView.OnItemSelectedListener
                                 if (z2) {
                                     p31Var = new p31(f56Var, null);
                                     str = "SyncContactsOn";
-                                    i52 = 2131743933;
+                                    i52 = 2131743930;
                                     i6 = 2131623992;
                                 } else {
                                     p31Var = new p31(f56Var, null);
                                     str = "SyncContactsOff";
-                                    i52 = 2131743934;
+                                    i52 = 2131743931;
                                     i6 = 2131623991;
                                 }
                                 et2.u(str, i52, p31Var, i6, 36);
@@ -454,12 +454,12 @@ public final class wk6 extends csa implements AdapterView.OnItemSelectedListener
                                 if (z22) {
                                     p31Var = new p31(f56Var, null);
                                     str = "SyncContactsOn";
-                                    i52 = 2131743933;
+                                    i52 = 2131743930;
                                     i6 = 2131623992;
                                 } else {
                                     p31Var = new p31(f56Var, null);
                                     str = "SyncContactsOff";
-                                    i52 = 2131743934;
+                                    i52 = 2131743931;
                                     i6 = 2131623991;
                                 }
                                 et2.u(str, i52, p31Var, i6, 36);
@@ -651,7 +651,7 @@ public final class wk6 extends csa implements AdapterView.OnItemSelectedListener
 
     @Override
     public String getHeaderName() {
-        return ue6.M0(2131742344, "YourPhone");
+        return ue6.M0(2131742341, "YourPhone");
     }
 
     @Override
@@ -779,7 +779,7 @@ public final class wk6 extends csa implements AdapterView.OnItemSelectedListener
                     z5 = true;
                 }
                 if (this.F == z2) {
-                    this.h0.z1(ue6.M0(2131745788, null), ue6.M0(2131752091, "ChooseCountry"));
+                    this.h0.z1(ue6.M0(2131745785, null), ue6.M0(2131752091, "ChooseCountry"));
                     this.h0.y1(false, z2);
                     return;
                 }
@@ -797,7 +797,7 @@ public final class wk6 extends csa implements AdapterView.OnItemSelectedListener
                                 alertDialog$Builder2.a.S = ue6.M0(2131689472, null);
                                 alertDialog$Builder2.a.U = ue6.M0(2131754704, "AccountAlreadyLoggedIn");
                                 alertDialog$Builder2.j(ue6.M0(2131754689, "AccountSwitch"), new vg(this, i7, (byte) 13));
-                                alertDialog$Builder2.g(ue6.M0(2131747548, "OK"), null);
+                                alertDialog$Builder2.g(ue6.M0(2131747545, "OK"), null);
                                 this.h0.showDialog(alertDialog$Builder2.a);
                                 this.h0.y1(false, true);
                                 return;

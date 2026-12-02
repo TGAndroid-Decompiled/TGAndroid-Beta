@@ -88,7 +88,7 @@ public final class ygc extends zy0 implements kr7 {
         cub.h(i2, c73Var, yl7Var);
         yl7Var.setOnSearchTextChange(new tgc(this, (byte) 1));
         hashSet.isEmpty();
-        yl7Var.b.r(ue6.M0(2131745554, null), false);
+        yl7Var.b.r(ue6.M0(2131745551, null), false);
         iv8 iv8Var = new iv8((byte) 16, getContext(), this);
         this.R1 = iv8Var;
         ViewGroup viewGroup = this.b;
@@ -172,7 +172,7 @@ public final class ygc extends zy0 implements kr7 {
                                     if (arrayList4.size() == 1) {
                                         long j = ((TLRPC.User) arrayList4.get(0)).id;
                                         if (rgc.b(j)) {
-                                            m00.v(ue6.a0(null, null, 2131743387, bh3.s(j)), new p31(ygcVar.c, ygcVar.H0), 2131624012, 36);
+                                            m00.v(ue6.a0(null, null, 2131743384, bh3.s(j)), new p31(ygcVar.c, ygcVar.H0), 2131624012, 36);
                                             return;
                                         }
                                         m05 m05Var = new m05(ygcVar.getContext(), ygcVar.a, j, d, new tgc(ygcVar, (byte) 0));
@@ -240,7 +240,7 @@ public final class ygc extends zy0 implements kr7 {
                                     if (arrayList4.size() == 1) {
                                         long j = ((TLRPC.User) arrayList4.get(0)).id;
                                         if (rgc.b(j)) {
-                                            m00.v(ue6.a0(null, null, 2131743387, bh3.s(j)), new p31(ygcVar.c, ygcVar.H0), 2131624012, 36);
+                                            m00.v(ue6.a0(null, null, 2131743384, bh3.s(j)), new p31(ygcVar.c, ygcVar.H0), 2131624012, 36);
                                             return;
                                         }
                                         m05 m05Var = new m05(ygcVar.getContext(), ygcVar.a, j, d, new tgc(ygcVar, (byte) 0));
@@ -315,7 +315,7 @@ public final class ygc extends zy0 implements kr7 {
                     if (b != 4) {
                         return ue6.M0(2131749363, null);
                     }
-                    return ue6.M0(2131743067, null);
+                    return ue6.M0(2131743064, null);
                 }
             } else {
                 return ue6.M0(2131749370, null);

@@ -15,7 +15,7 @@ public final class lb5 extends LinearLayout {
         setOrientation(0);
         setGravity(17);
         setPadding(gl.M(3.0f), gl.M(3.0f), gl.M(3.0f), gl.M(3.0f));
-        LinearLayout a = a(2131232339, ue6.M0(2131745988, null));
+        LinearLayout a = a(2131232339, ue6.M0(2131745985, null));
         this.c = a;
         addView(a, vxe.o(-2, -1));
         LinearLayout a2 = a(2131231735, ue6.M0(2131751292, null));

@@ -51,7 +51,7 @@ public final class cj6 extends csa {
 
     @Override
     public String getHeaderName() {
-        return ue6.M0(2131748472, "LoginPassword");
+        return ue6.M0(2131748469, "LoginPassword");
     }
 
     @Override
@@ -133,7 +133,7 @@ public final class cj6 extends csa {
             obj.c = i;
             valueOf.setSpan(new xrb(obj, 0), indexOf, i, 0);
         }
-        this.d.setText(gl.n0(ue6.M0(2131745798, null), valueOf));
+        this.d.setText(gl.n0(ue6.M0(2131745795, null), valueOf));
         this.E.M1(ii6Var);
         ii6Var.requestFocus();
     }

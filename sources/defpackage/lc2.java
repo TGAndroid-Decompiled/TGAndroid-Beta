@@ -77,7 +77,7 @@ public final class lc2 {
                     }
                     hp0Var2.c(false);
                     if (yc2Var.Q5.r1) {
-                        Toast.makeText(yc2Var.getContext(), ue6.M0(2131748276, null), 1).show();
+                        Toast.makeText(yc2Var.getContext(), ue6.M0(2131748273, null), 1).show();
                     } else {
                         sc2 sc2Var = yc2Var.fb;
                         if (sc2Var != null && !hp0Var2.m) {

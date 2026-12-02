@@ -88,7 +88,7 @@ public final class m0 implements ed, vv7, k8, ez2, jb9, mu7, nu7, ba6, l3a, c32,
             if (i == 0) {
                 riVar.setText(ue6.M0(2131751391, null));
             } else {
-                riVar.setText(ue6.M0(2131745258, null));
+                riVar.setText(ue6.M0(2131745255, null));
             }
         } catch (Exception unused) {
         }

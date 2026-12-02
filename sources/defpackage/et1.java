@@ -64,8 +64,8 @@ public final class et1 implements yt1 {
                 if (z2) {
                     e31 e31Var = new e31(ov1Var.getParentActivity(), mv1Var);
                     e31Var.g(2131624061, 28, 28, "Pin", "Line");
-                    e31Var.b.setText(ue6.M0(2131746941, null));
-                    e31Var.c.setText(ue6.M0(2131746940, null));
+                    e31Var.b.setText(ue6.M0(2131746938, null));
+                    e31Var.c.setText(ue6.M0(2131746937, null));
                     o21Var = e31Var;
                 } else {
                     o21 o21Var2 = new o21(ov1Var.getParentActivity(), mv1Var);

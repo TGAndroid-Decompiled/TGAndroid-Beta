@@ -37,11 +37,11 @@ public final class kd7 implements Runnable {
         ta2 ta2Var = (ta2) this.c;
         va2 va2Var = ta2Var.a;
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, va2Var.o2, va2Var.getContext());
-        String M0 = ue6.M0(2131743317, null);
+        String M0 = ue6.M0(2131743314, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
-        hdVar.U = ue6.M0(2131743318, null);
-        alertDialog$Builder.j(ue6.M0(2131747548, null), new ah(ta2Var, (TLRPC.TL_username) this.d, this.b, (byte) 6));
+        hdVar.U = ue6.M0(2131743315, null);
+        alertDialog$Builder.j(ue6.M0(2131747545, null), new ah(ta2Var, (TLRPC.TL_username) this.d, this.b, (byte) 6));
         alertDialog$Builder.o();
     }
 

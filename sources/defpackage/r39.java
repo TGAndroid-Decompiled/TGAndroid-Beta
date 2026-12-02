@@ -29,7 +29,7 @@ public final class r39 extends FrameLayout {
         textView2.setTypeface(gl.o());
         textView2.setGravity(17);
         textView2.setPadding(gl.M(10.0f), 0, gl.M(10.0f), 0);
-        textView2.setText(ue6.M0(2131743521, null));
+        textView2.setText(ue6.M0(2131743518, null));
         GradientDrawable gradientDrawable = new GradientDrawable();
         gradientDrawable.setColor(620756991);
         gradientDrawable.setCornerRadius(gl.M(13.0f));

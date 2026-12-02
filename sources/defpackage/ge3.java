@@ -92,17 +92,17 @@ public final class ge3 extends LinearLayout implements xsb {
             addView(xpbVar, vxe.c(-2.0f, -1));
             xpb xpbVar2 = new xpb(context);
             this.f = xpbVar2;
-            xpbVar2.o(2131232105, ue6.M0(2131745209, null), false);
+            xpbVar2.o(2131232105, ue6.M0(2131745206, null), false);
             addView(xpbVar2, vxe.c(-2.0f, -1));
             xpbVar.setOnClickListener(new ee3(this, eVar, (byte) 0));
             t69Var.h = true;
             xpbVar2.setOnClickListener(new f91(eVar, (byte) 27));
             if (!etb.i1()) {
                 t69Var.H(t69Var.e[0] - 1);
-                xpbVar.p(ue6.M0(2131745185, null), t69Var, true);
+                xpbVar.p(ue6.M0(2131745182, null), t69Var, true);
                 xpbVar.x += 2;
             } else {
-                xpbVar.p(ue6.M0(2131745184, null), t69Var, true);
+                xpbVar.p(ue6.M0(2131745181, null), t69Var, true);
                 xpbVar.x += 2;
             }
         }
@@ -369,9 +369,9 @@ public final class ge3 extends LinearLayout implements xsb {
                 }
                 xpb xpbVar = this.e;
                 if (etb.i1()) {
-                    i = 2131745184;
+                    i = 2131745181;
                 } else {
-                    i = 2131745185;
+                    i = 2131745182;
                 }
                 xpbVar.p(ue6.M0(i, null), this.d, true);
                 this.e.x += 2;

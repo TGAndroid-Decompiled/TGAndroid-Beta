@@ -430,7 +430,7 @@ public final class pt7 extends bg0 implements kr7 {
         TLRPC.TL_messageActionGramTransfer tL_messageActionGramTransfer = (TLRPC.TL_messageActionGramTransfer) message.action;
         boolean C = rgc.C(z77.B0(message));
         if (C && !TextUtils.isEmpty(tL_messageActionGramTransfer.onramp_provider_name)) {
-            return ue6.a0(null, null, 2131747754, c.w(tL_messageActionGramTransfer.amount, false), y53.d(tL_messageActionGramTransfer.onramp_provider_name, Locale.getDefault()));
+            return ue6.a0(null, null, 2131747751, c.w(tL_messageActionGramTransfer.amount, false), y53.d(tL_messageActionGramTransfer.onramp_provider_name, Locale.getDefault()));
         }
         if (!tL_messageActionGramTransfer.comment_encrypted && !TextUtils.isEmpty(tL_messageActionGramTransfer.comment)) {
             z = true;
@@ -439,14 +439,14 @@ public final class pt7 extends bg0 implements kr7 {
         }
         if (C) {
             if (z) {
-                i = 2131747752;
+                i = 2131747749;
             } else {
-                i = 2131747753;
+                i = 2131747750;
             }
         } else if (z) {
-            i = 2131747755;
+            i = 2131747752;
         } else {
-            i = 2131747756;
+            i = 2131747753;
         }
         return ue6.a0(null, null, i, str, c.w(tL_messageActionGramTransfer.amount, false), tL_messageActionGramTransfer.comment);
     }
@@ -855,9 +855,9 @@ public final class pt7 extends bg0 implements kr7 {
                         z = true;
                     }
                     if (!TextUtils.isEmpty(str) && !z) {
-                        M0 = ue6.a0(null, null, 2131747642, str);
+                        M0 = ue6.a0(null, null, 2131747639, str);
                     } else {
-                        M0 = ue6.M0(2131747643, null);
+                        M0 = ue6.M0(2131747640, null);
                     }
                     Intent intent = new Intent(a.b, LaunchActivity.class);
                     intent.setAction("android.intent.action.VIEW");

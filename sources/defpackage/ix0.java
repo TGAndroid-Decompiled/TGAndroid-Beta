@@ -290,7 +290,7 @@ public final class ix0 extends Dialog implements kr7, py0 {
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
         hdVar.U = gl.T2(a0);
-        alertDialog$Builder.j(ue6.M0(2131747548, null), new ef(i, j, tL_attachMenuBot, runnable));
+        alertDialog$Builder.j(ue6.M0(2131747545, null), new ef(i, j, tL_attachMenuBot, runnable));
         zo8.y(null, 2131752562, alertDialog$Builder, null);
     }
 

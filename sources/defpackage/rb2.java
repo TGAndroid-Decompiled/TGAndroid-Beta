@@ -322,7 +322,7 @@ public final class rb2 extends FrameLayout {
                 textView2.setGravity(17);
                 textView2.setBackgroundDrawable(etb.f0(-12763843, 0, -1));
                 textView2.setPadding(gl.M(20.0f), 0, gl.M(20.0f), 0);
-                textView2.setText(ue6.M0(2131745358, null).toUpperCase());
+                textView2.setText(ue6.M0(2131745355, null).toUpperCase());
                 textView2.setTypeface(gl.o());
                 addView(textView2, vxe.e(-2, -1, 53));
                 TextView textView3 = new TextView(context);

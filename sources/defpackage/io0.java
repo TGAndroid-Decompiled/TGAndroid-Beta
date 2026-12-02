@@ -19,7 +19,7 @@ public final class io0 implements Runnable {
         long j = this.c;
         switch (b) {
             case 0:
-                p31.b0(ov1Var).I(2131624223, ue6.M0(2131744739, null), gl.T2(ue6.H(',', "StarsGiveawaySentPopupInfo", (int) j))).k(true);
+                p31.b0(ov1Var).I(2131624223, ue6.M0(2131744736, null), gl.T2(ue6.H(',', "StarsGiveawaySentPopupInfo", (int) j))).k(true);
                 return;
             case 1:
                 ov1Var.getMessagesController().e3(0, j, true);

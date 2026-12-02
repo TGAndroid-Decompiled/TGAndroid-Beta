@@ -390,7 +390,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                     boolean[] zArr2 = new boolean[1];
                     try {
                         hd hdVar2 = new hd(2, null, context);
-                        hdVar2.m(ue6.M0(2131748525, null));
+                        hdVar2.m(ue6.M0(2131748522, null));
                         hdVar2.setCanceledOnTouchOutside(false);
                         hdVar2.setCancelable(true);
                         hdVar2.setOnCancelListener(new oo1(zArr, (byte) 3));
@@ -495,7 +495,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         }
         hd hdVar = new hd(2, d73Var, context);
         obj.b = hdVar;
-        hdVar.m(ue6.M0(2131748525, null));
+        hdVar.m(ue6.M0(2131748522, null));
         hdVar.setCancelable(true);
         hdVar.I = true;
         hdVar.setOnCancelListener(new os0(obj, (byte) 13));

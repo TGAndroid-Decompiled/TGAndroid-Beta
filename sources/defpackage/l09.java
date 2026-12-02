@@ -206,9 +206,9 @@ public final class l09 extends Dialog {
         o51Var.setPadding(gl.M(16.0f), 0, gl.M(16.0f), 0);
         o51Var.setRoundRadius(19);
         if (z) {
-            i = 2131742682;
+            i = 2131742679;
         } else if (z2) {
-            i = 2131742638;
+            i = 2131742635;
         } else {
             i = 2131749022;
         }
@@ -299,13 +299,13 @@ public final class l09 extends Dialog {
         d();
         textView.setAlpha(0.0f);
         if (z) {
-            textView.setText(ue6.M0(2131742664, null));
+            textView.setText(ue6.M0(2131742661, null));
         } else if (user != null) {
             String k = rgc.k(user, true);
             if (new BigDecimal(c.t(cardVar.balance, false)).signum() == 0) {
-                a0 = ue6.a0(null, null, 2131742666, k);
+                a0 = ue6.a0(null, null, 2131742663, k);
             } else {
-                a0 = ue6.a0(null, null, 2131742667, k, c.x(pwc.e(cardVar.balance).toString()).toString().replace(' ', (char) 160));
+                a0 = ue6.a0(null, null, 2131742664, k, c.x(pwc.e(cardVar.balance).toString()).toString().replace(' ', (char) 160));
             }
             textView.setText(kj5.b(a0, textView.getPaint()));
         }

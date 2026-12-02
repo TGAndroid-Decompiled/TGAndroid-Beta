@@ -69,11 +69,11 @@ public final class k1 implements View.OnClickListener {
             case 5:
                 eb ebVar = (eb) obj;
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(ebVar.getContext());
-                String M0 = ue6.M0(2131742462, null);
+                String M0 = ue6.M0(2131742459, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                hdVar.U = ue6.M0(2131742463, null);
-                alertDialog$Builder.j(ue6.M0(2131747548, null), new ta(ebVar));
+                hdVar.U = ue6.M0(2131742460, null);
+                alertDialog$Builder.j(ue6.M0(2131747545, null), new ta(ebVar));
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 alertDialog$Builder.o();
                 return;
@@ -134,7 +134,7 @@ public final class k1 implements View.OnClickListener {
                 int i3 = ((f70) view).e;
                 if (g70Var.Z() == 0 && i3 > 0) {
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(g70Var.getParentActivity());
-                    String M02 = ue6.M0(2131748333, null);
+                    String M02 = ue6.M0(2131748330, null);
                     hd hdVar2 = alertDialog$Builder2.a;
                     hdVar2.S = M02;
                     hdVar2.U = ue6.a0("AutoDeleteConfirmMessage", null, 2131753850, ue6.c0(i3 * 60));
@@ -254,7 +254,7 @@ public final class k1 implements View.OnClickListener {
                 String concat = M03.concat(str);
                 hd hdVar3 = alertDialog$Builder3.a;
                 hdVar3.S = concat;
-                hdVar3.U = ue6.M0(2131744461, null);
+                hdVar3.U = ue6.M0(2131744458, null);
                 alertDialog$Builder3.j(d71Var.b.i, new ng0(d71Var, (byte) 23));
                 alertDialog$Builder3.g(ue6.M0(2131752562, null), null);
                 d71Var.d.showDialog(hdVar3);

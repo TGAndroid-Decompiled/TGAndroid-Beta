@@ -2076,7 +2076,7 @@ public class tg3 extends tf0 implements jbb, xsb {
                 TLRPC.User user = this.g2;
                 if (user != null) {
                     if (rgc.B(user)) {
-                        sb.append(ue6.M0(2131745983, null));
+                        sb.append(ue6.M0(2131745980, null));
                     } else if (rgc.u(this.g2)) {
                         sb.append(ue6.M0(2131754237, null));
                     } else {
@@ -2086,7 +2086,7 @@ public class tg3 extends tf0 implements jbb, xsb {
                         }
                         TLRPC.User user2 = this.g2;
                         if (user2.self) {
-                            sb.append(ue6.M0(2131745619, null));
+                            sb.append(ue6.M0(2131745616, null));
                         } else {
                             sb.append(pw2.m(0, user2.first_name, user2.last_name));
                         }

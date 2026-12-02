@@ -33,7 +33,7 @@ public final class b02 extends dhc {
         this.K1 = x37Var;
         x37Var.B = false;
         this.o0 = (byte) 75;
-        this.r1.L.setHint(ue6.M0(2131745476, null));
+        this.r1.L.setHint(ue6.M0(2131745473, null));
         b47 b47Var = x37Var.f;
         this.l1 = b47Var;
         this.k1 = b47Var;

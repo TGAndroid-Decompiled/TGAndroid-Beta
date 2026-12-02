@@ -2621,7 +2621,7 @@ public final class oca extends bg0 implements kr7 {
                         hn hnVar = b31Var.b;
                         int i9 = e2bVar2.g;
                         if (i9 == 1) {
-                            G = ue6.M0(2131747420, null);
+                            G = ue6.M0(2131747417, null);
                             i5 = 0;
                         } else {
                             i5 = 0;

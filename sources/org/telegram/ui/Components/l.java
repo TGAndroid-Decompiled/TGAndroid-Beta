@@ -187,7 +187,7 @@ public final class l extends FrameLayout implements xsb {
         this.c = etb.b0(gl.M(5.0f), chatActivityEnterView.J0(etb.hg));
         textPaint.setTextSize(gl.M(14.0f));
         this.d = context.getDrawable(2131232811);
-        this.e = ue6.M0(2131745030, "SlideUpToLock");
+        this.e = ue6.M0(2131745027, "SlideUpToLock");
         float M = gl.M(3.0f);
         float[] fArr = {M, M, 0.0f, 0.0f, 0.0f, 0.0f, M, M};
         float[] fArr2 = {0.0f, 0.0f, r3, r3, r3, r3, 0.0f, 0.0f};
@@ -431,14 +431,14 @@ public final class l extends FrameLayout implements xsb {
         boolean z2 = chatActivityEnterView.P;
         if (z) {
             if (z2) {
-                i = 2131743224;
+                i = 2131743221;
             } else {
-                i = 2131743225;
+                i = 2131743222;
             }
         } else if (z2) {
-            i = 2131743152;
+            i = 2131743149;
         } else {
-            i = 2131743153;
+            i = 2131743150;
         }
         this.b.u(gl.T2(ue6.M0(i, null)));
         rz1 rz1Var2 = this.b;
@@ -601,11 +601,11 @@ public final class l extends FrameLayout implements xsb {
                         sy1 sy1Var = new sy1(this, no1Var, (byte) 3);
                         if (fg7.e1().getBoolean("trimvoicehint", true)) {
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, chatActivityEnterView.K4, getContext());
-                            String M0 = ue6.M0(2131746065, null);
+                            String M0 = ue6.M0(2131746062, null);
                             hd hdVar = alertDialog$Builder.a;
                             hdVar.S = M0;
-                            hdVar.U = ue6.M0(2131746066, null);
-                            alertDialog$Builder.j(ue6.M0(2131747548, null), new fe1(sy1Var, (byte) 15));
+                            hdVar.U = ue6.M0(2131746063, null);
+                            alertDialog$Builder.j(ue6.M0(2131747545, null), new fe1(sy1Var, (byte) 15));
                             alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                             alertDialog$Builder.o();
                         } else {

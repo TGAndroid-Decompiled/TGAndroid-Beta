@@ -57,7 +57,7 @@ public final class vp2 extends yp2 {
             spannableStringBuilder.setSpan(zn2Var, 0, 1, 33);
             o51Var.setText(spannableStringBuilder);
         } else {
-            o51Var.setText(ue6.M0(2131747548, null));
+            o51Var.setText(ue6.M0(2131747545, null));
         }
         aq2Var.n1 = o51Var;
         o51Var.setOnClickListener(new f91(this, (byte) 20));

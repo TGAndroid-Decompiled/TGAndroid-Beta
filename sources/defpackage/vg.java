@@ -223,7 +223,7 @@ public final class vg implements lu7, nq5, xz0, mi7, gj, jb9, ro3, fb6, wf6, ed,
                         if (locale == null) {
                             locale = Locale.getDefault();
                         }
-                        D0.r = ue6.k(D0.O0(2131742314, "formatterMonthOnly", null), "MMMM", locale);
+                        D0.r = ue6.k(D0.O0(2131742311, "formatterMonthOnly", null), "MMMM", locale);
                     }
                 }
             }

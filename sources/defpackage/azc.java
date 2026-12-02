@@ -120,9 +120,9 @@ public final class azc extends e {
         textView.setGravity(1);
         cub.X(textView, i3, this.resourceProvider);
         if (this.h) {
-            i = 2131742787;
+            i = 2131742784;
         } else {
-            i = 2131742710;
+            i = 2131742707;
         }
         textView.setText(ue6.M0(i, null));
         TextView m = zo8.m(linearLayout, textView, vxe.t(-1, -2, 1, 32, 0, 32, 10), context);
@@ -130,9 +130,9 @@ public final class azc extends e {
         m.setGravity(1);
         cub.X(m, etb.z6, this.resourceProvider);
         if (this.h) {
-            i2 = 2131742786;
+            i2 = 2131742783;
         } else {
-            i2 = 2131742709;
+            i2 = 2131742706;
         }
         m.setText(ue6.M0(i2, null));
         linearLayout.addView(m, vxe.t(-1, -2, 1, 32, 0, 32, 8));
@@ -145,7 +145,7 @@ public final class azc extends e {
         o51 o51Var = new o51(this.resourceProvider, context, true);
         this.e = o51Var;
         o51Var.f();
-        this.e.setText(ue6.M0(2131742795, null));
+        this.e.setText(ue6.M0(2131742792, null));
         this.e.setOnClickListener(new View.OnClickListener(this) {
             public final azc b;
 

@@ -25,13 +25,13 @@ public final class lp8 implements jnc {
                     op8Var.D1.setTitle(ue6.M0(2131751306, null));
                     op8Var.D1.requestLayout();
                 } else if (((kq8) arrayList.get(i)).a == 14) {
-                    op8Var.D1.setTitle(ue6.M0(2131743450, null));
+                    op8Var.D1.setTitle(ue6.M0(2131743447, null));
                     op8Var.D1.requestLayout();
                 } else if (((kq8) arrayList.get(i)).a == 40) {
                     op8Var.D1.setTitle(ue6.M0(2131750794, null));
                     op8Var.D1.requestLayout();
                 } else if (((kq8) arrayList.get(i)).a == 28) {
-                    op8Var.D1.setTitle(ue6.M0(2131743895, null));
+                    op8Var.D1.setTitle(ue6.M0(2131743892, null));
                     op8Var.D1.requestLayout();
                 }
                 d();

@@ -1018,7 +1018,7 @@ public class grb extends srb {
         if (spannableStringBuilder.length() > 0) {
             lrb[] lrbVarArr = (lrb[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length() - 1, lrb.class);
             if (lrbVarArr != null && lrbVarArr.length > 0) {
-                Arrays.sort(lrbVarArr, new vz0(spannableStringBuilder, (byte) 11));
+                Arrays.sort(lrbVarArr, new vz0(spannableStringBuilder, (byte) 12));
                 for (lrb lrbVar : lrbVarArr) {
                     int spanStart = spannableStringBuilder.getSpanStart(lrbVar);
                     int spanEnd = spannableStringBuilder.getSpanEnd(lrbVar);

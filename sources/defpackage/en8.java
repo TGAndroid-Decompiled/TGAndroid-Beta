@@ -95,9 +95,9 @@ public abstract class en8 {
                     boolean z = tL_messageMediaPoll.poll.subscribers_only;
                     if (arrayList.size() == 1) {
                         if (z) {
-                            i3 = 2131746834;
-                        } else {
                             i3 = 2131746831;
+                        } else {
+                            i3 = 2131746828;
                         }
                         return gl.T2(ue6.a0(null, null, i3, arrayList.get(0)));
                     }
@@ -109,9 +109,9 @@ public abstract class en8 {
                         stringBuffer.append((String) arrayList.get(i6));
                     }
                     if (z) {
-                        i2 = 2131746833;
-                    } else {
                         i2 = 2131746830;
+                    } else {
+                        i2 = 2131746827;
                     }
                     return gl.T2(ue6.a0(null, null, i2, stringBuffer, m00.g(1, arrayList)));
                 } else if (bzd.a(i, 1)) {
@@ -121,9 +121,9 @@ public abstract class en8 {
                     } else {
                         B0 = z77.B0(z77Var.k);
                     }
-                    return gl.T2(ue6.a0(null, null, 2131746835, bh3.t(fg7.s1(i4).M0(Long.valueOf(-B0)))));
+                    return gl.T2(ue6.a0(null, null, 2131746832, bh3.t(fg7.s1(i4).M0(Long.valueOf(-B0)))));
                 } else if (bzd.a(i, 2)) {
-                    return gl.T2(ue6.M0(2131746832, null));
+                    return gl.T2(ue6.M0(2131746829, null));
                 }
             }
         }

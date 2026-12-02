@@ -26,7 +26,7 @@ public final class ka7 extends yx0 {
 
     public static String A0(long j) {
         if (j <= 0) {
-            return ue6.M0(2131746809, null);
+            return ue6.M0(2131746806, null);
         }
         String x = ue6.x(j, true);
         if (!x.isEmpty()) {
@@ -79,23 +79,23 @@ public final class ka7 extends yx0 {
             sy7 sy7Var2 = this.k1;
             int i3 = this.t1;
             if ((i3 & 4) != 0) {
-                sy7Var2.setText(ue6.a0(null, null, 2131744061, this.q1.g()));
+                sy7Var2.setText(ue6.a0(null, null, 2131744058, this.q1.g()));
             } else if ((i3 & 2) != 0) {
-                sy7Var2.setText(ue6.a0(null, null, 2131744060, this.p1.g()));
+                sy7Var2.setText(ue6.a0(null, null, 2131744057, this.p1.g()));
             } else {
-                sy7Var2.setText(ue6.M0(2131746794, null));
+                sy7Var2.setText(ue6.M0(2131746791, null));
             }
         }
         if (z4 || z5) {
             o51 o51Var = this.n1;
             if (!this.j1) {
                 if (!this.r1.l()) {
-                    o51Var.i(m4b.Z0(false, ue6.a0(null, null, 2131746798, ue6.E(this.r1.a(), ',')), this.v1), z3, true);
+                    o51Var.i(m4b.Z0(false, ue6.a0(null, null, 2131746795, ue6.E(this.r1.a(), ',')), this.v1), z3, true);
                 } else {
-                    o51Var.i(ue6.M0(2131746799, null), z3, true);
+                    o51Var.i(ue6.M0(2131746796, null), z3, true);
                 }
             } else {
-                o51Var.i(ue6.M0(2131746800, null), z3, true);
+                o51Var.i(ue6.M0(2131746797, null), z3, true);
             }
             z0(z3);
         }

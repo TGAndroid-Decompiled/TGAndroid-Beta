@@ -33,10 +33,10 @@ public final class d48 implements View.OnTouchListener {
                 }
                 if (motionEvent.getAction() == 1) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(l58Var.getParentActivity());
-                    String M0 = ue6.M0(2131747183, null);
+                    String M0 = ue6.M0(2131747180, null);
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.S = M0;
-                    alertDialog$Builder.e(new CharSequence[]{ue6.M0(2131747225, null), ue6.M0(2131747286, null)}, new b30(l58Var, (byte) 3));
+                    alertDialog$Builder.e(new CharSequence[]{ue6.M0(2131747222, null), ue6.M0(2131747283, null)}, new b30(l58Var, (byte) 3));
                     alertDialog$Builder.j(ue6.M0(2131752562, null), null);
                     l58Var.showDialog(hdVar);
                 }

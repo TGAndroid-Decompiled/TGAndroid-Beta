@@ -299,7 +299,7 @@ public class xqb extends o54 {
     public void t() {
         vqb vqbVar = this.s0;
         if (vqbVar.getText().length() <= 0) {
-            vqbVar.setHint(ue6.M0(2131743836, null));
+            vqbVar.setHint(ue6.M0(2131743833, null));
             vqbVar.setHintTextColor(1627389951);
             return;
         }

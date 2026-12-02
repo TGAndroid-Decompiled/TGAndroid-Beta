@@ -43,7 +43,7 @@ public final class mf3 implements Runnable {
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
                 hdVar.U = gl.T2(ue6.G(arrayList.size(), "CommunityBanWillRemoveFromChats", bh3.r(i, j)));
-                alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 alertDialog$Builder.n(i2);
                 int size = arrayList.size();

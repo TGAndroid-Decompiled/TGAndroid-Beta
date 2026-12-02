@@ -326,9 +326,9 @@ public final class lm9 implements vhc {
                     mycVar.d0();
                     t96 t96Var = mycVar.h;
                     if (mycVar.s != null) {
-                        V = ue6.V(null, null, 2131742733, Integer.valueOf(b2));
+                        V = ue6.V(null, null, 2131742730, Integer.valueOf(b2));
                     } else {
-                        V = ue6.V(null, null, 2131742731, Integer.valueOf(b2));
+                        V = ue6.V(null, null, 2131742728, Integer.valueOf(b2));
                     }
                     t96Var.setText(V);
                     return;

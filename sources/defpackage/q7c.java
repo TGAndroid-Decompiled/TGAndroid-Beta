@@ -475,9 +475,9 @@ public final class q7c extends FrameLayout implements xsb {
         if (this.n) {
             int k = e65.c(this.a).k();
             if (k > 0) {
-                M0 = ue6.a0(null, null, 2131742593, e65.a(k));
+                M0 = ue6.a0(null, null, 2131742590, e65.a(k));
             } else {
-                M0 = ue6.M0(2131742592, null);
+                M0 = ue6.M0(2131742589, null);
             }
             this.x.setText(M0);
             if (k > 0 && isAttachedToWindow()) {

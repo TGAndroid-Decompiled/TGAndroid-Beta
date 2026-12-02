@@ -326,7 +326,7 @@ public final class ks8 extends tb9 {
                                     if (i32 > 0) {
                                         M03 = ue6.c0(i32 * 60);
                                     } else {
-                                        M03 = ue6.M0(2131747156, "PasswordOff");
+                                        M03 = ue6.M0(2131747153, "PasswordOff");
                                     }
                                     str7 = M03;
                                 }
@@ -360,11 +360,11 @@ public final class ks8 extends tb9 {
                                                     }
                                                 } else {
                                                     if (wja.r.length() != 0) {
-                                                        M02 = ue6.M0(2131747155, null);
+                                                        M02 = ue6.M0(2131747152, null);
                                                     } else {
-                                                        M02 = ue6.M0(2131747156, null);
+                                                        M02 = ue6.M0(2131747153, null);
                                                     }
-                                                    xpbVar.u(ue6.M0(2131747374, null), M02, true, 2131232043, true);
+                                                    xpbVar.u(ue6.M0(2131747371, null), M02, true, 2131232043, true);
                                                 }
                                             } else {
                                                 ArrayList arrayList = privacySettingsActivity4.e;
@@ -376,9 +376,9 @@ public final class ks8 extends tb9 {
                                                 } else if (this.d.e.size() > 0) {
                                                     str2 = this.d.e.size() + "";
                                                 } else {
-                                                    str2 = ue6.M0(2131747156, null);
+                                                    str2 = ue6.M0(2131747153, null);
                                                 }
-                                                xpbVar.u(ue6.M0(2131747368, null), str2, true, 2131232040, true);
+                                                xpbVar.u(ue6.M0(2131747365, null), str2, true, 2131232040, true);
                                             }
                                         } else {
                                             TL_account.Password password = privacySettingsActivity3.d;
@@ -390,14 +390,14 @@ public final class ks8 extends tb9 {
                                             } else {
                                                 if (password.has_password) {
                                                     i34 = 2131231769;
-                                                    str3 = ue6.M0(2131747155, null);
+                                                    str3 = ue6.M0(2131747152, null);
                                                 } else {
-                                                    str3 = ue6.M0(2131747156, null);
+                                                    str3 = ue6.M0(2131747153, null);
                                                 }
                                                 i30 = i34;
                                                 str4 = str3;
                                             }
-                                            xpbVar.u(ue6.M0(2131743583, null), str4, true, i30, true);
+                                            xpbVar.u(ue6.M0(2131743580, null), str4, true, i30, true);
                                         }
                                     } else {
                                         TL_account.Password password2 = privacySettingsActivity2.d;
@@ -461,7 +461,7 @@ public final class ks8 extends tb9 {
                                         str6 = String.format(ue6.D0().y, "%d", Integer.valueOf(this.d.b0.i0()));
                                     }
                                     this.d.getMessagesController().a = this.d.b0.i0();
-                                    xpbVar.u(ue6.M0(2131745269, null), str6, true, 2131232031, false);
+                                    xpbVar.u(ue6.M0(2131745266, null), str6, true, 2131232031, false);
                                 }
                             }
                             xpbVar.h(16, z9, z7);
@@ -483,13 +483,13 @@ public final class ks8 extends tb9 {
                                 }
                                 return;
                             }
-                            bqbVar.f(ue6.M0(2131744055, "SuggestContacts"), this.d.W, false);
+                            bqbVar.f(ue6.M0(2131744052, "SuggestContacts"), this.d.W, false);
                             return;
                         }
-                        bqbVar.f(ue6.M0(2131743941, "SyncContacts"), this.d.U, true);
+                        bqbVar.f(ue6.M0(2131743938, "SyncContacts"), this.d.U, true);
                         return;
                     }
-                    String M05 = ue6.M0(2131745402, "SecretWebPage");
+                    String M05 = ue6.M0(2131745399, "SecretWebPage");
                     if (this.d.getMessagesController().z2 != 1) {
                         z10 = false;
                     }
@@ -499,25 +499,25 @@ public final class ks8 extends tb9 {
                 li5 li5Var = (li5) zc9Var.a;
                 PrivacySettingsActivity privacySettingsActivity5 = this.d;
                 if (i == privacySettingsActivity5.f) {
-                    li5Var.setText(ue6.M0(2131746488, "PrivacyTitle"));
+                    li5Var.setText(ue6.M0(2131746485, "PrivacyTitle"));
                     return;
                 } else if (i == 0) {
-                    li5Var.setText(ue6.M0(2131745400, "SecurityTitle"));
+                    li5Var.setText(ue6.M0(2131745397, "SecurityTitle"));
                     return;
                 } else if (i == privacySettingsActivity5.E) {
                     li5Var.setText(ue6.M0(2131751475, "DeleteMyAccount"));
                     return;
                 } else if (i == privacySettingsActivity5.N) {
-                    li5Var.setText(ue6.M0(2131745413, "SecretChat"));
+                    li5Var.setText(ue6.M0(2131745410, "SecretChat"));
                     return;
                 } else if (i == privacySettingsActivity5.G) {
-                    li5Var.setText(ue6.M0(2131746569, "PrivacyBots"));
+                    li5Var.setText(ue6.M0(2131746566, "PrivacyBots"));
                     return;
                 } else if (i == privacySettingsActivity5.L) {
                     li5Var.setText(ue6.M0(2131751737, "Contacts"));
                     return;
                 } else if (i == privacySettingsActivity5.x) {
-                    li5Var.setText(ue6.M0(2131748031, "NewChatsFromNonContacts"));
+                    li5Var.setText(ue6.M0(2131748028, "NewChatsFromNonContacts"));
                     return;
                 } else {
                     return;
@@ -532,19 +532,19 @@ public final class ks8 extends tb9 {
                 nqbVar.setText(ue6.M0(2131749127, "GroupsAndChannelsHelp"));
                 return;
             } else if (i == privacySettingsActivity6.w) {
-                nqbVar.setText(ue6.M0(2131745270, "SessionsSettingsInfo"));
+                nqbVar.setText(ue6.M0(2131745267, "SessionsSettingsInfo"));
                 return;
             } else if (i == privacySettingsActivity6.O) {
-                nqbVar.setText(ue6.M0(2131745401, "SecretWebPageInfo"));
+                nqbVar.setText(ue6.M0(2131745398, "SecretWebPageInfo"));
                 return;
             } else if (i == privacySettingsActivity6.J) {
-                nqbVar.setText(ue6.M0(2131746568, "PrivacyBotsInfo"));
+                nqbVar.setText(ue6.M0(2131746565, "PrivacyBotsInfo"));
                 return;
             } else if (i == privacySettingsActivity6.h) {
-                nqbVar.setText(ue6.M0(2131746535, null));
+                nqbVar.setText(ue6.M0(2131746532, null));
                 return;
             } else if (i == privacySettingsActivity6.M) {
-                nqbVar.setText(ue6.M0(2131744053, "SuggestContactsInfo"));
+                nqbVar.setText(ue6.M0(2131744050, "SuggestContactsInfo"));
                 return;
             } else if (i == privacySettingsActivity6.y) {
                 nqbVar.setText(ue6.M0(2131754155, "ArchiveAndMuteInfo"));
@@ -576,7 +576,7 @@ public final class ks8 extends tb9 {
                         str8 = PrivacySettingsActivity.A0(this.d.getAccountInstance(), 0);
                         z6 = false;
                     }
-                    vrbVar.c(ue6.M0(2131746534, "PrivacyLastSeen"), str8, false, true);
+                    vrbVar.c(ue6.M0(2131746531, "PrivacyLastSeen"), str8, false, true);
                 } else {
                     if (i != privacySettingsActivity8.n) {
                         i5 = privacySettingsActivity8.callsRow;
@@ -602,7 +602,7 @@ public final class ks8 extends tb9 {
                                                 if (i != i11) {
                                                     i12 = privacySettingsActivity15.voicesRow;
                                                     PrivacySettingsActivity privacySettingsActivity16 = this.d;
-                                                    int i36 = 2131747470;
+                                                    int i36 = 2131747467;
                                                     if (i != i12) {
                                                         i13 = privacySettingsActivity16.noncontactsRow;
                                                         PrivacySettingsActivity privacySettingsActivity17 = this.d;
@@ -614,9 +614,9 @@ public final class ks8 extends tb9 {
                                                             }
                                                             String M06 = ue6.M0(i36, null);
                                                             if (this.d.getMessagesController().l4.w2.f && !this.d.getMessagesController().l4.T1.f) {
-                                                                z0 = ue6.M0(2131746529, null);
+                                                                z0 = ue6.M0(2131746526, null);
                                                             } else {
-                                                                z0 = this.d.z0(ue6.M0(2131746529, null));
+                                                                z0 = this.d.z0(ue6.M0(2131746526, null));
                                                             }
                                                             i18 = this.d.musicRow;
                                                             if (i18 != -1) {
@@ -631,7 +631,7 @@ public final class ks8 extends tb9 {
                                                             if (i != i14) {
                                                                 i15 = privacySettingsActivity18.paymentsClearRow;
                                                                 if (i == i15) {
-                                                                    vrbVar.b(ue6.M0(2131746516, "PrivacyPaymentsClear"), true);
+                                                                    vrbVar.b(ue6.M0(2131746513, "PrivacyPaymentsClear"), true);
                                                                 } else {
                                                                     PrivacySettingsActivity privacySettingsActivity19 = this.d;
                                                                     if (i != privacySettingsActivity19.I) {
@@ -639,28 +639,28 @@ public final class ks8 extends tb9 {
                                                                         if (i != i16) {
                                                                             i17 = this.d.contactsDeleteRow;
                                                                             if (i == i17) {
-                                                                                vrbVar.b(ue6.M0(2131743939, "SyncContactsDelete"), true);
+                                                                                vrbVar.b(ue6.M0(2131743936, "SyncContactsDelete"), true);
                                                                             }
                                                                         } else {
                                                                             int i37 = wja.l0;
                                                                             if (i37 != 0) {
                                                                                 if (i37 != 1) {
                                                                                     if (i37 != 2) {
-                                                                                        M0 = ue6.M0(2131748430, "MapPreviewProviderYandex");
+                                                                                        M0 = ue6.M0(2131748427, "MapPreviewProviderYandex");
                                                                                     } else {
-                                                                                        M0 = ue6.M0(2131748433, "MapPreviewProviderNobody");
+                                                                                        M0 = ue6.M0(2131748430, "MapPreviewProviderNobody");
                                                                                     }
                                                                                 } else {
-                                                                                    M0 = ue6.M0(2131748434, "MapPreviewProviderGoogle");
+                                                                                    M0 = ue6.M0(2131748431, "MapPreviewProviderGoogle");
                                                                                 }
                                                                             } else {
-                                                                                M0 = ue6.M0(2131748432, "MapPreviewProviderTelegram");
+                                                                                M0 = ue6.M0(2131748429, "MapPreviewProviderTelegram");
                                                                             }
-                                                                            vrbVar.c(ue6.M0(2131748435, "MapPreviewProvider"), M0, this.d.S, true);
+                                                                            vrbVar.c(ue6.M0(2131748432, "MapPreviewProvider"), M0, this.d.S, true);
                                                                             this.d.S = false;
                                                                         }
                                                                     } else {
-                                                                        vrbVar.b(ue6.M0(2131746581, null), true);
+                                                                        vrbVar.b(ue6.M0(2131746578, null), true);
                                                                     }
                                                                 }
                                                             } else {
@@ -687,7 +687,7 @@ public final class ks8 extends tb9 {
                                                                 this.d.R = false;
                                                             }
                                                         } else {
-                                                            vrbVar.b(ue6.M0(2131743880, "TelegramPassport"), true);
+                                                            vrbVar.b(ue6.M0(2131743877, "TelegramPassport"), true);
                                                         }
                                                     } else {
                                                         if (privacySettingsActivity16.getContactsController().t(8)) {
@@ -696,13 +696,13 @@ public final class ks8 extends tb9 {
                                                             b = 30;
                                                         } else {
                                                             if (!this.d.getUserConfig().p()) {
-                                                                A0 = ue6.M0(2131747470, null);
+                                                                A0 = ue6.M0(2131747467, null);
                                                             } else {
                                                                 A0 = PrivacySettingsActivity.A0(this.d.getAccountInstance(), 8);
                                                             }
                                                             z4 = false;
                                                         }
-                                                        SpannableStringBuilder z02 = this.d.z0(ue6.M0(2131746477, null));
+                                                        SpannableStringBuilder z02 = this.d.z0(ue6.M0(2131746474, null));
                                                         i19 = this.d.noncontactsRow;
                                                         if (i19 != -1) {
                                                             z5 = true;
@@ -721,7 +721,7 @@ public final class ks8 extends tb9 {
                                                         str8 = PrivacySettingsActivity.A0(this.d.getAccountInstance(), 5);
                                                         z6 = false;
                                                     }
-                                                    vrbVar.c(ue6.M0(2131746556, "PrivacyForwards"), str8, false, true);
+                                                    vrbVar.c(ue6.M0(2131746553, "PrivacyForwards"), str8, false, true);
                                                 }
                                             } else {
                                                 if (privacySettingsActivity14.getContactsController().t(12)) {
@@ -732,7 +732,7 @@ public final class ks8 extends tb9 {
                                                     A02 = PrivacySettingsActivity.A0(this.d.getAccountInstance(), 12);
                                                     z2 = false;
                                                 }
-                                                vrbVar.c(ue6.M0(2131746548, null), A02, false, true);
+                                                vrbVar.c(ue6.M0(2131746545, null), A02, false, true);
                                             }
                                         } else {
                                             if (privacySettingsActivity13.getContactsController().t(11)) {
@@ -743,7 +743,7 @@ public final class ks8 extends tb9 {
                                                 A03 = PrivacySettingsActivity.A0(this.d.getAccountInstance(), 11);
                                                 z2 = false;
                                             }
-                                            vrbVar.c(ue6.M0(2131746579, null), A03, false, true);
+                                            vrbVar.c(ue6.M0(2131746576, null), A03, false, true);
                                         }
                                     } else {
                                         if (privacySettingsActivity12.getContactsController().t(14)) {
@@ -754,7 +754,7 @@ public final class ks8 extends tb9 {
                                             A04 = PrivacySettingsActivity.A0(this.d.getAccountInstance(), 14);
                                             z2 = false;
                                         }
-                                        vrbVar.c(ue6.M0(2131746523, null), A04, false, true);
+                                        vrbVar.c(ue6.M0(2131746520, null), A04, false, true);
                                     }
                                 } else {
                                     if (privacySettingsActivity11.getContactsController().t(9)) {
@@ -764,7 +764,7 @@ public final class ks8 extends tb9 {
                                         str8 = PrivacySettingsActivity.A0(this.d.getAccountInstance(), 9);
                                         z6 = false;
                                     }
-                                    vrbVar.c(ue6.M0(2131746586, "PrivacyBio"), str8, false, true);
+                                    vrbVar.c(ue6.M0(2131746583, "PrivacyBio"), str8, false, true);
                                 }
                             } else {
                                 if (privacySettingsActivity10.getContactsController().t(4)) {
@@ -774,7 +774,7 @@ public final class ks8 extends tb9 {
                                     str8 = PrivacySettingsActivity.A0(this.d.getAccountInstance(), 4);
                                     z6 = false;
                                 }
-                                vrbVar.c(ue6.M0(2131746496, "PrivacyProfilePhoto"), str8, false, true);
+                                vrbVar.c(ue6.M0(2131746493, "PrivacyProfilePhoto"), str8, false, true);
                             }
                         } else {
                             if (privacySettingsActivity9.getContactsController().t(2)) {
@@ -795,7 +795,7 @@ public final class ks8 extends tb9 {
                             A05 = PrivacySettingsActivity.A0(this.d.getAccountInstance(), 1);
                             z2 = false;
                         }
-                        vrbVar.c(ue6.M0(2131746536, null), A05, false, false);
+                        vrbVar.c(ue6.M0(2131746533, null), A05, false, false);
                     }
                     z9 = z2;
                 }
@@ -807,11 +807,11 @@ public final class ks8 extends tb9 {
                     str8 = PrivacySettingsActivity.A0(this.d.getAccountInstance(), 6);
                     z6 = false;
                 }
-                vrbVar.c(ue6.M0(2131746509, "PrivacyPhone"), str8, false, true);
+                vrbVar.c(ue6.M0(2131746506, "PrivacyPhone"), str8, false, true);
             }
             z9 = z6;
         } else {
-            vrbVar.b(ue6.M0(2131742459, "WebSessionsTitle"), false);
+            vrbVar.b(ue6.M0(2131742456, "WebSessionsTitle"), false);
         }
         vrbVar.r = z9;
         vrbVar.E = b;

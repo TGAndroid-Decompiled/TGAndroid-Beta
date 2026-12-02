@@ -59,7 +59,7 @@ public final class y3b extends zy0 implements kr7 {
                         vvaVar.show();
                         return;
                     default:
-                        y01.u(y3bVar.getContext(), ue6.M0(2131744613, null));
+                        y01.u(y3bVar.getContext(), ue6.M0(2131744610, null));
                         return;
                 }
             }
@@ -76,7 +76,7 @@ public final class y3b extends zy0 implements kr7 {
         t96Var2.setTextSize(1, 12.0f);
         cub.X(t96Var2, etb.B6, atbVar);
         cub.G(t96Var2, etb.Xc, atbVar);
-        t96Var2.setText(gl.O2(ue6.M0(2131744614, null), -1, 0, new Runnable(this) {
+        t96Var2.setText(gl.O2(ue6.M0(2131744611, null), -1, 0, new Runnable(this) {
             public final y3b b;
 
             {
@@ -97,7 +97,7 @@ public final class y3b extends zy0 implements kr7 {
                         vvaVar.show();
                         return;
                     default:
-                        y01.u(y3bVar.getContext(), ue6.M0(2131744613, null));
+                        y01.u(y3bVar.getContext(), ue6.M0(2131744610, null));
                         return;
                 }
             }
@@ -147,7 +147,7 @@ public final class y3b extends zy0 implements kr7 {
             a56 a56Var = LaunchActivity.H1.w0;
             if (S != null) {
                 if (bool.booleanValue()) {
-                    h31 L = p31.b0(S).L(2131624222, ue6.M0(2131744747, null), gl.T2(ue6.G((int) hdcVar.C, "StarsGiftSentPopupInfo", rgc.l(this.Q1))), ue6.M0(2131743194, null), new w27((byte) 5, j));
+                    h31 L = p31.b0(S).L(2131624222, ue6.M0(2131744744, null), gl.T2(ue6.G((int) hdcVar.C, "StarsGiftSentPopupInfo", rgc.l(this.Q1))), ue6.M0(2131743191, null), new w27((byte) 5, j));
                     L.j = 5000;
                     L.k(true);
                     if (a56Var != null) {
@@ -155,7 +155,7 @@ public final class y3b extends zy0 implements kr7 {
                     }
                     j2b.v(this.a, false).Q(true);
                 } else if (str != null) {
-                    p31.b0(S).Q(2131624012, 36, ue6.a0(null, null, 2131743523, str)).j();
+                    p31.b0(S).Q(2131624012, 36, ue6.a0(null, null, 2131743520, str)).j();
                 }
             }
         }

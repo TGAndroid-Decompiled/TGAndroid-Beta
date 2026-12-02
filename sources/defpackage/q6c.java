@@ -1915,19 +1915,19 @@ public final class q6c extends FrameLayout implements kr7, y94, xsb {
             jd2 jd2Var = new jd2(L, currentAccount, j5, j4, ov1Var, resourceProvider);
             hx5 M = L.M();
             M.b(2131232065, ue6.M0(2131753741, null), new jo1(L, (byte) 0), false);
-            M.b(2131232411, ue6.M0(2131744993, null), new rd7(L, currentAccount, j5, j4, M, ov1Var, resourceProvider), false);
+            M.b(2131232411, ue6.M0(2131744990, null), new rd7(L, currentAccount, j5, j4, M, ov1Var, resourceProvider), false);
             a8 B2 = M.B();
-            M.b(2131232266, ue6.M0(2131748054, null), new ks6(L, resourceProvider, currentAccount, jd2Var, (byte) 16), false);
-            M.b(2131232114, ue6.M0(2131747634, null), new vx4(L, j5, j4, ov1Var, resourceProvider, (byte) 3), false);
+            M.b(2131232266, ue6.M0(2131748051, null), new ks6(L, resourceProvider, currentAccount, jd2Var, (byte) 16), false);
+            M.b(2131232114, ue6.M0(2131747631, null), new vx4(L, j5, j4, ov1Var, resourceProvider, (byte) 3), false);
             M.b(0, "", new kd2(L, currentAccount, j5, j4, ov1Var, resourceProvider), false);
             new ld2(currentAccount, j5, j4, M.B(), B2).run();
             long j6 = q6cVar.f;
             fg7 fg7Var2 = fg7Var;
             if (fg7Var2.p2(j6, tL_forumTopic2.id, null)) {
-                M0 = ue6.M0(2131743494, null);
+                M0 = ue6.M0(2131743491, null);
                 i4 = 2131232420;
             } else {
-                M0 = ue6.M0(2131748060, null);
+                M0 = ue6.M0(2131748057, null);
                 i4 = 2131232264;
             }
             int i9 = i4;
@@ -1937,7 +1937,7 @@ public final class q6c extends FrameLayout implements kr7, y94, xsb {
             hx5Var4.b(i9, M0, new t1b(q6cVar2, fg7Var2, tL_forumTopic, L, M, (byte) 7), false);
             if (ae2.i(i7, chat3, tL_forumTopic) && !rgc.w(user)) {
                 if (tL_forumTopic.closed) {
-                    M02 = ue6.M0(2131745801, null);
+                    M02 = ue6.M0(2131745798, null);
                     i6 = 2131232414;
                 } else {
                     M02 = ue6.M0(2131751996, null);

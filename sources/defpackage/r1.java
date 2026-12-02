@@ -75,7 +75,7 @@ public final class r1 extends ClickableSpan {
             case 7:
                 ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", (String) this.b));
                 p31 b0 = p31.b0(((fs8) this.c).d);
-                String M0 = ue6.M0(2131748667, null);
+                String M0 = ue6.M0(2131748664, null);
                 atb resourceProvider = ((fs8) this.c).d.getResourceProvider();
                 b0.getClass();
                 if (!gl.D3()) {

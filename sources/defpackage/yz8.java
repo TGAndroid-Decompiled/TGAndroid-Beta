@@ -103,11 +103,11 @@ public final class yz8 extends tnc {
     @Override
     public final CharSequence g(int i) {
         if (i == 0) {
-            return ue6.M0(2131744433, null);
+            return ue6.M0(2131744430, null);
         }
         if (this.a && i == e() - 1) {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
-            spannableStringBuilder.append((CharSequence) ue6.M0(2131744454, null));
+            spannableStringBuilder.append((CharSequence) ue6.M0(2131744451, null));
             zn2 zn2Var = new zn2(2131232580, 0);
             zn2Var.H = 0.8f;
             spannableStringBuilder.setSpan(zn2Var, 0, 1, 33);

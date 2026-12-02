@@ -39,7 +39,7 @@ public final class qm1 implements Runnable {
                 } else if (z) {
                     i = 2131751873;
                 }
-                ij.s0(ap2Var, M0, ue6.M0(i, null), ue6.M0(2131746038, null), true, new uo2(ap2Var, j, (byte) 0));
+                ij.s0(ap2Var, M0, ue6.M0(i, null), ue6.M0(2131746035, null), true, new uo2(ap2Var, j, (byte) 0));
                 return;
             case 2:
                 aq2 aq2Var = (aq2) kr7Var;
@@ -51,7 +51,7 @@ public final class qm1 implements Runnable {
                 } else if (z) {
                     i = 2131751873;
                 }
-                hd M = ij.M(context, atbVar, M02, ue6.M0(i, null), ue6.M0(2131746038, null), new ht(aq2Var, j, (byte) 10));
+                hd M = ij.M(context, atbVar, M02, ue6.M0(i, null), ue6.M0(2131746035, null), new ht(aq2Var, j, (byte) 10));
                 M.show();
                 TextView textView = (TextView) M.c(-1);
                 if (textView != null) {

@@ -141,16 +141,16 @@ public final class ffb implements View.OnClickListener {
                         kj5 kj5Var = vgbVar.l1;
                         if (ddbVar2.Y) {
                             if (isEmpty && !z) {
-                                i2 = 2131744104;
+                                i2 = 2131744101;
                             } else {
-                                i2 = 2131744236;
+                                i2 = 2131744233;
                             }
                             M0 = ue6.M0(i2, null);
                         } else {
                             if (isEmpty && !z) {
-                                i = 2131744103;
+                                i = 2131744100;
                             } else {
-                                i = 2131744235;
+                                i = 2131744232;
                             }
                             M0 = ue6.M0(i, null);
                         }

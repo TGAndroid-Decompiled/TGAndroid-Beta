@@ -56,7 +56,7 @@ public final class cj1 implements Runnable {
                 }
                 lj1Var.setEnabled(z);
                 if (currentTime < wj1Var.B0) {
-                    lj1Var.i(ue6.M0(2131748113, null), true, true);
+                    lj1Var.i(ue6.M0(2131748110, null), true, true);
                     if (wj1Var.e1 == null) {
                         wj1Var.e1 = new SpannableStringBuilder("l");
                         zn2 zn2Var = new zn2(2131231983, 0);
@@ -79,7 +79,7 @@ public final class cj1 implements Runnable {
                 }
                 lj1Var.g(null, true);
                 if (wj1Var.M0) {
-                    H = ue6.M0(2131748114, null);
+                    H = ue6.M0(2131748111, null);
                 } else {
                     H = ue6.H(' ', "MonetizationStarsWithdraw", (int) wj1Var.N0);
                 }

@@ -104,7 +104,7 @@ public final class b47 extends tb9 {
             }
             long j = tL_chatInviteImporter.approved_by;
             if (j == 0) {
-                eraVar.l(ue6.a0("RequestedToJoinAt", null, 2131745877, s), false);
+                eraVar.l(ue6.a0("RequestedToJoinAt", null, 2131745874, s), false);
                 return;
             }
             TLRPC.User user2 = (TLRPC.User) longSparseArray.get(j);

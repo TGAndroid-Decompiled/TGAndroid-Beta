@@ -23,7 +23,7 @@ public final class an0 implements lu7 {
         switch (b) {
             case 0:
                 if (i == 0) {
-                    return ue6.M0(2131748277, "MessageScheduleToday");
+                    return ue6.M0(2131748274, "MessageScheduleToday");
                 }
                 long j2 = (i * 86400000) + j;
                 calendar.setTimeInMillis(j2);
@@ -33,7 +33,7 @@ public final class an0 implements lu7 {
                 return ue6.D0().x0().format(j2);
             default:
                 if (i == 0) {
-                    return ue6.M0(2131748277, null);
+                    return ue6.M0(2131748274, null);
                 }
                 long j3 = (i * 86400000) + j;
                 calendar.setTimeInMillis(j3);

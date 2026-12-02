@@ -51,13 +51,13 @@ public final class tn2 extends FrameLayout {
         if (i != 0) {
             if (i != 1) {
                 if (i == 2) {
-                    textView.setText(ue6.M0(2131747384, null).toUpperCase());
+                    textView.setText(ue6.M0(2131747381, null).toUpperCase());
                 }
             } else {
-                textView.setText(ue6.M0(2131747383, null).toUpperCase());
+                textView.setText(ue6.M0(2131747380, null).toUpperCase());
             }
         } else {
-            textView.setText(ue6.M0(2131747381, null).toUpperCase());
+            textView.setText(ue6.M0(2131747378, null).toUpperCase());
         }
         b();
     }

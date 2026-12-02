@@ -37,7 +37,7 @@ public final class gs8 extends FrameLayout {
         i2 = ((e) privacyControlActivity).currentAccount;
         TLRPC.User X1 = s1.X1(Long.valueOf(dgc.h(i2).e()));
         TLRPC.TL_message tL_message = new TLRPC.TL_message();
-        tL_message.message = ue6.M0(2131746551, null);
+        tL_message.message = ue6.M0(2131746548, null);
         tL_message.date = ((int) (System.currentTimeMillis() / 1000)) - 3540;
         tL_message.dialog_id = 1L;
         tL_message.flags = 261;

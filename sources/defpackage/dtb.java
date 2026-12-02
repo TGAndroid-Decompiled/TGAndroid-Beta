@@ -586,19 +586,19 @@ public final class dtb implements kr7 {
 
     public final String l() {
         if ("Blue".equals(this.a)) {
-            return ue6.M0(2131743829, null);
-        }
-        if ("Dark Blue".equals(this.a)) {
             return ue6.M0(2131743826, null);
         }
+        if ("Dark Blue".equals(this.a)) {
+            return ue6.M0(2131743823, null);
+        }
         if ("Arctic Blue".equals(this.a)) {
-            return ue6.M0(2131743830, null);
+            return ue6.M0(2131743827, null);
         }
         if ("Day".equals(this.a)) {
-            return ue6.M0(2131743825, null);
+            return ue6.M0(2131743822, null);
         }
         if ("Night".equals(this.a)) {
-            return ue6.M0(2131743818, null);
+            return ue6.M0(2131743815, null);
         }
         TLRPC.TL_theme tL_theme = this.G;
         if (tL_theme != null) {

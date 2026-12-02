@@ -285,7 +285,7 @@ public final class x81 extends e implements kr7 {
             M0 = ue6.G(abs, "Days", new Object[0]);
             this.I.c(true, 1.0f);
         } else if (z3) {
-            M0 = ue6.M0(2131745378, null);
+            M0 = ue6.M0(2131745375, null);
             this.I.c(true, 1.0f);
         } else {
             M0 = ue6.M0(2131752615, null);
@@ -464,7 +464,7 @@ public final class x81 extends e implements kr7 {
                                     kj5Var.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
                                     x81Var2.P.l(x81Var2.getBaseSimpleGlass().c);
                                     x81Var2.a.addView(x81Var2.P, vxe.e(-1, 150, 55));
-                                    x81Var2.P.u(ue6.M0(2131745377, null));
+                                    x81Var2.P.u(ue6.M0(2131745374, null));
                                 }
                                 x81Var2.P.y(x81Var2.c0, true);
                                 return;
@@ -474,7 +474,7 @@ public final class x81 extends e implements kr7 {
                     }
                 }
             });
-            this.h.setText(ue6.M0(2131745378, null));
+            this.h.setText(ue6.M0(2131745375, null));
             this.c0.addView(this.h, vxe.e(-2, 38, 17));
             TextView textView2 = new TextView(context);
             this.n = textView2;
@@ -515,7 +515,7 @@ public final class x81 extends e implements kr7 {
                                     kj5Var.setPadding(gl.M(8.0f), 0, gl.M(8.0f), 0);
                                     x81Var2.P.l(x81Var2.getBaseSimpleGlass().c);
                                     x81Var2.a.addView(x81Var2.P, vxe.e(-1, 150, 55));
-                                    x81Var2.P.u(ue6.M0(2131745377, null));
+                                    x81Var2.P.u(ue6.M0(2131745374, null));
                                 }
                                 x81Var2.P.y(x81Var2.c0, true);
                                 return;

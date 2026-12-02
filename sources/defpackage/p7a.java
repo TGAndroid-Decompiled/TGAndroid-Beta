@@ -468,7 +468,7 @@ public final class p7a extends zy0 {
             if (b != 2 && b != 3) {
                 M0 = "";
             } else {
-                M0 = ue6.M0(2131745664, null);
+                M0 = ue6.M0(2131745661, null);
             }
         } else {
             M0 = ue6.M0(2131753274, null);
@@ -563,7 +563,7 @@ public final class p7a extends zy0 {
         i7aVar6.k = max;
         arrayList2.add(i7aVar6);
         if (hashSet.size() > 0 && this.i2 != 3) {
-            m85Var.a(ue6.M0(2131743275, null), new l7a(this, (byte) 0));
+            m85Var.a(ue6.M0(2131743272, null), new l7a(this, (byte) 0));
         } else if (z) {
             m85Var.setRightText(null);
         } else {

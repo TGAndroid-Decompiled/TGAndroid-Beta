@@ -43,8 +43,8 @@ public final class v59 extends LinearLayout implements xsb {
         int i2 = 22;
         if (i == 9) {
             imageView.setImageResource(2131231613);
-            textView.setText(ue6.M0(2131742444, null));
-            u59Var.setText(ue6.M0(2131742445, null));
+            textView.setText(ue6.M0(2131742441, null));
+            u59Var.setText(ue6.M0(2131742442, null));
             u59Var.setMaxWidth(Math.min(gl.M(160.0f), kj5.a(u59Var.getText(), u59Var.getPaint())));
         } else if ("hello".equalsIgnoreCase(str)) {
             imageView.setImageResource(2131231613);

@@ -38,13 +38,13 @@ public abstract class fz5 extends yx0 {
             }
             int i2 = g1.b.participants_count;
             if (i2 == 0) {
-                m.setText(ue6.M0(2131747907, null));
+                m.setText(ue6.M0(2131747904, null));
             } else {
                 m.setText(ue6.G(i2, "Participants", new Object[0]));
             }
         } else {
             textView.setText(chat.title);
-            m.setText(ue6.M0(2131747907, null));
+            m.setText(ue6.M0(2131747904, null));
         }
         ?? frameLayout = new FrameLayout(context);
         View view = new View(context);
@@ -62,9 +62,9 @@ public abstract class fz5 extends yx0 {
         frameLayout.addView(textView2, vxe.e(-2, -2, 17));
         frameLayout.setBackground(null);
         if (ae2.W(chat)) {
-            frameLayout.setText(ue6.M0(2131743117, null));
+            frameLayout.setText(ue6.M0(2131743114, null));
         } else {
-            frameLayout.setText(ue6.M0(2131743007, null));
+            frameLayout.setText(ue6.M0(2131743004, null));
         }
         view.setOnClickListener(new sd5(this, (byte) 13));
         i.addView((View) frameLayout, vxe.t(-1, 50, 51, 0, 30, 0, 0));

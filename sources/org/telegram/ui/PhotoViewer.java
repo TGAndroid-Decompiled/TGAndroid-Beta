@@ -1710,22 +1710,22 @@ public class PhotoViewer implements kr7, ex4, dx4, y94 {
                     hdVar.W = view;
                     if (this.p2.c == 1) {
                         if (dgc.h(this.U).n == j) {
-                            hdVar.U = gl.T2(ue6.M0(2131745217, "SetUserPhotoSelfAlertMessage"));
+                            hdVar.U = gl.T2(ue6.M0(2131745214, "SetUserPhotoSelfAlertMessage"));
                         } else {
-                            hdVar.U = gl.T2(ue6.a0(null, null, 2131745218, str2, str2));
+                            hdVar.U = gl.T2(ue6.a0(null, null, 2131745215, str2, str2));
                         }
                         if (this.H4) {
-                            M0 = ue6.M0(2131745215, "SetVideo");
+                            M0 = ue6.M0(2131745212, "SetVideo");
                         } else {
-                            M0 = ue6.M0(2131745237, "SetPhoto");
+                            M0 = ue6.M0(2131745234, "SetPhoto");
                         }
                     } else {
                         if (this.H4) {
-                            hdVar.U = gl.T2(ue6.a0(null, null, 2131744039, str2));
+                            hdVar.U = gl.T2(ue6.a0(null, null, 2131744036, str2));
                         } else {
-                            hdVar.U = gl.T2(ue6.a0(null, null, 2131744050, str2));
+                            hdVar.U = gl.T2(ue6.a0(null, null, 2131744047, str2));
                         }
-                        M0 = ue6.M0(2131744048, "SuggestPhotoShort");
+                        M0 = ue6.M0(2131744045, "SuggestPhotoShort");
                     }
                     String str4 = M0;
                     alertDialog$Builder.g(ue6.M0(2131752562, "Cancel"), new af8((byte) 0));
@@ -2189,9 +2189,9 @@ public class PhotoViewer implements kr7, ex4, dx4, y94 {
                 uc8 uc8Var = this.D1;
                 String str2 = user.first_name;
                 if (z) {
-                    uc8Var.setSubtitle(ue6.a0(null, null, 2131745230, str2));
+                    uc8Var.setSubtitle(ue6.a0(null, null, 2131745227, str2));
                 } else {
-                    uc8Var.setSubtitle(ue6.a0(null, null, 2131745231, str2));
+                    uc8Var.setSubtitle(ue6.a0(null, null, 2131745228, str2));
                 }
             } else {
                 this.D1.setSubtitle(null);
@@ -2201,15 +2201,15 @@ public class PhotoViewer implements kr7, ex4, dx4, y94 {
             if (wq5Var.c == 2) {
                 if (wq5Var.e) {
                     str = "SuggestVideo";
-                    i = 2131744040;
+                    i = 2131744037;
                 } else {
                     str = "SuggestPhoto";
-                    i = 2131744051;
+                    i = 2131744048;
                 }
                 X1(ue6.M0(i, str));
             }
             if (wq5Var.e) {
-                this.Z7.setText(ue6.M0(2131745253, "SetCover"));
+                this.Z7.setText(ue6.M0(2131745250, "SetCover"));
             }
             this.G.setBackground(null);
             this.G.setElevation(2.0f);
@@ -2965,7 +2965,7 @@ public class PhotoViewer implements kr7, ex4, dx4, y94 {
         this.f1.animate().alpha(1.0f).setDuration(180L).start();
         if (this.r) {
             if (this.e4 == null) {
-                this.N.a(ue6.M0(2131744997, "SoundMuted"), true);
+                this.N.a(ue6.M0(2131744994, "SoundMuted"), true);
             }
             gn7 gn7Var = this.e1;
             gn7Var.e = true;
@@ -3292,7 +3292,7 @@ public class PhotoViewer implements kr7, ex4, dx4, y94 {
                 this.y0.removeAllViews();
                 arrayList2.clear();
                 TextView textView = new TextView(this.F);
-                textView.setText(ue6.M0(2131746170, null));
+                textView.setText(ue6.M0(2131746167, null));
                 textView.setTypeface(gl.o());
                 textView.setPadding(gl.M(16.0f), gl.M(9.0f), gl.M(16.0f), gl.M(8.0f));
                 textView.setTextSize(1, 14.0f);
@@ -3303,7 +3303,7 @@ public class PhotoViewer implements kr7, ex4, dx4, y94 {
                 while (i5 < this.G2.Y()) {
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                     if (i5 == i4) {
-                        spannableStringBuilder.append((CharSequence) ue6.M0(2131746172, null));
+                        spannableStringBuilder.append((CharSequence) ue6.M0(2131746169, null));
                         if (i5 == this.G2.f0 && okcVar != null) {
                             spannableStringBuilder.append((CharSequence) " ");
                             int length = spannableStringBuilder.length();
@@ -3326,23 +3326,23 @@ public class PhotoViewer implements kr7, ex4, dx4, y94 {
                         i3 = T2;
                         okc Z2 = this.G2.Z(i5);
                         if (Z2.a) {
-                            spannableStringBuilder.append((CharSequence) ue6.M0(2131746169, null));
+                            spannableStringBuilder.append((CharSequence) ue6.M0(2131746166, null));
                         } else if (Z2.b() >= 2000) {
-                            spannableStringBuilder.append((CharSequence) ue6.M0(2131746179, null));
-                        } else if (Z2.b() >= 1400) {
-                            spannableStringBuilder.append((CharSequence) ue6.M0(2131746181, null));
-                        } else if (Z2.b() >= 1000) {
-                            spannableStringBuilder.append((CharSequence) ue6.M0(2131746184, null));
-                        } else if (Z2.b() >= 700) {
-                            spannableStringBuilder.append((CharSequence) ue6.M0(2131746174, null));
-                        } else if (Z2.b() >= 400) {
-                            spannableStringBuilder.append((CharSequence) ue6.M0(2131746175, null));
-                        } else if (Z2.b() >= 340) {
                             spannableStringBuilder.append((CharSequence) ue6.M0(2131746176, null));
+                        } else if (Z2.b() >= 1400) {
+                            spannableStringBuilder.append((CharSequence) ue6.M0(2131746178, null));
+                        } else if (Z2.b() >= 1000) {
+                            spannableStringBuilder.append((CharSequence) ue6.M0(2131746181, null));
+                        } else if (Z2.b() >= 700) {
+                            spannableStringBuilder.append((CharSequence) ue6.M0(2131746171, null));
+                        } else if (Z2.b() >= 400) {
+                            spannableStringBuilder.append((CharSequence) ue6.M0(2131746172, null));
+                        } else if (Z2.b() >= 340) {
+                            spannableStringBuilder.append((CharSequence) ue6.M0(2131746173, null));
                         } else if (Z2.b() >= 200) {
-                            spannableStringBuilder.append((CharSequence) ue6.M0(2131746177, null));
+                            spannableStringBuilder.append((CharSequence) ue6.M0(2131746174, null));
                         } else {
-                            spannableStringBuilder.append((CharSequence) ue6.M0(2131746182, null));
+                            spannableStringBuilder.append((CharSequence) ue6.M0(2131746179, null));
                         }
                         spannableStringBuilder.append((CharSequence) " ");
                         int length2 = spannableStringBuilder.length();
@@ -3465,7 +3465,7 @@ public class PhotoViewer implements kr7, ex4, dx4, y94 {
                     a8 a8Var = (a8) arrayList2.get(i11);
                     SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
                     if (i10 == -1) {
-                        spannableStringBuilder2.append((CharSequence) ue6.M0(2131746172, null));
+                        spannableStringBuilder2.append((CharSequence) ue6.M0(2131746169, null));
                         if (i10 == this.G2.f0 && okcVar2 != null) {
                             spannableStringBuilder2.append((CharSequence) " ");
                             int length3 = spannableStringBuilder2.length();
@@ -3494,23 +3494,23 @@ public class PhotoViewer implements kr7, ex4, dx4, y94 {
                         okcVar3 = okcVar2;
                         Z = this.G2.Z(i10);
                         if (Z.a) {
-                            spannableStringBuilder2.append((CharSequence) ue6.M0(2131746169, null));
+                            spannableStringBuilder2.append((CharSequence) ue6.M0(2131746166, null));
                         } else if (Z.b() >= 2000) {
-                            spannableStringBuilder2.append((CharSequence) ue6.M0(2131746179, null));
-                        } else if (Z.b() >= 1400) {
-                            spannableStringBuilder2.append((CharSequence) ue6.M0(2131746181, null));
-                        } else if (Z.b() >= 1000) {
-                            spannableStringBuilder2.append((CharSequence) ue6.M0(2131746184, null));
-                        } else if (Z.b() >= 700) {
-                            spannableStringBuilder2.append((CharSequence) ue6.M0(2131746174, null));
-                        } else if (Z.b() >= 400) {
-                            spannableStringBuilder2.append((CharSequence) ue6.M0(2131746175, null));
-                        } else if (Z.b() >= 340) {
                             spannableStringBuilder2.append((CharSequence) ue6.M0(2131746176, null));
+                        } else if (Z.b() >= 1400) {
+                            spannableStringBuilder2.append((CharSequence) ue6.M0(2131746178, null));
+                        } else if (Z.b() >= 1000) {
+                            spannableStringBuilder2.append((CharSequence) ue6.M0(2131746181, null));
+                        } else if (Z.b() >= 700) {
+                            spannableStringBuilder2.append((CharSequence) ue6.M0(2131746171, null));
+                        } else if (Z.b() >= 400) {
+                            spannableStringBuilder2.append((CharSequence) ue6.M0(2131746172, null));
+                        } else if (Z.b() >= 340) {
+                            spannableStringBuilder2.append((CharSequence) ue6.M0(2131746173, null));
                         } else if (Z.b() >= 200) {
-                            spannableStringBuilder2.append((CharSequence) ue6.M0(2131746177, null));
+                            spannableStringBuilder2.append((CharSequence) ue6.M0(2131746174, null));
                         } else {
-                            spannableStringBuilder2.append((CharSequence) ue6.M0(2131746182, null));
+                            spannableStringBuilder2.append((CharSequence) ue6.M0(2131746179, null));
                         }
                         spannableStringBuilder2.append((CharSequence) " ");
                         int length4 = spannableStringBuilder2.length();
@@ -3623,11 +3623,11 @@ public class PhotoViewer implements kr7, ex4, dx4, y94 {
             okc okcVar6 = okcVar2;
             if (okcVar6 != null) {
                 if (okcVar6.b() >= 2000) {
-                    str12 = ue6.M0(2131746178, null);
+                    str12 = ue6.M0(2131746175, null);
                 } else if (okcVar6.b() >= 1000) {
-                    str12 = ue6.M0(2131746183, null);
+                    str12 = ue6.M0(2131746180, null);
                 } else if (okcVar6.b() >= 700) {
-                    str12 = ue6.M0(2131746173, null);
+                    str12 = ue6.M0(2131746170, null);
                 } else {
                     str12 = okcVar6.b() + "p";
                 }
@@ -4183,7 +4183,7 @@ public class PhotoViewer implements kr7, ex4, dx4, y94 {
             R1(this.F0, false, false);
             r7 a2 = this.B0.a(11, 2131232225);
             this.E0 = a2;
-            a2.setContentDescription(ue6.L0(2131748425));
+            a2.setContentDescription(ue6.L0(2131748422));
             r7 a3 = this.B0.a(18, 2131232188);
             this.D0 = a3;
             a3.setContentDescription(ue6.L0(2131754805));
@@ -4207,7 +4207,7 @@ public class PhotoViewer implements kr7, ex4, dx4, y94 {
             this.s0.setDrawShadow(false);
             this.s0.setBackgroundColor(-14540254);
             this.s0.setTextColor(-1);
-            this.s0.setLabel(ue6.L0(2131743229));
+            this.s0.setLabel(ue6.L0(2131743226));
             this.s0.setOnValueChange(new re8(this, (byte) 1));
             this.q0.getPopupLayout().a(this.s0, vxe.o(-1, 44));
             j8 a5 = this.q0.a(-1);
@@ -4221,7 +4221,7 @@ public class PhotoViewer implements kr7, ex4, dx4, y94 {
             this.y0 = linearLayout;
             linearLayout.setOrientation(1);
             this.q0.getPopupLayout().addView(this.y0);
-            a8 e = this.q0.e(22, 2131231920, ue6.L0(2131743230));
+            a8 e = this.q0.e(22, 2131231920, ue6.L0(2131743227));
             this.t0 = e;
             e.setSelectorColor(268435455);
             z10 z10Var = new z10(this, this.F, (byte) 1);
@@ -4235,7 +4235,7 @@ public class PhotoViewer implements kr7, ex4, dx4, y94 {
             }
             this.H0.setVisibility(4);
             if (z) {
-                a8 e3 = this.q0.e(24, 2131231919, ue6.L0(2131743234));
+                a8 e3 = this.q0.e(24, 2131231919, ue6.L0(2131743231));
                 this.G0 = e3;
                 e3.f(false);
                 this.G0.setSelectorColor(268435455);
@@ -4252,26 +4252,26 @@ public class PhotoViewer implements kr7, ex4, dx4, y94 {
             this.p0.getPopupLayout().c = true;
             this.p0.getPopupLayout().setFitItems(true);
             this.K0 = new fi2(this.F, this.p0.getPopupLayout().getSwipeBack(), new qe8(this));
-            a8 i2 = this.p0.i(2131232175, null, ue6.L0(2131745647), this.K0.a);
+            a8 i2 = this.p0.i(2131232175, null, ue6.L0(2131745644), this.K0.a);
             i2.d(-328966, -328966);
             this.u0 = i2;
             i2.setOnClickListener(new ye8(this, (byte) 5));
             j8 a7 = this.p0.a(-1);
             this.v0 = a7;
             a7.setColor(-15198184);
-            this.p0.e(10, 2131232273, ue6.L0(2131747513)).d(-328966, -328966);
-            a8 e4 = this.p0.e(6, 2131231921, ue6.L0(2131746939));
+            this.p0.e(10, 2131232273, ue6.L0(2131747510)).d(-328966, -328966);
+            a8 e4 = this.p0.e(6, 2131231921, ue6.L0(2131746936));
             e4.d(-328966, -328966);
             this.w0 = e4;
             zb6 zb6Var = new zb6(false);
             this.q7 = zb6Var;
-            a8 f = this.p0.f(zb6Var, ue6.L0(2131743233), 126, true, 0);
+            a8 f = this.p0.f(zb6Var, ue6.L0(2131743230), 126, true, 0);
             this.p7 = f;
             f.d(-328966, -328966);
             this.p7.setItemHeight(56);
             this.p7.setSelectorColor(268435455);
             this.p7.setRightIcon(2131232368);
-            this.p7.setSubtext(ue6.L0(2131743232));
+            this.p7.setSubtext(ue6.L0(2131743229));
             this.p7.getRightIcon().setBackground(etb.e0(536870911, 1));
             int i3 = (ue6.a0 ? 3 : 5) | 16;
             ImageView rightIcon = this.p7.getRightIcon();
@@ -4296,24 +4296,24 @@ public class PhotoViewer implements kr7, ex4, dx4, y94 {
                 }
                 i4++;
             }
-            this.p7.getRightIcon().setContentDescription(ue6.L0(2131744930));
+            this.p7.getRightIcon().setContentDescription(ue6.L0(2131744927));
             this.p7.getRightIcon().setOnClickListener(new ye8(this, (byte) 7));
             this.p0.u(126);
-            a8 e5 = this.p0.e(3, 2131232227, ue6.L0(2131745065));
+            a8 e5 = this.p0.e(3, 2131232227, ue6.L0(2131745062));
             this.r0 = e5;
             e5.d(-328966, -328966);
-            this.p0.e(12, 2131232178, ue6.L0(2131745648)).d(-328966, -328966);
-            this.p0.e(5, 2131232232, ue6.L0(2131745060)).d(-328966, -328966);
+            this.p0.e(12, 2131232178, ue6.L0(2131745645)).d(-328966, -328966);
+            this.p0.e(5, 2131232232, ue6.L0(2131745057)).d(-328966, -328966);
             this.p0.e(25, 2131232390, ue6.L0(2131751661)).d(-328966, -328966);
-            this.p0.e(21, 2131231883, ue6.L0(2131745980)).d(-328966, -328966);
-            this.p0.e(23, 2131232341, ue6.L0(2131745929)).d(-328966, -328966);
-            this.p0.e(9, 2131232373, ue6.L0(2131745177)).d(-328966, -328966);
-            this.p0.e(13, 2131232390, ue6.L0(2131745046)).d(-328966, -328966);
-            this.p0.e(14, 2131232274, ue6.L0(2131745260)).d(-328966, -328966);
-            this.p0.e(19, 2131232416, ue6.L0(2131743601)).d(-328966, -328966);
+            this.p0.e(21, 2131231883, ue6.L0(2131745977)).d(-328966, -328966);
+            this.p0.e(23, 2131232341, ue6.L0(2131745926)).d(-328966, -328966);
+            this.p0.e(9, 2131232373, ue6.L0(2131745174)).d(-328966, -328966);
+            this.p0.e(13, 2131232390, ue6.L0(2131745043)).d(-328966, -328966);
+            this.p0.e(14, 2131232274, ue6.L0(2131745257)).d(-328966, -328966);
+            this.p0.e(19, 2131232416, ue6.L0(2131743598)).d(-328966, -328966);
             this.p0.e(20, 2131232416, ue6.L0(2131749050)).d(-328966, -328966);
             this.p0.e(7, 2131232116, ue6.L0(2131751555)).d(-328966, -328966);
-            this.p0.e(8, 2131232095, ue6.L0(2131744486)).d(-328966, -328966);
+            this.p0.e(8, 2131232095, ue6.L0(2131744483)).d(-328966, -328966);
             this.p0.I(-115203550);
             this.p0.u(19);
             this.p0.u(20);
@@ -4434,7 +4434,7 @@ public class PhotoViewer implements kr7, ex4, dx4, y94 {
             this.o0.setGravity(17);
             this.o0.setLines(1);
             this.o0.setSingleLine(true);
-            this.o0.setText(ue6.M0(2131745259, "SetAsMyPhoto"));
+            this.o0.setText(ue6.M0(2131745256, "SetAsMyPhoto"));
             this.o0.setTextSize(1, 15.0f);
             this.o0.setTypeface(gl.o());
             this.o0.setOnClickListener(new ke8(this, (byte) 7));
@@ -4609,7 +4609,7 @@ public class PhotoViewer implements kr7, ex4, dx4, y94 {
             a12.q(izd.i(atbVar));
             ij3Var2.setBlurredBackgroundDrawable(a12);
             this.f0.addView(this.T0, vxe.d(120, 120.0f, 85, 0.0f, 0.0f, 8.0f, 2.0f));
-            this.T0.setContentDescription(ue6.M0(2131745358, "Send"));
+            this.T0.setContentDescription(ue6.M0(2131745355, "Send"));
             g4f.a(this.T0);
             this.T0.setOnClickListener(new ke8(this, (byte) 20));
             this.T0.setOnLongClickListener(new xs(this, (byte) 10));
@@ -4945,7 +4945,7 @@ public class PhotoViewer implements kr7, ex4, dx4, y94 {
         if (rh8Var != null) {
             if (rh8Var.u() != null && this.h > 0 && this.d.u().size() >= this.h && !this.d.w(this.O4)) {
                 if (this.n && (ov1Var = this.k4) != null && (chat = ov1Var.e) != null && !ae2.N(chat) && chat.slowmode_enabled) {
-                    ij.K(this.E, ue6.M0(2131745028, "Slowmode"), ue6.M0(2131745021, "SlowmodeSelectSendError")).o();
+                    ij.K(this.E, ue6.M0(2131745025, "Slowmode"), ue6.M0(2131745018, "SlowmodeSelectSendError")).o();
                     return;
                 }
                 return;
@@ -5481,12 +5481,12 @@ public class PhotoViewer implements kr7, ex4, dx4, y94 {
         String M0 = ue6.M0(2131689472, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
-        alertDialog$Builder.j(ue6.M0(2131747548, "OK"), null);
+        alertDialog$Builder.j(ue6.M0(2131747545, "OK"), null);
         z77 z77Var = this.S4;
         if (z77Var != null && z77.K4(z77Var.k) && ud4.H(this.S4.K1).U(this.b5[0])) {
-            hdVar.U = ue6.M0(2131746921, null);
+            hdVar.U = ue6.M0(2131746918, null);
         } else {
-            hdVar.U = ue6.M0(2131746935, null);
+            hdVar.U = ue6.M0(2131746932, null);
         }
         b2(alertDialog$Builder);
     }
@@ -5589,7 +5589,7 @@ public class PhotoViewer implements kr7, ex4, dx4, y94 {
                     } else {
                         intent.putExtra("android.intent.extra.STREAM", Uri.fromFile(file));
                     }
-                    this.E.startActivityForResult(Intent.createChooser(intent, ue6.M0(2131745177, "ShareFile")), 500);
+                    this.E.startActivityForResult(Intent.createChooser(intent, ue6.M0(2131745174, "ShareFile")), 500);
                     return;
                 }
                 d2();
@@ -9266,11 +9266,11 @@ public class PhotoViewer implements kr7, ex4, dx4, y94 {
                 return;
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ug8Var.G1, activity);
-            String M0 = ue6.M0(2131746995, null);
+            String M0 = ue6.M0(2131746992, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.U = M0;
             hdVar.S = ue6.M0(2131751362, null);
-            alertDialog$Builder.j(ue6.M0(2131747297, null), new t25(je8Var, (byte) 17));
+            alertDialog$Builder.j(ue6.M0(2131747294, null), new t25(je8Var, (byte) 17));
             alertDialog$Builder.g(ue6.M0(2131752562, null), null);
             b2(alertDialog$Builder);
         } else {

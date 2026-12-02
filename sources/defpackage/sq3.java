@@ -1288,11 +1288,11 @@ public final class sq3 implements m19, sh4, kv7, qp4, r9, vm5, zia, fc8, o18, o3
                 ub6Var.c0();
             } else if (arrayList.size() >= 2) {
                 if (mb6.c() <= 0) {
-                    a0 = ue6.M0(2131748617, null);
+                    a0 = ue6.M0(2131748614, null);
                 } else if (mb6.c() >= 100) {
-                    a0 = ue6.M0(2131748616, null);
+                    a0 = ue6.M0(2131748613, null);
                 } else {
-                    a0 = ue6.a0(null, null, 2131748618, String.format("%d%%", Integer.valueOf(mb6.c())));
+                    a0 = ue6.a0(null, null, 2131748615, String.format("%d%%", Integer.valueOf(mb6.c())));
                 }
                 arrayList.set(1, new ob6(2, 0, 0, 0, a0));
                 ub6Var.d.g(1);

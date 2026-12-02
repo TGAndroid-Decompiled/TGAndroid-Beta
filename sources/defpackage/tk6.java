@@ -45,7 +45,7 @@ public final class tk6 extends AnimatedPhoneNumberEditText {
                     xk6Var.c.setEditText(this);
                     xk6Var.c.setDispatchBackWhenEmpty(true);
                     if (wk6Var.F == 2) {
-                        wk6.n(wk6Var, ue6.M0(2131742407, null));
+                        wk6.n(wk6Var, ue6.M0(2131742404, null));
                         return;
                     }
                     return;

@@ -37,7 +37,7 @@ public final class rm2 extends gdc {
         ne0 ne0Var = sm2Var.b;
         iq5 iq5Var = null;
         if (TextUtils.isEmpty(nftitem.name)) {
-            textView2.setText(ue6.M0(2131742817, null));
+            textView2.setText(ue6.M0(2131742814, null));
         } else {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(nftitem.name);
             int indexOf = nftitem.name.indexOf(35);
@@ -49,7 +49,7 @@ public final class rm2 extends gdc {
         String b2 = sm2.b(nftitem, "Model");
         String b3 = sm2.b(nftitem, "Backdrop");
         if (!TextUtils.isEmpty(b2) && !TextUtils.isEmpty(b3)) {
-            textView.setText(ue6.V(null, null, 2131742815, b2, b3));
+            textView.setText(ue6.V(null, null, 2131742812, b2, b3));
         } else {
             textView.setText(nftitem.description);
         }

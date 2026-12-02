@@ -53,7 +53,7 @@ public final class olb extends FrameLayout implements xsb {
         this.y = new int[6];
         this.F = new w69[2];
         this.H = 1.0f;
-        String[] strArr = {ue6.M0(2131743958, null), ue6.M0(2131743957, null), ue6.M0(2131743962, null), ue6.M0(2131743959, null), ue6.M0(2131743961, null), ue6.M0(2131743960, null)};
+        String[] strArr = {ue6.M0(2131743955, null), ue6.M0(2131743954, null), ue6.M0(2131743959, null), ue6.M0(2131743956, null), ue6.M0(2131743958, null), ue6.M0(2131743957, null)};
         int i3 = etb.c9;
         int[] iArr = {i3, i3, i3, i3, etb.Y5, etb.d9};
         Paint.Style style = Paint.Style.STROKE;

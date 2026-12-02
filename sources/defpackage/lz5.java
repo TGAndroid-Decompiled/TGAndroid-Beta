@@ -43,11 +43,11 @@ public final class lz5 extends yx0 {
         }
         e31 e31Var = new e31(context, eVar.getResourceProvider());
         e31Var.a.f(2131624289, 28, 28, null);
-        e31Var.b.setText(ue6.M0(2131745878, null));
+        e31Var.b.setText(ue6.M0(2131745875, null));
         if (z) {
-            M0 = ue6.M0(2131745888, null);
+            M0 = ue6.M0(2131745885, null);
         } else {
-            M0 = ue6.M0(2131745884, null);
+            M0 = ue6.M0(2131745881, null);
         }
         e31Var.c.setText(M0);
         p31Var.b(e31Var, 2750).j();

@@ -212,7 +212,7 @@ public final class ro2 extends d6 {
                             hd hdVar2 = alertDialog$Builder2.a;
                             hdVar2.S = G;
                             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                            spannableStringBuilder.append((CharSequence) gl.T2(ue6.G(hashMap.size(), "RemoveDocumentsMessage", new Object[0]))).append((CharSequence) "\n\n").append((CharSequence) ue6.M0(2131746036, null));
+                            spannableStringBuilder.append((CharSequence) gl.T2(ue6.G(hashMap.size(), "RemoveDocumentsMessage", new Object[0]))).append((CharSequence) "\n\n").append((CharSequence) ue6.M0(2131746033, null));
                             hdVar2.U = spannableStringBuilder;
                             alertDialog$Builder2.g(ue6.M0(2131752562, null), new ew9((byte) 18));
                             alertDialog$Builder2.j(ue6.M0(2131751555, null), new u1a(fk3Var, arrayList2, (byte) 0));

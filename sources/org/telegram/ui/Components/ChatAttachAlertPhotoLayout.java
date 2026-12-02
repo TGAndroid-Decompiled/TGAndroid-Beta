@@ -219,12 +219,12 @@ public class ChatAttachAlertPhotoLayout extends x12 implements kr7 {
         a97Var.a(!this.d.h1, false);
         this.r1 = this.d.q2.e(7, 2131232428, ue6.M0(2131753942, null));
         this.d.q2.a(5);
-        this.d.q2.e(4, 2131232273, ue6.M0(2131747513, null));
-        this.o1 = this.d.q2.e(1, 2131232140, ue6.M0(2131745303, null));
-        this.d.q2.e(0, 2131232419, ue6.M0(2131745302, null));
+        this.d.q2.e(4, 2131232273, ue6.M0(2131747510, null));
+        this.o1 = this.d.q2.e(1, 2131232140, ue6.M0(2131745300, null));
+        this.d.q2.e(0, 2131232419, ue6.M0(2131745299, null));
         this.d.q2.a(6);
         this.n1 = this.d.q2.e(3, 2131232384, ue6.M0(2131751111, null));
-        this.p1 = this.d.q2.e(2, 2131231872, ue6.M0(2131745339, null));
+        this.p1 = this.d.q2.e(2, 2131231872, ue6.M0(2131745336, null));
         r7 r7Var = this.d.q2;
         r7Var.q();
         a97Var.setMinimumWidth(gl.M(196.0f));
@@ -238,7 +238,7 @@ public class ChatAttachAlertPhotoLayout extends x12 implements kr7 {
         layoutParams.height = gl.M(48.0f);
         a97Var.setLayoutParams(layoutParams);
         a97Var.setOnClickListener(new s6(r7Var, (byte) 3));
-        this.q1 = this.d.q2.e(9, 2131231816, ue6.M0(2131747447, null));
+        this.q1 = this.d.q2.e(9, 2131231816, ue6.M0(2131747444, null));
         this.d.q2.setFitSubItems(true);
         f62 f62Var = new f62(this, context, atbVar, (byte) 1);
         this.Q = f62Var;
@@ -291,7 +291,7 @@ public class ChatAttachAlertPhotoLayout extends x12 implements kr7 {
         this.n = true;
         j44 j44Var = new j44(context, atbVar);
         this.T = j44Var;
-        j44Var.setText(ue6.M0(2131747901, null));
+        j44Var.setText(ue6.M0(2131747898, null));
         j44Var.setOnTouchListener(null);
         j44Var.setTextSize(16);
         addView(j44Var, vxe.c(-2.0f, -1));
@@ -572,7 +572,7 @@ public class ChatAttachAlertPhotoLayout extends x12 implements kr7 {
         this.C0 = textView3;
         textView3.setTextSize(1, 15.0f);
         textView3.setTextColor(-1);
-        textView3.setText(ue6.M0(2131743913, null));
+        textView3.setText(ue6.M0(2131743910, null));
         textView3.setShadowLayer(gl.M(3.33333f), 0.0f, gl.M(0.666f), 1275068416);
         textView3.setPadding(gl.M(6.0f), 0, gl.M(6.0f), 0);
         this.v0.addView(textView3, vxe.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 16.0f));
@@ -1136,7 +1136,7 @@ public class ChatAttachAlertPhotoLayout extends x12 implements kr7 {
                 r7Var.p();
             }
         } else if ((i == 0 || i == 1) && j22Var.W2 > 0 && M1.size() > 1 && (h0 = j22Var.h0()) != null && !ae2.N(h0) && h0.slowmode_enabled) {
-            ij.L(getContext(), ue6.M0(2131745028, null), ue6.M0(2131745020, null), null, null, this.c).o();
+            ij.L(getContext(), ue6.M0(2131745025, null), ue6.M0(2131745017, null), null, null, this.c).o();
         } else {
             atb atbVar = this.c;
             HashMap hashMap = L1;
@@ -1276,9 +1276,9 @@ public class ChatAttachAlertPhotoLayout extends x12 implements kr7 {
                                     boolean z7 = ChatAttachAlertPhotoLayout.J1;
                                     a8 a8Var2 = chatAttachAlertPhotoLayout.p1;
                                     if (z5) {
-                                        i3 = 2131745338;
+                                        i3 = 2131745335;
                                     } else {
-                                        i3 = 2131745339;
+                                        i3 = 2131745336;
                                     }
                                     a8Var2.setText(ue6.M0(i3, null));
                                     if (z5) {
@@ -1371,9 +1371,9 @@ public class ChatAttachAlertPhotoLayout extends x12 implements kr7 {
                                     boolean z7 = ChatAttachAlertPhotoLayout.J1;
                                     a8 a8Var2 = chatAttachAlertPhotoLayout.p1;
                                     if (z52) {
-                                        i3 = 2131745338;
+                                        i3 = 2131745335;
                                     } else {
-                                        i3 = 2131745339;
+                                        i3 = 2131745336;
                                     }
                                     a8Var2.setText(ue6.M0(i3, null));
                                     if (z52) {

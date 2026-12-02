@@ -165,7 +165,7 @@ public final class r8b extends FrameLayout implements xsb {
         this.F = textView2;
         textView2.setTextSize(1, 14.0f);
         textView2.setTypeface(gl.o());
-        textView2.setText(ue6.M0(2131744502, null));
+        textView2.setText(ue6.M0(2131744499, null));
         cub.X(textView2, etb.Ii, null);
         rf0 d2 = wsb.d(0, etb.w0(null, i15, false) & 452984831, 14.0f);
         ytb g = cub.g(i15, 26);
@@ -184,7 +184,7 @@ public final class r8b extends FrameLayout implements xsb {
         fp8 fp8Var = new fp8(gl.M(4.0f), null, context, false);
         this.G = fp8Var;
         fp8Var.setIcon(2131624312);
-        fp8Var.b(ue6.M0(2131743521, null), new i10(this, (byte) 15), false);
+        fp8Var.b(ue6.M0(2131743518, null), new i10(this, (byte) 15), false);
         try {
             ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) fp8Var.getIconView().getLayoutParams();
             marginLayoutParams.leftMargin = gl.M(1.0f);
@@ -653,9 +653,9 @@ public final class r8b extends FrameLayout implements xsb {
         int i4 = 0;
         fp8 fp8Var = this.G;
         if (i == 1) {
-            fp8Var.b(ue6.M0(2131743521, null), new i10(this, (byte) 15), false);
+            fp8Var.b(ue6.M0(2131743518, null), new i10(this, (byte) 15), false);
         } else if (i == 2) {
-            fp8Var.b(ue6.M0(2131745799, null), new i10(this, (byte) 15), false);
+            fp8Var.b(ue6.M0(2131745796, null), new i10(this, (byte) 15), false);
         }
         if (i != 1 && i != 2) {
             z = false;

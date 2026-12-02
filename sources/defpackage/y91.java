@@ -32,21 +32,21 @@ public abstract class y91 {
                     z3 = false;
                 }
                 if (z3) {
-                    i3 = 2131743036;
+                    i3 = 2131743033;
                 } else {
-                    i3 = 2131742932;
+                    i3 = 2131742929;
                 }
                 arrayList2.add(new x91(new xi8(1, 2131232435, ue6.M0(i3, null), !z3), 100, 0));
             } else if (sharedInstance.isMicMute()) {
-                arrayList2.add(new x91(new xi8(1, 2131232435, ue6.M0(2131742872, null), true), 100, 0));
+                arrayList2.add(new x91(new xi8(1, 2131232435, ue6.M0(2131742869, null), true), 100, 0));
             } else {
-                arrayList2.add(new x91(new xi8(1, 2131232439, ue6.M0(2131742935, null), true), 100, 0));
+                arrayList2.add(new x91(new xi8(1, 2131232439, ue6.M0(2131742932, null), true), 100, 0));
             }
             int videoState = sharedInstance.getVideoState(false);
             if (videoState == 2) {
-                arrayList2.add(new x91(new xi8(2, 2131232561, ue6.M0(2131742879, null), true), 90, 1));
+                arrayList2.add(new x91(new xi8(2, 2131232561, ue6.M0(2131742876, null), true), 90, 1));
             } else if (a || videoState == 1) {
-                String M0 = ue6.M0(2131742880, null);
+                String M0 = ue6.M0(2131742877, null);
                 if (a.b.checkSelfPermission("android.permission.CAMERA") != 0 || (z && ((yd2Var = sharedInstance.groupCall) == null || !yd2Var.c()))) {
                     z2 = false;
                 } else {
@@ -55,9 +55,9 @@ public abstract class y91 {
                 arrayList2.add(new x91(new xi8(2, 2131232560, M0, z2), 60, 1));
             }
             if (z) {
-                i2 = 2131743006;
+                i2 = 2131743003;
             } else {
-                i2 = 2131743054;
+                i2 = 2131743051;
             }
             arrayList2.add(new x91(new xi8(3, 2131232137, ue6.M0(i2, null), true), 80, 2));
             Collections.sort(arrayList2, new sa((byte) 15));

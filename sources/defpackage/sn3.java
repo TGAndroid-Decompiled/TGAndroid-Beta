@@ -1,6 +1,7 @@
 package defpackage;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import org.telegram.ui.Dictation.DictationAsr;
 public final class sn3 {
     public final String a;
@@ -50,21 +51,56 @@ public final class sn3 {
 
     public final String[] d(String str) {
         String[] strArr;
-        if (this.d != null) {
-            strArr = this.d;
-        } else {
-            strArr = this.c;
-        }
+        String[] strArr2 = this.c;
+        String[] strArr3 = this.d;
         ArrayList arrayList = new ArrayList();
+        if (strArr3 != null) {
+            strArr = strArr3;
+        } else {
+            strArr = strArr2;
+        }
         for (String str2 : strArr) {
             if (DictationAsr.n(str2).equals(str)) {
                 arrayList.add(str2);
             }
         }
-        String i0 = DictationAsr.i0(arrayList);
-        if (i0 != null) {
-            arrayList.remove(i0);
-            arrayList.add(0, i0);
+        if (strArr3 != null) {
+            ArrayList arrayList2 = new ArrayList(arrayList.size());
+            for (String str3 : strArr2) {
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    String str4 = (String) obj;
+                    if (str4.equalsIgnoreCase(str3) && !arrayList2.contains(str4)) {
+                        arrayList2.add(str4);
+                    }
+                }
+            }
+            if (arrayList2.isEmpty()) {
+                String i0 = DictationAsr.i0(arrayList);
+                if (i0 != null) {
+                    arrayList.remove(i0);
+                    arrayList.add(0, i0);
+                }
+            } else {
+                int size2 = arrayList.size();
+                int i2 = 0;
+                while (i2 < size2) {
+                    Object obj2 = arrayList.get(i2);
+                    i2++;
+                    String str5 = (String) obj2;
+                    if (!arrayList2.contains(str5)) {
+                        arrayList2.add(str5);
+                    }
+                }
+                arrayList = arrayList2;
+            }
+        }
+        String[] strArr4 = DictationAsr.d[0];
+        if (DictationAsr.n(strArr4[0]).equals(str)) {
+            Collections.sort(arrayList, new vz0(strArr4, (byte) 3));
         }
         return (String[]) arrayList.toArray(new String[0]);
     }

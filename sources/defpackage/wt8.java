@@ -80,7 +80,7 @@ public final class wt8 implements Runnable {
                 try {
                     ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", "+" + user5.phone));
                     if (gl.D3()) {
-                        p31.b0(profileActivity5).i(ue6.M0(2131747012, null)).j();
+                        p31.b0(profileActivity5).i(ue6.M0(2131747009, null)).j();
                         return;
                     }
                     return;

@@ -53,7 +53,7 @@ public final class x75 {
 
     public static String C(String str) {
         if (TextUtils.isEmpty(str)) {
-            return ue6.M0(2131742534, null);
+            return ue6.M0(2131742531, null);
         }
         if (str.length() <= 10) {
             return str;

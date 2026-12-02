@@ -162,9 +162,9 @@ public final class hn6 extends tb9 {
                 textView.setTextSize(1, 14.0f);
                 textView.setGravity(17);
                 if (in6Var.h) {
-                    i2 = 2131746589;
+                    i2 = 2131746586;
                 } else {
-                    i2 = 2131746590;
+                    i2 = 2131746587;
                 }
                 textView.setText(ue6.M0(i2, null));
                 b6Var.addView(textView, vxe.d(-1, -2.0f, 51, 52.0f, 143.0f, 52.0f, 18.0f));

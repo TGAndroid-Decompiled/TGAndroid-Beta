@@ -103,20 +103,20 @@ public abstract class ff1 extends FrameLayout implements xsb {
         hn hnVar = this.f;
         if (z5) {
             if (z6) {
-                i2 = 2131743291;
+                i2 = 2131743288;
             } else if (this.H) {
-                i2 = 2131743292;
+                i2 = 2131743289;
             } else {
-                i2 = 2131743290;
+                i2 = 2131743287;
             }
             hnVar.c(ue6.M0(i2, null), z2, !this.H);
         } else {
             if (z6) {
-                i = 2131743295;
+                i = 2131743292;
             } else if (this.H) {
-                i = 2131743296;
+                i = 2131743293;
             } else {
-                i = 2131743294;
+                i = 2131743291;
             }
             hnVar.c(ue6.M0(i, null), z2, !this.H);
         }
@@ -171,7 +171,7 @@ public abstract class ff1 extends FrameLayout implements xsb {
         era eraVar = this.c;
         if (isEmpty) {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("@");
-            SpannableString spannableString = new SpannableString(ue6.M0(2131743293, null));
+            SpannableString spannableString = new SpannableString(ue6.M0(2131743290, null));
             spannableString.setSpan(new gq4(etb.H6, this.b), 0, spannableString.length(), 33);
             spannableStringBuilder.append((CharSequence) spannableString);
             eraVar.l(spannableStringBuilder, false);

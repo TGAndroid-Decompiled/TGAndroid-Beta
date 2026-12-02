@@ -460,11 +460,11 @@ public final class bh1 extends b45 implements kr7 {
 
     public final void H0(Context context, TLRPC.User user, TL_payments.connectedBotStarRef connectedbotstarref) {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.resourceProvider, context);
-        String M0 = ue6.M0(2131748753, null);
+        String M0 = ue6.M0(2131748750, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
-        hdVar.U = gl.T2(ue6.a0(null, null, 2131748752, rgc.r(user)));
-        alertDialog$Builder.j(ue6.M0(2131748751, null), new t01(this, connectedbotstarref, (byte) 9));
+        hdVar.U = gl.T2(ue6.a0(null, null, 2131748749, rgc.r(user)));
+        alertDialog$Builder.j(ue6.M0(2131748748, null), new t01(this, connectedbotstarref, (byte) 9));
         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
         alertDialog$Builder.c(-1);
         alertDialog$Builder.o();
@@ -478,10 +478,10 @@ public final class bh1 extends b45 implements kr7 {
                 TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) obj;
                 TLRPC.User X1 = fg7.s1(this.currentAccount).X1(Long.valueOf(connectedbotstarref.bot_id));
                 hx5 K = hx5.K(this, view);
-                K.l(2131232080, ue6.M0(2131746425, null), new l31(this, X1, (byte) 20), X1.bot_has_main_app);
+                K.l(2131232080, ue6.M0(2131746422, null), new l31(this, X1, (byte) 20), X1.bot_has_main_app);
                 K.l(2131232080, ue6.M0(2131752885, null), new l31(this, connectedbotstarref, (byte) 21), !X1.bot_has_main_app);
                 K.b(2131232212, ue6.M0(2131751719, null), new fv0(this, connectedbotstarref, X1, (byte) 17), false);
-                K.m(2131232203, new yc7(this, context, X1, connectedbotstarref, (byte) 23), ue6.M0(2131748751, null), !connectedbotstarref.revoked, true);
+                K.m(2131232203, new yc7(this, context, X1, connectedbotstarref, (byte) 23), ue6.M0(2131748748, null), !connectedbotstarref.revoked, true);
                 K.Y(5);
                 K.c0();
                 return true;

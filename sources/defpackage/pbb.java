@@ -117,9 +117,9 @@ public final class pbb implements Runnable {
                 vgb vgbVar2 = agbVar.c0;
                 if (!vgbVar2.R1 && !vgbVar2.Q1 && vgbVar2.C0 != null && vgbVar2.g0 == 0 && vgbVar2.n1 != null) {
                     if (agbVar.isFrontface()) {
-                        i = 2131744357;
+                        i = 2131744354;
                     } else {
-                        i = 2131744356;
+                        i = 2131744353;
                     }
                     String M0 = ue6.M0(i, null);
                     kj5 kj5Var2 = vgbVar2.n1;

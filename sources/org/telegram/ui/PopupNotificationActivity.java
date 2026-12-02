@@ -841,9 +841,9 @@ public class PopupNotificationActivity extends Activity implements kr7 {
             String M0 = ue6.M0(2131689472, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.S = M0;
-            hdVar.U = ue6.M0(2131747028, null);
-            alertDialog$Builder.g(ue6.M0(2131747017, null), new s38(this, (byte) 12));
-            alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+            hdVar.U = ue6.M0(2131747025, null);
+            alertDialog$Builder.g(ue6.M0(2131747014, null), new s38(this, (byte) 12));
+            alertDialog$Builder.j(ue6.M0(2131747545, null), null);
             alertDialog$Builder.o();
         }
     }
@@ -960,10 +960,10 @@ public class PopupNotificationActivity extends Activity implements kr7 {
             if (user2 != null) {
                 long j2 = user2.id;
                 if (j2 == 489000) {
-                    this.e.setText(ue6.M0(2131743261, null));
+                    this.e.setText(ue6.M0(2131743258, null));
                     return;
                 } else if (j2 == 777000) {
-                    this.e.setText(ue6.M0(2131745279, null));
+                    this.e.setText(ue6.M0(2131745276, null));
                     return;
                 }
             }

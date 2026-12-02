@@ -71,7 +71,7 @@ public final class ws8 extends TextView {
                 }
                 super.onDraw(canvas);
                 if (ppcVar.P) {
-                    canvas.drawText(ue6.M0(2131742882, null), getWidth() / 2, (int) ((getHeight() / 2) - ((ws8Var.getPaint().ascent() + ws8Var.getPaint().descent()) / 2.0f)), ws8Var.getPaint());
+                    canvas.drawText(ue6.M0(2131742879, null), getWidth() / 2, (int) ((getHeight() / 2) - ((ws8Var.getPaint().ascent() + ws8Var.getPaint().descent()) / 2.0f)), ws8Var.getPaint());
                     return;
                 }
                 return;

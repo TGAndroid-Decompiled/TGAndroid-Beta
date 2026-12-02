@@ -82,7 +82,7 @@ public final class l36 implements Runnable {
                         return;
                     }
                 }
-                launchActivity.F0(ij.E(launchActivity, ue6.M0(2131751411, null), ue6.M0(2131748641, null)));
+                launchActivity.F0(ij.E(launchActivity, ue6.M0(2131751411, null), ue6.M0(2131748638, null)));
                 return;
             default:
                 int[] iArr = (int[]) obj;

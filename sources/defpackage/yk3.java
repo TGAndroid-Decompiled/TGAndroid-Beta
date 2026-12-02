@@ -859,12 +859,12 @@ public class yk3 extends e implements kr7, cn4, y94, km6 {
         }
         int[] iArr = {i, i2};
         if (z) {
-            str = ue6.M0(2131748428, null);
+            str = ue6.M0(2131748425, null);
         } else {
             str = null;
         }
         if (wja.m1) {
-            i3 = 2131746963;
+            i3 = 2131746960;
         } else {
             i3 = 2131749070;
         }
@@ -1046,7 +1046,7 @@ public class yk3 extends e implements kr7, cn4, y94, km6 {
             return;
         }
         xr4Var.setImageResource(2131231112);
-        this.u0.setContentDescription(ue6.M0(2131748016, null));
+        this.u0.setContentDescription(ue6.M0(2131748013, null));
     }
 
     @Override
@@ -1139,7 +1139,7 @@ public class yk3 extends e implements kr7, cn4, y94, km6 {
             if (z3()) {
                 i = 2131754447;
             } else {
-                i = 2131745180;
+                i = 2131745177;
             }
             gj3Var2.setOverrideHint(ue6.M0(i, null));
             R2();
@@ -1190,7 +1190,7 @@ public class yk3 extends e implements kr7, cn4, y94, km6 {
                         } else if (I instanceof TLRPC.User) {
                             TLRPC.User user = (TLRPC.User) I;
                             if (user.id == getUserConfig().n) {
-                                hdVar.U = ue6.a0("ClearSearchSingleChatAlertText", null, 2131752010, ue6.M0(2131745619, null));
+                                hdVar.U = ue6.a0("ClearSearchSingleChatAlertText", null, 2131752010, ue6.M0(2131745616, null));
                             } else {
                                 hdVar.U = ue6.a0("ClearSearchSingleUserAlertText", null, 2131752008, pw2.m(0, user.first_name, user.last_name));
                             }
@@ -1385,7 +1385,7 @@ public class yk3 extends e implements kr7, cn4, y94, km6 {
                     sb.append(", ");
                 }
                 if (longValue == getUserConfig().e()) {
-                    sb.append(ue6.M0(2131745619, null));
+                    sb.append(ue6.M0(2131745616, null));
                 } else {
                     int size2 = arrayList.size();
                     int i2 = this.currentAccount;
@@ -1397,7 +1397,7 @@ public class yk3 extends e implements kr7, cn4, y94, km6 {
                     sb.append(r);
                 }
             }
-            return ue6.a0(null, null, 2131745157, sb.toString());
+            return ue6.a0(null, null, 2131745154, sb.toString());
         }
         return ue6.G(arrayList.size(), "ShareSendToMany", new Object[0]);
     }
@@ -1997,7 +1997,7 @@ public class yk3 extends e implements kr7, cn4, y94, km6 {
         if ((this.U0 <= 1 && ((gj3Var = this.D1) == null || gj3Var.getVisibility() != 0 || TextUtils.isEmpty(this.D1.getFieldText()))) || !bh3.y(j) || (M0 = getMessagesController().M0(Long.valueOf(-j))) == null || ae2.N(M0) || !M0.slowmode_enabled) {
             return true;
         }
-        ij.r0(this, ue6.M0(2131745028, null), ue6.M0(2131745020, null), null);
+        ij.r0(this, ue6.M0(2131745025, null), ue6.M0(2131745017, null), null);
         return false;
     }
 
@@ -2124,18 +2124,18 @@ public class yk3 extends e implements kr7, cn4, y94, km6 {
                         }
                     }
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                    String M03 = ue6.M0(2131745314, null);
+                    String M03 = ue6.M0(2131745311, null);
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.S = M03;
                     int i3 = this.V0;
                     if (i3 == 3) {
-                        hdVar.U = ue6.M0(2131743734, null);
+                        hdVar.U = ue6.M0(2131743731, null);
                     } else if (i3 == 2) {
-                        hdVar.U = ue6.M0(2131746304, null);
+                        hdVar.U = ue6.M0(2131746301, null);
                     } else {
                         hdVar.U = ue6.M0(2131752406, null);
                     }
-                    alertDialog$Builder.g(ue6.M0(2131747548, null), null);
+                    alertDialog$Builder.g(ue6.M0(2131747545, null), null);
                     showDialog(hdVar);
                     return false;
                 }
@@ -2143,18 +2143,18 @@ public class yk3 extends e implements kr7, cn4, y94, km6 {
             } else if (bh3.B(j)) {
                 if (this.V0 != 0 || this.W0) {
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-                    String M04 = ue6.M0(2131745314, null);
+                    String M04 = ue6.M0(2131745311, null);
                     hd hdVar2 = alertDialog$Builder2.a;
                     hdVar2.S = M04;
                     int i4 = this.V0;
                     if (i4 == 3) {
-                        hdVar2.U = ue6.M0(2131743733, null);
+                        hdVar2.U = ue6.M0(2131743730, null);
                     } else if (i4 != 0) {
-                        hdVar2.U = ue6.M0(2131746893, null);
+                        hdVar2.U = ue6.M0(2131746890, null);
                     } else {
                         hdVar2.U = ue6.M0(2131748850, null);
                     }
-                    alertDialog$Builder2.g(ue6.M0(2131747548, null), null);
+                    alertDialog$Builder2.g(ue6.M0(2131747545, null), null);
                     showDialog(hdVar2);
                     return false;
                 }
@@ -2196,7 +2196,7 @@ public class yk3 extends e implements kr7, cn4, y94, km6 {
     public final void L3() {
         o21 o21Var = new o21(getParentActivity(), this.resourceProvider);
         o21Var.h(2131624009, new String[0]);
-        o21Var.b.setText(ue6.M0(2131742359, null));
+        o21Var.b.setText(ue6.M0(2131742356, null));
         h31.g(this, o21Var, 2750).j();
         try {
             this.fragmentView.performHapticFeedback(3, 2);
@@ -2378,7 +2378,7 @@ public class yk3 extends e implements kr7, cn4, y94, km6 {
             hdVar.S = M0;
             hdVar.U = ue6.a0(null, null, 2131754164, "\"" + rgc.r(user) + "\"");
             alertDialog$Builder.g(ue6.M0(2131752562, null), null);
-            alertDialog$Builder.j(ue6.M0(2131746038, null), new r82(this, (TLRPC.User) obj, (byte) 24));
+            alertDialog$Builder.j(ue6.M0(2131746035, null), new r82(this, (TLRPC.User) obj, (byte) 24));
             alertDialog$Builder.c(-1);
             alertDialog$Builder.o();
         }
@@ -3215,9 +3215,9 @@ public class yk3 extends e implements kr7, cn4, y94, km6 {
     public final void Z2() {
         int i;
         if (t3() > 0.5f) {
-            i = 2131745424;
+            i = 2131745421;
         } else {
-            i = 2131745531;
+            i = 2131745528;
         }
         String M0 = ue6.M0(i, null);
         this.Y.r.setContentDescription(M0);
@@ -3999,7 +3999,7 @@ public class yk3 extends e implements kr7, cn4, y94, km6 {
         this.p1 = h.e(108, 2131232301, ue6.M0(2131751410, null));
         this.q1 = h.e(109, 2131232054, ue6.M0(2131750769, null));
         this.r1 = h.e(110, 2131232337, ue6.M0(2131750667, null));
-        this.u1 = h.e(101, 2131232223, ue6.M0(2131748427, null));
+        this.u1 = h.e(101, 2131232223, ue6.M0(2131748424, null));
         this.t1 = h.e(103, 2131232100, ue6.M0(2131752046, null));
         this.v1 = h.e(106, 2131232075, ue6.M0(2131753677, null));
         this.n1.setOnLongClickListener(new gi3(this, (byte) 1));
@@ -4069,9 +4069,9 @@ public class yk3 extends e implements kr7, cn4, y94, km6 {
             str = "";
         }
         if (getMessagesController().M3()) {
-            K = p31.b0(this).Q(2131624213, 36, gl.T2(ue6.a0(null, null, 2131743405, str)));
+            K = p31.b0(this).Q(2131624213, 36, gl.T2(ue6.a0(null, null, 2131743402, str)));
         } else {
-            K = p31.b0(this).K(2131624213, gl.T2(ue6.a0(null, null, 2131743405, str)), ue6.M0(2131743404, null), new hi3(this, (byte) 3));
+            K = p31.b0(this).K(2131624213, gl.T2(ue6.a0(null, null, 2131743402, str)), ue6.M0(2131743401, null), new hi3(this, (byte) 3));
         }
         K.j();
     }
@@ -4157,23 +4157,23 @@ public class yk3 extends e implements kr7, cn4, y94, km6 {
                         if (bh3.B(j)) {
                             TLRPC.User X1 = getMessagesController().X1(Long.valueOf(getMessagesController().a1(Integer.valueOf((int) (4294967295L & j))).user_id));
                             if (X1 != null) {
-                                M0 = ue6.M0(2131745314, null);
+                                M0 = ue6.M0(2131745311, null);
                                 b0 = ue6.b0(this.h2, rgc.r(X1));
-                                M02 = ue6.M0(2131745358, null);
+                                M02 = ue6.M0(2131745355, null);
                             } else {
                                 return;
                             }
                         } else if (bh3.D(j)) {
                             if (j == getUserConfig().e()) {
-                                M0 = ue6.M0(2131745314, null);
-                                b0 = ue6.b0(this.i2, ue6.M0(2131745619, null));
-                                M02 = ue6.M0(2131745358, null);
+                                M0 = ue6.M0(2131745311, null);
+                                b0 = ue6.b0(this.i2, ue6.M0(2131745616, null));
+                                M02 = ue6.M0(2131745355, null);
                             } else {
                                 TLRPC.User X12 = getMessagesController().X1(Long.valueOf(j));
                                 if (X12 != null && this.h2 != null) {
-                                    M0 = ue6.M0(2131745314, null);
+                                    M0 = ue6.M0(2131745311, null);
                                     b0 = ue6.b0(this.h2, rgc.r(X12));
-                                    M02 = ue6.M0(2131745358, null);
+                                    M02 = ue6.M0(2131745355, null);
                                 } else {
                                     return;
                                 }
@@ -4190,9 +4190,9 @@ public class yk3 extends e implements kr7, cn4, y94, km6 {
                                     b0 = ue6.b0(this.j2, str);
                                     M02 = ue6.M0(2131754479, null);
                                 } else {
-                                    M0 = ue6.M0(2131745314, null);
+                                    M0 = ue6.M0(2131745311, null);
                                     b0 = ue6.b0(this.i2, str);
-                                    M02 = ue6.M0(2131745358, null);
+                                    M02 = ue6.M0(2131745355, null);
                                 }
                             } else {
                                 return;
@@ -4228,7 +4228,7 @@ public class yk3 extends e implements kr7, cn4, y94, km6 {
                     hd hdVar2 = alertDialog$Builder2.a;
                     hdVar2.S = a0;
                     hdVar2.U = TextUtils.concat(gl.T2(ue6.a0(null, null, 2131754060, rgc.k(X13, true), rgc.k(X14, true))));
-                    alertDialog$Builder2.j(ue6.a0("Send", null, 2131745358, new Object[0]), new ku2(xf2Var, (byte) 23));
+                    alertDialog$Builder2.j(ue6.a0("Send", null, 2131745355, new Object[0]), new ku2(xf2Var, (byte) 23));
                     alertDialog$Builder2.g(ue6.a0("Cancel", null, 2131752562, new Object[0]), new ew9((byte) 27));
                     showDialog(hdVar2);
                     return;
@@ -5313,10 +5313,10 @@ public class yk3 extends e implements kr7, cn4, y94, km6 {
                         int i5 = etb.L5;
                         alertDialog$Builder.l(2131624118, 72, yk3Var.getThemedColor(i5), null);
                         alertDialog$Builder.m(i5, yk3Var.getResourceProvider());
-                        String M0 = ue6.M0(2131747015, null);
+                        String M0 = ue6.M0(2131747012, null);
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.U = M0;
-                        alertDialog$Builder.j(ue6.M0(2131747017, null), new di3(yk3Var, (byte) 8));
+                        alertDialog$Builder.j(ue6.M0(2131747014, null), new di3(yk3Var, (byte) 8));
                         alertDialog$Builder.g(ue6.M0(2131751729, null), new jb3((byte) 17));
                         yk3Var.showDialog(hdVar);
                     }
@@ -5330,10 +5330,10 @@ public class yk3 extends e implements kr7, cn4, y94, km6 {
                         int i6 = etb.L5;
                         alertDialog$Builder2.l(2131624118, 72, yk3Var.getThemedColor(i6), null);
                         alertDialog$Builder2.m(i6, yk3Var.getResourceProvider());
-                        String M02 = ue6.M0(2131747031, null);
+                        String M02 = ue6.M0(2131747028, null);
                         hd hdVar2 = alertDialog$Builder2.a;
                         hdVar2.U = M02;
-                        alertDialog$Builder2.j(ue6.M0(2131747017, null), new di3(yk3Var, (byte) 9));
+                        alertDialog$Builder2.j(ue6.M0(2131747014, null), new di3(yk3Var, (byte) 9));
                         alertDialog$Builder2.g(ue6.M0(2131751729, null), new jb3((byte) 18));
                         yk3Var.showDialog(hdVar2);
                     }
@@ -5469,7 +5469,7 @@ public class yk3 extends e implements kr7, cn4, y94, km6 {
     public final void p4(TLObject tLObject, TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLRPC.TL_error tL_error) {
         String str;
         if (tLObject instanceof TLRPC.TL_boolTrue) {
-            h31 I = p31.b0(this).I(2131624034, ue6.M0(2131746575, null), ue6.M0(2131746574, null));
+            h31 I = p31.b0(this).I(2131624034, ue6.M0(2131746572, null), ue6.M0(2131746571, null));
             I.j = 5000;
             I.j();
             return;
@@ -5487,17 +5487,17 @@ public class yk3 extends e implements kr7, cn4, y94, km6 {
         if (tL_error != null && (str = tL_error.text) != null && str.startsWith("FLOOD_WAIT_")) {
             if (getParentActivity() != null) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.resourceProvider, getParentActivity());
-                String M0 = ue6.M0(2131746571, null);
+                String M0 = ue6.M0(2131746568, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                hdVar.U = ue6.M0(2131746572, null);
-                alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                hdVar.U = ue6.M0(2131746569, null);
+                alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                 showDialog(hdVar);
                 return;
             }
             return;
         }
-        et2.u(null, 2131743524, p31.b0(this), 2131624012, 36);
+        et2.u(null, 2131743521, p31.b0(this), 2131624012, 36);
     }
 
     public final void p5(boolean r30) {
@@ -5583,7 +5583,7 @@ public class yk3 extends e implements kr7, cn4, y94, km6 {
     public final void r4() {
         fg7.s1(this.currentAccount).v4(0L, "BIRTHDAY_SETUP");
         q5();
-        h31 K = p31.b0(this).K(2131623982, ue6.M0(2131753699, null), ue6.M0(2131745213, null), new wh3(this, (byte) 4));
+        h31 K = p31.b0(this).K(2131623982, ue6.M0(2131753699, null), ue6.M0(2131745210, null), new wh3(this, (byte) 4));
         K.j = 5000;
         K.j();
     }
@@ -5923,12 +5923,12 @@ public class yk3 extends e implements kr7, cn4, y94, km6 {
                 a8 a8Var = this.p0;
                 if (z5) {
                     if (z4) {
-                        i = 2131748354;
+                        i = 2131748351;
                     } else {
-                        i = 2131748353;
+                        i = 2131748350;
                     }
                 } else {
-                    i = 2131748352;
+                    i = 2131748349;
                 }
                 a8Var.setSubtext(ue6.M0(i, null));
                 this.o0.b(z5, z4, z);
@@ -6064,7 +6064,7 @@ public class yk3 extends e implements kr7, cn4, y94, km6 {
                 if (this.T0 == 3 && this.h2 == null) {
                     i = 2131750527;
                 } else {
-                    i = 2131745387;
+                    i = 2131745384;
                 }
                 String M0 = ue6.M0(i, null);
                 boolean z = this.W3;
@@ -6089,7 +6089,7 @@ public class yk3 extends e implements kr7, cn4, y94, km6 {
                     this.D1.setTag(1);
                     if (!this.c4 && (rjaVar = this.I2) != null) {
                         this.c4 = true;
-                        String M02 = ue6.M0(2131745147, null);
+                        String M02 = ue6.M0(2131745144, null);
                         rjaVar.j();
                         rjaVar.G = M02;
                         ((era) rjaVar.a[0].f).l(M02, false);

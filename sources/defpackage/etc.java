@@ -195,10 +195,10 @@ public final class etc extends View {
         LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{-603979776, -1073741824, Integer.MIN_VALUE, 939524096, 201326592, 0}, new float[]{0.0f, 0.18f, 0.42f, 0.66f, 0.86f, 1.0f}, Shader.TileMode.CLAMP);
         this.E = linearGradient;
         this.F = new Matrix();
-        String M0 = ue6.M0(2131744957, null);
+        String M0 = ue6.M0(2131744954, null);
         this.L = M0;
         this.M = M0;
-        this.N = ue6.M0(2131744976, null);
+        this.N = ue6.M0(2131744973, null);
         this.R = new RectF();
         this.S = new RectF();
         this.T = new RectF();
@@ -251,7 +251,7 @@ public final class etc extends View {
         this.G = context.getResources().getDrawable(2131232124).mutate();
         this.H = m00.e(context, 2131232714);
         this.I = ue6.M0(2131751292, null);
-        this.J = ue6.M0(2131744931, null);
+        this.J = ue6.M0(2131744928, null);
         setVisibility(8);
     }
 

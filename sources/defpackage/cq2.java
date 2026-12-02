@@ -105,7 +105,7 @@ public final class cq2 implements vhc {
                 if (tL_storyAlbum == null) {
                     p31 Y = p31.Y();
                     if (Y != null) {
-                        et2.u(null, 2131744377, Y, 2131624233, 36);
+                        et2.u(null, 2131744374, Y, 2131624233, 36);
                         return;
                     }
                     return;
@@ -194,7 +194,7 @@ public final class cq2 implements vhc {
                 TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
                 if (savedStarGift != null) {
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(k51Var.getText());
-                    spannableStringBuilder.append((CharSequence) " ").append((CharSequence) l51.b(ue6.M0(2131744866, null), new dka(this.b, context, atbVar, savedStarGift, (byte) 4), atbVar, null));
+                    spannableStringBuilder.append((CharSequence) " ").append((CharSequence) l51.b(ue6.M0(2131744863, null), new dka(this.b, context, atbVar, savedStarGift, (byte) 4), atbVar, null));
                     k51Var.setText(spannableStringBuilder);
                     return;
                 }

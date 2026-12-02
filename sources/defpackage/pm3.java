@@ -48,7 +48,7 @@ public final class pm3 implements vm3, kb9 {
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
                 hdVar.U = gl.T2(ue6.a0("ChatHintsDeleteAlert", null, 2131752192, pw2.m(0, X1.first_name, X1.last_name)));
-                alertDialog$Builder.j(ue6.M0(2131744502, null), new u02(hk3Var, longValue, (byte) 2));
+                alertDialog$Builder.j(ue6.M0(2131744499, null), new u02(hk3Var, longValue, (byte) 2));
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 yk3Var.showDialog(hdVar);
                 TextView textView = (TextView) hdVar.c(-1);

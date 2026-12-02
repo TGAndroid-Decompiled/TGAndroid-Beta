@@ -44,9 +44,9 @@ public final class zt1 implements mz1 {
                     TLRPC.UserFull userFull = ov1Var.t8;
                     if (userFull != null && userFull.voice_messages_forbidden) {
                         if (ov1Var.a0.d1) {
-                            i = 2131743239;
+                            i = 2131743236;
                         } else {
-                            i = 2131743162;
+                            i = 2131743159;
                         }
                         kj5Var2.u(gl.T2(ue6.a0(null, null, i, ov1Var.f.first_name)));
                     } else if (!ae2.v(ov1Var.e) && !ae2.s(ov1Var.e)) {
@@ -847,7 +847,7 @@ public final class zt1 implements mz1 {
                 i5++;
             }
             if (z2) {
-                h31 I = p31.b0(ov1Var).I(2131624048, ue6.M0(2131743949, null), ue6.M0(2131743948, null));
+                h31 I = p31.b0(ov1Var).I(2131624048, ue6.M0(2131743946, null), ue6.M0(2131743945, null));
                 w69 w69Var = ((e31) I.e).a;
                 w69Var.setScaleX(1.8f);
                 w69Var.setScaleY(1.8f);

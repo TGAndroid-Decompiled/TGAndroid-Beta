@@ -12,7 +12,7 @@ public final class pd5 extends FrameLayout {
     public boolean c;
     public AnimatorSet d;
     public final od5 e;
-    public final on3 f;
+    public final nn3 f;
     public final float h;
     public final rd5 n;
 
@@ -21,7 +21,7 @@ public final class pd5 extends FrameLayout {
         this.n = rd5Var;
         this.h = f;
         this.e = new od5(this);
-        this.f = new on3((byte) 15);
+        this.f = new nn3((byte) 15);
     }
 
     @Override

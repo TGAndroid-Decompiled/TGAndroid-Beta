@@ -99,7 +99,7 @@ public final class ph8 extends View {
 
     public final void c() {
         this.n = ue6.D0().B.c;
-        StaticLayout staticLayout = new StaticLayout(ue6.M0(2131747546, null).replace("%1$d", "").replace("%2$d", ""), this.c, gl.M(200.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        StaticLayout staticLayout = new StaticLayout(ue6.M0(2131747543, null).replace("%1$d", "").replace("%2$d", ""), this.c, gl.M(200.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
         this.d = staticLayout;
         if (staticLayout.getLineCount() >= 1) {
             this.e = this.d.getLineWidth(0);

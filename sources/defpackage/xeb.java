@@ -137,7 +137,7 @@ public final class xeb {
         }
         ArrayList arrayList2 = this.b;
         if (arrayList2.isEmpty()) {
-            return ue6.M0(2131744177, null);
+            return ue6.M0(2131744174, null);
         }
         TLRPC.InputPrivacyRule inputPrivacyRule3 = (TLRPC.InputPrivacyRule) arrayList2.get(0);
         int i = this.a;
@@ -150,9 +150,9 @@ public final class xeb {
             if ((inputPrivacyRule2 instanceof TLRPC.TL_inputPrivacyValueDisallowUsers) && (size = ((TLRPC.TL_inputPrivacyValueDisallowUsers) inputPrivacyRule2).users.size()) > 0) {
                 return ue6.G(size, "StoryPrivacyEveryoneExclude", new Object[0]);
             }
-            return ue6.M0(2131744189, null);
+            return ue6.M0(2131744186, null);
         } else if (i == 1) {
-            return ue6.M0(2131744196, null);
+            return ue6.M0(2131744193, null);
         } else {
             if (i == 3 && (inputPrivacyRule3 instanceof TLRPC.TL_inputPrivacyValueAllowUsers)) {
                 return ue6.G(((TLRPC.TL_inputPrivacyValueAllowUsers) inputPrivacyRule3).users.size(), "StoryPrivacyContacts", new Object[0]);
@@ -168,20 +168,20 @@ public final class xeb {
                     if (size2 > 0) {
                         return ue6.G(size2, "StoryPrivacyContactsExclude", new Object[0]);
                     }
-                    return ue6.M0(2131744204, null);
+                    return ue6.M0(2131744201, null);
                 }
-                return ue6.M0(2131744204, null);
+                return ue6.M0(2131744201, null);
             } else if (i == 0) {
                 if (inputPrivacyRule3 instanceof TLRPC.TL_inputPrivacyValueAllowUsers) {
                     int size3 = ((TLRPC.TL_inputPrivacyValueAllowUsers) inputPrivacyRule3).users.size();
                     if (size3 <= 0) {
-                        return ue6.M0(2131744177, null);
+                        return ue6.M0(2131744174, null);
                     }
                     return ue6.G(size3, "StoryPrivacyContacts", new Object[0]);
                 }
-                return ue6.M0(2131744177, null);
+                return ue6.M0(2131744174, null);
             } else {
-                return ue6.M0(2131744177, null);
+                return ue6.M0(2131744174, null);
             }
         }
     }

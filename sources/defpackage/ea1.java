@@ -135,10 +135,10 @@ public final class ea1 extends FrameLayout {
         int callState = sharedInstance.getCallState();
         TextView textView2 = this.d;
         if (callState == 5) {
-            textView2.setText(ue6.M0(2131742895, null));
+            textView2.setText(ue6.M0(2131742892, null));
             textView2.setVisibility(0);
         } else if (callState != 3) {
-            textView2.setText(ue6.M0(2131743061, null));
+            textView2.setText(ue6.M0(2131743058, null));
             textView2.setVisibility(0);
         } else {
             textView2.setVisibility(8);

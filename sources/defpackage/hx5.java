@@ -219,7 +219,7 @@ public final class hx5 {
             int i = etb.E8;
             a8Var.c(i, etb.F8);
             a8Var.h(0.12f, i);
-            a8Var.j(ue6.M0(2131744432, null), 2131231772, null);
+            a8Var.j(ue6.M0(2131744429, null), 2131231772, null);
             a8Var.setOnClickListener(new im3(runnable, (byte) 3));
             linearLayout.addView(a8Var, vxe.o(-1, -2));
         }
@@ -863,11 +863,11 @@ public final class hx5 {
             z = false;
         }
         if (z2) {
-            i2 = 2131743188;
+            i2 = 2131743185;
         } else if (z) {
-            i2 = 2131743202;
+            i2 = 2131743199;
         } else {
-            i2 = 2131743195;
+            i2 = 2131743192;
         }
         n(b2, ue6.M0(i2, null), runnable);
     }

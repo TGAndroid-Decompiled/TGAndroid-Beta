@@ -26,17 +26,17 @@ public final class na2 extends d6 {
                 if (wa2Var.W && !TextUtils.isEmpty(K)) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wa2Var.getResourceProvider(), this.a);
                     if (wa2Var.b0) {
-                        i2 = 2131748448;
+                        i2 = 2131748445;
                     } else {
-                        i2 = 2131748446;
+                        i2 = 2131748443;
                     }
                     String M0 = ue6.M0(i2, null);
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.S = M0;
                     if (wa2Var.b0) {
-                        i3 = 2131748449;
+                        i3 = 2131748446;
                     } else {
-                        i3 = 2131748447;
+                        i3 = 2131748444;
                     }
                     hdVar.U = gl.T2(ue6.a0(null, null, i3, rw6.p(wa2Var.getMessagesController().N2, "/", K, new StringBuilder())));
                     alertDialog$Builder.j(ue6.M0(2131751728, null), new fe1(this, (byte) 22));

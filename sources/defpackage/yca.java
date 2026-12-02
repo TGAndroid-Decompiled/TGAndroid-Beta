@@ -88,9 +88,9 @@ public abstract class yca extends m8 {
                     int themedColor = t21Var.getThemedColor(etb.yj);
                     t21Var.c = themedColor;
                     ne0Var.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.SRC_IN));
-                    t21Var.b.setText(gl.T2(ue6.M0(2131745373, null)));
+                    t21Var.b.setText(gl.T2(ue6.M0(2131745370, null)));
                     f31 f31Var = new f31(mv1Var, context, true);
-                    f31Var.e(ue6.M0(2131745372, null));
+                    f31Var.e(ue6.M0(2131745369, null));
                     f31Var.b = vbaVar2;
                     t21Var.setButton(f31Var);
                     h31 f = h31.f(vcaVar, t21Var, 1500);

@@ -95,16 +95,16 @@ public abstract class i47 implements v37 {
             this.n = a8bVar;
             boolean z = this.a;
             if (z) {
-                i = 2131747867;
+                i = 2131747864;
             } else {
-                i = 2131747916;
+                i = 2131747913;
             }
             a8bVar.d.setText(ue6.M0(i, null));
             t96 t96Var = this.n.e;
             if (z) {
-                i2 = 2131747866;
+                i2 = 2131747863;
             } else {
-                i2 = 2131747915;
+                i2 = 2131747912;
             }
             t96Var.setText(ue6.M0(i2, null));
             this.n.setAnimateLayoutChange(true);
@@ -137,8 +137,8 @@ public abstract class i47 implements v37 {
             if (this.B) {
                 cub.h(etb.d6, eVar.getResourceProvider(), a8bVar);
             }
-            this.o.d.setText(ue6.M0(2131747888, null));
-            this.o.e.setText(ue6.M0(2131745525, null));
+            this.o.d.setText(ue6.M0(2131747885, null));
+            this.o.e.setText(ue6.M0(2131745522, null));
             this.o.setAnimateLayoutChange(true);
             this.o.setVisibility(8);
         }

@@ -59,7 +59,7 @@ public final class by3 extends FrameLayout implements xsb {
         l7Var.setLines(1);
         l7Var.setSingleLine(true);
         l7Var.setImeOptions(268435459);
-        l7Var.setHint(ue6.M0(2131745554, null));
+        l7Var.setHint(ue6.M0(2131745551, null));
         int i3 = etb.Di;
         cub.l(l7Var, 30, i3, atbVar);
         cub.l(l7Var, 36, i3, atbVar);

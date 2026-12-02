@@ -470,9 +470,9 @@ public class g92 extends FrameLayout implements y94, kr7, xsb {
                 sy9Var.b(etb.v0(i2, this.e0));
                 this.h.j(sy9Var);
                 if (i == 2) {
-                    i3 = 2131744990;
+                    i3 = 2131744987;
                 } else {
-                    i3 = 2131745580;
+                    i3 = 2131745577;
                 }
                 this.r0 = ue6.M0(i3, null);
                 this.o0 = true;
@@ -521,7 +521,7 @@ public class g92 extends FrameLayout implements y94, kr7, xsb {
         bt1Var.setLeftDrawable(drawable);
         if (!this.o0 && !this.p0) {
             if (drawable2 != null) {
-                this.r0 = ue6.M0(2131747618, null);
+                this.r0 = ue6.M0(2131747615, null);
             } else {
                 this.r0 = null;
             }
@@ -568,11 +568,11 @@ public class g92 extends FrameLayout implements y94, kr7, xsb {
         String str;
         int i = this.W;
         if (i == 2) {
-            str = ue6.M0(2131742854, null);
+            str = ue6.M0(2131742851, null);
         } else if (i == 1) {
             str = ue6.M0(2131751766, null);
         } else if (i == 5) {
-            str = ue6.M0(2131743455, null);
+            str = ue6.M0(2131743452, null);
         } else if (i == 4) {
             str = ue6.M0(2131751764, null);
         } else {
@@ -824,7 +824,7 @@ public class g92 extends FrameLayout implements y94, kr7, xsb {
                             if (i6 > 0) {
                                 G = ue6.G(i6, "messages", Integer.valueOf(i6));
                             } else {
-                                G = ue6.a0(null, null, 2131743657, qq4.j(i10, chat, false));
+                                G = ue6.a0(null, null, 2131743654, qq4.j(i10, chat, false));
                             }
                         }
                         charSequence = G;
@@ -867,7 +867,7 @@ public class g92 extends FrameLayout implements y94, kr7, xsb {
                             } else {
                                 Object[] objArr2 = new Object[i3];
                                 objArr2[0] = chat.title;
-                                G = ue6.a0(null, null, 2131743657, objArr2);
+                                G = ue6.a0(null, null, 2131743654, objArr2);
                             }
                         } else if (chat != null) {
                             TLRPC.ChatFull chatFull = ov1Var.s8;
@@ -898,13 +898,13 @@ public class g92 extends FrameLayout implements y94, kr7, xsb {
                                     }
                                 } else if (chat.megagroup) {
                                     if (chatFull == null) {
-                                        G = ue6.M0(2131748525, null).toLowerCase();
+                                        G = ue6.M0(2131748522, null).toLowerCase();
                                     } else if (chat.has_geo) {
-                                        G = ue6.M0(2131748388, null).toLowerCase();
+                                        G = ue6.M0(2131748385, null).toLowerCase();
                                     } else if (ae2.t0(chat)) {
-                                        G = ue6.M0(2131748384, null).toLowerCase();
+                                        G = ue6.M0(2131748381, null).toLowerCase();
                                     } else {
-                                        G = ue6.M0(2131748387, null).toLowerCase();
+                                        G = ue6.M0(2131748384, null).toLowerCase();
                                     }
                                 } else if (ae2.t0(chat)) {
                                     G = ue6.M0(2131752280, null).toLowerCase();
@@ -912,9 +912,9 @@ public class g92 extends FrameLayout implements y94, kr7, xsb {
                                     G = ue6.M0(2131752291, null).toLowerCase();
                                 }
                             } else if (ae2.k0(chat)) {
-                                G = ue6.M0(2131742377, null);
+                                G = ue6.M0(2131742374, null);
                             } else if (ae2.l0(chat)) {
-                                G = ue6.M0(2131742383, null);
+                                G = ue6.M0(2131742380, null);
                             } else {
                                 int i16 = chat.participants_count;
                                 if (chatFull != null && (chatParticipants = chatFull.participants) != null) {
@@ -936,12 +936,12 @@ public class g92 extends FrameLayout implements y94, kr7, xsb {
                                     long j2 = i11.id;
                                     if (j2 != 489000) {
                                         if (j2 == dgc.h(i10).e()) {
-                                            charSequence = z5 ? gl.E2(ue6.M0(2131745610, null), false) : ue6.M0(2131752146, null);
+                                            charSequence = z5 ? gl.E2(ue6.M0(2131745607, null), false) : ue6.M0(2131752146, null);
                                         } else {
                                             long j3 = i11.id;
                                             if (j3 != 333000 && j3 != 777000 && j3 != 42777) {
                                                 if (fg7.K2(i11)) {
-                                                    charSequence = ue6.M0(2131743968, null);
+                                                    charSequence = ue6.M0(2131743965, null);
                                                 } else if (i11.bot) {
                                                     int i17 = i11.bot_active_users;
                                                     charSequence = i17 != 0 ? ue6.H(',', "BotUsers", i17) : rgc.e(i11);
@@ -957,7 +957,7 @@ public class g92 extends FrameLayout implements y94, kr7, xsb {
                                                 }
                                             } else {
                                                 z3 = false;
-                                                charSequence = ue6.M0(2131745279, null);
+                                                charSequence = ue6.M0(2131745276, null);
                                             }
                                         }
                                     }
@@ -1083,7 +1083,7 @@ public class g92 extends FrameLayout implements y94, kr7, xsb {
         }
         accessibilityNodeInfo.setContentDescription(sb);
         if (accessibilityNodeInfo.isClickable()) {
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ue6.M0(2131747503, null)));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ue6.M0(2131747500, null)));
         }
     }
 

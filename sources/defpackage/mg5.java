@@ -85,7 +85,7 @@ public final class mg5 extends e implements kr7 {
         this.M = a;
         a.N();
         a.E0 = new b20(this, (byte) 12);
-        this.M.setSearchFieldHint(ue6.M0(2131745554, null));
+        this.M.setSearchFieldHint(ue6.M0(2131745551, null));
         this.e = new kg5(this, context);
         this.f = new lg5(this, context);
         FrameLayout frameLayout = new FrameLayout(context);

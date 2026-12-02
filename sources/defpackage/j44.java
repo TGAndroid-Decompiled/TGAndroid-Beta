@@ -39,7 +39,7 @@ public final class j44 extends FrameLayout {
         this.b = textView;
         textView.setTextSize(1, 20.0f);
         cub.X(textView, etb.c7, atbVar);
-        nm9.p(textView, 1, null, 2131747888);
+        nm9.p(textView, 1, null, 2131747885);
         linearLayout.addView(textView, vxe.r(-2, -2, 17));
         addView(linearLayout, vxe.c(-2.0f, -2));
         gl.U3(textView, false, 2.0f, true, false);

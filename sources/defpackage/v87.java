@@ -149,7 +149,7 @@ public final class v87 extends FrameLayout {
 
     public final void f() {
         b97 b97Var = this.d0;
-        new p31(b97Var, b97Var.G).I(2131624012, ue6.M0(2131746154, null), ue6.M0(2131746153, null)).j();
+        new p31(b97Var, b97Var.G).I(2131624012, ue6.M0(2131746151, null), ue6.M0(2131746150, null)).j();
     }
 
     public final void g(boolean z, boolean z2) {
@@ -528,20 +528,20 @@ public final class v87 extends FrameLayout {
             i87Var.a(M0, z);
         } else if (i == 0) {
             if (d87Var.d != null && d87Var.a.j) {
-                i87Var.b(ue6.M0(2131746599, null), z);
-                i87Var.a(ue6.M0(2131746598, null), z);
+                i87Var.b(ue6.M0(2131746596, null), z);
+                i87Var.a(ue6.M0(2131746595, null), z);
                 return;
             }
-            i87Var.b(ue6.M0(2131748291, null), z);
+            i87Var.b(ue6.M0(2131748288, null), z);
             if (d87Var.a.j) {
-                str = ue6.M0(2131748292, null);
+                str = ue6.M0(2131748289, null);
             } else {
                 str = "";
             }
             i87Var.a(str, z);
         } else if (i == 2) {
-            i87Var.b(ue6.M0(2131748294, null), z);
-            i87Var.a(ue6.M0(2131748295, null), z);
+            i87Var.b(ue6.M0(2131748291, null), z);
+            i87Var.a(ue6.M0(2131748292, null), z);
         }
     }
 

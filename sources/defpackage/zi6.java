@@ -90,7 +90,7 @@ public final class zi6 extends csa {
 
     @Override
     public String getHeaderName() {
-        return ue6.M0(2131748012, "NewPassword");
+        return ue6.M0(2131748009, "NewPassword");
     }
 
     @Override
@@ -154,13 +154,13 @@ public final class zi6 extends csa {
                 cub.X(yj6Var, etb.I6, null);
                 int i4 = this.F;
                 if (i4 == 17) {
-                    i3 = 2131745767;
-                } else if (i4 == 16) {
-                    i3 = 2131745765;
-                } else if (i4 == 3) {
                     i3 = 2131745764;
+                } else if (i4 == 16) {
+                    i3 = 2131745762;
+                } else if (i4 == 3) {
+                    i3 = 2131745761;
                 } else {
-                    i3 = 2131745766;
+                    i3 = 2131745763;
                 }
                 yj6Var.setText(gl.F2(ue6.M0(i3, null), true, gl.M(1.0f), gl.M(1.0f)));
                 return;
@@ -212,16 +212,16 @@ public final class zi6 extends csa {
         TextView textView = this.r;
         if (str2 == null) {
             if (!z2) {
-                i2 = 2131745669;
+                i2 = 2131745666;
             } else {
-                i2 = 2131745677;
+                i2 = 2131745674;
             }
             nm9.q(null, null, i2, new Object[]{str}, textView);
         } else {
             if (!z2) {
-                i = 2131745673;
+                i = 2131745670;
             } else {
-                i = 2131745681;
+                i = 2131745678;
             }
             nm9.q(null, null, i, new Object[]{str, str2}, textView);
         }
@@ -438,18 +438,18 @@ public final class zi6 extends csa {
         TextView textView = this.e;
         if (z) {
             if (!z2) {
-                i2 = 2131745674;
+                i2 = 2131745671;
             } else {
-                i2 = 2131745682;
+                i2 = 2131745679;
             }
             textView.setText(ue6.M0(i2, null));
         } else if (TextUtils.isEmpty(l7Var.getText())) {
             textView.setText("");
         } else {
             if (!z2) {
-                i = 2131745672;
+                i = 2131745669;
             } else {
-                i = 2131745680;
+                i = 2131745677;
             }
             textView.setText(ue6.M0(i, null));
         }

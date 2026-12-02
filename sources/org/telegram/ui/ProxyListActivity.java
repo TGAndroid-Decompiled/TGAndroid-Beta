@@ -62,7 +62,7 @@ public class ProxyListActivity extends org.telegram.ui.ActionBar.e implements kr
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonDrawable(new qd0(false));
-        this.simpleActionBar.setTitle(ue6.M0(2131746318, null));
+        this.simpleActionBar.setTitle(ue6.M0(2131746315, null));
         wn5 wn5Var = this.parentLayout;
         if (wn5Var != null && ((ActionBarLayout) wn5Var).T0) {
             this.simpleActionBar.setOccupyStatusBar(false);
@@ -84,7 +84,7 @@ public class ProxyListActivity extends org.telegram.ui.ActionBar.e implements kr
         this.b.setOnItemClickListener(new aj4(this, (byte) 27));
         this.b.setOnItemLongClickListener(new w19(this));
         rqa A = this.simpleActionBar.A();
-        A.b(1, 2131232371, null, null, gl.M(54.0f), null).setContentDescription(ue6.M0(2131744493, null));
+        A.b(1, 2131232371, null, null, gl.M(54.0f), null).setContentDescription(ue6.M0(2131744490, null));
         A.b(0, 2131232116, null, null, gl.M(54.0f), null).setContentDescription(ue6.M0(2131751555, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new y28(this, context, (byte) 1));
         return this.fragmentView;

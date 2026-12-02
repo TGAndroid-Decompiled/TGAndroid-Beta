@@ -114,14 +114,14 @@ public final class psc implements Runnable {
                             }
                             if (ov1Var != null && ov1Var.M4()) {
                                 if (z) {
-                                    i = 2131745232;
+                                    i = 2131745229;
                                 } else {
-                                    i = 2131745577;
+                                    i = 2131745574;
                                 }
                                 I.b(2131232085, ue6.M0(i, null), new xj1(chatActivityEnterView, qw1Var, (byte) 26), false);
                             }
                             if (!z && (chatActivityEnterView.H0 <= 0 || chatActivityEnterView.c())) {
-                                I.b(2131231515, ue6.M0(2131745301, null), new no1(qw1Var, (byte) 13), false);
+                                I.b(2131231515, ue6.M0(2131745298, null), new no1(qw1Var, (byte) 13), false);
                             }
                             I.b0();
                             chatActivityEnterView.M0.q(I);

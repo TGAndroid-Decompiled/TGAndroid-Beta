@@ -309,7 +309,7 @@ public final class bpa extends FrameLayout implements xsb {
         } else if (str != null) {
             textView.setText(str);
         } else if (!z) {
-            textView.setText(ue6.M0(2131748525, null));
+            textView.setText(ue6.M0(2131748522, null));
         } else {
             textView.setText("");
         }

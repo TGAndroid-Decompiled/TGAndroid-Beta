@@ -59,9 +59,9 @@ public final class y85 implements View.OnClickListener {
                 boolean W = ae2.W(jc5Var.O2);
                 v95 v95Var = jc5Var.T2;
                 if (W) {
-                    v95Var.b(ue6.M0(2131743089, null), true);
+                    v95Var.b(ue6.M0(2131743086, null), true);
                 } else {
-                    v95Var.b(ue6.M0(2131742948, null), true);
+                    v95Var.b(ue6.M0(2131742945, null), true);
                 }
                 Calendar calendar = Calendar.getInstance();
                 boolean g = ij.g(null, null, 0L, 604800L, 3, pu7Var, ta5Var, ua5Var);

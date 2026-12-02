@@ -84,8 +84,8 @@ public final class rna extends tb9 {
                     if (j2 == 2666000) {
                         str2 = ue6.M0(2131754237, null);
                     } else if (j2 == dgc.h(i4).e()) {
-                        str2 = ue6.M0(2131748049, null);
-                        str3 = ue6.M0(2131745619, null);
+                        str2 = ue6.M0(2131748046, null);
+                        str3 = ue6.M0(2131745616, null);
                     } else if (gy9Var.a >= 0) {
                         str2 = rgc.r(fg7.s1(i4).X1(Long.valueOf(gy9Var.a)));
                     } else {
@@ -208,7 +208,7 @@ public final class rna extends tb9 {
                 if (zmaVarArr[i3].F == 11 && arrayList2.isEmpty() && this.e.isEmpty()) {
                     sua suaVar = zmaVarArr[i3].w.d;
                     if (this.y != null && TextUtils.isEmpty(this.x)) {
-                        String M0 = ue6.M0(2131747885, null);
+                        String M0 = ue6.M0(2131747882, null);
                         o99 o99Var = this.y;
                         Paint.FontMetricsInt fontMetricsInt = zmaVarArr[i3].w.d.getPaint().getFontMetricsInt();
                         if (!TextUtils.isEmpty(o99Var.f)) {
@@ -220,7 +220,7 @@ public final class rna extends tb9 {
                         }
                         a0 = gl.H2(M0, charSequence, "%s");
                     } else {
-                        a0 = ue6.a0(null, null, 2131747887, this.x);
+                        a0 = ue6.a0(null, null, 2131747884, this.x);
                     }
                     suaVar.setText(a0);
                     zmaVarArr[i3].w.f.setVisibility(8);

@@ -53,7 +53,7 @@ public final class h32 extends x12 {
             this.d.h2.getTitleTextView().setBuildFullLayout(true);
         } catch (Exception unused) {
         }
-        setHeaderTitle(ue6.M0(2131745381, null));
+        setHeaderTitle(ue6.M0(2131745378, null));
         this.L.g1(0, 0);
     }
 

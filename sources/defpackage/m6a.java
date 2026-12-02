@@ -287,7 +287,7 @@ public final class m6a extends zy0 implements kr7, qr3, y94 {
         ps4Var.updateColors();
         ps4Var.setPadding(gl.M(4.0f), gl.M(4.0f), gl.M(4.0f), gl.M(4.0f));
         ps4Var.r.addTextChangedListener(new uk6(this, (byte) 11));
-        ps4Var.r.setHint(ue6.M0(2131745554, null));
+        ps4Var.r.setHint(ue6.M0(2131745551, null));
         frameLayout.addView(i22Var, vxe.g());
         frameLayout.addView(ps4Var, vxe.d(-1, 48.0f, 51, 0.0f, 8.0f, 0.0f, 4.0f));
         ps4Var.setupBlurredBackground(wl0Var.c(ps4Var, izd.n(d73Var), false));
@@ -434,7 +434,7 @@ public final class m6a extends zy0 implements kr7, qr3, y94 {
 
     @Override
     public final CharSequence E0() {
-        return ue6.M0(2131744252, null);
+        return ue6.M0(2131744249, null);
     }
 
     @Override
@@ -518,7 +518,7 @@ public final class m6a extends zy0 implements kr7, qr3, y94 {
                     i2 += gl.M(56.0f) * 3;
                 }
                 if (z3 && !z2) {
-                    hdc c = hdc.c(i, 2131230874, ue6.M0(2131745057, null));
+                    hdc c = hdc.c(i, 2131230874, ue6.M0(2131745054, null));
                     c.r = true;
                     arrayList.add(c);
                     i2 += gl.M(50.0f);

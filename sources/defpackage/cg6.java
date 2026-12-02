@@ -69,7 +69,7 @@ public abstract class cg6 extends zg0 {
             }
             eg6Var.a(H, i2, z, false);
         } else if (i3 == 1) {
-            ((m85) view).setText(ue6.M0(2131748498, null));
+            ((m85) view).setText(ue6.M0(2131748495, null));
         }
     }
 

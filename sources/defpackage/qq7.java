@@ -56,7 +56,7 @@ public final class qq7 {
             }
         }
         kdcVar.a();
-        p31.b0(this.a).i(ue6.M0(2131743837, null)).j();
+        p31.b0(this.a).i(ue6.M0(2131743834, null)).j();
     }
 
     public final boolean c(z77 z77Var, CharacterStyle characterStyle) {
@@ -289,9 +289,9 @@ public final class qq7 {
             String A = ue6.A(tL_messageEntityFormattedDate, System.currentTimeMillis(), Locale.getDefault(), true);
             hx5 L = hx5.L(hq7Var, t96Var);
             gz9 e2 = e(L);
-            L.b(2131232111, ue6.M0(2131746049, null), new nq7(this, e2, A, (byte) 3), false);
-            L.b(2131232085, ue6.M0(2131746050, null), new jc7((Object) this, (Object) L, (Object) z77Var, A, (TLObject) tL_messageEntityFormattedDate, (Object) e2, (byte) 22), false);
-            L.b(2131232270, ue6.M0(2131746048, null), new bn1(this, L, e, tL_messageEntityFormattedDate, arrayList2, e2, (byte) 3), false);
+            L.b(2131232111, ue6.M0(2131746046, null), new nq7(this, e2, A, (byte) 3), false);
+            L.b(2131232085, ue6.M0(2131746047, null), new jc7((Object) this, (Object) L, (Object) z77Var, A, (TLObject) tL_messageEntityFormattedDate, (Object) e2, (byte) 22), false);
+            L.b(2131232270, ue6.M0(2131746045, null), new bn1(this, L, e, tL_messageEntityFormattedDate, arrayList2, e2, (byte) 3), false);
             SpannableString spannableString = new SpannableString(A);
             spannableString.setSpan(characterStyle, 0, spannableString.length(), 33);
             h(e2, L, t96Var, characterStyle, spannableString);
@@ -346,9 +346,9 @@ public final class qq7 {
                 i3 = 2131232273;
             }
             if (z && !z2) {
-                i4 = 2131747508;
+                i4 = 2131747505;
             } else {
-                i4 = 2131747534;
+                i4 = 2131747531;
             }
             String M0 = ue6.M0(i4, null);
             boolean z4 = z2;
@@ -370,7 +370,7 @@ public final class qq7 {
             i = 2131232273;
         }
         if ((z3 && !z2) || startsWith) {
-            L.b(i, ue6.M0(2131747510, null), new Runnable(this) {
+            L.b(i, ue6.M0(2131747507, null), new Runnable(this) {
                 public final qq7 b;
 
                 {
@@ -411,7 +411,7 @@ public final class qq7 {
                 }
             }, false);
         } else if (!startsWith && !z2 && !g && !T2) {
-            L.b(2131231932, ue6.M0(2131747508, null), new Runnable(this) {
+            L.b(2131231932, ue6.M0(2131747505, null), new Runnable(this) {
                 public final qq7 b;
 
                 {
@@ -463,7 +463,7 @@ public final class qq7 {
         L.b(2131232111, ue6.M0(i2, null), new pa1(this, startsWith, str, z5, (byte) 4), false);
         if (T2 && !z5 && !startsWith && !str.startsWith("tg:") && (hq7Var.getFragmentView() instanceof FrameLayout)) {
             spannableString = null;
-            L.b(2131232524, ue6.M0(2131742489, null), new lq7(this, str, (byte) 7), false);
+            L.b(2131232524, ue6.M0(2131742486, null), new lq7(this, str, (byte) 7), false);
         } else {
             spannableString = null;
         }

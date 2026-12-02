@@ -38,7 +38,7 @@ public final class j14 extends e24 {
         nv6 d0 = nv6.d0(i6);
         ArrayList arrayList = w34Var.e1;
         arrayList.add(i5, (TLRPC.TL_messages_stickerSet) arrayList.remove(i4));
-        Collections.sort(d0.t0(0), new vz0(this, (byte) 3));
+        Collections.sort(d0.t0(0), new vz0(this, (byte) 4));
         ArrayList arrayList2 = w34Var.F2;
         if (arrayList2 != null) {
             arrayList2.clear();

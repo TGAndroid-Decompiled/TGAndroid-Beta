@@ -124,8 +124,8 @@ public final class cz4 extends yx0 {
             zk5 zk5Var = new zk5(context, atbVar);
             this.l1 = zk5Var;
             ArrayList arrayList = new ArrayList();
-            arrayList.add(ue6.M0(2131744020, null));
-            arrayList.add(ue6.M0(2131744019, null));
+            arrayList.add(ue6.M0(2131744017, null));
+            arrayList.add(ue6.M0(2131744016, null));
             zk5Var.b(arrayList, new nf1(this, (byte) 2));
             i3.addView(zk5Var, vxe.k(16.0f, 0.0f, 16.0f, 14.0f, -1, -2));
         } else {

@@ -591,7 +591,7 @@ public final class uk6 implements TextWatcher {
                 if (!cwbVar.I) {
                     if (cwbVar.a.length() > 0) {
                         String str14 = "https://" + cwbVar.getMessagesController().N2 + "/addtheme/" + ((Object) cwbVar.a.getText());
-                        String a0 = ue6.a0("ThemeHelpLink", null, 2131743824, str14);
+                        String a0 = ue6.a0("ThemeHelpLink", null, 2131743821, str14);
                         int indexOf3 = a0.indexOf(str14);
                         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(a0);
                         if (indexOf3 >= 0) {
@@ -686,7 +686,7 @@ public final class uk6 implements TextWatcher {
                         }
                         usersSelectActivity.d.setFastScrollVisible(false);
                         usersSelectActivity.d.setVerticalScrollBarEnabled(true);
-                        usersSelectActivity.f.d.setText(ue6.M0(2131747888, null));
+                        usersSelectActivity.f.d.setText(ue6.M0(2131747885, null));
                     }
                     usersSelectActivity.f.e(true, true);
                     usersSelectActivity.h.L(usersSelectActivity.c.getText().toString());
@@ -702,7 +702,7 @@ public final class uk6 implements TextWatcher {
                 usersSelectActivity.h.L(null);
                 usersSelectActivity.d.setFastScrollVisible(true);
                 usersSelectActivity.d.setVerticalScrollBarEnabled(false);
-                usersSelectActivity.f.d.setText(ue6.M0(2131747944, null));
+                usersSelectActivity.f.d.setText(ue6.M0(2131747941, null));
                 return;
             case 24:
                 btc btcVar = (btc) this.b;

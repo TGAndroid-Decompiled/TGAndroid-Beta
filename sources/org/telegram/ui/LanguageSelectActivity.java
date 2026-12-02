@@ -66,14 +66,14 @@ public class LanguageSelectActivity extends org.telegram.ui.ActionBar.e implemen
         sqa a = this.simpleActionBar.F().a(0, 2131232506);
         a.N();
         a.E0 = new b20(this, (byte) 14);
-        a.setSearchFieldHint(ue6.M0(2131745554, null));
+        a.setSearchFieldHint(ue6.M0(2131745551, null));
         this.a = new p26(this, context, false, (byte) 0);
         this.c = new p26(this, context, true, (byte) 0);
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
         j44 j44Var = new j44(context, null);
         this.d = j44Var;
-        j44Var.setText(ue6.M0(2131747888, null));
+        j44Var.setText(ue6.M0(2131747885, null));
         this.d.c();
         this.d.setShowAtCenter(true);
         ub9 ub9Var = new ub9(context, null);

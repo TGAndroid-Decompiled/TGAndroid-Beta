@@ -141,7 +141,7 @@ public final class i29 extends e {
             } else if (i2 == 2) {
                 nqbVarArr[0].setVisibility(8);
                 nqbVarArr[1].setVisibility(0);
-                nqbVarArr[1].setText(ue6.M0(2131743422, null) + "\n\n" + ue6.M0(2131743421, null));
+                nqbVarArr[1].setText(ue6.M0(2131743419, null) + "\n\n" + ue6.M0(2131743418, null));
                 ((View) this.a[4].getParent()).setVisibility(0);
                 ((View) this.a[3].getParent()).setVisibility(8);
                 ((View) this.a[2].getParent()).setVisibility(8);
@@ -149,7 +149,7 @@ public final class i29 extends e {
             } else if (i2 == 3) {
                 nqbVarArr[0].setVisibility(8);
                 nqbVarArr[1].setVisibility(0);
-                nqbVarArr[1].setText(ue6.M0(2131743417, null));
+                nqbVarArr[1].setText(ue6.M0(2131743414, null));
                 ((View) this.a[4].getParent()).setVisibility(0);
                 ((View) this.a[3].getParent()).setVisibility(8);
                 ((View) this.a[2].getParent()).setVisibility(8);
@@ -195,7 +195,7 @@ public final class i29 extends e {
     }
 
     public final void b0(Context context, String str) {
-        d39 d39Var = new d39(context, ue6.M0(2131745166, null), str, ue6.M0(2131746221, null), true);
+        d39 d39Var = new d39(context, ue6.M0(2131745163, null), str, ue6.M0(2131746218, null), true);
         d39Var.m1.setImageBitmap(klb.e(gl.M(60.0f), gl.M(60.0f), gl.w2(null, 2131624170)));
         showDialog(d39Var);
     }
@@ -216,14 +216,14 @@ public final class i29 extends e {
         pha[] phaVarArr = this.e;
         a79[] a79VarArr = this.s;
         setHasOwnBackground(true);
-        this.simpleActionBar.setTitle(ue6.M0(2131746321, null));
+        this.simpleActionBar.setTitle(ue6.M0(2131746318, null));
         this.simpleActionBar.setBackButtonImage(2131231246);
         wn5 wn5Var = this.parentLayout;
         if (wn5Var != null && ((ActionBarLayout) wn5Var).T0) {
             this.simpleActionBar.setOccupyStatusBar(false);
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new ms8(this, (byte) 5));
-        this.r = this.simpleActionBar.C(1, ue6.M0(2131745664, null), null, null);
+        this.r = this.simpleActionBar.C(1, ue6.M0(2131745661, null), null, null);
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
         this.c = new s86(context);
@@ -314,7 +314,7 @@ public final class i29 extends e {
             a79VarArr[i3].setTag(Integer.valueOf(i3));
             if (i3 == 0) {
                 a79 a79Var2 = a79VarArr[i3];
-                String M0 = ue6.M0(2131743427, null);
+                String M0 = ue6.M0(2131743424, null);
                 if (f2 == this.w) {
                     z3 = true;
                 } else {
@@ -323,7 +323,7 @@ public final class i29 extends e {
                 a79Var2.c(M0, z3, true);
             } else if (i3 == 1) {
                 a79 a79Var3 = a79VarArr[i3];
-                String M02 = ue6.M0(2131743424, null);
+                String M02 = ue6.M0(2131743421, null);
                 if (f2 == this.w) {
                     z2 = true;
                 } else {
@@ -332,7 +332,7 @@ public final class i29 extends e {
                 a79Var3.c(M02, z2, true);
             } else {
                 a79 a79Var4 = a79VarArr[i3];
-                String M03 = ue6.M0(2131743418, null);
+                String M03 = ue6.M0(2131743415, null);
                 if (f2 == this.w) {
                     z = true;
                 } else {
@@ -408,23 +408,23 @@ public final class i29 extends e {
                     if (i6 != 2) {
                         if (i6 != 3) {
                             if (i6 == 4) {
-                                this.a[i6].setHintText(ue6.M0(2131743429, null));
+                                this.a[i6].setHintText(ue6.M0(2131743426, null));
                                 this.a[i6].setText(vjaVar.a.f);
                             }
                         } else {
-                            this.a[i6].setHintText(ue6.M0(2131743432, null));
+                            this.a[i6].setHintText(ue6.M0(2131743429, null));
                             this.a[i6].setText(vjaVar.a.e);
                         }
                     } else {
-                        this.a[i6].setHintText(ue6.M0(2131743419, null));
+                        this.a[i6].setHintText(ue6.M0(2131743416, null));
                         this.a[i6].setText(vjaVar.a.d);
                     }
                 } else {
-                    this.a[i6].setHintText(ue6.M0(2131743431, null));
+                    this.a[i6].setHintText(ue6.M0(2131743428, null));
                     this.a[i6].setText(Integer.toString(vjaVar.a.c));
                 }
             } else {
-                this.a[i6].setHintText(ue6.M0(2131743436, null));
+                this.a[i6].setHintText(ue6.M0(2131743433, null));
                 this.a[i6].setText(vjaVar.a.b);
             }
             EditTextBoldCursor editTextBoldCursor3 = this.a[i6];
@@ -446,9 +446,9 @@ public final class i29 extends e {
             nqb nqbVar = new nqb(context);
             nqbVarArr[i8] = nqbVar;
             if (i8 == 0) {
-                nqbVar.setText(ue6.M0(2131743433, null));
+                nqbVar.setText(ue6.M0(2131743430, null));
             } else {
-                nqbVar.setText(ue6.M0(2131743422, null) + "\n\n" + ue6.M0(2131743421, null));
+                nqbVar.setText(ue6.M0(2131743419, null) + "\n\n" + ue6.M0(2131743418, null));
                 nqbVarArr[i8].setVisibility(8);
             }
             this.c.addView(nqbVarArr[i8], vxe.o(-1, -2));
@@ -462,7 +462,7 @@ public final class i29 extends e {
         ytb M2 = cub.M(i10);
         vrbVar.setBackground(L0);
         cub.j(vrbVar, L0, M, M2, null);
-        this.n.b(ue6.M0(2131747151, null), false);
+        this.n.b(ue6.M0(2131747148, null), false);
         TextView textView = this.n.getTextView();
         int i11 = etb.q6;
         cub.X(textView, i11, null);
@@ -547,7 +547,7 @@ public final class i29 extends e {
         ytb M4 = cub.M(i10);
         vrbVar2.setBackground(L02);
         cub.j(vrbVar2, L02, M3, M4, null);
-        this.h.b(ue6.M0(2131745177, null), false);
+        this.h.b(ue6.M0(2131745174, null), false);
         cub.X(this.h.getTextView(), i11, null);
         this.c.addView(this.h, vxe.o(-1, -2));
         this.h.setOnClickListener(new f29(this, context, (byte) 0));

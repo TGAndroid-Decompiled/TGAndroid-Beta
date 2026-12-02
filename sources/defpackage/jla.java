@@ -135,12 +135,12 @@ public final class jla extends vna {
                     z = (eVar == null || !ae2.V(eVar.getMessagesController().M0(Long.valueOf(-foaVar.m1)))) ? false : false;
                     if (foaVar.k0()) {
                         if (z) {
-                            i = 2131746350;
+                            i = 2131746347;
                         } else {
-                            i = 2131746346;
+                            i = 2131746343;
                         }
                     } else {
-                        i = 2131746345;
+                        i = 2131746342;
                     }
                     this.p3 = new StaticLayout(ue6.M0(i, null), this.o3, measuredWidth, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
                     this.q3 = 0.0f;

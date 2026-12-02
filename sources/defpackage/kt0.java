@@ -37,11 +37,11 @@ public final class kt0 extends tnc {
     public final CharSequence g(int i) {
         int i2;
         if (i == 1) {
-            i2 = 2131744566;
+            i2 = 2131744563;
         } else if (i == 2) {
-            i2 = 2131744565;
+            i2 = 2131744562;
         } else {
-            i2 = 2131744567;
+            i2 = 2131744564;
         }
         return ue6.M0(i2, null);
     }

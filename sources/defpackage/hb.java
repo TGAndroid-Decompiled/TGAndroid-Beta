@@ -452,7 +452,7 @@ public final class hb implements View.OnClickListener {
                                 G2 = ue6.G(arrayList7.size(), "ClearHistoryMessageMultiple", new Object[0]);
                             }
                             hdVar.U = G2;
-                            alertDialog$Builder.j(ue6.M0(2131746038, null), new ed() {
+                            alertDialog$Builder.j(ue6.M0(2131746035, null), new ed() {
                                 @Override
                                 public final void r(hd hdVar2, int i10) {
                                     byte b3 = r3;

@@ -31,7 +31,7 @@ public final class sx2 extends tb9 {
         boolean z = stickerSetCovered instanceof TLRPC.TL_stickerSetNoCovered;
         era eraVar = ux2Var.b;
         if (z) {
-            eraVar.l(ue6.M0(2131748008, null), false);
+            eraVar.l(ue6.M0(2131748005, null), false);
             ne0Var.setImageResource(2131232052);
             return;
         }

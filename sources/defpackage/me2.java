@@ -43,7 +43,7 @@ public final class me2 implements Runnable {
                             String str = user.first_name;
                             o21 o21Var = new o21(ov1Var.getParentActivity(), ov1Var.Da);
                             o21Var.h(2131624049, "Shield");
-                            nm9.q("UserAddedAsAdminHint", null, 2131743413, new Object[]{str}, o21Var.b);
+                            nm9.q("UserAddedAsAdminHint", null, 2131743410, new Object[]{str}, o21Var.b);
                             h31.g(ov1Var, o21Var, 1500).j();
                             return;
                         }

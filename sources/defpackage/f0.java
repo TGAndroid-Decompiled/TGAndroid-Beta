@@ -134,7 +134,7 @@ public final class f0 extends zy0 implements kr7 {
             }
             int M = gl.M((int) (Math.random() * 50.0d));
             int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) ue6.M0(2131748525, null));
+            spannableStringBuilder.append((CharSequence) ue6.M0(2131748522, null));
             de6 de6Var = new de6(null, M, 0, null);
             de6Var.f = gl.M(6.0f);
             de6Var.h = 0.5f;

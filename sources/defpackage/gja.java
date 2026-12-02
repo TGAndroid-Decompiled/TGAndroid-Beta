@@ -331,7 +331,7 @@ public final class gja extends tb9 {
                     m85 m85Var2 = new m85(context, jjaVar.H0);
                     m85Var2.setTextColor(etb.f7);
                     cub.h(etb.e7, jjaVar.H0, m85Var2);
-                    m85Var2.setText(ue6.M0(2131746087, null));
+                    m85Var2.setText(ue6.M0(2131746084, null));
                     m85Var = m85Var2;
                 }
             } else {

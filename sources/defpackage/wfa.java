@@ -70,7 +70,7 @@ public final class wfa extends FrameLayout implements xsb, kr7 {
         qx0Var.setTextSize(1, 14.0f);
         qx0Var.setTypeface(gl.o());
         SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder();
-        spannableStringBuilder3.append((CharSequence) ".  ").append((CharSequence) ue6.M0(2131748663, null));
+        spannableStringBuilder3.append((CharSequence) ".  ").append((CharSequence) ue6.M0(2131748660, null));
         spannableStringBuilder3.setSpan(new zn2(0, getContext().getDrawable(2131232254)), 0, 1, 0);
         qx0Var.setText(spannableStringBuilder3);
         cub.X(qx0Var, etb.Ji, null);

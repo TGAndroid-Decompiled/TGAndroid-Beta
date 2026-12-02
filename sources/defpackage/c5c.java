@@ -55,12 +55,12 @@ public final class c5c extends ka {
             if (s1.getMessagesController().p2(j2, tL_forumTopic.id, null)) {
                 int i2 = s1.X3.getInt("notifyuntil_" + pt7.p(j2, j, false), 0);
                 if (i2 >= s1.getConnectionsManager().getCurrentTime()) {
-                    M0 = ue6.a0("NotificationsMutedForHint", null, 2131747617, ue6.c0(i2));
+                    M0 = ue6.a0("NotificationsMutedForHint", null, 2131747614, ue6.c0(i2));
                 } else {
-                    M0 = ue6.M0(2131747618, null);
+                    M0 = ue6.M0(2131747615, null);
                 }
             } else {
-                M0 = ue6.M0(2131747573, null);
+                M0 = ue6.M0(2131747570, null);
             }
             textView.setText(M0);
             if (i == arrayList.size() - 1 || ((d5c) arrayList.get(i + 1)).a == 2) {
@@ -79,7 +79,7 @@ public final class c5c extends ka {
                 if (i != 3) {
                     if (i == 4) {
                         xpb xpbVar2 = new xpb(viewGroup.getContext());
-                        xpbVar2.k(ue6.M0(2131747632, null), false);
+                        xpbVar2.k(ue6.M0(2131747629, null), false);
                         xpbVar2.g(-1, etb.p7);
                         cub.h(etb.d6, null, xpbVar2);
                         xpbVar = xpbVar2;
@@ -108,7 +108,7 @@ public final class c5c extends ka {
             }
         } else {
             xpb xpbVar3 = new xpb(viewGroup.getContext());
-            xpbVar3.o(2131232107, ue6.M0(2131747640, null), true);
+            xpbVar3.o(2131232107, ue6.M0(2131747637, null), true);
             xpbVar3.g(etb.v6, etb.u6);
             cub.h(etb.d6, null, xpbVar3);
             xpbVar = xpbVar3;

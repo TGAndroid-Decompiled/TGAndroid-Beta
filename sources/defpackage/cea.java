@@ -21,11 +21,11 @@ public final class cea implements View.OnClickListener {
     @Override
     public final void onClick(View view) {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.d.i1.getParentActivity());
-        String M0 = ue6.M0(2131743847, null);
+        String M0 = ue6.M0(2131743844, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.U = M0;
         hdVar.S = ue6.M0(2131754058, null);
-        alertDialog$Builder.j(ue6.M0(2131743852, null), new y88(this, this.a, this.b, (byte) 12));
+        alertDialog$Builder.j(ue6.M0(2131743849, null), new y88(this, this.a, this.b, (byte) 12));
         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
         this.c.showDialog(hdVar);
         TextView textView = (TextView) hdVar.c(-1);

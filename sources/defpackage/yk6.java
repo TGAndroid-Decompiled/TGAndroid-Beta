@@ -20,7 +20,7 @@ public final class yk6 extends View implements xsb {
         this.a = textPaint;
         this.b = new Paint(1);
         this.d = new Rect();
-        this.c = ue6.M0(2131748473, null);
+        this.c = ue6.M0(2131748470, null);
         textPaint.setTextSize(gl.M(14.0f));
         updateColors();
     }

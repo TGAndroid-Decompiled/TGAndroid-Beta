@@ -162,9 +162,9 @@ public final class yq5 implements kr7 {
             qx0 qx0Var2 = j22Var.v2;
             byte b3 = this.V;
             if (b3 == 1) {
-                qx0Var2.setText(ue6.a0("SetPhotoFor", null, 2131745236, this.M.first_name));
+                qx0Var2.setText(ue6.a0("SetPhotoFor", null, 2131745233, this.M.first_name));
             } else if (b3 == 2) {
-                qx0Var2.setText(ue6.a0("SuggestPhotoFor", null, 2131744049, this.M.first_name));
+                qx0Var2.setText(ue6.a0("SuggestPhotoFor", null, 2131744046, this.M.first_name));
             }
         }
     }
@@ -562,10 +562,10 @@ public final class yq5 implements kr7 {
             }
             yx0 i2 = zo8.i(eVar2.getParentActivity(), false, 1, null);
             if (i == 1) {
-                i2.O = ue6.a0("SetPhotoFor", null, 2131745236, this.M.first_name);
+                i2.O = ue6.a0("SetPhotoFor", null, 2131745233, this.M.first_name);
                 i2.P = true;
             } else if (i == 2) {
-                i2.O = ue6.a0("SuggestPhotoFor", null, 2131744049, this.M.first_name);
+                i2.O = ue6.a0("SuggestPhotoFor", null, 2131744046, this.M.first_name);
                 i2.P = true;
             } else {
                 i2.O = ue6.M0(2131752080, null);

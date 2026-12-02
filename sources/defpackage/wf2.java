@@ -171,7 +171,7 @@ public final class wf2 implements vhc {
                     o21Var.b.setSingleLine(false);
                     o21Var.b.setMaxLines(2);
                     f31 f31Var = new f31(Q.getResourceProvider(), Q.getParentActivity(), true);
-                    f31Var.e(ue6.M0(2131748756, null));
+                    f31Var.e(ue6.M0(2131748753, null));
                     f31Var.b = new ge7(payments_giveawayinfo, z, b2, j, tL_messageMediaGiveaway2, Q);
                     o21Var.setButton(f31Var);
                     h31.g(Q, o21Var, 2750).j();

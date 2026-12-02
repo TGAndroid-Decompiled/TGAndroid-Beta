@@ -72,10 +72,10 @@ public final class c48 implements View.OnClickListener {
                 return;
             case 13:
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(l58Var.getParentActivity());
-                String M0 = ue6.M0(2131743875, null);
+                String M0 = ue6.M0(2131743872, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                hdVar.U = ue6.M0(2131743876, null);
+                hdVar.U = ue6.M0(2131743873, null);
                 alertDialog$Builder.j(ue6.M0(2131751555, null), new e48(l58Var, (byte) 5));
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 l58Var.showDialog(hdVar);

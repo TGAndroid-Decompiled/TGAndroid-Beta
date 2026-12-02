@@ -44,7 +44,7 @@ public final class xd implements lu7, fb9, fb6, ru2 {
                 return String.format("%02d", Integer.valueOf(i));
             default:
                 if (i == 0) {
-                    return ue6.M0(2131748277, null);
+                    return ue6.M0(2131748274, null);
                 }
                 LocalDate plusDays = LocalDate.now().plusDays(i);
                 int year = plusDays.getYear();

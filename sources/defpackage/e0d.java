@@ -98,9 +98,9 @@ public final class e0d extends sec implements kr7 {
     public final CharSequence a0() {
         int i;
         if (this.e) {
-            i = 2131742522;
+            i = 2131742519;
         } else {
-            i = 2131742621;
+            i = 2131742618;
         }
         return ue6.M0(i, null);
     }
@@ -216,9 +216,9 @@ public final class e0d extends sec implements kr7 {
         cub.X(this.G, i6, getResourceProvider());
         TextView textView6 = this.G;
         if (this.e) {
-            i = 2131742531;
+            i = 2131742528;
         } else {
-            i = 2131742629;
+            i = 2131742626;
         }
         textView6.setText(ue6.M0(i, null));
         g4f.a(this.G);
@@ -253,7 +253,7 @@ public final class e0d extends sec implements kr7 {
         m2.setTextSize(1, 13.0f);
         this.I.setGravity(17);
         cub.X(this.I, i4, getResourceProvider());
-        this.I.setText(ue6.M0(2131742575, null));
+        this.I.setText(ue6.M0(2131742572, null));
         this.I.setVisibility(8);
         this.F.addView(this.I, vxe.k(16.0f, 4.0f, 16.0f, 0.0f, -1, -2));
         o51 o51Var = new o51(getResourceProvider(), context, true);
@@ -430,43 +430,43 @@ public final class e0d extends sec implements kr7 {
             }
             switch (c) {
                 case 0:
-                    M0 = ue6.M0(2131742613, null);
-                    break;
-                case 1:
-                    M0 = ue6.M0(2131742575, null);
-                    break;
-                case 2:
                     M0 = ue6.M0(2131742610, null);
                     break;
+                case 1:
+                    M0 = ue6.M0(2131742572, null);
+                    break;
+                case 2:
+                    M0 = ue6.M0(2131742607, null);
+                    break;
                 case 3:
-                    M0 = ue6.M0(2131742519, null);
+                    M0 = ue6.M0(2131742516, null);
                     break;
                 case 4:
                     M0 = ue6.M0(2131749576, null);
                     break;
                 case 5:
-                    M0 = ue6.M0(2131742614, null);
-                    break;
-                case 6:
-                    M0 = ue6.M0(2131742607, null);
-                    break;
-                case 7:
-                    M0 = ue6.M0(2131742608, null);
-                    break;
-                case '\b':
-                    M0 = ue6.M0(2131742574, null);
-                    break;
-                case '\t':
-                    M0 = ue6.M0(2131742612, null);
-                    break;
-                case '\n':
-                    M0 = ue6.M0(2131742609, null);
-                    break;
-                case 11:
                     M0 = ue6.M0(2131742611, null);
                     break;
-                case '\f':
+                case 6:
+                    M0 = ue6.M0(2131742604, null);
+                    break;
+                case 7:
+                    M0 = ue6.M0(2131742605, null);
+                    break;
+                case '\b':
+                    M0 = ue6.M0(2131742571, null);
+                    break;
+                case '\t':
+                    M0 = ue6.M0(2131742609, null);
+                    break;
+                case '\n':
                     M0 = ue6.M0(2131742606, null);
+                    break;
+                case 11:
+                    M0 = ue6.M0(2131742608, null);
+                    break;
+                case '\f':
+                    M0 = ue6.M0(2131742603, null);
                     break;
                 default:
                     M0 = null;
@@ -481,15 +481,15 @@ public final class e0d extends sec implements kr7 {
         } else {
             if (this.e) {
                 if (z) {
-                    V = ue6.M0(2131742520, null);
+                    V = ue6.M0(2131742517, null);
                 } else {
-                    V = ue6.V(null, null, 2131742518, c.w(j, false));
+                    V = ue6.V(null, null, 2131742515, c.w(j, false));
                 }
             } else {
                 if (z) {
                     j = k0();
                 }
-                V = ue6.V(null, null, 2131742585, c.w(j, false));
+                V = ue6.V(null, null, 2131742582, c.w(j, false));
             }
             finishFragment();
             p31.Y().Q(2131623990, 36, V).j();
@@ -518,41 +518,41 @@ public final class e0d extends sec implements kr7 {
                 if (j3 > 0 && j3 >= j2) {
                     c D = c.D(this.currentAccount);
                     if (D.I() && !D.J()) {
-                        return ue6.M0(2131742574, null);
+                        return ue6.M0(2131742571, null);
                     }
                     if (b.halted) {
-                        return ue6.M0(2131742611, null);
+                        return ue6.M0(2131742608, null);
                     }
                     boolean z = this.e;
                     if (!z) {
                         if (b.deposits_closed) {
-                            return ue6.M0(2131742613, null);
+                            return ue6.M0(2131742610, null);
                         }
                     } else if (b.staked <= 0) {
-                        return ue6.M0(2131742609, null);
+                        return ue6.M0(2131742606, null);
                     } else {
                         if (c.D(this.currentAccount).A() < 1055000000) {
-                            return r0(ue6.V(null, null, 2131742527, c.w(1050000000L, false)));
+                            return r0(ue6.V(null, null, 2131742524, c.w(1050000000L, false)));
                         }
                     }
                     if (j > 0) {
                         if (z) {
                             if (j < 100000000 && !o0(j)) {
-                                return ue6.V(null, null, 2131742623, c.w(100000000L, false));
+                                return ue6.V(null, null, 2131742620, c.w(100000000L, false));
                             }
                             long j4 = b.staked;
                             if (j > j4 && !this.K) {
-                                return ue6.V(null, null, 2131742620, c.x(c.t(j4, false)));
+                                return ue6.V(null, null, 2131742617, c.x(c.t(j4, false)));
                             }
                         } else if (j < 1000000000) {
-                            return ue6.V(null, null, 2131742623, c.w(1000000000L, false));
+                            return ue6.V(null, null, 2131742620, c.w(1000000000L, false));
                         } else {
                             if (!this.K && j > k0()) {
                                 long A = ((((1060000000 + j) - c.D(this.currentAccount).A()) + 9999999) / 10000000) * 10000000;
                                 if (j <= c.D(this.currentAccount).A()) {
-                                    return r0(ue6.V(null, null, 2131742622, c.w(A, false)));
+                                    return r0(ue6.V(null, null, 2131742619, c.w(A, false)));
                                 }
-                                return r0(ue6.M0(2131742724, null));
+                                return r0(ue6.M0(2131742721, null));
                             }
                         }
                         return null;
@@ -780,8 +780,8 @@ public final class e0d extends sec implements kr7 {
             int k = c.k();
             if (j7 <= j2) {
                 p0(false);
-                this.w.setText(ue6.M0(2131742528, null));
-                this.x.setText(ue6.M0(2131742529, null));
+                this.w.setText(ue6.M0(2131742525, null));
+                this.x.setText(ue6.M0(2131742526, null));
                 j = j2;
                 str2 = null;
                 r16 = 0;
@@ -791,30 +791,30 @@ public final class e0d extends sec implements kr7 {
                 if (min <= j2) {
                     p0(true);
                     str2 = null;
-                    this.w.setText(ue6.M0(2131742523, null));
+                    this.w.setText(ue6.M0(2131742520, null));
                     TextView textView = this.x;
                     SpannableStringBuilder x = c.x(h0d.d(j7));
                     if (k <= 0) {
-                        a02 = ue6.M0(2131742584, null);
+                        a02 = ue6.M0(2131742581, null);
                     } else {
-                        a02 = ue6.a0(null, null, 2131742603, ue6.c0(Math.max(60, k)));
+                        a02 = ue6.a0(null, null, 2131742600, ue6.c0(Math.max(60, k)));
                     }
-                    textView.setText(ue6.V(null, null, 2131742524, x, a02));
+                    textView.setText(ue6.V(null, null, 2131742521, x, a02));
                     r16 = z6;
                 } else {
                     str2 = null;
                     p0(true);
-                    this.w.setText(ue6.M0(2131742521, null));
+                    this.w.setText(ue6.M0(2131742518, null));
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                    f0(spannableStringBuilder, 1, ue6.V(null, null, 2131742525, c.x(h0d.d(min))));
+                    f0(spannableStringBuilder, 1, ue6.V(null, null, 2131742522, c.x(h0d.d(min))));
                     spannableStringBuilder.append('\n');
                     SpannableStringBuilder x2 = c.x(h0d.d(j7));
                     if (k <= 0) {
-                        a0 = ue6.M0(2131742584, null);
+                        a0 = ue6.M0(2131742581, null);
                     } else {
-                        a0 = ue6.a0(null, null, 2131742603, ue6.c0(Math.max(60, k)));
+                        a0 = ue6.a0(null, null, 2131742600, ue6.c0(Math.max(60, k)));
                     }
-                    f0(spannableStringBuilder, 2, ue6.V(null, null, 2131742526, x2, a0));
+                    f0(spannableStringBuilder, 2, ue6.V(null, null, 2131742523, x2, a0));
                     this.x.setText(spannableStringBuilder);
                     r16 = z6;
                 }
@@ -822,20 +822,20 @@ public final class e0d extends sec implements kr7 {
             TextView textView2 = this.H;
             Object[] objArr = new Object[1];
             objArr[r16] = c.x(h0d.d(j5));
-            textView2.setText(ue6.V(str2, str2, 2131742620, objArr));
+            textView2.setText(ue6.V(str2, str2, 2131742617, objArr));
             z = r16;
         } else {
             j = 0;
             p0(false);
             if (e0 > 0 && b != null) {
-                this.w.setText(ue6.V(null, null, 2131742624, h0d.c(h0d.j(b.apr, e0))));
-                this.x.setText(ue6.a0(null, null, 2131742625, b2));
+                this.w.setText(ue6.V(null, null, 2131742621, h0d.c(h0d.j(b.apr, e0))));
+                this.x.setText(ue6.a0(null, null, 2131742622, b2));
             } else {
-                this.w.setText(ue6.a0(null, null, 2131742626, b2));
-                this.x.setText(ue6.M0(2131742627, null));
+                this.w.setText(ue6.a0(null, null, 2131742623, b2));
+                this.x.setText(ue6.M0(2131742624, null));
             }
             z = false;
-            this.H.setText(ue6.V(null, null, 2131742826, c.x(h0d.d(c.D(this.currentAccount).A()))));
+            this.H.setText(ue6.V(null, null, 2131742823, c.x(h0d.d(c.D(this.currentAccount).A()))));
         }
         this.y.setText("≈ " + ((Object) D.q(e0, z)));
         CharSequence m0 = m0(e0);
@@ -878,16 +878,16 @@ public final class e0d extends sec implements kr7 {
             str = "";
         }
         if (z4) {
-            i = 2131742530;
+            i = 2131742527;
         } else {
-            i = 2131742628;
+            i = 2131742625;
         }
         o51 o51Var = this.J;
         if (TextUtils.isEmpty(str)) {
             if (z4) {
-                i2 = 2131742522;
+                i2 = 2131742519;
             } else {
-                i2 = 2131742621;
+                i2 = 2131742618;
             }
             V = ue6.M0(i2, null);
             z2 = false;
@@ -928,7 +928,7 @@ public final class e0d extends sec implements kr7 {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
         spannableStringBuilder.append((CharSequence) " ");
         int length = spannableStringBuilder.length();
-        spannableStringBuilder.append((CharSequence) ue6.M0(2131742778, null));
+        spannableStringBuilder.append((CharSequence) ue6.M0(2131742775, null));
         spannableStringBuilder.append((CharSequence) " >");
         zn2 zn2Var = new zn2(2131232717, 0);
         float O = gl.O(0.66f);

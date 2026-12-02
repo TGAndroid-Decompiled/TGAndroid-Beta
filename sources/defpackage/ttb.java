@@ -44,7 +44,7 @@ public final class ttb extends f {
                             } else {
                                 z = true;
                             }
-                            String M02 = ue6.M0(2131745177, "ShareFile");
+                            String M02 = ue6.M0(2131745174, "ShareFile");
                             String M03 = ue6.M0(2131750815, "ExportTheme");
                             TLRPC.TL_theme tL_theme2 = dtbVar.G;
                             if (tL_theme2 != null && (tL_theme2.isDefault || !tL_theme2.creator)) {
@@ -54,7 +54,7 @@ public final class ttb extends f {
                             }
                             TLRPC.TL_theme tL_theme3 = dtbVar.G;
                             if (tL_theme3 != null && tL_theme3.creator) {
-                                str = ue6.M0(2131743788, "ThemeSetUrl");
+                                str = ue6.M0(2131743785, "ThemeSetUrl");
                             } else {
                                 str = null;
                             }

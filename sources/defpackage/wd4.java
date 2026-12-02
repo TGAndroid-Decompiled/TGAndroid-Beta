@@ -28,10 +28,10 @@ public final class wd4 {
         gnVar.setCallback(view);
         gnVar.N = (int) (gl.q.x * 0.3f);
         this.b = false;
-        gnVar.t(ue6.M0(2131746156, null), false, true);
-        String M0 = ue6.M0(2131746155, null);
+        gnVar.t(ue6.M0(2131746153, null), false, true);
+        String M0 = ue6.M0(2131746152, null);
         TextPaint textPaint = gnVar.a;
-        this.a = (int) Math.ceil(Math.max(textPaint.measureText(M0), textPaint.measureText(ue6.M0(2131746156, null))));
+        this.a = (int) Math.ceil(Math.max(textPaint.measureText(M0), textPaint.measureText(ue6.M0(2131746153, null))));
     }
 
     public final void a(ed4 ed4Var) {
@@ -85,9 +85,9 @@ public final class wd4 {
         if (z != this.b) {
             this.b = z;
             if (z) {
-                i2 = 2131746155;
+                i2 = 2131746152;
             } else {
-                i2 = 2131746156;
+                i2 = 2131746153;
             }
             gnVar.t(ue6.M0(i2, null), true, true);
         }

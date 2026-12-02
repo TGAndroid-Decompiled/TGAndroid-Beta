@@ -345,7 +345,7 @@ public final class g51 {
                         i2 = 2131752658;
                     }
                     hdVar.U = ue6.a0(null, null, i2, A1);
-                    alertDialog$Builder.j(ue6.M0(2131746038, null), new ah(this, z4, hdcVar, (byte) 1));
+                    alertDialog$Builder.j(ue6.M0(2131746035, null), new ah(this, z4, hdcVar, (byte) 1));
                     alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                     if (eVar != null) {
                         eVar.showDialog(hdVar);

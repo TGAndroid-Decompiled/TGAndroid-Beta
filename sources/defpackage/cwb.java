@@ -78,41 +78,41 @@ public final class cwb extends e implements kr7 {
                     char charAt = str.charAt(i);
                     if (i == 0 && charAt >= '0' && charAt <= '9') {
                         if (z) {
-                            ij.r0(this, ue6.M0(2131743833, null), ue6.M0(2131745220, null), null);
+                            ij.r0(this, ue6.M0(2131743830, null), ue6.M0(2131745217, null), null);
+                            return false;
+                        }
+                        f0(etb.p7, ue6.M0(2131745217, null));
+                        return false;
+                    } else if ((charAt < '0' || charAt > '9') && ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && charAt != '_'))) {
+                        if (z) {
+                            ij.r0(this, ue6.M0(2131743830, null), ue6.M0(2131745220, null), null);
                             return false;
                         }
                         f0(etb.p7, ue6.M0(2131745220, null));
                         return false;
-                    } else if ((charAt < '0' || charAt > '9') && ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && charAt != '_'))) {
-                        if (z) {
-                            ij.r0(this, ue6.M0(2131743833, null), ue6.M0(2131745223, null), null);
-                            return false;
-                        }
-                        f0(etb.p7, ue6.M0(2131745223, null));
-                        return false;
                     }
                 }
             } else {
-                f0(etb.p7, ue6.M0(2131745223, null));
+                f0(etb.p7, ue6.M0(2131745220, null));
                 return false;
             }
         }
         if (str != null && str.length() >= 5) {
             if (str.length() > 64) {
                 if (z) {
-                    ij.r0(this, ue6.M0(2131743833, null), ue6.M0(2131745222, null), null);
+                    ij.r0(this, ue6.M0(2131743830, null), ue6.M0(2131745219, null), null);
                     return false;
                 }
-                f0(etb.p7, ue6.M0(2131745222, null));
+                f0(etb.p7, ue6.M0(2131745219, null));
                 return false;
             }
             if (!z) {
                 TLRPC.TL_theme tL_theme = this.L;
                 if (str.equals((tL_theme == null || (r11 = tL_theme.slug) == null) ? "" : "")) {
-                    f0(etb.w6, ue6.a0("SetUrlAvailable", null, 2131745226, str));
+                    f0(etb.w6, ue6.a0("SetUrlAvailable", null, 2131745223, str));
                     return true;
                 }
-                f0(etb.F6, ue6.M0(2131745225, null));
+                f0(etb.F6, ue6.M0(2131745222, null));
                 this.E = str;
                 pdb pdbVar2 = new pdb(this, str, (byte) 15);
                 this.F = pdbVar2;
@@ -120,10 +120,10 @@ public final class cwb extends e implements kr7 {
             }
             return true;
         } else if (z) {
-            ij.r0(this, ue6.M0(2131743833, null), ue6.M0(2131745221, null), null);
+            ij.r0(this, ue6.M0(2131743830, null), ue6.M0(2131745218, null), null);
             return false;
         } else {
-            f0(etb.p7, ue6.M0(2131745221, null));
+            f0(etb.p7, ue6.M0(2131745218, null));
             return false;
         }
     }
@@ -194,7 +194,7 @@ public final class cwb extends e implements kr7 {
         a aVar = this.actionBar;
         boolean z = this.I;
         if (z) {
-            aVar.setTitle(ue6.M0(2131747998, null));
+            aVar.setTitle(ue6.M0(2131747995, null));
         } else {
             aVar.setTitle(ue6.M0(2131751175, null));
         }
@@ -241,7 +241,7 @@ public final class cwb extends e implements kr7 {
         this.b.setFilters(new InputFilter[]{new InputFilter.LengthFilter(128)});
         this.b.setInputType(163872);
         this.b.setImeOptions(6);
-        this.b.setHint(ue6.M0(2131743819, null));
+        this.b.setHint(ue6.M0(2131743816, null));
         cub.v(this.b, i4, null);
         this.b.setCursorSize(gl.M(20.0f));
         this.b.setCursorWidth(1.5f);
@@ -305,7 +305,7 @@ public final class cwb extends e implements kr7 {
         this.a.setSingleLine(true);
         this.a.setInputType(163872);
         this.a.setImeOptions(6);
-        this.a.setHint(ue6.M0(2131745219, null));
+        this.a.setHint(ue6.M0(2131745216, null));
         cub.v(this.a, i4, null);
         this.a.setCursorSize(gl.M(20.0f));
         this.a.setCursorWidth(1.5f);
@@ -355,9 +355,9 @@ public final class cwb extends e implements kr7 {
         cub.C(this.d.getTextView(), etb.K6, null);
         nqb nqbVar3 = this.d;
         if (z) {
-            nqbVar3.setText(gl.T2(ue6.M0(2131743828, null)));
+            nqbVar3.setText(gl.T2(ue6.M0(2131743825, null)));
         } else {
-            SpannableStringBuilder T2 = gl.T2(ue6.M0(2131743787, null));
+            SpannableStringBuilder T2 = gl.T2(ue6.M0(2131743784, null));
             this.H = T2;
             nqbVar3.setText(T2);
         }
@@ -375,12 +375,12 @@ public final class cwb extends e implements kr7 {
             ytb M2 = cub.M(etb.i6);
             vrbVar.setBackground(L0);
             cub.j(vrbVar, L0, M, M2, null);
-            this.h.b(ue6.M0(2131743444, null), false);
+            this.h.b(ue6.M0(2131743441, null), false);
             linearLayout2.addView(this.h, vxe.o(-1, -2));
             this.h.setOnClickListener(new hnb(this, context, (byte) 3));
             nqb nqbVar5 = new nqb(context);
             this.n = nqbVar5;
-            nqbVar5.setText(gl.T2(ue6.M0(2131743443, null)));
+            nqbVar5.setText(gl.T2(ue6.M0(2131743440, null)));
             cub.Z(this.n, context, 2131231236, i5);
             linearLayout2.addView(this.n, vxe.o(-1, -2));
         } else {
@@ -443,7 +443,7 @@ public final class cwb extends e implements kr7 {
             return;
         }
         if (this.b.length() == 0) {
-            ij.r0(this, ue6.M0(2131743833, null), ue6.M0(2131743820, null), null);
+            ij.r0(this, ue6.M0(2131743830, null), ue6.M0(2131743817, null), null);
             return;
         }
         boolean z = this.I;

@@ -212,7 +212,7 @@ public final class p6c extends FrameLayout implements xsb {
         setLayout(z);
         this.Q = true;
         this.P = true;
-        String M0 = ue6.M0(2131747997, null);
+        String M0 = ue6.M0(2131747994, null);
         TextView textView = this.w;
         textView.setText(M0);
         textView.setVisibility(0);

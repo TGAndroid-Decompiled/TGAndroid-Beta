@@ -62,7 +62,7 @@ public final class ibc extends FrameLayout implements kr7 {
         cub.h(etb.h5, atbVar, frameLayout);
         xac xacVar = new xac(this, context, atbVar);
         this.h = xacVar;
-        xacVar.setHint(ue6.M0(2131745423, null));
+        xacVar.setHint(ue6.M0(2131745420, null));
         frameLayout.addView(xacVar, vxe.e(-1, -1, 48));
         yac yacVar = new yac(this, context, fbcVar);
         this.n = yacVar;

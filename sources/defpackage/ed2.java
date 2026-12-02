@@ -113,26 +113,26 @@ public final class ed2 {
                 boolean z6 = poll.public_voters;
                 CharSequence charSequence = null;
                 if (this.t) {
-                    charSequence = ue6.M0(2131746894, null);
+                    charSequence = ue6.M0(2131746891, null);
                     b = 84;
                 } else if (z3 && (!poll.multiple_choice || !z4 || !z2)) {
                     if (!z6) {
                         if (z77Var.M0) {
-                            charSequence = gl.G2(ue6.M0(2131746828, null), false, -gl.M(2.6666667f), 0.0f, 1.0f, 2131232249);
+                            charSequence = gl.G2(ue6.M0(2131746825, null), false, -gl.M(2.6666667f), 0.0f, 1.0f, 2131232249);
                             b = 82;
                         } else {
                             charSequence = gl.E2(ue6.G(pollResults.total_voters, "PollViewVotesAsAdmin", new Object[0]), false);
                             b = 81;
                         }
                     } else {
-                        charSequence = ue6.a0(null, null, 2131746822, Integer.valueOf(pollResults.total_voters));
+                        charSequence = ue6.a0(null, null, 2131746819, Integer.valueOf(pollResults.total_voters));
                         b = 80;
                     }
                 } else if (poll.multiple_choice && z4) {
-                    charSequence = ue6.M0(2131746873, null);
+                    charSequence = ue6.M0(2131746870, null);
                     b = 83;
                 } else if (!yc2Var.j6 && z6 && ((z5 && (!this.v || this.w)) || (yc2Var.X4 && pollResults.total_voters != 0))) {
-                    charSequence = ue6.a0(null, null, 2131746822, Integer.valueOf(pollResults.total_voters));
+                    charSequence = ue6.a0(null, null, 2131746819, Integer.valueOf(pollResults.total_voters));
                     b = 80;
                 }
                 if (b != 0) {

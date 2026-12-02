@@ -279,9 +279,9 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements y94
         }
         sqa sqaVar = this.b0;
         if (z) {
-            i = 2131745452;
+            i = 2131745449;
         } else {
-            i = 2131745530;
+            i = 2131745527;
         }
         sqaVar.setSearchFieldHint(ue6.M0(i, null));
         this.n0 = z;
@@ -339,7 +339,7 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements y94
                             alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                         } else {
                             hdVar.U = ue6.M0(2131752539, null);
-                            alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                            alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                         }
                         showDialog(hdVar);
                         return;
@@ -366,7 +366,7 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements y94
                     editTextBoldCursor = null;
                 }
                 hdVar2.U = b0;
-                alertDialog$Builder2.j(ue6.M0(2131747548, null), new iv2(this, user, editTextBoldCursor, (byte) 0));
+                alertDialog$Builder2.j(ue6.M0(2131747545, null), new iv2(this, user, editTextBoldCursor, (byte) 0));
                 alertDialog$Builder2.g(ue6.M0(2131752562, null), null);
                 showDialog(hdVar2);
                 if (editTextBoldCursor != null) {
@@ -613,7 +613,7 @@ public class ContactsActivity extends org.telegram.ui.ActionBar.e implements y94
                         hd hdVar = alertDialog$Builder.a;
                         hdVar.U = M0;
                         hdVar.S = ue6.M0(2131689472, null);
-                        alertDialog$Builder.j(ue6.M0(2131747548, null), new r82(this, str, (byte) 11));
+                        alertDialog$Builder.j(ue6.M0(2131747545, null), new r82(this, str, (byte) 11));
                         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                         showDialog(hdVar);
                     }

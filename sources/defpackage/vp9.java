@@ -22,9 +22,9 @@ public final class vp9 extends xo9 implements Drawable.Callback {
         kfc kfcVar = new kfc();
         this.Z = kfcVar;
         kfcVar.setCallback(this);
-        kfcVar.n = ue6.M0(2131743476, null);
-        kfcVar.o = ue6.M0(2131743477, null);
-        kfcVar.p = ue6.M0(2131743471, null);
+        kfcVar.n = ue6.M0(2131743473, null);
+        kfcVar.o = ue6.M0(2131743474, null);
+        kfcVar.p = ue6.M0(2131743468, null);
         kfcVar.j = new v89(bq9Var, (byte) 17);
         int i4 = this.c;
         this.a0 = i4;

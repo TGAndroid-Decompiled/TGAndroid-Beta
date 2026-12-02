@@ -144,7 +144,7 @@ public final class ig implements vhc {
                         TLRPC.User X1 = fg7.s1(xzaVar.a).X1(l);
                         TLRPC.UserFull Y1 = fg7.s1(xzaVar.a).Y1(l.longValue());
                         if (Y1 != null && (disallowedGiftsSettings = Y1.disallowed_stargifts) != null && disallowedGiftsSettings.disallow_unique_stargifts) {
-                            m00.v(ue6.a0(null, null, 2131743387, bh3.s(l.longValue())), new p31(pz4VarArr[0].c, xzaVar.H0), 2131624012, 36);
+                            m00.v(ue6.a0(null, null, 2131743384, bh3.s(l.longValue())), new p31(pz4VarArr[0].c, xzaVar.H0), 2131624012, 36);
                             return;
                         } else if (Y1 == null && X1 != null) {
                             TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
@@ -227,9 +227,9 @@ public final class ig implements vhc {
                         linearLayout2.setOrientation(0);
                         linearLayout2.setGravity(16);
                         int i17 = etb.r5;
-                        xzaVar.W0(linearLayout2, 2131232368, 14, i17, ue6.M0(2131745213, null), true);
-                        xzaVar.W0(linearLayout2, 2131231961, 15, etb.Fi, ue6.M0(2131742835, null), true);
-                        xzaVar.W0(linearLayout2, 2131231834, 14, i17, ue6.M0(2131742811, null), false);
+                        xzaVar.W0(linearLayout2, 2131232368, 14, i17, ue6.M0(2131745210, null), true);
+                        xzaVar.W0(linearLayout2, 2131231961, 15, etb.Fi, ue6.M0(2131742832, null), true);
+                        xzaVar.W0(linearLayout2, 2131231834, 14, i17, ue6.M0(2131742808, null), false);
                         linearLayout.addView(linearLayout2, vxe.t(-2, -2, 1, 0, 7, 0, 3));
                         xzaVar.r3 = true;
                         vh2 vh2Var = new vh2(1, xzaVar.H0, xzaVar.getContext());
@@ -332,7 +332,7 @@ public final class ig implements vhc {
                     zo8.y(r4, 2131752562, alertDialog$Builder, r4);
                     return;
                 }
-                m00.u(null, 2131747548, alertDialog$Builder2, null);
+                m00.u(null, 2131747545, alertDialog$Builder2, null);
                 return;
         }
     }

@@ -161,7 +161,7 @@ public final class t1d extends tb9 {
         View view = zc9Var.a;
         if (i2 != 0) {
             if (i2 == 2) {
-                ((m85) view).setText(ue6.M0(2131745533, null));
+                ((m85) view).setText(ue6.M0(2131745530, null));
                 return;
             }
             return;

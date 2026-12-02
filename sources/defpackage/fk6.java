@@ -71,22 +71,22 @@ public final class fk6 extends csa {
         wu4Var.b();
         frameLayout.addView(oa4Var, vxe.e(160, 160, 1));
         TextView textView = new TextView(context);
-        textView.setText(ue6.M0(2131745684, null));
+        textView.setText(ue6.M0(2131745681, null));
         nf4.x(textView, i, null, 1, 20.0f);
         textView.setGravity(17);
         frameLayout.addView(textView, vxe.d(-1, -2.0f, 49, 16.0f, 152.0f, 16.0f, 0.0f));
         atbVar2 = ((e) xk6Var).resourceProvider;
         q84 q84Var = new q84(1, atbVar2, context);
-        q84Var.a(2131231840, ue6.M0(2131745698, null), ue6.M0(2131745700, null));
+        q84Var.a(2131231840, ue6.M0(2131745695, null), ue6.M0(2131745697, null));
         addView(r3[0], vxe.t(-1, -2, 55, 0, 0, 0, 6));
         atbVar3 = ((e) xk6Var).resourceProvider;
         q84 q84Var2 = new q84(1, atbVar3, context);
-        q84Var2.a(2131231803, ue6.M0(2131745696, null), ue6.M0(2131745697, null));
+        q84Var2.a(2131231803, ue6.M0(2131745693, null), ue6.M0(2131745694, null));
         addView(r3[1], vxe.t(-1, -2, 55, 0, 0, 0, 6));
         atbVar4 = ((e) xk6Var).resourceProvider;
         q84 q84Var3 = new q84(1, atbVar4, context);
         q84[] q84VarArr = {q84Var, q84Var2, q84Var3};
-        q84Var3.a(2131231809, gl.F2(gl.O2(ue6.M0(2131745691, null), -1, 0, new bk6(this, (byte) 1), null), true, gl.M(2.6666667f), gl.M(1.0f)), ue6.M0(2131745695, null));
+        q84Var3.a(2131231809, gl.F2(gl.O2(ue6.M0(2131745688, null), -1, 0, new bk6(this, (byte) 1), null), true, gl.M(2.6666667f), gl.M(1.0f)), ue6.M0(2131745692, null));
         addView(q84VarArr[2], vxe.t(-1, -2, 55, 0, 0, 0, 6));
         addView(new Space(context), vxe.p(0, 0, 1.0f, 119));
         o51 i4 = psb.i(24, null, context, true);
@@ -159,15 +159,15 @@ public final class fk6 extends csa {
         boolean isEmpty = TextUtils.isEmpty(str);
         q84[] q84VarArr = this.c;
         if (isEmpty) {
-            q84VarArr[0].c.setText(ue6.M0(2131745700, null));
+            q84VarArr[0].c.setText(ue6.M0(2131745697, null));
             z2 = false;
         } else {
             z2 = false;
-            q84VarArr[0].c.setText(ue6.a0(null, null, 2131745699, str));
+            q84VarArr[0].c.setText(ue6.a0(null, null, 2131745696, str));
         }
         q84 q84Var = q84VarArr[2];
         if (i == 7) {
-            H = ue6.M0(2131745695, null);
+            H = ue6.M0(2131745692, null);
         } else {
             H = ue6.H(',', "SMSFee3TextDays", i);
         }
@@ -183,9 +183,9 @@ public final class fk6 extends csa {
                 o51Var.setLoading(z3);
                 Object[] objArr = new Object[1];
                 objArr[z3 ? 1 : 0] = ni0.h().e(j, str5);
-                o51Var.i(ue6.a0(null, null, 2131745685, objArr), z3, true);
+                o51Var.i(ue6.a0(null, null, 2131745682, objArr), z3, true);
                 if (i == 7) {
-                    H2 = ue6.M0(2131745689, null);
+                    H2 = ue6.M0(2131745686, null);
                 } else {
                     H2 = ue6.H(',', "SMSFeePurchaseTextDays", i);
                 }
@@ -197,7 +197,7 @@ public final class fk6 extends csa {
             o51Var.setVisibility(z4 ? 1 : 0);
             o51Var.setLoading(z4);
             o51Var.setEnabled(z4);
-            o51Var.i(ue6.M0(2131743558, null), z4, true);
+            o51Var.i(ue6.M0(2131743555, null), z4, true);
             return;
         }
         int i2 = z2;

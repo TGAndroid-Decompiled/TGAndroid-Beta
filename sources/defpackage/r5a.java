@@ -236,7 +236,7 @@ public final class r5a extends View {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         String str2 = null;
         if (this.a) {
-            str2 = ue6.M0(2131746005, null);
+            str2 = ue6.M0(2131746002, null);
         } else {
             o99 o99Var = this.y;
             if (o99Var != null && (str = o99Var.f) != null) {

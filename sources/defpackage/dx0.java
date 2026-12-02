@@ -341,7 +341,7 @@ public final class dx0 implements gv0 {
         TLRPC.User X1 = fg7.s1(ix0Var.I).X1(Long.valueOf(ix0Var.J));
         if (z) {
             t07 t07Var = new t07((byte) 10, false);
-            ue6.M0(2131743530, null);
+            ue6.M0(2131743527, null);
             t07Var.b = new bx0(this, (byte) 1);
             h31 V = new p31(frameLayout, atbVar).V(Arrays.asList(X1), gl.T2(ue6.a0(null, null, 2131753030, rgc.r(X1))), null, t07Var);
             V.j = 5000;

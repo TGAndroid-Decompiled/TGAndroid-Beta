@@ -134,7 +134,7 @@ public final class gw5 extends tb9 {
                 if (i != 4) {
                     if (i != 5) {
                         om6 om6Var2 = new om6(context);
-                        om6Var2.b(2131232211, 7, ue6.M0(2131743032, null), true);
+                        om6Var2.b(2131232211, 7, ue6.M0(2131743029, null), true);
                         int i2 = etb.n5;
                         om6Var2.a(i2, i2);
                         om6Var = om6Var2;
@@ -147,7 +147,7 @@ public final class gw5 extends tb9 {
                         if (ov3Var != null) {
                             suaVar.setText(ue6.M0(2131750683, null));
                         } else {
-                            suaVar.setText(ue6.M0(2131747944, null));
+                            suaVar.setText(ue6.M0(2131747941, null));
                         }
                         of5Var.setAnimateLayoutChange(true);
                         om6Var = of5Var;

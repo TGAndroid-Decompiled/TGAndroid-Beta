@@ -38,7 +38,7 @@ public final class w48 implements TextWatcher {
                     fj5 fj5Var = (fj5) l58Var.Z[2];
                     if (h.length() == 0) {
                         fj5Var.setHintText((String) null);
-                        fj5Var.setHint(ue6.M0(2131747089, null));
+                        fj5Var.setHint(ue6.M0(2131747086, null));
                         l58Var.Z[0].setText(ue6.M0(2131752091, null));
                     } else {
                         int i = 4;
@@ -79,8 +79,8 @@ public final class w48 implements TextWatcher {
                             }
                         } else {
                             fj5Var.setHintText((String) null);
-                            fj5Var.setHint(ue6.M0(2131747089, null));
-                            l58Var.Z[0].setText(ue6.M0(2131742407, null));
+                            fj5Var.setHint(ue6.M0(2131747086, null));
+                            l58Var.Z[0].setText(ue6.M0(2131742404, null));
                         }
                         if (!z) {
                             EditTextBoldCursor editTextBoldCursor2 = l58Var.Z[1];

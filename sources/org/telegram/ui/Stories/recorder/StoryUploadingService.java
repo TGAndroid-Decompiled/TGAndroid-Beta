@@ -98,8 +98,8 @@ public class StoryUploadingService extends Service implements kr7 {
             bs7 bs7Var2 = this.a;
             bs7Var2.y = pt7.k0;
             bs7Var2.e(ue6.M0(2131689472, null));
-            this.a.k(ue6.M0(2131744095, null));
-            this.a.d(ue6.M0(2131744095, null));
+            this.a.k(ue6.M0(2131744092, null));
+            this.a.d(ue6.M0(2131744092, null));
         }
         this.c = 0.0f;
         bs7 bs7Var3 = this.a;

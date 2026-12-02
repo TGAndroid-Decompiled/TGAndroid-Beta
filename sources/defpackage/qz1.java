@@ -146,9 +146,9 @@ public final class qz1 extends FrameLayout {
                     sb.append((Object) ((TextView) this.e).getText());
                     sb.append("\n");
                     if (r0.h) {
-                        i = 2131747609;
+                        i = 2131747606;
                     } else {
-                        i = 2131747611;
+                        i = 2131747608;
                     }
                     sb.append(ue6.M0(i, null));
                     accessibilityNodeInfo.setText(sb.toString());

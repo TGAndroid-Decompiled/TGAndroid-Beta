@@ -150,12 +150,12 @@ public final class vcb extends View implements xsb {
         }
         if (this.w) {
             if (this.x) {
-                M0 = ue6.M0(2131744339, null);
+                M0 = ue6.M0(2131744336, null);
             } else {
-                M0 = ue6.M0(2131744344, null);
+                M0 = ue6.M0(2131744341, null);
             }
         } else {
-            M0 = ue6.M0(2131744336, null);
+            M0 = ue6.M0(2131744333, null);
         }
         setText(gl.H2(M0, charSequence, "%s"));
     }
@@ -441,11 +441,11 @@ public final class vcb extends View implements xsb {
             charSequence = spannableString.subSequence(2, spannableString.length());
         }
         if (!this.w) {
-            M0 = ue6.M0(2131744336, null);
+            M0 = ue6.M0(2131744333, null);
         } else if (this.x) {
-            M0 = ue6.M0(2131744339, null);
+            M0 = ue6.M0(2131744336, null);
         } else {
-            M0 = ue6.M0(2131744344, null);
+            M0 = ue6.M0(2131744341, null);
         }
         setText(gl.H2(M0, charSequence, "%s"));
     }

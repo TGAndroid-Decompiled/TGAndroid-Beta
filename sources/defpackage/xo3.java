@@ -126,7 +126,7 @@ public final class xo3 extends FrameLayout {
         this.s0 = new lm(this, 0L, 300L, q53Var);
         this.t0 = new Paint(1);
         this.v0 = new lm(this, 0L, 260L, q53Var3);
-        String M02 = ue6.M0(2131744976, null);
+        String M02 = ue6.M0(2131744973, null);
         this.w0 = M02;
         this.z0 = true;
         this.C0 = new lm(this, 0L, 380L, q53Var2);
@@ -158,7 +158,7 @@ public final class xo3 extends FrameLayout {
         gnVar.w(gl.M(15.0f));
         gnVar.x(gl.o());
         gnVar.setCallback(this);
-        gnVar.t(ue6.M0(2131744969, null), false, true);
+        gnVar.t(ue6.M0(2131744966, null), false, true);
         gn gnVar2 = new gn(false, false, false);
         this.x0 = gnVar2;
         gnVar2.n(0.33f, 260L, q53Var3);

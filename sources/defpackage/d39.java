@@ -66,7 +66,7 @@ public class d39 extends yx0 {
         textView2.setGravity(17);
         textView2.setTextSize(1, 14.0f);
         textView2.setTypeface(gl.o());
-        textView2.setText(ue6.M0(2131745166, null));
+        textView2.setText(ue6.M0(2131745163, null));
         textView2.setOnClickListener(new f29(this, context, (byte) 1));
         linearLayout.addView(textView2, vxe.t(-1, 48, 80, 16, 15, 16, 3));
         if (z) {
@@ -75,7 +75,7 @@ public class d39 extends yx0 {
             textView3.setPadding(gl.M(34.0f), 0, gl.M(34.0f), 0);
             textView3.setGravity(17);
             textView3.setTextSize(1, 14.0f);
-            textView3.setText(ue6.M0(2131745176, null));
+            textView3.setText(ue6.M0(2131745173, null));
             textView3.setOnClickListener(new f29(str2, context, (byte) 2));
             linearLayout.addView(textView3, vxe.t(-1, 48, 80, 16, 3, 16, 16));
         }

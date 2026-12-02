@@ -113,9 +113,9 @@ public final class ng1 implements View.OnClickListener {
                                     if (!TextUtils.isEmpty(tL_messages_editChatParticipantRank2.rank) && S != null) {
                                         p31 b0 = p31.b0(S);
                                         if (z2) {
-                                            i2 = 2131743931;
+                                            i2 = 2131743928;
                                         } else {
-                                            i2 = 2131743930;
+                                            i2 = 2131743927;
                                         }
                                         h31 I = b0.I(2131623990, ue6.M0(i2, null), tL_messages_editChatParticipantRank2.rank);
                                         l21 l21Var = I.e;

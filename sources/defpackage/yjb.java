@@ -105,7 +105,7 @@ public final class yjb {
         this.g[1] = new upb(ue6.M0(2131751630, null), 11.0f, null);
         upb[] upbVarArr2 = this.h;
         int i3 = tL_messageActionSuggestBirthday.birthday.month - 1;
-        int[] iArr = {2131748832, 2131750786, 2131748429, 2131754158, 2131748408, 2131748810, 2131748812, 2131753880, 2131745283, 2131747547, 2131747552, 2131751562};
+        int[] iArr = {2131748832, 2131750786, 2131748426, 2131754158, 2131748405, 2131748810, 2131748812, 2131753880, 2131745280, 2131747544, 2131747549, 2131751562};
         if (i3 >= 0 && i3 < 12) {
             valueOf = ue6.M0(iArr[i3], null);
         } else {
@@ -129,6 +129,6 @@ public final class yjb {
             i2 = -16777216;
         }
         this.l.setColor(etb.p1(0.12f, i2));
-        this.j = new upb(ue6.M0(2131744038, null), 14.0f, gl.o());
+        this.j = new upb(ue6.M0(2131744035, null), 14.0f, gl.o());
     }
 }

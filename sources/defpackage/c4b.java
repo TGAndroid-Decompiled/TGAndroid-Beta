@@ -79,7 +79,7 @@ public final class c4b extends zy0 implements kr7 {
     public final void show() {
         as1 as1Var;
         if (!this.U1) {
-            et2.u(null, 2131747114, new p31(a21.a(getContext()), this.H0), 2131624223, 36);
+            et2.u(null, 2131747111, new p31(a21.a(getContext()), this.H0), 2131624223, 36);
         } else if (j2b.v(this.a, false).m().amount >= this.O1) {
             Runnable runnable = this.S1;
             if (runnable != null) {

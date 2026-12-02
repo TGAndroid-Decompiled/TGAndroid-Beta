@@ -27,13 +27,13 @@ public final class qyc extends gdc {
         textView2.setText(myc.a0(charSequence));
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         if (j < 0) {
-            spannableStringBuilder.append((CharSequence) ue6.M0(2131748525, null));
+            spannableStringBuilder.append((CharSequence) ue6.M0(2131748522, null));
             spannableStringBuilder.setSpan(new de6(gl.M(35.0f), textView), 0, spannableStringBuilder.length(), 33);
         } else {
             spannableStringBuilder.append((CharSequence) c.w(j, false));
         }
         if (i > 0) {
-            spannableStringBuilder = new SpannableStringBuilder(ue6.V(null, null, 2131742671, spannableStringBuilder, ue6.Q(i)));
+            spannableStringBuilder = new SpannableStringBuilder(ue6.V(null, null, 2131742668, spannableStringBuilder, ue6.Q(i)));
         }
         textView.setText(spannableStringBuilder);
         float f3 = 1.0f;

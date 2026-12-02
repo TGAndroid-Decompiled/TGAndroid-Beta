@@ -190,7 +190,7 @@ public final class r34 extends tb9 {
             if (!isEmpty) {
                 int i18 = this.y;
                 this.y = i18 + 1;
-                sparseArray2.put(i18, ue6.M0(2131744521, null));
+                sparseArray2.put(i18, ue6.M0(2131744518, null));
                 int i19 = i + 1;
                 int size3 = this.J.size();
                 int i20 = 0;
@@ -257,7 +257,7 @@ public final class r34 extends tb9 {
             if (z3) {
                 int i30 = this.y;
                 this.y = i30 + 1;
-                sparseArray2.put(i30, ue6.M0(2131744522, null));
+                sparseArray2.put(i30, ue6.M0(2131744519, null));
                 int i31 = i + 1;
                 String str5 = (String) this.I.get(this.L);
                 if (str5 != null) {
@@ -330,7 +330,7 @@ public final class r34 extends tb9 {
                 imageView.setTranslationY(-gl.M(24.0f));
                 ycVar.addView(imageView, vxe.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 28.0f));
                 TextView textView = new TextView(context);
-                nf4.v(16.0f, 2131747870, 1, textView, null);
+                nf4.v(16.0f, 2131747867, 1, textView, null);
                 cub.X(textView, i2, atbVar);
                 ycVar.addView(textView, vxe.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 9.0f));
                 ycVar.setLayoutParams(new lc9(-1, -2));

@@ -14,7 +14,7 @@ public final class a2a extends di5 {
         super.O(z);
         w1a w1aVar = this.f0.v0;
         w1aVar.e(false, z);
-        w1aVar.d.setText(ue6.M0(2131747888, null));
+        w1aVar.d.setText(ue6.M0(2131747885, null));
         w1aVar.e.setVisibility(8);
     }
 }

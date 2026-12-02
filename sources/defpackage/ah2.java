@@ -165,15 +165,15 @@ public final class ah2 extends tb9 {
             case 4:
                 nqb nqbVar = new nqb(context);
                 if (eh2Var.s) {
-                    nqbVar.setText(ue6.M0(2131747959, null));
+                    nqbVar.setText(ue6.M0(2131747956, null));
                     zraVar = nqbVar;
                     break;
                 } else if (eh2Var.w) {
-                    nqbVar.setText(ue6.M0(2131747958, null));
+                    nqbVar.setText(ue6.M0(2131747955, null));
                     zraVar = nqbVar;
                     break;
                 } else {
-                    nqbVar.setText(ue6.M0(2131747957, null));
+                    nqbVar.setText(ue6.M0(2131747954, null));
                     zraVar = nqbVar;
                     break;
                 }
@@ -199,7 +199,7 @@ public final class ah2 extends tb9 {
             case 9:
             default:
                 zra zraVar3 = new zra(context, null);
-                zraVar3.b(eh2Var.p1, null, ue6.M0(2131745023, "SlowmodeOff"), ue6.a0(null, null, 2131745022, 5), ue6.a0(null, null, 2131745022, 10), ue6.a0(null, null, 2131745022, 30), ue6.a0(null, null, 2131745024, 1), ue6.a0(null, null, 2131745024, 5), ue6.a0(null, null, 2131745024, 15), ue6.a0(null, null, 2131745027, 1));
+                zraVar3.b(eh2Var.p1, null, ue6.M0(2131745020, "SlowmodeOff"), ue6.a0(null, null, 2131745019, 5), ue6.a0(null, null, 2131745019, 10), ue6.a0(null, null, 2131745019, 30), ue6.a0(null, null, 2131745021, 1), ue6.a0(null, null, 2131745021, 5), ue6.a0(null, null, 2131745021, 15), ue6.a0(null, null, 2131745024, 1));
                 zraVar3.setCallback(new zg2(this, (byte) 1));
                 zraVar = zraVar3;
                 break;

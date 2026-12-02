@@ -30,12 +30,12 @@ public final class bk6 implements Runnable {
             case 2:
                 xk6 xk6Var2 = fk6Var.w;
                 xk6Var2.J1(0, true, null, true);
-                xk6Var2.z1(ue6.M0(2131745788, null), ue6.M0(2131751978, null));
+                xk6Var2.z1(ue6.M0(2131745785, null), ue6.M0(2131751978, null));
                 return;
             case 3:
                 xk6 xk6Var3 = fk6Var.w;
                 xk6Var3.J1(0, true, null, true);
-                xk6Var3.z1(ue6.M0(2131745788, null), ue6.M0(2131751978, null));
+                xk6Var3.z1(ue6.M0(2131745785, null), ue6.M0(2131751978, null));
                 return;
             default:
                 fk6Var.b.setLoading(false);

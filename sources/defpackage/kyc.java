@@ -17,8 +17,8 @@ public final class kyc implements Runnable {
         switch (b) {
             case 0:
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, mycVar.getResourceProvider(), mycVar.getParentActivity());
-                alertDialog$Builder.a.U = ue6.M0(2131742765, null);
-                m00.u(null, 2131747548, alertDialog$Builder, null);
+                alertDialog$Builder.a.U = ue6.M0(2131742762, null);
+                m00.u(null, 2131747545, alertDialog$Builder, null);
                 return;
             default:
                 mycVar.d0();

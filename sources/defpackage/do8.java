@@ -218,10 +218,10 @@ public final class do8 extends FrameLayout {
         o51 o51Var = this.I;
         if (!p) {
             ne0Var.setVisibility(8);
-            textView2.setText(ue6.M0(2131745431, null));
-            textView.setText(ue6.M0(2131745432, null));
+            textView2.setText(ue6.M0(2131745428, null));
+            textView.setText(ue6.M0(2131745429, null));
             o51Var.setVisibility(0);
-            o51Var.i(ue6.M0(2131745446, null), true, true);
+            o51Var.i(ue6.M0(2131745443, null), true, true);
             o51Var.g(null, true);
             o51Var.setOnClickListener(new View.OnClickListener(this) {
                 public final do8 b;
@@ -250,7 +250,7 @@ public final class do8 extends FrameLayout {
                 }
             });
             textView3.setVisibility(0);
-            textView3.setText(ue6.M0(2131745433, null));
+            textView3.setText(ue6.M0(2131745430, null));
             return;
         }
         boolean isEmpty = TextUtils.isEmpty(this.x);
@@ -260,13 +260,13 @@ public final class do8 extends FrameLayout {
                 ne0Var.setImageDrawable(new t69(2131624317, gl.M(130.0f), gl.M(130.0f)));
             }
             ne0Var.setVisibility(0);
-            textView2.setText(ue6.M0(2131745435, null));
-            textView.setText(ue6.a0(null, null, 2131745434, TextUtils.ellipsize(this.x, textView.getPaint(), gl.M(100.0f), TextUtils.TruncateAt.END)));
+            textView2.setText(ue6.M0(2131745432, null));
+            textView.setText(ue6.a0(null, null, 2131745431, TextUtils.ellipsize(this.x, textView.getPaint(), gl.M(100.0f), TextUtils.TruncateAt.END)));
             o51Var.setVisibility(8);
             textView3.setVisibility(8);
         } else if (!TextUtils.isEmpty(this.x) && (searchPostsFlood = this.d) != null && (searchPostsFlood.flags & 2) != 0 && currentTime < searchPostsFlood.wait_till) {
             ne0Var.setVisibility(8);
-            textView2.setText(ue6.M0(2131745439, null));
+            textView2.setText(ue6.M0(2131745436, null));
             textView.setText(ue6.H(',', "SearchPostsLimitReachedText", this.d.total_daily));
             int i2 = this.d.wait_till - currentTime;
             int i3 = i2 / 3600;
@@ -294,7 +294,7 @@ public final class do8 extends FrameLayout {
                 valueOf2 = Integer.valueOf(i6);
             }
             sb.append(valueOf2);
-            o51Var.g(ue6.a0(null, null, 2131745445, sb.toString()), true);
+            o51Var.g(ue6.a0(null, null, 2131745442, sb.toString()), true);
             o51Var.e.r(false, true);
             o51Var.setOnClickListener(new View.OnClickListener(this) {
                 public final do8 b;
@@ -326,8 +326,8 @@ public final class do8 extends FrameLayout {
             textView3.setVisibility(8);
         } else if (arrayList.isEmpty() && !this.w && !TextUtils.isEmpty(this.x)) {
             ne0Var.setVisibility(8);
-            textView2.setText(ue6.M0(2131745431, null));
-            textView.setText(ue6.M0(2131745432, null));
+            textView2.setText(ue6.M0(2131745428, null));
+            textView.setText(ue6.M0(2131745429, null));
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("s ");
             if (this.S == null) {
                 zn2 zn2Var = new zn2(2131232761, 0);
@@ -339,7 +339,7 @@ public final class do8 extends FrameLayout {
                 this.U = new rk((byte) 3, etb.v(etb.w0(null, etb.Fi, false), etb.p1(0.75f, etb.w0(null, etb.Ji, false))), false);
             }
             spannableStringBuilder.setSpan(this.S, 0, 1, 0);
-            spannableStringBuilder.append((CharSequence) ue6.M0(2131745450, null));
+            spannableStringBuilder.append((CharSequence) ue6.M0(2131745447, null));
             spannableStringBuilder.append((CharSequence) " ");
             int length = spannableStringBuilder.length();
             spannableStringBuilder.append(TextUtils.ellipsize(this.x, o51Var.getTextPaint(), gl.M(100.0f), TextUtils.TruncateAt.END));
@@ -396,8 +396,8 @@ public final class do8 extends FrameLayout {
             textView3.setVisibility(8);
         } else {
             ne0Var.setVisibility(8);
-            textView2.setText(ue6.M0(2131745431, null));
-            textView.setText(ue6.M0(2131745432, null));
+            textView2.setText(ue6.M0(2131745428, null));
+            textView.setText(ue6.M0(2131745429, null));
             o51Var.setVisibility(8);
             if (this.d != null) {
                 textView3.setVisibility(0);

@@ -215,9 +215,9 @@ public final class eea extends FrameLayout {
             ne0Var.setRoundRadius(gl.M(21.0f));
             ne0Var.g(X1, bc0Var);
             textView4.setText(rgc.r(X1));
-            textView3.setText(ue6.M0(2131745278, null));
+            textView3.setText(ue6.M0(2131745275, null));
             if (TLObject.hasFlag(tL_connectedBot.flags, 2)) {
-                textView2.setText(ue6.a0(null, null, 2131745276, ue6.x(tL_connectedBot.date, false)));
+                textView2.setText(ue6.a0(null, null, 2131745273, ue6.x(tL_connectedBot.date, false)));
             }
         } else if (tLObject instanceof TLRPC.TL_authorization) {
             TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) tLObject;
@@ -240,7 +240,7 @@ public final class eea extends FrameLayout {
             textView4.setText(sb);
             if ((tL_authorization.flags & 1) != 0) {
                 setTag(Integer.valueOf(etb.I6));
-                e1 = ue6.M0(2131747543, null);
+                e1 = ue6.M0(2131747540, null);
             } else {
                 setTag(Integer.valueOf(etb.A6));
                 e1 = ue6.e1(tL_authorization.date_active);

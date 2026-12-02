@@ -224,17 +224,17 @@ public final class mm8 extends e implements kr7, vra {
         if (z) {
             a aVar2 = this.actionBar;
             if (this.J) {
-                i2 = 2131743749;
+                i2 = 2131743746;
             } else {
-                i2 = 2131743717;
+                i2 = 2131743714;
             }
             aVar2.setTitle(ue6.M0(i2, null));
         } else {
             a aVar3 = this.actionBar;
             if (this.O == 1) {
-                aVar3.setTitle(ue6.M0(2131748010, null));
+                aVar3.setTitle(ue6.M0(2131748007, null));
             } else {
-                aVar3.setTitle(ue6.M0(2131748011, null));
+                aVar3.setTitle(ue6.M0(2131748008, null));
             }
         }
         wn5 wn5Var = this.parentLayout;
@@ -246,9 +246,9 @@ public final class mm8 extends e implements kr7, vra {
         r6 x = this.actionBar.x();
         if (z) {
             if (this.J) {
-                i = 2131743750;
+                i = 2131743747;
             } else {
-                i = 2131743718;
+                i = 2131743715;
             }
             upperCase = ue6.M0(i, null);
         } else {
@@ -282,7 +282,7 @@ public final class mm8 extends e implements kr7, vra {
         this.c.setOnScrollListener(new wt7(this, (byte) 2));
         lj5 lj5Var = new lj5(context, 4);
         this.h = lj5Var;
-        lj5Var.setText(ue6.M0(2131746872, null));
+        lj5Var.setText(ue6.M0(2131746869, null));
         this.h.setAlpha(0.0f);
         this.h.setVisibility(4);
         frameLayout.addView(this.h, vxe.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
@@ -436,7 +436,7 @@ public final class mm8 extends e implements kr7, vra {
                 i2 = 2131752547;
             }
             hdVar.U = ue6.M0(i2, null);
-            alertDialog$Builder.j(ue6.M0(2131747297, null), new s38(this, (byte) 9));
+            alertDialog$Builder.j(ue6.M0(2131747294, null), new s38(this, (byte) 9));
             alertDialog$Builder.g(ue6.M0(2131752562, null), null);
             showDialog(hdVar);
         }

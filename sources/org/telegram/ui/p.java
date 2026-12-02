@@ -450,7 +450,7 @@ public final class p extends org.telegram.ui.ActionBar.e implements kr7 {
                 return;
             } else if (!obj.equals(this.f[1].getText().toString())) {
                 try {
-                    Toast.makeText(getParentActivity(), ue6.M0(2131747163, null), 0).show();
+                    Toast.makeText(getParentActivity(), ue6.M0(2131747160, null), 0).show();
                 } catch (Exception e) {
                     zd4.g(e, true);
                 }
@@ -507,7 +507,7 @@ public final class p extends org.telegram.ui.ActionBar.e implements kr7 {
             sb.append(", ");
             sb.append(str3);
             rw6.v(sb, ", ", str4, ", ", str5);
-            iqbVarArr[2].b(2131232280, m00.k(sb, ", ", str6), ue6.M0(2131747098, null), true);
+            iqbVarArr[2].b(2131232280, m00.k(sb, ", ", str6), ue6.M0(2131747095, null), true);
         }
         iqb iqbVar = iqbVarArr[2];
         int i4 = 8;
@@ -519,7 +519,7 @@ public final class p extends org.telegram.ui.ActionBar.e implements kr7 {
         iqbVar.setVisibility(i);
         String str7 = tL_paymentRequestedInfo.name;
         if (str7 != null) {
-            iqbVarArr[3].b(2131232108, str7, ue6.M0(2131747129, null), true);
+            iqbVarArr[3].b(2131232108, str7, ue6.M0(2131747126, null), true);
         }
         iqb iqbVar2 = iqbVarArr[3];
         if (tL_paymentRequestedInfo.name != null) {
@@ -531,7 +531,7 @@ public final class p extends org.telegram.ui.ActionBar.e implements kr7 {
         if (tL_paymentRequestedInfo.phone != null) {
             iqb iqbVar3 = iqbVarArr[4];
             String e = pb8.f().e(tL_paymentRequestedInfo.phone);
-            String M0 = ue6.M0(2131747127, null);
+            String M0 = ue6.M0(2131747124, null);
             if (tL_paymentRequestedInfo.email == null && this.H0 == null) {
                 z = false;
             } else {
@@ -549,7 +549,7 @@ public final class p extends org.telegram.ui.ActionBar.e implements kr7 {
         String str8 = tL_paymentRequestedInfo.email;
         if (str8 != null) {
             iqb iqbVar5 = iqbVarArr[5];
-            String M02 = ue6.M0(2131747132, null);
+            String M02 = ue6.M0(2131747129, null);
             if (this.H0 == null) {
                 z2 = false;
             }
@@ -605,7 +605,7 @@ public final class p extends org.telegram.ui.ActionBar.e implements kr7 {
 
     public final void L0(String str, String str2) {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = str;
         hdVar.U = str2;
@@ -614,7 +614,7 @@ public final class p extends org.telegram.ui.ActionBar.e implements kr7 {
 
     public final void M0(Runnable runnable) {
         yx0 i = zo8.i(getParentActivity(), false, 1, null);
-        i.O = ue6.M0(2131747131, null);
+        i.O = ue6.M0(2131747128, null);
         i.P = true;
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
@@ -653,7 +653,7 @@ public final class p extends org.telegram.ui.ActionBar.e implements kr7 {
             arrayList.add(tL_paymentFormMethod.title);
             arrayList2.add(2131232283);
         }
-        arrayList.add(ue6.M0(2131747130, null));
+        arrayList.add(ue6.M0(2131747127, null));
         arrayList2.add(2131232052);
         int[] iArr = new int[arrayList2.size()];
         for (int i4 = 0; i4 < arrayList2.size(); i4++) {
@@ -749,10 +749,10 @@ public final class p extends org.telegram.ui.ActionBar.e implements kr7 {
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = ue6.M0(2131747071, null);
+        String M0 = ue6.M0(2131747068, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
-        hdVar.U = gl.T2(ue6.a0("PaymentTransactionMessage2", null, 2131747072, str, this.q0, this.r0));
+        hdVar.U = gl.T2(ue6.a0("PaymentTransactionMessage2", null, 2131747069, str, this.q0, this.r0));
         alertDialog$Builder.j(ue6.M0(2131751728, null), new l68(this, (byte) 5));
         alertDialog$Builder.g(ue6.M0(2131752562, null), null);
         showDialog(hdVar);
@@ -814,7 +814,7 @@ public final class p extends org.telegram.ui.ActionBar.e implements kr7 {
                 nqbVarArr[2].setVisibility(8);
                 vrbVarArr[0].setVisibility(8);
                 vrbVarArr[1].setVisibility(8);
-                nqbVarArr[1].setText(ue6.M0(2131747108, null));
+                nqbVarArr[1].setText(ue6.M0(2131747105, null));
                 this.T.setVisibility(8);
                 li5VarArr[0].setVisibility(0);
                 li5VarArr[1].setVisibility(0);
@@ -842,12 +842,12 @@ public final class p extends org.telegram.ui.ActionBar.e implements kr7 {
                     cub.Z(phaVar, phaVar.getContext(), 2131231236, etb.b7);
                     return;
                 }
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131747138, null));
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ue6.M0(2131747135, null));
                 if (this.D0.password_missing) {
                     A0();
                     spannableStringBuilder.append((CharSequence) "\n");
                     int length = spannableStringBuilder.length();
-                    String M0 = ue6.M0(2131747137, null);
+                    String M0 = ue6.M0(2131747134, null);
                     int indexOf = M0.indexOf(42);
                     int lastIndexOf = M0.lastIndexOf(42);
                     spannableStringBuilder.append((CharSequence) M0);
@@ -872,10 +872,10 @@ public final class p extends org.telegram.ui.ActionBar.e implements kr7 {
 
     public final void R0() {
         this.S0[0] = h0(this.u0);
-        this.S.a(ue6.M0(2131747070, null), this.S0[0], true);
+        this.S.a(ue6.M0(2131747067, null), this.S0[0], true);
         TextView textView = this.V;
         if (textView != null) {
-            textView.setText(ue6.a0("PaymentCheckoutPay", null, 2131747128, this.S0[0]));
+            textView.setText(ue6.a0("PaymentCheckoutPay", null, 2131747125, this.S0[0]));
         }
         if (this.t0 != null) {
             int themedColor = getThemedColor(etb.Vi);
@@ -1713,7 +1713,7 @@ public final class p extends org.telegram.ui.ActionBar.e implements kr7 {
         if (tL_error == null) {
             TL_account.Password password = (TL_account.Password) tLObject;
             if (!TwoStepVerificationActivity.b0(password, false)) {
-                ij.u0(getParentActivity(), ue6.M0(2131743465, null), true);
+                ij.u0(getParentActivity(), ue6.M0(2131743462, null), true);
                 return;
             } else if (!password.has_password) {
                 this.w0 = false;
@@ -1933,11 +1933,11 @@ public final class p extends org.telegram.ui.ActionBar.e implements kr7 {
         }
         connectionsManager.sendRequest(resendpasswordemail, ag2Var, i);
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = ue6.M0(2131745837, null);
+        String M0 = ue6.M0(2131745834, null);
         hd hdVar = alertDialog$Builder.a;
         hdVar.U = M0;
         hdVar.S = ue6.M0(2131689472, null);
-        alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+        alertDialog$Builder.j(ue6.M0(2131747545, null), null);
         showDialog(hdVar);
     }
 
@@ -2156,7 +2156,7 @@ public final class p extends org.telegram.ui.ActionBar.e implements kr7 {
             }
         } else if (!tL_error.text.equals("EMAIL_UNCONFIRMED") && !tL_error.text.startsWith("EMAIL_UNCONFIRMED_")) {
             if (tL_error.text.equals("EMAIL_INVALID")) {
-                L0(ue6.M0(2131689472, null), ue6.M0(2131747162, null));
+                L0(ue6.M0(2131689472, null), ue6.M0(2131747159, null));
             } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
                 int intValue = Utilities.z(tL_error.text).intValue();
                 if (intValue < 60) {
@@ -2171,11 +2171,11 @@ public final class p extends org.telegram.ui.ActionBar.e implements kr7 {
         } else {
             this.d0 = Utilities.z(tL_error.text).intValue();
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            alertDialog$Builder.j(ue6.M0(2131747548, null), new wp6(this, str, (byte) 16));
-            String M0 = ue6.M0(2131742369, null);
+            alertDialog$Builder.j(ue6.M0(2131747545, null), new wp6(this, str, (byte) 16));
+            String M0 = ue6.M0(2131742366, null);
             hd hdVar = alertDialog$Builder.a;
             hdVar.U = M0;
-            hdVar.S = ue6.M0(2131742370, null);
+            hdVar.S = ue6.M0(2131742367, null);
             Dialog showDialog = showDialog(hdVar);
             if (showDialog != null) {
                 showDialog.setCanceledOnTouchOutside(false);

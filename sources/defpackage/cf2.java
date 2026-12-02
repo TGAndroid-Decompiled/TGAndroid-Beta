@@ -64,7 +64,7 @@ public final class cf2 implements View.OnClickListener {
                     xy0Var2.f();
                     return;
                 }
-                hnVar.setText(ue6.M0(2131745255, null));
+                hnVar.setText(ue6.M0(2131745252, null));
                 j22 j22Var3 = rf2Var.N1;
                 j22Var3.d1(j22Var3.p1);
                 return;

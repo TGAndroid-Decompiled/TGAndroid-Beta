@@ -18,7 +18,7 @@ public final class bv8 extends aw8 {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         if (getImageReceiver().E()) {
             accessibilityNodeInfo.setText(ue6.M0(2131754793, null));
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ue6.M0(2131747534, null)));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ue6.M0(2131747531, null)));
             accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, ue6.M0(2131754813, null)));
             return;
         }

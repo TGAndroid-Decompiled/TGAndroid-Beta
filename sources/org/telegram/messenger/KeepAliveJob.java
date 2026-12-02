@@ -7,7 +7,7 @@ public class KeepAliveJob extends JobIntentService {
     public static volatile CountDownLatch a;
     public static volatile boolean b;
     public static final Object c = new Object();
-    public static final on3 d = new on3((byte) 18);
+    public static final nn3 d = new nn3((byte) 18);
 
     public static void a() {
         synchronized (c) {

@@ -276,7 +276,7 @@ public final class z31 implements za6, kv7, zp6, pkc, g59 {
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
                 hdVar.U = ue6.M0(2131752535, null);
-                alertDialog$Builder.j(ue6.M0(2131747534, "Open"), new s38(this, (byte) 6));
+                alertDialog$Builder.j(ue6.M0(2131747531, "Open"), new s38(this, (byte) 6));
                 alertDialog$Builder.g(ue6.M0(2131752562, "Cancel"), null);
                 photoViewer.b2(alertDialog$Builder);
             }

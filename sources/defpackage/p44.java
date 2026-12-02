@@ -19,7 +19,7 @@ public final class p44 extends e {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
         this.simpleActionBar.setActionBarMenuOnItemClick(new ro2(this, (byte) 14));
-        this.simpleActionBar.setTitle(ue6.M0(2131743626, null));
+        this.simpleActionBar.setTitle(ue6.M0(2131743623, null));
         FrameLayout frameLayout = new FrameLayout(context);
         l44 l44Var = new l44(this, new o92(this, (byte) 27), new ov3(this, (byte) 7), null, (byte) 0);
         this.f = l44Var;

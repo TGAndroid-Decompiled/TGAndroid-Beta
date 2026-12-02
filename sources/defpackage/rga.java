@@ -144,7 +144,7 @@ public final class rga extends e implements kr7, xq5, km6, y94 {
             if (z) {
                 i2 = 2131754874;
             } else {
-                i2 = 2131746217;
+                i2 = 2131746214;
             }
             lqaVar2.setBackButtonContentDescription(ue6.M0(i2, null));
         }
@@ -179,7 +179,7 @@ public final class rga extends e implements kr7, xq5, km6, y94 {
                     i4++;
                 }
                 if (!jgaVar.s.isEmpty()) {
-                    arrayList.add(hdc.s(ue6.M0(2131745200, null)));
+                    arrayList.add(hdc.s(ue6.M0(2131745197, null)));
                     ArrayList arrayList5 = jgaVar.s;
                     int size2 = arrayList5.size();
                     while (i3 < size2) {
@@ -197,7 +197,7 @@ public final class rga extends e implements kr7, xq5, km6, y94 {
                 return;
             }
             if (!arrayList3.isEmpty()) {
-                arrayList.add(hdc.s(ue6.M0(2131745187, null)));
+                arrayList.add(hdc.s(ue6.M0(2131745184, null)));
                 int size3 = arrayList3.size();
                 int i8 = 0;
                 while (i8 < size3) {
@@ -223,7 +223,7 @@ public final class rga extends e implements kr7, xq5, km6, y94 {
                 }
             }
             if (!arrayList2.isEmpty()) {
-                arrayList.add(hdc.s(ue6.M0(2131745200, null)));
+                arrayList.add(hdc.s(ue6.M0(2131745197, null)));
                 int size4 = arrayList2.size();
                 while (i3 < size4) {
                     Object obj4 = arrayList2.get(i3);
@@ -256,11 +256,11 @@ public final class rga extends e implements kr7, xq5, km6, y94 {
             arrayList.add(pga.i(ue6.a0(null, null, 2131752113, psb.l(new StringBuilder("+"), getUserConfig().f().phone, pb8.f())), gl.O2(ue6.M0(2131752112, null), -1, 0, new gga(this, (byte) 1), null), ue6.M0(2131752110, null), new hga(this, (byte) 1), xza.f2(ue6.M0(2131752108, null)), new hga(this, (byte) 2)));
             arrayList.add(hdc.D(null));
         } else if (set.contains("VALIDATE_PASSWORD")) {
-            arrayList.add(pga.i(ue6.M0(2131742351, null), ue6.M0(2131742350, null), ue6.M0(2131742349, null), new hga(this, (byte) 3), ue6.M0(2131742348, null), new hga(this, (byte) 4)));
+            arrayList.add(pga.i(ue6.M0(2131742348, null), ue6.M0(2131742347, null), ue6.M0(2131742346, null), new hga(this, (byte) 3), ue6.M0(2131742345, null), new hga(this, (byte) 4)));
             arrayList.add(hdc.D(null));
         }
         if (this.c0.size() > 0) {
-            pp1.o(2131745210, null, arrayList);
+            pp1.o(2131745207, null, arrayList);
             for (int i13 = 0; i13 < this.c0.size(); i13++) {
                 int intValue = ((Integer) this.c0.get(i13)).intValue();
                 int i14 = lga.b;
@@ -283,7 +283,7 @@ public final class rga extends e implements kr7, xq5, km6, y94 {
             } else {
                 i2 = 2131232739;
             }
-            String M0 = ue6.M0(2131742835, null);
+            String M0 = ue6.M0(2131742832, null);
             int i15 = xpb.W;
             String str6 = M0;
             if (ConnectionsManager.getInstance(dgc.t0).getCurrentTime() - 1790679020 <= 2419200) {
@@ -298,15 +298,15 @@ public final class rga extends e implements kr7, xq5, km6, y94 {
             arrayList.add(nga.i(25, 0, 0, i2, str7, null, str2));
             arrayList.add(hdc.D(null));
         }
-        arrayList.add(nga.i(1, -14899731, -15431455, 2131232716, ue6.M0(2131745212, null), ue6.M0(2131745211, null), null));
-        arrayList.add(nga.i(2, -1007845, -1996271, 2131232722, ue6.M0(2131745208, null), ue6.M0(2131745207, null), null));
-        arrayList.add(nga.i(3, -11154873, -14175180, 2131232736, ue6.M0(2131745189, null), ue6.M0(2131745188, null), null));
-        arrayList.add(nga.i(5, -765355, -2148011, 2131232737, ue6.M0(2131745193, null), ue6.M0(2131745192, null), null));
-        arrayList.add(nga.i(6, -11565578, -13276952, 2131232723, ue6.M0(2131745206, null), ue6.M0(2131745205, null), null));
-        arrayList.add(nga.i(7, -14899731, -15497247, 2131232727, ue6.M0(2131745199, null), ue6.M0(2131745198, null), null));
-        arrayList.add(nga.i(8, -13451058, -14836538, 2131232724, ue6.M0(2131745203, null), ue6.M0(2131745202, null), null));
-        arrayList.add(nga.i(9, -881871, -1940716, 2131232734, ue6.M0(2131745191, null), ue6.M0(2131745190, null), null));
-        arrayList.add(nga.i(10, -3903756, -6335009, 2131232732, ue6.M0(2131745196, null), ue6.j0(), null));
+        arrayList.add(nga.i(1, -14899731, -15431455, 2131232716, ue6.M0(2131745209, null), ue6.M0(2131745208, null), null));
+        arrayList.add(nga.i(2, -1007845, -1996271, 2131232722, ue6.M0(2131745205, null), ue6.M0(2131745204, null), null));
+        arrayList.add(nga.i(3, -11154873, -14175180, 2131232736, ue6.M0(2131745186, null), ue6.M0(2131745185, null), null));
+        arrayList.add(nga.i(5, -765355, -2148011, 2131232737, ue6.M0(2131745190, null), ue6.M0(2131745189, null), null));
+        arrayList.add(nga.i(6, -11565578, -13276952, 2131232723, ue6.M0(2131745203, null), ue6.M0(2131745202, null), null));
+        arrayList.add(nga.i(7, -14899731, -15497247, 2131232727, ue6.M0(2131745196, null), ue6.M0(2131745195, null), null));
+        arrayList.add(nga.i(8, -13451058, -14836538, 2131232724, ue6.M0(2131745200, null), ue6.M0(2131745199, null), null));
+        arrayList.add(nga.i(9, -881871, -1940716, 2131232734, ue6.M0(2131745188, null), ue6.M0(2131745187, null), null));
+        arrayList.add(nga.i(10, -3903756, -6335009, 2131232732, ue6.M0(2131745193, null), ue6.j0(), null));
         arrayList.add(hdc.D(null));
         if (!z && getMessagesController().l4.v0.f) {
             c D2 = c.D(this.currentAccount);
@@ -315,7 +315,7 @@ public final class rga extends e implements kr7, xq5, km6, y94 {
             } else {
                 i = 2131232739;
             }
-            String M02 = ue6.M0(2131742835, null);
+            String M02 = ue6.M0(2131742832, null);
             int i16 = xpb.W;
             String str8 = M02;
             if (ConnectionsManager.getInstance(dgc.t0).getCurrentTime() - 1790679020 <= 2419200) {
@@ -331,12 +331,12 @@ public final class rga extends e implements kr7, xq5, km6, y94 {
             arrayList.add(hdc.D(null));
         }
         if (!getMessagesController().M3()) {
-            arrayList.add(nga.i(11, -4826625, -10388225, 2131232735, ue6.M0(2131743874, null), null, null));
+            arrayList.add(nga.i(11, -4826625, -10388225, 2131232735, ue6.M0(2131743871, null), null, null));
         }
         if (getMessagesController().i5()) {
             j2b v = j2b.v(this.currentAccount, false);
             long j = v.m().amount;
-            String M03 = ue6.M0(2131743858, null);
+            String M03 = ue6.M0(2131743855, null);
             if (v.e && j > 0) {
                 charSequence = m4b.H0(v.m(), 0.85f, ' ');
             } else {
@@ -350,31 +350,31 @@ public final class rga extends e implements kr7, xq5, km6, y94 {
             arrayList.add(nga.i(13, -14965523, -15431455, 2131231130, ue6.M0(2131749278, null), null, m4b.H0(m, 0.85f, ' ')));
         }
         if (!getMessagesController().M3()) {
-            arrayList.add(nga.i(15, -765355, -2148011, 2131232719, ue6.M0(2131743895, null), null, null));
+            arrayList.add(nga.i(15, -765355, -2148011, 2131232719, ue6.M0(2131743892, null), null, null));
         }
         if (!getMessagesController().N3()) {
-            arrayList.add(nga.i(16, -816335, -1940716, 2131232728, ue6.M0(2131745357, null), null, null));
+            arrayList.add(nga.i(16, -816335, -1940716, 2131232728, ue6.M0(2131745354, null), null, null));
         }
         if (((hdc) m00.g(1, arrayList)).a != 7) {
             arrayList.add(hdc.D(null));
         }
-        arrayList.add(hdc.v(ue6.M0(2131745197, null)));
+        arrayList.add(hdc.v(ue6.M0(2131745194, null)));
         arrayList.add(nga.i(17, -1007845, -1996271, 2131232718, ue6.M0(2131753971, null), null, null));
-        arrayList.add(nga.i(18, -14965523, -15431455, 2131232725, ue6.M0(2131743885, null), null, null));
-        arrayList.add(nga.i(23, -3903756, -6335009, 2131232726, ue6.M0(2131743882, null), null, null));
-        arrayList.add(nga.i(19, -11154873, -14175180, 2131232733, ue6.M0(2131746502, null), null, null));
+        arrayList.add(nga.i(18, -14965523, -15431455, 2131232725, ue6.M0(2131743882, null), null, null));
+        arrayList.add(nga.i(23, -3903756, -6335009, 2131232726, ue6.M0(2131743879, null), null, null));
+        arrayList.add(nga.i(19, -11154873, -14175180, 2131232733, ue6.M0(2131746499, null), null, null));
         tm0 tm0Var = lnd.a;
         tm0Var.a();
         if (tm0Var.e) {
             arrayList.add(hdc.D(null));
-            arrayList.add(hdc.v(ue6.M0(2131745201, null)));
-            arrayList.add(nga.i(24, -765355, -2148011, 0, ue6.M0(2131745702, null), null, null));
+            arrayList.add(hdc.v(ue6.M0(2131745198, null)));
+            arrayList.add(nga.i(24, -765355, -2148011, 0, ue6.M0(2131745699, null), null, null));
             arrayList.add(nga.i(26, -11154873, -14175180, 0, ue6.M0(2131753904, null), null, null));
             arrayList.add(nga.i(27, -12743701, -13996071, 0, ue6.M0(2131749076, null), null, null));
         }
         if (r11.a) {
             arrayList.add(hdc.D(null));
-            arrayList.add(hdc.v(ue6.M0(2131745204, null)));
+            arrayList.add(hdc.v(ue6.M0(2131745201, null)));
             arrayList.add(nga.i(20, -11154873, -14175180, 0, ue6.M0(2131751570, null), null, null));
             arrayList.add(nga.i(21, -11154873, -14175180, 0, ue6.M0(2131751571, null), null, null));
             arrayList.add(nga.i(22, -765355, -2148011, 0, ue6.M0(2131751607, null), null, null));
@@ -392,7 +392,7 @@ public final class rga extends e implements kr7, xq5, km6, y94 {
         this.b = new k91((byte) 8, context, this);
         this.simpleActionBar.setBackButtonImage(2131231246);
         this.g0 = true;
-        this.simpleActionBar.setTitle(ue6.M0(2131745213, null));
+        this.simpleActionBar.setTitle(ue6.M0(2131745210, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new ms8(this, (byte) 14));
         this.simpleActionBar.setBackground(null);
         rqa F = this.simpleActionBar.F();
@@ -400,11 +400,11 @@ public final class rga extends e implements kr7, xq5, km6, y94 {
         a.N();
         a.E0 = new b20(this, (byte) 22);
         this.d = a;
-        a.setSearchFieldHint(ue6.M0(2131745554, null));
+        a.setSearchFieldHint(ue6.M0(2131745551, null));
         sqa a2 = F.a(1, 2131231250);
         this.e = a2;
         a2.setContentDescription(ue6.M0(2131754834, null));
-        this.e.e(2, 2131232203, ue6.M0(2131748489, null));
+        this.e.e(2, 2131232203, ue6.M0(2131748486, null));
         jga jgaVar = new jga(this, this, context);
         this.f = jgaVar;
         jgaVar.G();
@@ -800,10 +800,10 @@ public final class rga extends e implements kr7, xq5, km6, y94 {
                     showDialog(ij.R(this, this.resourceProvider));
                     return;
                 case 18:
-                    y01.u(getParentActivity(), ue6.M0(2131743883, null));
+                    y01.u(getParentActivity(), ue6.M0(2131743880, null));
                     return;
                 case 19:
-                    y01.u(getParentActivity(), ue6.M0(2131746500, null));
+                    y01.u(getParentActivity(), ue6.M0(2131746497, null));
                     return;
                 case 20:
                     ProfileActivity.m3(getParentActivity(), false);
@@ -819,7 +819,7 @@ public final class rga extends e implements kr7, xq5, km6, y94 {
                         i5.b(this.currentAccount);
                         return;
                     } else {
-                        y01.u(getParentActivity(), ue6.M0(2131743881, null));
+                        y01.u(getParentActivity(), ue6.M0(2131743878, null));
                         return;
                     }
                 case 24:
@@ -941,7 +941,7 @@ public final class rga extends e implements kr7, xq5, km6, y94 {
                 str = "store bundled " + Build.CPU_ABI + " " + Build.CPU_ABI2;
             }
             Locale locale = Locale.US;
-            str2 = ue6.a0(null, null, 2131743853, "v" + packageInfo.versionName + " (" + i2 + ")\n" + str);
+            str2 = ue6.a0(null, null, 2131743850, "v" + packageInfo.versionName + " (" + i2 + ")\n" + str);
         } catch (Exception e) {
             zd4.g(e, true);
         }

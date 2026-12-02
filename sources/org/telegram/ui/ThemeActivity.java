@@ -594,10 +594,10 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements kr7 {
             sqa a = this.simpleActionBar.F().a(0, 2131231250);
             this.s = a;
             a.setContentDescription(ue6.M0(2131754834, "AccDescrMoreOptions"));
-            this.s.e(2, 2131232371, ue6.M0(2131745144, "ShareTheme"));
+            this.s.e(2, 2131232371, ue6.M0(2131745141, "ShareTheme"));
             this.s.e(3, 2131232124, ue6.M0(2131751176, "EditThemeColors"));
             this.s.e(1, 2131232278, ue6.M0(2131751666, "CreateNewThemeMenu"));
-            this.s.e(4, 2131232349, ue6.M0(2131743791, "ThemeResetToDefaults"));
+            this.s.e(4, 2131232349, ue6.M0(2131743788, "ThemeResetToDefaults"));
             if (getMessagesController().c5 == null) {
                 getMessagesController().R0(new lm9(this, (byte) 20));
             }
@@ -858,7 +858,7 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements kr7 {
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = ue6.M0(2131748004, "NewTheme");
+        String M0 = ue6.M0(2131748001, "NewTheme");
         hd hdVar = alertDialog$Builder.a;
         hdVar.S = M0;
         hdVar.U = ue6.M0(2131751668, "CreateNewThemeAlert");
@@ -1125,7 +1125,7 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements kr7 {
                         });
                     }
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-                    alertDialog$Builder2.a.S = ue6.M0(2131745517, null);
+                    alertDialog$Builder2.a.S = ue6.M0(2131745514, null);
                     alertDialog$Builder2.n(i8);
                     alertDialog$Builder2.g(ue6.M0(2131752562, "Cancel"), null);
                     hd hdVar2 = alertDialog$Builder2.a;
@@ -1142,7 +1142,7 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements kr7 {
                     int w0 = etb.w0(null, i12, false);
                     int i13 = etb.E5;
                     b79Var3.a(w0, etb.w0(null, i13, false));
-                    b79Var3.b(ue6.M0(2131748184, null), !wja.r0);
+                    b79Var3.b(ue6.M0(2131748181, null), !wja.r0);
                     int i14 = etb.i6;
                     rf0 f03 = etb.f0(etb.w0(null, i14, false), 2, -1);
                     ytb M3 = cub.M(i14);
@@ -1175,7 +1175,7 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements kr7 {
                                     }
                                     return;
                                 default:
-                                    k1f.c(2131624123, 2131747027, new String[]{"android.permission.BLUETOOTH_CONNECT"}, new String[]{"android.permission.BLUETOOTH_CONNECT"}, new zv9(themeActivity, atomicReference4, (byte) 17));
+                                    k1f.c(2131624123, 2131747024, new String[]{"android.permission.BLUETOOTH_CONNECT"}, new String[]{"android.permission.BLUETOOTH_CONNECT"}, new zv9(themeActivity, atomicReference4, (byte) 17));
                                     wja.r0 = true;
                                     wja.x();
                                     themeActivity.P0 = true;
@@ -1192,8 +1192,8 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements kr7 {
                     b79 b79Var4 = new b79(getParentActivity(), null);
                     b79Var4.setPadding(gl.M(4.0f), 0, gl.M(4.0f), 0);
                     b79Var4.a(etb.w0(null, i12, false), etb.w0(null, i13, false));
-                    String M03 = ue6.M0(2131748181, null);
-                    String M04 = ue6.M0(2131748182, null);
+                    String M03 = ue6.M0(2131748178, null);
+                    String M04 = ue6.M0(2131748179, null);
                     boolean z8 = wja.r0;
                     b79Var4.a.setText(M03);
                     TextView textView = b79Var4.b;
@@ -1231,7 +1231,7 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements kr7 {
                                     }
                                     return;
                                 default:
-                                    k1f.c(2131624123, 2131747027, new String[]{"android.permission.BLUETOOTH_CONNECT"}, new String[]{"android.permission.BLUETOOTH_CONNECT"}, new zv9(themeActivity, atomicReference4, (byte) 17));
+                                    k1f.c(2131624123, 2131747024, new String[]{"android.permission.BLUETOOTH_CONNECT"}, new String[]{"android.permission.BLUETOOTH_CONNECT"}, new zv9(themeActivity, atomicReference4, (byte) 17));
                                     wja.r0 = true;
                                     wja.x();
                                     themeActivity.P0 = true;
@@ -1246,7 +1246,7 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements kr7 {
                         }
                     });
                     AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(getParentActivity());
-                    alertDialog$Builder3.a.S = ue6.M0(2131748185, null);
+                    alertDialog$Builder3.a.S = ue6.M0(2131748182, null);
                     alertDialog$Builder3.n(i11);
                     alertDialog$Builder3.g(ue6.M0(2131752562, "Cancel"), null);
                     hd hdVar3 = alertDialog$Builder3.a;
@@ -1282,8 +1282,8 @@ public class ThemeActivity extends org.telegram.ui.ActionBar.e implements kr7 {
                 if (i == this.R) {
                     if (getParentActivity() != null) {
                         AlertDialog$Builder alertDialog$Builder5 = new AlertDialog$Builder(getParentActivity());
-                        alertDialog$Builder5.a.S = ue6.M0(2131745009, "SortBy");
-                        alertDialog$Builder5.e(new CharSequence[]{ue6.M0(2131751557, "Default"), ue6.M0(2131745005, "SortFirstName"), ue6.M0(2131745004, "SortLastName")}, new wv3(this, i, (byte) 2));
+                        alertDialog$Builder5.a.S = ue6.M0(2131745006, "SortBy");
+                        alertDialog$Builder5.e(new CharSequence[]{ue6.M0(2131751557, "Default"), ue6.M0(2131745002, "SortFirstName"), ue6.M0(2131745001, "SortLastName")}, new wv3(this, i, (byte) 2));
                         alertDialog$Builder5.g(ue6.M0(2131752562, "Cancel"), null);
                         showDialog(alertDialog$Builder5.a);
                     }

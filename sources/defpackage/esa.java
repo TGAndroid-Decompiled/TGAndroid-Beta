@@ -104,7 +104,7 @@ public class esa extends View {
             } else if (i == 2) {
                 gnVar2.t(ue6.M0(2131750644, null), true, true);
             } else if (i == 3) {
-                gnVar2.t(ue6.M0(2131742502, null), true, true);
+                gnVar2.t(ue6.M0(2131742499, null), true, true);
             }
         }
         gnVar.t("", true, true);
@@ -299,7 +299,7 @@ public class esa extends View {
             M = gl.M(48.0f);
             this.Q = M;
         } else if (b == 0) {
-            this.P = (int) Math.min(textPaint.measureText(ue6.M0(2131744367, null)) + gl.M(88.0f), View.MeasureSpec.getSize(i));
+            this.P = (int) Math.min(textPaint.measureText(ue6.M0(2131744364, null)) + gl.M(88.0f), View.MeasureSpec.getSize(i));
             M = gl.M(48.0f);
             this.Q = M;
         } else {

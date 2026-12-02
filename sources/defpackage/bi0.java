@@ -63,9 +63,9 @@ public final class bi0 extends View {
                     view.setEnabled(z);
                     TextView textView = (TextView) view;
                     if (i < 4) {
-                        i2 = 2131747971;
+                        i2 = 2131747968;
                     } else {
-                        i2 = 2131745358;
+                        i2 = 2131745355;
                     }
                     textView.setText(ue6.M0(i2, null).toUpperCase());
                 }

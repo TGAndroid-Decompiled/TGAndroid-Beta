@@ -24,7 +24,7 @@ public final class o44 extends LinearLayout implements xsb {
     public ValueAnimator w;
     public int x;
     public static final int[] y = {2131624295, 2131624293, 2131624294};
-    public static final int[] E = {2131743630, 2131743631, 2131743627};
+    public static final int[] E = {2131743627, 2131743628, 2131743624};
 
     public o44(Context context, atb atbVar) {
         super(context);

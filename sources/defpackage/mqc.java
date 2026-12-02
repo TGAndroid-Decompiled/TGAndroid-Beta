@@ -90,7 +90,7 @@ public final class mqc implements VoIPService.StateListener, kr7 {
             ImageView imageView2 = new ImageView(context);
             imageView2.setImageResource(2131232563);
             imageView2.setPadding(gl.M(8.0f), gl.M(8.0f), gl.M(8.0f), gl.M(8.0f));
-            imageView2.setContentDescription(ue6.M0(2131747534, null));
+            imageView2.setContentDescription(ue6.M0(2131747531, null));
             lqcVar.addView(imageView2, vxe.d(40, 40.0f, 51, 4.0f, 4.0f, 4.0f, 0.0f));
             imageView.setOnClickListener(new i10((byte) 17));
             imageView2.setOnClickListener(new hnb(this, context, (byte) 17));

@@ -57,7 +57,7 @@ public final class zv2 implements Runnable {
                             return;
                         } else if (z3 && activity.shouldShowRequestPermissionRationale("android.permission.WRITE_EXTERNAL_STORAGE")) {
                             if (activity instanceof eh0) {
-                                hd x = ((eh0) activity).x(2131624121, ue6.M0(2131747016, null));
+                                hd x = ((eh0) activity).x(2131624121, ue6.M0(2131747013, null));
                                 yk3Var.V1 = x;
                                 yk3Var.showDialog(x);
                                 return;

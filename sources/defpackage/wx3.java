@@ -254,9 +254,9 @@ public final class wx3 extends cc9 {
             textView.setTextSize(1, 14.0f);
             textView.setTextColor(-8553090);
             if (z) {
-                i2 = 2131747934;
+                i2 = 2131747931;
             } else {
-                i2 = 2131747870;
+                i2 = 2131747867;
             }
             textView.setText(ue6.M0(i2, null));
             frameLayout.addView(textView, vxe.d(-2, -2.0f, 17, 0.0f, 34.0f, 0.0f, 0.0f));

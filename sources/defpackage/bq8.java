@@ -111,7 +111,7 @@ public class bq8 extends zy0 implements kr7 {
 
     @Override
     public final CharSequence E0() {
-        return ue6.M0(2131743874, null);
+        return ue6.M0(2131743871, null);
     }
 
     @Override
@@ -268,10 +268,10 @@ public class bq8 extends zy0 implements kr7 {
                 if (lastIndexOf >= 0) {
                     str2 = str2.substring(0, lastIndexOf);
                 }
-                this.F2[0].setText(gl.O2(ue6.a0(null, null, 2131743862, bh3.t(user), str2), -1, 0, new up8(this, (byte) 0), null));
-                this.G2.setText(gl.T2(ue6.M0(2131743860, null)));
+                this.F2[0].setText(gl.O2(ue6.a0(null, null, 2131743859, bh3.t(user), str2), -1, 0, new up8(this, (byte) 0), null));
+                this.G2.setText(gl.T2(ue6.M0(2131743857, null)));
             } else if (this.t2 != null) {
-                CharSequence Y0 = Y0(ue6.a0(null, null, 2131743859, pw2.m(0, user.first_name, user.last_name), "<STICKERSET>"));
+                CharSequence Y0 = Y0(ue6.a0(null, null, 2131743856, pw2.m(0, user.first_name, user.last_name), "<STICKERSET>"));
                 try {
                     Y0 = yw3.m(Y0, this.F2[0].getPaint().getFontMetricsInt(), false, null, 0);
                 } catch (Exception unused) {
@@ -345,10 +345,10 @@ public class bq8 extends zy0 implements kr7 {
                         t96VarArr2[0].setText(spannableStringBuilder, (TextView.BufferType) null);
                     }
                 }
-                this.G2.setText(gl.T2(ue6.M0(2131743860, null)));
+                this.G2.setText(gl.T2(ue6.M0(2131743857, null)));
             } else if (this.v2) {
-                t96VarArr[0].setText(gl.T2(ue6.a0(null, null, 2131743861, pw2.m(0, user.first_name, user.last_name))));
-                this.G2.setText(gl.T2(ue6.a0(null, null, 2131743860, pw2.m(0, user.first_name, user.last_name))));
+                t96VarArr[0].setText(gl.T2(ue6.a0(null, null, 2131743858, pw2.m(0, user.first_name, user.last_name))));
+                this.G2.setText(gl.T2(ue6.a0(null, null, 2131743857, pw2.m(0, user.first_name, user.last_name))));
             } else {
                 dz4 dz4Var = this.R1;
                 if (dz4Var != null) {
@@ -360,18 +360,18 @@ public class bq8 extends zy0 implements kr7 {
                         } else {
                             str = user.first_name;
                         }
-                        t96Var.setText(Y0(ue6.a0(null, null, 2131743863, str, ue6.G(dz4Var.d(), "GiftMonths", new Object[0]))));
+                        t96Var.setText(Y0(ue6.a0(null, null, 2131743860, str, ue6.G(dz4Var.d(), "GiftMonths", new Object[0]))));
                         t96 t96Var2 = this.G2;
                         if (user != null) {
                             str3 = user.first_name;
                         }
-                        t96Var2.setText(Y0(ue6.a0(null, null, 2131743864, str3)));
+                        t96Var2.setText(Y0(ue6.a0(null, null, 2131743861, str3)));
                     } else if (user != null && !TextUtils.isEmpty(user.first_name) && user.id != 777000) {
-                        this.F2[0].setText(Y0(ue6.a0(null, null, 2131743866, user.first_name, ue6.G(dz4Var.d(), "GiftMonths", new Object[0]))));
-                        this.G2.setText(gl.T2(ue6.M0(2131743867, null)));
+                        this.F2[0].setText(Y0(ue6.a0(null, null, 2131743863, user.first_name, ue6.G(dz4Var.d(), "GiftMonths", new Object[0]))));
+                        this.G2.setText(gl.T2(ue6.M0(2131743864, null)));
                     } else {
-                        this.F2[0].setText(Y0(ue6.a0(null, null, 2131743865, ue6.G(dz4Var.d(), "GiftMonths", new Object[0]))));
-                        this.G2.setText(gl.T2(ue6.M0(2131743867, null)));
+                        this.F2[0].setText(Y0(ue6.a0(null, null, 2131743862, ue6.G(dz4Var.d(), "GiftMonths", new Object[0]))));
+                        this.G2.setText(gl.T2(ue6.M0(2131743864, null)));
                     }
                 } else {
                     TL_stars.StarGift starGift = this.S1;
@@ -387,11 +387,11 @@ public class bq8 extends zy0 implements kr7 {
                         }
                         this.G2.setTextSize(1, 14.0f);
                     } else if (user == null) {
-                        t96VarArr[0].setText(ue6.M0(2131743874, null));
-                        this.G2.setText(gl.T2(ue6.M0(2131743872, null)));
-                    } else {
-                        t96VarArr[0].setText(Y0(ue6.a0(null, null, 2131743868, pw2.m(0, user.first_name, user.last_name))));
+                        t96VarArr[0].setText(ue6.M0(2131743871, null));
                         this.G2.setText(gl.T2(ue6.M0(2131743869, null)));
+                    } else {
+                        t96VarArr[0].setText(Y0(ue6.a0(null, null, 2131743865, pw2.m(0, user.first_name, user.last_name))));
+                        this.G2.setText(gl.T2(ue6.M0(2131743866, null)));
                     }
                 }
             }

@@ -38,7 +38,7 @@ public final class gy3 extends View {
         this.c = arrayList;
         setPadding(0, 0, 0, 0);
         if (iy3Var.z0(4)) {
-            dy3 dy3Var = new dy3(this, 4, 2131232208, ue6.M0(2131744086, null));
+            dy3 dy3Var = new dy3(this, 4, 2131232208, ue6.M0(2131744083, null));
             int i = iy3.y1;
             if (!dgc.h(iy3Var.a).p()) {
                 Drawable mutate = getContext().getResources().getDrawable(2131232251).mutate();
@@ -51,7 +51,7 @@ public final class gy3 extends View {
             arrayList.add(dy3Var);
         }
         if (iy3Var.z0(0)) {
-            arrayList.add(new dy3(this, 0, 2131231655, ue6.M0(2131744085, null)));
+            arrayList.add(new dy3(this, 0, 2131231655, ue6.M0(2131744082, null)));
         }
         if (iy3Var.z0(5)) {
             k2d k2dVar = l2d.b;
@@ -83,7 +83,7 @@ public final class gy3 extends View {
                     SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("___");
                     spannableStringBuilder2.setSpan(new de6(gl.M(68.0f), this), 0, spannableStringBuilder2.length(), 33);
                     dy3VarArr[0] = new dy3(this, spannableStringBuilder2);
-                    k1f.c(2131624122, 2131747019, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, new ra((byte) 10, new ra((byte) 9, new gy1(this, dy3VarArr, (byte) 15), false), false));
+                    k1f.c(2131624122, 2131747016, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, new ra((byte) 10, new ra((byte) 9, new gy1(this, dy3VarArr, (byte) 15), false), false));
                     spannableStringBuilder = spannableStringBuilder2;
                 }
             }
@@ -91,13 +91,13 @@ public final class gy3 extends View {
             arrayList.add(dy3Var2 == null ? new dy3(this, spannableStringBuilder) : dy3Var2);
         }
         if (iy3Var.z0(6)) {
-            arrayList.add(new dy3(this, 6, 2131231193, ue6.M0(2131744087, null)));
+            arrayList.add(new dy3(this, 6, 2131231193, ue6.M0(2131744084, null)));
         }
         if (iy3Var.z0(1)) {
-            arrayList.add(new dy3(this, 1, 2131231194, ue6.M0(2131744088, null)));
+            arrayList.add(new dy3(this, 1, 2131231194, ue6.M0(2131744085, null)));
         }
         if (iy3Var.z0(2)) {
-            arrayList.add(new dy3(this, 2, 2131231151, ue6.M0(2131744084, null)));
+            arrayList.add(new dy3(this, 2, 2131231151, ue6.M0(2131744081, null)));
         }
         if (iy3Var.z0(3)) {
             arrayList.add(new fy3(this));

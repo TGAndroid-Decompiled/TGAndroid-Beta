@@ -233,7 +233,7 @@ public final class is8 implements View.OnClickListener {
                     textView3.setSingleLine(true);
                     textView3.setTextSize(1, 14.0f);
                     textView3.setTypeface(gl.o());
-                    textView3.setText(ue6.M0(2131748443, null));
+                    textView3.setText(ue6.M0(2131748440, null));
                     cub.X(textView3, etb.Ji, null);
                     int M2 = gl.M(8.0f);
                     int i5 = etb.Fi;

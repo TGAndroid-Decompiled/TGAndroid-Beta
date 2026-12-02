@@ -48,9 +48,9 @@ public abstract class i81 extends FrameLayout implements xsb, po7 {
             setClipToPadding(false);
         }
         g81VarArr[0] = new g81(ue6.M0(2131750753, null), 0, new y71(this));
-        g81VarArr[1] = new g81(ue6.M0(2131748397, null), 1, new d81(this));
-        g81VarArr[2] = new g81(ue6.M0(2131745132, null), 2, new a81(this));
-        g81VarArr[3] = new g81(ue6.M0(2131748065, null), 3, new f81(this));
+        g81VarArr[1] = new g81(ue6.M0(2131748394, null), 1, new d81(this));
+        g81VarArr[2] = new g81(ue6.M0(2131745129, null), 2, new a81(this));
+        g81VarArr[3] = new g81(ue6.M0(2131748062, null), 3, new f81(this));
         int i = 0;
         while (true) {
             g81[] g81VarArr2 = this.r;

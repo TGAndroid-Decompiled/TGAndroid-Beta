@@ -35,7 +35,7 @@ public final class j6a implements ohc {
                 if (!m6aVar.Q1) {
                     if (TextUtils.isEmpty(m6aVar.h2) && !m6aVar.Y1) {
                         qecVar.V();
-                        hdc c = hdc.c(1, 2131232034, ue6.M0(2131744253, null));
+                        hdc c = hdc.c(1, 2131232034, ue6.M0(2131744250, null));
                         c.r = true;
                         arrayList.add(c);
                         qecVar.U();
@@ -69,13 +69,13 @@ public final class j6a implements ohc {
                 }
                 if (size <= i) {
                     if (TextUtils.isEmpty(m6aVar.h2)) {
-                        arrayList.add(r22.i(ue6.M0(2131747965, null), ue6.M0(2131747964, null)));
+                        arrayList.add(r22.i(ue6.M0(2131747962, null), ue6.M0(2131747961, null)));
                     } else {
-                        String M03 = ue6.M0(2131747964, null);
+                        String M03 = ue6.M0(2131747961, null);
                         if (m6aVar.h2.length() >= 3) {
-                            i2 = 2131747962;
+                            i2 = 2131747959;
                         } else {
-                            i2 = 2131747963;
+                            i2 = 2131747960;
                         }
                         arrayList.add(r22.i(gl.T2(ue6.a0(null, null, i2, m6aVar.h2)), M03));
                     }

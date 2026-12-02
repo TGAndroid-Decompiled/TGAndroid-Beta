@@ -258,10 +258,10 @@ public final class ec5 extends tb9 {
                                 boolean W = ae2.W(jc5Var.O2);
                                 k5 k5Var = jc5Var.j1;
                                 if (W) {
-                                    textView.setText(ue6.a0(null, null, 2131743091, ue6.G(fg7.s1(k5Var.a).l4.V0.f(), "Participants", new Object[0])));
+                                    textView.setText(ue6.a0(null, null, 2131743088, ue6.G(fg7.s1(k5Var.a).l4.V0.f(), "Participants", new Object[0])));
                                     sbVar = textView;
                                 } else {
-                                    textView.setText(ue6.a0(null, null, 2131742867, ue6.G(fg7.s1(k5Var.a).l4.V0.f(), "Members", new Object[0])));
+                                    textView.setText(ue6.a0(null, null, 2131742864, ue6.G(fg7.s1(k5Var.a).l4.V0.f(), "Members", new Object[0])));
                                     sbVar = textView;
                                 }
                             }

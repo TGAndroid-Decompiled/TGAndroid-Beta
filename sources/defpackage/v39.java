@@ -263,7 +263,7 @@ public abstract class v39 extends FrameLayout implements kr7 {
             }
         }
         if (!arrayList10.isEmpty()) {
-            arrayList6.add(new s39(0, ue6.M0(2131746214, null), arrayList10));
+            arrayList6.add(new s39(0, ue6.M0(2131746211, null), arrayList10));
         }
         ArrayList arrayList11 = new ArrayList();
         HashSet hashSet2 = new HashSet();
@@ -327,7 +327,7 @@ public abstract class v39 extends FrameLayout implements kr7 {
         }
         if (!arrayList11.isEmpty()) {
             i = 1;
-            arrayList6.add(new s39(1, ue6.M0(2131746078, null), arrayList11));
+            arrayList6.add(new s39(1, ue6.M0(2131746075, null), arrayList11));
         } else {
             i = 1;
         }

@@ -108,11 +108,11 @@ public final class pn2 extends tnc {
             case 0:
                 if (i != 1) {
                     if (i != 2) {
-                        return ue6.M0(2131747386, null).toUpperCase();
+                        return ue6.M0(2131747383, null).toUpperCase();
                     }
-                    return ue6.M0(2131747385, null).toUpperCase();
+                    return ue6.M0(2131747382, null).toUpperCase();
                 }
-                return ue6.M0(2131747380, null).toUpperCase();
+                return ue6.M0(2131747377, null).toUpperCase();
             case 1:
             default:
                 return super.g(i);
@@ -123,13 +123,13 @@ public final class pn2 extends tnc {
                             if (i != 3) {
                                 return "";
                             }
-                            return ue6.M0(2131748041, null);
+                            return ue6.M0(2131748038, null);
                         }
-                        return ue6.M0(2131748039, null);
+                        return ue6.M0(2131748036, null);
                     }
-                    return ue6.M0(2131748042, null);
+                    return ue6.M0(2131748039, null);
                 }
-                return ue6.M0(2131748043, null);
+                return ue6.M0(2131748040, null);
         }
     }
 

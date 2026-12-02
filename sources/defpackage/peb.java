@@ -218,8 +218,8 @@ public final class peb extends ka {
                 a8bVar = li5Var;
             } else if (i == 5) {
                 a8b a8bVar2 = new a8b(context, null, 1, atbVar);
-                a8bVar2.d.setText(ue6.M0(2131747888, null));
-                a8bVar2.e.setText(ue6.M0(2131745525, null));
+                a8bVar2.d.setText(ue6.M0(2131747885, null));
+                a8bVar2.e.setText(ue6.M0(2131745522, null));
                 a8bVar2.a.setTranslationY(gl.M(24.0f));
                 a8bVar = a8bVar2;
             } else if (i == 6) {

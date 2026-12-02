@@ -60,9 +60,9 @@ public final class zj1 {
         this.d.setTextSize(gl.M(11.0f));
         boolean p = dgc.h(yc2Var.a6).p();
         if (p) {
-            i2 = 2131748076;
+            i2 = 2131748073;
         } else {
-            i2 = 2131743499;
+            i2 = 2131743496;
         }
         this.e = ue6.M0(i2, null);
         this.i.setStyle(Paint.Style.STROKE);

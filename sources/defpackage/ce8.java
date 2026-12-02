@@ -92,7 +92,7 @@ public final class ce8 extends e {
         a.N();
         a.I = new b20(this, (byte) 18);
         this.c = a;
-        a.setSearchFieldHint(ue6.M0(2131745479, null));
+        a.setSearchFieldHint(ue6.M0(2131745476, null));
         EditTextBoldCursor searchField = this.c.getSearchField();
         cub.X(searchField, i, null);
         cub.v(searchField, i, null);

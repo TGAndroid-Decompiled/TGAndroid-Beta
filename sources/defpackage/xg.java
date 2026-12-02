@@ -76,7 +76,7 @@ public final class xg implements View.OnClickListener {
                 int[] iArr2 = (int[]) obj2;
                 yc7 yc7Var = (yc7) obj;
                 if (!dgc.h(dgc.t0).p()) {
-                    new p31(frameLayout, atbVar).Q(2131624213, 36, gl.O2(ue6.M0(2131748243, null), -1, 2, new jc((byte) 1), null)).j();
+                    new p31(frameLayout, atbVar).Q(2131624213, 36, gl.O2(ue6.M0(2131748240, null), -1, 2, new jc((byte) 1), null)).j();
                     return;
                 }
                 hx5 I = hx5.I(yx0Var.c, atbVar, frameLayout2);

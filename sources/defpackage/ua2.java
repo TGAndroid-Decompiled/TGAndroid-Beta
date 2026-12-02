@@ -44,7 +44,7 @@ public final class ua2 extends tb9 {
             boolean z = true;
             if (i2 != 1) {
                 if (i2 == 2) {
-                    ((nqb) view).setText(ue6.M0(2131743288, null));
+                    ((nqb) view).setText(ue6.M0(2131743285, null));
                     return;
                 }
                 return;
@@ -66,7 +66,7 @@ public final class ua2 extends tb9 {
         }
         li5 li5Var = (li5) view;
         cub.h(etb.d6, va2Var.o2, li5Var);
-        li5Var.setText(ue6.M0(2131743289, null));
+        li5Var.setText(ue6.M0(2131743286, null));
     }
 
     @Override

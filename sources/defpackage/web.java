@@ -95,8 +95,8 @@ public abstract class web extends ScrollView implements xsb {
         }
         l7Var.setGravity(i | 16);
         w7aVar.addView(l7Var);
-        l7Var.setHintText(ue6.M0(2131745554, null));
-        this.c = (int) l7Var.getPaint().measureText(ue6.M0(2131745554, null));
+        l7Var.setHintText(ue6.M0(2131745551, null));
+        this.c = (int) l7Var.getPaint().measureText(ue6.M0(2131745551, null));
         l7Var.addTextChangedListener(new uk6(this, (byte) 15));
     }
 

@@ -36,9 +36,9 @@ public final class w86 extends hv3 {
             y86 y86Var = this.G;
             TextView textView = y86Var.s;
             if (y86Var.getConnectionsManager().isTestBackend()) {
-                i = 2131745869;
+                i = 2131745866;
             } else {
-                i = 2131745872;
+                i = 2131745869;
             }
             ni0 h = ni0.h();
             i2 = ((e) this.G).currentAccount;

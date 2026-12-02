@@ -113,9 +113,9 @@ public final class gp6 implements y94, vl4, bdb, a17, ru2, s27, p27, NativeLifec
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ia7Var.getResourceProvider(), ia7Var.getParentActivity());
                     if (z77Var.w4()) {
                         if (D) {
-                            i2 = 2131747503;
+                            i2 = 2131747500;
                         } else {
-                            i2 = 2131747528;
+                            i2 = 2131747525;
                         }
                         arrayList.add(ue6.M0(i2, null));
                         if (D) {
@@ -125,7 +125,7 @@ public final class gp6 implements y94, vl4, bdb, a17, ru2, s27, p27, NativeLifec
                         }
                         arrayList3.add(Integer.valueOf(i3));
                     } else {
-                        m00.s(null, 2131743192, arrayList, 2131232263, arrayList3);
+                        m00.s(null, 2131743189, arrayList, 2131232263, arrayList3);
                     }
                     arrayList2.add(0);
                     CharSequence[] charSequenceArr = (CharSequence[]) arrayList.toArray(new CharSequence[arrayList2.size()]);

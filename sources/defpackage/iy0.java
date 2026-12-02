@@ -122,9 +122,9 @@ public final class iy0 extends s84 {
         rect.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
         v4Var.h(rect);
         if (TextUtils.isEmpty(str)) {
-            k = ue6.M0(2131747534, null);
+            k = ue6.M0(2131747531, null);
         } else {
-            k = m00.k(new StringBuilder(ue6.M0(2131747534, null)), ", ", str);
+            k = m00.k(new StringBuilder(ue6.M0(2131747531, null)), ", ", str);
         }
         v4Var.j(k);
     }

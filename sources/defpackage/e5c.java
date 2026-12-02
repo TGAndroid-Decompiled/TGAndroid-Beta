@@ -78,7 +78,7 @@ public final class e5c extends e {
         this.fragmentView = frameLayout;
         this.simpleActionBar.setBackButtonDrawable(new qd0(false));
         this.simpleActionBar.setActionBarMenuOnItemClick(new ms8(this, (byte) 22));
-        this.simpleActionBar.setTitle(ue6.M0(2131747629, null));
+        this.simpleActionBar.setTitle(ue6.M0(2131747626, null));
         ub9 ub9Var = new ub9(context, null);
         this.b = ub9Var;
         ub9Var.x1();

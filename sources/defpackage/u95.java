@@ -80,7 +80,7 @@ public final class u95 implements View.OnClickListener {
                             if (b2 == 0) {
                                 LaunchActivity launchActivity = jc5Var.X1;
                                 if (launchActivity != null && launchActivity.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
-                                    k1f.c(2131624123, 2131742925, new String[]{"android.permission.RECORD_AUDIO"}, new String[]{"android.permission.RECORD_AUDIO"}, new mm0((byte) 15));
+                                    k1f.c(2131624123, 2131742922, new String[]{"android.permission.RECORD_AUDIO"}, new String[]{"android.permission.RECORD_AUDIO"}, new mm0((byte) 15));
                                     return;
                                 }
                                 jc5Var.C1(1, true);

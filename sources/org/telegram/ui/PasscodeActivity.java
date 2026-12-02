@@ -370,7 +370,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements kr7
                 ((bqb) view).setChecked(wja.z);
                 or7.e().k(or7.n0, Boolean.FALSE);
                 if (!wja.z) {
-                    ij.r0(this, null, ue6.M0(2131745562, null), null);
+                    ij.r0(this, null, ue6.M0(2131745559, null), null);
                 }
             } else if (i == this.K) {
                 org.telegram.ui.Wallet.c D = org.telegram.ui.Wallet.c.D(this.currentAccount);
@@ -487,7 +487,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements kr7
         } else if (b == 2 || b == 3) {
             long j = wja.s;
             if (j > 0) {
-                Toast.makeText(getParentActivity(), ue6.a0("TooManyTries", null, 2131743680, ue6.G(Math.max(1, (int) Math.ceil(j / 1000.0d)), "Seconds", new Object[0])), 0).show();
+                Toast.makeText(getParentActivity(), ue6.a0("TooManyTries", null, 2131743677, ue6.G(Math.max(1, (int) Math.ceil(j / 1000.0d)), "Seconds", new Object[0])), 0).show();
                 for (rl2 rl2Var3 : this.n.f) {
                     rl2Var3.setText("");
                 }
@@ -544,7 +544,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements kr7
             r7Var.setVisibility(8);
         }
         this.d.setText(ue6.M0(2131751772, null));
-        this.e.setText(gl.T2(ue6.M0(2131747373, null)));
+        this.e.setText(gl.T2(ue6.M0(2131747370, null)));
         if (q0()) {
             obj = this.n.getCode();
         } else {
@@ -627,7 +627,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements kr7
         if (b == 2) {
             charSequence = ue6.M0(2131751068, null);
         } else if (b == 3) {
-            charSequence = ue6.M0(2131742834, null);
+            charSequence = ue6.M0(2131742831, null);
         } else if (!this.F) {
             if (!this.E) {
                 i = 2131751664;
@@ -646,7 +646,7 @@ public class PasscodeActivity extends org.telegram.ui.ActionBar.e implements kr7
         if (b == 2) {
             this.e.a(ue6.M0(2131751068, null), z, false);
         } else if (b == 3) {
-            this.e.setText(ue6.M0(2131742834, null));
+            this.e.setText(ue6.M0(2131742831, null));
         } else if (!this.F) {
             bsb bsbVar = this.e;
             if (!this.E) {

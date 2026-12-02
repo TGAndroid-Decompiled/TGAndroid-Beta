@@ -54,7 +54,7 @@ public final class x68 extends WebViewClient {
                     hd hdVar = alertDialog$Builder.a;
                     hdVar.S = ue6.M0(2131752061, null);
                     hdVar.U = gl.O2(ue6.M0(2131752062, null), -1, 0, new f58(this, (byte) 2), null);
-                    alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                    alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                     alertDialog$Builder.o();
                     return true;
                 } catch (Exception e) {
@@ -70,7 +70,7 @@ public final class x68 extends WebViewClient {
                     hd hdVar2 = alertDialog$Builder2.a;
                     hdVar2.S = ue6.M0(2131752061, null);
                     hdVar2.U = gl.O2(ue6.M0(2131752062, null), -1, 0, new f58(this, (byte) 4), null);
-                    alertDialog$Builder2.j(ue6.M0(2131747548, null), null);
+                    alertDialog$Builder2.j(ue6.M0(2131747545, null), null);
                     alertDialog$Builder2.o();
                     return true;
                 } catch (Exception e2) {
@@ -111,8 +111,8 @@ public final class x68 extends WebViewClient {
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
                             hd hdVar = alertDialog$Builder.a;
                             hdVar.S = pVar.q0;
-                            hdVar.U = ue6.M0(2131747146, null);
-                            alertDialog$Builder.j(ue6.M0(2131747548, null), null);
+                            hdVar.U = ue6.M0(2131747143, null);
+                            alertDialog$Builder.j(ue6.M0(2131747545, null), null);
                             alertDialog$Builder.o();
                         }
                     }
@@ -146,8 +146,8 @@ public final class x68 extends WebViewClient {
                             AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(context);
                             hd hdVar2 = alertDialog$Builder2.a;
                             hdVar2.S = pVar.q0;
-                            hdVar2.U = ue6.M0(2131747146, null);
-                            alertDialog$Builder2.j(ue6.M0(2131747548, null), null);
+                            hdVar2.U = ue6.M0(2131747143, null);
+                            alertDialog$Builder2.j(ue6.M0(2131747545, null), null);
                             alertDialog$Builder2.o();
                             return true;
                         }

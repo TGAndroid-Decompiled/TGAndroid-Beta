@@ -132,11 +132,11 @@ public final class ae implements View.OnClickListener {
                 return;
             case 3:
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, (d73) obj3, (Context) obj4);
-                String M0 = ue6.M0(2131748544, null);
+                String M0 = ue6.M0(2131748541, null);
                 hd hdVar = alertDialog$Builder.a;
                 hdVar.S = M0;
-                hdVar.U = ue6.M0(2131748545, null);
-                alertDialog$Builder.j(ue6.M0(2131745741, null), new zm((c33) obj5, (o51) obj2, (TL_phone.getGroupCallStreamRtmpUrl) obj, this.b, (byte) 3));
+                hdVar.U = ue6.M0(2131748542, null);
+                alertDialog$Builder.j(ue6.M0(2131745738, null), new zm((c33) obj5, (o51) obj2, (TL_phone.getGroupCallStreamRtmpUrl) obj, this.b, (byte) 3));
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 alertDialog$Builder.c(-1);
                 alertDialog$Builder.o();
@@ -164,9 +164,9 @@ public final class ae implements View.OnClickListener {
                 Context context = (Context) obj;
                 hx5 I = hx5.I(((wo7[]) obj5)[0].c, atbVar2, (ImageView) obj3);
                 if (!TextUtils.isEmpty(wallettransactionArr[0].tx_hash)) {
-                    I.b(2131232362, ue6.M0(2131742511, null), new ogc(context, i, wallettransactionArr, (byte) 2), false);
+                    I.b(2131232362, ue6.M0(2131742508, null), new ogc(context, i, wallettransactionArr, (byte) 2), false);
                 }
-                I.b(2131232848, ue6.M0(2131742509, null), new re0(context, atbVar2, (byte) 2), false);
+                I.b(2131232848, ue6.M0(2131742506, null), new re0(context, atbVar2, (byte) 2), false);
                 I.d0(0.0f, -gl.M(48.0f));
                 I.c0();
                 return;

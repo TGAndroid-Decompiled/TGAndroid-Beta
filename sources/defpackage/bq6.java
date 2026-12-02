@@ -15,7 +15,7 @@ public abstract class bq6 {
             if (Build.VERSION.SDK_INT < 26 && Build.DEVICE.equals("R9") && arrayList.size() == 1 && ((sp6) arrayList.get(0)).a.equals("OMX.MTK.AUDIO.DECODER.RAW")) {
                 arrayList.add(sp6.i("OMX.google.raw.decoder", "audio/raw", "audio/raw", null, false, true, false, false));
             }
-            Collections.sort(arrayList, new vz0(new te6((byte) 6), (byte) 5));
+            Collections.sort(arrayList, new vz0(new te6((byte) 6), (byte) 6));
         }
         if (Build.VERSION.SDK_INT < 32 && arrayList.size() > 1 && "OMX.qti.audio.decoder.flac".equals(((sp6) arrayList.get(0)).a)) {
             arrayList.add((sp6) arrayList.remove(0));

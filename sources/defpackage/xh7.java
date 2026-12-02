@@ -125,28 +125,28 @@ public final class xh7 implements Runnable {
                                     return;
                                 }
                             } else {
-                                textView2.setText(ue6.M0(2131742379, null));
+                                textView2.setText(ue6.M0(2131742376, null));
                                 return;
                             }
                         }
-                        textView2.setText(ue6.M0(2131742380, null));
-                        textView.setText(ue6.M0(2131742378, null));
+                        textView2.setText(ue6.M0(2131742377, null));
+                        textView.setText(ue6.M0(2131742375, null));
                         textView.setVisibility(0);
                         textView.setOnClickListener(new yu7(ci8Var, (byte) 17));
                         return;
                     }
-                    textView2.setText(ue6.M0(2131742382, null));
+                    textView2.setText(ue6.M0(2131742379, null));
                     return;
                 }
-                textView2.setText(ue6.M0(2131742381, null));
+                textView2.setText(ue6.M0(2131742378, null));
                 return;
             case 8:
                 ProfileActivity profileActivity = (ProfileActivity) this.c;
                 int i11 = this.b;
                 RectF rectF = ProfileActivity.Z6;
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, profileActivity.A0, profileActivity.getParentActivity());
-                alertDialog$Builder.a.S = ue6.M0(2131746364, null);
-                alertDialog$Builder.a.U = ue6.M0(2131746365, null);
+                alertDialog$Builder.a.S = ue6.M0(2131746361, null);
+                alertDialog$Builder.a.U = ue6.M0(2131746362, null);
                 alertDialog$Builder.j(ue6.M0(2131751555, null), new vg(profileActivity, i11, (byte) 19));
                 alertDialog$Builder.g(ue6.M0(2131752562, null), null);
                 alertDialog$Builder.c(-1);
@@ -249,7 +249,7 @@ public final class xh7 implements Runnable {
                 k5 k5Var = (k5) this.c;
                 try {
                     if (i18 == 1) {
-                        or7.e().k(296, 1, ue6.M0(2131743478, null));
+                        or7.e().k(296, 1, ue6.M0(2131743475, null));
                     } else if (i18 == 2) {
                         or7.f(k5Var.a).k(315, 6);
                     } else {
@@ -432,7 +432,7 @@ public final class xh7 implements Runnable {
                         if (btcVar.h != null && btcVar.c == 2) {
                             String[] I = DictationAsr.I();
                             ArrayList arrayList5 = new ArrayList();
-                            arrayList5.add(ue6.M0(2131744980, null));
+                            arrayList5.add(ue6.M0(2131744977, null));
                             boolean y = DictationAsr.y();
                             if (y) {
                                 i3 = 0;

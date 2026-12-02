@@ -48,7 +48,7 @@ public final class x59 implements ValueAnimator.AnimatorUpdateListener {
             TLRPC.User X1 = fg7.s1(i).X1(Long.valueOf(j));
             bc0Var.q(X1);
             if (rgc.D(X1)) {
-                str2 = ue6.M0(2131745619, null);
+                str2 = ue6.M0(2131745616, null);
                 bc0Var.f(1);
                 bc0Var.p = 0.75f;
                 imageReceiver = imageReceiver2;
