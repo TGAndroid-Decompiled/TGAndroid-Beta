@@ -10,6 +10,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 public final class k7 extends FrameLayout {
     public final byte a;
     public boolean b;
@@ -74,19 +75,24 @@ public final class k7 extends FrameLayout {
 
     @Override
     public final boolean drawChild(Canvas canvas, View view, long j) {
+        ro5 ro5Var;
+        ro5 ro5Var2;
         int i;
         switch (this.a) {
             case 3:
                 boolean drawChild = super.drawChild(canvas, view, j);
                 nwb nwbVar = (nwb) this.c;
-                if (view == nwbVar.u0 && nwb.L0(nwbVar) != null) {
-                    ro5 M0 = nwb.M0(nwbVar);
-                    if (nwbVar.u0.getVisibility() == 0) {
-                        i = (int) (nwbVar.u0.getTranslationY() + nwbVar.u0.getMeasuredHeight());
-                    } else {
-                        i = 0;
+                if (view == nwbVar.u0) {
+                    ro5Var = ((e) nwbVar).parentLayout;
+                    if (ro5Var != null) {
+                        ro5Var2 = ((e) nwbVar).parentLayout;
+                        if (nwbVar.u0.getVisibility() == 0) {
+                            i = (int) (nwbVar.u0.getTranslationY() + nwbVar.u0.getMeasuredHeight());
+                        } else {
+                            i = 0;
+                        }
+                        ((ActionBarLayout) ro5Var2).o(canvas, i);
                     }
-                    ((ActionBarLayout) M0).o(canvas, i);
                 }
                 return drawChild;
             default:

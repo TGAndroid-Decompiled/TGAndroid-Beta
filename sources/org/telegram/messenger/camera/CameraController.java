@@ -121,10 +121,6 @@ public class CameraController implements MediaRecorder.OnInfoListener {
         }
     }
 
-    public static void j(CameraController cameraController, boolean z, Runnable runnable) {
-        cameraController.lambda$initCamera$4(z, runnable);
-    }
-
     public static void lambda$close$5(Runnable runnable, CameraSession cameraSession, CountDownLatch countDownLatch, Runnable runnable2) {
         if (runnable != null) {
             runnable.run();

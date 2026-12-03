@@ -307,7 +307,7 @@ public final class oua extends nfc {
             while (true) {
                 String[] strArr = this.n;
                 if (i2 < strArr.length) {
-                    if (ip3.f(strArr[i2], this.r)) {
+                    if (ip3.g(strArr[i2], this.r)) {
                         break;
                     }
                     i2++;

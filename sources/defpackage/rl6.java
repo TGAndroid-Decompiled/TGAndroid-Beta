@@ -784,19 +784,19 @@ public final class rl6 extends vsa implements AdapterView.OnItemSelectedListener
                     return;
                 }
                 String str3 = "";
-                String h = fc8.h("" + ((Object) this.a.getText()) + ((Object) this.b.getText()), false);
+                String i7 = fc8.i("" + ((Object) this.a.getText()) + ((Object) this.b.getText()), false);
                 sl6 sl6Var6 = this.h0;
                 if (sl6Var6.G == 0 && (sl6Var6.getParentActivity() instanceof LaunchActivity)) {
-                    for (int i7 = 0; i7 < 4; i7++) {
-                        ygc h2 = ygc.h(i7);
-                        if (h2.o() && PhoneNumberUtils.compare(h, h2.f().phone)) {
-                            boolean isTestBackend = ConnectionsManager.getInstance(i7).isTestBackend();
+                    for (int i8 = 0; i8 < 4; i8++) {
+                        ygc h = ygc.h(i8);
+                        if (h.o() && PhoneNumberUtils.compare(i7, h.f().phone)) {
+                            boolean isTestBackend = ConnectionsManager.getInstance(i8).isTestBackend();
                             sl6 sl6Var7 = this.h0;
                             if (isTestBackend == sl6Var7.F) {
                                 AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(sl6Var7.getParentActivity());
                                 alertDialog$Builder2.a.S = pf6.M0(2131689472, null);
                                 alertDialog$Builder2.a.U = pf6.M0(2131754704, "AccountAlreadyLoggedIn");
-                                alertDialog$Builder2.j(pf6.M0(2131754689, "AccountSwitch"), new dh(this, i7, (byte) 13));
+                                alertDialog$Builder2.j(pf6.M0(2131754689, "AccountSwitch"), new dh(this, i8, (byte) 13));
                                 alertDialog$Builder2.g(pf6.M0(2131747545, "OK"), null);
                                 this.h0.showDialog(alertDialog$Builder2.a);
                                 this.h0.y1(false, true);
@@ -827,14 +827,14 @@ public final class rl6 extends vsa implements AdapterView.OnItemSelectedListener
                 }
                 ArrayList b = n50.b();
                 if (b != null) {
-                    for (int i8 = 0; i8 < b.size(); i8++) {
-                        if (((TLRPC.TL_auth_authorization) b.get(i8)).future_auth_token != null) {
+                    for (int i9 = 0; i9 < b.size(); i9++) {
+                        if (((TLRPC.TL_auth_authorization) b.get(i9)).future_auth_token != null) {
                             if (tL_codeSettings.logout_tokens == null) {
                                 tL_codeSettings.logout_tokens = new ArrayList<>();
                             }
                             boolean z10 = d21.a;
-                            ve4.b("login token to check ".concat(new String(((TLRPC.TL_auth_authorization) b.get(i8)).future_auth_token, StandardCharsets.UTF_8)));
-                            tL_codeSettings.logout_tokens.add(((TLRPC.TL_auth_authorization) b.get(i8)).future_auth_token);
+                            ve4.b("login token to check ".concat(new String(((TLRPC.TL_auth_authorization) b.get(i9)).future_auth_token, StandardCharsets.UTF_8)));
+                            tL_codeSettings.logout_tokens.add(((TLRPC.TL_auth_authorization) b.get(i9)).future_auth_token);
                             if (tL_codeSettings.logout_tokens.size() >= 20) {
                                 break;
                             }
@@ -842,31 +842,31 @@ public final class rl6 extends vsa implements AdapterView.OnItemSelectedListener
                     }
                 }
                 SharedPreferences sharedPreferences = a.b.getSharedPreferences("saved_tokens", 0);
-                int i9 = sharedPreferences.getInt("count", 0);
-                if (i9 != 0) {
+                int i10 = sharedPreferences.getInt("count", 0);
+                if (i10 != 0) {
                     arrayList = new ArrayList();
-                    int i10 = 0;
-                    while (i10 < i9) {
+                    int i11 = 0;
+                    while (i11 < i10) {
                         SharedPreferences sharedPreferences2 = sharedPreferences;
-                        SerializedData serializedData = new SerializedData(Utilities.v(sharedPreferences.getString("log_out_token_" + i10, str3)));
+                        SerializedData serializedData = new SerializedData(Utilities.v(sharedPreferences.getString("log_out_token_" + i11, str3)));
                         String str4 = str3;
                         TLRPC.TL_auth_loggedOut TLdeserialize = TLRPC.TL_auth_loggedOut.TLdeserialize(serializedData, serializedData.readInt32(true), true);
                         if (TLdeserialize != null) {
                             arrayList.add(TLdeserialize);
                         }
-                        i10++;
+                        i11++;
                         sharedPreferences = sharedPreferences2;
                         str3 = str4;
                     }
                 }
                 if (arrayList != null) {
-                    for (int i11 = 0; i11 < arrayList.size(); i11++) {
+                    for (int i12 = 0; i12 < arrayList.size(); i12++) {
                         ArrayList<byte[]> arrayList2 = tL_codeSettings.logout_tokens;
                         if (arrayList2 == null) {
                             arrayList2 = new ArrayList<>();
                             tL_codeSettings.logout_tokens = arrayList2;
                         }
-                        arrayList2.add(((TLRPC.TL_auth_loggedOut) arrayList.get(i11)).future_auth_token);
+                        arrayList2.add(((TLRPC.TL_auth_loggedOut) arrayList.get(i12)).future_auth_token);
                         if (tL_codeSettings.logout_tokens.size() >= 20) {
                             break;
                         }
@@ -875,16 +875,16 @@ public final class rl6 extends vsa implements AdapterView.OnItemSelectedListener
                     ArrayList arrayList3 = new ArrayList();
                     sharedPreferences3.edit().clear().apply();
                     System.currentTimeMillis();
-                    for (int i12 = 0; i12 < Math.min(20, arrayList.size()); i12++) {
-                        arrayList3.add((TLRPC.TL_auth_loggedOut) arrayList.get(i12));
+                    for (int i13 = 0; i13 < Math.min(20, arrayList.size()); i13++) {
+                        arrayList3.add((TLRPC.TL_auth_loggedOut) arrayList.get(i13));
                     }
                     if (arrayList3.size() > 0) {
                         SharedPreferences.Editor edit = sharedPreferences3.edit();
                         edit.putInt("count", arrayList3.size());
-                        for (int i13 = 0; i13 < arrayList3.size(); i13++) {
-                            SerializedData serializedData2 = new SerializedData(((TLRPC.TL_auth_loggedOut) arrayList3.get(i13)).getObjectSize());
-                            ((TLRPC.TL_auth_loggedOut) arrayList3.get(i13)).serializeToStream(serializedData2);
-                            edit.putString("log_out_token_" + i13, Utilities.f(serializedData2.toByteArray()));
+                        for (int i14 = 0; i14 < arrayList3.size(); i14++) {
+                            SerializedData serializedData2 = new SerializedData(((TLRPC.TL_auth_loggedOut) arrayList3.get(i14)).getObjectSize());
+                            ((TLRPC.TL_auth_loggedOut) arrayList3.get(i14)).serializeToStream(serializedData2);
+                            edit.putString("log_out_token_" + i14, Utilities.f(serializedData2.toByteArray()));
                         }
                         edit.apply();
                     }
@@ -906,7 +906,7 @@ public final class rl6 extends vsa implements AdapterView.OnItemSelectedListener
                         HashSet r1 = this.h0.r1();
                         if (!r1.isEmpty()) {
                             tL_codeSettings.unknown_number = false;
-                            tL_codeSettings.current_number = Collection.EL.stream(r1).anyMatch(new i36(h, (byte) 1));
+                            tL_codeSettings.current_number = Collection.EL.stream(r1).anyMatch(new i36(i7, (byte) 1));
                         } else {
                             tL_codeSettings.unknown_number = true;
                             if (ygc.c() > 0) {
@@ -927,12 +927,12 @@ public final class rl6 extends vsa implements AdapterView.OnItemSelectedListener
                     TLRPC.TL_auth_sendCode tL_auth_sendCode2 = new TLRPC.TL_auth_sendCode();
                     tL_auth_sendCode2.api_hash = d21.e;
                     tL_auth_sendCode2.api_id = d21.d;
-                    tL_auth_sendCode2.phone_number = h;
+                    tL_auth_sendCode2.phone_number = i7;
                     tL_auth_sendCode2.settings = tL_codeSettings;
                     tL_auth_sendCode = tL_auth_sendCode2;
                 } else {
                     TL_account.sendChangePhoneCode sendchangephonecode = new TL_account.sendChangePhoneCode();
-                    sendchangephonecode.phone_number = h;
+                    sendchangephonecode.phone_number = i7;
                     sendchangephonecode.settings = tL_codeSettings;
                     tL_auth_sendCode = sendchangephonecode;
                 }
@@ -940,12 +940,12 @@ public final class rl6 extends vsa implements AdapterView.OnItemSelectedListener
                 Bundle bundle = new Bundle();
                 bundle.putString("phone", "+" + ((Object) this.a.getText()) + " " + ((Object) this.b.getText()));
                 try {
-                    bundle.putString("ephone", "+" + fc8.h(this.a.getText().toString(), false) + " " + fc8.h(this.b.getText().toString(), false));
+                    bundle.putString("ephone", "+" + fc8.i(this.a.getText().toString(), false) + " " + fc8.i(this.b.getText().toString(), false));
                 } catch (Exception e3) {
                     ve4.g(e3, true);
-                    bundle.putString("ephone", "+" + h);
+                    bundle.putString("ephone", "+" + i7);
                 }
-                bundle.putString("phoneFormated", h);
+                bundle.putString("phoneFormated", i7);
                 d03 d03Var = this.G;
                 if (d03Var != null) {
                     bundle.putString("country", d03Var.c);
@@ -956,7 +956,7 @@ public final class rl6 extends vsa implements AdapterView.OnItemSelectedListener
                 no3Var.b = this.G;
                 no3Var.d = (List) this.J.get(this.a.getText().toString());
                 i2 = ((e) this.h0).currentAccount;
-                this.h0.B1(ConnectionsManager.getInstance(i2).sendRequest(tL_auth_sendCode3, new fo0(this, bundle, h, no3Var, tL_auth_sendCode3, (byte) 8), 27), true);
+                this.h0.B1(ConnectionsManager.getInstance(i2).sendRequest(tL_auth_sendCode3, new fo0(this, bundle, i7, no3Var, tL_auth_sendCode3, (byte) 8), 27), true);
                 return;
             }
             sl6.E1(this.f, false);
@@ -1068,14 +1068,14 @@ public final class rl6 extends vsa implements AdapterView.OnItemSelectedListener
                     if (!sl6Var.y && z && z2) {
                         this.a.setAlpha(0.0f);
                         this.b.setAlpha(0.0f);
-                        String h = fc8.h(telephonyManager.getLine1Number(), false);
-                        if (!TextUtils.isEmpty(h)) {
-                            int i2 = 4;
+                        String i2 = fc8.i(telephonyManager.getLine1Number(), false);
+                        if (!TextUtils.isEmpty(i2)) {
+                            int i3 = 4;
                             String str = null;
-                            if (h.length() > 4) {
+                            if (i2.length() > 4) {
                                 while (true) {
-                                    if (i2 >= 1) {
-                                        String substring = h.substring(0, i2);
+                                    if (i3 >= 1) {
+                                        String substring = i2.substring(0, i3);
                                         List list = (List) this.I.get(substring);
                                         if (list == null) {
                                             d03Var = null;
@@ -1085,13 +1085,13 @@ public final class rl6 extends vsa implements AdapterView.OnItemSelectedListener
                                             if (string != null) {
                                                 ArrayList arrayList = this.H;
                                                 int size = arrayList.size();
-                                                int i3 = 0;
+                                                int i4 = 0;
                                                 while (true) {
-                                                    if (i3 >= size) {
+                                                    if (i4 >= size) {
                                                         break;
                                                     }
-                                                    Object obj = arrayList.get(i3);
-                                                    i3++;
+                                                    Object obj = arrayList.get(i4);
+                                                    i4++;
                                                     d03 d03Var2 = (d03) obj;
                                                     if (Objects.equals(d03Var2.d, string)) {
                                                         d03Var = d03Var2;
@@ -1103,20 +1103,20 @@ public final class rl6 extends vsa implements AdapterView.OnItemSelectedListener
                                             d03Var = (d03) list.get(0);
                                         }
                                         if (d03Var != null) {
-                                            str = h.substring(i2);
+                                            str = i2.substring(i3);
                                             this.a.setText(substring);
                                             z3 = true;
                                             break;
                                         }
-                                        i2--;
+                                        i3--;
                                     } else {
                                         z3 = false;
                                         break;
                                     }
                                 }
                                 if (!z3) {
-                                    str = h.substring(1);
-                                    this.a.setText(h.substring(0, 1));
+                                    str = i2.substring(1);
+                                    this.a.setText(i2.substring(0, 1));
                                 }
                             }
                             if (str != null) {

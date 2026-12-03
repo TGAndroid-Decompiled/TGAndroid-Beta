@@ -2317,21 +2317,21 @@ public class t87 {
                 f0(richText.text, i, spannableStringBuilder, i2);
                 if (spannableStringBuilder.length() > length) {
                     TL_iv.textPhone textphone = (TL_iv.textPhone) richText;
-                    String h = fc8.h(textphone.phone, false);
+                    String i3 = fc8.i(textphone.phone, false);
                     if (textphone.phone.startsWith("+")) {
-                        h = z00.i("+", h);
+                        i3 = z00.i("+", i3);
                     }
                     ?? obj3 = new Object();
                     obj3.a = i2;
-                    spannableStringBuilder.setSpan(new gec(z00.i("tel:", h), (psb) obj3), length, spannableStringBuilder.length(), 33);
+                    spannableStringBuilder.setSpan(new gec(z00.i("tel:", i3), (psb) obj3), length, spannableStringBuilder.length(), 33);
                 }
             } else if (richText instanceof TL_iv.textConcat) {
                 ArrayList<TL_iv.RichText> arrayList = ((TL_iv.textConcat) richText).texts;
                 int size = arrayList.size();
-                int i3 = 0;
-                while (i3 < size) {
-                    TL_iv.RichText richText2 = arrayList.get(i3);
-                    i3++;
+                int i4 = 0;
+                while (i4 < size) {
+                    TL_iv.RichText richText2 = arrayList.get(i4);
+                    i4++;
                     f0(richText2, i, spannableStringBuilder, i2);
                     if (spannableStringBuilder.length() >= i) {
                         spannableStringBuilder.delete(i, spannableStringBuilder.length());

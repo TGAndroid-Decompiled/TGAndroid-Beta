@@ -207,7 +207,7 @@ public final class uj6 extends vsa {
         } else {
             z2 = true;
         }
-        String str = "+" + fc8.f().e(fc8.h(this.K, false));
+        String str = "+" + fc8.g().f(fc8.i(this.K, false));
         String str2 = this.L;
         TextView textView = this.r;
         if (str2 == null) {

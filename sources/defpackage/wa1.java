@@ -2,21 +2,22 @@ package defpackage;
 
 import java.util.ArrayList;
 public final class wa1 {
-    public String a;
-    public ArrayList b;
+    public ArrayList a;
+    public String b;
     public ArrayList c;
     public ArrayList d;
+    public ArrayList e;
 
     public final String a(String str) {
         String str2;
         String str3;
         String str4;
         String str5 = null;
-        if (str.startsWith(this.a)) {
-            str4 = this.a;
+        if (str.startsWith(this.b)) {
+            str4 = this.b;
             str3 = str.substring(str4.length());
         } else {
-            ArrayList arrayList = this.b;
+            ArrayList arrayList = this.c;
             int size = arrayList.size();
             int i = 0;
             while (true) {
@@ -41,7 +42,7 @@ public final class wa1 {
                 str4 = null;
             }
         }
-        ArrayList arrayList2 = this.d;
+        ArrayList arrayList2 = this.e;
         int size2 = arrayList2.size();
         int i2 = 0;
         while (i2 < size2) {
@@ -52,7 +53,7 @@ public final class wa1 {
                 return a;
             }
         }
-        ArrayList arrayList3 = this.d;
+        ArrayList arrayList3 = this.e;
         int size3 = arrayList3.size();
         int i3 = 0;
         while (i3 < size3) {

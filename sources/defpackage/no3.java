@@ -280,7 +280,7 @@ public final class no3 implements d29, ILocationServiceProvider, cu5, ov4, og7, 
                 }
                 String str6 = (String) ((ArrayList) no3Var.b).get(i3);
                 if (!str6.contains("#") && !str6.contains("*")) {
-                    sb2.append(fc8.f().e(str6));
+                    sb2.append(fc8.g().f(str6));
                 } else {
                     sb2.append(str6);
                 }
@@ -289,7 +289,7 @@ public final class no3 implements d29, ILocationServiceProvider, cu5, ov4, og7, 
                 if (sb2.length() > 0) {
                     sb2.append('\n');
                 }
-                sb2.append(fc8.f().e((String) ((ArrayList) no3Var.d).get(i4)));
+                sb2.append(fc8.g().f((String) ((ArrayList) no3Var.d).get(i4)));
             }
             if (!TextUtils.isEmpty((String) no3Var.c)) {
                 if (sb2.length() > 0) {

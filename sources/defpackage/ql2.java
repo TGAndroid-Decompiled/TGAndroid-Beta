@@ -130,7 +130,7 @@ public abstract class ql2 extends LinearLayout {
         while (true) {
             em2[] em2VarArr = this.f;
             if (i < em2VarArr.length) {
-                sb.append(fc8.h(em2VarArr[i].getText().toString(), false));
+                sb.append(fc8.i(em2VarArr[i].getText().toString(), false));
                 i++;
             } else {
                 return sb.toString();

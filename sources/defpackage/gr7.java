@@ -499,7 +499,7 @@ public final class gr7 {
         cu1 d = d(na6Var, characterStyle);
         xq7 xq7Var = this.a;
         ix2 r = ix2.r(xq7Var.getCurrentAccount());
-        TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) r.l0.get(fc8.h(str, false));
+        TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) r.l0.get(fc8.i(str, false));
         g85 g85Var = new g85(this, na6Var, str, tL_contact, r, characterStyle, (byte) 4);
         if (tL_contact != null) {
             TLRPC.User X1 = a().X1(Long.valueOf(tL_contact.user_id));
@@ -513,7 +513,7 @@ public final class gr7 {
         }
         ConnectionsManager connectionsManager = ConnectionsManager.getInstance(xq7Var.getCurrentAccount());
         TLRPC.TL_contacts_resolvePhone tL_contacts_resolvePhone = new TLRPC.TL_contacts_resolvePhone();
-        tL_contacts_resolvePhone.phone = fc8.h(str, false);
+        tL_contacts_resolvePhone.phone = fc8.i(str, false);
         d.b = new wu2(connectionsManager, connectionsManager.sendRequest(tL_contacts_resolvePhone, new fa5(this, d, g85Var, (byte) 24)), (byte) 5);
         d.d();
     }

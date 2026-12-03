@@ -140,8 +140,8 @@ public final class fk6 extends vsa {
         this.w = bundle.getString("code");
         this.x = bundle.getInt("startTime");
         this.y = bundle.getInt("waitTime");
-        fc8 f = fc8.f();
-        dn9.r("ResetAccountInfo", null, 2131745828, new Object[]{pf6.a(f.e("+" + this.r))}, this.c);
+        fc8 g = fc8.g();
+        dn9.r("ResetAccountInfo", null, 2131745828, new Object[]{pf6.a(g.f("+" + this.r))}, this.c);
         n();
         fw3 fw3Var = new fw3(this, (byte) 25);
         this.h = fw3Var;

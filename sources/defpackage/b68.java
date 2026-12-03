@@ -692,6 +692,10 @@ public final class b68 extends e implements as7 {
         return "";
     }
 
+    public static int m0(b68 b68Var) {
+        return b68Var.currentAccount;
+    }
+
     public static boolean n1(TLRPC.SecureValueType secureValueType) {
         if (!(secureValueType instanceof TLRPC.TL_secureValueTypeUtilityBill) && !(secureValueType instanceof TLRPC.TL_secureValueTypeBankStatement) && !(secureValueType instanceof TLRPC.TL_secureValueTypePassportRegistration) && !(secureValueType instanceof TLRPC.TL_secureValueTypeTemporaryRegistration) && !(secureValueType instanceof TLRPC.TL_secureValueTypeRentalAgreement)) {
             return false;
@@ -715,6 +719,10 @@ public final class b68 extends e implements as7 {
     }
 
     public static int y0(b68 b68Var) {
+        return b68Var.currentAccount;
+    }
+
+    public static int z0(b68 b68Var) {
         return b68Var.currentAccount;
     }
 
@@ -2711,7 +2719,7 @@ public final class b68 extends e implements as7 {
         rub M2 = vub.M(xtb.i6);
         osbVar.setBackground(L0);
         vub.j(osbVar, L0, M, M2, null);
-        osbVar.b(pf6.a0("PassportPhoneUseSame", null, 2131747198, fc8.f().e("+" + str3)), false);
+        osbVar.b(pf6.a0("PassportPhoneUseSame", null, 2131747198, fc8.g().f("+" + str3)), false);
         this.d0.addView(osbVar, tye.o(-1, -2));
         osbVar.setOnClickListener(new s48(this, (byte) 16));
         grb grbVar = new grb(context);

@@ -33,26 +33,26 @@ public final class m58 implements TextWatcher {
                 HashMap hashMap = b68Var.X0;
                 if (!b68Var.a1) {
                     b68Var.a1 = true;
-                    String h = fc8.h(b68Var.Z[1].getText().toString(), false);
-                    b68Var.Z[1].setText(h);
+                    String i = fc8.i(b68Var.Z[1].getText().toString(), false);
+                    b68Var.Z[1].setText(i);
                     ak5 ak5Var = (ak5) b68Var.Z[2];
-                    if (h.length() == 0) {
+                    if (i.length() == 0) {
                         ak5Var.setHintText((String) null);
                         ak5Var.setHint(pf6.M0(2131747086, null));
                         b68Var.Z[0].setText(pf6.M0(2131752091, null));
                     } else {
-                        int i = 4;
-                        if (h.length() > 4) {
+                        int i2 = 4;
+                        if (i.length() > 4) {
                             while (true) {
-                                if (i >= 1) {
-                                    String substring = h.substring(0, i);
+                                if (i2 >= 1) {
+                                    String substring = i.substring(0, i2);
                                     if (((String) hashMap.get(substring)) != null) {
                                         b68Var.Z[1].setText(substring);
-                                        str = h.substring(i) + b68Var.Z[2].getText().toString();
-                                        h = substring;
+                                        str = i.substring(i2) + b68Var.Z[2].getText().toString();
+                                        i = substring;
                                         z = true;
                                     } else {
-                                        i--;
+                                        i2--;
                                     }
                                 } else {
                                     z = false;
@@ -60,19 +60,19 @@ public final class m58 implements TextWatcher {
                                 }
                             }
                             if (!z) {
-                                str = h.substring(1) + b68Var.Z[2].getText().toString();
+                                str = i.substring(1) + b68Var.Z[2].getText().toString();
                                 EditTextBoldCursor editTextBoldCursor = b68Var.Z[1];
-                                h = h.substring(0, 1);
-                                editTextBoldCursor.setText(h);
+                                i = i.substring(0, 1);
+                                editTextBoldCursor.setText(i);
                             }
                         } else {
                             z = false;
                             str = null;
                         }
-                        String str2 = (String) hashMap.get(h);
+                        String str2 = (String) hashMap.get(i);
                         if (str2 != null && (indexOf = arrayList.indexOf(str2)) != -1) {
                             b68Var.Z[0].setText((CharSequence) arrayList.get(indexOf));
-                            String str3 = (String) b68Var.Y0.get(h);
+                            String str3 = (String) b68Var.Y0.get(i);
                             if (str3 != null) {
                                 ak5Var.setHintText(str3.replace('X', (char) 8211));
                                 ak5Var.setHint((CharSequence) null);

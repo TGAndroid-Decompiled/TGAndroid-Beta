@@ -22,7 +22,7 @@ public abstract class tt4 {
         int i3;
         String str2;
         String y;
-        String e;
+        String f;
         String str3;
         String str4;
         sg sgVar;
@@ -67,39 +67,39 @@ public abstract class tt4 {
         } else {
             str2 = ((TLRPC.Chat) tLObject).title;
         }
-        String e2 = aj0.h().e(tL_collectibleInfo.amount, tL_collectibleInfo.currency);
+        String e = aj0.h().e(tL_collectibleInfo.amount, tL_collectibleInfo.currency);
         String str5 = str2;
-        String e3 = aj0.h().e(tL_collectibleInfo.crypto_amount, tL_collectibleInfo.crypto_currency);
+        String e2 = aj0.h().e(tL_collectibleInfo.crypto_amount, tL_collectibleInfo.crypto_currency);
         if (i == 0) {
             String a0 = pf6.a0(null, null, 2131750465, z00.i("@", str));
             String Q = pf6.Q(tL_collectibleInfo.purchase_date);
-            if (TextUtils.isEmpty(e2)) {
+            if (TextUtils.isEmpty(e)) {
                 y2 = "";
             } else {
-                y2 = jg4.y("(", e2, ")");
+                y2 = jg4.y("(", e, ")");
             }
-            str3 = pf6.a0(null, null, 2131750467, Q, e3, y2);
-            e = ny6.o(zg7.s1(ygc.t0).N2, "/", str, new StringBuilder());
+            str3 = pf6.a0(null, null, 2131750467, Q, e2, y2);
+            f = ny6.o(zg7.s1(ygc.t0).N2, "/", str, new StringBuilder());
             str4 = a0;
         } else if (i == 1) {
-            fc8 f = fc8.f();
-            String a02 = pf6.a0(null, null, 2131750469, f.e("+" + str));
+            fc8 g = fc8.g();
+            String a02 = pf6.a0(null, null, 2131750469, g.f("+" + str));
             String Q2 = pf6.Q((long) tL_collectibleInfo.purchase_date);
-            if (TextUtils.isEmpty(e2)) {
+            if (TextUtils.isEmpty(e)) {
                 y = "";
             } else {
-                y = jg4.y("(", e2, ")");
+                y = jg4.y("(", e, ")");
             }
-            String a03 = pf6.a0(null, null, 2131750470, Q2, e3, y);
-            fc8 f2 = fc8.f();
-            e = f2.e("+" + str);
+            String a03 = pf6.a0(null, null, 2131750470, Q2, e2, y);
+            fc8 g2 = fc8.g();
+            f = g2.f("+" + str);
             str3 = a03;
             str4 = a02;
         } else {
             return;
         }
-        if (e != null) {
-            sgVar = new sg(e, i, ky0Var, stbVar);
+        if (f != null) {
+            sgVar = new sg(f, i, ky0Var, stbVar);
         } else {
             sgVar = null;
         }

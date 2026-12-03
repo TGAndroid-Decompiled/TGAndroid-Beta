@@ -679,7 +679,7 @@ public final class wtc implements cq3 {
         dq3 dq3Var = new dq3(this.a, chatActivityEnterView.R, chatActivityEnterView.F3, false, qibVar);
         qibVar.b = dq3Var;
         this.f = dq3Var;
-        dq3Var.A = this.d;
+        dq3Var.B = this.d;
         dq3Var.n();
     }
 

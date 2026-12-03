@@ -21,9 +21,9 @@ public class CallReceiver extends BroadcastReceiver {
     @Override
     public final void onReceive(Context context, Intent intent) {
         if (intent.getAction().equals("android.intent.action.PHONE_STATE") && TelephonyManager.EXTRA_STATE_RINGING.equals(intent.getStringExtra("state"))) {
-            String h = fc8.h(intent.getStringExtra("incoming_number"), false);
-            mka.q().edit().putString("last_call_phone_number", h).putLong("last_call_time", System.currentTimeMillis()).apply();
-            es7.e().k(es7.k4, h);
+            String i = fc8.i(intent.getStringExtra("incoming_number"), false);
+            mka.q().edit().putString("last_call_phone_number", i).putLong("last_call_time", System.currentTimeMillis()).apply();
+            es7.e().k(es7.k4, i);
         }
     }
 }

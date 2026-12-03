@@ -530,14 +530,14 @@ public final class p extends org.telegram.ui.ActionBar.e implements as7 {
         brbVar2.setVisibility(i2);
         if (tL_paymentRequestedInfo.phone != null) {
             brb brbVar3 = brbVarArr[4];
-            String e = fc8.f().e(tL_paymentRequestedInfo.phone);
+            String f = fc8.g().f(tL_paymentRequestedInfo.phone);
             String M0 = pf6.M0(2131747124, null);
             if (tL_paymentRequestedInfo.email == null && this.H0 == null) {
                 z = false;
             } else {
                 z = true;
             }
-            brbVar3.b(2131232091, e, M0, z);
+            brbVar3.b(2131232091, f, M0, z);
         }
         brb brbVar4 = brbVarArr[4];
         if (tL_paymentRequestedInfo.phone != null) {
@@ -993,7 +993,7 @@ public final class p extends org.telegram.ui.ActionBar.e implements as7 {
                 }
                 if (str == null) {
                     if (z) {
-                        str = fc8.h(telephonyManager.getLine1Number(), false);
+                        str = fc8.i(telephonyManager.getLine1Number(), false);
                     } else {
                         return;
                     }

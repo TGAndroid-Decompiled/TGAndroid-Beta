@@ -7200,7 +7200,7 @@ public class bw1 extends e implements as7, ll3, rg6, s42, l02, wn4, tu5, ta4 {
             if (user.bot) {
                 pdVar.U = pf6.M0(2131754054, null);
             } else {
-                String k = utb.k(new StringBuilder("+"), getUserConfig().f().phone, fc8.f());
+                String k = utb.k(new StringBuilder("+"), getUserConfig().f().phone, fc8.g());
                 TLRPC.User user2 = this.f;
                 pdVar.U = ol.T2(pf6.a0("AreYouSureShareMyContactInfoUser", null, 2131754052, k, ix2.m(0, user2.first_name, user2.last_name)));
             }
@@ -13427,7 +13427,7 @@ public class bw1 extends e implements as7, ll3, rg6, s42, l02, wn4, tu5, ta4 {
 
     public final void n6(ld2 ld2Var, CharacterStyle characterStyle, String str) {
         dr1 Z9 = Z9(ld2Var, characterStyle);
-        TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) getContactsController().l0.get(fc8.h(str, false));
+        TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) getContactsController().l0.get(fc8.i(str, false));
         fv0 fv0Var = new fv0(this, ld2Var, str, tL_contact, characterStyle, (byte) 3);
         if (tL_contact != null) {
             TLRPC.User X1 = getMessagesController().X1(Long.valueOf(tL_contact.user_id));
@@ -13440,7 +13440,7 @@ public class bw1 extends e implements as7, ll3, rg6, s42, l02, wn4, tu5, ta4 {
             }
         }
         TLRPC.TL_contacts_resolvePhone tL_contacts_resolvePhone = new TLRPC.TL_contacts_resolvePhone();
-        tL_contacts_resolvePhone.phone = fc8.h(str, false);
+        tL_contacts_resolvePhone.phone = fc8.i(str, false);
         Z9.b = new vm1(this, getConnectionsManager().sendRequest(tL_contacts_resolvePhone, new co0(this, Z9, fv0Var, (byte) 15)), (byte) 2);
         Z9.d();
     }

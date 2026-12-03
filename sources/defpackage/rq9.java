@@ -2168,11 +2168,11 @@ public final class rq9 {
                     n(richText.text, spannableStringBuilder, i10, new oq9(this, i10, false));
                 } else if (richText instanceof TL_iv.textPhone) {
                     TL_iv.textPhone textphone = (TL_iv.textPhone) richText;
-                    String h = fc8.h(textphone.phone, false);
+                    String i11 = fc8.i(textphone.phone, false);
                     if (textphone.phone.startsWith("+")) {
-                        h = z00.i("+", h);
+                        i11 = z00.i("+", i11);
                     }
-                    n(richText.text, spannableStringBuilder, i, new iec(z00.i("tel:", h), y(1024)));
+                    n(richText.text, spannableStringBuilder, i, new iec(z00.i("tel:", i11), y(1024)));
                 } else if (richText instanceof TL_iv.textAnchor) {
                     TL_iv.textAnchor textanchor = (TL_iv.textAnchor) richText;
                     String str = textanchor.name;
@@ -2194,7 +2194,7 @@ public final class rq9 {
                     }
                     n(richText4, spannableStringBuilder, i, new n77((byte) 3));
                 } else {
-                    int i11 = 4;
+                    int i12 = 4;
                     if (richText instanceof TL_iv.textMath) {
                         TL_iv.textMath textmath = (TL_iv.textMath) richText;
                         if (textmath.bitmap == null && !textmath.tried) {
@@ -2230,8 +2230,8 @@ public final class rq9 {
                             spannableStringBuilder.append(charSequence);
                             int length5 = spannableStringBuilder.length();
                             boolean a2 = b0e.a(i, 13);
-                            int i12 = i & 15;
-                            if (i12 >= 1 && i12 <= 6) {
+                            int i13 = i & 15;
+                            if (i13 >= 1 && i13 <= 6) {
                                 TextPaint textPaint = new TextPaint(this.w);
                                 new oq9(this, i, true).a(textPaint);
                                 size = new om(textcustomemoji.document_id, 0.85f, textPaint.getFontMetricsInt());
@@ -2241,11 +2241,11 @@ public final class rq9 {
                                     f = 1.0f;
                                 }
                                 om omVar = new om(j3, f, (Paint.FontMetricsInt) null);
-                                int i13 = this.M + 4;
+                                int i14 = this.M + 4;
                                 if (a2) {
-                                    i11 = -2;
+                                    i12 = -2;
                                 }
-                                size = omVar.setSize(ol.M(i13 + i11));
+                                size = omVar.setSize(ol.M(i14 + i12));
                             }
                             spannableStringBuilder.setSpan(size, length4, length5, 33);
                         } else if (richText instanceof TL_iv.textSpoiler) {
@@ -2273,11 +2273,11 @@ public final class rq9 {
                             n(richText.text, spannableStringBuilder, i, new iec("mailto:".concat(w(richText)), y(1024)));
                         } else if (richText instanceof TL_iv.textAutoPhone) {
                             String w = w(richText);
-                            String h2 = fc8.h(w, false);
+                            String i15 = fc8.i(w, false);
                             if (w.startsWith("+")) {
-                                h2 = z00.i("+", h2);
+                                i15 = z00.i("+", i15);
                             }
-                            n(richText.text, spannableStringBuilder, i, new iec(z00.i("tel:", h2), y(1024)));
+                            n(richText.text, spannableStringBuilder, i, new iec(z00.i("tel:", i15), y(1024)));
                         } else if (richText instanceof TL_iv.textTonAddress) {
                             n(richText.text, spannableStringBuilder, i, new gec("tonaddress:".concat(w(richText)), (psb) null));
                         } else if (richText instanceof TL_iv.textBankCard) {
@@ -2294,12 +2294,12 @@ public final class rq9 {
                             tL_messageEntityFormattedDate.long_date = textdate.long_date;
                             tL_messageEntityFormattedDate.day_of_week = textdate.day_of_week;
                             tL_messageEntityFormattedDate.date = textdate.date;
-                            int i14 = i | 512;
+                            int i16 = i | 512;
                             TL_iv.RichText richText5 = richText.text;
-                            oq9 oq9Var = new oq9(this, i14, false);
+                            oq9 oq9Var = new oq9(this, i16, false);
                             gr4 gr4Var = new gr4(w(richText), null, tL_messageEntityFormattedDate);
                             int length6 = spannableStringBuilder.length();
-                            m(richText5, spannableStringBuilder, i14);
+                            m(richText5, spannableStringBuilder, i16);
                             if (spannableStringBuilder.length() > length6) {
                                 T(oq9Var, spannableStringBuilder, length6, spannableStringBuilder.length());
                                 T(gr4Var, spannableStringBuilder, length6, spannableStringBuilder.length());

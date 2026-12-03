@@ -114,7 +114,7 @@ public class UserInfoActivity extends nfc implements as7 {
         cq1.o(2131751290, null, arrayList);
         if (f != null) {
             this.numberRow = arrayList.size();
-            arrayList.add(cha.i(7, -11154873, -14175180, 2131232720, utb.k(new StringBuilder("+"), f.phone, fc8.f()), pf6.M0(2131743899, null), null));
+            arrayList.add(cha.i(7, -11154873, -14175180, 2131232720, utb.k(new StringBuilder("+"), f.phone, fc8.g()), pf6.M0(2131743899, null), null));
         }
         this.usernameRow = arrayList.size();
         if (mhc.p(f) != null) {

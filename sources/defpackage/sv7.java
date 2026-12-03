@@ -394,8 +394,8 @@ public abstract class sv7 {
                             } else {
                                 str7 = str6;
                             }
-                            fc8 f3 = fc8.f();
-                            pdVar.U = ol.T2(pf6.a0(null, null, 2131753102, str7, f3.e("+" + f2.phone).replaceAll(" ", " ")));
+                            fc8 g = fc8.g();
+                            pdVar.U = ol.T2(pf6.a0(null, null, 2131753102, str7, g.f("+" + f2.phone).replaceAll(" ", " ")));
                             String M02 = pf6.M0(2131753103, null);
                             final boolean[] zArr4 = zArr3;
                             alertDialog$Builder.g(M02, new md() {

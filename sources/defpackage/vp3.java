@@ -14,7 +14,7 @@ public final class vp3 implements Runnable {
         dq3 dq3Var = this.b;
         switch (b) {
             case 0:
-                dq3Var.g = true;
+                dq3Var.h = true;
                 dq3Var.d(null);
                 return;
             case 1:

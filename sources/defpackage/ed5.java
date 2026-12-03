@@ -1537,7 +1537,7 @@ public final class ed5 extends ky0 implements as7, VoIPService.StateListener, ta
                     }
                     if (!tc6Var2.d) {
                         tc6Var2.d = true;
-                        final no3 c0 = DictationAsr.c0(ip3.c(context, j));
+                        final no3 c0 = DictationAsr.c0(ip3.d(context, i2, j));
                         boolean y = DictationAsr.y();
                         tc6Var2.c = y;
                         if (y) {

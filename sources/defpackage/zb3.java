@@ -110,4 +110,8 @@ public final class zb3 implements zb6 {
     public zb3(bk bkVar, Object obj, Object obj2, byte b) {
         this.a = b;
     }
+
+    public zb3(bk bkVar, String str, long j, long j2) {
+        this.a = (byte) 6;
+    }
 }

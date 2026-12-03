@@ -578,7 +578,7 @@ public final class cp3 implements cq3 {
             ChatActivityEnterView chatActivityEnterView2 = dVar.a;
             dq3 dq3Var = new dq3(this.h, chatActivityEnterView2.R, chatActivityEnterView2.F3, z4, this);
             this.G = dq3Var;
-            dq3Var.z = true;
+            dq3Var.A = true;
             ve4.b("Dictation: start simulated=" + z4);
             dq3 dq3Var2 = this.G;
             dq3Var2.i();

@@ -486,7 +486,7 @@ public final class u8 extends e {
                     X1 = userConfig.f();
                 }
                 if (X1 != null) {
-                    this.d.setText(pf6.a0("PhoneNumberKeepButton", null, 2131746998, utb.k(new StringBuilder("+"), X1.phone, fc8.f())));
+                    this.d.setText(pf6.a0("PhoneNumberKeepButton", null, 2131746998, utb.k(new StringBuilder("+"), X1.phone, fc8.g())));
                 }
                 this.d.setOnClickListener(new View.OnClickListener(this) {
                     public final u8 b;

@@ -388,7 +388,7 @@ public final class up7 extends ky0 implements AdapterView.OnItemSelectedListener
         na6Var.setText("");
         D0(true);
         u65 u65Var = new u65(this, str, (byte) 11);
-        TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) ix2.r(this.a).l0.get(fc8.h(str, false));
+        TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) ix2.r(this.a).l0.get(fc8.i(str, false));
         if (tL_contact != null) {
             TLRPC.User X1 = zg7.s1(this.a).X1(Long.valueOf(tL_contact.user_id));
             if (X1 != null) {
@@ -400,7 +400,7 @@ public final class up7 extends ky0 implements AdapterView.OnItemSelectedListener
             }
         }
         TLRPC.TL_contacts_resolvePhone tL_contacts_resolvePhone = new TLRPC.TL_contacts_resolvePhone();
-        tL_contacts_resolvePhone.phone = fc8.h(str, false);
+        tL_contacts_resolvePhone.phone = fc8.i(str, false);
         this.R1 = ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_resolvePhone, new rp7(this, u65Var, (byte) 0));
     }
 

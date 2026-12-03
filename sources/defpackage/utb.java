@@ -651,7 +651,7 @@ public abstract class utb {
 
     public static String k(StringBuilder sb, String str, fc8 fc8Var) {
         sb.append(str);
-        return fc8Var.e(sb.toString());
+        return fc8Var.f(sb.toString());
     }
 
     public static StringBuilder l(String str, String str2, String str3, String str4, String str5) {

@@ -4635,15 +4635,15 @@ public abstract class ol {
     public static boolean x(String str, String str2) {
         if (!TextUtils.isEmpty(str) && !str.equals("*")) {
             String[] split = str.split("\\*");
-            String h2 = fc8.h(str2, false);
-            int i2 = 0;
+            String i2 = fc8.i(str2, false);
+            int i3 = 0;
             for (String str3 : split) {
                 if (!TextUtils.isEmpty(str3)) {
-                    int indexOf = h2.indexOf(str3, i2);
+                    int indexOf = i2.indexOf(str3, i3);
                     if (indexOf == -1) {
                         return false;
                     }
-                    i2 = indexOf + str3.length();
+                    i3 = indexOf + str3.length();
                 }
             }
         }

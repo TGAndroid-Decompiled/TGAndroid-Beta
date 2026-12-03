@@ -280,7 +280,7 @@ public final class ui3 implements Runnable {
                 return;
             case 20:
                 Runnable runnable = (Runnable) this.c;
-                if (!((dq3) this.b).h) {
+                if (!((dq3) this.b).i) {
                     runnable.run();
                     return;
                 }

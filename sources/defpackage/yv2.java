@@ -1054,8 +1054,8 @@ public final class yv2 extends e implements as7, sr5 {
             if (isEmpty) {
                 textView.setText(pf6.M0(2131748153, null));
             } else {
-                fc8 f = fc8.f();
-                textView.setText(f.e("+" + b0()));
+                fc8 g = fc8.g();
+                textView.setText(g.f("+" + b0()));
             }
             this.h.setText(pf6.d0(this.currentAccount, X1, null, null));
             if (this.R == null) {

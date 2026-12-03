@@ -256,7 +256,7 @@ public final class gha extends e implements as7, sr5, en6, ta4 {
             arrayList.add(eha.i(pf6.M0(2131749289, null), pf6.M0(2131749290, null), null, null, pf6.M0(2131749291, null), new wga(this, (byte) 0)));
             arrayList.add(cec.D(null));
         } else if (set.contains("VALIDATE_PHONE_NUMBER") && getUserConfig().f() != null) {
-            arrayList.add(eha.i(pf6.a0(null, null, 2131752113, utb.k(new StringBuilder("+"), getUserConfig().f().phone, fc8.f())), ol.O2(pf6.M0(2131752112, null), -1, 0, new vga(this, (byte) 1), null), pf6.M0(2131752110, null), new wga(this, (byte) 1), q0b.f2(pf6.M0(2131752108, null)), new wga(this, (byte) 2)));
+            arrayList.add(eha.i(pf6.a0(null, null, 2131752113, utb.k(new StringBuilder("+"), getUserConfig().f().phone, fc8.g())), ol.O2(pf6.M0(2131752112, null), -1, 0, new vga(this, (byte) 1), null), pf6.M0(2131752110, null), new wga(this, (byte) 1), q0b.f2(pf6.M0(2131752108, null)), new wga(this, (byte) 2)));
             arrayList.add(cec.D(null));
         } else if (set.contains("VALIDATE_PASSWORD")) {
             arrayList.add(eha.i(pf6.M0(2131742347, null), pf6.M0(2131742346, null), pf6.M0(2131742345, null), new wga(this, (byte) 3), pf6.M0(2131742344, null), new wga(this, (byte) 4)));
@@ -922,7 +922,7 @@ public final class gha extends e implements as7, sr5, en6, ta4 {
         this.L.setText(mhc.r(user));
         StringBuilder sb = new StringBuilder();
         if (user != null) {
-            sb.append(fc8.f().e("+" + user.phone));
+            sb.append(fc8.g().f("+" + user.phone));
         }
         String p = mhc.p(user);
         if (p != null) {

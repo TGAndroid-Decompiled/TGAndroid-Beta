@@ -25,7 +25,7 @@ public abstract class tha extends LinearLayout {
         TextView textView3 = this.d;
         this.e = i;
         if (i == 0) {
-            textView2.setText(pf6.a0(null, null, 2131752113, utb.k(new StringBuilder("+"), zg7.s1(i2).X1(Long.valueOf(ygc.h(i2).n)).phone, fc8.f())));
+            textView2.setText(pf6.a0(null, null, 2131752113, utb.k(new StringBuilder("+"), zg7.s1(i2).X1(Long.valueOf(ygc.h(i2).n)).phone, fc8.g())));
             String M0 = pf6.M0(2131752112, null);
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
             int indexOf = M0.indexOf("**");

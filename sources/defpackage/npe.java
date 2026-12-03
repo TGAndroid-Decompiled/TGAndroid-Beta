@@ -9,11 +9,11 @@ public abstract class npe {
     public static boolean a(Context context) {
         if (context != null && DictationAsr.I()) {
             ArrayList arrayList = new ArrayList();
-            ArrayList e = ip3.e(context);
-            int size = e.size();
+            ArrayList f = ip3.f(context);
+            int size = f.size();
             int i = 0;
             while (i < size) {
-                Object obj = e.get(i);
+                Object obj = f.get(i);
                 i++;
                 String language = Locale.forLanguageTag((String) obj).getLanguage();
                 if (!TextUtils.isEmpty(language) && !arrayList.contains(language)) {

@@ -282,7 +282,7 @@ public abstract class mhc {
         if (user != null && !z(user)) {
             String D2 = ol.D2(ol.B2(ix2.m(0, user.first_name, user.last_name)));
             if (D2.length() == 0 && !TextUtils.isEmpty(user.phone)) {
-                return utb.k(new StringBuilder("+"), user.phone, fc8.f());
+                return utb.k(new StringBuilder("+"), user.phone, fc8.g());
             }
             return D2;
         }

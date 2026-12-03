@@ -246,7 +246,7 @@ public abstract class s8c {
         int i = t87Var.K1;
         long B0 = t87.B0(t87Var.k);
         long elapsedRealtime = SystemClock.elapsedRealtime();
-        no3 c0 = DictationAsr.c0(ip3.d(B0));
+        no3 c0 = DictationAsr.c0(ip3.e(B0));
         if (d21.a) {
             ve4.b("local transcription of msg_id=" + t87Var.e1() + " with " + c0);
         }
@@ -312,7 +312,7 @@ public abstract class s8c {
                     });
                     return;
                 } else if (F(t87Var)) {
-                    no3 c0 = DictationAsr.c0(ip3.d(t87.B0(t87Var.k)));
+                    no3 c0 = DictationAsr.c0(ip3.e(t87.B0(t87Var.k)));
                     if (c0 != null) {
                         if (DictationAsr.U((lo3) c0.b)) {
                             str = c0.t();
@@ -584,7 +584,7 @@ public abstract class s8c {
             if (d21.a) {
                 ve4.b("server transcription of msg_id=" + t87Var.e1() + " pending while on-device now: transcribing on the device");
             }
-            no3 c0 = DictationAsr.c0(ip3.d(t87.B0(t87Var.k)));
+            no3 c0 = DictationAsr.c0(ip3.e(t87.B0(t87Var.k)));
             int i2 = es7.A1;
             if (c0 != null && !DictationAsr.U((lo3) c0.b)) {
                 C(t87Var, null);

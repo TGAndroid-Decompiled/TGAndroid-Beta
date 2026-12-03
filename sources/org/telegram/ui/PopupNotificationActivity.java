@@ -948,8 +948,8 @@ public class PopupNotificationActivity extends Activity implements as7 {
                 String str = this.N.phone;
                 if (str != null && str.length() != 0) {
                     TextView textView = this.d;
-                    fc8 f = fc8.f();
-                    textView.setText(f.e("+" + this.N.phone));
+                    fc8 g = fc8.g();
+                    textView.setText(g.f("+" + this.N.phone));
                 } else {
                     this.d.setText(mhc.r(this.N));
                 }

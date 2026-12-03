@@ -144,11 +144,11 @@ public final class b0 extends lc9 {
                             } else if (messageEntity2 instanceof TLRPC.TL_messageEntityBankCard) {
                                 spannableString.setSpan(new gec(z00.i("card:", str), psbVar), psbVar.b, psbVar.c, 33);
                             } else if (messageEntity2 instanceof TLRPC.TL_messageEntityPhone) {
-                                String h = fc8.h(str, false);
+                                String i4 = fc8.i(str, false);
                                 if (str.startsWith("+")) {
-                                    h = z00.i("+", h);
+                                    i4 = z00.i("+", i4);
                                 }
-                                spannableString.setSpan(new eec(z00.i("tel:", h), psbVar), psbVar.b, psbVar.c, 33);
+                                spannableString.setSpan(new eec(z00.i("tel:", i4), psbVar), psbVar.b, psbVar.c, 33);
                             } else if (messageEntity2 instanceof TLRPC.TL_messageEntityTextUrl) {
                                 iec iecVar = new iec(psbVar.d.url, psbVar);
                                 iecVar.b = true;

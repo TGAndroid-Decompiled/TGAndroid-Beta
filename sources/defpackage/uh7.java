@@ -9,7 +9,6 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.NotificationsSettingsActivity;
 import org.telegram.ui.p;
@@ -106,7 +105,6 @@ public final class uh7 implements Runnable {
     }
 
     private final void i() {
-        int i;
         q58 q58Var = (q58) this.b;
         byte[] bArr = (byte[]) this.c;
         String str = (String) this.d;
@@ -142,18 +140,16 @@ public final class uh7 implements Runnable {
             tL_secureSecretSettings.secure_secret_id = b68Var.c1;
             passwordinputsettings.flags |= 4;
         }
-        i = ((e) b68Var).currentAccount;
-        ConnectionsManager.getInstance(i).sendRequest(updatepasswordsettings, new n58(q58Var, (byte) 0));
+        ConnectionsManager.getInstance(b68.z0(b68Var)).sendRequest(updatepasswordsettings, new n58(q58Var, (byte) 0));
     }
 
     private final void j() {
         int i;
         int i2;
-        int i3;
         x58 x58Var = (x58) this.b;
         TLRPC.TL_error tL_error = (TLRPC.TL_error) this.c;
         TL_account.verifyPhone verifyphone = (TL_account.verifyPhone) this.d;
-        int i4 = x58Var.M;
+        int i3 = x58Var.M;
         b68 b68Var = x58Var.R;
         b68Var.A1();
         x58Var.K = false;
@@ -164,20 +160,19 @@ public final class uh7 implements Runnable {
             return;
         }
         x58Var.L = tL_error.text;
-        if ((i4 == 3 && ((i3 = x58Var.N) == 4 || i3 == 2)) || ((i4 == 2 && ((i = x58Var.N) == 4 || i == 3)) || (i4 == 4 && x58Var.N == 2))) {
+        if ((i3 == 3 && ((i2 = x58Var.N) == 4 || i2 == 2)) || ((i3 == 2 && ((i = x58Var.N) == 4 || i == 3)) || (i3 == 4 && x58Var.N == 2))) {
             x58Var.p();
         }
-        if (i4 == 2) {
+        if (i3 == 2) {
             ol.z3(true);
             es7.e().a(x58Var, es7.j4);
-        } else if (i4 == 3) {
+        } else if (i3 == 3) {
             ol.y3(true);
             es7.e().a(x58Var, es7.k4);
         }
         x58Var.J = true;
-        if (i4 != 3) {
-            i2 = ((e) b68Var).currentAccount;
-            qj.c0(i2, tL_error, b68Var, verifyphone, new Object[0]);
+        if (i3 != 3) {
+            qj.c0(b68.m0(b68Var), tL_error, b68Var, verifyphone, new Object[0]);
         }
         b68Var.Q1(true, false);
         if (!tL_error.text.contains("PHONE_CODE_EMPTY") && !tL_error.text.contains("PHONE_CODE_INVALID")) {
@@ -188,12 +183,12 @@ public final class uh7 implements Runnable {
             }
             return;
         }
-        int i5 = 0;
+        int i4 = 0;
         while (true) {
             EditTextBoldCursor[] editTextBoldCursorArr = x58Var.d;
-            if (i5 < editTextBoldCursorArr.length) {
-                editTextBoldCursorArr[i5].setText("");
-                i5++;
+            if (i4 < editTextBoldCursorArr.length) {
+                editTextBoldCursorArr[i4].setText("");
+                i4++;
             } else {
                 editTextBoldCursorArr[0].requestFocus();
                 return;

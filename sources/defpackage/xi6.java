@@ -53,8 +53,8 @@ public final class xi6 implements RequestDelegate {
                                             String M0 = pf6.M0(2131748472, null);
                                             pd pdVar = alertDialog$Builder.a;
                                             pdVar.S = M0;
-                                            fc8 f = fc8.f();
-                                            pdVar.U = ol.T2(pf6.a0(null, null, 2131748473, pf6.a(f.e("+" + fj6Var2.M))));
+                                            fc8 g = fc8.g();
+                                            pdVar.U = ol.T2(pf6.a0(null, null, 2131748473, pf6.a(g.f("+" + fj6Var2.M))));
                                             z00.u(null, 2131747545, alertDialog$Builder, null);
                                             return;
                                         } else if (!tL_error2.text.contains("PHONE_CODE_EXPIRED")) {
@@ -129,8 +129,8 @@ public final class xi6 implements RequestDelegate {
                                             String M0 = pf6.M0(2131748472, null);
                                             pd pdVar = alertDialog$Builder.a;
                                             pdVar.S = M0;
-                                            fc8 f = fc8.f();
-                                            pdVar.U = ol.T2(pf6.a0(null, null, 2131748473, pf6.a(f.e("+" + fj6Var22.M))));
+                                            fc8 g = fc8.g();
+                                            pdVar.U = ol.T2(pf6.a0(null, null, 2131748473, pf6.a(g.f("+" + fj6Var22.M))));
                                             z00.u(null, 2131747545, alertDialog$Builder, null);
                                             return;
                                         } else if (!tL_error2.text.contains("PHONE_CODE_EXPIRED")) {

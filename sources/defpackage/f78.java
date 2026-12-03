@@ -292,8 +292,8 @@ public final class f78 implements TextWatcher {
             str = str3;
             str2 = "";
         }
-        long longValue = Utilities.A(fc8.h(str, false)).longValue() * i;
-        long longValue2 = Utilities.A(fc8.h(str2, false)).longValue();
+        long longValue = Utilities.A(fc8.i(str, false)).longValue() * i;
+        long longValue2 = Utilities.A(fc8.i(str2, false)).longValue();
         String valueOf = String.valueOf(longValue2);
         String valueOf2 = String.valueOf(i - 1);
         if (a > 0 && valueOf.length() > valueOf2.length()) {
@@ -379,7 +379,7 @@ public final class f78 implements TextWatcher {
                 } else {
                     str = "";
                 }
-                long longValue = Utilities.A(fc8.h(str, false)).longValue();
+                long longValue = Utilities.A(fc8.i(str, false)).longValue();
                 if ((charAt >= '0' && charAt <= '9') || (str.length() != 0 && longValue == 0)) {
                     if (a > 0 && i > a && longValue == 0) {
                         this.b = n.substring(0, a - 1);

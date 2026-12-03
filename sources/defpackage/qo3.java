@@ -85,11 +85,11 @@ public final class qo3 {
                     dq3 dq3Var = (dq3) jfVar.c;
                     int i5 = jfVar.b;
                     no3 no3Var = (no3) jfVar.d;
-                    if (!dq3Var.h && i5 == dq3Var.r) {
+                    if (!dq3Var.i && i5 == dq3Var.s) {
                         String p2 = DictationAsr.p(str4, str5, z2);
-                        dq3Var.q = p2;
+                        dq3Var.r = p2;
                         if (!p2.trim().isEmpty()) {
-                            qo3 qo3Var2 = dq3Var.n;
+                            qo3 qo3Var2 = dq3Var.o;
                             if (qo3Var2 != null) {
                                 str2 = qo3Var2.p;
                             } else {
@@ -105,8 +105,8 @@ public final class qo3 {
                         } else {
                             length = DictationAsr.p(str4, str5.substring(0, i4), z2).length();
                         }
-                        if (!dq3Var.g) {
-                            dq3Var.c.h(length, dq3Var.q);
+                        if (!dq3Var.h) {
+                            dq3Var.d.h(length, dq3Var.r);
                         }
                     }
                     if (runnable2 != null) {

@@ -2873,7 +2873,7 @@ public final class lv1 implements fd2 {
                     bufferedWriter.write(str3);
                     bufferedWriter.close();
                 }
-                bw1Var4.showDialog(new rc8(bw1Var4, null, user2, null, file, fc8.h(str2, false), str4, str5, bw1Var4.Da));
+                bw1Var4.showDialog(new rc8(bw1Var4, null, user2, null, file, fc8.i(str2, false), str4, str5, bw1Var4.Da));
             } catch (Exception e) {
                 ve4.g(e, true);
             }
@@ -2891,11 +2891,11 @@ public final class lv1 implements fd2 {
                 if (!TextUtils.isEmpty(messageObject.Z1)) {
                     M0 = messageObject.Z1.toString();
                 } else if (!TextUtils.isEmpty(user.phone)) {
-                    M0 = utb.k(new StringBuilder("+"), user.phone, fc8.f());
+                    M0 = utb.k(new StringBuilder("+"), user.phone, fc8.g());
                 } else {
                     String str6 = t87.n1(messageObject.k).phone_number;
                     if (!TextUtils.isEmpty(str6)) {
-                        M0 = fc8.f().e(str6);
+                        M0 = fc8.g().f(str6);
                     } else {
                         M0 = pf6.M0(2131747546, null);
                     }

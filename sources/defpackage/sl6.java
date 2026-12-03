@@ -173,7 +173,7 @@ public final class sl6 extends e implements as7 {
                         i = length;
                     }
                 }
-                if (fc8.h(str, false).length() - ((d03) no3Var.b).c.length() < i) {
+                if (fc8.i(str, false).length() - ((d03) no3Var.b).c.length() < i) {
                     pdVar.S = pf6.M0(2131742401, null);
                     pdVar.U = ol.T2(pf6.a0("ShortNumberInfo", null, 2131745071, ((d03) no3Var.b).a, (String) no3Var.c));
                 } else {

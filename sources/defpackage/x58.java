@@ -212,7 +212,7 @@ public final class x58 extends vsa implements as7, ptb {
         while (true) {
             EditTextBoldCursor[] editTextBoldCursorArr = this.d;
             if (i < editTextBoldCursorArr.length) {
-                sb.append(fc8.h(editTextBoldCursorArr[i].getText().toString(), false));
+                sb.append(fc8.i(editTextBoldCursorArr[i].getText().toString(), false));
                 i++;
             } else {
                 return sb.toString();
@@ -462,7 +462,7 @@ public final class x58 extends vsa implements as7, ptb {
             if (this.a == null) {
                 return;
             }
-            String k = utb.k(new StringBuilder("+"), this.a, fc8.f());
+            String k = utb.k(new StringBuilder("+"), this.a, fc8.g());
             if (i9 == 2) {
                 charSequence = ol.T2(pf6.a0("SentSmsCode", null, 2131745282, pf6.a(k)));
             } else if (i9 == 3) {

@@ -113,7 +113,7 @@ public final class ct8 extends lc9 {
                     } else {
                         String str = X1.phone;
                         if (str != null && str.length() != 0) {
-                            M02 = utb.k(new StringBuilder("+"), X1.phone, fc8.f());
+                            M02 = utb.k(new StringBuilder("+"), X1.phone, fc8.g());
                         } else {
                             M02 = pf6.M0(2131747546, null);
                         }

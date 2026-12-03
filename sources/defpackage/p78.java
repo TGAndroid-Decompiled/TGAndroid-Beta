@@ -32,25 +32,25 @@ public final class p78 implements TextWatcher {
                 HashMap hashMap = pVar.c;
                 if (!pVar.n0) {
                     pVar.n0 = true;
-                    String h = fc8.h(pVar.f[8].getText().toString(), false);
-                    pVar.f[8].setText(h);
+                    String i = fc8.i(pVar.f[8].getText().toString(), false);
+                    pVar.f[8].setText(i);
                     ak5 ak5Var = (ak5) pVar.f[9];
-                    if (h.length() == 0) {
+                    if (i.length() == 0) {
                         ak5Var.setHintText((String) null);
                         ak5Var.setHint(pf6.M0(2131747086, null));
                     } else {
-                        int i = 4;
-                        if (h.length() > 4) {
+                        int i2 = 4;
+                        if (i.length() > 4) {
                             while (true) {
-                                if (i >= 1) {
-                                    String substring = h.substring(0, i);
+                                if (i2 >= 1) {
+                                    String substring = i.substring(0, i2);
                                     if (((String) hashMap.get(substring)) != null) {
                                         pVar.f[8].setText(substring);
-                                        str = h.substring(i) + pVar.f[9].getText().toString();
-                                        h = substring;
+                                        str = i.substring(i2) + pVar.f[9].getText().toString();
+                                        i = substring;
                                         z = true;
                                     } else {
-                                        i--;
+                                        i2--;
                                     }
                                 } else {
                                     z = false;
@@ -58,17 +58,17 @@ public final class p78 implements TextWatcher {
                                 }
                             }
                             if (!z) {
-                                str = h.substring(1) + pVar.f[9].getText().toString();
+                                str = i.substring(1) + pVar.f[9].getText().toString();
                                 EditTextBoldCursor editTextBoldCursor = pVar.f[8];
-                                h = h.substring(0, 1);
-                                editTextBoldCursor.setText(h);
+                                i = i.substring(0, 1);
+                                editTextBoldCursor.setText(i);
                             }
                         } else {
                             z = false;
                             str = null;
                         }
-                        String str3 = (String) hashMap.get(h);
-                        if (str3 != null && pVar.a.indexOf(str3) != -1 && (str2 = (String) pVar.d.get(h)) != null) {
+                        String str3 = (String) hashMap.get(i);
+                        if (str3 != null && pVar.a.indexOf(str3) != -1 && (str2 = (String) pVar.d.get(i)) != null) {
                             ak5Var.setHintText(str2.replace('X', (char) 8211));
                             ak5Var.setHint((CharSequence) null);
                         } else {
